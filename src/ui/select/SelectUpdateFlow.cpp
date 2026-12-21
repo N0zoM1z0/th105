@@ -13,29 +13,29 @@ int CSelect::update_selection()
         selected_effects[0]->update_effects();
     if (selected_effects[0] != selected_effects[1] && selected_effects[1])
         selected_effects[1]->update_effects();
-    if (state_008 == 0) {
+    if (selection_page == SELECT_CHARACTERS) {
         guides[0].visible = true;
         guides[1].visible = false;
-        if (guide_mix != 0)
-            guide_mix -= 15;
+        if (stage_panel_alpha != 0)
+            stage_panel_alpha -= 15;
     } else {
         guides[0].visible = false;
         guides[1].visible = true;
-        if (guide_mix < 255)
-            guide_mix += 15;
+        if (stage_panel_alpha < 255)
+            stage_panel_alpha += 15;
     }
-    if (field_2d7c) {
-        --field_2d7c;
-        field_2d80 = static_cast<float>(
-            (1.0 - lookup_orientation_cosine(field_2d7c * 18)) *
-            0.5 * field_2d84);
+    if (stage_scroll_ticks) {
+        --stage_scroll_ticks;
+        stage_row_offset = static_cast<float>(
+            (1.0 - lookup_orientation_cosine(stage_scroll_ticks * 18)) *
+            0.5 * stage_scroll_start_offset);
     }
-    field_7f4 = (field_7f4 + 1) % 1024;
-    back_images[0].set_uv_size(0.0f, static_cast<float>(field_7f4 * 0.5));
-    back_images[1].set_uv_size(0.0f, static_cast<float>(-static_cast<float>(field_7f4) * 0.5));
-    switch (state_008) {
-    case 0: return update_characters();
-    case 1: return update_stage();
+    backdrop_scroll_phase = (backdrop_scroll_phase + 1) % 1024;
+    back_images[0].set_uv_size(0.0f, static_cast<float>(backdrop_scroll_phase * 0.5));
+    back_images[1].set_uv_size(0.0f, static_cast<float>(-static_cast<float>(backdrop_scroll_phase) * 0.5));
+    switch (selection_page) {
+    case SELECT_CHARACTERS: return update_characters();
+    case SELECT_STAGE: return update_stage();
     default: return 3;
     }
 }

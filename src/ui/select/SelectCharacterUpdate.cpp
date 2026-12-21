@@ -100,7 +100,7 @@ int CSelect::update_characters()
             return 2;
     } else {
         if (fields_7f8[0] == 1 && fields_7f8[1] == 1) {
-            state_008 = 1;
+            selection_page = SELECT_STAGE;
             return 3;
         }
         if (cancelled[0] || (cancelled[1] && inputs[0] != inputs[1]))

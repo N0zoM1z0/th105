@@ -18,11 +18,11 @@ CSelect::~CSelect()
     g_title_resource_manager.release_title_resource_handle(names_34c.value);
     g_title_resource_manager.release_title_resource_handle(background_2b4.value);
     character_design.virtual_cleanup();
-    background_design.virtual_cleanup();
-    for(int i=0;i<choice_count;++i) {
-        g_title_resource_manager.release_title_resource_handle(pictures[i].value);
-        g_title_resource_manager.release_title_resource_handle(names_19f8[i].value);
+    stage_design.virtual_cleanup();
+    for(int i=0;i<stage_choice_count;++i) {
+        g_title_resource_manager.release_title_resource_handle(stage_preview_textures[i].value);
+        g_title_resource_manager.release_title_resource_handle(stage_name_textures[i].value);
     }
-    g_title_resource_manager.release_title_resource_handle(music_2ccc.value);
+    g_title_resource_manager.release_title_resource_handle(bgm_label_texture.value);
 }
 }

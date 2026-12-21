@@ -63,14 +63,14 @@ int CSelect::update()
     else character_cursors[1][0].input_counter=0;
     if(inputs[1])character_cursors[1][1].input_counter=&inputs[1]->hold.vertical;
     else character_cursors[1][1].input_counter=0;
-    input_018.sources.clear();
+    stage_input.sources.clear();
     if(inputs[0]) {
         CInputManager *input=inputs[0];
-        input_018.sources.push_back(input);
+        stage_input.sources.push_back(input);
     }
     if(inputs[1]) {
         CInputManager *input=inputs[1];
-        input_018.sources.push_back(input);
+        stage_input.sources.push_back(input);
     }
     return update_selection();
 }

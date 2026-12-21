@@ -50,44 +50,44 @@ bool CSelect::render()
                 static_cast<float>(slots_604[player]->position_y + 10.0));
     }
     character_design.render();
-    if (guide_mix) {
-        draw_profile_overlay(guide_mix);
+    if (stage_panel_alpha) {
+        draw_profile_overlay(stage_panel_alpha);
         g_render_mode_manager.draw_rect(0.0f,
-            static_cast<float>(background_anchor_2cc4->position_y - 6.0),
-            640.0f, static_cast<float>(background_anchor_2cc4->position_y + 80.0 - 6.0),
-            (static_cast<unsigned>(guide_mix) << 23) | 0xFFFFFF, 1);
-        background_design.set_color(
-            (static_cast<unsigned>(guide_mix) << 24) | 0xFFFFFF);
+            static_cast<float>(stage_preview_anchor->position_y - 6.0),
+            640.0f, static_cast<float>(stage_preview_anchor->position_y + 80.0 - 6.0),
+            (static_cast<unsigned>(stage_panel_alpha) << 23) | 0xFFFFFF, 1);
+        stage_design.set_color(
+            (static_cast<unsigned>(stage_panel_alpha) << 24) | 0xFFFFFF);
         for (int row = 0; row < 7; ++row) {
-            int count = choice_count;
+            int count = stage_choice_count;
             int selected = (stage_cursor.selection + count + row - 3) % count;
-            float distance = static_cast<float>(row - 3 + static_cast<double>(field_2d80));
+            float distance = static_cast<float>(row - 3 + static_cast<double>(stage_row_offset));
             distance = static_cast<float>(distance * 80.0);
-            float picture_x = background_anchor_2cc4->position_x;
-            float picture_y = background_anchor_2cc4->position_y + distance;
-            float name_x = background_anchor_2cc8->position_x;
-            float name_y = background_anchor_2cc8->position_y + distance;
-            float music_x = music_anchor->position_x;
-            float music_y = music_anchor->position_y + distance;
+            float picture_x = stage_preview_anchor->position_x;
+            float picture_y = stage_preview_anchor->position_y + distance;
+            float name_x = stage_name_anchor->position_x;
+            float name_y = stage_name_anchor->position_y + distance;
+            float music_x = bgm_label_anchor->position_x;
+            float music_y = bgm_label_anchor->position_y + distance;
             double alpha = (255.0 - static_cast<float>(fabs(distance))) *
-                guide_mix / 255.0;
+                stage_panel_alpha / 255.0;
             if (alpha < 0.0)
                 alpha = 0.0;
             unsigned color = (static_cast<unsigned>(static_cast<unsigned char>(alpha)) << 24) | 0xFFFFFF;
-            picture_images[selected].set_color(color);
-            name_images[selected].set_color(color);
-            music_2cd0.set_color(color);
-            picture_images[selected].render(picture_x, picture_y);
-            name_images[selected].render(name_x, name_y);
-            int alternate = row == 3 && variant_cursor.selection != 0 ? 1 : 0;
-            music_2cd0.render(music_x, music_y, 0, selected + 15 * alternate);
+            stage_preview_images[selected].set_color(color);
+            stage_name_images[selected].set_color(color);
+            bgm_labels.set_color(color);
+            stage_preview_images[selected].render(picture_x, picture_y);
+            stage_name_images[selected].render(name_x, name_y);
+            int alternate = row == 3 && bgm_cursor.selection != 0 ? 1 : 0;
+            bgm_labels.render(music_x, music_y, 0, selected + 15 * alternate);
         }
-        double alpha = (1.0 - static_cast<float>(fabs(field_2d80))) * guide_mix;
+        double alpha = (1.0 - static_cast<float>(fabs(stage_row_offset))) * stage_panel_alpha;
         if (alpha < 0.0)
             alpha = 0.0;
         for (int i = 0; i < 3; ++i)
-            slots_2cb8[i]->set_color((static_cast<unsigned>(static_cast<unsigned char>(alpha)) << 24) | 0xFFFFFF);
-        background_design.render();
+            stage_controls[i]->set_color((static_cast<unsigned>(static_cast<unsigned char>(alpha)) << 24) | 0xFFFFFF);
+        stage_design.render();
     }
     g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
     guides[0].render();

@@ -12,28 +12,28 @@ void __cdecl fade_bgm(int duration, int target);
 
 int CSelect::update_stage()
 {
-    input_018.update_player_input_counters_from_raw();
-    if (extras[stage_cursor.selection] >= 0) {
-        slots_2cb8[2]->enabled = true;
-        if (variant_cursor.update())
+    stage_input.update_player_input_counters_from_raw();
+    if (alternate_bgm_ids[stage_cursor.selection] >= 0) {
+        stage_controls[ALTERNATE_BGM_CONTROL]->enabled = true;
+        if (bgm_cursor.update())
             dispatch_indexed_event(39);
     } else {
-        slots_2cb8[2]->enabled = false;
+        stage_controls[ALTERNATE_BGM_CONTROL]->enabled = false;
     }
     if (stage_cursor.update()) {
         dispatch_indexed_event(39);
-        variant_cursor.selection = 0;
-        field_2d7c = 10;
-        if (input_018.hold.vertical > 0) {
-            field_2d80 = static_cast<float>(field_2d80 + 1.0);
-            field_2d84 = field_2d80;
+        bgm_cursor.selection = 0;
+        stage_scroll_ticks = 10;
+        if (stage_input.hold.vertical > 0) {
+            stage_row_offset = static_cast<float>(stage_row_offset + 1.0);
+            stage_scroll_start_offset = stage_row_offset;
         } else {
-            field_2d80 = static_cast<float>(field_2d80 - 1.0);
-            field_2d84 = field_2d80;
+            stage_row_offset = static_cast<float>(stage_row_offset - 1.0);
+            stage_scroll_start_offset = stage_row_offset;
         }
         return 3;
     }
-    if (input_018.hold.buttons[0] == 1) {
+    if (stage_input.hold.buttons[0] == 1) {
         if (stage_cursor.selection)
             setup->random[2] = 0;
         else
@@ -50,17 +50,17 @@ int CSelect::update_stage()
             }
         }
         if (stage_cursor.selection) {
-            setup->stage = static_cast<signed char>(choices[stage_cursor.selection]);
-            if (variant_cursor.selection)
-                setup->bgm_id = static_cast<signed char>(extras[stage_cursor.selection]);
+            setup->stage = static_cast<signed char>(stage_ids[stage_cursor.selection]);
+            if (bgm_cursor.selection)
+                setup->bgm_id = static_cast<signed char>(alternate_bgm_ids[stage_cursor.selection]);
             else
-                setup->bgm_id = static_cast<signed char>(variants[stage_cursor.selection]);
+                setup->bgm_id = static_cast<signed char>(default_bgm_ids[stage_cursor.selection]);
         } else {
-            unsigned index = selector_random_roll(choice_count - 1) + 1;
-            setup->stage = static_cast<signed char>(choices[index]);
-            setup->bgm_id = static_cast<signed char>(variants[index]);
-            if (extras[index] >= 0 && selector_random_roll(2))
-                setup->bgm_id = static_cast<signed char>(extras[index]);
+            unsigned index = selector_random_roll(stage_choice_count - 1) + 1;
+            setup->stage = static_cast<signed char>(stage_ids[index]);
+            setup->bgm_id = static_cast<signed char>(default_bgm_ids[index]);
+            if (alternate_bgm_ids[index] >= 0 && selector_random_roll(2))
+                setup->bgm_id = static_cast<signed char>(alternate_bgm_ids[index]);
         }
         if (setup->sides[0].character_key_00 == 6 || setup->sides[1].character_key_00 == 6) {
             if (setup->stage != 14 && setup->stage != 16) {
@@ -75,9 +75,9 @@ int CSelect::update_stage()
         fade_bgm(1000, 0);
         return 6;
     }
-    if (input_018.hold.buttons[1] == 1) {
+    if (stage_input.hold.buttons[1] == 1) {
         dispatch_indexed_event(41);
-        state_008 = 0;
+        selection_page = SELECT_CHARACTERS;
         fields_7f8[1] = 0;
         fields_7f8[0] = 0;
     }

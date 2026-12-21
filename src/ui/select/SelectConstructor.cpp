@@ -22,7 +22,7 @@ namespace th105 {
 #define AT(p,t,o) (*reinterpret_cast<t *>(reinterpret_cast<unsigned char *>(p)+(o)))
 CSelect::CSelect()
  : background_2b4(0),names_34c(0),random_names_3f4(0),field_60c(0),
-   pictures(),names_19f8(),music_2ccc(0)
+   stage_preview_textures(),stage_name_textures(),bgm_label_texture(0)
 {
  unsigned width,height;
  char path[260];char name[128];
@@ -46,13 +46,13 @@ CSelect::CSelect()
  for(int i=0;i<16;++i) { character_design.bind_object_alt(&slots_5bc[i],i+100);slots_5bc[i]->enabled=true; }
  if(locked) { slots_5bc[13]->enabled=false;slots_5bc[14]->enabled=false; }
  if(flags&0x100) {
-  for(int i=0;i<16;++i) { choices.push_back(select_ids_6208[i]);variants.push_back(select_ids_6248[i]);extras.push_back(select_ids_6288[i]); }
+  for(int i=0;i<16;++i) { stage_ids.push_back(select_stage_ids[i]);default_bgm_ids.push_back(select_default_bgm_ids[i]);alternate_bgm_ids.push_back(select_alternate_bgm_ids[i]); }
  } else if(flags!=0) {
-  for(int i=0;i<7;++i) { choices.push_back(select_ids_6208[i]);variants.push_back(select_ids_6248[i]);int extra=-1;extras.push_back(extra); }
+  for(int i=0;i<7;++i) { stage_ids.push_back(select_stage_ids[i]);default_bgm_ids.push_back(select_default_bgm_ids[i]);int extra=-1;alternate_bgm_ids.push_back(extra); }
  } else {
-  for(int i=0;i<5;++i) { choices.push_back(select_ids_6208[i]);variants.push_back(select_ids_6248[i]);int extra=-1;extras.push_back(extra); }
+  for(int i=0;i<5;++i) { stage_ids.push_back(select_stage_ids[i]);default_bgm_ids.push_back(select_default_bgm_ids[i]);int extra=-1;alternate_bgm_ids.push_back(extra); }
  }
- choice_count=choices.size();
+ stage_choice_count=stage_ids.size();
  for(int i=0;i<2;++i) {
   wsprintfA(path,select_ctor_cursor_format,i+1);
   cursor_textures[i]=g_title_resource_manager.load_texture(path,&width,&height);
@@ -67,23 +67,23 @@ CSelect::CSelect()
   back_images[i].set_texture(back_textures[i],0,0,width,height);
   back_images[i].reset_transform();back_images[i].translate(anchor->position_x,anchor->position_y,0);
  }
- background_design.load(select_ctor_bg_design);
- for(int i=0;i<choice_count;++i) {
-  wsprintfA(path,select_ctor_bg_picture_format,choices[i]);
-  pictures[i]=g_title_resource_manager.load_texture(path,&width,&height);
-  picture_images[i].set_texture(pictures[i],0,0,width,height);
-  wsprintfA(path,select_ctor_bg_name_format,choices[i]);
-  names_19f8[i]=g_title_resource_manager.load_texture(path,&width,&height);
-  name_images[i].set_texture(names_19f8[i],0,0,width,height);
+ stage_design.load(select_ctor_bg_design);
+ for(int i=0;i<stage_choice_count;++i) {
+  wsprintfA(path,select_ctor_bg_picture_format,stage_ids[i]);
+  stage_preview_textures[i]=g_title_resource_manager.load_texture(path,&width,&height);
+  stage_preview_images[i].set_texture(stage_preview_textures[i],0,0,width,height);
+  wsprintfA(path,select_ctor_bg_name_format,stage_ids[i]);
+  stage_name_textures[i]=g_title_resource_manager.load_texture(path,&width,&height);
+  stage_name_images[i].set_texture(stage_name_textures[i],0,0,width,height);
  }
- music_2ccc=g_title_resource_manager.load_texture(select_ctor_music,&width,&height);
- music_2cd0.set_texture(music_2ccc,0,0,512,16);
- background_design.find_object(&background_anchor_2cc4,100);
- background_design.find_object(&background_anchor_2cc8,200);
- background_design.find_object(&music_anchor,300);
- for(int i=0;i<3;++i) background_design.bind_object_alt(&slots_2cb8[i],i+500);
- slots_2cb8[0]->enabled=true;slots_2cb8[1]->enabled=true;
- field_2d84=0;field_2d80=0;field_2d7c=0;guide_mix=0;field_7f4=0;
+ bgm_label_texture=g_title_resource_manager.load_texture(select_ctor_music,&width,&height);
+ bgm_labels.set_texture(bgm_label_texture,0,0,512,16);
+ stage_design.find_object(&stage_preview_anchor,100);
+ stage_design.find_object(&stage_name_anchor,200);
+ stage_design.find_object(&bgm_label_anchor,300);
+ for(int i=0;i<3;++i) stage_design.bind_object_alt(&stage_controls[i],i+500);
+ stage_controls[0]->enabled=true;stage_controls[1]->enabled=true;
+ stage_scroll_start_offset=0;stage_row_offset=0;stage_scroll_ticks=0;stage_panel_alpha=0;backdrop_scroll_phase=0;
  if(static_cast<int>(get_game_mode())==GAME_MODE_NETWORK_SERVER || static_cast<int>(get_game_mode())==GAME_MODE_NETWORK_CLIENT) { guides[0].load(3);guides[1].load(4); }
  else { guides[0].load(90);guides[1].load(91); }
  for(int i=0;i<15;++i) {

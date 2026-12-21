@@ -39,7 +39,7 @@ void CSelect::on_scene_enter(int previous_scene)
         inputs[side]=get_selected_input(side);
         if(inputs[side]) {
             CInputManager *input=inputs[side];
-            input_018.sources.push_back(input);
+            stage_input.sources.push_back(input);
         }
         CInputManager *bound=inputs[side];
         bind_cursor(&cursors[side][0],bound,4,false);
@@ -50,11 +50,11 @@ void CSelect::on_scene_enter(int previous_scene)
     primary->enabled=fields_090[0];
     slots_604[1]->enabled=fields_090[1] &
         (get_game_mode()!=GAME_MODE_VS_COM && get_game_mode()!=GAME_MODE_PRACTICE);
-    bind_cursor(&stage_cursor,&input_018,choice_count,true);
-    bind_cursor(&variant_cursor,&input_018,2,false);
+    bind_cursor(&stage_cursor,&stage_input,stage_choice_count,true);
+    bind_cursor(&bgm_cursor,&stage_input,2,false);
     fields_7f8[0]=0;
     fields_7f8[1]=0;
-    state_008=0;
+    selection_page=SELECT_CHARACTERS;
     for(int side=0;side<2;++side) {
         if(setup->random[side]) {
             cursors[side][0].selection=3;
@@ -71,17 +71,17 @@ void CSelect::on_scene_enter(int previous_scene)
         }
     }
     if(!setup->random[2]) {
-        for(int i=0;i<choice_count;++i) {
-            if(choices[i]==setup->stage) {
+        for(int i=0;i<stage_choice_count;++i) {
+            if(stage_ids[i]==setup->stage) {
                 stage_cursor.selection=i;
                 break;
             }
         }
-        if(variants[stage_cursor.selection]!=setup->bgm_id &&
-           select_ids_6288[stage_cursor.selection]>=0)
-            variant_cursor.selection=1;
+        if(default_bgm_ids[stage_cursor.selection]!=setup->bgm_id &&
+           select_alternate_bgm_ids[stage_cursor.selection]>=0)
+            bgm_cursor.selection=1;
     }
-    slots_2cb8[2]->enabled=extras[stage_cursor.selection]>=0;
+    stage_controls[ALTERNATE_BGM_CONTROL]->enabled=alternate_bgm_ids[stage_cursor.selection]>=0;
     setup->difficulty=get_game_config()->difficulty;
     bind_character(0,setup->sides[0].character_key_00);
     bind_character(1,setup->sides[1].character_key_00);

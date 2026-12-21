@@ -5938,3 +5938,25 @@ to pick the radius. The reset-only short at +0x7AC stays unknown.
 All 20 functions in seven affected units replayed exact, including
 the full 55,610-byte fighter and 51,564-byte object update envelopes.
 See `build/semantic/patchouli-state-*`.
+
+### Stage selection keeps stage IDs and BGM IDs separate
+
+The constructor at `0x004231A0` fills parallel stage ID, default BGM,
+and alternate BGM lists from the three target tables at
+`0x006E6208`, `0x006E6248`, and `0x006E6288`. A negative alternate
+disables the music chooser; moving to another stage resets the BGM
+cursor. Confirmation writes the stage and track independently.
+Random selection excludes row zero and can pick an alternate track.
+
+At `0x004205F9`, moving a row starts a ten-tick scroll. The selection
+flow eases the stored starting offset toward zero; rendering reads
+the current offset in rows and multiplies by 80 pixels. The stage
+panel's byte alpha is independent of that scroll and the looping
+character backdrop.
+
+Twelve affected exact units replayed 19 functions. The fresh
+constructor audit also matched 461 EH code and 188 EH metadata bytes.
+A scoped native relink of the nine changed TUs found no unmatched
+function bodies against the existing relocatable link; all three
+64-byte tables matched their target bytes. See
+`build/semantic/select-stage-*`.
