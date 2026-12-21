@@ -2680,7 +2680,7 @@ void UdongeObject::update_slot_28()
                     packet[2] = 7.0f;
                     spawn_unparented_related_object(856, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
                 }
-                if ((attack_state.collision_result == 1 || attack_state.collision_result == 7) && attack_state.opponent->fighter_category != 2) attack_state.opponent->reduce_card_gauge(500);
+                if ((attack_state.collision_result == 1 || attack_state.collision_result == 7) && attack_state.opponent->fighter_category != FighterCategoryStoryOpponent) attack_state.opponent->reduce_card_gauge(500);
             }
             return;
         }
@@ -2862,7 +2862,7 @@ void UdongeObject::update_slot_28()
                     packet[2] = 7.0f;
                     spawn_unparented_related_object(856, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
                 }
-                if ((attack_state.collision_result == 1 || attack_state.collision_result == 7) && attack_state.opponent->fighter_category != 2) {
+                if ((attack_state.collision_result == 1 || attack_state.collision_result == 7) && attack_state.opponent->fighter_category != FighterCategoryStoryOpponent) {
                     attack_state.opponent->reduce_card_gauge(500);
                     attack_state.opponent->reduce_card_gauge(500);
                 }

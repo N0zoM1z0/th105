@@ -6894,3 +6894,33 @@ the live byte changing to 1 before the snapshot, and the snapshot
 remaining 1 after the live byte was cleared. Story defeat (2) was
 verified against the target code, not exercised by this replay. See
 `build/semantic/fighter-defeat-*`.
+
+### Match setup carries the fallback category for an unlinked fighter
+
+`prepare_match_runtime_by_mode` (`0x0043AC60`) puts category 1 in both
+side records, except that Practice supplies 3 for the second side.
+`prepare_scenario_match` (`0x0043AE90`) supplies 1 and 2. The `Character`
+constructor (`0x00462AB0`) copies the setup byte at `Side+0x06` to
+`Character+0x72C` only when no input link is bound; it writes 0 otherwise.
+The HUD uses that zero value to decide whether to draw a profile name.
+Replay storage keeps the original setup bytes and serializes one byte per
+side after the player index, independently of the replay's input-link mask.
+
+At `0x00463E40`, a bound input source takes precedence. Without one,
+category 2 runs the story opponent's control routine, category 3 runs
+practice dummy input, and the default arm runs the normal CPU policy.
+The named constants now cover shared and roster readers, including story
+spell and recovery behavior, and practice guard, air recovery, and defeat.
+The setup and serialized fields remain unsigned bytes; the live category
+remains a signed byte.
+
+The 43 affected units matched all 71 functions. The match setup dispatcher
+now also checks its full 556-byte envelope, including the alignment and
+all eight destinations. Its `pop esi` between `cmp ecx` and `ja` preserves
+flags and the selector; the verifier rejects a pop that overwrites the
+selector. Character constructor EH matched 194 code and 140 metadata
+bytes, and spell-sequence preparation EH matched 44 and 44. The scoped
+native link matched all 6,796 normalized bodies. In Wine, the original
+and rebuilt VS COM, Practice, and Story starts agreed on both setup
+bytes and both input bindings. Their live category pairs were `(0, 1)`,
+`(0, 3)`, and `(0, 2)`, respectively. See `build/semantic/fighter-category-*`.

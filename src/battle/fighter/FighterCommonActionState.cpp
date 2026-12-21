@@ -625,7 +625,7 @@ finish_common_action:
           && !lost_match )
         {
           if ( hand_count > 0
-            && fighter_category == 2
+            && fighter_category == FighterCategoryStoryOpponent
             && hand[0].record_id >= 248 )
           {
             restore_health_to_max();

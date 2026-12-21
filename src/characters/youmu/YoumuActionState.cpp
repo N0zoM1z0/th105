@@ -429,7 +429,7 @@ void Youmu::update_slot_28()
         }
         if ( !(unsigned char)advance_frame_and_dispatch() )
             goto LABEL_117;
-        if ( fighter_category == 2 )
+        if ( fighter_category == FighterCategoryStoryOpponent )
         {
             set_action(700);
             melee_invulnerable_time = 3;
@@ -475,7 +475,7 @@ void Youmu::update_slot_28()
         }
         if ( !(unsigned char)advance_frame_and_dispatch() )
             goto LABEL_140;
-        if ( fighter_category == 2 )
+        if ( fighter_category == FighterCategoryStoryOpponent )
         {
             set_action(700);
             melee_invulnerable_time = 3;
@@ -508,7 +508,7 @@ void Youmu::update_slot_28()
         resolve_stage_surface_landing_transition();
         if ( !(unsigned char)advance_frame_and_dispatch() )
             goto LABEL_156;
-        if ( fighter_category == 2 )
+        if ( fighter_category == FighterCategoryStoryOpponent )
         {
             set_action(700);
             melee_invulnerable_time = 3;

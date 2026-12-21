@@ -26,7 +26,7 @@ int Character::select_guard_outcome(unsigned incoming_attack_flags)
 
     if (static_cast<unsigned char>(is_in_guard_or_recovery_range(this)) != 0) {
         if (input_binding == 0) {
-            if (fighter_category == 3) {
+            if (fighter_category == FighterCategoryPracticeDummy) {
                 if (g_practice_settings->guard_policy == 2) {
                     input_vertical = 0;
                 } else if (g_practice_settings->guard_policy == 3) {
@@ -45,7 +45,7 @@ int Character::select_guard_outcome(unsigned incoming_attack_flags)
     } else {
         if (input_binding == 0) {
             bool ready = false;
-            if (fighter_category == 3) {
+            if (fighter_category == FighterCategoryPracticeDummy) {
                 input_vertical = 0;
                 input_horizontal = 0;
                 ready = g_practice_settings->guard > 0;
@@ -73,7 +73,7 @@ int Character::select_guard_outcome(unsigned incoming_attack_flags)
                 } else {
                     input_horizontal = 1;
                 }
-                if (fighter_category == 3) {
+                if (fighter_category == FighterCategoryPracticeDummy) {
                     if (g_practice_settings->guard_policy == 2) {
                         input_vertical = 0;
                     } else if (g_practice_settings->guard_policy == 3) {

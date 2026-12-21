@@ -27,6 +27,15 @@ enum SessionReplayOption {
     SESSION_REPLAY_PLAYBACK = 2,
 };
 
+// Match setup stores a category to use without an input link. Character
+// selects the linked category instead when the side supplies a link.
+enum FighterCategory {
+    FighterCategoryLinked = 0,
+    FighterCategoryStandard = 1,
+    FighterCategoryStoryOpponent = 2,
+    FighterCategoryPracticeDummy = 3,
+};
+
 // Live session setup shared by Select and the battle loader. The native CRT
 // builds two Side records at g_match_setup + 8 before WinMain.
 struct MatchSetup {
@@ -34,7 +43,7 @@ struct MatchSetup {
         int character_key_00;
         unsigned char player_index;
         unsigned char palette;
-        unsigned char fighter_category_06;
+        unsigned char fighter_category;
         unsigned char unknown_07;
         std::deque<short> deck;
         th105::PlayerInputLink *transition_link;
@@ -51,6 +60,8 @@ struct MatchSetup {
 
 typedef char MatchSetupSide_size_must_be_0x20[
     sizeof(MatchSetup::Side) == 0x20 ? 1 : -1];
+typedef char MatchSetupSide_category_offset[
+    offsetof(MatchSetup::Side, fighter_category) == 0x06 ? 1 : -1];
 typedef char MatchSetup_deck_starts_at_0x08[
     offsetof(MatchSetup::Side, deck) == 0x08 ? 1 : -1];
 typedef char MatchSetup_random_starts_at_0x4c[

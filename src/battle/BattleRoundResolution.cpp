@@ -14,7 +14,7 @@ void CBattleManagerStory::on_fighter_defeated(Character *fighter)
     const signed char one = 1;
 
     fighter->defeat_state = FighterDefeatStory;
-    if (fighter->fighter_category == 2) {
+    if (fighter->fighter_category == FighterCategoryStoryOpponent) {
         if (fighter->hand_count > one) {
             emit_effect_at_collision_center(64, fighter->facing);
             return;

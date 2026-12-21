@@ -12,12 +12,12 @@ void __cdecl prepare_scenario_match(int player)
     (void)player;
     unsigned char one = 1;
     g_match_setup.sides[1].player_index = one;
-    g_match_setup.sides[0].fighter_category_06 = one;
+    g_match_setup.sides[0].fighter_category = FighterCategoryStandard;
 
     int zero = 0;
     PlayerSlotRecord *record = g_player_slot_records;
     g_match_setup.sides[0].player_index = static_cast<unsigned char>(zero);
-    g_match_setup.sides[1].fighter_category_06 = 2;
+    g_match_setup.sides[1].fighter_category = FighterCategoryStoryOpponent;
     g_match_setup.sides[0].palette = static_cast<unsigned char>(zero);
     g_match_setup.sides[1].palette = static_cast<unsigned char>(zero);
     record->copy_deck(

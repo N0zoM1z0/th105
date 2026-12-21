@@ -19,7 +19,7 @@ struct MatchSetup;
 struct ReplayStorageSlot {
     signed char character_keys[2];
     unsigned char palettes[2];
-    unsigned char categories[2];
+    unsigned char fighter_categories[2];
     unsigned char player_indices[2];
     std::deque<short> decks[2];
     unsigned char combo_buttons[2];
@@ -91,6 +91,7 @@ extern ReplayStorage g_replay_storage;
 
 typedef char ReplaySlotLayout[
     sizeof(ReplayStorageSlot) == 0x50 &&
+    offsetof(ReplayStorageSlot, fighter_categories) == 0x04 &&
     offsetof(ReplayStorageSlot, decks) == 0x08 &&
     offsetof(ReplayStorageSlot, combo_buttons) == 0x30 &&
     offsetof(ReplayStorageSlot, bgm_id) == 0x34 &&

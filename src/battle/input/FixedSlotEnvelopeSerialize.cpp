@@ -18,7 +18,7 @@ void ReplayStorageSlot::write(CFileWriter *writer)
             writer->write(&*value, 2);
         }
         writer->write(&player_indices[side], 1);
-        writer->write(&categories[side], 1);
+        writer->write(&fighter_categories[side], 1);
         writer->write(&combo_buttons[side], 1);
     }
     writer->write(&difficulty, 1);

@@ -171,11 +171,11 @@ void Tenshi::update_slot_28()
     if(attack_state.health<=0 || attack_state.opponent->attack_state.health<=0) armor_buff_frames=0;
     if(current_action>=600 && current_action<=689 &&
        (current_action!=606 || sequence_index<1)) armor_buff_frames=0;
-    if(attack_state.health<=0 && fighter_category==2 && current_action>=70 && current_action<=149) {
+    if(attack_state.health<=0 && fighter_category==FighterCategoryStoryOpponent && current_action>=70 && current_action<=149) {
         if(static_cast<signed char>(hand_count)>0 && (card()<=15 || card()>=248)) announce_weather(WEATHER_NONE);
         terrain_targets_active=0;
     }
-    if (fighter_category == 2 && hand_count == 1 &&
+    if (fighter_category == FighterCategoryStoryOpponent && hand_count == 1 &&
             finale_intro_state == FINALE_INTRO_NOT_SPAWNED && attack_state.health <= 0) {
         if (card() >= 16 && card() <= 19) {
             finale_intro_state = FINALE_INTRO_FALLING;
@@ -304,9 +304,9 @@ case 99:
     }
     advance_frame_and_dispatch();
     if(ENTRY(2)) {
-        if(fighter_category==2 && hand_count==1 && card()>=16 && card()<=19) select_sequence(4);
+        if(fighter_category==FighterCategoryStoryOpponent && hand_count==1 && card()>=16 && card()<=19) select_sequence(4);
         else if(!lost_match) {
-            if(static_cast<signed char>(hand_count)>0 && fighter_category==2 && card()>=248) restore_health_to_max();
+            if(static_cast<signed char>(hand_count)>0 && fighter_category==FighterCategoryStoryOpponent && card()>=248) restore_health_to_max();
             set_action(199);
             defeat_state = FighterDefeatNone;
             phase_ready = 1;
@@ -321,7 +321,7 @@ case 197:
         if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {recover_air_sequence();return;}
     }
     if(advance_frame_and_dispatch()) {
-        if(fighter_category==2) {set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}
+        if(fighter_category==FighterCategoryStoryOpponent) {set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}
         set_action(0);if(input_vertical>0) set_action(1);
     }
     if(sequence_index==2 && frame_index==2 && !frame_timer) ground_face();
@@ -336,7 +336,7 @@ case 198:
         if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {recover_air_sequence();return;}
     }
     if(advance_frame_and_dispatch()) {
-        if(fighter_category==2) {set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}
+        if(fighter_category==FighterCategoryStoryOpponent) {set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}
         set_action(0);if(input_vertical>0) set_action(1);
     }
     if(sequence_index==2 && frame_index==2 && !frame_timer) ground_face();
@@ -347,7 +347,7 @@ case 198:
 case 199:
     resolve_stage_surface_landing_transition();
     if(advance_frame_and_dispatch()) {
-        if(fighter_category==2) {set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}
+        if(fighter_category==FighterCategoryStoryOpponent) {set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}
         set_action(0);if(input_vertical>0) set_action(1);
     }
     if(sequence_index==0 && frame_index==10 && !frame_timer) ground_face();

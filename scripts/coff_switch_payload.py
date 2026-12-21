@@ -248,10 +248,18 @@ def inspect_table(target, address, start, contract, relocations, ins, by):
     guard = ins[number - 1]
     scheduled = []
     bound_index = number - 2
-    # VC8 can schedule flag-preserving saves, stores, loads and address setup between CMP and JA.
-    while bound_index > 0 and ins[bound_index].mnemonic in ('push', 'mov', 'movzx', 'lea', 'fst', 'fstp', 'fld'):
+    # VC8 can schedule flag-preserving stack, memory and address operations between CMP and JA.
+    while bound_index > 0 and ins[bound_index].mnemonic in ('push', 'pop', 'mov', 'movzx', 'lea', 'fst', 'fstp', 'fld'):
         store = ins[bound_index]
         dest = store.operands[0]
+        # Match setup restores ESI after comparing the biased ECX selector.
+        if store.mnemonic == 'pop':
+            if (dest.type != x.X86_OP_REG or dest.reg != x.X86_REG_ESI
+                    or selector in (x.X86_REG_ESI, x.X86_REG_ESP)):
+                raise ValueError('unsupported instruction between compact-switch bound and guard')
+            scheduled.append(store)
+            bound_index -= 1
+            continue
         # Suika object930 schedules `movzx ecx, word ptr [esi + disp]` between CMP and JA without touching CMP flags.
         if (store.mnemonic == 'movzx' and dest.type == x.X86_OP_REG
                 and dest.reg == x.X86_REG_ECX and selector != x.X86_REG_ECX

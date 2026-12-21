@@ -13294,6 +13294,14 @@ dir32_targets = [
   "?g_match_setup@th105@@3UMatchSetup@1@A=?g_match_setup@th105@@3UMatchSetup@1@A",
 ]
 
+[units.gpt-web-match-runtime-by-mode.functions.switch_payload]
+size = 556
+sha256 = "40e5afaa4fec85463dc03bf7d0f5d9da7ea40147e31aba00a852fd6df2b18f11"
+alignment_hex = "8d4900"
+table_offset = 524
+table_entries = 8
+jump_offset = 91
+
 [units.gpt-web-indexed-event-wave-resources]
 kind = "probe"
 source = "src/ui/IndexedEventWaveResources.cpp"

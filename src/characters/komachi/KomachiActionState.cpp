@@ -84,7 +84,7 @@ __forceinline void Komachi::recovery_jump(float vx)
 {
         if(!sequence_index || sequence_index==3)resolve_stage_surface_landing_transition();
         else{velocity_y-=acceleration_y;if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();select_sequence(3);return;}}
-        if(advance_frame_and_dispatch()){if(fighter_category==2){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}set_action(0);if(input_vertical>0)set_action(1);}
+        if(advance_frame_and_dispatch()){if(fighter_category==FighterCategoryStoryOpponent){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}set_action(0);if(input_vertical>0)set_action(1);}
         if(sequence_index==3 && frame_index==1 && !frame_timer)face_peer();
         if(entry(1)){velocity_y=6.0f;velocity_x=vx;acceleration_y=0.5f;}
     }
@@ -404,7 +404,7 @@ void Komachi::update_slot_28() {
 default_center_x = 0;
 default_center_y = 106;
 
-if (fighter_category == 2 && hand_count > 0) {
+if (fighter_category == FighterCategoryStoryOpponent && hand_count > 0) {
     const short record_id = hand[0].record_id;
     switch (record_id) {
     case 0:
@@ -505,7 +505,7 @@ case 10:
 case 197:recovery_jump(14.5f);return;
 case 198:recovery_jump(-14.5f);return;
 case 199:
-    resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch()){if(fighter_category==2){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}set_action(0);if(input_vertical>0)set_action(1);}
+    resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch()){if(fighter_category==FighterCategoryStoryOpponent){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}set_action(0);if(input_vertical>0)set_action(1);}
     if(!sequence_index && frame_index==12 && !frame_timer)face_peer();return;
 
 case 200:

@@ -24,7 +24,7 @@ void ReplayStorage::save_setup_slot(signed char slot, MatchSetup *setup)
         selected_slot->palettes[side] = setup->sides[side].palette;
         selected_slot->decks[side] = setup->sides[side].deck;
         selected_slot->player_indices[side] = setup->sides[side].player_index;
-        selected_slot->categories[side] = setup->sides[side].fighter_category_06;
+        selected_slot->fighter_categories[side] = setup->sides[side].fighter_category;
         if (setup->sides[side].transition_link != 0) {
             selected_slot->combo_buttons[side] =
                 setup->sides[side].transition_link->direct_combo_buttons;
@@ -62,7 +62,7 @@ void ReplayStorage::load_setup_slot(signed char slot, MatchSetup *setup)
         setup->sides[side].palette = storage->selected_slot->palettes[side];
         setup->sides[side].deck = storage->selected_slot->decks[side];
         setup->sides[side].player_index = storage->selected_slot->player_indices[side];
-        setup->sides[side].fighter_category_06 = storage->selected_slot->categories[side];
+        setup->sides[side].fighter_category = storage->selected_slot->fighter_categories[side];
         if ((storage->header.link_mask & (1 << side)) != 0) {
             storage->links[side].direct_combo_buttons =
                 storage->selected_slot->combo_buttons[side];

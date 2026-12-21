@@ -27,7 +27,7 @@ void __fastcall update_air_recovery(Character *fighter)
         --fighter->untech_time;
         return;
     }
-    if (fighter->input_binding == 0 && fighter->fighter_category == 3) {
+    if (fighter->input_binding == 0 && fighter->fighter_category == FighterCategoryPracticeDummy) {
         switch (g_practice_settings->recovery) {
         case 0:
             fighter->limit = 0;

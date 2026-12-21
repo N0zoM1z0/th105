@@ -187,7 +187,7 @@ void __fastcall decrement_fighter_timers_and_cleanup(Character *fighter)
     signed char threshold_state = 5;
     if (fighter->card_gauge >= 500 &&
         fighter->hand_count < threshold_state &&
-        fighter->fighter_category != 2) {
+        fighter->fighter_category != FighterCategoryStoryOpponent) {
         fighter->prepare_next_spell_sequence_entry();
         fighter->dispatch_indexed_event_member(0x24);
         fighter->card_gauge = 0;

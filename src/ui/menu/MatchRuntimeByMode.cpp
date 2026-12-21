@@ -17,9 +17,9 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
 
     g_match_setup.sides[0].player_index = 0;
     g_match_setup.sides[1].player_index = one;
-    g_match_setup.sides[0].fighter_category_06 = one;
-    g_match_setup.sides[1].fighter_category_06 =
-        mode == GAME_MODE_PRACTICE ? 3 : 1;
+    g_match_setup.sides[0].fighter_category = FighterCategoryStandard;
+    g_match_setup.sides[1].fighter_category = mode == GAME_MODE_PRACTICE
+        ? FighterCategoryPracticeDummy : FighterCategoryStandard;
 
     const int deck_index = g_match_setup.sides[0].character_key_00;
     if (deck_index == g_match_setup.sides[1].character_key_00 &&

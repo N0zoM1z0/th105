@@ -60,13 +60,13 @@ bool CNetworkClient::export_setup(MatchSetup *destination)
         destination->sides[0].character_key_00 = setup.sides[0].character_key_00;
         destination->sides[0].player_index = setup.sides[0].player_index;
         destination->sides[0].palette = setup.sides[0].palette;
-        destination->sides[0].fighter_category_06 = setup.sides[0].fighter_category_06;
+        destination->sides[0].fighter_category = setup.sides[0].fighter_category;
         destination->sides[0].deck = setup.sides[0].deck;
         destination->sides[0].transition_link = setup.sides[0].transition_link;
         destination->sides[1].character_key_00 = setup.sides[1].character_key_00;
         destination->sides[1].player_index = setup.sides[1].player_index;
         destination->sides[1].palette = setup.sides[1].palette;
-        destination->sides[1].fighter_category_06 = setup.sides[1].fighter_category_06;
+        destination->sides[1].fighter_category = setup.sides[1].fighter_category;
         destination->sides[1].deck = setup.sides[1].deck;
         destination->sides[1].transition_link = setup.sides[1].transition_link;
         destination->bgm_id = setup.bgm_id;

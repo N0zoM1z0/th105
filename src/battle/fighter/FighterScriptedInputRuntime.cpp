@@ -52,10 +52,16 @@ void Character::update_scripted_input_state()
         build_command_flags();
         return;
     }
-    switch(fighter_category) {
-    case 2: update_control_mode();break;
-    case 3: update_cpu_input();break;
-    default: update_cpu_action_policy();break;
+    switch (fighter_category) {
+    case FighterCategoryStoryOpponent:
+        update_control_mode();
+        break;
+    case FighterCategoryPracticeDummy:
+        update_cpu_input();
+        break;
+    default:
+        update_cpu_action_policy();
+        break;
     }
     switch(g_battle_difficulty) {
     case 0: if (static_cast<unsigned>(selector_random_roll(100)) >= 90) return; break;

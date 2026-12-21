@@ -339,7 +339,7 @@ case 197: {
     if(!sequence_index || sequence_index==3)resolve_stage_surface_landing_transition();
     if(sequence_index<3){velocity_y-=acceleration_y;if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();select_sequence(3);return;}}
     if(advance_frame_and_dispatch()) {
-        if(fighter_category==2){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}
+        if(fighter_category==FighterCategoryStoryOpponent){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}
         set_action(0);if(input_vertical>0)set_action(1);
     }
     if(sequence_index==3 && frame_index==2 && !frame_timer)ground_face();
@@ -350,7 +350,7 @@ case 198: {
     if(!sequence_index || sequence_index==3)resolve_stage_surface_landing_transition();
     if(sequence_index<3){velocity_y-=acceleration_y;if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();select_sequence(3);return;}}
     if(advance_frame_and_dispatch()) {
-        if(fighter_category==2){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}
+        if(fighter_category==FighterCategoryStoryOpponent){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}
         set_action(0);if(input_vertical>0)set_action(1);
     }
     if(sequence_index==3 && frame_index==2 && !frame_timer)ground_face();
@@ -360,7 +360,7 @@ case 198: {
 case 199:
     resolve_stage_surface_landing_transition();
     if(advance_frame_and_dispatch()) {
-        if(fighter_category==2){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}
+        if(fighter_category==FighterCategoryStoryOpponent){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}
         set_action(2);if(input_vertical>0)set_action(1);
     }
     if(!sequence_index && frame_index==3 && !frame_timer)ground_face();return;

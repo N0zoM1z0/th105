@@ -57,7 +57,7 @@ void Character::discard_front_hand_entry()
 
 unsigned char Character::consume_spell_sequence_entry()
 {
-    if (fighter_category != 2) {
+    if (fighter_category != FighterCategoryStoryOpponent) {
         return 0;
     }
     if (hand_count <= 0) {

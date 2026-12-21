@@ -22,9 +22,9 @@ Character::Character(const MatchSetup::Side *setup)
         &setup->deck);
     input_binding = setup->transition_link;
     if (input_binding == 0)
-        fighter_category = setup->fighter_category_06;
+        fighter_category = setup->fighter_category;
     else
-        fighter_category = 0;
+        fighter_category = FighterCategoryLinked;
 }
 
 // The abstract Character table uses the empty slot at 0x0041F890.

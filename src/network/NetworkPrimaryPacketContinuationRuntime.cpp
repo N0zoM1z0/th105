@@ -20,7 +20,7 @@ void CNetworkClient::import_setup(const MatchSetup *source)
     setup.sides[1].transition_link->direct_combo_buttons =
         local_link->direct_combo_buttons;
     for (int side = 0; side < 2; ++side)
-        setup.sides[side].fighter_category_06 = source->sides[side].fighter_category_06;
+        setup.sides[side].fighter_category = source->sides[side].fighter_category;
     ack_pending = 1;
     setup_lock.leave();
 }

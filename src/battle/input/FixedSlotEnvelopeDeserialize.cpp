@@ -19,7 +19,7 @@ bool ReplayStorageSlot::read(CFileReader *reader)
             decks[side].push_back(card);
         }
         reader->read(&player_indices[side], 1);
-        reader->read(&categories[side], 1);
+        reader->read(&fighter_categories[side], 1);
         reader->read(&combo_buttons[side], 1);
     }
     reader->read(&difficulty, 1);

@@ -35,7 +35,7 @@ void CharacterEx::update_shared_state()
         weather_seal_time = 0;
     }
 
-    if (current_health <= 0 && fighter_category == 2 &&
+    if (current_health <= 0 && fighter_category == FighterCategoryStoryOpponent &&
         current_action >= 50 && current_action <= 149) {
         set_story_card_banner(0);
         publish_texture_state(0, 0);

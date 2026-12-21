@@ -875,6 +875,26 @@ class CompactSwitchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'unsupported instruction between compact-switch bound and guard'):
             payload.inspect(bad_body, bad_body, address, code_size, bad_contract, relocs)
 
+    def test_match_setup_switch_can_restore_esi_before_the_range_guard(self):
+        address = 0x401000
+        jump, table, code_size = 7, 24, 23
+        body = (
+            b'\x56\x83\xf9\x01\x5e\x77\x0d'
+            + b'\xff\x24\x8d' + struct.pack('<I', address + table)
+            + b'\x31\xc0\xc3\xb0\x01\xc3\x31\xc0\xc3\x90'
+            + struct.pack('<II', address + 14, address + 17)
+        )
+        contract = dict(size=len(body), sha256=hashlib.sha256(body).hexdigest(),
+                        alignment_hex='90', table_offset=table, table_entries=2,
+                        jump_offset=jump)
+        relocs = [(jump + 3, 6, '$TABLE'), (table, 6, '$CASE0'), (table + 4, 6, '$CASE1')]
+        report = payload.inspect(body, body, address, code_size, contract, relocs)
+        self.assertEqual(report['reachable_code_bytes'], code_size)
+
+        bad_body, bad_contract = changed(body, contract, 4, b'\x59')  # pop ecx overwrites the selector.
+        with self.assertRaisesRegex(ValueError, 'unsupported instruction between compact-switch bound and guard'):
+            payload.inspect(bad_body, bad_body, address, code_size, bad_contract, relocs)
+
 
 if __name__ == '__main__':
     unittest.main()

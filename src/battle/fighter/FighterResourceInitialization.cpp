@@ -77,7 +77,7 @@ void Character::initialize_fighter_spell_resources()
 
     spell_deck.load_spell_data(
         character_key_330,
-        fighter_category == 2,
+        fighter_category == FighterCategoryStoryOpponent,
         0);
 
     const char *const character_name = character_key_to_name(character_key_330);

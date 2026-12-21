@@ -94,7 +94,7 @@ case 197:{
  if(!frame_timer&&frame_index==5)spawn_owned_object_via_manager(990,position_x,position_y,facing,1,0,0);
  if(sequence_index<2)velocity_y-=acceleration_y;
  if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())&&sequence_index<2){position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();select_sequence(2);return;}
- if(advance_frame_and_dispatch()){if(fighter_category==2){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}set_action(0);if(input_vertical>0)set_action(1);}
+ if(advance_frame_and_dispatch()){if(fighter_category==FighterCategoryStoryOpponent){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}set_action(0);if(input_vertical>0)set_action(1);}
  if(sequence_index==2&&frame_index==2&&!frame_timer){if(position_x>attack_state.opponent->position_x)facing=-1;if(position_x<attack_state.opponent->position_x)facing=1;}
  if(sequence_index==0&&frame_index==5&&!frame_timer){velocity_y=4.8f;velocity_x=15.0;acceleration_y=0.4f;}return;
 }
@@ -104,14 +104,14 @@ case 198:{
  if(!frame_timer&&frame_index==5)spawn_owned_object_via_manager(990,position_x,position_y,facing,1,0,0);
  if(sequence_index<2)velocity_y-=acceleration_y;
  if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())&&sequence_index<2){position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();select_sequence(2);return;}
- if(advance_frame_and_dispatch()){if(fighter_category==2){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}set_action(0);if(input_vertical>0)set_action(1);}
+ if(advance_frame_and_dispatch()){if(fighter_category==FighterCategoryStoryOpponent){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}set_action(0);if(input_vertical>0)set_action(1);}
  if(sequence_index==2&&frame_index==2&&!frame_timer){if(position_x>attack_state.opponent->position_x)facing=-1;if(position_x<attack_state.opponent->position_x)facing=1;}
  if(sequence_index==0&&frame_index==5&&!frame_timer){velocity_y=4.8f;velocity_x=-15.0;acceleration_y=0.4f;}return;
 }
 
 case 199:{
  resolve_stage_surface_landing_transition();if(!frame_timer&&frame_index==5)spawn_owned_object_via_manager(990,position_x,position_y,facing,1,0,0);
- if(advance_frame_and_dispatch()){if(fighter_category==2){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}set_action(0);if(input_vertical>0)set_action(1);}
+ if(advance_frame_and_dispatch()){if(fighter_category==FighterCategoryStoryOpponent){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}set_action(0);if(input_vertical>0)set_action(1);}
  if(sequence_index==0&&frame_index==17&&!frame_timer){if(position_x>attack_state.opponent->position_x)facing=-1;if(position_x<attack_state.opponent->position_x)facing=1;}return;
 }
 

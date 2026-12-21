@@ -70,7 +70,7 @@ int CBattleManager::constant_one()
 
 void CBattleManager::on_fighter_defeated(Character *fighter)
 {
-    if (fighter->fighter_category != 3)
+    if (fighter->fighter_category != FighterCategoryPracticeDummy)
         fighter->defeat_state = FighterDefeatRegular;
 }
 

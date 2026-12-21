@@ -652,7 +652,7 @@ void Reimu::update_slot_28()
             return;
         }
         if (advance_frame_and_dispatch()) {
-            if (fighter_category == 2) {
+            if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(700);
                 melee_invulnerable_time = 3;
                 bullet_invulnerable_time = 3;
@@ -690,7 +690,7 @@ void Reimu::update_slot_28()
             return;
         }
         if (advance_frame_and_dispatch()) {
-            if (fighter_category == 2) {
+            if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(700);
                 melee_invulnerable_time = 3;
                 bullet_invulnerable_time = 3;
@@ -717,7 +717,7 @@ void Reimu::update_slot_28()
         case 199:
         resolve_stage_surface_landing_transition();
         if (advance_frame_and_dispatch()) {
-            if (fighter_category == 2) {
+            if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(700);
                 melee_invulnerable_time = 3;
                 bullet_invulnerable_time = 3;

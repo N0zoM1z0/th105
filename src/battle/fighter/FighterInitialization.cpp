@@ -189,7 +189,7 @@ void Character::initialize_battle_state()
     story_spell_result_eligible = 0;
     story_time_remaining_frames = -1;
 
-    if (fighter_category == 2) {
+    if (fighter_category == FighterCategoryStoryOpponent) {
         SpellDeck *lookup = &spell_deck;
         lookup->set_sequence_mode(0);
         hand_size = static_cast<signed char>(

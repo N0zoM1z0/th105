@@ -328,18 +328,18 @@ case 10:
     resolve_stage_surface_landing_transition();zero_velocity_acceleration();if(advance_frame_and_dispatch()){if(!input_vertical)set_action(0);else set_action(2);}return;
 case 197:
     resolve_stage_surface_landing_transition();
-    if(advance_frame_and_dispatch()){if(fighter_category==2){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}set_action(0);if(input_vertical>0)set_action(1);}
+    if(advance_frame_and_dispatch()){if(fighter_category==FighterCategoryStoryOpponent){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}set_action(0);if(input_vertical>0)set_action(1);}
     if(entry(1))velocity_x=11.0f;
     if(!sequence_time && !frame_timer && !frame_index){if(sequence_index!=2)return;zero_velocity_acceleration();}
     if(sequence_index==2 && frame_index==5 && !frame_timer)ground_face();return;
 case 198:
     resolve_stage_surface_landing_transition();
-    if(advance_frame_and_dispatch()){if(fighter_category==2){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}set_action(0);if(input_vertical>0)set_action(1);}
+    if(advance_frame_and_dispatch()){if(fighter_category==FighterCategoryStoryOpponent){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}set_action(0);if(input_vertical>0)set_action(1);}
     if(entry(1))velocity_x=-11.0f;
     if(!sequence_time && !frame_timer && !frame_index){if(sequence_index!=2)return;zero_velocity_acceleration();}
     if(sequence_index==2 && frame_index==5 && !frame_timer)ground_face();return;
 case 199:
-    resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch()){if(fighter_category==2){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}set_action(0);if(input_vertical>0)set_action(1);}
+    resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch()){if(fighter_category==FighterCategoryStoryOpponent){set_action(700);melee_invulnerable_time=3;bullet_invulnerable_time=3;return;}set_action(0);if(input_vertical>0)set_action(1);}
     if(!frame_timer && frame_index==11)ground_face();return;
 case 200:
     resolve_stage_surface_landing_transition();landing_slide=1;advance_frame_and_dispatch();

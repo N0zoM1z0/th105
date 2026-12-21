@@ -159,7 +159,7 @@ public:
     std::deque<short> history_710;
     unsigned primary_command_flags;
     unsigned secondary_command_flags;
-    signed char fighter_category;
+    signed char fighter_category; // Selected at construction, after binding this side's input.
 
     void dispatch_indexed_sequence_window(
         signed char relative_index,

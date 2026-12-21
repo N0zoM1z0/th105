@@ -129,11 +129,16 @@ now distinguishes the live byte at `Character+0x4E9` from the snapshot
 at `+0x4EA`. Round resolution reads the live state; attack and damage
 resolution preserve their separate snapshot gates.
 
-Next, trace the adjacent fighter-category protocol from `MatchSetup::Side`
-to input selection and battle rules. The story opponent and practice dummy
-use dedicated categories; a bound input source takes precedence over the
-category. Split the shared setup and roster consumer batches if needed.
-Use the [semantic index](SEMANTIC_INDEX.md) and the
+[Fighter category](SEMANTIC_HISTORY.md#match-setup-carries-the-fallback-category-for-an-unlinked-fighter)
+now names the same protocol from setup and replay storage to shared and
+roster readers. The constructor uses live category zero for a linked
+side; an unlinked side keeps the ordinary, story, or practice category.
+See `build/semantic/fighter-category-*`.
+
+Next, separate the secondary trail renderer's source samples from the
+interpolated strip edges. Trace the flag writers in `CharacterObjectEffects.cpp`
+before naming the update bytes; retain the target's deque removals and
+signed byte load. Use the [semantic index](SEMANTIC_INDEX.md) and the
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for the
 remaining repository-wide review.
 

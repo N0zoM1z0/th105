@@ -5,7 +5,7 @@ namespace th105 {
 
 void Character::add_card_gauge(short amount)
 {
-    if (fighter_category != 2 && hand_count < hand_size) {
+    if (fighter_category != FighterCategoryStoryOpponent && hand_count < hand_size) {
         if (hand_count == hand_size - 2) {
             amount = static_cast<short>((amount * 2) / 3);
         } else if (hand_count == hand_size - 1) {
@@ -18,7 +18,7 @@ void Character::add_card_gauge(short amount)
 
 void Character::reduce_card_gauge(short amount)
 {
-    if (fighter_category != 2) {
+    if (fighter_category != FighterCategoryStoryOpponent) {
         short before = card_gauge;
         if (before < amount) {
             if (hand_count > 0) {

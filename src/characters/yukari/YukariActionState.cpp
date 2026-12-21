@@ -123,7 +123,7 @@ __forceinline void Yukari::packet981_pair()
 __forceinline bool Yukari::recover_action()
 {
         if (!advance_frame_and_dispatch()) return false;
-        if (fighter_category == 2) { set_action(700); melee_invulnerable_time = 3; bullet_invulnerable_time = 3; return true; }
+        if (fighter_category == FighterCategoryStoryOpponent) { set_action(700); melee_invulnerable_time = 3; bullet_invulnerable_time = 3; return true; }
         set_action(0); if (input_vertical > 0) set_action(1); return false;
     }
 
@@ -600,7 +600,7 @@ case 199:
     if(!frame_timer && !frame_index)packet981_pair();
     if(recover_action())return;
     if(!frame_timer && frame_index==10 && hand_count>0) {
-        if(fighter_category==2 && hand[0].record_id>=16 && hand[0].record_id<=19){color_alpha=0;position_x=640.0f;position_y=200.0f;set_action(STORY_FINALE);facing=1;return;}
+        if(fighter_category==FighterCategoryStoryOpponent && hand[0].record_id>=16 && hand[0].record_id<=19){color_alpha=0;position_x=640.0f;position_y=200.0f;set_action(STORY_FINALE);facing=1;return;}
         packet981(3.0f);
     }
     if(!frame_timer && frame_index==23)ground_face();return;

@@ -44,7 +44,7 @@ void CInfoManagerNormal::render_info()
     fighter_portraits[0]->render(0.0f, negative_shift);
     fighter_portraits[1]->render(640.0f, negative_shift);
 
-    if (g_scene_renderer->fighters[0]->fighter_category == 0) {
+    if (g_scene_renderer->fighters[0]->fighter_category == FighterCategoryLinked) {
         if (get_network_session() != 0) {
             unsigned name_length = strlen(network_profile_name(get_network_session()));
             get_network_session()->sprites[0].render(
@@ -60,7 +60,7 @@ void CInfoManagerNormal::render_info()
         }
     }
 
-    if (g_scene_renderer->fighters[1]->fighter_category == 0) {
+    if (g_scene_renderer->fighters[1]->fighter_category == FighterCategoryLinked) {
         if (get_network_session() != 0) {
             get_network_session()->sprites[1].render(428.0f, 8.0f - shift);
         } else if (get_session_setup_option() != SESSION_REPLAY_PLAYBACK) {
