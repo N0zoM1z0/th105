@@ -158,7 +158,7 @@ action_decided:
     candidate->attack_state.related_object->add_card_gauge(static_cast<unsigned short>(hit_card_award));
     if (candidate->attack_state.related_object->card_gauge_drain_fraction > 0.0f) {
         float card_award_float = static_cast<float>(hit_card_award);
-        pending_card_gauge_drain[fighter->player_index] += static_cast<short>(
+        collision_card_drain_by_side[fighter->player_index] += static_cast<short>(
             card_award_float * candidate->attack_state.related_object->card_gauge_drain_fraction);
     } else {
         fighter->add_card_gauge(hit_damage / 20);
@@ -170,7 +170,7 @@ action_decided:
     candidate->attack_state.related_object->combo_modifiers |= frame->owner_combo_modifier_bits;
     candidate->attack_state.related_object->combo_damage += hit_damage;
     if (candidate->attack_state.related_object->damage_heal_fraction > 0.0f) {
-        pending_hit_healing[candidate->attack_state.related_object->player_index] +=
+        collision_healing_by_side[candidate->attack_state.related_object->player_index] +=
             static_cast<short>(
                 hit_damage * candidate->attack_state.related_object->damage_heal_fraction);
     }

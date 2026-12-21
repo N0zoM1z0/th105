@@ -196,7 +196,7 @@ public:
     // Collision callers pass an already computed award; this caps the meter.
     void add_card_gauge(short award);
     void reduce_card_gauge(short drain);
-    void add_health(short amount);
+    void apply_collision_healing(short amount);
     void discard_front_hand_entry();
     void set_story_card_banner(int hold_frames);
     void set_opponent(Character *opponent);

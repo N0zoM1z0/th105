@@ -34,7 +34,7 @@ bool CBattleManagerBase::apply_matched_guard(
             fighter->attack_state.health = 1;
         }
         if (candidate->attack_state.related_object->damage_heal_fraction > 0.0f) {
-            pending_hit_healing[candidate->attack_state.related_object->player_index] +=
+            collision_healing_by_side[candidate->attack_state.related_object->player_index] +=
                 static_cast<short>(
                     static_cast<short>(chip_damage) *
                     candidate->attack_state.related_object->damage_heal_fraction);
@@ -69,7 +69,7 @@ bool CBattleManagerBase::apply_matched_guard(
         candidate->attack_state.related_object->card_gain_multiplier);
     candidate->attack_state.related_object->add_card_gauge(adjusted_amount);
     if (candidate->attack_state.related_object->card_gauge_drain_fraction > 0.0f) {
-        pending_card_gauge_drain[fighter->player_index] += static_cast<short>(
+        collision_card_drain_by_side[fighter->player_index] += static_cast<short>(
             (adjusted_amount / 2) * candidate->attack_state.related_object->card_gauge_drain_fraction);
     }
     update_fighter_facing_from_other_x(fighter);
@@ -96,7 +96,7 @@ bool CBattleManagerBase::apply_wrong_stance_guard(
             fighter->attack_state.health = 1;
         }
         if (candidate->attack_state.related_object->damage_heal_fraction > 0.0f) {
-            pending_hit_healing[candidate->attack_state.related_object->player_index] +=
+            collision_healing_by_side[candidate->attack_state.related_object->player_index] +=
                 static_cast<short>(
                     static_cast<short>(chip_damage) *
                     candidate->attack_state.related_object->damage_heal_fraction);
@@ -132,7 +132,7 @@ bool CBattleManagerBase::apply_wrong_stance_guard(
         static_cast<short>(frame->guard_card_gain) *
         candidate->attack_state.related_object->card_gain_multiplier));
     if (candidate->attack_state.related_object->card_gauge_drain_fraction > 0.0f) {
-        pending_card_gauge_drain[fighter->player_index] += static_cast<short>(
+        collision_card_drain_by_side[fighter->player_index] += static_cast<short>(
             (static_cast<short>(frame->guard_card_gain) / 2) *
             candidate->attack_state.related_object->card_gauge_drain_fraction);
     }

@@ -155,9 +155,11 @@ struct CBattleManagerBase : ::Environment {
     std::list< ::AttackObject *> fighter_hit_candidates[2];
     std::list< ::AttackObject *> objects_with_hurt_boxes[2];
     std::list< ::AttackObject *> object_hit_candidates[2];
-    // Applied per fighter after candidate resolution, not after each hit.
-    int pending_hit_healing[2];
-    int pending_card_gauge_drain[2];
+    // Clear before collecting candidates; apply after both sides resolve.
+    // Healing goes to the fighter credited with the attack; drain goes to the defender.
+    // Both totals accumulate as ints and narrow to signed shorts on apply.
+    int collision_healing_by_side[2];
+    int collision_card_drain_by_side[2];
     // What update_frame returns while a menu is up: 0 keep playing, else
     // the scene's exit code.
     int scene_result;
@@ -175,8 +177,8 @@ typedef char BattleManagerBaseCollisionOffsets[
     offsetof(CBattleManagerBase, fighter_hit_candidates) == 0x2c &&
     offsetof(CBattleManagerBase, objects_with_hurt_boxes) == 0x44 &&
     offsetof(CBattleManagerBase, object_hit_candidates) == 0x5c &&
-    offsetof(CBattleManagerBase, pending_hit_healing) == 0x74 &&
-    offsetof(CBattleManagerBase, pending_card_gauge_drain) == 0x7c &&
+    offsetof(CBattleManagerBase, collision_healing_by_side) == 0x74 &&
+    offsetof(CBattleManagerBase, collision_card_drain_by_side) == 0x7c &&
     offsetof(CBattleManagerBase, battle_phase) == 0x88 ? 1 : -1];
 
 } // namespace th105

@@ -284,11 +284,17 @@ damage can scale against live values. Wine traces agree from the
 first prepared snapshot onward; chip and scripted paths were
 checked in emulation. See `build/semantic/pat-damage-*`.
 
-Next, trace when collision flushes pending healing and card drain.
-Check slot ownership and width, including the dead-fighter rule,
-and keep immediate scripted healing separate. Use
-[the semantic index](SEMANTIC_INDEX.md) and
-[the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
+[Collision transfers](SEMANTIC_HISTORY.md#collision-applies-healing-and-card-drain-after-both-sides-resolve)
+now name the per-side totals and their flush order. Healing skips
+defeated fighters; card drain still runs. Both images matched the
+Snow drain and single-card payment in Practice. See
+`build/semantic/collision-transfer-*`.
+
+Next, trace `AttackObjectState::owner_fighter` and the credited
+`related_object` through projectile reflection. Check which
+links change and which still supply damage scales, card gain,
+and lifetime ownership. Use [the semantic index](SEMANTIC_INDEX.md)
+and [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
 for remaining repository-wide review.
 
 ## Boundaries to retain

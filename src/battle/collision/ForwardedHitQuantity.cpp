@@ -33,6 +33,7 @@ void CBattleManagerBase::apply_forwarded_damage(
     candidate->attack_state.related_object->combo_damage +=
         static_cast<short>(applied_damage);
 
+    // Scripted damage credits healing immediately, outside the collision totals.
     if (candidate->attack_state.related_object->damage_heal_fraction > 0.0f) {
         Character *owner = candidate->attack_state.related_object;
         add_fighter_health(

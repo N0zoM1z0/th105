@@ -7735,3 +7735,38 @@ reactions. The raw trace differed only in one fighter's prepared
 health before collision wrote it. The sampled replay did not reach
 chip or scripted damage; those paths were checked in emulation.
 See `build/semantic/pat-damage-*`.
+
+### Collision applies healing and card drain after both sides resolve
+
+The collision phase (`0x0046DFF0`) clears the two per-side
+totals at `+0x74` and `+0x7C` before collecting candidates.
+Hits and chip add healing to the credited fighter's side; card
+drain goes to the defender's side. Each outcome contributes a
+signed short to an int total. After resolving both attack lists,
+the phase processes side 0 then side 1, healing before draining
+on each side. The total is tested for zero before narrowing to
+a signed short. The entries remain until the next pass clears
+them.
+
+Heavy Fog heals for half the computed hit or chip damage, before
+HP clamping. The phase skips a recipient whose HP is nonpositive
+and caps healing at maximum HP. Snow queues half the hit's card
+award as drain instead of giving the defender its usual card
+credit. On guard, matched
+stance uses half the adjusted guard award as the drain basis;
+wrong stance and crush use half the raw guard award. Card drain
+still runs against a defeated fighter, but the gauge reducer
+skips Story opponents and spends at most one front card.
+Scripted damage heals its credited fighter immediately instead
+of using the collision totals.
+
+Eight scoped units matched ten functions, including the complete
+1,452-byte phase and the guard/weather switch data. The native
+link retained all 6,796 normalized bodies and identical section
+bytes. Emulation checked five full phase runs with synthetic
+candidate outcomes, including ordering, signed narrowing and
+defeat, and separately ran the real hit, guard, scripted and
+weather paths. In Snow Practice, the original and rebuilt games
+both drained ten card points on a 200-HP hit, spent one card
+from a five-card hand, and left 490 charge. See
+`build/semantic/collision-transfer-*`.

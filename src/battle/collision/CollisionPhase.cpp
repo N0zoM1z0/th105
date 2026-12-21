@@ -13,8 +13,8 @@ void CBattleManagerBase::run_attack_projectile_collision_phase()
         fighter_hit_candidates[slot].clear();
         objects_with_hurt_boxes[slot].clear();
         object_hit_candidates[slot].clear();
-        pending_hit_healing[slot]=0;
-        pending_card_gauge_drain[slot]=0;
+        collision_healing_by_side[slot]=0;
+        collision_card_drain_by_side[slot]=0;
     }
     for (slot=0;slot<2;++slot) {
         prepare_collision_geometry_from_frame(fighters[slot]);
@@ -63,17 +63,18 @@ void CBattleManagerBase::run_attack_projectile_collision_phase()
                 resolve_attack_candidate_against_fighter((*it),fighters[slot]);
         }
     }
-    for (slot=0;slot<2;++slot) {
-        if (pending_hit_healing[slot]!=0 && fighters[slot]->attack_state.health>0)
-            fighters[slot]->add_health(static_cast<short>(pending_hit_healing[slot]));
-        if (pending_card_gauge_drain[slot]!=0)
-            fighters[slot]->reduce_card_gauge(static_cast<short>(pending_card_gauge_drain[slot]));
+    // Healing cannot revive a fighter defeated during this pass.
+    // Card drain is still applied on that side.
+    for (slot = 0; slot < 2; ++slot) {
+        if (collision_healing_by_side[slot] != 0 && fighters[slot]->attack_state.health > 0)
+            fighters[slot]->apply_collision_healing(static_cast<short>(collision_healing_by_side[slot]));
+        if (collision_card_drain_by_side[slot] != 0)
+            fighters[slot]->reduce_card_gauge(static_cast<short>(collision_card_drain_by_side[slot]));
     }
-
 }
 
-// Healing gathered during the collision pass, capped at max_health.
-void Character::add_health(short amount)
+// The caller decides whether the fighter can receive healing.
+void Character::apply_collision_healing(short amount)
 {
     attack_state.health = static_cast<short>(
         attack_state.health + amount >= attack_state.max_health

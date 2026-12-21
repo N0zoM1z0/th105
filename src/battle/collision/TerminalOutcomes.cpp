@@ -23,7 +23,7 @@ void CBattleManagerBase::apply_guard_crush(
     candidate->attack_state.related_object->add_card_gauge(frame->guard_card_gain);
 
     if (candidate->attack_state.related_object->card_gauge_drain_fraction > 0.0f) {
-        pending_card_gauge_drain[fighter->player_index] +=
+        collision_card_drain_by_side[fighter->player_index] +=
             static_cast<short>(
                 (static_cast<short>(frame->guard_card_gain) / 2) *
                 candidate->attack_state.related_object->card_gauge_drain_fraction);
