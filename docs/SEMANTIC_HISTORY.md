@@ -5278,3 +5278,28 @@ paired roots agreed. Ten original/native lookup cases checked precedence,
 fallback and missing IDs. In Wine the Reimu deck's All, System and Skill
 card art, lists and details matched their original crops, as did the
 close-confirmation dialog.
+
+### A hand entry carries a record ID and a borrowed card image
+
+The signed word at `FighterSequenceSlot+0x00` identifies a record, not
+necessarily a playable card. `Character::discard_front_hand_entry`
+(`0x0045D040`) pops once and reads the *new* front ID. Only CSV kind
+`0xFF` updates max HP; the current HP is unchanged. The unsigned cost at
+`+0x02` remains separate. `can_afford_hand_entry` (`0x0045D1B0`) applies the
+Cloudy discount without reducing the required hand size below one.
+
+The slot's own `CSprite` at `+0x04` uses the texture held by the card
+resources. Preparation (`0x0045DC90`) binds it only when a texture exists.
+The HUD (`0x00470710`) draws back to front and sets the front card to full
+scale; it skips the hidden hand without touching the deque. Rotation still
+copies the whole slot, including its sprite, through the existing VC8
+lifetime routines.
+
+Fifty-five affected units matched 66 authored functions. The 20 configured
+switch envelopes and 22 supplemental input/control envelopes matched in
+full, including their alignment, index bytes and relocated destinations.
+Preparation and rotation each matched 44 bytes of unwind code and 44 bytes
+of metadata. The 8-byte slot destructor and 116-byte sprite copy also matched. Both native links
+passed; 6,796 normalized bodies and 34 calls to the renamed accessors
+agreed. Original/native probes matched four removals, four HUD render
+cases, Cloudy affordability and full-slot rotation.

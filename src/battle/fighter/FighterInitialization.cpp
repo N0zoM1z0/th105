@@ -202,17 +202,17 @@ void Character::initialize_battle_state()
 
         FighterSequenceSlot *front =
             checked_front_sequence_slot(&hand);
-        const int first_id = front->record_id_00;
+        const int first_id = front->record_id;
         SpellCardRecord *record =
             lookup->find_local_then_common_spell_record(first_id);
         attack_state.health = attack_state.max_health = record->value_1e;
         texture_index = 0;
 
         front = checked_front_sequence_slot(&hand);
-        if (front->record_id_00 < 200) {
+        if (front->record_id < 200) {
             const FighterSequenceSlot &selected =
                 hand[0];
-            const int selected_id = selected.record_id_00;
+            const int selected_id = selected.record_id;
             record = lookup->find_local_then_common_spell_record(selected_id);
             story_time_limit_frames = record->story_time_limit_frames;
             set_action(700);

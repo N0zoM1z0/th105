@@ -78,7 +78,7 @@ void Reimu::update_cpu_action_policy()
         if (RANGE(79,81) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_B; break; }
         if (skill_levels[5]>=1 && RANGE(82,84) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_C; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id_00) {
+            switch (hand[0].record_id) {
             case 200: input_bc=2; break;
             case 201: input_bc=2; break;
             case 202: input_bc=2; break;
@@ -103,7 +103,7 @@ void Reimu::update_cpu_action_policy()
         if (RANGE(65,80) && spirit>=400) OUTPUT(0x6C0,0,0)
         if (RANGE(80,95) && spirit>=400 && attack_state.opponent->position_y==0.0f) OUTPUT(0x6C0,0,1)
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id_00) {
+            switch (hand[0].record_id) {
             case 200: case 201: input_bc=2; break;
             case 209:
                 if (static_cast<int>(attack_state.collision_result)==1 && ((facing==1 && position_x>880.0) || (facing==-1 && position_x<300.0f))) { input_bc=2; break; }
@@ -119,7 +119,7 @@ void Reimu::update_cpu_action_policy()
         if (RANGE(75,80) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(80,85) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id_00) { case 200: input_bc=2; break; case 201: input_bc=2; break; case 208: input_bc=2; break; }
+            switch (hand[0].record_id) { case 200: input_bc=2; break; case 201: input_bc=2; break; case 208: input_bc=2; break; }
         }
         break;
     case 305:
@@ -127,7 +127,7 @@ void Reimu::update_cpu_action_policy()
         if (RANGE(65,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(75,80) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(80,85) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
-        if (RANGE(85,100) && hand_count>0 && hand[0].record_id_00==214 && static_cast<int>(attack_state.collision_result)==1) input_bc=2;
+        if (RANGE(85,100) && hand_count>0 && hand[0].record_id==214 && static_cast<int>(attack_state.collision_result)==1) input_bc=2;
         break;
     case 306:
         PREPARE();
@@ -136,7 +136,7 @@ void Reimu::update_cpu_action_policy()
         if (RANGE(25,30) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(30,40) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(40,45) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
-        if (RANGE(95,100) && hand_count>0 && hand[0].record_id_00==208) input_bc=2;
+        if (RANGE(95,100) && hand_count>0 && hand[0].record_id==208) input_bc=2;
         break;
     case 307:
         PREPARE();
@@ -144,7 +144,7 @@ void Reimu::update_cpu_action_policy()
         if (RANGE(35,40) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(40,42) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(42,44) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
-        if (RANGE(95,100) && hand_count>0 && hand[0].record_id_00==208) input_bc=2;
+        if (RANGE(95,100) && hand_count>0 && hand[0].record_id==208) input_bc=2;
         break;
     case 308:
         PREPARE();
@@ -171,7 +171,7 @@ void Reimu::update_cpu_action_policy()
         if (RANGE(20,25) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(25,30) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id_00) {
+            switch (hand[0].record_id) {
             case 200: input_bc=2; break;
             case 201: input_bc=2; break;
             case 209: if (static_cast<int>(attack_state.collision_result)==1 && h<300.0f) input_bc=2; break;
@@ -194,7 +194,7 @@ void Reimu::update_cpu_action_policy()
         if (RANGE(30,32) && spirit>=400 && v<100.0) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(32,34) && spirit>=400 && v<100.0) { secondary_command_flags=COMMAND_214_C; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id_00) { case 200: input_bc=2; break; case 201: input_bc=2; break; }
+            switch (hand[0].record_id) { case 200: input_bc=2; break; case 201: input_bc=2; break; }
         }
         break;
     case 410: case 411:
@@ -203,7 +203,7 @@ void Reimu::update_cpu_action_policy()
         if (RANGE(10,15) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(15,20) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id_00) { case 200: input_bc=2; break; case 208: input_bc=2; break; }
+            switch (hand[0].record_id) { case 200: input_bc=2; break; case 208: input_bc=2; break; }
         }
         break;
     case 414:
@@ -212,7 +212,7 @@ void Reimu::update_cpu_action_policy()
         if (RANGE(20,25) && spirit>=600) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(25,30) && spirit>=600) { secondary_command_flags=COMMAND_421_C; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id_00) { case 200: input_bc=2; break; case 208: input_bc=2; break; }
+            switch (hand[0].record_id) { case 200: input_bc=2; break; case 208: input_bc=2; break; }
         }
         break;
     case 416:
@@ -226,14 +226,14 @@ void Reimu::update_cpu_action_policy()
         if (control_step==0) control_step=static_cast<short>(selector_random_roll(100));
         if (((position_x>attack_state.opponent->position_x && facing==-1) || (position_x<attack_state.opponent->position_x && facing==1)) && (attack_state.opponent->current_action<=95 || attack_state.opponent->current_action>=140)) do {
 #define INPUT_DONE { input_bc=2; break; }
-#define TRY(condition,limit,sequence) if ((condition) && hand_count>0 && RNG(1000)<(limit) && hand[0].record_id_00==(sequence)) INPUT_DONE
+#define TRY(condition,limit,sequence) if ((condition) && hand_count>0 && RNG(1000)<(limit) && hand[0].record_id==(sequence)) INPUT_DONE
 #define CONTROL_DONE(button,x,y) { I(button)=2; input_vertical=(y); input_horizontal=(x); break; }
             if (position_y==0.0f) {
                 if (attack_state.opponent->position_y==0.0f) {
                     if (h<=90.0f) {
                         if (RNG(1000)<75) CONTROL_DONE(0x6BC,0,0)
                         if (RNG(1000)<10 && skill_levels[7]==0 && spirit<=800) { secondary_command_flags=COMMAND_421_B; break; }
-                        if (hand_count>0 && RNG(1000)<10 && hand[0].record_id_00==214) INPUT_DONE
+                        if (hand_count>0 && RNG(1000)<10 && hand[0].record_id==214) INPUT_DONE
                     }
                     if (RNG(1000)<75 && h<350.0f && h>120.0) { control_word_1=100; control_delay=static_cast<short>(selector_random_roll(20)+10); break; }
                     TRY(h<280.0f,10,206)
@@ -268,7 +268,7 @@ void Reimu::update_cpu_action_policy()
                     TRY(h<280.0f,10,206)
                     TRY(h>240.0,10,210)
                     TRY(h>240.0,10,201)
-                    if (h>180.0f && hand_count>0 && RNG(1000)<20 && hand[0].record_id_00==200 && v<150.0f) INPUT_DONE
+                    if (h>180.0f && hand_count>0 && RNG(1000)<20 && hand[0].record_id==200 && v<150.0f) INPUT_DONE
                     TRY(h>320.0f,10,208)
                     if (h<=90.0f && v<80.0f && RNG(1000)<5 && skill_levels[7]==0) { secondary_command_flags=COMMAND_421_B; break; }
                     if (h<=150.0f && v>250.0 && RNG(1000)<5 && skill_levels[7]==0) { secondary_command_flags=COMMAND_421_C; break; }
@@ -285,7 +285,7 @@ void Reimu::update_cpu_action_policy()
                 }
             } else if (attack_state.opponent->position_y==0.0f) {
                 TRY(h>240.0 && v<100.0,10,201)
-                if (h>180.0f && hand_count>0 && RNG(1000)<20 && hand[0].record_id_00==200 && v<150.0f) INPUT_DONE
+                if (h>180.0f && hand_count>0 && RNG(1000)<20 && hand[0].record_id==200 && v<150.0f) INPUT_DONE
                 TRY(h>320.0f,10,208)
                 if (h<520.0f && h>180.0f) {
                     if (RNG(1000)<=5 && spirit>=600) { secondary_command_flags=COMMAND_214_B; break; }
@@ -310,7 +310,7 @@ void Reimu::update_cpu_action_policy()
                 }
             } else {
                 TRY(h>240.0 && v<100.0,10,201)
-                if (h>120.0 && hand_count>0 && RNG(1000)<20 && hand[0].record_id_00==200 && v<150.0f) INPUT_DONE
+                if (h>120.0 && hand_count>0 && RNG(1000)<20 && hand[0].record_id==200 && v<150.0f) INPUT_DONE
                 TRY(h>320.0f,10,208)
                 if (RNG(1000)<10 && spirit>=600) { secondary_command_flags=COMMAND_421_B; break; }
                 if (RNG(1000)<10 && spirit>=600) { secondary_command_flags=COMMAND_421_C; break; }

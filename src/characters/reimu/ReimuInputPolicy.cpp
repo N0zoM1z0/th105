@@ -60,11 +60,11 @@ void Reimu::dispatch_input()
     if (!primary) return;
     if (gate_4b0 == 0) {
         if (SURFACE) {
-            if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && is_front_sequence_entry_ready_55a(0)) {
+            if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && can_afford_hand_entry(0)) {
                 if (try_use_skill_or_system_card(window)) return;
-                if (window <= 100 && hand[0].record_id_00 >= 200 && hand[0].record_id_00 <= 299 && PERMITTED) {
+                if (window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
                     reset_input_history(this);
-                    switch (hand[0].record_id_00) {
+                    switch (hand[0].record_id) {
                     case 200: set_action_and_finalize_command(600, window); return;
                     case 201: set_action_and_finalize_command(601, window); return;
                     case 206: set_action_and_finalize_command(606, window); return;
@@ -117,9 +117,9 @@ void Reimu::dispatch_input()
                 }
             }
         } else {
-            if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && is_front_sequence_entry_ready_55a(0)
-                && window <= 100 && hand[0].record_id_00 >= 200 && hand[0].record_id_00 <= 299 && PERMITTED) {
-                switch (hand[0].record_id_00) {
+            if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && can_afford_hand_entry(0)
+                && window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
+                switch (hand[0].record_id) {
                 case 200: set_action_and_finalize_command(650, window); return;
                 case 201: set_action_and_finalize_command(651, window); return;
                 case 208: set_action_and_finalize_command(658, window); return;

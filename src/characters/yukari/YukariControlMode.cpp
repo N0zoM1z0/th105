@@ -41,7 +41,7 @@ void Yukari::update_control_mode()
     if (hand_count < 1)
         return;
 
-    switch (hand[0].record_id_00) {
+    switch (hand[0].record_id) {
     case 0:
     case 1:
     case 2:

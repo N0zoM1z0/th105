@@ -40,12 +40,12 @@ void Character::dispatch_indexed_sequence_window(
             (*iterator).card_cost - (weather == WEATHER_CLOUDY ? 1 : 0));
     }
 
-    if ((*iterator).record_id_00 >= 200) {
+    if ((*iterator).record_id >= 200) {
         cut_in.start();
     }
 
     player_indexed_callback_at(player_index)
-        ->show_spell_card((*iterator).record_id_00, source_token);
+        ->show_spell_card((*iterator).record_id, source_token);
 
     for (signed char erased = 0;
          erased < erase_count && iterator != hand.end();

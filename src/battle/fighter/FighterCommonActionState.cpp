@@ -626,7 +626,7 @@ finish_common_action:
         {
           if ( hand_count > 0
             && fighter_category == 2
-            && hand[0].record_id_00 >= 248 )
+            && hand[0].record_id >= 248 )
           {
             copy_action_word_176_to_174();
           }

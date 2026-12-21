@@ -30,7 +30,7 @@ void Suika::update_control_mode()
     if (current_action<=199) { control_step=0; control_word_0=0; }
     if (current_action>=50 && current_action<=149 && color_alpha!=255) color_alpha=255;
     if (hand_count<1) return;
-    switch (hand[0].record_id_00) {
+    switch (hand[0].record_id) {
     case 0: case 1: case 2: case 3:
         if (control_phase==0 && READY) { set_action(770); control_phase=1; return; }
         if (control_phase==1 && attack_state.opponent->attack_state.health>0 && READY) {

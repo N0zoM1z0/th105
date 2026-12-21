@@ -76,7 +76,7 @@ void Aya::update_cpu_action_policy()
         if (RANGE(65,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(75,85) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id_00) {
+            switch (hand[0].record_id) {
             case 200:
                 if (((position_x>960.0 && facing==1) || (position_x<300.0f && facing==-1)) && static_cast<int>(attack_state.collision_result)==1) { input_bc=2; break; }
             case 201:
@@ -106,7 +106,7 @@ void Aya::update_cpu_action_policy()
         if (RANGE(65,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(75,85) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id_00) {
+            switch (hand[0].record_id) {
             case 200: case 201: case 202: input_bc=2; break;
             case 205: case 212: if (static_cast<int>(attack_state.collision_result)==1) input_bc=2; break;
             }
@@ -131,7 +131,7 @@ void Aya::update_cpu_action_policy()
         if (RANGE(40,45) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(45,55) && spirit>=400 && static_cast<int>(attack_state.collision_result)==1) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id_00) {
+            switch (hand[0].record_id) {
             case 211: if (static_cast<int>(attack_state.collision_result)==1) { input_bc=2; break; }
             case 212: if (static_cast<int>(attack_state.collision_result)==1) input_bc=2; break;
             }
@@ -141,7 +141,7 @@ void Aya::update_cpu_action_policy()
         PREPARE();
         if (RANGE(0,25) && spirit>=300) OUTPUT(0x6C0,0,AIM(20))
         if (RANGE(25,35) && spirit>=300) OUTPUT(0x6C4,0,1)
-        if (RANGE(95,100) && hand_count>0 && hand[0].record_id_00==211 && static_cast<int>(attack_state.collision_result)==1) input_bc=2;
+        if (RANGE(95,100) && hand_count>0 && hand[0].record_id==211 && static_cast<int>(attack_state.collision_result)==1) input_bc=2;
         break;
     case 320:
         PREPARE();
@@ -160,7 +160,7 @@ void Aya::update_cpu_action_policy()
         if (RANGE(50,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(75,85) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id_00) {
+            switch (hand[0].record_id) {
             case 200:
                 if (((position_x>960.0 && facing==1) || (position_x<300.0f && facing==-1)) && static_cast<int>(attack_state.collision_result)==1) { input_bc=2; break; }
             case 201:
@@ -180,7 +180,7 @@ void Aya::update_cpu_action_policy()
         if (RANGE(0,10) && spirit>=400) OUTPUT(0x6C4,0,1)
         if (RANGE(10,20) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id_00) {
+            switch (hand[0].record_id) {
             case 202: input_bc=2; break;
             case 205: if (v<150.0f) { input_bc=2; break; }
             case 211: input_bc=2; break;
@@ -200,14 +200,14 @@ void Aya::update_cpu_action_policy()
         if (RANGE(10,20) && spirit>=400 && v<100.0 && position_y>attack_state.opponent->position_y) OUTPUT(0x6C4,0,1)
         if (RANGE(20,30) && spirit>=400) OUTPUT(0x6C4,0,0)
         if (RANGE(30,40) && spirit>=400 && v>100.0 && position_y>attack_state.opponent->position_y) { secondary_command_flags=COMMAND_236_B; break; }
-        if (RANGE(95,100) && hand_count>0 && hand[0].record_id_00==211) input_bc=2;
+        if (RANGE(95,100) && hand_count>0 && hand[0].record_id==211) input_bc=2;
         break;
     case 410: case 412:
         PREPARE();
         if (RANGE(50,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(75,80) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id_00) {
+            switch (hand[0].record_id) {
             case 200:
                 if ((position_x>960.0 && facing==1) || (position_x<300.0f && facing==-1)) { input_bc=2; break; }
             case 201:
@@ -227,7 +227,7 @@ void Aya::update_cpu_action_policy()
         if (RANGE(40,45) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(45,55) && spirit>=400 && static_cast<int>(attack_state.collision_result)==1) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id_00) {
+            switch (hand[0].record_id) {
             case 211: input_bc=2; break;
             case 212: if (v<150.0f) { input_bc=2; break; }
             }
@@ -241,7 +241,7 @@ void Aya::update_cpu_action_policy()
         if (control_step==0) control_step=static_cast<short>(selector_random_roll(100));
         if (((position_x>attack_state.opponent->position_x && facing==-1) || (position_x<attack_state.opponent->position_x && facing==1)) && (attack_state.opponent->current_action<=95 || attack_state.opponent->current_action>=140)) {
 #define INPUT_DONE { input_bc=2; break; }
-#define TRY(condition,limit,sequence) if ((condition) && RNG(1000)<(limit) && hand[0].record_id_00==(sequence)) INPUT_DONE
+#define TRY(condition,limit,sequence) if ((condition) && RNG(1000)<(limit) && hand[0].record_id==(sequence)) INPUT_DONE
 #define CONTROL_DONE(button,x,y) { I(button)=2; input_horizontal=(x); input_vertical=(y); break; }
             if (position_y==0.0f) {
                 if (attack_state.opponent->position_y==0.0f) {

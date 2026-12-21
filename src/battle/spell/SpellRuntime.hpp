@@ -27,15 +27,15 @@ enum FighterCardAction {
 };
 
 struct FighterSequenceSlot {
-    short record_id_00;
+    short record_id;  // Also identifies story health records, not just playable cards.
     unsigned short card_cost;
-    CSprite sprite_04;
+    CSprite card_sprite;  // Uses a texture kept by the card resources.
 };
 
 typedef char FighterSequenceSlotLayout[
     sizeof(FighterSequenceSlot) == 0x98 &&
-    offsetof(FighterSequenceSlot, record_id_00) == 0 &&
+    offsetof(FighterSequenceSlot, record_id) == 0 &&
     offsetof(FighterSequenceSlot, card_cost) == 2 &&
-    offsetof(FighterSequenceSlot, sprite_04) == 4 ? 1 : -1];
+    offsetof(FighterSequenceSlot, card_sprite) == 4 ? 1 : -1];
 
 } // namespace th105

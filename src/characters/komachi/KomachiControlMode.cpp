@@ -38,7 +38,7 @@ void Komachi::update_control_mode()
     }
 
     if (hand_count >= 1) {
-        const short record_id = hand[0].record_id_00;
+        const short record_id = hand[0].record_id;
         switch (record_id) {
         case 0:
         case 1:

@@ -40,7 +40,7 @@ void Udonge::update_control_mode()
     }
 
     if (hand_count >= 1) {
-        int record_id = (&hand[0])->record_id_00;
+        int record_id = (&hand[0])->record_id;
         if (record_id <= 11) {
             if (record_id < 8) {
                 switch (record_id) {

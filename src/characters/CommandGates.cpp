@@ -357,8 +357,8 @@ unsigned char Character::try_use_skill_or_system_card(
     PatGroup *found = attack_state.action_tree->find(FIGHTER_USE_SKILL_CARD)->second;
 
     if (window_value <= found->field_10 &&
-        (&hand[0])->record_id_00 >= SKILL_CARD_FIRST_ID &&
-        (&hand[0])->record_id_00 <= SKILL_CARD_LAST_ID) {
+        (&hand[0])->record_id >= SKILL_CARD_FIRST_ID &&
+        (&hand[0])->record_id <= SKILL_CARD_LAST_ID) {
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
@@ -371,7 +371,7 @@ unsigned char Character::try_use_skill_or_system_card(
     found = attack_state.action_tree->find(FIGHTER_USE_WEATHER_CARD)->second;
 
     if (window_value <= found->field_10 &&
-        (&hand[0])->record_id_00 == SYSTEM_CARD_WEATHER) {
+        (&hand[0])->record_id == SYSTEM_CARD_WEATHER) {
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
@@ -384,7 +384,7 @@ unsigned char Character::try_use_skill_or_system_card(
     found = attack_state.action_tree->find(FIGHTER_USE_SPIRITUAL_STRIKE_CARD)->second;
 
     if (window_value <= found->field_10 &&
-        (&hand[0])->record_id_00 == SYSTEM_CARD_SPIRITUAL_STRIKE) {
+        (&hand[0])->record_id == SYSTEM_CARD_SPIRITUAL_STRIKE) {
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
@@ -395,7 +395,7 @@ unsigned char Character::try_use_skill_or_system_card(
     }
 
     if (window_value <= lookup_command_gate_value(FIGHTER_USE_GUARD_REVERSAL_CARD) &&
-        (&hand[0])->record_id_00 == SYSTEM_CARD_GUARD_REVERSAL) {
+        (&hand[0])->record_id == SYSTEM_CARD_GUARD_REVERSAL) {
         if (current_action >= FighterGuardOrRecoveryFirst && current_action <= FighterGroundGuardLast &&
             ((current_action > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
                 current_action < 300)) {
@@ -406,7 +406,7 @@ unsigned char Character::try_use_skill_or_system_card(
     }
 
     if (window_value <= lookup_command_gate_value(FIGHTER_USE_GAUGE_CARD) &&
-        (&hand[0])->record_id_00 == SYSTEM_CARD_GAUGE) {
+        (&hand[0])->record_id == SYSTEM_CARD_GAUGE) {
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
@@ -417,7 +417,7 @@ unsigned char Character::try_use_skill_or_system_card(
     }
 
     if (window_value <= lookup_command_gate_value(FIGHTER_USE_HEALING_CARD) &&
-        (&hand[0])->record_id_00 == SYSTEM_CARD_HEALING) {
+        (&hand[0])->record_id == SYSTEM_CARD_HEALING) {
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {
@@ -428,7 +428,7 @@ unsigned char Character::try_use_skill_or_system_card(
     }
 
     if (window_value <= lookup_command_gate_value(FIGHTER_USE_SPIRIT_REPAIR_CARD) &&
-        (&hand[0])->record_id_00 == SYSTEM_CARD_SPIRIT_REPAIR) {
+        (&hand[0])->record_id == SYSTEM_CARD_SPIRIT_REPAIR) {
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
             state < 300) {

@@ -181,14 +181,14 @@ public:
     void add_card_gauge(short amount);
     void reduce_card_gauge(short amount);
     void add_health(short amount);
-    void advance_fighter_sequence_55c();
+    void discard_front_hand_entry();
     void finalize_sequence_entry_45bb10(int index);
     void set_opponent(Character *opponent);
     void copy_action_word_176_to_174();
     void advance_secondary_event_effect_cycle();
     void update_scripted_input_state();
     void update_input();
-    bool is_front_sequence_entry_ready_55a(signed char index);
+    bool can_afford_hand_entry(signed char index);
     unsigned char consume_spell_sequence_entry();
     void prepare_next_spell_sequence_entry();
     void set_pending_gate_48a(short value);

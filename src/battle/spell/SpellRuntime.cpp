@@ -15,7 +15,7 @@ namespace th105 {
 
 extern "C" void __cdecl _invalid_parameter_noinfo(void);
 
-bool Character::is_front_sequence_entry_ready_55a(signed char index)
+bool Character::can_afford_hand_entry(signed char index)
 {
     if (hand_count <= index) {
         return false;
@@ -31,7 +31,7 @@ bool Character::is_front_sequence_entry_ready_55a(signed char index)
     return hand_count >= required;
 }
 
-void Character::advance_fighter_sequence_55c()
+void Character::discard_front_hand_entry()
 {
     if (hand.size() > 0) {
         std::deque<FighterSequenceSlot> &controller = hand;
@@ -42,13 +42,13 @@ void Character::advance_fighter_sequence_55c()
             return;
         }
 
-        int record_id = controller[0].record_id_00;
+        int record_id = controller[0].record_id;
         SpellDeck *lookup = &spell_deck;
         const SpellCardRecord *record =
             lookup->find_local_then_common_spell_record(record_id);
         if (static_cast<unsigned char>(record->kind) ==
             static_cast<unsigned char>(SPELL_RECORD_MAX_HEALTH)) {
-            record_id = controller[0].record_id_00;
+            record_id = controller[0].record_id;
             attack_state.max_health = lookup->find_local_then_common_spell_record(record_id)
                 ->value_1e.value;
         }
@@ -66,30 +66,30 @@ unsigned char Character::consume_spell_sequence_entry()
 
     g_info_manager->spell_banners[player_index].show_spell_card(
             static_cast<short>(
-                hand[0].record_id_00),
+                hand[0].record_id),
             0);
 
     if (story_spell_result_eligible != 0 &&
-        hand[0].record_id_00 < 200) {
+        hand[0].record_id < 200) {
         get_score_data()->update_observed_record_statistics(
             attack_state.opponent->character_key_330,
             character_key_330,
             static_cast<short>(
-                hand[0].record_id_00),
+                hand[0].record_id),
             story_time_remaining_frames);
     }
 
-    advance_fighter_sequence_55c();
+    discard_front_hand_entry();
     if (hand_count > 0) {
         SpellCardRecord *record =
             spell_deck.find_local_then_common_spell_record(
-                static_cast<short>(hand[0].record_id_00));
+                static_cast<short>(hand[0].record_id));
         // The bound health temporary delays the store past the next call's setup
         // and keeps the 16-bit load.
         const SpellRecordCopyShort &record_health = SpellRecordCopyShort(record->value_1e.value);
         attack_state.max_health = record_health;
-        if (hand[0].record_id_00 < 200) {
-            const int id = hand[0].record_id_00;
+        if (hand[0].record_id < 200) {
+            const int id = hand[0].record_id;
             story_time_limit_frames =
                 spell_deck.find_local_then_common_spell_record(id)->story_time_limit_frames.value;
         } else {
@@ -114,15 +114,15 @@ void Character::prepare_next_spell_sequence_entry()
     card_gauge = 0;
     FighterSequenceSlot sequence_record;
     SpellDeck *lookup = &spell_deck;
-    sequence_record.record_id_00 = lookup->select_spell_record_id();
-    SpellCardRecord *record = lookup->find_local_then_common_spell_record(sequence_record.record_id_00);
+    sequence_record.record_id = lookup->select_spell_record_id();
+    SpellCardRecord *record = lookup->find_local_then_common_spell_record(sequence_record.record_id);
     if (!record)
         return;
     sequence_record.card_cost = record->value_1e.value;
     if (record->kind == SPELL_RECORD_SKILL_CARD)
         sequence_record.card_cost = 1;
     if (record->card_texture_handle)
-        sequence_record.sprite_04.set_texture(
+        sequence_record.card_sprite.set_texture(
             record->card_texture_handle, 0, 0,
             g_spell_card_image_width, g_spell_card_image_height);
     hand.push_back(sequence_record);

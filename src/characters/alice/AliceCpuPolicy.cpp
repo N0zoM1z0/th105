@@ -43,7 +43,7 @@ void Alice::update_cpu_action_policy()
 // Action-stage windows and sequence choices are specific to this target root.
 #define PREPARE200() if (static_cast<int>(attack_state.collision_result)==0) control_word_0=0; else if (static_cast<int>(attack_state.collision_result)!=3 && control_word_0==0) control_word_0=static_cast<short>(selector_random_roll(200))
 #define PREPARE_TIMER() if (static_cast<int>(attack_state.collision_result)==0) control_word_0=0; else if (static_cast<int>(attack_state.collision_result)!=3 && control_word_0==0) { control_word_0=static_cast<short>(selector_random_roll(100)); control_phase=static_cast<short>(selector_random_roll(30)); control_step=0; } if (static_cast<int>(attack_state.collision_result)==1) ++control_step; if (control_step<control_phase) break
-#define ALICE_SEQUENCE_SWITCH() switch (hand[0].record_id_00) { case 200: input_bc=2; break; case 201: input_bc=2; break; case 202: input_bc=2; break; case 203: input_bc=2; break; case 204: if (h<540.0f) input_bc=2; break; case 205: input_bc=2; break; case 206: if (h>320.0f) input_bc=2; break; }
+#define ALICE_SEQUENCE_SWITCH() switch (hand[0].record_id) { case 200: input_bc=2; break; case 201: input_bc=2; break; case 202: input_bc=2; break; case 203: input_bc=2; break; case 204: if (h<540.0f) input_bc=2; break; case 205: input_bc=2; break; case 206: if (h>320.0f) input_bc=2; break; }
     switch (current_action) {
     case 200:
         if (control_word_0==0) { control_word_0=100; if (h>=700.0f) control_word_0=static_cast<short>(selector_random_roll(100)+1); }
@@ -82,7 +82,7 @@ void Alice::update_cpu_action_policy()
         if (RANGE(15,20) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(20,25) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_C; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id_00) { case 200: if (static_cast<int>(attack_state.collision_result)!=1) input_bc=2; break; case 201: input_bc=2; break; case 202: input_bc=2; break; case 203: input_bc=2; break; case 204: input_bc=2; break; case 205: input_bc=2; break; }
+            switch (hand[0].record_id) { case 200: if (static_cast<int>(attack_state.collision_result)!=1) input_bc=2; break; case 201: input_bc=2; break; case 202: input_bc=2; break; case 203: input_bc=2; break; case 204: input_bc=2; break; case 205: input_bc=2; break; }
         }
         break;
     case 303:
@@ -105,7 +105,7 @@ void Alice::update_cpu_action_policy()
         if (RANGE(15,20) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(20,25) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=1) { secondary_command_flags=COMMAND_214_C; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id_00) { case 200: if (static_cast<int>(attack_state.collision_result)!=1) input_bc=2; break; case 203: if (static_cast<int>(attack_state.collision_result)!=1) input_bc=2; break; case 201: input_bc=2; break; case 204: input_bc=2; break; }
+            switch (hand[0].record_id) { case 200: if (static_cast<int>(attack_state.collision_result)!=1) input_bc=2; break; case 203: if (static_cast<int>(attack_state.collision_result)!=1) input_bc=2; break; case 201: input_bc=2; break; case 204: input_bc=2; break; }
         }
         break;
     case 305:
@@ -115,7 +115,7 @@ void Alice::update_cpu_action_policy()
         if (RANGE(80,85) && spirit>=400) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(85,90) && spirit>=400) { secondary_command_flags=COMMAND_214_C; break; }
         if (RANGE(90,100) && hand_count>0) {
-            switch (hand[0].record_id_00) { case 201: input_bc=2; break; case 204: input_bc=2; break; case 202: if (static_cast<int>(attack_state.collision_result)==1) input_bc=2; break; case 205: if (static_cast<int>(attack_state.collision_result)==1) input_bc=2; break; }
+            switch (hand[0].record_id) { case 201: input_bc=2; break; case 204: input_bc=2; break; case 202: if (static_cast<int>(attack_state.collision_result)==1) input_bc=2; break; case 205: if (static_cast<int>(attack_state.collision_result)==1) input_bc=2; break; }
         }
         break;
     case 306:
@@ -213,7 +213,7 @@ void Alice::update_cpu_action_policy()
         if (control_step==0) control_step=static_cast<short>(selector_random_roll(100));
         if (((position_x>attack_state.opponent->position_x && facing==-1) || (position_x<attack_state.opponent->position_x && facing==1)) && (attack_state.opponent->current_action<=95 || attack_state.opponent->current_action>=140)) {
 #define INPUT_DONE { input_bc=2; goto policy_dispatch; }
-#define TRY(condition,limit,sequence) if ((condition) && RNG(1000)<(limit) && hand[0].record_id_00==(sequence)) INPUT_DONE
+#define TRY(condition,limit,sequence) if ((condition) && RNG(1000)<(limit) && hand[0].record_id==(sequence)) INPUT_DONE
 #define CONTROL_DONE(button,x,y) { I(button)=2; input_vertical=(y); input_horizontal=(x); goto policy_dispatch; }
             if (position_y==0.0f) {
                 if (attack_state.opponent->position_y==0.0f) {
@@ -270,10 +270,10 @@ void Alice::update_cpu_action_policy()
                         TRY(h>240.0 && h<720.0f && v<250.0,10,201)
                         TRY(h>200.0 && h<520.0f && v<300.0f,10,204)
                         if (h>600.0f) {
-                            if (RNG(1000)<2 && hand[0].record_id_00==202 && v<50.0) INPUT_DONE
-                            if (RNG(1000)<2 && hand[0].record_id_00==205 && v<150.0f) INPUT_DONE
+                            if (RNG(1000)<2 && hand[0].record_id==202 && v<50.0) INPUT_DONE
+                            if (RNG(1000)<2 && hand[0].record_id==205 && v<150.0f) INPUT_DONE
                         }
-                        if (h>300.0f && RNG(1000)<3 && hand[0].record_id_00==206 && v<400.0) INPUT_DONE
+                        if (h>300.0f && RNG(1000)<3 && hand[0].record_id==206 && v<400.0) INPUT_DONE
                     }
                     if (h<=300.0f && h>=100.0 && v>50.0 && v<150.0f && RNG(1000)<10) { input_a=2; input_horizontal=facing; input_vertical=1; goto policy_dispatch; }
                     if (RNG(1000)<75 && h<350.0f && h>80.0f && v<75.0f) { control_word_1=100; control_delay=static_cast<short>(selector_random_roll(20)+10); goto policy_dispatch; }

@@ -25,7 +25,7 @@ void Character::reduce_card_gauge(short amount)
                 card_gauge = static_cast<short>(before - amount + 500);
                 emit_effect(
                     0xa0, position_x, position_y + 100.0, facing, 1);
-                advance_fighter_sequence_55c();
+                discard_front_hand_entry();
                 return;
             }
             card_gauge = 0;

@@ -22,7 +22,7 @@ void Tenshi::update_control_mode()
     if (attack_state.opponent->attack_state.health<=0) return;
     if (current_action>=50 && current_action<=199) { control_phase=0; control_step=0; }
     if (hand_count<1) return;
-    switch (hand[0].record_id_00) {
+    switch (hand[0].record_id) {
     case 0: case 1: case 2: case 3:
         if (control_phase==0 && current_action==700) {
             set_action(770); control_phase=1; return;

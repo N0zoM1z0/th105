@@ -112,11 +112,13 @@ frame that cancels its timer. The original deck records identify cards
 roster actions and the three object updates that test Guard Reversal.
 `SpellCardResources` now names the shared local-record and texture owner
 used by the profile editor, fighters, score and result screens. The CSV
-loader's texture flag and local-before-common lookup are explicit. Next,
-trace `FighterSequenceSlot::record_id_00` and its sprite through hand
-preparation, rotation and the HUD, keeping story health records distinct
-from ordinary cards. The collision preparation view still has the SIB
-constraint below.
+loader's texture flag and local-before-common lookup are explicit. The
+hand now names its record ID, card sprite, affordability and front-entry
+discard. Discard applies story max health only when the next record is the
+health kind. Next, trace the kind-dependent CSV payload at
+`SpellCardRecord+0x1E` and the 32-byte deck lookup it indexes for skill rows;
+do not collapse profile color, story HP and card cost into one meaning.
+The collision preparation view still has the SIB constraint below.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

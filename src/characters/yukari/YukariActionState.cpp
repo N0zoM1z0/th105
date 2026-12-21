@@ -547,7 +547,7 @@ case 199:
     if(!frame_timer && !frame_index)packet981_pair();
     if(recover_action())return;
     if(!frame_timer && frame_index==10 && hand_count>0) {
-        if(fighter_category==2 && hand[0].record_id_00>=16 && hand[0].record_id_00<=19){color_alpha=0;position_x=640.0f;position_y=200.0f;set_action(750);facing=1;return;}
+        if(fighter_category==2 && hand[0].record_id>=16 && hand[0].record_id<=19){color_alpha=0;position_x=640.0f;position_y=200.0f;set_action(750);facing=1;return;}
         packet981(3.0f);
     }
     if(!frame_timer && frame_index==23)ground_face();return;

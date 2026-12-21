@@ -60,10 +60,10 @@ void Udonge::dispatch_input()
     if (!primary) return;
     if (gate_4b0 == 0) {
         if (SURFACE) {
-            if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && is_front_sequence_entry_ready_55a(0)) {
+            if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && can_afford_hand_entry(0)) {
                 if (try_use_skill_or_system_card(window)) return;
-                if (window <= 100 && hand[0].record_id_00 >= 200 && hand[0].record_id_00 <= 299 && PERMITTED) {
-                    switch (hand[0].record_id_00) {
+                if (window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
+                    switch (hand[0].record_id) {
                     case 200: set_action_and_finalize_command(600, window); return;
                     case 202: set_action_and_finalize_command(602, window); return;
                     case 203: set_action_and_finalize_command(603, window); return;
@@ -118,9 +118,9 @@ void Udonge::dispatch_input()
                 }
             }
         } else {
-            if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && is_front_sequence_entry_ready_55a(0)
-                && window <= 100 && hand[0].record_id_00 >= 200 && hand[0].record_id_00 <= 299 && PERMITTED) {
-                switch (hand[0].record_id_00) {
+            if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && can_afford_hand_entry(0)
+                && window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
+                switch (hand[0].record_id) {
                 case 200: set_action_and_finalize_command(650, window); return;
                 case 202: set_action_and_finalize_command(652, window); return;
                 case 205: set_action_and_finalize_command(655, window); return;

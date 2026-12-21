@@ -20,12 +20,12 @@ void Character::finalize_sequence_entry_45bb10(int outcome)
         get_score_data()->record_sequence_result(
             attack_state.opponent->character_key_330,
             character_key_330,
-            (&hand[0])->record_id_00);
+            (&hand[0])->record_id);
         cut_in.start();
     }
 
     g_info_manager->spell_banners[player_index].show_spell_card(
-            (&hand[0])->record_id_00,
+            (&hand[0])->record_id,
             outcome);
 }
 

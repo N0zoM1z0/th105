@@ -154,7 +154,7 @@ __forceinline void Tenshi::effect127_pair()
 
 __forceinline short Tenshi::card()
 {
-        return hand[0].record_id_00;
+        return hand[0].record_id;
     }
 
 void Tenshi::update_slot_28()

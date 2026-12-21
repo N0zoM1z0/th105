@@ -42,8 +42,8 @@ void PracticeSettings::handle_function_keys()
         if(is_menu_initial_press(61,0,0,0)) {
             int count=5;
             do {
-                g_scene_renderer->fighters[0]->advance_fighter_sequence_55c();
-                g_scene_renderer->fighters[1]->advance_fighter_sequence_55c();
+                g_scene_renderer->fighters[0]->discard_front_hand_entry();
+                g_scene_renderer->fighters[1]->discard_front_hand_entry();
             }while(--count!=0);
             g_scene_renderer->fighters[0]->spell_deck.set_sequence_mode(1);
             g_scene_renderer->fighters[1]->spell_deck.set_sequence_mode(1);
