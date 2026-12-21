@@ -37,22 +37,22 @@ bool CMenuResult::update_active()
     }
 
     if (input->buttons[0] == 1) {
-        short *spell_card = &results[selected_character].spell_cards[
+        short *card_id = &results[selected_character].practice_card_ids[
             result_cursor.selection];
-        if (*spell_card >= 0) {
+        if (*card_id >= 0) {
             dispatch_indexed_event(0x28);
             prepare_title_match_mode(GAME_MODE_SPELL_PRACTICE, SESSION_REPLAY_NONE);
             get_match_setup()->sides[0].character_key_00 = selected_character;
             get_match_setup()->difficulty =
-                results[selected_character].difficulties[result_cursor.selection];
+                results[selected_character].practice_difficulties[result_cursor.selection];
             get_match_setup()->sides[1].character_key_00 =
-                results[selected_character].characters[result_cursor.selection];
+                results[selected_character].opponent_characters[result_cursor.selection];
 
             // The opponent's deck is the one spell card to face.
             get_match_setup()->sides[1].deck.clear();
-            spell_card = &results[selected_character].spell_cards[
+            card_id = &results[selected_character].practice_card_ids[
                 result_cursor.selection];
-            get_match_setup()->sides[1].deck.push_back(*spell_card);
+            get_match_setup()->sides[1].deck.push_back(*card_id);
             prepare_scenario_match(0);
             g_scene_mode = 6;
             g_next_scene_mode = 7;

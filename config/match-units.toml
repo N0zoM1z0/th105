@@ -28791,7 +28791,7 @@ notes = "Complete1133-byte ResultList population. Native score-record vector and
 address = "0x004478B0"
 symbol_base = "?populate@ResultList@th105@@UAEXXZ"
 dir32_targets = [
- "__ehhandler$?populate@ResultList@th105@@UAEXXZ=__ehhandler$?populate@ResultListPopulateView@th105@@UAEXXZ",
+ "__ehhandler$?populate@ResultList@th105@@UAEXXZ=__ehhandler$?populate@ResultList@th105@@UAEXXZ",
 ]
 rel32_targets = [
  "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90",

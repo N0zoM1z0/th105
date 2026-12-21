@@ -31,7 +31,7 @@ void CMenuResult::refresh_selected_character()
     if (!initialized[selected_character]) {
         initialized[selected_character] = true;
         ResultList *list = &results[selected_character];
-        list->set_character_id(selected_character);
+        list->set_player_character(selected_character);
         list->populate();
     }
 

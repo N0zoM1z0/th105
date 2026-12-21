@@ -23,18 +23,16 @@ not measure it.
 
 ## Where to pick up
 
-The last batch names `StoryCardResultRecord` in `src/config/ScoreData.hpp`.
-It is the same 24-byte row used by the score loader and writer. In live Story,
-`set_story_card_banner` records attempts and `consume_spell_sequence_entry`
-records an eligible clear. The Result list shows clears/attempts and the best
-remaining time. See [the score-row evidence](SEMANTIC_HISTORY.md#story-card-results-preserve-attempts-clears-and-best-remaining-time).
-Local logs for this checkpoint are under `build/semantic/story-card-results-*.log`.
+`ResultList::populate` (`0x004478B0`) now names the two string deques by
+what the target does with them: the base rows feed display textures, and
+the derived deque holds copies with no observed selection or render reader.
+Selection uses the opponent, difficulty, and signed card ID to start spell
+practice. See [the Result row evidence](SEMANTIC_HISTORY.md#result-rows-pair-display-text-with-spell-practice-setup)
+and `build/semantic/result-rows-*.log`.
 
-A useful next batch is the Result menu's row ownership: trace `rows`, `indices`,
-`characters`, `spell_cards` and `difficulties` from `ResultList::populate`
-(`0x004478B0`) into selection and detail rendering. Verify the consumers of
-both string deques before treating the identical appended text as redundant.
-More broadly, use `scripts/repo-python scripts/report-semantic-debt.py` to
+Next, trace the shared `CFileList` formatter settings and path strings
+through Replay, Profile, and Result. More broadly, use
+`scripts/repo-python scripts/report-semantic-debt.py` to
 select a coherent family, then review weak names, old aliases and stale
 signatures against the source and target. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) describes the

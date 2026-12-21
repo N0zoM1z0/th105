@@ -15,18 +15,20 @@ public:
     ResultList();
     virtual void populate();
 
-    void set_character_id(int character_id) { character_id_b4 = character_id; }
+    void set_player_character(int character) { player_character = character; }
 
 private:
     friend class CMenuResult;
 
-    int character_id_b4;
-    std::deque<std::string> indices;
-    // Per row: the spell card's character, the difficulty it was met on and
-    // the card itself (-1 for a card not yet seen).
-    std::deque<int> characters;
-    std::deque<int> difficulties;
-    std::deque<short> spell_cards;
+    enum { unseen_card = -1 };
+
+    int player_character;
+    // Populated alongside the inherited rows. Rendering and practice
+    // selection do not read this second copy.
+    std::deque<std::string> row_text_copies;
+    std::deque<int> opponent_characters;
+    std::deque<int> practice_difficulties;
+    std::deque<short> practice_card_ids;
 };
 
 class CMenuResult : public Menu {

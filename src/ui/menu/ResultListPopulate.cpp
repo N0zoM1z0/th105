@@ -1,5 +1,3 @@
-// Complete JP1.06a ResultList population, with native containers and real
-// per-append string temporaries.
 #include "ui/menu/ResultMenu.hpp"
 #include "ui/profile/ProfileDeckResourceLifetime.hpp"
 #include "config/ScoreData.hpp"
@@ -17,35 +15,51 @@ typedef char ResultRecordSize[sizeof(StoryCardResultRecord) == 24 ? 1 : -1];
 
 void ResultList::populate()
 {
- rows.clear();indices.clear();characters.clear();spell_cards.clear();
- unsigned short languages[4]={'E','N','H','L'};
- SpellCardResources names;
- int loaded_character=15;
- for(unsigned index=0;index<get_score_data()->story_card_results[character_id_b4].size();++index) {
-  StoryCardResultRecord &record=get_score_data()->story_card_results[character_id_b4][index];
-  if(record.opponent_character!=loaded_character) {
-   loaded_character=record.opponent_character;
-   names.load_character_card_resources(loaded_character,1,0);
-  }
-  SpellCardRecord *spell=names.find_local_then_common_spell_record(record.record_id);
-  if(spell) {
-   char row[1024];
-   if(record.story_card_attempts!=0) {
-    sprintf_s(row,sizeof(row),result_row_format,spell->name.c_str(),
-     reinterpret_cast<char *>(languages+record.difficulty),record.story_card_clears,record.story_card_attempts,
-     record.best_remaining_frames/60,record.best_remaining_frames*100/60%100);
-    spell_cards.push_back(static_cast<unsigned short>(record.record_id));
-   } else {
-    sprintf_s(row,sizeof(row),result_empty_row_format);
-    spell_cards.push_back(-1);
-   }
-   rows.push_back(std::string(row));
-   indices.push_back(std::string(row));
-   characters.push_back(loaded_character);
-   difficulties.push_back(record.difficulty);
-  }
- }
- names.clear_spell_entries();
- finalize();
+    rows.clear();
+    row_text_copies.clear();
+    opponent_characters.clear();
+    practice_card_ids.clear();
+    // The menu populates each character's list once; the original does not
+    // clear practice_difficulties here.
+
+    // On x86 each word is a one-letter, NUL-terminated difficulty label.
+    unsigned short difficulty_labels[4] = {'E', 'N', 'H', 'L'};
+    SpellCardResources card_names;
+    int loaded_opponent = 15;
+    for (unsigned index = 0;
+         index < get_score_data()->story_card_results[player_character].size();
+         ++index) {
+        StoryCardResultRecord &record =
+            get_score_data()->story_card_results[player_character][index];
+        if (record.opponent_character != loaded_opponent) {
+            loaded_opponent = record.opponent_character;
+            card_names.load_character_card_resources(loaded_opponent, 1, 0);
+        }
+
+        SpellCardRecord *spell =
+            card_names.find_local_then_common_spell_record(record.record_id);
+        if (spell) {
+            char row[1024];
+            if (record.story_card_attempts != 0) {
+                sprintf_s(row, sizeof(row), result_row_format, spell->name.c_str(),
+                    reinterpret_cast<char *>(difficulty_labels + record.difficulty),
+                    record.story_card_clears, record.story_card_attempts,
+                    record.best_remaining_frames / 60,
+                    record.best_remaining_frames * 100 / 60 % 100);
+                practice_card_ids.push_back(static_cast<unsigned short>(record.record_id));
+            } else {
+                sprintf_s(row, sizeof(row), result_empty_row_format);
+                practice_card_ids.push_back(unseen_card);
+            }
+
+            rows.push_back(std::string(row));
+            row_text_copies.push_back(std::string(row));
+            opponent_characters.push_back(loaded_opponent);
+            practice_difficulties.push_back(record.difficulty);
+        }
+    }
+    card_names.clear_spell_entries();
+    finalize();
 }
-}
+
+} // namespace th105

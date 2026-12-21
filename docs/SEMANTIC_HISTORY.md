@@ -5385,3 +5385,30 @@ normalized bodies and 208 named branches in nine roots unchanged. Eleven
 original/native cases exercised consume, score updates and replay gating.
 Both Wine builds also opened and navigated the Result list from the same
 existing save; that save showed undiscovered rows rather than clear values.
+
+### Result rows pair display text with spell practice setup
+
+The Result menu caches one `ResultList` per player character.
+`refresh_selected_character` (`0x00447080`) marks it initialized before
+setting the player key at +0xB4 and calling `populate` (`0x004478B0`).
+Population finds the opponent's card, writes the formatted statistics or
+the unseen row, and appends two independent strings at +0x04 and +0xB8.
+
+The ResultList vtable at `0x006C2058` uses the base finalizer
+(`0x0043A590`) and formatter (`0x00439B20`). Those read the inherited
++0x04 rows to build display textures. The +0xB8 deque receives copies of
+the same row text; no reader was found in rendering or selection. Keep
+both deques and their independent lifetimes, without calling the second
+one an index or assigning it a purpose the target does not show.
+
+The per-row opponent (+0xCC), difficulty (+0xE0), and signed short card ID
+(+0xF4) feed spell practice in `update_active` (`0x004472A0`). A negative
+ID fails confirmation; for a known card the menu sets the match difficulty
+and gives the opponent a single-card deck. Population does not clear the
+difficulty deque, consistent with the menu populating each list once.
+Offset and size assertions retain the layout.
+
+Seven affected accepted units matched nine functions, with the ResultList
+destructor and both deleting wrappers also checked. Replaying the four
+Result population/menu cleanup graphs matched 393 remote code bytes and
+288 metadata bytes. See `build/semantic/result-rows-*.{log,json}`.
