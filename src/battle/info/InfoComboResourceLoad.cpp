@@ -31,9 +31,9 @@ void ComboDisplay::load_combo()
     }
     design.bind_object_alt(&labels[0],2103);
     design.bind_object_alt(&labels[1],2104);
-    design.bind_object_alt(&labels[2],2105);
-    design.bind_object_alt(&labels[3],2100);
-    design.bind_object_alt(&labels[4],2101);
-    design.bind_object_alt(&labels[5],2102);
+    design.bind_object_alt(&labels[ComboGuardCrushSlot],2105);
+    design.bind_object_alt(&labels[ComboSkillCancelSlot],2100);
+    design.bind_object_alt(&labels[ComboSpellCardCancelSlot],2101);
+    design.bind_object_alt(&labels[ComboCounterHitSlot],2102);
 }
 }

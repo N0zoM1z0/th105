@@ -38,13 +38,13 @@ float AttackObject::calculate_forwarded_quantity()
     if ((modifiers & 2) != 0) {
         result = result * 0.8f;
     }
-    if ((modifiers & 4) != 0) {
+    if ((modifiers & ComboGuardCrush) != 0) {
         result = result * 0.8f;
     }
-    if ((modifiers & 8) != 0) {
+    if ((modifiers & ComboSkillCancel) != 0) {
         result = result * 0.85f;
     }
-    if ((modifiers & 0x10) != 0) {
+    if ((modifiers & ComboSpellCardCancel) != 0) {
         result = result * 0.85f;
     }
     return result;
@@ -86,13 +86,13 @@ float AttackObject::calculate_base_hit_quantity()
     if ((modifiers & 2) != 0) {
         result = result * 0.8f;
     }
-    if ((modifiers & 4) != 0) {
+    if ((modifiers & ComboGuardCrush) != 0) {
         result = result * 0.8f;
     }
-    if ((modifiers & 8) != 0) {
+    if ((modifiers & ComboSkillCancel) != 0) {
         result = result * 0.85f;
     }
-    if ((modifiers & 0x10) != 0) {
+    if ((modifiers & ComboSpellCardCancel) != 0) {
         result = result * 0.85f;
     }
     return result;

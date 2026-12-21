@@ -132,7 +132,7 @@ action_decided:
 
     short hit_quantity;
     if (boosted_path) {
-        candidate->attack_state.related_object->combo_modifiers |= 0x20;
+        candidate->attack_state.related_object->combo_modifiers |= ComboCounterHit;
         fighter->attack_state.hit_velocity_x = frame->target_hit_velocity_x * 1.5;
         fighter->attack_state.hit_velocity_y = frame->target_hit_velocity_y * 1.5;
         fighter->untech_time = static_cast<short>(

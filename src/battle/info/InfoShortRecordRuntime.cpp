@@ -35,12 +35,12 @@ void ComboCounter::update()
             visible_frames = 180;
 
         if (fighter->combo_modifiers > shown_modifiers) {
-            for (int i = 0; i < 6; ++i) {
+            for (int i = 0; i < ComboModifierSlotCount; ++i) {
                 if (((fighter->combo_modifiers - shown_modifiers) & (1 << i)) != 0) {
                     ComboLabel entry;
                     entry.offset_x = 0.0f;
                     entry.slide_timer = 10;
-                    entry.modifier = static_cast<unsigned char>(i);
+                    entry.modifier_slot = static_cast<unsigned char>(i);
                     labels.push_back(entry);
                 }
             }

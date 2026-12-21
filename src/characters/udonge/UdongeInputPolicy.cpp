@@ -20,7 +20,7 @@ namespace th105 {
 #define INPUT_SNAPSHOT (reinterpret_cast<Character *>(this)->previous_input)
 #define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
 #define FORWARD (input_horizontal * facing > 0 || INPUT_SNAPSHOT.horizontal * facing > 0)
-#define START_SKILL(key, cancel_blocked) { (cancel_blocked) = 1; reset_input_history(this); if (window >= 10) combo_modifiers |= 8; set_action(key); return; }
+#define START_SKILL(key, cancel_blocked) { (cancel_blocked) = 1; reset_input_history(this); if (window >= ComboCancelWindowThreshold) combo_modifiers |= ComboSkillCancel; set_action(key); return; }
 #define ACTION(key) { set_action(key); reinterpret_cast<Character *>(this)->reset_input_snapshot(); return; }
 } // namespace th105
 
@@ -63,14 +63,14 @@ void Udonge::dispatch_input()
                 if (try_use_skill_or_system_card(window)) return;
                 if (window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
                     switch (hand[0].record_id) {
-                    case 200: set_action_and_finalize_command(600, window); return;
-                    case 202: set_action_and_finalize_command(602, window); return;
-                    case 203: set_action_and_finalize_command(603, window); return;
-                    case 205: set_action_and_finalize_command(605, window); return;
-                    case 206: set_action_and_finalize_command(606, window); return;
-                    case 207: set_action_and_finalize_command(607, window); return;
-                    case 208: set_action_and_finalize_command(608, window); return;
-                    case 209: set_action_and_finalize_command(609, window); return;
+                    case 200: dispatch_spell_card_action(600, window); return;
+                    case 202: dispatch_spell_card_action(602, window); return;
+                    case 203: dispatch_spell_card_action(603, window); return;
+                    case 205: dispatch_spell_card_action(605, window); return;
+                    case 206: dispatch_spell_card_action(606, window); return;
+                    case 207: dispatch_spell_card_action(607, window); return;
+                    case 208: dispatch_spell_card_action(608, window); return;
+                    case 209: dispatch_spell_card_action(609, window); return;
                     }
                 }
             }
@@ -120,9 +120,9 @@ void Udonge::dispatch_input()
             if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && can_afford_hand_entry(0)
                 && window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
                 switch (hand[0].record_id) {
-                case 200: set_action_and_finalize_command(650, window); return;
-                case 202: set_action_and_finalize_command(652, window); return;
-                case 205: set_action_and_finalize_command(655, window); return;
+                case 200: dispatch_spell_card_action(650, window); return;
+                case 202: dispatch_spell_card_action(652, window); return;
+                case 205: dispatch_spell_card_action(655, window); return;
                 }
             }
             if (spirit >= 200 && PERMITTED) {

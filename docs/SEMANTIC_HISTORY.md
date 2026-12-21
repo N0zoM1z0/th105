@@ -7629,3 +7629,39 @@ In Wine Practice, both images switched to Blue Sky, set slot 0
 when Reimu entered action 500, and cleared it one tick after
 returning to idle. The actual window override was exercised in
 emulation. See `build/semantic/blue-sky-cancel-*`.
+
+### Skill and spell card cancels stack as separate combo modifiers
+
+The attacker accumulates a mask at `Character+0x491`. At an
+active PAT window of 10 or more, the motion-skill branches set
+bit `0x08` after resetting input history;
+`dispatch_spell_card_action` (`0x00493D00`) sets bit `0x10`
+before setting the action and resetting history. The spell
+helper selects an action; it does not itself spend the card.
+Guard crush sets `0x04` and the counter-hit path sets `0x20`.
+
+The two hit scalars, `0x0045B4A0` and `0x0045B600`, read
+the combo owner's mask. Guard crush contributes a 0.8 factor.
+Each cancel bit contributes its own 0.85 factor, so both apply
+when both bits are present. Counter hit uses a separate hit path,
+not a factor in these scalars. The lowest two bits also scale
+by 0.8; their PAT producer semantics remain to be traced.
+
+When the hit count changes and the mask increases, the HUD update
+(`0x0046AC30`) appends slots from the low six bits of the numeric
+difference, not XOR. The label loader (`0x0046A8C0`) maps skill
+and spell card cancels to slots 3/4 and design IDs 2100/2101.
+Guard crush and counter hit map to slots 2/5 and IDs 2105/2102.
+
+Twenty-seven scoped units matched 37 functions. The generated label
+deque append and growth bodies matched independently (101 and 341
+bytes). The native link retained all 6,796 normalized bodies;
+the roster card edges reached the same action IDs, with 160 original
+and 164 native call sites because some original cases share calls.
+Emulation checked both producers at windows 9–11, the two hit scalars,
+and ordered HUD updates and layout in both images. It intercepted
+destination lookup, action assignment and the final draw call.
+The Komachi–Alice Wine replay matched all 1,654 common frames,
+including live skill-cancel and guard-crush bits. It did not reach
+a spell card cancel or enqueue a label; those boundaries were
+checked in emulation. See `build/semantic/combo-modifier-*`.

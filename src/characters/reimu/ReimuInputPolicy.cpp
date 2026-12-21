@@ -20,7 +20,7 @@ namespace th105 {
 #define INPUT_SNAPSHOT (reinterpret_cast<Character *>(this)->previous_input)
 #define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
 #define FORWARD (input_horizontal * facing > 0 || INPUT_SNAPSHOT.horizontal * facing > 0)
-#define START_SKILL(key, cancel_blocked) { (cancel_blocked) = 1; reset_input_history(this); if (window >= 10) combo_modifiers |= 8; set_action(key); return; }
+#define START_SKILL(key, cancel_blocked) { (cancel_blocked) = 1; reset_input_history(this); if (window >= ComboCancelWindowThreshold) combo_modifiers |= ComboSkillCancel; set_action(key); return; }
 #define ACTION(key) { set_action(key); reinterpret_cast<Character *>(this)->reset_input_snapshot(); return; }
 } // namespace th105
 
@@ -64,14 +64,14 @@ void Reimu::dispatch_input()
                 if (window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
                     reset_input_history(this);
                     switch (hand[0].record_id) {
-                    case 200: set_action_and_finalize_command(600, window); return;
-                    case 201: set_action_and_finalize_command(601, window); return;
-                    case 206: set_action_and_finalize_command(606, window); return;
-                    case 208: set_action_and_finalize_command(608, window); return;
-                    case 209: set_action_and_finalize_command(609, window); return;
-                    case 210: set_action_and_finalize_command(610, window); return;
-                    case 214: set_action_and_finalize_command(614, window); return;
-                    case 219: set_action_and_finalize_command(BEGIN_SEVEN_ORB_SPELL, window); return;
+                    case 200: dispatch_spell_card_action(600, window); return;
+                    case 201: dispatch_spell_card_action(601, window); return;
+                    case 206: dispatch_spell_card_action(606, window); return;
+                    case 208: dispatch_spell_card_action(608, window); return;
+                    case 209: dispatch_spell_card_action(609, window); return;
+                    case 210: dispatch_spell_card_action(610, window); return;
+                    case 214: dispatch_spell_card_action(614, window); return;
+                    case 219: dispatch_spell_card_action(BEGIN_SEVEN_ORB_SPELL, window); return;
                     }
                 }
             }
@@ -119,9 +119,9 @@ void Reimu::dispatch_input()
             if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && can_afford_hand_entry(0)
                 && window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
                 switch (hand[0].record_id) {
-                case 200: set_action_and_finalize_command(650, window); return;
-                case 201: set_action_and_finalize_command(651, window); return;
-                case 208: set_action_and_finalize_command(658, window); return;
+                case 200: dispatch_spell_card_action(650, window); return;
+                case 201: dispatch_spell_card_action(651, window); return;
+                case 208: dispatch_spell_card_action(658, window); return;
                 }
             }
             if (spirit >= 200 && PERMITTED) {

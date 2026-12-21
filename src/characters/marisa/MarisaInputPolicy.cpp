@@ -20,7 +20,7 @@ namespace th105 {
 #define INPUT_SNAPSHOT (reinterpret_cast<Character *>(this)->previous_input)
 #define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
 #define FORWARD (input_horizontal * facing > 0 || INPUT_SNAPSHOT.horizontal * facing > 0)
-#define START_SKILL(key, cancel_blocked) { (cancel_blocked) = 1; reset_input_history(this); if (window >= 10) combo_modifiers |= 8; set_action(key); rotation_z = 0.0f; return; }
+#define START_SKILL(key, cancel_blocked) { (cancel_blocked) = 1; reset_input_history(this); if (window >= ComboCancelWindowThreshold) combo_modifiers |= ComboSkillCancel; set_action(key); rotation_z = 0.0f; return; }
 #define ACTION_MODE(key, extra) { set_action(key); if (orbit_lifetime_ticks > 0) set_action(extra); reinterpret_cast<Character *>(this)->reset_input_snapshot(); return; }
 #define ACTION(key) { set_action(key); reinterpret_cast<Character *>(this)->reset_input_snapshot(); return; }
 } // namespace th105
@@ -64,26 +64,26 @@ void Marisa::dispatch_input()
                 if (try_use_skill_or_system_card(window)) return;
                 if (window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
                     switch (hand[0].record_id) {
-                    case 200: set_action_and_finalize_command(600, window); return;
-                    case 201: set_action_and_finalize_command(601, window); return;
-                    case 202: set_action_and_finalize_command(602, window); return;
-                    case 203: set_action_and_finalize_command(603, window); return;
-                    case 204: set_action_and_finalize_command(604, window); return;
-                    case 205: set_action_and_finalize_command(605, window); return;
-                    case 206: set_action_and_finalize_command(606, window); return;
-                    case 207: set_action_and_finalize_command(607, window); return;
-                    case 208: set_action_and_finalize_command(608, window); return;
-                    case 209: set_action_and_finalize_command(609, window); return;
-                    case 210: set_action_and_finalize_command(610, window); return;
-                    case 211: set_action_and_finalize_command(611, window); return;
-                    case 212: set_action_and_finalize_command(612, window); return;
-                    case 213: set_action_and_finalize_command(613, window); return;
-                    case 214: set_action_and_finalize_command(614, window); return;
-                    case 215: set_action_and_finalize_command(SUMMON_ORBITERS, window); return;
-                    case 216: set_action_and_finalize_command(616, window); return;
-                    case 217: set_action_and_finalize_command(617, window); return;
-                    case 218: set_action_and_finalize_command(618, window); return;
-                    case 219: set_action_and_finalize_command(619, window); return;
+                    case 200: dispatch_spell_card_action(600, window); return;
+                    case 201: dispatch_spell_card_action(601, window); return;
+                    case 202: dispatch_spell_card_action(602, window); return;
+                    case 203: dispatch_spell_card_action(603, window); return;
+                    case 204: dispatch_spell_card_action(604, window); return;
+                    case 205: dispatch_spell_card_action(605, window); return;
+                    case 206: dispatch_spell_card_action(606, window); return;
+                    case 207: dispatch_spell_card_action(607, window); return;
+                    case 208: dispatch_spell_card_action(608, window); return;
+                    case 209: dispatch_spell_card_action(609, window); return;
+                    case 210: dispatch_spell_card_action(610, window); return;
+                    case 211: dispatch_spell_card_action(611, window); return;
+                    case 212: dispatch_spell_card_action(612, window); return;
+                    case 213: dispatch_spell_card_action(613, window); return;
+                    case 214: dispatch_spell_card_action(614, window); return;
+                    case 215: dispatch_spell_card_action(SUMMON_ORBITERS, window); return;
+                    case 216: dispatch_spell_card_action(616, window); return;
+                    case 217: dispatch_spell_card_action(617, window); return;
+                    case 218: dispatch_spell_card_action(618, window); return;
+                    case 219: dispatch_spell_card_action(619, window); return;
                     }
                 }
             }
@@ -133,10 +133,10 @@ void Marisa::dispatch_input()
             if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && can_afford_hand_entry(0)
                 && window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
                 switch (hand[0].record_id) {
-                case 203: set_action_and_finalize_command(603, window); return;
-                case 205: set_action_and_finalize_command(605, window); return;
-                case 207: set_action_and_finalize_command(607, window); return;
-                case 208: set_action_and_finalize_command(658, window); return;
+                case 203: dispatch_spell_card_action(603, window); return;
+                case 205: dispatch_spell_card_action(605, window); return;
+                case 207: dispatch_spell_card_action(607, window); return;
+                case 208: dispatch_spell_card_action(658, window); return;
                 }
             }
             if (spirit >= 200 && PERMITTED) {

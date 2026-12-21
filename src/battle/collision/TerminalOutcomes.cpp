@@ -13,7 +13,7 @@ void CBattleManagerBase::apply_guard_crush(
     candidate->attack_state.collision_result = 2;
     candidate->attack_state.remaining_hits = candidate->attack_state.prepared_remaining_hits - 1;
     candidate->attack_state.hit_stop = frame->source_guard_hitstop;
-    candidate->attack_state.related_object->combo_modifiers |= 4;
+    candidate->attack_state.related_object->combo_modifiers |= ComboGuardCrush;
 
     fighter->attack_state.hit_stop = frame->target_guard_hitstop;
     fighter->attack_state.hit_velocity_x = frame->target_hit_velocity_x;

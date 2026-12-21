@@ -1,5 +1,6 @@
 #pragma once
 
+#include "battle/ComboModifiers.hpp"
 #include "ui/design/DesignBaseLifetime.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include <deque>
@@ -14,7 +15,7 @@ class Character;
 struct ComboLabel {
     float offset_x;
     int slide_timer;
-    unsigned char modifier;
+    unsigned char modifier_slot;
     unsigned char reserved_09[3];
 };
 
@@ -23,7 +24,7 @@ class ComboDisplay {
 public:
     CDesignBase design;
     unsigned char reserved_34[0x10];
-    CDesignObjectBase *labels[6];
+    CDesignObjectBase *labels[ComboModifierSlotCount];
     int hits;
     int damage;
     float rate_percent;

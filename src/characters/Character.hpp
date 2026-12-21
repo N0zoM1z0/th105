@@ -4,6 +4,7 @@
 #include "battle/fighter/FighterPhaseRenderState.hpp"
 #include "battle/fighter/SpellCutIn.hpp"
 #include "battle/GameMode.hpp"
+#include "battle/ComboModifiers.hpp"
 #include "battle/animation/PatResourceContracts.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include "battle/fighter/FighterInputSnapshot.hpp"
@@ -214,7 +215,7 @@ public:
     void initialize_fighter_spell_resources();
     void crush_spirit_orbs(char count);
     unsigned char try_dispatch_signed_gate_actions_208_210();
-    void set_action_and_finalize_command(int action_id, int window_value);
+    void dispatch_spell_card_action(int action_id, int window_value);
     short lookup_command_gate_value(short command_key);
     unsigned char try_dispatch_threshold_gated_actions_208_210(
         int window_value,
@@ -280,6 +281,7 @@ TH105_CHARACTER_OFFSET(spirit, 0x482);
 TH105_CHARACTER_OFFSET(max_spirit, 0x484);
 TH105_CHARACTER_OFFSET(spirit_regen_delay, 0x486);
 TH105_CHARACTER_OFFSET(orb_repair_progress, 0x488);
+TH105_CHARACTER_OFFSET(combo_modifiers, 0x491);
 TH105_CHARACTER_OFFSET(hit_reaction_points, 0x4a0);
 TH105_CHARACTER_OFFSET(hit_exchange_hold_frames, 0x4a4);
 TH105_CHARACTER_OFFSET(hit_reaction_gain_scale, 0x4c4);

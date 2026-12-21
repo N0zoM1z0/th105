@@ -110,12 +110,12 @@ unsigned char CharacterEx::try_air_border_escape()
     return 0;
 }
 
-void Character::set_action_and_finalize_command(
+void Character::dispatch_spell_card_action(
     int action_id,
     int window_value)
 {
-    if (window_value >= 10) {
-        combo_modifiers |= 0x10;
+    if (window_value >= ComboCancelWindowThreshold) {
+        combo_modifiers |= ComboSpellCardCancel;
     }
     set_action(action_id);
     reset_input_history(this);

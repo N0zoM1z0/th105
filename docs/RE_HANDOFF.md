@@ -263,11 +263,18 @@ different slots. Original and rebuilt Wine runs agreed on the
 slot-0 set and clear after Reimu's action 500. See
 `build/semantic/blue-sky-cancel-*`.
 
-Next, trace the separate combo modifier bits set by skill and card
-dispatch when the active window is at least 10. Follow their producers,
-hit-scaling consumers and HUD labels before naming the bits. Use
-[the semantic index](SEMANTIC_INDEX.md) and
-[the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
+[Combo modifiers](SEMANTIC_HISTORY.md#skill-and-spell-card-cancels-stack-as-separate-combo-modifiers)
+now name the distinct skill and spell card cancel bits and their
+HUD slots. Both 0.85 factors apply when both bits are set. The
+Komachi–Alice replay matched live masks and combo totals; the
+spell-card and label paths were checked in emulation. See
+`build/semantic/combo-modifier-*`.
+
+Next, follow `PatRecord88::owner_flag_bits` into the low two combo
+modifier bits, and distinguish their producers from the guard and
+counter-hit outcomes. Keep the HUD's numeric-difference and queue
+reset behavior intact. Use [the semantic index](SEMANTIC_INDEX.md)
+and [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
 for remaining repository-wide review.
 
 ## Boundaries to retain
