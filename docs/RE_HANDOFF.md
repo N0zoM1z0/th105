@@ -23,44 +23,18 @@ not measure it.
 
 ## Where to pick up
 
-`GameConfig+0x00/+0x1c` now name the two saved profile filenames, and
-`save_config` names the serializer at `0x00427390`. Both views of the VC8
-union and the emitted cleanup are unchanged. See [the slot evidence](SEMANTIC_HISTORY.md#gameconfig-saves-the-two-selected-profile-filenames)
-and `build/semantic/config-filenames-*`.
+Youmu's phantom commands and mimic timer are named, as is the separate
+slash-line pose published by object 930. The ring shots use the active line
+to split into fragments. Both object roots match their full envelopes.
+See [phantom commands](SEMANTIC_HISTORY.md#youmus-phantom-receives-commands-and-copies-a-delayed-pose),
+[the slash line](SEMANTIC_HISTORY.md#youmus-story-slash-splits-nearby-ring-shots),
+and `build/semantic/youmu-{phantom,slash}-*`.
 
-Config now names the persisted fullscreen selection and the menu's
-setting rows, value cursor, and meters. See [the display evidence](SEMANTIC_HISTORY.md#config-separates-setting-rows-value-selection-and-live-fullscreen-mode)
-and `build/semantic/config-display-{exact,eh}.log`.
-
-Sakuya's signed time-stop counters at +0x7A4/+0x7A6 now distinguish the
-continuous and alternating paths. The complete action envelope and shared
-round initialization unit remain exact; see [the timer evidence](SEMANTIC_HISTORY.md#sakuya-has-continuous-and-alternating-time-stop-counters)
-and `build/semantic/sakuya-time-stop-*`.
-
-Alice's orbit phase, pending doll command and summon/release actions now
-read together across the fighter, input policy, and objects. See
-[the orbit doll evidence](SEMANTIC_HISTORY.md#alices-summoned-orbit-dolls-respond-to-two-distinct-commands)
-and `build/semantic/alice-orbits-*`.
-
-Alice's placed dolls now name their count, slot, positions and consumed
-flags separately from orbiting dolls. See
-[the placed-doll evidence](SEMANTIC_HISTORY.md#alices-placed-dolls-register-positions-for-a-chain-projectile)
-and `build/semantic/alice-placed-*`.
-
-Marisa's orbiters now name their summon lifetime, attack window, command
-word and shared travel angle. See
-[the orbiter evidence](SEMANTIC_HISTORY.md#marisas-orbiters-have-a-lifetime-an-attack-window-and-a-shared-angle)
-and `build/semantic/marisa-orbit-*`.
-
-Youmu's phantom now names its command, follow-target timer, and delayed
-mimic state. See [the phantom evidence](SEMANTIC_HISTORY.md#youmus-phantom-receives-commands-and-copies-a-delayed-pose)
-and `build/semantic/youmu-phantom-*`.
-
-Next, name Youmu's separate pose at +0x7F0–+0x7FC by tracing what object
-930's two sequences publish and read. Use
+Next, trace Reimu's two stored bounds and short activation counters
+through her fighter and object updates. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
-high-debt owners and protocols.
-The [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers
+high-debt owners and protocols. The
+[completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers
 the remaining repository-wide review.
 
 ## Boundaries to retain

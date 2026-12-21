@@ -462,26 +462,26 @@ void YoumuObject::finalize_action()
         }
         return;
 
-    case 930:
+    case STORY_SLASH_PATTERN:
         select_sequence(static_cast<int>(spawn_params[2]));
-        if (sequence_index == 0) {
+        if (sequence_index == SLASH_CHARGE) {
             rotation_z = spawn_params[0];
             scale_x = 20.0f;
             scale_y = 0.1f;
         }
-        if (sequence_index == 2) {
+        if (sequence_index == FRAGMENT_SHOT) {
             rotation_z = spawn_params[0];
             set_velocity_polar(
                 spawn_params[0], spawn_params[1]);
             attack_state.remaining_hits = 1;
         }
-        if (sequence_index == 3) {
+        if (sequence_index == RING_SHOT) {
             rotation_z = spawn_params[0];
             set_velocity_polar(
                 spawn_params[0], spawn_params[1]);
             attack_state.remaining_hits = 1;
         }
-        if (sequence_index == 6)
+        if (sequence_index == SLASH_FLASH)
             work_float_0 = 0.5f;
         return;
 

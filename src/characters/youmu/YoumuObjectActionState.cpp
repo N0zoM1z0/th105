@@ -559,20 +559,20 @@ void YoumuObject::update_slot_28()
    if(velocity_y>30.0) velocity_y=30; if(velocity_y<-30.0) velocity_y=-30;
    // Neither target switch assigns these locals for unsupported identifiers.
    // The source shape and out-of-range behavior remain under review.
-   int period; float count;
-   switch(g_battle_difficulty) { case 3: period=90; count=20; break; case 2: period=90; count=16; break; case 1: period=120; count=12; break; case 0: period=150; count=8; break; }
-   if(sequence_time%period==0) {
+   int ring_period; float ring_shot_count;
+   switch(g_battle_difficulty) { case 3: ring_period=90; ring_shot_count=20; break; case 2: ring_period=90; ring_shot_count=16; break; case 1: ring_period=120; ring_shot_count=12; break; case 0: ring_period=150; ring_shot_count=8; break; }
+   if(sequence_time%ring_period==0) {
     float n=0;
-    if(0.0<count) {
-     do { payload[0]=n*360.0/count; payload[1]=random_float(15)*D(0.1f)+3.0; payload[2]=3; SPAWN(930,1,3); n+=1.0; } while(n<count);
+    if(0.0<ring_shot_count) {
+     do { payload[0]=n*360.0/ring_shot_count; payload[1]=random_float(15)*D(0.1f)+3.0; payload[2]=RING_SHOT; SPAWN(STORY_SLASH_PATTERN,1,3); n+=1.0; } while(n<ring_shot_count);
     }
-    payload[2]=7; SPAWN(930,1,3); owner_character->dispatch_character_wave_handle(1);
+    payload[2]=RING_FLASH; SPAWN(STORY_SLASH_PATTERN,1,3); owner_character->dispatch_character_wave_handle(1);
    }
-   int period2;
-   switch(g_battle_difficulty) { case 3: period2=120; break; case 2: period2=120; break; case 1: period2=120; break; case 0: period2=180; break; }
-   if(sequence_time%period2==0) {
-    payload[0]=random_float(80)-40.0; payload[1]=0; payload[2]=0;
-    SPAWN_AT(930,attack_state.opponent->position_x,static_cast<float>(attack_state.opponent->position_y+100.0),1,3); owner_character->dispatch_character_wave_handle(50);
+   int slash_period;
+   switch(g_battle_difficulty) { case 3: slash_period=120; break; case 2: slash_period=120; break; case 1: slash_period=120; break; case 0: slash_period=180; break; }
+   if(sequence_time%slash_period==0) {
+    payload[0]=random_float(80)-40.0; payload[1]=0; payload[2]=SLASH_CHARGE;
+    SPAWN_AT(STORY_SLASH_PATTERN,attack_state.opponent->position_x,static_cast<float>(attack_state.opponent->position_y+100.0),1,3); owner_character->dispatch_character_wave_handle(50);
    }
    break;
   }
@@ -759,27 +759,32 @@ void YoumuObject::update_slot_28()
    for(int n=0;n<3;++n) { payload[0]=-random_float(90)-45.0; payload[1]=static_cast<float>(random_float(70)*D(0.1f))+10.0; payload[2]=1; SPAWN(902,1,3); }
   }
   return;
- case 930:
+ case STORY_SLASH_PATTERN:
   switch(sequence_index) {
-  case 0:
+  case SLASH_CHARGE:
    if(work_short_0==0) {
     if(owner_character->attack_state.health<=0) { work_short_0=1; return; }
     scale_x+=D(0.2f); scale_y+=D(0.005f);
     if(sequence_time>=60) {
-     payload[0]=rotation_z; payload[1]=0; payload[2]=6; SPAWN(930,1,3);
+     payload[0]=rotation_z; payload[1]=0; payload[2]=SLASH_FLASH; SPAWN(STORY_SLASH_PATTERN,1,3);
      owner_character->dispatch_character_wave_handle(51); scale_y=3; attack_state.remaining_hits=1; next_sequence_block(); return;
     }
    } else {
     scale_y*=D(0.99f); if(color_alpha>=15) color_alpha-=15; else RETIRE();
    }
    break;
-  case 1:
+  case SLASH_ACTIVE:
    velocity_y*=D(0.9f); velocity_x*=D(0.98f);
    if(sequence_time>=10 || owner_character->attack_state.health<=0) {
-    owner_character->byte_7fc=0; if(color_alpha>=15) color_alpha-=15; else RETIRE();
-   } else { owner_character->byte_7fc=1; owner_character->field_7f0=position_x; owner_character->field_7f4=position_y; owner_character->field_7f8=rotation_z; }
+    owner_character->story_slash_line_active=0; if(color_alpha>=15) color_alpha-=15; else RETIRE();
+   } else {
+    owner_character->story_slash_line_active = 1;
+    owner_character->story_slash_origin_x = position_x;
+    owner_character->story_slash_origin_y = position_y;
+    owner_character->story_slash_angle = rotation_z;
+   }
    break;
-  case 2:
+  case FRAGMENT_SHOT:
    if(frame_index==0) {
     if(sequence_time>=300 || attack_state.remaining_hits<=0 || owner_character->attack_state.health<=0) { next_sequence_frame(); attack_state.remaining_hits=0; return; }
    } else {
@@ -787,40 +792,41 @@ void YoumuObject::update_slot_28()
     if(color_alpha>=5) color_alpha-=5; else RETIRE();
    }
    if(position_x<-100.0 || position_x>1380.0f || position_y<-200.0 || position_y>1000.0) RETIRE(); STEP(); break;
-  case 3:
+  case RING_SHOT:
    if(work_short_0==0) {
-    if(g_battle_difficulty!=0 && owner_character->byte_7fc!=0) {
-     float const dx=position_x-owner_character->field_7f0,dy=position_y-owner_character->field_7f4;
+    if(g_battle_difficulty!=0 && owner_character->story_slash_line_active!=0) {
+     float const dx=position_x-owner_character->story_slash_origin_x,dy=position_y-owner_character->story_slash_origin_y;
      double const yy=square_float_value(dy);
      double const distance=square_float_value(dx)+yy;
-     double const sine_y=lookup_orientation_sine_quantized_abs(owner_character->field_7f8)*dy;
-     float const projected=static_cast<float>(lookup_orientation_cosine_quantized_abs(owner_character->field_7f8)*dx+sine_y);
-     if(distance-square_float_value(projected)<=2500.0) {
-      float count;
-      switch(g_battle_difficulty) { case 1: count=3; break; case 2: count=5; break; case 3: count=7; break; }
-      payload[0]=0; payload[1]=0; payload[2]=4; SPAWN(930,1,3);
+     double const sine_y=lookup_orientation_sine_quantized_abs(owner_character->story_slash_angle)*dy;
+     float const projected=static_cast<float>(lookup_orientation_cosine_quantized_abs(owner_character->story_slash_angle)*dx+sine_y);
+     // Squared perpendicular distance to the active slash's line.
+     if (distance - square_float_value(projected) <= 2500.0) {
+      float fragment_count;
+      switch(g_battle_difficulty) { case 1: fragment_count=3; break; case 2: fragment_count=5; break; case 3: fragment_count=7; break; }
+      payload[0]=0; payload[1]=0; payload[2]=SHOT_BURST; SPAWN(STORY_SLASH_PATTERN,1,3);
       int n=0;
-      if(0.0<count) {
-       do { payload[0]=random_float(360); payload[1]=random_float(20)*D(0.1f)+3.0; payload[2]=2; SPAWN(930,1,3); ++n; } while(n<count);
+      if(0.0<fragment_count) {
+       do { payload[0]=random_float(360); payload[1]=random_float(20)*D(0.1f)+3.0; payload[2]=FRAGMENT_SHOT; SPAWN(STORY_SLASH_PATTERN,1,3); ++n; } while(n<fragment_count);
       }
       RETIRE();
      }
     }
     if(sequence_time>=300 || attack_state.remaining_hits<=0 || owner_character->attack_state.health<=0) {
-     payload[0]=0; payload[1]=0; payload[2]=4; SPAWN(930,1,3); scale_x=2; work_short_0=1; scale_y=2;
+     payload[0]=0; payload[1]=0; payload[2]=SHOT_BURST; SPAWN(STORY_SLASH_PATTERN,1,3); scale_x=2; work_short_0=1; scale_y=2;
     }
    } else {
     attack_state.remaining_hits=0; scale_y=scale_x=static_cast<float>(scale_x*D(0.95f)); velocity_x=0; velocity_y=0;
     if(color_alpha>=5) color_alpha-=5; else RETIRE();
    }
    if(position_x<-100.0 || position_x>1380.0f || position_y<-200.0 || position_y>1000.0) RETIRE(); STEP(); break;
-  case 4:
+  case SHOT_BURST:
    scale_y=scale_x=static_cast<float>(scale_x+D(0.2f));
    if(color_alpha>=10) color_alpha-=10; else RETIRE(); break;
-  case 6:
+  case SLASH_FLASH:
    scale_x+=0.5; scale_y+=work_float_0; work_float_0*=D(0.95f);
    if(color_alpha<5 || sequence_time<15) RETIRE(); color_alpha-=5; break;
-  case 7:
+  case RING_FLASH:
    scale_y=scale_x=static_cast<float>(scale_x+D(0.2f));
    if(color_alpha>=15) color_alpha-=15; else RETIRE(); break;
   }

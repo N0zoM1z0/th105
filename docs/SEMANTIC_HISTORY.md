@@ -5697,3 +5697,24 @@ Five affected units matched 18 functions, including both action roots
 and both entry handlers. The separate owner diagnostics pair 98/98 for
 the fighter update and 30/30 each for the phantom update and object
 entry. See `build/semantic/youmu-phantom-*`.
+
+### Youmu's story slash splits nearby ring shots
+
+During story action 740, Youmu's phantom spawns ring shots and aimed
+slashes on separate timers. Both use object 930, but their sequence
+selectors differ. The slash charges for 60 ticks and starts its active
+sequence. For the first ten ticks of that sequence it publishes its
+current X, Y and angle at `Youmu+0x7F0/+0x7F4/+0x7F8` and sets the byte
+at +0x7FC. Those fields describe the live slash line, not the phantom or
+afterimage record.
+
+On nonzero difficulty, a ring shot reads the line while the byte is set.
+It projects its displacement onto the slash axis and subtracts the
+squared projection from the squared distance. Within 50 pixels of the
+line, it bursts into 3, 5 or 7 fragment shots. The producer clears the
+byte when the line expires or its owner is defeated. The fighter's battle
+initializer clears the whole pose.
+
+All three affected units matched, including the 26,576-byte object update
+and 5,492-byte object entry switch envelopes. Both owner diagnostics
+pair 30/30. See `build/semantic/youmu-slash-*`.

@@ -72,16 +72,16 @@ void Youmu::initialize_battle_state()
     stage_projection_y_offset = -6.0f;
     record.frame = 0;
     record.phase = 0;
-    field_7f0 = 0.0f;
+    story_slash_origin_x = 0.0f;
     phantom_spawn_requested = 0;
-    field_7f4 = 0.0f;
+    story_slash_origin_y = 0.0f;
     phantom_command_status = 0;
-    field_7f8 = 0.0f;
+    story_slash_angle = 0.0f;
     phantom_command = PHANTOM_NO_COMMAND;
     phantom_follow_opponent_ticks = 0;
     phantom_mimic_ticks = 0;
     mimic_no_card_gain = 0;
-    byte_7fc = 0;
+    story_slash_line_active = 0;
     CharacterEx::initialize_battle_state();
 }
 

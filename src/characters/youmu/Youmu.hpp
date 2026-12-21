@@ -39,10 +39,10 @@ public:
     short phantom_mimic_ticks;
     short mimic_no_card_gain;
     unsigned char unknown_7ee[2];
-    float field_7f0;
-    float field_7f4;
-    float field_7f8;
-    unsigned char byte_7fc;
+    float story_slash_origin_x;
+    float story_slash_origin_y;
+    float story_slash_angle;
+    unsigned char story_slash_line_active;
     unsigned char unknown_7fd[3];
     __forceinline void opening_brake(double amount, bool clear_motion);
     __forceinline bool sequence_entry(short sequence);
@@ -59,3 +59,8 @@ typedef char YoumuPhantomLayout[
     offsetof(Youmu, phantom_follow_opponent_ticks) == 0x7e8 &&
     offsetof(Youmu, phantom_mimic_ticks) == 0x7ea &&
     offsetof(Youmu, mimic_no_card_gain) == 0x7ec ? 1 : -1];
+typedef char YoumuStorySlashLayout[
+    offsetof(Youmu, story_slash_origin_x) == 0x7f0 &&
+    offsetof(Youmu, story_slash_origin_y) == 0x7f4 &&
+    offsetof(Youmu, story_slash_angle) == 0x7f8 &&
+    offsetof(Youmu, story_slash_line_active) == 0x7fc ? 1 : -1];

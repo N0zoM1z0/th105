@@ -11,6 +11,18 @@ public:
     virtual void update_slot_28();
     virtual void finalize_action();
     unsigned char apply_owner_record(unsigned int index);
+
+private:
+    enum { STORY_SLASH_PATTERN = 930 };
+    enum StorySlashSequence {
+        SLASH_CHARGE = 0,
+        SLASH_ACTIVE = 1,
+        FRAGMENT_SHOT = 2,
+        RING_SHOT = 3,
+        SHOT_BURST = 4,
+        SLASH_FLASH = 6,
+        RING_FLASH = 7
+    };
 };
 
 typedef char YoumuObject_size_must_match[sizeof(YoumuObject) == 0x388 ? 1 : -1];
