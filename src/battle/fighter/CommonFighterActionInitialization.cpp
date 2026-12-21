@@ -256,7 +256,7 @@ void CharacterEx::initialize_common_action_entry()
         rotation_z = 0;
         return;
 
-    case 143:
+    case FighterGroundGuardCrush:
     case 144:
         velocity_x = -12.0f;
         work_short_0 = 0;
@@ -264,7 +264,7 @@ void CharacterEx::initialize_common_action_entry()
         rotation_z = 0;
         return;
 
-    case 145:
+    case FighterAirGuardCrush:
         velocity_x = -10.0f;
         velocity_y = 14.0f;
         acceleration_y = 0.5f;
@@ -277,32 +277,32 @@ void CharacterEx::initialize_common_action_entry()
         acceleration_y = 0.5f;
         return;
 
-    case 150:
-    case 154:
+    case FighterStandingGuardFirst:
+    case FighterCrouchingGuardFirst:
         work_short_0 = 0;
         velocity_x = -6.0f;
         velocity_y = 0;
         attack_state.collision_result = 0;
         return;
 
-    case 151:
-    case 155:
+    case FighterStandingGuardFirst + 1:
+    case FighterCrouchingGuardFirst + 1:
         work_short_0 = 0;
         velocity_x = -10.0f;
         velocity_y = 0;
         attack_state.collision_result = 0;
         return;
 
-    case 152:
-    case 156:
+    case FighterStandingGuardFirst + 2:
+    case FighterCrouchingGuardFirst + 2:
         work_short_0 = 0;
         velocity_x = -13.0f;
         velocity_y = 0;
         attack_state.collision_result = 0;
         return;
 
-    case 153:
-    case 157:
+    case FighterStandingGuardFirst + 3:
+    case FighterCrouchingGuardFirst + 3:
         work_short_0 = 0;
         velocity_x = -14.5f;
         velocity_y = 0;
@@ -317,32 +317,32 @@ void CharacterEx::initialize_common_action_entry()
         acceleration_y = 0.75f;
         return;
 
-    case 159:
-    case 163:
+    case FighterStandingWrongStanceGuardFirst:
+    case FighterCrouchingWrongStanceGuardFirst:
         work_short_0 = 0;
         velocity_x = -12.0f;
         velocity_y = 0;
         attack_state.collision_result = 0;
         return;
 
-    case 160:
-    case 164:
+    case FighterStandingWrongStanceGuardFirst + 1:
+    case FighterCrouchingWrongStanceGuardFirst + 1:
         work_short_0 = 0;
         velocity_x = -20.0f;
         velocity_y = 0;
         attack_state.collision_result = 0;
         return;
 
-    case 161:
-    case 165:
+    case FighterStandingWrongStanceGuardFirst + 2:
+    case FighterCrouchingWrongStanceGuardFirst + 2:
         work_short_0 = 0;
         velocity_x = -26.0f;
         velocity_y = 0;
         attack_state.collision_result = 0;
         return;
 
-    case 162:
-    case 166:
+    case FighterStandingWrongStanceGuardFirst + 3:
+    case FighterCrouchingWrongStanceGuardFirst + 3:
         work_short_0 = 0;
         velocity_x = -29.0f;
         velocity_y = 0;

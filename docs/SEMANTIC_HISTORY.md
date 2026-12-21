@@ -8143,3 +8143,26 @@ updates, intercepting only the RNG. In Wine After Hit Practice, each
 image recorded 176 armed hit-reaction ticks and cleared the latch on
 return to neutral; that run did not reach a subsequent guard. See
 `build/semantic/guard-direction-*`.
+
+### Guard reaction actions use the attacker's prepared PAT offset
+
+`resolve_guard` (`0x0046D830`) adds the prepared frame's signed
+`reaction_action_offset` (`PatRecord88+0x48`) to the standing (150),
+crouching (154), wrong-standing (159) or wrong-crouching (163) action
+base. Neither the airborne reaction (158) nor the ground/air crush
+reactions (143/145) use that offset. A forced guard normally changes no
+action; if it crushes, the floor check selects 143 or 145.
+
+For ordinary hits, `resolve_general_attack_hit` (`0x0046BF80`) uses the
+ground override (`+0x38`) when present, otherwise the grounded fallback
+action base and offset. The airborne action (`+0x36`) is also used on
+terminal hits; a terminal request for 70 becomes 71. The counterhit boost
+adjusts the hit resolver's local offset, not the prepared byte.
+
+All eight scoped units matched (nine functions), including the guard
+switch data and both shared action roots. The PAT loader EH regions
+(123 and 92 bytes) and three generated vector EH pairs also matched.
+Both images agreed on thirteen guard routes and five hit selectors in
+emulation, including a negative offset and terminal remapping. The
+native link retained all 6,796 normalized bodies. See
+`build/semantic/pat-guard-reaction-*`.

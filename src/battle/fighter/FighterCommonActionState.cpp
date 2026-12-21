@@ -649,7 +649,7 @@ finish_common_action:
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
-      case 143:
+      case FighterGroundGuardCrush:
         resolve_stage_surface_landing_transition();
         if ( velocity_x < 0.0 )
         {
@@ -677,7 +677,7 @@ finish_common_action:
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
-      case 145:
+      case FighterAirGuardCrush:
         if (sequence_index == 1 && velocity_y < 2.0) {
           next_sequence_block();
           return;
@@ -711,7 +711,7 @@ finish_common_action:
           select_sequence(5);
         }
         break;
-      case 150:
+      case FighterStandingGuardFirst:
         resolve_stage_surface_landing_transition();
         if ( velocity_x < 0.0 )
         {
@@ -725,7 +725,7 @@ finish_common_action:
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
-      case 151:
+      case FighterStandingGuardFirst + 1:
         resolve_stage_surface_landing_transition();
         if ( velocity_x < 0.0 )
         {
@@ -739,7 +739,7 @@ finish_common_action:
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
-      case 152:
+      case FighterStandingGuardFirst + 2:
         resolve_stage_surface_landing_transition();
         if ( velocity_x < 0.0 )
         {
@@ -753,7 +753,7 @@ finish_common_action:
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
-      case 153:
+      case FighterStandingGuardFirst + 3:
         resolve_stage_surface_landing_transition();
         if ( velocity_x < 0.0 )
         {
@@ -767,7 +767,7 @@ finish_common_action:
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
-      case 154:
+      case FighterCrouchingGuardFirst:
         resolve_stage_surface_landing_transition();
         if ( velocity_x < 0.0 )
         {
@@ -781,7 +781,7 @@ finish_common_action:
         if (advance_frame_and_dispatch())
           set_action(2);
         return;
-      case 155:
+      case FighterCrouchingGuardFirst + 1:
         resolve_stage_surface_landing_transition();
         if ( velocity_x < 0.0 )
         {
@@ -795,7 +795,7 @@ finish_common_action:
         if (advance_frame_and_dispatch())
           set_action(2);
         return;
-      case 156:
+      case FighterCrouchingGuardFirst + 2:
         resolve_stage_surface_landing_transition();
         if ( velocity_x < 0.0 )
         {
@@ -809,7 +809,7 @@ finish_common_action:
         if (advance_frame_and_dispatch())
           set_action(2);
         return;
-      case 157:
+      case FighterCrouchingGuardFirst + 3:
         resolve_stage_surface_landing_transition();
         if ( velocity_x < 0.0 )
         {
@@ -823,7 +823,7 @@ finish_common_action:
         if (advance_frame_and_dispatch())
           set_action(2);
         return;
-      case 158:
+      case FighterAirGuard:
         velocity_y = velocity_y - acceleration_y;
         if ( (unsigned __int8)has_crossed_stage_surface_while_descending() )
         {
@@ -847,7 +847,7 @@ finish_common_action:
         if (advance_frame_and_dispatch())
           set_action(9);
         break;
-      case 159:
+      case FighterStandingWrongStanceGuardFirst:
         resolve_stage_surface_landing_transition();
         if (velocity_x < 0.0f) {
           const float first_step = velocity_x + static_cast<double>(0.6f);
@@ -860,7 +860,7 @@ finish_common_action:
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
-      case 160:
+      case FighterStandingWrongStanceGuardFirst + 1:
         resolve_stage_surface_landing_transition();
         if (velocity_x < 0.0f) {
           const float first_step = velocity_x + static_cast<double>(0.6f);
@@ -873,7 +873,7 @@ finish_common_action:
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
-      case 161:
+      case FighterStandingWrongStanceGuardFirst + 2:
         resolve_stage_surface_landing_transition();
         if (velocity_x < 0.0f) {
           const float first_step = velocity_x + static_cast<double>(0.6f);
@@ -886,7 +886,7 @@ finish_common_action:
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
-      case 162:
+      case FighterStandingWrongStanceGuardFirst + 3:
         resolve_stage_surface_landing_transition();
         if (velocity_x < 0.0f) {
           const float first_step = velocity_x + static_cast<double>(0.6f);
@@ -899,7 +899,7 @@ finish_common_action:
         if (advance_frame_and_dispatch())
           set_action(0);
         break;
-      case 163:
+      case FighterCrouchingWrongStanceGuardFirst:
         resolve_stage_surface_landing_transition();
         if (velocity_x < 0.0f) {
           v107 = velocity_x + 0.6000000238418579;
@@ -912,7 +912,7 @@ finish_common_action:
         if (advance_frame_and_dispatch())
           set_action(2);
         break;
-      case 164:
+      case FighterCrouchingWrongStanceGuardFirst + 1:
         resolve_stage_surface_landing_transition();
         if (velocity_x < 0.0f) {
           v109 = velocity_x + 0.6000000238418579;
@@ -925,7 +925,7 @@ finish_common_action:
         if (advance_frame_and_dispatch())
           set_action(2);
         break;
-      case 165:
+      case FighterCrouchingWrongStanceGuardFirst + 2:
         resolve_stage_surface_landing_transition();
         if (velocity_x < 0.0f) {
           v111 = velocity_x + 0.6000000238418579;
@@ -938,7 +938,7 @@ finish_common_action:
         if (advance_frame_and_dispatch())
           set_action(2);
         break;
-      case 166:
+      case FighterCrouchingWrongStanceGuardFirst + 3:
         resolve_stage_surface_landing_transition();
         if (velocity_x < 0.0f) {
           v113 = velocity_x + 0.6000000238418579;

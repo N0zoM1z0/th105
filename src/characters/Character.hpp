@@ -255,9 +255,15 @@ int __cdecl selector_random_roll(int limit);
 int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object);
 enum FighterReactionActionRange {
     FighterHitReactionFirst = 50,
-    FighterGuardOrRecoveryFirst = 150,
-    FighterGroundGuardLast = 157,
+    FighterGroundGuardCrush = 143,
+    FighterAirGuardCrush = 145,
+    FighterStandingGuardFirst = 150,
+    FighterCrouchingGuardFirst = 154,
     FighterAirGuard = 158,
+    FighterStandingWrongStanceGuardFirst = 159,
+    FighterCrouchingWrongStanceGuardFirst = 163,
+    FighterGuardOrRecoveryFirst = FighterStandingGuardFirst,
+    FighterGroundGuardLast = FighterCrouchingGuardFirst + 3,
     FighterGuardOrRecoveryEnd = 200,
     FighterAirRecoverForward = 180,
     FighterAirRecoverBackward = 181,

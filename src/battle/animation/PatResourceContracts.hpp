@@ -160,14 +160,14 @@ public:
     unsigned short target_guard_hitstop;
     short hit_card_gain;
     unsigned short guard_card_gain;
-    unsigned short action_code;
-    unsigned short alternate_action_code;
+    unsigned short airborne_hit_action; // Also read for terminal hit reactions.
+    unsigned short ground_hit_action_override;
     // +0x3A..+0x3B are natural alignment padding and are not copy members.
     float target_hit_velocity_x;
     float target_hit_velocity_y;
     short indexed_event;
     unsigned short effect;
-    signed char action_offset;
+    signed char reaction_action_offset; // Added to the fallback hit or ground-guard action base.
     unsigned char owner_combo_modifier_bits; // ORed into the attacker's combo mask after hit scaling.
     // +0x4A..+0x4B are natural alignment padding and are not copy members.
     unsigned state_flags;

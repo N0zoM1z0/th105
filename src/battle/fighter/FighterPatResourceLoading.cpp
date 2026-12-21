@@ -19,7 +19,9 @@ namespace th105 {
 const char *__cdecl character_key_to_name(int character_key);
 
 typedef char PatActionOffsetAndOwnerFlags[
-    offsetof(PatRecord88, action_offset) == 0x48 &&
+    offsetof(PatRecord88, airborne_hit_action) == 0x36 &&
+    offsetof(PatRecord88, ground_hit_action_override) == 0x38 &&
+    offsetof(PatRecord88, reaction_action_offset) == 0x48 &&
     offsetof(PatRecord88, owner_combo_modifier_bits) == 0x49 ? 1 : -1];
 
 // PatGroup occupies a full deque block; these are the checked iterator's
@@ -186,8 +188,8 @@ void Character::load_pat_data_and_palette_resources()
             read_file_buffer(file.reader, &frame.target_guard_hitstop, 2);
             read_file_buffer(file.reader, &frame.hit_card_gain, 2);
             read_file_buffer(file.reader, &frame.guard_card_gain, 2);
-            read_file_buffer(file.reader, &frame.action_code, 2);
-            read_file_buffer(file.reader, &frame.alternate_action_code, 2);
+            read_file_buffer(file.reader, &frame.airborne_hit_action, 2);
+            read_file_buffer(file.reader, &frame.ground_hit_action_override, 2);
             read_file_buffer(file.reader, &value, 2);
             frame.target_hit_velocity_x = static_cast<float>(static_cast<double>(value) / 100.0);
             read_file_buffer(file.reader, &value, 2);
@@ -196,7 +198,7 @@ void Character::load_pat_data_and_palette_resources()
             read_file_buffer(file.reader, &frame.effect, 2);
             // The file stores a word here, then a separate combo-modifier byte.
             read_file_buffer(file.reader, reinterpret_cast<unsigned char *>(&frame) +
-                             offsetof(PatRecord88, action_offset), 2);
+                             offsetof(PatRecord88, reaction_action_offset), 2);
             read_file_buffer(file.reader, &frame.owner_combo_modifier_bits, 1);
             read_file_buffer(file.reader, &frame.state_flags, 4);
             read_file_buffer(file.reader, &frame.attack_flags, 4);

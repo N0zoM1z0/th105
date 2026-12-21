@@ -50,7 +50,7 @@ apply_hit_reaction_gain:
 threshold_done:
 
     int selected_action = -1;
-    signed char action_bias = frame->action_offset;
+    signed char action_bias = frame->reaction_action_offset;
     if (fighter->hit_reaction_points >= HitReactionThreshold) {
         candidate->attack_state.collision_result = CollisionHitConfirm;
         fighter->hit_reaction_points = 0;
@@ -77,11 +77,11 @@ threshold_done:
         }
 
         if (fighter->attack_state.health <= 0 || fighter->limit >= 100) {
-            unsigned short action = frame->action_code;
+            unsigned short action = frame->airborne_hit_action;
             selected_action = action == 0x46 ? 0x47 : action;
         } else if (static_cast<signed char>(is_y_at_or_below_stage_surface(fighter)) != 0 &&
                    (fighter->attack_state.collision_frame->state_flags & PatUseAirborneReaction) == 0) {
-            unsigned short action = frame->alternate_action_code;
+            unsigned short action = frame->ground_hit_action_override;
             if (action != 0) {
                 if (boosted_path) {
                     if (action == 0x47) selected_action = 0x4a;
@@ -100,7 +100,7 @@ threshold_done:
                 selected_action = static_cast<unsigned short>(action_bias + 0x3e);
             }
         } else {
-            unsigned short action = frame->action_code;
+            unsigned short action = frame->airborne_hit_action;
             if (action != 0) {
                 if (boosted_path) {
                     if (action == 0x47) selected_action = 0x4a;
@@ -182,8 +182,8 @@ action_decided:
         if (fighter->attack_state.health <= 0) {
             fighter->attack_state.health = 0;
             on_fighter_defeated(fighter);
-            selected_action = frame->action_code == 0x46 ? 0x47 :
-                frame->action_code;
+            selected_action = frame->airborne_hit_action == 0x46 ? 0x47 :
+                frame->airborne_hit_action;
         }
     }
 

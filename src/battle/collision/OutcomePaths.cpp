@@ -154,58 +154,66 @@ bool CBattleManagerBase::resolve_guard(
         return false;
     case GuardStanding:
         if (apply_matched_guard(candidate, fighter)) {
-            set_fighter_action(fighter, 0x8f);
+            set_fighter_action(fighter, FighterGroundGuardCrush);
             reset_fighter_action_scratch_after_outcome(fighter);
             return true;
         }
         set_fighter_action(
             fighter,
-            static_cast<short>(candidate->attack_state.prepared_frame->action_offset + 0x96));
+            static_cast<short>(
+                candidate->attack_state.prepared_frame->reaction_action_offset +
+                FighterStandingGuardFirst));
         // The common non-case cleanup is the physical fallthrough here.
     default:
         reset_fighter_action_scratch_after_outcome(fighter);
         return true;
     case GuardCrouching:
         if (apply_matched_guard(candidate, fighter))
-            set_fighter_action(fighter, 0x8f);
+            set_fighter_action(fighter, FighterGroundGuardCrush);
         else
             set_fighter_action(
                 fighter,
-                static_cast<short>(candidate->attack_state.prepared_frame->action_offset + 0x9a));
+                static_cast<short>(
+                    candidate->attack_state.prepared_frame->reaction_action_offset +
+                    FighterCrouchingGuardFirst));
         reset_fighter_action_scratch_after_outcome(fighter);
         return true;
     case GuardAirborne:
         if (apply_matched_guard(candidate, fighter))
-            set_fighter_action(fighter, 0x91);
+            set_fighter_action(fighter, FighterAirGuardCrush);
         else
             set_fighter_action(fighter, FighterAirGuard);
         reset_fighter_action_scratch_after_outcome(fighter);
         return true;
     case GuardStandingWrongStance:
         if (apply_wrong_stance_guard(candidate, fighter))
-            set_fighter_action(fighter, 0x8f);
+            set_fighter_action(fighter, FighterGroundGuardCrush);
         else
             set_fighter_action(
                 fighter,
-                static_cast<short>(candidate->attack_state.prepared_frame->action_offset + 0x9f));
+                static_cast<short>(
+                    candidate->attack_state.prepared_frame->reaction_action_offset +
+                    FighterStandingWrongStanceGuardFirst));
         reset_fighter_action_scratch_after_outcome(fighter);
         return true;
     case GuardCrouchingWrongStance:
         if (apply_wrong_stance_guard(candidate, fighter))
-            set_fighter_action(fighter, 0x8f);
+            set_fighter_action(fighter, FighterGroundGuardCrush);
         else
             set_fighter_action(
                 fighter,
-                static_cast<short>(candidate->attack_state.prepared_frame->action_offset + 0xa3));
+                static_cast<short>(
+                    candidate->attack_state.prepared_frame->reaction_action_offset +
+                    FighterCrouchingWrongStanceGuardFirst));
         reset_fighter_action_scratch_after_outcome(fighter);
         return true;
     case GuardWithoutActionChange:
         if (!apply_matched_guard(candidate, fighter))
             return true;
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter)))
-            set_fighter_action(fighter, 0x8f);
+            set_fighter_action(fighter, FighterGroundGuardCrush);
         else
-            set_fighter_action(fighter, 0x91);
+            set_fighter_action(fighter, FighterAirGuardCrush);
         return true;
     }
 }
