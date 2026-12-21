@@ -32,7 +32,7 @@ bool SceneRenderCluster::advance_timeline()
 
     for (SceneTimelineEntries::iterator it = values.begin();
          it != values.end();) {
-        if (smoothed_elapsed_ms < it->start)
+        if (smoothed_elapsed_ms < it->start_ms)
             break;
 
         if (it->command_id == TimelineNotify) {
@@ -43,67 +43,67 @@ bool SceneRenderCluster::advance_timeline()
             switch (it->command_id) {
             case TimelineTranslateX:
                 interpolate_scene_float(
-                    &object->translate_x, &object->translate_secondary_x,
+                    &object->translate_x, &object->translate_base_x,
                     &*it,
                     smoothed_elapsed_ms);
                 break;
             case TimelineTranslateY:
                 interpolate_scene_float(
-                    &object->translate_y, &object->translate_secondary_y,
+                    &object->translate_y, &object->translate_base_y,
                     &*it,
                     smoothed_elapsed_ms);
                 break;
             case TimelineRed:
                 interpolate_scene_byte(
-                    &object->red, &object->color_57,
+                    &object->red, &object->red_base,
                     &*it,
                     smoothed_elapsed_ms);
                 break;
             case TimelineGreen:
                 interpolate_scene_byte(
-                    &object->green, &object->color_59,
+                    &object->green, &object->green_base,
                     &*it,
                     smoothed_elapsed_ms);
                 break;
             case TimelineBlue:
                 interpolate_scene_byte(
-                    &object->blue, &object->color_5b,
+                    &object->blue, &object->blue_base,
                     &*it,
                     smoothed_elapsed_ms);
                 break;
             case TimelineUvWidth:
                 interpolate_scene_float(
-                    &object->uv_width, &object->uv_secondary_width,
+                    &object->uv_width, &object->uv_base_width,
                     &*it,
                     smoothed_elapsed_ms);
                 break;
             case TimelineUvHeight:
                 interpolate_scene_float(
-                    &object->uv_height, &object->uv_secondary_height,
+                    &object->uv_height, &object->uv_base_height,
                     &*it,
                     smoothed_elapsed_ms);
                 break;
             case TimelineAlpha:
                 interpolate_scene_byte(
-                    &object->alpha, &object->flag_55,
+                    &object->alpha, &object->alpha_base,
                     &*it,
                     smoothed_elapsed_ms);
                 break;
             case TimelineScaleX:
                 interpolate_scene_float(
-                    &object->scale_x, &object->scale_secondary_x,
+                    &object->scale_x, &object->scale_base_x,
                     &*it,
                     smoothed_elapsed_ms);
                 break;
             case TimelineScaleY:
                 interpolate_scene_float(
-                    &object->scale_y, &object->scale_secondary_y,
+                    &object->scale_y, &object->scale_base_y,
                     &*it,
                     smoothed_elapsed_ms);
                 break;
             case TimelineRotate:
                 interpolate_scene_float(
-                    &object->rotation_z, &object->rotation_secondary_z,
+                    &object->rotation_z, &object->rotation_base_z,
                     &*it,
                     smoothed_elapsed_ms);
                 break;
@@ -112,7 +112,7 @@ bool SceneRenderCluster::advance_timeline()
             }
         }
 
-        if (smoothed_elapsed_ms >= it->end)
+        if (smoothed_elapsed_ms >= it->end_ms)
             it = values.erase(it);
         else
             ++it;
@@ -120,7 +120,7 @@ bool SceneRenderCluster::advance_timeline()
 
     for (std::list<RenderTimelineEntry>::iterator it = records.begin();
          it != records.end(); ++it)
-        it->frame = smoothed_elapsed_ms / static_cast<unsigned int>(it->duration);
+        it->frame_number = smoothed_elapsed_ms / static_cast<unsigned int>(it->frame_interval_ms);
 
     return true;
 }

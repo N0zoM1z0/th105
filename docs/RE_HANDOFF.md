@@ -39,11 +39,16 @@ The [opening/ending timeline clock](SEMANTIC_HISTORY.md#the-opening-and-ending-t
 now names the tempo anchors, smoothed time, and shared update. See
 `build/semantic/scene-timeline-clock-*` for the loader, EH, and native call checks.
 
-Next, trace the paired interpolation fields in `RenderTimelineEntry`
-from the script loader through the interpolation helpers and draw.
-Use the [semantic index](SEMANTIC_INDEX.md) for earlier owners and
-the [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
-for the remaining repository-wide review.
+[Timeline interpolation](SEMANTIC_HISTORY.md#timeline-interpolation-keeps-the-displayed-value-separate-from-its-base)
+now distinguishes displayed values from their committed bases. See
+`build/semantic/timeline-interpolation-*`.
+
+Next, trace the timeline's picture list, lookup map, interpolation
+queue, and script through `SceneRenderClusterCleanup.cpp`. Retire
+obsolete views only after verifying the real owners. Use the
+[semantic index](SEMANTIC_INDEX.md) and the
+[completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for the
+remaining repository-wide review.
 
 ## Boundaries to retain
 

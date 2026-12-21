@@ -1,34 +1,44 @@
 // JP1.06a scene interpolation. Easing is a real member call preserving ECX.
 #include "SceneInterpolationRuntime.hpp"
+
 namespace th105 {
 
 void SceneRenderCluster::interpolate_scene_byte(
-    unsigned char *output,unsigned char *current,const SceneInterpolationEntry24 *entry,unsigned elapsed)
+    unsigned char *output, unsigned char *base,
+    const SceneInterpolationEntry24 *entry, unsigned elapsed_ms)
 {
-    if(elapsed>=entry->end || entry->start==entry->end) {
-        unsigned char value=entry->target.byte_0c;
-        *output=value;
-        *current=value;
-    } else if(elapsed<=entry->start) {
-        *output=*current;
+    if (elapsed_ms >= entry->end_ms || entry->start_ms == entry->end_ms) {
+        unsigned char value = entry->target.channel_low_byte;
+        *output = value;
+        *base = value;
+    } else if (elapsed_ms <= entry->start_ms) {
+        *output = *base;
     } else {
-        // One expression, current value first: VC8 then keeps the start in
-        // EDI and loads the current pointer straight into EBX.
-        *output=static_cast<unsigned char>(*current+(static_cast<int>(entry->target.uint_0c)-*current)*apply_easing(entry->easing,static_cast<float>(elapsed-entry->start)/static_cast<float>(entry->end-entry->start)));
+        // Interpolate against the full signed target. Only the endpoint store
+        // takes its low byte directly. Keep the base read first for VC8.
+        *output = static_cast<unsigned char>(*base +
+            (static_cast<int>(entry->target.channel_word) - *base) *
+            apply_easing(entry->easing,
+                static_cast<float>(elapsed_ms - entry->start_ms) /
+                static_cast<float>(entry->end_ms - entry->start_ms)));
     }
 }
+
 void SceneRenderCluster::interpolate_scene_float(
-    float *output,float *current,const SceneInterpolationEntry24 *entry,unsigned elapsed)
+    float *output, float *base,
+    const SceneInterpolationEntry24 *entry, unsigned elapsed_ms)
 {
-    if(elapsed>=entry->end || entry->start==entry->end) {
-        float value=entry->target.float_0c;
-        *output=value;
-        *current=value;
-    } else if(elapsed<=entry->start) {
-        *output=*current;
+    if (elapsed_ms >= entry->end_ms || entry->start_ms == entry->end_ms) {
+        float value = entry->target.scalar;
+        *output = value;
+        *base = value;
+    } else if (elapsed_ms <= entry->start_ms) {
+        *output = *base;
     } else {
-        float progress=static_cast<float>(elapsed-entry->start)/static_cast<float>(entry->end-entry->start);
-        *output=(entry->target.float_0c-*current)*apply_easing(entry->easing,progress)+*current;
+        float progress = static_cast<float>(elapsed_ms - entry->start_ms) /
+                         static_cast<float>(entry->end_ms - entry->start_ms);
+        *output = (entry->target.scalar - *base) * apply_easing(entry->easing, progress) + *base;
     }
 }
-}
+
+} // namespace th105

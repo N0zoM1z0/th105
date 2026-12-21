@@ -6426,3 +6426,21 @@ proof and both the loader and Ending update EH comparisons passed.
 The native link preserved the Opening and Ending call edges to the
 shared method and had no unmatched bodies after normalization.
 See `build/semantic/scene-timeline-clock-*`.
+
+### Timeline interpolation keeps the displayed value separate from its base
+
+The byte and float helpers at `0x004501B0` and `0x00450290` read the
+base value while a segment is in progress and write only the displayed
+value. On completion, or for a zero-length segment, they commit the
+endpoint to both fields. The renderer at `0x00450EA0` consumes the
+displayed transform and ARGB values, not the base.
+
+The byte helper uses the full signed DWORD target in its easing
+expression; at completion it reads only the low byte. The loader
+still stores the original DWORD. Picture frame selection divides
+the smoothed timeline clock by the frame interval, then wraps the
+frame number by the sprite count on draw.
+
+Five direct units matched all six functions. The update and loader
+envelopes, loader cleanup/EH, and owned list entry construction all
+matched. See `build/semantic/timeline-interpolation-*`.

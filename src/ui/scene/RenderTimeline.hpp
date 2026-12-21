@@ -19,23 +19,24 @@ struct RenderTimelineEntry {
     float scale_x;
     float scale_y;
     float rotation_z;
-    float translate_secondary_x;
-    float translate_secondary_y;
-    float uv_secondary_width;
-    float uv_secondary_height;
+    // Base values are committed at segment endpoints, not updated on each draw.
+    float translate_base_x;
+    float translate_base_y;
+    float uv_base_width;
+    float uv_base_height;
     unsigned char alpha;
-    unsigned char flag_55;
-    unsigned char red, color_57;
-    unsigned char green, color_59;
-    unsigned char blue, color_5b;
-    float scale_secondary_x;
-    float scale_secondary_y;
-    float rotation_secondary_z;
+    unsigned char alpha_base;
+    unsigned char red, red_base;
+    unsigned char green, green_base;
+    unsigned char blue, blue_base;
+    float scale_base_x;
+    float scale_base_y;
+    float rotation_base_z;
     int blend_mode;
     int sampler_one;
     int sampler_two;
-    unsigned frame;
-    int duration;
+    unsigned frame_number;
+    int frame_interval_ms;
 
     RenderTimelineEntry();
     ~RenderTimelineEntry();
@@ -58,14 +59,18 @@ typedef char RenderTimelineEntry_translate_offset[
 typedef char RenderTimelineEntry_alpha_offset[
     offsetof(RenderTimelineEntry, alpha) == 0x54 ? 1 : -1];
 typedef char RenderTimelineEntry_color_offsets[
+    offsetof(RenderTimelineEntry, alpha_base) == 0x55 &&
     offsetof(RenderTimelineEntry, red) == 0x56 &&
+    offsetof(RenderTimelineEntry, red_base) == 0x57 &&
     offsetof(RenderTimelineEntry, green) == 0x58 &&
+    offsetof(RenderTimelineEntry, green_base) == 0x59 &&
     offsetof(RenderTimelineEntry, blue) == 0x5a &&
-    offsetof(RenderTimelineEntry, color_5b) == 0x5b ? 1 : -1];
+    offsetof(RenderTimelineEntry, blue_base) == 0x5b ? 1 : -1];
 typedef char RenderTimelineEntry_blend_offset[
     offsetof(RenderTimelineEntry, blend_mode) == 0x68 ? 1 : -1];
 typedef char RenderTimelineEntry_frame_offset[
-    offsetof(RenderTimelineEntry, frame) == 0x74 ? 1 : -1];
+    offsetof(RenderTimelineEntry, frame_number) == 0x74 &&
+    offsetof(RenderTimelineEntry, frame_interval_ms) == 0x78 ? 1 : -1];
 typedef char RenderTimelineList_entries_offset[
     offsetof(RenderTimelineList, entries) == 0x58 ? 1 : -1];
 

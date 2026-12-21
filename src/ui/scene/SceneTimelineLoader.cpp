@@ -70,13 +70,13 @@ bool SceneRenderCluster::load_script(const char *path)
             if(objects.find(c->arg0)==objects.end()) break;
             event.command_id=command->command_id;
             event.object_id=c->arg0;
-            event.start=static_cast<unsigned>(
+            event.start_ms=static_cast<unsigned>(
                 (c->arg1-static_cast<float>(tempo_anchor_beat))*60000.0/
                 static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms));
-            event.end=static_cast<unsigned>(
+            event.end_ms=static_cast<unsigned>(
                 (c->arg1+c->arg2-static_cast<float>(tempo_anchor_beat))*60000.0/
                 static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms));
-            event.target.float_0c=c->arg3;
+            event.target.scalar=c->arg3;
             event.easing=c->arg4;
             values.insert(event);
             break;
@@ -87,13 +87,13 @@ bool SceneRenderCluster::load_script(const char *path)
             if(objects.find(c->arg0)==objects.end()) break;
             event.command_id=command->command_id;
             event.object_id=c->arg0;
-            event.start=static_cast<unsigned>(
+            event.start_ms=static_cast<unsigned>(
                 (c->arg1-static_cast<float>(tempo_anchor_beat))*60000.0/
                 static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms));
-            event.end=static_cast<unsigned>(
+            event.end_ms=static_cast<unsigned>(
                 (c->arg1+c->arg2-static_cast<float>(tempo_anchor_beat))*60000.0/
                 static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms));
-            event.target.uint_0c=c->arg3;
+            event.target.channel_word=c->arg3;
             event.easing=c->arg4;
             values.insert(event);
             break;
@@ -101,14 +101,14 @@ bool SceneRenderCluster::load_script(const char *path)
         case TimelineFrameInterval: {
             TCommand2<int,int> *c=static_cast<TCommand2<int,int> *>(command);
             std::map<int,RenderTimelineEntry *>::iterator found=objects.find(c->arg0);
-            if(found!=objects.end()) found->second->duration=c->arg1;
+            if(found!=objects.end()) found->second->frame_interval_ms=c->arg1;
             break;
         }
         case TimelineNotify: {
             unsigned time=(static_cast<unsigned>(static_cast<TCommand1<int> *>(command)->arg0)-tempo_anchor_beat)*60000u/static_cast<unsigned>(bpm)+tempo_anchor_ms;
             event.command_id=TimelineNotify;
-            event.start=time;
-            event.end=time;
+            event.start_ms=time;
+            event.end_ms=time;
             values.insert(event);
             break;
         }
