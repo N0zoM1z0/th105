@@ -55,7 +55,9 @@ struct MatchSetup {
     unsigned char unknown_06[2];
     Side sides[2];
     unsigned seed_48;
-    unsigned char random[3];
+    // Restore the Random menu choices after the resolved IDs have been used.
+    unsigned char character_was_random[2];
+    unsigned char stage_was_random;
 };
 
 typedef char MatchSetupSide_size_must_be_0x20[
@@ -64,8 +66,9 @@ typedef char MatchSetupSide_category_offset[
     offsetof(MatchSetup::Side, fighter_category) == 0x06 ? 1 : -1];
 typedef char MatchSetup_deck_starts_at_0x08[
     offsetof(MatchSetup::Side, deck) == 0x08 ? 1 : -1];
-typedef char MatchSetup_random_starts_at_0x4c[
-    offsetof(MatchSetup, random) == 0x4c ? 1 : -1];
+typedef char MatchSetup_random_choice_offsets[
+    offsetof(MatchSetup, character_was_random) == 0x4c &&
+    offsetof(MatchSetup, stage_was_random) == 0x4e ? 1 : -1];
 typedef char MatchSetup_size_must_be_0x50[
     sizeof(MatchSetup) == 0x50 ? 1 : -1];
 

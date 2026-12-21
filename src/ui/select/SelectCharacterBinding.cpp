@@ -8,7 +8,7 @@ void CSelect::bind_character(int side,int character)
     g_title_resource_manager.release_title_resource_handle(portrait_textures[side]);
     portrait_textures[side]=0;
     selected_effects[side]=0;
-    if(character!=15) {
+    if (character != RANDOM_CHARACTER_ID) {
         char path[260];
         unsigned width,height;
         wsprintfA(path,select_character_portrait_format,character_key_to_name(character));

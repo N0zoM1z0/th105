@@ -58,7 +58,13 @@ public:
   SELECT_CHARACTERS = 0,
   SELECT_STAGE = 1
  };
- enum { ALTERNATE_BGM_CONTROL = 2 };
+ enum {
+  ALTERNATE_BGM_CONTROL = 2,
+  RANDOM_STAGE_ROW = 0,
+  RANDOM_CHARACTER_ID = 15,
+  BASE_ROSTER_SIZE = 13,
+  FULL_ROSTER_SIZE = 15
+ };
 
  int selection_page;
  MatchSetup *setup;

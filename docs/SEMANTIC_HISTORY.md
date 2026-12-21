@@ -7152,3 +7152,27 @@ import's lock cleanup. The native link matched all 6,796 normalized
 bodies and retained nine inlined deck accesses across five callers. In Wine, both builds saved the edited roster
 deck and preserved five seeded trailing slots with lengths 1–5; the
 resulting files matched byte for byte. See `build/semantic/saved-decks-*`.
+
+### Select remembers Random choices after resolving match IDs
+
+`MatchSetup+0x4C/+0x4D` remember whether each fighter came from Random;
+`+0x4E` remembers the stage row choice. `prepare_title_match_mode`
+(`0x0043B8F0`) starts with explicit fighters and the Random stage row.
+`CSelect::update_stage` (`0x00420560`) replaces the Random fighter ID 15
+with a real roster ID before match setup, while recording the choice in
+the separate byte. Its stage row zero chooses a real stage and BGM.
+Arcade confirms only player one in `update_characters` (`0x0041FC90`).
+
+On entry (`0x00421120`), Select uses those bytes to restore the Random
+fighter cell or leave the stage cursor at row zero. When the bytes are
+clear it searches for the recorded character and stage IDs and restores
+the BGM choice. The render and portrait binding paths distinguish ID 15
+from real characters. Replay setup records the resolved IDs, not these
+menu flags.
+
+Six affected units matched byte for byte. The scoped native link matched
+all 6,796 normalized bodies; code, data and relocation sections were
+unchanged. Original and rebuilt Wine VS COM both resolved Random choices
+into playable IDs, restored Random on return, then cleared the flags and
+restored the explicit row after a second match. The sampled random fighter
+IDs need not match between runs. See `build/semantic/select-random-choices-*`.

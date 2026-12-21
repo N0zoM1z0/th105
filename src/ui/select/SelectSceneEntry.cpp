@@ -55,22 +55,22 @@ void CSelect::on_scene_enter(int previous_scene)
     character_confirmed[0]=0;
     character_confirmed[1]=0;
     selection_page=SELECT_CHARACTERS;
-    for(int side=0;side<2;++side) {
-        if(setup->random[side]) {
-            cursors[side].horizontal.selection=3;
-            cursors[side].vertical.selection=3;
-            setup->sides[side].character_key_00=15;
+    for (int side = 0; side < 2; ++side) {
+        if (setup->character_was_random[side]) {
+            cursors[side].horizontal.selection = 3;
+            cursors[side].vertical.selection = 3;
+            setup->sides[side].character_key_00 = RANDOM_CHARACTER_ID;
         } else {
-            for(int index=0;index<15;++index) {
-                if(setup->sides[side].character_key_00==select_character_grid_ids[index]) {
-                    cursors[side].horizontal.selection=index%4;
-                    cursors[side].vertical.selection=index/4;
+            for (int cell = 0; cell < FULL_ROSTER_SIZE; ++cell) {
+                if (setup->sides[side].character_key_00 == select_character_grid_ids[cell]) {
+                    cursors[side].horizontal.selection = cell % 4;
+                    cursors[side].vertical.selection = cell / 4;
                     break;
                 }
             }
         }
     }
-    if(!setup->random[2]) {
+    if (!setup->stage_was_random) {
         for(int i=0;i<stage_choice_count;++i) {
             if(stage_ids[i]==setup->stage) {
                 stage_cursor.selection=i;

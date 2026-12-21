@@ -173,10 +173,15 @@ now distinguish the optional copy from the borrowed result. The twenty
 file slots survive a save, but the roster only picks from the first
 fifteen. See `build/semantic/saved-decks-*`.
 
-Next, separate the two random-character choices and the random-stage
-choice in `MatchSetup`. Trace how Select restores those choices after a
-match whose actual character and stage IDs have already been resolved.
-Use the [semantic index](SEMANTIC_INDEX.md) and the
+[Select's Random choices](SEMANTIC_HISTORY.md#select-remembers-random-choices-after-resolving-match-ids)
+now distinguish the two character flags from the stage flag. A VS COM
+round trip restored both Random and explicit choices. See
+`build/semantic/select-random-choices-*`.
+
+Next, distinguish the replay header's serialized match count from the
+recorded endpoint and current playback index. Check which queue operations
+hold `ReplayStorage`'s critical section and where playback tests for the
+last match. Use the [semantic index](SEMANTIC_INDEX.md) and the
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 remaining repository-wide review.
 

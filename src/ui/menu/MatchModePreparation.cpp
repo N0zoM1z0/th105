@@ -18,11 +18,11 @@ extern unsigned g_session_setup_option;
 void __cdecl prepare_title_match_mode(int mode, int option)
 {
     g_match_setup.sides[1].character_key_00 = 1;
-    g_match_setup.random[2] = 1;
+    g_match_setup.stage_was_random = 1;
     g_match_setup.sides[0].character_key_00 = 0;
     g_match_setup.stage = 0;
-    g_match_setup.random[0] = 0;
-    g_match_setup.random[1] = 0;
+    g_match_setup.character_was_random[0] = 0;
+    g_match_setup.character_was_random[1] = 0;
     g_game_mode = static_cast<GameMode>(mode);
     g_session_setup_option = option;
     g_selected_inputs[0] = 0;

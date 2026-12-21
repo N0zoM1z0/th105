@@ -34,22 +34,22 @@ int CSelect::update_stage()
         return 3;
     }
     if (stage_input.hold.buttons[0] == 1) {
-        if (stage_cursor.selection)
-            setup->random[2] = 0;
+        if (stage_cursor.selection != RANDOM_STAGE_ROW)
+            setup->stage_was_random = 0;
         else
-            setup->random[2] = 1;
-        for (int i = 0; i < 2; ++i) {
-            if (setup->sides[i].character_key_00 == 15) {
+            setup->stage_was_random = 1;
+        for (int side = 0; side < 2; ++side) {
+            if (setup->sides[side].character_key_00 == RANDOM_CHARACTER_ID) {
                 if (bonus_characters_locked)
-                    setup->sides[i].character_key_00 = selector_random_roll(13);
+                    setup->sides[side].character_key_00 = selector_random_roll(BASE_ROSTER_SIZE);
                 else
-                    setup->sides[i].character_key_00 = selector_random_roll(15);
-                setup->random[i] = 1;
+                    setup->sides[side].character_key_00 = selector_random_roll(FULL_ROSTER_SIZE);
+                setup->character_was_random[side] = 1;
             } else {
-                setup->random[i] = 0;
+                setup->character_was_random[side] = 0;
             }
         }
-        if (stage_cursor.selection) {
+        if (stage_cursor.selection != RANDOM_STAGE_ROW) {
             setup->stage = static_cast<signed char>(stage_ids[stage_cursor.selection]);
             if (bgm_cursor.selection)
                 setup->bgm_id = static_cast<signed char>(alternate_bgm_ids[stage_cursor.selection]);
