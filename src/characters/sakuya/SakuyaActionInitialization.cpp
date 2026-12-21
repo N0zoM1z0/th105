@@ -30,7 +30,7 @@ void Sakuya::finalize_action()
     case 303:
     case 321:
     case 322:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -40,13 +40,13 @@ void Sakuya::finalize_action()
     case 302:
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         work_flag_0 = 1;
         return;
 
     case 304:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.remaining_hits = 2;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -59,7 +59,7 @@ void Sakuya::finalize_action()
             velocity_x = 12.5f;
         }
         acceleration_y = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         return;
@@ -96,7 +96,7 @@ void Sakuya::finalize_action()
         return;
 
     case 320:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         return;
@@ -127,7 +127,7 @@ void Sakuya::finalize_action()
 
     case 408:
         velocity_x = 12.5f;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         attack_state.collision_result = 0;
         velocity_y = 0;
@@ -135,7 +135,7 @@ void Sakuya::finalize_action()
         return;
 
     case 409:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         acceleration_y = 0.35f;
         work_short_0 = 0;
         attack_state.collision_result = 0;
@@ -198,7 +198,7 @@ void Sakuya::finalize_action()
         if (velocity_x < 12.5) {
             velocity_x = 12.5f;
         }
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -210,7 +210,7 @@ void Sakuya::finalize_action()
         zero_velocity_acceleration();
         attack_state.remaining_hits = 4;
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         return;
 
@@ -219,7 +219,7 @@ void Sakuya::finalize_action()
         zero_velocity_acceleration();
         attack_state.remaining_hits = 5;
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         return;
 
@@ -229,7 +229,7 @@ void Sakuya::finalize_action()
         velocity_y *= 0.25;
         attack_state.remaining_hits = 4;
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         return;
 
@@ -239,7 +239,7 @@ void Sakuya::finalize_action()
         velocity_y *= 0.25;
         attack_state.remaining_hits = 5;
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         return;
 
@@ -247,7 +247,7 @@ void Sakuya::finalize_action()
         attack_state.skill_index = 0;
         zero_velocity_acceleration();
         velocity_x = 10.0f;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         velocity_y = 10.0f;
         work_short_0 = 0;
         attack_state.remaining_hits = 1;
@@ -260,7 +260,7 @@ void Sakuya::finalize_action()
         attack_state.skill_index = 4;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
@@ -269,7 +269,7 @@ void Sakuya::finalize_action()
         attack_state.skill_index = 1;
         zero_velocity_acceleration();
         work_float_0 = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         work_short_1 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
@@ -281,7 +281,7 @@ void Sakuya::finalize_action()
         attack_state.skill_index = 5;
         zero_velocity_acceleration();
         work_float_0 = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         work_short_1 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
@@ -416,7 +416,7 @@ void Sakuya::finalize_action()
     case 710:
     case 711:
         zero_velocity_acceleration();
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
 
     case 612:
@@ -448,7 +448,7 @@ void Sakuya::finalize_action()
         work_float_1 = 0;
         work_short_0 = 0;
         zero_velocity_acceleration();
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
 
     case 722:

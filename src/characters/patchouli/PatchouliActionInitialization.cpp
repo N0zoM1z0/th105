@@ -38,7 +38,7 @@ void Patchouli::finalize_action()
 
     case 300:
     case 301:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -47,11 +47,11 @@ void Patchouli::finalize_action()
         return;
 
     case 302:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         work_flag_0 = 1;
         return;
@@ -59,7 +59,7 @@ void Patchouli::finalize_action()
     case 303:
     case 321:
     case 322:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -67,7 +67,7 @@ void Patchouli::finalize_action()
         return;
 
     case 304:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -75,7 +75,7 @@ void Patchouli::finalize_action()
         return;
 
     case 305:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         velocity_x = 10.0f;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
@@ -120,7 +120,7 @@ void Patchouli::finalize_action()
     case 320:
         work_short_0 = 0;
         zero_velocity_acceleration();
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 3;
         return;
@@ -154,7 +154,7 @@ void Patchouli::finalize_action()
     case 408:
         velocity_y = 0;
         work_short_0 = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         velocity_x = 10.0f;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 3;
@@ -208,7 +208,7 @@ void Patchouli::finalize_action()
 
     case 418:
         velocity_x = 8.5f;
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -222,7 +222,7 @@ void Patchouli::finalize_action()
         work_flag_0 = 1;
         attack_state.skill_index = 0;
         zero_velocity_acceleration();
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
@@ -231,7 +231,7 @@ void Patchouli::finalize_action()
         attack_state.skill_index = 5;
         work_flag_0 = 1;
         zero_velocity_acceleration();
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
@@ -240,7 +240,7 @@ void Patchouli::finalize_action()
     case 521:
         attack_state.skill_index = 1;
         zero_velocity_acceleration();
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
@@ -251,7 +251,7 @@ void Patchouli::finalize_action()
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         return;
 
@@ -363,12 +363,12 @@ void Patchouli::finalize_action()
     case 606:
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
 
     case 607:
         zero_velocity_acceleration();
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
 
     case 610:
@@ -577,7 +577,7 @@ void Patchouli::finalize_action()
     case 701:
     case 702:
     case 703:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         return;

@@ -14,20 +14,20 @@ namespace th105 {
 
 __forceinline void Sakuya::idle_motion()
 {
-            if(!landing_slide)zero_velocity_acceleration();
+            if(!carry_dash_momentum)zero_velocity_acceleration();
             else {
                 if(velocity_x>0.0) {
                     velocity_x-=0.5;
                     if(velocity_x<0.0) {
                         zero_velocity_acceleration();
-                        landing_slide=0;
+                        carry_dash_momentum=0;
                     }
                 }
                 if(velocity_x<0.0) {
                     velocity_x+=0.5;
                     if(velocity_x>0.0) {
                         zero_velocity_acceleration();
-                        landing_slide=0;
+                        carry_dash_momentum=0;
                     }
                 }
             }
@@ -106,7 +106,7 @@ namespace th105 {
             case 0:
             {
                 resolve_stage_surface_landing_transition();
-                if(velocity_x==0.0)landing_slide=0;
+                if(velocity_x==0.0)carry_dash_momentum=0;
                 idle_motion();
                 break;
             }
@@ -146,7 +146,7 @@ namespace th105 {
             {
                 if(!sequence_index) {
                     resolve_stage_surface_landing_transition();
-                    if(!sequence_index&&!landing_slide)zero_velocity_acceleration();
+                    if(!sequence_index&&!carry_dash_momentum)zero_velocity_acceleration();
                 }
                 if(sequence_index>0) {
                     FALL_LAND();
@@ -156,14 +156,14 @@ namespace th105 {
                 velocity_x=0.0;
                 velocity_y=15.0;
                 acceleration_y=0.7f;
-                landing_slide=0;
+                carry_dash_momentum=0;
                 return;
             }
             case 7:
             {
                 if(!sequence_index) {
                     resolve_stage_surface_landing_transition();
-                    if(!sequence_index&&!landing_slide)zero_velocity_acceleration();
+                    if(!sequence_index&&!carry_dash_momentum)zero_velocity_acceleration();
                 }
                 if(sequence_index>0) {
                     FALL_LAND();
@@ -173,14 +173,14 @@ namespace th105 {
                 velocity_x=5.0;
                 velocity_y=15.0;
                 acceleration_y=0.7f;
-                landing_slide=0;
+                carry_dash_momentum=0;
                 return;
             }
             case 8:
             {
                 if(!sequence_index) {
                     resolve_stage_surface_landing_transition();
-                    if(!sequence_index&&!landing_slide)zero_velocity_acceleration();
+                    if(!sequence_index&&!carry_dash_momentum)zero_velocity_acceleration();
                 }
                 if(sequence_index>0) {
                     FALL_LAND();
@@ -190,7 +190,7 @@ namespace th105 {
                 velocity_x=-5.0;
                 velocity_y=15.0;
                 acceleration_y=0.7f;
-                landing_slide=0;
+                carry_dash_momentum=0;
                 return;
             }
             case 9:
@@ -297,7 +297,7 @@ namespace th105 {
             case 200:
             {
                 resolve_stage_surface_landing_transition();
-                landing_slide=1;
+                carry_dash_momentum=1;
                 if(velocity_x>11.0) {
                     velocity_x-=0.75;
                     if(velocity_x<11.0)velocity_x=11.0;
@@ -424,11 +424,11 @@ namespace th105 {
                 velocity_x-=0.5;
                 if(velocity_x<0.0) {
                     velocity_x=0.0;
-                    landing_slide=0;
+                    carry_dash_momentum=0;
                 }
                 if(advance_frame_and_dispatch()) {
                     set_action(0);
-                    landing_slide=0;
+                    carry_dash_momentum=0;
                 }
                 return;
             }
@@ -452,7 +452,7 @@ namespace th105 {
                 velocity_x=0.0;
                 velocity_y=20.0;
                 acceleration_y=0.7f;
-                landing_slide=0;
+                carry_dash_momentum=0;
                 emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
                 return;
             }
@@ -476,7 +476,7 @@ namespace th105 {
                 velocity_x=10.0;
                 velocity_y=15.0;
                 acceleration_y=0.7f;
-                landing_slide=0;
+                carry_dash_momentum=0;
                 emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
                 return;
             }
@@ -500,7 +500,7 @@ namespace th105 {
                 velocity_x=2.5;
                 velocity_y=20.0;
                 acceleration_y=0.7f;
-                landing_slide=0;
+                carry_dash_momentum=0;
                 emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
                 return;
             }
@@ -524,7 +524,7 @@ namespace th105 {
                 velocity_x=10.0;
                 velocity_y=15.0;
                 acceleration_y=0.7f;
-                landing_slide=0;
+                carry_dash_momentum=0;
                 emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
                 return;
             }
@@ -674,7 +674,7 @@ namespace th105 {
                     velocity_x=0.0;
                     velocity_y=20.0;
                     acceleration_y=0.7f;
-                    landing_slide=0;
+                    carry_dash_momentum=0;
                     emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
                 }
                 return;
@@ -699,7 +699,7 @@ namespace th105 {
                 velocity_x=10.0;
                 velocity_y=15.0;
                 acceleration_y=0.7f;
-                landing_slide=0;
+                carry_dash_momentum=0;
                 emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
                 return;
             }
@@ -724,7 +724,7 @@ namespace th105 {
                     velocity_x=-10.0;
                     velocity_y=15.0;
                     acceleration_y=0.7f;
-                    landing_slide=0;
+                    carry_dash_momentum=0;
                     emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
                 }
                 return;
@@ -732,7 +732,7 @@ namespace th105 {
             case 223:
             {
                 resolve_stage_surface_landing_transition();
-                landing_slide=1;
+                carry_dash_momentum=1;
                 advance_frame_and_dispatch();
                 if(sequence_index==1) {
                     if(!(sequence_time%5)) {
@@ -848,17 +848,17 @@ namespace th105 {
             {
                 resolve_stage_surface_landing_transition();
                 if(try_dispatch_directional_action_208_210(0))return;
-                if(static_cast<unsigned char>(landing_slide)) {
+                if(static_cast<unsigned char>(carry_dash_momentum)) {
                     velocity_x-=0.5;
                     if(velocity_x<0.0) {
                         velocity_x=0.0;
-                        landing_slide=0;
+                        carry_dash_momentum=0;
                     }
                 }
                 ADVANCE_TO(0);
                 if(!frame_timer&&frame_index==3) {
                     dispatch_indexed_event_member(27);
-                    landing_slide=0;
+                    carry_dash_momentum=0;
                 }
                 return;
             }
@@ -913,11 +913,11 @@ namespace th105 {
             {
                 resolve_stage_surface_landing_transition();
                 if(try_dispatch_directional_action_208_210(0))return;
-                if(static_cast<signed char>(landing_slide)>0) {
+                if(static_cast<signed char>(carry_dash_momentum)>0) {
                     velocity_x-=static_cast<double>(0.6f);
                     if(velocity_x<0.0) {
                         velocity_x=0.0;
-                        landing_slide=0;
+                        carry_dash_momentum=0;
                     }
                 }
                 ADVANCE_TO(2);
@@ -1110,7 +1110,7 @@ namespace th105 {
                 ADVANCE_TO(0);
                 if(!frame_timer&&frame_index==2) {
                     dispatch_indexed_event_member(28);
-                    landing_slide=0;
+                    carry_dash_momentum=0;
                 }
                 return;
             }
@@ -1119,11 +1119,11 @@ namespace th105 {
             {
                 resolve_stage_surface_landing_transition();
                 if(try_dispatch_directional_action_208_210(0))return;
-                if(static_cast<unsigned char>(landing_slide)) {
+                if(static_cast<unsigned char>(carry_dash_momentum)) {
                     velocity_x-=0.5;
                     if(velocity_x<0.0) {
                         velocity_x=0.0;
-                        landing_slide=0;
+                        carry_dash_momentum=0;
                     }
                 }
                 if(frame_index>=4) {
@@ -1133,7 +1133,7 @@ namespace th105 {
                 ADVANCE_TO(0);
                 if(!frame_timer&&frame_index==3) {
                     velocity_x=20.0;
-                    landing_slide=0;
+                    carry_dash_momentum=0;
                 }
                 if(!frame_timer&&frame_index==4) {
                     velocity_x=5.0;
@@ -1150,7 +1150,7 @@ namespace th105 {
                 ADVANCE_TO(0);
                 if(!frame_timer&&frame_index==3) {
                     dispatch_indexed_event_member(29);
-                    landing_slide=0;
+                    carry_dash_momentum=0;
                 }
                 return;
             }
@@ -1833,7 +1833,7 @@ namespace th105 {
                 if(!frame_timer&&frame_index==4) {
                     dispatch_indexed_event_member(29);
                     velocity_x=20.0;
-                    landing_slide=0;
+                    carry_dash_momentum=0;
                 }
                 return;
             }
@@ -3570,7 +3570,7 @@ namespace th105 {
                 ADVANCE_TO(0);
                 if(!frame_timer&&frame_index==3) {
                     dispatch_indexed_event_member(29);
-                    landing_slide=0;
+                    carry_dash_momentum=0;
                 }
                 return;
             }

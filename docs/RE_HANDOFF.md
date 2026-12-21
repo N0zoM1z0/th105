@@ -341,8 +341,11 @@ remains unknown; only the battle-init zero store has been found.
 now calls the shared `AnimationObject` predicate without a linker alias.
 The distinct above-floor fighter helper can request action 9, 71 or 704.
 
-Next, check which action families preserve `landing_slide` and when
-velocity or action entry clears it. Use [the semantic index](SEMANTIC_INDEX.md) and
+[Dash momentum](SEMANTIC_HISTORY.md#a-dash-can-carry-momentum-into-a-later-action)
+now names the `+0x47E` carry flag and distinguishes dash-brake expiry
+from replacement at jump launch. Next, trace the two ground-dash input
+gates: the backward-only threshold override and Yukari's wall sequence.
+Use [the semantic index](SEMANTIC_INDEX.md) and
 [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 remaining repository-wide review.
 

@@ -26,7 +26,7 @@ __forceinline void Youmu::opening_brake(double amount, bool clear_motion)
             if (velocity_x < 0.0f) {
                 if (clear_motion) zero_velocity_acceleration();
                 else velocity_x = 0.0f;
-                if (clear_motion) landing_slide = 0;
+                if (clear_motion) carry_dash_momentum = 0;
             }
         }
         // Keep this second independent test after the first possible store/call.
@@ -35,7 +35,7 @@ __forceinline void Youmu::opening_brake(double amount, bool clear_motion)
             if (velocity_x > 0.0f) {
                 if (clear_motion) zero_velocity_acceleration();
                 else velocity_x = 0.0f;
-                if (clear_motion) landing_slide = 0;
+                if (clear_motion) carry_dash_momentum = 0;
             }
         }
     }
@@ -284,24 +284,24 @@ void Youmu::update_slot_28()
     {
     case 0:
         resolve_stage_surface_landing_transition();
-        if (velocity_x == 0.0f) landing_slide = 0;
-        if (!landing_slide) zero_velocity_acceleration();
+        if (velocity_x == 0.0f) carry_dash_momentum = 0;
+        if (!carry_dash_momentum) zero_velocity_acceleration();
         else opening_brake(0.5, true);
         break;
     case 1:
         resolve_stage_surface_landing_transition();
-        if (!landing_slide) zero_velocity_acceleration();
+        if (!carry_dash_momentum) zero_velocity_acceleration();
         else opening_brake(0.5, true);
         if (advance_frame_and_dispatch() && frame_index == 0) set_action(2);
         return;
     case 2:
         resolve_stage_surface_landing_transition();
-        if (!landing_slide) zero_velocity_acceleration();
+        if (!carry_dash_momentum) zero_velocity_acceleration();
         else opening_brake(0.5, true);
         break;
     case 3:
         resolve_stage_surface_landing_transition();
-        if (!landing_slide) zero_velocity_acceleration();
+        if (!carry_dash_momentum) zero_velocity_acceleration();
         else opening_brake(0.5, true);
         if (advance_frame_and_dispatch() && frame_index == 0) set_action(0);
         return;
@@ -317,7 +317,7 @@ void Youmu::update_slot_28()
         if ( !sequence_index )
         {
             resolve_stage_surface_landing_transition();
-            if ( !sequence_index && !landing_slide )
+            if ( !sequence_index && !carry_dash_momentum )
                 zero_velocity_acceleration();
         }
         if ( sequence_index > 0 )
@@ -337,13 +337,13 @@ void Youmu::update_slot_28()
         velocity_x = 0.0f;
         velocity_y = 16.0;
         acceleration_y = 0.8f;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
     case 7:
         if ( !sequence_index )
         {
             resolve_stage_surface_landing_transition();
-            if ( !sequence_index && !landing_slide )
+            if ( !sequence_index && !carry_dash_momentum )
                 zero_velocity_acceleration();
         }
         if ( sequence_index > 0 )
@@ -363,13 +363,13 @@ void Youmu::update_slot_28()
         velocity_x = 6.5f;
         velocity_y = 16.0;
         acceleration_y = 0.8f;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
     case 8:
         if ( !sequence_index )
         {
             resolve_stage_surface_landing_transition();
-            if ( !sequence_index && !landing_slide )
+            if ( !sequence_index && !carry_dash_momentum )
                 zero_velocity_acceleration();
         }
         if ( sequence_index > 0 )
@@ -389,7 +389,7 @@ void Youmu::update_slot_28()
         velocity_x = -6.5f;
         velocity_y = 16.0;
         acceleration_y = 0.8f;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
     case 9:
         if ( !acceleration_y )
@@ -532,7 +532,7 @@ void Youmu::update_slot_28()
         return;
     case 200:
         resolve_stage_surface_landing_transition();
-        landing_slide = 1;
+        carry_dash_momentum = 1;
         configure_render_history(3, 4, 16776960);
         advance_frame_and_dispatch();
         if ( sequence_index != 1 )
@@ -682,12 +682,12 @@ void Youmu::update_slot_28()
         if ( velocity_x < 0.0 )
         {
             velocity_x = 0.0;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
         {
             set_action(0);
-            landing_slide = 0;
+            carry_dash_momentum = 0;
         }
         return;
     case 208:
@@ -721,7 +721,7 @@ void Youmu::update_slot_28()
         velocity_x = 0.0f;
         velocity_y = 23.0f;
         acceleration_y = 0.75f;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         emit_effect(63, position_x, position_y, facing, 1);
         return;
     case 209:
@@ -755,7 +755,7 @@ void Youmu::update_slot_28()
         velocity_x = 11.0f;
         velocity_y = 17.5f;
         acceleration_y = 0.8f;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         emit_effect(63, position_x, position_y, facing, 1);
         return;
     case 210:
@@ -791,7 +791,7 @@ void Youmu::update_slot_28()
             velocity_y = 17.5f;
             acceleration_y = 0.8f;
             {
-                landing_slide = 0;
+                carry_dash_momentum = 0;
                 emit_effect(63, position_x, position_y, facing, 1);
                 return;
             }
@@ -829,7 +829,7 @@ void Youmu::update_slot_28()
             velocity_y = 23.0f;
             acceleration_y = 0.75f;
             {
-                landing_slide = 0;
+                carry_dash_momentum = 0;
                 emit_effect(63, position_x, position_y, facing, 1);
                 return;
             }
@@ -867,7 +867,7 @@ void Youmu::update_slot_28()
         velocity_y = 17.5f;
         acceleration_y = 0.8f;
         {
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             emit_effect(63, position_x, position_y, facing, 1);
             return;
         }
@@ -1021,7 +1021,7 @@ void Youmu::update_slot_28()
             velocity_x = 0.0;
             velocity_y = 23.0;
             acceleration_y = 0.75;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             v216 = (unsigned char)facing;
             emit_effect(63, position_x, position_y, v216, 1);
         }
@@ -1059,14 +1059,14 @@ void Youmu::update_slot_28()
             velocity_y = 17.5f;
             acceleration_y = 0.8f;
             {
-                landing_slide = 0;
+                carry_dash_momentum = 0;
                 emit_effect(63, position_x, position_y, facing, 1);
                 return;
             }
         }
     case 223:
         resolve_stage_surface_landing_transition();
-        landing_slide = 1;
+        carry_dash_momentum = 1;
         advance_frame_and_dispatch();
         if ( sequence_index == 1 )
         {
@@ -1233,13 +1233,13 @@ void Youmu::update_slot_28()
         resolve_stage_surface_landing_transition();
         if ( !(unsigned char)try_dispatch_directional_action_208_210(0) )
         {
-            if ( landing_slide )
+            if ( carry_dash_momentum )
             {
                 velocity_x = velocity_x - 0.5;
                 if ( velocity_x < 0.0 )
                 {
                     velocity_x = 0.0;
-                    landing_slide = 0;
+                    carry_dash_momentum = 0;
                 }
             }
             if ( (unsigned char)advance_frame_and_dispatch() )
@@ -1247,7 +1247,7 @@ void Youmu::update_slot_28()
             if ( !frame_timer && frame_index == 2 )
             {
                 dispatch_indexed_event_member(0x1Cu);
-                landing_slide = 0;
+                carry_dash_momentum = 0;
             }
         }
         return;
@@ -1256,13 +1256,13 @@ void Youmu::update_slot_28()
         resolve_stage_surface_landing_transition();
         if ( (unsigned char)try_dispatch_directional_action_208_210(0) )
             return;
-        if ( landing_slide )
+        if ( carry_dash_momentum )
         {
             velocity_x = velocity_x - 0.5;
             if ( velocity_x < 0.0 )
             {
                 velocity_x = 0.0;
-                landing_slide = 0;
+                carry_dash_momentum = 0;
             }
         }
         else
@@ -1282,7 +1282,7 @@ void Youmu::update_slot_28()
         {
             velocity_x = 10.0;
             dispatch_indexed_event_member(0x1Bu);
-            landing_slide = 0;
+            carry_dash_momentum = 0;
         }
         if ( frame_index <= 3 )
             return;
@@ -1296,13 +1296,13 @@ void Youmu::update_slot_28()
             return;
         if ( !input_a )
             work_flag_0 = 0;
-        if ( landing_slide )
+        if ( carry_dash_momentum )
         {
             velocity_x = velocity_x - 0.5;
             if ( velocity_x < 0.0 )
             {
                 velocity_x = 0.0;
-                landing_slide = 0;
+                carry_dash_momentum = 0;
             }
         }
         if (advance_frame_and_dispatch()) { set_action(0); return; }
@@ -1322,7 +1322,7 @@ void Youmu::update_slot_28()
                 else
                 {
                     velocity_x = 20.0;
-                    landing_slide = 0;
+                    carry_dash_momentum = 0;
                 }
             }
             if ( !frame_timer && frame_index == 5 )
@@ -1351,7 +1351,7 @@ void Youmu::update_slot_28()
         if ( !frame_timer && frame_index == 2 )
         {
             velocity_x = 30.0;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             dispatch_indexed_event_member(0x1Du);
             v469[0] = 0.0;
             v469[1] = 0.0;
@@ -1375,13 +1375,13 @@ void Youmu::update_slot_28()
         resolve_stage_surface_landing_transition();
         if ( !(unsigned char)try_dispatch_directional_action_208_210(0) )
         {
-            if ( (signed char)landing_slide > 0 )
+            if ( (signed char)carry_dash_momentum > 0 )
             {
                 velocity_x = velocity_x - 0.6000000238418579;
                 if ( velocity_x < 0.0 )
                 {
                     velocity_x = 0.0;
-                    landing_slide = 0;
+                    carry_dash_momentum = 0;
                 }
             }
             if ( (unsigned char)advance_frame_and_dispatch() )
@@ -1396,13 +1396,13 @@ void Youmu::update_slot_28()
             return;
         if ( !input_a )
             work_flag_0 = 0;
-        if ( landing_slide )
+        if ( carry_dash_momentum )
         {
             velocity_x = velocity_x - 0.5;
             if ( velocity_x < 0.0 )
             {
                 velocity_x = 0.0;
-                landing_slide = 0;
+                carry_dash_momentum = 0;
             }
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
@@ -1430,7 +1430,7 @@ void Youmu::update_slot_28()
                 else
                 {
                     velocity_x = 10.0;
-                    landing_slide = 0;
+                    carry_dash_momentum = 0;
                 }
             }
             if ( !frame_timer && frame_index == 6 )
@@ -1459,7 +1459,7 @@ void Youmu::update_slot_28()
         if ( !frame_timer && frame_index == 1 )
         {
             velocity_x = 15.0;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             dispatch_indexed_event_member(0x1Du);
         }
         if ( !frame_timer && frame_index == 2 )
@@ -1494,7 +1494,7 @@ void Youmu::update_slot_28()
             velocity_y = 0.0;
             velocity_x = 12.5;
             acceleration_y = 0.0;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
             set_action(0);
@@ -1713,13 +1713,13 @@ void Youmu::update_slot_28()
         resolve_stage_surface_landing_transition();
         if ( (unsigned char)try_dispatch_directional_action_208_210(0) )
             return;
-        if ( (signed char)landing_slide > 0 )
+        if ( (signed char)carry_dash_momentum > 0 )
         {
             velocity_x = velocity_x - 0.6000000238418579;
             if ( velocity_x < 0.0 )
             {
                 velocity_x = 0.0;
-                landing_slide = 0;
+                carry_dash_momentum = 0;
             }
         }
         if ( (unsigned char)advance_frame_and_dispatch() )
@@ -1751,7 +1751,7 @@ void Youmu::update_slot_28()
         if ( !frame_timer && frame_index == 2 )
         {
             dispatch_indexed_event_member(0x1Cu);
-            landing_slide = 0;
+            carry_dash_momentum = 0;
         }
         return;
     case 321:
@@ -1770,7 +1770,7 @@ void Youmu::update_slot_28()
             {
                 dispatch_indexed_event_member(0x1Cu);
                 velocity_x = 7.5;
-                landing_slide = 0;
+                carry_dash_momentum = 0;
             }
         }
         return;
@@ -1793,7 +1793,7 @@ void Youmu::update_slot_28()
                 if ( !frame_timer && frame_index == 6 )
                 {
                     dispatch_indexed_event_member(0x1Du);
-                    landing_slide = 0;
+                    carry_dash_momentum = 0;
                 }
             }
         }
@@ -1817,7 +1817,7 @@ void Youmu::update_slot_28()
         if ( frame_timer || frame_index != 2 )
             return;
         dispatch_indexed_event_member(0x1Du);
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
     case 400:
         resolve_stage_surface_landing_transition();

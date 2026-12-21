@@ -14,7 +14,7 @@ void CharacterEx::initialize_common_action_entry()
     case 1:
     case 2:
     case 3:
-        if (landing_slide == 0)
+        if (carry_dash_momentum == 0)
             zero_velocity_acceleration();
         return;
 
@@ -23,7 +23,7 @@ void CharacterEx::initialize_common_action_entry()
             set_action(208);
             return;
         }
-        if (landing_slide == 0)
+        if (carry_dash_momentum == 0)
             zero_velocity_acceleration();
         acceleration_y = 0;
         return;
@@ -32,7 +32,7 @@ void CharacterEx::initialize_common_action_entry()
         if ((primary_command_flags&COMMAND_HIGH_JUMP_FORWARD) || (input_d>0 && input_vertical < 0 && facing*input_horizontal>0))
             set_action(209);
         else {
-            if (landing_slide == 0)
+            if (carry_dash_momentum == 0)
                 zero_velocity_acceleration();
             acceleration_y = 0;
         }
@@ -42,7 +42,7 @@ void CharacterEx::initialize_common_action_entry()
         if ((primary_command_flags&COMMAND_HIGH_JUMP_BACK) || (input_d>0 && input_vertical < 0 && facing*input_horizontal < 0))
             set_action(210);
         else {
-            if (landing_slide == 0)
+            if (carry_dash_momentum == 0)
                 zero_velocity_acceleration();
             acceleration_y = 0;
         }
@@ -381,7 +381,7 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case 200:
-        landing_slide = 1;
+        carry_dash_momentum = 1;
         // The target case200 prefix joins the201..203 actual clear/reset tail.
 
     case 201:
@@ -398,7 +398,7 @@ void CharacterEx::initialize_common_action_entry()
     case 210:
     case 211:
     case 212:
-        if (landing_slide == 0)
+        if (carry_dash_momentum == 0)
             zero_velocity_acceleration();
         acceleration_y = 0;
         return;
@@ -411,7 +411,7 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case FighterGroundBorderEscapeForward:
-        landing_slide = 1;
+        carry_dash_momentum = 1;
         zero_velocity_acceleration();
         emit_effect(69, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         work_short_0 = 0;
@@ -655,7 +655,7 @@ void CharacterEx::initialize_common_action_entry()
     case FIGHTER_USE_GUARD_REVERSAL_CARD:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         zero_velocity_acceleration();
         emit_effect(69, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         pending_time_stop = 15;

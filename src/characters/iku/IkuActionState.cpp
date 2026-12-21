@@ -389,7 +389,7 @@ __forceinline void Iku::opening_brake(double amount, bool clear_motion)
             if (velocity_x < 0.0f) {
                 if (clear_motion) zero_velocity_acceleration();
                 else velocity_x = 0.0f;
-                if (clear_motion) landing_slide = 0;
+                if (clear_motion) carry_dash_momentum = 0;
             }
         }
         // Keep this second independent test after the first possible store/call.
@@ -398,7 +398,7 @@ __forceinline void Iku::opening_brake(double amount, bool clear_motion)
             if (velocity_x > 0.0f) {
                 if (clear_motion) zero_velocity_acceleration();
                 else velocity_x = 0.0f;
-                if (clear_motion) landing_slide = 0;
+                if (clear_motion) carry_dash_momentum = 0;
             }
         }
     }
@@ -496,8 +496,8 @@ void Iku::update_slot_28()
     switch (current_action) {
     case 0: {
         resolve_stage_surface_landing_transition();
-        if (velocity_x == 0.0f) landing_slide = 0;
-        if (!landing_slide) zero_velocity_acceleration();
+        if (velocity_x == 0.0f) carry_dash_momentum = 0;
+        if (!carry_dash_momentum) zero_velocity_acceleration();
         else opening_brake(0.5, true);
         break;
     }
@@ -505,7 +505,7 @@ void Iku::update_slot_28()
     case 1: {
         resolve_stage_surface_landing_transition();
 
-        if (!landing_slide) zero_velocity_acceleration();
+        if (!carry_dash_momentum) zero_velocity_acceleration();
         else opening_brake(0.5, true);
         if (advance_frame_and_dispatch() && frame_index == 0) {
             set_action(2);
@@ -516,7 +516,7 @@ void Iku::update_slot_28()
     case 2: {
         resolve_stage_surface_landing_transition();
 
-        if (!landing_slide) zero_velocity_acceleration();
+        if (!carry_dash_momentum) zero_velocity_acceleration();
         else opening_brake(0.5, true);
         break;
     }
@@ -524,7 +524,7 @@ void Iku::update_slot_28()
     case 3: {
         resolve_stage_surface_landing_transition();
 
-        if (!landing_slide) zero_velocity_acceleration();
+        if (!carry_dash_momentum) zero_velocity_acceleration();
         else opening_brake(0.5, true);
         if (advance_frame_and_dispatch() && frame_index == 0) {
             set_action(0);
@@ -547,7 +547,7 @@ void Iku::update_slot_28()
     case 6: {
         if (sequence_index == 0) {
             resolve_stage_surface_landing_transition();
-            if (sequence_index == 0 && !landing_slide) zero_velocity_acceleration();
+            if (sequence_index == 0 && !carry_dash_momentum) zero_velocity_acceleration();
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -559,7 +559,7 @@ void Iku::update_slot_28()
         if (sequence_entry(1)) {
             velocity_x = 0.0f;
             velocity_y = 12.0f;
-            acceleration_y = 0.35f; landing_slide = 0;
+            acceleration_y = 0.35f; carry_dash_momentum = 0;
         }
         return;
     }
@@ -567,7 +567,7 @@ void Iku::update_slot_28()
     case 7: {
         if (sequence_index == 0) {
             resolve_stage_surface_landing_transition();
-            if (sequence_index == 0 && !landing_slide) zero_velocity_acceleration();
+            if (sequence_index == 0 && !carry_dash_momentum) zero_velocity_acceleration();
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -579,7 +579,7 @@ void Iku::update_slot_28()
         if (sequence_entry(1)) {
             velocity_x = 3.5f;
             velocity_y = 11.0f;
-            acceleration_y = 0.35f; landing_slide = 0;
+            acceleration_y = 0.35f; carry_dash_momentum = 0;
         }
         return;
     }
@@ -587,7 +587,7 @@ void Iku::update_slot_28()
     case 8: {
         if (sequence_index == 0) {
             resolve_stage_surface_landing_transition();
-            if (sequence_index == 0 && !landing_slide) zero_velocity_acceleration();
+            if (sequence_index == 0 && !carry_dash_momentum) zero_velocity_acceleration();
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -599,7 +599,7 @@ void Iku::update_slot_28()
         if (sequence_entry(1)) {
             velocity_x = -3.5f;
             velocity_y = 11.0f;
-            acceleration_y = 0.35f; landing_slide = 0;
+            acceleration_y = 0.35f; carry_dash_momentum = 0;
         }
         return;
     }
@@ -685,7 +685,7 @@ void Iku::update_slot_28()
 
     case 200: {
         if (melee_ward_ticks > 0) melee_invulnerable_time = 2;
-        resolve_stage_surface_landing_transition(); landing_slide = 1;
+        resolve_stage_surface_landing_transition(); carry_dash_momentum = 1;
 
         advance_frame_and_dispatch();
         if (sequence_index == 1) {
@@ -773,8 +773,8 @@ void Iku::update_slot_28()
     case 204: {
         resolve_stage_surface_landing_transition();
         velocity_x = static_cast<float>(velocity_x - static_cast<double>(0.35f));
-        if (velocity_x < 0.0f) { velocity_x = 0.0f; landing_slide = 0; }
-        if (advance_frame_and_dispatch()) { set_action(0); landing_slide = 0; }
+        if (velocity_x < 0.0f) { velocity_x = 0.0f; carry_dash_momentum = 0; }
+        if (advance_frame_and_dispatch()) { set_action(0); carry_dash_momentum = 0; }
         return;
     }
 
@@ -794,7 +794,7 @@ void Iku::update_slot_28()
         if (sequence_entry(1)) {
             velocity_x = 0.0f;
             velocity_y = 18.5f;
-            acceleration_y = 0.5f; landing_slide = 0;
+            acceleration_y = 0.5f; carry_dash_momentum = 0;
             emit_effect(63, position_x, position_y, facing, 1);
         }
         return;
@@ -816,7 +816,7 @@ void Iku::update_slot_28()
         if (sequence_entry(1)) {
             velocity_x = 7.0f;
             velocity_y = 15.0f;
-            acceleration_y = 0.5f; landing_slide = 0;
+            acceleration_y = 0.5f; carry_dash_momentum = 0;
             emit_effect(63, position_x, position_y, facing, 1);
         }
         return;
@@ -838,7 +838,7 @@ void Iku::update_slot_28()
         if (sequence_entry(1)) {
             velocity_x = ((-7.0f));
             velocity_y = 15.0f;
-            acceleration_y = 0.5f; landing_slide = 0;
+            acceleration_y = 0.5f; carry_dash_momentum = 0;
             emit_effect(63, position_x, position_y, facing, 1);
         }
         return;
@@ -860,7 +860,7 @@ void Iku::update_slot_28()
         if (sequence_entry(1)) {
             velocity_x = (((2.0f)));
             velocity_y = 17.5f;
-            acceleration_y = 0.5f; landing_slide = 0;
+            acceleration_y = 0.5f; carry_dash_momentum = 0;
             emit_effect(63, position_x, position_y, facing, 1);
         }
         return;
@@ -882,7 +882,7 @@ void Iku::update_slot_28()
         if (sequence_entry(1)) {
             velocity_x = (((8.0f)));
             velocity_y = 15.0f;
-            acceleration_y = 0.5f; landing_slide = 0;
+            acceleration_y = 0.5f; carry_dash_momentum = 0;
             emit_effect(63, position_x, position_y, facing, 1);
         }
         return;
@@ -1004,7 +1004,7 @@ void Iku::update_slot_28()
         if (sequence_entry(1)) {
             velocity_x = 0.0f;
             velocity_y = 18.5f;
-            acceleration_y = 0.5f; landing_slide = 0;
+            acceleration_y = 0.5f; carry_dash_momentum = 0;
             emit_effect(63, position_x, position_y, facing, 1);
         }
         return;
@@ -1026,7 +1026,7 @@ void Iku::update_slot_28()
         if (sequence_entry(1)) {
             velocity_x = 7.0f;
             velocity_y = 15.0f;
-            acceleration_y = 0.5f; landing_slide = 0;
+            acceleration_y = 0.5f; carry_dash_momentum = 0;
             emit_effect(63, position_x, position_y, facing, 1);
         }
         return;
@@ -1048,14 +1048,14 @@ void Iku::update_slot_28()
         if (sequence_entry(1)) {
             velocity_x = ((-7.0f));
             velocity_y = 15.0f;
-            acceleration_y = 0.5f; landing_slide = 0;
+            acceleration_y = 0.5f; carry_dash_momentum = 0;
             emit_effect(63, position_x, position_y, facing, 1);
         }
         return;
     }
 
     case 223: {
-        resolve_stage_surface_landing_transition(); landing_slide = 1;
+        resolve_stage_surface_landing_transition(); carry_dash_momentum = 1;
         if (melee_ward_ticks > 0) melee_invulnerable_time = 2;
         advance_frame_and_dispatch();
         if (sequence_index == 1) {
@@ -1143,13 +1143,13 @@ void Iku::update_slot_28()
 
             if (try_dispatch_directional_action_208_210(0)) return;
             {
-                bool braking = (landing_slide != 0);
+                bool braking = (carry_dash_momentum != 0);
                 if (braking) {
                     velocity_x = static_cast<float>(velocity_x -
                         (0.5));
                     if (velocity_x < 0.0f) {
                         velocity_x = 0.0f;
-                        landing_slide = 0;
+                        carry_dash_momentum = 0;
                     }
                 }
             }
@@ -1159,7 +1159,7 @@ void Iku::update_slot_28()
                 float payload[3] = {0.0f, 0.0f, 6.0f};
                 spawn_middle(899, 96, 129.0, payload);
                 dispatch_indexed_event_member(27);
-                landing_slide = 0;
+                carry_dash_momentum = 0;
             }
 
             return;
@@ -1172,13 +1172,13 @@ void Iku::update_slot_28()
 
             if (try_dispatch_directional_action_208_210(0)) return;
             {
-                bool braking = (landing_slide != 0);
+                bool braking = (carry_dash_momentum != 0);
                 if (braking) {
                     velocity_x = static_cast<float>(velocity_x -
                         (0.5));
                     if (velocity_x < 0.0f) {
                         velocity_x = 0.0f;
-                        landing_slide = 0;
+                        carry_dash_momentum = 0;
                     }
                 }
                 if (frame_index > 4) middle_decelerate(1.5);
@@ -1188,7 +1188,7 @@ void Iku::update_slot_28()
 
             {
                 if (middle_frame(3)) velocity_x = 10.0f;
-                if (middle_frame(4)) { middle_ring(815, 155, 25.0f, false); dispatch_indexed_event_member(28); landing_slide = 0; }
+                if (middle_frame(4)) { middle_ring(815, 155, 25.0f, false); dispatch_indexed_event_member(28); carry_dash_momentum = 0; }
             }
 
             return;
@@ -1244,13 +1244,13 @@ void Iku::update_slot_28()
 
             if (try_dispatch_directional_action_208_210(0)) return;
             {
-                bool braking = (static_cast<signed char>(landing_slide) > 0);
+                bool braking = (static_cast<signed char>(carry_dash_momentum) > 0);
                 if (braking) {
                     velocity_x = static_cast<float>(velocity_x -
                         (static_cast<double>(0.6f)));
                     if (velocity_x < 0.0f) {
                         velocity_x = 0.0f;
-                        landing_slide = 0;
+                        carry_dash_momentum = 0;
                     }
                 }
             }
@@ -1435,7 +1435,7 @@ void Iku::update_slot_28()
 
             advance_or_action(0);
 
-            if (middle_frame(5)) { dispatch_indexed_event_member(28); landing_slide = 0; }
+            if (middle_frame(5)) { dispatch_indexed_event_member(28); carry_dash_momentum = 0; }
 
             return;
         }
@@ -1451,7 +1451,7 @@ void Iku::update_slot_28()
 
             advance_or_action(0);
 
-            if (middle_frame(5)) { dispatch_indexed_event_member(28); landing_slide = 0; }
+            if (middle_frame(5)) { dispatch_indexed_event_member(28); carry_dash_momentum = 0; }
             if (middle_frame(10)) { dispatch_indexed_event_member(29); attack_state.collision_result = 0; attack_state.remaining_hits = 1; }
 
             return;
@@ -1468,7 +1468,7 @@ void Iku::update_slot_28()
             advance_or_action(0);
 
             {
-                if (middle_frame(5)) { dispatch_indexed_event_member(29); velocity_x = 15.0f; landing_slide = 0; }
+                if (middle_frame(5)) { dispatch_indexed_event_member(29); velocity_x = 15.0f; carry_dash_momentum = 0; }
                 if (middle_frame(6)) { float payload[3] = {0.0f, 0.0f, 5.0f}; spawn_middle(899, 166, 137.0, payload); }
                 if (middle_frame(7)) velocity_x = 0.0f;
             }
@@ -1641,7 +1641,7 @@ void Iku::update_slot_28()
         advance_or_action(0);
         if (middle_frame(6)) {
             float payload[3] = {0.0f, 0.0f, 4.0f}; spawn_middle(899, 166, 137.0, payload);
-            dispatch_indexed_event_member(29); landing_slide = 0;
+            dispatch_indexed_event_member(29); carry_dash_momentum = 0;
         }
         return;
     }

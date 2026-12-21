@@ -32,7 +32,7 @@ void Aya::finalize_action()
     case 303:
     case 320:
     case 321:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -40,18 +40,18 @@ void Aya::finalize_action()
         return;
 
     case 302:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         velocity_x = 0;
         attack_state.remaining_hits = 1;
         work_flag_0 = 1;
         return;
 
     case 304:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -63,7 +63,7 @@ void Aya::finalize_action()
         velocity_x = 17.5f;
         acceleration_y = 0;
         attack_state.remaining_hits = 1;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         return;
 
@@ -105,11 +105,11 @@ void Aya::finalize_action()
         return;
 
     case 322:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         velocity_x = 0;
         attack_state.remaining_hits = 1;
         return;
@@ -150,7 +150,7 @@ void Aya::finalize_action()
     case 408: {
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
             velocity_x = 17.5f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             work_short_0 = 0;
             attack_state.remaining_hits = 1;
             velocity_y = 0;
@@ -171,7 +171,7 @@ void Aya::finalize_action()
     }
 
     case 409:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         acceleration_y = 0.35f;
         work_short_0 = 0;
         attack_state.collision_result = 0;
@@ -215,7 +215,7 @@ void Aya::finalize_action()
         acceleration_y = 0;
         work_float_0 = 25.0f;
         attack_state.remaining_hits = 1;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         return;
 
@@ -279,7 +279,7 @@ void Aya::finalize_action()
         attack_state.skill_index = 1;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         attack_state.remaining_hits = 1;
         return;
@@ -291,7 +291,7 @@ void Aya::finalize_action()
         attack_state.skill_index = 255;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         work_short_4 = 0;
         attack_state.remaining_hits = 1;
@@ -301,7 +301,7 @@ void Aya::finalize_action()
         attack_state.skill_index = 255;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         return;
 
@@ -312,7 +312,7 @@ void Aya::finalize_action()
         attack_state.skill_index = 9;
         zero_velocity_acceleration();
         attack_state.collision_result = th105::CollisionHitConfirm;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
 
     case 540:
@@ -420,7 +420,7 @@ void Aya::finalize_action()
     case 662:
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         attack_state.remaining_hits = 1;
         return;

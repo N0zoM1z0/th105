@@ -30,7 +30,7 @@ void Yuyuko::finalize_action()
     case 301:
     case 303:
     case 322:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -38,7 +38,7 @@ void Yuyuko::finalize_action()
         return;
 
     case 302:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -47,7 +47,7 @@ void Yuyuko::finalize_action()
         return;
 
     case 304:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -56,7 +56,7 @@ void Yuyuko::finalize_action()
 
     case 305:
         velocity_y = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         velocity_x = 12.0f;
         attack_state.remaining_hits = 1;
@@ -92,7 +92,7 @@ void Yuyuko::finalize_action()
         return;
 
     case 320:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
@@ -140,7 +140,7 @@ void Yuyuko::finalize_action()
 
     case 408:
         velocity_x = 14.5f;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         attack_state.collision_result = 0;
         velocity_y = 0;
@@ -148,7 +148,7 @@ void Yuyuko::finalize_action()
         return;
 
     case 409:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         acceleration_y = 0.35f;
         work_short_0 = 0;
         attack_state.collision_result = 0;
@@ -188,7 +188,7 @@ void Yuyuko::finalize_action()
     case 501:
         attack_state.skill_index = 0;
         zero_velocity_acceleration();
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
@@ -199,7 +199,7 @@ void Yuyuko::finalize_action()
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
         acceleration_y = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
@@ -208,7 +208,7 @@ void Yuyuko::finalize_action()
     case 506:
         attack_state.skill_index = 4;
         zero_velocity_acceleration();
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
@@ -219,7 +219,7 @@ void Yuyuko::finalize_action()
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
         acceleration_y = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
@@ -229,7 +229,7 @@ void Yuyuko::finalize_action()
         attack_state.skill_index = 8;
         zero_velocity_acceleration();
         attack_state.collision_result = th105::CollisionHitConfirm;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         work_float_1 = 0;
         return;
@@ -237,7 +237,7 @@ void Yuyuko::finalize_action()
     case 512:
     case 513:
         velocity_x *= 0.2f;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         attack_state.skill_index = 8;
         attack_state.collision_result = th105::CollisionHitConfirm;
@@ -251,14 +251,14 @@ void Yuyuko::finalize_action()
         attack_state.skill_index = 1;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
 
     case 522:
     case 523:
         velocity_x *= 0.2f;
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.skill_index = 1;
         velocity_y *= 0.2f;
         acceleration_y = 0;
@@ -269,7 +269,7 @@ void Yuyuko::finalize_action()
         attack_state.skill_index = 5;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
 
     case 540:
@@ -409,7 +409,7 @@ void Yuyuko::finalize_action()
     case 701:
     case 702:
     case 703:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         return;

@@ -136,7 +136,7 @@ void Character::initialize_battle_state()
     graze_count = 0;
     hit_exchange_hold_frames = 0;
     contact_was_nonprojectile = 0;
-    landing_slide = 0;
+    carry_dash_momentum = 0;
     air_action_count = 0;
     byte_480 = 0;
     healing_card_frames = 0;

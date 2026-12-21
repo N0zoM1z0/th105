@@ -30,7 +30,7 @@ void Suika::finalize_action()
     case 300:
     case 301:
         work_flag_0 = 1;
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -40,13 +40,13 @@ void Suika::finalize_action()
     case 302:
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         work_flag_0 = 1;
         return;
 
     case 303:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -55,7 +55,7 @@ void Suika::finalize_action()
         return;
 
     case 304:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -64,7 +64,7 @@ void Suika::finalize_action()
 
     case 305:
         velocity_y = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         velocity_x = 9.0f;
         attack_state.remaining_hits = 2;
@@ -113,14 +113,14 @@ void Suika::finalize_action()
         return;
 
     case 320:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         return;
 
     case 321:
     case 322:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -183,7 +183,7 @@ void Suika::finalize_action()
 
     case 408:
         velocity_x = 10.0f;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         attack_state.collision_result = 0;
         velocity_y = 0;
@@ -191,7 +191,7 @@ void Suika::finalize_action()
         return;
 
     case 409:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         acceleration_y = 0.35f;
         work_short_0 = 0;
         attack_state.collision_result = 0;
@@ -222,7 +222,7 @@ void Suika::finalize_action()
 
     case 418:
         velocity_x = 17.5f;
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -235,7 +235,7 @@ void Suika::finalize_action()
         attack_state.skill_index = 0;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         work_short_0 = 0;
         work_short_1 = 0;
@@ -249,7 +249,7 @@ void Suika::finalize_action()
         work_flag_0 = 1;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         work_short_1 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
@@ -263,7 +263,7 @@ void Suika::finalize_action()
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         return;
 
@@ -272,7 +272,7 @@ void Suika::finalize_action()
         attack_state.skill_index = 5;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         work_short_0 = 0;
         return;
@@ -282,7 +282,7 @@ void Suika::finalize_action()
         attack_state.skill_index = 9;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
@@ -396,12 +396,12 @@ void Suika::finalize_action()
     case 606:
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
 
     case 607:
         zero_velocity_acceleration();
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         return;
 
@@ -443,7 +443,7 @@ void Suika::finalize_action()
     case 701:
     case 702:
     case 703:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         return;
@@ -490,7 +490,7 @@ void Suika::finalize_action()
         work_float_0 = 0;
         attack_state.remaining_hits = 0;
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         work_short_1 = 0;
         return;

@@ -45,7 +45,7 @@ void Alice::finalize_action()
             case 300:
             case 303:
             case 321:
-            if (!landing_slide)
+            if (!carry_dash_momentum)
             zero_velocity_acceleration();
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
@@ -53,13 +53,13 @@ void Alice::finalize_action()
 
             case 301:
             case 302:
-            if (!landing_slide)
+            if (!carry_dash_momentum)
             zero_velocity_acceleration();
             attack_state.collision_result = 0;
             return;
 
             case 304:
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             attack_state.remaining_hits = 0;
             attack_state.collision_result = 0;
             zero_velocity_acceleration();
@@ -73,7 +73,7 @@ void Alice::finalize_action()
             acceleration_y = 0.0f;
             // fall through
             case 320:
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
             return;
@@ -118,7 +118,7 @@ void Alice::finalize_action()
 
             case 322:
             zero_velocity_acceleration();
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
             work_flag_0 = 1;
@@ -162,13 +162,13 @@ void Alice::finalize_action()
 
             case 408:
             attack_state.collision_result = 0;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             if (velocity_x < 7.5)
             velocity_x = 7.5f;
             return;
 
             case 409:
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             acceleration_y = 0.3499999940395355f;
             work_short_0 = 0;
             attack_state.collision_result = 0;
@@ -191,7 +191,7 @@ void Alice::finalize_action()
 
             case 418:
             attack_state.collision_result = 0;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             if (velocity_x < 10.0f)
             velocity_x = 10.0f;
             return;

@@ -11,9 +11,9 @@ unsigned __cdecl mt19937_next_u32();
 
 __forceinline void Alice::idle_motion()
 {
-  if(!landing_slide)zero_velocity_acceleration();else {
-   if(velocity_x>0.0){velocity_x-=0.5;if(velocity_x<0.0){zero_velocity_acceleration();landing_slide=0;}}
-   if(velocity_x<0.0){velocity_x+=0.5;if(velocity_x>0.0){zero_velocity_acceleration();landing_slide=0;}}
+  if(!carry_dash_momentum)zero_velocity_acceleration();else {
+   if(velocity_x>0.0){velocity_x-=0.5;if(velocity_x<0.0){zero_velocity_acceleration();carry_dash_momentum=0;}}
+   if(velocity_x<0.0){velocity_x+=0.5;if(velocity_x>0.0){zero_velocity_acceleration();carry_dash_momentum=0;}}
   }
  }
 
@@ -75,7 +75,7 @@ void Alice::update_slot_28()
  }
  if(attack_state.hit_stop!=0 || attack_state.opponent->time_stop!=0) return;
  switch(current_action) {
-case 0: RESOLVE();if(velocity_x==0.0)landing_slide=0;idle_motion();break;
+case 0: RESOLVE();if(velocity_x==0.0)carry_dash_momentum=0;idle_motion();break;
 case 1: RESOLVE();idle_motion();if(FRAME()&&!frame_index)ACTION(2);return;
 case 2: RESOLVE();idle_motion();break;
 case 3: RESOLVE();idle_motion();if(FRAME()&&!frame_index)ACTION(0);return;
@@ -85,7 +85,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
     case 6:
         if (!static_cast<unsigned short>(sequence_index)) {
             resolve_stage_surface_landing_transition();
-            if (!static_cast<unsigned short>(sequence_index) && !landing_slide)
+            if (!static_cast<unsigned short>(sequence_index) && !carry_dash_momentum)
                 zero_velocity_acceleration();
         }
         if (sequence_index > 0) {
@@ -107,13 +107,13 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         velocity_x = 0.0f;
         velocity_y = 15.0f;
         acceleration_y = 0.65f;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
 
     case 7:
         if (!static_cast<unsigned short>(sequence_index)) {
             resolve_stage_surface_landing_transition();
-            if (!static_cast<unsigned short>(sequence_index) && !landing_slide)
+            if (!static_cast<unsigned short>(sequence_index) && !carry_dash_momentum)
                 zero_velocity_acceleration();
         }
         if (sequence_index > 0) {
@@ -135,13 +135,13 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         velocity_x = 5.0f;
         velocity_y = 15.0f;
         acceleration_y = 0.65f;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
 
     case 8:
         if (!static_cast<unsigned short>(sequence_index)) {
             resolve_stage_surface_landing_transition();
-            if (!static_cast<unsigned short>(sequence_index) && !landing_slide)
+            if (!static_cast<unsigned short>(sequence_index) && !carry_dash_momentum)
                 zero_velocity_acceleration();
         }
         if (sequence_index > 0) {
@@ -163,7 +163,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         velocity_x = -5.0f;
         velocity_y = 15.0f;
         acceleration_y = 0.65f;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
 
     case 9:
@@ -268,7 +268,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         int input_product;
 
         resolve_stage_surface_landing_transition();
-        landing_slide = 1;
+        carry_dash_momentum = 1;
         if (velocity_x > 9.0f) {
             velocity_x = static_cast<float>(velocity_x - 0.5);
             if (velocity_x < 9.0f)
@@ -460,11 +460,11 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         velocity_x = static_cast<float>(velocity_x - 0.5);
             if (velocity_x < 0.0f) {
             velocity_x = 0.0f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
         }
         if (advance_frame_and_dispatch()) {
             set_action(0);
-            landing_slide = 0;
+            carry_dash_momentum = 0;
         }
         return;
 
@@ -492,7 +492,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             velocity_x = 0.0f;
             velocity_y = 19.0f;
             acceleration_y = 0.65f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             emit_effect(
                 63,
                 position_x,
@@ -526,7 +526,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             velocity_x = 2.0f;
             velocity_y = 19.0f;
             acceleration_y = 0.65f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             emit_effect(
                 63,
                 position_x,
@@ -683,7 +683,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             velocity_x = 0.0f;
             velocity_y = 19.0f;
             acceleration_y = 0.65f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             emit_effect(
                 63,
                 position_x,
@@ -719,7 +719,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             velocity_x = 9.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.65f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             emit_effect(
                 63,
                 position_x,
@@ -754,7 +754,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             velocity_x = -9.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.65f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             emit_effect(
                 63,
                 position_x,
@@ -767,7 +767,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
     case 223: {
 
         resolve_stage_surface_landing_transition();
-        landing_slide = 1;
+        carry_dash_momentum = 1;
         advance_frame_and_dispatch();
         if (static_cast<unsigned short>(sequence_index) == 1) {
             if (!(sequence_time % 5)) {
@@ -941,18 +941,18 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         resolve_stage_surface_landing_transition();
         if (try_dispatch_directional_action_208_210(0))
             return;
-        if (static_cast<unsigned char>(landing_slide)) {
+        if (static_cast<unsigned char>(carry_dash_momentum)) {
             velocity_x = static_cast<float>(velocity_x - 0.5);
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
-                landing_slide = 0;
+                carry_dash_momentum = 0;
             }
         }
         if (advance_frame_and_dispatch())
             set_action(0);
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 2) {
             dispatch_indexed_event_member(0x1Bu);
-            landing_slide = 0;
+            carry_dash_momentum = 0;
         }
         return;
 
@@ -963,11 +963,11 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         resolve_stage_surface_landing_transition();
         if (try_dispatch_directional_action_208_210(0))
             return;
-        if (static_cast<unsigned char>(landing_slide)) {
+        if (static_cast<unsigned char>(carry_dash_momentum)) {
             velocity_x = static_cast<float>(velocity_x - 0.5);
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
-                landing_slide = 0;
+                carry_dash_momentum = 0;
             }
         }
         if (advance_frame_and_dispatch())
@@ -996,11 +996,11 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         resolve_stage_surface_landing_transition();
         if (try_dispatch_directional_action_208_210(1))
             return;
-        if (static_cast<unsigned char>(landing_slide)) {
+        if (static_cast<unsigned char>(carry_dash_momentum)) {
             velocity_x = static_cast<float>(velocity_x - 0.5);
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
-                landing_slide = 0;
+                carry_dash_momentum = 0;
             }
         }
         if (advance_frame_and_dispatch())
@@ -1027,12 +1027,12 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         resolve_stage_surface_landing_transition();
         if (try_dispatch_directional_action_208_210(0))
             return;
-        if (static_cast<signed char>(landing_slide) > 0
+        if (static_cast<signed char>(carry_dash_momentum) > 0
             || velocity_x > 0.0f) {
             velocity_x = static_cast<float>(velocity_x - 0.6000000238418579);
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
-                landing_slide = 0;
+                carry_dash_momentum = 0;
             }
         }
         if (advance_frame_and_dispatch())
@@ -1299,7 +1299,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             set_action(0);
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 2) {
             dispatch_indexed_event_member(0x1Cu);
-            landing_slide = 0;
+            carry_dash_momentum = 0;
         }
         return;
 
@@ -1317,7 +1317,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 3) {
                 dispatch_indexed_event_member(0x1Cu);
                 velocity_x = 10.0f;
-                landing_slide = 0;
+                carry_dash_momentum = 0;
             }
         return;
 
@@ -1358,7 +1358,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             }
             if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 9) {
                 dispatch_indexed_event_member(0x1Du);
-                landing_slide = 0;
+                carry_dash_momentum = 0;
             }
         }
         if (static_cast<unsigned short>(sequence_index) == 1) {
@@ -1515,7 +1515,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         velocity_x = static_cast<float>(velocity_x - 0.25);
             if (velocity_x < 0.0f) {
             velocity_x = 0.0f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
         }
         if (advance_frame_and_dispatch())
             set_action(0);
@@ -1766,7 +1766,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
  }
  case 418:
   RESOLVE(); if(GATE(1)) return;
-  velocity_x-=D(0.35f); if(velocity_x<0.0f) { velocity_x=0; landing_slide=0; }
+  velocity_x-=D(0.35f); if(velocity_x<0.0f) { velocity_x=0; carry_dash_momentum=0; }
   if(FRAME()) ACTION(0);
   if(frame_timer==0 && frame_index==2) {
    float packet[3]={0,0,21};
@@ -2576,7 +2576,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             velocity_x = 15.0f;
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 9) {
             dispatch_indexed_event_member(0x1Du);
-            landing_slide = 0;
+            carry_dash_momentum = 0;
         }
         return;
 

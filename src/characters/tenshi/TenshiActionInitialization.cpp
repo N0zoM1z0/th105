@@ -32,7 +32,7 @@ void Tenshi::finalize_action()
     case 301:
     case 303:
     case 322:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -40,7 +40,7 @@ void Tenshi::finalize_action()
         return;
 
     case 302:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -49,7 +49,7 @@ void Tenshi::finalize_action()
         return;
 
     case 304:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -58,7 +58,7 @@ void Tenshi::finalize_action()
 
     case 305:
         velocity_y = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         velocity_x = 13.5f;
         attack_state.remaining_hits = 1;
@@ -99,7 +99,7 @@ void Tenshi::finalize_action()
         return;
 
     case 320:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -166,7 +166,7 @@ void Tenshi::finalize_action()
 
     case 408:
         velocity_x = 13.5f;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         attack_state.collision_result = 0;
         velocity_y = 0;
@@ -174,7 +174,7 @@ void Tenshi::finalize_action()
         return;
 
     case 409:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         acceleration_y = 0.35f;
         work_short_0 = 0;
         attack_state.collision_result = 0;
@@ -230,7 +230,7 @@ void Tenshi::finalize_action()
 
     case 418:
         velocity_x = 11.0f;
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -241,7 +241,7 @@ void Tenshi::finalize_action()
     case 501:
         attack_state.skill_index = 0;
         zero_velocity_acceleration();
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         acceleration_y = 0.55f;
         work_short_0 = 0;
         attack_state.remaining_hits = 1;
@@ -252,7 +252,7 @@ void Tenshi::finalize_action()
         attack_state.skill_index = 4;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
@@ -261,7 +261,7 @@ void Tenshi::finalize_action()
     case 521:
         attack_state.skill_index = 1;
         zero_velocity_acceleration();
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         attack_state.remaining_hits = 99;
         attack_state.collision_result = th105::CollisionHitConfirm;
@@ -273,7 +273,7 @@ void Tenshi::finalize_action()
         attack_state.skill_index = 5;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
@@ -350,7 +350,7 @@ void Tenshi::finalize_action()
     case 657:
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
 
     case 601:
@@ -358,21 +358,21 @@ void Tenshi::finalize_action()
         zero_velocity_acceleration();
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
 
     case 602:
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
 
     case 605:
         zero_velocity_acceleration();
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         return;
 

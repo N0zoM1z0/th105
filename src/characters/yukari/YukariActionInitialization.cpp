@@ -144,17 +144,17 @@ void Yukari::finalize_action()
 
     case 300:
         if (frame_timer == 0 && frame_index == 0) {
-            if (landing_slide == 0) {
+            if (carry_dash_momentum == 0) {
                 zero_velocity_acceleration();
             }
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
         }
-        if (landing_slide != 0) {
+        if (carry_dash_momentum != 0) {
             velocity_x = static_cast<float>(velocity_x - 0.5);
             if (velocity_x < 0) {
                 velocity_x = 0;
-                landing_slide = 0;
+                carry_dash_momentum = 0;
             }
         }
         if (advance_frame_and_dispatch()) {
@@ -162,14 +162,14 @@ void Yukari::finalize_action()
         }
         if (frame_timer == 0 && frame_index == 3) {
             dispatch_indexed_event_member(27);
-            landing_slide = 0;
+            carry_dash_momentum = 0;
         }
         return;
 
     case 301:
     case 303:
     case 320:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -177,7 +177,7 @@ void Yukari::finalize_action()
         return;
 
     case 302:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -191,14 +191,14 @@ void Yukari::finalize_action()
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_flag_0 = 1;
         return;
 
     case 305:
         velocity_x = 10.0f;
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_4 = 0;
         attack_state.remaining_hits = 1;
         return;
@@ -228,7 +228,7 @@ void Yukari::finalize_action()
         return;
 
     case 321:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         return;
@@ -303,7 +303,7 @@ void Yukari::finalize_action()
         velocity_x = 12.5f;
         velocity_y = 0;
         acceleration_y = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         return;
@@ -390,7 +390,7 @@ void Yukari::finalize_action()
         attack_state.skill_index = 2;
         zero_velocity_acceleration();
         attack_state.collision_result = th105::CollisionHitConfirm;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
 
     case CAST_PAIRED_ORB_B:
@@ -399,7 +399,7 @@ void Yukari::finalize_action()
         zero_velocity_acceleration();
         attack_state.remaining_hits = 1;
         attack_state.collision_result = th105::CollisionHitConfirm;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
 
     case CAST_AIR_PAIRED_ORB_B:
@@ -407,7 +407,7 @@ void Yukari::finalize_action()
         attack_state.skill_index = 6;
         zero_velocity_acceleration();
         attack_state.collision_result = th105::CollisionHitConfirm;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
 
     case 560:
@@ -433,7 +433,7 @@ void Yukari::finalize_action()
     case 565:
         attack_state.skill_index = 7;
         zero_velocity_acceleration();
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         work_short_0 = 0;
@@ -443,7 +443,7 @@ void Yukari::finalize_action()
     case 566:
         attack_state.skill_index = 7;
         zero_velocity_acceleration();
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.remaining_hits = 10;
         attack_state.collision_result = 0;
         work_short_0 = 0;
@@ -527,7 +527,7 @@ void Yukari::finalize_action()
     case 721:
         zero_velocity_acceleration();
         work_short_0 = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 10;
         return;

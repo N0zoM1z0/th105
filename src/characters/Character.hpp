@@ -57,7 +57,8 @@ public:
     CSprite face_sprite;
     SpellCutIn cut_in;
     short health_bar_target;
-    signed char landing_slide;
+    // Selected actions keep or decay existing dash motion while this is set.
+    signed char carry_dash_momentum;
     unsigned char air_action_count; // Air dashes and flight starts since the last reset.
     unsigned char byte_480;
     unsigned char unknown_481;
@@ -278,6 +279,7 @@ TH105_CHARACTER_OFFSET(character_key_330, 0x330);
 TH105_CHARACTER_OFFSET(face_sprite, 0x33c);
 TH105_CHARACTER_OFFSET(cut_in, 0x3d0);
 TH105_CHARACTER_OFFSET(health_bar_target, 0x47c);
+TH105_CHARACTER_OFFSET(carry_dash_momentum, 0x47e);
 TH105_CHARACTER_OFFSET(air_action_count, 0x47f);
 TH105_CHARACTER_OFFSET(spirit, 0x482);
 TH105_CHARACTER_OFFSET(max_spirit, 0x484);

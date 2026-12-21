@@ -1099,8 +1099,8 @@ LABEL_522:
       case 700:
         resolve_stage_surface_landing_transition();
         if (!velocity_x)
-          landing_slide = 0;
-        if (!landing_slide) {
+          carry_dash_momentum = 0;
+        if (!carry_dash_momentum) {
           zero_velocity_acceleration();
           advance_frame_and_dispatch();
           return;
@@ -1110,7 +1110,7 @@ LABEL_522:
           velocity_x = v117;
           if (v117 < 0.0) {
             zero_velocity_acceleration();
-            landing_slide = 0;
+            carry_dash_momentum = 0;
           }
         }
         if (!(velocity_x < 0.0f)
@@ -1121,7 +1121,7 @@ LABEL_522:
           return;
         }
         zero_velocity_acceleration();
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         advance_frame_and_dispatch();
         return;
       case 701:
@@ -1250,7 +1250,7 @@ LABEL_522:
         {
           v57 = facing;
           v58 = 800.0 - position_x;
-          landing_slide = 0;
+          carry_dash_momentum = 0;
           v119 = v58;
           work_float_0 = v119;
           velocity_x = v119 / 90.0 * (double)v57;
@@ -1277,7 +1277,7 @@ LABEL_522:
         {
           v62 = facing;
           v63 = 480.0 - position_x;
-          landing_slide = 0;
+          carry_dash_momentum = 0;
           v120 = v63;
           work_float_0 = v120;
           velocity_x = v120 / 90.0 * (double)v62;

@@ -30,7 +30,7 @@ void Remilia::finalize_action()
     case 301:
     case 303:
     case 322:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -38,17 +38,17 @@ void Remilia::finalize_action()
         return;
 
     case 302:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         work_flag_0 = 1;
         return;
 
     case 304:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -57,7 +57,7 @@ void Remilia::finalize_action()
 
     case 305:
         velocity_y = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         velocity_x = 17.5f;
         attack_state.remaining_hits = 1;
@@ -95,13 +95,13 @@ void Remilia::finalize_action()
         return;
 
     case 320:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         return;
 
     case 321:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -129,7 +129,7 @@ void Remilia::finalize_action()
 
     case 408:
         velocity_x = 17.5f;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         work_short_0 = 0;
         attack_state.collision_result = 0;
         velocity_y = 0;
@@ -137,7 +137,7 @@ void Remilia::finalize_action()
         return;
 
     case 409:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         acceleration_y = 0.35f;
         work_short_0 = 0;
         attack_state.collision_result = 0;
@@ -183,7 +183,7 @@ void Remilia::finalize_action()
 
     case 418:
         velocity_x = 17.5f;
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -196,7 +196,7 @@ void Remilia::finalize_action()
         zero_velocity_acceleration();
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
 
     case 505:
@@ -206,7 +206,7 @@ void Remilia::finalize_action()
         short sequence = static_cast<unsigned short>(work_short_0);
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         select_sequence(sequence);
         return;
     }
@@ -217,7 +217,7 @@ void Remilia::finalize_action()
         work_flag_0 = 1;
         zero_velocity_acceleration();
         attack_state.collision_result = th105::CollisionHitConfirm;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
 
     case 525:
@@ -226,7 +226,7 @@ void Remilia::finalize_action()
         work_flag_0 = 1;
         zero_velocity_acceleration();
         attack_state.collision_result = th105::CollisionHitConfirm;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         return;
 
     case 530:
@@ -234,7 +234,7 @@ void Remilia::finalize_action()
         attack_state.skill_index = 9;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         work_flag_0 = 1;
         return;

@@ -43,14 +43,14 @@ __forceinline void Yukari::dash_effects(bool reverse, double height, bool ahead)
 
 __forceinline void Yukari::idle_motion()
 {
-        if (!landing_slide) { zero_velocity_acceleration(); return; }
+        if (!carry_dash_momentum) { zero_velocity_acceleration(); return; }
         if (velocity_x > 0.0f) {
             velocity_x = static_cast<float>(velocity_x - 0.5);
-            if (velocity_x < 0.0f) { zero_velocity_acceleration(); landing_slide = 0; }
+            if (velocity_x < 0.0f) { zero_velocity_acceleration(); carry_dash_momentum = 0; }
         }
         if (velocity_x < 0.0f) {
             velocity_x = static_cast<float>(velocity_x + 0.5);
-            if (velocity_x > 0.0f) { zero_velocity_acceleration(); landing_slide = 0; }
+            if (velocity_x > 0.0f) { zero_velocity_acceleration(); carry_dash_momentum = 0; }
         }
     }
 
@@ -64,7 +64,7 @@ __forceinline void Yukari::normal_jump(float vx)
 {
         if (!sequence_index) {
             resolve_stage_surface_landing_transition();
-            if (!sequence_index && !landing_slide) zero_velocity_acceleration();
+            if (!sequence_index && !carry_dash_momentum) zero_velocity_acceleration();
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -73,7 +73,7 @@ __forceinline void Yukari::normal_jump(float vx)
             }
         }
         advance_frame_and_dispatch();
-        if (entry(1)) { velocity_x = vx; velocity_y = 12.5f; acceleration_y = 0.55f; landing_slide = 0; }
+        if (entry(1)) { velocity_x = vx; velocity_y = 12.5f; acceleration_y = 0.55f; carry_dash_momentum = 0; }
     }
 
 __forceinline void Yukari::spawn_offset(int object, int xoff, double height, float *p, int count)
@@ -131,7 +131,7 @@ __forceinline bool Yukari::recover_action()
 __forceinline void Yukari::decelerate(double amount, bool clear)
 {
         velocity_x = static_cast<float>(velocity_x - amount);
-        if (velocity_x < 0.0f) { velocity_x = 0.0f; if (clear) landing_slide = 0; }
+        if (velocity_x < 0.0f) { velocity_x = 0.0f; if (clear) carry_dash_momentum = 0; }
     }
 
 __forceinline void Yukari::packet848(float mode, int layer)
@@ -509,7 +509,7 @@ if(attack_state.hit_stop || attack_state.opponent->time_stop)return;
 
 switch(current_action) {
 case 0:
-    resolve_stage_surface_landing_transition();if(velocity_x==0.0f)landing_slide=0;idle_motion();break;
+    resolve_stage_surface_landing_transition();if(velocity_x==0.0f)carry_dash_momentum=0;idle_motion();break;
 case 1:
     resolve_stage_surface_landing_transition();idle_motion();if(advance_frame_and_dispatch() && !frame_index)set_action(2);return;
 case 2:
@@ -606,7 +606,7 @@ case 199:
     }
     if(!frame_timer && frame_index==23)ground_face();return;
 case 200:
-    resolve_stage_surface_landing_transition();landing_slide=1;if(velocity_x>8.0f){velocity_x=static_cast<float>(velocity_x-0.5);if(velocity_x<8.0f)velocity_x=8.0f;}
+    resolve_stage_surface_landing_transition();carry_dash_momentum=1;if(velocity_x>8.0f){velocity_x=static_cast<float>(velocity_x-0.5);if(velocity_x<8.0f)velocity_x=8.0f;}
     advance_frame_and_dispatch();
     if(!sequence_index && !frame_timer && frame_index==3){velocity_x=11.0f;dash_effects(false,80.0,true);}
     if(sequence_index==1) {
@@ -637,7 +637,7 @@ case 203:
     if(sequence_index<3 && sequence_time%5==0)dash_dust(true);advance_frame_and_dispatch();
     if(!sequence_index){if(!frame_timer && frame_index==1){velocity_x=-9.0f;velocity_y=5.0f;acceleration_y=0.45f;dash_effects(true,120.0,false);}if(!sequence_index && !frame_timer && frame_index==9)face_opponent_and_flip_horizontal_velocity();}return;
 case 204:
-    resolve_stage_surface_landing_transition();velocity_x=static_cast<float>(velocity_x-0.5);if(velocity_x<0.0f){velocity_x=0.0f;landing_slide=0;}if(advance_frame_and_dispatch()){set_action(0);landing_slide=0;}return;
+    resolve_stage_surface_landing_transition();velocity_x=static_cast<float>(velocity_x-0.5);if(velocity_x<0.0f){velocity_x=0.0f;carry_dash_momentum=0;}if(advance_frame_and_dispatch()){set_action(0);carry_dash_momentum=0;}return;
 case 208:
     if(!sequence_index)resolve_stage_surface_landing_transition();
     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){set_action(10);position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;}
@@ -645,7 +645,7 @@ case 208:
     if(sequence_index>0){velocity_y-=acceleration_y;if(velocity_y<-20.0f)velocity_y=-20.0f;}
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance_frame_and_dispatch();if(!entry(1))return;
-    velocity_x=0.0f;velocity_y=20.0f;acceleration_y=0.65f;landing_slide=0;emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);return;
+    velocity_x=0.0f;velocity_y=20.0f;acceleration_y=0.65f;carry_dash_momentum=0;emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);return;
 case 209:
     if(!sequence_index)resolve_stage_surface_landing_transition();
     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){set_action(10);position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;}
@@ -653,7 +653,7 @@ case 209:
     if(sequence_index>0){velocity_y-=acceleration_y;if(velocity_y<-20.0f)velocity_y=-20.0f;}
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance_frame_and_dispatch();if(!entry(1))return;
-    velocity_x=9.0f;velocity_y=15.0f;acceleration_y=0.65f;landing_slide=0;emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);return;
+    velocity_x=9.0f;velocity_y=15.0f;acceleration_y=0.65f;carry_dash_momentum=0;emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);return;
 case 210:
     if(!sequence_index)resolve_stage_surface_landing_transition();
     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){set_action(10);position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;}
@@ -661,7 +661,7 @@ case 210:
     if(sequence_index>0){velocity_y-=acceleration_y;if(velocity_y<-20.0f)velocity_y=-20.0f;}
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance_frame_and_dispatch();if(!entry(1))return;
-    velocity_x=-9.0f;velocity_y=15.0f;acceleration_y=0.65f;landing_slide=0;emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);return;
+    velocity_x=-9.0f;velocity_y=15.0f;acceleration_y=0.65f;carry_dash_momentum=0;emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);return;
 case 211:
     if(!sequence_index)resolve_stage_surface_landing_transition();
     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){set_action(10);position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;}
@@ -669,7 +669,7 @@ case 211:
     if(sequence_index>0){velocity_y-=acceleration_y;if(velocity_y<-20.0f)velocity_y=-20.0f;}
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance_frame_and_dispatch();if(!entry(1))return;
-    velocity_x=1.0f;velocity_y=18.5f;acceleration_y=0.65f;landing_slide=0;emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);return;
+    velocity_x=1.0f;velocity_y=18.5f;acceleration_y=0.65f;carry_dash_momentum=0;emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);return;
 case 212:
     if(!sequence_index)resolve_stage_surface_landing_transition();
     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){set_action(10);position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;}
@@ -677,7 +677,7 @@ case 212:
     if(sequence_index>0){velocity_y-=acceleration_y;if(velocity_y<-20.0f)velocity_y=-20.0f;}
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance_frame_and_dispatch();if(!entry(1))return;
-    velocity_x=10.0f;velocity_y=15.0f;acceleration_y=0.65f;landing_slide=0;emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);return;
+    velocity_x=10.0f;velocity_y=15.0f;acceleration_y=0.65f;carry_dash_momentum=0;emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);return;
 case 214: {
     if(advance_frame_and_dispatch()){set_action(9);return;}
     if(entry(1))dispatch_indexed_event_member(31);if(entry(6)){set_action(9);return;}
@@ -749,7 +749,7 @@ case 220:
     if(sequence_index>0){velocity_y-=acceleration_y;if(velocity_y<-20.0f)velocity_y=-20.0f;}
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance_frame_and_dispatch();if(!entry(1))return;
-    velocity_x=0.0f;velocity_y=20.0f;acceleration_y=0.65f;landing_slide=0;emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);return;
+    velocity_x=0.0f;velocity_y=20.0f;acceleration_y=0.65f;carry_dash_momentum=0;emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);return;
 case 221:
     if(!sequence_index)resolve_stage_surface_landing_transition();
     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){set_action(10);position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;}
@@ -757,7 +757,7 @@ case 221:
     if(sequence_index>0){velocity_y-=acceleration_y;if(velocity_y<-20.0f)velocity_y=-20.0f;}
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance_frame_and_dispatch();if(!entry(1))return;
-    velocity_x=9.0f;velocity_y=15.0f;acceleration_y=0.65f;landing_slide=0;emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);return;
+    velocity_x=9.0f;velocity_y=15.0f;acceleration_y=0.65f;carry_dash_momentum=0;emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);return;
 case 222:
     if(!sequence_index)resolve_stage_surface_landing_transition();
     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){set_action(10);position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;}
@@ -765,9 +765,9 @@ case 222:
     if(sequence_index>0){velocity_y-=acceleration_y;if(velocity_y<-20.0f)velocity_y=-20.0f;}
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance_frame_and_dispatch();if(!entry(1))return;
-    velocity_x=-9.0f;velocity_y=15.0f;acceleration_y=0.65f;landing_slide=0;emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);return;
+    velocity_x=-9.0f;velocity_y=15.0f;acceleration_y=0.65f;carry_dash_momentum=0;emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);return;
 case 223:
-    resolve_stage_surface_landing_transition();landing_slide=1;advance_frame_and_dispatch();
+    resolve_stage_surface_landing_transition();carry_dash_momentum=1;advance_frame_and_dispatch();
     if(!sequence_index && !frame_timer && frame_index==3){velocity_x=5.5f;dash_effects(false,80.0,true);}
     if(sequence_index==1){if(sequence_time%5==0)dash_dust(false);++work_short_0;if((input_horizontal*facing<=0 && work_short_0>13) || work_short_0>60)set_action(204);}return;
 case 224:
@@ -788,28 +788,28 @@ case 226:
     if(sequence_index==2 && !frame_timer && frame_index==3)face_opponent_and_flip_horizontal_velocity();return;
 
 case 300:
-    resolve_stage_surface_landing_transition();if(try_dispatch_directional_action_208_210(0))return;if(landing_slide)decelerate(0.5,true);if(advance_frame_and_dispatch())set_action(0);
-    if(!frame_timer && frame_index==2){dispatch_indexed_event_member(27);landing_slide=0;}return;
+    resolve_stage_surface_landing_transition();if(try_dispatch_directional_action_208_210(0))return;if(carry_dash_momentum)decelerate(0.5,true);if(advance_frame_and_dispatch())set_action(0);
+    if(!frame_timer && frame_index==2){dispatch_indexed_event_member(27);carry_dash_momentum=0;}return;
 case 301:
-    resolve_stage_surface_landing_transition();if(try_dispatch_directional_action_208_210(0))return;if(landing_slide)decelerate(0.5,true);if(frame_index>=5)decelerate(static_cast<double>(0.2f),false);
+    resolve_stage_surface_landing_transition();if(try_dispatch_directional_action_208_210(0))return;if(carry_dash_momentum)decelerate(0.5,true);if(frame_index>=5)decelerate(static_cast<double>(0.2f),false);
     if(advance_frame_and_dispatch())set_action(0);
-    if(!frame_timer && frame_index==3){velocity_x=2.0f;landing_slide=0;packet848(0.0f,1);}if(!frame_timer && frame_index==4){dispatch_character_wave_handle(0);landing_slide=0;}return;
+    if(!frame_timer && frame_index==3){velocity_x=2.0f;carry_dash_momentum=0;packet848(0.0f,1);}if(!frame_timer && frame_index==4){dispatch_character_wave_handle(0);carry_dash_momentum=0;}return;
 case 302:
-    resolve_stage_surface_landing_transition();if(try_dispatch_directional_action_208_210(1))return;if(landing_slide)decelerate(0.5,true);if(!input_a)work_flag_0=0;
+    resolve_stage_surface_landing_transition();if(try_dispatch_directional_action_208_210(1))return;if(carry_dash_momentum)decelerate(0.5,true);if(!input_a)work_flag_0=0;
     if(advance_frame_and_dispatch())set_action(0);if(entry(1)){set_action(0);return;}
     if(!sequence_index) {
-        if(!frame_timer && frame_index==2){if(work_flag_0){next_sequence_block();emit_effect(62,static_cast<float>(position_x-92*facing),static_cast<float>(position_y+224.0),static_cast<unsigned char>(facing),1);return;}velocity_x=10.0f;landing_slide=0;}
+        if(!frame_timer && frame_index==2){if(work_flag_0){next_sequence_block();emit_effect(62,static_cast<float>(position_x-92*facing),static_cast<float>(position_y+224.0),static_cast<unsigned char>(facing),1);return;}velocity_x=10.0f;carry_dash_momentum=0;}
         if(!frame_timer && frame_index==4){dispatch_indexed_event_member(29);velocity_x=0.0f;}
     }
-    if(sequence_index==1){if(!frame_timer && frame_index==1){velocity_x=20.0f;landing_slide=0;}if(!frame_timer && frame_index==3){dispatch_indexed_event_member(29);velocity_x=0.0f;}}return;
+    if(sequence_index==1){if(!frame_timer && frame_index==1){velocity_x=20.0f;carry_dash_momentum=0;}if(!frame_timer && frame_index==3){dispatch_indexed_event_member(29);velocity_x=0.0f;}}return;
 case 303:
-    resolve_stage_surface_landing_transition();if(try_dispatch_directional_action_208_210(0))return;if(static_cast<signed char>(landing_slide)>0)decelerate(static_cast<double>(0.6f),true);if(advance_frame_and_dispatch())set_action(2);
+    resolve_stage_surface_landing_transition();if(try_dispatch_directional_action_208_210(0))return;if(static_cast<signed char>(carry_dash_momentum)>0)decelerate(static_cast<double>(0.6f),true);if(advance_frame_and_dispatch())set_action(2);
     if(!frame_timer && frame_index==3)dispatch_indexed_event_member(27);return;
 case 304:
-    resolve_stage_surface_landing_transition();if(try_dispatch_directional_action_208_210(1))return;if(landing_slide)decelerate(0.5,true);if(!input_a)work_flag_0=0;
+    resolve_stage_surface_landing_transition();if(try_dispatch_directional_action_208_210(1))return;if(carry_dash_momentum)decelerate(0.5,true);if(!input_a)work_flag_0=0;
     if(advance_frame_and_dispatch())set_action(2);if(entry(1)){set_action(2);return;}
     if(!sequence_index){if(!frame_timer && frame_index==1)packet848(6.0f,-1);if(!frame_timer && frame_index==4){dispatch_indexed_event_member(29);velocity_x=0.0f;}}
-    if(sequence_index==1){if(!frame_timer && frame_index==1){velocity_x=20.0f;landing_slide=0;}if(!frame_timer && frame_index==3){dispatch_character_wave_handle(0);velocity_x=0.0f;}}return;
+    if(sequence_index==1){if(!frame_timer && frame_index==1){velocity_x=20.0f;carry_dash_momentum=0;}if(!frame_timer && frame_index==3){dispatch_character_wave_handle(0);velocity_x=0.0f;}}return;
 case 305:
     resolve_stage_surface_landing_transition();if(try_dispatch_directional_action_208_210(1))return;if(frame_index>4 && velocity_x>0.0f)velocity_x=static_cast<float>(velocity_x-1.0);if(velocity_x<0.0f)velocity_x=0.0f;
     if(advance_frame_and_dispatch())set_action(0);
@@ -835,14 +835,14 @@ case 310:
     if(sequence_index==1){velocity_y=static_cast<float>(velocity_y-acceleration_y*0.5);rotation_z=static_cast<float>(rotation_z+40.0);velocity_y-=acceleration_y;if(sequence_time%15==0)dispatch_indexed_event_member(27);double next_y=position_y+static_cast<double>(velocity_y);if(stage_surface_height_at_x(this)>=next_y && velocity_y<0.0f){velocity_y=0.0f;position_y=stage_surface_height_at_x(this);next_sequence_block();rotation_z=0.0f;reset_transform();return;}}
     if(sequence_index==2)decelerate(1.0,false);if(advance_frame_and_dispatch())set_action(0);return;
 case 320:
-    resolve_stage_surface_landing_transition();if(try_dispatch_directional_action_208_210(0))return;if(landing_slide)decelerate(0.5,true);if(advance_frame_and_dispatch())set_action(0);
-    if(!frame_timer && frame_index==2){dispatch_indexed_event_member(27);landing_slide=0;}return;
+    resolve_stage_surface_landing_transition();if(try_dispatch_directional_action_208_210(0))return;if(carry_dash_momentum)decelerate(0.5,true);if(advance_frame_and_dispatch())set_action(0);
+    if(!frame_timer && frame_index==2){dispatch_indexed_event_member(27);carry_dash_momentum=0;}return;
 case 321:
     resolve_stage_surface_landing_transition();if(try_dispatch_directional_action_208_210(0))return;if(frame_index>1)decelerate(2.0,false);if(advance_frame_and_dispatch())set_action(0);
-    if(!frame_timer && frame_index==3){velocity_x=5.0f;landing_slide=0;packet848(5.0f,1);}if(!frame_timer && frame_index==4){dispatch_character_wave_handle(0);landing_slide=0;}return;
+    if(!frame_timer && frame_index==3){velocity_x=5.0f;carry_dash_momentum=0;packet848(5.0f,1);}if(!frame_timer && frame_index==4){dispatch_character_wave_handle(0);carry_dash_momentum=0;}return;
 case 322:
     resolve_stage_surface_landing_transition();if(try_dispatch_directional_action_208_210(1))return;if(velocity_x>0.0f)velocity_x=static_cast<float>(velocity_x-0.75);if(velocity_x<0.0f)velocity_x=0.0f;if(advance_frame_and_dispatch())set_action(0);
-    if(!frame_timer && frame_index==2){velocity_x=10.0f;landing_slide=0;}if(!frame_timer && frame_index==3)dispatch_indexed_event_member(29);if(!frame_timer && frame_index==4)velocity_x=0.0f;return;
+    if(!frame_timer && frame_index==2){velocity_x=10.0f;carry_dash_momentum=0;}if(!frame_timer && frame_index==3)dispatch_indexed_event_member(29);if(!frame_timer && frame_index==4)velocity_x=0.0f;return;
 
 case 400:ground800();return;
 case 401:ground800();return;
@@ -895,9 +895,9 @@ case 416:
     if(!input_c)work_flag_0=0;if(advance_frame_and_dispatch())set_action(0);if(entry(1)){set_action(9);return;}
     if(!sequence_index && !frame_timer && frame_index==4){attack_state.collision_result=th105::CollisionHitConfirm;consume_spirit(200,60);charge_card_gauge(50);dispatch_character_wave_handle(3);velocity_x=-5.0f;velocity_y=7.5f;acceleration_y=0.5f;fan801(75,85.0,120.0f);}return;
 case 418:
-    resolve_stage_surface_landing_transition();landing_slide=0;decelerate(0.5,false);if(!input_a)work_flag_0=0;if(advance_frame_and_dispatch())set_action(2);if(entry(1)){set_action(2);return;}
+    resolve_stage_surface_landing_transition();carry_dash_momentum=0;decelerate(0.5,false);if(!input_a)work_flag_0=0;if(advance_frame_and_dispatch())set_action(2);if(entry(1)){set_action(2);return;}
     if(!sequence_index){if(!frame_timer && frame_index==1)packet848(6.0f,-1);if(!frame_timer && frame_index==3)dispatch_indexed_event_member(29);}
-    if(sequence_index==1){if(!frame_timer && frame_index==1){velocity_x=20.0f;landing_slide=0;}if(!frame_timer && frame_index==3){dispatch_character_wave_handle(0);velocity_x=0.0f;}}return;
+    if(sequence_index==1){if(!frame_timer && frame_index==1){velocity_x=20.0f;carry_dash_momentum=0;}if(!frame_timer && frame_index==3){dispatch_character_wave_handle(0);velocity_x=0.0f;}}return;
 
 case 500:ground810(input_b,3,300);return;
 case 501:ground810(input_c,4,600);return;
@@ -993,7 +993,7 @@ case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
     if(!sequence_index && !frame_timer && frame_index==4){dispatch_indexed_event_member(55);emit_effect(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);emit_effect(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);emit_effect(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);emit_effect(141,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),-1);emit_effect(142,position_x,position_y,static_cast<unsigned char>(facing),-1);}return;
 case FIGHTER_USE_GUARD_REVERSAL_CARD:
     resolve_stage_surface_landing_transition();if(frame_index>1)decelerate(2.0,false);if(advance_frame_and_dispatch())set_action(0);
-    if(!frame_timer && frame_index==3){velocity_x=5.0f;landing_slide=0;}if(!frame_timer && frame_index==4){dispatch_character_wave_handle(0);landing_slide=0;}return;
+    if(!frame_timer && frame_index==3){velocity_x=5.0f;carry_dash_momentum=0;}if(!frame_timer && frame_index==4){dispatch_character_wave_handle(0);carry_dash_momentum=0;}return;
 case 710:
     if(sequence_index>=1 && sequence_index<=3){velocity_x=static_cast<float>(velocity_x*static_cast<double>(0.98f));velocity_y-=acceleration_y;if(velocity_y<0.0f && !work_short_0){velocity_y=0.0f;work_short_0=1;}}
     if(sequence_index==3){if(velocity_y<0.0f)velocity_y=0.0f;if(work_short_0==1){if(work_short_1>=390){next_sequence_block();acceleration_y=0.15f;return;}switch(g_battle_difficulty){case 3:difficulty900(60,2);break;case 2:difficulty900(72,2);break;case 1:difficulty900(72,3);break;case 0:difficulty900(90,0);break;}++work_short_1;}}

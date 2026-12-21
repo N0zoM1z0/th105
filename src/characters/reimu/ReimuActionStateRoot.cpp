@@ -74,22 +74,22 @@ void Reimu::update_slot_28()
     case 0: {
         resolve_stage_surface_landing_transition();
         if (!velocity_x)
-            landing_slide = 0;
-        if (!landing_slide) {
+            carry_dash_momentum = 0;
+        if (!carry_dash_momentum) {
             zero_velocity_acceleration();
         } else {
             if (velocity_x > 0.0f) {
                 velocity_x = static_cast<float>(velocity_x - 0.5);
                 if (velocity_x < 0.0f) {
                     zero_velocity_acceleration();
-                    landing_slide = 0;
+                    carry_dash_momentum = 0;
                 }
             }
             if (velocity_x < 0.0f) {
                 velocity_x = static_cast<float>(velocity_x + 0.5);
                 if (velocity_x > 0.0f) {
                     zero_velocity_acceleration();
-                    landing_slide = 0;
+                    carry_dash_momentum = 0;
                 }
             }
         }
@@ -97,21 +97,21 @@ void Reimu::update_slot_28()
     }
         case 1: {
         resolve_stage_surface_landing_transition();
-        if (!landing_slide) {
+        if (!carry_dash_momentum) {
             zero_velocity_acceleration();
         } else {
             if (velocity_x > 0.0f) {
                 velocity_x = static_cast<float>(velocity_x - 0.5);
                 if (velocity_x < 0.0f) {
                     zero_velocity_acceleration();
-                    landing_slide = 0;
+                    carry_dash_momentum = 0;
                 }
             }
             if (velocity_x < 0.0f) {
                 velocity_x = static_cast<float>(velocity_x + 0.5);
                 if (velocity_x > 0.0f) {
                     zero_velocity_acceleration();
-                    landing_slide = 0;
+                    carry_dash_momentum = 0;
                 }
             }
         }
@@ -122,21 +122,21 @@ void Reimu::update_slot_28()
     }
     case 2: {
         resolve_stage_surface_landing_transition();
-        if (!landing_slide) {
+        if (!carry_dash_momentum) {
             zero_velocity_acceleration();
         } else {
             if (velocity_x > 0.0f) {
                 velocity_x = static_cast<float>(velocity_x - 0.5);
                 if (velocity_x < 0.0f) {
                     zero_velocity_acceleration();
-                    landing_slide = 0;
+                    carry_dash_momentum = 0;
                 }
             }
             if (velocity_x < 0.0f) {
                 velocity_x = static_cast<float>(velocity_x + 0.5);
                 if (velocity_x > 0.0f) {
                     zero_velocity_acceleration();
-                    landing_slide = 0;
+                    carry_dash_momentum = 0;
                 }
             }
         }
@@ -144,21 +144,21 @@ void Reimu::update_slot_28()
     }
         case 3: {
         resolve_stage_surface_landing_transition();
-        if (!landing_slide) {
+        if (!carry_dash_momentum) {
             zero_velocity_acceleration();
         } else {
             if (velocity_x > 0.0f) {
                 velocity_x = static_cast<float>(velocity_x - 0.5);
                 if (velocity_x < 0.0f) {
                     zero_velocity_acceleration();
-                    landing_slide = 0;
+                    carry_dash_momentum = 0;
                 }
             }
             if (velocity_x < 0.0f) {
                 velocity_x = static_cast<float>(velocity_x + 0.5);
                 if (velocity_x > 0.0f) {
                     zero_velocity_acceleration();
-                    landing_slide = 0;
+                    carry_dash_momentum = 0;
                 }
             }
         }
@@ -178,7 +178,7 @@ void Reimu::update_slot_28()
         case 6:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (sequence_index == 0 && !landing_slide)
+        if (sequence_index == 0 && !carry_dash_momentum)
             zero_velocity_acceleration();
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
@@ -195,13 +195,13 @@ void Reimu::update_slot_28()
             velocity_x = 0.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.55f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
         }
         return;
         case 7:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (sequence_index == 0 && !landing_slide)
+        if (sequence_index == 0 && !carry_dash_momentum)
             zero_velocity_acceleration();
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
@@ -218,13 +218,13 @@ void Reimu::update_slot_28()
             velocity_x = 4.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.55f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
         }
         return;
         case 8:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (sequence_index == 0 && !landing_slide)
+        if (sequence_index == 0 && !carry_dash_momentum)
             zero_velocity_acceleration();
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
@@ -241,7 +241,7 @@ void Reimu::update_slot_28()
             velocity_x = -4.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.55f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
         }
         return;
         case 9:
@@ -738,7 +738,7 @@ void Reimu::update_slot_28()
         return;
         case 200:
         resolve_stage_surface_landing_transition();
-        landing_slide = 1;
+        carry_dash_momentum = 1;
         if (velocity_x > 8.0f) {
             velocity_x = static_cast<float>(velocity_x - 0.5);
             if (velocity_x < 8.0f)
@@ -894,11 +894,11 @@ void Reimu::update_slot_28()
         velocity_x = static_cast<float>(velocity_x - 0.75);
         if (velocity_x < 0.0f) {
             velocity_x = 0.0f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
         }
         if (advance_frame_and_dispatch()) {
             set_action(0);
-            landing_slide = 0;
+            carry_dash_momentum = 0;
         }
         return;
 
@@ -940,7 +940,7 @@ void Reimu::update_slot_28()
             velocity_y = 208 == 208 || 208 == 220 ? 20.0f
                 : 208 == 211 || 208 == 212 ? 15.0f : 17.5f;
             acceleration_y = 0.65f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
@@ -982,7 +982,7 @@ void Reimu::update_slot_28()
             velocity_y = 209 == 208 || 209 == 220 ? 20.0f
                 : 209 == 211 || 209 == 212 ? 15.0f : 17.5f;
             acceleration_y = 0.65f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
@@ -1024,7 +1024,7 @@ void Reimu::update_slot_28()
             velocity_y = 210 == 208 || 210 == 220 ? 20.0f
                 : 210 == 211 || 210 == 212 ? 15.0f : 17.5f;
             acceleration_y = 0.65f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
@@ -1065,7 +1065,7 @@ void Reimu::update_slot_28()
             velocity_y = 211 == 208 || 211 == 220 ? 20.0f
                 : 211 == 211 || 211 == 212 ? 15.0f : 17.5f;
             acceleration_y = 0.65f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
@@ -1107,7 +1107,7 @@ void Reimu::update_slot_28()
             velocity_y = 212 == 208 || 212 == 220 ? 20.0f
                 : 212 == 211 || 212 == 212 ? 15.0f : 17.5f;
             acceleration_y = 0.65f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
@@ -1304,7 +1304,7 @@ void Reimu::update_slot_28()
             velocity_y = 220 == 208 || 220 == 220 ? 20.0f
                 : 220 == 211 || 220 == 212 ? 15.0f : 17.5f;
             acceleration_y = 0.65f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
@@ -1345,7 +1345,7 @@ void Reimu::update_slot_28()
             velocity_y = 221 == 208 || 221 == 220 ? 20.0f
                 : 221 == 211 || 221 == 212 ? 15.0f : 17.5f;
             acceleration_y = 0.65f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
@@ -1386,13 +1386,13 @@ void Reimu::update_slot_28()
             velocity_y = 222 == 208 || 222 == 220 ? 20.0f
                 : 222 == 211 || 222 == 212 ? 15.0f : 17.5f;
             acceleration_y = 0.65f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
         case 223:
         resolve_stage_surface_landing_transition();
-        landing_slide = 1;
+        carry_dash_momentum = 1;
         advance_frame_and_dispatch();
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0) {
@@ -1538,18 +1538,18 @@ void Reimu::update_slot_28()
         reimu_directional_result = try_dispatch_directional_action_208_210(0);
         if (reimu_directional_result)
             return;
-        if (landing_slide != reimu_directional_result) {
+        if (carry_dash_momentum != reimu_directional_result) {
             velocity_x = static_cast<float>(velocity_x - 0.5);
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
-                landing_slide = 0;
+                carry_dash_momentum = 0;
             }
         }
         if (advance_frame_and_dispatch()) {
             set_action(0);
             if (frame_timer == 0 && frame_index == 3) {
                 dispatch_indexed_event_member(27);
-                landing_slide = 0;
+                carry_dash_momentum = 0;
             }
             return;
         }
@@ -1557,7 +1557,7 @@ void Reimu::update_slot_28()
 reimu_action_300_320_event_gate:
     if (frame_timer == 0 && frame_index == 3) {
         dispatch_indexed_event_member(27);
-        landing_slide = 0;
+        carry_dash_momentum = 0;
     }
     return;
 
@@ -1566,11 +1566,11 @@ reimu_action_300_320_event_gate:
         resolve_stage_surface_landing_transition();
         if (try_dispatch_directional_action_208_210(0))
             return;
-        if (landing_slide != 0) {
+        if (carry_dash_momentum != 0) {
             velocity_x = static_cast<float>(velocity_x - 0.5);
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
-                landing_slide = 0;
+                carry_dash_momentum = 0;
             }
         }
         if (frame_index > 4) {
@@ -1583,7 +1583,7 @@ reimu_action_300_320_event_gate:
         if (frame_timer == 0 && frame_index == 4) {
             dispatch_indexed_event_member(27);
             velocity_x = 5.0f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
         }
         return;
         case 302:
@@ -1639,11 +1639,11 @@ reimu_action_300_320_event_gate:
         resolve_stage_surface_landing_transition();
         if (try_dispatch_directional_action_208_210(0))
             return;
-        if (static_cast<signed char>(landing_slide) > 0) {
+        if (static_cast<signed char>(carry_dash_momentum) > 0) {
             velocity_x = static_cast<float>(velocity_x - static_cast<double>(0.6f));
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
-                landing_slide = 0;
+                carry_dash_momentum = 0;
             }
         }
         if (advance_frame_and_dispatch())
@@ -1696,7 +1696,7 @@ reimu_action_300_320_event_gate:
             velocity_x = static_cast<float>(velocity_x - 1.0);
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
-                landing_slide = 0;
+                carry_dash_momentum = 0;
             }
         }
         if (velocity_x > 14.0f)
@@ -1712,7 +1712,7 @@ reimu_action_300_320_event_gate:
                     static_cast<unsigned char>(facing), 1);
                 return;
             }
-            landing_slide = 0;
+            carry_dash_momentum = 0;
             dispatch_indexed_event_member(28);
             velocity_x = 10.0f;
             velocity_y = 12.0f;
@@ -1975,12 +1975,12 @@ reimu_action_300_320_event_gate:
         reimu_directional_result = try_dispatch_directional_action_208_210(0);
         if (reimu_directional_result)
             return;
-        if (landing_slide == reimu_directional_result)
+        if (carry_dash_momentum == reimu_directional_result)
             goto reimu_action_320_advance;
         velocity_x = static_cast<float>(velocity_x - 0.5);
         if (velocity_x < 0.0f) {
             velocity_x = 0.0f;
-            landing_slide = 0;
+            carry_dash_momentum = 0;
         }
 reimu_action_320_advance:
         if (advance_frame_and_dispatch())
@@ -2001,7 +2001,7 @@ reimu_action_320_advance:
             set_action(0);
         if (frame_timer == 0 && frame_index == 2) {
             dispatch_indexed_event_member(28);
-            landing_slide = 0;
+            carry_dash_momentum = 0;
         }
         return;
         case 322:

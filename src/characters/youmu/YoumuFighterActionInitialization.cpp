@@ -42,7 +42,7 @@ void Youmu::finalize_action()
     case 321:
     case 322:
     case 323:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -51,7 +51,7 @@ void Youmu::finalize_action()
         return;
 
     case 302:
-        if (landing_slide == 0) {
+        if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         attack_state.collision_result = 0;
@@ -62,7 +62,7 @@ void Youmu::finalize_action()
         return;
 
     case 304:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         work_flag_0 = 1;
         attack_state.remaining_hits = 1;
@@ -104,7 +104,7 @@ void Youmu::finalize_action()
         return;
 
     case 320:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         pending_pose.mimic_hit_reload = 1;
@@ -138,7 +138,7 @@ void Youmu::finalize_action()
 
     case 408:
         velocity_x = 14.0f;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         work_short_0 = 0;
         velocity_y = 0;
@@ -164,7 +164,7 @@ void Youmu::finalize_action()
 
     case 418:
         velocity_x = 14.0f;
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         work_short_0 = 0;
         velocity_y = 0;
@@ -222,7 +222,7 @@ void Youmu::finalize_action()
     }
 
     case 529:
-        landing_slide = 0;
+        carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         work_flag_0 = 1;
         attack_state.remaining_hits = 1;

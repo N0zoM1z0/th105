@@ -8061,3 +8061,28 @@ In Wine, the rebuilt Komachi–Alice replay matched 1,675 common frames
 against the original trace. The five specific object branches were
 verified in emulation, not in that replay. See
 `build/semantic/fighter-ground-transition-*`.
+
+### A dash can carry momentum into a later action
+
+`Character+0x47E` is `carry_dash_momentum`, not a landing-only flag.
+The shared action initializer (`0x00477830`) sets it for forward dash
+200 and forward ground border escape 223, even though entry zeros the
+velocities. Reimu's updates refresh it during those dashes; Suika also
+sets it during backward dash 201 and backward ground border escape
+224. Keep the signed byte and the different nonzero and positive tests.
+
+When the flag is set, selected idle, jump and attack entries skip the
+velocity reset. Reimu's 302 entry can keep the velocity and clear the
+flag in the same call, so the flag is not an alias for nonzero speed.
+Reimu's 204 brake subtracts 0.75 per update; landing exactly on zero
+leaves the flag alone until the next negative step or animation end.
+A dash jump (212) keeps the flag during startup and clears it when the
+launch replaces the carried velocity with `(9, 15)`.
+
+All 34 affected units matched, with the fighter switch envelopes and
+relocations; the native link kept all 6,796 normalized bodies. Emulation
+covered shared entry, Reimu's normal entries and brake/launch paths,
+and Suika's backward writers. In both Wine Practice runs Reimu braked
+through the same fourteen moving ticks and cleared the carry on the
+212 launch. The manually timed jump request landed one dash tick
+apart. See `build/semantic/fighter-dash-momentum-*`.
