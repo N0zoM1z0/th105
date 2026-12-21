@@ -136,26 +136,27 @@ struct SpellCardCsvLoader {
         SpellRecordMap *destination);
 };
 
-struct ProfileDeckResourceGroupNative20 : SpellCardCsvLoader {
-    SpellTextureHandles handles;
-    SpellRecordMap tree;
+// Each loaded record borrows its textures from this resource owner.
+struct SpellCardResources : SpellCardCsvLoader {
+    SpellTextureHandles owned_textures;
+    SpellRecordMap local_records;
 
-    ProfileDeckResourceGroupNative20();
-    ~ProfileDeckResourceGroupNative20();
+    SpellCardResources();
+    ~SpellCardResources();
     void clear_spell_entries();
     SpellCardRecord *find_local_then_common_spell_record(int key);
-    unsigned char load_spell_csv_via_32e20(
+    unsigned char load_character_card_resources(
         int character_key,
         signed char story_mode,
-        unsigned char use_owner);
+        unsigned char load_textures);
 };
 
-typedef char SpellResourceGroupSize[sizeof(ProfileDeckResourceGroupNative20) == 0x20 ? 1 : -1];
-typedef char SpellResourceGroupMap[offsetof(ProfileDeckResourceGroupNative20, tree) == 0x14 ? 1 : -1];
+typedef char SpellResourceGroupSize[sizeof(SpellCardResources) == 0x20 ? 1 : -1];
+typedef char SpellResourceGroupMap[offsetof(SpellCardResources, local_records) == 0x14 ? 1 : -1];
 
 // A fighter's spell cards: the loaded card ids, the deck order drawn from
 // and a per-index value table. Character owns one at +0x4F0.
-struct SpellDeck : ProfileDeckResourceGroupNative20 {
+struct SpellDeck : SpellCardResources {
     std::deque<short> loaded_spell_ids;
     std::deque<short> selection_ids;
     unsigned char selected_value_by_index[0x20];

@@ -2,10 +2,10 @@
 
 namespace th105 {
 
-SpellCardRecord *ProfileDeckResourceGroupNative20::find_local_then_common_spell_record(int key)
+SpellCardRecord *SpellCardResources::find_local_then_common_spell_record(int key)
 {
-    SpellRecordMap::iterator it = tree.find(key);
-    if (it != tree.end())
+    SpellRecordMap::iterator it = local_records.find(key);
+    if (it != local_records.end())
         return &it->second;
 
     it = g_common_spell_tree.find(key);

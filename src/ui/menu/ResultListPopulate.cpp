@@ -19,13 +19,13 @@ void ResultList::populate()
 {
  rows.clear();indices.clear();characters.clear();spell_cards.clear();
  unsigned short languages[4]={'E','N','H','L'};
- ProfileDeckResourceGroupNative20 names;
+ SpellCardResources names;
  int loaded_character=15;
  for(unsigned index=0;index<get_score_data()->records[character_id_b4].size();++index) {
   ObservedRecord24 &record=get_score_data()->records[character_id_b4][index];
   if(record.key_00!=loaded_character) {
    loaded_character=record.key_00;
-   names.load_spell_csv_via_32e20(loaded_character,1,0);
+   names.load_character_card_resources(loaded_character,1,0);
   }
   SpellCardRecord *spell=names.find_local_then_common_spell_record(record.key_08);
   if(spell) {

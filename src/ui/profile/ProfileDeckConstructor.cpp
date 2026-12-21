@@ -103,8 +103,8 @@ CProfileDeckEdit::CProfileDeckEdit(
     ProfileDeckRefreshFacade refresh;
     refresh.clear_common_resources();
     refresh.reload_common_resources(96, 96, 255);
-    resources.load_spell_csv_via_32e20(character_08, 0, 1);
-    local_tree = &resources.tree;
+    resources.load_character_card_resources(character_08, 0, 1);
+    local_tree = &resources.local_records;
     common_tree = reinterpret_cast<SpellRecordMap *>(&g_common_spell_tree);
     result_open = 0;
     save_prompt_open = 0;

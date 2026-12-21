@@ -5257,3 +5257,24 @@ envelopes. Both native links passed. Placement changed, but all 6,796
 normalized bodies and the audited internal relocations and external calls
 across the 21 affected native roots agreed. Ten stale ledger signatures now
 point to their actual roster virtual methods.
+
+### SpellCardResources owns local records and their loaded textures
+
+The 32-byte owner formerly named `ProfileDeckResourceGroupNative20` is used
+by the profile editor, `SpellDeck`, score defaults, card rewards and result
+lists. It keeps image and name-atlas handles at `+0x00`, and local CSV
+records at `+0x14`. `0x00434A10` loads the character's story or ordinary
+card CSV. Metadata-only callers pass no texture deque. Lookup `0x00432D20`
+checks the local records first, then the separate common map. Explicit
+clear at `0x00433A80` releases the title-owned texture handles before
+clearing the containers; the empty destructor body only invokes their C++
+destructors. Do not move release into that destructor.
+
+Nineteen units matched 26 functions. Ten remote EH graphs matched 1,800
+bytes, and the profile constructor's separate 248-byte cleanup/handler and
+132-byte metadata replay passed with the new destructor symbol. Both game
+links passed, and all 6,796 normalized bodies and 406 named edges in 24
+paired roots agreed. Ten original/native lookup cases checked precedence,
+fallback and missing IDs. In Wine the Reimu deck's All, System and Skill
+card art, lists and details matched their original crops, as did the
+close-confirmation dialog.

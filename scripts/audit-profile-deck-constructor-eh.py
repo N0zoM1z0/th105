@@ -47,7 +47,7 @@ def audit(path, function):
         ("??1Menu@th105@@UAE@XZ", 0x440730), ("??1CDesignBase@@UAE@XZ", 0x421890),
         ("??1CSprite@@UAE@XZ", 0x40AD50), ("??1CSprite@@UAE@XZ", 0x40AD50),
         ("??1CSprite@@UAE@XZ", 0x40AD50), ("??1CTile@@UAE@XZ", 0x40AD50),
-        ("??1CSprite@@UAE@XZ", 0x40AD50), ("??1ProfileDeckResourceGroupNative20@th105@@QAE@XZ", 0x42E900),
+        ("??1CSprite@@UAE@XZ", 0x40AD50), ("??1SpellCardResources@th105@@QAE@XZ", 0x42E900),
         (MAP, 0x43DED0), (dq, 0x448DE0), (ARRAY, 0x68A2A9), (STRING, 0x401E00),
     )
     calls = dict(cleanup_calls) | {COOKIE: 0x689D25, FRAME: 0x6899E7}

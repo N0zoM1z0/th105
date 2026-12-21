@@ -22,15 +22,15 @@ void ScoreData::initialize_defaults_42ed70()
     music_paths.clear();
     auxiliary_indices_7c.erase(auxiliary_indices_7c.begin(), auxiliary_indices_7c.end());
     auxiliary_indices_8c.erase(auxiliary_indices_8c.begin(), auxiliary_indices_8c.end());
-    ProfileDeckResourceGroupNative20 resources;
+    SpellCardResources resources;
     typedef std::map<int, SpellCardRecord> SpellMap;
     SpellMap &common = g_common_spell_tree;
     for (SpellMap::iterator it = common.begin(); it != common.end(); ++it)
         common_counts.insert(std::pair<int, int>(it->first, 0));
     for (int character = 0; character < 15; ++character) {
         character_counts[character].clear();
-        resources.load_spell_csv_via_32e20(character, 0, 0);
-        for (SpellMap::iterator it = resources.tree.begin(); it != resources.tree.end(); ++it)
+        resources.load_character_card_resources(character, 0, 0);
+        for (SpellMap::iterator it = resources.local_records.begin(); it != resources.local_records.end(); ++it)
             character_counts[character].insert(std::pair<int, int>(it->first, 0));
         resources.clear_spell_entries();
         std::deque<short> deck;
@@ -94,6 +94,6 @@ void ScoreData::initialize_defaults_42ed70()
     refresh_story_progress();
     initialized = 1;
 }
-typedef char ScoreDefaults_resources_size[sizeof(ProfileDeckResourceGroupNative20) == 0x20 ? 1 : -1];
+typedef char ScoreDefaults_resources_size[sizeof(SpellCardResources) == 0x20 ? 1 : -1];
 typedef char ScoreDefaults_record_size[sizeof(ObservedRecord24) == 0x18 ? 1 : -1];
 }

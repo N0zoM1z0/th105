@@ -2,15 +2,15 @@
 
 namespace th105 {
 
-ProfileDeckResourceGroupNative20::ProfileDeckResourceGroupNative20()
+SpellCardResources::SpellCardResources()
 {
 }
 
-ProfileDeckResourceGroupNative20::~ProfileDeckResourceGroupNative20()
+SpellCardResources::~SpellCardResources()
 {
 }
 
-typedef char ProfileDeckResourceGroupNative20_size[
-    sizeof(ProfileDeckResourceGroupNative20) == 0x20 ? 1 : -1];
+typedef char SpellCardResources_size[
+    sizeof(SpellCardResources) == 0x20 ? 1 : -1];
 
 } // namespace th105

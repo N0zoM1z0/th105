@@ -29,8 +29,8 @@ unsigned char SpellDeck::load_spell_csv_via_325b0(
     parse_spell_csv_via_325b0(
         character_key_to_name(character_key),
         path,
-        &handles,
-        &tree,
+        &owned_textures,
+        &local_records,
         selected_spell_ids);
     return 1;
 }

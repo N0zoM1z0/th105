@@ -8,7 +8,7 @@ unsigned char SpellDeck::load_spell_data(
     unsigned char alternate_loader)
 {
     if (alternate_loader != 0) {
-        if (load_spell_csv_via_32e20(character_key, arg2, 1) == 0) {
+        if (load_character_card_resources(character_key, arg2, 1) == 0) {
             return 0;
         }
     } else if (load_spell_csv_via_325b0(

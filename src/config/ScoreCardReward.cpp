@@ -36,7 +36,7 @@ bool ScoreData::grant_card_reward(int character_key, std::string *name_out)
         tier = roll < 4 ? REWARD_TIER_UNCOMMON : REWARD_TIER_FREQUENT;
 
     std::deque<int> eligible_cards;
-    ProfileDeckResourceGroupNative20 resources;
+    SpellCardResources resources;
     SpellRecordMap::iterator it;
     std::map<int, int>::iterator owned;
     if (reward_pool == COMMON_REWARD_POOL) {
@@ -54,8 +54,8 @@ bool ScoreData::grant_card_reward(int character_key, std::string *name_out)
         if (common_counts.find(card_id)->second++ == 0)
             name_out->append("<color FF8080> new</color>", 26);
     } else {
-        resources.load_spell_csv_via_32e20(reward_pool, 0, 0);
-        for (it = resources.tree.begin(); it != resources.tree.end(); ++it)
+        resources.load_character_card_resources(reward_pool, 0, 0);
+        for (it = resources.local_records.begin(); it != resources.local_records.end(); ++it)
             if (it->second.reward_tier == tier)
                 eligible_cards.push_back(it->first);
         if (eligible_cards.empty())

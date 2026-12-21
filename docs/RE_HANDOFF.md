@@ -110,10 +110,13 @@ only when weather is active; the healing card still restores HP on the hit
 frame that cancels its timer. The original deck records identify cards
 1 and 2 as Spiritual Strike and Guard Reversal; the names now follow the
 roster actions and the three object updates that test Guard Reversal.
-Next, recover the card-resource owner currently named
-`ProfileDeckResourceGroupNative20`, including its local/common lookup,
-optional texture loads and checked cleanup. The collision preparation
-view still has the SIB constraint below.
+`SpellCardResources` now names the shared local-record and texture owner
+used by the profile editor, fighters, score and result screens. The CSV
+loader's texture flag and local-before-common lookup are explicit. Next,
+trace `FighterSequenceSlot::record_id_00` and its sprite through hand
+preparation, rotation and the HUD, keeping story health records distinct
+from ordinary cards. The collision preparation view still has the SIB
+constraint below.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

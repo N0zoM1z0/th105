@@ -58,7 +58,7 @@ private:
     CTile card_count_digits;
     DesignTextureHandle character_name_texture;
     CSprite character_name_sprite;
-    ProfileDeckResourceGroupNative20 resources;
+    SpellCardResources resources;
     SpellRecordMap *local_tree;
     SpellRecordMap *common_tree;
     ProfileDeckCountMap counts;
