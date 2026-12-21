@@ -2179,7 +2179,7 @@ rel32_targets = [
   "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
   "?show_spell_card@SpellCardBanner@th105@@QAEXHH@Z=0x00432DE0",
   "?get_score_data@th105@@YAPAUScoreData@1@XZ=0x0043AF20",
-  "?update_observed_record_statistics@ScoreData@th105@@QAEXHHHH@Z=0x0042D010",
+  "?record_story_card_clear@ScoreData@th105@@QAEXHHHH@Z=0x0042D010",
   "?discard_front_hand_entry@Character@th105@@QAEXXZ=0x0045D040",
   "?find_local_then_common_spell_record@SpellCardResources@th105@@QAEPAUSpellCardRecord@2@H@Z=0x00432D20",
 ]
@@ -18408,7 +18408,7 @@ notes = "Exact 191-byte observed-record statistic updater. This is a second-orde
 
 [[units.gpt-web-score-observations.functions]]
 address = "0x0042D010"
-symbol_base = "?update_observed_record_statistics@ScoreData@th105@@QAEXHHHH@Z"
+symbol_base = "?record_story_card_clear@ScoreData@th105@@QAEXHHHH@Z"
 rel32_targets = [
   "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
@@ -24768,7 +24768,7 @@ rel32_targets = [
   "?load_character_card_resources@SpellCardResources@th105@@QAEEHCE@Z=0x00434A10",
   "?next_int@CsvContext@th105@@QAEHXZ=0x0040F480",
   "?next_string@CsvContext@th105@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0040F580",
-  "?push_back@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QAEXABUObservedRecord24@th105@@@Z=0x0042DFC0",
+  "?push_back@?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@QAEXABUStoryCardResultRecord@th105@@@Z=0x0042DFC0",
   "?refresh_story_progress@ScoreData@th105@@QAEXXZ=0x0042E3F0",
   "?resolve_scenario_event_name@th105@@YAHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0043BFD0",
   "@__security_check_cookie@4=0x00689D25",
@@ -24813,7 +24813,7 @@ rel32_targets = [
   "?initialize_defaults_42ed70@ScoreData@th105@@QAEXXZ=0x0042ED70",
   "?insert@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHH@2@@Z=0x004606E0",
   "?insert@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@_N@2@ABI@Z=0x0042DB20",
-  "?push_back@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QAEXABUObservedRecord24@th105@@@Z=0x0042DFC0",
+  "?push_back@?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@QAEXABUStoryCardResultRecord@th105@@@Z=0x0042DFC0",
   "?refresh_story_progress@ScoreData@th105@@QAEXXZ=0x0042E3F0",
   "__invalid_parameter_noinfo=0x0068A143",
 ]
@@ -24821,37 +24821,37 @@ dir32_targets = ["??_7CFileReader@@6B@=??_7CFileReader@@6B@"]
 
 [[units.exact-first-score-load.functions]]
 address = "0x0042DFC0"
-symbol_base = "?push_back@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QAEXABUObservedRecord24@th105@@@Z"
+symbol_base = "?push_back@?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@QAEXABUStoryCardResultRecord@th105@@@Z"
 rel32_targets = [
-  "??$_Uninit_fill_n@PAUObservedRecord24@th105@@IU12@V?$allocator@UObservedRecord24@th105@@@std@@@std@@YAXPAUObservedRecord24@th105@@IABU12@AAV?$allocator@UObservedRecord24@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z=0x0042CEA0",
+  "??$_Uninit_fill_n@PAUStoryCardResultRecord@th105@@IU12@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@YAXPAUStoryCardResultRecord@th105@@IABU12@AAV?$allocator@UStoryCardResultRecord@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z=0x0042CEA0",
   "__invalid_parameter_noinfo=0x0068A143",
-  "?insert@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@2@V32@ABUObservedRecord24@th105@@@Z=0x0042DF10",
+  "?insert@?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@2@V32@ABUStoryCardResultRecord@th105@@@Z=0x0042DF10",
 ]
 
 [[units.exact-first-score-load.functions]]
 address = "0x0042DF10"
-symbol_base = "?insert@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@2@V32@ABUObservedRecord24@th105@@@Z"
+symbol_base = "?insert@?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@2@V32@ABUStoryCardResultRecord@th105@@@Z"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
-  "?_Insert_n@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@IAEXV?$_Vector_iterator@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@2@IABUObservedRecord24@th105@@@Z=0x0042DBE0",
+  "?_Insert_n@?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@IAEXV?$_Vector_iterator@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@2@IABUStoryCardResultRecord@th105@@@Z=0x0042DBE0",
 ]
 
 [[units.exact-first-score-load.functions]]
 address = "0x0042DBE0"
-symbol_base = "?_Insert_n@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@IAEXV?$_Vector_iterator@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@2@IABUObservedRecord24@th105@@@Z"
+symbol_base = "?_Insert_n@?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@IAEXV?$_Vector_iterator@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@2@IABUStoryCardResultRecord@th105@@@Z"
 rel32_targets = [
-  "?_Xlen@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@KAXXZ=0x004298F0",
-  "?size@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QBEIXZ=0x0042C960",
-  "??$_Allocate@UObservedRecord24@th105@@@std@@YAPAUObservedRecord24@th105@@IPAU12@@Z=0x0042CAD0",
-  "??$_Uninit_copy@PAUObservedRecord24@th105@@PAU12@V?$allocator@UObservedRecord24@th105@@@std@@@std@@YAPAUObservedRecord24@th105@@PAU12@00AAV?$allocator@UObservedRecord24@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z=0x0042CDD0",
-  "?_Ufill@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@IAEPAUObservedRecord24@th105@@PAU34@IABU34@@Z=0x0042D220",
+  "?_Xlen@?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@KAXXZ=0x004298F0",
+  "?size@?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@QBEIXZ=0x0042C960",
+  "??$_Allocate@UStoryCardResultRecord@th105@@@std@@YAPAUStoryCardResultRecord@th105@@IPAU12@@Z=0x0042CAD0",
+  "??$_Uninit_copy@PAUStoryCardResultRecord@th105@@PAU12@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@YAPAUStoryCardResultRecord@th105@@PAU12@00AAV?$allocator@UStoryCardResultRecord@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z=0x0042CDD0",
+  "?_Ufill@?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@IAEPAUStoryCardResultRecord@th105@@PAU34@IABU34@@Z=0x0042D220",
   "??3@YAXPAX@Z=0x006898EA",
   "__CxxThrowException@8=0x0068A153",
-  "??$_Umove@PAUObservedRecord24@th105@@@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@IAEPAUObservedRecord24@th105@@PAU23@00@Z=0x0042D8F0",
-  "??$_Fill@PAUObservedRecord24@th105@@U12@@std@@YAXPAUObservedRecord24@th105@@0ABU12@@Z=0x0042CB30",
-  "??$_Unchecked_move_backward@PAUObservedRecord24@th105@@PAU12@@stdext@@YAPAUObservedRecord24@th105@@PAU12@00@Z=0x0042CEF0",
+  "??$_Umove@PAUStoryCardResultRecord@th105@@@?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@IAEPAUStoryCardResultRecord@th105@@PAU23@00@Z=0x0042D8F0",
+  "??$_Fill@PAUStoryCardResultRecord@th105@@U12@@std@@YAXPAUStoryCardResultRecord@th105@@0ABU12@@Z=0x0042CB30",
+  "??$_Unchecked_move_backward@PAUStoryCardResultRecord@th105@@PAU12@@stdext@@YAPAUStoryCardResultRecord@th105@@PAU12@00@Z=0x0042CEF0",
 ]
-dir32_targets = ["__ehhandler$?_Insert_n@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@IAEXV?$_Vector_iterator@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@2@IABUObservedRecord24@th105@@@Z=score_record_vector_insert_handler"]
+dir32_targets = ["__ehhandler$?_Insert_n@?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@IAEXV?$_Vector_iterator@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@2@IABUStoryCardResultRecord@th105@@@Z=score_record_vector_insert_handler"]
 
 [units.exact-first-score-persist]
 kind = "probe"
@@ -31332,13 +31332,13 @@ notes = "Complete original ScoreData constructor306; implicit destructor393 and 
 address = "0x0043E1A0"
 symbol_base = "??0ScoreData@th105@@QAE@XZ"
 rel32_targets = ["?_Buynode@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@2@XZ=0x0043BBC0", "?_Buynode@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@XZ=0x00420A40", "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C"]
-dir32_targets = ["__ehhandler$??0ScoreData@th105@@QAE@XZ=score_lifetime_ctor_handler", "___security_cookie=___security_cookie", "??1?$map@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@@std@@QAE@XZ=score_lifetime_map_dtor", "??0?$map@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@@std@@QAE@XZ=score_lifetime_map_ctor", "??1?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QAE@XZ=score_lifetime_record_vector_dtor", "??0?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QAE@XZ=score_lifetime_record_vector_ctor"]
+dir32_targets = ["__ehhandler$??0ScoreData@th105@@QAE@XZ=score_lifetime_ctor_handler", "___security_cookie=___security_cookie", "??1?$map@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@@std@@QAE@XZ=score_lifetime_map_dtor", "??0?$map@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@@std@@QAE@XZ=score_lifetime_map_ctor", "??1?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@QAE@XZ=score_lifetime_record_vector_dtor", "??0?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@QAE@XZ=score_lifetime_record_vector_ctor"]
 
 [[units.exact-first-score-data-lifetime.functions]]
 address = "0x0043DF10"
 symbol_base = "??1ScoreData@th105@@QAE@XZ"
 rel32_targets = ["??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9", "?erase@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z=0x0043D270", "??3@YAXPAX@Z=0x006898EA", "?erase@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z=0x0043D100"]
-dir32_targets = ["__ehhandler$??1ScoreData@th105@@QAE@XZ=score_lifetime_dtor_handler", "___security_cookie=___security_cookie", "??1?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QAE@XZ=score_lifetime_record_vector_dtor", "??1?$map@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@@std@@QAE@XZ=score_lifetime_map_dtor"]
+dir32_targets = ["__ehhandler$??1ScoreData@th105@@QAE@XZ=score_lifetime_dtor_handler", "___security_cookie=___security_cookie", "??1?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@QAE@XZ=score_lifetime_record_vector_dtor", "??1?$map@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@@std@@QAE@XZ=score_lifetime_map_dtor"]
 
 [[units.exact-first-score-data-lifetime.functions]]
 address = "0x0043E0A0"
@@ -31347,7 +31347,7 @@ rel32_targets = ["?_Buynode@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocato
 
 [[units.exact-first-score-data-lifetime.functions]]
 address = "0x004460D0"
-symbol_base = "??0?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QAE@XZ"
+symbol_base = "??0?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@QAE@XZ"
 
 [[units.exact-first-score-data-lifetime.functions]]
 address = "0x0041F0C0"
@@ -31356,7 +31356,7 @@ rel32_targets = ["?erase@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U
 
 [[units.exact-first-score-data-lifetime.functions]]
 address = "0x00435F90"
-symbol_base = "??1?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QAE@XZ"
+symbol_base = "??1?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@QAE@XZ"
 rel32_targets = ["??3@YAXPAX@Z=0x006898EA"]
 
 [[units.exact-first-replay-storage-constructor.functions]]

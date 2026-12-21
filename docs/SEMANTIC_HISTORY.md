@@ -5364,3 +5364,24 @@ Both native links passed. All 6,796 normalized bodies and the audited
 branch targets of the 24 affected native roots agreed. Six original/native
 banner cases exercised timer, attempt, replay suppression and texture
 binding; three HP refills preserved the adjacent damage accumulator.
+
+### Story card results preserve attempts, clears, and best remaining time
+
+`StoryCardResultRecord` names the existing 24-byte score row. `ScoreData`
+keeps one vector per player character. Rows are keyed by opponent and card
+ID; difficulty is payload assigned by the defaults parser, not a second
+key. Load and persist still read and write all six words in order.
+
+The story hand consumer (`0x0045D230`) calls `record_story_card_clear`
+(`0x0042D010`) only for an eligible front ID below 200. The score writer
+increments the matched row only in live Story, and replaces the best time
+only when the supplied remaining frame count is greater. The Result list
+formats clears/attempts and converts the best remaining frames at 60 fps.
+
+Nine affected units matched 12 functions. The six remote EH graphs matched
+1,093 bytes and the three scoped origin checks passed, including the
+vector constructor's array call site. Both native links passed, with 6,796
+normalized bodies and 208 named branches in nine roots unchanged. Eleven
+original/native cases exercised consume, score updates and replay gating.
+Both Wine builds also opened and navigated the Result list from the same
+existing save; that save showed undiscovered rows rather than clear values.

@@ -45,8 +45,8 @@ void ScoreData::initialize_defaults_42ed70()
                     count->second = count->second > 4 ? count->second : 4;
             }
         }
-        records[character].clear();
-        ObservedRecord24 record;
+        story_card_results[character].clear();
+        StoryCardResultRecord record;
         CsvContext reader;
         std::string path("data/csv/");
         path.append(character_key_to_name(character));
@@ -58,26 +58,26 @@ void ScoreData::initialize_defaults_42ed70()
             reader.next_int();
             std::string name;
             reader.next_string(name);
-            record.key_00 = resolve_scenario_event_name(name);
+            record.opponent_character = resolve_scenario_event_name(name);
             int rows = reader.next_int();
             reader.advance_row();
             for (int row = 0; row < rows; ++row) {
                 for (int difficulty = 0; difficulty < 4; ++difficulty) {
-                    record.key_08 = reader.next_int();
-                    record.difficulty_04 = difficulty;
-                    if (record.key_08 < 200) {
+                    record.record_id = reader.next_int();
+                    record.difficulty = difficulty;
+                    if (record.record_id < 200) {
                         bool found = false;
                         unsigned index = 0;
-                        for (; index < records[character].size(); ++index) {
-                            if (record.key_00 == records[character][index].key_00 &&
-                                record.key_08 == records[character][index].key_08)
+                        for (; index < story_card_results[character].size(); ++index) {
+                            if (record.opponent_character == story_card_results[character][index].opponent_character &&
+                                record.record_id == story_card_results[character][index].record_id)
                             {
                                 found = true;
                                 break;
                             }
                         }
                         if (!found)
-                            records[character].push_back(record);
+                            story_card_results[character].push_back(record);
                     }
                 }
                 reader.advance_row();
@@ -95,5 +95,5 @@ void ScoreData::initialize_defaults_42ed70()
     initialized = 1;
 }
 typedef char ScoreDefaults_resources_size[sizeof(SpellCardResources) == 0x20 ? 1 : -1];
-typedef char ScoreDefaults_record_size[sizeof(ObservedRecord24) == 0x18 ? 1 : -1];
+typedef char ScoreDefaults_record_size[sizeof(StoryCardResultRecord) == 0x18 ? 1 : -1];
 }

@@ -8,17 +8,27 @@
 
 namespace th105 {
 
-struct ObservedRecord24 {
-    int key_00;
-    int difficulty_04;
-    int key_08;
+// Score persistence reads and writes this 24-byte row unchanged.
+struct StoryCardResultRecord {
+    int opponent_character;
+    int difficulty;
+    int record_id;
     int story_card_attempts;
-    int update_count;
-    int maximum_observed;
+    int story_card_clears;
+    int best_remaining_frames;
 
-    ObservedRecord24()
-        : story_card_attempts(0), update_count(0), maximum_observed(0) {}
+    StoryCardResultRecord()
+        : story_card_attempts(0), story_card_clears(0), best_remaining_frames(0) {}
 };
+
+typedef char StoryCardResultRecord_layout[
+    sizeof(StoryCardResultRecord) == 0x18 &&
+    offsetof(StoryCardResultRecord, opponent_character) == 0x00 &&
+    offsetof(StoryCardResultRecord, difficulty) == 0x04 &&
+    offsetof(StoryCardResultRecord, record_id) == 0x08 &&
+    offsetof(StoryCardResultRecord, story_card_attempts) == 0x0c &&
+    offsetof(StoryCardResultRecord, story_card_clears) == 0x10 &&
+    offsetof(StoryCardResultRecord, best_remaining_frames) == 0x14 ? 1 : -1];
 
 struct ScoreData {
     ScoreData();
@@ -45,17 +55,17 @@ struct ScoreData {
     std::vector<int> auxiliary_indices_8c;
     std::map<int, int> common_counts;
     std::map<int, int> character_counts[20];
-    std::vector<ObservedRecord24> records[20];
+    std::vector<StoryCardResultRecord> story_card_results[20];
 
     void record_story_card_attempt(
         int player_character,
         int opponent_character,
         int record_id);
-    void update_observed_record_statistics(
-        int range_selector,
-        int key_00,
-        int key_08,
-        int observed_value);
+    void record_story_card_clear(
+        int player_character,
+        int opponent_character,
+        int record_id,
+        int remaining_frames);
 };
 
 typedef char ScoreData_music_offset[
@@ -65,9 +75,9 @@ typedef char ScoreData_common_counts_offset[
 typedef char ScoreData_character_counts_offset[
     offsetof(ScoreData, character_counts) == 0xa8 ? 1 : -1];
 typedef char ScoreData_records_offset[
-    offsetof(ScoreData, records) == 0x198 ? 1 : -1];
+    offsetof(ScoreData, story_card_results) == 0x198 ? 1 : -1];
 typedef char ScoreData_record_vector_size[
-    sizeof(std::vector<ObservedRecord24>) == 0x10 ? 1 : -1];
+    sizeof(std::vector<StoryCardResultRecord>) == 0x10 ? 1 : -1];
 
 extern ScoreData g_score_data;
 ScoreData *get_score_data();

@@ -57,20 +57,20 @@ bool ScoreData::load_42f6f0()
             int value = static_cast<int>(decoded.read_u32());
             character_counts[character].insert(std::map<int, int>::value_type(key, value));
         }
-        records[character].clear();
+        story_card_results[character].clear();
         decoded.read(&count, sizeof(count));
         for (index = 0; index < count; ++index) {
-            ObservedRecord24 record;
+            StoryCardResultRecord record;
             decoded.read(&record, sizeof(record));
             bool found = false;
-            for (unsigned previous = 0; previous < records[character].size(); ++previous) {
-                if (record.key_00 == records[character][previous].key_00 &&
-                    record.key_08 == records[character][previous].key_08) {
+            for (unsigned previous = 0; previous < story_card_results[character].size(); ++previous) {
+                if (record.opponent_character == story_card_results[character][previous].opponent_character &&
+                    record.record_id == story_card_results[character][previous].record_id) {
                     found = true;
                     break;
                 }
             }
-            if (!found) records[character].push_back(record);
+            if (!found) story_card_results[character].push_back(record);
         }
     }
     refresh_story_progress();
@@ -80,4 +80,4 @@ bool ScoreData::load_42f6f0()
 }
 
 typedef char ScoreLoadFile_size[sizeof(th105::CFileReader) == 12 ? 1 : -1];
-typedef char ScoreLoadRecord_size[sizeof(th105::ObservedRecord24) == 24 ? 1 : -1];
+typedef char ScoreLoadRecord_size[sizeof(th105::StoryCardResultRecord) == 24 ? 1 : -1];

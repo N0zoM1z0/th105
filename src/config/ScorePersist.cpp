@@ -36,9 +36,9 @@ void ScoreData::persist_42d3f0()
             serialized.write_u32(it->first);
             serialized.write_u32(it->second);
         }
-        serialized.write_u32(records[character].size());
-        for (std::vector<ObservedRecord24>::iterator it = records[character].begin();
-             it != records[character].end(); ++it)
+        serialized.write_u32(story_card_results[character].size());
+        for (std::vector<StoryCardResultRecord>::iterator it = story_card_results[character].begin();
+             it != story_card_results[character].end(); ++it)
             serialized.write(&*it, sizeof(*it));
     }
     ScoreBuffer encoded(0x80000);

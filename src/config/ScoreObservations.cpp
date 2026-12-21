@@ -7,24 +7,24 @@
 
 namespace th105 {
 
-void ScoreData::update_observed_record_statistics(
-    int range_selector,
-    int key_00,
-    int key_08,
-    int observed_value)
+void ScoreData::record_story_card_clear(
+    int player_character,
+    int opponent_character,
+    int record_id,
+    int remaining_frames)
 {
     if (get_game_mode() != GAME_MODE_STORY || get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
         return;
     }
 
-    for (std::vector<ObservedRecord24>::iterator record =
-             records[range_selector].begin();
-         record != records[range_selector].end();
+    for (std::vector<StoryCardResultRecord>::iterator record =
+             story_card_results[player_character].begin();
+         record != story_card_results[player_character].end();
          ++record) {
-        if (record->key_00 == key_00 && record->key_08 == key_08) {
-            ++record->update_count;
-            if (observed_value > record->maximum_observed) {
-                record->maximum_observed = observed_value;
+        if (record->opponent_character == opponent_character && record->record_id == record_id) {
+            ++record->story_card_clears;
+            if (remaining_frames > record->best_remaining_frames) {
+                record->best_remaining_frames = remaining_frames;
             }
             return;
         }

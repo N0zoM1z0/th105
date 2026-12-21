@@ -9,10 +9,10 @@ normalized_sha256 = "fb298b11c2a165328db180234937d87ad6219ef5bda69892cf8305c16d4
 
 [[sources]]
 path = "src/config/ScoreData.hpp"
-normalized_sha256 = "1e80d95dcc67d3f16331b66363117d5ad656465157fe2192686c696368ceb763"
+normalized_sha256 = "b16fccf90f2e63000be48f2cf7357e899f17ea79750ec2db2834d24f494563f1"
 
 [[anchors]]
 address = "0x004460D0"
 size = 14
-symbol = "??0?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QAE@XZ"
+symbol = "??0?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@QAE@XZ"
 sha256 = "4a1d018163bfff9ec6fd6634cd8743d9501ae9e10e0583e0d522a82fed53424e"
