@@ -265,949 +265,276 @@ void Reimu::update_slot_28()
         }
         return;
 
+        // Tumble and wall-bounce reactions save the truncated incoming
+        // velocities, scaled by 100 in the fighter's two work shorts.
         case 71: {
-// Shared source fragment; include only within the matching staging context.
-    if (71 == 71 || 71 == 74) {
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
-            knockdown_effect_spawned = 1;
-            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                static_cast<unsigned char>(facing), 1, 0, 0);
-        }
-    }
-    if ((71 == 71 || 71 == 72 || 71 == 74)
-            && sequence_index == 1 && velocity_y < 2.0f) {
-        next_sequence_block();
-        return;
-    }
-
-    if (71 == 74) {
-        if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
-            set_action(76);
-            return;
-        }
-        if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
-            set_action(78);
-            return;
-        }
-    }
-    if ((71 == 76 && sequence_index > 0) || 71 == 77)
-        rotation_z = static_cast<float>(rotation_z - 30.0);
-    if (71 != 73 && 71 != 75) {
-        velocity_y = static_cast<float>(velocity_y - acceleration_y);
-        if (71 == 71 && velocity_y > 0.0f)
-            velocity_y = static_cast<float>(velocity_y - acceleration_y);
-    }
-
-    if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-        if (71 >= 76)
-            dispatch_indexed_event_member(22);
-        // The target truncates each velocity before its wrapping WORD product.
-        work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
-        work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
-        zero_velocity_acceleration();
-        position_y = stage_surface_height_at_x(this);
-        set_action(97);
-        if (71 == 76 || 71 == 77)
-            rotation_z = 0.0f;
-        publish_battle_layout_scalar(71 == 73 || 71 == 75
-            ? 5.0f : 71 == 76 ? 4.0f : 2.0f);
-        if (71 == 76 || 71 == 77)
-            reset_transform();
-        if (71 < 76)
-            dispatch_indexed_event_member(22);
-        return;
-    }
-
-    if (71 == 75) {
-        if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
-            set_action(76);
-            return;
-        }
-        if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
-            set_action(78);
-            return;
-        }
-    }
-    if (71 == 73 || 71 == 75) {
-        advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
-            if (knockdown_effect_spawned == 0) {
+            if (sequence_time == 0 && frame_timer == 0
+                    && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
                 knockdown_effect_spawned = 1;
                 spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, 0, 0);
             }
-            if (velocity_y) {
-                if (!velocity_x) {
-                    select_sequence(3);
-                    return;
-                }
-                select_sequence(2);
+            if (sequence_index == 1 && velocity_y < 2.0f) {
+                next_sequence_block();
                 return;
             }
-        }
-        if (71 == 75)
-            return;
-        work_short_0 = static_cast<short>(work_short_0 - 1);
-        if (work_short_0 < 0)
-            work_short_0 = 0;
-    } else if (71 == 71 && work_short_0 > 0) {
-        --work_short_0;
-    }
-    if (71 == 71 || 71 == 72 || 71 == 73) {
-        if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
-            velocity_x = static_cast<float>(velocity_x +
-                (71 == 73 ? 2.5 : 1.0));
-            if (velocity_x > 0.0f)
-                velocity_x = 0.0f;
-            if (hit_by_melee)
-                corner_pushback = 71 == 72 ? velocity_x
-                    : static_cast<float>(work_short_0 * -2.0);
-        }
-        if (71 == 73)
-            return;
-    }
+            velocity_y = static_cast<float>(velocity_y - acceleration_y);
+            if (velocity_y > 0.0f)
+                velocity_y = static_cast<float>(velocity_y - acceleration_y);
 
-    if (71 == 76 || 71 == 78) {
-        advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
-            facing = static_cast<signed char>(-facing);
-            velocity_x = 71 == 76 ? -3.0f : -5.0f;
-            velocity_y = 71 == 76 ? 10.0f : 3.0f;
-            acceleration_y = 0.5f;
-            if (knockdown_effect_spawned == 0) {
-                knockdown_effect_spawned = 1;
-                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1, 0, 0);
+            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+                work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
+                work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
+                zero_velocity_acceleration();
+                position_y = stage_surface_height_at_x(this);
+                set_action(97);
+                publish_battle_layout_scalar(2.0f);
+                dispatch_indexed_event_member(22);
+                return;
             }
+            if (work_short_0 > 0)
+                --work_short_0;
+            if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
+                velocity_x = static_cast<float>(velocity_x + 1.0);
+                if (velocity_x > 0.0f)
+                    velocity_x = 0.0f;
+                if (hit_by_melee)
+                    corner_pushback = static_cast<float>(work_short_0 * -2.0);
+            }
+            advance_frame_and_dispatch();
+            return;
         }
-        return;
-    }
-    if (71 == 77 && sequence_time == 0 && frame_timer == 0
-            && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
-        knockdown_effect_spawned = 1;
-        spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-            static_cast<unsigned char>(facing), 1, 0, 0);
-    }
-    advance_frame_and_dispatch();
-    return;
 
-    }
-// Shared source fragment; include only within the matching staging context.
         case 72: {
-// Shared source fragment; include only within the matching staging context.
-    if (72 == 71 || 72 == 74) {
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
-            knockdown_effect_spawned = 1;
-            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                static_cast<unsigned char>(facing), 1, 0, 0);
-        }
-    }
-    if ((72 == 71 || 72 == 72 || 72 == 74)
-            && sequence_index == 1 && velocity_y < 2.0f) {
-        next_sequence_block();
-        return;
-    }
-
-    if (72 == 74) {
-        if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
-            set_action(76);
-            return;
-        }
-        if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
-            set_action(78);
-            return;
-        }
-    }
-    if ((72 == 76 && sequence_index > 0) || 72 == 77)
-        rotation_z = static_cast<float>(rotation_z - 30.0);
-    if (72 != 73 && 72 != 75) {
-        velocity_y = static_cast<float>(velocity_y - acceleration_y);
-        if (72 == 71 && velocity_y > 0.0f)
-            velocity_y = static_cast<float>(velocity_y - acceleration_y);
-    }
-
-    if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-        if (72 >= 76)
-            dispatch_indexed_event_member(22);
-        // The target truncates each velocity before its wrapping WORD product.
-        work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
-        work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
-        zero_velocity_acceleration();
-        position_y = stage_surface_height_at_x(this);
-        set_action(97);
-        if (72 == 76 || 72 == 77)
-            rotation_z = 0.0f;
-        publish_battle_layout_scalar(72 == 73 || 72 == 75
-            ? 5.0f : 72 == 76 ? 4.0f : 2.0f);
-        if (72 == 76 || 72 == 77)
-            reset_transform();
-        if (72 < 76)
-            dispatch_indexed_event_member(22);
-        return;
-    }
-
-    if (72 == 75) {
-        if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
-            set_action(76);
-            return;
-        }
-        if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
-            set_action(78);
-            return;
-        }
-    }
-    if (72 == 73 || 72 == 75) {
-        advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
-            if (knockdown_effect_spawned == 0) {
-                knockdown_effect_spawned = 1;
-                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1, 0, 0);
-            }
-            if (velocity_y) {
-                if (!velocity_x) {
-                    select_sequence(3);
-                    return;
-                }
-                select_sequence(2);
+            if (sequence_index == 1 && velocity_y < 2.0f) {
+                next_sequence_block();
                 return;
             }
-        }
-        if (72 == 75)
-            return;
-        work_short_0 = static_cast<short>(work_short_0 - 1);
-        if (work_short_0 < 0)
-            work_short_0 = 0;
-    } else if (72 == 71 && work_short_0 > 0) {
-        --work_short_0;
-    }
-    if (72 == 71 || 72 == 72 || 72 == 73) {
-        if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
-            velocity_x = static_cast<float>(velocity_x +
-                (72 == 73 ? 2.5 : 1.0));
-            if (velocity_x > 0.0f)
-                velocity_x = 0.0f;
-            if (hit_by_melee)
-                corner_pushback = 72 == 72 ? velocity_x
-                    : static_cast<float>(work_short_0 * -2.0);
-        }
-        if (72 == 73)
-            return;
-    }
+            velocity_y = static_cast<float>(velocity_y - acceleration_y);
 
-    if (72 == 76 || 72 == 78) {
-        advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
-            facing = static_cast<signed char>(-facing);
-            velocity_x = 72 == 76 ? -3.0f : -5.0f;
-            velocity_y = 72 == 76 ? 10.0f : 3.0f;
-            acceleration_y = 0.5f;
-            if (knockdown_effect_spawned == 0) {
-                knockdown_effect_spawned = 1;
-                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1, 0, 0);
+            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+                work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
+                work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
+                zero_velocity_acceleration();
+                position_y = stage_surface_height_at_x(this);
+                set_action(97);
+                publish_battle_layout_scalar(2.0f);
+                dispatch_indexed_event_member(22);
+                return;
             }
+            if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
+                velocity_x = static_cast<float>(velocity_x + 1.0);
+                if (velocity_x > 0.0f)
+                    velocity_x = 0.0f;
+                if (hit_by_melee)
+                    corner_pushback = velocity_x;
+            }
+            advance_frame_and_dispatch();
+            return;
         }
-        return;
-    }
-    if (72 == 77 && sequence_time == 0 && frame_timer == 0
-            && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
-        knockdown_effect_spawned = 1;
-        spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-            static_cast<unsigned char>(facing), 1, 0, 0);
-    }
-    advance_frame_and_dispatch();
-    return;
 
-    }
-// Shared source fragment; include only within the matching staging context.
         case 73: {
-// Shared source fragment; include only within the matching staging context.
-    if (73 == 71 || 73 == 74) {
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
-            knockdown_effect_spawned = 1;
-            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                static_cast<unsigned char>(facing), 1, 0, 0);
-        }
-    }
-    if ((73 == 71 || 73 == 72 || 73 == 74)
-            && sequence_index == 1 && velocity_y < 2.0f) {
-        next_sequence_block();
-        return;
-    }
-
-    if (73 == 74) {
-        if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
-            set_action(76);
-            return;
-        }
-        if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
-            set_action(78);
-            return;
-        }
-    }
-    if ((73 == 76 && sequence_index > 0) || 73 == 77)
-        rotation_z = static_cast<float>(rotation_z - 30.0);
-    if (73 != 73 && 73 != 75) {
-        velocity_y = static_cast<float>(velocity_y - acceleration_y);
-        if (73 == 71 && velocity_y > 0.0f)
-            velocity_y = static_cast<float>(velocity_y - acceleration_y);
-    }
-
-    if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-        if (73 >= 76)
-            dispatch_indexed_event_member(22);
-        // The target truncates each velocity before its wrapping WORD product.
-        work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
-        work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
-        zero_velocity_acceleration();
-        position_y = stage_surface_height_at_x(this);
-        set_action(97);
-        if (73 == 76 || 73 == 77)
-            rotation_z = 0.0f;
-        publish_battle_layout_scalar(73 == 73 || 73 == 75
-            ? 5.0f : 73 == 76 ? 4.0f : 2.0f);
-        if (73 == 76 || 73 == 77)
-            reset_transform();
-        if (73 < 76)
-            dispatch_indexed_event_member(22);
-        return;
-    }
-
-    if (73 == 75) {
-        if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
-            set_action(76);
-            return;
-        }
-        if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
-            set_action(78);
-            return;
-        }
-    }
-    if (73 == 73 || 73 == 75) {
-        advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
-            if (knockdown_effect_spawned == 0) {
-                knockdown_effect_spawned = 1;
-                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1, 0, 0);
-            }
-            if (velocity_y) {
-                if (!velocity_x) {
-                    select_sequence(3);
-                    return;
-                }
-                select_sequence(2);
+            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+                work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
+                work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
+                zero_velocity_acceleration();
+                position_y = stage_surface_height_at_x(this);
+                set_action(97);
+                publish_battle_layout_scalar(5.0f);
+                dispatch_indexed_event_member(22);
                 return;
             }
-        }
-        if (73 == 75)
-            return;
-        work_short_0 = static_cast<short>(work_short_0 - 1);
-        if (work_short_0 < 0)
-            work_short_0 = 0;
-    } else if (73 == 71 && work_short_0 > 0) {
-        --work_short_0;
-    }
-    if (73 == 71 || 73 == 72 || 73 == 73) {
-        if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
-            velocity_x = static_cast<float>(velocity_x +
-                (73 == 73 ? 2.5 : 1.0));
-            if (velocity_x > 0.0f)
-                velocity_x = 0.0f;
-            if (hit_by_melee)
-                corner_pushback = 73 == 72 ? velocity_x
-                    : static_cast<float>(work_short_0 * -2.0);
-        }
-        if (73 == 73)
-            return;
-    }
-
-    if (73 == 76 || 73 == 78) {
-        advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
-            facing = static_cast<signed char>(-facing);
-            velocity_x = 73 == 76 ? -3.0f : -5.0f;
-            velocity_y = 73 == 76 ? 10.0f : 3.0f;
-            acceleration_y = 0.5f;
-            if (knockdown_effect_spawned == 0) {
-                knockdown_effect_spawned = 1;
-                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1, 0, 0);
+            advance_frame_and_dispatch();
+            if (sequence_time == 0 && frame_timer == 0
+                    && frame_index == 0 && sequence_index == 1) {
+                if (knockdown_effect_spawned == 0) {
+                    knockdown_effect_spawned = 1;
+                    spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
+                        static_cast<unsigned char>(facing), 1, 0, 0);
+                }
+                if (velocity_y) {
+                    if (!velocity_x) {
+                        select_sequence(3);
+                        return;
+                    }
+                    select_sequence(2);
+                    return;
+                }
             }
+            work_short_0 = static_cast<short>(work_short_0 - 1);
+            if (work_short_0 < 0)
+                work_short_0 = 0;
+            if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
+                velocity_x = static_cast<float>(velocity_x + 2.5);
+                if (velocity_x > 0.0f)
+                    velocity_x = 0.0f;
+                if (hit_by_melee)
+                    corner_pushback = static_cast<float>(work_short_0 * -2.0);
+            }
+            return;
         }
-        return;
-    }
-    if (73 == 77 && sequence_time == 0 && frame_timer == 0
-            && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
-        knockdown_effect_spawned = 1;
-        spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-            static_cast<unsigned char>(facing), 1, 0, 0);
-    }
-    advance_frame_and_dispatch();
-    return;
 
-    }
-// Shared source fragment; include only within the matching staging context.
         case 74: {
-// Shared source fragment; include only within the matching staging context.
-    if (74 == 71 || 74 == 74) {
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
-            knockdown_effect_spawned = 1;
-            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                static_cast<unsigned char>(facing), 1, 0, 0);
-        }
-    }
-    if ((74 == 71 || 74 == 72 || 74 == 74)
-            && sequence_index == 1 && velocity_y < 2.0f) {
-        next_sequence_block();
-        return;
-    }
-
-    if (74 == 74) {
-        if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
-            set_action(76);
-            return;
-        }
-        if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
-            set_action(78);
-            return;
-        }
-    }
-    if ((74 == 76 && sequence_index > 0) || 74 == 77)
-        rotation_z = static_cast<float>(rotation_z - 30.0);
-    if (74 != 73 && 74 != 75) {
-        velocity_y = static_cast<float>(velocity_y - acceleration_y);
-        if (74 == 71 && velocity_y > 0.0f)
-            velocity_y = static_cast<float>(velocity_y - acceleration_y);
-    }
-
-    if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-        if (74 >= 76)
-            dispatch_indexed_event_member(22);
-        // The target truncates each velocity before its wrapping WORD product.
-        work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
-        work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
-        zero_velocity_acceleration();
-        position_y = stage_surface_height_at_x(this);
-        set_action(97);
-        if (74 == 76 || 74 == 77)
-            rotation_z = 0.0f;
-        publish_battle_layout_scalar(74 == 73 || 74 == 75
-            ? 5.0f : 74 == 76 ? 4.0f : 2.0f);
-        if (74 == 76 || 74 == 77)
-            reset_transform();
-        if (74 < 76)
-            dispatch_indexed_event_member(22);
-        return;
-    }
-
-    if (74 == 75) {
-        if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
-            set_action(76);
-            return;
-        }
-        if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
-            set_action(78);
-            return;
-        }
-    }
-    if (74 == 73 || 74 == 75) {
-        advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
-            if (knockdown_effect_spawned == 0) {
+            if (sequence_time == 0 && frame_timer == 0
+                    && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
                 knockdown_effect_spawned = 1;
                 spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, 0, 0);
             }
-            if (velocity_y) {
-                if (!velocity_x) {
-                    select_sequence(3);
-                    return;
-                }
-                select_sequence(2);
+            if (sequence_index == 1 && velocity_y < 2.0f) {
+                next_sequence_block();
                 return;
             }
-        }
-        if (74 == 75)
-            return;
-        work_short_0 = static_cast<short>(work_short_0 - 1);
-        if (work_short_0 < 0)
-            work_short_0 = 0;
-    } else if (74 == 71 && work_short_0 > 0) {
-        --work_short_0;
-    }
-    if (74 == 71 || 74 == 72 || 74 == 73) {
-        if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
-            velocity_x = static_cast<float>(velocity_x +
-                (74 == 73 ? 2.5 : 1.0));
-            if (velocity_x > 0.0f)
-                velocity_x = 0.0f;
-            if (hit_by_melee)
-                corner_pushback = 74 == 72 ? velocity_x
-                    : static_cast<float>(work_short_0 * -2.0);
-        }
-        if (74 == 73)
-            return;
-    }
-
-    if (74 == 76 || 74 == 78) {
-        advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
-            facing = static_cast<signed char>(-facing);
-            velocity_x = 74 == 76 ? -3.0f : -5.0f;
-            velocity_y = 74 == 76 ? 10.0f : 3.0f;
-            acceleration_y = 0.5f;
-            if (knockdown_effect_spawned == 0) {
-                knockdown_effect_spawned = 1;
-                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1, 0, 0);
+            if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
+                set_action(76);
+                return;
             }
-        }
-        return;
-    }
-    if (74 == 77 && sequence_time == 0 && frame_timer == 0
-            && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
-        knockdown_effect_spawned = 1;
-        spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-            static_cast<unsigned char>(facing), 1, 0, 0);
-    }
-    advance_frame_and_dispatch();
-    return;
+            if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
+                set_action(78);
+                return;
+            }
+            velocity_y = static_cast<float>(velocity_y - acceleration_y);
 
-    }
-// Shared source fragment; include only within the matching staging context.
+            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+                work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
+                work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
+                zero_velocity_acceleration();
+                position_y = stage_surface_height_at_x(this);
+                set_action(97);
+                publish_battle_layout_scalar(2.0f);
+                dispatch_indexed_event_member(22);
+                return;
+            }
+            advance_frame_and_dispatch();
+            return;
+        }
+
         case 75: {
-// Shared source fragment; include only within the matching staging context.
-    if (75 == 71 || 75 == 74) {
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
-            knockdown_effect_spawned = 1;
-            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                static_cast<unsigned char>(facing), 1, 0, 0);
-        }
-    }
-    if ((75 == 71 || 75 == 72 || 75 == 74)
-            && sequence_index == 1 && velocity_y < 2.0f) {
-        next_sequence_block();
-        return;
-    }
-
-    if (75 == 74) {
-        if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
-            set_action(76);
-            return;
-        }
-        if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
-            set_action(78);
-            return;
-        }
-    }
-    if ((75 == 76 && sequence_index > 0) || 75 == 77)
-        rotation_z = static_cast<float>(rotation_z - 30.0);
-    if (75 != 73 && 75 != 75) {
-        velocity_y = static_cast<float>(velocity_y - acceleration_y);
-        if (75 == 71 && velocity_y > 0.0f)
-            velocity_y = static_cast<float>(velocity_y - acceleration_y);
-    }
-
-    if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-        if (75 >= 76)
-            dispatch_indexed_event_member(22);
-        // The target truncates each velocity before its wrapping WORD product.
-        work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
-        work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
-        zero_velocity_acceleration();
-        position_y = stage_surface_height_at_x(this);
-        set_action(97);
-        if (75 == 76 || 75 == 77)
-            rotation_z = 0.0f;
-        publish_battle_layout_scalar(75 == 73 || 75 == 75
-            ? 5.0f : 75 == 76 ? 4.0f : 2.0f);
-        if (75 == 76 || 75 == 77)
-            reset_transform();
-        if (75 < 76)
-            dispatch_indexed_event_member(22);
-        return;
-    }
-
-    if (75 == 75) {
-        if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
-            set_action(76);
-            return;
-        }
-        if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
-            set_action(78);
-            return;
-        }
-    }
-    if (75 == 73 || 75 == 75) {
-        advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
-            if (knockdown_effect_spawned == 0) {
-                knockdown_effect_spawned = 1;
-                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1, 0, 0);
-            }
-            if (velocity_y) {
-                if (!velocity_x) {
-                    select_sequence(3);
-                    return;
-                }
-                select_sequence(2);
+            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+                work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
+                work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
+                zero_velocity_acceleration();
+                position_y = stage_surface_height_at_x(this);
+                set_action(97);
+                publish_battle_layout_scalar(5.0f);
+                dispatch_indexed_event_member(22);
                 return;
             }
-        }
-        if (75 == 75)
-            return;
-        work_short_0 = static_cast<short>(work_short_0 - 1);
-        if (work_short_0 < 0)
-            work_short_0 = 0;
-    } else if (75 == 71 && work_short_0 > 0) {
-        --work_short_0;
-    }
-    if (75 == 71 || 75 == 72 || 75 == 73) {
-        if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
-            velocity_x = static_cast<float>(velocity_x +
-                (75 == 73 ? 2.5 : 1.0));
-            if (velocity_x > 0.0f)
-                velocity_x = 0.0f;
-            if (hit_by_melee)
-                corner_pushback = 75 == 72 ? velocity_x
-                    : static_cast<float>(work_short_0 * -2.0);
-        }
-        if (75 == 73)
-            return;
-    }
-
-    if (75 == 76 || 75 == 78) {
-        advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
-            facing = static_cast<signed char>(-facing);
-            velocity_x = 75 == 76 ? -3.0f : -5.0f;
-            velocity_y = 75 == 76 ? 10.0f : 3.0f;
-            acceleration_y = 0.5f;
-            if (knockdown_effect_spawned == 0) {
-                knockdown_effect_spawned = 1;
-                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1, 0, 0);
+            if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
+                set_action(76);
+                return;
             }
+            if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
+                set_action(78);
+                return;
+            }
+            advance_frame_and_dispatch();
+            if (sequence_time == 0 && frame_timer == 0
+                    && frame_index == 0 && sequence_index == 1) {
+                if (knockdown_effect_spawned == 0) {
+                    knockdown_effect_spawned = 1;
+                    spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
+                        static_cast<unsigned char>(facing), 1, 0, 0);
+                }
+                if (velocity_y) {
+                    if (!velocity_x) {
+                        select_sequence(3);
+                        return;
+                    }
+                    select_sequence(2);
+                    return;
+                }
+            }
+            return;
         }
-        return;
-    }
-    if (75 == 77 && sequence_time == 0 && frame_timer == 0
-            && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
-        knockdown_effect_spawned = 1;
-        spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-            static_cast<unsigned char>(facing), 1, 0, 0);
-    }
-    advance_frame_and_dispatch();
-    return;
 
-    }
-// Shared source fragment; include only within the matching staging context.
         case 76: {
-// Shared source fragment; include only within the matching staging context.
-    if (76 == 71 || 76 == 74) {
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
-            knockdown_effect_spawned = 1;
-            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                static_cast<unsigned char>(facing), 1, 0, 0);
-        }
-    }
-    if ((76 == 71 || 76 == 72 || 76 == 74)
-            && sequence_index == 1 && velocity_y < 2.0f) {
-        next_sequence_block();
-        return;
-    }
-
-    if (76 == 74) {
-        if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
-            set_action(76);
-            return;
-        }
-        if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
-            set_action(78);
-            return;
-        }
-    }
-    if ((76 == 76 && sequence_index > 0) || 76 == 77)
-        rotation_z = static_cast<float>(rotation_z - 30.0);
-    if (76 != 73 && 76 != 75) {
-        velocity_y = static_cast<float>(velocity_y - acceleration_y);
-        if (76 == 71 && velocity_y > 0.0f)
+            if (sequence_index > 0)
+                rotation_z = static_cast<float>(rotation_z - 30.0);
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
-    }
 
-    if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-        if (76 >= 76)
-            dispatch_indexed_event_member(22);
-        // The target truncates each velocity before its wrapping WORD product.
-        work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
-        work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
-        zero_velocity_acceleration();
-        position_y = stage_surface_height_at_x(this);
-        set_action(97);
-        if (76 == 76 || 76 == 77)
-            rotation_z = 0.0f;
-        publish_battle_layout_scalar(76 == 73 || 76 == 75
-            ? 5.0f : 76 == 76 ? 4.0f : 2.0f);
-        if (76 == 76 || 76 == 77)
-            reset_transform();
-        if (76 < 76)
-            dispatch_indexed_event_member(22);
-        return;
-    }
-
-    if (76 == 75) {
-        if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
-            set_action(76);
-            return;
-        }
-        if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
-            set_action(78);
-            return;
-        }
-    }
-    if (76 == 73 || 76 == 75) {
-        advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
-            if (knockdown_effect_spawned == 0) {
-                knockdown_effect_spawned = 1;
-                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1, 0, 0);
-            }
-            if (velocity_y) {
-                if (!velocity_x) {
-                    select_sequence(3);
-                    return;
-                }
-                select_sequence(2);
+            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+                dispatch_indexed_event_member(22);
+                work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
+                work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
+                zero_velocity_acceleration();
+                position_y = stage_surface_height_at_x(this);
+                set_action(97);
+                rotation_z = 0.0f;
+                publish_battle_layout_scalar(4.0f);
+                reset_transform();
                 return;
             }
-        }
-        if (76 == 75)
-            return;
-        work_short_0 = static_cast<short>(work_short_0 - 1);
-        if (work_short_0 < 0)
-            work_short_0 = 0;
-    } else if (76 == 71 && work_short_0 > 0) {
-        --work_short_0;
-    }
-    if (76 == 71 || 76 == 72 || 76 == 73) {
-        if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
-            velocity_x = static_cast<float>(velocity_x +
-                (76 == 73 ? 2.5 : 1.0));
-            if (velocity_x > 0.0f)
-                velocity_x = 0.0f;
-            if (hit_by_melee)
-                corner_pushback = 76 == 72 ? velocity_x
-                    : static_cast<float>(work_short_0 * -2.0);
-        }
-        if (76 == 73)
-            return;
-    }
-
-    if (76 == 76 || 76 == 78) {
-        advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
-            facing = static_cast<signed char>(-facing);
-            velocity_x = 76 == 76 ? -3.0f : -5.0f;
-            velocity_y = 76 == 76 ? 10.0f : 3.0f;
-            acceleration_y = 0.5f;
-            if (knockdown_effect_spawned == 0) {
-                knockdown_effect_spawned = 1;
-                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1, 0, 0);
+            advance_frame_and_dispatch();
+            if (sequence_time == 0 && frame_timer == 0
+                    && frame_index == 0 && sequence_index == 1) {
+                facing = static_cast<signed char>(-facing);
+                velocity_x = -3.0f;
+                velocity_y = 10.0f;
+                acceleration_y = 0.5f;
+                if (knockdown_effect_spawned == 0) {
+                    knockdown_effect_spawned = 1;
+                    spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
+                        static_cast<unsigned char>(facing), 1, 0, 0);
+                }
             }
+            return;
         }
-        return;
-    }
-    if (76 == 77 && sequence_time == 0 && frame_timer == 0
-            && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
-        knockdown_effect_spawned = 1;
-        spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-            static_cast<unsigned char>(facing), 1, 0, 0);
-    }
-    advance_frame_and_dispatch();
-    return;
 
-    }
-// Shared source fragment; include only within the matching staging context.
         case 77: {
-        rotation_z = static_cast<float>(rotation_z - 30.0);
-        velocity_y = static_cast<float>(velocity_y - acceleration_y);
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            dispatch_indexed_event_member(22);
-            // The target truncates each velocity before its wrapping WORD product.
-            work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
-            work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
-            zero_velocity_acceleration();
-            position_y = stage_surface_height_at_x(this);
-            set_action(97);
-            rotation_z = 0.0f;
-            publish_battle_layout_scalar(2.0f);
-            reset_transform();
-            return;
-        }
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
-            knockdown_effect_spawned = 1;
-            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                static_cast<unsigned char>(facing), 1, 0, 0);
-        }
-        advance_frame_and_dispatch();
-        return;
-        }
-// Shared source fragment; include only within the matching staging context.
-        case 78: {
-// Shared source fragment; include only within the matching staging context.
-    if (78 == 71 || 78 == 74) {
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
-            knockdown_effect_spawned = 1;
-            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                static_cast<unsigned char>(facing), 1, 0, 0);
-        }
-    }
-    if ((78 == 71 || 78 == 72 || 78 == 74)
-            && sequence_index == 1 && velocity_y < 2.0f) {
-        next_sequence_block();
-        return;
-    }
-
-    if (78 == 74) {
-        if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
-            set_action(76);
-            return;
-        }
-        if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
-            set_action(78);
-            return;
-        }
-    }
-    if ((78 == 76 && sequence_index > 0) || 78 == 77)
-        rotation_z = static_cast<float>(rotation_z - 30.0);
-    if (78 != 73 && 78 != 75) {
-        velocity_y = static_cast<float>(velocity_y - acceleration_y);
-        if (78 == 71 && velocity_y > 0.0f)
+            rotation_z = static_cast<float>(rotation_z - 30.0);
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
-    }
-
-    if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-        if (78 >= 76)
-            dispatch_indexed_event_member(22);
-        // The target truncates each velocity before its wrapping WORD product.
-        work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
-        work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
-        zero_velocity_acceleration();
-        position_y = stage_surface_height_at_x(this);
-        set_action(97);
-        if (78 == 76 || 78 == 77)
-            rotation_z = 0.0f;
-        publish_battle_layout_scalar(78 == 73 || 78 == 75
-            ? 5.0f : 78 == 76 ? 4.0f : 2.0f);
-        if (78 == 76 || 78 == 77)
-            reset_transform();
-        if (78 < 76)
-            dispatch_indexed_event_member(22);
-        return;
-    }
-
-    if (78 == 75) {
-        if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
-            set_action(76);
-            return;
-        }
-        if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
-            set_action(78);
-            return;
-        }
-    }
-    if (78 == 73 || 78 == 75) {
-        advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
-            if (knockdown_effect_spawned == 0) {
-                knockdown_effect_spawned = 1;
-                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1, 0, 0);
-            }
-            if (velocity_y) {
-                if (!velocity_x) {
-                    select_sequence(3);
-                    return;
-                }
-                select_sequence(2);
+            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+                dispatch_indexed_event_member(22);
+                work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
+                work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
+                zero_velocity_acceleration();
+                position_y = stage_surface_height_at_x(this);
+                set_action(97);
+                rotation_z = 0.0f;
+                publish_battle_layout_scalar(2.0f);
+                reset_transform();
                 return;
             }
-        }
-        if (78 == 75)
-            return;
-        work_short_0 = static_cast<short>(work_short_0 - 1);
-        if (work_short_0 < 0)
-            work_short_0 = 0;
-    } else if (78 == 71 && work_short_0 > 0) {
-        --work_short_0;
-    }
-    if (78 == 71 || 78 == 72 || 78 == 73) {
-        if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
-            velocity_x = static_cast<float>(velocity_x +
-                (78 == 73 ? 2.5 : 1.0));
-            if (velocity_x > 0.0f)
-                velocity_x = 0.0f;
-            if (hit_by_melee)
-                corner_pushback = 78 == 72 ? velocity_x
-                    : static_cast<float>(work_short_0 * -2.0);
-        }
-        if (78 == 73)
-            return;
-    }
-
-    if (78 == 76 || 78 == 78) {
-        advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
-            facing = static_cast<signed char>(-facing);
-            velocity_x = 78 == 76 ? -3.0f : -5.0f;
-            velocity_y = 78 == 76 ? 10.0f : 3.0f;
-            acceleration_y = 0.5f;
-            if (knockdown_effect_spawned == 0) {
+            if (sequence_time == 0 && frame_timer == 0
+                    && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
                 knockdown_effect_spawned = 1;
                 spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, 0, 0);
             }
+            advance_frame_and_dispatch();
+            return;
         }
-        return;
-    }
-    if (78 == 77 && sequence_time == 0 && frame_timer == 0
-            && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
-        knockdown_effect_spawned = 1;
-        spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-            static_cast<unsigned char>(facing), 1, 0, 0);
-    }
-    advance_frame_and_dispatch();
-    return;
 
-    }
-// Shared source fragment; include only within the matching staging context.
+        case 78: {
+            velocity_y = static_cast<float>(velocity_y - acceleration_y);
+
+            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+                dispatch_indexed_event_member(22);
+                work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
+                work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
+                zero_velocity_acceleration();
+                position_y = stage_surface_height_at_x(this);
+                set_action(97);
+                publish_battle_layout_scalar(2.0f);
+                return;
+            }
+            advance_frame_and_dispatch();
+            if (sequence_time == 0 && frame_timer == 0
+                    && frame_index == 0 && sequence_index == 1) {
+                facing = static_cast<signed char>(-facing);
+                velocity_x = -5.0f;
+                velocity_y = 3.0f;
+                acceleration_y = 0.5f;
+                if (knockdown_effect_spawned == 0) {
+                    knockdown_effect_spawned = 1;
+                    spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
+                        static_cast<unsigned char>(facing), 1, 0, 0);
+                }
+            }
+            return;
+        }
+
         case 88:
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
@@ -1313,18 +640,16 @@ void Reimu::update_slot_28()
         return;
         case 197:
         landing_sequence = 2;
-        if (197 == 199 || (sequence_index == 0 && frame_index <= 2)
+        if ((sequence_index == 0 && frame_index <= 2)
                 || sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        if (197 != 199) {
-            if (sequence_index < 2)
-                velocity_y = static_cast<float>(velocity_y - acceleration_y);
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                position_y = stage_surface_height_at_x(this);
-                zero_velocity_acceleration();
-                select_sequence(landing_sequence);
-                return;
-            }
+        if (sequence_index < 2)
+            velocity_y = static_cast<float>(velocity_y - acceleration_y);
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            position_y = stage_surface_height_at_x(this);
+            zero_velocity_acceleration();
+            select_sequence(landing_sequence);
+            return;
         }
         if (advance_frame_and_dispatch()) {
             if (fighter_category == 2) {
@@ -1337,34 +662,32 @@ void Reimu::update_slot_28()
             if (input_vertical > 0)
                 set_action(1);
         }
-        if (sequence_index == 2 && frame_index == (197 == 199 ? 2 : 4)
+        if (sequence_index == 2 && frame_index == 4
                 && frame_timer == 0) {
             if (position_x > attack_state.opponent->position_x)
                 facing = -1;
             if (position_x < attack_state.opponent->position_x)
                 facing = 1;
         }
-        if (197 != 199 && sequence_index == 0
+        if (sequence_index == 0
                 && frame_index == 3 && frame_timer == 0) {
             velocity_y = 4.5f;
-            velocity_x = 197 == 197 ? 12.5f : -12.5f;
+            velocity_x = 12.5f;
             acceleration_y = 0.35f;
         }
         return;
         case 198:
         landing_sequence = 2;
-        if (198 == 199 || (sequence_index == 0 && frame_index <= 2)
+        if ((sequence_index == 0 && frame_index <= 2)
                 || sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        if (198 != 199) {
-            if (sequence_index < 2)
-                velocity_y = static_cast<float>(velocity_y - acceleration_y);
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                position_y = stage_surface_height_at_x(this);
-                zero_velocity_acceleration();
-                select_sequence(landing_sequence);
-                return;
-            }
+        if (sequence_index < 2)
+            velocity_y = static_cast<float>(velocity_y - acceleration_y);
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            position_y = stage_surface_height_at_x(this);
+            zero_velocity_acceleration();
+            select_sequence(landing_sequence);
+            return;
         }
         if (advance_frame_and_dispatch()) {
             if (fighter_category == 2) {
@@ -1377,24 +700,22 @@ void Reimu::update_slot_28()
             if (input_vertical > 0)
                 set_action(1);
         }
-        if (sequence_index == 2 && frame_index == (198 == 199 ? 2 : 4)
+        if (sequence_index == 2 && frame_index == 4
                 && frame_timer == 0) {
             if (position_x > attack_state.opponent->position_x)
                 facing = -1;
             if (position_x < attack_state.opponent->position_x)
                 facing = 1;
         }
-        if (198 != 199 && sequence_index == 0
+        if (sequence_index == 0
                 && frame_index == 3 && frame_timer == 0) {
             velocity_y = 4.5f;
-            velocity_x = 198 == 197 ? 12.5f : -12.5f;
+            velocity_x = -12.5f;
             acceleration_y = 0.35f;
         }
         return;
         case 199:
-        if (199 == 199 || (sequence_index == 0 && frame_index <= 2)
-                || sequence_index == 2)
-            resolve_stage_surface_landing_transition();
+        resolve_stage_surface_landing_transition();
         if (advance_frame_and_dispatch()) {
             if (fighter_category == 2) {
                 set_action(700);
@@ -1406,18 +727,12 @@ void Reimu::update_slot_28()
             if (input_vertical > 0)
                 set_action(1);
         }
-        if (sequence_index == 2 && frame_index == (199 == 199 ? 2 : 4)
+        if (sequence_index == 2 && frame_index == 2
                 && frame_timer == 0) {
             if (position_x > attack_state.opponent->position_x)
                 facing = -1;
             if (position_x < attack_state.opponent->position_x)
                 facing = 1;
-        }
-        if (199 != 199 && sequence_index == 0
-                && frame_index == 3 && frame_timer == 0) {
-            velocity_y = 4.5f;
-            velocity_x = 199 == 197 ? 12.5f : -12.5f;
-            acceleration_y = 0.35f;
         }
         return;
         case 200:

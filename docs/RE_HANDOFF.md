@@ -43,8 +43,12 @@ that follow the fighter or use the stage height.
 See [knockdown effect lifecycle](SEMANTIC_HISTORY.md#reimus-knockdown-effect-follows-the-tumble-and-waits-onstage)
 and `build/semantic/reimu-knockdown-exact.log`.
 
-Next, review the mechanical branch scaffolding in Reimu's knockdown and
-get-up actions. Use
+The Reimu fighter root no longer carries the staging copies of the
+knockdown and get-up branches. Its full envelope matches; see
+`build/semantic/reimu-clean-actions.log`.
+
+Next, trace Tenshi's fighter-owned fields from round reset through her
+actions and objects. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

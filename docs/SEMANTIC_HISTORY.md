@@ -5775,3 +5775,10 @@ remains a short latch, not an object pointer or an exact liveness query.
 
 The round reset, fighter update and entry, and both object roots passed:
 18 functions across five units. See `build/semantic/reimu-knockdown-exact.log`.
+
+The follow-up at `Reimu::update_slot_28` (`0x00478FA0`) removed the
+compile-time branch copies from actions 71–78 and 197–199. The wall test
+still runs before landing in 74 and after it in 75. The forward and
+backward get-up hops keep their respective launches at +12.5 and -12.5;
+the stationary get-up has no launch. The complete 82,924-byte fighter
+envelope matched in `build/semantic/reimu-clean-actions.log`.
