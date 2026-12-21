@@ -16422,7 +16422,7 @@ rel32_targets = [
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
   "?resolve_scenario_event_name@th105@@YAHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0043BFD0",
   "?get_score_data@th105@@YAPAUScoreData@1@XZ=0x0043AF20",
-  "?record_story_event@ScoreData@th105@@QAEXHH@Z=0x0042E750",
+  "?record_story_clear@ScoreData@th105@@QAEXHH@Z=0x0042E750",
   "?load_story_page@CScenarioData@th105@@QAE_NPBD@Z=0x004583E0",
   "?advance_until_ready@CScenarioData@th105@@QAECXZ=0x00454F10",
   "@__security_check_cookie@4=0x00689D25",
@@ -16643,7 +16643,7 @@ notes = "Current ScoreData story-progress event publication. Exact StoryEnding c
 
 [[units.gpt-web-score-story-progress.functions]]
 address = "0x0042E750"
-symbol_base = "?record_story_event@ScoreData@th105@@QAEXHH@Z"
+symbol_base = "?record_story_clear@ScoreData@th105@@QAEXHH@Z"
 rel32_targets = [
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
   "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",

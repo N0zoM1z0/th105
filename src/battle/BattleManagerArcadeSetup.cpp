@@ -28,7 +28,7 @@ void CBattleManagerArcade::preload_next_opponent()
     else
         setup->sides[1].palette = 0;
 
-    if ((get_score_data()->flags_04 & 0x100) != 0) {
+    if ((get_score_data()->story_progress_flags & ScoreData::FINAL_STORY_ROUTE_CLEARED) != 0) {
         if (setup->sides[0].character_key_00 == 6)
             setup->stage = selector_random_roll(2) ? 14 : 16;
         else
@@ -98,9 +98,9 @@ void CBattleManagerArcade::prepare_battle_setup(MatchSetup *setup)
         available.erase(available.begin() + index);
     }
 
-    if (get_score_data()->secondary_available[13])
+    if (get_score_data()->arcade_reward_available[13])
         opponents.push_back(13);
-    if (get_score_data()->secondary_available[14])
+    if (get_score_data()->arcade_reward_available[14])
         opponents.push_back(14);
 
     setup->sides[1].character_key_00 = opponents.front();
@@ -109,7 +109,7 @@ void CBattleManagerArcade::prepare_battle_setup(MatchSetup *setup)
     get_player_slot_record(1)->load_default_deck(
         &setup->sides[1].deck, setup->sides[1].character_key_00);
 
-    if ((get_score_data()->flags_04 & 0x100) != 0) {
+    if ((get_score_data()->story_progress_flags & ScoreData::FINAL_STORY_ROUTE_CLEARED) != 0) {
         if (setup->sides[0].character_key_00 == 6) {
             setup->stage = static_cast<signed char>(
                 selector_random_roll(2) ? 14 : 16);

@@ -31,6 +31,8 @@ typedef char StoryCardResultRecord_layout[
     offsetof(StoryCardResultRecord, best_remaining_frames) == 0x14 ? 1 : -1];
 
 struct ScoreData {
+    enum { FINAL_STORY_ROUTE_CLEARED = 0x100 };
+
     ScoreData();
     bool contains_bgm_path(const char *path);
     void publish_bgm_path(const char *path);
@@ -38,19 +40,19 @@ struct ScoreData {
     void persist_42d3f0();
     void initialize_defaults_42ed70();
     void refresh_story_progress();
-    void record_story_event(int event_id, int selected_column);
+    void record_story_clear(int scenario_id, int difficulty);
     bool grant_card_reward(int character_key, std::string *name_out);
 
     unsigned char initialized;
     unsigned char unknown_01[3];
-    unsigned flags_04;
-    unsigned char event_columns[20];
-    unsigned char primary_available[20];
-    unsigned char secondary_available[20];
+    unsigned story_progress_flags;
+    unsigned char story_clear_difficulty_bits[20];
+    unsigned char story_route_available[20];
+    unsigned char arcade_reward_available[20];
     std::set<unsigned> music_paths;
     std::set<unsigned> available_items;
-    std::vector<int> primary_indices;
-    std::vector<int> secondary_indices;
+    std::vector<int> available_story_route_ids;
+    std::vector<int> reward_character_ids;
     std::vector<int> auxiliary_indices_7c;
     std::vector<int> auxiliary_indices_8c;
     std::map<int, int> common_counts;
@@ -68,6 +70,11 @@ struct ScoreData {
         int remaining_frames);
 };
 
+typedef char ScoreDataStoryProgressOffsets[
+    offsetof(ScoreData, story_progress_flags) == 0x04 &&
+    offsetof(ScoreData, story_clear_difficulty_bits) == 0x08 &&
+    offsetof(ScoreData, story_route_available) == 0x1c &&
+    offsetof(ScoreData, arcade_reward_available) == 0x30 ? 1 : -1];
 typedef char ScoreData_music_offset[
     offsetof(ScoreData, music_paths) == 0x44 ? 1 : -1];
 typedef char ScoreData_common_counts_offset[

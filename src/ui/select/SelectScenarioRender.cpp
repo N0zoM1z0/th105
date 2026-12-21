@@ -37,7 +37,7 @@ bool CSelectScenario::render()
             scenario_list_anchor->position_y + offset,
             0, ids[scenario_index]);
 
-        if ((get_score_data()->event_columns[ids[scenario_index]] &
+        if ((get_score_data()->story_clear_difficulty_bits[ids[scenario_index]] &
                 (1 << match_setup->difficulty)) != 0) {
             clear_badge.set_color(color);
             clear_badge.render(

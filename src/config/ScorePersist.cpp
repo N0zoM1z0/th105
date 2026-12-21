@@ -12,10 +12,10 @@ void ScoreData::persist_42d3f0()
     CFileWriter file("score.dat");
     ScoreBuffer serialized(0x80000);
     serialized.write_u32(get_current_replay_header_code());
-    serialized.write(&flags_04, sizeof(flags_04));
-    serialized.write(event_columns, sizeof(event_columns));
-    serialized.write(primary_available, sizeof(primary_available));
-    serialized.write(secondary_available, sizeof(secondary_available));
+    serialized.write(&story_progress_flags, sizeof(story_progress_flags));
+    serialized.write(story_clear_difficulty_bits, sizeof(story_clear_difficulty_bits));
+    serialized.write(story_route_available, sizeof(story_route_available));
+    serialized.write(arcade_reward_available, sizeof(arcade_reward_available));
     serialized.write_u32(music_paths.size());
     for (std::set<unsigned>::iterator it = music_paths.begin(); it != music_paths.end(); ++it)
         serialized.write_u32(*it);

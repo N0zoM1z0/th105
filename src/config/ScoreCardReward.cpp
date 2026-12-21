@@ -25,7 +25,7 @@ bool ScoreData::grant_card_reward(int character_key, std::string *name_out)
     if (roll == 0)
         reward_pool = COMMON_REWARD_POOL;
     else if (roll < 5)
-        reward_pool = secondary_indices[selector_random_roll(secondary_indices.size())];
+        reward_pool = reward_character_ids[selector_random_roll(reward_character_ids.size())];
     else
         reward_pool = character_key;
     roll = selector_random_roll(10);

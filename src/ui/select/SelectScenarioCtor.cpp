@@ -38,7 +38,7 @@ CSelectScenario::CSelectScenario()
     long scenario_id = 0;
     do {
         ScoreData *score = get_score_data();
-        if (score->primary_available[scenario_id] != 0)
+        if (score->story_route_available[scenario_id] != 0)
             scenario_ids.push_back(static_cast<int>(scenario_id));
         ++scenario_id;
     } while (scenario_id < 15);

@@ -41,11 +41,11 @@ CSelect::CSelect()
  } else {
   player_name_sprites[0]=&get_player_slot_record(0)->name_sprite;
   player_name_sprites[1]=&get_player_slot_record(1)->name_sprite;
-  flags=get_score_data()->flags_04;bonus_characters_locked=flags==0;
+  flags=get_score_data()->story_progress_flags;bonus_characters_locked=flags==0;
  }
  for(int i=0;i<16;++i) { character_design.bind_object_alt(&character_cell_anchors[i],i+100);character_cell_anchors[i]->enabled=true; }
  if(bonus_characters_locked) { character_cell_anchors[13]->enabled=false;character_cell_anchors[14]->enabled=false; }
- if(flags&0x100) {
+ if(flags & ScoreData::FINAL_STORY_ROUTE_CLEARED) {
   for(int i=0;i<16;++i) { stage_ids.push_back(select_stage_ids[i]);default_bgm_ids.push_back(select_default_bgm_ids[i]);alternate_bgm_ids.push_back(select_alternate_bgm_ids[i]); }
  } else if(flags!=0) {
   for(int i=0;i<7;++i) { stage_ids.push_back(select_stage_ids[i]);default_bgm_ids.push_back(select_default_bgm_ids[i]);int extra=-1;alternate_bgm_ids.push_back(extra); }

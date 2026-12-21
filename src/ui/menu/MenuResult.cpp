@@ -25,7 +25,7 @@ CMenuResult::CMenuResult()
     available_characters.clear();
     int character = 0;
     do {
-        if (get_score_data()->primary_available[character] != 0)
+        if (get_score_data()->story_route_available[character] != 0)
             available_characters.push_back(static_cast<long>(character));
         ++character;
     } while (character < 15);

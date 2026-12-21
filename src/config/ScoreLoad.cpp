@@ -22,10 +22,10 @@ bool ScoreData::load_42f6f0()
         return false;
     }
     decoded.position = 4;
-    decoded.read(&flags_04, sizeof(flags_04));
-    decoded.read(event_columns, sizeof(event_columns));
-    decoded.read(primary_available, sizeof(primary_available));
-    decoded.read(secondary_available, sizeof(secondary_available));
+    decoded.read(&story_progress_flags, sizeof(story_progress_flags));
+    decoded.read(story_clear_difficulty_bits, sizeof(story_clear_difficulty_bits));
+    decoded.read(story_route_available, sizeof(story_route_available));
+    decoded.read(arcade_reward_available, sizeof(arcade_reward_available));
     music_paths.clear();
     decoded.read(&count, sizeof(count));
     for (unsigned index = 0; index < count; ++index) {

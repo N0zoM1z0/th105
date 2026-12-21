@@ -40,7 +40,7 @@ CProfileCharacterSelect::CProfileCharacterSelect(
     player_9c = player;
     design.load(profile_character_select_design_path);
 
-    if (get_score_data()->flags_04 != 0) {
+    if (get_score_data()->story_progress_flags != 0) {
         for (int i = 0; i < 16; ++i) {
             design.bind_object_alt(&items[i], 100 + i);
             items[i]->enabled = true;

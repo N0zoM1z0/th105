@@ -23,53 +23,15 @@ not measure it.
 
 ## Where to pick up
 
-Tenshi's fighter-owned orbiter, terrain, and story state now has named
-producers and consumers. The latest batch covers the pillar-rain tick,
-rotating pillar slot, and finale landing signal.
-See [pillar slots and landing signal](SEMANTIC_HISTORY.md#tenshis-pillar-rain-and-finale-use-separate-fighter-state)
-and `build/semantic/tenshi-story-*`. Earlier Tenshi, Reimu, and Youmu
-batches are linked from the [semantic index](SEMANTIC_INDEX.md).
+Story clear and roster availability are now named from the ending through
+score storage, selection, Result, arcade, and card rewards.
+See [clear bits and availability](SEMANTIC_HISTORY.md#score-data-separates-clear-badges-from-roster-availability)
+and `build/semantic/story-score-*`. The [semantic index](SEMANTIC_INDEX.md)
+links earlier roster and selection batches. The selection-to-battle run is in
+`build/semantic/select-character-smoke/`.
 
-Iku's reveal backdrop and tint, melee ward, and storm scheduler are
-now named across their fighter and object paths. See
-[reveal, ward, and storm state](SEMANTIC_HISTORY.md#ikus-reveal-melee-ward-and-story-storm-have-separate-clocks)
-and `build/semantic/iku-state-*`.
-
-The shared story-effect cues at `CharacterEx+0x78C/+0x78E` now use typed,
-distinct phase-done and resume members. See [phase and resume cues](SEMANTIC_HISTORY.md#the-two-shared-story-effect-cues-are-independent)
-and `build/semantic/story-cues-exact.log`.
-
-Sakuya's object entry and update use typed owner accesses and ordinary
-inherited calls. The fighter and object roots also share named
-time-stop effect and knife actions. See
-[typed Sakuya object roots](SEMANTIC_HISTORY.md#sakuyas-object-roots-use-the-actual-fighter-and-motion-members)
-and `build/semantic/sakuya-typed-objects-exact.log`.
-
-Komachi's action 412 now names the burst order, its ten-tick window,
-and the two object paths that consume it. See
-[burst order window](SEMANTIC_HISTORY.md#komachis-burst-command-applies-to-her-existing-objects)
-and `build/semantic/komachi-burst-*`.
-
-Patchouli's element-orb phases, linked-shot redirect, skill pushback, and
-story timers are named and exact. See
-[orb and pattern clocks](SEMANTIC_HISTORY.md#patchoulis-element-orbs-answer-different-skill-families)
-and `build/semantic/patchouli-state-*`.
-
-Stage selection now names the stage and BGM tables, panel alpha,
-and scroll state. See [stage list, music, and scrolling](SEMANTIC_HISTORY.md#stage-selection-keeps-stage-ids-and-bgm-ids-separate)
-and `build/semantic/select-stage-*`.
-
-Character selection now owns typed cursor pairs and uses the actual
-effect-bank virtuals. The focused native link and a VS COM selection-to-battle
-smoke passed. See [cursor pairs and input routing](SEMANTIC_HISTORY.md#character-select-owns-cursor-pairs-and-routes-input-after-confirmation)
-and `build/semantic/select-character-*`.
-
-The story selector now distinguishes its route cursor, difficulty cursor,
-stand preview and clear badge. See [route list and difficulty](SEMANTIC_HISTORY.md#story-selection-uses-a-vertical-route-list-and-a-horizontal-difficulty-cursor)
-and `build/semantic/select-scenario-exact.log`.
-
-Next, trace the persisted story-clear and availability bytes through
-`src/config/ScoreStoryProgress.cpp`, the ending, and selection consumers. Use
+Next, review the remaining PAT group fields and the fighter/effect
+loader protocols. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

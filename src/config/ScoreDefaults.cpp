@@ -15,9 +15,9 @@ void ScoreData::initialize_defaults_42ed70()
 {
     PlayerSlotRecord defaults;
     defaults.initialize_defaults();
-    std::memset(event_columns, 0, sizeof(event_columns));
-    std::memset(primary_available, 0, sizeof(primary_available));
-    std::memset(secondary_available, 0, sizeof(secondary_available));
+    std::memset(story_clear_difficulty_bits, 0, sizeof(story_clear_difficulty_bits));
+    std::memset(story_route_available, 0, sizeof(story_route_available));
+    std::memset(arcade_reward_available, 0, sizeof(arcade_reward_available));
     available_items.clear();
     music_paths.clear();
     auxiliary_indices_7c.erase(auxiliary_indices_7c.begin(), auxiliary_indices_7c.end());
@@ -84,13 +84,13 @@ void ScoreData::initialize_defaults_42ed70()
             }
         }
     }
-    primary_available[0] = 1;
-    primary_available[1] = 1;
-    primary_available[2] = 1;
-    std::memset(secondary_available, 1, 13);
+    story_route_available[0] = 1;
+    story_route_available[1] = 1;
+    story_route_available[2] = 1;
+    std::memset(arcade_reward_available, 1, 13);
     available_items.insert(10);
     available_items.insert(11);
-    flags_04 = 0;
+    story_progress_flags = 0;
     refresh_story_progress();
     initialized = 1;
 }

@@ -5997,3 +5997,23 @@ old integer-vector overlay had no users and was removed. Seventeen
 selected units replayed all 22 accepted functions, including the
 constructor, destructor, preview, and both cursor paths. See
 `build/semantic/select-scenario-exact.log`.
+
+### Score data separates clear badges from roster availability
+
+The ending calls `ScoreData::record_story_clear` at `0x0042E750`.
+It sets the difficulty bit for the scenario and the corresponding
+overall progress bit; route 14 also sets bit 8. The scenario renderer
+uses the per-route bits to draw the badge. Selection and arcade read
+the aggregate flags to choose their available content. The original
+replay and network exclusions remain at the writer.
+
+The story route bytes at +0x1C govern the story selector and Result
+roster. The separate +0x30 bytes govern the two late arcade opponents
+and seed the random card-reward character pool; an offline story clear
+sets both late-character bytes. The two vectors are derived lists.
+The four persisted fields retain their order and widths.
+
+Fourteen affected exact units matched 19 functions. Constructor EH
+matched for both CSelect and CNetworkBase. The scoped native relink
+also included the preceding scenario selector changes and found no
+unmatched function bodies. See `build/semantic/story-score-*`.

@@ -12,7 +12,7 @@ CNetworkBase::CNetworkBase()
     setup.sides[1].transition_link = &links[1];
     setup.sides[0].player_index = 0;
     setup.sides[1].player_index = 1;
-    score_flags = get_score_data()->flags_04;
+    score_flags = get_score_data()->story_progress_flags;
 }
 
 } // namespace th105
