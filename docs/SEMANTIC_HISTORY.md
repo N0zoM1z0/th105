@@ -8086,3 +8086,31 @@ and Suika's backward writers. In both Wine Practice runs Reimu braked
 through the same fourteen moving ticks and cleared the carry on the
 212 launch. The manually timed jump request landed one dash tick
 apart. See `build/semantic/fighter-dash-momentum-*`.
+
+### Ground dash permits a backward-only window bypass
+
+The shared `Character::try_ground_dash` (`0x00493F90`) accepts a
+facing-relative double tap, or D held with horizontal input and no
+vertical input. It tries forward dash 200 first. The forward branch
+rejects action 204 and always checks the destination's PAT threshold;
+the backward branch can bypass its own threshold when the current PAT
+frame supplies the movement override. From attacks (300 and up), both
+branches require a nonzero result other than reversal contact (3).
+The helper reseeds the packed input history before setting the action.
+
+Yukari's own gate (`0x0058C170`) differs after entering backward dash
+201. It selects sequence 4 only if the wall classifier equals her
+facing: left wall while facing right, or right wall while facing left.
+Sequence 5 then moves her to the opposite wall and samples ground Y
+there. An interior back dash starts at sequence 0. The caller checks
+for ground before dispatch; the dash helper does not recheck height.
+
+All 20 affected exact units matched (28 functions), including Yukari's
+switch envelope. Original/rebuilt emulation checked both gates and the
+wall decision, with PAT lookup, history reset and virtual action and
+sequence changes intercepted. In Wine Practice, both builds started the
+interior back dash at x=475.5 and sequence 0. Starting at x=40, both
+entered sequence 4, advanced through sequence 5, and reached x=1240;
+all 22 wall-relative sampled frames through the move matched. Naming
+sequence 5 after that observation left all native PE sections unchanged.
+See `build/semantic/ground-dash-gate-*`.

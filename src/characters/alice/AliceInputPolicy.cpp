@@ -48,7 +48,7 @@ void Alice::dispatch_input()
             if (movement_override && window >= 10 && try_dispatch_signed_gate_actions_208_210()) return;
             if (try_ground_border_escape()) return;
             if (try_dispatch_threshold_gated_actions_208_210(window, movement_override)) return;
-            if (try_dispatch_mirrored_gate_actions_200_201(window, movement_override)) return;
+            if (try_ground_dash(window, movement_override)) return;
         } else {
             if (try_air_border_escape()) return;
             int const air_movement_limit = (weather == WEATHER_WIND_AND_RAIN) + StandardAirMovementLimit;

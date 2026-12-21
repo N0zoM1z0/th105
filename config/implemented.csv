@@ -122,7 +122,7 @@ integrate_and_clamp_fighter_position
 CProfileMenu_update_rename
 try_start_flight
 CProfileMenu_ctor
-try_dispatch_mirrored_gate_actions_200_201
+try_ground_dash
 CProfileMenu_render
 Character_reduce_card_gauge
 reset_hit_exchange_scratch
@@ -151,7 +151,7 @@ emit_effect_at_collision_center
 AnimationObject_emit_effect
 render_world_layers
 CBattleManagerBase_render_battle
-Yukari_try_dispatch_mirrored_gate_actions_200_201
+Yukari_try_ground_dash
 create_secondary_buffer8
 linear_gain_to_ds_volume
 CSelectScenario_apply_scenario

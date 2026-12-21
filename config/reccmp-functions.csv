@@ -126,7 +126,7 @@ integrate_and_clamp_fighter_position,0x0045AE30,function
 CProfileMenu_update_rename,0x0044CF70,function
 try_start_flight,0x004942C0,function
 CProfileMenu_ctor,0x0044D4F0,function
-try_dispatch_mirrored_gate_actions_200_201,0x00493F90,function
+try_ground_dash,0x00493F90,function
 CProfileMenu_render,0x0044BE10,function
 Character_reduce_card_gauge,0x0045D510,function
 reset_hit_exchange_scratch,0x0046B350,function
@@ -155,7 +155,7 @@ emit_effect_at_collision_center,0x0046B650,function
 AnimationObject_emit_effect,0x00435240,function
 render_world_layers,0x0046BE30,function
 CBattleManagerBase_render_battle,0x0046BF00,function
-Yukari_try_dispatch_mirrored_gate_actions_200_201,0x0058C170,function
+Yukari_try_ground_dash,0x0058C170,function
 create_secondary_buffer8,0x00418920,function
 linear_gain_to_ds_volume,0x00418990,function
 CSelectScenario_apply_scenario,0x004245D0,function

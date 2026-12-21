@@ -619,14 +619,14 @@ case 201:
     if(sequence_index==3){velocity_x=static_cast<float>(velocity_x+2.0);if(velocity_x>0.0f)velocity_x=0.0f;}
     if(!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) && sequence_time%5==0)dash_dust(true);
     if(sequence_index<3){velocity_y-=acceleration_y;if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){velocity_y=0.0f;acceleration_y=0.0f;position_y=stage_surface_height_at_x(this);select_sequence(3);return;}}
-    if(sequence_index==5 && sequence_time>=10) {
+    if(sequence_index==BACK_DASH_CROSS_STAGE && sequence_time>=10) {
         if(facing==1){position_x=1240.0f;position_y=stage_surface_height_at_x(this);}else{position_x=40.0f;position_y=stage_surface_height_at_x(this);}
         if(sequence_time==70){float p[3]={0.0f,0.0f,1.0f};spawn_owned_object_via_manager(849,static_cast<float>(200*facing+static_cast<double>(position_x)),static_cast<float>(position_y+70.0),static_cast<signed char>(-facing),-1,reinterpret_cast<const unsigned *>(p),3);}
     }
     if(advance_frame_and_dispatch()){set_action(0);velocity_x=0.0f;return;}
     if(entry(1)){velocity_x=-10.0f;velocity_y=5.0f;acceleration_y=0.6f;dash_effects(true,80.0,false);}
-    if(entry(4)){set_action(0);velocity_x=0.0f;return;}
-    if(entry(5)){if(facing==1)dispatch_character_wave_handle(4);else dispatch_character_wave_handle(5);float p[3]={0.0f,0.0f,0.0f};spawn_owned_object_via_manager(849,position_x,position_y,facing,-1,reinterpret_cast<const unsigned *>(p),3);}return;
+    if(entry(BACK_DASH_WALL_ENTRY)){set_action(0);velocity_x=0.0f;return;}
+    if(entry(BACK_DASH_CROSS_STAGE)){if(facing==1)dispatch_character_wave_handle(4);else dispatch_character_wave_handle(5);float p[3]={0.0f,0.0f,0.0f};spawn_owned_object_via_manager(849,position_x,position_y,facing,-1,reinterpret_cast<const unsigned *>(p),3);}return;
 case 202:
     velocity_y-=acceleration_y;if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){zero_velocity_acceleration();position_y=stage_surface_height_at_x(this);set_action(10);return;}
     if((sequence_index==1 || sequence_index==2) && sequence_time%5==0)dash_dust(false);

@@ -13,6 +13,12 @@ enum FighterMovementCommand {
     COMMAND_DOUBLE_D = 0x20 // Two D press samples in the 15-sample command window.
 };
 
+enum FighterGroundDashAction {
+    FighterGroundDashForward = 200,
+    FighterGroundDashBack = 201,
+    FighterGroundDashForwardBrake = 204
+};
+
 enum FighterAirMovementAction {
     FighterAirDashForward = 202,
     FighterAirDashBack = 203,

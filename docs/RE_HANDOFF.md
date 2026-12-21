@@ -343,9 +343,13 @@ The distinct above-floor fighter helper can request action 9, 71 or 704.
 
 [Dash momentum](SEMANTIC_HISTORY.md#a-dash-can-carry-momentum-into-a-later-action)
 now names the `+0x47E` carry flag and distinguishes dash-brake expiry
-from replacement at jump launch. Next, trace the two ground-dash input
-gates: the backward-only threshold override and Yukari's wall sequence.
-Use [the semantic index](SEMANTIC_INDEX.md) and
+from replacement at jump launch. The [ground-dash gate](SEMANTIC_HISTORY.md#ground-dash-permits-a-backward-only-window-bypass)
+now names the backward-only threshold override and Yukari's cross-stage
+wall back dash. Both images took the same wall route in Practice.
+
+Next, trace guard direction in `Character::select_guard_outcome`
+(`0x0045E120`), especially the `+0x4ED` bypass and how the dummy and
+story CPU choose their guard direction. Use [the semantic index](SEMANTIC_INDEX.md) and
 [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 remaining repository-wide review.
 

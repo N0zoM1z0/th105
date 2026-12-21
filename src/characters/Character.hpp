@@ -223,9 +223,9 @@ public:
     unsigned char try_dispatch_threshold_gated_actions_208_210(
         int window_value,
         int bypass_window_gate);
-    unsigned char try_dispatch_mirrored_gate_actions_200_201(
+    unsigned char try_ground_dash(
         int window_value,
-        int action_201_override);
+        int bypass_back_dash_window);
     unsigned char try_air_dash_forward(
         int window_value,
         int bypass_window_gate,
