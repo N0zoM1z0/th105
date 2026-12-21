@@ -1,5 +1,6 @@
 // JP1.06a 0x0056F700; see exact-first-yuyuko-object-update.
 // Evidence: docs/YUYUKO_OBJECT_UPDATE_2026_10_25.md.
+#include "battle/collision/ObjectClashResults.hpp"
 #include "characters/yuyuko/YuyukoObjectUpdate.hpp"
 #include "battle/BattleCamera.hpp"
 #include "characters/RosterObjectPools.hpp"
@@ -26,7 +27,7 @@ void YuyukoObject::update_slot_28()
     float p12[3], p24[3], p36[3], p48[3], p60[3], p72[3], p84[3], p96[3], p108[3], p120[3], p132[3], p144[3], p156[3], p168[3], p180[3], p192[3], p204[3], p216[3], p228[3], p240[3], p252[3], p264[3], p276[3], p288[3], p300[3], p312[3], p324[3], p336[3], p348[3], p360[3], p372[3], p384[3], p396[3], p408[3], p420[3], p432[3], p444[3], p456[3], p468[3], p480[3], p492[3], p504[3], p516[3], p528[3], p540[3], p552[3];
     switch (current_action) {
     case 800:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -216,7 +217,7 @@ void YuyukoObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 810:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -291,7 +292,7 @@ void YuyukoObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 811:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -404,7 +405,7 @@ void YuyukoObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 812:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -577,7 +578,7 @@ void YuyukoObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 816:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -638,7 +639,7 @@ void YuyukoObject::update_slot_28()
             } else scale_x *= D(0.92f);
             scale_y = scale_x;
             advance_state_six_counter_conditional(0);
-            if (advance_phase_counter_conditional(1)) {
+            if (count_recoverable_clash(1)) {
                 work_short_0 = 1;
                 attack_state.remaining_hits = 0;
             }
@@ -971,7 +972,7 @@ void YuyukoObject::update_slot_28()
         if (ENTRY(1)) retire();
         return;
     case 826:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1154,7 +1155,7 @@ void YuyukoObject::update_slot_28()
         if (sequence_index <= 9 && frame_index == 0 && frame_timer == 0) retire();
         return;
     case 850:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1205,7 +1206,7 @@ void YuyukoObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 851:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1265,7 +1266,7 @@ void YuyukoObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 852:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1358,7 +1359,7 @@ void YuyukoObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 853:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1417,7 +1418,7 @@ void YuyukoObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 854:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1488,7 +1489,7 @@ void YuyukoObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 855:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1643,7 +1644,7 @@ void YuyukoObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 856:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1722,7 +1723,7 @@ void YuyukoObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 857:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1781,7 +1782,7 @@ void YuyukoObject::update_slot_28()
                 if (scale_x >= 10.0f) scale_x = 10;
                 scale_y = scale_x;
                 advance_state_six_counter_conditional(0);
-                advance_phase_counter_conditional(3);
+                count_recoverable_clash(3);
                 publish_bounds_descriptor(0, static_cast<int>(scale_y*5.0), static_cast<int>(scale_x*100.0), static_cast<int>(scale_y*-5.0), static_cast<short>(static_cast<int>(rotation_z)), 0, 0);
             }
             if (work_short_0 == 1) {
@@ -1887,7 +1888,7 @@ void YuyukoObject::update_slot_28()
                     }
                 }
                 advance_state_six_counter_conditional(0);
-                advance_phase_counter_conditional(0);
+                count_recoverable_clash(0);
                 if (owner_character->attack_state.health <= 0) {
                     select_sequence(2);
                     return;
@@ -1916,7 +1917,7 @@ void YuyukoObject::update_slot_28()
                 break;
             case 1:
                 advance_state_six_counter_conditional(0);
-                advance_phase_counter_conditional(0);
+                count_recoverable_clash(0);
                 if (attack_state.collision_result != 0 && ++work_short_0 >= 10) {
                     attack_state.remaining_hits = 1;
                     work_short_0 = 0;
@@ -1979,7 +1980,7 @@ void YuyukoObject::update_slot_28()
             return;
         }
     case 901:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -2043,7 +2044,7 @@ void YuyukoObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 902:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -2129,7 +2130,7 @@ void YuyukoObject::update_slot_28()
                     SPAWN(800, 1, p36);
                 }
                 advance_state_six_counter_conditional(0);
-                advance_phase_counter_conditional(0);
+                count_recoverable_clash(0);
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1]*facing+work_float_0;
                 position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]+work_float_1;
                 spawn_params[1] -= 3.0;
@@ -2151,7 +2152,7 @@ void YuyukoObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case Yuyuko::STORY_HOVER_AURA:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }

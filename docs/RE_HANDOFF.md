@@ -303,8 +303,14 @@ but does not destroy its children. Both images matched stale-token
 rejection, LIFO reuse, and both unlink orders in emulation. See
 `build/semantic/object-pool-link-*`.
 
-Next, trace object clash and hit-result values from their collision
-writers to the roster readers, starting with results 4, 5, and 8.
+[Object clash results](SEMANTIC_HISTORY.md#object-clash-results-distinguish-interruption-overpowering-and-resistance)
+now name outcomes 4, 5, and 8 and distinguish the shared recovery
+counter from action-specific retirement. The Wine replay matched the
+interruption path; overpowering, resistance and the counter limit
+were checked in emulation. See `build/semantic/object-clash-result-*`.
+
+Next, trace the paired PAT frame flags that write result 3 at
+`0x0046C8A0`, checking the special-action and command-cancel consumers.
 Use [the semantic index](SEMANTIC_INDEX.md) and
 [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 remaining repository-wide review.

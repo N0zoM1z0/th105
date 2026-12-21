@@ -1,3 +1,4 @@
+#include "battle/collision/ObjectClashResults.hpp"
 #include "characters/komachi/KomachiObjectUpdate.hpp"
 #include <math.h>
 #include "characters/RosterObjectPools.hpp"
@@ -128,7 +129,7 @@ void KomachiObject::update_slot_28() {
 
     switch (current_action) {
     case 800:
-        if (attack_state.collision_result == 5) RETIRE();
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         if (sequence_index <= 2 && emit_repeated_effects_for_owner_state(0, 0, 4)) RETIRE();
         switch (sequence_index) {
         case 0:
@@ -165,7 +166,7 @@ void KomachiObject::update_slot_28() {
 
     case 801:
     {
-        if (attack_state.collision_result == 5) RETIRE();
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0:
             if (emit_repeated_effects_for_owner_state(0, 3, 5) || spawn_burst_if_ordered()) RETIRE();
@@ -184,7 +185,7 @@ void KomachiObject::update_slot_28() {
             if (emit_repeated_effects_for_owner_state(0, 2, 5)) RETIRE();
             rotation_z -= 40.0;
             advance_state_six_counter_conditional(0);
-            advance_phase_counter_conditional(3);
+            count_recoverable_clash(3);
             if (frame_index == 0) {
                 spawn_params[1] -= D(0.1f);
                 if (spawn_params[1] < 10.0f) spawn_params[1] = 10.0f;
@@ -227,7 +228,7 @@ void KomachiObject::update_slot_28() {
     }
     case 810:
     {
-        if (attack_state.collision_result == 5) RETIRE();
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0: {
             if (emit_repeated_effects_for_owner_state(0, 2, 5)) RETIRE();
@@ -333,7 +334,7 @@ void KomachiObject::update_slot_28() {
 
     }
     case 811:
-        if (attack_state.collision_result == 5) RETIRE();
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0: advance_state_six_counter_conditional(0); break;
         case 1: advance_state_six_counter_conditional(0); break;
@@ -350,7 +351,7 @@ void KomachiObject::update_slot_28() {
         return;
 
     case 812:
-        if (attack_state.collision_result == 5) RETIRE();
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0:
             if (emit_repeated_effects_for_owner_state(0, 2, 5)) RETIRE();
@@ -374,7 +375,7 @@ void KomachiObject::update_slot_28() {
             if (emit_repeated_effects_for_owner_state(0, 2, 5)) RETIRE();
             if (sequence_time % 2 == 0) TRAIL(812, 3);
             advance_state_six_counter_conditional(0);
-            advance_phase_counter_conditional(3);
+            count_recoverable_clash(3);
             if (attack_state.collision_result != 0 || position_y != stage_surface_height_at_x(this)) {
                 BURST(812, 150, 15.0, 1);
                 RETIRE();
@@ -395,7 +396,7 @@ void KomachiObject::update_slot_28() {
         FRAME_EXIT();
 
     case 815:
-        if (attack_state.collision_result == 5) RETIRE();
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0:
             if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
@@ -406,7 +407,7 @@ void KomachiObject::update_slot_28() {
             velocity_y -= 0.5;
             if (velocity_y < -6.0f) velocity_y = -6.0f;
             advance_state_six_counter_conditional(10);
-            advance_phase_counter_conditional(4);
+            count_recoverable_clash(4);
             if (attack_state.collision_result != 0 || sequence_time >= 120) {
                 BURST_AND_VEL(815, 50, 5.0, 2);
                 RETIRE();
@@ -424,7 +425,7 @@ void KomachiObject::update_slot_28() {
         FRAME_EXIT();
 
     case 817:
-        if (attack_state.collision_result == 5) RETIRE();
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0:
             SCALE(scale_x + D(0.015f));
@@ -535,7 +536,7 @@ void KomachiObject::update_slot_28() {
     }
     case 821:
     {
-        if (attack_state.collision_result == 5) RETIRE();
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0: {
             float pkt[3];
@@ -627,7 +628,7 @@ void KomachiObject::update_slot_28() {
         FRAME_EXIT();
 
     case 825:
-        if (attack_state.collision_result == 5) RETIRE();
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0:
             if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
@@ -655,7 +656,7 @@ void KomachiObject::update_slot_28() {
 
     case Komachi::BURSTABLE_ORB:
     {
-        if (attack_state.collision_result == 5) RETIRE();
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case Komachi::ORB_DRIFT: {
             float pkt[3];
@@ -698,7 +699,7 @@ void KomachiObject::update_slot_28() {
 
     }
     case 827:
-        if (attack_state.collision_result == 5) RETIRE();
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0:
             if (spawn_burst_if_ordered()) RETIRE();
@@ -740,7 +741,7 @@ void KomachiObject::update_slot_28() {
         return;
 
     case 850:
-        if (attack_state.collision_result == 5) RETIRE();
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 1:
             SCALE(scale_x + work_float_0);
@@ -754,13 +755,13 @@ void KomachiObject::update_slot_28() {
         FRAME_EXIT();
 
     case 852:
-        if (attack_state.collision_result == 5) RETIRE();
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0:
             if (spawn_burst_if_ordered()) RETIRE();
             ORBIT_WAVE_UNCAPTURED();
             advance_state_six_counter_conditional(0);
-            advance_phase_counter_conditional(2);
+            count_recoverable_clash(2);
             if (attack_state.collision_result != 0) {
                 BURST_AND_VEL(852, 50, 5.0, 1);
                 RETIRE();
@@ -947,7 +948,7 @@ void KomachiObject::update_slot_28() {
         FRAME_EXIT();
 
     case 855:
-        if (attack_state.collision_result == 5) RETIRE();
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0:
             if (spawn_burst_if_ordered()) RETIRE();
@@ -990,7 +991,7 @@ void KomachiObject::update_slot_28() {
 
     case 856:
     {
-        if (attack_state.collision_result == 5) RETIRE();
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0: {
             {
@@ -1056,7 +1057,7 @@ void KomachiObject::update_slot_28() {
     }
     case 861:
     {
-        if (attack_state.collision_result == 5) RETIRE();
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0: {
             float pkt[3];
@@ -1125,7 +1126,7 @@ void KomachiObject::update_slot_28() {
     }
     case 900:
     {
-        if (attack_state.collision_result == 5) RETIRE();
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0: {
             if (owner_character->attack_state.health <= 0) {
@@ -1223,7 +1224,7 @@ void KomachiObject::update_slot_28() {
     }
     case 901:
     {
-        if (attack_state.collision_result == 5) RETIRE();
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0: {
             float pkt[3];
@@ -1426,11 +1427,11 @@ void KomachiObject::update_slot_28() {
     }
     case 902:
     {
-        if (attack_state.collision_result == 5) RETIRE();
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0: {
             advance_state_six_counter_conditional(0);
-            advance_phase_counter_conditional(1);
+            count_recoverable_clash(1);
             if (attack_state.remaining_hits <= 0 || owner_character->attack_state.health <= 0 || sequence_time >= work_short_0) {
                 float pkt[3];
                 for (float n = 0; n < 4.0f; n += 1.0) {

@@ -1,5 +1,6 @@
 // Canonical exact JP1.06a 0x00632C30 IkuObject slot +0x28 action-state update root.
 // Evidence: docs/IKU_OBJECT_UPDATE_2026_10_25.md.
+#include "battle/collision/ObjectClashResults.hpp"
 #include "characters/iku/IkuObjectUpdate.hpp"
 #include <math.h>
 #include "characters/RosterObjectPools.hpp"
@@ -29,7 +30,7 @@ void IkuObject::update_slot_28()
     float p312[3], p24[3], p384[3], p192[3], p468[3], p360[3], p96[3], p336[3], p556[3], p168[3], p420[3], p48[3], p288[3], p456[3], p504[3], p144[3], p264[3], p568[3], p444[3], p72[3], p240[3], p120[3], p216[3], p408[3], p492[3], p396[3], p372[3], p540[3], p348[3], p324[3], p300[3], p276[3], p252[3], p228[3], p432[3], p480[3], p204[3], p516[3], p180[3], p156[3], p132[3], p108[3], p528[3], p84[3], p60[3], p36[3], p580[3], p12[3];
     switch (current_action) {
     case 800:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -60,7 +61,7 @@ void IkuObject::update_slot_28()
         if (ENTRY(2)) retire();
         return;
     case 801:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -126,8 +127,8 @@ void IkuObject::update_slot_28()
         case 3:
             if (sequence_time%10 == 0) spawn_params[0] = -spawn_params[0];
             advance_state_six_counter_conditional(0);
-            advance_phase_counter_conditional(1);
-            if (attack_state.collision_result == 4 || attack_state.collision_result == 8) {
+            count_recoverable_clash(1);
+            if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted) {
                 PACKET(p24, RND(360), 0, 2);
                 SPAWN(801, 1, p24);
                 attack_state.collision_result = 0;
@@ -177,7 +178,7 @@ void IkuObject::update_slot_28()
                     return;
                 }
                 advance_state_six_counter_conditional(5);
-                if (advance_phase_counter_conditional(3)) {
+                if (count_recoverable_clash(3)) {
                     retire();
                     return;
                 }
@@ -214,7 +215,7 @@ void IkuObject::update_slot_28()
         if (ENTRY(3)) retire();
         return;
     case 802:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -319,7 +320,7 @@ void IkuObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 810:
-        if (attack_state.collision_result == 5 || (owner_character->current_action != 500 && owner_character->current_action != 501)) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered || (owner_character->current_action != 500 && owner_character->current_action != 501)) {
             retire();
             return;
         }
@@ -332,7 +333,7 @@ void IkuObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 811:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -360,7 +361,7 @@ void IkuObject::update_slot_28()
         if (ENTRY(2)) retire();
         return;
     case 812:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -416,7 +417,7 @@ void IkuObject::update_slot_28()
             position_y = owner_character->position_y;
             position_x = owner_character->position_x;
             advance_state_six_counter_conditional(0);
-            advance_phase_counter_conditional(5);
+            count_recoverable_clash(5);
             if (sequence_time >= 20) COLORFADE(15);
             break;
         case 3:
@@ -441,7 +442,7 @@ void IkuObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 813:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -454,7 +455,7 @@ void IkuObject::update_slot_28()
                 }
                 if (owner_character->current_action != 560 && owner_character->current_action != 561 && owner_character->current_action != 562 && owner_character->current_action != 563) work_short_0 = 1;
                 advance_state_six_counter_conditional(0);
-                advance_phase_counter_conditional(3);
+                count_recoverable_clash(3);
                 if (sequence_time%5 == 0) {
                     PACKET(p96, spawn_params[0], 0, 2);
                     SPAWN(813, 1, p96);
@@ -490,7 +491,7 @@ void IkuObject::update_slot_28()
                 return;
             }
             advance_state_six_counter_conditional(0);
-            advance_phase_counter_conditional(3);
+            count_recoverable_clash(3);
             if (sequence_time <= 10) {
                 attack_state.remaining_hits = 0;
                 if (owner_character->skill_levels[3] >= 4) sequence_time = 10;
@@ -546,7 +547,7 @@ void IkuObject::update_slot_28()
                 return;
             }
             advance_state_six_counter_conditional(0);
-            advance_phase_counter_conditional(1);
+            count_recoverable_clash(1);
             MOVE();
             if (sequence_time%5 == 0) {
                 PACKET(p48, spawn_params[0], 0, 2);
@@ -715,7 +716,7 @@ void IkuObject::update_slot_28()
         if (ENTRY(3)) retire();
         return;
     case 816:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -816,7 +817,7 @@ void IkuObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 817:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -838,7 +839,7 @@ void IkuObject::update_slot_28()
             scale_x *= D(0.99f);
             scale_y -= D(0.001f);
             advance_state_six_counter_conditional(0);
-            advance_phase_counter_conditional(0);
+            count_recoverable_clash(0);
             work_float_0 *= D(0.95f);
             if (work_float_0 <= D(0.05f)) work_float_0 = 0.05f;
             if (sequence_time >= 10) {
@@ -965,7 +966,7 @@ void IkuObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 818:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -992,8 +993,8 @@ void IkuObject::update_slot_28()
                 velocity_x *= 0.5;
             }
             advance_state_six_counter_conditional(0);
-            advance_phase_counter_conditional(1);
-            if (attack_state.collision_result == 4 || attack_state.collision_result == 8) {
+            count_recoverable_clash(1);
+            if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted) {
                 PACKET(p72, RND(360), 0, 2);
                 SPAWN(801, 1, p72);
                 attack_state.collision_result = 0;
@@ -1089,7 +1090,7 @@ void IkuObject::update_slot_28()
         if (ENTRY(3)) retire();
         return;
     case 823:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1205,7 +1206,7 @@ void IkuObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 850:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1256,7 +1257,7 @@ void IkuObject::update_slot_28()
                 work_float_2 *= D(0.96f);
                 spawn_params[0] += 4.0;
                 advance_state_six_counter_conditional(0);
-                advance_phase_counter_conditional(2);
+                count_recoverable_clash(2);
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1]*facing+work_float_0;
                 position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]+work_float_1;
                 if (sequence_time < 60 && attack_state.remaining_hits > 0) break;
@@ -1321,7 +1322,7 @@ void IkuObject::update_slot_28()
         if (ENTRY(3)) retire();
         return;
     case 851:
-        if (attack_state.collision_result == 5 || owner_character->current_action != 601) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered || owner_character->current_action != 601) {
             retire();
             return;
         }
@@ -1372,7 +1373,7 @@ void IkuObject::update_slot_28()
             }
             if (owner_character->sequence_index <= 1) {
                 advance_state_six_counter_conditional(0);
-                advance_phase_counter_conditional(0);
+                count_recoverable_clash(0);
                 position_y = owner_character->position_y;
                 position_x = owner_character->position_x;
                 if (attack_state.collision_result != 0 && ++work_short_0 >= 5) {
@@ -1429,7 +1430,7 @@ void IkuObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 853:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1539,14 +1540,14 @@ void IkuObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 856:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
         switch (sequence_index) {
         case 0:
             advance_state_six_counter_conditional(0);
-            advance_phase_counter_conditional(3);
+            count_recoverable_clash(3);
             if (sequence_time%5 == 0) {
                 PACKET(p324, spawn_params[0], 0, 2);
                 SPAWN(856, 1, p324);
@@ -1559,7 +1560,7 @@ void IkuObject::update_slot_28()
                 attack_state.remaining_hits = 0;
                 attack_state.collision_result = 0;
                 select_sequence(3);
-                work_short_5 = 0;
+                clash_count = 0;
                 velocity_y = velocity_x = 0;
                 return;
             }
@@ -1578,7 +1579,7 @@ void IkuObject::update_slot_28()
                 return;
             }
             advance_state_six_counter_conditional(0);
-            advance_phase_counter_conditional(3);
+            count_recoverable_clash(3);
             if (sequence_time <= 5) {
                 attack_state.remaining_hits = 0;
                 if (sequence_time == 5) {
@@ -1602,7 +1603,7 @@ void IkuObject::update_slot_28()
                     attack_state.remaining_hits = 0;
                     attack_state.collision_result = 0;
                     select_sequence(3);
-                    work_short_5 = 0;
+                    clash_count = 0;
                     velocity_y = velocity_x = 0;
                     return;
                 }
@@ -1647,7 +1648,7 @@ void IkuObject::update_slot_28()
         if (ENTRY(3)) retire();
         return;
     case Iku::MELEE_WARD_AURA:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1894,7 +1895,7 @@ void IkuObject::update_slot_28()
         if (ENTRY(9)) retire();
         return;
     case 860:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1910,7 +1911,7 @@ void IkuObject::update_slot_28()
                     spawn_params[0] = -atan2_degrees(velocity_y, facing*velocity_x);
                 }
                 advance_state_six_counter_conditional(0);
-                advance_phase_counter_conditional(3);
+                count_recoverable_clash(3);
                 if (sequence_time >= 8 && sequence_time%8 == 0) {
                     PACKET(p180, spawn_params[0], 0, 2);
                     SPAWN(860, 1, p180);
@@ -1939,7 +1940,7 @@ void IkuObject::update_slot_28()
             break;
         case 2:
             advance_state_six_counter_conditional(0);
-            advance_phase_counter_conditional(3);
+            count_recoverable_clash(3);
             if (sequence_time >= 0) WARMCOLOR(10);
             break;
         case 3:
@@ -1985,7 +1986,7 @@ void IkuObject::update_slot_28()
             break;
         case 6:
             advance_state_six_counter_conditional(0);
-            advance_phase_counter_conditional(0);
+            count_recoverable_clash(0);
             if (sequence_time >= 4) attack_state.remaining_hits = 0;
             SCALE(scale_x*D(0.95f));
             COLORFADE(15);
@@ -1995,7 +1996,7 @@ void IkuObject::update_slot_28()
         if (ENTRY(2)) retire();
         return;
     case 898:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -2196,7 +2197,7 @@ void IkuObject::update_slot_28()
                 break;
             }
             advance_state_six_counter_conditional(0);
-            advance_phase_counter_conditional(0);
+            count_recoverable_clash(0);
             if (work_short_0 == 1 || owner_character->attack_state.health <= 0) attack_state.remaining_hits = 0;
             publish_bounds_descriptor(static_cast<int>(scale_x*-50.0), 10, static_cast<int>(scale_x*50.0), -10, static_cast<short>(rotation_z), 0, 0);
             if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0 && ++work_short_1 >= 10) {
@@ -2300,7 +2301,7 @@ void IkuObject::update_slot_28()
         }
         return;
     case 910:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -2405,7 +2406,7 @@ void IkuObject::update_slot_28()
             scale_x *= D(0.98f);
             scale_y -= D(0.001f);
             advance_state_six_counter_conditional(0);
-            advance_phase_counter_conditional(0);
+            count_recoverable_clash(0);
             work_float_0 *= D(0.95f);
             if (work_float_0 <= D(0.05f)) work_float_0 = 0.05f;
             if (sequence_time >= 10) {
@@ -2561,12 +2562,12 @@ void IkuObject::update_slot_28()
                     attack_state.collision_result = 0;
                     ++work_short_1;
                 }
-                if (attack_state.collision_result == 4) {
+                if (attack_state.collision_result == th105::CollisionClashInterrupted) {
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                     work_short_1 += 2;
                 }
-                if (attack_state.collision_result == 8) {
+                if (attack_state.collision_result == th105::CollisionClashResisted) {
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                     work_short_1 += 20;
@@ -2763,7 +2764,7 @@ void IkuObject::update_slot_28()
         case 3:
             if (work_short_0 == 0) {
                 advance_state_six_counter_conditional(0);
-                advance_phase_counter_conditional(0);
+                count_recoverable_clash(0);
                 if (sequence_time >= 30) work_short_0 = 1;
             } else {
                 attack_state.remaining_hits = 0;

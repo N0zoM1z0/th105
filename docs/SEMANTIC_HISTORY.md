@@ -7840,3 +7840,35 @@ parent–child destruction. The release probe intercepted the virtual
 destructor to verify generation clearing and the non-deleting flag;
 a separate probe ran the actual relationship destructor and checked
 which deque allocations it freed. See `build/semantic/object-pool-link-*`.
+
+### Object clash results distinguish interruption, overpowering and resistance
+
+`resolve_object_clash` (`0x0046CA80`) is the writer of results 4, 5,
+and 8 at `AttackObject+0x180`. Overlapping hurt boxes trigger signed
+comparisons of the prepared PAT groups. Equal nonzero ranks interrupt
+both objects (4); unequal nonzero ranks interrupt the lower-ranked
+object and mark the other as resisting (8). A rank-zero object can be
+overpowered (5) when its peer has a nonzero rank. With both ranks zero,
+the lower fallback takes 4, or both take 8 on a tie. Result 8 is not an
+outright win. Mixed-rank fallback branches can leave one object alone.
+In the left-nonzero branch that writes only a left interruption, its
+new hit count comes from the right object's prepared count. The normal
+writes subtract one from the recipient's own prepared count, not its
+already-modified live count.
+
+`CharacterObjectEx::count_recoverable_clash` (`0x0064CD00`) increments
+`clash_count` at `+0x386` only for 4 or 8. It restores one hit and clears
+the result unless a positive limit has been reached, in which case it
+returns true without restoring or clearing. The result itself does not
+destroy the projectile. Roster actions handle it separately: Marisa's
+action 800 retires immediately on 5, while 4 and 8 enter the action's
+normal update.
+
+All 34 scoped units matched (52 functions), including all 15 roster
+object switch envelopes and the action-entry resets. The native link
+retained all 6,796 normalized bodies and the same 101 helper call
+sites across 14 roots. Emulation compared 11 clash routes, seven
+counter decisions and the three results at Marisa's action-800 entry.
+The Reimu–Marisa Wine replay agreed on 1,319 common frames, including
+43 with result 4 on action 800; results 5 and 8 and the counter limit
+were covered by emulation. See `build/semantic/object-clash-result-*`.

@@ -1,4 +1,5 @@
 // JP1.06a 0x00520890; see exact-first-patchouli-object-update.
+#include "battle/collision/ObjectClashResults.hpp"
 #include "characters/patchouli/PatchouliObjectUpdate.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
@@ -25,7 +26,7 @@ void PatchouliObject::update_slot_28()
                 retire();
                 return;
             }
-            if (position_x < -100.0 || position_y > 1240.0 || position_y < -240.0 || attack_state.collision_result == 5) {
+            if (position_x < -100.0 || position_y > 1240.0 || position_y < -240.0 || attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -42,7 +43,7 @@ void PatchouliObject::update_slot_28()
                     scale_x = static_cast<float>((selector_random_range(0, 4)-2)*0.05+1.0);
                     scale_y = scale_x;
                     advance_state_six_counter_conditional(3);
-                    advance_phase_counter_conditional(3);
+                    count_recoverable_clash(3);
                     if (attack_state.collision_result != 0 && frame_index == 1) {
                         velocity_x = 0.0f;
                         velocity_y = 0.0f;
@@ -152,7 +153,7 @@ void PatchouliObject::update_slot_28()
         }
     case 801:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -172,7 +173,7 @@ void PatchouliObject::update_slot_28()
                     rotation_z = spawn_params[0];
                     set_velocity_polar(spawn_params[0], spawn_params[1]+work_float_0);
                     advance_state_six_counter_conditional(0);
-                    advance_phase_counter_conditional(2);
+                    count_recoverable_clash(2);
                     if (frame_timer >= 180 || attack_state.collision_result != 0) {
                         velocity_x = 0.0f;
                         velocity_y = 0.0f;
@@ -356,7 +357,7 @@ void PatchouliObject::update_slot_28()
         }
     case 810:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -373,7 +374,7 @@ void PatchouliObject::update_slot_28()
                     spawn_unparented_related_object(810, static_cast<float>(static_cast<double>(RF(100))+position_x-50.0), static_cast<float>(static_cast<double>(RF(100))+position_y-50.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                 }
                 advance_state_six_counter_conditional(0);
-                advance_phase_counter_conditional(10);
+                count_recoverable_clash(10);
                 double currentY;
                 if (attack_state.collision_result != 0 || (currentY = position_y, stage_surface_height_at_x(this) >= currentY)) {
                     owner_character->dispatch_character_wave_handle(4);
@@ -396,7 +397,7 @@ void PatchouliObject::update_slot_28()
                     return;
                 }
                 advance_state_six_counter_conditional(0);
-                advance_phase_counter_conditional(3);
+                count_recoverable_clash(3);
                 double currentY;
                 if (attack_state.collision_result != 0 || (currentY = position_y, stage_surface_height_at_x(this) >= currentY)) {
                     owner_character->dispatch_character_wave_handle(4);
@@ -485,7 +486,7 @@ void PatchouliObject::update_slot_28()
                     spawn_unparented_related_object(810, position_x, static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(-static_cast<float>(sequence_time))*6.0f)*50.0+position_y), static_cast<unsigned char>(-static_cast<unsigned char>(facing)), 1, reinterpret_cast<const unsigned *>(packet), 3);
                 }
                 advance_state_six_counter_conditional(0);
-                advance_phase_counter_conditional(10);
+                count_recoverable_clash(10);
                 double currentY;
                 if (attack_state.collision_result != 0 || (currentY = position_y, stage_surface_height_at_x(this) >= currentY)) {
                     owner_character->dispatch_character_wave_handle(4);
@@ -533,7 +534,7 @@ void PatchouliObject::update_slot_28()
         }
     case 811:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -688,7 +689,7 @@ void PatchouliObject::update_slot_28()
         }
     case 816:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -910,7 +911,7 @@ void PatchouliObject::update_slot_28()
         }
     case 820:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -971,7 +972,7 @@ void PatchouliObject::update_slot_28()
         }
     case 821:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -1092,7 +1093,7 @@ void PatchouliObject::update_slot_28()
                     packet[0] = RF(360);
                     packet[1] = 1.0f;
                     spawn_unparented_related_object(821, position_x-50*facing, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
-                    if (owner_character->skill_levels[7] >= 3 && (attack_state.collision_result == 4 || attack_state.collision_result == 8)) {
+                    if (owner_character->skill_levels[7] >= 3 && (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted)) {
                         float burst[3] = {
                             0.0f, 0.5f, 6.0f
                         }
@@ -1222,7 +1223,7 @@ void PatchouliObject::update_slot_28()
                         spawn_unparented_related_object(821, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     advance_state_six_counter_conditional(0);
-                    advance_phase_counter_conditional(0);
+                    count_recoverable_clash(0);
                     break;
                 }
             case 9:
@@ -1255,7 +1256,7 @@ void PatchouliObject::update_slot_28()
         }
     case 825:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -1437,7 +1438,7 @@ void PatchouliObject::update_slot_28()
         }
     case 826:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -1509,7 +1510,7 @@ void PatchouliObject::update_slot_28()
         }
     case 827:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -1588,7 +1589,7 @@ void PatchouliObject::update_slot_28()
         }
     case 830:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -1707,7 +1708,7 @@ void PatchouliObject::update_slot_28()
         }
     case 831:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -1726,7 +1727,7 @@ void PatchouliObject::update_slot_28()
                         spawn_unparented_related_object(831, static_cast<float>(centerX-static_cast<double>(RF(200))), static_cast<float>(static_cast<double>(RF(200))+(static_cast<double>(position_y)+150.0)), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     advance_state_six_counter_conditional(0);
-                    advance_phase_counter_conditional(0);
+                    count_recoverable_clash(0);
                     if (sequence_time >= 50) {
                         rotation_z -= work_float_0;
                         work_float_0 += static_cast<double>(0.01f);
@@ -1791,7 +1792,7 @@ void PatchouliObject::update_slot_28()
                         spawn_unparented_related_object(831, static_cast<float>(centerX-static_cast<double>(RF(200))), static_cast<float>(static_cast<double>(RF(200))+(static_cast<double>(position_y)+150.0)), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     advance_state_six_counter_conditional(0);
-                    advance_phase_counter_conditional(0);
+                    count_recoverable_clash(0);
                     if (sequence_time >= 50) {
                         rotation_z -= work_float_0;
                         work_float_0 += static_cast<double>(0.01f);
@@ -2080,7 +2081,7 @@ void PatchouliObject::update_slot_28()
                 }
             case 2:
                 advance_state_six_counter_conditional(0);
-                advance_phase_counter_conditional(5);
+                count_recoverable_clash(5);
                 break;
             case 3:
                 scale_x = work_float_0+scale_x;
@@ -2231,7 +2232,7 @@ void PatchouliObject::update_slot_28()
         }
     case 852:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -2692,7 +2693,7 @@ void PatchouliObject::update_slot_28()
                     position_y = static_cast<float>(orbitY*spawn_params[1]*static_cast<double>(0.2f)+parent_object->position_y);
                     draw_layer = (static_cast<int>(spawn_params[0])%360 <= 180) ? 1 : -1;
                     advance_state_six_counter_conditional(0);
-                    advance_phase_counter_conditional(0);
+                    count_recoverable_clash(0);
                     if (attack_state.collision_result != 0 && ++work_short_0 >= 6) {
                         work_short_0 = 0;
                         attack_state.remaining_hits = 1;
@@ -3119,7 +3120,7 @@ void PatchouliObject::update_slot_28()
             case 3:
                 if (work_short_0 == 0) {
                     advance_state_six_counter_conditional(0);
-                    advance_phase_counter_conditional(3);
+                    count_recoverable_clash(3);
                     if (scale_x < 1.0f) {
                         scale_x += 0.5;
                         if (scale_x > 1.0f) {
@@ -3444,7 +3445,7 @@ void PatchouliObject::update_slot_28()
         }
     case 900:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -3470,7 +3471,7 @@ void PatchouliObject::update_slot_28()
                     rotation_z = work_float_0+rotation_z;
                     work_float_0 *= static_cast<double>(0.95f);
                     advance_state_six_counter_conditional(0);
-                    advance_phase_counter_conditional(3);
+                    count_recoverable_clash(3);
                     if (sequence_time >= work_short_3 || attack_state.remaining_hits <= 0) {
                         work_short_0 = 2;
                         return;
@@ -3553,7 +3554,7 @@ void PatchouliObject::update_slot_28()
                     rotation_z = work_float_0+rotation_z;
                     work_float_0 *= static_cast<double>(0.95f);
                     advance_state_six_counter_conditional(0);
-                    advance_phase_counter_conditional(3);
+                    count_recoverable_clash(3);
                     if (sequence_time >= 75 || attack_state.remaining_hits <= 0) {
                         work_short_0 = 2;
                         return;
@@ -3744,7 +3745,7 @@ void PatchouliObject::update_slot_28()
             case 3:
                 if (work_short_0 == 0) {
                     advance_state_six_counter_conditional(0);
-                    advance_phase_counter_conditional(3);
+                    count_recoverable_clash(3);
                     if (scale_x < 1.0f) {
                         scale_x += 0.5;
                         if (scale_x > 1.0f) {

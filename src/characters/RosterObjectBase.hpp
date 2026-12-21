@@ -37,7 +37,7 @@ public:
     float work_float_3;
     float work_float_4;
     short graze_count;
-    short work_short_5;
+    short clash_count;
 
     // Shared by every fighter's objects; each instantiation compiles to the
     // same code, and the linker keeps one body per helper.
@@ -51,10 +51,12 @@ public:
     void update_ping_pong_motion_and_periodic_spawn();
     unsigned char emit_repeated_effects_for_owner_state(int mode, int effect_200_count,
                                                         int effect_201_count);
-    // Count a graze (collision result 6) or a hit result (4 or 8); true once
-    // the count reaches limit, otherwise the result is cleared for another hit.
+    // Count a graze (result 6); restore the hit and clear the result
+    // unless a positive limit has been reached.
     unsigned char advance_state_six_counter_conditional(int limit);
-    unsigned char advance_phase_counter_conditional(int limit);
+    // Count a clash interruption or resistance, not an overpower result.
+    // A positive limit leaves the result and hit count intact when reached.
+    unsigned char count_recoverable_clash(int limit);
     // The shared entry of object action 980: random spin and speed, offsets
     // from the owner, then the launch at the spawn heading.
     void continue_action_980();

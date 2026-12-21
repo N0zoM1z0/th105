@@ -844,8 +844,6 @@ LINK_ALIASES = (
     )),
     *((view, object_helper('emit_repeated_effects_for_owner_state', 'QAEEHHH@Z', view)) for view in (  # 0x005575C0
     )),
-    *((view, object_helper('advance_phase_counter_conditional', 'QAEEH@Z', view)) for view in (  # 0x0064CD00
-    )),
     *((view, '?atan2_degrees@th105@@YAMMM@Z') for view in (  # 0x00406540
     )),
     *((view, object_helper('advance_state_six_counter_conditional', 'QAEEH@Z', view)) for view in (  # 0x004963A0

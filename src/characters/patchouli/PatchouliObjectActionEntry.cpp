@@ -29,7 +29,7 @@ void PatchouliObject::finalize_action() {
     work_float_2 = 0;
     graze_count = 0;
     work_float_3 = 0;
-    work_short_5 = 0;
+    clash_count = 0;
     work_float_4 = 0;
     attack_state.remaining_hits = 0;
     work_short_0 = 0;

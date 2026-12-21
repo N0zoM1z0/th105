@@ -1,5 +1,6 @@
 // JP1.06a 53CEA0: complete compiling hypothesis; not selected or exact.
 // See docs/YOUMU_OBJECT_UPDATE_2026_10_25.md for reviewed facts and open questions.
+#include "battle/collision/ObjectClashResults.hpp"
 #include "characters/youmu/YoumuObjectActionState.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
@@ -51,7 +52,7 @@ void YoumuObject::update_slot_28()
  float payload[5];
  switch(current_action) {
  case 800:
-  if(attack_state.collision_result==5) RETIRE();
+  if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
   if(sequence_index==0) {
    if(owner_character->current_action>49 && owner_character->current_action<150) RETIRE();
    MOVE(); STEP();
@@ -88,7 +89,7 @@ void YoumuObject::update_slot_28()
   }
   FRAME_EXIT();
  case 801:
-  if(attack_state.collision_result==5) RETIRE();
+  if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
   if(sequence_index==0) {
    if(frame_index==0) {
     if(emit_repeated_effects_for_owner_state(0,0,3)) RETIRE(); spawn_params[1]+=0.5;
@@ -111,7 +112,7 @@ void YoumuObject::update_slot_28()
   }
   FRAME_EXIT();
  case 810:
-  attack_state.skill_index=0; if(attack_state.collision_result==5) RETIRE();
+  attack_state.skill_index=0; if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
   if(sequence_index==0) {
    if(attack_state.collision_result==6) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result=0; }
    if(frame_index==5) {
@@ -141,7 +142,7 @@ void YoumuObject::update_slot_28()
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) retire();
   return;
  case 811:
-  attack_state.skill_index=1; if(attack_state.collision_result==5) RETIRE();
+  attack_state.skill_index=1; if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
   if(sequence_index==0) {
    if(owner_character->current_action!=520 && owner_character->current_action!=521) RETIRE();
    position_x=facing*owner_character->velocity_x+owner_character->position_x; position_y=owner_character->velocity_y+owner_character->position_y;
@@ -154,7 +155,7 @@ void YoumuObject::update_slot_28()
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) retire();
   return;
  case 812:
-  attack_state.skill_index=2; if(attack_state.collision_result==5) RETIRE();
+  attack_state.skill_index=2; if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
   if(sequence_index==0) {
    if(owner_character->current_action!=540) RETIRE();
    if(owner_character->sequence_index==0) { position_x=facing*owner_character->velocity_x+owner_character->position_x; position_y=owner_character->velocity_y+owner_character->position_y; }
@@ -182,7 +183,7 @@ void YoumuObject::update_slot_28()
   }
   STEP(); FRAME_EXIT();
  case 815:
-  attack_state.skill_index=4; if(attack_state.collision_result==5) RETIRE();
+  attack_state.skill_index=4; if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
   if(sequence_index<=1) {
    if(emit_repeated_effects_for_owner_state(0,3,5)) RETIRE();
    if(attack_state.collision_result==6) {
@@ -234,7 +235,7 @@ void YoumuObject::update_slot_28()
   }
   STEP(); FRAME_EXIT();
  case 820:
-  attack_state.skill_index=8; if(attack_state.collision_result==5) RETIRE();
+  attack_state.skill_index=8; if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
   if(sequence_index==0) {
    if(attack_state.collision_result==0) {
     if(owner_character->current_action>49 && owner_character->current_action<150) {
@@ -252,12 +253,12 @@ void YoumuObject::update_slot_28()
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) retire();
   return;
  case 821:
-  if(attack_state.collision_result==5 || (owner_character->current_action!=565 && owner_character->current_action!=566)) RETIRE();
+  if(attack_state.collision_result==th105::CollisionClashOverpowered || (owner_character->current_action!=565 && owner_character->current_action!=566)) RETIRE();
   position_relative_to_owner_offsets(150,115); if(advance_frame_and_dispatch()) retire();
   if(frame_timer==0 && frame_index==3) scale_x=6;
   return;
  case 823:
-  if(attack_state.collision_result==5) RETIRE();
+  if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
   switch(sequence_index) {
   case 0:
    if(emit_repeated_effects_for_owner_state(0,1,5)) RETIRE(); advance_state_six_counter_conditional(4);
@@ -287,12 +288,12 @@ void YoumuObject::update_slot_28()
   }
   FRAME_EXIT();
  case 850:
-  if(attack_state.collision_result==5) RETIRE();
+  if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
   if(advance_frame_and_dispatch()) retire();
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) retire();
   return;
  case 851:
-  if(attack_state.collision_result==5 || owner_character->current_action!=601) RETIRE();
+  if(attack_state.collision_result==th105::CollisionClashOverpowered || owner_character->current_action!=601) RETIRE();
   position_x=facing*owner_character->velocity_x+owner_character->position_x; position_y=owner_character->velocity_y+owner_character->position_y;
   if(owner_character->attack_state.hit_stop==0) { if(advance_frame_and_dispatch()) retire(); }
   return;
@@ -308,7 +309,7 @@ void YoumuObject::update_slot_28()
   }
   FRAME_EXIT();
  case 853:
-  if(attack_state.collision_result==5) RETIRE();
+  if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
   if(sequence_index==1) {
    set_velocity_polar(spawn_params[0],100); scale_x+=D(0.2f); scale_y-=D(0.1f);
    if(scale_y<=0.0f) RETIRE(); STEP();
@@ -323,7 +324,7 @@ void YoumuObject::update_slot_28()
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==3) retire();
   return;
  case 854:
-  if(attack_state.collision_result==5 || owner_character->current_action!=604) RETIRE();
+  if(attack_state.collision_result==th105::CollisionClashOverpowered || owner_character->current_action!=604) RETIRE();
   position_x=facing*owner_character->velocity_x+owner_character->position_x; position_y=owner_character->velocity_y+owner_character->position_y;
   if(owner_character->attack_state.hit_stop==0) { if(advance_frame_and_dispatch()) retire(); }
   return;
@@ -376,7 +377,7 @@ void YoumuObject::update_slot_28()
   switch(sequence_index) {
   case 0: case 1: case 2:
    if(work_short_0%20==0 && sequence_index<2) { payload[0]=0; payload[1]=0; payload[2]=3; SPAWN_AT(857,static_cast<float>(facing*110+position_x),position_y,1,3); }
-   ++work_short_0; advance_state_six_counter_conditional(0); advance_phase_counter_conditional(0);
+   ++work_short_0; advance_state_six_counter_conditional(0); count_recoverable_clash(0);
    if(attack_state.collision_result!=0 && ++work_short_1>=5) { work_short_1=0; attack_state.remaining_hits=1; attack_state.collision_result=0; }
    if(sequence_index<=1) {
     payload[0]=random_float(40)-100.0; payload[1]=random_float(25)+5.0; payload[2]=4;
@@ -597,7 +598,7 @@ void YoumuObject::update_slot_28()
    if(work_short_0==1) {
     if(owner_character->attack_state.health<=0 || sequence_time>=90) { work_short_0=2; return; }
     publish_bounds_descriptor(0,10,static_cast<int>(scale_x*330.0),-10,static_cast<short>(static_cast<int>(spawn_params[0])),0,0);
-    advance_state_six_counter_conditional(0); advance_phase_counter_conditional(0);
+    advance_state_six_counter_conditional(0); count_recoverable_clash(0);
     if(attack_state.collision_result!=0 && ++work_short_1>=10) { work_short_1=0; attack_state.remaining_hits=1; attack_state.collision_result=0; }
     if(work_short_2==0 && owner_character->current_action==710 && owner_character->work_short_0==1) {
      work_short_2=1;
@@ -628,7 +629,7 @@ void YoumuObject::update_slot_28()
    if(work_short_0==1) {
     if(owner_character->attack_state.health<=0 || sequence_time>=90) { work_short_0=2; return; }
     publish_bounds_descriptor(0,10,static_cast<int>(scale_x*330.0),-10,static_cast<short>(static_cast<int>(spawn_params[0])),0,0);
-    advance_state_six_counter_conditional(0); advance_phase_counter_conditional(0);
+    advance_state_six_counter_conditional(0); count_recoverable_clash(0);
     if(attack_state.collision_result!=0) { work_short_0=2; attack_state.remaining_hits=0; }
    }
    if(work_short_0==2) { attack_state.remaining_hits=0; scale_y*=D(0.99f); if(color_alpha>=5) color_alpha-=5; else RETIRE(); }
@@ -732,7 +733,7 @@ void YoumuObject::update_slot_28()
    if(work_short_0%20==0 && (sequence_index==6 || sequence_index==7)) {
     payload[0]=0; payload[1]=0; payload[2]=9; SPAWN_AT(902,static_cast<float>(facing*110+position_x),position_y,1,3);
    }
-   ++work_short_0; advance_state_six_counter_conditional(0); advance_phase_counter_conditional(0);
+   ++work_short_0; advance_state_six_counter_conditional(0); count_recoverable_clash(0);
    if(attack_state.collision_result!=0 && ++work_short_1>=15) { work_short_1=0; attack_state.remaining_hits=1; attack_state.collision_result=0; }
    if(sequence_index==7) {
     if(sequence_time%5==0) {

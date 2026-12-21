@@ -1,3 +1,4 @@
+#include "battle/collision/ObjectClashResults.hpp"
 #include "Collision.hpp"
 
 namespace th105 {
@@ -64,28 +65,28 @@ void CBattleManagerBase::resolve_object_clash(
     if (left_clash_rank != 0) {
         short right_clash_rank = right->attack_state.prepared_sequence->input_window_or_clash_rank;
         if (left_clash_rank == right_clash_rank) {
-            left->attack_state.collision_result = 4;
+            left->attack_state.collision_result = CollisionClashInterrupted;
             left->attack_state.remaining_hits = left->attack_state.prepared_remaining_hits - 1;
-            right->attack_state.collision_result = 4;
+            right->attack_state.collision_result = CollisionClashInterrupted;
             right->attack_state.remaining_hits = right->attack_state.prepared_remaining_hits - 1;
         } else if (left_clash_rank < right_clash_rank) {
-            left->attack_state.collision_result = 4;
+            left->attack_state.collision_result = CollisionClashInterrupted;
             left->attack_state.remaining_hits = left->attack_state.prepared_remaining_hits - 1;
             right->attack_state.remaining_hits = right->attack_state.prepared_remaining_hits - 1;
-            right->attack_state.collision_result = 8;
+            right->attack_state.collision_result = CollisionClashResisted;
         } else if (right_clash_rank != 0) {
-            left->attack_state.collision_result = 8;
+            left->attack_state.collision_result = CollisionClashResisted;
             left->attack_state.remaining_hits = left->attack_state.prepared_remaining_hits - 1;
-            right->attack_state.collision_result = 4;
+            right->attack_state.collision_result = CollisionClashInterrupted;
             right->attack_state.remaining_hits = right->attack_state.prepared_remaining_hits - 1;
         } else if (left_clash_rank < right->attack_state.prepared_sequence->command_gate_or_clash_value) {
             // Observed 1.06a cross-source slot; this branch is asymmetric.
-            left->attack_state.collision_result = 4;
+            left->attack_state.collision_result = CollisionClashInterrupted;
             left->attack_state.remaining_hits = right->attack_state.prepared_remaining_hits - 1;
         } else {
-            left->attack_state.collision_result = 8;
+            left->attack_state.collision_result = CollisionClashResisted;
             left->attack_state.remaining_hits = left->attack_state.prepared_remaining_hits - 1;
-            right->attack_state.collision_result = 5;
+            right->attack_state.collision_result = CollisionClashOverpowered;
             right->attack_state.remaining_hits = right->attack_state.prepared_remaining_hits - 1;
         }
     } else {
@@ -93,25 +94,25 @@ void CBattleManagerBase::resolve_object_clash(
         if (right_sequence->input_window_or_clash_rank != 0) {
             if (right_sequence->command_gate_or_clash_value < 0) {
                 right->attack_state.remaining_hits = right->attack_state.prepared_remaining_hits - 1;
-                right->attack_state.collision_result = 4;
+                right->attack_state.collision_result = CollisionClashInterrupted;
             } else {
-                left->attack_state.collision_result = 5;
+                left->attack_state.collision_result = CollisionClashOverpowered;
                 left->attack_state.remaining_hits = left->attack_state.prepared_remaining_hits - 1;
-                right->attack_state.collision_result = 8;
+                right->attack_state.collision_result = CollisionClashResisted;
                 right->attack_state.remaining_hits = right->attack_state.prepared_remaining_hits - 1;
             }
         } else {
             short left_fallback_clash_value = left->attack_state.prepared_sequence->command_gate_or_clash_value;
             if (left_fallback_clash_value > right_sequence->command_gate_or_clash_value) {
                 right->attack_state.remaining_hits = right->attack_state.prepared_remaining_hits - 1;
-                right->attack_state.collision_result = 4;
+                right->attack_state.collision_result = CollisionClashInterrupted;
             } else if (left_fallback_clash_value < right_sequence->command_gate_or_clash_value) {
-                left->attack_state.collision_result = 4;
+                left->attack_state.collision_result = CollisionClashInterrupted;
                 left->attack_state.remaining_hits = left->attack_state.prepared_remaining_hits - 1;
             } else {
-                left->attack_state.collision_result = 8;
+                left->attack_state.collision_result = CollisionClashResisted;
                 left->attack_state.remaining_hits = left->attack_state.prepared_remaining_hits - 1;
-                right->attack_state.collision_result = 8;
+                right->attack_state.collision_result = CollisionClashResisted;
                 right->attack_state.remaining_hits = right->attack_state.prepared_remaining_hits - 1;
             }
         }

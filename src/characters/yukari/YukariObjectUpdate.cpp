@@ -1,5 +1,6 @@
 // Canonical exact JP1.06a 0x0058DB80 YukariObject slot +0x28 action-state update root.
 // Evidence: docs/YUKARI_OBJECT_UPDATE_2026_10_25.md.
+#include "battle/collision/ObjectClashResults.hpp"
 #include "characters/yukari/YukariObjectUpdate.hpp"
 #include "battle/BattleCamera.hpp"
 #include <math.h>
@@ -29,7 +30,7 @@ void YukariObject::update_slot_28()
     float p484[3], p276[3], p132[3], p424[3], p508[3], p496[3];
     switch (current_action) {
     case 800:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -296,7 +297,7 @@ void YukariObject::update_slot_28()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 810:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -629,7 +630,7 @@ void YukariObject::update_slot_28()
                 }
             }
             if (sequence_index == Yukari::CAPTURE_GAP_ACTIVE) {
-                if (attack_state.collision_result == 8) {
+                if (attack_state.collision_result == th105::CollisionClashResisted) {
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 1;
                     ++owner_character->stored_shot_count;
@@ -1926,7 +1927,7 @@ void YukariObject::update_slot_28()
                 position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]))*spawn_params[1]+work_float_1;
                 if (work_short_0 == 0) {
                     advance_state_six_counter_conditional(0);
-                    advance_phase_counter_conditional(0);
+                    count_recoverable_clash(0);
                     spawn_params[1] += work_float_2;
                     spawn_params[0] += facing*2;
                     if (attack_state.collision_result != 0 && ++work_short_1 >= 15) {
@@ -1952,7 +1953,7 @@ void YukariObject::update_slot_28()
                 position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]))*spawn_params[1]+work_float_1;
                 if (work_short_0 == 0) {
                     advance_state_six_counter_conditional(0);
-                    advance_phase_counter_conditional(0);
+                    count_recoverable_clash(0);
                     spawn_params[0] += facing*2;
                     spawn_params[1] += work_float_2;
                     work_float_2 -= D(0.2f);
@@ -2374,7 +2375,7 @@ void YukariObject::update_slot_28()
             break;
         case 2:
             advance_state_six_counter_conditional(0);
-            advance_phase_counter_conditional(0);
+            count_recoverable_clash(0);
             if (work_short_0 != 0) {
                 attack_state.remaining_hits = 0;
                 scale_y *= D(0.9f);

@@ -1,3 +1,4 @@
+#include "battle/collision/ObjectClashResults.hpp"
 #include "characters/alice/AliceObjectUpdate.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
@@ -17,7 +18,7 @@ namespace th105 {
 
 __forceinline bool AliceObject::retire_on_collision5()
 {
-        if (attack_state.collision_result == 5) { --active; return true; }
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) { --active; return true; }
         return false;
     }
 
@@ -162,7 +163,7 @@ case 803: {
 }
 case 804: {
 
-    if(attack_state.collision_result==5) RETIRE();
+    if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     if(sequence_index<=6) {
         if(frame_index==0) {
             spawn_params[1]-=2.0;if(spawn_params[1]<0.5f) spawn_params[1]=0.5f;if(emit_repeated_effects_for_owner_state(0,0,3)) RETIRE();if(sequence_time>=30) {next_sequence_frame();return;}
@@ -261,7 +262,7 @@ case Alice::DEPLOYABLE_DOLL: {
 }
 case 806: {
 
-    if(attack_state.collision_result==5) RETIRE();
+    if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     if(sequence_index<=6) {
         if(frame_index==0) {if(emit_repeated_effects_for_owner_state(0,0,4)) RETIRE();if(attack_state.collision_result!=0 || sequence_time>60) {next_sequence_frame();float packet[3]={0.0f,0.0f,static_cast<float>(sequence_index+7)};spawn_unparented_related_object(806,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(packet),3);return;}
             if((position_x>1380.0f || position_x<-100.0f || position_y>1000.0f || position_y<-160.0f)) RETIRE();set_velocity_polar(spawn_params[0],spawn_params[1]);MOVE();}
@@ -271,7 +272,7 @@ case 806: {
 }
 case 807: {
  {
-    if(attack_state.collision_result==5) RETIRE();
+    if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     if(owner_character->current_action>49 && owner_character->current_action<150 && frame_index<=1) {for(float index=0.0f;index<12.0f;index+=1.0) emit_effect(201,static_cast<float>(lookup_orientation_cosine_quantized_abs(rotation_z)*(index*130.0)*static_cast<double>(facing)+position_x),static_cast<float>(lookup_orientation_sine_quantized_abs(rotation_z)*130.0+position_y),facing,1);RETIRE();}
     short frame=frame_index;if(frame<=1 && (!parent_object || parent_object->sequence_index==6)) {set_sequence_frame(2);return;}
     if(frame==0 && sequence_time>=20) {scale_y+=static_cast<double>(0.15f);if(scale_y>=2.0f) {attack_state.remaining_hits=4;scale_y=2.0f;next_sequence_frame();}}
@@ -318,7 +319,7 @@ case 811: {
 }
 case 815: {
 
-    if(attack_state.collision_result==5) RETIRE();
+    if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     switch(sequence_index) {
     case 0: {
         if(emit_repeated_effects_for_owner_state(0,1,4)) RETIRE();if(static_cast<double>(position_y)+velocity_y<=stage_surface_height_at_x(this) || attack_state.health<0) {publish_battle_layout_scalar(5.0f);next_sequence_block();float packet[3]={0.0f,0.0f,2.0f};spawn_unparented_related_object(815,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(packet),3);owner_character->dispatch_character_wave_handle(6);position_y=stage_surface_height_at_x(this);velocity_y=-velocity_y;velocity_x*=static_cast<double>(0.2f);return;}
@@ -333,7 +334,7 @@ case 815: {
 }
 case 816: {
 
-    if(attack_state.collision_result==5) RETIRE();
+    if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     switch(sequence_index) {
     case 0: {
         rotation_z+=15.0;if(rotation_z>=360.0f) rotation_z=360.0f;if(emit_repeated_effects_for_owner_state(0,1,4)) RETIRE();
@@ -353,7 +354,7 @@ case 816: {
 
 }
 case 817: {
-    if(attack_state.collision_result==5) RETIRE();
+    if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     switch(sequence_index) {
     case 0: {
         if((owner_character->current_action==530 || owner_character->current_action==531) && owner_character->sequence_index==0 && owner_character->frame_index==0) {select_sequence(6);velocity_x=0.0f;velocity_y=7.5f;return;}
@@ -683,7 +684,7 @@ case 849: {
 }
 case 850: {
 
-    if(attack_state.collision_result==5) RETIRE();
+    if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     if(sequence_index==0) {rotation_z+=30.0;if(static_cast<double>(position_y)+velocity_y<=stage_surface_height_at_x(this)) {publish_battle_layout_scalar(10.0f);next_sequence_block();float packet[3]={0.0f,0.0f,2.0f};position_y=stage_surface_height_at_x(this);spawn_unparented_related_object(850,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(packet),3);owner_character->dispatch_character_wave_handle(21);velocity_y=static_cast<float>(-velocity_y*0.5);velocity_x*=static_cast<double>(0.2f);return;}velocity_y-=1.0;position_x=static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);position_y+=velocity_y;}
     if(sequence_index==1) {rotation_z+=15.0;if(color_alpha<=10) RETIRE();color_alpha-=10;velocity_y-=0.5;position_x=static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);position_y+=velocity_y;}
     if(sequence_index==2) {advance_state_six_counter_conditional(0);scale_x-=static_cast<double>(0.005f);scale_y=scale_x;if(color_alpha<=5) RETIRE();color_alpha-=5;color_green-=5;color_blue-=5;}
@@ -741,7 +742,7 @@ case 852: {
 }
 case 853: {
 
-    if(attack_state.collision_result==5) RETIRE();
+    if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     if(sequence_index==0) {rotation_z+=30.0;if(static_cast<double>(position_y)+velocity_y<=stage_surface_height_at_x(this)) {publish_battle_layout_scalar(10.0f);next_sequence_block();float packet[3]={0.0f,0.0f,2.0f};position_y=stage_surface_height_at_x(this);spawn_unparented_related_object(853,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(packet),3);owner_character->dispatch_character_wave_handle(25);velocity_y=static_cast<float>(-velocity_y*0.5);velocity_x*=static_cast<double>(0.2f);return;}velocity_y-=2.0;position_x=static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);position_y+=velocity_y;}
     if(sequence_index==1) {rotation_z+=15.0;if(color_alpha<=10) RETIRE();color_alpha-=10;velocity_y-=0.5;position_x=static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);position_y+=velocity_y;}
     if(sequence_index==2) {advance_state_six_counter_conditional(0);scale_x-=static_cast<double>(0.005f);scale_y=scale_x;}
@@ -816,7 +817,7 @@ case 856: {
     if(sequence_index==6) {if(velocity_x>5.0f) velocity_x=5.0f;if(velocity_x<-5.0f) velocity_x=-5.0f;if(velocity_y>5.0f) velocity_y=5.0f;if(velocity_y<-5.0f) velocity_y=-5.0f;velocity_y-=0.5;position_x=velocity_x+position_x;position_y+=velocity_y;rotation_z+=15.0;if(color_alpha<20) RETIRE();color_alpha-=20;}
     if(sequence_index==7 && update_from_owner_and_target(6)) return;
     if(sequence_index==8) {
-        {double r=rotation_z;rotation_z=static_cast<float>(r+work_float_0);}work_float_0*=static_cast<double>(0.9f);if(attack_state.collision_result==5 || !parent_object) RETIRE();short phase=parent_object->sequence_index;if(phase==6 || phase==5) RETIRE();if(phase==4) {set_sequence_frame(2);return;}
+        {double r=rotation_z;rotation_z=static_cast<float>(r+work_float_0);}work_float_0*=static_cast<double>(0.9f);if(attack_state.collision_result==th105::CollisionClashOverpowered || !parent_object) RETIRE();short phase=parent_object->sequence_index;if(phase==6 || phase==5) RETIRE();if(phase==4) {set_sequence_frame(2);return;}
         if(frame_index==0 && sequence_time>=10) {scale_y+=static_cast<double>(0.15f);if(scale_y>=2.0f) {attack_state.remaining_hits=4;scale_y=2.0f;next_sequence_frame();}}
         if(frame_index==1) {scale_y=static_cast<float>(static_cast<double>(sequence_time&2)*static_cast<double>(0.2f)+2.0);advance_state_six_counter_conditional(0);if(attack_state.collision_result!=0 && ++work_short_0>=7) {work_short_0=0;attack_state.collision_result=0;}}
         if(frame_index==2) {scale_y*=static_cast<double>(0.8f);if(frame_timer>=20) RETIRE();}
@@ -850,7 +851,7 @@ case 857: {
     if(sequence_index==3) {
         if(work_short_0==0) {
             scale_x=static_cast<float>((1.0-work_float_0)*0.75+0.25);scale_y=scale_x;work_float_0*=static_cast<double>(0.95f);
-            if(work_float_0<=0.75f) {if(attack_state.collision_result==0) attack_state.remaining_hits=1;advance_state_six_counter_conditional(0);advance_phase_counter_conditional(0);if(attack_state.collision_result!=0 && ++work_short_1>=5) {attack_state.collision_result=0;attack_state.remaining_hits=1;work_short_1=0;}}
+            if(work_float_0<=0.75f) {if(attack_state.collision_result==0) attack_state.remaining_hits=1;advance_state_six_counter_conditional(0);count_recoverable_clash(0);if(attack_state.collision_result!=0 && ++work_short_1>=5) {attack_state.collision_result=0;attack_state.remaining_hits=1;work_short_1=0;}}
             if(sequence_time%15==0) {float packet[3]={0.0f,0.0f,4.0f};spawn_parented_related_object(857,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(packet),3);}
             if(!parent_object) work_short_0=1;else {position_x=static_cast<float>(static_cast<double>(40*facing)+parent_object->position_x);position_y=static_cast<float>(parent_object->position_y+5.0);scale_x=static_cast<float>(static_cast<double>(sequence_time%2)*static_cast<double>(0.1f)+1.0);scale_y=scale_x;short phase=parent_object->sequence_index;if(phase==5 || phase==6 || phase==8) work_short_0=1;}
         }
@@ -971,11 +972,11 @@ case Alice::SPELL_COMMANDED_DOLL: {
     short entryPhase=sequence_index;switch(entryPhase) {
     case 1:case 2: {
         if(owner_character->current_action!=Alice::SPELL_COMMAND_PLACED_DOLLS || owner_character->sequence_index!=1) {select_sequence(3);return;}
-        if(entryPhase==2) {advance_state_six_counter_conditional(0);advance_phase_counter_conditional(0);if(attack_state.collision_result!=0 && ++work_short_0>4) {work_short_0=0;attack_state.remaining_hits=1;attack_state.collision_result=0;}if(sequence_time%3==0) {float packet[3];packet[0]=RF(360);packet[1]=static_cast<float>(static_cast<double>(RF(15))+5.0);packet[2]=6.0f;spawn_unparented_related_object(Alice::SPELL_COMMANDED_DOLL,position_x,position_y,facing,-1,reinterpret_cast<const unsigned *>(packet),3);}}break;
+        if(entryPhase==2) {advance_state_six_counter_conditional(0);count_recoverable_clash(0);if(attack_state.collision_result!=0 && ++work_short_0>4) {work_short_0=0;attack_state.remaining_hits=1;attack_state.collision_result=0;}if(sequence_time%3==0) {float packet[3];packet[0]=RF(360);packet[1]=static_cast<float>(static_cast<double>(RF(15))+5.0);packet[2]=6.0f;spawn_unparented_related_object(Alice::SPELL_COMMANDED_DOLL,position_x,position_y,facing,-1,reinterpret_cast<const unsigned *>(packet),3);}}break;
     }
     case 3:if(velocity_x>5.0f) velocity_x=5.0f;if(velocity_x<-5.0f) velocity_x=-5.0f;if(velocity_y>5.0f) velocity_y=5.0f;if(velocity_y<-5.0f) velocity_y=-5.0f;velocity_y-=0.5;position_x=velocity_x+position_x;position_y+=velocity_y;rotation_z+=15.0;if(color_alpha<10) RETIRE();color_alpha-=10;break;
     case 4: {
-        advance_state_six_counter_conditional(0);advance_phase_counter_conditional(0);if(owner_character->current_action!=Alice::SPELL_COMMAND_PLACED_DOLLS || owner_character->sequence_index!=1) RETIRE();publish_bounds_descriptor(0,10,static_cast<int>(scale_x*256.0),-10,static_cast<short>(static_cast<int>(rotation_z)),0,0);if(update_from_owner_and_target(6)) return;if(attack_state.collision_result!=0 && ++work_short_0>4) {work_short_0=0;attack_state.remaining_hits=1;attack_state.collision_result=0;}break;
+        advance_state_six_counter_conditional(0);count_recoverable_clash(0);if(owner_character->current_action!=Alice::SPELL_COMMAND_PLACED_DOLLS || owner_character->sequence_index!=1) RETIRE();publish_bounds_descriptor(0,10,static_cast<int>(scale_x*256.0),-10,static_cast<short>(static_cast<int>(rotation_z)),0,0);if(update_from_owner_and_target(6)) return;if(attack_state.collision_result!=0 && ++work_short_0>4) {work_short_0=0;attack_state.remaining_hits=1;attack_state.collision_result=0;}break;
     }
     case 5:
         if(work_short_0==0) {if(parent_object && parent_object->sequence_index==2) {position_x=parent_object->position_x;position_y=parent_object->position_y;}else work_short_0=1;}
@@ -988,7 +989,7 @@ case Alice::SPELL_COMMANDED_DOLL: {
 }
 case 900: {
 
-    if(attack_state.collision_result==5) RETIRE();
+    if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     switch(sequence_index) {
     case 0:
         if(owner_character->attack_state.health<=0 || attack_state.health<-500) {select_sequence(2);return;}
@@ -1009,7 +1010,7 @@ case 900: {
         }set_velocity_polar(spawn_params[0],spawn_params[1]);position_x=static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);position_y+=velocity_y;break;
     }
     case 2:rotation_z+=15.0;if(color_alpha<=5) RETIRE();color_alpha-=5;velocity_y-=0.5;position_x=static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);position_y+=velocity_y;break;
-    case 3:advance_state_six_counter_conditional(0);advance_phase_counter_conditional(0);scale_x-=static_cast<double>(0.01f);scale_y=scale_x;if(color_alpha<=10) RETIRE();color_alpha-=10;color_green-=10;color_blue-=10;break;
+    case 3:advance_state_six_counter_conditional(0);count_recoverable_clash(0);scale_x-=static_cast<double>(0.01f);scale_y=scale_x;if(color_alpha<=10) RETIRE();color_alpha-=10;color_green-=10;color_blue-=10;break;
     case 4:scale_x+=static_cast<double>(0.02f);scale_y=scale_x;if(sequence_time>0) {if(color_blue<=20) {color_green-=20;color_blue-=20;}else {if(color_alpha<=20) RETIRE();color_green=0;color_blue=0;color_alpha-=20;}}break;
     case 5:scale_x+=static_cast<double>(0.1f);scale_y=scale_x;if(sequence_time>=0) {if(color_blue>=30) {color_green-=30;color_blue-=30;}else {color_green=0;color_blue=0;}if(color_alpha<25) RETIRE();color_alpha-=25;}break;
     case 6:scale_x*=static_cast<double>(0.9f);scale_y=scale_x;if(color_alpha>=10) color_alpha-=10; else RETIRE();break;

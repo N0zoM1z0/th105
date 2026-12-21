@@ -1,6 +1,7 @@
 // Canonical exact JP1.06a 0x0064CD50 TenshiObject slot +0x28 action-state update root.
 // Evidence: docs/TENSHI_OBJECT_UPDATE_2026_10_25.md.
 
+#include "battle/collision/ObjectClashResults.hpp"
 #include "TenshiObjectUpdate.hpp"
 #include "battle/WeatherIds.hpp"
 #include "battle/BattleCamera.hpp"
@@ -34,7 +35,7 @@ void TenshiObject::update_slot_28()
     float p12[3], p24[3], p36[3], p48[3], p60[3], p72[3], p84[3], p96[3], p108[3], p120[3], p132[3], p144[3], p156[3], p168[3], p180[3], p192[3], p204[3], p216[3], p228[3], p244[4], p256[3], p268[3], p280[3], p292[3], p304[3], p316[3], p328[3], p340[3], p352[3], p364[3], p384[5], p396[3], p408[3], p420[3], p432[3], p444[3], p456[3], p468[3], p480[3], p492[3], p504[3], p520[4], p532[3], p544[3], p556[3], p568[3], p584[4], p596[3], p608[3], p620[3], p632[3], p644[3], p656[3];
     switch (current_action) {
     case 800:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -260,7 +261,7 @@ void TenshiObject::update_slot_28()
         if (advance_frame_and_dispatch()) { retire(); return; }
         return;
     case 810:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -346,7 +347,7 @@ void TenshiObject::update_slot_28()
         }
         return;
     case 811:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -386,7 +387,7 @@ void TenshiObject::update_slot_28()
         if (advance_frame_and_dispatch()) { retire(); return; }
         return;
     case 815:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -457,7 +458,7 @@ void TenshiObject::update_slot_28()
         if (advance_frame_and_dispatch()) { retire(); return; }
         return;
     case Tenshi::SKILL_ORBITER:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -604,7 +605,7 @@ void TenshiObject::update_slot_28()
         }
         return;
     case 820:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -748,7 +749,7 @@ void TenshiObject::update_slot_28()
         }
         return;
     case 821:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -881,7 +882,7 @@ void TenshiObject::update_slot_28()
         if (advance_frame_and_dispatch()) { retire(); return; }
         return;
     case 825:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -961,7 +962,7 @@ void TenshiObject::update_slot_28()
         if (ENTRY(1)) retire();
         return;
     case 850:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1043,7 +1044,7 @@ void TenshiObject::update_slot_28()
         }
         return;
     case 851:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1114,7 +1115,7 @@ void TenshiObject::update_slot_28()
         if (advance_frame_and_dispatch()) { retire(); return; }
         return;
     case 852:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1159,7 +1160,7 @@ void TenshiObject::update_slot_28()
         if (advance_frame_and_dispatch()) { retire(); return; }
         return;
     case 853:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1272,7 +1273,7 @@ void TenshiObject::update_slot_28()
         if (advance_frame_and_dispatch()) { retire(); return; }
         return;
     case 854:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1280,7 +1281,7 @@ void TenshiObject::update_slot_28()
         case 0:
             advance_state_six_counter_conditional(0);
             scale_x += D(0.1f);
-            advance_phase_counter_conditional(10);
+            count_recoverable_clash(10);
             MOVE();
             if (sequence_time%5 == 0) {
                 PACKET(p12, spawn_params[0], 0, 2);
@@ -1363,7 +1364,7 @@ void TenshiObject::update_slot_28()
         case 6:
             advance_state_six_counter_conditional(0);
             scale_x += D(0.01f);
-            advance_phase_counter_conditional(0);
+            count_recoverable_clash(0);
             MOVE();
             if (sequence_time%2 == 0) {
                 PACKET(p192, spawn_params[0], 0, 2);
@@ -1417,7 +1418,7 @@ void TenshiObject::update_slot_28()
         if (advance_frame_and_dispatch()) { retire(); return; }
         return;
     case 855:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1471,7 +1472,7 @@ void TenshiObject::update_slot_28()
         if (advance_frame_and_dispatch()) { retire(); return; }
         return;
     case 856:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1538,7 +1539,7 @@ void TenshiObject::update_slot_28()
                     SPAWN(857, 1, p96);
                 }
                 advance_state_six_counter_conditional(0);
-                advance_phase_counter_conditional(0);
+                count_recoverable_clash(0);
                 if (attack_state.collision_result != 0 && ++work_short_1 >= 4) {
                     work_short_1 = 0;
                     attack_state.collision_result = 0;
@@ -1622,7 +1623,7 @@ void TenshiObject::update_slot_28()
                 velocity_y -= D(0.4f);
                 if (velocity_y < 0.0) velocity_y = 0;
                 advance_state_six_counter_conditional(0);
-                advance_phase_counter_conditional(0);
+                count_recoverable_clash(0);
                 if (!(velocity_x < 3.0f) || !(velocity_y < 3.0f)) {
                     if (sequence_time%3 == 0) {
                         PACKET(p48, RND(360), RND(40)*D(0.1f)+2.0, 3);
@@ -2245,7 +2246,7 @@ void TenshiObject::update_slot_28()
                     SPAWN(940, 1, p204);
                 }
                 advance_state_six_counter_conditional(0);
-                advance_phase_counter_conditional(0);
+                count_recoverable_clash(0);
                 if (attack_state.collision_result != 0 && ++work_short_1 >= 4) {
                     work_short_1 = 0;
                     attack_state.collision_result = 0;

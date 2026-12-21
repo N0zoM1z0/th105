@@ -1,3 +1,4 @@
+#include "battle/collision/ObjectClashResults.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
@@ -49,7 +50,7 @@ void ReimuObject::update_slot_28()
 {
     switch (current_action) {
     case 800:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             --active;
             return;
         }
@@ -122,7 +123,7 @@ void ReimuObject::update_slot_28()
 
     case 801:
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -240.0 ||
-                attack_state.collision_result == 5 || (sequence_index < 2 &&
+                attack_state.collision_result == th105::CollisionClashOverpowered || (sequence_index < 2 &&
                     emit_repeated_effects_for_owner_state(0, 3, 8)))
             {
             --active;
@@ -215,7 +216,7 @@ void ReimuObject::update_slot_28()
 
 
     case 804:
-        if (attack_state.collision_result == 5 || (sequence_index < 2 &&
+        if (attack_state.collision_result == th105::CollisionClashOverpowered || (sequence_index < 2 &&
                 emit_repeated_effects_for_owner_state(0, 0, 5)))
             {
             --active;
@@ -237,7 +238,7 @@ void ReimuObject::update_slot_28()
                     attack_state.collision_result = 0;
                 }
             }
-            if (attack_state.collision_result == 2 || attack_state.collision_result == 4) {
+            if (attack_state.collision_result == 2 || attack_state.collision_result == th105::CollisionClashInterrupted) {
                 select_sequence(2);
                 attack_state.remaining_hits = 0;
                 release_secondary_animation_renderer();
@@ -263,7 +264,7 @@ void ReimuObject::update_slot_28()
                     attack_state.collision_result = 0;
                 }
             }
-            if ((attack_state.collision_result == 2 || attack_state.collision_result == 4) &&
+            if ((attack_state.collision_result == 2 || attack_state.collision_result == th105::CollisionClashInterrupted) &&
                     static_cast<signed char>(attack_state.remaining_hits) <= 0) {
                 select_sequence(2);
                 attack_state.remaining_hits = 0;
@@ -391,7 +392,7 @@ advance_and_retire_on_completion:
 
     case 810:
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -240.0 ||
-                attack_state.collision_result == 5 || (sequence_index < 3 &&
+                attack_state.collision_result == th105::CollisionClashOverpowered || (sequence_index < 3 &&
                     emit_repeated_effects_for_owner_state(0, 2, 8)))
             {
             --active;
@@ -425,7 +426,7 @@ advance_and_retire_on_completion:
                 ++work_short_2;
                 if (advance_state_six_counter_conditional(20))
                     attack_state.remaining_hits = 0;
-                if (attack_state.remaining_hits == 0 || attack_state.collision_result == 4)
+                if (attack_state.remaining_hits == 0 || attack_state.collision_result == th105::CollisionClashInterrupted)
                     {
             select_sequence(3);
             return;
@@ -451,7 +452,7 @@ advance_and_retire_on_completion:
                 ++work_short_2;
                 if (advance_state_six_counter_conditional(20))
                     attack_state.remaining_hits = 0;
-                if (attack_state.remaining_hits == 0 || attack_state.collision_result == 4)
+                if (attack_state.remaining_hits == 0 || attack_state.collision_result == th105::CollisionClashInterrupted)
                     {
             select_sequence(3);
             return;
@@ -497,7 +498,7 @@ advance_and_retire_on_completion:
         return;
 
     case 811:
-        if (attack_state.collision_result == 5)
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
             return;
@@ -632,7 +633,7 @@ advance_and_retire_on_completion:
 
     case 812: {
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -240.0 ||
-                attack_state.collision_result == 5 || (sequence_index <= 1 &&
+                attack_state.collision_result == th105::CollisionClashOverpowered || (sequence_index <= 1 &&
                     emit_repeated_effects_for_owner_state(0, 2, 8)) ||
                 (sequence_index == 2 && emit_repeated_effects_for_owner_state(0, 0, 4)))
             {
@@ -739,7 +740,7 @@ advance_and_retire_on_completion:
     }
 
     case 815:
-        if (attack_state.collision_result == 5)
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
             return;
@@ -797,7 +798,7 @@ advance_and_retire_on_completion:
         }
             advance_state_six_counter_conditional(0);
             if (static_cast<signed char>(attack_state.remaining_hits) > 0) {
-                if (attack_state.collision_result == 4 || attack_state.collision_result == 8)
+                if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted)
                     attack_state.collision_result = 0;
                 if (attack_state.collision_result != 0) {
                     ++work_short_0;
@@ -826,7 +827,7 @@ advance_and_retire_on_completion:
         return;
 
     case 816:
-        if (attack_state.collision_result == 5)
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
             return;
@@ -866,7 +867,7 @@ advance_and_retire_on_completion:
                           owner_character->current_action == 526) &&
                          owner_character->sequence_index >= 3))
                     attack_state.remaining_hits = 0;
-                advance_phase_counter_conditional(0);
+                count_recoverable_clash(0);
             }
             if (attack_state.remaining_hits == 0 && work_short_0 > 0) {
                 if (work_short_0 == 1) {
@@ -934,7 +935,7 @@ advance_and_retire_on_completion:
                           owner_character->current_action == 526) &&
                          owner_character->sequence_index >= 3))
                     attack_state.remaining_hits = 0;
-                advance_phase_counter_conditional(0);
+                count_recoverable_clash(0);
             }
             if (attack_state.remaining_hits == 0 && work_short_0 > 0) {
                 if (work_short_0 == 1) {
@@ -988,7 +989,7 @@ advance_and_retire_on_completion:
         }
 
     case 817: {
-        if (attack_state.collision_result == 5)
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
             return;
@@ -1250,7 +1251,7 @@ advance_and_retire_on_completion:
     }
 
     case 821:
-        if (attack_state.collision_result == 5 || (sequence_index == 0 &&
+        if (attack_state.collision_result == th105::CollisionClashOverpowered || (sequence_index == 0 &&
                 emit_repeated_effects_for_owner_state(0, 0, 3)))
             {
             --active;
@@ -1360,7 +1361,7 @@ advance_and_retire_on_completion:
     case 822: {
         float packet_822_health[4];
         float packet_822_phase[4];
-        if (attack_state.collision_result == 5)
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
             return;
@@ -1672,7 +1673,7 @@ advance_and_retire_on_completion:
         return;
 
     case 850:
-        if (attack_state.collision_result == 5)
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
             return;
@@ -1864,7 +1865,7 @@ advance_and_retire_on_completion:
         return;
 
     case 853:
-        if (attack_state.collision_result == 5)
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
             return;
@@ -1948,7 +1949,7 @@ advance_and_retire_on_completion:
         }
 
     case 854:
-        if (attack_state.collision_result == 5)
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
             return;
@@ -2013,7 +2014,7 @@ advance_and_retire_on_completion:
         }
 
     case 855:
-        if (attack_state.collision_result == 5)
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
             return;
@@ -2124,7 +2125,7 @@ advance_and_retire_on_completion:
         }
 
     case 858:
-        if (attack_state.collision_result == 5)
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
             return;
@@ -2133,7 +2134,7 @@ advance_and_retire_on_completion:
             attack_state.collision_result = 0;
             attack_state.remaining_hits = static_cast<unsigned char>(attack_state.remaining_hits + 1);
         }
-        if (attack_state.collision_result == 4 && static_cast<signed char>(attack_state.remaining_hits) > 0)
+        if (attack_state.collision_result == th105::CollisionClashInterrupted && static_cast<signed char>(attack_state.remaining_hits) > 0)
             attack_state.collision_result = 0;
         if (sequence_index == 0) {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0)
@@ -2383,7 +2384,7 @@ advance_and_retire_on_completion:
     case Reimu::SEVEN_ORB_OBJECT: {
         float packet_869_sequence[3];
         float packet_869_owner[3];
-        if (attack_state.collision_result == 5)
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
             return;
@@ -2545,7 +2546,7 @@ advance_and_retire_on_completion:
                 return;
             }
             advance_state_six_counter_conditional(0);
-            advance_phase_counter_conditional(0);
+            count_recoverable_clash(0);
             set_velocity_polar(spawn_params[0], spawn_params[1]);
             if (sequence_time >= 40) {
                 completed_sequence_zero[0] = spawn_params[0];
@@ -3075,7 +3076,7 @@ advance_and_retire_on_completion:
     case 903: {
         float packet_903_health[3];
         float packet_903_burst[3];
-        if (attack_state.collision_result == 5)
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
             return;
@@ -3205,7 +3206,7 @@ advance_and_retire_on_completion:
     }
 
     case 904:
-        if (attack_state.collision_result == 5)
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
             return;
@@ -3401,7 +3402,7 @@ advance_and_retire_on_completion:
             set_velocity_polar(spawn_params[0], spawn_params[1]);
             rotation_z = static_cast<float>(rotation_z + 2.0);
             advance_state_six_counter_conditional(0);
-            advance_phase_counter_conditional(0);
+            count_recoverable_clash(0);
             if (attack_state.collision_result != 0) {
                 if (work_short_1 >= 10) {
                     work_short_1 = 0;
@@ -3608,7 +3609,7 @@ advance_and_retire_on_completion:
                 spawn_params[1] = 4.0f;
             set_velocity_polar(spawn_params[0], spawn_params[1]);
             advance_state_six_counter_conditional(0);
-            advance_phase_counter_conditional(0);
+            count_recoverable_clash(0);
             if (attack_state.collision_result != 0) {
                 if (work_short_1 >= 10) {
                     work_short_1 = 0;

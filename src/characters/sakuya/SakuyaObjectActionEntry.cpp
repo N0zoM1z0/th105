@@ -30,7 +30,7 @@ void SakuyaObject::finalize_action()
 {
     velocity_x=0.0f; velocity_y=0.0f;
     work_float_0=0.0f; work_float_1=0.0f; work_float_2=0.0f; work_float_3=0.0f;
-    graze_count=0; work_float_4=0.0f; work_short_5=0; attack_state.remaining_hits=0;
+    graze_count=0; work_float_4=0.0f; clash_count=0; attack_state.remaining_hits=0;
     work_short_0=0; work_short_1=0; work_short_2=0; work_short_3=0; work_short_4=0;
     switch (current_action) {
     case 800: {

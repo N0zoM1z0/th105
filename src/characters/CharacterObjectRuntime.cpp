@@ -1,3 +1,4 @@
+#include "battle/collision/ObjectClashResults.hpp"
 #include "CharacterObjectRuntime.hpp"
 #include "battle/animation/AttackObject.hpp"
 #include "characters/RosterFighters.hpp"
@@ -45,11 +46,11 @@ return_zero:
 }
 
 template <typename FighterType, typename ObjectType>
-unsigned char CharacterObjectEx<FighterType, ObjectType>::advance_phase_counter_conditional(int limit)
+unsigned char CharacterObjectEx<FighterType, ObjectType>::count_recoverable_clash(int limit)
 {
-    if (attack_state.collision_result == 4 || attack_state.collision_result == 8) {
-        ++work_short_5;
-        if (limit > 0 && work_short_5 >= limit) {
+    if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted) {
+        ++clash_count;
+        if (limit > 0 && clash_count >= limit) {
             return 1;
         }
         ++attack_state.remaining_hits;
@@ -62,7 +63,7 @@ unsigned char CharacterObjectEx<FighterType, ObjectType>::advance_phase_counter_
     template unsigned char                                                                  \
         CharacterObjectEx<Fighter, Fighter##Object>::advance_state_six_counter_conditional(int); \
     template unsigned char                                                                  \
-        CharacterObjectEx<Fighter, Fighter##Object>::advance_phase_counter_conditional(int);
+        CharacterObjectEx<Fighter, Fighter##Object>::count_recoverable_clash(int);
 
 TH105_OBJECT_COUNTERS(Reimu)
 TH105_OBJECT_COUNTERS(Marisa)

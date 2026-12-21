@@ -1,3 +1,4 @@
+#include "battle/collision/ObjectClashResults.hpp"
 #include "AyaObject.hpp"
 #include "Aya.hpp"
 #include "engine/BattleMath.hpp"
@@ -29,7 +30,7 @@ void AyaObject::update_slot_28()
     float scale;
     switch (current_action) {
     case 800:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -38,7 +39,7 @@ void AyaObject::update_slot_28()
                 retire();
                 return;
             }
-            advance_phase_counter_conditional(1);
+            count_recoverable_clash(1);
             if (attack_state.collision_result || sequence_time >= 60) {
                 next_sequence_block();
                 return;
@@ -68,7 +69,7 @@ void AyaObject::update_slot_28()
         return;
 
     case 801: {
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -127,7 +128,7 @@ void AyaObject::update_slot_28()
     }
 
     case 804:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -170,7 +171,7 @@ void AyaObject::update_slot_28()
         return;
 
     case 807: {
-        if (attack_state.collision_result == 5
+        if (attack_state.collision_result == th105::CollisionClashOverpowered
             || (!sequence_index
                 && emit_repeated_effects_for_owner_state(0, 0, 10))) {
             retire();
@@ -230,7 +231,7 @@ void AyaObject::update_slot_28()
     }
 
     case 810: {
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -315,7 +316,7 @@ void AyaObject::update_slot_28()
     }
 
     case 811: {
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -375,7 +376,7 @@ void AyaObject::update_slot_28()
     }
 
     case 812: {
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -464,7 +465,7 @@ void AyaObject::update_slot_28()
     }
 
     case 815: {
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -505,7 +506,7 @@ void AyaObject::update_slot_28()
     }
 
     case 816: {
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -546,7 +547,7 @@ void AyaObject::update_slot_28()
     }
 
     case 817: {
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -566,7 +567,7 @@ void AyaObject::update_slot_28()
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
-            advance_phase_counter_conditional(3);
+            count_recoverable_clash(3);
             if (sequence_time >= 10)
                 attack_state.remaining_hits = 0;
             if (!attack_state.remaining_hits) {
@@ -619,7 +620,7 @@ void AyaObject::update_slot_28()
         return;
 
     case 820: {
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -726,7 +727,7 @@ void AyaObject::update_slot_28()
     }
 
     case 821: {
-        if (attack_state.collision_result == 5) { retire(); return; }
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         if (sequence_index == 0) {
             work_short_0 += 6;
             if (work_short_0 >= 90) work_short_0 = 90;
@@ -759,7 +760,7 @@ void AyaObject::update_slot_28()
         if (sequence_index == 3) {
             velocity_x = static_cast<float>(velocity_x - 0.5);
             if (velocity_x < 10.0f) velocity_x = 10.0f;
-            if (attack_state.collision_result == 5 || position_x > 1480.0f || position_x < -200.0f || emit_repeated_effects_for_owner_state(0, 2, 5)) { retire(); return; }
+            if (attack_state.collision_result == th105::CollisionClashOverpowered || position_x > 1480.0f || position_x < -200.0f || emit_repeated_effects_for_owner_state(0, 2, 5)) { retire(); return; }
             if (attack_state.collision_result == 6 && ++graze_count < 20) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
             double object_y;
             if (attack_state.collision_result
@@ -802,7 +803,7 @@ void AyaObject::update_slot_28()
     }
 
     case 822: {
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -880,7 +881,7 @@ void AyaObject::update_slot_28()
     }
 
     case 825:
-        if (attack_state.collision_result == 5) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1182,7 +1183,7 @@ void AyaObject::update_slot_28()
     }
 
     case 853: {
-        if (attack_state.collision_result == 5) { retire(); return; }
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         if (sequence_index == 0) {
             ::Aya *const owner = owner_character;
             rotation_z = static_cast<float>(rotation_z + 10.0);
@@ -1216,7 +1217,7 @@ void AyaObject::update_slot_28()
         }
         if (sequence_index == 4) {
             if (attack_state.collision_result == 6 && ++graze_count < 20) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
-            advance_phase_counter_conditional(3);
+            count_recoverable_clash(3);
             double object_y;
             if (sequence_time > 60
                 || attack_state.collision_result
@@ -1605,7 +1606,7 @@ aya900_advance:
             if (!sequence_time && !frame_timer && !frame_index && sequence_index == 5) retire();
             return;
         case 3:
-            advance_phase_counter_conditional(2);
+            count_recoverable_clash(2);
             if (attack_state.collision_result == 6 && ++graze_count < 5) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
             if (attack_state.collision_result || owner_character->attack_state.health <= 0) { next_sequence_block(); return; }
             if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f || position_y < -160.0f) { retire(); return; }
@@ -1638,7 +1639,7 @@ aya900_advance:
     }
 
     case 901: {
-        if (attack_state.collision_result == 5) { retire(); return; }
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         switch (sequence_index) {
         case 0:
             if (!(sequence_time % 10)) {
@@ -1649,7 +1650,7 @@ aya900_advance:
             work_float_1 = static_cast<float>(work_float_1 - 2.0);
             if (work_float_1 < 0.0f) work_float_1 = 0.0f;
             if (attack_state.collision_result == 6 && ++graze_count < 5) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
-            advance_phase_counter_conditional(5);
+            count_recoverable_clash(5);
             if (attack_state.collision_result || owner_character->attack_state.health <= 0) { next_sequence_block(); return; }
             spawn_params[1] = static_cast<float>(spawn_params[1] - 0.5);
             if (spawn_params[1] < 5.0f) spawn_params[1] = 5.0f;
@@ -1680,7 +1681,7 @@ aya900_advance:
                 spawn_unparented_related_object(901, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
             if (attack_state.collision_result == 6 && ++graze_count < 20) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
-            advance_phase_counter_conditional(5);
+            count_recoverable_clash(5);
             if (attack_state.collision_result || owner_character->attack_state.health <= 0) { next_sequence_block(); return; }
             spawn_params[1] = static_cast<float>(spawn_params[1] - 0.5);
             if (spawn_params[1] < 5.0f) spawn_params[1] = 5.0f;

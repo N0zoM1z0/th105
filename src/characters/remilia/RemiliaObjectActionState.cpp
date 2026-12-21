@@ -1,5 +1,6 @@
 // JP1.06a 0x00557690: RemiliaObject_update_action_state (slot +0x28).
 // See docs/REMILIA_OBJECT_UPDATE_2026_10_25.md.
+#include "battle/collision/ObjectClashResults.hpp"
 #include "characters/remilia/RemiliaObjectActionState.hpp"
 #include <math.h>
 #include "characters/RosterObjectPools.hpp"
@@ -18,7 +19,7 @@ namespace th105 {
 #define ACTIVE_821(period) { \
     if (emit_repeated_effects_for_owner_state(0, 3, 5)) { retire(); return; } \
     if (attack_state.collision_result == 6) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; } \
-    advance_phase_counter_conditional(5); \
+    count_recoverable_clash(5); \
     int const state = attack_state.collision_result; \
     if (state == 4 || state == 8) attack_state.remaining_hits = 0; \
     if (state != 0 && ++work_short_0 >= 3 && attack_state.remaining_hits > 0) { attack_state.collision_result = 0; work_short_0 = 0; } \
@@ -42,7 +43,7 @@ __forceinline static float random_float(int n) {
 void RemiliaObject::update_slot_28() {
     switch (current_action) {
     case 800: {
-        if (attack_state.collision_result == 5 || OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0)) { retire(); return; }
+        if (attack_state.collision_result == th105::CollisionClashOverpowered || OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0)) { retire(); return; }
         if (sequence_index == 0) {
             if (emit_repeated_effects_for_owner_state(0, 0, 3)) { retire(); return; }
             if (frame_timer >= 90 || attack_state.collision_result != 0) {
@@ -84,14 +85,14 @@ void RemiliaObject::update_slot_28() {
     }
 
     case 801: {
-        if (attack_state.collision_result == 5) { retire(); return; }
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         if (sequence_index == 0) {
             if (emit_repeated_effects_for_owner_state(0, 2, 2)) { retire(); return; }
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
                 replace_secondary_animation(991, 20, 20, 1, 2);
             }
             if (attack_state.collision_result == 6 && ++graze_count < 10) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
-            advance_phase_counter_conditional(1);
+            count_recoverable_clash(1);
             int const state = attack_state.collision_result;
             if (state == 4 || state == 8) attack_state.remaining_hits = 0;
             if (state != 0) {
@@ -136,7 +137,7 @@ void RemiliaObject::update_slot_28() {
     }
 
     case 810:
-        if (attack_state.collision_result == 5) { retire(); return; }
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         if (sequence_index == 0) {
             spawn_params[1] *= D(0.9f);
             MOVE();
@@ -163,7 +164,7 @@ void RemiliaObject::update_slot_28() {
         return;
 
     case 815: {
-        if (attack_state.collision_result == 5) { retire(); return; }
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         switch (sequence_index) {
         case 0: {
             if (emit_repeated_effects_for_owner_state(0, 1, 2)) { retire(); return; }
@@ -198,7 +199,7 @@ void RemiliaObject::update_slot_28() {
         case 1:
             if (emit_repeated_effects_for_owner_state(0, 1, 2)) { retire(); return; }
             if (attack_state.collision_result == 6 && ++graze_count < 10) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
-            advance_phase_counter_conditional(3);
+            count_recoverable_clash(3);
             if (attack_state.collision_result != 0) {
                 spawn_params[1] = 2;
                 ++work_short_0;
@@ -242,7 +243,7 @@ void RemiliaObject::update_slot_28() {
     }
 
     case 816: {
-        if (attack_state.collision_result == 5) { retire(); return; }
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         switch (sequence_index) {
         case 0:
             if ((owner_character->current_action != 525 && owner_character->current_action != 526) || owner_character->sequence_index >= 3) {
@@ -327,7 +328,7 @@ void RemiliaObject::update_slot_28() {
     }
 
     case 817:
-        if (attack_state.collision_result == 5 || OUTSIDE(1480.0f, -200.0, 1160.0f, -400.0)) { retire(); return; }
+        if (attack_state.collision_result == th105::CollisionClashOverpowered || OUTSIDE(1480.0f, -200.0, 1160.0f, -400.0)) { retire(); return; }
         if (sequence_index == 0) {
             if (emit_repeated_effects_for_owner_state(0, 1, 4)) { retire(); return; }
             if (attack_state.collision_result == 6) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
@@ -381,7 +382,7 @@ void RemiliaObject::update_slot_28() {
         return;
 
     case 821:
-        if (attack_state.collision_result == 5) { retire(); return; }
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         if (sequence_index == 0) ACTIVE_821(10);
         if (sequence_index == 1) {
             scale_y = scale_x = static_cast<float>(scale_x + D(0.15f));
@@ -420,7 +421,7 @@ void RemiliaObject::update_slot_28() {
         return;
 
     case 826: {
-        if (OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0) || attack_state.collision_result == 5) { retire(); return; }
+        if (OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0) || attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         switch (sequence_index) {
         case 0:
             scale_y = scale_x = static_cast<float>(scale_x + D(0.2f));
@@ -928,7 +929,7 @@ void RemiliaObject::update_slot_28() {
     }
 
     case 900: {
-        if (attack_state.collision_result == 5) { retire(); return; }
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         switch (sequence_index) {
         case 0:
             if ((owner_character->current_action != 710 && owner_character->current_action != 711) ||
@@ -1017,7 +1018,7 @@ void RemiliaObject::update_slot_28() {
     }
 
     case 901: {
-        if (OUTSIDE(1380.0f, -100.0, 1360.0f, -100.0) || attack_state.collision_result == 5) { retire(); return; }
+        if (OUTSIDE(1380.0f, -100.0, 1360.0f, -100.0) || attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         switch (sequence_index) {
         case 0:
             scale_y = scale_x = static_cast<float>(scale_x + D(0.2f));
@@ -1144,7 +1145,7 @@ void RemiliaObject::update_slot_28() {
     }
 
     case 902:
-        if (attack_state.collision_result == 5) { retire(); return; }
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         switch (sequence_index) {
         case 0:
             if (owner_character->attack_state.health <= 0 || sequence_time >= 120) {
@@ -1228,7 +1229,7 @@ void RemiliaObject::update_slot_28() {
         return;
 
     case 903:
-        if (attack_state.collision_result == 5) { retire(); return; }
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         switch (sequence_index) {
         case 0:
             if (work_short_0 == 0) {

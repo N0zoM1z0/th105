@@ -21,7 +21,7 @@ void RemiliaObject::finalize_action() {
     work_float_3 = 0.0f;
     graze_count = 0;
     work_float_4 = 0.0f;
-    work_short_5 = 0;
+    clash_count = 0;
     attack_state.remaining_hits = 0;
     work_short_0 = 0;
     work_short_1 = 0;

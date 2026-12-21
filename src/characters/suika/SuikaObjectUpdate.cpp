@@ -1,4 +1,5 @@
 // Complete JP1.06a SuikaObject update candidate, 005b0460.
+#include "battle/collision/ObjectClashResults.hpp"
 #include "characters/suika/SuikaObjectUpdate.hpp"
 #include "battle/WeatherIds.hpp"
 #include "characters/RosterObjectPools.hpp"
@@ -20,7 +21,7 @@ void SuikaObject::update_slot_28()
     switch (current_action) {
     case 800:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -36,7 +37,7 @@ void SuikaObject::update_slot_28()
                     velocity_y = -velocity_y;
                     if (velocity_y > 30.0f) velocity_y = 30.0f;
                 }
-                advance_phase_counter_conditional(3);
+                count_recoverable_clash(3);
                 advance_state_six_counter_conditional(0);
                 if (attack_state.collision_result != 0) {
                     float packet[3] = {
@@ -161,7 +162,7 @@ void SuikaObject::update_slot_28()
         }
     case 801:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -246,7 +247,7 @@ void SuikaObject::update_slot_28()
         }
     case 810:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -360,7 +361,7 @@ void SuikaObject::update_slot_28()
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
                     }
-                    if (attack_state.collision_result == 4 && work_short_0 < 5) {
+                    if (attack_state.collision_result == th105::CollisionClashInterrupted && work_short_0 < 5) {
                         ++work_short_0;
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
@@ -400,7 +401,7 @@ void SuikaObject::update_slot_28()
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
                     }
-                    if (attack_state.collision_result == 4 && work_short_0 < 5) {
+                    if (attack_state.collision_result == th105::CollisionClashInterrupted && work_short_0 < 5) {
                         ++work_short_0;
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
@@ -418,7 +419,7 @@ void SuikaObject::update_slot_28()
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
                     }
-                    if (attack_state.collision_result == 4 && work_short_0 < 5) {
+                    if (attack_state.collision_result == th105::CollisionClashInterrupted && work_short_0 < 5) {
                         ++work_short_0;
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
@@ -648,7 +649,7 @@ void SuikaObject::update_slot_28()
                             attack_state.collision_result = 0;
                         }
                     }
-                    if (attack_state.collision_result == 4) attack_state.collision_result = 0;
+                    if (attack_state.collision_result == th105::CollisionClashInterrupted) attack_state.collision_result = 0;
                     if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0 && ++work_short_0 >= 10) {
                         attack_state.collision_result = 0;
                         work_short_0 = 0;
@@ -685,7 +686,7 @@ void SuikaObject::update_slot_28()
         }
     case 815:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -735,7 +736,7 @@ void SuikaObject::update_slot_28()
                         return;
                     }
                     advance_state_six_counter_conditional(10);
-                    advance_phase_counter_conditional(3);
+                    count_recoverable_clash(3);
                     if (sequence_time%3 == 0) {
                         float packet[4] = {
                             0.0f, 0.0f, 5.0f, 1.5f
@@ -773,7 +774,7 @@ void SuikaObject::update_slot_28()
                         return;
                     }
                     advance_state_six_counter_conditional(0);
-                    advance_phase_counter_conditional(10);
+                    count_recoverable_clash(10);
                     if (sequence_time%3 == 0) {
                         float packet[4] = {
                             0.0f, 0.0f, 5.0f, 2.0f
@@ -1115,7 +1116,7 @@ void SuikaObject::update_slot_28()
         }
     case 816:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -1125,7 +1126,7 @@ void SuikaObject::update_slot_28()
                     return;
                 }
                 advance_state_six_counter_conditional(5);
-                advance_phase_counter_conditional(3);
+                count_recoverable_clash(3);
                 if (work_short_0 == 0) {
                     if (attack_state.collision_result != 0) {
                         work_short_0 = 1;
@@ -1207,7 +1208,7 @@ void SuikaObject::update_slot_28()
         }
     case 817:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -1453,7 +1454,7 @@ void SuikaObject::update_slot_28()
                             attack_state.collision_result = 0;
                         }
                     }
-                    if (attack_state.collision_result == 4) attack_state.collision_result = 0;
+                    if (attack_state.collision_result == th105::CollisionClashInterrupted) attack_state.collision_result = 0;
                     if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0 && ++work_short_0 >= 10) {
                         attack_state.collision_result = 0;
                         work_short_0 = 0;
@@ -1514,7 +1515,7 @@ void SuikaObject::update_slot_28()
         }
     case 821:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -1527,7 +1528,7 @@ void SuikaObject::update_slot_28()
                         return;
                     }
                     advance_state_six_counter_conditional(0);
-                    advance_phase_counter_conditional(1);
+                    count_recoverable_clash(1);
                     if (sequence_time%5 == 0) {
                         float packet[3] = {
                             RF(360), 0.0f, 2.0f
@@ -1687,7 +1688,7 @@ void SuikaObject::update_slot_28()
                     return;
                 }
                 advance_state_six_counter_conditional(3);
-                advance_phase_counter_conditional(1);
+                count_recoverable_clash(1);
                 if (attack_state.remaining_hits <= 0) {
                     float packet[3];
                     for (int count = 4;count != 0;--count) {
@@ -1829,7 +1830,7 @@ void SuikaObject::update_slot_28()
         }
     case 850:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -1974,7 +1975,7 @@ void SuikaObject::update_slot_28()
         }
     case 851:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -2002,7 +2003,7 @@ void SuikaObject::update_slot_28()
         }
     case 852:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -2024,7 +2025,7 @@ void SuikaObject::update_slot_28()
         }
     case 853:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -2168,7 +2169,7 @@ void SuikaObject::update_slot_28()
         }
     case 854:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -2204,7 +2205,7 @@ void SuikaObject::update_slot_28()
         }
     case 855:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -2367,7 +2368,7 @@ void SuikaObject::update_slot_28()
         }
     case 856:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -2384,7 +2385,7 @@ void SuikaObject::update_slot_28()
                 }
                 break;
             case 1:
-                advance_phase_counter_conditional(0);
+                count_recoverable_clash(0);
                 turn_heading_toward_related(0.0f, 360.0f, 100.0f);
                 set_velocity_polar(spawn_params[0], spawn_params[1]);
                 if (sequence_time >= 300) {
@@ -2446,7 +2447,7 @@ void SuikaObject::update_slot_28()
         }
     case 857:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -2455,7 +2456,7 @@ void SuikaObject::update_slot_28()
                 {
                     rotation_z -= 2.0;
                     advance_state_six_counter_conditional(0);
-                    advance_phase_counter_conditional(5);
+                    count_recoverable_clash(5);
                     if (sequence_time%5 == 0) {
                         float packet[3] = {
                             RF(360), 0.0f, 2.0f
@@ -2605,7 +2606,7 @@ void SuikaObject::update_slot_28()
             case 6:
                 {
                 advance_state_six_counter_conditional(3);
-                advance_phase_counter_conditional(1);
+                count_recoverable_clash(1);
                 if (attack_state.remaining_hits <= 0) {
                     float packet[3];
                     for (int count = 4;count != 0;--count) {
@@ -2656,7 +2657,7 @@ void SuikaObject::update_slot_28()
                 {
                     rotation_z -= 2.0;
                     advance_state_six_counter_conditional(0);
-                    advance_phase_counter_conditional(5);
+                    count_recoverable_clash(5);
                     if (sequence_time%5 == 0) {
                         float packet[3] = {
                             RF(360), 0.0f, 2.0f
@@ -2727,7 +2728,7 @@ void SuikaObject::update_slot_28()
         }
     case 858:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -3078,7 +3079,7 @@ void SuikaObject::update_slot_28()
         }
     case 910:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -3101,7 +3102,7 @@ void SuikaObject::update_slot_28()
                         }
                     }
                     advance_state_six_counter_conditional(0);
-                    advance_phase_counter_conditional(0);
+                    count_recoverable_clash(0);
                     if (sequence_time%10 == 0) {
                         float packet[3] = {
                             RF(360), 0.0f, 2.0f
@@ -3267,7 +3268,7 @@ void SuikaObject::update_slot_28()
                     return;
                 }
                 advance_state_six_counter_conditional(5);
-                advance_phase_counter_conditional(1);
+                count_recoverable_clash(1);
                 if (attack_state.remaining_hits <= 0) {
                     float packet[3];
                     for (int count = 3;count != 0;--count) {
@@ -3362,7 +3363,7 @@ void SuikaObject::update_slot_28()
         }
     case 920:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -3405,7 +3406,7 @@ void SuikaObject::update_slot_28()
         }
     case 921:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -3508,7 +3509,7 @@ void SuikaObject::update_slot_28()
         }
     case 930:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -3705,7 +3706,7 @@ void SuikaObject::update_slot_28()
                                 spawn_unparented_related_object(940, static_cast<float>(static_cast<double>(RF(100))+position_x-50.0), static_cast<float>(static_cast<double>(RF(100))+position_y-50.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                             }
                             advance_state_six_counter_conditional(0);
-                            advance_phase_counter_conditional(0);
+                            count_recoverable_clash(0);
                             if (attack_state.collision_result != 0 && ++work_short_1 >= 10) {
                                 work_short_1 = 0;
                                 attack_state.remaining_hits = 1;
@@ -3772,7 +3773,7 @@ void SuikaObject::update_slot_28()
                                 spawn_unparented_related_object(940, static_cast<float>(static_cast<double>(RF(200))+position_x-100.0), static_cast<float>(static_cast<double>(RF(200))+position_y-100.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                             }
                             advance_state_six_counter_conditional(0);
-                            advance_phase_counter_conditional(0);
+                            count_recoverable_clash(0);
                             if (attack_state.collision_result != 0 && ++work_short_1 >= 10) {
                                 work_short_1 = 0;
                                 attack_state.remaining_hits = 1;
@@ -3838,7 +3839,7 @@ void SuikaObject::update_slot_28()
                                 spawn_unparented_related_object(940, static_cast<float>(static_cast<double>(RF(300))+position_x-150.0), static_cast<float>(static_cast<double>(RF(300))+position_y-150.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                             }
                             advance_state_six_counter_conditional(0);
-                            advance_phase_counter_conditional(0);
+                            count_recoverable_clash(0);
                             if (attack_state.collision_result != 0 && ++work_short_1 >= 10) {
                                 work_short_1 = 0;
                                 attack_state.remaining_hits = 1;
@@ -4195,7 +4196,7 @@ void SuikaObject::update_slot_28()
                         work_float_0 *= static_cast<double>(0.85f);
                         publish_bounds_descriptor(static_cast<int>(-130.0*scale_x), static_cast<int>(130.0*scale_y), static_cast<int>(scale_x*130.0), static_cast<int>(scale_y*-130.0), 0, 0, 0);
                         advance_state_six_counter_conditional(0);
-                        advance_phase_counter_conditional(0);
+                        count_recoverable_clash(0);
                         if (attack_state.collision_result != 0 && ++work_short_1 >= 5) {
                             work_short_1 = 0;
                             attack_state.collision_result = 0;
@@ -4355,7 +4356,7 @@ void SuikaObject::update_slot_28()
         }
     case 999:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }

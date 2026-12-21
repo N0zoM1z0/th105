@@ -21,7 +21,7 @@ struct CharacterObjectRuntime {
     unsigned char remaining_hits;
     unsigned char unknown_185[0x1ff];
     short graze_count;
-    short work_short_5;
+    short clash_count;
 
 };
 
@@ -40,7 +40,7 @@ typedef char CheckCharacterObjectPhaseIndexOffset[
 typedef char CheckCharacterObjectStateSixCounterOffset[
     offsetof(CharacterObjectRuntime, graze_count) == 0x384 ? 1 : -1];
 typedef char CheckCharacterObjectPhaseCounterOffset[
-    offsetof(CharacterObjectRuntime, work_short_5) == 0x386 ? 1 : -1];
+    offsetof(CharacterObjectRuntime, clash_count) == 0x386 ? 1 : -1];
 typedef char CheckCharacterObjectRuntimeSize[
     sizeof(CharacterObjectRuntime) == 0x388 ? 1 : -1];
 

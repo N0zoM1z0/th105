@@ -1,4 +1,5 @@
 // JP1.06a UdongeObject primary-vtable +0x28 action-state update (0x005D46C0).
+#include "battle/collision/ObjectClashResults.hpp"
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 #include "characters/udonge/UdongeObjectUpdate.hpp"
@@ -20,7 +21,7 @@ void UdongeObject::update_slot_28()
     switch (current_action) {
     case 800:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -38,7 +39,7 @@ void UdongeObject::update_slot_28()
                         retire();
                         return;
                     }
-                    advance_phase_counter_conditional(2);
+                    count_recoverable_clash(2);
                     if (sequence_time > 120 || attack_state.collision_result != 0) {
                         for (count = 0; count < 5; ++count) {
                             float packet[3];
@@ -159,7 +160,7 @@ void UdongeObject::update_slot_28()
         }
     case 801:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -550,7 +551,7 @@ void UdongeObject::update_slot_28()
         }
     case 802:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -582,7 +583,7 @@ void UdongeObject::update_slot_28()
         }
     case 810:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -659,7 +660,7 @@ void UdongeObject::update_slot_28()
                     }
                     advance_state_six_counter_conditional(0);
                     if (attack_state.collision_result != 0) {
-                        if (attack_state.collision_result == 4 || attack_state.collision_result == 8) work_short_0 = 5;
+                        if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted) work_short_0 = 5;
                         if (attack_state.remaining_hits > 0 && ++work_short_0 > 5) {
                             work_short_0 = 0;
                             attack_state.collision_result = 0;
@@ -783,7 +784,7 @@ void UdongeObject::update_slot_28()
         }
     case 811:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -1009,7 +1010,7 @@ void UdongeObject::update_slot_28()
         }
     case 812:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -1204,7 +1205,7 @@ void UdongeObject::update_slot_28()
         }
     case 815:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -1261,7 +1262,7 @@ void UdongeObject::update_slot_28()
         }
     case 816:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -1373,7 +1374,7 @@ void UdongeObject::update_slot_28()
         }
     case 817:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -1396,7 +1397,7 @@ void UdongeObject::update_slot_28()
                         spawn_unparented_related_object(817, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 4);
                     }
                     advance_state_six_counter_conditional(0);
-                    advance_phase_counter_conditional(3);
+                    count_recoverable_clash(3);
                     if (attack_state.collision_result != 0) next_sequence_frame();
                 }
                 if (frame_index == 1) {
@@ -1524,7 +1525,7 @@ void UdongeObject::update_slot_28()
     case 820:
         {
             {
-                if (attack_state.collision_result == 5) {
+                if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                     retire();
                     return;
                 }
@@ -1585,7 +1586,7 @@ void UdongeObject::update_slot_28()
     case 821:
         {
             {
-                if (attack_state.collision_result == 5) {
+                if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                     retire();
                     return;
                 }
@@ -1645,7 +1646,7 @@ void UdongeObject::update_slot_28()
         }
     case 822:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -1717,7 +1718,7 @@ void UdongeObject::update_slot_28()
         }
     case 825:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -2051,7 +2052,7 @@ void UdongeObject::update_slot_28()
     case 826:
         {
             {
-                if (attack_state.collision_result == 5) {
+                if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                     retire();
                     return;
                 }
@@ -2222,7 +2223,7 @@ void UdongeObject::update_slot_28()
                         advance_state_six_counter_conditional(0);
                         if (attack_state.collision_result != 0) {
                             if (attack_state.remaining_hits > 0) {
-                                if (attack_state.collision_result == 4 || attack_state.collision_result == 8) work_short_0 = 4;
+                                if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted) work_short_0 = 4;
                                 if (++work_short_0 >= 4) {
                                     work_short_0 = 0;
                                     attack_state.collision_result = 0;
@@ -2359,7 +2360,7 @@ void UdongeObject::update_slot_28()
                         scale_y = scale_x;
                     }
                     advance_state_six_counter_conditional(0);
-                    advance_phase_counter_conditional(3);
+                    count_recoverable_clash(3);
                     if (sequence_time >= 120) {
                         next_sequence_frame();
                         return;
@@ -2462,7 +2463,7 @@ void UdongeObject::update_slot_28()
                                 next_sequence_frame();
                                 return;
                             }
-                            if (attack_state.collision_result == 4 || attack_state.collision_result == 8) work_short_0 = 4;
+                            if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted) work_short_0 = 4;
                             if (++work_short_0 >= 4) {
                                 work_short_0 = 0;
                                 attack_state.collision_result = 0;
@@ -2562,7 +2563,7 @@ void UdongeObject::update_slot_28()
                     attack_state.collision_result = 0;
                     ++attack_state.remaining_hits;
                 }
-                if (attack_state.collision_result == 4 && work_short_0 < 2) {
+                if (attack_state.collision_result == th105::CollisionClashInterrupted && work_short_0 < 2) {
                     ++work_short_0;
                     ++attack_state.remaining_hits;
                     attack_state.collision_result = 0;
@@ -2787,7 +2788,7 @@ void UdongeObject::update_slot_28()
                     ;
                     spawn_unparented_related_object(857, static_cast<float>(20*facing+position_x), position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
                     advance_state_six_counter_conditional(0);
-                    advance_phase_counter_conditional(3);
+                    count_recoverable_clash(3);
                     if (attack_state.collision_result != 0) {
                         float explosion[3] = {
                             0.0f, 0.0f, 0.0f
@@ -2871,7 +2872,7 @@ void UdongeObject::update_slot_28()
         }
     case 858:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -2951,7 +2952,7 @@ void UdongeObject::update_slot_28()
         }
     case 859:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -3091,7 +3092,7 @@ void UdongeObject::update_slot_28()
         }
     case 900:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -3124,7 +3125,7 @@ void UdongeObject::update_slot_28()
                     position_x = velocity_x*facing+position_x;
                     position_y = velocity_y+position_y;
                     advance_state_six_counter_conditional(0);
-                    advance_phase_counter_conditional(4);
+                    count_recoverable_clash(4);
                     if (attack_state.health <= -600) {
                         float packet[3] = { 0.0f, 0.0f, 6.0f };
                         spawn_unparented_related_object(900, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
@@ -3170,7 +3171,7 @@ void UdongeObject::update_slot_28()
                     }
                     advance_state_six_counter_conditional(0);
                     if (attack_state.collision_result != 0) {
-                        if (attack_state.collision_result == 4 || attack_state.collision_result == 8) work_short_0 = 5;
+                        if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted) work_short_0 = 5;
                         if (attack_state.remaining_hits > 0 && ++work_short_0 > 5) {
                             work_short_0 = 0;
                             attack_state.collision_result = 0;
@@ -3303,7 +3304,7 @@ void UdongeObject::update_slot_28()
         }
     case 910:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -3406,7 +3407,7 @@ void UdongeObject::update_slot_28()
     case 911:
         {
             {
-                if (attack_state.collision_result == 5) {
+                if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                     retire();
                     return;
                 }
@@ -3473,7 +3474,7 @@ void UdongeObject::update_slot_28()
         }
     case 912:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -3570,7 +3571,7 @@ void UdongeObject::update_slot_28()
         }
     case 920:
         {
-            if (attack_state.collision_result == 5) {
+            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
                 return;
             }
