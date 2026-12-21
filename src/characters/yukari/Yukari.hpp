@@ -16,14 +16,34 @@ public:
 
     unsigned char try_dispatch_mirrored_gate_actions_200_201(
         int window_value, int action_201_override);
+    enum GapSkillAction {
+        OPEN_CAPTURE_GAP = 540,
+        OPEN_RELEASE_GAP = 541,
+        OPEN_AIR_CAPTURE_GAP = 542,
+        OPEN_AIR_RELEASE_GAP = 543,
+        CAST_PAIRED_ORB_B = 545,
+        CAST_PAIRED_ORB_C = 546,
+        CAST_AIR_PAIRED_ORB_B = 547,
+        CAST_AIR_PAIRED_ORB_C = 548
+    };
+    enum { SHOT_STOCKPILE_GAP = 820, PAIRED_ORB = 821 };
+    enum StockpileGapSequence {
+        CAPTURE_GAP_OPENING = 0,
+        CAPTURE_GAP_ACTIVE = 1,
+        CAPTURE_GAP_CLOSING = 2,
+        RELEASE_GAP = 3,
+        RELEASED_SHOT = 7,
+        RELEASED_SHOT_FADE = 8
+    };
+
     short word_7a4;
-    short word_7a6;
+    short stored_shot_count;
     unsigned char byte_7a8;
     unsigned char byte_7a9;
     unsigned char unknown_7aa[2];
-    float portal_x[2];
-    float portal_y[2];
-    short word_7bc;
+    float paired_orb_x[2];
+    float paired_orb_y[2];
+    short paired_orb_count;
     short word_7be;
     short word_7c0;
     short word_7c2;
@@ -67,8 +87,8 @@ public:
     __forceinline void packet910(float mode);
     __forceinline void packet981(float mode);
     __forceinline void packet981_pair();
-    __forceinline void projectile820(bool air, float mode, int wave);
-    __forceinline void projectile821(bool air);
+    __forceinline void open_shot_stockpile_gap(bool air, StockpileGapSequence sequence, int wave);
+    __forceinline void cast_paired_orb(bool air);
     __forceinline bool recover_action();
     __forceinline bool recovery_entry_sequence();
     __forceinline void recovery_land(short action);
@@ -81,4 +101,9 @@ public:
     __forceinline void vanish825();
 };
 
+typedef char YukariGapSkillOffsets[
+    offsetof(Yukari, stored_shot_count) == 0x7a6 &&
+    offsetof(Yukari, paired_orb_x) == 0x7ac &&
+    offsetof(Yukari, paired_orb_y) == 0x7b4 &&
+    offsetof(Yukari, paired_orb_count) == 0x7bc ? 1 : -1];
 typedef char YukariAllocationSize[sizeof(Yukari) == 0x7cc ? 1 : -1];

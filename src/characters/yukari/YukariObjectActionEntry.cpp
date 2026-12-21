@@ -133,21 +133,21 @@ void YukariObject::finalize_action() {
         attack_state.skill_index = 5;
         SELECT();
         return;
-    case 820:
+    case Yukari::SHOT_STOCKPILE_GAP:
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
         SELECT();
-        if (sequence_index == 0 || sequence_index == 3)
+        if (sequence_index == Yukari::CAPTURE_GAP_OPENING || sequence_index == Yukari::RELEASE_GAP)
             scale_x = 0;
-        if (sequence_index == 7)
+        if (sequence_index == Yukari::RELEASED_SHOT)
             rotation_z = spawn_params[0];
-        if (sequence_index == 8) {
+        if (sequence_index == Yukari::RELEASED_SHOT_FADE) {
             rotation_x = random_float(360);
             rotation_y = random_float(360);
             rotation_z = random_float(360);
         }
         return;
-    case 821:
+    case Yukari::PAIRED_ORB:
         attack_state.skill_index = 6;
         SELECT();
         if (sequence_index == 2)

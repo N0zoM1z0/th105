@@ -260,21 +260,74 @@ __forceinline void Yukari::hold816(unsigned &control, float angle)
         if (sequence_index == 2 && !frame_timer && frame_index == 8) { dispatch_character_wave_handle(18); attack_state.collision_result = 1; }
     }
 
-__forceinline void Yukari::projectile820(bool air, float mode, int wave)
+__forceinline void Yukari::open_shot_stockpile_gap(bool air, StockpileGapSequence sequence, int wave)
 {
-        if (!air || sequence_index == 1) resolve_stage_surface_landing_transition(); attack_state.skill_index = 2;
-        if (air && !sequence_index) { velocity_y -= acceleration_y; if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { position_y = stage_surface_height_at_x(this); next_sequence_block(); zero_velocity_acceleration(); return; } }
-        if (advance_frame_and_dispatch()) set_action(0); if (air && entry(1)) { set_action(9); return; }
-        if (!air || !sequence_index) { if (!frame_timer && frame_index == 7) { attack_state.collision_result = 1; consume_spirit(200, 120); charge_card_gauge(25); float p[3] = {0.0f, 0.0f, mode}; spawn_offset(820, 65, 100.0, p, 3); dispatch_character_wave_handle(wave); } if (air && !frame_timer && frame_index == 14) acceleration_y = 0.5f; }
+    if (!air || sequence_index == 1)
+        resolve_stage_surface_landing_transition();
+    attack_state.skill_index = 2;
+    if (air && !sequence_index) {
+        velocity_y -= acceleration_y;
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            position_y = stage_surface_height_at_x(this);
+            next_sequence_block();
+            zero_velocity_acceleration();
+            return;
+        }
     }
+    if (advance_frame_and_dispatch())
+        set_action(0);
+    if (air && entry(1)) {
+        set_action(9);
+        return;
+    }
+    if (!air || !sequence_index) {
+        if (!frame_timer && frame_index == 7) {
+            attack_state.collision_result = 1;
+            consume_spirit(200, 120);
+            charge_card_gauge(25);
+            float payload[3] = {0.0f, 0.0f, static_cast<float>(sequence)};
+            spawn_offset(SHOT_STOCKPILE_GAP, 65, 100.0, payload, 3);
+            dispatch_character_wave_handle(wave);
+        }
+        if (air && !frame_timer && frame_index == 14)
+            acceleration_y = 0.5f;
+    }
+}
 
-__forceinline void Yukari::projectile821(bool air)
+__forceinline void Yukari::cast_paired_orb(bool air)
 {
-        if (!air || sequence_index == 1) resolve_stage_surface_landing_transition(); attack_state.skill_index = 6;
-        if (air && !sequence_index) { velocity_y -= acceleration_y; if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { position_y = stage_surface_height_at_x(this); next_sequence_block(); zero_velocity_acceleration(); return; } }
-        if (advance_frame_and_dispatch()) set_action(0); if (air && entry(1)) { set_action(9); return; }
-        if (!air || !sequence_index) { if (!frame_timer && frame_index == 7) { attack_state.collision_result = 1; consume_spirit(200, 120); charge_card_gauge(50); ++word_7bc; float p[3] = {0.0f, static_cast<float>(word_7bc), 0.0f}; spawn_offset(821, 65, 100.0, p, 3); dispatch_character_wave_handle(19); } if (air && !frame_timer && frame_index == 14) acceleration_y = 0.5f; }
+    if (!air || sequence_index == 1)
+        resolve_stage_surface_landing_transition();
+    attack_state.skill_index = 6;
+    if (air && !sequence_index) {
+        velocity_y -= acceleration_y;
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            position_y = stage_surface_height_at_x(this);
+            next_sequence_block();
+            zero_velocity_acceleration();
+            return;
+        }
     }
+    if (advance_frame_and_dispatch())
+        set_action(0);
+    if (air && entry(1)) {
+        set_action(9);
+        return;
+    }
+    if (!air || !sequence_index) {
+        if (!frame_timer && frame_index == 7) {
+            attack_state.collision_result = 1;
+            consume_spirit(200, 120);
+            charge_card_gauge(50);
+            ++paired_orb_count;
+            float payload[3] = {0.0f, static_cast<float>(paired_orb_count), 0.0f};
+            spawn_offset(PAIRED_ORB, 65, 100.0, payload, 3);
+            dispatch_character_wave_handle(19);
+        }
+        if (air && !frame_timer && frame_index == 14)
+            acceleration_y = 0.5f;
+    }
+}
 
 __forceinline void Yukari::vanish825()
 {
@@ -870,14 +923,14 @@ case 522:air802(12.0f,135.0f,37825.0f,225.0f,65025.0f);return;
 case 523:air802(25.0f,330.0f,128500.0f,420.0f,190800.0f);return;
 case 525:hold816(input_b,0.0f);return;
 case 526:hold816(input_c,-45.0f);return;
-case 540:projectile820(false,0.0f,13);return;
-case 541:projectile820(false,3.0f,14);return;
-case 542:projectile820(true,0.0f,13);return;
-case 543:projectile820(true,3.0f,14);return;
-case 545:projectile821(false);return;
-case 546:projectile821(false);return;
-case 547:projectile821(true);return;
-case 548:projectile821(true);return;
+case OPEN_CAPTURE_GAP: open_shot_stockpile_gap(false, CAPTURE_GAP_OPENING, 13); return;
+case OPEN_RELEASE_GAP: open_shot_stockpile_gap(false, RELEASE_GAP, 14); return;
+case OPEN_AIR_CAPTURE_GAP: open_shot_stockpile_gap(true, CAPTURE_GAP_OPENING, 13); return;
+case OPEN_AIR_RELEASE_GAP: open_shot_stockpile_gap(true, RELEASE_GAP, 14); return;
+case CAST_PAIRED_ORB_B:cast_paired_orb(false);return;
+case CAST_PAIRED_ORB_C:cast_paired_orb(false);return;
+case CAST_AIR_PAIRED_ORB_B:cast_paired_orb(true);return;
+case CAST_AIR_PAIRED_ORB_C:cast_paired_orb(true);return;
 case 560:ground825();return;
 case 561:diving825();return;
 case 562:ground825();return;

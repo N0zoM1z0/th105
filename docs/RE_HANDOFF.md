@@ -47,8 +47,13 @@ Udonge's [shroud, shot timer, and cone](SEMANTIC_HISTORY.md#udonges-waves-govern
 now have names across fighter and object paths. See
 `build/semantic/udonge-waves-*`.
 
-Next, trace Yukari's stored projectile count and release protocol through
-`src/characters/yukari/YukariObjectUpdate.cpp` and the fighter inputs. Use
+Yukari's stockpile and paired-orb skills now have separate state, with
+typed X/Y reads in the object root. See
+[shot credits and orb positions](SEMANTIC_HISTORY.md#yukaris-stockpile-and-paired-orbs-are-separate-skills)
+and `build/semantic/yukari-gap-*`.
+
+Next, trace Yukari's story timers in `YukariControlMode.cpp` and the
+fighter actions that start them. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

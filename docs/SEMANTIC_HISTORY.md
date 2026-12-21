@@ -6088,3 +6088,23 @@ the boundary objects use their signed angles.
 Four affected units matched all 17 functions, including the full
 67,964-byte fighter and 43,537-byte object envelopes. The short at
 +0x7A4 remains unknown. See `build/semantic/udonge-waves-*`.
+
+### Yukari's stockpile and paired orbs are separate skills
+
+Object 820 adds a shot credit on clash result 8, adds a second credit
+at skill level four, and caps the count at 13. The release gap spends
+one credit every five ticks, generating a fresh shot rather than moving
+the original projectile. Retiring an interrupted release clears the
+stockpile.
+
+Object 821 uses a separate cast count. Two active casts steer toward
+each other's published position. The target writes the X pair at
++0x7AC/+0x7B0 and the Y pair at +0x7B4/+0x7B8. The old update named
+the latter through out-of-range X subscripts; it now uses the actual
+Y array. The second orb still emits the burst when the two approach,
+using the original position expressions.
+
+Six units matched all 19 functions, including the complete fighter and
+object envelopes. A native relink of the six changed TUs found no
+unmatched bodies against the prior scoped link. See
+`build/semantic/yukari-gap-*`.

@@ -95,12 +95,12 @@ void Yukari::dispatch_input()
                     if (COMMAND_OK(520, 0x755)) DISPATCH(520, 0x755);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[6] >= 1 && COMMAND_OK(546, 0x756)) DISPATCH(546, 0x756);
-                    if (COMMAND_OK(541, 0x756)) DISPATCH(541, 0x756);
+                    if (skill_levels[6] >= 1 && COMMAND_OK(CAST_PAIRED_ORB_C, 0x756)) DISPATCH(CAST_PAIRED_ORB_C, 0x756);
+                    if (COMMAND_OK(OPEN_RELEASE_GAP, 0x756)) DISPATCH(OPEN_RELEASE_GAP, 0x756);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[6] >= 1 && COMMAND_OK(545, 0x756)) DISPATCH(545, 0x756);
-                    if (COMMAND_OK(540, 0x756)) DISPATCH(540, 0x756);
+                    if (skill_levels[6] >= 1 && COMMAND_OK(CAST_PAIRED_ORB_B, 0x756)) DISPATCH(CAST_PAIRED_ORB_B, 0x756);
+                    if (COMMAND_OK(OPEN_CAPTURE_GAP, 0x756)) DISPATCH(OPEN_CAPTURE_GAP, 0x756);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
                     if (skill_levels[8] >= 1 && COMMAND_OK(511, 0x754)) DISPATCH(511, 0x754);
@@ -122,8 +122,8 @@ void Yukari::dispatch_input()
             if (spirit >= 200 && PERMITTED) {
                 if ((secondary_command_flags & COMMAND_421_C) && skill_levels[7] == 0 && skill_levels[11] == 0 && COMMAND_OK(563, 0x757)) DISPATCH(563, 0x757);
                 if ((secondary_command_flags & COMMAND_421_B) && skill_levels[7] == 0 && skill_levels[11] == 0 && COMMAND_OK(562, 0x757)) DISPATCH(562, 0x757);
-                if ((secondary_command_flags & COMMAND_214_C) && skill_levels[6] >= 1 && COMMAND_OK(546, 0x756)) DISPATCH(548, 0x756);
-                if ((secondary_command_flags & COMMAND_214_B) && skill_levels[6] >= 1 && COMMAND_OK(545, 0x756)) DISPATCH(547, 0x756);
+                if ((secondary_command_flags & COMMAND_214_C) && skill_levels[6] >= 1 && COMMAND_OK(CAST_PAIRED_ORB_C, 0x756)) DISPATCH(CAST_AIR_PAIRED_ORB_C, 0x756);
+                if ((secondary_command_flags & COMMAND_214_B) && skill_levels[6] >= 1 && COMMAND_OK(CAST_PAIRED_ORB_B, 0x756)) DISPATCH(CAST_AIR_PAIRED_ORB_B, 0x756);
                 if ((secondary_command_flags & COMMAND_236_C) && skill_levels[4] == 0 && skill_levels[8] == 0 && COMMAND_OK(500, 0x754)) DISPATCH(503, 0x754);
                 if ((secondary_command_flags & COMMAND_236_B) && skill_levels[4] == 0 && skill_levels[8] == 0 && COMMAND_OK(500, 0x754)) DISPATCH(502, 0x754);
             }

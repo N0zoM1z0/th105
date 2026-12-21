@@ -188,11 +188,11 @@ void Yukari::initialize_battle_state()
 {
     CharacterEx::initialize_battle_state();
     stage_projection_y_offset = -6.0f;
-    for (int portal = 0; portal < 2; ++portal) {
-        portal_x[portal] = 0.0f;
-        portal_y[portal] = 0.0f;
+    for (int orb = 0; orb < 2; ++orb) {
+        paired_orb_x[orb] = 0.0f;
+        paired_orb_y[orb] = 0.0f;
     }
-    word_7bc = 0;
+    paired_orb_count = 0;
     word_7be = 0;
     word_7c0 = 0;
     word_7c6 = 0;
@@ -200,7 +200,7 @@ void Yukari::initialize_battle_state()
     word_7c4 = 0;
     word_7c8 = 0;
     word_7a4 = 0;
-    word_7a6 = 0;
+    stored_shot_count = 0;
     byte_7a8 = 0;
     byte_7a9 = 0;
 }

@@ -382,18 +382,18 @@ void Yukari::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 540:
-    case 541:
-    case 542:
-    case 543:
+    case OPEN_CAPTURE_GAP:
+    case OPEN_RELEASE_GAP:
+    case OPEN_AIR_CAPTURE_GAP:
+    case OPEN_AIR_RELEASE_GAP:
         attack_state.skill_index = 2;
         zero_velocity_acceleration();
         attack_state.collision_result = 1;
         landing_slide = 0;
         return;
 
-    case 545:
-    case 546:
+    case CAST_PAIRED_ORB_B:
+    case CAST_PAIRED_ORB_C:
         attack_state.skill_index = 6;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 1;
@@ -401,8 +401,8 @@ void Yukari::finalize_action()
         landing_slide = 0;
         return;
 
-    case 547:
-    case 548:
+    case CAST_AIR_PAIRED_ORB_B:
+    case CAST_AIR_PAIRED_ORB_C:
         attack_state.skill_index = 6;
         zero_velocity_acceleration();
         attack_state.collision_result = 1;

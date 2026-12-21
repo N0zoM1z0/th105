@@ -607,20 +607,20 @@ void YukariObject::update_slot_28()
         STEP();
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 820:
+    case Yukari::SHOT_STOCKPILE_GAP:
         if (OUTSIDE(1380.0f, -100.0, 1000.0, -120.0)) {
             retire();
             return;
         }
         switch (sequence_index) {
-        case 0:
-        case 1:
-        case 2:
+        case Yukari::CAPTURE_GAP_OPENING:
+        case Yukari::CAPTURE_GAP_ACTIVE:
+        case Yukari::CAPTURE_GAP_CLOSING:
             if (sequence_index <= 1 && emit_repeated_effects_for_owner_state(0, 2, 8)) {
                 retire();
                 return;
             }
-            if (sequence_index == 0) {
+            if (sequence_index == Yukari::CAPTURE_GAP_OPENING) {
                 scale_x += D(0.1f);
                 if (scale_x >= 1.0) {
                     scale_x = 1;
@@ -628,20 +628,20 @@ void YukariObject::update_slot_28()
                     return;
                 }
             }
-            if (sequence_index == 1) {
+            if (sequence_index == Yukari::CAPTURE_GAP_ACTIVE) {
                 if (attack_state.collision_result == 8) {
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 1;
-                    ++owner_character->word_7a6;
-                    if (owner_character->skill_levels[2] >= 4) ++owner_character->word_7a6;
-                    if (owner_character->word_7a6 >= 14) owner_character->word_7a6 = 13;
+                    ++owner_character->stored_shot_count;
+                    if (owner_character->skill_levels[2] >= 4) ++owner_character->stored_shot_count;
+                    if (owner_character->stored_shot_count >= 14) owner_character->stored_shot_count = 13;
                 }
                 if (sequence_time >= (owner_character->skill_levels[2]+4)*15) {
                     next_sequence_block();
                     return;
                 }
             }
-            if (sequence_index == 2) {
+            if (sequence_index == Yukari::CAPTURE_GAP_CLOSING) {
                 scale_x *= D(0.85f);
                 if (scale_x <= 0.01f) {
                     retire();
@@ -649,9 +649,9 @@ void YukariObject::update_slot_28()
                 }
             }
             break;
-        case 3:
+        case Yukari::RELEASE_GAP:
             if (work_short_0 <= 1 && emit_repeated_effects_for_owner_state(0, 2, 8)) {
-                owner_character->word_7a6 = 0;
+                owner_character->stored_shot_count = 0;
                 {
                     retire();
                     return;
@@ -667,11 +667,11 @@ void YukariObject::update_slot_28()
                 }
             }
             if (work_short_0 == 1 && sequence_time%5 == 0) {
-                if (owner_character->word_7a6 >= 1) {
+                if (owner_character->stored_shot_count >= 1) {
                     owner_character->dispatch_character_wave_handle(1);
-                    PACKET(p12, RND(360), 12, 7);
-                    SPAWN(820, 1, p12);
-                    --owner_character->word_7a6;
+                    PACKET(p12, RND(360), 12, Yukari::RELEASED_SHOT);
+                    SPAWN(Yukari::SHOT_STOCKPILE_GAP, 1, p12);
+                    --owner_character->stored_shot_count;
                 } else {
                     work_short_0 = 2;
                     return;
@@ -689,7 +689,7 @@ void YukariObject::update_slot_28()
             // Native58FCCB retains its explicit cached-WORD comparison with5.
             if (sequence_index == 5) scale_x *= D(0.85f);
             break;
-        case 7:
+        case Yukari::RELEASED_SHOT:
             if (emit_repeated_effects_for_owner_state(0, 0, 3)) {
                 retire();
                 return;
@@ -709,14 +709,14 @@ void YukariObject::update_slot_28()
             }
             if (attack_state.remaining_hits == 0) {
                 retire();
-                PACKET(p144, 0, 0, 8);
-                SPAWN(820, 1, p144);
+                PACKET(p144, 0, 0, Yukari::RELEASED_SHOT_FADE);
+                SPAWN(Yukari::SHOT_STOCKPILE_GAP, 1, p144);
                 return;
             }
             MOVE();
             STEP();
             break;
-        case 8:
+        case Yukari::RELEASED_SHOT_FADE:
             if (color_alpha < 30) {
                 retire();
                 return;
@@ -728,13 +728,13 @@ void YukariObject::update_slot_28()
             break;
         }
         if (advance_frame_and_dispatch()) retire();
-        if (ENTRY(3)) {
+        if (ENTRY(Yukari::RELEASE_GAP)) {
             retire();
             return;
         }
         if (ENTRY(6)) retire();
         return;
-    case 821:
+    case Yukari::PAIRED_ORB:
         switch (sequence_index) {
         case 0:
             scale_x = lookup_orientation_cosine_quantized_abs(sequence_time*5.0)*0.25+0.75;
@@ -743,46 +743,46 @@ void YukariObject::update_slot_28()
             if (spawn_params[1] == 2.0f) rotation_z -= 0.5;
             if (sequence_time%60 == 0) {
                 PACKET(p264, RND(360), static_cast<float>(static_cast<unsigned>(selector_random_roll(10)-5))*D(0.2f), 4);
-                spawn_parented_related_object(821, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p264)), 3);
+                spawn_parented_related_object(Yukari::PAIRED_ORB, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p264)), 3);
             }
             if (work_short_4 == 1 && emit_repeated_effects_for_owner_state(0, 2, 4)) {
-                owner_character->word_7bc = 0;
+                owner_character->paired_orb_count = 0;
                 {
                     retire();
                     return;
                 }
             }
-            if (owner_character->word_7bc == 0) {
+            if (owner_character->paired_orb_count == 0) {
                 next_sequence_block();
                 return;
             }
             if (owner_character->attack_state.health <= 0 || attack_state.opponent->attack_state.health <= 0) {
-                owner_character->word_7bc = 0;
+                owner_character->paired_orb_count = 0;
                 next_sequence_block();
                 return;
             }
-            if (owner_character->word_7bc == 2) {
+            if (owner_character->paired_orb_count == 2) {
                 work_short_4 = 1;
-                if (owner_character->sequence_index == 0 && owner_character->frame_index == 0 && owner_character->current_action >= 545 && owner_character->current_action <= 549) {
-                    owner_character->word_7bc = 0;
+                if (owner_character->sequence_index == 0 && owner_character->frame_index == 0 && owner_character->current_action >= Yukari::CAST_PAIRED_ORB_B && owner_character->current_action <= 549) {
+                    owner_character->paired_orb_count = 0;
                     next_sequence_block();
                     return;
                 }
                 if (spawn_params[1] == 1.0) {
-                    spawn_params[0] = -atan2_degrees(owner_character->portal_x[3]-position_y, facing*(owner_character->portal_x[1]-position_x));
-                    owner_character->portal_x[0] = position_x;
-                    owner_character->portal_x[2] = position_y;
+                    spawn_params[0] = -atan2_degrees(owner_character->paired_orb_y[1]-position_y, facing*(owner_character->paired_orb_x[1]-position_x));
+                    owner_character->paired_orb_x[0] = position_x;
+                    owner_character->paired_orb_y[0] = position_y;
                 }
                 if (spawn_params[1] == 2.0f) {
-                    spawn_params[0] = -atan2_degrees(owner_character->portal_x[2]-position_y, facing*(owner_character->portal_x[0]-position_x));
-                    owner_character->portal_x[1] = position_x;
-                    owner_character->portal_x[3] = position_y;
+                    spawn_params[0] = -atan2_degrees(owner_character->paired_orb_y[0]-position_y, facing*(owner_character->paired_orb_x[0]-position_x));
+                    owner_character->paired_orb_x[1] = position_x;
+                    owner_character->paired_orb_y[1] = position_y;
                 }
-                if (square_float_value(owner_character->portal_x[2]-owner_character->portal_x[3])+square_float_value(owner_character->portal_x[0]-owner_character->portal_x[1]) <= square_int_value(10)) {
+                if (square_float_value(owner_character->paired_orb_y[0]-owner_character->paired_orb_y[1])+square_float_value(owner_character->paired_orb_x[0]-owner_character->paired_orb_x[1]) <= square_int_value(10)) {
                     if (spawn_params[1] == 2.0f) {
                         PACKET(p72, 0, 0, 2);
-                        spawn_unparented_related_object(821, (owner_character->portal_x[1]+position_x)*0.5, (owner_character->portal_x[3]+position_y)*0.5, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p72)), 3);
-                        owner_character->word_7bc = 0;
+                        spawn_unparented_related_object(Yukari::PAIRED_ORB, (owner_character->paired_orb_x[1]+position_x)*0.5, (owner_character->paired_orb_y[1]+position_y)*0.5, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p72)), 3);
+                        owner_character->paired_orb_count = 0;
                         owner_character->dispatch_character_wave_handle(20);
                         {
                             retire();
@@ -831,11 +831,11 @@ void YukariObject::update_slot_28()
                 }
                 if (sequence_time%3 == 0) {
                     PACKET(p240, RND(360), RND(20)+10.0, 5);
-                    SPAWN(821, 1, p240);
+                    SPAWN(Yukari::PAIRED_ORB, 1, p240);
                 }
                 if (sequence_time%7 == 0) {
                     PACKET(p120, RND(360), static_cast<float>(static_cast<unsigned>(selector_random_roll(20)-10)), 6);
-                    spawn_parented_related_object(821, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p120)), 3);
+                    spawn_parented_related_object(Yukari::PAIRED_ORB, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p120)), 3);
                 }
             }
             scale_x = (lookup_orientation_cosine_quantized_abs(sequence_time*50.0)*0.5+1.5)*work_float_0;
