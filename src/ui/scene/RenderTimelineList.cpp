@@ -8,8 +8,8 @@ void SceneRenderCluster::render()
     g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
     g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
 
-    for (std::list<RenderTimelineEntry>::iterator it = records.begin();
-         it != records.end(); ++it) {
+    for (std::list<RenderTimelineEntry>::iterator it = pictures_in_draw_order.begin();
+         it != pictures_in_draw_order.end(); ++it) {
         it->render();
     }
 

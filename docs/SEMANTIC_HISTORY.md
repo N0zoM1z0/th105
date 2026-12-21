@@ -6444,3 +6444,26 @@ frame number by the sprite count on draw.
 Five direct units matched all six functions. The update and loader
 envelopes, loader cleanup/EH, and owned list entry construction all
 matched. See `build/semantic/timeline-interpolation-*`.
+
+### The scene render cluster owns pictures, script, and timeline events
+
+The list at `SceneRenderCluster+0x58` owns pictures in draw order.
+The map at +0x4C borrows their addresses for script ID lookup; it
+does not own another set of pictures. The multiset at +0x64 owns
+pending interpolation and notify entries. The CScript at +0x18
+owns the parsed commands and registered factories.
+
+Opening and Ending call the same explicit cleanup at `0x00452E60`
+before member destruction. It clears pending events, destroys the
+picture list (releasing texture handles), then clears the index
+and script. The renderer at `0x00450FC0` and command registration at
+`0x00453BC0` also use the cluster itself. The unused partial
+receiver declarations are gone, and the symbol ledgers name the
+actual owner.
+
+Nine affected units matched 27 functions. The loader payload and
+list entry construction matched, and the five loader/destructor
+cleanup and unwind regions matched. The native relink had no
+unmatched bodies after normalization and preserved both scene
+classes' render, registration, and cleanup call edges. See
+`build/semantic/timeline-content-*`.

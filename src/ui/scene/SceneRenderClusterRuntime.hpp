@@ -19,7 +19,7 @@ public:
     bool load_script(const char *path);
     bool advance_timeline();
     void render();
-    void cleanup_452e60();
+    void clear_timeline_content();
     void register_builtin_commands();
 
     float apply_easing(int mode, float value);
@@ -36,10 +36,11 @@ public:
     unsigned timeline_end_ms;
     unsigned tempo_anchor_beat;
     unsigned tempo_anchor_ms;
-    CScript script_18;
-    std::map<int, RenderTimelineEntry *> objects;
-    std::list<RenderTimelineEntry> records;
-    SceneTimelineEntries values;
+    CScript timeline_script;
+    // The map borrows entries owned by the list.
+    std::map<int, RenderTimelineEntry *> pictures_by_id;
+    std::list<RenderTimelineEntry> pictures_in_draw_order;
+    SceneTimelineEntries pending_timeline_events;
     std::string bgm_path;
     unsigned int notify_fired;
     unsigned char staff_roll_active;
@@ -49,10 +50,10 @@ public:
 };
 
 typedef char SceneRenderCluster_size[sizeof(SceneRenderCluster) == 0x94 ? 1 : -1];
-typedef char SceneRenderCluster_script[offsetof(SceneRenderCluster, script_18) == 0x18 ? 1 : -1];
-typedef char SceneRenderCluster_objects[offsetof(SceneRenderCluster, objects) == 0x4c ? 1 : -1];
-typedef char SceneRenderCluster_records[offsetof(SceneRenderCluster, records) == 0x58 ? 1 : -1];
-typedef char SceneRenderCluster_values[offsetof(SceneRenderCluster, values) == 0x64 ? 1 : -1];
+typedef char SceneRenderCluster_script[offsetof(SceneRenderCluster, timeline_script) == 0x18 ? 1 : -1];
+typedef char SceneRenderCluster_pictures_by_id[offsetof(SceneRenderCluster, pictures_by_id) == 0x4c ? 1 : -1];
+typedef char SceneRenderCluster_pictures_in_draw_order[offsetof(SceneRenderCluster, pictures_in_draw_order) == 0x58 ? 1 : -1];
+typedef char SceneRenderCluster_pending_timeline_events[offsetof(SceneRenderCluster, pending_timeline_events) == 0x64 ? 1 : -1];
 typedef char SceneRenderCluster_bgm_path[offsetof(SceneRenderCluster, bgm_path) == 0x70 ? 1 : -1];
 typedef char SceneRenderCluster_clocks[
     offsetof(SceneRenderCluster, playback_start_ms) == 0x04 &&

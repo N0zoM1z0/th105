@@ -6,7 +6,7 @@
 namespace th105 {
 bool SceneRenderCluster::load_script(const char *path)
 {
-    CScript *script = &script_18;
+    CScript *script = &timeline_script;
     if(!script->load(path,0)) return false;
     bpm=120;
     tempo_anchor_beat=0;
@@ -31,12 +31,12 @@ bool SceneRenderCluster::load_script(const char *path)
             typedef TCommand5<int,std::string,int,int,int> Picture;
             Picture *c=static_cast<Picture *>(command);
             if(c->arg1.empty()) break;
-            std::map<int,RenderTimelineEntry *>::iterator found=objects.find(c->arg0);
+            std::map<int,RenderTimelineEntry *>::iterator found=pictures_by_id.find(c->arg0);
             RenderTimelineEntry *record;
-            if(found==objects.end()) {
-                records.push_back(RenderTimelineEntry());
-                record=&records.back();
-                objects.insert(std::pair<int,RenderTimelineEntry *>(c->arg0,record));
+            if(found==pictures_by_id.end()) {
+                pictures_in_draw_order.push_back(RenderTimelineEntry());
+                record=&pictures_in_draw_order.back();
+                pictures_by_id.insert(std::pair<int,RenderTimelineEntry *>(c->arg0,record));
             } else record=found->second;
             switch(c->arg2) {
             case 0: record->sampler_one=1;record->sampler_two=1;break;
@@ -67,7 +67,7 @@ bool SceneRenderCluster::load_script(const char *path)
         case TimelineScaleX: case TimelineScaleY: case TimelineRotate: {
             typedef TCommand5<int,float,float,float,int> Float;
             Float *c=static_cast<Float *>(command);
-            if(objects.find(c->arg0)==objects.end()) break;
+            if(pictures_by_id.find(c->arg0)==pictures_by_id.end()) break;
             event.command_id=command->command_id;
             event.object_id=c->arg0;
             event.start_ms=static_cast<unsigned>(
@@ -78,13 +78,13 @@ bool SceneRenderCluster::load_script(const char *path)
                 static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms));
             event.target.scalar=c->arg3;
             event.easing=c->arg4;
-            values.insert(event);
+            pending_timeline_events.insert(event);
             break;
         }
         case TimelineRed: case TimelineGreen: case TimelineBlue: case TimelineAlpha: {
             typedef TCommand5<int,float,float,int,int> Color;
             Color *c=static_cast<Color *>(command);
-            if(objects.find(c->arg0)==objects.end()) break;
+            if(pictures_by_id.find(c->arg0)==pictures_by_id.end()) break;
             event.command_id=command->command_id;
             event.object_id=c->arg0;
             event.start_ms=static_cast<unsigned>(
@@ -95,13 +95,13 @@ bool SceneRenderCluster::load_script(const char *path)
                 static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms));
             event.target.channel_word=c->arg3;
             event.easing=c->arg4;
-            values.insert(event);
+            pending_timeline_events.insert(event);
             break;
         }
         case TimelineFrameInterval: {
             TCommand2<int,int> *c=static_cast<TCommand2<int,int> *>(command);
-            std::map<int,RenderTimelineEntry *>::iterator found=objects.find(c->arg0);
-            if(found!=objects.end()) found->second->frame_interval_ms=c->arg1;
+            std::map<int,RenderTimelineEntry *>::iterator found=pictures_by_id.find(c->arg0);
+            if(found!=pictures_by_id.end()) found->second->frame_interval_ms=c->arg1;
             break;
         }
         case TimelineNotify: {
@@ -109,7 +109,7 @@ bool SceneRenderCluster::load_script(const char *path)
             event.command_id=TimelineNotify;
             event.start_ms=time;
             event.end_ms=time;
-            values.insert(event);
+            pending_timeline_events.insert(event);
             break;
         }
         case TimelineEnd:

@@ -2,12 +2,12 @@
 
 namespace th105 {
 
-void SceneRenderCluster::cleanup_452e60()
+void SceneRenderCluster::clear_timeline_content()
 {
-    values.clear();
-    records.clear();
-    objects.clear();
-    script_18.clear_commands();
+    pending_timeline_events.clear();
+    pictures_in_draw_order.clear();
+    pictures_by_id.clear();
+    timeline_script.clear_commands();
 }
 
 } // namespace th105

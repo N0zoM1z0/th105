@@ -14137,7 +14137,7 @@ dir32_targets = ["??_7IScene@@6B@=??_7IScene@@6B@"]
 address = "0x0041F2F0"
 symbol_base = "??1Ending@th105@@UAE@XZ"
 rel32_targets = [
-  "?cleanup_452e60@SceneRenderCluster@th105@@QAEXXZ=0x00452E60",
+  "?clear_timeline_content@SceneRenderCluster@th105@@QAEXXZ=0x00452E60",
   "??1SceneRenderCluster@th105@@QAE@XZ=0x0041F1F0",
 ]
 dir32_targets = [
@@ -14157,7 +14157,7 @@ rel32_targets = [
 address = "0x0041F900"
 symbol_base = "??1Opening@@UAE@XZ"
 rel32_targets = [
-  "?cleanup_452e60@SceneRenderCluster@th105@@QAEXXZ=0x00452E60",
+  "?clear_timeline_content@SceneRenderCluster@th105@@QAEXXZ=0x00452E60",
   "??1SceneRenderCluster@th105@@QAE@XZ=0x0041F1F0",
 ]
 dir32_targets = ["??_7Opening@@6B@=??_7Opening@@6B@"]
@@ -15457,7 +15457,7 @@ notes = "Current SceneRenderCluster explicit cleanup owned by exact Ending/Openi
 
 [[units.gpt-web-scene-render-cluster-cleanup.functions]]
 address = "0x00452E60"
-symbol_base = "?cleanup_452e60@SceneRenderCluster@th105@@QAEXXZ"
+symbol_base = "?clear_timeline_content@SceneRenderCluster@th105@@QAEXXZ"
 rel32_targets = [
   "?_Erase@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th105@@@std@@$00@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@USceneInterpolationEntry24@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th105@@@std@@$00@std@@@2@@Z=0x0041EBD0",
   "?clear@?$list@URenderTimelineEntry@th105@@V?$allocator@URenderTimelineEntry@th105@@@std@@@std@@QAEXXZ=0x0041F080",

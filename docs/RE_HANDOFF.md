@@ -43,9 +43,12 @@ now names the tempo anchors, smoothed time, and shared update. See
 now distinguishes displayed values from their committed bases. See
 `build/semantic/timeline-interpolation-*`.
 
-Next, trace the timeline's picture list, lookup map, interpolation
-queue, and script through `SceneRenderClusterCleanup.cpp`. Retire
-obsolete views only after verifying the real owners. Use the
+[Timeline content ownership](SEMANTIC_HISTORY.md#the-scene-render-cluster-owns-pictures-script-and-timeline-events)
+now names the owning list, borrowed index, and script. The scoped
+native caller and lifetime checks are in `build/semantic/timeline-content-*`.
+
+Next, trace the `TimelinePicture` sampler and pivot selectors from
+`SceneTimelineLoader.cpp` into the sprite and D3D consumers. Use the
 [semantic index](SEMANTIC_INDEX.md) and the
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for the
 remaining repository-wide review.

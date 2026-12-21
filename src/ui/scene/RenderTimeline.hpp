@@ -3,7 +3,6 @@
 #include "battle/animation/EffectSprite.hpp"
 
 #include <deque>
-#include <list>
 #include <stddef.h>
 
 namespace th105 {
@@ -43,13 +42,6 @@ struct RenderTimelineEntry {
     void render();
 };
 
-struct RenderTimelineList {
-    unsigned char reserved_00[0x58];
-    std::list<RenderTimelineEntry> entries;
-
-    void render();
-};
-
 typedef char RenderTimelineEntry_deque_offset[
     offsetof(RenderTimelineEntry, sprites) == 0x14 ? 1 : -1];
 typedef char RenderTimelineEntry_size[
@@ -71,7 +63,5 @@ typedef char RenderTimelineEntry_blend_offset[
 typedef char RenderTimelineEntry_frame_offset[
     offsetof(RenderTimelineEntry, frame_number) == 0x74 &&
     offsetof(RenderTimelineEntry, frame_interval_ms) == 0x78 ? 1 : -1];
-typedef char RenderTimelineList_entries_offset[
-    offsetof(RenderTimelineList, entries) == 0x58 ? 1 : -1];
 
 } // namespace th105

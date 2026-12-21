@@ -64,25 +64,3 @@ typedef char CScript_iterator_offset_must_be_0x28[
     offsetof(CScript, current_28) == 0x28 ? 1 : -1];
 typedef char CScript_size_must_be_0x34[
     sizeof(CScript) == 0x34 ? 1 : -1];
-
-namespace th105 {
-
-// Opening and staff-roll scene owners both construct this shared timeline
-// command registry.  Current 0x004540F0 independently proves CScript begins at
-// +0x18; later timeline fields remain outside this observed prefix.
-struct SceneTimelineRegistry {
-    int bpm;
-    int field_04;
-    int field_08;
-    int notify_time;
-    int previous_tick;
-    int accumulated_time;
-    CScript script_18;
-
-    void register_builtin_commands();
-};
-
-typedef char SceneTimelineRegistry_script_offset_must_be_0x18[
-    offsetof(SceneTimelineRegistry, script_18) == 0x18 ? 1 : -1];
-
-} // namespace th105

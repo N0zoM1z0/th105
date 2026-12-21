@@ -30,15 +30,15 @@ bool SceneRenderCluster::advance_timeline()
             return false;
     }
 
-    for (SceneTimelineEntries::iterator it = values.begin();
-         it != values.end();) {
+    for (SceneTimelineEntries::iterator it = pending_timeline_events.begin();
+         it != pending_timeline_events.end();) {
         if (smoothed_elapsed_ms < it->start_ms)
             break;
 
         if (it->command_id == TimelineNotify) {
             notify_fired = 1;
         } else {
-            RenderTimelineEntry *object = objects.find(it->object_id)->second;
+            RenderTimelineEntry *object = pictures_by_id.find(it->object_id)->second;
 
             switch (it->command_id) {
             case TimelineTranslateX:
@@ -113,13 +113,13 @@ bool SceneRenderCluster::advance_timeline()
         }
 
         if (smoothed_elapsed_ms >= it->end_ms)
-            it = values.erase(it);
+            it = pending_timeline_events.erase(it);
         else
             ++it;
     }
 
-    for (std::list<RenderTimelineEntry>::iterator it = records.begin();
-         it != records.end(); ++it)
+    for (std::list<RenderTimelineEntry>::iterator it = pictures_in_draw_order.begin();
+         it != pictures_in_draw_order.end(); ++it)
         it->frame_number = smoothed_elapsed_ms / static_cast<unsigned int>(it->frame_interval_ms);
 
     return true;

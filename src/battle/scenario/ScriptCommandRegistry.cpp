@@ -54,29 +54,29 @@ namespace th105 {
 
 void SceneRenderCluster::register_builtin_commands()
 {
-    script_18.register_command<TCommand2<int, int> >(TimelineTempo, "bpm");
-    script_18.register_command<TCommand1<std::string> >(TimelineMusic, "bgm");
-    script_18.register_command<TCommand5<int, std::string, int, int, int> >(
+    timeline_script.register_command<TCommand2<int, int> >(TimelineTempo, "bpm");
+    timeline_script.register_command<TCommand1<std::string> >(TimelineMusic, "bgm");
+    timeline_script.register_command<TCommand5<int, std::string, int, int, int> >(
         TimelinePicture, "pic");
-    script_18.register_command<TCommand5<int, float, float, float, int> >(TimelineTranslateX, "x");
-    script_18.register_command<TCommand5<int, float, float, float, int> >(TimelineTranslateY, "y");
-    script_18.register_command<TCommand5<int, float, float, float, int> >(TimelineUvWidth, "u");
-    script_18.register_command<TCommand5<int, float, float, float, int> >(TimelineUvHeight, "v");
-    script_18.register_command<TCommand5<int, float, float, int, int> >(TimelineRed, "r");
-    script_18.register_command<TCommand5<int, float, float, int, int> >(TimelineGreen, "g");
-    script_18.register_command<TCommand5<int, float, float, int, int> >(TimelineBlue, "b");
-    script_18.register_command<TCommand5<int, float, float, int, int> >(
+    timeline_script.register_command<TCommand5<int, float, float, float, int> >(TimelineTranslateX, "x");
+    timeline_script.register_command<TCommand5<int, float, float, float, int> >(TimelineTranslateY, "y");
+    timeline_script.register_command<TCommand5<int, float, float, float, int> >(TimelineUvWidth, "u");
+    timeline_script.register_command<TCommand5<int, float, float, float, int> >(TimelineUvHeight, "v");
+    timeline_script.register_command<TCommand5<int, float, float, int, int> >(TimelineRed, "r");
+    timeline_script.register_command<TCommand5<int, float, float, int, int> >(TimelineGreen, "g");
+    timeline_script.register_command<TCommand5<int, float, float, int, int> >(TimelineBlue, "b");
+    timeline_script.register_command<TCommand5<int, float, float, int, int> >(
         TimelineAlpha, "alpha");
-    script_18.register_command<TCommand5<int, float, float, float, int> >(
+    timeline_script.register_command<TCommand5<int, float, float, float, int> >(
         TimelineScaleX, "sx");
-    script_18.register_command<TCommand5<int, float, float, float, int> >(
+    timeline_script.register_command<TCommand5<int, float, float, float, int> >(
         TimelineScaleY, "sy");
-    script_18.register_command<TCommand5<int, float, float, float, int> >(
+    timeline_script.register_command<TCommand5<int, float, float, float, int> >(
         TimelineRotate, "angle");
-    script_18.register_command<CCommand0>(TimelinePlay, "play");
-    script_18.register_command<TCommand2<int, int> >(TimelineFrameInterval, "interval");
-    script_18.register_command<TCommand1<int> >(TimelineNotify, "notify");
-    script_18.register_command<TCommand1<int> >(TimelineEnd, "end");
+    timeline_script.register_command<CCommand0>(TimelinePlay, "play");
+    timeline_script.register_command<TCommand2<int, int> >(TimelineFrameInterval, "interval");
+    timeline_script.register_command<TCommand1<int> >(TimelineNotify, "notify");
+    timeline_script.register_command<TCommand1<int> >(TimelineEnd, "end");
 }
 
 } // namespace th105

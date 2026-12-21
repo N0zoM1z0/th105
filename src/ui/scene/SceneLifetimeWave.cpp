@@ -9,7 +9,7 @@
 
 namespace th105 {
 
-Ending::~Ending() { cluster.cleanup_452e60(); }
+Ending::~Ending() { cluster.clear_timeline_content(); }
 CLoadingWatch::~CLoadingWatch()
 {
     g_title_resource_manager.release_title_resource_handle(texture.value);
@@ -19,5 +19,5 @@ CLoadingWatch::~CLoadingWatch()
 
 Opening::~Opening()
 {
-    cluster.cleanup_452e60();
+    cluster.clear_timeline_content();
 }
