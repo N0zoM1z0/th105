@@ -47,8 +47,8 @@ void Alice::initialize_battle_state()
         doll_y[index] = 0.0f;
         doll_flags[index] = 0;
     }
-    word_7ac = 0;
-    byte_7d0 = 0;
+    doll_orbit_phase = 0;
+    orbit_doll_command_pending = 0;
     CharacterEx::initialize_battle_state();
 }
 

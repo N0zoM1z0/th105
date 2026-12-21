@@ -106,16 +106,16 @@ void Alice::dispatch_input()
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
                     if (doll_counters[1] >= 1 && skill_levels[11] >= 1 && COMMAND_OK(570, 0x757)) DISPATCH(570, 0x757);
-                    if (skill_levels[7] >= 1 && COMMAND_OK(566, 0x757) && doll_counters[0] >= 3) DISPATCH(566, 0x757);
-                    if (skill_levels[7] >= 1 && COMMAND_OK(568, 0x757) && doll_counters[0] <= 2) DISPATCH(568, 0x757);
+                    if (skill_levels[7] >= 1 && COMMAND_OK(COMMAND_ALL_ORBIT_DOLLS, 0x757) && doll_counters[ORBIT_DOLL_COUNT] >= 3) DISPATCH(COMMAND_ALL_ORBIT_DOLLS, 0x757);
+                    if (skill_levels[7] >= 1 && COMMAND_OK(SUMMON_ORBIT_DOLL, 0x757) && doll_counters[ORBIT_DOLL_COUNT] <= 2) DISPATCH(SUMMON_ORBIT_DOLL, 0x757);
                     if (doll_counters[1] >= 1 && COMMAND_OK(560, 0x757)) DISPATCH(560, 0x757);
                 }
                 if (secondary_command_flags & COMMAND_2N2_C) {
                     reset_input_history(this);
                     if (window >= 10) combo_modifiers |= 8;
                     if (doll_counters[1] >= 1 && skill_levels[11] >= 1 && COMMAND_OK(570, 0x757)) DISPATCH(570, 0x757);
-                    if (skill_levels[7] >= 1 && COMMAND_OK(565, 0x757) && doll_counters[0] >= 1) DISPATCH(565, 0x757);
-                    if (skill_levels[7] >= 1 && COMMAND_OK(568, 0x757) && doll_counters[0] == 0) DISPATCH(568, 0x757);
+                    if (skill_levels[7] >= 1 && COMMAND_OK(COMMAND_ONE_ORBIT_DOLL, 0x757) && doll_counters[ORBIT_DOLL_COUNT] >= 1) DISPATCH(COMMAND_ONE_ORBIT_DOLL, 0x757);
+                    if (skill_levels[7] >= 1 && COMMAND_OK(SUMMON_ORBIT_DOLL, 0x757) && doll_counters[ORBIT_DOLL_COUNT] == 0) DISPATCH(SUMMON_ORBIT_DOLL, 0x757);
                     if (doll_counters[1] >= 1 && COMMAND_OK(560, 0x757)) DISPATCH(560, 0x757);
                 }
             }

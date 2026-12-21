@@ -37,9 +37,15 @@ continuous and alternating paths. The complete action envelope and shared
 round initialization unit remain exact; see [the timer evidence](SEMANTIC_HISTORY.md#sakuya-has-continuous-and-alternating-time-stop-counters)
 and `build/semantic/sakuya-time-stop-*`.
 
-Next, trace Alice's doll orbit phase and release request from the fighter
-to the doll object states. Use
-`scripts/repo-python scripts/report-semantic-debt.py` to find other
+Alice's orbit phase, pending doll command and summon/release actions now
+read together across the fighter, input policy, and objects. See
+[the orbit doll evidence](SEMANTIC_HISTORY.md#alices-summoned-orbit-dolls-respond-to-two-distinct-commands)
+and `build/semantic/alice-orbits-*`.
+
+Next, distinguish Alice's separately placed dolls from the orbiting ones:
+follow registration and removal of the placed slots through objects 825
+and 827, including the projectile's traversal of the stored positions.
+Use `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols.
 The [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers
 the remaining repository-wide review.

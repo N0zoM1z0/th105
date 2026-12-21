@@ -5610,3 +5610,26 @@ The complete 76,336-byte action envelope and all 14 round initializers
 in the shared unit matched. The separate dispatcher audit pairs all 106
 owners and now uses the emitted `Sakuya::update_slot_28` symbol in the
 unit recipe. See `build/semantic/sakuya-time-stop-*`.
+
+### Alice's summoned orbit dolls respond to two distinct commands
+
+Alice's fighter update (`0x004E9F50`) advances the signed phase at +0x7AC
+and wraps at 360. The doll object update (`0x004FCAB0`) scales that phase
+and adds the doll's spawn slot to position orbiting dolls and select their
+draw layer. The first short at +0x7A4 counts orbiting dolls: action 568
+increments it up to three and passes the count in the new doll's spawn
+parameters.
+
+Actions 565 and 566 set the byte at +0x7D0 on entry (`0x004F9850`).
+For 565, only the doll whose spawn slot matches the current count takes
+action 831 and clears the request. For 566, each eligible orbit doll can
+take action 834 while the request is set; the fighter clears it at
+sequence 0/time 1. Spell entries also set the byte, but no doll-command
+reader was found for those actions. Both the orbit phase and the command
+byte reset at battle initialization.
+
+Five affected units matched 18 functions, including the complete
+44,072-byte fighter and 63,248-byte object envelopes. The diagnostic owner
+pairs are 104/104 and 40/40; the object diagnostic maps the primary switch,
+while the strict replay compares its auxiliary tables too. See
+`build/semantic/alice-orbits-*`.

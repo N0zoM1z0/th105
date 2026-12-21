@@ -61,7 +61,7 @@ void Alice::update_slot_28()
 {
 
  default_center_x=0; default_center_y=100;
- ++word_7ac; if(word_7ac>=360) word_7ac=0;
+ ++doll_orbit_phase; if(doll_orbit_phase>=360) doll_orbit_phase=0;
  if(attack_state.health<=0) doll_counter_pair=0;
  if(current_action>149 && current_action<159 && work_flag_1==0) {
   work_flag_1=1;
@@ -2327,27 +2327,27 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if(FRAME()) ACTION(0);
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) { WAVE(3); ADJUST(200,120); attack_state.collision_result=1; SCALE(50); }
   return;
- case 565:
+ case COMMAND_ONE_ORBIT_DOLL:
   RESOLVE();
   if(sequence_index==1 && sequence_time>12) BLOCK();
   if(sequence_index==2 && sequence_time>18) BLOCK();
   if(FRAME()) ACTION(0);
   if(sequence_index==0 && frame_timer==0 && frame_index==6) { WAVE(3); attack_state.collision_result=1; ADJUST(200,120); SCALE(50); }
   return;
- case 566:
+ case COMMAND_ALL_ORBIT_DOLLS:
   RESOLVE();
-  if(sequence_index==0 && sequence_time==1) byte_7d0=0;
+  if(sequence_index==0 && sequence_time==1) orbit_doll_command_pending=0;
   if(sequence_index==1 && sequence_time>12) BLOCK();
   if(sequence_index==2 && sequence_time>33) BLOCK();
   if(FRAME()) ACTION(0);
   if(sequence_index==0 && frame_timer==0 && frame_index==6) { WAVE(3); attack_state.collision_result=1; ADJUST(200,120); SCALE(50); }
   return;
- case 568:
+ case SUMMON_ORBIT_DOLL:
   RESOLVE(); if(FRAME()) ACTION(0);
   if(frame_timer==0 && frame_index==8) {
    WAVE(3); ADJUST(200,45); attack_state.collision_result=1; SCALE(50);
-   ++doll_counters[0]; if(doll_counters[0]>=3) doll_counters[0]=3;
-   float packet[3]; packet[0]=0; packet[1]=0; packet[2]=doll_counters[0];
+   ++doll_counters[ORBIT_DOLL_COUNT]; if(doll_counters[ORBIT_DOLL_COUNT]>=3) doll_counters[ORBIT_DOLL_COUNT]=3;
+   float packet[3]; packet[0]=0; packet[1]=0; packet[2]=doll_counters[ORBIT_DOLL_COUNT];
    SPAWN(830,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,3);
   }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==4) ACTION(0);

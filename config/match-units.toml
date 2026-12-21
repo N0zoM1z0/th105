@@ -24109,7 +24109,7 @@ notes = "Canonical JP1.06a Alice Fighter +0x28 root:42721 physical code/42718 ow
 
 [[units.exact-first-alice-fighter-update.functions]]
 address = "0x004E9F50"
-symbol_base = "Alice_update_slot_28"
+symbol_base = "?update_slot_28@Alice@@UAEXXZ"
 rel32_targets = [
     "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
     "?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ=0x00473DD0",
@@ -27401,7 +27401,7 @@ notes = "Exact JP1.06a AliceObject slot 28 update 0x004FCAB0: 62278 callable and
 
 [[units.exact-first-alice-object-update.functions]]
 address = "0x004FCAB0"
-symbol_base = "AliceObject_update_slot_28"
+symbol_base = "?update_slot_28@AliceObject@@UAEXXZ"
 rel32_targets = [
     "selector_random_roll=0x004067D0",
     "lookup_orientation_sine_quantized_abs=0x00406360",

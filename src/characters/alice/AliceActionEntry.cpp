@@ -271,7 +271,7 @@ void Alice::finalize_action()
 
                 case 545:
                 case 546:
-                case 568:
+                case SUMMON_ORBIT_DOLL:
                 attack_state.collision_result = 0;
                 zero_velocity_acceleration();
                 work_short_0 = 0;
@@ -298,15 +298,15 @@ void Alice::finalize_action()
                 zero_velocity_acceleration();
                 return;
 
-                case 565:
-                case 566:
+                case COMMAND_ONE_ORBIT_DOLL:
+                case COMMAND_ALL_ORBIT_DOLLS:
                 attack_state.collision_result = 0;
                 zero_velocity_acceleration();
                 work_short_0 = 0;
                 work_short_1 = 0;
                 work_short_3 = 0;
                 work_short_4 = 0;
-                byte_7d0 = 1;
+                orbit_doll_command_pending = 1;
                 return;
 
                 case 600:
@@ -331,7 +331,7 @@ void Alice::finalize_action()
                 work_short_1 = 0;
                 work_short_3 = 0;
                 work_short_4 = 0;
-                byte_7d0 = 1;
+                orbit_doll_command_pending = 1;
                 return;
 
                 case 710:
