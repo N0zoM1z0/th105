@@ -2,7 +2,7 @@
 
 using namespace th105;
 
-float AttackObject::calculate_forwarded_quantity()
+float AttackObject::calculate_live_damage_scale()
 {
     float result = attack_state.owner_fighter->attack_multiplier *
         attack_state.opponent->damage_taken_multiplier;
@@ -50,7 +50,7 @@ float AttackObject::calculate_forwarded_quantity()
     return result;
 }
 
-float AttackObject::calculate_base_hit_quantity()
+float AttackObject::calculate_prepared_damage_scale()
 {
     float result = attack_state.owner_fighter->attack_multiplier *
         attack_state.opponent->damage_taken_multiplier;

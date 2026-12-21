@@ -124,13 +124,13 @@ struct CBattleManagerBase : ::Environment {
     void resolve_general_attack_hit(
         ::AttackObject *candidate,
         Character *fighter);
-    void apply_forwarded_quantity_to_pair(
+    void apply_forwarded_damage(
         ::AttackObject *candidate,
         Character *fighter,
-        int quantity,
-        int scalar_per_thousand,
-        short forwarded_counter_delta,
-        signed char use_dynamic_scalar);
+        int base_damage,
+        int combo_rate_per_thousand,
+        short combo_hit_delta,
+        signed char use_live_damage_scale);
     void resolve_attack_candidate_against_fighter(
         ::AttackObject *candidate,
         Character *fighter);

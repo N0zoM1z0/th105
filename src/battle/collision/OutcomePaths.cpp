@@ -27,16 +27,16 @@ bool CBattleManagerBase::apply_matched_guard(
     }
 
     if (fighter->defeat_state_at_collision_start == FighterDefeatNone) {
-        const unsigned short quantity = static_cast<unsigned short>(
-            candidate->calculate_descriptor_scaled_quantity_20());
-        fighter->attack_state.health -= quantity;
+        const unsigned short chip_damage = static_cast<unsigned short>(
+            candidate->calculate_scaled_chip_damage());
+        fighter->attack_state.health -= chip_damage;
         if (fighter->attack_state.health < 1) {
             fighter->attack_state.health = 1;
         }
         if (candidate->attack_state.related_object->damage_heal_fraction > 0.0f) {
             pending_hit_healing[candidate->attack_state.related_object->player_index] +=
                 static_cast<short>(
-                    static_cast<short>(quantity) *
+                    static_cast<short>(chip_damage) *
                     candidate->attack_state.related_object->damage_heal_fraction);
         }
     }
@@ -89,16 +89,16 @@ bool CBattleManagerBase::apply_wrong_stance_guard(
     }
 
     if (fighter->defeat_state_at_collision_start == FighterDefeatNone) {
-        const unsigned short quantity = static_cast<unsigned short>(
-            candidate->calculate_descriptor_scaled_quantity_20());
-        fighter->attack_state.health -= quantity;
+        const unsigned short chip_damage = static_cast<unsigned short>(
+            candidate->calculate_scaled_chip_damage());
+        fighter->attack_state.health -= chip_damage;
         if (fighter->attack_state.health < 1) {
             fighter->attack_state.health = 1;
         }
         if (candidate->attack_state.related_object->damage_heal_fraction > 0.0f) {
             pending_hit_healing[candidate->attack_state.related_object->player_index] +=
                 static_cast<short>(
-                    static_cast<short>(quantity) *
+                    static_cast<short>(chip_damage) *
                     candidate->attack_state.related_object->damage_heal_fraction);
         }
     }

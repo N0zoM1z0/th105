@@ -18,17 +18,17 @@ void AttackObject::dispatch_character_wave_handle(unsigned index)
 }
 
 void AttackObject::forward_hit_quantity(
-    int quantity,
-    int scalar_per_thousand,
-    short forwarded_counter_delta,
-    signed char use_dynamic_scalar)
+    int base_damage,
+    int combo_rate_per_thousand,
+    short combo_hit_delta,
+    signed char use_live_damage_scale)
 {
     th105::g_scene_renderer->
-        apply_forwarded_quantity_to_pair(
+        apply_forwarded_damage(
             reinterpret_cast<::AttackObject *>(this),
             attack_state.opponent,
-            quantity,
-            scalar_per_thousand,
-            forwarded_counter_delta,
-            use_dynamic_scalar);
+            base_damage,
+            combo_rate_per_thousand,
+            combo_hit_delta,
+            use_live_damage_scale);
 }

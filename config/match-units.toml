@@ -251,17 +251,17 @@ symbol_base = "?size@?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th10
 
 [[units.cross-v106a-hit-quantities.functions]]
 address = "0x0045C0B0"
-symbol_base = "calculate_descriptor_scaled_quantity_1c"
+symbol_base = "calculate_scaled_hit_damage"
 rel32_targets = [
-  "?calculate_base_hit_quantity@AttackObject@@QAEMXZ=0x0045B600",
+  "?calculate_prepared_damage_scale@AttackObject@@QAEMXZ=0x0045B600",
   "__ftol2_sse=0x0068A1A0",
 ]
 
 [[units.cross-v106a-hit-quantities.functions]]
 address = "0x0045C0E0"
-symbol_base = "calculate_descriptor_scaled_quantity_20"
+symbol_base = "calculate_scaled_chip_damage"
 rel32_targets = [
-  "?calculate_base_hit_quantity@AttackObject@@QAEMXZ=0x0045B600",
+  "?calculate_prepared_damage_scale@AttackObject@@QAEMXZ=0x0045B600",
   "__ftol2_sse=0x0068A1A0",
 ]
 
@@ -9414,7 +9414,7 @@ dir32_targets = ["?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A=?g_w
 [[units.cross-v106a-animation-sequence-dispatch.functions]]
 address = "0x0045C060"
 symbol_base = "forward_hit_quantity"
-rel32_targets = ["?apply_forwarded_quantity_to_pair@CBattleManagerBase@th105@@QAEXPAVAttackObject@@PAVCharacter@2@HHFC@Z=0x0046C5B0"]
+rel32_targets = ["?apply_forwarded_damage@CBattleManagerBase@th105@@QAEXPAVAttackObject@@PAVCharacter@2@HHFC@Z=0x0046C5B0"]
 dir32_targets = ["?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A"]
 
 [units.cross-v106a-battle-render-helpers]
@@ -11078,7 +11078,7 @@ notes = "Current TH105 1.06a shared attack-candidate scalar calculators. Current
 
 [[units.cross-v106a-hit-scalars.functions]]
 address = "0x0045B4A0"
-symbol_base = "calculate_forwarded_quantity"
+symbol_base = "calculate_live_damage_scale"
 dir32_targets = [
   "__real@3fe6666660000000=__real@3fe6666660000000",
   "__real@3fd3333340000000=__real@3fd3333340000000",
@@ -11090,7 +11090,7 @@ dir32_targets = [
 
 [[units.cross-v106a-hit-scalars.functions]]
 address = "0x0045B600"
-symbol_base = "calculate_base_hit_quantity"
+symbol_base = "calculate_prepared_damage_scale"
 dir32_targets = [
   "__real@3fe6666660000000=__real@3fe6666660000000",
   "__real@3fd3333340000000=__real@3fd3333340000000",
@@ -11114,7 +11114,7 @@ symbol_base = "apply_matched_guard"
 rel32_targets = [
   "is_in_hit_reaction=0x0045E0E0",
   "CBattleManagerBase_reset_hit_exchange_scratch=0x0046B350",
-  "AttackObject_calculate_descriptor_scaled_quantity_20=0x0045C0E0",
+  "AttackObject_calculate_scaled_chip_damage=0x0045C0E0",
   "__ftol2_sse=0x0068A1A0",
   "Character_select_guard_outcome=0x0045E120",
   "CBattleManagerBase_apply_guard_crush=0x0046C6E0",
@@ -28350,7 +28350,7 @@ rel32_targets = [
   "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
   "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
   "?emit_effect_at_collision_center@CBattleManagerBase@th105@@QAEXFE@Z=0x0046B650",
-  "?calculate_descriptor_scaled_quantity_1c@AttackObject@@QAEHXZ=0x0045C0B0",
+  "?calculate_scaled_hit_damage@AttackObject@@QAEHXZ=0x0045C0B0",
   "?add_card_gauge@Character@th105@@QAEXF@Z=0x0045CED0",
   "?update_fighter_facing_from_other_x@th105@@YI_NPAVCharacter@1@@Z=0x0045E070",
   "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
@@ -32998,11 +32998,11 @@ notes = "Complete 301-byte forwarded hit quantity policy 0x0046C5B0; 301/301 can
 
 [[units.exact-first-forwarded-hit-quantity.functions]]
 address = "0x0046C5B0"
-symbol_base = "?apply_forwarded_quantity_to_pair@CBattleManagerBase@th105@@QAEXPAVAttackObject@@PAVCharacter@2@HHFC@Z"
+symbol_base = "?apply_forwarded_damage@CBattleManagerBase@th105@@QAEXPAVAttackObject@@PAVCharacter@2@HHFC@Z"
 rel32_targets = [
  "?is_in_hit_reaction@th105@@YI_NPAVCharacter@1@@Z=0x0045E0E0",
  "?reset_hit_exchange_scratch@CBattleManagerBase@th105@@QAEXPAVCharacter@2@0@Z=0x0046B350",
- "?calculate_forwarded_quantity@AttackObject@@QAEMXZ=0x0045B4A0",
+ "?calculate_live_damage_scale@AttackObject@@QAEMXZ=0x0045B4A0",
  "?add_card_gauge@Character@th105@@QAEXF@Z=0x0045CED0",
  "__ftol2_sse=0x0068A1A0",
 ]
@@ -33022,7 +33022,7 @@ symbol_base = "?apply_wrong_stance_guard@CBattleManagerBase@th105@@QAE_NPAVAttac
 rel32_targets = [
  "?is_in_hit_reaction@th105@@YI_NPAVCharacter@1@@Z=0x0045E0E0",
  "?reset_hit_exchange_scratch@CBattleManagerBase@th105@@QAEXPAVCharacter@2@0@Z=0x0046B350",
- "?calculate_descriptor_scaled_quantity_20@AttackObject@@QAEHXZ=0x0045C0E0",
+ "?calculate_scaled_chip_damage@AttackObject@@QAEHXZ=0x0045C0E0",
  "__ftol2_sse=0x0068A1A0",
  "?add_card_gauge@Character@th105@@QAEXF@Z=0x0045CED0",
  "?update_fighter_facing_from_other_x@th105@@YI_NPAVCharacter@1@@Z=0x0045E070",

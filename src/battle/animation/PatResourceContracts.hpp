@@ -136,11 +136,11 @@ public:
     PatRecord88();
     virtual ~PatRecord88();
 
-    // Hit resolution reads these fields through the prepared frame snapshot.
-    // The loader retains the observed raw 16-bit representation.
-    short quantity_1c;
-    short owner_multiplier_per;
-    short quantity_20;
+    // Hit resolution reads these signed words through the prepared frame.
+    // Object damage also uses base_hit_damage, without fighter scaling.
+    short base_hit_damage;
+    short combo_rate_per_thousand;
+    short base_chip_damage;
     short guard_spirit_damage;
     short target_untech_frames;
     short hit_reaction_gain;
@@ -149,7 +149,7 @@ public:
     unsigned short target_hitstop;
     unsigned short source_guard_hitstop;
     unsigned short target_guard_hitstop;
-    short owner_capped_counter_quantity;
+    short hit_card_gain;
     unsigned short guard_card_gain;
     unsigned short action_code;
     unsigned short alternate_action_code;
@@ -219,6 +219,12 @@ typedef char PatRecord88_size_must_be_0x88[
     sizeof(PatRecord88) == 0x88 ? 1 : -1];
 typedef char PatRecord88_render_style_must_be_at_0x14[
     offsetof(PatRecord88, render_style) == 0x14 ? 1 : -1];
+typedef char PatRecord88_damage_and_card_offsets[
+    offsetof(PatRecord88, base_hit_damage) == 0x1c &&
+    offsetof(PatRecord88, combo_rate_per_thousand) == 0x1e &&
+    offsetof(PatRecord88, base_chip_damage) == 0x20 &&
+    offsetof(PatRecord88, hit_card_gain) == 0x32 &&
+    offsetof(PatRecord88, guard_card_gain) == 0x34 ? 1 : -1];
 typedef char PatRecord88_hitstop_word_offsets[
     offsetof(PatRecord88, source_hitstop) == 0x2a &&
     offsetof(PatRecord88, target_hitstop) == 0x2c ? 1 : -1];

@@ -277,9 +277,16 @@ clears only the credited side's HUD. The loaded Reimu–Marisa
 records agree; the low-bit artwork was not observed. See
 `build/semantic/combo-pat-*`.
 
-Next, trace the adjacent PAT quantity words through ordinary damage,
-guard chip and the forwarded path. Verify which reads prepared or
-live health, and keep card gain independent from HP damage. Use
+[PAT damage](SEMANTIC_HISTORY.md#hit-damage-and-chip-use-the-prepared-frame-scripted-damage-uses-live-state)
+now separates ordinary HP damage, chip, scripted damage, and card
+awards. Hit and guard use the prepared health and frame; scripted
+damage can scale against live values. Wine traces agree from the
+first prepared snapshot onward; chip and scripted paths were
+checked in emulation. See `build/semantic/pat-damage-*`.
+
+Next, trace when collision flushes pending healing and card drain.
+Check slot ownership and width, including the dead-fighter rule,
+and keep immediate scripted healing separate. Use
 [the semantic index](SEMANTIC_INDEX.md) and
 [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
 for remaining repository-wide review.

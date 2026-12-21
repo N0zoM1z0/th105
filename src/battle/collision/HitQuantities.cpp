@@ -2,18 +2,18 @@
 
 using namespace th105;
 
-int AttackObject::calculate_descriptor_scaled_quantity_1c()
+int AttackObject::calculate_scaled_hit_damage()
 {
     return static_cast<int>(
-        calculate_base_hit_quantity() *
-        static_cast<float>(attack_state.prepared_frame->quantity_1c));
+        calculate_prepared_damage_scale() *
+        static_cast<float>(attack_state.prepared_frame->base_hit_damage));
 }
 
-int AttackObject::calculate_descriptor_scaled_quantity_20()
+int AttackObject::calculate_scaled_chip_damage()
 {
     return static_cast<int>(
-        calculate_base_hit_quantity() *
-        static_cast<float>(attack_state.prepared_frame->quantity_20));
+        calculate_prepared_damage_scale() *
+        static_cast<float>(attack_state.prepared_frame->base_chip_damage));
 }
 
 

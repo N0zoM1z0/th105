@@ -7699,3 +7699,39 @@ compared 12 hit paths per image, including four real resets:
 each freed the selected side's label blocks before its table
 and left the other side alone. It intercepted the frees and hit
 visuals. See `build/semantic/combo-pat-*`.
+
+### Hit damage and chip use the prepared frame; scripted damage uses live state
+
+The PAT signed word at `+0x1C` is base hit damage. The general
+fighter hit scales it and truncates the result; damageable
+projectiles and objects use the raw word. The word at `+0x20`
+is base guard chip damage. Both guard branches scale it with the
+same prepared-health and prepared-frame inputs as the ordinary hit,
+then keep a live defender at or above 1 HP. The spirit cost is
+a separate PAT word.
+
+`calculate_prepared_damage_scale` (`0x0045B600`) reads the
+collision snapshot's health and frame flags. `calculate_live_damage_scale`
+(`0x0045B4A0`) reads current health and the current collision frame.
+Scripted throws and spell actions forward explicit HP damage to
+`0x0046C5B0`; the caller chooses whether to apply the live scale.
+That path updates HP, combo totals and the defender's card gauge
+from the applied damage. Ordinary hit resolution instead gets the
+attacker's card award from PAT `+0x32`; guard awards use `+0x34`.
+The PAT `+0x1E` word sets the per-thousand combo-rate factor for
+subsequent hits, independently of these awards.
+
+Nine affected units matched 15 functions; only the forwarded unit
+needed a retry after a missed local rename. The PAT loader's four EH
+pairs also matched. The native relink retained all 6,796 normalized
+bodies; six roster call sites still reached the forwarding wrapper,
+and the hit and two guard paths still selected the prepared scalar.
+Differential emulation checked 26 outcomes per image with conflicting
+live and prepared inputs, including chip clamping, independent card
+awards and scripted damage with scaling both on and off. The
+Komachi–Alice Wine replay matched all 1,510 common frames from the
+first prepared snapshot onward, including 36 HP drops during hit
+reactions. The raw trace differed only in one fighter's prepared
+health before collision wrote it. The sampled replay did not reach
+chip or scripted damage; those paths were checked in emulation.
+See `build/semantic/pat-damage-*`.

@@ -173,9 +173,9 @@ void Character::load_pat_data_and_palette_resources()
                 read_file_buffer(file.reader, &value, 2);
                 frame.render_options->rotation_z = static_cast<float>(value);
             }
-            read_file_buffer(file.reader, &frame.quantity_1c, 2);
-            read_file_buffer(file.reader, &frame.owner_multiplier_per, 2);
-            read_file_buffer(file.reader, &frame.quantity_20, 2);
+            read_file_buffer(file.reader, &frame.base_hit_damage, 2);
+            read_file_buffer(file.reader, &frame.combo_rate_per_thousand, 2);
+            read_file_buffer(file.reader, &frame.base_chip_damage, 2);
             read_file_buffer(file.reader, &frame.guard_spirit_damage, 2);
             read_file_buffer(file.reader, &frame.target_untech_frames, 2);
             read_file_buffer(file.reader, &frame.hit_reaction_gain, 2);
@@ -184,7 +184,7 @@ void Character::load_pat_data_and_palette_resources()
             read_file_buffer(file.reader, &frame.target_hitstop, 2);
             read_file_buffer(file.reader, &frame.source_guard_hitstop, 2);
             read_file_buffer(file.reader, &frame.target_guard_hitstop, 2);
-            read_file_buffer(file.reader, &frame.owner_capped_counter_quantity, 2);
+            read_file_buffer(file.reader, &frame.hit_card_gain, 2);
             read_file_buffer(file.reader, &frame.guard_card_gain, 2);
             read_file_buffer(file.reader, &frame.action_code, 2);
             read_file_buffer(file.reader, &frame.alternate_action_code, 2);

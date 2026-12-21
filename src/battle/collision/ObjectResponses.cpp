@@ -16,7 +16,7 @@ bool CBattleManagerBase::try_damage_object(
     source->attack_state.collision_result = 9;
     source->attack_state.remaining_hits = source->attack_state.prepared_remaining_hits - 1;
     source->attack_state.hit_stop = source->attack_state.prepared_frame->source_hitstop;
-    other->attack_state.health -= source->attack_state.prepared_frame->quantity_1c;
+    other->attack_state.health -= source->attack_state.prepared_frame->base_hit_damage;
     dispatch_indexed_event(source->attack_state.prepared_frame->indexed_event);
     emit_effect_at_collision_center(
         source->attack_state.prepared_frame->effect,

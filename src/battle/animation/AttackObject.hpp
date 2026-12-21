@@ -267,14 +267,16 @@ public:
     // The damage scale of a hit from this object: the owner's attack
     // multiplier, the opponent's damage-taken multiplier, the combo rate,
     // the opponent's health, the skill level and the combo modifiers.
-    float calculate_forwarded_quantity();
-    float calculate_base_hit_quantity();
-    int calculate_descriptor_scaled_quantity_1c();
-    int calculate_descriptor_scaled_quantity_20();
+    // Scripted damage uses live health and frame flags; collision uses the
+    // prepared snapshot of both.
+    float calculate_live_damage_scale();
+    float calculate_prepared_damage_scale();
+    int calculate_scaled_hit_damage();
+    int calculate_scaled_chip_damage();
     void replace_auxiliary_sprite(short resource_id);
     // 0x0045C060: pass a hit quantity on to the opponent pair.
-    void forward_hit_quantity(int quantity, int scalar_per_thousand,
-                              short forwarded_counter_delta, signed char use_dynamic_scalar);
+    void forward_hit_quantity(int base_damage, int combo_rate_per_thousand,
+                              short combo_hit_delta, signed char use_live_damage_scale);
 
     AttackObjectState attack_state;
     // Show frame frame_index of the current block.
