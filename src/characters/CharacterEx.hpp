@@ -21,8 +21,8 @@ public:
     void initialize_common_action_entry();
     // 0x004740C0: the shared per-frame update the fighters' +0x28 calls first.
     void update_common_action_state();
-    unsigned char try_dispatch_flagged_gate_actions_220_224();
-    unsigned char try_dispatch_flagged_gate_actions_225_226();
+    unsigned char try_ground_border_escape();
+    unsigned char try_air_border_escape();
     // Flight (action 214): stores the input direction's angle in work_float_1.
     unsigned char try_dispatch_action_214_with_direction_angle(
         int window_value,
@@ -53,7 +53,7 @@ public:
     unsigned char skill_cancel_3;
     unsigned char skill_cancel_4;
     unsigned char seal_aura_active;
-    unsigned char opponent_in_spell;
+    unsigned char opponent_in_spell_action; // Sampled from the opponent's action ID, 600..689.
     unsigned char reserved_75b;
     int seal_aura_period;
     int seal_aura_duration;
@@ -91,6 +91,8 @@ public:
 
 typedef char CharacterExSize[sizeof(CharacterEx) == 0x7a4 ? 1 : -1];
 typedef char CharacterExFirstField[offsetof(CharacterEx, work_short_0) == 0x730 ? 1 : -1];
+typedef char CharacterExOpponentSpellActionOffset[
+    offsetof(CharacterEx, opponent_in_spell_action) == 0x75a ? 1 : -1];
 typedef char CharacterExCpuInputPlanOffset[offsetof(CharacterEx, cpu_input_plan) == 0x766 ? 1 : -1];
 typedef char CharacterExMotionOffset[offsetof(CharacterEx, motion_x) == 0x778 ? 1 : -1];
 typedef char CharacterExStoryCueOffsets[

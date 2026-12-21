@@ -253,6 +253,7 @@ enum FighterReactionActionRange {
     FighterHitReactionFirst = 50,
     FighterGuardOrRecoveryFirst = 150,
     FighterGroundGuardLast = 157,
+    FighterAirGuard = 158,
     FighterGuardOrRecoveryEnd = 200,
     FighterAirRecoverForward = 180,
     FighterAirRecoverBackward = 181,

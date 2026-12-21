@@ -236,10 +236,18 @@ now separates the orb repair accumulator from the active refill delay.
 Break and restore effects select the same slot from the capacity on
 opposite sides of the update. See `build/semantic/spirit-orb-recovery-*`.
 
-Next, trace the guard and hit-reaction escape helpers in `CommandGates.cpp`
-before naming actions 220/222/223/224 and 225/226. Check the double-D
-input, Sunny's orb-cost waiver, and the opponent-spell gate separately
-from ordinary high jump. Use [the semantic index](SEMANTIC_INDEX.md) and
+[Border escape](SEMANTIC_HISTORY.md#border-escape-leaves-guard-not-hitstun)
+now names the two DD gates and their action IDs. Both leave guard;
+the airborne gate checks successful air guard (158), not hitstun.
+The input history, spell-action latch, and Sunny cost waiver were
+checked against both images. Wine also matched the ground backdash
+and its one-orb cost. See `build/semantic/border-escape-*`.
+
+Next, trace the separate aerial movement gates (202, 203 and 214):
+which commands spend `air_action_count`, how Wind and Rain changes
+the allowance, and where landing restores it. Keep these gates
+separate from the orb-funded border escape. Use
+[the semantic index](SEMANTIC_INDEX.md) and
 [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
 for remaining repository-wide review.
 

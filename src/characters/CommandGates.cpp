@@ -32,48 +32,49 @@ unsigned char Character::try_dispatch_signed_gate_actions_208_210()
     return 0;
 }
 
-unsigned char CharacterEx::try_dispatch_flagged_gate_actions_220_224()
+unsigned char CharacterEx::try_ground_border_escape()
 {
     if ((primary_command_flags & COMMAND_DOUBLE_D) == 0 ||
-        opponent_in_spell != 0 ||
-        current_action < 150 || current_action > 157 ||
-        (max_spirit < 200 && weather != WEATHER_SUNNY)) {
+        opponent_in_spell_action != 0 ||
+        current_action < FighterGuardOrRecoveryFirst || current_action > FighterGroundGuardLast ||
+        (max_spirit < SpiritPerOrb && weather != WEATHER_SUNNY)) {
         return 0;
     }
 
     if (input_vertical > 0) {
-        int const command_value = input_horizontal;
-        int const product =
-            facing * command_value;
-        if (product <= 0) {
-            if (product < 0) {
+        int const horizontal = input_horizontal;
+        int const relative_horizontal =
+            facing * horizontal;
+        if (relative_horizontal <= 0) {
+            if (relative_horizontal < 0) {
                 reset_input_history(this);
-                set_action(222);
+                set_action(FighterBorderEscapeJumpBack);
                 if (weather != WEATHER_SUNNY) {
                     crush_spirit_orbs(1);
                     return 1;
                 }
-                goto positive_success;
+                goto escape_started;
             }
-            if (command_value != 0) {
+            if (horizontal != 0) {
                 return 0;
             }
         }
         reset_input_history(this);
-        set_action(220);
+        // Down-forward and straight down both choose the vertical jump.
+        set_action(FighterBorderEscapeJump);
         if (weather != WEATHER_SUNNY) {
             crush_spirit_orbs(1);
         }
-positive_success:
+escape_started:
         return 1;
     }
 
     if (facing * input_horizontal > 0) {
         reset_input_history(this);
-        set_action(223);
+        set_action(FighterGroundBorderEscapeForward);
     } else {
         reset_input_history(this);
-        set_action(224);
+        set_action(FighterGroundBorderEscapeBack);
     }
 
     if (weather != WEATHER_SUNNY) {
@@ -82,17 +83,17 @@ positive_success:
     return 1;
 }
 
-unsigned char CharacterEx::try_dispatch_flagged_gate_actions_225_226()
+unsigned char CharacterEx::try_air_border_escape()
 {
     if ((primary_command_flags & COMMAND_DOUBLE_D) != 0 &&
-        opponent_in_spell == 0 &&
-        current_action == 158 &&
-        (max_spirit >= 200 || weather == WEATHER_SUNNY)) {
-        int const product =
+        opponent_in_spell_action == 0 &&
+        current_action == FighterAirGuard &&
+        (max_spirit >= SpiritPerOrb || weather == WEATHER_SUNNY)) {
+        int const relative_horizontal =
             facing * input_horizontal;
-        if (product > 0) {
+        if (relative_horizontal > 0) {
             reset_input_history(this);
-            set_action(226);
+            set_action(FighterAirBorderEscapeForward);
             if (weather != WEATHER_SUNNY) {
                 crush_spirit_orbs(1);
             }
@@ -100,7 +101,7 @@ unsigned char CharacterEx::try_dispatch_flagged_gate_actions_225_226()
         }
 
         reset_input_history(this);
-        set_action(225);
+        set_action(FighterAirBorderEscapeBack);
         if (weather != WEATHER_SUNNY) {
             crush_spirit_orbs(1);
         }

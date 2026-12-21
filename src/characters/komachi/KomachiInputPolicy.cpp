@@ -46,11 +46,11 @@ void Komachi::dispatch_input()
     if (primary || secondary) {
         if (SURFACE) {
             if (secondary && window >= 10 && try_dispatch_signed_gate_actions_208_210()) return;
-            if (try_dispatch_flagged_gate_actions_220_224()) return;
+            if (try_ground_border_escape()) return;
             if (try_dispatch_threshold_gated_actions_208_210(window, secondary)) return;
             if (try_dispatch_mirrored_gate_actions_200_201(window, secondary)) return;
         } else {
-            if (try_dispatch_flagged_gate_actions_225_226()) return;
+            if (try_air_border_escape()) return;
             int const count = (weather == WEATHER_WIND_AND_RAIN) + 2;
             if (try_dispatch_action_202(window, secondary, count, 2)) return;
             if (try_dispatch_action_203(window, secondary, count, 2)) return;

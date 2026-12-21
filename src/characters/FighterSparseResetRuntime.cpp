@@ -43,7 +43,7 @@ void CharacterEx::initialize_battle_state()
     skill_cancel_3 = 0;
     skill_cancel_4 = 0;
     seal_aura_active = 0;
-    opponent_in_spell = 0;
+    opponent_in_spell_action = 0;
     flag_776 = 0;
     weather_card_drain_active = 0;
     seal_aura_period = 0;

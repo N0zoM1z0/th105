@@ -10,7 +10,17 @@ enum FighterMovementCommand {
     COMMAND_HIGH_JUMP_NEUTRAL = 0x04,
     COMMAND_HIGH_JUMP_BACK = 0x08,
     COMMAND_HIGH_JUMP_FORWARD = 0x10,
-    COMMAND_DOUBLE_D = 0x20
+    COMMAND_DOUBLE_D = 0x20 // Two D press samples in the 15-sample command window.
+};
+
+enum FighterBorderEscapeAction {
+    FighterBorderEscapeJump = 220,
+    FighterBorderEscapeJumpForward = 221,
+    FighterBorderEscapeJumpBack = 222,
+    FighterGroundBorderEscapeForward = 223,
+    FighterGroundBorderEscapeBack = 224,
+    FighterAirBorderEscapeBack = 225,
+    FighterAirBorderEscapeForward = 226
 };
 
 // Character::secondary_command_flags. Each motion has four consecutive

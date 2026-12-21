@@ -308,7 +308,7 @@ void CharacterEx::initialize_common_action_entry()
         attack_state.collision_result = 0;
         return;
 
-    case 158:
+    case FighterAirGuard:
         velocity_x = -6.0f;
         work_short_0 = 7;
         velocity_y = 14.0f;
@@ -402,14 +402,14 @@ void CharacterEx::initialize_common_action_entry()
         acceleration_y = 0;
         return;
 
-    case 220:
-    case 221:
-    case 222:
+    case FighterBorderEscapeJump:
+    case FighterBorderEscapeJumpForward:
+    case FighterBorderEscapeJumpBack:
         zero_velocity_acceleration();
         emit_effect(69, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         return;
 
-    case 223:
+    case FighterGroundBorderEscapeForward:
         landing_slide = 1;
         zero_velocity_acceleration();
         emit_effect(69, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
@@ -418,7 +418,7 @@ void CharacterEx::initialize_common_action_entry()
         work_short_2 = 0;
         return;
 
-    case 224:
+    case FighterGroundBorderEscapeBack:
         zero_velocity_acceleration();
         emit_effect(69, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         work_short_0 = 0;
@@ -426,8 +426,8 @@ void CharacterEx::initialize_common_action_entry()
         work_short_2 = 0;
         return;
 
-    case 225:
-    case 226:
+    case FighterAirBorderEscapeBack:
+    case FighterAirBorderEscapeForward:
         zero_velocity_acceleration();
         emit_effect(69, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         work_short_0 = 0;

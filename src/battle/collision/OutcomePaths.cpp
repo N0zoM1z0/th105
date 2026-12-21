@@ -177,7 +177,7 @@ bool CBattleManagerBase::resolve_guard(
         if (apply_matched_guard(candidate, fighter))
             set_fighter_action(fighter, 0x91);
         else
-            set_fighter_action(fighter, 0x9e);
+            set_fighter_action(fighter, FighterAirGuard);
         reset_fighter_action_scratch_after_outcome(fighter);
         return true;
     case GuardStandingWrongStance:

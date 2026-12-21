@@ -20,9 +20,9 @@ void CharacterEx::update_shared_state()
 
     th105::Character *const peer = attack_state.opponent;
     if (peer->current_action >= 600 && peer->current_action <= 689)
-        opponent_in_spell = 1;
+        opponent_in_spell_action = 1;
     else
-        opponent_in_spell = 0;
+        opponent_in_spell_action = 0;
 
     const short current_health = attack_state.health;
     if (current_health <= 0) {

@@ -7501,3 +7501,39 @@ repair on the same frames, with both effects at (485, 438). Of 2,649
 common snapshots, one original sample repeated the previous frame's
 state; the next frame agreed again. See
 `build/semantic/spirit-orb-recovery-*`.
+
+### Border escape leaves guard, not hitstun
+
+The command builder matches two D presses in the last 15 samples and
+sets bit `0x20` at `Character+0x724`. The live history stores press
+edges, not held D; the matcher checks the ABCD mask, so an A+D sample
+does not count as D alone. The roster dispatchers route grounded
+input to `CharacterEx::try_ground_border_escape` (`0x00493B40`) and
+airborne input to `try_air_border_escape` (`0x00493C50`).
+
+The first gate accepts ground guard actions 150–157. Down-back
+requests the back jump (222); straight down and down-forward both
+request the vertical jump (220). The forward jump action 221 exists
+but neither gate dispatches it. With no down input, forward requests
+223 and the remaining directions request 224. The air gate checks
+action 158, the successful airborne guard produced by
+`resolve_guard`, not an air hit reaction. It requests 226 for forward
+and 225 otherwise.
+
+Both gates test the sampled opponent spell-action byte at `+0x75A`
+(600–689) and require at least one 200-point spirit orb unless the
+weather is Sunny. They reset input history before setting the action
+and break one orb after setting it, except in Sunny. The normal
+high-jump commands are separate.
+
+Twenty affected units matched 29 functions, including all fifteen
+input policies and the shared guard resolver, action entry, and spell
+latch envelopes. The native link kept all 6,796 normalized bodies and
+the 30 roster call edges. Emulation checked seven DD histories, five
+spell-action boundaries, and 28 escape decisions per image. It ran
+the real history refill and orb deduction, intercepting the virtual
+action setter and HUD cue. In Wine against the CPU, both images took
+two D presses seven frames apart, entered action 224 from a ground
+guard, and lowered the spirit cap from 1,000 to 800. The air gate
+and Sunny waiver were checked in emulation. See
+`build/semantic/border-escape-*`.
