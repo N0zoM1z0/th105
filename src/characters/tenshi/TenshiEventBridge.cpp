@@ -153,7 +153,7 @@ unsigned char Tenshi::handle_character_event(int event_code)
         set_action(782);
         return false;
     case 139:
-        word_78e = 1;
+        story_effect_resume_requested = 1;
         return false;
     }
     return true;

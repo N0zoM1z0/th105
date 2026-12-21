@@ -3247,7 +3247,7 @@ void Iku::update_slot_28()
             }
             break;
         case REVEAL_RESTORE_BACKDROP:
-            word_78c = 1;
+            story_effect_phase_done = 1;
             force_camera_center_x(1, 640.0f);
             force_camera_center_y(1, 0.0f);
             force_camera_scale(1, 1.0f);

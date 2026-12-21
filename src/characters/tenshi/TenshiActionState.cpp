@@ -1954,7 +1954,7 @@ case 782:
     return;
 case 788:
     force_camera_center_x(1,640.0f);force_camera_center_y(1,static_cast<float>(work_short_0));work_short_0+=4;
-    if(work_short_0>=480){work_short_0=480;word_78c=1;}
+    if(work_short_0>=480){work_short_0=480;story_effect_phase_done=1;}
     return;
 case 795:
     {

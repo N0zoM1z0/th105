@@ -1084,8 +1084,8 @@ case 998: {
 case 999: {
  {
     short phase=sequence_index;switch(phase) {
-    case 0: {velocity_y-=static_cast<double>(0.3f);if(static_cast<double>(position_y)+velocity_y<=stage_surface_height_at_x(this)) {owner_character->word_78c=1;position_y=stage_surface_height_at_x(this);velocity_x=0.0f;velocity_y=0.0f;acceleration_y=0.0f;select_sequence(1);return;}break;}
-    case 2:if(owner_character->word_78e==1) {next_sequence_block();facing=1;return;}break;
+    case 0: {velocity_y-=static_cast<double>(0.3f);if(static_cast<double>(position_y)+velocity_y<=stage_surface_height_at_x(this)) {owner_character->story_effect_phase_done=1;position_y=stage_surface_height_at_x(this);velocity_x=0.0f;velocity_y=0.0f;acceleration_y=0.0f;select_sequence(1);return;}break;}
+    case 2:if(owner_character->story_effect_resume_requested==1) {next_sequence_block();facing=1;return;}break;
     case 3:case 4:if(phase>=4) velocity_y-=acceleration_y;break;
     }
     position_x=static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);position_y+=velocity_y;if(advance_frame_and_dispatch()) --active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==4) {velocity_x=15.0f;velocity_y=15.0f;acceleration_y=0.2f;}return;

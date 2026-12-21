@@ -71,12 +71,12 @@ public:
     float policy_x;
     float policy_y;
     float policy_scale;
-    // Per-fighter use: some write the whole dword, others two shorts.
+    // Battle reset clears both cues together; story actions use individual shorts.
     union {
-        unsigned expiry_flag;
+        unsigned story_effect_cues;
         struct {
-            short word_78c;
-            short word_78e;
+            short story_effect_phase_done;
+            short story_effect_resume_requested;
         };
     };
     unsigned dword_790;
@@ -91,6 +91,10 @@ public:
 typedef char CharacterExSize[sizeof(CharacterEx) == 0x7a4 ? 1 : -1];
 typedef char CharacterExFirstField[offsetof(CharacterEx, work_short_0) == 0x730 ? 1 : -1];
 typedef char CharacterExMotionOffset[offsetof(CharacterEx, motion_x) == 0x778 ? 1 : -1];
+typedef char CharacterExStoryCueOffsets[
+    offsetof(CharacterEx, story_effect_cues) == 0x78c &&
+    offsetof(CharacterEx, story_effect_phase_done) == 0x78c &&
+    offsetof(CharacterEx, story_effect_resume_requested) == 0x78e ? 1 : -1];
 typedef char CharacterExLastWord[offsetof(CharacterEx, default_center_y) == 0x7a2 ? 1 : -1];
 
 } // namespace th105

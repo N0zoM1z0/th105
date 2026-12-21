@@ -35,9 +35,12 @@ now named across their fighter and object paths. See
 [reveal, ward, and storm state](SEMANTIC_HISTORY.md#ikus-reveal-melee-ward-and-story-storm-have-separate-clocks)
 and `build/semantic/iku-state-*`.
 
-Next, review the shared story-effect cues at `CharacterEx+0x78C/+0x78E`
-against their writers and the object sequences that consume them.
-Use
+The shared story-effect cues at `CharacterEx+0x78C/+0x78E` now use typed,
+distinct phase-done and resume members. See [phase and resume cues](SEMANTIC_HISTORY.md#the-two-shared-story-effect-cues-are-independent)
+and `build/semantic/story-cues-exact.log`.
+
+Next, replace Sakuya's remaining raw owner-state accesses with typed
+members wherever the complete object root still matches. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

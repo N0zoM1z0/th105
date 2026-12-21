@@ -4327,7 +4327,7 @@ advance_and_retire_on_completion:
             velocity_y = static_cast<float>(velocity_y - static_cast<double>(0.35f));
             const double projected_y = static_cast<double>(velocity_y) + position_y;
             if (stage_surface_height_at_x(this) >= projected_y) {
-                owner_character->word_78c = 1;
+                owner_character->story_effect_phase_done = 1;
                 position_y = stage_surface_height_at_x(this);
                 velocity_x = 0.0f;
                 velocity_y = 0.0f;
@@ -4338,7 +4338,7 @@ advance_and_retire_on_completion:
             break;
         }
         case 6:
-            if (owner_character->word_78e == 1) {
+            if (owner_character->story_effect_resume_requested == 1) {
                 next_sequence_block();
                 facing = 1;
                 return;

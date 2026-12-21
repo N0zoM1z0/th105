@@ -1542,7 +1542,7 @@ void KomachiObject::update_slot_28() {
         case 2:
             velocity_y -= D(0.35f);
             if (D(velocity_y) + position_y <= stage_surface_height_at_x(this)) {
-                owner_character->word_78c = 1;
+                owner_character->story_effect_phase_done = 1;
                 position_y = stage_surface_height_at_x(this);
                 velocity_x = 0;
                 velocity_y = 0;
@@ -1552,7 +1552,7 @@ void KomachiObject::update_slot_28() {
             }
             break;
         case 4:
-            if (owner_character->word_78e == 1) {
+            if (owner_character->story_effect_resume_requested == 1) {
                 next_sequence_block();
                 facing = 1;
                 return;

@@ -2807,7 +2807,7 @@ void IkuObject::update_slot_28()
                 color_green = owner_character->story_reveal_tint;
                 color_blue = owner_character->story_reveal_tint;
                 set_sprite_uv_size(0, work_float_0);
-                if (owner_character->word_78c > 0) FADE(5, 5);
+                if (owner_character->story_effect_phase_done > 0) FADE(5, 5);
             }
             break;
         case 1:
@@ -2815,7 +2815,7 @@ void IkuObject::update_slot_28()
             {
                 color_green = owner_character->story_reveal_tint;
                 color_blue = owner_character->story_reveal_tint;
-                if (owner_character->word_78c > 0) FADE(5, 5);
+                if (owner_character->story_effect_phase_done > 0) FADE(5, 5);
                 position_y += 30.0;
                 if (position_y > 800.0) {
                     retire();

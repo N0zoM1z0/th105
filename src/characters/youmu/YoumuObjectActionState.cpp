@@ -842,12 +842,12 @@ void YoumuObject::update_slot_28()
   case 3: {
    velocity_y-=D(0.1f); double const next_y=velocity_y+D(position_y);
    if(next_y<=stage_surface_height_at_x(this)) {
-    owner_character->word_78c=1; position_y=stage_surface_height_at_x(this); velocity_x=0; velocity_y=0; acceleration_y=0; select_sequence(4); return;
+    owner_character->story_effect_phase_done=1; position_y=stage_surface_height_at_x(this); velocity_x=0; velocity_y=0; acceleration_y=0; select_sequence(4); return;
    }
    break;
   }
   case 5:
-   if(owner_character->word_78e==1) { next_sequence_block(); facing=1; return; } break;
+   if(owner_character->story_effect_resume_requested==1) { next_sequence_block(); facing=1; return; } break;
   case 6: case 7:
    if(sequence_index>=7) velocity_y-=acceleration_y; break;
   }

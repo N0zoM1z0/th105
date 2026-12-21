@@ -134,7 +134,7 @@ accesses and pin every used field with compile-time `offsetof` assertions:
 | `0x73C`, `0x740` | `float` | Per-action work floats (`field_73c`, `field_740`) |
 | `0x750`, `0x751` | `unsigned char` | Charge / guard-effect flags |
 | `0x764..0x76C` | `short` | Story/spell counters |
-| `0x78C` | `short` | `word_78c` |
+| `0x78C`, `0x78E` | two `short`s | `story_effect_phase_done`, `story_effect_resume_requested` |
 | `0x7A0`, `0x7A2` | `short` | Per-frame reset words (`0`, character constant) |
 | `0x7B0..0x7B4` | `short`/`float` | Character-specific state words/floats |
 

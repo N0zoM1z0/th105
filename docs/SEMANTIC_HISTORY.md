@@ -5863,3 +5863,20 @@ comparison is retained.
 Eight affected units matched all 21 functions, including the full
 60,194-byte fighter and 34,524-byte object envelopes. See
 `build/semantic/iku-state-*`.
+
+### The two shared story-effect cues are independent
+
+The extended fighter reset at `0x00477809` clears the pair with one
+DWORD store. The first short (+0x78C) marks a phase boundary: the
+traveling scene effect sets it on landing in Reimu, Sakuya, Alice, Youmu,
+and Komachi; Iku sets it to start the reveal-effect fade, while Tenshi
+sets it when the camera pan stops. The second short (+0x78E) is the cue
+the traveling effects check before resuming their departure animation.
+Tenshi's event 139 also writes that short at `0x00659992`; a complete
+script path from that event to a departing effect has not been traced.
+
+The pair still uses one reset store and two independent signed member
+accesses. Sakuya's object uses the same typed members instead of
+reinterpreting the owner's bytes. Ten affected units replayed exact,
+including the reset and the full switch envelopes of all changed roots.
+See `build/semantic/story-cues-*`.

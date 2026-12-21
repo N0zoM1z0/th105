@@ -1101,7 +1101,7 @@ void SakuyaObject::update_slot_28()
    velocity_y -= D(0.35f);
    const double next_y = static_cast<double>(velocity_y) + position_y;
    if (next_y <= stage_surface_height_at_x(this)) {
-    AT(owner_character, short, 0x78c) = 1;
+    owner_character->story_effect_phase_done = 1;
     position_y = stage_surface_height_at_x(this);
     velocity_x = 0;
     velocity_y = 0;
@@ -1112,7 +1112,7 @@ void SakuyaObject::update_slot_28()
    break;
   }
   case 6:
-   if (AT(owner_character, short, 0x78e) == 1) {
+   if (owner_character->story_effect_resume_requested == 1) {
     next_sequence_block();
     facing = 1;
     return;
