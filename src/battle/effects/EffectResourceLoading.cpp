@@ -5,6 +5,7 @@
 #endif
 #include "assets/FileReaderOperations.hpp"
 #include "ui/scene/Title.hpp"
+#include "engine/RenderModeManager.hpp"
 #include "platform/SystemUtilities.hpp"
 #include <deque>
 #include <list>
@@ -96,32 +97,32 @@ void CEffectManager<ObjectType>::load_effect_resource(const char *path)
             read_file_buffer(file.reader, &frame.pivot_x_bits, 2);
             read_file_buffer(file.reader, &frame.pivot_y_bits, 2);
             read_file_buffer(file.reader, &frame.duration_bits, 2);
-            read_file_buffer(file.reader, &frame.tag, 1);
-            if (frame.tag == 2) {
-                frame.optional_mode_payload = new PatOptionalModePayload20;
+            read_file_buffer(file.reader, &frame.render_style, 1);
+            if (frame.render_style == PAT_FRAME_CUSTOM_RENDER) {
+                frame.render_options = new PatFrameRenderOptions;
                 short mode;
                 read_file_buffer(file.reader, &mode, 2);
                 switch (mode) {
-                case 0: frame.optional_mode_payload->blend_mode = 1; break;
-                case 1: frame.optional_mode_payload->blend_mode = 2; break;
-                case 2: frame.optional_mode_payload->blend_mode = 3; break;
+                case PAT_BLEND_ALPHA: frame.render_options->blend_mode = RenderBlendAlpha; break;
+                case PAT_BLEND_ADDITIVE: frame.render_options->blend_mode = RenderBlendAdditive; break;
+                case PAT_BLEND_REVERSE_SUBTRACT: frame.render_options->blend_mode = RenderBlendReverseSubtract; break;
                 }
-                read_file_buffer(file.reader, &frame.optional_mode_payload->bytes_04[3], 1);
-                read_file_buffer(file.reader, &frame.optional_mode_payload->bytes_04[2], 1);
-                read_file_buffer(file.reader, &frame.optional_mode_payload->bytes_04[1], 1);
-                read_file_buffer(file.reader, &frame.optional_mode_payload->bytes_04[0], 1);
+                read_file_buffer(file.reader, &frame.render_options->tint_alpha, 1);
+                read_file_buffer(file.reader, &frame.render_options->tint_red, 1);
+                read_file_buffer(file.reader, &frame.render_options->tint_green, 1);
+                read_file_buffer(file.reader, &frame.render_options->tint_blue, 1);
                 short value;
                 read_file_buffer(file.reader, &value, 2);
                 const float shared_scale = static_cast<float>(static_cast<double>(value) / 100.0);
-                frame.optional_mode_payload->shared_scale_08 = shared_scale;
-                frame.optional_mode_payload->shared_scale_0c = frame.optional_mode_payload->shared_scale_08;
-                frame.optional_mode_payload->shared_scale_10 = frame.optional_mode_payload->shared_scale_0c;
+                frame.render_options->scale_x = shared_scale;
+                frame.render_options->scale_y = frame.render_options->scale_x;
+                frame.render_options->scale_z = frame.render_options->scale_y;
                 read_file_buffer(file.reader, &value, 2);
-                frame.optional_mode_payload->scale_14 = static_cast<float>(value);
+                frame.render_options->rotation_x = static_cast<float>(value);
                 read_file_buffer(file.reader, &value, 2);
-                frame.optional_mode_payload->scale_18 = static_cast<float>(value);
+                frame.render_options->rotation_y = static_cast<float>(value);
                 read_file_buffer(file.reader, &value, 2);
-                frame.optional_mode_payload->scale_1c = static_cast<float>(value);
+                frame.render_options->rotation_z = static_cast<float>(value);
             }
         }
     }

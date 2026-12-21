@@ -12,18 +12,18 @@ void AnimationObject::render_main()
     prepare_render_transform();
 
     th105::FrameData *const frame = render_frame;
-    switch (static_cast<signed char>(frame->tag)) {
-    case 0:
+    switch (static_cast<signed char>(frame->render_style)) {
+    case PAT_FRAME_DOUBLE_SCALE:
         g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
         sprite.set_color(color);
         break;
-    case 1:
+    case PAT_FRAME_UNSCALED:
         g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
         sprite.set_color(color);
         break;
-    case 2:
-        g_render_mode_manager.set_blend_mode(frame->optional_mode_payload->blend_mode);
-        sprite.set_color(frame->optional_mode_payload->color);
+    case PAT_FRAME_CUSTOM_RENDER:
+        g_render_mode_manager.set_blend_mode(frame->render_options->blend_mode);
+        sprite.set_color(frame->render_options->tint_argb);
         sprite.multiply_color(color);
         break;
     default:

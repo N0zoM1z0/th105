@@ -6036,3 +6036,21 @@ Nine affected units matched 36 functions, including both loaders and
 the command, clash, and sequence consumers. The fighter's remote EH
 regions and the effect loader's 112 code and 84 metadata bytes matched.
 See `build/semantic/pat-gates-*`.
+
+### PAT custom frames store a tint and three rotations, not three extra scales
+
+The fighter and effect parsers both allocate render options only for
+style 2. They read the tint in alpha, red, green, blue order, and
+translate file blend selectors 0–2 into the renderer's alpha,
+additive, and reverse-subtract modes. A single scale populates all
+three axis slots. The following three words populate rotations:
+`0x00436760` passes the two triplets to `scale_xyz_pivots` and
+`rotate_xyz` respectively.
+
+Style 0 doubles the base sprite's X and Y. Styles 0 and 1 use the
+object color with alpha blending. The custom draw at `0x00435280`
+sets the PAT tint and then multiplies it by the object color.
+Both loaders retain the separate stores and reads in file order.
+
+Five affected units replayed all seven exact functions. Both loaders'
+remote EH checks matched again. See `build/semantic/pat-frame-*`.

@@ -9,14 +9,14 @@ FrameData::FrameData()
     // The real temporary clears the complete object. In the derived PAT
     // construction context VC8 removes overwritten base/vptr stores.
     std::memset(this, 0, sizeof(*this));
-    tag = 0;
-    optional_mode_payload = 0;
+    render_style = PAT_FRAME_DOUBLE_SCALE;
+    render_options = 0;
 }
 
 FrameData::~FrameData()
 {
-    if (optional_mode_payload != 0)
-        delete optional_mode_payload;
+    if (render_options != 0)
+        delete render_options;
 }
 
 PatRecord88::PatRecord88()

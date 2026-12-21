@@ -34,8 +34,13 @@ Both PAT loaders now name block and alias entries. Fighter group words
 follow their [command and clash consumers](SEMANTIC_HISTORY.md#pat-action-chains-keep-command-gates-and-clash-ranks-distinct).
 Both loaders' owned EH regions matched in `build/semantic/pat-gates-*`.
 
-Next, trace the shared PAT frame render payload through the loaders,
-sprite frame setup, and draw path. Use
+The shared PAT render options now name the tint channels, scale axes,
+and rotations. See [custom tint and transforms](SEMANTIC_HISTORY.md#pat-custom-frames-store-a-tint-and-three-rotations-not-three-extra-scales)
+and `build/semantic/pat-frame-*`.
+
+Next, revisit Aya's action-811 word-call view against its action-817
+x87 scheduling constraint. Keep the ordinary spawn ABI and verify the
+full object envelope. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

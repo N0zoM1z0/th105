@@ -11,23 +11,33 @@ enum PatActionEntryKey {
     PAT_ACTION_ALIAS = -1
 };
 
-// Neutral source-facing layouts recovered from 0x00460B50.  Names describe
-// ownership and storage only; the original .pat field terminology is unknown.
+enum PatFrameRenderStyle {
+    PAT_FRAME_DOUBLE_SCALE = 0,
+    PAT_FRAME_UNSCALED = 1,
+    PAT_FRAME_CUSTOM_RENDER = 2
+};
 
-struct PatOptionalModePayload20 {
-    // Render state for frames drawn with mode 3: a blend mode (1-3) and an
-    // ARGB colour the loaders read byte by byte from the high end.
+// Selectors in the file; the render backend uses a different numbering.
+enum PatBlendSelector {
+    PAT_BLEND_ALPHA = 0,
+    PAT_BLEND_ADDITIVE = 1,
+    PAT_BLEND_REVERSE_SUBTRACT = 2
+};
+
+struct PatFrameRenderOptions {
     unsigned blend_mode;
     union {
-        unsigned char bytes_04[4];
-        unsigned color;
+        unsigned tint_argb;
+        struct {
+            unsigned char tint_blue;
+            unsigned char tint_green;
+            unsigned char tint_red;
+            unsigned char tint_alpha;
+        };
     };
-    float shared_scale_08;
-    float shared_scale_0c;
-    float shared_scale_10;
-    float scale_14;
-    float scale_18;
-    float scale_1c;
+    // One file scale supplies all three stored axes.
+    float scale_x, scale_y, scale_z;
+    float rotation_x, rotation_y, rotation_z;
 };
 
 // A frame's collision box in frame coordinates: the body box, the hit and
@@ -59,16 +69,16 @@ public:
     unsigned short duration_bits, texture_index_bits;
     unsigned short texture_x_bits, texture_y_bits;
     unsigned short texture_width_bits, texture_height_bits;
-    unsigned char tag;
+    unsigned char render_style;
     // +15..+17 are natural alignment padding, not assignment members.
-    PatOptionalModePayload20 *optional_mode_payload;
+    PatFrameRenderOptions *render_options;
 };
 
 typedef char FrameData_base_size[sizeof(FrameData) == 0x1c ? 1 : -1];
 typedef char FrameData_first_word_offset[offsetof(FrameData, pivot_x_bits) == 4 ? 1 : -1];
 typedef char FrameData_last_word_offset[offsetof(FrameData, texture_height_bits) == 0x12 ? 1 : -1];
-typedef char FrameData_tag_offset[offsetof(FrameData, tag) == 0x14 ? 1 : -1];
-typedef char FrameData_payload_offset[offsetof(FrameData, optional_mode_payload) == 0x18 ? 1 : -1];
+typedef char FrameData_render_style_offset[offsetof(FrameData, render_style) == 0x14 ? 1 : -1];
+typedef char FrameData_payload_offset[offsetof(FrameData, render_options) == 0x18 ? 1 : -1];
 
 // Geometry controls in PatRecord88::state_flags. A supplied attack descriptor
 // takes precedence over rotation from the object's angle and pivot.
@@ -193,14 +203,18 @@ typedef char PatGroupCommandAndClashOffsets[
     offsetof(PatGroup, clash_rank) == 0x12 ? 1 : -1];
 typedef char PatGroup_links_must_begin_at_0x18[
     offsetof(PatGroup, previous_block) == 0x18 ? 1 : -1];
-typedef char PatOptionalModePayload20_size_must_be_0x20[
-    sizeof(PatOptionalModePayload20) == 0x20 ? 1 : -1];
+typedef char PatFrameRenderOptionsLayout[
+    sizeof(PatFrameRenderOptions) == 0x20 &&
+    offsetof(PatFrameRenderOptions, tint_argb) == 0x04 &&
+    offsetof(PatFrameRenderOptions, tint_alpha) == 0x07 &&
+    offsetof(PatFrameRenderOptions, scale_x) == 0x08 &&
+    offsetof(PatFrameRenderOptions, rotation_x) == 0x14 ? 1 : -1];
 typedef char FrameData_size_must_be_0x1c[
     sizeof(FrameData) == 0x1C ? 1 : -1];
 typedef char PatRecord88_size_must_be_0x88[
     sizeof(PatRecord88) == 0x88 ? 1 : -1];
-typedef char PatRecord88_tag_must_be_at_0x14[
-    offsetof(PatRecord88, tag) == 0x14 ? 1 : -1];
+typedef char PatRecord88_render_style_must_be_at_0x14[
+    offsetof(PatRecord88, render_style) == 0x14 ? 1 : -1];
 typedef char PatRecord88_hitstop_word_offsets[
     offsetof(PatRecord88, source_hitstop) == 0x2a &&
     offsetof(PatRecord88, target_hitstop) == 0x2c ? 1 : -1];
