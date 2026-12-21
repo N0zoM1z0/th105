@@ -14,12 +14,12 @@ public:
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);
 
-    short word_7a4;
+    short unknown_7a4;
     short opacity;
-    float scale;
-    short word_7ac;
-    short word_7ae;
-    float value_7b0;
+    float opacity_scale;
+    short bullet_shroud_ticks;
+    short illusion_shot_ticks;
+    float cone_half_angle;
     float self_buff_level;
     int self_buff_ticks;
     __forceinline void aim_short(short lo, short hi);
@@ -44,6 +44,11 @@ public:
 };
 
 typedef char UdongeAllocationSize[sizeof(Udonge) == 0x7bc ? 1 : -1];
+typedef char UdongeIllusionOffsets[
+    offsetof(Udonge, opacity_scale) == 0x7a8 &&
+    offsetof(Udonge, bullet_shroud_ticks) == 0x7ac &&
+    offsetof(Udonge, illusion_shot_ticks) == 0x7ae &&
+    offsetof(Udonge, cone_half_angle) == 0x7b0 ? 1 : -1];
 typedef char UdongeSelfBuffStateLayout[
     offsetof(Udonge, self_buff_level) == 0x7b4 &&
     offsetof(Udonge, self_buff_ticks) == 0x7b8 ? 1 : -1];

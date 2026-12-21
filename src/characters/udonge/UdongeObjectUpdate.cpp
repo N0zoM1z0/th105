@@ -106,7 +106,7 @@ void UdongeObject::update_slot_28()
                 }
             case 4:
                 {
-                    if (owner_character->word_7ae > 0) {
+                    if (owner_character->illusion_shot_ticks > 0) {
                         attack_state.remaining_hits = 1;
                         if (emit_repeated_effects_for_owner_state(0, 0, 3)) {
                             retire();
@@ -345,7 +345,7 @@ void UdongeObject::update_slot_28()
                 }
             }
             if (sequence_index == 8) {
-                if (owner_character->word_7ae > 0) {
+                if (owner_character->illusion_shot_ticks > 0) {
                     attack_state.remaining_hits = 1;
                     if (emit_repeated_effects_for_owner_state(0, 1, 4)) {
                         retire();
@@ -396,7 +396,7 @@ void UdongeObject::update_slot_28()
                 }
             }
             if (sequence_index == 9) {
-                if (owner_character->word_7ae > 0) {
+                if (owner_character->illusion_shot_ticks > 0) {
                     attack_state.remaining_hits = 1;
                     if (emit_repeated_effects_for_owner_state(0, 1, 4)) {
                         retire();
@@ -1279,8 +1279,8 @@ void UdongeObject::update_slot_28()
                             next_sequence_frame();
                             return;
                         }
-                        if (spawn_params[1] == 0.0f) rotation_z = owner_character->value_7b0;
-                        else rotation_z = -owner_character->value_7b0;
+                        if (spawn_params[1] == 0.0f) rotation_z = owner_character->cone_half_angle;
+                        else rotation_z = -owner_character->cone_half_angle;
                         if (owner_character->current_action == 525 || owner_character->current_action == 526) {
                             position_x = static_cast<float>(50*facing+owner_character->position_x);
                             position_y = static_cast<float>(owner_character->position_y+110.0);
@@ -1357,7 +1357,7 @@ void UdongeObject::update_slot_28()
                         position_x = static_cast<float>(50*facing+owner_character->position_x);
                         position_y = static_cast<float>(owner_character->position_y+140.0);
                     }
-                    rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(3*sequence_time))*(spawn_params[1]*owner_character->value_7b0));
+                    rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(3*sequence_time))*(spawn_params[1]*owner_character->cone_half_angle));
                     if (color_alpha >= 10) {
                         color_alpha -= 10;
                         color_green -= 10;
@@ -1546,7 +1546,7 @@ void UdongeObject::update_slot_28()
                     double y_squared = square_float_value(static_cast<float>(position_y-(attack_state.opponent->position_y+100.0)));
                     double distance_squared = square_float_value(position_x-attack_state.opponent->position_x)+y_squared;
                     if (square_float_value(static_cast<float>(scale_x*100.0)) > distance_squared) {
-                                                owner_character->word_7ac = static_cast<short>(5*((owner_character->skill_levels[2] >= 1)+(owner_character->skill_levels[2] >= 3)+2*(owner_character->skill_levels[2] >= 4)+1));
+                                                owner_character->bullet_shroud_ticks = static_cast<short>(5*((owner_character->skill_levels[2] >= 1)+(owner_character->skill_levels[2] >= 3)+2*(owner_character->skill_levels[2] >= 4)+1));
                     }
                     if (sequence_time%15 == 0) {
                         float packet[3] = {
@@ -1607,7 +1607,7 @@ void UdongeObject::update_slot_28()
                     double y_squared = square_float_value(static_cast<float>(position_y-(attack_state.opponent->position_y+100.0)));
                     double distance_squared = square_float_value(position_x-attack_state.opponent->position_x)+y_squared;
                     if (square_float_value(static_cast<float>(scale_x*100.0)) > distance_squared) {
-                                                owner_character->word_7ae = static_cast<short>(20*(owner_character->skill_levels[6] >= 4)+30*(owner_character->skill_levels[6] >= 2)+15);
+                                                owner_character->illusion_shot_ticks = static_cast<short>(20*(owner_character->skill_levels[6] >= 4)+30*(owner_character->skill_levels[6] >= 2)+15);
                     }
                     if (sequence_time%15 == 0) {
                         float packet[3] = {
@@ -3360,7 +3360,7 @@ void UdongeObject::update_slot_28()
                         retire();
                         return;
                     }
-                    if (owner_character->word_7ae > 0) {
+                    if (owner_character->illusion_shot_ticks > 0) {
                         attack_state.remaining_hits = 1;
                         if (color_alpha < 245) color_alpha += 10;
                         else color_alpha = 255;
@@ -3428,7 +3428,7 @@ void UdongeObject::update_slot_28()
                     double y_squared = square_float_value(static_cast<float>(position_y-(attack_state.opponent->position_y+100.0)));
                     double distance_squared = square_float_value(position_x-attack_state.opponent->position_x)+y_squared;
                     if (square_float_value(static_cast<float>(scale_x*100.0)) > distance_squared) {
-                        owner_character->word_7ae = 3;
+                        owner_character->illusion_shot_ticks = 3;
                     }
                     if (sequence_time%15 == 0) {
                         float packet[3] = {
@@ -3484,8 +3484,8 @@ void UdongeObject::update_slot_28()
                         if (owner_character->current_action == 726 && owner_character->sequence_index <= 1) {
                             position_x = static_cast<float>(50*facing+owner_character->position_x);
                             position_y = static_cast<float>(owner_character->position_y+110.0);
-                            if (spawn_params[1] == 0.0f) rotation_z = owner_character->value_7b0;
-                            else rotation_z = -owner_character->value_7b0;
+                            if (spawn_params[1] == 0.0f) rotation_z = owner_character->cone_half_angle;
+                            else rotation_z = -owner_character->cone_half_angle;
                             scale_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(10*sequence_time))*0.5+static_cast<double>(0.6f));
                         } else {
                             next_sequence_frame();
@@ -3554,7 +3554,7 @@ void UdongeObject::update_slot_28()
                         position_x = static_cast<float>(50*facing+owner_character->position_x);
                         position_y = static_cast<float>(owner_character->position_y+110.0);
                     }
-                    rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(3*sequence_time))*(spawn_params[1]*owner_character->value_7b0));
+                    rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(3*sequence_time))*(spawn_params[1]*owner_character->cone_half_angle));
                     if (color_alpha >= 10) {
                         color_alpha -= 10;
                         color_green -= 10;

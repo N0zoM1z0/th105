@@ -14,6 +14,6 @@ namespace th105 {
 
 int Udonge::reset_action_visual_state()
 {
-    scale = 1.0f;
+    opacity_scale = 1.0f;
     return color_alpha = static_cast<unsigned char>(opacity = 255);
 }

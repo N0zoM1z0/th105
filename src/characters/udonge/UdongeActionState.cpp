@@ -125,7 +125,7 @@ __forceinline void Udonge::fan801(int xoff, double height, bool charged, bool ai
 __forceinline void Udonge::expand_cone()
 {
         if (work_float_0 > 0.0f) {
-            value_7b0 += work_float_0;
+            cone_half_angle += work_float_0;
             work_float_0 = static_cast<float>(work_float_0 - static_cast<double>(0.2f));
             if (work_float_0 < 0.25f) work_float_0 = 0.25f;
         }
@@ -139,12 +139,12 @@ __forceinline void Udonge::spawn_at_peer(int object, float *p)
 __forceinline bool Udonge::peer_in_cone()
 {
         if (facing == 1 && attack_state.opponent->position_x > position_x &&
-            attack_state.opponent->position_y < lookup_orientation_tangent(value_7b0) * (attack_state.opponent->position_x - position_x) + position_y &&
-            attack_state.opponent->position_y > lookup_orientation_tangent(-value_7b0) * (attack_state.opponent->position_x - position_x) + position_y)
+            attack_state.opponent->position_y < lookup_orientation_tangent(cone_half_angle) * (attack_state.opponent->position_x - position_x) + position_y &&
+            attack_state.opponent->position_y > lookup_orientation_tangent(-cone_half_angle) * (attack_state.opponent->position_x - position_x) + position_y)
             return true;
         if (facing == -1 && attack_state.opponent->position_x < position_x &&
-            attack_state.opponent->position_y < lookup_orientation_tangent(value_7b0) * (position_x - attack_state.opponent->position_x) + position_y &&
-            attack_state.opponent->position_y > lookup_orientation_tangent(-value_7b0) * (position_x - attack_state.opponent->position_x) + position_y)
+            attack_state.opponent->position_y < lookup_orientation_tangent(cone_half_angle) * (position_x - attack_state.opponent->position_x) + position_y &&
+            attack_state.opponent->position_y > lookup_orientation_tangent(-cone_half_angle) * (position_x - attack_state.opponent->position_x) + position_y)
             return true;
         return false;
     }
@@ -217,18 +217,18 @@ __forceinline void Udonge::orbit852(float *p)
 void Udonge::update_slot_28() {
     default_center_x = 0;
     default_center_y = 95;
-    if (word_7ae > 0 && !time_stop) --word_7ae;
-    if (word_7ac > 0) {
+    if (illusion_shot_ticks > 0 && !time_stop) --illusion_shot_ticks;
+    if (bullet_shroud_ticks > 0) {
         ++bullet_invulnerable_time;
-        if (!time_stop) --word_7ac;
-        if (scale >= 0.5f) {
-            scale = static_cast<float>(scale - static_cast<double>(0.05f));
-            if (scale <= 0.5f) scale = 0.5f;
+        if (!time_stop) --bullet_shroud_ticks;
+        if (opacity_scale >= 0.5f) {
+            opacity_scale = static_cast<float>(opacity_scale - static_cast<double>(0.05f));
+            if (opacity_scale <= 0.5f) opacity_scale = 0.5f;
         }
     } else {
-        if (scale < 1.0f) {
-            scale = static_cast<float>(scale + static_cast<double>(0.05f));
-            if (scale > 1.0f) scale = 1.0f;
+        if (opacity_scale < 1.0f) {
+            opacity_scale = static_cast<float>(opacity_scale + static_cast<double>(0.05f));
+            if (opacity_scale > 1.0f) opacity_scale = 1.0f;
         }
     }
     if (current_action > 149 && current_action < 159 && !work_flag_1) {
@@ -276,8 +276,8 @@ void Udonge::update_slot_28() {
         self_buff_ticks = 0;
     }
     if (attack_state.health > 0) {
-        float current_scale = scale;
-        float alpha = current_scale * opacity;
+        float current_opacity_scale = opacity_scale;
+        float alpha = current_opacity_scale * opacity;
         color_alpha = static_cast<unsigned char>(alpha);
         if (opacity <= 235) opacity = static_cast<short>(opacity + 20);
         else opacity = 255;
@@ -1090,7 +1090,7 @@ void Udonge::update_slot_28() {
         if (!sequence_index && !frame_timer && frame_index == 8) {
             work_short_0 = 1; consume_spirit(200, 120); charge_card_gauge(50); attack_state.collision_result = 1;
             float p[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(816, 50, 110.0, p, 3); p[1] = 1.0f; p[2] = 0.0f; spawn_offset(816, 50, 110.0, p, 3);
-            value_7b0 = 0.0f; work_float_0 = 1.2f;
+            cone_half_angle = 0.0f; work_float_0 = 1.2f;
         }
         return;
     case 526:
@@ -1108,7 +1108,7 @@ void Udonge::update_slot_28() {
         if (!sequence_index && !frame_timer && frame_index == 8) {
             work_short_0 = 1; consume_spirit(200, 120); charge_card_gauge(50); attack_state.collision_result = 1;
             float p[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(816, 50, 110.0, p, 3); p[1] = 1.0f; p[2] = 0.0f; spawn_offset(816, 50, 110.0, p, 3);
-            value_7b0 = 0.0f; work_float_0 = 1.2f;
+            cone_half_angle = 0.0f; work_float_0 = 1.2f;
         }
         return;
     case 527:
@@ -1129,7 +1129,7 @@ void Udonge::update_slot_28() {
         if (!sequence_index && !frame_timer && frame_index == 6) {
             work_short_0 = 1; consume_spirit(200, 120); charge_card_gauge(50); attack_state.collision_result = 1;
             float p[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(816, 50, 140.0, p, 3); p[1] = 1.0f; p[2] = 0.0f; spawn_offset(816, 50, 140.0, p, 3);
-            value_7b0 = 0.0f; work_float_0 = 1.2f;
+            cone_half_angle = 0.0f; work_float_0 = 1.2f;
         }
         return;
     case 528:
@@ -1150,7 +1150,7 @@ void Udonge::update_slot_28() {
         if (!sequence_index && !frame_timer && frame_index == 6) {
             work_short_0 = 1; consume_spirit(200, 120); charge_card_gauge(50); attack_state.collision_result = 1;
             float p[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(816, 50, 140.0, p, 3); p[1] = 1.0f; p[2] = 0.0f; spawn_offset(816, 50, 140.0, p, 3);
-            value_7b0 = 0.0f; work_float_0 = 1.2f;
+            cone_half_angle = 0.0f; work_float_0 = 1.2f;
         }
         return;
     case 529:
@@ -1500,7 +1500,7 @@ void Udonge::update_slot_28() {
                 float p[3] = {0.0f, 1.0f, 4.0f}; spawn_offset(912, 50, 110.0, p, 3);
                 p[1] = -1.0f; p[2] = 4.0f; spawn_offset(912, 50, 110.0, p, 3);
             }
-            if (peer_in_cone()) word_7ae = 3;
+            if (peer_in_cone()) illusion_shot_ticks = 3;
             if (sequence_time >= 180) { next_sequence_block(); work_short_0 = 0; return; }
         }
         if (work_short_0 == 1) { if (work_short_1 % 60 == 0) dispatch_character_wave_handle(13); ++work_short_1; }
@@ -1510,7 +1510,7 @@ void Udonge::update_slot_28() {
         if (advance_frame_and_dispatch()) set_action(0);
         if (!sequence_index && !frame_timer && frame_index == 8) {
             work_short_0 = 1; float p[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(912, 50, 110.0, p, 3);
-            p[1] = 1.0f; p[2] = 0.0f; spawn_offset(912, 50, 110.0, p, 3); value_7b0 = 0.0f;
+            p[1] = 1.0f; p[2] = 0.0f; spawn_offset(912, 50, 110.0, p, 3); cone_half_angle = 0.0f;
             switch (g_battle_difficulty) {
             case 3: work_float_0 = 1.5f; return;
             case 2: work_float_0 = 1.2f; return;

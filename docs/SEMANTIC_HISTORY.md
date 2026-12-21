@@ -6069,3 +6069,22 @@ been defeated, the current update clears the active timer but still
 applies that update's drain or damage multiplier. Five affected units
 matched all 18 functions, including the fighter and object switch
 envelopes. See `build/semantic/suika-counters-*`.
+
+### Udonge's waves govern two independent effects
+
+Object 820 refreshes the +0x7AC shroud while the opponent is within
+the wave. This increments the fighter's bullet invulnerability and
+lowers the opacity multiplier toward 0.5; it does not change the
+sprite's geometric scale. When the shroud ends, opacity scaling
+recovers toward 1.
+
+Object 821's wave instead writes +0x7AE. While that timer is positive,
+selected otherwise translucent shots gain a hit and brighten.
+Story action 726 and object 911 can keep it at three ticks. Both
+timers pause their countdown during time stop. The cone's +0x7B0
+float is its half-angle: the fighter tests both tangent edges and
+the boundary objects use their signed angles.
+
+Four affected units matched all 17 functions, including the full
+67,964-byte fighter and 43,537-byte object envelopes. The short at
++0x7A4 remains unknown. See `build/semantic/udonge-waves-*`.

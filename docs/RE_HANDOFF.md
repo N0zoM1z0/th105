@@ -43,8 +43,12 @@ existing exact root was restored. See [Aya's evidence](AYA_EVIDENCE.md).
 Suika's [spell timers](SEMANTIC_HISTORY.md#suikas-spirit-drain-and-giant-form-run-on-separate-timers)
 are now named and exact.
 
-Next, trace Udonge's cone angle and effect timers through the fighter
-and object paths. Use
+Udonge's [shroud, shot timer, and cone](SEMANTIC_HISTORY.md#udonges-waves-govern-two-independent-effects)
+now have names across fighter and object paths. See
+`build/semantic/udonge-waves-*`.
+
+Next, trace Yukari's stored projectile count and release protocol through
+`src/characters/yukari/YukariObjectUpdate.cpp` and the fighter inputs. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

@@ -106,13 +106,13 @@ void Suika::initialize_battle_state()
 void Udonge::initialize_battle_state()
 {
     stage_projection_y_offset = -6.0f;
-    word_7a4 = 0;
+    unknown_7a4 = 0;
     opacity = 255;
-    scale = 1.0f;
+    opacity_scale = 1.0f;
     self_buff_ticks = 0;
-    word_7ac = 0;
-    value_7b0 = 0.0f;
-    word_7ae = 0;
+    bullet_shroud_ticks = 0;
+    cone_half_angle = 0.0f;
+    illusion_shot_ticks = 0;
     self_buff_level = 0.0f;
     CharacterEx::initialize_battle_state();
 }
