@@ -182,9 +182,9 @@ public:
     void reduce_card_gauge(short amount);
     void add_health(short amount);
     void discard_front_hand_entry();
-    void finalize_sequence_entry_45bb10(int index);
+    void set_story_card_banner(int hold_frames);
     void set_opponent(Character *opponent);
-    void copy_action_word_176_to_174();
+    void restore_health_to_max();
     void advance_secondary_event_effect_cycle();
     void update_scripted_input_state();
     void update_input();

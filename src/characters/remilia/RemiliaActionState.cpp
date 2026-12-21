@@ -354,7 +354,7 @@ __forceinline void Remilia::teleport902(float vx, float vy)
 
 __forceinline void Remilia::spell_finish()
 {
-        publish_texture_state(2, -1); copy_action_word_176_to_174(); control_step = 0; control_phase = 1; control_word_1 = 0; control_delay = 0; control_word_0 = 0; dispatch_indexed_event_member(23);
+        publish_texture_state(2, -1); restore_health_to_max(); control_step = 0; control_phase = 1; control_word_1 = 0; control_delay = 0; control_word_0 = 0; dispatch_indexed_event_member(23);
     }
 
 __forceinline void Remilia::ring903(float *p, int count, double step)
@@ -933,7 +933,7 @@ case 740:
     if(sequence_index>=1 && sequence_index<=3){velocity_y-=acceleration_y;if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){select_sequence(4);position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;}}
     if(sequence_index==1 && velocity_y<4.0f)next_sequence_block();
     if(advance_frame_and_dispatch()){set_action(741);facing=-1;}
-    if(entry(1)){velocity_x=static_cast<float>((640.0-position_x)/30.0*facing);velocity_y=15.0f;acceleration_y=1.0f;finalize_sequence_entry_45bb10(-1);story_spell_result_eligible=1;spell_finish();}return;
+    if(entry(1)){velocity_x=static_cast<float>((640.0-position_x)/30.0*facing);velocity_y=15.0f;acceleration_y=1.0f;set_story_card_banner(-1);story_spell_result_eligible=1;spell_finish();}return;
 case 741:
     if(sequence_index>=1 && sequence_index<=3){velocity_y-=acceleration_y;if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){select_sequence(4);position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;}}
     if(sequence_index==1 || sequence_index==2){velocity_y-=acceleration_y;if(velocity_y<0.0f)velocity_y=0.0f;velocity_x=static_cast<float>((640.0-position_x)/20.0*facing);}
@@ -968,7 +968,7 @@ case 741:
     if(advance_frame_and_dispatch()){set_action(741);face_opponent_and_flip_horizontal_velocity();}if(entry(1)){velocity_x=0.0f;velocity_y=15.0f;acceleration_y=0.3f;}return;
 case 770:
     if(advance_frame_and_dispatch())set_action(700);
-    if(!sequence_index && !frame_timer && frame_index==7){story_spell_result_eligible=1;finalize_sequence_entry_45bb10(-1);spell_finish();}return;
+    if(!sequence_index && !frame_timer && frame_index==7){story_spell_result_eligible=1;set_story_card_banner(-1);spell_finish();}return;
 case 795:
     if(!sequence_index){velocity_y=static_cast<float>(velocity_y-static_cast<double>(0.3f));if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){dispatch_indexed_event_member(30);select_sequence(1);position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;}}
     if(advance_frame_and_dispatch())set_action(700);return;

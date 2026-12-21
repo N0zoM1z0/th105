@@ -37,7 +37,7 @@ void CharacterEx::update_shared_state()
 
     if (current_health <= 0 && fighter_category == 2 &&
         current_action >= 50 && current_action <= 149) {
-        finalize_sequence_entry_45bb10(0);
+        set_story_card_banner(0);
         publish_texture_state(0, 0);
     }
 

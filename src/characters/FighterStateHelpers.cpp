@@ -11,7 +11,7 @@ void Character::set_opponent(Character *opponent)
     attack_state.opponent = opponent;
 }
 
-void Character::copy_action_word_176_to_174()
+void Character::restore_health_to_max()
 {
     attack_state.health = attack_state.max_health;
 }

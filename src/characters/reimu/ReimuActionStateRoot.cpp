@@ -10152,9 +10152,9 @@ reimu_complete_action0_619:
             set_action(700);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 7) {
             story_spell_result_eligible = 1;
-            finalize_sequence_entry_45bb10(-1);
+            set_story_card_banner(-1);
             publish_texture_state(6, -1);
-            copy_action_word_176_to_174();
+            restore_health_to_max();
             control_step = 0;
             control_phase = 1;
             control_word_1 = 0;

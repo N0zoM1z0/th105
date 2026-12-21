@@ -205,8 +205,8 @@ void Reimu::finalize_action()
   zero_velocity_acceleration();
  case 797:work_short_0=0;return;
  case 760:
-  zero_velocity_acceleration();work_short_0=0;finalize_sequence_entry_45bb10(-1);story_spell_result_eligible=1;
-  publish_texture_state(6,-1);copy_action_word_176_to_174();dispatch_indexed_event_member(23);return;
+  zero_velocity_acceleration();work_short_0=0;set_story_card_banner(-1);story_spell_result_eligible=1;
+  publish_texture_state(6,-1);restore_health_to_max();dispatch_indexed_event_member(23);return;
  case 798:
   zero_velocity_acceleration();velocity_x=12.0f;work_short_0=0;velocity_y=0;acceleration_y=0.5f;return;
  default:initialize_common_action_entry();return;

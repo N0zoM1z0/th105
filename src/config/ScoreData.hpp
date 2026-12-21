@@ -12,12 +12,12 @@ struct ObservedRecord24 {
     int key_00;
     int difficulty_04;
     int key_08;
-    int sequence_result_count;
+    int story_card_attempts;
     int update_count;
     int maximum_observed;
 
     ObservedRecord24()
-        : sequence_result_count(0), update_count(0), maximum_observed(0) {}
+        : story_card_attempts(0), update_count(0), maximum_observed(0) {}
 };
 
 struct ScoreData {
@@ -47,10 +47,10 @@ struct ScoreData {
     std::map<int, int> character_counts[20];
     std::vector<ObservedRecord24> records[20];
 
-    void record_sequence_result(
-        int range_selector,
-        int key_00,
-        int key_08);
+    void record_story_card_attempt(
+        int player_character,
+        int opponent_character,
+        int record_id);
     void update_observed_record_statistics(
         int range_selector,
         int key_00,

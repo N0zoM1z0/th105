@@ -302,7 +302,7 @@ case 99:
     if(ENTRY(2)) {
         if(fighter_category==2 && hand_count==1 && card()>=16 && card()<=19) select_sequence(4);
         else if(!lost_match) {
-            if(static_cast<signed char>(hand_count)>0 && fighter_category==2 && card()>=248) copy_action_word_176_to_174();
+            if(static_cast<signed char>(hand_count)>0 && fighter_category==2 && card()>=248) restore_health_to_max();
             set_action(199);defeated=0;phase_ready=1;
         }
     }
@@ -1864,7 +1864,7 @@ case 750:
     if(sequence_index==1) {
         if(work_float_4>0.0f)work_float_4=static_cast<float>(work_float_4-1.0);
         if(!sequence_time) {
-            finalize_sequence_entry_45bb10(-1);story_spell_result_eligible=1;set_weather(WEATHER_TENSHI_FINALE,1);copy_action_word_176_to_174();
+            set_story_card_banner(-1);story_spell_result_eligible=1;set_weather(WEATHER_TENSHI_FINALE,1);restore_health_to_max();
             control_phase=1;control_step=0;control_count=0;defeated=0;phase_ready=1;
             control_word_1=0;control_delay=120;control_word_0=0;dispatch_indexed_event_member(23);work_short_3=1;
         }
@@ -1881,9 +1881,9 @@ case 750:
 case 770:
     if(advance_frame_and_dispatch())set_action(700);
     if(sequence_index || frame_timer || frame_index!=7)return;
-    story_spell_result_eligible=1;finalize_sequence_entry_45bb10(-1);
+    story_spell_result_eligible=1;set_story_card_banner(-1);
     if(g_battle_stage==5)announce_weather(WEATHER_RANDOM);else publish_texture_state(2,-1);
-    copy_action_word_176_to_174();control_step=0;control_phase=1;
+    restore_health_to_max();control_step=0;control_phase=1;
     control_word_1=0;control_delay=0;control_word_0=0;dispatch_indexed_event_member(23);
     return;
 case 771:
@@ -1893,9 +1893,9 @@ case 771:
     }
     if(advance_frame_and_dispatch())set_action(700);
     if(ENTRY(1)) {
-        story_spell_result_eligible=1;finalize_sequence_entry_45bb10(-1);
+        story_spell_result_eligible=1;set_story_card_banner(-1);
         if(g_battle_stage==5)announce_weather(WEATHER_RANDOM);
-        copy_action_word_176_to_174();control_step=0;control_phase=1;control_word_1=0;control_delay=0;control_word_0=0;dispatch_indexed_event_member(23);
+        restore_health_to_max();control_step=0;control_phase=1;control_word_1=0;control_delay=0;control_word_0=0;dispatch_indexed_event_member(23);
     }
     return;
 case 780:

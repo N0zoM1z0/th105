@@ -5345,3 +5345,22 @@ timestamp changed in the relocatable image. Eleven original/native cases
 agreed on the signed remainder, branch conditions, facing, action request
 and effect; they supply the threshold and work flag and do not establish
 how a live story encounter arms them.
+
+### Story card presentation records an attempt, not a result
+
+`Character::set_story_card_banner` (`0x0045D110`) passes its argument
+through as the banner's hold duration. An empty hand returns immediately;
+zero hides the banner without restarting the timer or the cut-in. A
+nonzero duration starts the cut-in and copies a nonnegative timer limit;
+`-1` holds the banner until explicitly cleared. `ScoreData` records an
+attempt in the player's existing row for the opponent and card ID only
+in live Story, not during replay. The Result list uses the attempt count
+as its denominator. The separate `restore_health_to_max` (`0x0045B250`)
+copies only the signed 16-bit max HP into current HP.
+
+Twenty-four affected units matched 26 functions, including 19 full switch
+envelopes and the Result list's 125-byte unwind code and 76-byte metadata.
+Both native links passed. All 6,796 normalized bodies and the audited
+branch targets of the 24 affected native roots agreed. Six original/native
+banner cases exercised timer, attempt, replay suppression and texture
+binding; three HP refills preserved the adjacent damage accumulator.

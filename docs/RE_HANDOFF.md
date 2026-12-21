@@ -119,10 +119,12 @@ health kind. The CSV word at `SpellCardRecord+0x1E` is a kind-dependent
 payload: skill group, displayed cost or story HP. It also indexes the
 32-byte table of selected skill IDs. Komachi's expiry check now names
 its signed damage threshold and remaining damage. Base reset is the only
-confirmed threshold writer; `+0x654` is still opaque. Next, separate story
-banner presentation, attempt counting and HP refill from the old
-`finalize_sequence_entry_45bb10` and offset-named helper. The collision
-preparation view still has the SIB constraint below.
+confirmed threshold writer; `+0x654` is still opaque. Story card banners
+now name their hold argument and attempt count; HP refill is a separate
+helper. Next, trace successful-card counts and best remaining time from
+`consume_spell_sequence_entry` through `ObservedRecord24`, persistence,
+and the Result list. The collision preparation view still has the SIB
+constraint below.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

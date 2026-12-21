@@ -30,9 +30,9 @@ void ResultList::populate()
   SpellCardRecord *spell=names.find_local_then_common_spell_record(record.key_08);
   if(spell) {
    char row[1024];
-   if(record.sequence_result_count!=0) {
+   if(record.story_card_attempts!=0) {
     sprintf_s(row,sizeof(row),result_row_format,spell->name.c_str(),
-     reinterpret_cast<char *>(languages+record.difficulty_04),record.update_count,record.sequence_result_count,
+     reinterpret_cast<char *>(languages+record.difficulty_04),record.update_count,record.story_card_attempts,
      record.maximum_observed/60,record.maximum_observed*100/60%100);
     spell_cards.push_back(static_cast<unsigned short>(record.key_08));
    } else {

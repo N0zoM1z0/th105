@@ -36,7 +36,7 @@ void CBattleManagerStory::advance_round_resolution()
         transition_flag = 1;
         if (fighters[0]->round_marks <= 0) {
             fighters[0]->lost_match = 1;
-            fighters[1]->finalize_sequence_entry_45bb10(0);
+            fighters[1]->set_story_card_banner(0);
             fighters[1]->story_time_remaining_frames = -1;
             enter_battle_phase(4);
             return;
