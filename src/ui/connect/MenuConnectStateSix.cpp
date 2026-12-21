@@ -9,7 +9,7 @@ bool CMenuConnect::update_profile_choice()
     switch (select_profile(&selected, &alternate)) {
     case 1:
         if (get_player_slot_record(0)->load_profile(selected.c_str())) {
-            get_player_slot_record(0)->set_profile_color(160, 160, 255);
+            get_player_slot_record(0)->set_name_color(160, 160, 255);
             close_config_menu();
             state = 0;
         }

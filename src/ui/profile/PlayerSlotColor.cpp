@@ -6,7 +6,7 @@ extern "C" const char profile_ui_effect_label[];
 
 namespace th105 {
 
-void PlayerSlotRecord::set_profile_color(
+void PlayerSlotRecord::set_name_color(
     unsigned char red,
     unsigned char green,
     unsigned char blue)
@@ -21,10 +21,10 @@ void PlayerSlotRecord::set_profile_color(
     config.outline = 1;
     text_owner.configure(&config);
 
-    g_title_resource_manager.release_title_resource_handle(texture);
-    texture = g_title_resource_manager.create_text_texture(
+    g_title_resource_manager.release_title_resource_handle(name_texture);
+    name_texture = g_title_resource_manager.create_text_texture(
         display_name.c_str(), &text_owner, 256, 64, 0, 0).value;
-    sprite_004.set_texture(texture, 0, 0, 256, 32);
+    name_sprite.set_texture(name_texture, 0, 0, 256, 32);
 }
 
 } // namespace th105

@@ -28,9 +28,9 @@ void draw_profile_overlay(unsigned char alpha)
     g_profile_overlay_list.CDesignBase::render();
 }
 
-static CSprite *player_profile_sprite(PlayerSlotRecord *player)
+static CSprite *player_name_sprite(PlayerSlotRecord *player)
 {
-    return &player->sprite_004;
+    return &player->name_sprite;
 }
 
 bool __cdecl render_profile_ui_frame()
@@ -55,8 +55,8 @@ bool __cdecl render_profile_ui_frame()
             players[0] = &get_network_session()->sprites[0];
             players[1] = &get_network_session()->sprites[1];
         } else {
-            players[0] = player_profile_sprite(get_player_slot_record(0));
-            players[1] = player_profile_sprite(get_player_slot_record(1));
+            players[0] = player_name_sprite(get_player_slot_record(0));
+            players[1] = player_name_sprite(get_player_slot_record(1));
         }
 
         int index = 0;

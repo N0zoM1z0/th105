@@ -61,7 +61,7 @@ CProfileKeyConfig::CProfileKeyConfig(PlayerSlotRecord *player, int input_slot)
         objects[3]->set_color(0xff808080u);
     }
 
-    player_04->set_profile_color(160, 160, 255);
+    player_04->set_name_color(160, 160, 255);
     guides[0].load(16);
     guides[1].load(17);
     guides[0].visible = true;

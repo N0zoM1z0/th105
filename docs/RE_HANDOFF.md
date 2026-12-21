@@ -57,8 +57,13 @@ and `build/semantic/save-recorded-replay-{exact,eh}.log`.
 the shortened display name. See [the profile-name evidence](SEMANTIC_HISTORY.md#the-player-slot-keeps-a-filename-and-a-display-name)
 and `build/semantic/profile-names-{exact,eh}.log`.
 
-Next, close the slot's name sprite and texture lifetime and trace the two
-saved profile filename slots in `GameConfig`. More broadly, use
+The slot's `name_texture`, `name_sprite` and `set_name_color` now describe
+the same name rendering used by Profile, Select and the battle HUD. See
+[the sprite lifetime evidence](SEMANTIC_HISTORY.md#the-player-slot-owns-the-name-texture-used-by-its-sprite)
+and `build/semantic/profile-name-sprite-*.log`.
+
+Next, trace the two saved filename slots in `GameConfig`, keeping their
+pair/array union lifetime intact. More broadly, use
 `scripts/repo-python scripts/report-semantic-debt.py` to
 select a coherent family, then review weak names, old aliases and stale
 signatures against the source and target. The

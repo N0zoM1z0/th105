@@ -2,10 +2,10 @@
 
 namespace th105 {
 
-void ProfileMenuBaseData::cleanup()
+void PlayerSlotRecord::cleanup()
 {
-    if (texture != 0)
-        g_title_resource_manager.release_texture(texture);
+    if (name_texture != 0)
+        g_title_resource_manager.release_texture(name_texture);
 }
 
 } // namespace th105

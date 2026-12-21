@@ -77,7 +77,7 @@ void Menu::render_profile_player_slot(
 {
     g_profile_player_list.CDesignBase::render_offset(x, y);
     ::CDesignObjectBase *anchor = g_profile_player_anchor;
-    player->sprite_004.render(
+    player->name_sprite.render(
             static_cast<float>(anchor->position_x + 88.0 + x),
             static_cast<float>(anchor->position_y + 10.0 + y));
 }

@@ -5539,3 +5539,18 @@ filename before passing its buffer back into the loader.
 Twelve affected units matched 16 functions, including the loader's
 728/728 bytes. Five cleanup graphs also matched, including load, save, and
 reload. See `build/semantic/profile-names-{exact,eh}.log`.
+
+### The player slot owns the name texture used by its sprite
+
+`PlayerSlotRecord::set_name_color` (`0x00431440`) releases the previous
+texture at +0x00, renders the display name with a white-to-RGB font
+gradient, and binds the new handle to the sprite at +0x04. These are not
+portrait resources. The Profile UI, Select constructors, and battle HUD
+use the same name sprite. Local slot cleanup (`0x00431390`) releases and
+clears the texture handle; the embedded sprite layout is unchanged.
+
+The provider name, callers, and EH relocation now describe the name
+texture operation. Fourteen affected authored units matched 25 functions.
+The separately selected design lifetime unit and the applicable cleanup
+graphs, including the Select constructor's, also matched. See
+`build/semantic/profile-name-sprite-*.{log,json}`.

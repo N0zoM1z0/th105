@@ -39,8 +39,8 @@ CSelect::CSelect()
   player_names[0]=&network->sprites[0];player_names[1]=&network->sprites[1];
   flags=network->score_flags;locked=false;
  } else {
-  player_names[0]=&get_player_slot_record(0)->sprite_004;
-  player_names[1]=&get_player_slot_record(1)->sprite_004;
+  player_names[0]=&get_player_slot_record(0)->name_sprite;
+  player_names[1]=&get_player_slot_record(1)->name_sprite;
   flags=get_score_data()->flags_04;locked=flags==0;
  }
  for(int i=0;i<16;++i) { character_design.bind_object_alt(&slots_5bc[i],i+100);slots_5bc[i]->enabled=true; }

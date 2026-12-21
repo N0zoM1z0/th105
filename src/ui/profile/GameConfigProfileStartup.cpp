@@ -22,8 +22,8 @@ void __cdecl initialize_player_profiles_from_game_config()
         g_player_slot_records[1].save_to_profile("Profile2P.dat");
     }
 
-    g_player_slot_records[0].set_profile_color(160, 160, 255);
-    g_player_slot_records[1].set_profile_color(255, 128, 128);
+    g_player_slot_records[0].set_name_color(160, 160, 255);
+    g_player_slot_records[1].set_name_color(255, 128, 128);
 }
 
 } // namespace th105

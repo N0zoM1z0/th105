@@ -16,7 +16,7 @@ bool CProfileMenu::update_deck_edit()
         PlayerSlotRecord *player =
             reinterpret_cast<PlayerSlotRecord *>(&base_data);
         if (player->load_profile(profile_path)) {
-            player->set_profile_color(160, 160, 255);
+            player->set_name_color(160, 160, 255);
             CProfileCharacterSelect *menu =
                 new CProfileCharacterSelect(player);
             install_menu_object(menu);
@@ -41,7 +41,7 @@ bool CProfileMenu::update_key_config()
             reinterpret_cast<PlayerSlotRecord *>(&base_data);
         if (player->load_profile(profile_path)) {
             dispatch_indexed_event(0x28);
-            player->set_profile_color(160, 160, 255);
+            player->set_name_color(160, 160, 255);
             CProfileKeyConfig *menu = new CProfileKeyConfig(player, -1);
             install_menu_object(menu);
         }

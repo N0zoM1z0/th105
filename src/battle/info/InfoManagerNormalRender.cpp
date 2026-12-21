@@ -51,7 +51,7 @@ void CInfoManagerNormal::render_info()
                     8.0f - shift);
         } else if (get_session_setup_option() != SESSION_REPLAY_PLAYBACK) {
             unsigned name_length = player_slot(0)->display_name.size();
-            player_slot(0)->sprite_004.render(
+            player_slot(0)->name_sprite.render(
                 static_cast<float>(
                     212.0 - static_cast<float>(static_cast<float>(name_length) * 7.0)),
                 8.0f - shift);
@@ -62,7 +62,7 @@ void CInfoManagerNormal::render_info()
         if (get_network_session() != 0) {
             get_network_session()->sprites[1].render(428.0f, 8.0f - shift);
         } else if (get_session_setup_option() != SESSION_REPLAY_PLAYBACK) {
-            player_slot(1)->sprite_004.render(428.0f, 8.0f - shift);
+            player_slot(1)->name_sprite.render(428.0f, 8.0f - shift);
         }
     }
 

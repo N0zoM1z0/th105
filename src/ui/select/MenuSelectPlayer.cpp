@@ -30,10 +30,10 @@ bool CMenuSelect::update_player_assignment()
         if (get_player_slot_record(active_player)->load_profile(
                 profile)) {
             if (active_player == 0)
-                get_player_slot_record(0)->set_profile_color(
+                get_player_slot_record(0)->set_name_color(
                     0xA0, 0xA0, 0xFF);
             else
-                get_player_slot_record(active_player)->set_profile_color(
+                get_player_slot_record(active_player)->set_name_color(
                     0xFF, 0x80, 0x80);
 
             invalidate_selected_input(active_player);

@@ -8,8 +8,8 @@
 namespace th105 {
 
 struct PlayerSlotRecord {
-    DesignTextureHandle texture;
-    CSprite sprite_004;
+    DesignTextureHandle name_texture;
+    CSprite name_sprite;
     std::string profile_filename;
     std::string display_name;
     CInputManagerEx input;
@@ -26,7 +26,7 @@ struct PlayerSlotRecord {
     bool save_to_profile(const char *path);
     bool load_profile(const char *path);
     bool reload_profile();
-    void set_profile_color(unsigned char red, unsigned char green, unsigned char blue);
+    void set_name_color(unsigned char red, unsigned char green, unsigned char blue);
     void select_deck(signed char source);
     std::deque<short> *copy_deck(std::deque<short> *output, int index);
     std::deque<short> *load_default_deck(std::deque<short> *deck, int character);
@@ -40,6 +40,8 @@ typedef PlayerSlotRecord ProfileMenuBaseData;
 extern PlayerSlotRecord g_player_slot_records[2];
 
 typedef char ProfileNameOffsets[
+    offsetof(PlayerSlotRecord, name_texture) == 0x00 &&
+    offsetof(PlayerSlotRecord, name_sprite) == 0x04 &&
     offsetof(PlayerSlotRecord, profile_filename) == 0x98 &&
     offsetof(PlayerSlotRecord, display_name) == 0xb4 ? 1 : -1];
 typedef char ProfileInputOffset[offsetof(PlayerSlotRecord, input) == 0xd0 ? 1 : -1];

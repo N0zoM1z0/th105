@@ -32,7 +32,7 @@ CSelectScenario::CSelectScenario()
         select_character_name_path, &width, &height);
     color_174.set_texture(texture_170, 0, 0, width, 64);
 
-    preview_data = &get_player_slot_record(0)->sprite_004;
+    preview_data = &get_player_slot_record(0)->name_sprite;
 
     scenario_ids.clear();
     long scenario_id = 0;

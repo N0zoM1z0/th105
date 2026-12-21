@@ -16,8 +16,8 @@ void __cdecl initialize_default_player_profiles()
         player2->save_to_profile("Profile2P.dat");
     }
 
-    player1->set_profile_color(160, 160, 255);
-    player2->set_profile_color(255, 128, 128);
+    player1->set_name_color(160, 160, 255);
+    player2->set_name_color(255, 128, 128);
 }
 
 } // namespace th105
