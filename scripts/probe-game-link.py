@@ -209,7 +209,7 @@ battle/fighter/CharacterStageBgmLookup.cpp
 battle/PairEmbeddedMode.cpp
 battle/effects/EventEffectRecordLookup.cpp
 battle/effects/BattleEnvironment.cpp
-battle/fighter/PostSequenceTransition.cpp
+battle/info/InfoManagerTransition.cpp
 battle/spell/SpellRuntime.cpp
 battle/spell/SpellDataRuntime.cpp
 battle/spell/SpellDataShuffle.cpp

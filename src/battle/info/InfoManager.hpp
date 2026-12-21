@@ -23,8 +23,8 @@ struct CInfoManagerBase : ::Environment {
     InfoEffectObject *emit_effect(int effect_id, float x, float y, int facing, int flag);
     // 0x0046EA10: a HUD effect at the screen centre.
     InfoEffectObject *publish_transition_effect(int effect_id);
-    // 0x0046EB00: the current info effect, entering from the right at y.
-    void publish_transition_effect_at(float y);
+    // 0x0046EB00: the current BGM's banner, entering from the right at y.
+    void show_bgm_banner(float y);
 
     InfoEffectManager hud_effects;
     CDesignBase upper;

@@ -7253,3 +7253,28 @@ bodies; both virtual consumers and the inlined HUD store were checked.
 Wine VS COM traces were identical: action 15 at age 30 was followed by
 phase 2 with request 1 at age 31, then request 0 at age 32. See
 `build/semantic/round-start-hud-*`.
+
+### The round intro banner uses the selected BGM path
+
+`initialize_shared_battle_runtime` (`0x00438F50`) registers 23 paths,
+`data/bgm/st00.ogg` through `st22.ogg`, with HUD actions 900–922. The
+lookup is keyed by the selected BGM path, not the stage ID or the
+audio worker's active stream. `current_bgm_path_key` (`0x0043BB90`)
+reads the path published by the BGM request. The existing noncryptographic
+path checksum and the 32-bit key/16-bit action layout are unchanged.
+
+`CInfoManagerBase::show_bgm_banner` (`0x0046EB00`) does nothing for an
+unregistered path. A hit spawns the title effect offscreen at x=2,000,
+with the caller's y: 400 for a normal match's first intro and 480 for
+Story. Tenshi's story action also requests a banner after selecting
+`st06.ogg`. The banner slides in independently of the central round-start
+cue. Both HUD members now live in `src/battle/info/InfoManagerTransition.cpp`.
+
+Six affected units matched ten accepted functions, including Tenshi's
+48,968-byte envelope and all 107 dispatch owners. Bootstrap and both
+phase-entry EH regions matched. The scoped native link retained all
+6,796 normalized bodies and verified the three banner call sites and
+the shared lookup object. In Wine, both images showed `st00.ogg` as
+action 900 and `st01.ogg` as action 901, at y=400. Screenshots show the
+track title beside the separate round cue. Tenshi's caller was checked
+statically. See `build/semantic/bgm-banner-*`.

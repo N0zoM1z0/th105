@@ -3,6 +3,7 @@
 #include "battle/effects/EventEffectStateData.hpp"
 #include "battle/fighter/FighterPhaseContext.hpp"
 #include "battle/SharedBattleRuntime.hpp"
+#include "battle/info/InfoManagerResources.hpp"
 
 #include <string.h>
 #include <utility>
@@ -24,13 +25,13 @@ void __cdecl initialize_shared_battle_runtime()
     g_event_effect_state->initialize_effect_runtime();
 
     char path[260];
-    for (int index = 0; index < 23; ++index) {
-        wsprintfA(path, "data/bgm/st%02d.ogg", index);
-        const unsigned hash = case_insensitive_crc32(
+    for (int track = 0; track < BgmBannerTrackCount; ++track) {
+        wsprintfA(path, "data/bgm/st%02d.ogg", track);
+        const unsigned path_key = case_insensitive_crc32(
             reinterpret_cast<const unsigned char *>(path),
             static_cast<int>(strlen(path)));
-        g_info_effect_lookup_map.insert(
-            std::make_pair(hash, static_cast<unsigned short>(index + 900)));
+        g_bgm_banner_actions.insert(
+            std::make_pair(path_key, static_cast<unsigned short>(track + FirstBgmBannerAction)));
     }
 }
 

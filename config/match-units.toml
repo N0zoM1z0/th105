@@ -1018,7 +1018,7 @@ symbol_base = "?enter_battle_phase@CBattleManagerStory@th105@@UAEXH@Z"
 rel32_targets = [
   "?reset_fighter_round_counters@th105@@YIXPAVCharacter@1@@Z=0x0045F610",
   "?publish_transition_effect@CInfoManagerBase@th105@@QAEPAVInfoEffectObject@@H@Z=0x0046EA10",
-  "?publish_transition_effect_at@CInfoManagerBase@th105@@QAEXM@Z=0x0046EB00",
+  "?show_bgm_banner@CInfoManagerBase@th105@@QAEXM@Z=0x0046EB00",
   "?consume_transition_code@BattlePhaseBlock@th105@@QAEHXZ=0x0045A360",
   "?start_async_engine_scene_load@th105@@YAEH@Z=0x0043B840",
   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z=0x00401DC0",
@@ -5503,7 +5503,7 @@ dir32_targets = ["?g_info_manager@th105@@3PAUCInfoManagerBase@1@A=?g_info_manage
 
 [units.cross-v106a-post-sequence-transition]
 kind = "probe"
-source = "src/battle/fighter/PostSequenceTransition.cpp"
+source = "src/battle/info/InfoManagerTransition.cpp"
 object = "build/match-units/CrossV106a_PostSequenceTransition.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -5519,14 +5519,14 @@ dir32_targets = [
 
 [[units.cross-v106a-post-sequence-transition.functions]]
 address = "0x0046EB00"
-symbol_base = "publish_transition_effect_at"
+symbol_base = "?show_bgm_banner@CInfoManagerBase@th105@@QAEXM@Z"
 rel32_targets = [
-  "?current_info_effect_key@th105@@YAIXZ=0x0043BB90",
+  "?current_bgm_path_key@th105@@YAIXZ=0x0043BB90",
   "?find@?$_Tree@V?$_Tmap_traits@IGU?$less@I@std@@V?$allocator@U?$pair@$$CBIG@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0046EA60",
   "_invalid_parameter_noinfo=0x0068A143",
 ]
 dir32_targets = [
-  "?g_info_effect_lookup_map@th105@@3V?$map@IGU?$less@I@std@@V?$allocator@U?$pair@$$CBIG@std@@@2@@std@@A=?g_info_effect_lookup_map@th105@@3V?$map@IGU?$less@I@std@@V?$allocator@U?$pair@$$CBIG@std@@@2@@std@@A",
+  "?g_bgm_banner_actions@th105@@3V?$map@IGU?$less@I@std@@V?$allocator@U?$pair@$$CBIG@std@@@2@@std@@A=?g_bgm_banner_actions@th105@@3V?$map@IGU?$less@I@std@@V?$allocator@U?$pair@$$CBIG@std@@@2@@std@@A",
   "__real@44fa0000=__real@44fa0000",
 ]
 
@@ -8999,7 +8999,7 @@ symbol_base = "?enter_battle_phase@CBattleManager@th105@@UAEXH@Z"
 rel32_targets = [
   "?reset_fighter_round_counters@th105@@YIXPAVCharacter@1@@Z=0x0045F610",
   "?publish_transition_effect@CInfoManagerBase@th105@@QAEPAVInfoEffectObject@@H@Z=0x0046EA10",
-  "?publish_transition_effect_at@CInfoManagerBase@th105@@QAEXM@Z=0x0046EB00",
+  "?show_bgm_banner@CInfoManagerBase@th105@@QAEXM@Z=0x0046EB00",
   "?begin_win_quote@CBattleManager@th105@@QAEXXZ=0x004724E0",
   "??2@YAPAXI@Z=0x00689DCB",
   "??0CMenuEnd@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00445100",
@@ -12137,7 +12137,7 @@ dir32_targets = [
 
 [[units.cross-v106a-bgm-playback.functions]]
 address = "0x0043BB90"
-symbol_base = "?current_info_effect_key@th105@@YAIXZ"
+symbol_base = "?current_bgm_path_key@th105@@YAIXZ"
 rel32_targets = ["?case_insensitive_crc32@th105@@YAIPBEH@Z=0x00406930"]
 dir32_targets = [
   "?g_bgm_source_path@th105@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A+0x4=g_bgm_source_path_zero_fields",
@@ -13497,7 +13497,7 @@ dir32_targets = [
   "?g_event_effect_state@th105@@3PAUEventEffectStateData@1@A=?g_event_effect_state@th105@@3PAUEventEffectStateView@1@A",
   "?g_battle_effect_pool@th105@@3PAV?$CEffectManager@VEffectObject@@@@A=?g_battle_effect_pool@th105@@3PAV?$CEffectManager@VEffectObject@@@@A",
   "?g_practice_settings@th105@@3PAUPracticeSettings@1@A=?g_practice_settings@th105@@3PAUPracticeSettings@1@A",
-  "?g_info_effect_lookup_map@th105@@3V?$map@IGU?$less@I@std@@V?$allocator@U?$pair@$$CBIG@std@@@2@@std@@A=?g_info_effect_lookup_map@th105@@3V?$map@IGU?$less@I@std@@V?$allocator@U?$pair@$$CBIG@std@@@2@@std@@A",
+  "?g_bgm_banner_actions@th105@@3V?$map@IGU?$less@I@std@@V?$allocator@U?$pair@$$CBIG@std@@@2@@std@@A=?g_bgm_banner_actions@th105@@3V?$map@IGU?$less@I@std@@V?$allocator@U?$pair@$$CBIG@std@@@2@@std@@A",
   "__imp__wsprintfA=__imp__wsprintfA",
   "??_C@_0BH@JBCJGMGH@data?1effect?1effect?4pat?$AA@=??_C@_0BH@JBCJGMGH@data?1effect?1effect?4pat?$AA@",
   "??_C@_0BE@KBOJKDGH@data?1bgm?1st?$CF02d?4ogg?$AA@=_arcade_bgm_path_format",
@@ -25278,7 +25278,7 @@ notes = "Canonical JP1.06a Tenshi Fighter +0x28 root:47784 physical/47777 owned 
 
 [[units.exact-first-tenshi-action-state.functions]]
 address = "0x0063D3E0"
-symbol_base = "Tenshi_update_slot_28"
+symbol_base = "?update_slot_28@Tenshi@@UAEXXZ"
 rel32_targets = [
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
     "?announce_weather@Environment@@QAEXH@Z=0x00434E90",
@@ -25317,7 +25317,7 @@ rel32_targets = [
     "?set_background_offset@Environment@@QAEPAUBattleObjectManager@th105@@MM@Z=0x00434E10",
     "?start_scene_fade_out@th105@@YAXIH@Z=0x0043B240",
     "_play_bgm=0x0043CF80",
-    "?publish_transition_effect_at@CInfoManagerBase@th105@@QAEXM@Z=0x0046EB00",
+    "?show_bgm_banner@CInfoManagerBase@th105@@QAEXM@Z=0x0046EB00",
     "?set_story_card_banner@Character@th105@@QAEXH@Z=0x0045D110",
     "?set_weather@Environment@@QAEXHE@Z=0x00435CE0",
     "?force_camera_center_x@Character@th105@@QAEDDM@Z=0x00476AB0",

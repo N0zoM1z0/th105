@@ -84,7 +84,6 @@ typedef char PracticeSettingsOptions[
 
 extern PracticeSettings *g_practice_settings;
 extern CEffectManager<EffectObject> *g_battle_effect_pool;
-extern std::map<unsigned int, unsigned short> g_info_effect_lookup_map;
 
 void initialize_shared_battle_runtime();
 void destroy_shared_battle_runtime();

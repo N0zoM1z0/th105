@@ -191,9 +191,14 @@ now names the one-frame request at `CBattleManagerBase+0x08`. The live
 normal match trace follows the intro cue into active play. See
 `build/semantic/round-start-hud-*`.
 
-Next, trace the round intro's offscreen HUD effect from the selected BGM
-path through the lookup built by `initialize_shared_battle_runtime`.
-Distinguish it from the central HUD cue that actually starts the round.
+[BGM banners](SEMANTIC_HISTORY.md#the-round-intro-banner-uses-the-selected-bgm-path)
+now name the path lookup and HUD owner separately from the round-start
+cue. Two Wine stage transitions matched the track labels and banner
+positions. See `build/semantic/bgm-banner-*`.
+
+Next, trace `Environment::set_stage_music` through the background manager
+and stage event state. Its callers separately choose or load a BGM;
+verify both forwarded arguments before replacing the misleading name.
 Use [the semantic index](SEMANTIC_INDEX.md) and
 [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
 for remaining repository-wide review.

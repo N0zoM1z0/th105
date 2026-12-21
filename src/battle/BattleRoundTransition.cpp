@@ -32,7 +32,7 @@ void CBattleManagerStory::enter_battle_phase(int phase)
         reset_fighter_round_counters(fighters[0]);
         reset_fighter_round_counters(fighters[1]);
         info_manager->publish_transition_effect(InfoEffectObject::StoryRoundIntro);
-        info_manager->publish_transition_effect_at(480.0f);
+        info_manager->show_bgm_banner(480.0f);
         break;
     case 2:
         fighters[0]->phase_ready = 0;

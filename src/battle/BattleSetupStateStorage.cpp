@@ -15,7 +15,7 @@ BattleCamera g_battle_camera;
 FighterPhaseContext *g_fighter_phase_context;
 PracticeSettings *g_practice_settings;
 CEffectManager<EffectObject> *g_battle_effect_pool;
-std::map<unsigned int, unsigned short> g_info_effect_lookup_map;
+BgmBannerActionMap g_bgm_banner_actions;
 BattleObjectManager *g_battle_object_manager;
 EventEffectStateData *g_event_effect_state;
 CInfoManagerBase *g_info_manager;

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <map>
 #include <stddef.h>
 #include "battle/effects/EffectManager.hpp"
 #include "ui/design/DesignBaseLifetime.hpp"
@@ -11,6 +12,11 @@ namespace th105 {
 class Character;
 
 typedef CEffectManager<InfoEffectObject> InfoEffectManager;
+
+// Track banners for data/bgm/st00.ogg through st22.ogg, keyed by path.
+enum { FirstBgmBannerAction = 900, BgmBannerTrackCount = 23 };
+typedef std::map<unsigned int, unsigned short> BgmBannerActionMap;
+extern BgmBannerActionMap g_bgm_banner_actions;
 
 struct PlayerInfoPanel {
     PlayerInfoPanel();

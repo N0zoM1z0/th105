@@ -15,7 +15,7 @@ unsigned __cdecl case_insensitive_crc32(
     const unsigned char *bytes,
     int length);
 
-unsigned __cdecl current_info_effect_key()
+unsigned int __cdecl current_bgm_path_key()
 {
     return case_insensitive_crc32(
         reinterpret_cast<const unsigned char *>(g_bgm_source_path.c_str()),
