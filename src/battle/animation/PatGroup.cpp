@@ -5,8 +5,8 @@ namespace th105 {
 PatGroup::PatGroup()
 {
     records.clear();
-    field_10 = 0;
-    field_12 = 0;
+    command_gate_or_clash_value = 0;
+    clash_rank = 0;
 }
 
 PatGroup::~PatGroup()

@@ -124,7 +124,7 @@ void Character::set_action_and_finalize_command(
 short Character::lookup_command_gate_value(short command_key)
 {
     int const signed_command_key = command_key;
-    return attack_state.action_tree->find(signed_command_key)->second->field_10;
+    return attack_state.action_tree->find(signed_command_key)->second->command_gate_or_clash_value;
 }
 
 unsigned char Character::try_dispatch_threshold_gated_actions_208_210(
@@ -356,7 +356,7 @@ unsigned char Character::try_use_skill_or_system_card(
 {
     PatGroup *found = attack_state.action_tree->find(FIGHTER_USE_SKILL_CARD)->second;
 
-    if (window_value <= found->field_10 &&
+    if (window_value <= found->command_gate_or_clash_value &&
         (&hand[0])->record_id >= SKILL_CARD_FIRST_ID &&
         (&hand[0])->record_id <= SKILL_CARD_LAST_ID) {
         short const state = current_action;
@@ -370,7 +370,7 @@ unsigned char Character::try_use_skill_or_system_card(
 
     found = attack_state.action_tree->find(FIGHTER_USE_WEATHER_CARD)->second;
 
-    if (window_value <= found->field_10 &&
+    if (window_value <= found->command_gate_or_clash_value &&
         (&hand[0])->record_id == SYSTEM_CARD_WEATHER) {
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||
@@ -383,7 +383,7 @@ unsigned char Character::try_use_skill_or_system_card(
 
     found = attack_state.action_tree->find(FIGHTER_USE_SPIRITUAL_STRIKE_CARD)->second;
 
-    if (window_value <= found->field_10 &&
+    if (window_value <= found->command_gate_or_clash_value &&
         (&hand[0])->record_id == SYSTEM_CARD_SPIRITUAL_STRIKE) {
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != 3) ||

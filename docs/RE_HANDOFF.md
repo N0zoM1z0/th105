@@ -30,8 +30,12 @@ and `build/semantic/story-score-*`. The [semantic index](SEMANTIC_INDEX.md)
 links earlier roster and selection batches. The selection-to-battle run is in
 `build/semantic/select-character-smoke/`.
 
-Next, review the remaining PAT group fields and the fighter/effect
-loader protocols. Use
+Both PAT loaders now name block and alias entries. Fighter group words
+follow their [command and clash consumers](SEMANTIC_HISTORY.md#pat-action-chains-keep-command-gates-and-clash-ranks-distinct).
+Both loaders' owned EH regions matched in `build/semantic/pat-gates-*`.
+
+Next, trace the shared PAT frame render payload through the loaders,
+sprite frame setup, and draw path. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

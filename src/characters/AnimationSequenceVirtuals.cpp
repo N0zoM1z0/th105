@@ -52,15 +52,15 @@ void AttackObject::previous_sequence_frame()
 unsigned char AttackObject::next_sequence_block()
 {
     AnimationSequenceBlock *block = attack_state.sequence_block;
-    if (block->next != 0) {
+    if (block->next_block != 0) {
         ++sequence_index;
         sequence_time = 0;
-        attack_state.sequence_block = block->next;
+        attack_state.sequence_block = block->next_block;
     }
     block = attack_state.sequence_block;
     sequence_frame_count = static_cast<short>(block->records.size());
     set_sequence_frame(0);
-    if (attack_state.sequence_block->previous_18 == 0) {
+    if (attack_state.sequence_block->previous_block == 0) {
         sequence_index = 0;
         sequence_time = 0;
         return 1;
@@ -71,10 +71,10 @@ unsigned char AttackObject::next_sequence_block()
 void AttackObject::previous_sequence_block()
 {
     AnimationSequenceBlock *block = attack_state.sequence_block;
-    if (block->previous_18 != 0) {
+    if (block->previous_block != 0) {
         --sequence_index;
         sequence_time = 0;
-        attack_state.sequence_block = block->previous_18;
+        attack_state.sequence_block = block->previous_block;
     }
     block = attack_state.sequence_block;
     sequence_frame_count = static_cast<short>(block->records.size());
@@ -90,7 +90,7 @@ void AttackObject::select_sequence(short sequence)
     sequence_time = 0;
     while (sequence != 0) {
         --sequence;
-        attack_state.sequence_block = attack_state.sequence_block->next;
+        attack_state.sequence_block = attack_state.sequence_block->next_block;
     }
     AnimationSequenceBlock *const block = attack_state.sequence_block;
     sequence_frame_count = static_cast<short>(block->records.size());

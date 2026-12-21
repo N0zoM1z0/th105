@@ -12,8 +12,8 @@ struct EffectResourceGroup {
     // Nonzero suppresses the frame-wrap signal used for automatic block advance.
     // Frames still wrap, and explicit block selection remains possible.
     unsigned char suppress_wrap_signal;
-    EffectResourceGroup *previous_18;
-    EffectResourceGroup *next;
+    EffectResourceGroup *previous_block;
+    EffectResourceGroup *next_block;
 };
 typedef char effect_group_size[sizeof(EffectResourceGroup) == 0x20 ? 1 : -1];
 

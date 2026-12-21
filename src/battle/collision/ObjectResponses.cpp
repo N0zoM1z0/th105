@@ -59,25 +59,25 @@ void CBattleManagerBase::resolve_group_b_object_clash(
         return;
     }
 
-    short left_value_12 = left->attack_state.prepared_sequence->field_12;
-    if (left_value_12 != 0) {
-        short right_value_12 = right->attack_state.prepared_sequence->field_12;
-        if (left_value_12 == right_value_12) {
+    short left_clash_rank = left->attack_state.prepared_sequence->clash_rank;
+    if (left_clash_rank != 0) {
+        short right_clash_rank = right->attack_state.prepared_sequence->clash_rank;
+        if (left_clash_rank == right_clash_rank) {
             left->attack_state.collision_result = 4;
             left->attack_state.remaining_hits = left->attack_state.prepared_remaining_hits - 1;
             right->attack_state.collision_result = 4;
             right->attack_state.remaining_hits = right->attack_state.prepared_remaining_hits - 1;
-        } else if (left_value_12 < right_value_12) {
+        } else if (left_clash_rank < right_clash_rank) {
             left->attack_state.collision_result = 4;
             left->attack_state.remaining_hits = left->attack_state.prepared_remaining_hits - 1;
             right->attack_state.remaining_hits = right->attack_state.prepared_remaining_hits - 1;
             right->attack_state.collision_result = 8;
-        } else if (right_value_12 != 0) {
+        } else if (right_clash_rank != 0) {
             left->attack_state.collision_result = 8;
             left->attack_state.remaining_hits = left->attack_state.prepared_remaining_hits - 1;
             right->attack_state.collision_result = 4;
             right->attack_state.remaining_hits = right->attack_state.prepared_remaining_hits - 1;
-        } else if (left_value_12 < right->attack_state.prepared_sequence->field_10) {
+        } else if (left_clash_rank < right->attack_state.prepared_sequence->command_gate_or_clash_value) {
             // Observed 1.06a cross-source slot; this branch is asymmetric.
             left->attack_state.collision_result = 4;
             left->attack_state.remaining_hits = right->attack_state.prepared_remaining_hits - 1;
@@ -88,9 +88,9 @@ void CBattleManagerBase::resolve_group_b_object_clash(
             right->attack_state.remaining_hits = right->attack_state.prepared_remaining_hits - 1;
         }
     } else {
-        PatGroup *right_frame = right->attack_state.prepared_sequence;
-        if (right_frame->field_12 != 0) {
-            if (right_frame->field_10 < 0) {
+        PatGroup *right_sequence = right->attack_state.prepared_sequence;
+        if (right_sequence->clash_rank != 0) {
+            if (right_sequence->command_gate_or_clash_value < 0) {
                 right->attack_state.remaining_hits = right->attack_state.prepared_remaining_hits - 1;
                 right->attack_state.collision_result = 4;
             } else {
@@ -100,11 +100,11 @@ void CBattleManagerBase::resolve_group_b_object_clash(
                 right->attack_state.remaining_hits = right->attack_state.prepared_remaining_hits - 1;
             }
         } else {
-            short left_value_10 = left->attack_state.prepared_sequence->field_10;
-            if (left_value_10 > right_frame->field_10) {
+            short left_fallback_clash_value = left->attack_state.prepared_sequence->command_gate_or_clash_value;
+            if (left_fallback_clash_value > right_sequence->command_gate_or_clash_value) {
                 right->attack_state.remaining_hits = right->attack_state.prepared_remaining_hits - 1;
                 right->attack_state.collision_result = 4;
-            } else if (left_value_10 < right_frame->field_10) {
+            } else if (left_fallback_clash_value < right_sequence->command_gate_or_clash_value) {
                 left->attack_state.collision_result = 4;
                 left->attack_state.remaining_hits = left->attack_state.prepared_remaining_hits - 1;
             } else {

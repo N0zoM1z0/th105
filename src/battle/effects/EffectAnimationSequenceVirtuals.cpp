@@ -37,15 +37,15 @@ void EffectObjectBase::previous_sequence_frame()
 unsigned char EffectObjectBase::next_sequence_block()
 {
     EffectResourceGroup *block = sequence_block;
-    if (block->next != 0) {
+    if (block->next_block != 0) {
         ++sequence_index;
         sequence_time = 0;
-        sequence_block = block->next;
+        sequence_block = block->next_block;
     }
     block = sequence_block;
     sequence_frame_count = static_cast<short>(block->frames.size());
     set_sequence_frame(0);
-    if (sequence_block->previous_18 == 0) {
+    if (sequence_block->previous_block == 0) {
         sequence_index = 0;
         sequence_time = 0;
         return 1;
@@ -56,10 +56,10 @@ unsigned char EffectObjectBase::next_sequence_block()
 void EffectObjectBase::previous_sequence_block()
 {
     EffectResourceGroup *block = sequence_block;
-    if (block->previous_18 != 0) {
+    if (block->previous_block != 0) {
         --sequence_index;
         sequence_time = 0;
-        sequence_block = block->previous_18;
+        sequence_block = block->previous_block;
     }
     block = sequence_block;
     sequence_frame_count = static_cast<short>(block->frames.size());
@@ -74,7 +74,7 @@ void EffectObjectBase::select_sequence(short sequence)
     sequence_time = 0;
     while (sequence != 0) {
         --sequence;
-        sequence_block = sequence_block->next;
+        sequence_block = sequence_block->next_block;
     }
     EffectResourceGroup *const block = sequence_block;
     sequence_frame_count = static_cast<short>(block->frames.size());

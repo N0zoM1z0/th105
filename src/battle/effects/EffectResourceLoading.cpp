@@ -49,16 +49,16 @@ void CEffectManager<ObjectType>::load_effect_resource(const char *path)
         int key;
         read_file_buffer(file.reader, &key, 4);
         switch (key) {
-        case -2: {
+        case PAT_APPEND_SEQUENCE_BLOCK: {
             EffectResourceGroup *previous = &owned.back();
             owned.push_back(EffectResourceGroup());
             current = &owned.back();
-            previous->next = current;
-            current->next = chain_root;
-            current->previous_18 = previous;
+            previous->next_block = current;
+            current->next_block = chain_root;
+            current->previous_block = previous;
             break;
         }
-        case -1: {
+        case PAT_ACTION_ALIAS: {
             int alias_key;
             int target_key;
             read_file_buffer(file.reader, &alias_key, 4);
@@ -73,8 +73,8 @@ void CEffectManager<ObjectType>::load_effect_resource(const char *path)
                 lookup.erase(found);
             owned.push_back(EffectResourceGroup());
             current = &owned.back();
-            current->previous_18 = 0;
-            current->next = current;
+            current->previous_block = 0;
+            current->next_block = current;
             chain_root = current;
             lookup.insert(std::pair<int, EffectResourceGroup *>(key, current));
             break;

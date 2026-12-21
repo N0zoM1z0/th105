@@ -95,16 +95,16 @@ void Character::load_pat_data_and_palette_resources()
         int key;
         read_file_buffer(file.reader, &key, 4);
         switch (key) {
-        case -2: {
+        case PAT_APPEND_SEQUENCE_BLOCK: {
             PatGroup *previous = &groups_65c.back();
             groups_65c.push_back(PatGroup());
             current = &checked_last_pat_group(groups_65c);
-            previous->next = current;
-            current->next = chain_root;
-            current->previous_18 = previous;
+            previous->next_block = current;
+            current->next_block = chain_root;
+            current->previous_block = previous;
             break;
         }
-        case -1: {
+        case PAT_ACTION_ALIAS: {
             int alias_key;
             int target_key;
             read_file_buffer(file.reader, &alias_key, 4);
@@ -119,16 +119,16 @@ void Character::load_pat_data_and_palette_resources()
                 attack_state.action_tree->erase(found);
             groups_65c.push_back(PatGroup());
             current = &checked_last_pat_group(groups_65c);
-            current->previous_18 = 0;
-            current->next = current;
+            current->previous_block = 0;
+            current->next_block = current;
             chain_root = current;
             attack_state.action_tree->insert(std::pair<int, PatGroup *>(key, current));
             break;
         }
         }
 
-        read_file_buffer(file.reader, &current->field_10, 2);
-        read_file_buffer(file.reader, &current->field_12, 2);
+        read_file_buffer(file.reader, &current->command_gate_or_clash_value, 2);
+        read_file_buffer(file.reader, &current->clash_rank, 2);
         read_file_buffer(file.reader, &current->suppress_wrap_signal, 1);
         int frame_count;
         read_file_buffer(file.reader, &frame_count, 4);

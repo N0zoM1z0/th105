@@ -6017,3 +6017,22 @@ Fourteen affected exact units matched 19 functions. Constructor EH
 matched for both CSelect and CNetworkBase. The scoped native relink
 also included the preceding scenario selector changes and found no
 unmatched function bodies. See `build/semantic/story-score-*`.
+
+### PAT action chains keep command gates and clash ranks distinct
+
+The fighter and effect loaders interpret key -2 as an appended sequence
+block and -1 as an action alias. An appended block points back to the
+chain root through its next link, but the root's previous link is null.
+Both loaders resolve deferred aliases in reverse insertion order; the
+fighter loader retains its existing checked deque reads.
+
+In fighter records, `0x00493D40` reads the signed +0x10 word as the
+command-window limit. The object clash at `0x0046CA80` compares the
+separate signed +0x12 ranks and also uses +0x10 in zero-rank paths.
+The first word therefore keeps both roles in its name. In particular,
+the asymmetric branch still uses the other object's prepared hit count.
+
+Nine affected units matched 36 functions, including both loaders and
+the command, clash, and sequence consumers. The fighter's remote EH
+regions and the effect loader's 112 code and 84 metadata bytes matched.
+See `build/semantic/pat-gates-*`.

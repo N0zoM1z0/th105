@@ -5,6 +5,12 @@
 
 namespace th105 {
 
+// Negative keys in the fighter and effect PAT action streams.
+enum PatActionEntryKey {
+    PAT_APPEND_SEQUENCE_BLOCK = -2,
+    PAT_ACTION_ALIAS = -1
+};
+
 // Neutral source-facing layouts recovered from 0x00460B50.  Names describe
 // ownership and storage only; the original .pat field terminology is unknown.
 
@@ -154,14 +160,16 @@ public:
 
 struct PatGroup {
     std::vector<PatRecord88> records;
-    short field_10;
-    short field_12;
+    // Command records use this as a window limit; object clashes also
+    // compare it when one or both operands have no clash rank.
+    short command_gate_or_clash_value;
+    short clash_rank;
     // Nonzero suppresses the frame-wrap signal used for automatic block advance.
     // Frames still wrap, and explicit block selection remains possible.
     unsigned char suppress_wrap_signal;
     // 0x15..0x17 are natural alignment padding; current copy construction does not copy them.
-    PatGroup *previous_18;
-    PatGroup *next; // The last block can link back to the chain root.
+    PatGroup *previous_block; // Null on the root.
+    PatGroup *next_block;     // The last block can link back to the root.
 
     PatGroup();
     ~PatGroup();
@@ -180,9 +188,11 @@ int PatGroup_resize_records(PatGroup *self, int count, void *source);
 
 typedef char PatGroup_size_must_be_0x20[
     sizeof(PatGroup) == 0x20 ? 1 : -1];
-typedef char PatGroup_gate_word_offset[offsetof(PatGroup, field_10) == 0x10 ? 1 : -1];
+typedef char PatGroupCommandAndClashOffsets[
+    offsetof(PatGroup, command_gate_or_clash_value) == 0x10 &&
+    offsetof(PatGroup, clash_rank) == 0x12 ? 1 : -1];
 typedef char PatGroup_links_must_begin_at_0x18[
-    offsetof(PatGroup, previous_18) == 0x18 ? 1 : -1];
+    offsetof(PatGroup, previous_block) == 0x18 ? 1 : -1];
 typedef char PatOptionalModePayload20_size_must_be_0x20[
     sizeof(PatOptionalModePayload20) == 0x20 ? 1 : -1];
 typedef char FrameData_size_must_be_0x1c[
