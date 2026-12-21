@@ -124,9 +124,9 @@ public:
     FighterPhaseRenderState render_history;
     unsigned char field_688;
     unsigned char unknown_689[3];
-    std::deque<unsigned> textures_68c;
-    short texture_state_duration;
-    signed char texture_index;
+    std::deque<unsigned> spell_background_handles;
+    short spell_overlay_ticks; // Positive values tick down; -1 stays active.
+    signed char spell_background_index;
     unsigned char byte_6a3;
     float body_overlap_x;
     float body_overlap_y;
@@ -176,7 +176,7 @@ public:
         const unsigned *words, int word_count);
     void face_opponent_and_flip_horizontal_velocity();
     unsigned char resolve_stage_surface_landing_transition();
-    void publish_texture_state(signed char texture_index, short duration);
+    void publish_texture_state(signed char spell_background_index, short duration);
     void consume_spirit(short amount, int floor_value);
     void add_card_gauge(short amount);
     void reduce_card_gauge(short amount);
@@ -290,7 +290,9 @@ TH105_CHARACTER_OFFSET(skill_levels, 0x604);
 TH105_CHARACTER_OFFSET(object_manager, 0x658);
 TH105_CHARACTER_OFFSET(groups_65c, 0x65c);
 TH105_CHARACTER_OFFSET(render_history, 0x674);
-TH105_CHARACTER_OFFSET(textures_68c, 0x68c);
+TH105_CHARACTER_OFFSET(spell_background_handles, 0x68c);
+TH105_CHARACTER_OFFSET(spell_overlay_ticks, 0x6a0);
+TH105_CHARACTER_OFFSET(spell_background_index, 0x6a2);
 TH105_CHARACTER_OFFSET(history_710, 0x710);
 TH105_CHARACTER_OFFSET(fighter_category, 0x72c);
 #undef TH105_CHARACTER_OFFSET

@@ -81,9 +81,13 @@ The [battle screen overlay](SEMANTIC_HISTORY.md#the-battle-overlay-samples-two-f
 now names its texture slots, UV pairs and transparency. See
 `build/semantic/battle-overlay-*`.
 
-Next, trace the fighter overlay resource deque at `Character+0x68C`
-through `FighterResourceInitialization.cpp`, its publisher and cleanup.
-Keep the checked deque index boundary when testing a more specific type. Use
+[Fighter spell backgrounds](SEMANTIC_HISTORY.md#fighters-own-spell-background-handles-and-a-signed-overlay-timer)
+now name the resource deque, signed index, and timer. The scoped native
+link also covers the stage/overlay changes. The original and rebuilt
+spell replay traces are in `build/semantic/spell-overlay-smoke/`.
+
+Next, trace the reusable voice entries in `src/audio/WaveHandlePool.cpp`
+from acquisition and playback through reset and release. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

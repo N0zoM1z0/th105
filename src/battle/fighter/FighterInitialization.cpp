@@ -146,7 +146,7 @@ void Character::initialize_battle_state()
     spirit_regen_delay = 0;
     combo_rate = 1.0f;
     orb_repair = 0;
-    texture_state_duration = 0;
+    spell_overlay_ticks = 0;
     attack_multiplier = 1.0f;
     combo_hits = 0;
     damage_taken_multiplier = 1.0f;
@@ -206,7 +206,7 @@ void Character::initialize_battle_state()
         SpellCardRecord *record =
             lookup->find_local_then_common_spell_record(first_id);
         attack_state.health = attack_state.max_health = record->kind_payload;
-        texture_index = 0;
+        spell_background_index = 0;
 
         front = checked_front_sequence_slot(&hand);
         if (front->record_id < 200) {
@@ -227,7 +227,7 @@ void Character::initialize_battle_state()
     hand_size = 5;
     hand_count = 0;
     hand.clear();
-    texture_index = 0;
+    spell_background_index = 0;
     story_time_remaining_frames = -1;
     story_time_limit_frames = -1;
 }

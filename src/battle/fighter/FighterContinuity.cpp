@@ -127,9 +127,9 @@ void __fastcall decrement_fighter_timers_and_cleanup(Character *fighter)
         return;
     }
 
-    short const texture_frames = fighter->texture_state_duration;
-    if (texture_frames > 0) {
-        fighter->texture_state_duration = texture_frames - 1;
+    short const overlay_ticks = fighter->spell_overlay_ticks;
+    if (overlay_ticks > 0) {
+        fighter->spell_overlay_ticks = overlay_ticks - 1;
     }
     if (fighter->hit_reaction_points != 0) {
         --fighter->hit_reaction_points;

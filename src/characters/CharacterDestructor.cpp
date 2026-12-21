@@ -14,9 +14,9 @@ Character::~Character()
     for (unsigned i = 0; i < texture_handles->size(); ++i)
         g_title_resource_manager.release_title_resource_handle(texture_handles->at(i));
     texture_handles->clear();
-    for (unsigned i = 0; i < textures_68c.size(); ++i)
-        g_title_resource_manager.release_title_resource_handle(textures_68c.at(i));
-    textures_68c.clear();
+    for (unsigned i = 0; i < spell_background_handles.size(); ++i)
+        g_title_resource_manager.release_title_resource_handle(spell_background_handles.at(i));
+    spell_background_handles.clear();
     g_title_resource_manager.release_title_resource_handle(face_texture.value);
     AttackObjectState *state = &attack_state;
     for (unsigned i = 0; i < 64; ++i)

@@ -113,7 +113,7 @@ void Character::initialize_fighter_spell_resources()
         if (loaded_handle.value == 0) {
             break;
         }
-        textures_68c.push_back(loaded_handle.value);
+        spell_background_handles.push_back(loaded_handle.value);
     }
 
     cut_in.load(character_key_330, static_cast<signed char>(player_index));

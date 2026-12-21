@@ -6254,3 +6254,28 @@ of the inverse transparency, rounded down; 255 skips the draw.
 
 Five affected units matched all 14 functions. See
 `build/semantic/battle-overlay-*`.
+
+### Fighters own spell background handles and a signed overlay timer
+
+The loader at `0x00463070` appends handles from
+`back/spell%03d.bmp` to `Character+0x68C` until the first missing
+texture, up to ten. The publisher at `0x0045F560` reads the same
+deque through the checked index helper at `0x0042D1B0`. It copies
+the handle to the battle overlay, not ownership of the resource.
+The destructor at `0x00462CE0` releases the handles and clears the
+deque. The shared checked helper supports keeping the existing
+unsigned DWORD element type.
+
+The signed index at +0x6A2 is separate from the signed timer at
++0x6A0. Positive timers decrement only when fighter timers run.
+A story request of -1 stays active instead of counting down.
+The round reset clears the timer.
+
+Eight affected units matched 13 functions. The character destructor
+matched 191 cleanup/handler bytes and 140 metadata bytes. A scoped
+native relink also covered the stage request, weather RGB, and
+overlay quad changes; all 6,796 function bodies matched after
+normalization. The original and rebuilt Wine runs of Komachi vs.
+Alice each logged 6,121 frames, with all 318,292 compared values
+equal. The replay included Komachi's spell action 605. See
+`build/semantic/spell-overlay-*`.
