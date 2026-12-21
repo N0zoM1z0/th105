@@ -40,10 +40,17 @@ public:
         FINALE_TERRAIN_SEGMENT = 962
     };
 
+    enum { FINALE_INTRO_EFFECT = 997 };
+    enum FinaleIntroState {
+        FINALE_INTRO_NOT_SPAWNED = 0,
+        FINALE_INTRO_FALLING = 1,
+        FINALE_INTRO_LANDED = 2
+    };
+
     float terrain_segment_heights[8];
     float pillar_x[12];
     float pillar_y[12];
-    float value_824;
+    float next_rain_pillar_slot;
     float terrain_backdrop_shift;
     unsigned char terrain_targets_active;
     unsigned char unknown_82d;
@@ -52,8 +59,8 @@ public:
     unsigned char unknown_832[2];
     int held_orbiter_count;
     int armor_buff_frames;
-    int field_83c;
-    short word_840;
+    int pillar_rain_tick;
+    short finale_intro_state;
     unsigned char unknown_842[2];
     __forceinline void aim(float low,float high);
     __forceinline void burst848(int offset,float mode);
@@ -81,3 +88,7 @@ typedef char TenshiOrbiterOffsets[
     offsetof(Tenshi, orbiter_release_command) == 0x830 &&
     offsetof(Tenshi, held_orbiter_count) == 0x834 ? 1 : -1];
 typedef char TenshiArmorBuffOffset[offsetof(Tenshi, armor_buff_frames) == 0x838 ? 1 : -1];
+typedef char TenshiStoryOffsets[
+    offsetof(Tenshi, next_rain_pillar_slot) == 0x824 &&
+    offsetof(Tenshi, pillar_rain_tick) == 0x83c &&
+    offsetof(Tenshi, finale_intro_state) == 0x840 ? 1 : -1];

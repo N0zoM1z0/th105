@@ -66,15 +66,19 @@ void Tenshi::update_control_mode()
         case 0: period=120; break;
         }
         float params[3];
-        if (field_83c%period==0) {
+        if (pillar_rain_tick % period == 0) {
             params[0]=static_cast<float>(R(40))+70.0;
             params[1]=6.0f; params[2]=9.0f;
             spawn_owned_object_via_manager(920,
                 static_cast<float>(static_cast<float>(R(1000))+120.0),900.0f,
                 static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
         }
-        if (current_action==0 || current_action==700) { set_action(731); return; }
-        ++field_83c; return;
+        if (current_action == 0 || current_action == 700) {
+            set_action(731);
+            return;
+        }
+        ++pillar_rain_tick;
+        return;
     }
     case 12: case 13: case 14: case 15:
         if (control_phase==0 && current_action==700) {

@@ -175,12 +175,16 @@ void Tenshi::update_slot_28()
         if(static_cast<signed char>(hand_count)>0 && (card()<=15 || card()>=248)) announce_weather(WEATHER_NONE);
         terrain_targets_active=0;
     }
-    if(fighter_category==2 && hand_count==1 && word_840==0 && attack_state.health<=0) {
-        if(card()>=16 && card()<=19) {
-            word_840=1;
-            float payload[3]={0.0f,0.0f,0.0f};
-            spawn_owned_object_via_manager(997,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(payload),3);
-            set_bgm_volume(2000,0);
+    if (fighter_category == 2 && hand_count == 1 &&
+            finale_intro_state == FINALE_INTRO_NOT_SPAWNED && attack_state.health <= 0) {
+        if (card() >= 16 && card() <= 19) {
+            finale_intro_state = FINALE_INTRO_FALLING;
+            float payload[3] = {0.0f, 0.0f, 0.0f};
+            spawn_owned_object_via_manager(FINALE_INTRO_EFFECT,
+                position_x, static_cast<float>(position_y + 100.0),
+                static_cast<unsigned char>(facing), 1,
+                reinterpret_cast<const unsigned *>(payload), 3);
+            set_bgm_volume(2000, 0);
         }
     }
     if(current_action>149 && current_action<159 && !work_flag_1) {
@@ -260,7 +264,7 @@ case 99:
     if(sequence_index==3) {
         if(color_alpha>3) color_alpha-=3;else color_alpha=0;
     }
-    if(sequence_index==4 && word_840==2) {
+    if (sequence_index == 4 && finale_intro_state == FINALE_INTRO_LANDED) {
         if(++work_short_0==300) {
             start_scene_fade_in(0xffffffffu,20);publish_battle_layout_scalar(10.0f);dispatch_character_wave_handle(54);
             work_short_0=0;

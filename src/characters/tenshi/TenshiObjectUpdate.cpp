@@ -1891,10 +1891,12 @@ void TenshiObject::update_slot_28()
                     position_y = stage_surface_height_at_x(this);
                     work_short_0 = 2;
                     velocity_y = velocity_x = 0;
-                    PACKET(p144, owner_character->value_824, RND(70)+10.0, 1);
+                    PACKET(p144, owner_character->next_rain_pillar_slot, RND(70)+10.0, 1);
                     SPAWN(920, 1, p144);
-                    if (owner_character->value_824 <= 10.0f) owner_character->value_824 += 1.0;
-                    else owner_character->value_824 = 0;
+                    if (owner_character->next_rain_pillar_slot <= 10.0f)
+                        owner_character->next_rain_pillar_slot += 1.0;
+                    else
+                        owner_character->next_rain_pillar_slot = 0;
                     return;
                 }
             }
@@ -2634,7 +2636,7 @@ void TenshiObject::update_slot_28()
         update_ping_pong_motion_and_periodic_spawn();
         if (advance_frame_and_dispatch()) { retire(); return; }
         return;
-    case 997:
+    case Tenshi::FINALE_INTRO_EFFECT:
         switch (sequence_index) {
         case 0:
             if (position_x > g_battle_camera.viewport_right && facing*velocity_x > 0.0) velocity_x *= -1.0;
@@ -2646,7 +2648,7 @@ void TenshiObject::update_slot_28()
             if (position_y <= 0.0) {
                 rotation_z = position_y = velocity_y = velocity_x = 0;
                 next_sequence_block();
-                owner_character->word_840 = 2;
+                owner_character->finale_intro_state = Tenshi::FINALE_INTRO_LANDED;
             }
             STEP();
             break;
@@ -2658,11 +2660,12 @@ void TenshiObject::update_slot_28()
             }
             if (owner_character->work_short_1 == 3 && work_short_0 == 0) {
                 PACKET(p132, -90, 0, 4);
-                spawn_parented_related_object(997, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p132)), 3);
+                spawn_parented_related_object(Tenshi::FINALE_INTRO_EFFECT, position_x, position_y,
+                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(p132), 3);
             }
             if (owner_character->work_short_1 == 2 && sequence_time%2 == 0) {
                 PACKET(p108, -75.0-RND(30), RND(30)+20.0, 3);
-                SPAWN(997, 1, p108);
+                SPAWN(Tenshi::FINALE_INTRO_EFFECT, 1, p108);
             }
             break;
         case 3:

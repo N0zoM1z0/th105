@@ -5788,7 +5788,7 @@ envelope matched in `build/semantic/reimu-clean-actions.log`.
 Tenshi's skill action 525 creates four object-816 orbiters 90 degrees
 apart. At `0x0064325E` the fighter adds to the held-orbiter count
 (+0x834); the signed window at +0x82E lets the input policy select
-a release instead of a new summon. Entry actions 526 and 527 write
+a release instead of a new summon. Fighter actions 526 and 527 write
 1 and 2 respectively to the command at +0x830.
 
 At `0x0064E75E`, the first attached orbiter receiving command 1 clears
@@ -5818,3 +5818,22 @@ auxiliary sprite reads the negative value separately.
 
 The round reset, fighter root, and both object roots matched all 17
 functions in four units. See `build/semantic/tenshi-terrain-*`.
+
+### Tenshi's pillar rain and finale use separate fighter state
+
+For story cards 8–11, `0x00649689` tests +0x83C against the spawn period
+for the selected difficulty. The control path increments this tick
+only if it does not return early to start action 731. The falling
+object 920 (sequence 9) emits a pillar on landing and passes +0x824
+as its slot. The child converts the float to a slot index; the producer
+cycles through 0–11, resetting after sending 11.
+
+During the finale transition, the defeated fighter starts object 997
+and sets the short at +0x840 to 1. The object changes it to 2 on
+landing at `0x0065696F`. Action 99 waits for that signal before counting
+toward the spawn of the finale terrain. The short is a state, not the
+delay itself.
+
+Five affected units matched all 18 functions, including the story
+control dispatcher and the full fighter and object roots. See
+`build/semantic/tenshi-story-*`.

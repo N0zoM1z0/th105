@@ -165,15 +165,15 @@ void Tenshi::initialize_battle_state()
         pillar_x[index] = 0.0f;
         pillar_y[index] = 0.0f;
     }
-    value_824 = 0.0f;
+    next_rain_pillar_slot = 0.0f;
     terrain_backdrop_shift = 0.0f;
     terrain_targets_active = 0;
-    word_840 = 0;
+    finale_intro_state = FINALE_INTRO_NOT_SPAWNED;
     orbiter_window_ticks = 0;
     orbiter_release_command = ORBITER_HOLD;
     held_orbiter_count = 0;
     armor_buff_frames = 0;
-    field_83c = 0;
+    pillar_rain_tick = 0;
 }
 
 namespace th105 {

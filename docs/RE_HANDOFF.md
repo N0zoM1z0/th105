@@ -23,41 +23,16 @@ not measure it.
 
 ## Where to pick up
 
-Youmu's phantom commands and mimic timer are named, as is the separate
-slash-line pose published by object 930. The ring shots use the active line
-to split into fragments. Both object roots match their full envelopes.
-See [phantom commands](SEMANTIC_HISTORY.md#youmus-phantom-receives-commands-and-copies-a-delayed-pose),
-[the slash line](SEMANTIC_HISTORY.md#youmus-story-slash-splits-nearby-ring-shots),
-and `build/semantic/youmu-{phantom,slash}-*`.
+Tenshi's fighter-owned orbiter, terrain, and story state now has named
+producers and consumers. The latest batch covers the pillar-rain tick,
+rotating pillar slot, and finale landing signal.
+See [pillar slots and landing signal](SEMANTIC_HISTORY.md#tenshis-pillar-rain-and-finale-use-separate-fighter-state)
+and `build/semantic/tenshi-story-*`. Earlier Tenshi, Reimu, and Youmu
+batches are linked from the [semantic index](SEMANTIC_INDEX.md).
 
-Reimu's story pattern now names the inner and outer edges and the shots
-that cross them. See [boundary behavior](SEMANTIC_HISTORY.md#reimus-story-shots-cross-the-inner-boundary-before-the-outer-one)
-and `build/semantic/reimu-boundary-*`.
-
-Reimu's seven-orb spell now names the charge window, charge count and
-per-action lock. See [orb charging and release](SEMANTIC_HISTORY.md#reimus-seven-orb-spell-charges-before-it-releases)
-and `build/semantic/reimu-orb-exact.log`.
-
-Reimu's knockdown effect now names the spawn latch and the sequence phases
-that follow the fighter or use the stage height.
-See [knockdown effect lifecycle](SEMANTIC_HISTORY.md#reimus-knockdown-effect-follows-the-tumble-and-waits-onstage)
-and `build/semantic/reimu-knockdown-exact.log`.
-
-The Reimu fighter root no longer carries the staging copies of the
-knockdown and get-up branches. Its full envelope matches; see
-`build/semantic/reimu-clean-actions.log`.
-
-Tenshi's orbiter skill now names the hold window, release command, and
-held count. See [aimed and group release](SEMANTIC_HISTORY.md#tenshis-aimed-release-is-consumed-but-the-group-release-is-shared)
-and `build/semantic/tenshi-orbiter-*`.
-
-Tenshi's terrain segment heights, target flag, and backdrop shift are
-named across their fighter and object users. See
-[segment height ownership](SEMANTIC_HISTORY.md#tenshis-stage-objects-switch-who-supplies-the-segment-heights)
-and `build/semantic/tenshi-terrain-*`.
-
-Next, trace Tenshi's finale transition and the remaining fields at
-+0x824, +0x83C, and +0x840. Use
+Next, trace Iku's story backdrop and its fighter/object state from
+`src/characters/iku/IkuActionState.cpp` and `IkuEventBridge.cpp`.
+Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

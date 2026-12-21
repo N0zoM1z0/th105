@@ -637,7 +637,7 @@ void TenshiObject::finalize_action() {
     case 980:
         continue_action_980();
         return;
-    case 997:
+    case Tenshi::FINALE_INTRO_EFFECT:
         velocity_x = 5;
         velocity_y = 20;
         SELECT();
