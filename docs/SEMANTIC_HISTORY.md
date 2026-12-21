@@ -6164,3 +6164,20 @@ All five roots matched their complete code and switches. A scoped
 native relink also covered the Yukari story and Yuyuko hover changes;
 all 6,796 mapped bodies matched the previous build after normalization.
 See `build/semantic/cpu-typed-input-*`.
+
+### CPU input plans are not fighter action IDs
+
+All five CPU roots sign-extend the selector at `CharacterEx+0x766`
+before dispatch. With no plan selected, the roots choose one from
+distance, current action, and random gates. The chosen plan sets
+axes, buttons, or command flags; the fighter's action dispatcher
+then consumes those inputs. A plan can remain selected for several
+ticks without becoming a fighter action itself.
+
+Plans 1 and 2 use absolute X directions; plan 5 also uses absolute
+right, unlike the facing-relative jump in plan 3. Plans 11–18 issue
+the eight directional flight inputs. Marisa's 101/102 arms substitute
+B/C for the A in plan 100; the handlers are observed, but no producer
+for those two values is known. The enum leaves the signed storage and
+all transitions unchanged. Five complete roots replayed exact; see
+`build/semantic/cpu-plan-*`.

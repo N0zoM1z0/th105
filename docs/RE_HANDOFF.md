@@ -64,10 +64,10 @@ The five CPU roots now use [typed button writes](SEMANTIC_HISTORY.md#cpu-policie
 The scoped native comparison also includes Yukari's story and Yuyuko's
 hover changes. See `build/semantic/cpu-typed-input-*`.
 
-Next, trace the signed selector at `CharacterEx+0x766` through
-`CpuActionPolicies.cpp`, the four overrides, and the story resets.
-Separate the CPU movement plan from the current fighter action and
-check nonzero story uses before naming the field. Use
+The [CPU input plan protocol](SEMANTIC_HISTORY.md#cpu-input-plans-are-not-fighter-action-ids)
+now names the values at `CharacterEx+0x766` in all five roots. Next,
+carry that meaning into the member name and the story/reset writers.
+The observed non-CPU uses just clear the selector. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers
