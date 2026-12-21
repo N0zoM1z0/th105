@@ -5325,3 +5325,23 @@ the profile constructor's cleanup graph. Both native links passed, with
 only the COFF timestamp changing in the relocatable image. Four original/
 native table cases covered group overwrite, local precedence/common fallback,
 non-skill and missing records, and an empty deck.
+
+### Komachi checks a damage threshold before the stopped-frame gate
+
+The two initial cases in Komachi's update (`0x005E20E0`) accept story
+front records 0–4 and 5–8. Both subtract accumulated damage taken
+(`AttackObject+0x178`) from `Character+0x648` and publish the signed
+remainder at `+0x644`. At zero or below, for action at least 700 and
+`work_flag_2 == 1`, she turns toward the opponent, requests action 149,
+clears the work flag and `+0x654`, then emits effect 68. This runs before
+the hit-stop check. Ordinary and forwarded hit paths add to the damage
+accumulator; they do not write the threshold. The only confirmed writer
+of the threshold is the zero in base reset (`0x00460200`). The two clears
+alone do not establish what `+0x654` represents.
+
+Three units matched three functions, including the full 65,176-byte Komachi
+envelope and the battle reset. Both native links passed; only the COFF
+timestamp changed in the relocatable image. Eleven original/native cases
+agreed on the signed remainder, branch conditions, facing, action request
+and effect; they supply the threshold and work flag and do not establish
+how a live story encounter arms them.

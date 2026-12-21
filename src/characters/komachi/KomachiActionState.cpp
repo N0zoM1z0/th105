@@ -66,19 +66,19 @@ __forceinline void Komachi::face_peer()
         if(position_x<static_cast<double>(peer()->position_x))facing=1;
     }
 
-__forceinline void Komachi::card_expiration()
+__forceinline void Komachi::check_story_card_damage_expiry()
 {
-        field_644 = field_648 - attack_state.round_damage;
-        if (field_644 <= 0 && current_action >= 700 && work_flag_2 == 1) {
-            if ((facing == 1 && position_x > peer()->position_x) ||
-                (facing == -1 && position_x < peer()->position_x))
-                facing = static_cast<signed char>(-facing);
-            set_action(149);
-            work_flag_2 = 0;
-            byte_654 = 0;
-            emit_effect(68, position_x, static_cast<float>(position_y + 100.0), ufacing(), 1);
-        }
+    story_card_damage_remaining = story_card_damage_threshold - attack_state.round_damage;
+    if (story_card_damage_remaining <= 0 && current_action >= 700 && work_flag_2 == 1) {
+        if ((facing == 1 && position_x > peer()->position_x) ||
+            (facing == -1 && position_x < peer()->position_x))
+            facing = static_cast<signed char>(-facing);
+        set_action(149);
+        work_flag_2 = 0;
+        byte_654 = 0;
+        emit_effect(68, position_x, static_cast<float>(position_y + 100.0), ufacing(), 1);
     }
+}
 
 __forceinline void Komachi::recovery_jump(float vx)
 {
@@ -412,13 +412,13 @@ if (fighter_category == 2 && hand_count > 0) {
     case 2:
     case 3:
     case 4:
-        card_expiration();
+        check_story_card_damage_expiry();
         break;
     case 5:
     case 6:
     case 7:
     case 8:
-        card_expiration();
+        check_story_card_damage_expiry();
         break;
     }
 }

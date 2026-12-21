@@ -117,10 +117,12 @@ hand now names its record ID, card sprite, affordability and front-entry
 discard. Discard applies story max health only when the next record is the
 health kind. The CSV word at `SpellCardRecord+0x1E` is a kind-dependent
 payload: skill group, displayed cost or story HP. It also indexes the
-32-byte table of selected skill IDs. Next, trace Komachi's story-card
-expiry test through `Character+0x644/+0x648` and `round_damage`: match
-both the threshold producer and the hit/expiry clears before naming them.
-The collision preparation view still has the SIB constraint below.
+32-byte table of selected skill IDs. Komachi's expiry check now names
+its signed damage threshold and remaining damage. Base reset is the only
+confirmed threshold writer; `+0x654` is still opaque. Next, separate story
+banner presentation, attempt counting and HP refill from the old
+`finalize_sequence_entry_45bb10` and offset-named helper. The collision
+preparation view still has the SIB constraint below.
 
 Keep these exact boundaries unless new evidence changes the source shape:
 

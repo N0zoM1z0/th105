@@ -109,8 +109,8 @@ public:
     // Negative learned levels disable that skill variant.
     signed char skill_levels[0x20];
     signed char learned_skill_levels[0x20];
-    int field_644;
-    int field_648;
+    int story_card_damage_remaining;
+    int story_card_damage_threshold;
     int story_time_remaining_frames;
     int story_time_limit_frames;
     unsigned char byte_654;
@@ -277,6 +277,8 @@ TH105_CHARACTER_OFFSET(hide_card_hand, 0x4e7);
 TH105_CHARACTER_OFFSET(spell_deck, 0x4f0);
 TH105_CHARACTER_OFFSET(learned_skill_levels, 0x624);
 TH105_CHARACTER_OFFSET(force_max_skill_levels, 0x4e5);
+TH105_CHARACTER_OFFSET(story_card_damage_remaining, 0x644);
+TH105_CHARACTER_OFFSET(story_card_damage_threshold, 0x648);
 TH105_CHARACTER_OFFSET(story_spell_result_eligible, 0x655);
 TH105_CHARACTER_OFFSET(corner_pushback, 0x6ac);
 TH105_CHARACTER_OFFSET(input_horizontal, 0x6b4);

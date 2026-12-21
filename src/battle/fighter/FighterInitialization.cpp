@@ -183,8 +183,8 @@ void Character::initialize_battle_state()
     stage_projection_enabled = 1;
     field_688 = 0;
     render_countdown = 0;
-    field_648 = 0;
-    field_644 = 0;
+    story_card_damage_threshold = 0;
+    story_card_damage_remaining = 0;
     byte_654 = 0;
     story_spell_result_eligible = 0;
     story_time_remaining_frames = -1;

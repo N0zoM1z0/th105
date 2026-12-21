@@ -21,7 +21,7 @@ public:
     __forceinline void aim(float low,float high);
     __forceinline void aim_short();
     __forceinline void burst808();
-    __forceinline void card_expiration();
+    __forceinline void check_story_card_damage_expiry();
     __forceinline void charge(int xoff,double height);
     __forceinline void dash_dust(bool reverse);
     __forceinline void dash_effects(bool reverse,double height,bool ahead);
