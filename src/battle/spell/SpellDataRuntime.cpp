@@ -2,11 +2,11 @@
 
 namespace th105 {
 
-short SpellDeck::select_spell_record_id()
+short SpellDeck::draw_next_card_id()
 {
-    if (!selection_ids.empty()) {
-        short result = selection_ids.front();
-        selection_ids.pop_front();
+    if (!draw_queue.empty()) {
+        short result = draw_queue.front();
+        draw_queue.pop_front();
         return result;
     }
     return -1;

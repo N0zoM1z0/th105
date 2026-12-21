@@ -219,10 +219,16 @@ Original and rebuilt replay traces show that queued cards count for the
 markers, but actions 32/33 only light up when enough cards are held.
 See `build/semantic/hud-card-slots-*`.
 
-Next, trace the deck queue behind those markers: `SpellDeck::selection_ids`
-is copied from the loaded deck, optionally shuffled, and consumed from
-the front by the card grant path. Check which match modes choose shuffle,
-how round resets replenish the queue, and when an empty queue returns -1.
+[The draw queue](SEMANTIC_HISTORY.md#starting-cards-and-the-live-draw-queue-have-separate-lifetimes)
+now distinguishes starting IDs from the remaining draw order. Full
+fighter setup shuffles ordinary decks but deals Story opponent decks
+in order. Wine verified Practice F2/F3 on both sides; normal round
+entry does not refill the queue. See `build/semantic/spell-draw-queue-*`.
+
+Next, trace the card-charge paths that feed the queue consumer.
+`add_card_gauge` scales gain relative to hand capacity and caps it at
+500, while `charge_card_gauge` scales against fixed hand counts. Resolve
+their callers and when the continuity pass turns charge into a draw.
 Use [the semantic index](SEMANTIC_INDEX.md) and
 [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
 for remaining repository-wide review.

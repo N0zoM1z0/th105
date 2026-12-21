@@ -7,8 +7,8 @@ void SpellDeck::finalize_loaded_spell_data()
 {
     std::memset(selected_skill_card_ids, 0, sizeof(selected_skill_card_ids));
     for (std::deque<short>::iterator it =
-             loaded_spell_ids.begin();
-         it != loaded_spell_ids.end();
+             starting_card_ids.begin();
+         it != starting_card_ids.end();
          ++it) {
         int spell_id = *it;
         SpellCardRecord *record = find_local_then_common_spell_record(spell_id);

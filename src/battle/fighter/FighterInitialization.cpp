@@ -25,8 +25,8 @@ namespace {
 typedef std::deque<FighterSequenceSlot> FighterSequenceDeque;
 typedef char FighterSequenceDeque_size[
     sizeof(FighterSequenceDeque) == 0x14 ? 1 : -1];
-typedef char FighterSelectionCount_offset[
-    offsetof(Character, spell_deck) + offsetof(SpellDeck, selection_ids) +
+typedef char FighterDrawQueueCount_offset[
+    offsetof(Character, spell_deck) + offsetof(SpellDeck, draw_queue) +
         offsetof(ShortDeque8, live_count) == 0x534 ? 1 : -1];
 
 __forceinline FighterSequenceSlot *checked_front_sequence_slot(
@@ -191,9 +191,9 @@ void Character::initialize_battle_state()
 
     if (fighter_category == FighterCategoryStoryOpponent) {
         SpellDeck *lookup = &spell_deck;
-        lookup->set_sequence_mode(0);
+        lookup->reset_draw_queue(0);
         hand_size = static_cast<signed char>(
-            spell_deck.selection_ids.size());
+            spell_deck.draw_queue.size());
         hand_count = 0;
         hand.clear();
         for (int i = 0; i < hand_size; ++i) {
@@ -223,7 +223,7 @@ void Character::initialize_battle_state()
         return;
     }
 
-    spell_deck.set_sequence_mode(1);
+    spell_deck.reset_draw_queue(1);
     hand_size = 5;
     hand_count = 0;
     hand.clear();

@@ -109,12 +109,12 @@ unsigned char Character::consume_spell_sequence_entry()
 void Character::prepare_next_spell_sequence_entry()
 {
     if (static_cast<signed char>(hand.size()) >= hand_size ||
-        spell_deck.selection_ids.size() == 0)
+        spell_deck.draw_queue.size() == 0)
         return;
     card_gauge = 0;
     FighterSequenceSlot sequence_record;
     SpellDeck *lookup = &spell_deck;
-    sequence_record.record_id = lookup->select_spell_record_id();
+    sequence_record.record_id = lookup->draw_next_card_id();
     SpellCardRecord *record = lookup->find_local_then_common_spell_record(sequence_record.record_id);
     if (!record)
         return;

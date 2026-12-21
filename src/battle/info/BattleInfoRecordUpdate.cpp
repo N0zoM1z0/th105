@@ -72,7 +72,7 @@ void PlayerInfoPanel::update_runtime()
     Character *panel_fighter = fighter;
     const int held_cards = panel_fighter->hand_count;
     const int total_cards_left = held_cards +
-        static_cast<int>(panel_fighter->spell_deck.selection_ids.size());
+        static_cast<int>(panel_fighter->spell_deck.draw_queue.size());
 
     if (panel_fighter->hide_card_hand != 0) {
 #define HIDE_HAND_SLOT(I)                                                 \

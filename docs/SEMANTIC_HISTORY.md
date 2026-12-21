@@ -7399,3 +7399,34 @@ with the design lookup and effect allocation intercepted. In Wine the
 both required slots without lighting them, and 279 frames with two held
 cards had both effects at matching positions. See
 `build/semantic/hud-card-slots-*`.
+
+### Starting cards and the live draw queue have separate lifetimes
+
+`SpellDeck::initialize_side_deck` (`0x004324F0`) copies a non-null
+setup deck into `starting_card_ids` (`+0x20`) and `draw_queue`
+(`+0x34`). A null pointer leaves both unchanged. The card CSV loader
+can supply the starting IDs; the draw queue is the copy gameplay
+consumes. `reset_draw_queue` (`0x00432520`) recopies the starting IDs
+before checking the shuffle byte. When asked to shuffle a nonempty
+queue, `0x00432420` makes 100 moves from a selected position to the
+front. `draw_next_card_id` (`0x00432310`) pops the front ID and returns
+-1 on empty.
+
+The split in `Character::initialize_battle_state` (`0x00460200`) is by
+fighter category, not by scene: a Story opponent draws its whole
+queue in starting order, while other fighters shuffle and start with
+an empty five-slot hand. Story Continue calls full initialization
+again; entering an ordinary next round does not. The Practice,
+VS COM and VS Player F3 path instead discards both hands and rebuilds
+both queues with shuffle; F2 draws from their current fronts.
+
+Ten affected units matched 11 functions. The shuffler's generated
+122-byte prepend and 108-byte erase matched independently, as did
+constructor and hand-preparation EH. All 6,796 normalized native bodies
+matched the prior link and the constructor, reset, F2/F3 and draw edges
+resolved correctly, including the native inlined deck assignment.
+Emulation verified every move with scripted RNG outputs, including
+duplicates, wrap, one-card and empty queues. In Wine, F2 moved exactly
+the next five IDs into each hand; F3 restored both 20-card multisets,
+and F2 dealt the new prefixes. The two local sessions used independent
+shuffle seeds. See `build/semantic/spell-draw-queue-*`.

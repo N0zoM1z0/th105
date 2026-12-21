@@ -35,10 +35,10 @@ its `IColor` vtable relocation and both `operator delete` calls. The existing
 114-byte `push_back` and 94-byte checked subscript also replay exact. These
 are generated providers, not authored matches.
 
-The byte copied at `0x00460554` is the selection deque's narrowed size:
-`Fighter+0x4F0 + SpellDataOwner+0x34 + deque+0x10 = Fighter+0x534`.
-The exact `set_sequence_mode(0)` immediately before that load replaces the
-selection deque with the loaded spell IDs. Reading `.size()` through the
+The byte copied at `0x00460554` is the draw queue's narrowed size:
+`Character+0x4F0 + SpellDeck+0x34 + deque+0x10 = Character+0x534`.
+The exact `reset_draw_queue(0)` immediately before that load copies the
+starting card IDs without shuffling them. Reading `.size()` through the
 Fighter storage view and narrowing to `signed char` reproduces the native
 byte load. Reusing the previous call's local receiver for the size instead
 keeps the receiver live and changes the prologue or branch entry.
@@ -127,9 +127,9 @@ virtual action-700 tails.
 
 - Default state 4B8 reads the already attested g_fighter_state_4b8_default6FA880,
   not the stale 6E4E20 literal.
-- Sequence mode 432520 is the accepted SpellDataOwner::set_sequence_mode byte
-  member. Its receiver is Fighter+4F0 on both branches. The old stdcall
-  declaration omitted ECX and is removed.
+- `SpellDeck::reset_draw_queue` (`0x00432520`) takes a shuffle byte and
+  has its receiver at `Character+0x4F0` on both branches. The old stdcall
+  declaration omitted ECX.
 - Sequence clear 45FC80 is a no-argument member operating on the native 20-byte
   deque header; its native body destroys sprite members and releases blocks.
   The earlier declaration-only receiver view has since been replaced by the

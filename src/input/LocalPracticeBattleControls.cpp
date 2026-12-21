@@ -57,8 +57,8 @@ void PracticeSettings::handle_function_keys()
                 g_scene_renderer->fighters[0]->discard_front_hand_entry();
                 g_scene_renderer->fighters[1]->discard_front_hand_entry();
             }while(--count!=0);
-            g_scene_renderer->fighters[0]->spell_deck.set_sequence_mode(1);
-            g_scene_renderer->fighters[1]->spell_deck.set_sequence_mode(1);
+            g_scene_renderer->fighters[0]->spell_deck.reset_draw_queue(1);
+            g_scene_renderer->fighters[1]->spell_deck.reset_draw_queue(1);
         }
         if(is_menu_initial_press(FillHandsKey,0,0,0)) {
             int count=5;

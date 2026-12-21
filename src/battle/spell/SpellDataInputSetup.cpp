@@ -4,20 +4,19 @@
 
 namespace th105 {
 
-// A side's deck, when it has one, is both the loaded and the selectable list.
-void SpellDeck::initialize_side_payload(const std::deque<short> *payload)
+void SpellDeck::initialize_side_deck(const std::deque<short> *cards)
 {
-    if (payload) {
-        loaded_spell_ids = *payload;
-        selection_ids = *payload;
+    if (cards) {
+        starting_card_ids = *cards;
+        draw_queue = *cards;
     }
 }
 
-void SpellDeck::set_sequence_mode(unsigned char value)
+void SpellDeck::reset_draw_queue(unsigned char shuffle)
 {
-    selection_ids = loaded_spell_ids;
-    if (value != 0)
-        shuffle_selection();
+    draw_queue = starting_card_ids;
+    if (shuffle != 0)
+        shuffle_draw_queue();
 }
 
 } // namespace th105

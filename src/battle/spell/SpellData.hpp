@@ -156,15 +156,15 @@ struct SpellCardResources : SpellCardCsvLoader {
 typedef char SpellResourceGroupSize[sizeof(SpellCardResources) == 0x20 ? 1 : -1];
 typedef char SpellResourceGroupMap[offsetof(SpellCardResources, local_records) == 0x14 ? 1 : -1];
 
-// A fighter's spell cards: the loaded IDs, current draw order, and the
-// selected skill ID for each skill group. Character owns one at +0x4F0.
+// A fighter's starting card IDs, remaining draw queue, and the selected
+// card ID for each skill group. Character owns one at +0x4F0.
 struct SpellDeck : SpellCardResources {
-    std::deque<short> loaded_spell_ids;
-    std::deque<short> selection_ids;
+    std::deque<short> starting_card_ids;
+    std::deque<short> draw_queue;
     unsigned char selected_skill_card_ids[0x20];
 
     ~SpellDeck() { clear_resources(); }
-    void initialize_side_payload(const std::deque<short> *payload);
+    void initialize_side_deck(const std::deque<short> *cards);
     void clear_resources();
 
     void parse_spell_csv_via_325b0(
@@ -174,9 +174,9 @@ struct SpellDeck : SpellCardResources {
         SpellRecordMap *records,
         std::deque<short> *selected_spell_ids);
     void finalize_loaded_spell_data();
-    void shuffle_selection();
-    void set_sequence_mode(unsigned char value);
-    short select_spell_record_id();
+    void shuffle_draw_queue();
+    void reset_draw_queue(unsigned char shuffle);
+    short draw_next_card_id(); // -1 when the queue is empty.
     unsigned char load_spell_data(
         int character_key,
         signed char arg2,
@@ -188,7 +188,8 @@ struct SpellDeck : SpellCardResources {
 };
 
 typedef char SpellDataOwnerIds[
-    offsetof(SpellDeck, loaded_spell_ids) == 0x20 &&
+    offsetof(SpellDeck, starting_card_ids) == 0x20 &&
+    offsetof(SpellDeck, draw_queue) == 0x34 &&
     offsetof(SpellDeck, selected_skill_card_ids) == 0x48 ? 1 : -1];
 typedef char SpellDataOwnerSize[sizeof(SpellDeck) == 0x68 ? 1 : -1];
 
