@@ -22,8 +22,11 @@ CharacterObjectEx<FighterType, ObjectType>::~CharacterObjectEx()
     }
 }
 
-typedef char CharacterObjectEx_Reimu_size_must_be_0x388[
-    sizeof(CharacterObjectEx<Reimu, ReimuObject>) == 0x388 ? 1 : -1];
+typedef CharacterObjectEx<Reimu, ReimuObject> ReimuObjectLinks;
+typedef char ReimuObjectLinks_layout[
+    offsetof(ReimuObjectLinks, parent_object) == 0x34c &&
+    offsetof(ReimuObjectLinks, child_objects) == 0x350 &&
+    sizeof(ReimuObjectLinks) == 0x388 ? 1 : -1];
 typedef char ReimuObject_size_must_be_0x388[
     sizeof(ReimuObject) == 0x388 ? 1 : -1];
 typedef char AliceObject_size_must_be_0x38c[

@@ -1,4 +1,5 @@
 #include "battle/effects/SystemEffectManager.hpp"
+#include "characters/ObjectPoolHandle.hpp"
 #include <new>
 
 namespace {
@@ -20,18 +21,14 @@ private:
     th105::CriticalSectionWrapper *lock_;
 };
 
-struct SystemEffectHandle {
-    unsigned short slot;
-    unsigned short generation;
-};
-
 } // namespace
 
 template <>
 SystemEffectObject *CHandleManagerEx<SystemEffectObject>::acquire(unsigned *handle_token)
 {
     PoolLockGuard guard(&lock_34);
-    SystemEffectHandle *handle = reinterpret_cast<SystemEffectHandle *>(handle_token);
+    th105::ObjectPoolHandle *handle =
+        reinterpret_cast<th105::ObjectPoolHandle *>(handle_token);
     unsigned slot;
 
     if (free_slots.empty()) {

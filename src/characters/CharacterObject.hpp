@@ -31,7 +31,7 @@ public:
         active = 1;
     }
 
-    // Release the object back to its pool at the end of the frame.
+    // Request retirement. The manager releases only zero after the update.
     void retire() { --active; }
 
     int active;

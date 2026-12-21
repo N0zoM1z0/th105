@@ -10,8 +10,8 @@ namespace th105 {
 class Character;
 }
 
-// The intermediate base owns parent/child links and destroys them before
-// CharacterObject releases the copy buffer and secondary animation.
+// The intermediate base owns the child deque, not the children. Destruction
+// unlinks both directions before CharacterObject releases its own resources.
 template <typename FighterType, typename ObjectType>
 class CharacterObjectEx : public CharacterObject {
 public:
@@ -22,8 +22,8 @@ public:
     virtual ~CharacterObjectEx();
 
     FighterType *owner_character;
-    ObjectType *parent_object;
-    std::deque<ObjectType *> child_objects;
+    ObjectType *parent_object;                  // Borrowed; cleared by the parent.
+    std::deque<ObjectType *> child_objects;       // Borrowed entries; pool owns the objects.
     // Work slots: each action of the object gives them its own meaning.
     short work_short_0;
     short work_short_1;

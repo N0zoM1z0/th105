@@ -7806,3 +7806,37 @@ Youmu–Marisa Wine replay matched all 1,542 common frames of object
 lists and fighter links. It saw action 899's immunity and action 810's
 reflector flag, but no successful live reflection. See
 `build/semantic/reflected-credit-*`.
+
+### Pooled objects unlink relatives without destroying them
+
+The roster spawn records the parent at `+0x34C` and appends the
+child to the parent's deque at `+0x350`. Neither pointer owns the
+other object. Reimu's `CharacterObjectEx` destructor (`0x00493110`)
+removes itself from the parent's deque if present, then clears each
+remaining child's parent pointer. It destroys its deque and passes to
+`CharacterObject` for the copied spawn words and trail renderer. The
+children can still be active; their own updates decide how to respond
+when the parent is gone.
+
+The tracked list borrows live objects from the handle pool. The
+update-and-prune body (`0x0058BE10`) calls the update before testing
+`active` for zero. It releases the handle before removing the list
+node. The shared release (`0x0056D8F0`) compares the token's high-word
+generation to the slot's current entry, then clears the entry,
+invokes the destructor without deallocating the object, and pushes
+the slot at the back of the free list. Reimu's acquire (`0x00493340`)
+reuses that end of the list, reconstructs the object in place, and
+issues the next generation, wrapping 65,535 to 1. The constructor
+starts the reused object active with no parent. Roster and effect
+acquirers that use a word view now share `ObjectPoolHandle`; the
+weather acquire path retains its byte-copy spelling.
+
+Nine scoped units matched 104 functions. The 18 changed acquisition
+bodies reproduced their two shared target cleanup regions (63 code and
+60 unwind bytes each). The native relink kept all 6,796 normalized
+bodies. On both images, emulation confirmed stale-token rejection,
+LIFO reconstruction with a generation wrap, and both orders of
+parent–child destruction. The release probe intercepted the virtual
+destructor to verify generation clearing and the non-deleting flag;
+a separate probe ran the actual relationship destructor and checked
+which deque allocations it freed. See `build/semantic/object-pool-link-*`.

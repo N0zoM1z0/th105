@@ -1,15 +1,11 @@
 #pragma once
 
+#include "ObjectPoolHandle.hpp"
 #include "TObjectManagerBase.hpp"
 
 #include <new>
 
 namespace th105 {
-
-struct ObjectPoolHandle {
-    unsigned short slot;
-    unsigned short generation;
-};
 
 class ObjectPoolLock {
 public:

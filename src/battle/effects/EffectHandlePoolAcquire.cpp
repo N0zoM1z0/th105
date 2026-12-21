@@ -1,3 +1,4 @@
+#include "characters/ObjectPoolHandle.hpp"
 #include "characters/TObjectManagerBase.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
 #include "characters/CharacterObjectRuntime.hpp"
@@ -18,12 +19,6 @@ void CSelectObject::initialize_effect_action()
 
 
 namespace {
-
-struct EffectObjectHandle {
-    unsigned short slot;
-    unsigned short generation;
-};
-
 
 class PoolLockGuard {
 public:
@@ -50,8 +45,8 @@ template <>                                                                  \
 ObjectType *CHandleManagerEx<ObjectType>::acquire(unsigned *handle_token)    \
 {                                                                            \
     PoolLockGuard guard(&lock_34);                                            \
-    EffectObjectHandle *handle =                                             \
-        reinterpret_cast<EffectObjectHandle *>(handle_token);                \
+    th105::ObjectPoolHandle *handle =                                         \
+        reinterpret_cast<th105::ObjectPoolHandle *>(handle_token);             \
     unsigned slot;                                                           \
                                                                              \
     if (free_slots.empty()) {                                             \

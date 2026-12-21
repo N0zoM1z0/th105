@@ -1,3 +1,4 @@
+#include "ObjectPoolHandle.hpp"
 #include "RosterObjectPools.hpp"
 #include "TObjectManagerBase.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
@@ -23,25 +24,14 @@ CHandleManagerEx<ObjectType>::~CHandleManagerEx()
 }
 
 
-namespace {
-
-struct CHandleManagerObjectHandle32 {
-    unsigned short slot;
-    unsigned short generation;
-};
-
-} // namespace
-
-
 template <typename ObjectType>
 void CHandleManagerEx<ObjectType>::release_handle(unsigned handle_token)
 {
     lock_34.enter();
     const unsigned index =
-        reinterpret_cast<CHandleManagerObjectHandle32 *>(&handle_token)->slot;
+        reinterpret_cast<th105::ObjectPoolHandle *>(&handle_token)->slot;
     if (generations[index] ==
-        reinterpret_cast<CHandleManagerObjectHandle32 *>(
-            &handle_token)->generation) {
+        reinterpret_cast<th105::ObjectPoolHandle *>(&handle_token)->generation) {
         generations[index] = 0;
         slots_04.at(index)->~ObjectType();
         handle_token = index;

@@ -297,8 +297,15 @@ The collision pass re-bins it only on the next pass. Both images agreed
 in emulation and in a Wine smoke with Youmu's reflection-immune action;
 no live reflection occurred. See `build/semantic/reflected-credit-*`.
 
-Next, trace object-manager retirement and the parent–child links during
-pooled object reuse. Use [the semantic index](SEMANTIC_INDEX.md) and
+[Object-pool links](SEMANTIC_HISTORY.md#pooled-objects-unlink-relatives-without-destroying-them)
+now share the slot/generation token view. A retiring parent unlinks
+but does not destroy its children. Both images matched stale-token
+rejection, LIFO reuse, and both unlink orders in emulation. See
+`build/semantic/object-pool-link-*`.
+
+Next, trace object clash and hit-result values from their collision
+writers to the roster readers, starting with results 4, 5, and 8.
+Use [the semantic index](SEMANTIC_INDEX.md) and
 [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 remaining repository-wide review.
 
