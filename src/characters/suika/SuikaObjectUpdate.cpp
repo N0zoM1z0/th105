@@ -38,7 +38,7 @@ void SuikaObject::update_slot_28()
                     if (velocity_y > 30.0f) velocity_y = 30.0f;
                 }
                 count_recoverable_clash(3);
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 if (attack_state.collision_result != 0) {
                     float packet[3] = {
                         0.0f, 0.0f, 1.0f
@@ -397,7 +397,7 @@ void SuikaObject::update_slot_28()
                     color_green -= 30;
                 }
                 if (sequence_index == 3) {
-                    if (attack_state.collision_result == 6) {
+                    if (attack_state.collision_result == th105::CollisionGrazed) {
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
                     }
@@ -415,7 +415,7 @@ void SuikaObject::update_slot_28()
                     }
                 }
                 if (sequence_index == 4) {
-                    if (attack_state.collision_result == 6) {
+                    if (attack_state.collision_result == th105::CollisionGrazed) {
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
                     }
@@ -640,7 +640,7 @@ void SuikaObject::update_slot_28()
                         scale_x += static_cast<double>(0.1f);
                         scale_y = scale_x;
                     }
-                    if (attack_state.collision_result == 6) {
+                    if (attack_state.collision_result == th105::CollisionGrazed) {
                         if (++work_short_0 > 4) {
                             attack_state.collision_result = 0;
                             ++attack_state.remaining_hits;
@@ -705,7 +705,7 @@ void SuikaObject::update_slot_28()
                         ;
                         spawn_unparented_related_object(815, static_cast<float>(static_cast<double>(RF(100))+position_x-50.0), static_cast<float>(static_cast<double>(RF(100))+position_y-50.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                     }
-                    advance_state_six_counter_conditional(5);
+                    count_projectile_graze(5);
                     if (attack_state.collision_result == 0) {
                         double currentY = position_y;
                         if (!(stage_surface_height_at_x(this) >= currentY)) break;
@@ -735,7 +735,7 @@ void SuikaObject::update_slot_28()
                         retire();
                         return;
                     }
-                    advance_state_six_counter_conditional(10);
+                    count_projectile_graze(10);
                     count_recoverable_clash(3);
                     if (sequence_time%3 == 0) {
                         float packet[4] = {
@@ -773,7 +773,7 @@ void SuikaObject::update_slot_28()
                         retire();
                         return;
                     }
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     count_recoverable_clash(10);
                     if (sequence_time%3 == 0) {
                         float packet[4] = {
@@ -1125,7 +1125,7 @@ void SuikaObject::update_slot_28()
                     retire();
                     return;
                 }
-                advance_state_six_counter_conditional(5);
+                count_projectile_graze(5);
                 count_recoverable_clash(3);
                 if (work_short_0 == 0) {
                     if (attack_state.collision_result != 0) {
@@ -1445,7 +1445,7 @@ void SuikaObject::update_slot_28()
                         scale_x += static_cast<double>(0.1f);
                         scale_y = scale_x;
                     }
-                    if (attack_state.collision_result == 6) {
+                    if (attack_state.collision_result == th105::CollisionGrazed) {
                         if (++work_short_0 > 4) {
                             attack_state.collision_result = 0;
                             ++attack_state.remaining_hits;
@@ -1527,7 +1527,7 @@ void SuikaObject::update_slot_28()
                         retire();
                         return;
                     }
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     count_recoverable_clash(1);
                     if (sequence_time%5 == 0) {
                         float packet[3] = {
@@ -1687,7 +1687,7 @@ void SuikaObject::update_slot_28()
                     retire();
                     return;
                 }
-                advance_state_six_counter_conditional(3);
+                count_projectile_graze(3);
                 count_recoverable_clash(1);
                 if (attack_state.remaining_hits <= 0) {
                     float packet[3];
@@ -2374,7 +2374,7 @@ void SuikaObject::update_slot_28()
             }
             switch (sequence_index) {
             case 0:
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 scale_x += static_cast<double>(0.3f);
                 scale_y = scale_x;
                 if (color_alpha >= 10) {
@@ -2455,7 +2455,7 @@ void SuikaObject::update_slot_28()
             case 0:
                 {
                     rotation_z -= 2.0;
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     count_recoverable_clash(5);
                     if (sequence_time%5 == 0) {
                         float packet[3] = {
@@ -2605,7 +2605,7 @@ void SuikaObject::update_slot_28()
                 break;
             case 6:
                 {
-                advance_state_six_counter_conditional(3);
+                count_projectile_graze(3);
                 count_recoverable_clash(1);
                 if (attack_state.remaining_hits <= 0) {
                     float packet[3];
@@ -2656,7 +2656,7 @@ void SuikaObject::update_slot_28()
             case 9:
                 {
                     rotation_z -= 2.0;
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     count_recoverable_clash(5);
                     if (sequence_time%5 == 0) {
                         float packet[3] = {
@@ -2871,7 +2871,7 @@ void SuikaObject::update_slot_28()
                                 break;
                             }
                         }
-                        advance_state_six_counter_conditional(0);
+                        count_projectile_graze(0);
                         if (attack_state.collision_result != 0 && ++work_short_1 >= 15) {
                             work_short_1 = 0;
                             attack_state.remaining_hits = 1;
@@ -3008,7 +3008,7 @@ void SuikaObject::update_slot_28()
                                 break;
                             }
                         }
-                        advance_state_six_counter_conditional(0);
+                        count_projectile_graze(0);
                         if (attack_state.collision_result != 0 && ++work_short_1 >= 15) {
                             work_short_1 = 0;
                             attack_state.remaining_hits = 1;
@@ -3101,7 +3101,7 @@ void SuikaObject::update_slot_28()
                             return;
                         }
                     }
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     count_recoverable_clash(0);
                     if (sequence_time%10 == 0) {
                         float packet[3] = {
@@ -3267,7 +3267,7 @@ void SuikaObject::update_slot_28()
                     retire();
                     return;
                 }
-                advance_state_six_counter_conditional(5);
+                count_projectile_graze(5);
                 count_recoverable_clash(1);
                 if (attack_state.remaining_hits <= 0) {
                     float packet[3];
@@ -3478,7 +3478,7 @@ void SuikaObject::update_slot_28()
                 set_velocity_polar(spawn_params[0], spawn_params[1]);
             }
             if (sequence_index == 4) {
-                advance_state_six_counter_conditional(5);
+                count_projectile_graze(5);
                 if (attack_state.collision_result != 0) {
                     next_sequence_block();
                     velocity_x = 0.0f;
@@ -3705,7 +3705,7 @@ void SuikaObject::update_slot_28()
                                 ;
                                 spawn_unparented_related_object(940, static_cast<float>(static_cast<double>(RF(100))+position_x-50.0), static_cast<float>(static_cast<double>(RF(100))+position_y-50.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                             }
-                            advance_state_six_counter_conditional(0);
+                            count_projectile_graze(0);
                             count_recoverable_clash(0);
                             if (attack_state.collision_result != 0 && ++work_short_1 >= 10) {
                                 work_short_1 = 0;
@@ -3772,7 +3772,7 @@ void SuikaObject::update_slot_28()
                                 ;
                                 spawn_unparented_related_object(940, static_cast<float>(static_cast<double>(RF(200))+position_x-100.0), static_cast<float>(static_cast<double>(RF(200))+position_y-100.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                             }
-                            advance_state_six_counter_conditional(0);
+                            count_projectile_graze(0);
                             count_recoverable_clash(0);
                             if (attack_state.collision_result != 0 && ++work_short_1 >= 10) {
                                 work_short_1 = 0;
@@ -3838,7 +3838,7 @@ void SuikaObject::update_slot_28()
                                 ;
                                 spawn_unparented_related_object(940, static_cast<float>(static_cast<double>(RF(300))+position_x-150.0), static_cast<float>(static_cast<double>(RF(300))+position_y-150.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(packet), 4);
                             }
-                            advance_state_six_counter_conditional(0);
+                            count_projectile_graze(0);
                             count_recoverable_clash(0);
                             if (attack_state.collision_result != 0 && ++work_short_1 >= 10) {
                                 work_short_1 = 0;
@@ -4195,7 +4195,7 @@ void SuikaObject::update_slot_28()
                         scale_y = scale_x;
                         work_float_0 *= static_cast<double>(0.85f);
                         publish_bounds_descriptor(static_cast<int>(-130.0*scale_x), static_cast<int>(130.0*scale_y), static_cast<int>(scale_x*130.0), static_cast<int>(scale_y*-130.0), 0, 0, 0);
-                        advance_state_six_counter_conditional(0);
+                        count_projectile_graze(0);
                         count_recoverable_clash(0);
                         if (attack_state.collision_result != 0 && ++work_short_1 >= 5) {
                             work_short_1 = 0;

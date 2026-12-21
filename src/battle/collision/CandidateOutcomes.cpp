@@ -1,4 +1,5 @@
 #include "Collision.hpp"
+#include "CollisionResults.hpp"
 
 namespace th105 {
 
@@ -23,7 +24,7 @@ bool CBattleManagerBase::try_graze_attack(
         }
         fighter->consume_spirit(4, 30);
     }
-    candidate->attack_state.collision_result = 6;
+    candidate->attack_state.collision_result = CollisionGrazed;
     candidate->attack_state.remaining_hits = candidate->attack_state.prepared_remaining_hits - 1;
     ++fighter->graze_count;
     emit_effect_at_collision_center(0x34, fighter->facing);

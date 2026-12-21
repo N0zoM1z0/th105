@@ -171,7 +171,7 @@ void KomachiObject::update_slot_28() {
         case 0:
             if (emit_repeated_effects_for_owner_state(0, 3, 5) || spawn_burst_if_ordered()) RETIRE();
             ORBIT_WAVE_UNCAPTURED();
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (attack_state.collision_result != 0) {
                 BURST_AND_VEL(801, 50, 5.0, 1);
                 RETIRE();
@@ -184,7 +184,7 @@ void KomachiObject::update_slot_28() {
             float pkt[3];
             if (emit_repeated_effects_for_owner_state(0, 2, 5)) RETIRE();
             rotation_z -= 40.0;
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             count_recoverable_clash(3);
             if (frame_index == 0) {
                 spawn_params[1] -= D(0.1f);
@@ -233,7 +233,7 @@ void KomachiObject::update_slot_28() {
         case 0: {
             if (emit_repeated_effects_for_owner_state(0, 2, 5)) RETIRE();
             if (sequence_time % 3 == 0) TRAIL(810, 2);
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (attack_state.collision_result != 0) {
                 BURST(810, 150, 15.0, 3);
                 RETIRE();
@@ -277,7 +277,7 @@ void KomachiObject::update_slot_28() {
         }
         case 1:
             if (emit_repeated_effects_for_owner_state(0, 2, 5) || spawn_burst_if_ordered()) RETIRE();
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (sequence_time % 3 == 0) TRAIL_Y(810, 2);
             if (attack_state.collision_result != 0) {
                 BURST(810, 150, 15.0, 3);
@@ -302,7 +302,7 @@ void KomachiObject::update_slot_28() {
         case 4:
             if (emit_repeated_effects_for_owner_state(0, 1, 5)) RETIRE();
             if (spawn_burst_if_ordered()) RETIRE();
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (sequence_time % 3 == 0) TRAIL_Y(810, 2);
             if (attack_state.collision_result != 0) {
                 BURST(810, 150, 15.0, 3);
@@ -316,7 +316,7 @@ void KomachiObject::update_slot_28() {
         case 5:
             if (emit_repeated_effects_for_owner_state(0, 1, 2)) RETIRE();
             if (spawn_burst_if_ordered()) RETIRE();
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (sequence_time % 3 == 0) TRAIL_Y(810, 2);
             if (attack_state.collision_result != 0) {
                 BURST(810, 150, 15.0, 3);
@@ -336,11 +336,11 @@ void KomachiObject::update_slot_28() {
     case 811:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
-        case 0: advance_state_six_counter_conditional(0); break;
-        case 1: advance_state_six_counter_conditional(0); break;
-        case 2: advance_state_six_counter_conditional(0); break;
-        case 3: advance_state_six_counter_conditional(0); break;
-        case 4: advance_state_six_counter_conditional(0); break;
+        case 0: count_projectile_graze(0); break;
+        case 1: count_projectile_graze(0); break;
+        case 2: count_projectile_graze(0); break;
+        case 3: count_projectile_graze(0); break;
+        case 4: count_projectile_graze(0); break;
         }
         if (advance_frame_and_dispatch()) RETIRE();
         if (RETURN_ON_ENTRY_PHASE(1)) RETIRE();
@@ -356,7 +356,7 @@ void KomachiObject::update_slot_28() {
         case 0:
             if (emit_repeated_effects_for_owner_state(0, 2, 5)) RETIRE();
             if (sequence_time % 3 == 0) TRAIL(810, 2);
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (attack_state.collision_result != 0 || position_y != stage_surface_height_at_x(this)) {
                 BURST(812, 150, 15.0, 1);
                 RETIRE();
@@ -374,7 +374,7 @@ void KomachiObject::update_slot_28() {
         case 2:
             if (emit_repeated_effects_for_owner_state(0, 2, 5)) RETIRE();
             if (sequence_time % 2 == 0) TRAIL(812, 3);
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             count_recoverable_clash(3);
             if (attack_state.collision_result != 0 || position_y != stage_surface_height_at_x(this)) {
                 BURST(812, 150, 15.0, 1);
@@ -406,7 +406,7 @@ void KomachiObject::update_slot_28() {
             if (spawn_burst_if_ordered()) RETIRE();
             velocity_y -= 0.5;
             if (velocity_y < -6.0f) velocity_y = -6.0f;
-            advance_state_six_counter_conditional(10);
+            count_projectile_graze(10);
             count_recoverable_clash(4);
             if (attack_state.collision_result != 0 || sequence_time >= 120) {
                 BURST_AND_VEL(815, 50, 5.0, 2);
@@ -554,7 +554,7 @@ void KomachiObject::update_slot_28() {
         }
         case 1: {
             float pkt[3];
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (sequence_time >= 4) attack_state.remaining_hits = 0;
             if (work_float_0 != 0.0) {
                 scale_x = (1.0 - work_float_0) * spawn_params[0];
@@ -637,7 +637,7 @@ void KomachiObject::update_slot_28() {
             }
             if (spawn_burst_if_ordered()) RETIRE();
             ORBIT_WAVE_FACING();
-            if (attack_state.collision_result == 6) {
+            if (attack_state.collision_result == th105::CollisionGrazed) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -683,7 +683,7 @@ void KomachiObject::update_slot_28() {
         }
         case Komachi::ORB_BURST:
             if (sequence_time < 15) {
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
             } else {
                 attack_state.remaining_hits = 0;
                 SCALE(scale_x * D(0.95f));
@@ -760,7 +760,7 @@ void KomachiObject::update_slot_28() {
         case 0:
             if (spawn_burst_if_ordered()) RETIRE();
             ORBIT_WAVE_UNCAPTURED();
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             count_recoverable_clash(2);
             if (attack_state.collision_result != 0) {
                 BURST_AND_VEL(852, 50, 5.0, 1);
@@ -784,7 +784,7 @@ void KomachiObject::update_slot_28() {
             float pkt[3];
             velocity_x += D(0.1f);
             velocity_y = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3)) * spawn_params[1];
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (sequence_time % 3 == 0) {
                 pkt[0] = 0;
                 pkt[1] = 0;
@@ -1075,7 +1075,7 @@ void KomachiObject::update_slot_28() {
         }
         case 1: {
             float pkt[3];
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (sequence_time >= 4) attack_state.remaining_hits = 0;
             if (work_float_0 != 0.0) {
                 scale_x = 1.0 - work_float_0;
@@ -1182,7 +1182,7 @@ void KomachiObject::update_slot_28() {
             break;
         case 2:
             if (sequence_time < 60) {
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
             } else {
                 attack_state.remaining_hits = 0;
                 SCALE(scale_x * D(0.95f));
@@ -1198,7 +1198,7 @@ void KomachiObject::update_slot_28() {
             if (work_float_0 <= 0.25f) work_float_0 = 0.25f;
             turn_heading_toward_related(0, 0.5f, 100);
             set_velocity_polar(spawn_params[0], spawn_params[1] * work_float_0);
-            advance_state_six_counter_conditional(2);
+            count_projectile_graze(2);
             if (attack_state.remaining_hits <= 0 || owner_character->attack_state.health <= 0 || sequence_time >= 180) work_short_0 = 1;
             if (work_short_0 == 1) {
                 attack_state.remaining_hits = 0;
@@ -1242,7 +1242,7 @@ void KomachiObject::update_slot_28() {
         }
         case 1: {
             float pkt[3];
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (sequence_time >= 4) attack_state.remaining_hits = 0;
             if (work_float_0 != 0.0) {
                 scale_x = (1.0 - work_float_0) * 2.0;
@@ -1430,7 +1430,7 @@ void KomachiObject::update_slot_28() {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0: {
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             count_recoverable_clash(1);
             if (attack_state.remaining_hits <= 0 || owner_character->attack_state.health <= 0 || sequence_time >= work_short_0) {
                 float pkt[3];

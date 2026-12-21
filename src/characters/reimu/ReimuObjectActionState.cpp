@@ -161,7 +161,7 @@ void ReimuObject::update_slot_28()
             if (attack_state.collision_result != 0) {
                 spawn_params[1] = 2.0f;
                 ++work_short_2;
-                if (advance_state_six_counter_conditional(10)) {
+                if (count_projectile_graze(10)) {
                     select_sequence(2);
                     return;
                 }
@@ -229,8 +229,8 @@ void ReimuObject::update_slot_28()
             }
             rotation_z = spawn_params[0];
             set_velocity_polar(spawn_params[0], 35.0f);
-            advance_state_six_counter_conditional(10);
-            if (attack_state.collision_result == 1 || attack_state.collision_result == 9) {
+            count_projectile_graze(10);
+            if (attack_state.collision_result == 1 || attack_state.collision_result == th105::CollisionHitObject) {
                 set_velocity_polar(spawn_params[0], 2.0f);
                 ++work_short_0;
                 if (work_short_0 > 3) {
@@ -255,8 +255,8 @@ void ReimuObject::update_slot_28()
             }
             rotation_z = spawn_params[0];
             set_velocity_polar(spawn_params[0], 35.0f);
-            advance_state_six_counter_conditional(10);
-            if (attack_state.collision_result == 2 || attack_state.collision_result == 1 || attack_state.collision_result == 9) {
+            count_projectile_graze(10);
+            if (attack_state.collision_result == 2 || attack_state.collision_result == 1 || attack_state.collision_result == th105::CollisionHitObject) {
                 set_velocity_polar(spawn_params[0], 2.0f);
                 ++work_short_0;
                 if (work_short_0 > 3) {
@@ -312,7 +312,7 @@ void ReimuObject::update_slot_28()
         }
         if (sequence_index == 0 || sequence_index == 1) {
             rotation_z = static_cast<float>(rotation_z + 10.0);
-            if (advance_state_six_counter_conditional(20))
+            if (count_projectile_graze(20))
                 attack_state.remaining_hits = 0;
             if (sequence_time < 10 || static_cast<signed char>(attack_state.remaining_hits) > 0) {
                 velocity_x = 20.0f;
@@ -349,7 +349,7 @@ advance_and_retire_on_completion:
         }
             velocity_y = 5.0f;
             rotation_z = static_cast<float>(rotation_z + 5.0);
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (sequence_time == 5 && position_y < 960.0) {
                 float copied[3] = {0.0f, 0.0f, 0.0f};
                 spawn_unparented_related_object(808, position_x, static_cast<float>(position_y + 80.0),
@@ -424,7 +424,7 @@ advance_and_retire_on_completion:
             if (attack_state.collision_result != 0) {
                 spawn_params[1] = 2.0f;
                 ++work_short_2;
-                if (advance_state_six_counter_conditional(20))
+                if (count_projectile_graze(20))
                     attack_state.remaining_hits = 0;
                 if (attack_state.remaining_hits == 0 || attack_state.collision_result == th105::CollisionClashInterrupted)
                     {
@@ -450,7 +450,7 @@ advance_and_retire_on_completion:
             if (attack_state.collision_result != 0) {
                 spawn_params[1] = 2.0f;
                 ++work_short_2;
-                if (advance_state_six_counter_conditional(20))
+                if (count_projectile_graze(20))
                     attack_state.remaining_hits = 0;
                 if (attack_state.remaining_hits == 0 || attack_state.collision_result == th105::CollisionClashInterrupted)
                     {
@@ -516,7 +516,7 @@ advance_and_retire_on_completion:
             }
             rotation_z = spawn_params[0];
             set_velocity_polar(spawn_params[0], spawn_params[1]);
-            if (advance_state_six_counter_conditional(15))
+            if (count_projectile_graze(15))
                 attack_state.remaining_hits = 0;
             if (sequence_time % 4 == 0) {
                 float copied[3] = {rotation_z, 5.0f, 5.0f};
@@ -688,7 +688,7 @@ advance_and_retire_on_completion:
                 }
             }
             set_velocity_polar(spawn_params[0], spawn_params[1]);
-            advance_state_six_counter_conditional(30);
+            count_projectile_graze(30);
             if (attack_state.collision_result != 0)
                 {
             select_sequence(3);
@@ -713,7 +713,7 @@ advance_and_retire_on_completion:
             this->work_float_0 = static_cast<float>(this->work_float_0 - 0.25);
             if (this->work_float_0 < 0.0f)
                 this->work_float_0 = 0.0f;
-            advance_state_six_counter_conditional(3);
+            count_projectile_graze(3);
             if (attack_state.collision_result != 0) {
                 select_sequence(3);
                 return;
@@ -796,7 +796,7 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (static_cast<signed char>(attack_state.remaining_hits) > 0) {
                 if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted)
                     attack_state.collision_result = 0;
@@ -859,7 +859,7 @@ advance_and_retire_on_completion:
                 velocity_x = static_cast<float>(velocity_x + 2.5);
                 if (velocity_x > -0.5f)
                     velocity_x = -0.5f;
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 if (attack_state.collision_result == 1 ||
                         (owner_character->current_action != 525 &&
                          owner_character->current_action != 526) ||
@@ -927,7 +927,7 @@ advance_and_retire_on_completion:
                     if (velocity_y < 1.0f)
                         velocity_y = 1.0f;
                 }
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 if (attack_state.collision_result == 1 ||
                         (owner_character->current_action != 525 &&
                          owner_character->current_action != 526) ||
@@ -1106,7 +1106,7 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (attack_state.collision_result != 0) {
                 ++work_short_0;
                 if (work_short_0 >= 6) {
@@ -1269,7 +1269,7 @@ advance_and_retire_on_completion:
         if (sequence_index == 0) {
             rotation_z = spawn_params[0];
             set_velocity_polar(spawn_params[0], spawn_params[1]);
-            advance_state_six_counter_conditional(3);
+            count_projectile_graze(3);
             if (static_cast<signed char>(attack_state.remaining_hits) <= 0 && attack_state.collision_result != 1) {
                 float copied[3] = {-rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
@@ -1678,7 +1678,7 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-        if (attack_state.collision_result == 6) {
+        if (attack_state.collision_result == th105::CollisionGrazed) {
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
         }
@@ -1824,7 +1824,7 @@ advance_and_retire_on_completion:
             }
         }
         rotation_z = static_cast<float>(rotation_z - 2.0);
-        if (attack_state.collision_result == 6) {
+        if (attack_state.collision_result == th105::CollisionGrazed) {
             attack_state.remaining_hits = static_cast<unsigned char>(attack_state.remaining_hits + 1);
             attack_state.collision_result = 0;
         }
@@ -1870,7 +1870,7 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-        advance_state_six_counter_conditional(0);
+        count_projectile_graze(0);
         if (frame_timer == 0 && frame_index == 1) {
             attack_state.collision_result = 0;
             replace_secondary_animation(
@@ -1954,7 +1954,7 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-        if (attack_state.collision_result == 6) {
+        if (attack_state.collision_result == th105::CollisionGrazed) {
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
         }
@@ -2019,7 +2019,7 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-        if (attack_state.collision_result == 6)
+        if (attack_state.collision_result == th105::CollisionGrazed)
             attack_state.collision_result = 0;
         work_short_3 = static_cast<short>(work_short_3 + 5);
         if (work_short_3 > 90)
@@ -2039,7 +2039,7 @@ advance_and_retire_on_completion:
         }
         if (work_short_0 == 1) {
             attack_state.remaining_hits = 1;
-            if (attack_state.collision_result == 6)
+            if (attack_state.collision_result == th105::CollisionGrazed)
                 attack_state.collision_result = 0;
             if (attack_state.collision_result != 0) {
                 work_short_2 = static_cast<short>(work_short_2 + 1);
@@ -2130,7 +2130,7 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-        if (attack_state.collision_result == 6) {
+        if (attack_state.collision_result == th105::CollisionGrazed) {
             attack_state.collision_result = 0;
             attack_state.remaining_hits = static_cast<unsigned char>(attack_state.remaining_hits + 1);
         }
@@ -2223,7 +2223,7 @@ advance_and_retire_on_completion:
         }
         if (sequence_index == 1)
             velocity_x = static_cast<float>(velocity_x + static_cast<double>(0.05f));
-        if (attack_state.collision_result == 6) {
+        if (attack_state.collision_result == th105::CollisionGrazed) {
             ++attack_state.remaining_hits;
             attack_state.collision_result = 0;
         }
@@ -2489,7 +2489,7 @@ advance_and_retire_on_completion:
             color_red = static_cast<unsigned char>(color_red - 15);
             break;
         case 3:
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             position_x += static_cast<float>(facing) * velocity_x;
             position_y += velocity_y;
             if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -200.0) {
@@ -2545,7 +2545,7 @@ advance_and_retire_on_completion:
                 --active;
                 return;
             }
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             count_recoverable_clash(0);
             set_velocity_polar(spawn_params[0], spawn_params[1]);
             if (sequence_time >= 40) {
@@ -2711,7 +2711,7 @@ advance_and_retire_on_completion:
             break;
         }
         case 1: {
-            if (attack_state.collision_result == 6) {
+            if (attack_state.collision_result == th105::CollisionGrazed) {
                 attack_state.remaining_hits = static_cast<unsigned char>(attack_state.remaining_hits + 1);
                 attack_state.collision_result = 0;
                 attack_state.health = static_cast<short>(attack_state.health - 20);
@@ -3083,7 +3083,7 @@ advance_and_retire_on_completion:
         }
         switch (sequence_index) {
         case 0: case 1: case 2:
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             rotation_z = static_cast<float>(rotation_z + 10.0);
             if (owner_character->attack_state.health <= 0) {
                 packet_903_health[0] = 0.0f;
@@ -3213,7 +3213,7 @@ advance_and_retire_on_completion:
         }
         switch (sequence_index) {
         case 0: case 1: case 2:
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             rotation_z = static_cast<float>(rotation_z + 10.0);
             if (owner_character->attack_state.health <= 0 ||
                     static_cast<signed char>(attack_state.remaining_hits) <= 0) {
@@ -3401,7 +3401,7 @@ advance_and_retire_on_completion:
             spawn_params[1] = static_cast<float>(spawn_params[1] + static_cast<double>(0.1f));
             set_velocity_polar(spawn_params[0], spawn_params[1]);
             rotation_z = static_cast<float>(rotation_z + 2.0);
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             count_recoverable_clash(0);
             if (attack_state.collision_result != 0) {
                 if (work_short_1 >= 10) {
@@ -3608,7 +3608,7 @@ advance_and_retire_on_completion:
             if (spawn_params[1] <= 4.0f)
                 spawn_params[1] = 4.0f;
             set_velocity_polar(spawn_params[0], spawn_params[1]);
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             count_recoverable_clash(0);
             if (attack_state.collision_result != 0) {
                 if (work_short_1 >= 10) {
@@ -3806,7 +3806,7 @@ advance_and_retire_on_completion:
                 }
             }
             if (work_short_0 == 1) {
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 if (static_cast<float>(facing) * velocity_x < 0.0 && position_x < 0.0) {
                     velocity_x = -velocity_x;
                     attack_state.remaining_hits = 1;
@@ -3861,7 +3861,7 @@ advance_and_retire_on_completion:
                 }
             }
             if (work_short_0 == 1)
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
             if (work_short_0 == 2) {
                 if (color_alpha >= 10) {
                     color_alpha = static_cast<unsigned char>(color_alpha - 10);
@@ -4081,7 +4081,7 @@ advance_and_retire_on_completion:
                 work_short_0 = 1;
             set_velocity_polar(spawn_params[0], spawn_params[1]);
             rotation_z = static_cast<float>(rotation_z + 2.0);
-            advance_state_six_counter_conditional(10);
+            count_projectile_graze(10);
             if (static_cast<signed char>(attack_state.remaining_hits) <= 0)
                 work_short_0 = 1;
             if (work_short_0 == 1) {
@@ -4105,7 +4105,7 @@ advance_and_retire_on_completion:
                 work_short_0 = 1;
             set_velocity_polar(spawn_params[0], spawn_params[1]);
             rotation_z = static_cast<float>(rotation_z - 2.0);
-            advance_state_six_counter_conditional(10);
+            count_projectile_graze(10);
             if (static_cast<signed char>(attack_state.remaining_hits) <= 0)
                 work_short_0 = 1;
             if (work_short_0 == 1) {
@@ -4130,7 +4130,7 @@ advance_and_retire_on_completion:
             spawn_params[1] = static_cast<float>(spawn_params[1] + 0.25);
             set_velocity_polar(spawn_params[0], spawn_params[1]);
             rotation_z = static_cast<float>(rotation_z + 2.0);
-            advance_state_six_counter_conditional(3);
+            count_projectile_graze(3);
             if (static_cast<signed char>(attack_state.remaining_hits) <= 0)
                 work_short_0 = 1;
             if (work_short_0 == 1) {
@@ -4155,7 +4155,7 @@ advance_and_retire_on_completion:
             spawn_params[1] = static_cast<float>(spawn_params[1] + 0.25);
             set_velocity_polar(spawn_params[0], spawn_params[1]);
             rotation_z = static_cast<float>(rotation_z - 2.0);
-            advance_state_six_counter_conditional(3);
+            count_projectile_graze(3);
             if (static_cast<signed char>(attack_state.remaining_hits) <= 0)
                 work_short_0 = 1;
             if (work_short_0 == 1) {

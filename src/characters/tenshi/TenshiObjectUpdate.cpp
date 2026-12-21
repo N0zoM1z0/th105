@@ -89,7 +89,7 @@ void TenshiObject::update_slot_28()
             if (spawn_params[1] >= 17.5f) spawn_params[1] = 17.5f;
             rotation_z = spawn_params[0];
             if (attack_state.collision_result != 0) {
-                advance_state_six_counter_conditional(15);
+                count_projectile_graze(15);
                 if (attack_state.remaining_hits > 0) {
                     spawn_params[1] = 3;
                     if (work_short_0 >= 5) {
@@ -125,7 +125,7 @@ void TenshiObject::update_slot_28()
             if (spawn_params[1] >= 17.5f) spawn_params[1] = 17.5f;
             rotation_z = spawn_params[0];
             if (attack_state.collision_result != 0) {
-                advance_state_six_counter_conditional(15);
+                count_projectile_graze(15);
                 if (attack_state.remaining_hits > 0) {
                     spawn_params[1] = 3;
                     if (work_short_0 >= 5) {
@@ -159,7 +159,7 @@ void TenshiObject::update_slot_28()
                 retire();
                 return;
             }
-            advance_state_six_counter_conditional(5);
+            count_projectile_graze(5);
             if (attack_state.remaining_hits <= 0) {
                 PACKET(p456, 0, 0, 1);
                 SPAWN(801, 1, p456);
@@ -530,7 +530,7 @@ void TenshiObject::update_slot_28()
                     retire();
                     return;
                 }
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 if (attack_state.collision_result != 0) {
                     for (int count = 0; count < 3; ++count) {
                         PACKET(p396, RND(360), RND(10)+4.0, 3);
@@ -560,7 +560,7 @@ void TenshiObject::update_slot_28()
                     return;
                 }
                 spawn_params[0] -= 10.0;
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 if (attack_state.collision_result != 0) {
                     for (int count = 0; count < 3; ++count) {
                         PACKET(p408, RND(360), RND(10)+4.0, 3);
@@ -656,7 +656,7 @@ void TenshiObject::update_slot_28()
                         return;
                     }
                 }
-                if (frame_index == 1) advance_state_six_counter_conditional(0);
+                if (frame_index == 1) count_projectile_graze(0);
             } else {
                 if (frame_index < 2) {
                     set_sequence_frame(2);
@@ -852,7 +852,7 @@ void TenshiObject::update_slot_28()
                         return;
                     }
                 }
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 work_float_2 *= 0.75;
                 break;
             }
@@ -1279,7 +1279,7 @@ void TenshiObject::update_slot_28()
         }
         switch (sequence_index) {
         case 0:
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             scale_x += D(0.1f);
             count_recoverable_clash(10);
             MOVE();
@@ -1362,7 +1362,7 @@ void TenshiObject::update_slot_28()
             if (sequence_time >= 15) FADEGT(5, 5);
             break;
         case 6:
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             scale_x += D(0.01f);
             count_recoverable_clash(0);
             MOVE();
@@ -1538,7 +1538,7 @@ void TenshiObject::update_slot_28()
                     PACKET(p96, heading-RND(60), RND(40)+30.0, 1);
                     SPAWN(857, 1, p96);
                 }
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 count_recoverable_clash(0);
                 if (attack_state.collision_result != 0 && ++work_short_1 >= 4) {
                     work_short_1 = 0;
@@ -1622,7 +1622,7 @@ void TenshiObject::update_slot_28()
                 if (velocity_x < 0.0) velocity_x = 0;
                 velocity_y -= D(0.4f);
                 if (velocity_y < 0.0) velocity_y = 0;
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 count_recoverable_clash(0);
                 if (!(velocity_x < 3.0f) || !(velocity_y < 3.0f)) {
                     if (sequence_time%3 == 0) {
@@ -1766,7 +1766,7 @@ void TenshiObject::update_slot_28()
                     retire();
                     return;
                 }
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 for (int i = 0;i < 12;++i) {
                     double dy = square_float_value(position_y-owner_character->pillar_y[i]);
                     double dx = square_float_value(position_x-owner_character->pillar_x[i]);
@@ -1943,7 +1943,7 @@ void TenshiObject::update_slot_28()
                 retire();
                 return;
             }
-            advance_state_six_counter_conditional(5);
+            count_projectile_graze(5);
             velocity_y -= D(0.075f);
             if (attack_state.remaining_hits <= 0 || position_y <= stage_surface_height_at_x(this)) {
                 PACKET(p504, 0, 0, 1);
@@ -2136,7 +2136,7 @@ void TenshiObject::update_slot_28()
                 break;
             }
         case 2:
-            advance_state_six_counter_conditional(2);
+            count_projectile_graze(2);
             if (attack_state.collision_result != 0 || position_y <= stage_surface_height_at_x(this) || owner_character->attack_state.health <= 0 || owner_character->work_float_4 > 0.0) {
                 PACKET(p468, 0, 0, 3);
                 SPAWN(940, 1, p468);
@@ -2204,7 +2204,7 @@ void TenshiObject::update_slot_28()
                         return;
                     }
                 }
-                if (frame_index == 1) advance_state_six_counter_conditional(0);
+                if (frame_index == 1) count_projectile_graze(0);
             }
             if (frame_index == 2) {
                 if (color_green < 10) {
@@ -2245,7 +2245,7 @@ void TenshiObject::update_slot_28()
                     PACKET(p204, heading-RND(40), RND(40)+30.0, 8);
                     SPAWN(940, 1, p204);
                 }
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 count_recoverable_clash(0);
                 if (attack_state.collision_result != 0 && ++work_short_1 >= 4) {
                     work_short_1 = 0;

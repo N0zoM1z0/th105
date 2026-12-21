@@ -8,7 +8,9 @@ enum CollisionResult {
     CollisionReversalContact = 3,
     CollisionClashInterrupted = 4,
     CollisionClashOverpowered = 5,
-    CollisionClashResisted = 8
+    CollisionGrazed = 6,
+    CollisionClashResisted = 8,
+    CollisionHitObject = 9
 };
 
 } // namespace th105

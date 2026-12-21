@@ -14,9 +14,10 @@ bool CBattleManagerBase::try_damage_object(
         return false;
     }
 
-    source->attack_state.collision_result = 9;
+    source->attack_state.collision_result = CollisionHitObject;
     source->attack_state.remaining_hits = source->attack_state.prepared_remaining_hits - 1;
     source->attack_state.hit_stop = source->attack_state.prepared_frame->source_hitstop;
+    // Damage the object's live health directly; do not give it a fighter hit result.
     other->attack_state.health -= source->attack_state.prepared_frame->base_hit_damage;
     dispatch_indexed_event(source->attack_state.prepared_frame->indexed_event);
     emit_effect_at_collision_center(

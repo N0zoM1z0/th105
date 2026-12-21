@@ -18,7 +18,7 @@ namespace th105 {
 
 #define ACTIVE_821(period) { \
     if (emit_repeated_effects_for_owner_state(0, 3, 5)) { retire(); return; } \
-    if (attack_state.collision_result == 6) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; } \
+    if (attack_state.collision_result == th105::CollisionGrazed) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; } \
     count_recoverable_clash(5); \
     int const state = attack_state.collision_result; \
     if (state == 4 || state == 8) attack_state.remaining_hits = 0; \
@@ -91,7 +91,7 @@ void RemiliaObject::update_slot_28() {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
                 replace_secondary_animation(991, 20, 20, 1, 2);
             }
-            if (attack_state.collision_result == 6 && ++graze_count < 10) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 10) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
             count_recoverable_clash(1);
             int const state = attack_state.collision_result;
             if (state == 4 || state == 8) attack_state.remaining_hits = 0;
@@ -198,7 +198,7 @@ void RemiliaObject::update_slot_28() {
         }
         case 1:
             if (emit_repeated_effects_for_owner_state(0, 1, 2)) { retire(); return; }
-            if (attack_state.collision_result == 6 && ++graze_count < 10) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 10) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
             count_recoverable_clash(3);
             if (attack_state.collision_result != 0) {
                 spawn_params[1] = 2;
@@ -331,7 +331,7 @@ void RemiliaObject::update_slot_28() {
         if (attack_state.collision_result == th105::CollisionClashOverpowered || OUTSIDE(1480.0f, -200.0, 1160.0f, -400.0)) { retire(); return; }
         if (sequence_index == 0) {
             if (emit_repeated_effects_for_owner_state(0, 1, 4)) { retire(); return; }
-            if (attack_state.collision_result == 6) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
             if (attack_state.remaining_hits <= 0) {
                 if (color_alpha < 15) { retire(); return; }
                 color_alpha -= 15;
@@ -458,7 +458,7 @@ void RemiliaObject::update_slot_28() {
             color_alpha -= 10;
             break;
         case 4: {
-            if (attack_state.collision_result == 6) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
             double const y = position_y;
             if (y - stage_surface_height_at_x(this) > 10.0) retire();
             else {
@@ -478,7 +478,7 @@ void RemiliaObject::update_slot_28() {
             break;
         }
         case 6: {
-            if (attack_state.collision_result == 6) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
             double const y = position_y;
             if (y - stage_surface_height_at_x(this) > 10.0) retire();
             else {
@@ -549,7 +549,7 @@ void RemiliaObject::update_slot_28() {
         return;
 
     case 850:
-        if (attack_state.collision_result == 6) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+        if (attack_state.collision_result == th105::CollisionGrazed) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; }
         if (attack_state.collision_result != 0 && ++work_short_0 >= 6) { attack_state.collision_result = 0; attack_state.remaining_hits = 1; work_short_0 = 0; }
         if (sequence_index <= 1) {
             if (owner_character->current_action != 600 || owner_character->sequence_index >= 4) {
@@ -571,7 +571,7 @@ void RemiliaObject::update_slot_28() {
             position_relative_to_owner_offsets(0, 0);
             break;
         case 2: {
-            if (attack_state.collision_result == 6) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; }
             MOVE();
             float const angle = spawn_params[0];
             rotation_z = angle;
@@ -641,7 +641,7 @@ void RemiliaObject::update_slot_28() {
         return;
 
     case 853:
-        if (attack_state.collision_result == 6) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+        if (attack_state.collision_result == th105::CollisionGrazed) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; }
         if (attack_state.collision_result != 0 && ++work_short_0 >= 6) { attack_state.collision_result = 0; attack_state.remaining_hits = 1; work_short_0 = 0; }
         if (sequence_index <= 1) {
             if (owner_character->current_action != 603 || owner_character->sequence_index >= 3) {
@@ -692,7 +692,7 @@ void RemiliaObject::update_slot_28() {
             position_relative_to_owner_offsets(0, 0);
             break;
         case 2: {
-            if (attack_state.collision_result == 6) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; }
             if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0 && ++work_short_0 >= 2) { work_short_0 = 0; attack_state.collision_result = 0; }
             MOVE();
             float const angle = spawn_params[0];
@@ -1057,7 +1057,7 @@ void RemiliaObject::update_slot_28() {
             color_alpha -= 10;
             break;
         case 4: {
-            if (attack_state.collision_result == 6) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; }
             if (attack_state.collision_result != 0 && ++work_short_0 >= 5) { work_short_0 = 0; attack_state.remaining_hits = 1; attack_state.collision_result = 0; }
             double const y = position_y;
             if (y - stage_surface_height_at_x(this) > 10.0) retire();
@@ -1110,7 +1110,7 @@ void RemiliaObject::update_slot_28() {
             }
             break;
         case 7:
-            if (attack_state.collision_result == 6 && ++graze_count < 10) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 10) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
             if (sequence_time % 5 == 0) {
                 float payload[3];
                 payload[0] = rotation_z;
@@ -1160,7 +1160,7 @@ void RemiliaObject::update_slot_28() {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
                 replace_secondary_animation(991, 20, 10, 1, 2);
             }
-            if (attack_state.collision_result == 6) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; }
             spawn_params[1] += 0.25;
             MOVE();
             break;
@@ -1183,7 +1183,7 @@ void RemiliaObject::update_slot_28() {
                     replace_secondary_animation(991, 20, 10, 1, 2);
                 }
             }
-            if (attack_state.collision_result == 6) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; }
             break;
         case 2:
             scale_y = scale_x = static_cast<float>((1.0f - work_float_0) * 4.0);
@@ -1208,7 +1208,7 @@ void RemiliaObject::update_slot_28() {
             color_alpha -= 10;
             break;
         case 5:
-            if (attack_state.collision_result == 6 && ++graze_count < 10) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 10) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
             if (owner_character->attack_state.health <= 0 || sequence_time >= 240 || attack_state.remaining_hits <= 0) {
                 float payload[3];
                 payload[0] = 0;
@@ -1286,7 +1286,7 @@ void RemiliaObject::update_slot_28() {
             color_blue -= 15;
             break;
         case 3:
-            if (attack_state.collision_result == 6 && ++graze_count < 2) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 2) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
             if (owner_character->attack_state.health <= 0 || sequence_time >= 240 || attack_state.remaining_hits <= 0) {
                 select_sequence(4);
                 velocity_x = 0;

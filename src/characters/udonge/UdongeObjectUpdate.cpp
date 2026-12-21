@@ -183,7 +183,7 @@ void UdongeObject::update_slot_28()
                 }
                 position_x = velocity_x*facing+position_x;
                 position_y = velocity_y+position_y;
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 if (attack_state.collision_result != 0 || sequence_time >= 180) {
                     owner_character->dispatch_character_wave_handle(4);
                     float packet[3] = {
@@ -220,7 +220,7 @@ void UdongeObject::update_slot_28()
                         scale_x = static_cast<float>(variation+1.0);
                         scale_y = scale_x;
                     }
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0) {
                         if (++work_short_0 > 5) {
                             work_short_0 = 0;
@@ -323,7 +323,7 @@ void UdongeObject::update_slot_28()
                 }
                 position_x = velocity_x*facing+position_x;
                 position_y = velocity_y+position_y;
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 if (attack_state.collision_result != 0 || sequence_time >= 180) {
                     owner_character->dispatch_character_wave_handle(2);
                     float packet[3] = {
@@ -376,7 +376,7 @@ void UdongeObject::update_slot_28()
                 set_velocity_polar(spawn_params[0], spawn_params[1]);
                 position_x = velocity_x*facing+position_x;
                 position_y = velocity_y+position_y;
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 if (attack_state.collision_result != 0 || sequence_time >= 180) {
                     owner_character->dispatch_character_wave_handle(4);
                     float packet[3] = {
@@ -427,7 +427,7 @@ void UdongeObject::update_slot_28()
                 set_velocity_polar(spawn_params[0], spawn_params[1]);
                 position_x = velocity_x*facing+position_x;
                 position_y = velocity_y+position_y;
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 if (attack_state.collision_result != 0 || sequence_time >= 180) {
                     owner_character->dispatch_character_wave_handle(2);
                     float packet[3] = {
@@ -466,7 +466,7 @@ void UdongeObject::update_slot_28()
                         scale_x = static_cast<float>(variation+1.0);
                         scale_y = scale_x;
                     }
-                    if (attack_state.collision_result == 6) {
+                    if (attack_state.collision_result == th105::CollisionGrazed) {
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
                     }
@@ -520,7 +520,7 @@ void UdongeObject::update_slot_28()
                         scale_x = static_cast<float>(variation+1.0);
                         scale_y = scale_x;
                     }
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0) {
                         if (++work_short_0 > 5) {
                             work_short_0 = 0;
@@ -566,7 +566,7 @@ void UdongeObject::update_slot_28()
                 if (owner_character->current_action == 412) {
                     position_x = owner_character->position_x;
                     position_y = owner_character->position_y;
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     if (sequence_index == 1 && sequence_time >= 15) {
                         next_sequence_block();
                         return;
@@ -614,7 +614,7 @@ void UdongeObject::update_slot_28()
                     set_velocity_polar(spawn_params[0], spawn_params[1]);
                     position_x = velocity_x*facing+position_x;
                     position_y = velocity_y+position_y;
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     if (attack_state.collision_result != 0 || sequence_time >= 179) {
                         owner_character->dispatch_character_wave_handle(6);
                         float packet[3] = {
@@ -658,7 +658,7 @@ void UdongeObject::update_slot_28()
                         scale_x = static_cast<float>(variation+1.0);
                         scale_y = scale_x;
                     }
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     if (attack_state.collision_result != 0) {
                         if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted) work_short_0 = 5;
                         if (attack_state.remaining_hits > 0 && ++work_short_0 > 5) {
@@ -800,7 +800,7 @@ void UdongeObject::update_slot_28()
                     set_velocity_polar(spawn_params[0], spawn_params[1]);
                     position_x = velocity_x*facing+position_x;
                     position_y = velocity_y+position_y;
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     if (attack_state.collision_result != 0) {
                         owner_character->dispatch_character_wave_handle(16);
                         float packet[3] = {
@@ -963,7 +963,7 @@ void UdongeObject::update_slot_28()
                         scale_x = static_cast<float>(variation+1.0);
                         scale_y = scale_x;
                     }
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     if (attack_state.remaining_hits == 0 && scale_x >= 1.0f) {
                         next_sequence_frame();
                         return;
@@ -1041,7 +1041,7 @@ void UdongeObject::update_slot_28()
                     if (sequence_time < 45 && attack_state.collision_result == 0) {
                         position_x = facing*velocity_x+position_x;
                         position_y = position_y+velocity_y;
-                        if (attack_state.collision_result == 6) {
+                        if (attack_state.collision_result == th105::CollisionGrazed) {
                             attack_state.collision_result = 0;
                             ++attack_state.remaining_hits;
                         }
@@ -1101,7 +1101,7 @@ void UdongeObject::update_slot_28()
                     float variation = static_cast<float>((sequence_time%2)*static_cast<double>(0.1f));
                     scale_x = static_cast<float>(variation+1.0);
                     scale_y = scale_x;
-                    if (attack_state.collision_result == 6) {
+                    if (attack_state.collision_result == th105::CollisionGrazed) {
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
                     }
@@ -1124,7 +1124,7 @@ void UdongeObject::update_slot_28()
                     float variation = static_cast<float>((sequence_time%2)*static_cast<double>(0.1f));
                     scale_x = static_cast<float>(variation+1.0);
                     scale_y = scale_x;
-                    if (attack_state.collision_result == 6) {
+                    if (attack_state.collision_result == th105::CollisionGrazed) {
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
                     }
@@ -1232,7 +1232,7 @@ void UdongeObject::update_slot_28()
                     select_sequence(2);
                     return;
                 }
-                if (attack_state.collision_result == 6) {
+                if (attack_state.collision_result == th105::CollisionGrazed) {
                     attack_state.collision_result = 0;
                     ++attack_state.remaining_hits;
                 }
@@ -1396,7 +1396,7 @@ void UdongeObject::update_slot_28()
                         if (owner_character->skill_levels[9] >= 4) packet[2] = 3.0f;
                         spawn_unparented_related_object(817, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 4);
                     }
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     count_recoverable_clash(3);
                     if (attack_state.collision_result != 0) next_sequence_frame();
                 }
@@ -1436,7 +1436,7 @@ void UdongeObject::update_slot_28()
                         if (owner_character->skill_levels[9] >= 4) packet[2] = 3.0f;
                         spawn_unparented_related_object(817, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 4);
                     }
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     if (attack_state.collision_result != 0) {
                         if (attack_state.remaining_hits <= 0) {
                             next_sequence_frame();
@@ -1489,7 +1489,7 @@ void UdongeObject::update_slot_28()
                     publish_bounds_descriptor(-20, static_cast<int>(scale_x*50.0), 20, static_cast<int>(scale_x*-50.0), static_cast<short>(static_cast<int>(spawn_params[0])), 0, 0);
                     scale_x += 0.03f;
                     scale_y = scale_x;
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     if (attack_state.collision_result != 0 || sequence_time >= 30) {
                         next_sequence_frame();
                         attack_state.remaining_hits = 0;
@@ -1895,7 +1895,7 @@ void UdongeObject::update_slot_28()
                     }
                     position_x = velocity_x*facing+position_x;
                     position_y = velocity_y+position_y;
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     if (attack_state.collision_result != 0 || sequence_time >= 180) {
                         owner_character->dispatch_character_wave_handle(4);
                         float packet[3] = {
@@ -1933,7 +1933,7 @@ void UdongeObject::update_slot_28()
                         scale_x = static_cast<float>(variation+1.0);
                         scale_y = scale_x;
                     }
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0 && ++work_short_0 > 5) {
                         work_short_0 = 0;
                         attack_state.collision_result = 0;
@@ -2220,7 +2220,7 @@ void UdongeObject::update_slot_28()
                         publish_bounds_descriptor(static_cast<int>(scale_x*-35.0), static_cast<int>(scale_x*75.0), static_cast<int>(scale_x*35.0), static_cast<int>(scale_x*-75.0), static_cast<short>(static_cast<int>(spawn_params[0])), 0, 0);
                         scale_x += 0.03f;
                         scale_y = scale_x;
-                        advance_state_six_counter_conditional(0);
+                        count_projectile_graze(0);
                         if (attack_state.collision_result != 0) {
                             if (attack_state.remaining_hits > 0) {
                                 if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted) work_short_0 = 4;
@@ -2321,7 +2321,7 @@ void UdongeObject::update_slot_28()
                     set_velocity_polar(spawn_params[0], spawn_params[1]);
                     position_x = velocity_x*facing+position_x;
                     position_y = velocity_y+position_y;
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     if (sequence_time >= spawn_params[3]) {
                         owner_character->dispatch_character_wave_handle(2);
                         float packet[3] = {
@@ -2359,7 +2359,7 @@ void UdongeObject::update_slot_28()
                         scale_x = static_cast<float>(variation+1.0);
                         scale_y = scale_x;
                     }
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     count_recoverable_clash(3);
                     if (sequence_time >= 120) {
                         next_sequence_frame();
@@ -2457,7 +2457,7 @@ void UdongeObject::update_slot_28()
                         scale_x += 0.2f;
                         if (scale_x >= 4.0f) scale_x = 4.0f;
                         scale_y = scale_x;
-                        advance_state_six_counter_conditional(0);
+                        count_projectile_graze(0);
                         if (attack_state.collision_result != 0) {
                             if (attack_state.remaining_hits <= 0) {
                                 next_sequence_frame();
@@ -2559,7 +2559,7 @@ void UdongeObject::update_slot_28()
                     position_x = owner_character->position_x;
                     position_y = static_cast<float>(owner_character->position_y+130.0);
                 }
-                if (attack_state.collision_result == 6) {
+                if (attack_state.collision_result == th105::CollisionGrazed) {
                     attack_state.collision_result = 0;
                     ++attack_state.remaining_hits;
                 }
@@ -2578,7 +2578,7 @@ void UdongeObject::update_slot_28()
             switch (sequence_index) {
             case 0:
                 if (sequence_time%2 == 0) rotation_z = RF(360);
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 break;
             case 1:
                 rotation_z = RF(360);
@@ -2690,7 +2690,7 @@ void UdongeObject::update_slot_28()
             switch (sequence_index) {
             case 0:
                 if (sequence_time%2 == 0) rotation_z = RF(360);
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 break;
             case 1:
                 rotation_z = RF(360);
@@ -2787,7 +2787,7 @@ void UdongeObject::update_slot_28()
                     }
                     ;
                     spawn_unparented_related_object(857, static_cast<float>(20*facing+position_x), position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     count_recoverable_clash(3);
                     if (attack_state.collision_result != 0) {
                         float explosion[3] = {
@@ -3124,7 +3124,7 @@ void UdongeObject::update_slot_28()
                     set_velocity_polar(spawn_params[0], spawn_params[1]);
                     position_x = velocity_x*facing+position_x;
                     position_y = velocity_y+position_y;
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     count_recoverable_clash(4);
                     if (attack_state.health <= -600) {
                         float packet[3] = { 0.0f, 0.0f, 6.0f };
@@ -3169,7 +3169,7 @@ void UdongeObject::update_slot_28()
                         scale_x = static_cast<float>(variation+1.0);
                         scale_y = scale_x;
                     }
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     if (attack_state.collision_result != 0) {
                         if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted) work_short_0 = 5;
                         if (attack_state.remaining_hits > 0 && ++work_short_0 > 5) {
@@ -3673,7 +3673,7 @@ void UdongeObject::update_slot_28()
                     retire();
                     return;
                 }
-                if (g_battle_difficulty == 3) advance_state_six_counter_conditional(0);
+                if (g_battle_difficulty == 3) count_projectile_graze(0);
                 if (attack_state.collision_result != 0) {
                     for (count = 0; count < 2; ++count) {
                         float packet[3] = {

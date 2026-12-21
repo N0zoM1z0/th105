@@ -136,7 +136,7 @@ void YuyukoObject::update_slot_28()
                 velocity_y += D(0.3f);
                 if (velocity_y > 8.0f) velocity_y = 8;
             }
-            advance_state_six_counter_conditional(5);
+            count_projectile_graze(5);
             if (attack_state.collision_result != 0) {
                 retire();
                 return;
@@ -157,7 +157,7 @@ void YuyukoObject::update_slot_28()
                 SCALE(lookup_orientation_sine_quantized_abs(sequence_time*10.0)*D(0.1f)+D(0.9f));
                 if (attack_state.remaining_hits == 0 || sequence_time >= 150 || ((owner_character->current_action == 411 || owner_character->current_action == 415) && owner_character->sequence_index == 0 && owner_character->frame_index == 0)) work_short_0 = 2;
             }
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (attack_state.collision_result != 0 && ++work_short_1 >= 4 && attack_state.remaining_hits > 0) {
                 work_short_1 = 0;
                 attack_state.collision_result = 0;
@@ -198,7 +198,7 @@ void YuyukoObject::update_slot_28()
             }
             if (sequence_time == 0) replace_secondary_animation(990, 20, 10, 1, 2);
             SCALE(lookup_orientation_sine_quantized_abs(sequence_time*6.0)*D(0.1f)+D(0.8f));
-            advance_state_six_counter_conditional(5);
+            count_projectile_graze(5);
             if (attack_state.collision_result != 0) {
                 retire();
                 return;
@@ -352,7 +352,7 @@ void YuyukoObject::update_slot_28()
                 retire();
                 return;
             }
-            advance_state_six_counter_conditional(20);
+            count_projectile_graze(20);
             position_x = facing*parent_object->velocity_x+parent_object->position_x;
             position_y = parent_object->velocity_y+parent_object->position_y;
             scale_x = sqrt_float_value(square_float_value(position_y-work_float_1)+square_float_value(position_x-work_float_0))*0.03125;
@@ -438,7 +438,7 @@ void YuyukoObject::update_slot_28()
             }
             break;
         case 1:
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (sequence_time >= 2) attack_state.remaining_hits = 0;
             SCALE(scale_x*D(0.8f));
             if (sequence_time >= 10) FADE(6, 6);
@@ -457,7 +457,7 @@ void YuyukoObject::update_slot_28()
             if (sequence_time >= 15) FADE(10, 10);
             break;
         case 4:
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (sequence_time >= 4) {
                 attack_state.remaining_hits = 0;
                 SCALE(scale_x*D(0.8f));
@@ -465,7 +465,7 @@ void YuyukoObject::update_slot_28()
             if (sequence_time >= 30) FADE(6, 6);
             break;
         case 5:
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (sequence_time >= 10) {
                 attack_state.remaining_hits = 0;
                 SCALE(scale_x*D(0.8f));
@@ -558,7 +558,7 @@ void YuyukoObject::update_slot_28()
                     work_float_1 += 9.0;
                     if (work_float_1 > 90.0f) work_float_1 = 90;
                     scale_y = lookup_orientation_sine_quantized_abs(work_float_1)*2.0;
-                    if (attack_state.collision_result == 6) {
+                    if (attack_state.collision_result == th105::CollisionGrazed) {
                         ++attack_state.remaining_hits;
                         attack_state.collision_result = 0;
                     }
@@ -638,7 +638,7 @@ void YuyukoObject::update_slot_28()
                 else scale_x += 0.25;
             } else scale_x *= D(0.92f);
             scale_y = scale_x;
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (count_recoverable_clash(1)) {
                 work_short_0 = 1;
                 attack_state.remaining_hits = 0;
@@ -760,7 +760,7 @@ void YuyukoObject::update_slot_28()
                 PACKET(p336, 0, 0, 3);
                 spawn_unparented_related_object(820, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p336)), 3);
             }
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (attack_state.collision_result != 0 && ++work_short_0 >= 20) {
                 work_short_0 = 0;
                 attack_state.collision_result = 0;
@@ -815,7 +815,7 @@ void YuyukoObject::update_slot_28()
                 PACKET(p168, 0, 0, 3);
                 spawn_unparented_related_object(820, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p168)), 3);
             }
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (attack_state.collision_result != 0 && ++work_short_0 >= 20) {
                 work_short_0 = 0;
                 attack_state.collision_result = 0;
@@ -902,7 +902,7 @@ void YuyukoObject::update_slot_28()
                     return;
                 }
                 if (sequence_time == 0) replace_secondary_animation(990, 15, 60, 1, 2);
-                advance_state_six_counter_conditional(20);
+                count_projectile_graze(20);
                 if (attack_state.remaining_hits <= 0) {
                     velocity_x *= D(0.95f);
                     velocity_y *= D(0.95f);
@@ -1221,7 +1221,7 @@ void YuyukoObject::update_slot_28()
                     velocity_x += D(0.05f);
                     velocity_y = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3))*D(work_float_1)+lookup_orientation_sine_quantized_abs(-spawn_params[0])*5.0;
                 }
-                advance_state_six_counter_conditional(10);
+                count_projectile_graze(10);
                 if (attack_state.remaining_hits <= 0) {
                     PACKET(p72, 360, RND(7)+7.0, 2);
                     SPAWN(851, 1, p72);
@@ -1280,7 +1280,7 @@ void YuyukoObject::update_slot_28()
                 PACKET(p240, RND(360), RND(10), 1);
                 SPAWN(852, 1, p240);
             }
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (attack_state.collision_result == 1 || attack_state.collision_result == 7) {
                 position_x = attack_state.opponent->position_x;
                 position_y = attack_state.opponent->position_y+100.0;
@@ -1432,7 +1432,7 @@ void YuyukoObject::update_slot_28()
                 velocity_y += D(0.05f);
                 velocity_x = facing*(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3))*D(work_float_1)+lookup_orientation_cosine_quantized_abs(-spawn_params[0])*5.0);
             }
-            advance_state_six_counter_conditional(10);
+            count_projectile_graze(10);
             break;
         case 2:
             FADE(13, 13);
@@ -1503,7 +1503,7 @@ void YuyukoObject::update_slot_28()
                 PACKET(p396, RND(360), RND(10), 1);
                 SPAWN(855, 1, p396);
             }
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (attack_state.collision_result == 1 || attack_state.collision_result == 7) {
                 position_x = attack_state.opponent->position_x;
                 position_y = attack_state.opponent->position_y+100.0;
@@ -1781,7 +1781,7 @@ void YuyukoObject::update_slot_28()
                 scale_x += 0.5;
                 if (scale_x >= 10.0f) scale_x = 10;
                 scale_y = scale_x;
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 count_recoverable_clash(3);
                 publish_bounds_descriptor(0, static_cast<int>(scale_y*5.0), static_cast<int>(scale_x*100.0), static_cast<int>(scale_y*-5.0), static_cast<short>(static_cast<int>(rotation_z)), 0, 0);
             }
@@ -1839,7 +1839,7 @@ void YuyukoObject::update_slot_28()
                     work_short_0 = 1;
                 }
             } else {
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 if (sequence_time%3 == 0) {
                     PACKET(p204, 0, 0, 3);
                     spawn_unparented_related_object(858, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p204)), 3);
@@ -1887,7 +1887,7 @@ void YuyukoObject::update_slot_28()
                         attack_state.remaining_hits = 1;
                     }
                 }
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 count_recoverable_clash(0);
                 if (owner_character->attack_state.health <= 0) {
                     select_sequence(2);
@@ -1916,7 +1916,7 @@ void YuyukoObject::update_slot_28()
                 }
                 break;
             case 1:
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 count_recoverable_clash(0);
                 if (attack_state.collision_result != 0 && ++work_short_0 >= 10) {
                     attack_state.remaining_hits = 1;
@@ -2129,7 +2129,7 @@ void YuyukoObject::update_slot_28()
                     PACKET(p36, RND(360), RND(50)*D(0.1f)+5.0, 4);
                     SPAWN(800, 1, p36);
                 }
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 count_recoverable_clash(0);
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1]*facing+work_float_0;
                 position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]+work_float_1;

@@ -147,7 +147,7 @@ void YukariObject::update_slot_28()
                 retire();
                 return;
             }
-            advance_state_six_counter_conditional(5);
+            count_projectile_graze(5);
             if (attack_state.collision_result != 0) {
                 next_sequence_block();
                 velocity_y = velocity_x = 0;
@@ -231,7 +231,7 @@ void YukariObject::update_slot_28()
                 retire();
                 return;
             }
-            advance_state_six_counter_conditional(5);
+            count_projectile_graze(5);
             if (attack_state.collision_result != 0) {
                 next_sequence_block();
                 velocity_y = velocity_x = 0;
@@ -264,7 +264,7 @@ void YukariObject::update_slot_28()
                 retire();
                 return;
             }
-            advance_state_six_counter_conditional(5);
+            count_projectile_graze(5);
             if (attack_state.collision_result != 0) {
                 next_sequence_block();
                 velocity_y = velocity_x = 0;
@@ -384,7 +384,7 @@ void YukariObject::update_slot_28()
         case 1:
             {
                 MOVE();
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 if (sequence_time >= 4 && work_short_0 == 0) {
                     if (work_short_4 == 0) work_short_4 = attack_state.remaining_hits != 0 ? 2 : 1;
                     attack_state.remaining_hits = 0;
@@ -423,7 +423,7 @@ void YukariObject::update_slot_28()
                         return;
                     }
                     set_velocity_polar(spawn_params[0], static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0])*10.0+20.0));
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     if (attack_state.remaining_hits <= 0) FADE(5, 5);
                     if (position_x > 1680.0 || position_x < -400.0) {
                         retire();
@@ -594,7 +594,7 @@ void YukariObject::update_slot_28()
                 spawn_params[1] += 0.5;
                 if (spawn_params[1] > 15.0) spawn_params[1] = 15;
             }
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (attack_state.collision_result != 0) {
                 if (work_short_1 == 0) {
                     spawn_params[1] = 1;
@@ -814,7 +814,7 @@ void YukariObject::update_slot_28()
             }
             break;
         case 2:
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (work_float_0 != 1.0) {
                 work_float_0 = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*15)));
                 if (work_float_0 == 1.0) {
@@ -1142,7 +1142,7 @@ void YukariObject::update_slot_28()
                     }
                     if (owner_character->frame_index <= 6) {
                         position_relative_to_owner_offsets(150, 145);
-                        advance_state_six_counter_conditional(0);
+                        count_projectile_graze(0);
                         if (attack_state.collision_result != 0 && ++work_short_1 >= 5) {
                             work_short_1 = 0;
                             attack_state.collision_result = 0;
@@ -1235,7 +1235,7 @@ void YukariObject::update_slot_28()
             rotation_z -= 30.0;
             position_x += facing;
             if (attack_state.remaining_hits > 0) {
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 if (attack_state.collision_result != 0 && ++work_short_0 >= 4) {
                     work_short_0 = 0;
                     attack_state.collision_result = 0;
@@ -1385,7 +1385,7 @@ void YukariObject::update_slot_28()
                 }
                 if (owner_character->frame_index <= 7) {
                     position_relative_to_owner_offsets(150, 145);
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     if (attack_state.collision_result != 0 && ++work_short_1 >= 5) {
                         work_short_1 = 0;
                         attack_state.collision_result = 0;
@@ -1926,7 +1926,7 @@ void YukariObject::update_slot_28()
                 position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]))*spawn_params[1]+work_float_0;
                 position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]))*spawn_params[1]+work_float_1;
                 if (work_short_0 == 0) {
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     count_recoverable_clash(0);
                     spawn_params[1] += work_float_2;
                     spawn_params[0] += facing*2;
@@ -1952,7 +1952,7 @@ void YukariObject::update_slot_28()
                 position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]))*spawn_params[1]+work_float_0;
                 position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]))*spawn_params[1]+work_float_1;
                 if (work_short_0 == 0) {
-                    advance_state_six_counter_conditional(0);
+                    count_projectile_graze(0);
                     count_recoverable_clash(0);
                     spawn_params[0] += facing*2;
                     spawn_params[1] += work_float_2;
@@ -2374,7 +2374,7 @@ void YukariObject::update_slot_28()
             }
             break;
         case 2:
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             count_recoverable_clash(0);
             if (work_short_0 != 0) {
                 attack_state.remaining_hits = 0;

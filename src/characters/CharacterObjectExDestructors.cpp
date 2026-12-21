@@ -26,6 +26,7 @@ typedef CharacterObjectEx<Reimu, ReimuObject> ReimuObjectLinks;
 typedef char ReimuObjectLinks_layout[
     offsetof(ReimuObjectLinks, parent_object) == 0x34c &&
     offsetof(ReimuObjectLinks, child_objects) == 0x350 &&
+    offsetof(ReimuObjectLinks, graze_count) == 0x384 &&
     offsetof(ReimuObjectLinks, clash_count) == 0x386 &&
     sizeof(ReimuObjectLinks) == 0x388 ? 1 : -1];
 typedef char ReimuObject_size_must_be_0x388[

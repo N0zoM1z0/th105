@@ -27,10 +27,10 @@ unsigned char AnimationObject::advance_frame_and_dispatch()
 }
 
 template <typename FighterType, typename ObjectType>
-unsigned char CharacterObjectEx<FighterType, ObjectType>::advance_state_six_counter_conditional(
+unsigned char CharacterObjectEx<FighterType, ObjectType>::count_projectile_graze(
     int limit)
 {
-    if (attack_state.collision_result != 6) {
+    if (attack_state.collision_result != th105::CollisionGrazed) {
         goto return_zero;
     }
     ++graze_count;
@@ -61,7 +61,7 @@ unsigned char CharacterObjectEx<FighterType, ObjectType>::count_recoverable_clas
 
 #define TH105_OBJECT_COUNTERS(Fighter)                                                       \
     template unsigned char                                                                  \
-        CharacterObjectEx<Fighter, Fighter##Object>::advance_state_six_counter_conditional(int); \
+        CharacterObjectEx<Fighter, Fighter##Object>::count_projectile_graze(int); \
     template unsigned char                                                                  \
         CharacterObjectEx<Fighter, Fighter##Object>::count_recoverable_clash(int);
 

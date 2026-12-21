@@ -846,8 +846,6 @@ LINK_ALIASES = (
     )),
     *((view, '?atan2_degrees@th105@@YAMMM@Z') for view in (  # 0x00406540
     )),
-    *((view, object_helper('advance_state_six_counter_conditional', 'QAEEH@Z', view)) for view in (  # 0x004963A0
-    )),
     *((view, '?mt19937_next_u32@th105@@YAIXZ') for view in (  # 0x004066B0
     )),
     *((view, '?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z') for view in (  # 0x004063D0

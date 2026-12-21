@@ -7902,3 +7902,38 @@ resolver routes, six reversal-entry decisions and four dash-cancel
 checks. The loaded Reimu–Marisa PAT rows matched in Wine; the replay
 was a data check, not a live reversal. See
 `build/semantic/paired-pat-contact-*`.
+
+### Grazed projectiles can recover a hit; damageable objects lose live health
+
+`try_graze_attack` (`0x0046C7F0`) spends one hit from the projectile's
+prepared count, sets its result to 6, and increments the defending
+fighter's graze total at `+0x4A6`. The projectile's separate counter
+at `+0x384` advances only if its action handles the graze.
+`CharacterObjectEx::count_projectile_graze` (`0x004963A0`) returns
+true at a positive limit without restoring a hit or clearing the
+result. Otherwise it restores one live hit and clears the result so
+the projectile can hit again. The helper does not change the fighter's
+total. Actions that count a graze inline use the same result code.
+
+`try_damage_object` (`0x0046C930`) checks the target's live PAT damage
+flag and attack-box overlap. It sets result 9 and hit stop on the
+attacker, then subtracts the prepared frame's signed base damage from
+the target's live health. It does not write a hit result to the target.
+The object pass checks eligibility once per attacker and tries
+reflection before damage. Each accepted target uses the same prepared
+hit count, so the attacker can damage another target even when its
+first contact leaves zero live hits. Reimu object 804 slows on result
+9 as it does on a fighter hit. Alice object 805 instead reads its own
+health and takes the fall sequence below -500, not at -500.
+
+All 22 scoped units matched (40 functions), including the roster
+switch payloads. The native link retained all 6,796 normalized bodies
+and the same 261 graze-helper call sites across 13 roots. Emulation
+compared graze eligibility and limits, multi-target and same-side
+object passes, reflection priority, and the Reimu and Alice action
+responses. The Komachi–Alice Wine replay agreed on 1,717 common
+frames, including result 9 from Komachi object 810 on the frame when
+Alice objects 825 and 810 fell from zero to -800 health. The
+Reimu–Marisa replay agreed on 1,296 common frames and showed result
+6 and projectile graze-counter increments on Reimu objects 801 and
+810. See `build/semantic/graze-object-damage-*`.

@@ -25,6 +25,7 @@ void CBattleManagerBase::resolve_attacks_on_objects()
         for (ObjectList::iterator source = object_hit_candidates[source_slot].begin(),
                  source_end = object_hit_candidates[source_slot].end();
              source != source_end; ++source) {
+            // Test once per source: a contact does not end the target scan.
             if ((*source)->attack_state.collision_result == 0 &&
                 (*source)->attack_state.remaining_hits != 0) {
                 Character *other_fighter = (*fighter)->attack_state.opponent;

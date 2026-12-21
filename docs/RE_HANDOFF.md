@@ -315,9 +315,15 @@ fighter's reversal action without entering ordinary damage or cancel
 paths. Live PAT rows and emulated transitions agree. See
 `build/semantic/paired-pat-contact-*`.
 
-Next, close the graze and direct object damage result paths: trace
-which updates restore a spent hit and which use the damaged object's
-HP or the attacker's result. Use [the semantic index](SEMANTIC_INDEX.md) and
+[Graze and direct object damage](SEMANTIC_HISTORY.md#grazed-projectiles-can-recover-a-hit-damageable-objects-lose-live-health)
+now name results 6 and 9. The graze counter can rearm the projectile;
+direct damage changes only the target object's live health. The object
+pass can damage multiple targets with one prepared hit. See
+`build/semantic/graze-object-damage-*`.
+
+Next, distinguish ordinary hit reaction, guard and damage without a
+new reaction (results 1, 2 and 7), then close their numeric consumers.
+Use [the semantic index](SEMANTIC_INDEX.md) and
 [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 remaining repository-wide review.
 

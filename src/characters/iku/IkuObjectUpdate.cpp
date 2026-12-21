@@ -74,7 +74,7 @@ void IkuObject::update_slot_28()
             spawn_params[1] -= 0.5;
             if (spawn_params[1] < 2.0f) spawn_params[1] = 2;
             MOVE();
-            if (advance_state_six_counter_conditional(15)) {
+            if (count_projectile_graze(15)) {
                 rotation_z = RND(360);
                 select_sequence(2);
                 velocity_y = velocity_x = 0;
@@ -126,7 +126,7 @@ void IkuObject::update_slot_28()
             break;
         case 3:
             if (sequence_time%10 == 0) spawn_params[0] = -spawn_params[0];
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             count_recoverable_clash(1);
             if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted) {
                 PACKET(p24, RND(360), 0, 2);
@@ -177,7 +177,7 @@ void IkuObject::update_slot_28()
                     retire();
                     return;
                 }
-                advance_state_six_counter_conditional(5);
+                count_projectile_graze(5);
                 if (count_recoverable_clash(3)) {
                     retire();
                     return;
@@ -231,7 +231,7 @@ void IkuObject::update_slot_28()
                     return;
                 }
                 rotation_z += 38.0;
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 if (sequence_time >= 90) {
                     attack_state.remaining_hits = 0;
                     next_sequence_block();
@@ -379,7 +379,7 @@ void IkuObject::update_slot_28()
                 }
                 position_y -= 160.0;
                 if (position_y < stage_surface_height_at_x(this)) position_y = stage_surface_height_at_x(this);
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0 && ++work_short_0 >= 10) {
                     work_short_0 = 0;
                     attack_state.collision_result = 0;
@@ -399,7 +399,7 @@ void IkuObject::update_slot_28()
             if (work_float_0 < 0.0) work_float_0 = 0;
             position_y = owner_character->position_y+320.0+work_float_0;
             position_x = owner_character->position_x;
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0 && ++work_short_0 >= 10) {
                 work_short_0 = 0;
                 attack_state.collision_result = 0;
@@ -416,7 +416,7 @@ void IkuObject::update_slot_28()
             }
             position_y = owner_character->position_y;
             position_x = owner_character->position_x;
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             count_recoverable_clash(5);
             if (sequence_time >= 20) COLORFADE(15);
             break;
@@ -454,7 +454,7 @@ void IkuObject::update_slot_28()
                     return;
                 }
                 if (owner_character->current_action != 560 && owner_character->current_action != 561 && owner_character->current_action != 562 && owner_character->current_action != 563) work_short_0 = 1;
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 count_recoverable_clash(3);
                 if (sequence_time%5 == 0) {
                     PACKET(p96, spawn_params[0], 0, 2);
@@ -490,7 +490,7 @@ void IkuObject::update_slot_28()
                 retire();
                 return;
             }
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             count_recoverable_clash(3);
             if (sequence_time <= 10) {
                 attack_state.remaining_hits = 0;
@@ -546,7 +546,7 @@ void IkuObject::update_slot_28()
                 retire();
                 return;
             }
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             count_recoverable_clash(1);
             MOVE();
             if (sequence_time%5 == 0) {
@@ -583,7 +583,7 @@ void IkuObject::update_slot_28()
                 attack_state.remaining_hits = 0;
             } else {
                 position_relative_to_owner_offsets(150, 120);
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 if (attack_state.collision_result != 0 && ++work_short_0 >= 6) {
                     attack_state.collision_result = 0;
                     work_short_0 = 0;
@@ -615,7 +615,7 @@ void IkuObject::update_slot_28()
                 attack_state.remaining_hits = 0;
             } else {
                 position_relative_to_owner_offsets(150, 120);
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 if (attack_state.collision_result != 0 && ++work_short_0 >= 6) {
                     attack_state.collision_result = 0;
                     work_short_0 = 0;
@@ -657,7 +657,7 @@ void IkuObject::update_slot_28()
                 attack_state.remaining_hits = 0;
             } else {
                 position_relative_to_owner_offsets(150, 195);
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 if (attack_state.collision_result != 0 && ++work_short_0 >= 6) {
                     attack_state.collision_result = 0;
                     work_short_0 = 0;
@@ -689,7 +689,7 @@ void IkuObject::update_slot_28()
                 attack_state.remaining_hits = 0;
             } else {
                 position_relative_to_owner_offsets(150, 195);
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 if (attack_state.collision_result != 0 && ++work_short_0 >= 6) {
                     attack_state.collision_result = 0;
                     work_short_0 = 0;
@@ -733,7 +733,7 @@ void IkuObject::update_slot_28()
                     return;
                 }
                 rotation_z += 38.0;
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 if (attack_state.collision_result != 0 || sequence_time >= (owner_character->skill_levels[5]+6)*10) {
                     for (int angle = 0; angle < 360; angle += 60) {
                         PACKET(p456, angle+30.0+RND(30), 20, 2);
@@ -838,7 +838,7 @@ void IkuObject::update_slot_28()
         case 2:
             scale_x *= D(0.99f);
             scale_y -= D(0.001f);
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             count_recoverable_clash(0);
             work_float_0 *= D(0.95f);
             if (work_float_0 <= D(0.05f)) work_float_0 = 0.05f;
@@ -992,7 +992,7 @@ void IkuObject::update_slot_28()
                 velocity_y = -velocity_y;
                 velocity_x *= 0.5;
             }
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             count_recoverable_clash(1);
             if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted) {
                 PACKET(p72, RND(360), 0, 2);
@@ -1152,7 +1152,7 @@ void IkuObject::update_slot_28()
         case 2:
             {
                 if (emit_repeated_effects_for_owner_state(0, 0, 0)) attack_state.remaining_hits = 0;
-                if (advance_state_six_counter_conditional(10) || sequence_time >= 360 || ((owner_character->current_action == 570 || owner_character->current_action == 571 || owner_character->current_action == 572 || owner_character->current_action == 573) && owner_character->frame_index == 0 && owner_character->sequence_index == 0)) attack_state.remaining_hits = 0;
+                if (count_projectile_graze(10) || sequence_time >= 360 || ((owner_character->current_action == 570 || owner_character->current_action == 571 || owner_character->current_action == 572 || owner_character->current_action == 573) && owner_character->frame_index == 0 && owner_character->sequence_index == 0)) attack_state.remaining_hits = 0;
                 if (attack_state.collision_result != 0) {
                     if (work_short_0 <= 10) {
                         ++work_short_0;
@@ -1235,7 +1235,7 @@ void IkuObject::update_slot_28()
                 PACKET(p396, 0, 0, 5);
                 SPAWN(850, 1, p396);
             }
-            if (advance_state_six_counter_conditional(15)) {
+            if (count_projectile_graze(15)) {
                 rotation_z = RND(360);
                 select_sequence(2);
                 velocity_y = velocity_x = 0;
@@ -1256,7 +1256,7 @@ void IkuObject::update_slot_28()
                 spawn_params[1] = (1.0-work_float_2)*250.0;
                 work_float_2 *= D(0.96f);
                 spawn_params[0] += 4.0;
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 count_recoverable_clash(2);
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1]*facing+work_float_0;
                 position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]+work_float_1;
@@ -1340,7 +1340,7 @@ void IkuObject::update_slot_28()
             {
                 position_y -= 160.0;
                 if (position_y < stage_surface_height_at_x(this)) position_y = stage_surface_height_at_x(this);
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0 && ++work_short_0 >= 10) {
                     work_short_0 = 0;
                     attack_state.collision_result = 0;
@@ -1360,7 +1360,7 @@ void IkuObject::update_slot_28()
             if (work_float_0 < 0.0) work_float_0 = 0;
             position_y = owner_character->position_y+320.0+work_float_0;
             position_x = owner_character->position_x;
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             if (sequence_time >= 20) {
                 scale_x *= D(0.95f);
                 if (sequence_time >= 25) FADE(15, 15);
@@ -1372,7 +1372,7 @@ void IkuObject::update_slot_28()
                 return;
             }
             if (owner_character->sequence_index <= 1) {
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 count_recoverable_clash(0);
                 position_y = owner_character->position_y;
                 position_x = owner_character->position_x;
@@ -1508,7 +1508,7 @@ void IkuObject::update_slot_28()
                 publish_bounds_descriptor(static_cast<int>(scale_x*-80.0), static_cast<int>(scale_x*80.0), static_cast<int>(scale_x*80.0), static_cast<int>(scale_x*-80.0), 0, 0, 0);
                 if (parent_object) {
                     if (parent_object->work_short_0 == 1) {
-                        advance_state_six_counter_conditional(0);
+                        count_projectile_graze(0);
                         if (attack_state.collision_result != 0 && ++work_short_1 >= 5) {
                             work_short_1 = 0;
                             attack_state.remaining_hits = 1;
@@ -1546,7 +1546,7 @@ void IkuObject::update_slot_28()
         }
         switch (sequence_index) {
         case 0:
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             count_recoverable_clash(3);
             if (sequence_time%5 == 0) {
                 PACKET(p324, spawn_params[0], 0, 2);
@@ -1578,7 +1578,7 @@ void IkuObject::update_slot_28()
                 retire();
                 return;
             }
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             count_recoverable_clash(3);
             if (sequence_time <= 5) {
                 attack_state.remaining_hits = 0;
@@ -1732,7 +1732,7 @@ void IkuObject::update_slot_28()
                     PACKET(p204, RND(360), RND(15)+10.0, 4);
                     SPAWN(859, 1, p204);
                 }
-                if (attack_state.collision_result == 6) {
+                if (attack_state.collision_result == th105::CollisionGrazed) {
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                     ++work_short_1;
@@ -1910,7 +1910,7 @@ void IkuObject::update_slot_28()
                     velocity_y = (dy*2.0-dx*facing*7.0)/radius;
                     spawn_params[0] = -atan2_degrees(velocity_y, facing*velocity_x);
                 }
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 count_recoverable_clash(3);
                 if (sequence_time >= 8 && sequence_time%8 == 0) {
                     PACKET(p180, spawn_params[0], 0, 2);
@@ -1939,7 +1939,7 @@ void IkuObject::update_slot_28()
             SCALE(scale_x+D(0.01f));
             break;
         case 2:
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             count_recoverable_clash(3);
             if (sequence_time >= 0) WARMCOLOR(10);
             break;
@@ -1985,7 +1985,7 @@ void IkuObject::update_slot_28()
             COLORFADE(15);
             break;
         case 6:
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             count_recoverable_clash(0);
             if (sequence_time >= 4) attack_state.remaining_hits = 0;
             SCALE(scale_x*D(0.95f));
@@ -2196,7 +2196,7 @@ void IkuObject::update_slot_28()
                 if (scale_x >= 2.5f) scale_x = 2.5f;
                 break;
             }
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             count_recoverable_clash(0);
             if (work_short_0 == 1 || owner_character->attack_state.health <= 0) attack_state.remaining_hits = 0;
             publish_bounds_descriptor(static_cast<int>(scale_x*-50.0), 10, static_cast<int>(scale_x*50.0), -10, static_cast<short>(rotation_z), 0, 0);
@@ -2405,7 +2405,7 @@ void IkuObject::update_slot_28()
         case 1:
             scale_x *= D(0.98f);
             scale_y -= D(0.001f);
-            advance_state_six_counter_conditional(0);
+            count_projectile_graze(0);
             count_recoverable_clash(0);
             work_float_0 *= D(0.95f);
             if (work_float_0 <= D(0.05f)) work_float_0 = 0.05f;
@@ -2557,7 +2557,7 @@ void IkuObject::update_slot_28()
                     PACKET(p12, RND(360), RND(15)+10.0, 4);
                     SPAWN(920, 1, p12);
                 }
-                if (attack_state.collision_result == 6) {
+                if (attack_state.collision_result == th105::CollisionGrazed) {
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                     ++work_short_1;
@@ -2763,7 +2763,7 @@ void IkuObject::update_slot_28()
             break;
         case 3:
             if (work_short_0 == 0) {
-                advance_state_six_counter_conditional(0);
+                count_projectile_graze(0);
                 count_recoverable_clash(0);
                 if (sequence_time >= 30) work_short_0 = 1;
             } else {

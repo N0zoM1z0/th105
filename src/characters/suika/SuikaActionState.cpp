@@ -1529,7 +1529,7 @@ case 740:
         if(work_float_0==-1.0f){
             ++work_short_0;
             if(work_short_0<=600){
-                if(attack_state.collision_result==6){attack_state.remaining_hits=1;attack_state.collision_result=0;}
+                if(attack_state.collision_result==th105::CollisionGrazed){attack_state.remaining_hits=1;attack_state.collision_result=0;}
                 if(attack_state.collision_result){++work_short_2;if(work_short_2>=5){work_short_2=0;attack_state.remaining_hits=1;attack_state.collision_result=0;}}
                 float dx=static_cast<float>((attack_state.opponent->position_x-position_x)*facing);float desired=-atan2_degrees(attack_state.opponent->position_y-position_y,dx);float delta=desired-work_float_2;
                 if(lookup_orientation_cosine_quantized_abs(delta)<=0.0){work_float_1=static_cast<float>(work_float_1-static_cast<double>(0.05f));if(work_float_1<0.0f)work_float_1=0.0f;}
