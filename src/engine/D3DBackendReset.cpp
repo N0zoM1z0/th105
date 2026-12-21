@@ -5,11 +5,11 @@ extern "C" __declspec(dllimport) int __stdcall SetWindowPos(void *,void *,int,in
 
 bool reset_application_d3d_device()
 {
-    if (!g_d3d_backend.direct3d || !g_d3d_backend.device_020
-        || g_d3d_backend.cooperative_result == static_cast<long>(0x88760868))
+    if (!g_d3d_backend.direct3d || !g_d3d_backend.device
+        || g_d3d_backend.cooperative_result == D3DDeviceLost)
         return false;
     g_d3d_backend.presentation.back_buffer_format =
-        g_d3d_backend.presentation.windowed ? g_d3d_backend.display_mode.format_0c : 22;
+        g_d3d_backend.presentation.windowed ? g_d3d_backend.adapter_display_mode.format : D3DFormatX8R8G8B8;
     EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
     for (std::list<DeviceResetListener *>::iterator it = g_d3d_backend.reset_listeners.begin();
          it != g_d3d_backend.reset_listeners.end(); ++it)
@@ -18,11 +18,11 @@ bool reset_application_d3d_device()
         g_d3d_backend.swap_chain->Release();
         g_d3d_backend.swap_chain = 0;
     }
-    if (g_d3d_backend.device_020->Reset(&g_d3d_backend.presentation) < 0) {
+    if (g_d3d_backend.device->Reset(&g_d3d_backend.presentation) < 0) {
         LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
         return false;
     }
-    g_d3d_backend.device_020->GetSwapChain(0,reinterpret_cast<void **>(&g_d3d_backend.swap_chain));
+    g_d3d_backend.device->GetSwapChain(0, &g_d3d_backend.swap_chain);
     for (std::list<DeviceResetListener *>::iterator it = g_d3d_backend.reset_listeners.begin();
          it != g_d3d_backend.reset_listeners.end(); ++it)
         (*it)->on_device_reset();

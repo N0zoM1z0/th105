@@ -72,9 +72,15 @@ checks and the original/rebuilt battle trace.
 now name the borrowed samples and their independent digit and sign
 format. See `build/semantic/design-number-format-*`.
 
-Next, trace Direct3D presentation parameters through the backend's
-mode selection, device creation, and Reset path. Keep the SDK layout
-and the game's requested vs. actual sizes distinct. Use the
+[D3D presentation](SEMANTIC_HISTORY.md#the-d3d-backend-separates-adapter-format-from-presentation-settings)
+now names the device settings and uses typed Reset and GetSwapChain
+parameters. Windowed replay passed; the small Xvfb screen only
+exercised a failed fullscreen request. See `build/semantic/d3d-presentation-*`.
+
+Next, trace the fullscreen request and the window message paths
+from `ApplicationWindowMessages.cpp` through Config and WinMain.
+A successful fullscreen smoke needs a display mode that can accept
+the game's actual buffer dimensions. Use the
 [semantic index](SEMANTIC_INDEX.md) and the
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 the remaining repository-wide review.

@@ -246,7 +246,7 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
                 }
             }
             EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
-            const long creation_status = D3DXCreateTexture(g_d3d_backend.device_020,
+            const long creation_status = D3DXCreateTexture(g_d3d_backend.device,
                 create_width, create_height, levels, 0, 25, 1, output);
             LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
             status = creation_status;

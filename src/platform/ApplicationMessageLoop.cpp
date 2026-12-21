@@ -29,10 +29,10 @@ void ApplicationState::run()
             TranslateMessage(&message);
             DispatchMessageA(&message);
         } else {
-            if (g_d3d_backend.device_020)
+            if (g_d3d_backend.device)
                 g_d3d_backend.cooperative_result =
-                    g_d3d_backend.device_020->TestCooperativeLevel();
-            if (g_d3d_backend.cooperative_result == static_cast<long>(0x88760869u))
+                    g_d3d_backend.device->TestCooperativeLevel();
+            if (g_d3d_backend.cooperative_result == D3DDeviceNotReset)
                 reset_application_d3d_device();
             WaitForSingleObject(event, 4);
         }

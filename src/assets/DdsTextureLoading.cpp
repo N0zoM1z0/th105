@@ -27,7 +27,7 @@ static inline long create_file_texture_with_caps(
         else height=width;
     }
     EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
-    long status=D3DXCreateTexture(g_d3d_backend.device_020,width,height,levels,0,format,1,texture);
+    long status=D3DXCreateTexture(g_d3d_backend.device,width,height,levels,0,format,1,texture);
     LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
     return status;
 }

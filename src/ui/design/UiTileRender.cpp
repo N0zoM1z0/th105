@@ -72,11 +72,11 @@ void CTile::render(float x, float y, int column, int row)
 
     unsigned handle = value_04;
     if (handle == 0) {
-        g_d3d_backend.device_020->SetTexture(0, 0);
+        g_d3d_backend.device->SetTexture(0, 0);
         g_title_resource_manager.cached_handles[0] = handle;
     } else if (handle != g_title_resource_manager.cached_handles[0]) {
         void **texture = g_title_resource_manager.lookup_token(handle);
-        g_d3d_backend.device_020->SetTexture(0, *texture);
+        g_d3d_backend.device->SetTexture(0, *texture);
         g_title_resource_manager.cached_handles[0] = handle;
     }
     g_render_mode_manager.device->SetFVF(0x144);

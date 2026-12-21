@@ -56,7 +56,7 @@ long __stdcall populate_text_texture(TextTexture9 **texture,
             height = width;
     }
     EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
-    long status = D3DXCreateTexture(g_d3d_backend.device_020, width, height,
+    long status = D3DXCreateTexture(g_d3d_backend.device, width, height,
         1, 0, 21, 1, texture);
     LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
     if (status >= 0) {

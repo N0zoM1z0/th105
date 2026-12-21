@@ -20,7 +20,7 @@ bool BattleBaseEffect::initialize(const void *data, unsigned size)
         return false;
     g_d3d_backend.register_reset_listener(this);
     return D3DXCreateEffect(
-        g_d3d_backend.device_020, data, size, 0, 0, 0, 0, &effect_04, 0) == 0;
+        g_d3d_backend.device, data, size, 0, 0, 0, 0, &effect_04, 0) == 0;
 }
 
 } // namespace th105

@@ -6604,3 +6604,34 @@ The scoped native relink had no unmatched bodies across 6,796 functions.
 Wine rendered the integer damage and fractional weather displays
 in the Komachi–Alice replay; 616 common frames and 32,032 recorded
 values matched the original. See `build/semantic/design-number-format-*`.
+
+### The D3D backend separates adapter format from presentation settings
+
+The graphics initializer (`0x004147E0`) reads the adapter mode, then
+builds a separate presentation record. It uses the requested buffer
+dimensions only when both are positive; otherwise it uses the client
+area. The three creation attempts are HAL with hardware vertex
+processing, HAL with software vertex processing, then the reference
+device with software vertex processing. All three request a
+multithreaded device. VSync chooses one vertical interval rather than
+immediate presentation; `Present` still requests nonblocking submission.
+
+On reset (`0x00414A10`), windowed mode uses the adapter format and
+fullscreen requests X8R8G8B8. The message loop retries on
+`D3DERR_DEVICENOTRESET`, not `D3DERR_DEVICELOST`. The backend owns
+the device and swap chain. It releases the chain before Reset and
+reacquires it on success. The typed Reset and GetSwapChain signatures
+preserve their COM slots and the original failure path.
+
+Twenty-two related units matched 72 functions, including graphics
+bootstrap, the backend lifetime with EH, both reset paths, and the
+render-state switch payload. The scoped native comparison found no
+unmatched bodies across 6,796 functions. The windowed replay matched
+all 32,084 recorded values over 617 common frames.
+
+The 640x480 Xvfb test requested a 640x460 fullscreen buffer. Both games
+rolled back to windowed mode with a temporarily null swap chain. The
+original later reacquired it in that run; the rebuilt run faulted in
+the byte-matched Present caller before recovery. This test did not
+exercise successful fullscreen Reset. The normal replay and the two
+toggle traces are under `build/semantic/d3d-presentation-*`.

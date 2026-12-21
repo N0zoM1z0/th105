@@ -8,10 +8,10 @@ namespace th105 {
 void TitleResourceManager::bind_texture(DesignTextureHandle handle, int stage)
 {
     if (handle == 0) {
-        g_d3d_backend.device_020->SetTexture(stage, 0);
+        g_d3d_backend.device->SetTexture(stage, 0);
         cached_handles[stage] = 0;
     } else if (handle != cached_handles[stage]) {
-        g_d3d_backend.device_020->SetTexture(
+        g_d3d_backend.device->SetTexture(
             stage, *lookup_token(handle.value));
         cached_handles[stage] = handle;
     }

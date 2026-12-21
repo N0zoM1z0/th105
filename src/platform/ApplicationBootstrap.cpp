@@ -3,6 +3,7 @@
 #include "platform/ApplicationState.hpp"
 #include "platform/SystemUtilities.hpp"
 #include "engine/D3DBackend.hpp"
+#include "engine/D3DRenderStates.hpp"
 #include "engine/SceneBase.hpp"
 #include "engine/SceneManager.hpp"
 #include "ui/scene/Fade.hpp"
@@ -56,7 +57,7 @@ struct BootstrapDirect3D9 : D3DUnknown {
     virtual D3DHResult __stdcall GetAdapterIdentifier(unsigned, unsigned, void *) = 0;
     virtual unsigned __stdcall GetAdapterModeCount(unsigned, unsigned) = 0;
     virtual D3DHResult __stdcall EnumAdapterModes(unsigned, unsigned, unsigned, void *) = 0;
-    virtual D3DHResult __stdcall GetAdapterDisplayMode(unsigned, D3DDisplayMode16 *) = 0;
+    virtual D3DHResult __stdcall GetAdapterDisplayMode(unsigned, D3DDisplayMode *) = 0;
     virtual D3DHResult __stdcall CheckDeviceType(unsigned, unsigned, unsigned, unsigned, int) = 0;
     virtual D3DHResult __stdcall CheckDeviceFormat(unsigned, unsigned, unsigned, unsigned, unsigned, unsigned) = 0;
     virtual D3DHResult __stdcall CheckDeviceMultiSampleType(unsigned, unsigned, unsigned, int, unsigned, unsigned *) = 0;
@@ -65,7 +66,7 @@ struct BootstrapDirect3D9 : D3DUnknown {
     virtual D3DHResult __stdcall GetDeviceCaps(unsigned, unsigned, void *) = 0;
     virtual void *__stdcall GetAdapterMonitor(unsigned) = 0;
     virtual D3DHResult __stdcall CreateDevice(unsigned, unsigned, void *, unsigned,
-        D3DPresentParameters38 *, D3DDevice9 **) = 0;
+        D3DPresentParameters *, D3DDevice9 **) = 0;
 };
 extern "C" BootstrapDirect3D9 *__stdcall Direct3DCreate9(unsigned);
 
@@ -158,17 +159,17 @@ static void __stdcall initialize_window_paths(HINSTANCE__ *instance, HWND__ *win
 static bool __stdcall initialize_graphics(HWND__ *window, int width, int height, bool vsync_enabled)
 {
     g_d3d_backend.saved_window_style = GetWindowLongA(window, -16);
-    g_d3d_backend.direct3d = Direct3DCreate9(32);
+    g_d3d_backend.direct3d = Direct3DCreate9(D3DSdkVersion);
     if (!g_d3d_backend.direct3d) {
         MessageBoxA(0, graphics_create_error, graphics_error_title, 0);
         return false;
     }
-    if (static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)->GetAdapterDisplayMode(0, &g_d3d_backend.display_mode) < 0) {
+    if (static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)->GetAdapterDisplayMode(D3DDefaultAdapter, &g_d3d_backend.adapter_display_mode) < 0) {
         MessageBoxA(0, graphics_display_error, graphics_error_title, 0);
         return false;
     }
     memset(&g_d3d_backend.presentation, 0, sizeof(g_d3d_backend.presentation));
-    D3DPresentParameters38 &parameters = g_d3d_backend.presentation;
+    D3DPresentParameters &parameters = g_d3d_backend.presentation;
     int buffer_height;
     if (width > 0 && height > 0) {
         parameters.back_buffer_width = width;
@@ -185,28 +186,34 @@ static bool __stdcall initialize_graphics(HWND__ *window, int width, int height,
         parameters.back_buffer_width = client.width;
         buffer_height = info.client.bottom - info.client.top;
     }
-    parameters.back_buffer_format = g_d3d_backend.display_mode.format_0c;
+    parameters.back_buffer_format = g_d3d_backend.adapter_display_mode.format;
     parameters.back_buffer_height = buffer_height;
     parameters.back_buffer_count = 1;
-    parameters.multisample_type = 0;
-    parameters.swap_effect = 1;
+    parameters.multisample_type = D3DMultisampleNone;
+    parameters.swap_effect = D3DSwapDiscard;
     parameters.device_window = window;
     parameters.windowed = 1;
     parameters.enable_auto_depth_stencil = 1;
-    parameters.auto_depth_stencil_format = 75;
-    parameters.flags_2c = 2;
+    parameters.auto_depth_stencil_format = D3DFormatD24S8;
+    parameters.flags = D3DPresentDiscardDepthStencil;
     parameters.fullscreen_refresh_rate = 0;
-    parameters.presentation_interval = vsync_enabled ? 1 : 0x80000000u;
-    if (static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)->CreateDevice(0, 1, window, 0x44, &parameters, &g_d3d_backend.device_020) < 0
-        && static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)->CreateDevice(0, 1, window, 0x24, &parameters, &g_d3d_backend.device_020) < 0
-        && static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)->CreateDevice(0, 2, window, 0x24, &parameters, &g_d3d_backend.device_020) < 0) {
+    parameters.presentation_interval = vsync_enabled ? D3DPresentIntervalOne : D3DPresentIntervalImmediate;
+    if (static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)->CreateDevice(
+            D3DDefaultAdapter, D3DDeviceHal, window, D3DCreateMultithreaded | D3DCreateHardwareVertexProcessing,
+            &parameters, &g_d3d_backend.device) < 0
+        && static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)->CreateDevice(
+            D3DDefaultAdapter, D3DDeviceHal, window, D3DCreateMultithreaded | D3DCreateSoftwareVertexProcessing,
+            &parameters, &g_d3d_backend.device) < 0
+        && static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)->CreateDevice(
+            D3DDefaultAdapter, D3DDeviceReference, window, D3DCreateMultithreaded | D3DCreateSoftwareVertexProcessing,
+            &parameters, &g_d3d_backend.device) < 0) {
         MessageBoxA(0, graphics_device_error, graphics_error_title, 0);
         return false;
     }
     memset(&g_d3d_backend.caps, 0, sizeof(g_d3d_backend.caps));
-    g_d3d_backend.device_020->GetDeviceCaps(&g_d3d_backend.caps);
-    g_d3d_backend.device_020->GetSwapChain(0, reinterpret_cast<void **>(&g_d3d_backend.swap_chain));
-    g_d3d_backend.device_020->Clear(0, 0, 3, 0, 1.0f, 0);
+    g_d3d_backend.device->GetDeviceCaps(&g_d3d_backend.caps);
+    g_d3d_backend.device->GetSwapChain(0, &g_d3d_backend.swap_chain);
+    g_d3d_backend.device->Clear(0, 0, D3DClearTarget | D3DClearDepth, 0, 1.0f, 0);
     return true;
 }
 

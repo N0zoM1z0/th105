@@ -5,7 +5,7 @@ namespace th105 {
 D3DBackend::D3DBackend()
 {
     direct3d = 0;
-    device_020 = 0;
+    device = 0;
     swap_chain = 0;
     unknown_1a8 = 0;
 }

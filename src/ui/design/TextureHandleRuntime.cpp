@@ -14,7 +14,7 @@ unsigned char TitleResourceManager::release_title_resource_handle(DesignTextureH
         return 0;
     for (int stage = 0; stage < 8; ++stage) {
         if (cached_handles[stage] == handle) {
-            g_d3d_backend.device_020->SetTexture(stage, 0);
+            g_d3d_backend.device->SetTexture(stage, 0);
             cached_handles[stage] = 0;
         }
     }
