@@ -39,8 +39,14 @@ The shared story-effect cues at `CharacterEx+0x78C/+0x78E` now use typed,
 distinct phase-done and resume members. See [phase and resume cues](SEMANTIC_HISTORY.md#the-two-shared-story-effect-cues-are-independent)
 and `build/semantic/story-cues-exact.log`.
 
-Next, replace Sakuya's remaining raw owner-state accesses with typed
-members wherever the complete object root still matches. Use
+Sakuya's object entry and update use typed owner accesses and ordinary
+inherited calls. The fighter and object roots also share named
+time-stop effect and knife actions. See
+[typed Sakuya object roots](SEMANTIC_HISTORY.md#sakuyas-object-roots-use-the-actual-fighter-and-motion-members)
+and `build/semantic/sakuya-typed-objects-exact.log`.
+
+Next, trace Komachi's retained fighter-specific fields and tie their
+behavior to the object consumers. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

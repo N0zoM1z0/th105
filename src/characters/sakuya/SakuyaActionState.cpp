@@ -3229,7 +3229,7 @@ namespace th105 {
                     float request[3]= {
                         0.0f,0.0f,0.0f
                     };
-                    spawn_owned_object_via_manager(851,640.0f,480.0f,1,-2,reinterpret_cast<const unsigned *>(request),3);
+                    spawn_owned_object_via_manager(ALTERNATING_STOP_SCREEN_EFFECT,640.0f,480.0f,1,-2,reinterpret_cast<const unsigned *>(request),3);
                     dispatch_character_wave_handle(52);
                     alternating_time_stop_ticks = 300;
                 }
@@ -3313,7 +3313,7 @@ namespace th105 {
                     float request[3]= {
                         0.0f,0.0f,0.0f
                     };
-                    spawn_owned_object_via_manager(854,640.0f,480.0f,1,-2,reinterpret_cast<const unsigned *>(request),3);
+                    spawn_owned_object_via_manager(CONTINUOUS_STOP_SCREEN_EFFECT,640.0f,480.0f,1,-2,reinterpret_cast<const unsigned *>(request),3);
                     dispatch_character_wave_handle(53);
                     pending_time_stop=40;
                     continuous_time_stop_ticks = 300;
@@ -4028,7 +4028,7 @@ namespace th105 {
                         float request[3]= {
                             0.0f,0.0f,0.0f
                         };
-                        spawn_owned_object_via_manager(854,640.0f,480.0f,1,-2,reinterpret_cast<const unsigned *>(request),3);
+                        spawn_owned_object_via_manager(CONTINUOUS_STOP_SCREEN_EFFECT,640.0f,480.0f,1,-2,reinterpret_cast<const unsigned *>(request),3);
                     }
                     if(sequence_time>=100) {
                         next_sequence_block();
@@ -4046,11 +4046,11 @@ namespace th105 {
                         request[2]=0.0f;
                         for(float i=0.0f;i<8.0;i+=1.0) {
                             request[1]=URAND(30)*static_cast<double>(0.1f)+3.0;
-                            spawn_owned_object_via_manager(920,(URAND(200)+position_x)-100.0,(i*30.0+(position_y-20.0)+URAND(20))-10.0,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(request),3);
+                            spawn_owned_object_via_manager(TIME_STOP_KNIFE_VOLLEY,(URAND(200)+position_x)-100.0,(i*30.0+(position_y-20.0)+URAND(20))-10.0,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(request),3);
                         }
                         for(float i=0.0f;i<7.0;i+=1.0) {
                             request[1]=URAND(30)*static_cast<double>(0.1f)+3.0;
-                            spawn_owned_object_via_manager(920,(URAND(200)+position_x)-50.0,(i*30.0+(position_y-5.0)+URAND(20))-10.0,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(request),3);
+                            spawn_owned_object_via_manager(TIME_STOP_KNIFE_VOLLEY,(URAND(200)+position_x)-50.0,(i*30.0+(position_y-5.0)+URAND(20))-10.0,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(request),3);
                         }
                         break;
                     }
@@ -4059,11 +4059,11 @@ namespace th105 {
                         request[2]=1.0f;
                         for(float i=0.0f;i<8.0;i+=1.0) {
                             request[1]=URAND(30)*static_cast<double>(0.1f)+3.0;
-                            spawn_owned_object_via_manager(920,(URAND(200)+position_x)-100.0,(i*30.0+(position_y-20.0)+URAND(20))-10.0,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(request),3);
+                            spawn_owned_object_via_manager(TIME_STOP_KNIFE_VOLLEY,(URAND(200)+position_x)-100.0,(i*30.0+(position_y-20.0)+URAND(20))-10.0,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(request),3);
                         }
                         for(float i=0.0f;i<7.0;i+=1.0) {
                             request[1]=URAND(30)*static_cast<double>(0.1f)+3.0;
-                            spawn_owned_object_via_manager(920,(URAND(200)+position_x)-50.0,(i*30.0+(position_y-5.0)+URAND(20))-10.0,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(request),3);
+                            spawn_owned_object_via_manager(TIME_STOP_KNIFE_VOLLEY,(URAND(200)+position_x)-50.0,(i*30.0+(position_y-5.0)+URAND(20))-10.0,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(request),3);
                         }
                         break;
                     }
@@ -4072,11 +4072,11 @@ namespace th105 {
                         request[2]=1.0f;
                         for(float i=0.0f;i<6.0;i+=1.0) {
                             request[1]=URAND(30)*static_cast<double>(0.1f)+3.0;
-                            spawn_owned_object_via_manager(920,(URAND(200)+position_x)-100.0,(i*30.0+(position_y+10.0)+URAND(20))-10.0,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(request),3);
+                            spawn_owned_object_via_manager(TIME_STOP_KNIFE_VOLLEY,(URAND(200)+position_x)-100.0,(i*30.0+(position_y+10.0)+URAND(20))-10.0,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(request),3);
                         }
                         for(float i=0.0f;i<5.0;i+=1.0) {
                             request[1]=URAND(30)*static_cast<double>(0.1f)+3.0;
-                            spawn_owned_object_via_manager(920,(URAND(200)+position_x)-50.0,(i*30.0+(position_y+25.0)+URAND(20))-10.0,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(request),3);
+                            spawn_owned_object_via_manager(TIME_STOP_KNIFE_VOLLEY,(URAND(200)+position_x)-50.0,(i*30.0+(position_y+25.0)+URAND(20))-10.0,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(request),3);
                         }
                         break;
                     }
@@ -4086,12 +4086,12 @@ namespace th105 {
                         for(float i=0.0f;i<6.0;i+=1.0) {
                             request[1]=URAND(30)*static_cast<double>(0.1f)+3.0;
                             double row=i*30.0;
-                            spawn_owned_object_via_manager(920,(URAND(200)+position_x)-100.0,URAND(20)+(position_y+10.0+row)-10.0,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(request),3);
+                            spawn_owned_object_via_manager(TIME_STOP_KNIFE_VOLLEY,(URAND(200)+position_x)-100.0,URAND(20)+(position_y+10.0+row)-10.0,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(request),3);
                         }
                         for(float i=0.0f;i<5.0;i+=1.0) {
                             request[1]=URAND(30)*static_cast<double>(0.1f)+3.0;
                             double row=i*30.0;
-                            spawn_owned_object_via_manager(920,(URAND(200)+position_x)-50.0,(position_y+25.0+row+URAND(20))-10.0,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(request),3);
+                            spawn_owned_object_via_manager(TIME_STOP_KNIFE_VOLLEY,(URAND(200)+position_x)-50.0,(position_y+25.0+row+URAND(20))-10.0,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(request),3);
                         }
                         break;
                     }
@@ -4125,7 +4125,7 @@ namespace th105 {
                         float request[3]= {
                             0.0f,0.0f,0.0f
                         };
-                        spawn_owned_object_via_manager(854,640.0f,480.0f,1,-2,reinterpret_cast<const unsigned *>(request),3);
+                        spawn_owned_object_via_manager(CONTINUOUS_STOP_SCREEN_EFFECT,640.0f,480.0f,1,-2,reinterpret_cast<const unsigned *>(request),3);
                         return;
                     }
                 }
@@ -4152,7 +4152,7 @@ namespace th105 {
                         request[1]=3.0f;
                         request[2]=mode;
                         {
-                            spawn_owned_object_via_manager(930,lookup_orientation_cosine_quantized_abs(180.0-request[0])*350.0*facing+attack_state.opponent->position_x,lookup_orientation_sine_quantized_abs(180.0-request[0])*350.0+attack_state.opponent->position_y+100.0,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(request),3);
+                            spawn_owned_object_via_manager(TIME_STOP_KNIFE_RING,lookup_orientation_cosine_quantized_abs(180.0-request[0])*350.0*facing+attack_state.opponent->position_x,lookup_orientation_sine_quantized_abs(180.0-request[0])*350.0+attack_state.opponent->position_y+100.0,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(request),3);
                         }
                         dispatch_character_wave_handle(0);
                         switch(g_battle_difficulty) {
@@ -4162,7 +4162,7 @@ namespace th105 {
                                 request[0]=work_float_0*18.0+9.0;
                                 request[1]=3.0f;
                                 request[2]=mode;
-                                spawn_owned_object_via_manager(930,lookup_orientation_cosine_quantized_abs(180.0-request[0])*400.0*facing+attack_state.opponent->position_x,lookup_orientation_sine_quantized_abs(180.0-request[0])*400.0+attack_state.opponent->position_y+100.0,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(request),3);
+                                spawn_owned_object_via_manager(TIME_STOP_KNIFE_RING,lookup_orientation_cosine_quantized_abs(180.0-request[0])*400.0*facing+attack_state.opponent->position_x,lookup_orientation_sine_quantized_abs(180.0-request[0])*400.0+attack_state.opponent->position_y+100.0,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(request),3);
                                 break;
                             }
                         }

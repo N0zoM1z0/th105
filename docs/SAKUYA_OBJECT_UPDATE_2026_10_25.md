@@ -1158,4 +1158,5 @@ taskset -c 0 nice -n 10 scripts/repo-python scripts/build.py \
 
 The `YukariObject` `CanFoldBranch` (`c2.dll:0x10B30D90`) adjacency rule in
 [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md) is the direct lead
-for closing these three branch targets. Still nonexact; no exact credit is claimed.
+for closing these three branch targets. The later [typed-member pass](SEMANTIC_HISTORY.md#sakuyas-object-roots-use-the-actual-fighter-and-motion-members)
+preserves both complete object envelopes.

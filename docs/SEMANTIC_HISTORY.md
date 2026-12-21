@@ -5880,3 +5880,18 @@ accesses. Sakuya's object uses the same typed members instead of
 reinterpreting the owner's bytes. Ten affected units replayed exact,
 including the reset and the full switch envelopes of all changed roots.
 See `build/semantic/story-cues-*`.
+
+### Sakuya's object roots use the actual fighter and motion members
+
+The alternating and continuous stop screen effects read different
+fighter counters. The story knife volley (920) remains still while the
+continuous counter is active and sets its release heading at 30 ticks.
+The ring (930) advances its held sequence at 60, enables collision at
+1, and does not step position until the counter reaches zero. These
+checks retain their original frame and sequence gates.
+
+The object update at `0x004E0D30` and entry at `0x004E8060` now use
+ordinary inherited calls. VC8 still supplies the +4 animation-motion
+receiver for `set_velocity_polar`; neither a byte offset nor a cast is
+needed. The fighter root and both object roots matched their full
+envelopes. See `build/semantic/sakuya-typed-objects-exact.log`.

@@ -15,6 +15,13 @@ public:
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);
 
+    enum TimeStopObjectAction {
+        ALTERNATING_STOP_SCREEN_EFFECT = 851,
+        CONTINUOUS_STOP_SCREEN_EFFECT = 854,
+        TIME_STOP_KNIFE_VOLLEY = 920,
+        TIME_STOP_KNIFE_RING = 930
+    };
+
     short continuous_time_stop_ticks;
     short alternating_time_stop_ticks;
     __forceinline void idle_motion();

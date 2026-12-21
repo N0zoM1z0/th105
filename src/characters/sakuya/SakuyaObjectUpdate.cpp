@@ -9,15 +9,11 @@
 using namespace th105;
 
 namespace th105 {
-#define AT(p,t,o) (*reinterpret_cast<t *>(reinterpret_cast<unsigned char *>(p)+(o)))
 #define D(x) static_cast<double>(x)
-#define CORE reinterpret_cast< ::SakuyaObject *>(this)
-#define ANIMATION reinterpret_cast<AnimationObject *>(this)
-#define MOTION reinterpret_cast<AnimationObjectBase *>(reinterpret_cast<unsigned char *>(this) + 4)
-#define MOVE() MOTION->set_velocity_polar(spawn_params[0],spawn_params[1])
+#define MOVE() set_velocity_polar(spawn_params[0],spawn_params[1])
 #define STEP() { position_x+=facing*velocity_x;position_y+=velocity_y; }
 #define RETIRE() {--active;return;}
-#define FRAME_EXIT() {if(ANIMATION->advance_frame_and_dispatch())--active;return;}
+#define FRAME_EXIT() {if(advance_frame_and_dispatch())--active;return;}
 #define OUTSIDE(xh,xl,yh,yl) (position_x>xh || position_x<xl || position_y>yh || position_y<yl)
 #define CONTACT2468 (attack_state.collision_result==2 || attack_state.collision_result==4 || attack_state.collision_result==6 || attack_state.collision_result==8)
 #define CONTACT24768 (attack_state.collision_result==2 || attack_state.collision_result==4 || attack_state.collision_result==7 || attack_state.collision_result==6 || attack_state.collision_result==8)
@@ -123,14 +119,14 @@ void SakuyaObject::update_slot_28()
    }
   }
   STEP();if(OUTSIDE(1380.0f,-100.0,1000.0,-160.0f))RETIRE();
-  if(ANIMATION->advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==2)--active;return;
+  if(advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==2)--active;return;
  case 801:
   if(attack_state.collision_result==5)RETIRE();
   switch(sequence_index){case 0:case 1:case 2: {
    if(frame_index<2 && emit_repeated_effects_for_owner_state(0,0,4))RETIRE();
    if(frame_timer==0 && frame_index==0)replace_secondary_animation(994,4.0f,10,2,2);
    if(frame_index<2) {
-    CORE->advance_state_six_counter_conditional(10);
+    advance_state_six_counter_conditional(10);
     if(CONTACT2468) {attack_state.remaining_hits=0;set_sequence_frame(2);owner_character->dispatch_character_wave_handle(3);sequence_time=0;release_secondary_animation_renderer();velocity_x=-velocity_x*0.5;velocity_y=static_cast<float>(random_float(30)*D(0.1f))+5.0;return;}
    }
    if (frame_index == 2) {
@@ -144,17 +140,17 @@ void SakuyaObject::update_slot_28()
   }
   break;}
   STEP();if(OUTSIDE(1380.0f,-100.0,1000.0,-160.0f))RETIRE();
-  if(ANIMATION->advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==2)--active;return;
+  if(advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==2)--active;return;
  case 802:
   if(attack_state.collision_result==5)RETIRE();
   switch(sequence_index){case 0:case 1:case 2: {
    if(frame_timer==0 && frame_index==0)replace_secondary_animation(994,4.0f,10,2,2);
    if(frame_index<=2 && emit_repeated_effects_for_owner_state(0,2,5))RETIRE();
    if(frame_index<3) {
-    CORE->advance_state_six_counter_conditional(5);
+    advance_state_six_counter_conditional(5);
     if(CONTACT2468) {attack_state.remaining_hits=0;set_sequence_frame(4);owner_character->dispatch_character_wave_handle(3);release_secondary_animation_renderer();velocity_x=-velocity_x*(0.5-random_float(30)*D(0.01f));velocity_y=static_cast<float>(random_float(30)*D(0.05f))+5.0;}
     if(frame_index==0 || frame_index==2)MOVE();
-    if(frame_index==1)MOTION->set_velocity_polar(spawn_params[0],static_cast<float>(spawn_params[1]*D(0.05f)));
+    if(frame_index==1)set_velocity_polar(spawn_params[0],static_cast<float>(spawn_params[1]*D(0.05f)));
    }
    if(frame_index==4) {rotation_z-=30.0;velocity_y-=0.5;if (color_alpha <= 10) RETIRE();color_alpha-=10;}
   } break; case 3: {
@@ -162,7 +158,7 @@ void SakuyaObject::update_slot_28()
   }
   break;}
   STEP();if(OUTSIDE(1380.0f,-100.0,1000.0,-160.0f))RETIRE();
-  if(ANIMATION->advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==3)--active;
+  if(advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==3)--active;
   if(sequence_index<=2 && frame_timer==0 && frame_index==2) {replace_secondary_animation(994,4.0f,10,2,2);float payload[3]={spawn_params[0],0,3};PARENTED(802,-1,3);}return;
  case 803:
   if(attack_state.collision_result==5)RETIRE();
@@ -230,7 +226,7 @@ void SakuyaObject::update_slot_28()
   }
  step803:
   STEP();
-  if (ANIMATION->advance_frame_and_dispatch()) {
+  if (advance_frame_and_dispatch()) {
   retire_803:
    --active;
    return;
@@ -263,7 +259,7 @@ void SakuyaObject::update_slot_28()
     }
     spawn_params[1] += 2.5;
     rotation_z = spawn_params[0];
-    MOTION->set_velocity_polar(spawn_params[0], spawn_params[1]);
+    set_velocity_polar(spawn_params[0], spawn_params[1]);
     if (attack_state.collision_result == 6) {
      ++attack_state.remaining_hits;
      attack_state.collision_result = 0;
@@ -277,7 +273,7 @@ void SakuyaObject::update_slot_28()
      }
     }
    }
-   MOTION->set_velocity_polar(spawn_params[0], spawn_params[1]);
+   set_velocity_polar(spawn_params[0], spawn_params[1]);
    position_x += facing * velocity_x;
    position_y += velocity_y;
    if (frame_index == 1) {
@@ -290,7 +286,7 @@ void SakuyaObject::update_slot_28()
   if (sequence_index == 1) {
    scale_x += D(0.1f);
    scale_y *= D(0.65f);
-   MOTION->set_velocity_polar(spawn_params[0], spawn_params[1]);
+   set_velocity_polar(spawn_params[0], spawn_params[1]);
    position_x += facing * velocity_x;
    position_y += velocity_y;
   }
@@ -298,7 +294,7 @@ void SakuyaObject::update_slot_28()
    --active;
    return;
   }
-  if (ANIMATION->advance_frame_and_dispatch()) --active;
+  if (advance_frame_and_dispatch()) --active;
   if (sequence_time == 0 && frame_timer == 0 &&
       frame_index == 0 && sequence_index == 1) {
    --active;
@@ -345,7 +341,7 @@ void SakuyaObject::update_slot_28()
   }
 
   if (sequence_index == 1) {
-   MOTION->set_velocity_polar(spawn_params[0], spawn_params[1]);
+   set_velocity_polar(spawn_params[0], spawn_params[1]);
    spawn_params[1] += 1.0;
    position_x += facing * velocity_x;
    position_y += velocity_y;
@@ -377,7 +373,7 @@ void SakuyaObject::update_slot_28()
    --active;
    return;
   }
-  if (ANIMATION->advance_frame_and_dispatch()) --active;
+  if (advance_frame_and_dispatch()) --active;
   if (sequence_time == 0 && frame_timer == 0 &&
       frame_index == 0 && sequence_index == 3) {
    --active;
@@ -396,7 +392,7 @@ void SakuyaObject::update_slot_28()
   if(sequence_index==3){rotation_z-=20.0;work_float_0+=15.0;if(work_float_0>spawn_params[1])work_float_0=spawn_params[1];
    if(owner_character->current_action<500 || owner_character->current_action>503 || owner_character->sequence_index>2){advance_orbit();if(color_alpha<=20)RETIRE();color_alpha-=20;}else {advance_orbit();}
   }
-  if(ANIMATION->advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
+  if(advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
  case 811:
   if(attack_state.collision_result==5 || is_outside_wide())RETIRE();
   if(sequence_index<=2 && frame_index<2 && emit_repeated_effects_for_owner_state(0,0,3))RETIRE();
@@ -417,11 +413,11 @@ void SakuyaObject::update_slot_28()
  case 812:
   if(attack_state.collision_result==5)RETIRE();
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==0)replace_secondary_animation(994,6.0f,30,2,2);
-  if(sequence_index==0){if(frame_index==0){if(emit_repeated_effects_for_owner_state(0,2,2))RETIRE();MOVE();CORE->advance_state_six_counter_conditional(10);if(attack_state.collision_result==2 || attack_state.collision_result==4 || attack_state.collision_result==7 || attack_state.collision_result==8){release_secondary_animation_renderer();next_sequence_frame();owner_character->dispatch_character_wave_handle(3);sequence_time=0;velocity_x=-velocity_x*0.25;velocity_y=static_cast<float>(random_float(40)*D(0.1f)+6.0);return;}}
+  if(sequence_index==0){if(frame_index==0){if(emit_repeated_effects_for_owner_state(0,2,2))RETIRE();MOVE();advance_state_six_counter_conditional(10);if(attack_state.collision_result==2 || attack_state.collision_result==4 || attack_state.collision_result==7 || attack_state.collision_result==8){release_secondary_animation_renderer();next_sequence_frame();owner_character->dispatch_character_wave_handle(3);sequence_time=0;velocity_x=-velocity_x*0.25;velocity_y=static_cast<float>(random_float(40)*D(0.1f)+6.0);return;}}
    else{velocity_y-=D(0.35f);rotation_z-=30.0;if (color_alpha <= 10) RETIRE();color_alpha-=10;}}
   if(sequence_index==1){if(!parent_object)RETIRE();facing=parent_object->facing;position_x=parent_object->position_x;position_y=parent_object->position_y;rotation_z=parent_object->rotation_z;if(parent_object->frame_index>0)RETIRE();}
   STEP();if(OUTSIDE(1680.0,-400.0,1000.0,-160.0f))RETIRE();
-  if(ANIMATION->advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
+  if(advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
  case 813:
   if (sequence_index <= 5) {
    velocity_y -= D(0.1f);
@@ -489,7 +485,7 @@ void SakuyaObject::update_slot_28()
    }
    break;
   }
-  if(ANIMATION->advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
+  if(advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
  case 816:
   if (attack_state.collision_result == 5 ||
       (sequence_index <= 2 && frame_index < 2 && emit_repeated_effects_for_owner_state(1, 3, 5))) RETIRE();
@@ -498,7 +494,7 @@ void SakuyaObject::update_slot_28()
     replace_secondary_animation(994, 6.0f, 40, 2, 2);
 
    if (frame_index == 0) {
-    if (CORE->advance_state_six_counter_conditional(15)) attack_state.remaining_hits = 0;
+    if (advance_state_six_counter_conditional(15)) attack_state.remaining_hits = 0;
     if (owner_character->skill_levels[5] <= 1 &&
         attack_state.collision_result != 0) {
      attack_state.remaining_hits = 0;
@@ -593,7 +589,7 @@ void SakuyaObject::update_slot_28()
    if(frame_index==4){rotation_z-=30.0;velocity_y-=0.5;if (color_alpha <= 10) RETIRE();color_alpha-=10;}
   }break; case 3:{if(!parent_object)RETIRE();facing=parent_object->facing;if(parent_object->frame_index!=2)RETIRE();position_x=facing*parent_object->velocity_x+parent_object->position_x;position_y=parent_object->velocity_y+parent_object->position_y;facing=parent_object->facing;}
   break;}
-  STEP();if(OUTSIDE(1380.0f,-100.0,1000.0,-160.0f))RETIRE();if(ANIMATION->advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==3)--active;return;
+  STEP();if(OUTSIDE(1380.0f,-100.0,1000.0,-160.0f))RETIRE();if(advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==3)--active;return;
  case 818:
   if(attack_state.collision_result==5)RETIRE();
   switch(sequence_index){case 0:{
@@ -608,7 +604,7 @@ void SakuyaObject::update_slot_28()
      PARENTED(818, -1, 3);
      return;
     }
-    MOTION->set_velocity_polar(spawn_params[0], 0);
+    set_velocity_polar(spawn_params[0], 0);
    }
    if(frame_index==2){if(CONTACT2468){attack_state.remaining_hits=0;set_sequence_frame(4);owner_character->dispatch_character_wave_handle(3);release_secondary_animation_renderer();velocity_x=-velocity_x*(0.5-random_float(30)*D(0.01f));velocity_y=static_cast<float>(random_float(30)*D(0.05f))+5.0;return;}if(attack_state.collision_result!=0){next_sequence_frame();release_secondary_animation_renderer();return;}MOVE();}
    if(frame_index==3){velocity_x=0;velocity_y=0;if(sequence_time>=20)RETIRE();}
@@ -621,14 +617,14 @@ void SakuyaObject::update_slot_28()
   }break; case 1:{if(!parent_object)RETIRE();facing=parent_object->facing;if(parent_object->frame_index!=2)RETIRE();position_x=facing*parent_object->velocity_x+parent_object->position_x;position_y=parent_object->velocity_y+parent_object->position_y;facing=parent_object->facing;}
   break; case 2:{scale_x-=D(0.15f);if(scale_x<1)scale_x=1;scale_y=scale_x;if(sequence_time>=20)RETIRE();}
   break;}
-  STEP();if(OUTSIDE(1580.0f,-300.0f,1200.0f,-300.0f))RETIRE();if(ANIMATION->advance_frame_and_dispatch())RETIRE();
+  STEP();if(OUTSIDE(1580.0f,-300.0f,1200.0f,-300.0f))RETIRE();if(advance_frame_and_dispatch())RETIRE();
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)RETIRE();if(frame_timer==0 && frame_index==3)RETIRE();return;
  case 849:
   switch(sequence_index){case 0:{position_x=owner_character->position_x;position_y=owner_character->position_y;if(owner_character->current_action!=308)RETIRE();}
   break; case 1:{position_x=owner_character->position_x;position_y=owner_character->position_y;if(owner_character->current_action!=304 && owner_character->current_action!=309)RETIRE();}
   break; case 2:{MOVE();params=spawn_params;params[1]-=0.5;if(params[1]<0.5f)params[1]=0.5f;position_x+=facing*velocity_x;position_y+=velocity_y*0.25;rotation_z+=work_float_1;scale_y=scale_x=static_cast<float>(scale_x+D(0.02f));if(sequence_time>=0){if(color_alpha<=5)RETIRE();color_alpha-=5;}position_x+=facing*velocity_x;position_y+=velocity_y*0.25;}
   break;}
-  if(owner_character->attack_state.hit_stop!=0)return;if(ANIMATION->advance_frame_and_dispatch())--active;
+  if(owner_character->attack_state.hit_stop!=0)return;if(advance_frame_and_dispatch())--active;
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==2)--active;return;
  case 850:
@@ -657,9 +653,21 @@ void SakuyaObject::update_slot_28()
   if(sequence_index==4){if(!parent_object)RETIRE();position_x=facing*parent_object->velocity_x+parent_object->position_x;position_y=parent_object->velocity_y+parent_object->position_y;rotation_z=parent_object->rotation_z;if(parent_object->frame_index>0)RETIRE();}
   if(sequence_index==5){if(!parent_object)RETIRE();position_x=facing*parent_object->velocity_x+parent_object->position_x;position_y=parent_object->velocity_y+parent_object->position_y;rotation_z=parent_object->rotation_z;scale_x+=D(0.1f);scale_y*=D(0.95f);if(parent_object->frame_index>0)RETIRE();}
   STEP();FRAME_EXIT();
- case 851:
-  rotation_z+=0.25;if(AT(owner_character,short,0x7a6)<=0 || work_short_0!=0)work_short_0=1;else if(color_alpha<220)color_alpha+=25;else color_alpha=255;
-  if(work_short_0==1){if(color_alpha>10)color_alpha-=10;else RETIRE();}return;
+ case Sakuya::ALTERNATING_STOP_SCREEN_EFFECT:
+  rotation_z += 0.25;
+  if (owner_character->alternating_time_stop_ticks <= 0 || work_short_0 != 0)
+   work_short_0 = 1;
+  else if (color_alpha < 220)
+   color_alpha += 25;
+  else
+   color_alpha = 255;
+  if (work_short_0 == 1) {
+   if (color_alpha > 10)
+    color_alpha -= 10;
+   else
+    RETIRE();
+  }
+  return;
  case 852:
   if(sequence_index==0){scale_x+=D(0.1f);scale_y+=D(0.02f);}
   if(sequence_index==1 && ((owner_character->current_action>49 && owner_character->current_action<150) || owner_character->current_action!=602 || sequence_time>=15))RETIRE();
@@ -673,7 +681,7 @@ void SakuyaObject::update_slot_28()
    rotation_z += 40.0;
    spawn_params[1] -= 1.0;
    if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
-   MOTION->set_velocity_polar(spawn_params[0], spawn_params[1]);
+   set_velocity_polar(spawn_params[0], spawn_params[1]);
    if (sequence_time >= spawn_params[3]) {
     --active;
     float child_parameters[4];
@@ -696,7 +704,7 @@ void SakuyaObject::update_slot_28()
    }
   }
   if (sequence_index == 1) {
-   MOTION->set_velocity_polar(spawn_params[0], spawn_params[1]);
+   set_velocity_polar(spawn_params[0], spawn_params[1]);
    if (sequence_time >= spawn_params[3]) {
     next_sequence_block();
     float *parameters = spawn_params;
@@ -746,13 +754,13 @@ void SakuyaObject::update_slot_28()
    color_green -= 30;
   }
   STEP();
-  if (ANIMATION->advance_frame_and_dispatch()) {
+  if (advance_frame_and_dispatch()) {
    --active;
    return;
   }
   return;
- case 854:
-  if (AT(owner_character, short, 0x7a4) <= 0 || work_short_0 != 0) {
+ case Sakuya::CONTINUOUS_STOP_SCREEN_EFFECT:
+  if (owner_character->continuous_time_stop_ticks <= 0 || work_short_0 != 0) {
    work_short_0 = 1;
   } else if (color_alpha < 220) {
    color_alpha += 25;
@@ -768,7 +776,7 @@ void SakuyaObject::update_slot_28()
   if(sequence_index==0){scale_x+=0.5;scale_y+=D(0.02f);}
   if(sequence_index==1){scale_x+=0.5;scale_y*=D(0.98f);spawn_params[1]+=1.0;MOVE();if(sequence_time>=120 || scale_y<=D(0.1f))RETIRE();}
   if(sequence_index==2 && ((owner_character->current_action>49 && owner_character->current_action<150) || owner_character->current_action!=605 || sequence_time>=40))RETIRE();
-  STEP();if(ANIMATION->advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
+  STEP();if(advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
  case 856:
   if(attack_state.collision_result==5 || is_outside_wide())RETIRE();
   if(sequence_index<=2){
@@ -793,7 +801,7 @@ void SakuyaObject::update_slot_28()
    if(frame_index==2){rotation_z-=30.0;velocity_y-=0.5;if(color_alpha <= 10)RETIRE();color_alpha-=10;}
   }
   if(sequence_index==1){if(frame_index==0)MOVE();else velocity_y-=0.5;spawn_params[1]+=0.5;
-   if(frame_index<2){CORE->advance_state_six_counter_conditional(0);if(attack_state.collision_result==2 || attack_state.collision_result==4 || attack_state.collision_result==7){set_sequence_frame(2);velocity_x=-velocity_x*(0.5-random_float(30)*D(0.01f));velocity_y=static_cast<float>(random_float(30)*D(0.1f))+5.0;}}
+   if(frame_index<2){advance_state_six_counter_conditional(0);if(attack_state.collision_result==2 || attack_state.collision_result==4 || attack_state.collision_result==7){set_sequence_frame(2);velocity_x=-velocity_x*(0.5-random_float(30)*D(0.01f));velocity_y=static_cast<float>(random_float(30)*D(0.1f))+5.0;}}
    if(frame_index==2){rotation_z-=30.0;velocity_y-=0.5;if(color_alpha <= 10)RETIRE();color_alpha-=10;}
   }
   if(sequence_index==2 || sequence_index==3){if(!parent_object)RETIRE();facing=parent_object->facing;if(parent_object->frame_index!=0)RETIRE();position_x=facing*parent_object->velocity_x+parent_object->position_x;position_y=parent_object->velocity_y+parent_object->position_y;facing=parent_object->facing;}
@@ -873,7 +881,7 @@ void SakuyaObject::update_slot_28()
  case 900:
   if(attack_state.collision_result==5 || is_outside_wide())RETIRE();
   if(sequence_index<=2){
-   if(frame_index==0){CORE->advance_state_six_counter_conditional(3);
+   if(frame_index==0){advance_state_six_counter_conditional(3);
     if (owner_character->attack_state.health <= 0 || CONTACT24768) {
      next_sequence_frame();
      owner_character->dispatch_character_wave_handle(3);
@@ -950,8 +958,8 @@ void SakuyaObject::update_slot_28()
    break;
   case 7:
    if (frame_index < 2) {
-    CORE->advance_state_six_counter_conditional(10);
-    if (AT(owner_character, short, 0x174) <= 0 || CONTACT2468) {
+    advance_state_six_counter_conditional(10);
+    if (owner_character->attack_state.health <= 0 || CONTACT2468) {
      attack_state.remaining_hits = 0;
      set_sequence_frame(2);
      owner_character->dispatch_character_wave_handle(3);
@@ -974,20 +982,20 @@ void SakuyaObject::update_slot_28()
    if(!parent_object)RETIRE();facing=parent_object->facing;if(parent_object->frame_index!=0)RETIRE();position_x=parent_object->position_x;position_y=parent_object->position_y;facing=parent_object->facing;break;
   }
   break;
- case 920:
+ case Sakuya::TIME_STOP_KNIFE_VOLLEY:
   if(attack_state.collision_result==5)RETIRE();
   switch(sequence_index){case 0:case 1:case 2:{
    if (frame_index < 2) {
     switch (g_battle_difficulty) {
     case 2:
     case 3:
-     CORE->advance_state_six_counter_conditional(0);
+     advance_state_six_counter_conditional(0);
      break;
     case 1:
-     CORE->advance_state_six_counter_conditional(10);
+     advance_state_six_counter_conditional(10);
      break;
     case 0:
-     CORE->advance_state_six_counter_conditional(1);
+     advance_state_six_counter_conditional(1);
      break;
     }
     if (owner_character->attack_state.health <= 0 || CONTACT2468) {
@@ -1000,14 +1008,14 @@ void SakuyaObject::update_slot_28()
     }
     if (sequence_index == 0 || sequence_index == 1) {
      if (frame_index == 0) {
-      if (AT(owner_character, short, 0x7a4) > 0) {
+      if (owner_character->continuous_time_stop_ticks > 0) {
        velocity_x = 0;
        velocity_y = 0;
-       if (AT(owner_character, short, 0x7a4) > 30) {
+       if (owner_character->continuous_time_stop_ticks > 30) {
         rotation_z += work_float_0;
         attack_state.remaining_hits = 0;
        }
-       if (AT(owner_character, short, 0x7a4) == 30) {
+       if (owner_character->continuous_time_stop_ticks == 30) {
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         next_sequence_block();
@@ -1018,7 +1026,7 @@ void SakuyaObject::update_slot_28()
         return;
        }
       } else {
-       MOTION->set_velocity_polar(spawn_params[0], spawn_params[1] + work_float_1);
+       set_velocity_polar(spawn_params[0], spawn_params[1] + work_float_1);
        work_float_1 *= D(0.85f);
        rotation_z = spawn_params[0];
       }
@@ -1038,20 +1046,20 @@ void SakuyaObject::update_slot_28()
   }break; case 3:{if(!parent_object)RETIRE();facing=parent_object->facing;rotation_z=parent_object->rotation_z;if(parent_object->frame_index>1)RETIRE();position_x=facing*parent_object->velocity_x+parent_object->position_x;position_y=parent_object->velocity_y+parent_object->position_y;facing=parent_object->facing;}
   break;}
   STEP();if(position_x>1780.0 || position_x<-500.0 || position_y>1400.0f || position_y<-560.0f)RETIRE();
-  if(ANIMATION->advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==3)--active;return;
- case 930:
+  if(advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==3)--active;return;
+ case Sakuya::TIME_STOP_KNIFE_RING:
   if(attack_state.collision_result==5)RETIRE();
   switch(sequence_index){case 0:case 1:case 2:{
    if (frame_index < 2) {
     switch (sequence_index) {
     case 0:
-     CORE->advance_state_six_counter_conditional(0);
+     advance_state_six_counter_conditional(0);
      break;
     case 1:
-     CORE->advance_state_six_counter_conditional(0);
+     advance_state_six_counter_conditional(0);
      break;
     case 2:
-     CORE->advance_state_six_counter_conditional(1);
+     advance_state_six_counter_conditional(1);
      break;
     }
     if (owner_character->attack_state.health <= 0 || CONTACT2468) {
@@ -1062,8 +1070,29 @@ void SakuyaObject::update_slot_28()
      velocity_x = -velocity_x * (0.5 - random_float(30) * D(0.01f));
      velocity_y = static_cast<float>(random_float(30) * D(0.05f)) + 5.0;
     }
-    if(sequence_index==0 || sequence_index==1){if(frame_index==0){if(AT(owner_character,short,0x7a4)>0){attack_state.remaining_hits=0;if(AT(owner_character,short,0x7a4)==60){next_sequence_block();return;}if(AT(owner_character,short,0x7a4)==1){attack_state.remaining_hits=1;attack_state.collision_result=0;}}}else ignores_time_stop=0;}
-    if(sequence_index==2){ignores_time_stop=0;MOVE();rotation_z=spawn_params[0];}
+    if (sequence_index == 0 || sequence_index == 1) {
+     if (frame_index == 0) {
+      if (owner_character->continuous_time_stop_ticks > 0) {
+       attack_state.remaining_hits = 0;
+       // The ring enters its held sequence at the start of the stop.
+       if (owner_character->continuous_time_stop_ticks == 60) {
+        next_sequence_block();
+        return;
+       }
+       if (owner_character->continuous_time_stop_ticks == 1) {
+        attack_state.remaining_hits = 1;
+        attack_state.collision_result = 0;
+       }
+      }
+     } else {
+      ignores_time_stop = 0;
+     }
+    }
+    if (sequence_index == 2) {
+     ignores_time_stop = 0;
+     MOVE();
+     rotation_z = spawn_params[0];
+    }
    }
    if (frame_index == 2) {
     ignores_time_stop = 0;
@@ -1074,12 +1103,12 @@ void SakuyaObject::update_slot_28()
    }
   }break; case 3:{if(!parent_object)RETIRE();facing=parent_object->facing;rotation_z=parent_object->rotation_z;if(parent_object->frame_index>1)RETIRE();position_x=facing*parent_object->velocity_x+parent_object->position_x;position_y=parent_object->velocity_y+parent_object->position_y;facing=parent_object->facing;}
   break;}
-  if(AT(owner_character,short,0x7a4)==0)STEP();
+  if(owner_character->continuous_time_stop_ticks==0)STEP();
   if((position_x>1780.0 || position_x<-500.0 || position_y>1400.0f || position_y<-560.0f))RETIRE();
-  if(ANIMATION->advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==3)--active;return;
+  if(advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==3)--active;return;
  case 980:update_ping_pong_motion_and_periodic_spawn();FRAME_EXIT();
  case 998:
-  if(sequence_index==0){if(owner_character->current_action>153 && owner_character->current_action<158){position_x=facing*57+owner_character->position_x;position_y=owner_character->position_y+60.0;}if(owner_character->current_action>149 && owner_character->current_action<154){position_x=facing*57+owner_character->position_x;position_y=owner_character->position_y+94.0;}if(owner_character->current_action==158){position_x=facing*57+owner_character->position_x;position_y=owner_character->position_y+100.0;}if(owner_character->current_action<150 || owner_character->current_action>158){next_sequence_block();AT(owner_character,unsigned char,0x751)=0;}}
+  if(sequence_index==0){if(owner_character->current_action>153 && owner_character->current_action<158){position_x=facing*57+owner_character->position_x;position_y=owner_character->position_y+60.0;}if(owner_character->current_action>149 && owner_character->current_action<154){position_x=facing*57+owner_character->position_x;position_y=owner_character->position_y+94.0;}if(owner_character->current_action==158){position_x=facing*57+owner_character->position_x;position_y=owner_character->position_y+100.0;}if(owner_character->current_action<150 || owner_character->current_action>158){next_sequence_block();owner_character->work_flag_1=0;}}
   if (sequence_index == 1) {
    if (color_alpha >= 10) {
     color_alpha -= 10;
@@ -1125,7 +1154,7 @@ void SakuyaObject::update_slot_28()
   }
   position_x += facing * velocity_x;
   position_y += velocity_y;
-  if (ANIMATION->advance_frame_and_dispatch()) --active;
+  if (advance_frame_and_dispatch()) --active;
   if (sequence_time == 0 && frame_timer == 0 &&
       frame_index == 0 && sequence_index == 1) {
    velocity_x = 15.0f;
@@ -1139,17 +1168,14 @@ void SakuyaObject::update_slot_28()
    acceleration_y = 0.2f;
   }
   return;
- default:ANIMATION->advance_frame_and_dispatch();return;
+ default:advance_frame_and_dispatch();return;
  }
  FRAME_EXIT();
 }
 
 namespace th105 {
 #undef random_float
-#undef AT
 #undef D
-#undef CORE
-#undef MOTION
 #undef MOVE
 #undef STEP
 #undef RETIRE
