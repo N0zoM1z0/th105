@@ -10,7 +10,7 @@ void ComboCounter::reset_combo()
     slide_in = 10;
     visible_frames = 0;
     shown_hits = 0;
-    shown_modifiers = 0;
+    reported_modifier_mask = 0;
     labels.clear();
 }
 

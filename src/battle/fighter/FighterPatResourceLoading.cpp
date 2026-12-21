@@ -20,7 +20,7 @@ const char *__cdecl character_key_to_name(int character_key);
 
 typedef char PatActionOffsetAndOwnerFlags[
     offsetof(PatRecord88, action_offset) == 0x48 &&
-    offsetof(PatRecord88, owner_flag_bits) == 0x49 ? 1 : -1];
+    offsetof(PatRecord88, owner_combo_modifier_bits) == 0x49 ? 1 : -1];
 
 // PatGroup occupies a full deque block; these are the checked iterator's
 // reads from the 0x65c deque after an append.
@@ -194,10 +194,10 @@ void Character::load_pat_data_and_palette_resources()
             frame.target_hit_velocity_y = static_cast<float>(static_cast<double>(value) / 100.0);
             read_file_buffer(file.reader, &frame.indexed_event, 2);
             read_file_buffer(file.reader, &frame.effect, 2);
-            // The file stores a word here, then a separate owner-flags byte.
+            // The file stores a word here, then a separate combo-modifier byte.
             read_file_buffer(file.reader, reinterpret_cast<unsigned char *>(&frame) +
                              offsetof(PatRecord88, action_offset), 2);
-            read_file_buffer(file.reader, &frame.owner_flag_bits, 1);
+            read_file_buffer(file.reader, &frame.owner_combo_modifier_bits, 1);
             read_file_buffer(file.reader, &frame.state_flags, 4);
             read_file_buffer(file.reader, &frame.attack_flags, 4);
             signed char count;

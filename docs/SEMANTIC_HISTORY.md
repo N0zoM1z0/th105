@@ -7665,3 +7665,37 @@ The Komachi–Alice Wine replay matched all 1,654 common frames,
 including live skill-cancel and guard-crush bits. It did not reach
 a spell card cancel or enqueue a label; those boundaries were
 checked in emulation. See `build/semantic/combo-modifier-*`.
+
+### PAT modifiers apply after the hit that adds them
+
+The fighter PAT loader (`0x00461B70`) reads a word starting at
+`PatRecord88+0x48`, then separately reads the byte at `+0x49`.
+The latter is `owner_combo_modifier_bits`. The general hit
+resolver (`0x0046BF80`) ORs the whole byte from the *prepared*
+record into the credited fighter's mask after computing the hit
+quantity. Even if the source fighter and credited fighter differ,
+the credited fighter gets the bits. A new low bit does not reduce
+the hit that awards it; it affects later hits in the same exchange.
+
+The general hit path starts a new exchange when the defender is
+outside hit reaction and its exchange hold is zero. The reset
+(`0x0046B350`) clears the credited fighter's combo fields, then
+clears only that side's HUD queue and reported mask. The HUD
+compares its reported mask with the live mask only when the hit
+count changes; a lower mask does not clear the existing labels.
+
+Wine loaded identical nonzero modifier data in 752 Reimu–Marisa
+PAT records: for example, Reimu 304 supplies bit 0 and 302 supplies
+bit 1. Combo totals, masks and queue snapshots matched across all
+1,313 common replay frames. The two HUD slots map to IDs 2103/2104,
+but the fixture did not land either low-bit attack, so it did not
+show their artwork. The individual bit names remain open.
+
+Ten scoped units matched 14 functions, including the 3,885-byte
+loader and 1,579-byte hit resolver. The loader's four exception-region
+pairs and the generated 104-byte label deque tidy matched.
+The rebuilt link retained all 6,796 normalized bodies. Emulation
+compared 12 hit paths per image, including four real resets:
+each freed the selected side's label blocks before its table
+and left the other side alone. It intercepted the frees and hit
+visuals. See `build/semantic/combo-pat-*`.

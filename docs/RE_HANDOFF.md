@@ -270,11 +270,18 @@ Komachi–Alice replay matched live masks and combo totals; the
 spell-card and label paths were checked in emulation. See
 `build/semantic/combo-modifier-*`.
 
-Next, follow `PatRecord88::owner_flag_bits` into the low two combo
-modifier bits, and distinguish their producers from the guard and
-counter-hit outcomes. Keep the HUD's numeric-difference and queue
-reset behavior intact. Use [the semantic index](SEMANTIC_INDEX.md)
-and [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
+[PAT combo modifiers](SEMANTIC_HISTORY.md#pat-modifiers-apply-after-the-hit-that-adds-them)
+now name the prepared frame byte and the HUD's reported mask. The
+resolver applies the bits after damage scaling, and exchange reset
+clears only the credited side's HUD. The loaded Reimu–Marisa
+records agree; the low-bit artwork was not observed. See
+`build/semantic/combo-pat-*`.
+
+Next, trace the adjacent PAT quantity words through ordinary damage,
+guard chip and the forwarded path. Verify which reads prepared or
+live health, and keep card gain independent from HP damage. Use
+[the semantic index](SEMANTIC_INDEX.md) and
+[the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
 for remaining repository-wide review.
 
 ## Boundaries to retain

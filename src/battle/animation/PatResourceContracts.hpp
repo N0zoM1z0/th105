@@ -159,7 +159,7 @@ public:
     short indexed_event;
     unsigned short effect;
     signed char action_offset;
-    unsigned char owner_flag_bits;
+    unsigned char owner_combo_modifier_bits; // ORed into the attacker's combo mask after hit scaling.
     // +0x4A..+0x4B are natural alignment padding and are not copy members.
     unsigned state_flags;
     unsigned attack_flags;

@@ -34,9 +34,9 @@ void ComboCounter::update()
         if (current >= 2)
             visible_frames = 180;
 
-        if (fighter->combo_modifiers > shown_modifiers) {
+        if (fighter->combo_modifiers > reported_modifier_mask) {
             for (int i = 0; i < ComboModifierSlotCount; ++i) {
-                if (((fighter->combo_modifiers - shown_modifiers) & (1 << i)) != 0) {
+                if (((fighter->combo_modifiers - reported_modifier_mask) & (1 << i)) != 0) {
                     ComboLabel entry;
                     entry.offset_x = 0.0f;
                     entry.slide_timer = 10;
@@ -44,7 +44,7 @@ void ComboCounter::update()
                     labels.push_back(entry);
                 }
             }
-            shown_modifiers = fighter->combo_modifiers;
+            reported_modifier_mask = fighter->combo_modifiers;
         }
     }
 

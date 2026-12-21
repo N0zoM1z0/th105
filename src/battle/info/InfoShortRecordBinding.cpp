@@ -8,7 +8,7 @@ void ComboCounter::bind(ComboDisplay *combo, Character *owner)
     fighter = owner;
     slide_in = 90;
     visible_frames = 0;
-    shown_modifiers = 0;
+    reported_modifier_mask = 0;
 }
 
 } // namespace th105

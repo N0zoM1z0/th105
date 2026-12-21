@@ -167,7 +167,7 @@ action_decided:
     ++candidate->attack_state.related_object->combo_hits;
     candidate->attack_state.related_object->combo_rate *=
         static_cast<float>(frame->owner_multiplier_per) / 1000.0;
-    candidate->attack_state.related_object->combo_modifiers |= frame->owner_flag_bits;
+    candidate->attack_state.related_object->combo_modifiers |= frame->owner_combo_modifier_bits;
     candidate->attack_state.related_object->combo_damage += hit_quantity;
     if (candidate->attack_state.related_object->damage_heal_fraction > 0.0f) {
         pending_hit_healing[candidate->attack_state.related_object->player_index] +=
