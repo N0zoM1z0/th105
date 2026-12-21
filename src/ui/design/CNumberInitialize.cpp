@@ -8,19 +8,19 @@ void CNumber::initialize(
     int bottom,
     int columns,
     float spacing,
-    int reserved_a,
-    int reserved_b,
-    int mode)
+    int integer_digits,
+    int fractional_digits,
+    int show_positive_sign)
 {
     int width = right - left;
     const int height = bottom - top;
     glyph_width = static_cast<float>(width);
-    spacing_08 = spacing;
-    columns_14 = columns;
-    reserved_18 = reserved_a;
-    reserved_1c = reserved_b;
-    mode_20 = static_cast<unsigned char>(mode);
-    scale = secondary_scale = 1.0f;
+    glyph_spacing = spacing;
+    glyph_columns = columns;
+    integer_digit_count = integer_digits;
+    fractional_digit_count = fractional_digits;
+    positive_sign_mode = static_cast<unsigned char>(show_positive_sign);
+    horizontal_scale = scale_10 = 1.0f;
 
     tile.set_texture_options(
         texture,

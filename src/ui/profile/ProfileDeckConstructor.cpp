@@ -92,13 +92,13 @@ CProfileDeckEdit::CProfileDeckEdit(
     for (int i = 0; i < FILTER_PAGE_COUNT; ++i)
         design.bind_object_alt(&objects[FIRST_FILTER_MARK_SLOT + i], 101+i);
     FIND_DECK_DESIGN(17, 130);
-    reinterpret_cast<CDesignNumber *>(objects[17])->number_18.bind_value(&displayed_card_cost);
+    reinterpret_cast<CDesignNumber *>(objects[17])->number.bind_value(&displayed_card_cost);
     objects[17]->enabled = true;
     FIND_DECK_DESIGN(18, 1002);
     objects[18]->enabled = true;
-    reinterpret_cast<CDesignNumber *>(objects[18])->number_18.bind_value(&total);
+    reinterpret_cast<CDesignNumber *>(objects[18])->number.bind_value(&total);
     FIND_DECK_DESIGN(19, 1001);
-    reinterpret_cast<CDesignNumber *>(objects[19])->number_18.bind_value(&total);
+    reinterpret_cast<CDesignNumber *>(objects[19])->number.bind_value(&total);
 
     ProfileDeckRefreshFacade refresh;
     refresh.clear_common_resources();

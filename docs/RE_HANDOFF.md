@@ -68,9 +68,14 @@ now distinguish the owning list, borrowed ID map and draw cursor.
 See `build/semantic/design-draw-cursor-*` for the exact and native
 checks and the original/rebuilt battle trace.
 
-Next, trace the `CNumber` binding, glyph layout and remaining fields
-from `CNumberRuntime.hpp` through the design loader and number draw
-methods. Use the [semantic index](SEMANTIC_INDEX.md) and the
+[Number widgets](SEMANTIC_HISTORY.md#number-widgets-keep-their-display-format-separate-from-the-sampled-value)
+now name the borrowed samples and their independent digit and sign
+format. See `build/semantic/design-number-format-*`.
+
+Next, trace Direct3D presentation parameters through the backend's
+mode selection, device creation, and Reset path. Keep the SDK layout
+and the game's requested vs. actual sizes distinct. Use the
+[semantic index](SEMANTIC_INDEX.md) and the
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
 the remaining repository-wide review.
 

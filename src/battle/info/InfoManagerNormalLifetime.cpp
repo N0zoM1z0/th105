@@ -26,7 +26,7 @@ void CInfoManagerNormal::load_resources()
     records[1].initialize(1, &upper, &lower, &hud_effects);
     for (int i = 0; i < 2; ++i) {
         upper.bind_object_alt(&weather_numbers[i], 100 + i);
-        static_cast<CDesignNumber *>(weather_numbers[i])->number_18.bind_value(&weather_seconds);
+        static_cast<CDesignNumber *>(weather_numbers[i])->number.bind_value(&weather_seconds);
     }
     slide_progress = 0;
 }

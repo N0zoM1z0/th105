@@ -8,25 +8,25 @@ void ComboDisplay::load_combo()
     design.bind_object_alt(&found,1000);
     {
         CDesignNumber *object=static_cast<CDesignNumber *>(found);
-        object->number_18.bind_value(&hits);
+        object->number.bind_value(&hits);
         object->enabled=true;
     }
     design.bind_object_alt(&found,1001);
     {
         CDesignNumber *object=static_cast<CDesignNumber *>(found);
-        object->number_18.bind_value(&rate_percent);
+        object->number.bind_value(&rate_percent);
         object->enabled=true;
     }
     design.bind_object_alt(&found,1002);
     {
         CDesignNumber *object=static_cast<CDesignNumber *>(found);
-        object->number_18.bind_value(&limit);
+        object->number.bind_value(&limit);
         object->enabled=true;
     }
     design.bind_object_alt(&found,1003);
     {
         CDesignNumber *object=static_cast<CDesignNumber *>(found);
-        object->number_18.bind_value(&damage);
+        object->number.bind_value(&damage);
         object->enabled=true;
     }
     design.bind_object_alt(&labels[0],2103);

@@ -222,7 +222,7 @@ void CDesignBase::load(const char *path)
             reader->read(&input_spacing, 4);
             reader->read(&input_integer_digits, 4);
             reader->read(&input_fractional_digits, 4);
-            object->number_18.initialize(texture_handles[input_texture], 0, 0,
+            object->number.initialize(texture_handles[input_texture], 0, 0,
                 input_width, input_height, input_columns, static_cast<float>(input_spacing),
                 input_integer_digits, input_fractional_digits, 0);
             CDesignObjectBase *const entry = object;
@@ -247,7 +247,7 @@ typedef char LoaderNumberSize[sizeof(CNumber) == 0xcc ? 1 : -1];
 typedef char LoaderSpriteObjectSize[sizeof(CDesignSprite) == 0xac ? 1 : -1];
 typedef char LoaderGageObjectSize[sizeof(CDesignGage) == 0xbc ? 1 : -1];
 typedef char LoaderNumberObjectSize[sizeof(CDesignNumber) == 0xe4 ? 1 : -1];
-typedef char LoaderNumberOffset[offsetof(CDesignNumber, number_18) == 0x18 ? 1 : -1];
+typedef char LoaderNumberOffset[offsetof(CDesignNumber, number) == 0x18 ? 1 : -1];
 
 } // namespace th105
 

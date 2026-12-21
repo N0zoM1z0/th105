@@ -6577,3 +6577,30 @@ had no unmatched bodies across 6,796 functions. A rebuilt
 Komachi–Alice replay matched all 34,216 recorded values over 658
 frames against the original; the captured battle frame shows both
 HUD passes. See `build/semantic/design-draw-cursor-*`.
+
+### Number widgets keep their display format separate from the sampled value
+
+Design kind 6 passes the atlas column count, glyph spacing, and signed
+integer and fractional digit counts to `CNumber::initialize`
+(`0x00414E40`). `render_bound` (`0x00414EB0`) selects the integer
+getter only when the fractional count is zero; any nonzero count
+selects the floating getter. The floating renderer draws a fractional
+part only for a positive count. A positive integer digit count fixes
+the width (including leading zeroes); a nonpositive count draws the
+available digits. Glyphs are drawn right to left, and the low byte of
+the last initializer argument controls whether to draw a plus sign
+for nonnegative values. The float at +0x10 is initialized to 1.0, but
+no reader established its purpose.
+
+The widget owns its value adapter, not the scalar it reads. Combo
+and countdown displays, the deck editor, and the Connect menu bind
+live values of different widths; the Connect menu can also render a
+port or address component directly as an integer.
+
+Thirteen units matched 58 accepted functions. The direct lifetime
+replay also matched both generated deleting destructors. The design
+loader comparison covered its dispatch data, EH and emitted vtables.
+The scoped native relink had no unmatched bodies across 6,796 functions.
+Wine rendered the integer damage and fractional weather displays
+in the Komachi–Alice replay; 616 common frames and 32,032 recorded
+values matched the original. See `build/semantic/design-number-format-*`.

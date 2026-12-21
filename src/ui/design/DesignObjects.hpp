@@ -49,7 +49,7 @@ public:
     virtual void multiply_color(unsigned int);
     virtual void render_offset(float, float);
     virtual void render();
-    th105::CNumber number_18;
+    th105::CNumber number;
 };
 
 typedef char DesignObjectBaseSize[sizeof(CDesignObjectBase) == 0x18 ? 1 : -1];
@@ -63,4 +63,4 @@ typedef char DesignGageSize[sizeof(CDesignGage) == 0xbc ? 1 : -1];
 typedef char DesignNumberSize[sizeof(CDesignNumber) == 0xe4 ? 1 : -1];
 typedef char DesignSpriteMember[offsetof(CDesignSprite, sprite_18) == 0x18 ? 1 : -1];
 typedef char DesignGageMember[offsetof(CDesignGage, gauge) == 0x18 ? 1 : -1];
-typedef char DesignNumberMember[offsetof(CDesignNumber, number_18) == 0x18 ? 1 : -1];
+typedef char DesignNumberMember[offsetof(CDesignNumber, number) == 0x18 ? 1 : -1];

@@ -32,15 +32,15 @@ void CDesignGage::multiply_color(unsigned int color)
 
 void CDesignNumber::set_color(unsigned int color)
 {
-    number_18.set_color(color);
+    number.set_color(color);
 }
 
 void CDesignNumber::set_vertex_colors(const unsigned int * colors)
 {
-    number_18.set_vertex_colors(colors);
+    number.set_vertex_colors(colors);
 }
 
 void CDesignNumber::multiply_color(unsigned int color)
 {
-    number_18.multiply_color(color);
+    number.multiply_color(color);
 }

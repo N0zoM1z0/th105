@@ -114,8 +114,8 @@ void StoryOpponentPanel::bind_gauge_values()
     release_value_source(trail);
     trail->value_source = new TGageValue<int *>(&panel->shown_trail, 0.0f, trail_span);
 
-    static_cast<CDesignNumber *>(panel->countdown_number)->number_18.bind_value(&panel->countdown_seconds);
-    static_cast<CDesignNumber *>(panel->secondary_countdown_number)->number_18.bind_value(&panel->countdown_seconds);
+    static_cast<CDesignNumber *>(panel->countdown_number)->number.bind_value(&panel->countdown_seconds);
+    static_cast<CDesignNumber *>(panel->secondary_countdown_number)->number.bind_value(&panel->countdown_seconds);
 }
 
 } // namespace th105
