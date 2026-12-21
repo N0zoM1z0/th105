@@ -122,28 +122,28 @@ void __cdecl update_weather_emission(int event);
 
 void BattleObjectManager::update_background_runtime()
 {
-    if (effect_level_delta != 0) {
-        int level = effect_level + effect_level_delta;
+    if (overlay_transparency_delta != 0) {
+        int level = overlay_transparency + overlay_transparency_delta;
         if (level > 255)
-            effect_level = 255;
+            overlay_transparency = 255;
         else if (level < 60)
-            effect_level = 60;
+            overlay_transparency = 60;
         else
-            effect_level = static_cast<unsigned char>(level);
-        effect_level_delta = 0;
+            overlay_transparency = static_cast<unsigned char>(level);
+        overlay_transparency_delta = 0;
         update_weather_emission(WEATHER_NONE);
     } else {
-        if (effect_level < 245)
-            effect_level += 10;
+        if (overlay_transparency < 245)
+            overlay_transparency += 10;
         else
-            effect_level = 255;
+            overlay_transparency = 255;
         update_weather_emission(g_event_effect_state->current_event_id);
     }
 
-    drift_e0 += 0.005f;
-    drift_e8 += 0.005f;
-    drift_e4 += 0.005f;
-    drift_ec += 0.005f;
+    overlay_u0_scroll += 0.005f;
+    overlay_v0_scroll += 0.005f;
+    overlay_u1_scroll += 0.005f;
+    overlay_v1_scroll += 0.005f;
 
     if (background_red_adjustment < g_event_effect_state->target_background_red) {
         const double next = background_red_adjustment + 0.01f;

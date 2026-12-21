@@ -6236,3 +6236,21 @@ tables in the 12,348-byte weather emission envelope. The three
 compiler-owned request-list routines also matched. Event resource
 initialization matched 101 cleanup/handler and 76 metadata bytes.
 See `build/semantic/background-weather-*`.
+
+### The battle overlay samples two fighter textures on a screen quad
+
+A fighter publishes a texture handle to both slots when neither
+fighter has an active texture-state duration. During an active
+effect it updates just its player slot. The back-layer tail binds
+the two handles separately, copying the other handle into a zero
+slot before drawing.
+
+Each vertex stores screen XYZ/RHW, diffuse ARGB, and two UV pairs,
+matching FVF 0x244. The second pair reverses U across the quad.
+Both pairs drift by 0.005 per tick on each axis. Presentation
+requests a transparency change of -10 while either fighter's
+texture-state duration is nonzero. The draw alpha is three quarters
+of the inverse transparency, rounded down; 255 skips the draw.
+
+Five affected units matched all 14 functions. See
+`build/semantic/battle-overlay-*`.

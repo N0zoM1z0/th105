@@ -77,9 +77,13 @@ adjustments. The complete switch and EH comparisons are in
 now name queued fade deltas and the RGB targets/adjustments. See
 `build/semantic/background-weather-*`.
 
-Next, trace the battle overlay in `BattleObjectRenderTail.cpp`
-from its presentation producer through its two texture coordinates
-and alpha. Use
+The [battle screen overlay](SEMANTIC_HISTORY.md#the-battle-overlay-samples-two-fighter-textures-on-a-screen-quad)
+now names its texture slots, UV pairs and transparency. See
+`build/semantic/battle-overlay-*`.
+
+Next, trace the fighter overlay resource deque at `Character+0x68C`
+through `FighterResourceInitialization.cpp`, its publisher and cleanup.
+Keep the checked deque index boundary when testing a more specific type. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

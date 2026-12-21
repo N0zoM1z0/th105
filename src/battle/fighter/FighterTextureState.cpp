@@ -17,13 +17,13 @@ void Character::publish_texture_state(
     if (attack_state.opponent->texture_state_duration != 0 ||
         texture_state_duration != 0) {
         const unsigned handle = textures_68c[index];
-        g_battle_object_manager->textures[player_index] = handle;
+        g_battle_object_manager->overlay_texture_handles[player_index] = handle;
         texture_state_duration = duration;
         return;
     }
 
-    g_battle_object_manager->textures[0] = textures_68c[index];
-    g_battle_object_manager->textures[1] = textures_68c[texture_index];
+    g_battle_object_manager->overlay_texture_handles[0] = textures_68c[index];
+    g_battle_object_manager->overlay_texture_handles[1] = textures_68c[texture_index];
     texture_state_duration = duration;
 }
 

@@ -12,7 +12,7 @@ void CBattleManagerBase::update_presentation()
 {
     if (fighters[0]->texture_state_duration != 0 ||
         fighters[1]->texture_state_duration != 0)
-        g_battle_object_manager->effect_level_delta = -10;
+        g_battle_object_manager->overlay_transparency_delta = -10;
     if (get_game_mode() != GAME_MODE_NETWORK_SERVER &&
         get_game_mode() != GAME_MODE_NETWORK_CLIENT)
         g_practice_settings->apply_to_fighters();
