@@ -22,7 +22,7 @@ void CBattleManagerBase::run_attack_projectile_collision_phase()
         std::list<CharacterObject *>::iterator it=fighters[slot]->object_manager->objects().begin();
         std::list<CharacterObject *>::iterator end=fighters[slot]->object_manager->objects().end();
         for (;it!=end;++it) {
-            int owner_side = (*it)->attack_state.related_object->player_index;
+            int credited_side = (*it)->attack_state.credited_fighter->player_index;
             // Use the live state to admit candidates. Once prepared, they
             // participate in the object passes before the fighter-hit pass.
             int attack_box_count=(*it)->attack_state.collision_frame->local_attack_boxes.size();
@@ -34,14 +34,14 @@ void CBattleManagerBase::run_attack_projectile_collision_phase()
             }
             if (attack_box_count!=0 && (*it)->attack_state.collision_result==0 && (*it)->attack_state.remaining_hits>0) {
                 prepare_collision_geometry_from_frame(*it);
-                fighter_hit_candidates[owner_side].push_back(*it);
+                fighter_hit_candidates[credited_side].push_back(*it);
                 if (hurt_box_count != 0)
-                    objects_with_hurt_boxes[owner_side].push_back(*it);
-                object_hit_candidates[owner_side].push_back(*it);
+                    objects_with_hurt_boxes[credited_side].push_back(*it);
+                object_hit_candidates[credited_side].push_back(*it);
             } else if (hurt_box_count != 0) {
                 prepare_collision_geometry_from_frame(*it);
-                objects_with_hurt_boxes[owner_side].push_back(*it);
-                object_hit_candidates[owner_side].push_back(*it);
+                objects_with_hurt_boxes[credited_side].push_back(*it);
+                object_hit_candidates[credited_side].push_back(*it);
             }
         }
     }
@@ -53,6 +53,8 @@ void CBattleManagerBase::run_attack_projectile_collision_phase()
     }
     resolve_object_clashes();
     resolve_attacks_on_objects();
+    // Reflection may change credit in the object pass. The fighter pass
+    // still traverses the lists partitioned at collection time.
     for (slot=0;slot<2;++slot) {
         Character *other=fighters[slot]->attack_state.opponent;
         std::list< ::AttackObject *>::iterator it=fighter_hit_candidates[slot].begin();

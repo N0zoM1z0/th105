@@ -6,7 +6,7 @@ namespace th105 {
 Character::Character(const MatchSetup::Side *setup)
     : face_texture(0)
 {
-    attack_state.related_object = this;
+    attack_state.credited_fighter = this;
     attack_state.owner_fighter = this;
 
     attack_state.action_tree = new CharacterActionTree;

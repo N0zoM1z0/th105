@@ -178,7 +178,7 @@ public:
         reflection_disabled = 0;
         round_damage = 0;
         owner_fighter = 0;
-        related_object = 0;
+        credited_fighter = 0;
         opponent = 0;
         skill_index = -1;
     }
@@ -190,10 +190,12 @@ public:
     // The fighter's actions: action number to the first block of its chain.
     std::map<int, th105::PatGroup *> *action_tree;
     th105::WaveHandle *wave_handles;
+    // Borrowed from the spawning manager (or self for a fighter).
+    // Reflection leaves this fighter and its move data in place.
     th105::Character *owner_fighter;
-    // The fighter an object belongs to (a fighter's is itself); hits it
-    // lands count toward this fighter's combo.
-    th105::Character *related_object;
+    // Reflection can change combo, card and healing credit independently
+    // of the manager that owns this object.
+    th105::Character *credited_fighter;
     th105::Character *opponent;
     short health;
     short max_health;
@@ -304,8 +306,11 @@ typedef char AnimationObject_size_must_be_0x158[
     sizeof(AnimationObject) == 0x158 ? 1 : -1];
 typedef char AttackObjectState_size_must_be_0x1d8[
     sizeof(AttackObjectState) == 0x1d8 ? 1 : -1];
-typedef char AttackObjectState_owner_field_offset_must_be_0x08[
-    offsetof(AttackObjectState, action_tree) == 0x08 ? 1 : -1];
+typedef char AttackObjectState_fighter_link_offsets[
+    offsetof(AttackObjectState, action_tree) == 0x08 &&
+    offsetof(AttackObjectState, owner_fighter) == 0x10 &&
+    offsetof(AttackObjectState, credited_fighter) == 0x14 &&
+    offsetof(AttackObjectState, opponent) == 0x18 ? 1 : -1];
 typedef char AttackObjectState_reflection_layout[
     offsetof(AttackObjectState, reflection_count) == 0x30 &&
     offsetof(AttackObjectState, reflection_disabled) == 0x31 ? 1 : -1];

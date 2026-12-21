@@ -39,12 +39,12 @@ unsigned char KomachiObject::spawn_burst_if_ordered()
         payload[1] = 1.0f;
         payload[2] = Komachi::ORB_BURST;
         owner_character->object_manager->spawn_object(
-            0, attack_state.related_object, Komachi::BURSTABLE_ORB,
+            0, attack_state.credited_fighter, Komachi::BURSTABLE_ORB,
             position_x, position_y, facing, 1,
             reinterpret_cast<const unsigned *>(payload), 3);
         payload[2] = Komachi::ORB_BURST_FLASH;
         owner_character->object_manager->spawn_object(
-            0, attack_state.related_object, Komachi::BURSTABLE_ORB,
+            0, attack_state.credited_fighter, Komachi::BURSTABLE_ORB,
             position_x, position_y, facing, 1,
             reinterpret_cast<const unsigned *>(payload), 3);
         return 1;
@@ -110,6 +110,7 @@ void CharacterObject::release_secondary_animation_renderer()
     }
 }
 
+// Child spawns still use the original manager and carry the current hit credit.
 template <typename FighterType, typename ObjectType>
 void *CharacterObjectEx<FighterType, ObjectType>::spawn_unparented_related_object(
     int action_id,
@@ -127,7 +128,7 @@ void *CharacterObjectEx<FighterType, ObjectType>::spawn_unparented_related_objec
     return spawn(
         manager,
         0,
-        attack_state.related_object,
+        attack_state.credited_fighter,
         action_id,
         x,
         y,
@@ -152,7 +153,7 @@ void *CharacterObjectEx<FighterType, ObjectType>::spawn_parented_related_object(
         (*reinterpret_cast<void ***>(manager))[1])(
             manager,
             this,
-            attack_state.related_object,
+            attack_state.credited_fighter,
             action_id,
             x,
             y,

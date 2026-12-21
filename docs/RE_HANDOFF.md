@@ -290,12 +290,17 @@ defeated fighters; card drain still runs. Both images matched the
 Snow drain and single-card payment in Practice. See
 `build/semantic/collision-transfer-*`.
 
-Next, trace `AttackObjectState::owner_fighter` and the credited
-`related_object` through projectile reflection. Check which
-links change and which still supply damage scales, card gain,
-and lifetime ownership. Use [the semantic index](SEMANTIC_INDEX.md)
-and [the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
-for remaining repository-wide review.
+[Projectile credit](SEMANTIC_HISTORY.md#projectile-reflection-changes-combat-credit-not-ownership)
+now names the fighter that receives combat credit. Reflection retargets
+and recredits the projectile without changing its spawning manager.
+The collision pass re-bins it only on the next pass. Both images agreed
+in emulation and in a Wine smoke with Youmu's reflection-immune action;
+no live reflection occurred. See `build/semantic/reflected-credit-*`.
+
+Next, trace object-manager retirement and the parent–child links during
+pooled object reuse. Use [the semantic index](SEMANTIC_INDEX.md) and
+[the completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
+remaining repository-wide review.
 
 ## Boundaries to retain
 

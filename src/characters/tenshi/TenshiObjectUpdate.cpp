@@ -1227,7 +1227,7 @@ void TenshiObject::update_slot_28()
                     PACKET(p632, -RND(90)-45.0, RND(6)+3.0, 4);
                     float x = n*160.0+RND(120);
                     float y = 20.0-RND(40);
-                    owner_character->object_manager->spawn_object(0, attack_state.related_object, 853, x, y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p632), 3);
+                    owner_character->object_manager->spawn_object(0, attack_state.credited_fighter, 853, x, y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p632), 3);
                 }
                 owner_character->dispatch_character_wave_handle(54);
                 owner_character->publish_battle_layout_scalar(20);

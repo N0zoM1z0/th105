@@ -23,7 +23,7 @@ bool CBattleManagerBase::apply_matched_guard(
 {
     PatRecord88 *frame = candidate->attack_state.prepared_frame;
     if (is_in_hit_reaction(fighter) == 0 && fighter->hit_exchange_hold_frames == 0) {
-        reset_hit_exchange_scratch(candidate->attack_state.related_object, fighter);
+        reset_hit_exchange_scratch(candidate->attack_state.credited_fighter, fighter);
     }
 
     if (fighter->defeat_state_at_collision_start == FighterDefeatNone) {
@@ -33,11 +33,11 @@ bool CBattleManagerBase::apply_matched_guard(
         if (fighter->attack_state.health < 1) {
             fighter->attack_state.health = 1;
         }
-        if (candidate->attack_state.related_object->damage_heal_fraction > 0.0f) {
-            collision_healing_by_side[candidate->attack_state.related_object->player_index] +=
+        if (candidate->attack_state.credited_fighter->damage_heal_fraction > 0.0f) {
+            collision_healing_by_side[candidate->attack_state.credited_fighter->player_index] +=
                 static_cast<short>(
                     static_cast<short>(chip_damage) *
-                    candidate->attack_state.related_object->damage_heal_fraction);
+                    candidate->attack_state.credited_fighter->damage_heal_fraction);
         }
     }
 
@@ -66,11 +66,11 @@ bool CBattleManagerBase::apply_matched_guard(
     fighter->attack_state.hit_velocity_y = frame->target_hit_velocity_y;
     const short adjusted_amount = static_cast<short>(
         static_cast<short>(frame->guard_card_gain) *
-        candidate->attack_state.related_object->card_gain_multiplier);
-    candidate->attack_state.related_object->add_card_gauge(adjusted_amount);
-    if (candidate->attack_state.related_object->card_gauge_drain_fraction > 0.0f) {
+        candidate->attack_state.credited_fighter->card_gain_multiplier);
+    candidate->attack_state.credited_fighter->add_card_gauge(adjusted_amount);
+    if (candidate->attack_state.credited_fighter->card_gauge_drain_fraction > 0.0f) {
         collision_card_drain_by_side[fighter->player_index] += static_cast<short>(
-            (adjusted_amount / 2) * candidate->attack_state.related_object->card_gauge_drain_fraction);
+            (adjusted_amount / 2) * candidate->attack_state.credited_fighter->card_gauge_drain_fraction);
     }
     update_fighter_facing_from_other_x(fighter);
     dispatch_indexed_event(0x14);
@@ -85,7 +85,7 @@ bool CBattleManagerBase::apply_wrong_stance_guard(
 {
     PatRecord88 *frame = candidate->attack_state.prepared_frame;
     if (is_in_hit_reaction(fighter) == 0 && fighter->hit_exchange_hold_frames == 0) {
-        reset_hit_exchange_scratch(candidate->attack_state.related_object, fighter);
+        reset_hit_exchange_scratch(candidate->attack_state.credited_fighter, fighter);
     }
 
     if (fighter->defeat_state_at_collision_start == FighterDefeatNone) {
@@ -95,11 +95,11 @@ bool CBattleManagerBase::apply_wrong_stance_guard(
         if (fighter->attack_state.health < 1) {
             fighter->attack_state.health = 1;
         }
-        if (candidate->attack_state.related_object->damage_heal_fraction > 0.0f) {
-            collision_healing_by_side[candidate->attack_state.related_object->player_index] +=
+        if (candidate->attack_state.credited_fighter->damage_heal_fraction > 0.0f) {
+            collision_healing_by_side[candidate->attack_state.credited_fighter->player_index] +=
                 static_cast<short>(
                     static_cast<short>(chip_damage) *
-                    candidate->attack_state.related_object->damage_heal_fraction);
+                    candidate->attack_state.credited_fighter->damage_heal_fraction);
         }
     }
 
@@ -128,13 +128,13 @@ bool CBattleManagerBase::apply_wrong_stance_guard(
     fighter->attack_state.hit_stop = frame->target_guard_hitstop;
     fighter->attack_state.hit_velocity_x = frame->target_hit_velocity_x;
     fighter->attack_state.hit_velocity_y = frame->target_hit_velocity_y;
-    candidate->attack_state.related_object->add_card_gauge(static_cast<short>(
+    candidate->attack_state.credited_fighter->add_card_gauge(static_cast<short>(
         static_cast<short>(frame->guard_card_gain) *
-        candidate->attack_state.related_object->card_gain_multiplier));
-    if (candidate->attack_state.related_object->card_gauge_drain_fraction > 0.0f) {
+        candidate->attack_state.credited_fighter->card_gain_multiplier));
+    if (candidate->attack_state.credited_fighter->card_gauge_drain_fraction > 0.0f) {
         collision_card_drain_by_side[fighter->player_index] += static_cast<short>(
             (static_cast<short>(frame->guard_card_gain) / 2) *
-            candidate->attack_state.related_object->card_gauge_drain_fraction);
+            candidate->attack_state.credited_fighter->card_gauge_drain_fraction);
     }
     update_fighter_facing_from_other_x(fighter);
     dispatch_indexed_event(0x15);

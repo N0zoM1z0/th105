@@ -21,7 +21,7 @@ void CBattleManagerBase::resolve_general_attack_hit(
     if (static_cast<signed char>(
             is_in_hit_reaction(fighter)) == 0 &&
         fighter->hit_exchange_hold_frames == 0) {
-        reset_hit_exchange_scratch(candidate->attack_state.related_object, fighter);
+        reset_hit_exchange_scratch(candidate->attack_state.credited_fighter, fighter);
     }
 
     if (fighter->hit_reaction_gain_scale != 0.0f) {
@@ -55,16 +55,16 @@ threshold_done:
         fighter->hit_reaction_points = 0;
         fighter->limit += frame->hit_limit_gain;
         fighter->hit_exchange_hold_frames = 0;
-        candidate->attack_state.related_object->combo_limit = fighter->limit;
+        candidate->attack_state.credited_fighter->combo_limit = fighter->limit;
         fighter->reset_transform();
 
         bool boost_gate =
             (fighter->attack_state.collision_frame->state_flags & PatCounterHitWindow) != 0 ||
             (fighter->first_hit_counter_window != 0 &&
-             candidate->attack_state.related_object->combo_hits == 0);
+             candidate->attack_state.credited_fighter->combo_hits == 0);
         if (get_game_mode() == GAME_MODE_PRACTICE &&
             g_practice_settings->counter_hit_policy == PracticeCounterHitForced &&
-            candidate->attack_state.related_object->combo_hits == 0) {
+            candidate->attack_state.credited_fighter->combo_hits == 0) {
             boost_gate = true;
         }
         if ((candidate->attack_state.prepared_frame->attack_flags & PatCounterHitEligible) != 0 && boost_gate) {
@@ -111,7 +111,7 @@ threshold_done:
     } else {
         candidate->attack_state.collision_result = 7;
         fighter->limit += frame->hit_limit_gain;
-        candidate->attack_state.related_object->combo_limit = fighter->limit;
+        candidate->attack_state.credited_fighter->combo_limit = fighter->limit;
         fighter->hit_exchange_hold_frames = 0x14;
     }
 
@@ -132,12 +132,12 @@ action_decided:
 
     short hit_damage;
     if (boosted_path) {
-        candidate->attack_state.related_object->combo_modifiers |= ComboCounterHit;
+        candidate->attack_state.credited_fighter->combo_modifiers |= ComboCounterHit;
         fighter->attack_state.hit_velocity_x = frame->target_hit_velocity_x * 1.5;
         fighter->attack_state.hit_velocity_y = frame->target_hit_velocity_y * 1.5;
         fighter->untech_time = static_cast<short>(
             ((frame->target_untech_frames * 3) / 2) *
-            candidate->attack_state.related_object->combo_rate);
+            candidate->attack_state.credited_fighter->combo_rate);
         hit_damage = static_cast<short>(
             (static_cast<short>(candidate->calculate_scaled_hit_damage()) * 4) / 3);
         emit_effect_at_collision_center(0x36, candidate->facing);
@@ -146,33 +146,33 @@ action_decided:
         fighter->attack_state.hit_velocity_y = frame->target_hit_velocity_y;
         fighter->untech_time = static_cast<short>(
             frame->target_untech_frames *
-            candidate->attack_state.related_object->combo_rate);
+            candidate->attack_state.credited_fighter->combo_rate);
         hit_damage = static_cast<short>(
             candidate->calculate_scaled_hit_damage());
     }
 
     // The attacker's card award comes from the prepared frame, not the HP loss.
     short hit_card_award = static_cast<short>(
-        candidate->attack_state.related_object->card_gain_multiplier *
+        candidate->attack_state.credited_fighter->card_gain_multiplier *
             frame->hit_card_gain);
-    candidate->attack_state.related_object->add_card_gauge(static_cast<unsigned short>(hit_card_award));
-    if (candidate->attack_state.related_object->card_gauge_drain_fraction > 0.0f) {
+    candidate->attack_state.credited_fighter->add_card_gauge(static_cast<unsigned short>(hit_card_award));
+    if (candidate->attack_state.credited_fighter->card_gauge_drain_fraction > 0.0f) {
         float card_award_float = static_cast<float>(hit_card_award);
         collision_card_drain_by_side[fighter->player_index] += static_cast<short>(
-            card_award_float * candidate->attack_state.related_object->card_gauge_drain_fraction);
+            card_award_float * candidate->attack_state.credited_fighter->card_gauge_drain_fraction);
     } else {
         fighter->add_card_gauge(hit_damage / 20);
     }
 
-    ++candidate->attack_state.related_object->combo_hits;
-    candidate->attack_state.related_object->combo_rate *=
+    ++candidate->attack_state.credited_fighter->combo_hits;
+    candidate->attack_state.credited_fighter->combo_rate *=
         static_cast<float>(frame->combo_rate_per_thousand) / 1000.0;
-    candidate->attack_state.related_object->combo_modifiers |= frame->owner_combo_modifier_bits;
-    candidate->attack_state.related_object->combo_damage += hit_damage;
-    if (candidate->attack_state.related_object->damage_heal_fraction > 0.0f) {
-        collision_healing_by_side[candidate->attack_state.related_object->player_index] +=
+    candidate->attack_state.credited_fighter->combo_modifiers |= frame->owner_combo_modifier_bits;
+    candidate->attack_state.credited_fighter->combo_damage += hit_damage;
+    if (candidate->attack_state.credited_fighter->damage_heal_fraction > 0.0f) {
+        collision_healing_by_side[candidate->attack_state.credited_fighter->player_index] +=
             static_cast<short>(
-                hit_damage * candidate->attack_state.related_object->damage_heal_fraction);
+                hit_damage * candidate->attack_state.credited_fighter->damage_heal_fraction);
     }
 
     fighter->attack_state.round_damage += hit_damage;

@@ -6,7 +6,7 @@ float AttackObject::calculate_live_damage_scale()
 {
     float result = attack_state.owner_fighter->attack_multiplier *
         attack_state.opponent->damage_taken_multiplier;
-    result = result * attack_state.related_object->combo_rate;
+    result = result * attack_state.credited_fighter->combo_rate;
 
     if (attack_state.opponent->attack_state.health < 0) {
         result = result * 0.7f;
@@ -31,7 +31,7 @@ float AttackObject::calculate_live_damage_scale()
         result = attack_state.owner_fighter->hail_damage_multiplier * result;
     }
 
-    const unsigned char modifiers = attack_state.related_object->combo_modifiers;
+    const unsigned char modifiers = attack_state.credited_fighter->combo_modifiers;
     if ((modifiers & 1) != 0) {
         result = result * 0.8f;
     }
@@ -54,7 +54,7 @@ float AttackObject::calculate_prepared_damage_scale()
 {
     float result = attack_state.owner_fighter->attack_multiplier *
         attack_state.opponent->damage_taken_multiplier;
-    result = result * attack_state.related_object->combo_rate;
+    result = result * attack_state.credited_fighter->combo_rate;
 
     if (attack_state.opponent->attack_state.prepared_health < 0) {
         result = result * 0.7f;
@@ -79,7 +79,7 @@ float AttackObject::calculate_prepared_damage_scale()
         result = attack_state.owner_fighter->hail_damage_multiplier * result;
     }
 
-    const unsigned char modifiers = attack_state.related_object->combo_modifiers;
+    const unsigned char modifiers = attack_state.credited_fighter->combo_modifiers;
     if ((modifiers & 1) != 0) {
         result = result * 0.8f;
     }

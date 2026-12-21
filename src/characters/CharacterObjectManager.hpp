@@ -8,9 +8,9 @@ namespace th105 { class Character; }
 class ICharacterObjectManager {
 public:
     virtual ~ICharacterObjectManager() {}
-    // `related` is the fighter the new object belongs to.
+    // Credit can differ from the manager's fighter, for example after reflection.
     virtual CharacterObject *spawn_object(
-        CharacterObject *parent, th105::Character *related, int action,
+        CharacterObject *parent, th105::Character *credited_fighter, int action,
         float x, float y, signed char facing, unsigned char group,
         const unsigned *words, int word_count) = 0;
     virtual void release_all() = 0;
@@ -32,7 +32,7 @@ public:
     explicit CharacterObjectManager(FighterType *owner);
 
     virtual CharacterObject *spawn_object(
-        CharacterObject *parent, th105::Character *related, int action,
+        CharacterObject *parent, th105::Character *credited_fighter, int action,
         float x, float y, signed char facing, unsigned char group,
         const unsigned *words, int word_count);
     virtual void release_all();
@@ -44,7 +44,7 @@ public:
     virtual void replace_opponent_each(th105::Character *old_opponent, th105::Character *new_opponent);
     virtual std::list<CharacterObject *> &objects();
 
-    // Borrowed from the fighter that owns this manager. Spawn attribution
-    // can use a different fighter passed as related.
+    // Borrowed from the fighter that owns this manager. A spawn can give
+    // hit credit to a different fighter without transferring ownership.
     FighterType *owner_fighter;
 };

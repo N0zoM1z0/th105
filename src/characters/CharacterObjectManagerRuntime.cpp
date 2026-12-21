@@ -6,7 +6,7 @@
 
 void CharacterObject::update_for_manager()
 {
-    if (attack_state.related_object->time_stop == 0 || ignores_time_stop != 0) {
+    if (attack_state.credited_fighter->time_stop == 0 || ignores_time_stop != 0) {
         if (attack_state.hit_stop != 0) {
             --attack_state.hit_stop;
             return;

@@ -8,7 +8,7 @@
 // script words into spawn_params and start action_id at (x, y).
 template <typename FighterType, typename ObjectType>
 CharacterObject *CharacterObjectManager<FighterType, ObjectType>::spawn_object(
-    CharacterObject *parent, th105::Character *related, int action_id,
+    CharacterObject *parent, th105::Character *credited_fighter, int action_id,
     float x, float y, signed char facing, unsigned char draw_layer,
     const unsigned *copied_words, int copied_word_count)
 {
@@ -37,8 +37,8 @@ CharacterObject *CharacterObjectManager<FighterType, ObjectType>::spawn_object(
         }
     }
 
-    object->attack_state.related_object = related;
-    object->attack_state.opponent = related->attack_state.opponent;
+    object->attack_state.credited_fighter = credited_fighter;
+    object->attack_state.opponent = credited_fighter->attack_state.opponent;
     object->position_x = x;
     object->facing = facing;
     object->position_y = y;

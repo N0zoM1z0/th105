@@ -7770,3 +7770,39 @@ weather paths. In Snow Practice, the original and rebuilt games
 both drained ten card points on a 200-HP hit, spent one card
 from a five-card hand, and left 490 charge. See
 `build/semantic/collision-transfer-*`.
+
+### Projectile reflection changes combat credit, not ownership
+
+`AttackObject+0x168` points to the spawning manager's fighter, which
+also supplies the move resources. `+0x16C` is `credited_fighter` and
+`+0x170` is `opponent`.
+Reimu's spawn (`0x004938D0`) acquires from its own manager before
+storing these links. It takes the credited fighter from the call and
+copies that fighter's opponent. A projectile can spawn children in
+its original manager while passing along its current combat credit.
+
+`try_reflect_object` (`0x0046C9E0`) reverses facing, copies the
+reflector's credit and opponent, and increments both reflection
+counts. It does not move the projectile, its resources, or its
+parent link to another manager. Both damage scalars still use the
+spawning fighter's attack and Hail multipliers, but take combo rate
+and modifiers from the credited fighter and damage-taken state from
+its new opponent. Combo, card gain and healing also use the credited
+fighter. The per-object time-stop gate at `0x004937D0` reads credit;
+the manager's earlier gate still reads the spawning fighter's opponent.
+Collision (`0x0046DFF0`) collects into lists by credited side before
+reflection. The ensuing fighter pass keeps those lists and their
+targets; only the next collection uses the new side.
+
+All 18 scoped units matched (55 functions), including the collision and
+Tenshi object switch data and both spawn implementations. Character
+constructor cleanup and unwind matched 194 and 140 bytes. The native
+relink retained all 6,796 normalized bodies despite address changes.
+Differential emulation exercised reflection, both scalars, the update
+gate, and the manager's split-credit spawn with allocation intercepted.
+Two actual collision passes (with test boxes and a tracing fighter
+resolver) took the old-side route and then the new-side route. The
+Youmu–Marisa Wine replay matched all 1,542 common frames of object
+lists and fighter links. It saw action 899's immunity and action 810's
+reflector flag, but no successful live reflection. See
+`build/semantic/reflected-credit-*`.

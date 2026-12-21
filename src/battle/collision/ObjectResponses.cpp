@@ -43,7 +43,8 @@ bool CBattleManagerBase::try_reflect_object(
     }
 
     other->facing = -other->facing;
-    other->attack_state.related_object = source->attack_state.related_object;
+    // Retarget and recredit the projectile, but keep its spawning owner.
+    other->attack_state.credited_fighter = source->attack_state.credited_fighter;
     other->attack_state.opponent = source->attack_state.opponent;
     ++source->attack_state.reflection_count;
     ++other->attack_state.reflection_count;
