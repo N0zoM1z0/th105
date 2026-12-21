@@ -56,8 +56,13 @@ Yukari's story controller now names the ambush, edge barrage and finale
 clocks alongside the recovery latch. See [story clocks](SEMANTIC_HISTORY.md#yukaris-story-controller-uses-independent-attack-clocks)
 and `build/semantic/yukari-story-*`.
 
-Next, trace Yuyuko's fighter-owned counters from round reset into
-the object and story consumers. Use
+Yuyuko's [story hover](SEMANTIC_HISTORY.md#yuyuko-emits-spiral-waves-only-during-the-story-hover-barrage)
+now names its wave cadence, count, and emitter separately from the aura.
+See `build/semantic/yuyuko-spiral-*`.
+
+Next, trace the generic CPU policy state through its readers, writers
+and resets in `src/characters/CpuActionPolicies.cpp` and a roster
+override before attempting shared names. Use
 `scripts/repo-python scripts/report-semantic-debt.py` to find other
 high-debt owners and protocols. The
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) covers

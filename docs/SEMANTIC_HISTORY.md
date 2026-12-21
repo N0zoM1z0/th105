@@ -6128,3 +6128,23 @@ remaining bytes at +0x7A8 and +0x7A9 stay unknown: the observed
 writes clear them, but do not show a use. Seven affected units
 replayed all 20 functions, including the controller and full action
 envelopes. See `build/semantic/yukari-story-*`.
+
+### Yuyuko emits spiral waves only during the story hover barrage
+
+Action 730 moves Yuyuko into the center hover (731). The controller
+at `0x0056C170` decrements the signed timer at +0x7A4 only in the
+barrage sequence. At nonpositive multiples of 30, it spawns 12
+emitters at 30-degree intervals from one randomized center and
+radius, then increments +0x7AC once per wave. On the next eligible
+tick after the difficulty's wave limit, it clears the count and sets
+a 180-tick wait. From the round-reset value of zero, the first wave
+is at -30, not zero.
+
+Object 920 tightens its orbit around that center and emits shots.
+Object 922 is the separate aura tied to Yuyuko's hover. The adjacent
++0x7A8 decrement has no established reader, and +0x7B0 is only known
+from reset; both stay unnamed by purpose.
+
+Six affected units replayed all 19 functions, including the complete
+fighter and object switches. See `build/semantic/yuyuko-story-fields-target.txt`
+and `build/semantic/yuyuko-spiral-*`.

@@ -593,7 +593,7 @@ void YuyukoObject::finalize_action() {
         }
         return;
     }
-    case 920:
+    case Yuyuko::STORY_SPIRAL_EMITTER:
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
@@ -604,7 +604,7 @@ void YuyukoObject::finalize_action() {
             color_alpha = 0;
         }
         return;
-    case 922:
+    case Yuyuko::STORY_HOVER_AURA:
         SELECT();
         if (sequence_index == 0) {
             scale_y = scale_x = 0.05f;

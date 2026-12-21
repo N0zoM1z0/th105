@@ -72,30 +72,44 @@ void Yuyuko::update_control_mode()
         }
         return;
     case 8: case 9: case 10: case 11:
-        if (control_phase==0 && READY) { set_action(730); control_phase=1; return; }
-        if (current_action==731 && sequence_index==2) {
-            --field_7a4; --field_7a8;
-            if (field_7a4<=0) {
-                float count;
+        if (control_phase == 0 && READY) {
+            set_action(ENTER_STORY_HOVER);
+            control_phase = 1;
+            return;
+        }
+        if (current_action == STORY_HOVER && sequence_index == STORY_HOVER_BARRAGE) {
+            --spiral_wave_ticks;
+            --unknown_7a8;
+            if (spiral_wave_ticks <= 0) {
+                float wave_limit;
                 switch (g_battle_difficulty) {
-                case 3: count=6.0f; break;
-                case 2: count=4.0f; break;
-                case 1: count=3.0f; break;
-                case 0: count=1.0f; break;
+                case 3: wave_limit = 6.0f; break;
+                case 2: wave_limit = 4.0f; break;
+                case 1: wave_limit = 3.0f; break;
+                case 0: wave_limit = 1.0f; break;
                 }
-                if (field_7a4%30==0) {
-                    if (count>static_cast<float>(field_7ac)) {
-                        float const x=static_cast<float>(static_cast<float>(R(800))+240.0);
-                        float const y=static_cast<float>(static_cast<float>(R(400))+100.0);
-                        float params[3];
-                        params[1]=static_cast<float>(R(100))+650.0;
-                        for (float index=0.0f; index<12.0f; index+=1.0) {
-                            params[0]=index*30.0;
-                            params[2]=0.0f;
-                            spawn_owned_object_via_manager(920,x,y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
+                if (spiral_wave_ticks % 30 == 0) {
+                    if (wave_limit > static_cast<float>(spiral_waves_emitted)) {
+                        float const center_x = static_cast<float>(static_cast<float>(R(800)) + 240.0);
+                        float const center_y = static_cast<float>(static_cast<float>(R(400)) + 100.0);
+                        float payload[3];
+                        payload[1] = static_cast<float>(R(100)) + 650.0;
+                        for (float index = 0.0f; index < 12.0f; index += 1.0) {
+                            payload[0] = index * 30.0;
+                            payload[2] = 0.0f;
+                            spawn_owned_object_via_manager(
+                                STORY_SPIRAL_EMITTER, center_x, center_y,
+                                static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(payload), 3);
                         }
-                        ++field_7ac; dispatch_character_wave_handle(13); return;
-                    } else { field_7ac=0; field_7a4=180; return; }
+                        ++spiral_waves_emitted;
+                        dispatch_character_wave_handle(13);
+                        return;
+                    } else {
+                        spiral_waves_emitted = 0;
+                        spiral_wave_ticks = 180;
+                        return;
+                    }
                 }
             }
         }

@@ -2094,7 +2094,7 @@ void YuyukoObject::update_slot_28()
         STEP();
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 920:
+    case Yuyuko::STORY_SPIRAL_EMITTER:
         switch (sequence_index) {
         case 0:
             {
@@ -2150,14 +2150,14 @@ void YuyukoObject::update_slot_28()
         }
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 922:
+    case Yuyuko::STORY_HOVER_AURA:
         if (attack_state.collision_result == 5) {
             retire();
             return;
         }
         switch (sequence_index) {
         case 0:
-            if (owner_character->current_action != 731) {
+            if (owner_character->current_action != Yuyuko::STORY_HOVER) {
                 retire();
                 return;
             }
@@ -2173,11 +2173,11 @@ void YuyukoObject::update_slot_28()
             if (sequence_time%120 == 60) {
                 work_float_1 = 0;
                 PACKET(p12, 0, 0, 1);
-                SPAWN(922, -1, p12);
+                SPAWN(Yuyuko::STORY_HOVER_AURA, -1, p12);
             }
             break;
         case 1:
-            if (owner_character->current_action != 731) {
+            if (owner_character->current_action != Yuyuko::STORY_HOVER) {
                 retire();
                 return;
             }
@@ -2188,7 +2188,8 @@ void YuyukoObject::update_slot_28()
             FADE(6, 6);
             break;
         case 2:
-            if (owner_character->current_action != 731 || owner_character->sequence_index != 0) {
+            if (owner_character->current_action != Yuyuko::STORY_HOVER ||
+                owner_character->sequence_index != Yuyuko::STORY_HOVER_APPEARANCE) {
                 retire();
                 return;
             }

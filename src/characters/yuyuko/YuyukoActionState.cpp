@@ -1599,23 +1599,69 @@ case 725:
 case 726:
     fade_alpha();if(advance_frame_and_dispatch())set_action(700);
     if(!sequence_time){if((!sequence_time && !frame_timer && !frame_index && sequence_index==1))dispatch_character_wave_handle(55);if((!sequence_time && !frame_timer && !frame_index && sequence_index==3)){double x=position_x;position_x=static_cast<float>(x-(static_cast<float>(static_cast<unsigned>(selector_random_roll(300)))+250.0));dispatch_character_wave_handle(55);}}return;
-case 730:
-    if(sequence_index>=1){velocity_y-=acceleration_y;if(++work_short_0>=60){zero_velocity_acceleration();set_action(731);return;}}
-    if(advance_frame_and_dispatch())set_action(700);
-    if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){facing=-1;velocity_x=static_cast<float>((640.0-position_x)/60.0*-1.0);velocity_y=18.5f;acceleration_y=0.5f;}return;
-case 731:
-    position_x=640.0f;
-    if(!sequence_index && frame_index<=2 && sequence_time%5==0){
-        float p[3]={static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(250)))+50.0),3.0f};
-        spawn_owned_object_via_manager(922,static_cast<float>(lookup_orientation_cosine_quantized_abs(-p[0])*p[1]*facing+position_x),
-              static_cast<float>(lookup_orientation_cosine_quantized_abs(-p[0])*p[1]+(static_cast<double>(position_y)+100.0)),
-              static_cast<unsigned char>(facing),-1,reinterpret_cast<const unsigned *>(p),3);
+case ENTER_STORY_HOVER:
+    if (sequence_index >= 1) {
+        velocity_y -= acceleration_y;
+        if (++work_short_0 >= 60) {
+            zero_velocity_acceleration();
+            set_action(STORY_HOVER);
+            return;
+        }
     }
-    if(sequence_index==1 && sequence_time>=120){next_sequence_block();return;}
-    if(sequence_index==2){position_y=static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3.0))*work_float_2+work_float_1);work_float_2=static_cast<float>(work_float_2+static_cast<double>(0.1f));if(work_float_2>=60.0f)work_float_2=60.0f;}
-    if(advance_frame_and_dispatch())set_action(700);
-    if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){finish_story_state();float p[3]={0.0f,0.0f,4.0f};spawn_offset(922,0,100.0,p,3);p[2]=0.0f;spawn_owned_object_via_manager(922,position_x,position_y,static_cast<unsigned char>(facing),-1,reinterpret_cast<const unsigned *>(p),3);dispatch_character_wave_handle(17);}
-    if(!sequence_index && !frame_timer && frame_index==2){float p[3]={0.0f,0.0f,2.0f};spawn_owned_object_via_manager(922,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),-1,reinterpret_cast<const unsigned *>(p),3);dispatch_character_wave_handle(18);}return;
+    if (advance_frame_and_dispatch())
+        set_action(700);
+    if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
+        facing = -1;
+        velocity_x = static_cast<float>((640.0 - position_x) / 60.0 * -1.0);
+        velocity_y = 18.5f;
+        acceleration_y = 0.5f;
+    }
+    return;
+case STORY_HOVER:
+    position_x = 640.0f;
+    if (sequence_index == STORY_HOVER_APPEARANCE && frame_index <= 2 && sequence_time % 5 == 0) {
+        float payload[3] = {
+            static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),
+            static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(250))) + 50.0),
+            3.0f
+        };
+        spawn_owned_object_via_manager(
+            STORY_HOVER_AURA,
+            static_cast<float>(lookup_orientation_cosine_quantized_abs(-payload[0]) * payload[1] * facing + position_x),
+            static_cast<float>(lookup_orientation_cosine_quantized_abs(-payload[0]) * payload[1] +
+                               (static_cast<double>(position_y) + 100.0)),
+            static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(payload), 3);
+    }
+    if (sequence_index == STORY_HOVER_WINDUP && sequence_time >= 120) {
+        next_sequence_block();
+        return;
+    }
+    if (sequence_index == STORY_HOVER_BARRAGE) {
+        position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3.0)) *
+                                        work_float_2 + work_float_1);
+        work_float_2 = static_cast<float>(work_float_2 + static_cast<double>(0.1f));
+        if (work_float_2 >= 60.0f)
+            work_float_2 = 60.0f;
+    }
+    if (advance_frame_and_dispatch())
+        set_action(700);
+    if (!sequence_time && !frame_timer && !frame_index && sequence_index == STORY_HOVER_WINDUP) {
+        finish_story_state();
+        float payload[3] = {0.0f, 0.0f, 4.0f};
+        spawn_offset(STORY_HOVER_AURA, 0, 100.0, payload, 3);
+        payload[2] = 0.0f;
+        spawn_owned_object_via_manager(STORY_HOVER_AURA, position_x, position_y, static_cast<unsigned char>(facing),
+                                       -1, reinterpret_cast<const unsigned *>(payload), 3);
+        dispatch_character_wave_handle(17);
+    }
+    if (sequence_index == STORY_HOVER_APPEARANCE && !frame_timer && frame_index == 2) {
+        float payload[3] = {0.0f, 0.0f, 2.0f};
+        spawn_owned_object_via_manager(STORY_HOVER_AURA, position_x, static_cast<float>(position_y + 100.0),
+                                       static_cast<unsigned char>(facing), -1,
+                                       reinterpret_cast<const unsigned *>(payload), 3);
+        dispatch_character_wave_handle(18);
+    }
+    return;
 case 770:
     if(advance_frame_and_dispatch())set_action(700);if(!sequence_index && !frame_timer && frame_index==7)finish_story_state();return;
 case 795:

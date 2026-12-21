@@ -445,7 +445,7 @@ void Yuyuko::finalize_action()
         return;
 
     case 720:
-    case 730:
+    case ENTER_STORY_HOVER:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -462,7 +462,7 @@ void Yuyuko::finalize_action()
         velocity_x = -4.0f;
         return;
 
-    case 731:
+    case STORY_HOVER:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_float_0 = 0;

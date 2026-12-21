@@ -88,10 +88,10 @@ void Youmu::initialize_battle_state()
 void Yuyuko::initialize_battle_state()
 {
     stage_projection_y_offset = -6.0f;
-    field_7a4 = 0;
-    field_7a8 = 0;
-    field_7ac = 0;
-    field_7b0 = 0;
+    spiral_wave_ticks = 0;
+    unknown_7a8 = 0;
+    spiral_waves_emitted = 0;
+    unknown_7b0 = 0;
     CharacterEx::initialize_battle_state();
 }
 

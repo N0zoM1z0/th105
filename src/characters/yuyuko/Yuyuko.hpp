@@ -14,10 +14,24 @@ public:
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);
 
-    int field_7a4;
-    int field_7a8;
-    int field_7ac;
-    unsigned field_7b0;
+    enum StoryAction {
+        ENTER_STORY_HOVER = 730,
+        STORY_HOVER = 731
+    };
+    enum StoryHoverSequence {
+        STORY_HOVER_APPEARANCE = 0,
+        STORY_HOVER_WINDUP = 1,
+        STORY_HOVER_BARRAGE = 2
+    };
+    enum StoryObjectAction {
+        STORY_SPIRAL_EMITTER = 920,
+        STORY_HOVER_AURA = 922
+    };
+
+    int spiral_wave_ticks;
+    int unknown_7a8;
+    int spiral_waves_emitted;
+    unsigned unknown_7b0;
     __forceinline void aim_fan();
     __forceinline void arc812_emit(float limit,double angle_scale,double speed_scale);
     __forceinline void charge_flash(int xoff,double height);
@@ -50,4 +64,7 @@ public:
     __forceinline void spread815(int step,double bias,bool ground_first);
 };
 
+typedef char YuyukoStoryCounterOffsets[
+    offsetof(Yuyuko, spiral_wave_ticks) == 0x7a4 &&
+    offsetof(Yuyuko, spiral_waves_emitted) == 0x7ac ? 1 : -1];
 typedef char YuyukoAllocationSize[sizeof(Yuyuko) == 0x7b4 ? 1 : -1];
