@@ -50,6 +50,8 @@ enum D3DBlendOperation {
 };
 
 enum D3DSamplerStateId {
+    D3DSamplerAddressU = 1,
+    D3DSamplerAddressV = 2,
     D3DSamplerMagFilter = 5,
     D3DSamplerMinFilter = 6,
     D3DSamplerMipFilter = 7
@@ -58,6 +60,11 @@ enum D3DSamplerStateId {
 enum D3DTextureFilter {
     D3DFilterPoint = 1,
     D3DFilterLinear = 2
+};
+
+enum D3DTextureAddress {
+    D3DAddressWrap = 1,
+    D3DAddressClamp = 3
 };
 
 enum D3DClearMask {

@@ -32,8 +32,8 @@ struct RenderTimelineEntry {
     float scale_base_y;
     float rotation_base_z;
     int blend_mode;
-    int sampler_one;
-    int sampler_two;
+    int address_u;
+    int address_v;
     unsigned frame_number;
     int frame_interval_ms;
 
@@ -58,8 +58,10 @@ typedef char RenderTimelineEntry_color_offsets[
     offsetof(RenderTimelineEntry, green_base) == 0x59 &&
     offsetof(RenderTimelineEntry, blue) == 0x5a &&
     offsetof(RenderTimelineEntry, blue_base) == 0x5b ? 1 : -1];
-typedef char RenderTimelineEntry_blend_offset[
-    offsetof(RenderTimelineEntry, blend_mode) == 0x68 ? 1 : -1];
+typedef char RenderTimelineEntry_sampler_offsets[
+    offsetof(RenderTimelineEntry, blend_mode) == 0x68 &&
+    offsetof(RenderTimelineEntry, address_u) == 0x6c &&
+    offsetof(RenderTimelineEntry, address_v) == 0x70 ? 1 : -1];
 typedef char RenderTimelineEntry_frame_offset[
     offsetof(RenderTimelineEntry, frame_number) == 0x74 &&
     offsetof(RenderTimelineEntry, frame_interval_ms) == 0x78 ? 1 : -1];

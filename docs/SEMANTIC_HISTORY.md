@@ -6467,3 +6467,22 @@ cleanup and unwind regions matched. The native relink had no
 unmatched bodies after normalization and preserved both scene
 classes' render, registration, and cleanup call edges. See
 `build/semantic/timeline-content-*`.
+
+### Timeline pictures select address modes and pivots independently
+
+In the `pic` payload, the address selector maps 0–3 to wrap both
+axes, clamp U, clamp V, or clamp both. The picture stores the two
+D3D address values separately. Its renderer passes them to
+`SetSamplerState` for sampler 0, and the cluster restores wrap
+on both axes after drawing the list.
+
+The next selector uses top-left, center, bottom-left, top-right,
+or bottom-right pivots. Top-left calls the ordinary texture
+wrapper, which supplies zero pivot coordinates; the other cases
+pass explicit pixel pivots. The last argument is the blend mode
+and is passed through unchanged.
+
+Three affected units matched all three functions. Both picture
+switches stayed exact inside the complete loader envelope; its
+entry construction and EH matched too. See
+`build/semantic/timeline-picture-*`.

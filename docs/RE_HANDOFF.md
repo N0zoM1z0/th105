@@ -47,9 +47,13 @@ now distinguishes displayed values from their committed bases. See
 now names the owning list, borrowed index, and script. The scoped
 native caller and lifetime checks are in `build/semantic/timeline-content-*`.
 
-Next, trace the `TimelinePicture` sampler and pivot selectors from
-`SceneTimelineLoader.cpp` into the sprite and D3D consumers. Use the
-[semantic index](SEMANTIC_INDEX.md) and the
+[Timeline picture options](SEMANTIC_HISTORY.md#timeline-pictures-select-address-modes-and-pivots-independently)
+now distinguish U/V addressing, pivot, and blend. See
+`build/semantic/timeline-picture-*`.
+
+Next, trace the shared effect object's offset fields through
+`SystemEffectObject.cpp`, its action entry, and battle producers.
+Use the [semantic index](SEMANTIC_INDEX.md) and the
 [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for the
 remaining repository-wide review.
 

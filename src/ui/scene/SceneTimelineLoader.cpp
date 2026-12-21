@@ -1,6 +1,7 @@
 // JP1.06a 0x004540F0. Complete timeline command loader; full code and switch payload replay.
 #include "ui/scene/SceneRenderClusterRuntime.hpp"
 #include "ui/scene/SceneTimelineCommands.hpp"
+#include "engine/D3DRenderStates.hpp"
 #include "ui/scene/Title.hpp"
 
 namespace th105 {
@@ -38,26 +39,47 @@ bool SceneRenderCluster::load_script(const char *path)
                 record=&pictures_in_draw_order.back();
                 pictures_by_id.insert(std::pair<int,RenderTimelineEntry *>(c->arg0,record));
             } else record=found->second;
-            switch(c->arg2) {
-            case 0: record->sampler_one=1;record->sampler_two=1;break;
-            case 1: record->sampler_two=1;record->sampler_one=3;break;
-            case 2: record->sampler_one=1;record->sampler_two=3;break;
-            case 3: record->sampler_two=3;record->sampler_one=3;break;
+            switch (c->arg2) {
+            case TimelinePictureWrapUV:
+                record->address_u = D3DAddressWrap;
+                record->address_v = D3DAddressWrap;
+                break;
+            case TimelinePictureClampU:
+                record->address_v = D3DAddressWrap;
+                record->address_u = D3DAddressClamp;
+                break;
+            case TimelinePictureClampV:
+                record->address_u = D3DAddressWrap;
+                record->address_v = D3DAddressClamp;
+                break;
+            case TimelinePictureClampUV:
+                record->address_v = D3DAddressClamp;
+                record->address_u = D3DAddressClamp;
+                break;
             }
             unsigned width,height,handle;
             record->texture_handles.push_back(*g_title_resource_manager.load_texture(&handle,c->arg1.c_str(),&width,&height));
             record->sprites.push_back(CSpriteEx());
-            switch(c->arg3) {
-            case 0:
-                record->sprites.back().set_texture(record->texture_handles.back(),0,0,width,height);break;
-            case 1:
-                record->sprites.back().set_texture_options(record->texture_handles.back(),0,0,width,height,width/2,height/2);break;
-            case 2:
-                record->sprites.back().set_texture_options(record->texture_handles.back(),0,0,width,height,0,height);break;
-            case 3:
-                record->sprites.back().set_texture_options(record->texture_handles.back(),0,0,width,height,width,0);break;
-            case 4:
-                record->sprites.back().set_texture_options(record->texture_handles.back(),0,0,width,height,width,height);break;
+            switch (c->arg3) {
+            case TimelinePictureTopLeft:
+                record->sprites.back().set_texture(record->texture_handles.back(), 0, 0, width, height);
+                break;
+            case TimelinePictureCenter:
+                record->sprites.back().set_texture_options(
+                    record->texture_handles.back(), 0, 0, width, height, width / 2, height / 2);
+                break;
+            case TimelinePictureBottomLeft:
+                record->sprites.back().set_texture_options(
+                    record->texture_handles.back(), 0, 0, width, height, 0, height);
+                break;
+            case TimelinePictureTopRight:
+                record->sprites.back().set_texture_options(
+                    record->texture_handles.back(), 0, 0, width, height, width, 0);
+                break;
+            case TimelinePictureBottomRight:
+                record->sprites.back().set_texture_options(
+                    record->texture_handles.back(), 0, 0, width, height, width, height);
+                break;
             }
             record->blend_mode=c->arg4;
             break;

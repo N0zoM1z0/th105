@@ -24,4 +24,20 @@ enum SceneTimelineCommand {
     TimelineEnd = 17
 };
 
+// The pic command selects address modes and pivot independently.
+enum TimelinePictureAddress {
+    TimelinePictureWrapUV = 0,
+    TimelinePictureClampU = 1,
+    TimelinePictureClampV = 2,
+    TimelinePictureClampUV = 3
+};
+
+enum TimelinePicturePivot {
+    TimelinePictureTopLeft = 0,
+    TimelinePictureCenter = 1,
+    TimelinePictureBottomLeft = 2,
+    TimelinePictureTopRight = 3,
+    TimelinePictureBottomRight = 4
+};
+
 } // namespace th105

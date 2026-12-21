@@ -23,8 +23,8 @@ void RenderTimelineEntry::render()
     sprite.rotate_xyz(0.0f, 0.0f, rotation_z, 0.0f, 0.0f, 0.0f);
     sprite.translate(translate_x, translate_y, 0.0f);
     g_render_mode_manager.set_blend_mode(blend_mode);
-    g_render_mode_manager.set_sampler_state(0, 1, sampler_one);
-    g_render_mode_manager.set_sampler_state(0, 2, sampler_two);
+    g_render_mode_manager.set_sampler_state(0, D3DSamplerAddressU, address_u);
+    g_render_mode_manager.set_sampler_state(0, D3DSamplerAddressV, address_v);
     sprite.finalize_render();
 }
 
