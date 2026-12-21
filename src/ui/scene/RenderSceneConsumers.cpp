@@ -29,52 +29,60 @@ bool CBattle::render()
 
 using th105::g_render_mode_manager;
 
+namespace {
+enum {
+    FADE_MIDPOINT_TICK = 60,
+    FADE_END_TICK = 120
+};
+}
+
 bool CFade::initialize()
 {
-    timer_08 = 0;
-    color = 0;
+    fade_tick = 0;
+    tint_rgb = 0;
     return true;
 }
 
 bool CFade::update_fade()
 {
-    if (timer_08 == 120) {
-        timer_08 = 0;
-        color = 0;
+    if (fade_tick == FADE_END_TICK) {
+        fade_tick = 0;
+        tint_rgb = 0;
     }
-    if (timer_08 != 0)
-        ++timer_08;
+    if (fade_tick != 0)
+        ++fade_tick;
     return true;
 }
 
 bool CFade::advance_to_midpoint()
 {
-    if (timer_08 == 60)
+    if (fade_tick == FADE_MIDPOINT_TICK)
         return true;
-    if (timer_08 > 60)
-        timer_08 = 120 - timer_08;
-    ++timer_08;
+    // A new request during the reveal resumes covering at the same opacity.
+    if (fade_tick > FADE_MIDPOINT_TICK)
+        fade_tick = FADE_END_TICK - fade_tick;
+    ++fade_tick;
     return false;
 }
 
 bool CFade::render()
 {
-    if (timer_08 == 0)
+    if (fade_tick == 0)
         return true;
 
     if (g_render_mode_manager.begin_frame()) {
-        int alpha_source;
-        if (timer_08 > 60)
-            alpha_source = 255 * (120 - timer_08);
+        int alpha_numerator;
+        if (fade_tick > FADE_MIDPOINT_TICK)
+            alpha_numerator = 255 * (FADE_END_TICK - fade_tick);
         else
-            alpha_source = 255 * timer_08;
+            alpha_numerator = 255 * fade_tick;
 
         g_render_mode_manager.draw_rect(
             0.0f,
             0.0f,
             640.0f,
             480.0f,
-            color | ((alpha_source / 60) << 24),
+            tint_rgb | ((alpha_numerator / FADE_MIDPOINT_TICK) << 24),
             1);
         g_render_mode_manager.finish_frame();
         return true;

@@ -30,11 +30,16 @@ disposal event. The scoped native build and strict comparisons are in
 render smoke is in `build/semantic/application-present-smoke/`, and the
 full original/rebuilt spell replay is in `build/semantic/spell-overlay-smoke/`.
 
-Next, trace the application fade clock and tint through `CFade`, its
-color writers, and the control worker's midpoint gate. Use the
-[semantic index](SEMANTIC_INDEX.md) for earlier accepted owners and
-the [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit) for
-the remaining repository-wide review.
+The [scene fade clock](SEMANTIC_HISTORY.md#the-scene-fade-holds-at-full-coverage-until-the-scene-can-commit)
+now names the midpoint, reveal, and tint. The current native build
+reached battle in `build/semantic/scene-fade-smoke/`, which includes
+the live handoff trace.
+
+Next, trace the independent opening/ending timeline clock and
+interpolation state through `SceneRenderClusterRuntime.cpp` and its
+loader. Use the [semantic index](SEMANTIC_INDEX.md) for earlier owners
+and the [completion audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit)
+for the remaining repository-wide review.
 
 ## Boundaries to retain
 

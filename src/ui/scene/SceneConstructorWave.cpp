@@ -61,6 +61,6 @@ int Opening::update()
     if (cluster.update_451400()) {
         return (th105::get_combined_menu_hold_counters()->buttons[0] - 1) ? 1 : 2;
     }
-    fade->color = 0xFFFFFF;
+    fade->tint_rgb = 0xFFFFFF;
     return 2;
 }

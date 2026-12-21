@@ -18,14 +18,14 @@ public:
     virtual bool advance_to_midpoint();
     virtual bool render();
 
-    unsigned color;
-    int timer_08;
+    unsigned tint_rgb;
+    int fade_tick;
 };
 
 typedef char FadeInterfaceExtent[sizeof(IFade) == 4 ? 1 : -1];
 typedef char FadeExtent[sizeof(CFade) == 12 ? 1 : -1];
-typedef char FadeColorOffset[offsetof(CFade, color) == 4 ? 1 : -1];
-typedef char FadeTimerOffset[offsetof(CFade, timer_08) == 8 ? 1 : -1];
+typedef char FadeTintOffset[offsetof(CFade, tint_rgb) == 4 ? 1 : -1];
+typedef char FadeClockOffset[offsetof(CFade, fade_tick) == 8 ? 1 : -1];
 
 namespace th105 {
 using ::IFade;

@@ -6387,3 +6387,20 @@ Ten affected units matched all 19 functions, including the control
 and graphics workers' typed catch regions. A scoped native relink
 had zero unmatched bodies after normalization. See
 `build/semantic/application-scene-owner-*`.
+
+### The scene fade holds at full coverage until the scene can commit
+
+`CFade+0x08` counts update ticks, not elapsed milliseconds. The
+pending-scene path covers the screen until tick 60. A new transition
+during the reveal reflects the tick around the midpoint before
+advancing, so it does not restart from zero coverage. At tick 60
+the fade waits for the pending pointer. After the commit it reveals
+the new scene through tick 120, then clears its clock and tint.
+
+The tint at +0x04 supplies RGB; rendering ORs it with the alpha
+computed from the clock. Opening can set a white tint. Both units
+matched all 12 functions, and the scoped native relink had no
+unmatched bodies. In Wine, the original-to-rebuilt replay comparison
+matched all 663 captured battle frames. The rebuilt fade trace also
+showed five active scene publications at tick 60, followed by the
+reveal and reset. See `build/semantic/scene-fade-*`.
