@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "characters/patchouli/PatchouliInputPolicy.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
@@ -69,7 +70,7 @@ void Patchouli::dispatch_input()
     if (!allow_attack_input) return;
     if (skill_and_card_lock_frames == 0) {
         if (SURFACE) {
-            if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && can_afford_hand_entry(0)) {
+            if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[th105::InputButtonBC]) > 0) && can_afford_hand_entry(0)) {
                 if (try_use_skill_or_system_card(window)) return;
                 if (window <= 100 && hand[0].record_id >= FighterSpellCardFirst && hand[0].record_id <= FighterSpellCardLast && PERMITTED) {
                     switch (hand[0].record_id) {
@@ -155,7 +156,7 @@ void Patchouli::dispatch_input()
             }
         } else {
             if (((input_bc > 0 && input_bc < 3) ||
-                 static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) &&
+                 static_cast<unsigned>(INPUT_SNAPSHOT.buttons[th105::InputButtonBC]) > 0) &&
                 can_afford_hand_entry(0) && window <= 100 && hand[0].record_id >= FighterSpellCardFirst &&
                 hand[0].record_id <= FighterSpellCardLast && PERMITTED &&
                 hand[0].record_id == PatchouliCardNoachianDeluge) {
@@ -181,7 +182,7 @@ void Patchouli::dispatch_input()
 
     if (weather != WEATHER_SPRING_HAZE &&
         ((released_a > 0 && released_a < 3) || static_cast<int>(input_a) == 2 ||
-         static_cast<unsigned>(INPUT_SNAPSHOT.buttons[0]) > 0)) {
+         static_cast<unsigned>(INPUT_SNAPSHOT.buttons[th105::InputButtonA]) > 0)) {
         if (SURFACE) {
             if (current_action == FighterGroundDashForward && input_vertical == 0 && FORWARD &&
                 window <= lookup_command_gate_value(FighterDashAttackA))
@@ -213,7 +214,7 @@ void Patchouli::dispatch_input()
         }
     }
 
-    if ((released_b > 0 && released_b < 3) || static_cast<int>(input_b) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[1]) > 0) {
+    if ((released_b > 0 && released_b < 3) || static_cast<int>(input_b) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[th105::InputButtonB]) > 0) {
         if (SURFACE) {
             if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE &&
                 input_vertical == 0 && FORWARD)
@@ -242,7 +243,7 @@ void Patchouli::dispatch_input()
         }
     }
     shot_c_inputs:
-    if ((released_c > 0 && released_c < 3) || static_cast<int>(input_c) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[2]) > 0) {
+    if ((released_c > 0 && released_c < 3) || static_cast<int>(input_c) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[th105::InputButtonC]) > 0) {
         if (SURFACE) {
             if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE &&
                 input_vertical == 0 && FORWARD)

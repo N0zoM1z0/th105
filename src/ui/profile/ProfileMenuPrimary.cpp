@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "ProfileMenu.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
@@ -19,7 +20,7 @@ bool CProfileMenu::update_primary()
     if (cursor.update())
         dispatch_indexed_event(SystemSoundCursor);
 
-    if (input->buttons[0] == 1) {
+    if (input->buttons[InputButtonA] == 1) {
         dispatch_indexed_event(SystemSoundConfirm);
         phase = PHASE_BEGIN;
         switch (cursor.selection) {
@@ -46,7 +47,7 @@ bool CProfileMenu::update_primary()
         case ROW_EXIT:
             return false;
         }
-    } else if (input->buttons[1] == 1 || is_menu_initial_press(ScanEscape, 0, 0, 0)) {
+    } else if (input->buttons[InputButtonB] == 1 || is_menu_initial_press(ScanEscape, 0, 0, 0)) {
         dispatch_indexed_event(SystemSoundCancel);
         return false;
     }

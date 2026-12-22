@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "ScenarioData.hpp"
 #include "battle/GameMode.hpp"
 #include "ScenarioCommandIds.hpp"
@@ -307,7 +308,7 @@ signed char CScenarioData::update()
             }
         } else {
             CInputManager *input = s.input;
-            if (input->hold.buttons[0] == 1 || input->hold.buttons[2] != 0) {
+            if (input->hold.buttons[InputButtonA] == 1 || input->hold.buttons[InputButtonC] != 0) {
                 if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
                     const unsigned short word = static_cast<unsigned short>(g_pair_state);
                     get_player2_input()->queue_control_word(word);
@@ -353,7 +354,7 @@ signed char CScenarioData::update()
             input->control_queue_lock.leave();
         } else {
             CInputManager *input = s.input;
-            if (input->hold.buttons[0] != 1 && input->hold.buttons[2] == 0)
+            if (input->hold.buttons[InputButtonA] != 1 && input->hold.buttons[InputButtonC] == 0)
                 goto keep_running;
             if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
                 const unsigned short word = static_cast<unsigned short>(g_pair_state);

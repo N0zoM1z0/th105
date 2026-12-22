@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #pragma once
 
 namespace th105 {
@@ -5,7 +6,7 @@ namespace th105 {
 struct FighterInputSnapshotValues {
     int horizontal;
     int vertical;
-    unsigned buttons[6];
+    unsigned buttons[InputButtonStart];
 };
 
 } // namespace th105

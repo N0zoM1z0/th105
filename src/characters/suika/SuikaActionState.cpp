@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
@@ -2615,18 +2616,18 @@ case GIANT_FORM:
         }
         if(input_vertical>0){
             if (((released_a > 0 && released_a < 3) || input_a == 2 ||
-                 previous_input.buttons[0] > 0) ||
+                 previous_input.buttons[th105::InputButtonA] > 0) ||
                 ((released_b > 0 && released_b < 3) || input_b == 2 ||
-                 previous_input.buttons[1] > 0) ||
+                 previous_input.buttons[th105::InputButtonB] > 0) ||
                 ((released_c > 0 && released_c < 3) || input_c == 2 ||
-                 previous_input.buttons[2] > 0)) {
+                 previous_input.buttons[th105::InputButtonC] > 0)) {
                 select_sequence(15);
                 return;
             }
         }else{
-            if((released_a>0 && released_a<3) || input_a==2 || previous_input.buttons[0]>0){select_sequence(7);return;}
-            else if((released_b>0 && released_b<3) || input_b==2 || previous_input.buttons[1]>0){select_sequence(8);return;}
-            else if((released_c>0 && released_c<3) || input_c==2 || previous_input.buttons[2]>0){select_sequence(9);return;}
+            if((released_a>0 && released_a<3) || input_a==2 || previous_input.buttons[th105::InputButtonA]>0){select_sequence(7);return;}
+            else if((released_b>0 && released_b<3) || input_b==2 || previous_input.buttons[th105::InputButtonB]>0){select_sequence(8);return;}
+            else if((released_c>0 && released_c<3) || input_c==2 || previous_input.buttons[th105::InputButtonC]>0){select_sequence(9);return;}
         }
         if(input_horizontal>0){facing=1;velocity_x=4.0f;select_sequence(2);return;}
         if(input_horizontal<0){facing=-1;velocity_x=4.0f;select_sequence(2);return;}
@@ -2656,19 +2657,19 @@ case GIANT_FORM:
             return;
         }
         if(!frame_timer && frame_index==6){attack_state.collision_result=0;attack_state.remaining_hits=1;}
-        if ((released_a > 0 && released_a < 3) || input_a == 2 || previous_input.buttons[0] > 0) {
+        if ((released_a > 0 && released_a < 3) || input_a == 2 || previous_input.buttons[th105::InputButtonA] > 0) {
             select_sequence(7);
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
             return;
         } else if ((released_b > 0 && released_b < 3) || input_b == 2 ||
-                   previous_input.buttons[1] > 0) {
+                   previous_input.buttons[th105::InputButtonB] > 0) {
             select_sequence(8);
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
             return;
         } else if ((released_c > 0 && released_c < 3) || input_c == 2 ||
-                   previous_input.buttons[2] > 0) {
+                   previous_input.buttons[th105::InputButtonC] > 0) {
             select_sequence(9);
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
@@ -2703,13 +2704,13 @@ case GIANT_FORM:
             giant_ring_story_missing_purple_power_a(p, 8.0f, 45.0, 30.0f, 0);
             return;
         }
-        if ((released_a > 0 && released_a < 3) || input_a == 2 || previous_input.buttons[0] > 0) {
+        if ((released_a > 0 && released_a < 3) || input_a == 2 || previous_input.buttons[th105::InputButtonA] > 0) {
             select_sequence(10);
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
             return;
         } else if ((released_b > 0 && released_b < 3) || input_b == 2 ||
-                   previous_input.buttons[1] > 0) {
+                   previous_input.buttons[th105::InputButtonB] > 0) {
             select_sequence(12);
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
@@ -2717,7 +2718,7 @@ case GIANT_FORM:
             acceleration_y = 0.45f;
             return;
         } else if ((released_c > 0 && released_c < 3) || input_c == 2 ||
-                   previous_input.buttons[2] > 0) {
+                   previous_input.buttons[th105::InputButtonC] > 0) {
             select_sequence(16);
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
@@ -3349,9 +3350,9 @@ case SuikaMissingPurplePowerPattern:
             return;
         }
         position_y = stage_surface_height_at_x(this);
-        if((released_a>0 && released_a<3) || input_a==2 || previous_input.buttons[0]>0){select_sequence(7);return;}
-        else if((released_b>0 && released_b<3) || input_b==2 || previous_input.buttons[1]>0){select_sequence(8);return;}
-        else if((released_c>0 && released_c<3) || input_c==2 || previous_input.buttons[2]>0){select_sequence(9);return;}
+        if((released_a>0 && released_a<3) || input_a==2 || previous_input.buttons[th105::InputButtonA]>0){select_sequence(7);return;}
+        else if((released_b>0 && released_b<3) || input_b==2 || previous_input.buttons[th105::InputButtonB]>0){select_sequence(8);return;}
+        else if((released_c>0 && released_c<3) || input_c==2 || previous_input.buttons[th105::InputButtonC]>0){select_sequence(9);return;}
         else{
             if(control_step==3){face_opponent_and_flip_horizontal_velocity();velocity_x=4.0f;select_sequence(2);return;}
             if (input_vertical < 0) {

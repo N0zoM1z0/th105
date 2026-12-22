@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "engine/SceneIds.hpp"
 #include "SelectScenario.hpp"
@@ -59,7 +60,7 @@ int CSelectScenario::update()
     if (has_menu_above_suspended())
         return g_scene_mode == SceneTitle ? SceneTitle : SceneSelectScenario;
 
-    if (scenario_input != 0 && scenario_input->hold.buttons[2] == 1) {
+    if (scenario_input != 0 && scenario_input->hold.buttons[InputButtonC] == 1) {
         dispatch_indexed_event(SystemSoundConfirm);
         install_menu_object(new CMenuSelect);
         return SceneSelectScenario;
@@ -136,12 +137,12 @@ int CSelectScenario::update_selection()
             list_row_offset = static_cast<float>(list_row_offset - 1.0);
             list_scroll_start_offset = list_row_offset;
         }
-    } else if (scenario_input->hold.buttons[0] == one) {
+    } else if (scenario_input->hold.buttons[InputButtonA] == one) {
         dispatch_indexed_event(SystemSoundConfirm);
         prepare_scenario_match(0);
         fade_bgm(1000, 0);
         return SceneLoading;
-    } else if (scenario_input->hold.buttons[1] == one) {
+    } else if (scenario_input->hold.buttons[InputButtonB] == one) {
         dispatch_indexed_event(SystemSoundCancel);
         return SceneTitle;
     }

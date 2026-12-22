@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "engine/SceneIds.hpp"
 #include "ui/select/SelectConstructor.hpp"
 #include "audio/IndexedSoundEvents.hpp"
@@ -19,7 +20,7 @@ int CSelect::update()
 {
     if(has_menu_above_suspended())return g_scene_mode==SceneTitle?SceneTitle:SceneSelect;
     for(int i=0;i<2;++i) {
-        if(inputs[i] && inputs[i]->hold.buttons[2]==1) {
+        if(inputs[i] && inputs[i]->hold.buttons[InputButtonC]==1) {
             dispatch_indexed_event(SystemSoundConfirm);
             install_menu_object(new CMenuSelect);
             return SceneSelect;

@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "engine/SceneIds.hpp"
 #include "ui/scene/LoadingWatch.hpp"
 #include "network/NetworkOwners.hpp"
@@ -24,7 +25,7 @@ int CLoadingWatch::update()
     if (state == 0) {
         if (session->disconnected() ||
             is_menu_initial_press(ScanEscape, false, false, false) ||
-            get_combined_menu_hold_counters()->buttons[1] == 1)
+            get_combined_menu_hold_counters()->buttons[InputButtonB] == 1)
             return SceneTitle;
 
         if (session->export_setup(get_match_setup())) {

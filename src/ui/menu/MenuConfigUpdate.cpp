@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "MenuConfig.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "ConfigAudioHelpers.hpp"
@@ -57,12 +58,12 @@ bool CMenuConfig::update()
             break;
         }
     } else {
-        if (input->buttons[0] == 1 && setting_cursor.selection == EXIT_ROW) {
+        if (input->buttons[InputButtonA] == 1 && setting_cursor.selection == EXIT_ROW) {
             dispatch_indexed_event(SystemSoundConfirm);
             close_config_menu();
             return false;
         }
-        if (input->buttons[1] == 1 ||
+        if (input->buttons[InputButtonB] == 1 ||
             is_menu_initial_press(ScanEscape, false, false, false)) {
             dispatch_indexed_event(SystemSoundCancel);
             close_config_menu();

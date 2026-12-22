@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "PlayerSlotRecord.hpp"
 #include <string.h>
 #include "characters/CharacterIds.hpp"
@@ -20,24 +21,24 @@ void PlayerSlotRecord::initialize_defaults()
     primary.down = 208;
     primary.left = 203;
     primary.right = 205;
-    primary.buttons[0] = 44;
-    primary.buttons[1] = 45;
-    primary.buttons[2] = 46;
-    primary.buttons[3] = 30;
-    primary.buttons[4] = 31;
-    primary.buttons[5] = 32;
-    primary.buttons[6] = 16;
+    primary.buttons[InputButtonA] = 44;
+    primary.buttons[InputButtonB] = 45;
+    primary.buttons[InputButtonC] = 46;
+    primary.buttons[InputButtonD] = 30;
+    primary.buttons[InputButtonAB] = 31;
+    primary.buttons[InputButtonBC] = 32;
+    primary.buttons[InputButtonStart] = 16;
 
     memset(&secondary, 0, sizeof(secondary));
     std::deque<short> *decks = saved_decks;
     secondary.source_id = 0;
-    secondary.buttons[0] = 0;
-    secondary.buttons[1] = 1;
-    secondary.buttons[2] = 2;
-    secondary.buttons[3] = 3;
-    secondary.buttons[4] = 4;
-    secondary.buttons[5] = 5;
-    secondary.buttons[6] = 6;
+    secondary.buttons[InputButtonA] = 0;
+    secondary.buttons[InputButtonB] = 1;
+    secondary.buttons[InputButtonC] = 2;
+    secondary.buttons[InputButtonD] = 3;
+    secondary.buttons[InputButtonAB] = 4;
+    secondary.buttons[InputButtonBC] = 5;
+    secondary.buttons[InputButtonStart] = 6;
 
     input_link.direct_combo_buttons = 0;
     requested_input_source = static_cast<unsigned char>(InputSourceKeyboard);

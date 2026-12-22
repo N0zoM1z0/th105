@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "ReplayMenu.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
@@ -29,7 +30,7 @@ bool CMenuReplay::update_delete_state()
         }
         if (file_cursor.update())
             dispatch_indexed_event(SystemSoundCursor);
-        if (input->buttons[0] == 1) {
+        if (input->buttons[InputButtonA] == 1) {
             dispatch_indexed_event(SystemSoundConfirm);
             if (replay_list.row_is_directory(file_cursor.selection)) {
                 parent_row_indices.push_back(file_cursor.selection);
@@ -41,7 +42,7 @@ bool CMenuReplay::update_delete_state()
                 }
                 return 1;
             }
-        } else if (input->buttons[1] == 1) {
+        } else if (input->buttons[InputButtonB] == 1) {
             dispatch_indexed_event(SystemSoundCancel);
             if (replay_list.go_parent_directory()) {
                 view = CHOOSE_ACTION;

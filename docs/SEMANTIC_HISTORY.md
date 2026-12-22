@@ -8519,6 +8519,11 @@ DifficultyLunatic` compiles differently from the target's `< 4`, so the bound is
 against `FighterHitCancelOnlyFirst - 1`. Scene 4 stays numeric: the factory
 builds nothing for it.
 
+Array subscripts are a separate position the field scans miss.
+`InputButtonIndex` now lives in `input/InputButtonIndex.hpp`, because the
+fighter input snapshot keeps the same six-button order as the bindings and hold
+counters.
+
 `BattleThreadHandleRuntime.cpp` includes other sources inside a namespace, and
 two files have their includes inside an `#ifdef`; put new includes above both.
 No exact unit compiles `MatchModePreparation.cpp`, so only the link probe

@@ -1,4 +1,5 @@
 // JP1.06a 0x446860: replay browse policy.
+#include "input/InputButtonIndex.hpp"
 #include "engine/SceneIds.hpp"
 #include "ui/replay/ReplayMenu.hpp"
 #include "ui/design/DesignObjects.hpp"
@@ -19,7 +20,7 @@ bool CMenuReplay::update_browse_state()
         dispatch_indexed_event(SystemSoundCursor);
         file_cursor.move_page_backward();
     } else if(file_cursor.update()) dispatch_indexed_event(SystemSoundCursor);
-    if(input->buttons[0]==1) {
+    if(input->buttons[InputButtonA]==1) {
         dispatch_indexed_event(SystemSoundConfirm);
         if(replay_list.row_is_directory(file_cursor.selection)) {
             parent_row_indices.push_back(file_cursor.selection);
@@ -33,7 +34,7 @@ bool CMenuReplay::update_browse_state()
             if(get_player2_input()->load(path)) g_scene_mode=SceneLoading;
         }
         return 1;
-    } else if(input->buttons[1]==1) {
+    } else if(input->buttons[InputButtonB]==1) {
         dispatch_indexed_event(SystemSoundCancel);
         if(replay_list.go_parent_directory()) {
             view = CHOOSE_ACTION;

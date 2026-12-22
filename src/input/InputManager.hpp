@@ -3,19 +3,9 @@
 #include <stddef.h>
 #include <vector>
 
-namespace th105 {
+#include "input/InputButtonIndex.hpp"
 
-enum InputButtonIndex {
-    InputButtonA = 0,
-    InputButtonB = 1,
-    InputButtonC = 2,
-    InputButtonD = 3,
-    InputButtonAB = 4,
-    InputButtonBC = 5,
-    InputButtonStart = 6,
-    InputButton7 = 7,
-    InputButtonCount = 8
-};
+namespace th105 {
 
 enum InputSourceId {
     InputSourceNone = -2,

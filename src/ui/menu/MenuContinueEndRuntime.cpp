@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "battle/BattleManagerBase.hpp"
 #include "engine/SceneIds.hpp"
 #include "battle/BattleManagerStory.hpp"
@@ -105,8 +106,8 @@ bool CMenuEnd::update()
 
     switch (static_cast<signed char>(state)) {
     case WAIT_DISMISSAL:
-        if (get_combined_menu_hold_counters()->buttons[0] != 1 &&
-            get_combined_menu_hold_counters()->buttons[1] != 1 &&
+        if (get_combined_menu_hold_counters()->buttons[InputButtonA] != 1 &&
+            get_combined_menu_hold_counters()->buttons[InputButtonB] != 1 &&
             !is_menu_initial_press(ScanEscape, 0, 0, 0))
             return true;
         dispatch_indexed_event(SystemSoundConfirm);

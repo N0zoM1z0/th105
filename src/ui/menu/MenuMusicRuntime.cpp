@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "MenuMusic.hpp"
 #include "ui/design/DesignObjects.hpp"
 
@@ -66,16 +67,16 @@ bool CMenuMusic::update_primary()
         dispatch_indexed_event(SystemSoundCursor);
     }
 
-    if (input->buttons[0] == 1) {
+    if (input->buttons[InputButtonA] == 1) {
         unsigned index = static_cast<unsigned>(
             cursors[1].selection + 16 * cursors[0].selection);
         const std::string &path = music_list.paths[index];
         if (get_score_data()->contains_bgm_path(path.c_str()))
             play_bgm(music_list.paths[index].c_str());
-    } else if (input->buttons[2] == 1) {
+    } else if (input->buttons[InputButtonC] == 1) {
         dispatch_indexed_event(SystemSoundConfirm);
         install_menu_object(new CProfileMenu());
-    } else if (input->buttons[1] == 1 ||
+    } else if (input->buttons[InputButtonB] == 1 ||
                is_menu_initial_press(ScanEscape, false, false, false)) {
         dispatch_indexed_event(SystemSoundCancel);
         play_bgm(title_bgm_path);

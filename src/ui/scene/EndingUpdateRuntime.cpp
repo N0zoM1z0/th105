@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "engine/SceneIds.hpp"
 #include "Ending.hpp"
 #include "ui/menu/MenuContinueEnd.hpp"
@@ -34,7 +35,7 @@ int Ending::update()
     }
 
     if (!cluster.ending_script_active) {
-        if (get_combined_menu_hold_counters()->buttons[2] == 1 ||
+        if (get_combined_menu_hold_counters()->buttons[InputButtonC] == 1 ||
             is_menu_initial_press(ScanEscape, false, false, false)) {
             cluster.ending_fade_out_requested = 1;
             if (cluster.staff_roll_active)

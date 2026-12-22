@@ -37,9 +37,9 @@ void CInputManagerEx::update_player_input_counters_from_raw()
             }
 
             if (initial_mask & PLAYER_INPUT_A)
-                hold.buttons[InputButtonA] += increment;
+                hold.buttons[th105::InputButtonA] += increment;
             else
-                hold.buttons[InputButtonA] = zero;
+                hold.buttons[th105::InputButtonA] = zero;
         }
 
         // The native injection path reloads B, C and D from the low byte,
@@ -47,29 +47,29 @@ void CInputManagerEx::update_player_input_counters_from_raw()
         unsigned char *mask_bytes = reinterpret_cast<unsigned char *>(
             &injected_mask);
         if (mask_bytes[0] & PLAYER_INPUT_B)
-            hold.buttons[InputButtonB] += increment;
+            hold.buttons[th105::InputButtonB] += increment;
         else
-            hold.buttons[InputButtonB] = zero;
+            hold.buttons[th105::InputButtonB] = zero;
         if (mask_bytes[0] & PLAYER_INPUT_C)
-            hold.buttons[InputButtonC] += increment;
+            hold.buttons[th105::InputButtonC] += increment;
         else
-            hold.buttons[InputButtonC] = zero;
+            hold.buttons[th105::InputButtonC] = zero;
         if (mask_bytes[0] & PLAYER_INPUT_D)
-            hold.buttons[InputButtonD] += increment;
+            hold.buttons[th105::InputButtonD] += increment;
         else
-            hold.buttons[InputButtonD] = zero;
+            hold.buttons[th105::InputButtonD] = zero;
         if (*reinterpret_cast<unsigned short *>(mask_bytes) & PLAYER_INPUT_AB)
-            hold.buttons[InputButtonAB] += increment;
+            hold.buttons[th105::InputButtonAB] += increment;
         else
-            hold.buttons[InputButtonAB] = zero;
+            hold.buttons[th105::InputButtonAB] = zero;
         if (*reinterpret_cast<unsigned short *>(mask_bytes) & PLAYER_INPUT_BC)
-            hold.buttons[InputButtonBC] += increment;
+            hold.buttons[th105::InputButtonBC] += increment;
         else
-            hold.buttons[InputButtonBC] = zero;
+            hold.buttons[th105::InputButtonBC] = zero;
         if (*reinterpret_cast<unsigned short *>(mask_bytes) & PLAYER_INPUT_START)
-            hold.buttons[InputButtonStart] += increment;
+            hold.buttons[th105::InputButtonStart] += increment;
         else
-            hold.buttons[InputButtonStart] = zero;
+            hold.buttons[th105::InputButtonStart] = zero;
         if (*reinterpret_cast<unsigned short *>(mask_bytes) & PLAYER_INPUT_BUTTON_7)
             hold.buttons[InputButton7] += increment;
         else

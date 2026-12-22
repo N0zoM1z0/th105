@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "ui/menu/BattleMenu.hpp"
 #include "ContinueReplaySave.hpp"
 #include "battle/BattleManagerBase.hpp"
@@ -32,7 +33,7 @@ bool CMenuBattle::update()
     case SELECT_ENTRY:
         if (entry_cursor.update())
             dispatch_indexed_event(SystemSoundCursor);
-        if (input->buttons[0] == 1) {
+        if (input->buttons[InputButtonA] == 1) {
             dispatch_indexed_event(SystemSoundConfirm);
             switch (menu_entries[entry_cursor.selection]) {
             case RESUME_BATTLE:
@@ -69,7 +70,7 @@ bool CMenuBattle::update()
                     battle->scene_result = BattleFrameQuit;
                 return true;
             }
-        } else if (input->buttons[1] == 1 || is_menu_initial_press(ScanEscape, false, false, false)) {
+        } else if (input->buttons[InputButtonB] == 1 || is_menu_initial_press(ScanEscape, false, false, false)) {
             dispatch_indexed_event(SystemSoundCancel);
             return false;
         }

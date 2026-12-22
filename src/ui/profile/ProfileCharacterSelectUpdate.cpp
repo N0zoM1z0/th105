@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "ProfileSubmenus.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
@@ -23,7 +24,7 @@ bool CProfileCharacterSelect::update()
     guide.update();
 
     CInputManager *input = g_active_menu_input;
-    if (input->hold.buttons[0] == 1) {
+    if (input->hold.buttons[InputButtonA] == 1) {
         dispatch_indexed_event(SystemSoundConfirm);
         if (roster_cursors[ROW_CURSOR].selection < back_row) {
             CProfileDeckEdit *menu = new CProfileDeckEdit(
@@ -33,7 +34,7 @@ bool CProfileCharacterSelect::update()
         }
         return false;
     } else if (
-        input->hold.buttons[1] == 1 ||
+        input->hold.buttons[InputButtonB] == 1 ||
         is_menu_initial_press(ScanEscape, false, false, false)) {
         dispatch_indexed_event(SystemSoundCancel);
         return false;

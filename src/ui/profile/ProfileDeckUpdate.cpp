@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "PlayerSlotRecord.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
@@ -48,7 +49,7 @@ bool CProfileDeckEdit::update()
     }
     ProfileDeckCountMap::iterator count = draft_counts.find(
         static_cast<short>(static_cast<unsigned short>(filtered_cards[card_list_cursor.selection]->first)));
-    if (g_active_menu_input->hold.buttons[0] == 1) {
+    if (g_active_menu_input->hold.buttons[InputButtonA] == 1) {
         if (available_count_for_index(card_list_cursor.selection)) {
             dispatch_indexed_event(SystemSoundConfirm);
             editing_card_count = !editing_card_count;
@@ -56,7 +57,7 @@ bool CProfileDeckEdit::update()
             dispatch_indexed_event(SystemSoundConfirm);
             editing_card_count = !editing_card_count;
         }
-    } else if (g_active_menu_input->hold.buttons[1] == 1 || is_menu_initial_press(ScanEscape, 0, 0, 0)) {
+    } else if (g_active_menu_input->hold.buttons[InputButtonB] == 1 || is_menu_initial_press(ScanEscape, 0, 0, 0)) {
         dispatch_indexed_event(SystemSoundCancel);
         if (editing_card_count)
             editing_card_count = 0;

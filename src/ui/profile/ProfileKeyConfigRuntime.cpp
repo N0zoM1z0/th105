@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "ui/profile/ProfileSubmenus.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
@@ -141,7 +142,7 @@ bool CProfileKeyConfig::update()
             }
         }
 
-        if (g_active_menu_input->hold.buttons[0] == 1) {
+        if (g_active_menu_input->hold.buttons[InputButtonA] == 1) {
             guides[0].visible = false;
             guides[1].visible = true;
             dispatch_indexed_event(SystemSoundConfirm);

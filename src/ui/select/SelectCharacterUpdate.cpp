@@ -1,4 +1,5 @@
 // Complete native character-selection policy; canonical exact 619/619.
+#include "input/InputButtonIndex.hpp"
 #include "engine/SceneIds.hpp"
 #include "ui/select/SelectConstructor.hpp"
 #include "audio/IndexedSoundEvents.hpp"
@@ -18,7 +19,7 @@ int CSelect::update_characters()
     for (int i = 0; i < 2; ++i) {
         if (inputs[i]) {
             if (character_confirmed[i] == 1) {
-                if (inputs[i]->hold.buttons[1] == 1) {
+                if (inputs[i]->hold.buttons[InputButtonB] == 1) {
                     dispatch_indexed_event(SystemSoundCancel);
                     character_confirmed[i] = 0;
                 }
@@ -42,12 +43,12 @@ int CSelect::update_characters()
                     else
                         setup->sides[i].character_key = select_character_grid_ids[selected];
                     bind_character(i, setup->sides[i].character_key);
-                } else if (inputs[i]->hold.buttons[0] == 1) {
+                } else if (inputs[i]->hold.buttons[InputButtonA] == 1) {
                     dispatch_indexed_event(SystemSoundConfirm);
                     setup->sides[i].palette =
-                        static_cast<unsigned>(inputs[i]->hold.buttons[3]) > 0u;
+                        static_cast<unsigned>(inputs[i]->hold.buttons[InputButtonD]) > 0u;
                     character_confirmed[i] = 1;
-                } else if (inputs[i]->hold.buttons[1] == 1) {
+                } else if (inputs[i]->hold.buttons[InputButtonB] == 1) {
                     dispatch_indexed_event(SystemSoundCancel);
                     cancelled[i] = true;
                 }

@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "engine/SceneIds.hpp"
 #include "MenuSelect.hpp"
 #include "ui/design/DesignObjects.hpp"
@@ -43,7 +44,7 @@ bool CMenuSelect::update_primary_selection()
         --count;
     } while (count != 0);
 
-    if (input->buttons[0] == 1) {
+    if (input->buttons[InputButtonA] == 1) {
         dispatch_indexed_event(SystemSoundConfirm);
         unread_selection_flag = 0;
 
@@ -95,7 +96,7 @@ bool CMenuSelect::update_primary_selection()
         case SelectMenuClose:
             return false;
         }
-    } else if (input->buttons[1] == 1 ||
+    } else if (input->buttons[InputButtonB] == 1 ||
                is_menu_initial_press(ScanEscape, 0, 0, 0)) {
         dispatch_indexed_event(SystemSoundCancel);
         return false;

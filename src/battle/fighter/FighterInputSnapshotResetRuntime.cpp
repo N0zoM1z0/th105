@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "battle/collision/Collision.hpp"
 #include <stddef.h>
 namespace th105 {
@@ -7,12 +8,12 @@ int Character::reset_input_snapshot()
 {
     previous_input.horizontal = 0;
     previous_input.vertical = 0;
-    previous_input.buttons[0] = 0;
-    previous_input.buttons[1] = 0;
-    previous_input.buttons[2] = 0;
-    previous_input.buttons[3] = 0;
-    previous_input.buttons[4] = 0;
-    previous_input.buttons[5] = 0;
+    previous_input.buttons[InputButtonA] = 0;
+    previous_input.buttons[InputButtonB] = 0;
+    previous_input.buttons[InputButtonC] = 0;
+    previous_input.buttons[InputButtonD] = 0;
+    previous_input.buttons[InputButtonAB] = 0;
+    previous_input.buttons[InputButtonBC] = 0;
     buffered_press_frames = 0;
     return 0;
 }

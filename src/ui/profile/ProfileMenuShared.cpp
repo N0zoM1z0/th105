@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "ui/menu/Menu.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "ui/replay/FileList.hpp"
@@ -58,7 +59,7 @@ int Menu::select_profile(std::string *selected, std::string *alternate)
         dispatch_indexed_event(SystemSoundCursor);
     }
 
-    if (g_active_menu_input->hold.buttons[0] == 1) {
+    if (g_active_menu_input->hold.buttons[InputButtonA] == 1) {
         dispatch_indexed_event(SystemSoundConfirm);
         const std::string *row =
             g_profile_ui_files.row_at(g_profile_global_cursor.selection);
@@ -68,7 +69,7 @@ int Menu::select_profile(std::string *selected, std::string *alternate)
         return MenuEditConfirmed;
     }
 
-    if (g_active_menu_input->hold.buttons[1] == 1 ||
+    if (g_active_menu_input->hold.buttons[InputButtonB] == 1 ||
         is_menu_initial_press(ScanEscape, false, false, false)) {
         dispatch_indexed_event(SystemSoundCancel);
         return MenuEditCancelled;

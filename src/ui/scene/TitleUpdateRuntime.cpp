@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "engine/SceneIds.hpp"
 #include "ui/scene/TitleScene.hpp"
 #include "battle/GameMode.hpp"
@@ -63,7 +64,7 @@ int CTitle::update()
     if (cursor.update())
         dispatch_indexed_event(SystemSoundCursor);
 
-    if (input->buttons[0] == 1) {
+    if (input->buttons[InputButtonA] == 1) {
         dispatch_indexed_event(SystemSoundConfirm);
         switch (cursor.selection) {
         case TitleStory:
@@ -92,7 +93,7 @@ int CTitle::update()
         }
     }
 
-    if (input->buttons[1] == 1) {
+    if (input->buttons[InputButtonB] == 1) {
         dispatch_indexed_event(SystemSoundCancel);
         cursor.selection = TitleExit;
     }

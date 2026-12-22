@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "ProfileUiInfrastructure.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "ui/select/UiMenuStackControl.hpp"
@@ -31,11 +32,11 @@ int Menu::update_profile_message()
             g_profile_message_choice_a->enabled = false;
             g_profile_message_choice_d->enabled = false;
         }
-    } else if (g_active_menu_input->hold.buttons[0] == 1) {
+    } else if (g_active_menu_input->hold.buttons[InputButtonA] == 1) {
         dispatch_indexed_event(SystemSoundConfirm);
         hide_message();
         return (g_profile_message_cursor.selection != 0) + MESSAGE_FIRST_CHOICE;
-    } else if (g_active_menu_input->hold.buttons[1] == 1 ||
+    } else if (g_active_menu_input->hold.buttons[InputButtonB] == 1 ||
         is_menu_initial_press(ScanEscape, false, false, false)) {
         dispatch_indexed_event(SystemSoundCancel);
         hide_message();

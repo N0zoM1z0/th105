@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "MenuConnectStateRuntime.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #include "ui/design/DesignObjects.hpp"
@@ -59,11 +60,11 @@ int CMenuConnect::edit_address()
                 power *= 10;
             }
         }
-    } else if (get_combined_menu_hold_counters()->buttons[0] == 1) {
+    } else if (get_combined_menu_hold_counters()->buttons[InputButtonA] == 1) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(SystemSoundConfirm);
         return MenuEditConfirmed;
-    } else if (get_combined_menu_hold_counters()->buttons[1] == 1 || is_menu_initial_press(ScanEscape,0,0,0)) {
+    } else if (get_combined_menu_hold_counters()->buttons[InputButtonB] == 1 || is_menu_initial_press(ScanEscape,0,0,0)) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(SystemSoundCancel);
         return MenuEditCancelled;
@@ -94,11 +95,11 @@ int CMenuConnect::edit_port()
             value /= 10;
             power *= 10;
         }
-    } else if (get_combined_menu_hold_counters()->buttons[0] == 1) {
+    } else if (get_combined_menu_hold_counters()->buttons[InputButtonA] == 1) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(SystemSoundConfirm);
         return MenuEditConfirmed;
-    } else if (get_combined_menu_hold_counters()->buttons[1] == 1 || is_menu_initial_press(ScanEscape,0,0,0)) {
+    } else if (get_combined_menu_hold_counters()->buttons[InputButtonB] == 1 || is_menu_initial_press(ScanEscape,0,0,0)) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(SystemSoundCancel);
         return MenuEditCancelled;

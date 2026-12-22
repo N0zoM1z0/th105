@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "characters/CharacterIds.hpp"
 #include "engine/SceneIds.hpp"
 #include "ui/select/SelectConstructor.hpp"
@@ -34,7 +35,7 @@ int CSelect::update_stage()
         }
         return SceneSelect;
     }
-    if (stage_input.hold.buttons[0] == 1) {
+    if (stage_input.hold.buttons[InputButtonA] == 1) {
         if (stage_cursor.selection != RANDOM_STAGE_ROW)
             setup->stage_was_random = 0;
         else
@@ -77,7 +78,7 @@ int CSelect::update_stage()
         fade_bgm(1000, 0);
         return SceneLoading;
     }
-    if (stage_input.hold.buttons[1] == 1) {
+    if (stage_input.hold.buttons[InputButtonB] == 1) {
         dispatch_indexed_event(SystemSoundCancel);
         selection_page = SELECT_CHARACTERS;
         character_confirmed[1] = 0;

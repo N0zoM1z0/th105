@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "battle/GameMode.hpp"
 #include "engine/SceneIds.hpp"
@@ -58,7 +59,7 @@ bool CMenuConnect::update_host()
             substate = HostDone;
             return true;
         }
-        if (g_active_menu_input->hold.buttons[1] == 1 ||
+        if (g_active_menu_input->hold.buttons[InputButtonB] == 1 ||
             is_menu_initial_press(ScanEscape, 0, 0, 0)) {
             dispatch_indexed_event(SystemSoundCancel);
             hide_profile_message();

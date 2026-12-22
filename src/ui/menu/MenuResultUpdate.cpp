@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "engine/SceneIds.hpp"
 #include "ResultMenu.hpp"
 #include "battle/GameMode.hpp"
@@ -38,7 +39,7 @@ bool CMenuResult::update_active()
         dispatch_indexed_event(SystemSoundCursor);
     }
 
-    if (input->buttons[0] == 1) {
+    if (input->buttons[InputButtonA] == 1) {
         short *card_id = &results[selected_character].practice_card_ids[
             result_cursor.selection];
         if (*card_id >= 0) {
@@ -59,12 +60,12 @@ bool CMenuResult::update_active()
             g_scene_mode = SceneLoading;
             g_next_scene_mode = GAME_MODE_SPELL_PRACTICE;
         }
-    } else if (input->buttons[2] == 1) {
+    } else if (input->buttons[InputButtonC] == 1) {
         dispatch_indexed_event(SystemSoundConfirm);
         CProfileMenu *menu;
         menu = new CProfileMenu;
         install_menu_object(menu);
-    } else if (input->buttons[1] == 1 ||
+    } else if (input->buttons[InputButtonB] == 1 ||
                is_menu_initial_press(ScanEscape, 0, 0, 0)) {
         dispatch_indexed_event(SystemSoundCancel);
         return false;

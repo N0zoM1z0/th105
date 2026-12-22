@@ -1,4 +1,5 @@
 // JP1.06a connect-menu middle states, exact.
+#include "input/InputButtonIndex.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "battle/GameMode.hpp"
 #include "engine/SceneIds.hpp"
@@ -53,7 +54,7 @@ bool CMenuConnect::update_join()
    remember_endpoint();substate=JoinDone;return true;
   default:break;
   }
-  if(g_active_menu_input->hold.buttons[1]==1 || is_menu_initial_press(ScanEscape,0,0,0)) {
+  if(g_active_menu_input->hold.buttons[InputButtonB]==1 || is_menu_initial_press(ScanEscape,0,0,0)) {
    dispatch_indexed_event(SystemSoundCancel);state=ConnectMain;hide_profile_message();
    clear_network_session();network=0;
   }
@@ -88,7 +89,7 @@ bool CMenuConnect::update_join()
    remember_endpoint();substate=JoinDone;return true;
   default:break;
   }
-  if(g_active_menu_input->hold.buttons[1]==1 || is_menu_initial_press(ScanEscape,0,0,0)) {
+  if(g_active_menu_input->hold.buttons[InputButtonB]==1 || is_menu_initial_press(ScanEscape,0,0,0)) {
    dispatch_indexed_event(SystemSoundCancel);state=ConnectMain;hide_profile_message();
    clear_network_session();network=0;
   }

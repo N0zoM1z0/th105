@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "engine/SceneIds.hpp"
 #include "ui/select/UiMenuStackControl.hpp"
 #include "ui/menu/Menu.hpp"
@@ -16,7 +17,7 @@ void __cdecl update_ui_menu_stack()
     }
     if (g_ui_menu_stack.size() != 0) {
         if (g_ui_menu_close_pending) {
-            if (!g_active_menu_input->hold.buttons[0] && !g_active_menu_input->hold.buttons[1] &&
+            if (!g_active_menu_input->hold.buttons[InputButtonA] && !g_active_menu_input->hold.buttons[InputButtonB] &&
                 !is_menu_initial_press(ScanEscape, false, false, false)) {
                 pop_profile_ui_menu();
                 g_ui_menu_close_pending = 0;

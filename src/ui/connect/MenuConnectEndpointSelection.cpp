@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "ui/connect/MenuConnectStateRuntime.hpp"
 #include "ui/design/DesignObjects.hpp"
@@ -32,12 +33,12 @@ int CMenuConnect::select_list_entry()
 {
     if (list_cursor.update()) {
         dispatch_indexed_event(SystemSoundCursor);
-    } else if (get_combined_menu_hold_counters()->buttons[0] == 1) {
+    } else if (get_combined_menu_hold_counters()->buttons[InputButtonA] == 1) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(SystemSoundConfirm);
         parse_endpoint(list_rows[list_cursor.selection]);
         return MenuEditConfirmed;
-    } else if (get_combined_menu_hold_counters()->buttons[1] == 1 || is_menu_initial_press(ScanEscape,0,0,0)) {
+    } else if (get_combined_menu_hold_counters()->buttons[InputButtonB] == 1 || is_menu_initial_press(ScanEscape,0,0,0)) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(SystemSoundCancel);
         return MenuEditCancelled;

@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include "ReplayMenu.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
@@ -13,7 +14,7 @@ bool CMenuReplay::update_mode_state()
     if (action_cursor.update())
         dispatch_indexed_event(SystemSoundCursor);
 
-    if (input->buttons[0] == 1) {
+    if (input->buttons[InputButtonA] == 1) {
         dispatch_indexed_event(SystemSoundConfirm);
         switch (action_cursor.selection) {
         case PLAY_REPLAY:
@@ -34,7 +35,7 @@ bool CMenuReplay::update_mode_state()
         case LEAVE_MENU:
             return 0;
         }
-    } else if (input->buttons[1] == 1) {
+    } else if (input->buttons[InputButtonB] == 1) {
         dispatch_indexed_event(SystemSoundCancel);
         return 0;
     }

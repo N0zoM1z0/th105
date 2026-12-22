@@ -1,3 +1,4 @@
+#include "input/InputButtonIndex.hpp"
 #include <boost/regex.hpp>
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
@@ -30,7 +31,7 @@ bool CMenuConnect::update_main_menu()
 {
     HoldCounters *input=&g_active_menu_input->hold;
     if(main_cursor.update()) dispatch_indexed_event(SystemSoundCursor);
-    if(input->buttons[0]==1) {
+    if(input->buttons[InputButtonA]==1) {
         dispatch_indexed_event(SystemSoundConfirm);
         substate=JoinChooseEndpoint;
         switch(main_cursor.selection) {
@@ -76,7 +77,7 @@ bool CMenuConnect::update_main_menu()
         case ConnectItemProfile:state=ConnectProfileSelect;break;
         case ConnectItemBack:return false;
         }
-    } else if(input->buttons[1]==1) {
+    } else if(input->buttons[InputButtonB]==1) {
         dispatch_indexed_event(SystemSoundCancel);
         return false;
     }
