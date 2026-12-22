@@ -18,10 +18,13 @@ Categories:
   protocol-literal   bare numbers for a named protocol domain (src/*Protocol.hpp):
                      sound-effect and scene ids, opcode and display-mode tests
   numbered-member    generic storage nouns distinguished only by an index
+  domain-literal     a number where a named domain exists: button and skill-level
+                     indices, fighter action comparisons and set_action arguments
   link-binding       /ALTERNATENAME bindings the game link still needs (LINK_ALIASES)
 
-It does not judge whether a name is meaningful, or find numbers passed where
-an enum already exists; review those by domain.
+It does not judge whether a name is meaningful. Beyond the domain-literal forms
+it does not find numbers passed where an enum already exists; review those by
+domain.
 
 usage: scripts/repo-python scripts/report-semantic-debt.py [--category C] [--path P]
        [--top N] [--details] [--json] [--fail]
@@ -40,7 +43,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CATEGORIES = ("anonymous-member", "offset-suffix", "address-name", "view-overlay", "native-name",
               "raw-offset", "absolute-address", "placeholder-bits", "offset-type", "protocol-literal",
-              "link-binding", "numbered-member")
+              "link-binding", "numbered-member", "domain-literal")
 WORDS = ("field|unk|unknown|value|object|point|vector|timer|word|byte|dword|flag|flags|pointer|local|"
          "scalar|handle|resource|counter|bits|state|data|float|int|matrix|callback|node|list|array")
 PATTERNS = {
@@ -74,6 +77,9 @@ PATTERNS = {
                                    r"\(\s*-?(?:0x[0-9a-f]+|\d+)\b"
                                    r"|\b(?:opcode|next_scene_value\(\)|display_mode\(\)|saved_display_mode|next_scene|current_scene)"
                                    r"\s*(?:==|!=|<=|>=)\s*-?(?:0x[0-9a-f]+|\d+)\b", re.IGNORECASE),
+    "domain-literal": re.compile(r"(?:(?<=[.>])buttons|\bskill_levels)\s*\[\s*\d+\s*\]"
+                                 r"|\b(?:current_action|previous_action)\s*(?:==|!=|<=|>=|<|>)\s*[1-9]\d*\b"
+                                 r"|\bset_action\s*\(\s*[1-9]\d*\b"),
     "absolute-address": re.compile(r"reinterpret_cast\s*<[^>\n]+\*>\s*\(\s*0x[0-9a-f]+", re.IGNORECASE),
 }
 # Decimal indices of a recorded protocol (renderer group 10, draw mode 9)

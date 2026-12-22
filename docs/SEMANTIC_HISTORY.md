@@ -8551,6 +8551,11 @@ DifficultyLunatic` compiles differently from the target's `< 4`, so the bound is
 against `FighterHitCancelOnlyFirst - 1`. Scene 4 stays numeric: the factory
 builds nothing for it.
 
+`report-semantic-debt.py` counts the forms that are easy to reintroduce under
+`domain-literal`: a numeric button or skill-level index, and a numeric fighter
+action in a comparison or `set_action`. It is an on-demand report, not a CI gate;
+other domains still need review by domain.
+
 Array subscripts are a separate position the field scans miss.
 `InputButtonIndex` now lives in `input/InputButtonIndex.hpp`, because the
 fighter input snapshot keeps the same six-button order as the bindings and hold
