@@ -1,4 +1,5 @@
 // JP 1.06a Reimu action initializer at 0x491C40.
+#include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/reimu/ReimuActions.hpp"
@@ -326,11 +327,11 @@ void Reimu::finalize_action()
  case 731:
  case ReimuShinreiHoujuPattern:
      zero_velocity_acceleration();
- case 797:work_short_0=0;return;
+ case FighterStoryEntrance:work_short_0=0;return;
  case ReimuKyoukaiMikoPattern:
   zero_velocity_acceleration();work_short_0=0;set_story_card_banner(-1);story_spell_result_eligible=1;
   publish_texture_state(6,-1);restore_health_to_max();dispatch_indexed_event_member(23);return;
- case 798:
+ case FighterStoryAltEntrance:
   zero_velocity_acceleration();velocity_x=12.0f;work_short_0=0;velocity_y=0;acceleration_y=0.5f;return;
  default:initialize_common_action_entry();return;
  }

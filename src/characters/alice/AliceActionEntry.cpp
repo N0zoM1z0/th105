@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/collision/Collision.hpp"
@@ -210,7 +211,7 @@ void Alice::finalize_action()
             return;
         }
     } else {
-        if (action <= 797) {
+        if (action <= FighterStoryEntrance) {
             switch (current_action) {
                 case AliceSkillNingyouSousou + SkillStrong:
                 case AliceSkillNingyouKisou:
@@ -352,7 +353,7 @@ void Alice::finalize_action()
                 zero_velocity_acceleration();
                 return;
 
-            case 797:
+            case FighterStoryEntrance:
                 zero_velocity_acceleration();
                 dispatch_indexed_event_member(31);
                 velocity_x = 12.0f;
@@ -364,7 +365,7 @@ void Alice::finalize_action()
             default:
                 break;
             }
-        } else if (action == 798) {
+        } else if (action == FighterStoryAltEntrance) {
             zero_velocity_acceleration();
             dispatch_indexed_event_member(31);
             velocity_x = 12.0f;

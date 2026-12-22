@@ -1,4 +1,5 @@
 // JP1.06a4B89C0: complete target-reviewed action initializer.
+#include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/marisa/MarisaActions.hpp"
@@ -545,12 +546,12 @@ void Marisa::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case 797:
+    case FighterStoryEntrance:
         work_short_0 = 0;
         dispatch_character_wave_handle(5);
         return;
 
-    case 798:
+    case FighterStoryAltEntrance:
         dispatch_character_wave_handle(5);
         zero_velocity_acceleration();
         velocity_x = 15.0f;

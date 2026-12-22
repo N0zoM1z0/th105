@@ -1,4 +1,5 @@
 // JP1.06a617000: complete action initializer, independently reviewed.
+#include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/aya/AyaActions.hpp"
@@ -454,7 +455,7 @@ void Aya::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case 797:
+    case FighterStoryEntrance:
         zero_velocity_acceleration();
         velocity_x = 6.0f;
         velocity_y = -30.0f;
@@ -462,7 +463,7 @@ void Aya::finalize_action()
         dispatch_character_wave_handle(14);
         return;
 
-    case 798:
+    case FighterStoryAltEntrance:
         zero_velocity_acceleration();
         velocity_x = 6.0f;
         velocity_y = -30.0f;

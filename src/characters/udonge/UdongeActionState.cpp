@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "characters/udonge/UdongeActionState.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
@@ -2642,14 +2643,14 @@ void Udonge::update_action() {
         }
         if (advance_frame_and_dispatch()) set_action(FighterStoryIdle);
         return;
-    case 797:
+    case FighterStoryEntrance:
         velocity_x = 3.0f;
         if (work_short_0 < 252) work_short_0 = static_cast<short>(work_short_0 + 3); else work_short_0 = 255;
         opacity = work_short_0;
         if (position_x >= 480.0) { position_x = 480.0f; opacity = 255; zero_velocity_acceleration(); set_action(FighterStand); return; }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         return;
-    case 798:
+    case FighterStoryAltEntrance:
         velocity_x = 3.0f;
         if (work_short_0 < 252) work_short_0 = static_cast<short>(work_short_0 + 3); else work_short_0 = 255;
         opacity = work_short_0;

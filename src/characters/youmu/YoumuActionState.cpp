@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
@@ -3908,7 +3909,7 @@ void Youmu::update_action()
         }
         if (advance_frame_and_dispatch()) set_action(FighterStoryIdle);
         return;
-    case 797:
+    case FighterStoryEntrance:
         if ( !sequence_index )
         {
             velocity_y = velocity_y - acceleration_y;
@@ -3935,7 +3936,7 @@ void Youmu::update_action()
         if ( advance_frame_and_dispatch() )
             set_action(FighterStand);
         return;
-    case 798:
+    case FighterStoryAltEntrance:
         if ( !sequence_index )
         {
             velocity_y = velocity_y - acceleration_y;

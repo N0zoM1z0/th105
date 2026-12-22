@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/WeatherIds.hpp"
 #include "battle/BattleCamera.hpp"
@@ -99,7 +100,7 @@ unsigned char Aya::handle_character_event(int event_code)
     case 50:
         position_x = 360.0f;
         position_y = 600.0f;
-        set_action(797);
+        set_action(FighterStoryEntrance);
         return false;
 
     case 52:
@@ -112,7 +113,7 @@ unsigned char Aya::handle_character_event(int event_code)
     case 101:
         position_x = 920.0f;
         position_y = 600.0f;
-        set_action(798);
+        set_action(FighterStoryAltEntrance);
         return false;
 
     case 102:

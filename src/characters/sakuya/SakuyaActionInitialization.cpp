@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/sakuya/SakuyaActions.hpp"
@@ -470,7 +471,7 @@ void Sakuya::finalize_action()
         work_short_3 = 0;
         return;
 
-    case 797:
+    case FighterStoryEntrance:
         zero_velocity_acceleration();
         velocity_x = 12.0f;
         work_short_0 = 0;
@@ -478,7 +479,7 @@ void Sakuya::finalize_action()
         acceleration_y = 0.5f;
         return;
 
-    case 798:
+    case FighterStoryAltEntrance:
         zero_velocity_acceleration();
         work_short_0 = 0;
         return;

@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/WeatherIds.hpp"
 #include "battle/BattleCamera.hpp"
@@ -80,19 +81,19 @@ unsigned char Patchouli::handle_character_event(int event_code)
         velocity_x = 6.0f;
         velocity_y = 15.0f;
         acceleration_y = 0.5f;
-        set_action(797);
+        set_action(FighterStoryEntrance);
         return 0;
 
     case 50:
         position_x = 480.0f;
         position_y = 900.0f;
-        set_action(797);
+        set_action(FighterStoryEntrance);
         return 0;
 
     case 101:
         position_x = 800.0f;
         position_y = 900.0f;
-        set_action(798);
+        set_action(FighterStoryAltEntrance);
         return 0;
 
     case 102:

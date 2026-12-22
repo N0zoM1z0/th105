@@ -1,4 +1,5 @@
 // JP1.06a56C840: complete target-reviewed action initializer.
+#include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/yuyuko/YuyukoActions.hpp"
@@ -473,12 +474,12 @@ void Yuyuko::finalize_action()
         work_float_2 = 0;
         return;
 
-    case 797:
+    case FighterStoryEntrance:
         work_short_0 = 0;
         dispatch_character_wave_handle(50);
         return;
 
-    case 798:
+    case FighterStoryAltEntrance:
         work_short_0 = 0;
         dispatch_character_wave_handle(50);
         return;

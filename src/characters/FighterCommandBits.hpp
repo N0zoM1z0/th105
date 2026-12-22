@@ -136,6 +136,9 @@ enum FighterStoryCommonAction {
     FighterStoryHighLeap = 790,
     FighterStoryEntranceLeap = 795,
     FighterStoryReturnRight = 796,
+    // Per-character arrivals that scenario events 50 and 101 start.
+    FighterStoryEntrance = 797,
+    FighterStoryAltEntrance = 798,
     FighterStoryReturnLeft = 799
 };
 

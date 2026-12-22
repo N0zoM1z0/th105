@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/udonge/UdongeActions.hpp"
@@ -434,7 +435,7 @@ void Udonge::finalize_action()
             return;
         case UdongeParallelCrossPattern:
             zero_velocity_acceleration(); work_float_0=0.0f; work_short_0=0; work_short_1=0; work_short_2=0; work_short_3=0; return;
-        case 797: case 798:
+        case FighterStoryEntrance: case FighterStoryAltEntrance:
             zero_velocity_acceleration(); velocity_y=0.0f; opacity=0; work_short_0=0; dispatch_character_wave_handle(9); return;
         default: initialize_common_action_entry(); return;
         }

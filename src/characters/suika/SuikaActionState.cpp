@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "characters/suika/SuikaActionState.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
@@ -3846,7 +3847,7 @@ case FighterStoryEntranceLeap:
     }
     if((sequence_index==1 && sequence_time>=120) || (sequence_index==2 && work_short_2==1)){next_sequence_block();return;}
     if(advance_frame_and_dispatch())set_action(FighterStoryIdle);return;
-case 797:
+case FighterStoryEntrance:
     if(!sequence_index && sequence_time>=0){next_sequence_block();return;}
     if (sequence_index == 1) {
         velocity_y -= acceleration_y;
@@ -3860,7 +3861,7 @@ case 797:
     }
     if((!sequence_index || sequence_index==1) && sequence_time%5==0)ending_smoke999();
     if(sequence_index==3 && work_short_2==1){next_sequence_block();return;}if(advance_frame_and_dispatch())set_action(FighterStand);return;
-case 798:
+case FighterStoryAltEntrance:
     if(!sequence_index && sequence_time>=0){next_sequence_block();return;}
     if (sequence_index == 1) {
         velocity_y -= acceleration_y;

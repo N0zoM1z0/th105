@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/WeatherIds.hpp"
 #include "battle/BattleCamera.hpp"
@@ -75,13 +76,13 @@ unsigned char Yuyuko::handle_character_event(int event_code)
     case 50:
         position_x = 480.0f; position_y = 960.0f;
         acceleration_y = 0.1f;
-        set_action(797);
+        set_action(FighterStoryEntrance);
         result = 0;
         break;
     case 101:
         position_x = 800.0f; position_y = 960.0f;
         acceleration_y = 0.1f;
-        set_action(798);
+        set_action(FighterStoryAltEntrance);
         result = 0;
         break;
     case 102:

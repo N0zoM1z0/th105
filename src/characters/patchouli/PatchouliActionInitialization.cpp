@@ -1,4 +1,5 @@
 // JP1.06a51D650: complete target-reviewed action initialization.
+#include "characters/FighterCommandBits.hpp"
 #include "PatchouliActionInitialization.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/spell/SpellRuntime.hpp"
@@ -640,13 +641,13 @@ void Patchouli::finalize_action()
         dispatch_indexed_event_member(23);
         return;
 
-    case 797:
+    case FighterStoryEntrance:
         zero_velocity_acceleration();
         acceleration_y = 0.4f;
         work_short_0 = 0;
         return;
 
-    case 798:
+    case FighterStoryAltEntrance:
         zero_velocity_acceleration();
         acceleration_y = 0.4f;
         work_short_0 = 0;

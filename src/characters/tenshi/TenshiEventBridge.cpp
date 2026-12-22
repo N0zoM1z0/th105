@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/WeatherIds.hpp"
 #include "battle/BattleCamera.hpp"
@@ -76,7 +77,7 @@ unsigned char Tenshi::handle_character_event(int event_code)
         velocity_x = 6.0f;
         velocity_y = 15.0f;
         acceleration_y = 0.5f;
-        set_action(797);
+        set_action(FighterStoryEntrance);
         return false;
     case 11:
         g_battle_camera.force_center_x(1, 640.0f);
@@ -87,12 +88,12 @@ unsigned char Tenshi::handle_character_event(int event_code)
     case 50:
         position_x = 480.0f;
         position_y = 960.0f;
-        set_action(797);
+        set_action(FighterStoryEntrance);
         return false;
     case 101:
         position_x = 800.0f;
         position_y = 960.0f;
-        set_action(798);
+        set_action(FighterStoryAltEntrance);
         return false;
     case 102:
     case 106:

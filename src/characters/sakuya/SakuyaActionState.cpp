@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
@@ -5221,7 +5222,7 @@ namespace th105 {
                 ADVANCE_TO(700);
                 return;
             }
-            case 797:
+            case FighterStoryEntrance:
             {
                 if(sequence_index<3) {
                     velocity_y-=acceleration_y;
@@ -5237,7 +5238,7 @@ namespace th105 {
                 ADVANCE_TO(0);
                 return;
             }
-            case 798:
+            case FighterStoryAltEntrance:
             {
                 if(sequence_index==1&&sequence_time>=60) {
                     next_sequence_block();

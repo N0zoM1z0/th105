@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "ReimuActionStateStaging.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
@@ -6591,7 +6592,7 @@ reimu_finish_grounded:
             set_action(FighterStoryIdle);
         return;
 
-        case 797:
+        case FighterStoryEntrance:
         if (sequence_index == 0) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -6609,7 +6610,7 @@ reimu_finish_grounded:
             set_action(FighterStand);
         return;
 
-        case 798:
+        case FighterStoryAltEntrance:
         if (sequence_index == 0) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {

@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/WeatherIds.hpp"
 #include "battle/BattleCamera.hpp"
@@ -85,7 +86,7 @@ unsigned char Suika::handle_character_event(int event_code)
         velocity_x = 6.0f;
         velocity_y = 15.0f;
         acceleration_y = 0.5f;
-        set_action(797);
+        set_action(FighterStoryEntrance);
         return false;
 
     case 11:
@@ -99,20 +100,20 @@ unsigned char Suika::handle_character_event(int event_code)
         position_x = 480.0f;
         position_y = 180.0f;
         facing = 1;
-        set_action(797);
+        set_action(FighterStoryEntrance);
         return false;
 
     case 51:
-        return current_action != 797 || sequence_index != 3;
+        return current_action != FighterStoryEntrance || sequence_index != 3;
 
     case 101:
         position_x = 800.0f;
         position_y = 180.0f;
-        set_action(798);
+        set_action(FighterStoryAltEntrance);
         return false;
 
     case 102:
-        return current_action != 798 || sequence_index != 3;
+        return current_action != FighterStoryAltEntrance || sequence_index != 3;
 
     case 103:
         announce_weather(WEATHER_SPRINKLE);

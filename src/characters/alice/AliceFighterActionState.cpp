@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
@@ -2950,7 +2951,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   }
   if(FRAME()) ACTION(FighterStoryIdle);
   return;
- case 797:
+ case FighterStoryEntrance:
   if(sequence_index<=2) {
    velocity_y-=acceleration_y;
    if(CROSSED()) { EVENT(30); SEQUENCE(3); position_y=GROUND(); velocity_y=0; return; }
@@ -2962,7 +2963,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   }
   if(FRAME()) ACTION(FighterStand);
   return;
- case 798:
+ case FighterStoryAltEntrance:
   if(sequence_index<=2) {
    velocity_y-=acceleration_y;
    if(CROSSED()) { EVENT(30); SEQUENCE(3); position_y=GROUND(); velocity_y=0; return; }

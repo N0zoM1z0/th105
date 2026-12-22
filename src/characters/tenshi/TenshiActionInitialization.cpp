@@ -1,4 +1,5 @@
 // JP1.06a64A0A0: complete target-reviewed action initializer.
+#include "characters/FighterCommandBits.hpp"
 #include <cmath>
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/RosterFighters.hpp"
@@ -460,8 +461,8 @@ void Tenshi::finalize_action()
         return;
 
     case FighterStoryEntranceLeap:
-    case 797:
-    case 798:
+    case FighterStoryEntrance:
+    case FighterStoryAltEntrance:
         work_short_0 = 0;
         velocity_x = 0;
         velocity_y = -15.0f;

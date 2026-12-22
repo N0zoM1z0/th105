@@ -1,4 +1,5 @@
 // JP1.06a554D50: complete action initializer, independently reviewed.
+#include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/remilia/RemiliaActions.hpp"
@@ -412,7 +413,7 @@ void Remilia::finalize_action()
         work_short_1 = 0;
         return;
 
-    case 797:
+    case FighterStoryEntrance:
         zero_velocity_acceleration();
         velocity_x = 12.0f;
         work_short_0 = 0;
@@ -420,7 +421,7 @@ void Remilia::finalize_action()
         acceleration_y = 0.5f;
         return;
 
-    case 798:
+    case FighterStoryAltEntrance:
         zero_velocity_acceleration();
         velocity_x = 12.0f;
         work_short_0 = 0;

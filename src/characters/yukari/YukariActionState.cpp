@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "characters/yukari/YukariActionState.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
@@ -2695,7 +2696,7 @@ case FighterStoryEntranceLeap:
         }
     }
     if(advance_frame_and_dispatch())set_action(FighterStoryIdle);return;
-case 797:
+case FighterStoryEntrance:
     velocity_x = 2.5f;
     if (sequence_index == 1 && position_x >= 480.0f) {
         position_x = 480.0f;
@@ -2704,7 +2705,7 @@ case 797:
     } else if (advance_frame_and_dispatch())
         set_action(FighterStand);
     return;
-case 798:
+case FighterStoryAltEntrance:
     velocity_x = 2.5f;
     if (sequence_index == 1 && position_x <= 800.0f) {
         position_x = 800.0f;

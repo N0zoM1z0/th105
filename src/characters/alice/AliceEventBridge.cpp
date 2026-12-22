@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/WeatherIds.hpp"
 #include "battle/BattleCamera.hpp"
@@ -95,13 +96,13 @@ unsigned char Alice::handle_character_event(int event_code)
     case 50:
         position_x = 70.0f;
         position_y = 240.0f;
-        set_action(797);
+        set_action(FighterStoryEntrance);
         return false;
 
     case 101:
         position_x = 1218.0f;
         position_y = 240.0f;
-        set_action(798);
+        set_action(FighterStoryAltEntrance);
         return false;
 
     case 102:

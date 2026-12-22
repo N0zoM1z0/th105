@@ -1,4 +1,5 @@
 // JP1.06a Suika primary action initialization 0x5AD4A0; exact callable and complete 3171-byte payload.
+#include "characters/FighterCommandBits.hpp"
 #include "SuikaActionInitialization.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/RosterFighters.hpp"
@@ -502,8 +503,8 @@ void Suika::finalize_action()
         dispatch_character_wave_handle(19);
         return;
 
-    case 797:
-    case 798: {
+    case FighterStoryEntrance:
+    case FighterStoryAltEntrance: {
         float payload[3];
         velocity_y = 3.0f;
         work_short_2 = 0;

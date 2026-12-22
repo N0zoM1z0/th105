@@ -1,4 +1,5 @@
 // JP1.06a62FFF0: complete action initializer, independently reviewed.
+#include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/iku/IkuActions.hpp"
@@ -418,8 +419,8 @@ void Iku::finalize_action()
         work_short_0 = 0;
         return;
 
-    case 797:
-    case 798:
+    case FighterStoryEntrance:
+    case FighterStoryAltEntrance:
         velocity_x = 10.0f;
         velocity_y = -5.0f;
         acceleration_y = -0.12f;

@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include <cmath>
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
@@ -2425,7 +2426,7 @@ case FighterStoryEntranceLeap:
     if(ENTRY(2)){velocity_y=6.0f;acceleration_y=0.5f;}
     return;
     }
-case 797:
+case FighterStoryEntrance:
     {
     if(!sequence_index) {
         velocity_y-=acceleration_y;
@@ -2450,7 +2451,7 @@ case 797:
     if(ENTRY(2)){velocity_y=6.0f;acceleration_y=0.5f;}
     return;
     }
-case 798:
+case FighterStoryAltEntrance:
     {
     if(!sequence_index) {
         velocity_y-=acceleration_y;

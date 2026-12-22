@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/WeatherIds.hpp"
 #include "battle/BattleCamera.hpp"
@@ -84,7 +85,7 @@ unsigned char Sakuya::handle_character_event(int event_code)
         return 0;
 
     case 50:
-        set_action(797);
+        set_action(FighterStoryEntrance);
         position_x = 70.0f;
         position_y = 240.0f;
         zero_velocity_acceleration();
@@ -96,7 +97,7 @@ unsigned char Sakuya::handle_character_event(int event_code)
     case 101:
         position_x = 800.0f;
         position_y = 0.0f;
-        set_action(798);
+        set_action(FighterStoryAltEntrance);
         return 0;
 
     case 102:

@@ -1,4 +1,5 @@
 // JP1.06a5F6700: complete action initializer, independently reviewed.
+#include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/komachi/KomachiActions.hpp"
@@ -418,7 +419,7 @@ void Komachi::finalize_action()
         work_short_4 = 0;
         return;
 
-    case 797:
+    case FighterStoryEntrance:
         zero_velocity_acceleration();
         dispatch_indexed_event_member(31);
         velocity_x = 12.0f;
@@ -427,7 +428,7 @@ void Komachi::finalize_action()
         acceleration_y = 0.5f;
         return;
 
-    case 798:
+    case FighterStoryAltEntrance:
         zero_velocity_acceleration();
         dispatch_indexed_event_member(31);
         velocity_x = 12.0f;

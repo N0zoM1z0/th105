@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "characters/patchouli/PatchouliActionState.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
@@ -2198,7 +2199,7 @@ case FighterStoryEntranceLeap:
     }
     if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
     return;
-case 797:
+case FighterStoryEntrance:
     if(!sequence_index) {
         velocity_y-=acceleration_y;
         if(position_y<=150.0f) {
@@ -2219,7 +2220,7 @@ case 797:
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);
     return;
-case 798:
+case FighterStoryAltEntrance:
     if(!sequence_index) {
         velocity_y-=acceleration_y;
         if(position_y<=150.0f) {

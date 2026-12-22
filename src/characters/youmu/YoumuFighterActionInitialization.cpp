@@ -1,4 +1,5 @@
 // JP1.06a53A1D0: complete independently reviewed Character initializer.
+#include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/youmu/YoumuActions.hpp"
@@ -295,7 +296,7 @@ void Youmu::finalize_action()
         work_short_0 = 0;
         return;
 
-    case 797:
+    case FighterStoryEntrance:
         zero_velocity_acceleration();
         dispatch_indexed_event_member(31);
         velocity_x = 17.5f;
@@ -304,7 +305,7 @@ void Youmu::finalize_action()
         acceleration_y = 1.2f;
         return;
 
-    case 798:
+    case FighterStoryAltEntrance:
         zero_velocity_acceleration();
         dispatch_indexed_event_member(31);
         velocity_x = 17.5f;

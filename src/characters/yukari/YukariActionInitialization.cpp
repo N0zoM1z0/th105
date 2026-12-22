@@ -1,4 +1,5 @@
 // JP1.06a58A4F0: complete target-reviewed action initialization.
+#include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/yukari/YukariActions.hpp"
@@ -543,7 +544,7 @@ void Yukari::finalize_action()
         attack_state.collision_result = 0;
         return;
 
-    case 797: {
+    case FighterStoryEntrance: {
         float payload[3];
         zero_velocity_acceleration();
         payload[0] = 0;
@@ -556,7 +557,7 @@ void Yukari::finalize_action()
         return;
     }
 
-    case 798: {
+    case FighterStoryAltEntrance: {
         float payload[3];
         zero_velocity_acceleration();
         payload[0] = 0;

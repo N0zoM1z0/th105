@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
@@ -3382,7 +3383,7 @@ void Iku::update_action()
         return;
     }
 
-    case 797: {
+    case FighterStoryEntrance: {
         {
             if (sequence_index == 0 || sequence_index == 1) {
                 if (velocity_y > 0.0f) {
@@ -3415,7 +3416,7 @@ void Iku::update_action()
         }
     }
 
-    case 798: {
+    case FighterStoryAltEntrance: {
         {
             if (sequence_index == 0 || sequence_index == 1) {
                 if (velocity_y > 0.0f) {

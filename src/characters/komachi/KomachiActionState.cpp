@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "characters/komachi/KomachiActionState.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
@@ -2737,7 +2738,7 @@ case FighterStoryEntranceLeap:
         }
     }
     if(advance_frame_and_dispatch())set_action(FighterStoryIdle);return;
-case 797:
+case FighterStoryEntrance:
     if (sequence_index <= 2) {
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -2758,7 +2759,7 @@ case 797:
             position_x = 480.0f;
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);return;
-case 798:
+case FighterStoryAltEntrance:
     if (sequence_index <= 2) {
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {

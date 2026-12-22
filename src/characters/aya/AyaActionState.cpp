@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "Aya.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
@@ -4096,7 +4097,7 @@ case FighterStoryEntranceLeap: {
     return;
 }
 
-case 797:{
+case FighterStoryEntrance:{
  if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())&&sequence_index<2){
   position_x=480.0;publish_battle_layout_scalar(5.0f);float packet[3]={0.0f,0.0f,0.0f};
   spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y, facing, 1,
@@ -4117,7 +4118,7 @@ case 797:{
  }ADVANCE_TO(0);return;
 }
 
-case 798:{
+case FighterStoryAltEntrance:{
  if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())&&sequence_index<2){
   position_x=800.0;publish_battle_layout_scalar(5.0f);float packet[3]={0.0f,0.0f,0.0f};
   spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y, facing, 1,

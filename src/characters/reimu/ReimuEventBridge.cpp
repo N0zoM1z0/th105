@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/WeatherIds.hpp"
 #include "battle/BattleCamera.hpp"
@@ -96,7 +97,7 @@ unsigned char Reimu::handle_character_event(int event_code)
     case 101:
         position_x = 1218.0f;
         position_y = 240.0f;
-        set_action(798);
+        set_action(FighterStoryAltEntrance);
         return false;
 
     case 102:
