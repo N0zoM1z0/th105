@@ -1,3 +1,4 @@
+#include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "ReimuActionStateStaging.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -293,7 +294,7 @@ void Reimu::update_action()
                 position_y = stage_surface_height_at_x(this);
                 set_action(FighterGroundImpact);
                 publish_battle_layout_scalar(2.0f);
-                dispatch_indexed_event_member(22);
+                dispatch_indexed_event_member(SystemSoundImpact);
                 return;
             }
             if (work_short_0 > 0)
@@ -323,7 +324,7 @@ void Reimu::update_action()
                 position_y = stage_surface_height_at_x(this);
                 set_action(FighterGroundImpact);
                 publish_battle_layout_scalar(2.0f);
-                dispatch_indexed_event_member(22);
+                dispatch_indexed_event_member(SystemSoundImpact);
                 return;
             }
             if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
@@ -345,7 +346,7 @@ void Reimu::update_action()
                 position_y = stage_surface_height_at_x(this);
                 set_action(FighterGroundImpact);
                 publish_battle_layout_scalar(5.0f);
-                dispatch_indexed_event_member(22);
+                dispatch_indexed_event_member(SystemSoundImpact);
                 return;
             }
             advance_frame_and_dispatch();
@@ -406,7 +407,7 @@ void Reimu::update_action()
                 position_y = stage_surface_height_at_x(this);
                 set_action(FighterGroundImpact);
                 publish_battle_layout_scalar(2.0f);
-                dispatch_indexed_event_member(22);
+                dispatch_indexed_event_member(SystemSoundImpact);
                 return;
             }
             advance_frame_and_dispatch();
@@ -421,7 +422,7 @@ void Reimu::update_action()
                 position_y = stage_surface_height_at_x(this);
                 set_action(FighterGroundImpact);
                 publish_battle_layout_scalar(5.0f);
-                dispatch_indexed_event_member(22);
+                dispatch_indexed_event_member(SystemSoundImpact);
                 return;
             }
             if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
@@ -458,7 +459,7 @@ void Reimu::update_action()
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
 
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                dispatch_indexed_event_member(22);
+                dispatch_indexed_event_member(SystemSoundImpact);
                 work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
                 work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
                 zero_velocity_acceleration();
@@ -489,7 +490,7 @@ void Reimu::update_action()
             rotation_z = static_cast<float>(rotation_z - 30.0);
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                dispatch_indexed_event_member(22);
+                dispatch_indexed_event_member(SystemSoundImpact);
                 work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
                 work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
                 zero_velocity_acceleration();
@@ -514,7 +515,7 @@ void Reimu::update_action()
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
 
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                dispatch_indexed_event_member(22);
+                dispatch_indexed_event_member(SystemSoundImpact);
                 work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
                 work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
                 zero_velocity_acceleration();
@@ -547,7 +548,7 @@ void Reimu::update_action()
             position_y = stage_surface_height_at_x(this);
             set_action(FighterGroundBounce);
             publish_battle_layout_scalar(5.0f);
-            dispatch_indexed_event_member(22);
+            dispatch_indexed_event_member(SystemSoundImpact);
             return;
         }
         advance_frame_and_dispatch();
@@ -591,7 +592,7 @@ void Reimu::update_action()
                 rotation_z = 0.0f;
                 publish_battle_layout_scalar(2.0f);
                 reset_transform();
-                dispatch_indexed_event_member(22);
+                dispatch_indexed_event_member(SystemSoundImpact);
                 return;
             }
         }
@@ -628,7 +629,7 @@ void Reimu::update_action()
             position_y = stage_surface_height_at_x(this);
             set_action(FighterGroundImpact);
             publish_battle_layout_scalar(2.0f);
-            dispatch_indexed_event_member(22);
+            dispatch_indexed_event_member(SystemSoundImpact);
             return;
         }
         if (work_short_0 > 0)
@@ -780,7 +781,7 @@ void Reimu::update_action()
             emit_effect(125, effect_x, effect_y, static_cast<unsigned char>(facing), 1);
             emit_effect(126, position_x, static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(facing), 1);
-            dispatch_indexed_event_member(31);
+            dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
         case FighterGroundDashBack:
@@ -824,7 +825,7 @@ void Reimu::update_action()
                     static_cast<unsigned char>(-facing), 1);
                 emit_fighter_effect_byte_direction(126, position_x, static_cast<float>(position_y + 80.0),
                     static_cast<unsigned char>(-facing), 1);
-                dispatch_indexed_event_member(31);
+                dispatch_indexed_event_member(SystemSoundDash);
             }
             return;
         }
@@ -855,7 +856,7 @@ void Reimu::update_action()
                 static_cast<unsigned char>(facing), 1);
             emit_fighter_effect_byte_direction(126, position_x, static_cast<float>(position_y + 110.0),
                 static_cast<unsigned char>(facing), 1);
-            dispatch_indexed_event_member(31);
+            dispatch_indexed_event_member(SystemSoundDash);
         }
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 2)
@@ -871,7 +872,7 @@ void Reimu::update_action()
             emit_fighter_effect_byte_direction(125, position_x, effect_y, static_cast<unsigned char>(-facing), 1);
             emit_fighter_effect_byte_direction(126, position_x, static_cast<float>(position_y + 120.0),
                 static_cast<unsigned char>(-facing), 1);
-            dispatch_indexed_event_member(31);
+            dispatch_indexed_event_member(SystemSoundDash);
         }
         velocity_y = static_cast<float>(velocity_y - acceleration_y);
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1064,7 +1065,7 @@ void Reimu::update_action()
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
             if (sequence_index == 1)
-                dispatch_indexed_event_member(31);
+                dispatch_indexed_event_member(SystemSoundDash);
         }
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 6) {
@@ -1346,7 +1347,7 @@ void Reimu::update_action()
             emit_effect(125, effect_x, effect_y, static_cast<unsigned char>(facing), 1);
             emit_effect(126, position_x, static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(facing), 1);
-            dispatch_indexed_event_member(31);
+            dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
         case FighterGroundBorderEscapeBack:
@@ -1388,7 +1389,7 @@ void Reimu::update_action()
             emit_fighter_effect_byte_direction(125, position_x, effect_y, static_cast<unsigned char>(-facing), 1);
             emit_fighter_effect_byte_direction(126, position_x, static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(-facing), 1);
-            dispatch_indexed_event_member(31);
+            dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
         case FighterAirBorderEscapeBack:
@@ -1421,7 +1422,7 @@ void Reimu::update_action()
             emit_fighter_effect_byte_direction(126, position_x,
                 static_cast<float>(position_y + 120.0),
                 static_cast<unsigned char>(-facing), 1);
-            dispatch_indexed_event_member(31);
+            dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
         case FighterAirBorderEscapeForward:
@@ -1449,7 +1450,7 @@ void Reimu::update_action()
                 emit_fighter_effect_byte_direction(126, position_x,
                     static_cast<float>(position_y + 110.0),
                     static_cast<unsigned char>(facing), 1);
-                dispatch_indexed_event_member(31);
+                dispatch_indexed_event_member(SystemSoundDash);
             }
             if (sequence_time != 0 || frame_timer != 0 || frame_index != 0)
                 return;
@@ -1476,7 +1477,7 @@ void Reimu::update_action()
         if (advance_frame_and_dispatch()) {
             set_action(FighterStand);
             if (frame_timer == 0 && frame_index == 3) {
-                dispatch_indexed_event_member(27);
+                dispatch_indexed_event_member(SystemSoundSwingLight);
                 carry_dash_momentum = 0;
             }
             return;
@@ -1484,7 +1485,7 @@ void Reimu::update_action()
     }
 reimu_action_300_320_event_gate:
     if (frame_timer == 0 && frame_index == 3) {
-        dispatch_indexed_event_member(27);
+        dispatch_indexed_event_member(SystemSoundSwingLight);
         carry_dash_momentum = 0;
     }
     return;
@@ -1509,7 +1510,7 @@ reimu_action_300_320_event_gate:
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (frame_timer == 0 && frame_index == 4) {
-            dispatch_indexed_event_member(27);
+            dispatch_indexed_event_member(SystemSoundSwingLight);
             velocity_x = 5.0f;
             carry_dash_momentum = 0;
         }
@@ -1542,7 +1543,7 @@ reimu_action_300_320_event_gate:
                 velocity_x = 20.0f;
             }
             if (frame_timer == 0 && frame_index == 4) {
-                dispatch_indexed_event_member(28);
+                dispatch_indexed_event_member(SystemSoundSwingMedium);
                 const float parameters[3] = {0.0f, 0.0f, 1.0f};
                 spawn_owned_object_via_manager(ReimuObjectMelee,
                     static_cast<float>(static_cast<float>(facing * 130) + position_x),
@@ -1554,7 +1555,7 @@ reimu_action_300_320_event_gate:
             if (frame_index == 1)
                 velocity_x = 20.0f;
             if (frame_timer == 0 && frame_index == 1) {
-                dispatch_indexed_event_member(28);
+                dispatch_indexed_event_member(SystemSoundSwingMedium);
                 const float parameters[3] = {0.0f, 0.0f, 1.0f};
                 spawn_owned_object_via_manager(ReimuObjectMelee,
                     static_cast<float>(static_cast<float>(facing * 130) + position_x),
@@ -1579,13 +1580,13 @@ reimu_action_300_320_event_gate:
         if (frame_timer == 0 && frame_index < 12)
             attack_state.collision_result = 0;
         if (frame_timer == 0 && frame_index == 3)
-            dispatch_indexed_event_member(27);
+            dispatch_indexed_event_member(SystemSoundSwingLight);
         if (frame_timer == 0 && frame_index == 5)
-            dispatch_indexed_event_member(27);
+            dispatch_indexed_event_member(SystemSoundSwingLight);
         if (frame_timer == 0 && frame_index == 7)
-            dispatch_indexed_event_member(27);
+            dispatch_indexed_event_member(SystemSoundSwingLight);
         if (frame_timer == 0 && frame_index == 9)
-            dispatch_indexed_event_member(27);
+            dispatch_indexed_event_member(SystemSoundSwingLight);
         return;
         case FighterAttack3A:
         if (sequence_index == 0 || sequence_index == 2
@@ -1613,7 +1614,7 @@ reimu_action_300_320_event_gate:
                 velocity_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(5);
-                dispatch_indexed_event_member(29);
+                dispatch_indexed_event_member(SystemSoundSwingHeavy);
             }
         }
         if (sequence_index == 5 && sequence_time >= 12) {
@@ -1641,7 +1642,7 @@ reimu_action_300_320_event_gate:
                 return;
             }
             carry_dash_momentum = 0;
-            dispatch_indexed_event_member(28);
+            dispatch_indexed_event_member(SystemSoundSwingMedium);
             velocity_x = 10.0f;
             velocity_y = 12.0f;
             acceleration_y = 0.75f;
@@ -1671,7 +1672,7 @@ reimu_action_300_320_event_gate:
         if (frame_timer == 0 && frame_index == 3)
             velocity_x = 10.0f;
         if (frame_timer == 0 && frame_index == 4)
-            dispatch_indexed_event_member(27);
+            dispatch_indexed_event_member(SystemSoundSwingLight);
         return;
         case FighterAirAttackA:
         velocity_y = static_cast<float>(velocity_y - acceleration_y);
@@ -1687,7 +1688,7 @@ reimu_action_300_320_event_gate:
             set_action(FighterFall);
         if (sequence_index == 0
                 && frame_index == 1 && frame_timer == 0) {
-            dispatch_indexed_event_member(27);
+            dispatch_indexed_event_member(SystemSoundSwingLight);
             const float parameters[3] = {0.0f, 0.0f, 3.0f};
             spawn_owned_object_via_manager(ReimuObjectMelee,
                 static_cast<float>(static_cast<float>(facing * 150) + position_x),
@@ -1712,7 +1713,7 @@ reimu_action_300_320_event_gate:
         if (advance_frame_and_dispatch())
             set_action(FighterFall);
         if (frame_timer == 0 && frame_index == 2) {
-            dispatch_indexed_event_member(29);
+            dispatch_indexed_event_member(SystemSoundSwingHeavy);
             velocity_x = 15.0f;
             velocity_y = 5.0f;
             acceleration_y = 0.35f;
@@ -1733,7 +1734,7 @@ reimu_action_300_320_event_gate:
 
         {
             if (frame_timer == 0 && frame_index == 4) {
-                dispatch_indexed_event_member(29);
+                dispatch_indexed_event_member(SystemSoundSwingHeavy);
                 const float parameters[3] = {0.0f, 0.0f, 5.0f};
                 spawn_owned_object_via_manager(ReimuObjectMelee, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -1755,7 +1756,7 @@ reimu_action_300_320_event_gate:
             set_action(FighterFall);
 
         if (frame_timer == 0 && frame_index == 2) {
-            dispatch_indexed_event_member(29);
+            dispatch_indexed_event_member(SystemSoundSwingHeavy);
             velocity_x = 5.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.9f;
@@ -1773,7 +1774,7 @@ reimu_action_300_320_event_gate:
             velocity_y = static_cast<float>(velocity_y - acceleration_y * 0.5);
             rotation_z = static_cast<float>(rotation_z + 40.0);
             if (sequence_time % 15 == 0)
-                dispatch_indexed_event_member(27);
+                dispatch_indexed_event_member(SystemSoundSwingLight);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 velocity_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
@@ -1820,7 +1821,7 @@ reimu_action_320_advance:
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (frame_timer == 0 && frame_index == 2) {
-            dispatch_indexed_event_member(28);
+            dispatch_indexed_event_member(SystemSoundSwingMedium);
             carry_dash_momentum = 0;
         }
         return;
@@ -1841,7 +1842,7 @@ reimu_action_320_advance:
             if (frame_index == 3)
                 velocity_x = 17.5f;
             if (frame_timer == 0 && frame_index == 5)
-                dispatch_indexed_event_member(28);
+                dispatch_indexed_event_member(SystemSoundSwingMedium);
         }
         return;
 
@@ -2332,7 +2333,7 @@ reimu_action_320_advance:
                 acceleration_y = 0.0f;
                 velocity_y = 0.0f;
                 next_sequence_block();
-                dispatch_indexed_event_member(29);
+                dispatch_indexed_event_member(SystemSoundSwingHeavy);
             }
         }
         if (sequence_index == 1 && sequence_time > 10)
@@ -2350,7 +2351,7 @@ reimu_action_320_advance:
         }
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 1)
-            dispatch_indexed_event_member(28);
+            dispatch_indexed_event_member(SystemSoundSwingMedium);
         return;
 
 // Middle shot/movement source, included directly in the staged root method.
@@ -2657,7 +2658,7 @@ reimu_action416_gravity:
         if (sequence_index == 0 && frame_index == 3 && frame_timer == 0) {
             velocity_y = 10.0f;
             acceleration_y = 0.85f;
-            dispatch_indexed_event_member(29);
+            dispatch_indexed_event_member(SystemSoundSwingHeavy);
         }
         return;
 
@@ -5152,7 +5153,7 @@ reimu_action416_gravity:
         }
         if (sequence_index == 0 && frame_index == 2 && frame_timer == 0) {
             request_time_stop(40);
-            dispatch_indexed_event_member(23);
+            dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(115,
                 static_cast<float>(position_x - static_cast<signed char>(direction_bits) * 2),
@@ -5196,7 +5197,7 @@ reimu_action416_gravity:
         }
         if (sequence_index == 0 && frame_index == 2 && frame_timer == 0) {
             request_time_stop(40);
-            dispatch_indexed_event_member(23);
+            dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(115,
                 static_cast<float>(position_x - static_cast<signed char>(direction_bits) * 2),
@@ -5232,7 +5233,7 @@ reimu_action416_gravity:
         }
         if (sequence_index == 0 && frame_index == 2 && frame_timer == 0) {
             request_time_stop(40);
-            dispatch_indexed_event_member(23);
+            dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(115,
                 static_cast<float>(position_x - static_cast<signed char>(direction_bits) * 2),
@@ -5252,7 +5253,7 @@ reimu_action416_gravity:
         }
         if (sequence_index == 0 && frame_index == 6 && frame_timer == 0) {
             request_time_stop(40);
-            dispatch_indexed_event_member(23);
+            dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(115, static_cast<float>(static_cast<float>(static_cast<signed char>(direction_bits) * 7) + position_x),
                 static_cast<float>(position_y + 226.0), direction_bits, 1);
@@ -5281,7 +5282,7 @@ reimu_action416_gravity:
         }
         if (sequence_index == 0 && frame_index == 6 && frame_timer == 0) {
             request_time_stop(40);
-            dispatch_indexed_event_member(23);
+            dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(115, static_cast<float>(static_cast<float>(static_cast<signed char>(direction_bits) * 7) + position_x),
                 static_cast<float>(position_y + 226.0), direction_bits, 1);
@@ -5315,7 +5316,7 @@ reimu_action416_gravity:
         }
         if (sequence_index == 0 && frame_index == 6 && frame_timer == 0) {
             request_time_stop(40);
-            dispatch_indexed_event_member(23);
+            dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(115, static_cast<float>(static_cast<float>(static_cast<signed char>(direction_bits) * 7) + position_x),
                 static_cast<float>(position_y + 226.0), direction_bits, 1);
@@ -5362,7 +5363,7 @@ reimu_action416_gravity:
                 dispatch_indexed_sequence_window(0, 1, 60);
                 advance_secondary_event_effect_cycle();
                 request_time_stop(40);
-                dispatch_indexed_event_member(23);
+                dispatch_indexed_event_member(SystemSoundSpellDeclare);
                 const int direction_bits = static_cast<unsigned char>(facing);
                 emit_effect(115, static_cast<float>(static_cast<float>(static_cast<signed char>(direction_bits) * 24) + position_x),
                     static_cast<float>(position_y + 144.0), direction_bits, 1);
@@ -5492,7 +5493,7 @@ reimu_action416_gravity:
             dispatch_indexed_sequence_window(0, 2, 60);
             advance_secondary_event_effect_cycle();
             request_time_stop(40);
-            dispatch_indexed_event_member(23);
+            dispatch_indexed_event_member(SystemSoundSpellDeclare);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
             position_x = static_cast<float>(attack_state.opponent->position_x - facing * 180);
@@ -5533,7 +5534,7 @@ reimu_action416_gravity:
                 dispatch_indexed_sequence_window(0, 3, 60);
                 advance_secondary_event_effect_cycle();
                 request_time_stop(40);
-                dispatch_indexed_event_member(23);
+                dispatch_indexed_event_member(SystemSoundSpellDeclare);
                 emit_effect(115, static_cast<float>(static_cast<float>(facing * 24) + position_x),
                     static_cast<float>(position_y + 144.0), static_cast<unsigned char>(facing), 1);
             }
@@ -5677,7 +5678,7 @@ reimu_action416_gravity:
             dispatch_indexed_sequence_window(0, 3, 60);
             advance_secondary_event_effect_cycle();
             request_time_stop(120);
-            dispatch_indexed_event_member(23);
+            dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const unsigned int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(115,
                 static_cast<float>(static_cast<float>(static_cast<signed char>(direction_bits) * 24) + position_x),
@@ -5705,7 +5706,7 @@ reimu_finish_grounded:
                 dispatch_indexed_sequence_window(0, 5, 60);
                 advance_secondary_event_effect_cycle();
                 request_time_stop(40);
-                dispatch_indexed_event_member(23);
+                dispatch_indexed_event_member(SystemSoundSpellDeclare);
                 emit_effect(115, position_x, static_cast<float>(position_y + 120.0),
                     static_cast<unsigned char>(facing), 1);
             }
@@ -5765,7 +5766,7 @@ reimu_finish_grounded:
             set_action(FighterStand);
         if (sequence_index == 0 && frame_index == 2 && frame_timer == 0) {
             request_time_stop(40);
-            dispatch_indexed_event_member(23);
+            dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(115, static_cast<float>(position_x - static_cast<signed char>(direction_bits) * 2),
                 static_cast<float>(position_y + 120.0), direction_bits, 1);
@@ -5815,7 +5816,7 @@ reimu_finish_grounded:
             set_action(FighterStand);
         if (sequence_index == 0 && frame_index == 2 && frame_timer == 0) {
             request_time_stop(40);
-            dispatch_indexed_event_member(23);
+            dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(115, static_cast<float>(position_x - static_cast<signed char>(direction_bits) * 2),
                 static_cast<float>(position_y + 120.0), direction_bits, 1);
@@ -5849,7 +5850,7 @@ reimu_finish_grounded:
                 dispatch_indexed_sequence_window(0, 1, 60);
                 advance_secondary_event_effect_cycle();
                 request_time_stop(40);
-                dispatch_indexed_event_member(23);
+                dispatch_indexed_event_member(SystemSoundSpellDeclare);
                 const int direction_bits = static_cast<unsigned char>(facing);
                 emit_effect(115, static_cast<float>(static_cast<float>(static_cast<signed char>(direction_bits) * 24) + position_x),
                     static_cast<float>(position_y + 144.0), direction_bits, 1);
@@ -5953,7 +5954,7 @@ reimu_finish_grounded:
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 2) {
             advance_secondary_event_effect_cycle();
             request_time_stop(40);
-            dispatch_indexed_event_member(23);
+            dispatch_indexed_event_member(SystemSoundSpellDeclare);
             emit_effect(115, position_x, static_cast<float>(position_y + 120.0),
                 static_cast<unsigned char>(facing), 1);
             orb_charge_ticks = 0;
@@ -5966,7 +5967,7 @@ reimu_finish_grounded:
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 6) {
-            dispatch_indexed_event_member(55);
+            dispatch_indexed_event_member(SystemSoundSpiritualStrike);
             emit_effect(140, position_x, static_cast<float>(position_y + 100.0),
                 static_cast<unsigned char>(facing), 1);
             emit_effect(140, position_x, static_cast<float>(position_y + 100.0),
@@ -5990,7 +5991,7 @@ reimu_finish_grounded:
             if (frame_index == 3)
                 velocity_x = 20.0f;
             if (frame_timer == 0 && frame_index == 4)
-                dispatch_indexed_event_member(28);
+                dispatch_indexed_event_member(SystemSoundSwingMedium);
         }
         return;
         case ReimuYakuyokeKiganPatternA:
@@ -6002,7 +6003,7 @@ reimu_finish_grounded:
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(6);
-                dispatch_indexed_event_member(30);
+                dispatch_indexed_event_member(SystemSoundLand);
                 return;
             }
         }
@@ -6111,7 +6112,7 @@ reimu_finish_grounded:
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(6);
-                dispatch_indexed_event_member(30);
+                dispatch_indexed_event_member(SystemSoundLand);
                 return;
             }
         }
@@ -6575,7 +6576,7 @@ reimu_finish_grounded:
             cpu_input_plan = CPU_PLAN_UNSELECTED;
             control_delay = 0;
             cpu_combo_roll = 0;
-            dispatch_indexed_event_member(23);
+            dispatch_indexed_event_member(SystemSoundSpellDeclare);
         }
         return;
         case FighterStoryEntranceLeap:
@@ -6598,7 +6599,7 @@ reimu_finish_grounded:
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 select_sequence(1);
                 {
-                    dispatch_indexed_event_member(30);
+                    dispatch_indexed_event_member(SystemSoundLand);
                     position_x = 480.0f;
                 }
                 position_y = stage_surface_height_at_x(this);
@@ -6616,7 +6617,7 @@ reimu_finish_grounded:
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 select_sequence(1);
                 {
-                    dispatch_indexed_event_member(30);
+                    dispatch_indexed_event_member(SystemSoundLand);
                     position_x = 800.0f;
                 }
                 position_y = stage_surface_height_at_x(this);

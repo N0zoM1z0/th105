@@ -1,3 +1,4 @@
+#include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/udonge/UdongeActionState.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -84,7 +85,7 @@ __forceinline void Udonge::dash_effects(bool reverse, double height, bool ahead)
             static_cast<float>(position_y + height),
             reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
             1);
-        dispatch_indexed_event_member(31);
+        dispatch_indexed_event_member(SystemSoundDash);
     }
 
 __forceinline void Udonge::aim_to_peer()
@@ -214,7 +215,7 @@ __forceinline void Udonge::begin_beams826(bool diagonal)
 
 __forceinline void Udonge::spell_flash(int xoff, double height, int window)
 {
-        pending_time_stop = 40; dispatch_indexed_event_member(23);
+        pending_time_stop = 40; dispatch_indexed_event_member(SystemSoundSpellDeclare);
         emit_effect(
             115,
             xoff < 0 ? static_cast<float>(position_x - (-xoff * static_cast<signed char>(facing)))
@@ -607,7 +608,7 @@ void Udonge::update_action() {
     case FighterFlight: {
         if (advance_frame_and_dispatch()) { face_opponent_and_flip_horizontal_velocity(); set_action(FighterFall); return; }
         if (entry(6)) { face_opponent_and_flip_horizontal_velocity(); set_action(FighterFall); return; }
-        if (entry(1)) dispatch_indexed_event_member(31);
+        if (entry(1)) dispatch_indexed_event_member(SystemSoundDash);
         if (input_vertical > 0) {
             if (input_horizontal * facing > 0)
                 work_short_1 = -45;
@@ -843,7 +844,7 @@ void Udonge::update_action() {
             }
         }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
-        if (!frame_timer && frame_index == 4) { dispatch_indexed_event_member(27); carry_dash_momentum = 0; }
+        if (!frame_timer && frame_index == 4) { dispatch_indexed_event_member(SystemSoundSwingLight); carry_dash_momentum = 0; }
         return;
     case FighterAttackFarA:
         resolve_stage_surface_landing_transition(); if (try_directional_high_jump(0)) return;
@@ -878,7 +879,7 @@ void Udonge::update_action() {
                 attack_state.remaining_hits = 1;
                 return;
             }
-            dispatch_indexed_event_member(29);
+            dispatch_indexed_event_member(SystemSoundSwingHeavy);
             float p[3] = {0.0f, 0.0f, 4.0f};
             spawn_offset(UdongeObjectMeleeA, 0, 0.0, p, 3);
             opacity = 0;
@@ -886,7 +887,7 @@ void Udonge::update_action() {
             velocity_x = -250.0f;
         }
         if (entry(3)) set_action(FighterStand);
-        if (entry(4)) { velocity_x = 17.5f; dispatch_indexed_event_member(29); }
+        if (entry(4)) { velocity_x = 17.5f; dispatch_indexed_event_member(SystemSoundSwingHeavy); }
         if (sequence_index == 1) {
             velocity_x = static_cast<float>(velocity_x - static_cast<double>(0.05f));
             if (opacity <= 250) opacity = static_cast<short>(opacity + 5); else opacity = 255;
@@ -918,7 +919,7 @@ void Udonge::update_action() {
             }
         }
         if (advance_frame_and_dispatch()) set_action(FighterCrouch);
-        if (!frame_timer && frame_index == 2) dispatch_indexed_event_member(27);
+        if (!frame_timer && frame_index == 2) dispatch_indexed_event_member(SystemSoundSwingLight);
         return;
     case FighterAttack3A:
         resolve_stage_surface_landing_transition(); if (try_directional_high_jump(1)) return;
@@ -936,7 +937,10 @@ void Udonge::update_action() {
         }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (entry(3)) { set_action(FighterStand); return; }
-        if (!sequence_index && !frame_timer && frame_index == 3) { velocity_x = 12.5f; dispatch_indexed_event_member(28); }
+        if (!sequence_index && !frame_timer && frame_index == 3) {
+            velocity_x = 12.5f;
+            dispatch_indexed_event_member(SystemSoundSwingMedium);
+        }
         if (sequence_index == 1 && sequence_time > 16) {
             if (!work_flag_0) { next_sequence_block(); return; }
             float p[3] = {0.0f, velocity_x, 10.0f}; spawn_offset(UdongeObjectMeleeA, 0, 0.0, p, 3);
@@ -968,7 +972,7 @@ void Udonge::update_action() {
             return;
         }
         if (advance_frame_and_dispatch()) set_action(UdongeAirAttackLanding);
-        if (!frame_timer && frame_index == 4) dispatch_indexed_event_member(28);
+        if (!frame_timer && frame_index == 4) dispatch_indexed_event_member(SystemSoundSwingMedium);
         return;
     case FighterAirAttack6A:
         if (!input_a) work_flag_0 = 0;
@@ -1011,7 +1015,7 @@ void Udonge::update_action() {
         if (!input_a) work_flag_0 = 0;
         if (advance_frame_and_dispatch()) { set_action(FighterStand); return; }
         if (entry(1)) { set_action(FighterFall); return; }
-        if (!sequence_index && !frame_timer && frame_index == 9) dispatch_indexed_event_member(28);
+        if (!sequence_index && !frame_timer && frame_index == 9) dispatch_indexed_event_member(SystemSoundSwingMedium);
         return;
     case FighterAirAttack8A:
         if (!input_a) work_flag_0 = 0;
@@ -1047,7 +1051,7 @@ void Udonge::update_action() {
         }
         if (sequence_index == 1) {
             if (!sequence_time) velocity_x = 15.0f;
-            if (sequence_time % 8 == 0) dispatch_indexed_event_member(27);
+            if (sequence_time % 8 == 0) dispatch_indexed_event_member(SystemSoundSwingLight);
             if (attack_state.collision_result) {
                 ++work_short_0;
                 if (work_short_0 > 5) {
@@ -1073,7 +1077,7 @@ void Udonge::update_action() {
         resolve_stage_surface_landing_transition(); if (try_directional_high_jump(0)) return;
         if (!frame_timer && !frame_index) { carry_dash_momentum = 0; attack_state.remaining_hits = 1; attack_state.collision_result = 0; }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
-        if (!frame_timer && frame_index == 2) { dispatch_indexed_event_member(27); carry_dash_momentum = 0; }
+        if (!frame_timer && frame_index == 2) { dispatch_indexed_event_member(SystemSoundSwingLight); carry_dash_momentum = 0; }
         return;
     case FighterAttackAAA:
         resolve_stage_surface_landing_transition(); if (try_directional_high_jump(0)) return;
@@ -1310,7 +1314,7 @@ void Udonge::update_action() {
         }
         if (sequence_index == 1) {
             if (!sequence_time)
-                dispatch_indexed_event_member(29);
+                dispatch_indexed_event_member(SystemSoundSwingHeavy);
             if (sequence_time > 12) {
                 next_sequence_block();
                 return;
@@ -1516,7 +1520,7 @@ void Udonge::update_action() {
                     float p[3] = {0.0f, velocity_x, 9.0f};
                     spawn_offset(UdongeObjectMeleeA, 0, 0.0, p, 3);
                 }
-                if (!frame_timer && frame_index == 8) dispatch_indexed_event_member(29);
+                if (!frame_timer && frame_index == 8) dispatch_indexed_event_member(SystemSoundSwingHeavy);
             }
             if (frame_index >= 1 && frame_index <= 3) opacity = 0;
         }
@@ -2336,7 +2340,7 @@ void Udonge::update_action() {
                 position_y = 0.0f;
                 set_action(FighterGroundImpact);
                 publish_battle_layout_scalar(5.0f);
-                dispatch_indexed_event_member(22);
+                dispatch_indexed_event_member(SystemSoundImpact);
                 return;
             }
         }
@@ -2476,7 +2480,7 @@ void Udonge::update_action() {
     case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
         resolve_stage_surface_landing_transition(); if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 5) {
-            dispatch_indexed_event_member(55);
+            dispatch_indexed_event_member(SystemSoundSpiritualStrike);
             emit_effect(140, position_x, static_cast<float>(position_y + 100.0), facing, 1);
             emit_effect(140, position_x, static_cast<float>(position_y + 100.0), facing, 1);
             emit_effect(140, position_x, static_cast<float>(position_y + 100.0), facing, 1);
@@ -2627,7 +2631,7 @@ void Udonge::update_action() {
             cpu_input_plan = CPU_PLAN_UNSELECTED;
             control_delay = 0;
             cpu_combo_roll = 0;
-            dispatch_indexed_event_member(23);
+            dispatch_indexed_event_member(SystemSoundSpellDeclare);
         }
         return;
     case FighterStoryEntranceLeap:
@@ -2637,7 +2641,7 @@ void Udonge::update_action() {
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
-                dispatch_indexed_event_member(30);
+                dispatch_indexed_event_member(SystemSoundLand);
                 return;
             }
         }

@@ -1,3 +1,4 @@
+#include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/alice/AliceObjectUpdate.hpp"
@@ -2756,12 +2757,12 @@ case AliceObjectMelee: {
     else
         advance_frame_and_dispatch(); // TRANSITIONAL: identical arms keep the 16-bit constant 150 live at this join until register allocation (docs/ALICE_OBJECT_UPDATE_2026_10_28.md).
     if (sequence_index == 2 && frame_index >= 1 && frame_timer == 0) {
-        owner_character->dispatch_indexed_event_member(27);
+        owner_character->dispatch_indexed_event_member(SystemSoundSwingLight);
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
     }
     if (sequence_index == 20 && frame_index >= 1 && frame_timer == 0) {
-        owner_character->dispatch_indexed_event_member(27);
+        owner_character->dispatch_indexed_event_member(SystemSoundSwingLight);
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
     }
@@ -2777,7 +2778,7 @@ case AliceObjectMelee: {
             }
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 &&
                 sequence_index == 12) {
-                owner_character->dispatch_indexed_event_member(27);
+                owner_character->dispatch_indexed_event_member(SystemSoundSwingLight);
                 float packet[3] = {spawn_params[0], 3.0f, 13.0f};
                 spawn_unparented_related_object(AliceObjectMelee, position_x, position_y, facing, 1,
                                                 packet, 3);

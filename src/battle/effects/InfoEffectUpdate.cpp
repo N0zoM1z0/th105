@@ -1,3 +1,4 @@
+#include "audio/IndexedSoundEvents.hpp"
 #include "battle/GameMode.hpp"
 #include "battle/WeatherIds.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
@@ -28,7 +29,7 @@ void InfoEffectObject::update_action()
         scale_y = static_cast<float>(scale_y + 0.2f);
         if (advance_frame_and_dispatch()) --active; return;
     case SpiritOrbRestored:
-        if (sequence_time == 0) dispatch_indexed_event_member(47);
+        if (sequence_time == 0) dispatch_indexed_event_member(SystemSoundOrbRestored);
         if (advance_frame_and_dispatch()) --active; return;
     case FirstRoundIntro: case SecondRoundIntro: case FinalRoundIntro: case StoryRoundIntro:
         if (sequence_time == 0) emit_info_effect(20,position_x,position_y,1,1);
@@ -65,7 +66,7 @@ void InfoEffectObject::update_action()
     case RoundKnockoutBanner: {
         if (sequence_time == 0) {
             emit_info_effect(KnockoutBurst,position_x,position_y,1,1);
-            dispatch_indexed_event_member(44);
+            dispatch_indexed_event_member(SystemSoundKnockoutBurst);
         }
         if (scale_x <= 1.5) {
             scale_x = static_cast<float>(scale_x + 0.2f);

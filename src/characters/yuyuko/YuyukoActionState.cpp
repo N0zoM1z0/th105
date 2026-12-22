@@ -1,3 +1,4 @@
+#include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/yuyuko/YuyukoActionState.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -53,7 +54,7 @@ __forceinline void Yuyuko::dash_effects(bool reverse,double height,bool ahead)
     emit_effect(126, position_x, position_y + height,
                 reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
                 1);
-    dispatch_indexed_event_member(31);
+    dispatch_indexed_event_member(SystemSoundDash);
     }
 
 __forceinline void Yuyuko::release_flight(int sequence)
@@ -232,7 +233,7 @@ __forceinline void Yuyuko::petal826(int xoff,double height)
 
 __forceinline void Yuyuko::spell_flash(int xoff,double height,int outcome)
 {
-        pending_time_stop=40;dispatch_indexed_event_member(23);
+        pending_time_stop=40;dispatch_indexed_event_member(SystemSoundSpellDeclare);
         emit_effect(115,xoff==0?position_x:xoff<0?static_cast<float>(position_x-static_cast<float>(-xoff*facing)):
                static_cast<float>(xoff*facing+static_cast<double>(position_x)),
                static_cast<float>(position_y+height),static_cast<unsigned char>(facing),1);
@@ -344,7 +345,7 @@ __forceinline void Yuyuko::finish_story_state()
     cpu_input_plan = CPU_PLAN_UNSELECTED;
     control_delay = 0;
     cpu_combo_roll = 0;
-    dispatch_indexed_event_member(23);
+    dispatch_indexed_event_member(SystemSoundSpellDeclare);
     }
 
 void Yuyuko::update_action()
@@ -702,7 +703,7 @@ case FighterDashHighJumpForward:{
 case FighterFlight: {
     if(advance_frame_and_dispatch()){set_action(FighterFall);return;}
     if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)) {
-        dispatch_indexed_event_member(31);
+        dispatch_indexed_event_member(SystemSoundDash);
         if(work_float_1>=135.0f || work_float_1<=-135.0f){select_sequence(6);return;}
         if(work_float_1>45.0f || work_float_1<-45.0f){select_sequence(4);return;}
     }
@@ -941,7 +942,7 @@ case FighterAttackA:
         if (frame_index == 2)
             mode848(1.0f);
         if (!frame_timer && frame_index == 3) {
-            dispatch_indexed_event_member(28);
+            dispatch_indexed_event_member(SystemSoundSwingMedium);
             carry_dash_momentum = 0;
         }
     }
@@ -987,7 +988,7 @@ case FighterAttack2A:
     resolve_stage_surface_landing_transition();if(try_directional_high_jump(0))return;
     if(carry_dash_momentum>0)decelerate(static_cast<double>(0.6f),true);
     if(advance_frame_and_dispatch())set_action(FighterCrouch);
-    if(!frame_timer && frame_index==1){dispatch_indexed_event_member(28);mode848(2.0f);}return;
+    if(!frame_timer && frame_index==1){dispatch_indexed_event_member(SystemSoundSwingMedium);mode848(2.0f);}return;
 case FighterAttack3A:
     resolve_stage_surface_landing_transition();if(try_directional_high_jump(1))return;
     if(carry_dash_momentum>0)decelerate(static_cast<double>(0.6f),true);
@@ -1003,14 +1004,14 @@ case FighterAttack3A:
                     return;
                 }
                 velocity_x = 2.0f;
-                dispatch_indexed_event_member(29);
+                dispatch_indexed_event_member(SystemSoundSwingHeavy);
             }
         }
         if(frame_index>=5)decelerate(static_cast<double>(0.15f),true);
     }
     if(sequence_index==1) {
         if(!frame_timer) {
-            if(frame_index==1){velocity_x=2.0f;dispatch_indexed_event_member(29);}
+            if(frame_index==1){velocity_x=2.0f;dispatch_indexed_event_member(SystemSoundSwingHeavy);}
             if(!frame_timer && frame_index==1)mode848(5.0f);
         }
         if(frame_index>=3)decelerate(static_cast<double>(0.15f),true);
@@ -1018,7 +1019,13 @@ case FighterAttack3A:
 case FighterDashAttackA:
     resolve_stage_surface_landing_transition();if(try_directional_high_jump(1))return;decelerate(static_cast<double>(0.2f),false);
     if(advance_frame_and_dispatch())set_action(FighterStand);
-    if(!frame_timer){if(frame_index==1)mode848(10.0f,-40,120.0);if(!frame_timer && frame_index==2)dispatch_indexed_event_member(28);}return;
+    if (!frame_timer) {
+        if (frame_index == 1)
+            mode848(10.0f, -40, 120.0);
+        if (!frame_timer && frame_index == 2)
+            dispatch_indexed_event_member(SystemSoundSwingMedium);
+    }
+    return;
 case FighterAirAttackA:
 
         velocity_y-=acceleration_y;
@@ -1027,7 +1034,7 @@ case FighterAirAttackA:
     if(advance_frame_and_dispatch())set_action(FighterFall);
     if (!sequence_index) {
         if (!frame_timer && frame_index == 2)
-            dispatch_indexed_event_member(28);
+            dispatch_indexed_event_member(SystemSoundSwingMedium);
         if (!frame_timer && frame_index == 2)
             mode848(6.0f);
     }
@@ -1054,7 +1061,7 @@ case FighterAirAttack2A:
     if(advance_frame_and_dispatch())set_action(FighterFall);
     if(!sequence_index) {
         if(!frame_timer && frame_index==4)mode848(8.0f);
-        if(!frame_timer && frame_index==5)dispatch_indexed_event_member(29);
+        if(!frame_timer && frame_index==5)dispatch_indexed_event_member(SystemSoundSwingHeavy);
         if(!frame_timer && frame_index==6)attack_state.collision_result=0;
         if(!frame_timer && frame_index==7)attack_state.collision_result=0;
         if(!frame_timer && frame_index==8)attack_state.collision_result=0;
@@ -1070,7 +1077,7 @@ case FighterAirAttack8A:
             velocity_x = static_cast<float>(velocity_x * 0.5);
             velocity_y = 5.0f;
             acceleration_y = 0.5f;
-            dispatch_indexed_event_member(29);
+            dispatch_indexed_event_member(SystemSoundSwingHeavy);
         }
         if(!frame_timer && frame_index==7)acceleration_y=0.5f;
     }return;
@@ -1078,7 +1085,7 @@ case FighterAirDiveAttack:
     if(attack_state.collision_result && ++work_short_0>5){attack_state.collision_result=0;work_short_0=0;}
     if(sequence_index==1) {
         if(!sequence_time)velocity_x=15.0f;
-        if(sequence_time%8==0)dispatch_indexed_event_member(27);
+        if(sequence_time%8==0)dispatch_indexed_event_member(SystemSoundSwingLight);
         if(attack_state.collision_result && ++work_short_0>5){attack_state.collision_result=0;work_short_0=0;}
         if(sequence_time>30){next_sequence_block();velocity_y=6.0f;velocity_x=static_cast<float>(velocity_x*0.5);}
     }
@@ -2443,7 +2450,7 @@ case YuyukoSpellYuugaYuugatou:
 case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
     resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(FighterStand);
     if (!sequence_index && !frame_timer && frame_index == 6) {
-        dispatch_indexed_event_member(55);
+        dispatch_indexed_event_member(SystemSoundSpiritualStrike);
         emit_effect(140, position_x, static_cast<float>(position_y + 100.0),
                     static_cast<unsigned char>(facing), 1);
         emit_effect(140, position_x, static_cast<float>(position_y + 100.0),
@@ -2708,7 +2715,7 @@ case FighterStoryEntranceLeap:
         velocity_y = static_cast<float>(velocity_y - static_cast<double>(0.3f));
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             select_sequence(1);
-            dispatch_indexed_event_member(30);
+            dispatch_indexed_event_member(SystemSoundLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
@@ -2720,7 +2727,7 @@ case FighterStoryEntrance:
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             select_sequence(2);
-            dispatch_indexed_event_member(30);
+            dispatch_indexed_event_member(SystemSoundLand);
             position_y = stage_surface_height_at_x(this);
             velocity_y = 0.0f;
             return;
@@ -2732,7 +2739,7 @@ case FighterStoryAltEntrance:
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             select_sequence(2);
-            dispatch_indexed_event_member(30);
+            dispatch_indexed_event_member(SystemSoundLand);
             position_y = stage_surface_height_at_x(this);
             velocity_y = 0.0f;
             return;

@@ -8406,3 +8406,11 @@ handlers, each with the fighter's own positions and weather
 exits with the code that waits for each, and the weather changes. The codes only
 some fighters implement are `<Name>StoryCommand` in their action headers.
 
+### Shared sounds by role
+
+Seventeen more shared sound indices have one role across their callers and are
+`SystemSound` values: guard and wrong-stance guard, hard impact, spell
+declaration, light, medium and heavy swings, landing, dash, the knockout burst,
+orb restoration, the card effects and four weather loops. The remaining indices
+have one or two unrelated callers and stay numeric.
+

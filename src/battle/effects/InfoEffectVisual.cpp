@@ -1,3 +1,4 @@
+#include "audio/IndexedSoundEvents.hpp"
 #include "battle/animation/AnimationSpriteState.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
@@ -28,7 +29,7 @@ void InfoEffectObject::initialize_effect_action()
     case RoundStartCue: case RoundKnockoutBanner: case MatchKnockoutBanner: case StoryKnockoutBanner:
         scale_y=scale_x=0.5f; break;
     case 20: color_alpha=128; break;
-    case KnockoutBurst: dispatch_indexed_event_member(44); break;
+    case KnockoutBurst: dispatch_indexed_event_member(SystemSoundKnockoutBurst); break;
     case FirstCardReadyGlow: center_x=20.0f; center_y=-33.0f; break;
     case 100:
     case 110:

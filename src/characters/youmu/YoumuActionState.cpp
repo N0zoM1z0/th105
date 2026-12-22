@@ -1,3 +1,4 @@
+#include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/collision/CollisionResults.hpp"
@@ -414,7 +415,7 @@ void Youmu::update_action()
             velocity_x = 15.0;
             emit_effect(125, position_x + 30 * facing, position_y + 80.0, facing, 1);
             emit_effect(126, position_x, position_y + 80.0, facing, 1);
-            dispatch_indexed_event_member(0x1Fu);
+            dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
     case FighterGroundDashBack:
@@ -440,7 +441,7 @@ void Youmu::update_action()
             velocity_x = -25.0;
             emit_effect(125, position_x, (position_y + 80.0), (unsigned char)-facing, 1);
             emit_effect(126, position_x, (position_y + 80.0), (unsigned char)-facing, 1);
-            dispatch_indexed_event_member(0x1Fu);
+            dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
     case FighterAirDashForward:
@@ -469,7 +470,7 @@ void Youmu::update_action()
             acceleration_y = 0.5;
             emit_effect(125, position_x + 80 * facing, position_y + 110.0, facing, 1);
             emit_effect(126, position_x, position_y + 110.0, facing, 1);
-            dispatch_indexed_event_member(0x1Fu);
+            dispatch_indexed_event_member(SystemSoundDash);
         }
         if ( sequence_entry(2) )
         {
@@ -504,7 +505,7 @@ void Youmu::update_action()
                 acceleration_y = 0.5;
                 emit_effect(125, position_x, (position_y + 120.0), (unsigned char)-facing, 1);
                 emit_effect(126, position_x, (position_y + 120.0), (unsigned char)-facing, 1);
-                dispatch_indexed_event_member(0x1Fu);
+                dispatch_indexed_event_member(SystemSoundDash);
             }
             if ( sequence_entry(2) )
             {
@@ -711,7 +712,7 @@ void Youmu::update_action()
             if (advance_frame_and_dispatch()) { set_action(FighterFall); return; }
             if (!sequence_time) {
                 if (!frame_timer && !frame_index && sequence_index == 1)
-                    dispatch_indexed_event_member(31);
+                    dispatch_indexed_event_member(SystemSoundDash);
                 if (sequence_entry(6)) {
                     set_action(FighterFall); return;
                 }
@@ -927,7 +928,7 @@ void Youmu::update_action()
             velocity_x = 7.5;
             emit_effect(125, position_x + 30 * facing, position_y + 80.0, facing, 1);
             emit_effect(126, position_x, position_y + 80.0, facing, 1);
-            dispatch_indexed_event_member(0x1Fu);
+            dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
     case FighterGroundBorderEscapeBack:
@@ -970,7 +971,7 @@ void Youmu::update_action()
             acceleration_y = 0.75;
             emit_effect(125, position_x, (position_y + 80.0), (unsigned char)-facing, 1);
             emit_effect(126, position_x, (position_y + 80.0), (unsigned char)-facing, 1);
-            dispatch_indexed_event_member(0x1Fu);
+            dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
     case FighterAirBorderEscapeForward:
@@ -1003,7 +1004,7 @@ void Youmu::update_action()
                 acceleration_y = 0.5;
                 emit_effect(125, position_x + 80 * facing, position_y + 110.0, facing, 1);
                 emit_effect(126, position_x, position_y + 110.0, facing, 1);
-                dispatch_indexed_event_member(0x1Fu);
+                dispatch_indexed_event_member(SystemSoundDash);
             }
             if ( sequence_entry(2) )
             {
@@ -1035,7 +1036,7 @@ void Youmu::update_action()
                     acceleration_y = 0.5;
                     emit_effect(125, position_x, (position_y + 120.0), (unsigned char)-facing, 1);
                     emit_effect(126, position_x, (position_y + 120.0), (unsigned char)-facing, 1);
-                    dispatch_indexed_event_member(0x1Fu);
+                    dispatch_indexed_event_member(SystemSoundDash);
                 }
                 if ( sequence_entry(2) )
                 {
@@ -1068,7 +1069,7 @@ void Youmu::update_action()
                 set_action(FighterStand);
             if ( !frame_timer && frame_index == 2 )
             {
-                dispatch_indexed_event_member(0x1Cu);
+                dispatch_indexed_event_member(SystemSoundSwingMedium);
                 carry_dash_momentum = 0;
             }
         }
@@ -1103,7 +1104,7 @@ void Youmu::update_action()
         if ( !frame_timer && frame_index == 3 )
         {
             velocity_x = 10.0;
-            dispatch_indexed_event_member(0x1Bu);
+            dispatch_indexed_event_member(SystemSoundSwingLight);
             carry_dash_momentum = 0;
         }
         if ( frame_index <= 3 )
@@ -1146,7 +1147,7 @@ void Youmu::update_action()
             }
             if ( !frame_timer && frame_index == 5 )
             {
-                dispatch_indexed_event_member(0x1Du);
+                dispatch_indexed_event_member(SystemSoundSwingHeavy);
                 third_object848_params[0] = 0.0;
                 third_object848_params[1] = 0.0;
                 third_object848_params[2] = 0.0;
@@ -1171,7 +1172,7 @@ void Youmu::update_action()
         {
             velocity_x = 30.0;
             carry_dash_momentum = 0;
-            dispatch_indexed_event_member(0x1Du);
+            dispatch_indexed_event_member(SystemSoundSwingHeavy);
             object848_params[0] = 0.0;
             object848_params[1] = 0.0;
             object848_params[2] = 0.0;
@@ -1206,7 +1207,7 @@ void Youmu::update_action()
             if ( advance_frame_and_dispatch() )
                 set_action(FighterCrouch);
             if ( !frame_timer && frame_index == 1 )
-                dispatch_indexed_event_member(0x1Cu);
+                dispatch_indexed_event_member(SystemSoundSwingMedium);
         }
         return;
     case FighterAttack3A:
@@ -1251,7 +1252,7 @@ void Youmu::update_action()
             }
             if ( !frame_timer && frame_index == 6 )
             {
-                dispatch_indexed_event_member(0x1Du);
+                dispatch_indexed_event_member(SystemSoundSwingHeavy);
                 fourth_object848_params[0] = 0.0;
                 fourth_object848_params[1] = 0.0;
                 fourth_object848_params[2] = 1.0;
@@ -1276,7 +1277,7 @@ void Youmu::update_action()
         {
             velocity_x = 15.0;
             carry_dash_momentum = 0;
-            dispatch_indexed_event_member(0x1Du);
+            dispatch_indexed_event_member(SystemSoundSwingHeavy);
         }
         if ( !frame_timer && frame_index == 2 )
         {
@@ -1324,7 +1325,7 @@ void Youmu::update_action()
         if ( sequence_index )
             goto action305_decelerate;
         if ( !frame_timer && frame_index == 3 )
-            dispatch_indexed_event_member(0x1Cu);
+            dispatch_indexed_event_member(SystemSoundSwingMedium);
         if ( frame_index < 4 )
         {
         action305_decelerate:
@@ -1344,7 +1345,7 @@ void Youmu::update_action()
             if ( !frame_timer && frame_index == 4 )
             {
                 velocity_x = 20.0;
-                dispatch_indexed_event_member(0x1Bu);
+                dispatch_indexed_event_member(SystemSoundSwingLight);
             }
         }
         return;
@@ -1360,7 +1361,7 @@ void Youmu::update_action()
         if ( advance_frame_and_dispatch() )
             set_action(FighterFall);
         if ( !frame_timer && frame_index == 3 )
-            dispatch_indexed_event_member(0x1Bu);
+            dispatch_indexed_event_member(SystemSoundSwingLight);
         return;
     case FighterAirAttack6A:
         if ( sequence_index == 1 )
@@ -1392,7 +1393,7 @@ void Youmu::update_action()
                 {
                     if ( frame_index == 3 )
                     {
-                        dispatch_indexed_event_member(0x1Du);
+                        dispatch_indexed_event_member(SystemSoundSwingHeavy);
                         work_float_0 = 30.0;
                     }
                     if ( !frame_timer && frame_index == 6 )
@@ -1436,7 +1437,7 @@ void Youmu::update_action()
             set_action(FighterStand);
         if ( !sequence_index && !frame_timer && frame_index == 4 )
         {
-            dispatch_indexed_event_member(0x1Du);
+            dispatch_indexed_event_member(SystemSoundSwingHeavy);
             velocity_y = -40.0;
             velocity_x = 0.0;
         }
@@ -1454,7 +1455,7 @@ void Youmu::update_action()
             set_action(FighterFall);
         if ( !frame_timer && frame_index == 3 )
         {
-            dispatch_indexed_event_member(0x1Du);
+            dispatch_indexed_event_member(SystemSoundSwingHeavy);
             velocity_y = 16.0;
             velocity_x = 3.0;
             acceleration_y = 0.75;
@@ -1491,7 +1492,7 @@ void Youmu::update_action()
             if ( !sequence_time )
                 velocity_x = 17.5;
             if ( !(sequence_time % 8) )
-                dispatch_indexed_event_member(0x1Bu);
+                dispatch_indexed_event_member(SystemSoundSwingLight);
             if ( attack_state.collision_result )
             {
                 if ( (short)++work_short_0 > 5 )
@@ -1542,7 +1543,7 @@ void Youmu::update_action()
             set_action(FighterCrouch);
         if ( !frame_timer && frame_index == 2 )
         {
-            dispatch_indexed_event_member(0x1Du);
+            dispatch_indexed_event_member(SystemSoundSwingHeavy);
             velocity_x = 10.0;
         }
         if ( frame_index >= 3 )
@@ -1566,7 +1567,7 @@ void Youmu::update_action()
             set_action(FighterStand);
         if ( !frame_timer && frame_index == 2 )
         {
-            dispatch_indexed_event_member(0x1Cu);
+            dispatch_indexed_event_member(SystemSoundSwingMedium);
             carry_dash_momentum = 0;
         }
         return;
@@ -1584,7 +1585,7 @@ void Youmu::update_action()
                 set_action(FighterStand);
             if ( !frame_timer && frame_index == 3 )
             {
-                dispatch_indexed_event_member(0x1Cu);
+                dispatch_indexed_event_member(SystemSoundSwingMedium);
                 velocity_x = 7.5;
                 carry_dash_momentum = 0;
             }
@@ -1608,7 +1609,7 @@ void Youmu::update_action()
                     velocity_x = 15.0;
                 if ( !frame_timer && frame_index == 6 )
                 {
-                    dispatch_indexed_event_member(0x1Du);
+                    dispatch_indexed_event_member(SystemSoundSwingHeavy);
                     carry_dash_momentum = 0;
                 }
             }
@@ -1632,7 +1633,7 @@ void Youmu::update_action()
             velocity_x = 15.0;
         if ( frame_timer || frame_index != 2 )
             return;
-        dispatch_indexed_event_member(0x1Du);
+        dispatch_indexed_event_member(SystemSoundSwingHeavy);
         carry_dash_momentum = 0;
         return;
     case FighterShotB:
@@ -1814,7 +1815,7 @@ void Youmu::update_action()
             if ( frame_index == 4 )
                 velocity_x = 25.5;
             if ( !frame_timer && frame_index == 5 )
-                dispatch_indexed_event_member(0x1Du);
+                dispatch_indexed_event_member(SystemSoundSwingHeavy);
         }
         return;
     case FighterAirShot4B:
@@ -2003,7 +2004,7 @@ void Youmu::update_action()
         if ( advance_frame_and_dispatch() )
             set_action(FighterStand);
         if ( !frame_timer && frame_index == 6 )
-        dispatch_indexed_event_member(0x1Du);
+        dispatch_indexed_event_member(SystemSoundSwingHeavy);
         return;
     case YoumuSkillHanshaGekaiZan:
         resolve_stage_surface_landing_transition();
@@ -2497,7 +2498,7 @@ void Youmu::update_action()
             velocity_x = 25.0;
             velocity_y = 8.5;
             acceleration_y = 0.85000002;
-            dispatch_indexed_event_member(0x1Du);
+            dispatch_indexed_event_member(SystemSoundSwingHeavy);
         }
         if ( sequence_time )
             goto action529_frame_events;
@@ -2510,7 +2511,7 @@ void Youmu::update_action()
             }
         action529_frame_events:
             if ( !frame_timer && frame_index == 4 )
-                dispatch_indexed_event_member(0x1Cu);
+                dispatch_indexed_event_member(SystemSoundSwingMedium);
         }
         return;
     case YoumuSkillKeiganKen:
@@ -2852,7 +2853,7 @@ void Youmu::update_action()
                 if ( !frame_timer && frame_index == 5 )
                 {
                     pending_time_stop = 40;
-                    dispatch_indexed_event_member(0x17u);
+                    dispatch_indexed_event_member(SystemSoundSpellDeclare);
                     emit_effect(115, position_x + 20 * facing, position_y + 107.0, facing, 1);
                     dispatch_indexed_sequence_window(0, 2, 0x3C);
                     advance_secondary_event_effect_cycle();
@@ -2927,7 +2928,7 @@ void Youmu::update_action()
             if ( frame_index == 2 )
             {
                 pending_time_stop = 40;
-                dispatch_indexed_event_member(0x17u);
+                dispatch_indexed_event_member(SystemSoundSpellDeclare);
                 emit_effect(115, position_x + 63 * facing, position_y + 87.0, facing, 1);
                 dispatch_indexed_sequence_window(0, 3, 0x3C);
                 advance_secondary_event_effect_cycle();
@@ -3000,7 +3001,7 @@ void Youmu::update_action()
             {
                 sequence_time = 0;
                 pending_time_stop = 40;
-                dispatch_indexed_event_member(0x17u);
+                dispatch_indexed_event_member(SystemSoundSpellDeclare);
                 emit_effect(115, position_x, position_y + 100.0, facing, 1);
                 dispatch_indexed_sequence_window(0, 2, 0x3C);
                 advance_secondary_event_effect_cycle();
@@ -3110,7 +3111,7 @@ void Youmu::update_action()
                     if ( frame_index == 5 )
                     {
                         pending_time_stop = 40;
-                        dispatch_indexed_event_member(0x17u);
+                        dispatch_indexed_event_member(SystemSoundSpellDeclare);
                         emit_effect(115, position_x + 20 * facing, position_y + 107.0, facing, 1);
                         dispatch_indexed_sequence_window(0, 5, 0x3C);
                         advance_secondary_event_effect_cycle();
@@ -3281,7 +3282,7 @@ void Youmu::update_action()
             if ( frame_index == 2 )
             {
                 pending_time_stop = 40;
-                dispatch_indexed_event_member(0x17u);
+                dispatch_indexed_event_member(SystemSoundSpellDeclare);
                 emit_effect(115, position_x + 63 * facing, position_y + 87.0, facing, 1);
                 dispatch_indexed_sequence_window(0, 4, 0x3C);
                 advance_secondary_event_effect_cycle();
@@ -3361,7 +3362,7 @@ void Youmu::update_action()
                     {
                         sequence_time = 0;
                         pending_time_stop = 40;
-                        dispatch_indexed_event_member(0x17u);
+                        dispatch_indexed_event_member(SystemSoundSpellDeclare);
                         emit_effect(115, position_x, position_y + 100.0, facing, 1);
                         dispatch_indexed_sequence_window(0, 2, 0x3C);
                         advance_secondary_event_effect_cycle();
@@ -3456,7 +3457,7 @@ void Youmu::update_action()
             if ( !frame_timer && frame_index == 5 )
             {
                 pending_time_stop = 40;
-                dispatch_indexed_event_member(0x17u);
+                dispatch_indexed_event_member(SystemSoundSpellDeclare);
                 emit_effect(115, position_x + 20 * facing, position_y + 107.0, facing, 1);
                 dispatch_indexed_sequence_window(0, 3, 0x3C);
                 advance_secondary_event_effect_cycle();
@@ -3519,7 +3520,7 @@ void Youmu::update_action()
             if ( frame_index == 3 )
             {
                 pending_time_stop = 40;
-                dispatch_indexed_event_member(0x17u);
+                dispatch_indexed_event_member(SystemSoundSpellDeclare);
                 emit_effect(115, position_x, position_y + 90.0, facing, 1);
                 dispatch_indexed_sequence_window(0, 4, 0x3C);
                 advance_secondary_event_effect_cycle();
@@ -3543,7 +3544,7 @@ void Youmu::update_action()
             set_action(FighterStand);
         if ( !sequence_index && !frame_timer && frame_index == 5 )
         {
-            dispatch_indexed_event_member(0x37u);
+            dispatch_indexed_event_member(SystemSoundSpiritualStrike);
             emit_effect(140, position_x, position_y + 100.0, facing, 1);
             emit_effect(140, position_x, position_y + 100.0, facing, 1);
             emit_effect(140, position_x, position_y + 100.0, facing, 1);
@@ -3569,7 +3570,7 @@ void Youmu::update_action()
         if ( !frame_timer && frame_index == 4 )
             velocity_x = 20.0;
         if ( !frame_timer && frame_index == 5 )
-            dispatch_indexed_event_member(0x1Du);
+            dispatch_indexed_event_member(SystemSoundSwingHeavy);
         if ( frame_index >= 5 )
         {
             // Target rounds the decrement to a dword before the sign comparison.
@@ -3894,7 +3895,7 @@ void Youmu::update_action()
             cpu_input_plan = CPU_PLAN_UNSELECTED;
             control_delay = 0;
             cpu_combo_roll = 0;
-            dispatch_indexed_event_member(0x17u);
+            dispatch_indexed_event_member(SystemSoundSpellDeclare);
         }
         return;
     case FighterStoryEntranceLeap:
@@ -3904,7 +3905,7 @@ void Youmu::update_action()
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
-                dispatch_indexed_event_member(30);
+                dispatch_indexed_event_member(SystemSoundLand);
                 return;
             }
         }
@@ -3916,7 +3917,7 @@ void Youmu::update_action()
             velocity_y = velocity_y - acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
-                dispatch_indexed_event_member(0x1Eu);
+                dispatch_indexed_event_member(SystemSoundLand);
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
                 velocity_y = 0.0;
@@ -3943,7 +3944,7 @@ void Youmu::update_action()
             velocity_y = velocity_y - acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
-                dispatch_indexed_event_member(0x1Eu);
+                dispatch_indexed_event_member(SystemSoundLand);
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
                 velocity_y = 0.0;

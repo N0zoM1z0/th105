@@ -1,4 +1,5 @@
 // JP1.06a51D650: complete target-reviewed action initialization.
+#include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "PatchouliActionInitialization.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -638,7 +639,7 @@ void Patchouli::finalize_action()
         cpu_input_plan = CPU_PLAN_UNSELECTED;
         control_delay = 0;
         cpu_combo_roll = 0;
-        dispatch_indexed_event_member(23);
+        dispatch_indexed_event_member(SystemSoundSpellDeclare);
         return;
 
     case FighterStoryEntrance:

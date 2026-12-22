@@ -1,3 +1,4 @@
+#include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -128,7 +129,11 @@ void Udonge::finalize_action()
             emit_effect(38,position_x-facing*50,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
             emit_effect(59,position_x-facing*50,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
             velocity_x=0.0f; velocity_y=0.0f; acceleration_y=0.0f;
-            publish_battle_layout_scalar(2.0f); dispatch_indexed_event_member(22); rotation_z=0.0f; reset_action_visual_state(); return;
+            publish_battle_layout_scalar(2.0f);
+            dispatch_indexed_event_member(SystemSoundImpact);
+            rotation_z = 0.0f;
+            reset_action_visual_state();
+            return;
         }
         case FighterAirHitSpinning:
             velocity_x=-attack_state.hit_velocity_x; velocity_y=attack_state.hit_velocity_y; acceleration_y=0.8f;
@@ -142,7 +147,7 @@ void Udonge::finalize_action()
             int n=5;
             do { emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1); } while (--n);
             ++work_short_0; velocity_x=0.0f; velocity_y=0.0f; acceleration_y=0.0f;
-            publish_battle_layout_scalar(4.0f); dispatch_indexed_event_member(22);
+            publish_battle_layout_scalar(4.0f); dispatch_indexed_event_member(SystemSoundImpact);
             emit_effect(38,position_x-facing*50,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
             emit_effect(59,position_x-facing*50,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
             rotation_z=0.0f; reset_action_visual_state(); return;

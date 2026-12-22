@@ -1,3 +1,4 @@
+#include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/collision/CollisionResults.hpp"
@@ -317,7 +318,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(facing),
                 1);
-            dispatch_indexed_event_member(0x1Fu);
+            dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
     }
@@ -369,7 +370,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(-facing),
                 1);
-            dispatch_indexed_event_member(0x1Fu);
+            dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
     }
@@ -408,7 +409,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 static_cast<float>(position_y + 110.0),
                 static_cast<unsigned char>(facing),
                 1);
-            dispatch_indexed_event_member(0x1Fu);
+            dispatch_indexed_event_member(SystemSoundDash);
         }
         if (!sequence_time
             && !static_cast<unsigned short>(frame_timer)
@@ -452,7 +453,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 static_cast<float>(position_y + 120.0),
                 static_cast<unsigned char>(-facing),
                 1);
-            dispatch_indexed_event_member(0x1Fu);
+            dispatch_indexed_event_member(SystemSoundDash);
         }
         if (!sequence_time
             && !static_cast<unsigned short>(frame_timer)
@@ -808,7 +809,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(facing),
                 1);
-            dispatch_indexed_event_member(0x1Fu);
+            dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
     }
@@ -859,7 +860,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(-facing),
                 1);
-            dispatch_indexed_event_member(0x1Fu);
+            dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
     }
@@ -899,7 +900,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 static_cast<float>(position_y + 120.0),
                 static_cast<unsigned char>(-facing),
                 1);
-            dispatch_indexed_event_member(0x1Fu);
+            dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
     }
@@ -940,7 +941,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 static_cast<float>(position_y + 110.0),
                 static_cast<unsigned char>(facing),
                 1);
-            dispatch_indexed_event_member(0x1Fu);
+            dispatch_indexed_event_member(SystemSoundDash);
         }
         if (!sequence_time
             && !static_cast<unsigned short>(frame_timer)
@@ -964,7 +965,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 2) {
-            dispatch_indexed_event_member(0x1Bu);
+            dispatch_indexed_event_member(SystemSoundSwingLight);
             carry_dash_momentum = 0;
         }
         return;
@@ -1019,7 +1020,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 3) {
-            dispatch_indexed_event_member(0x1Du);
+            dispatch_indexed_event_member(SystemSoundSwingHeavy);
             spawn_payload[0] = 0.0f;
             spawn_payload[1] = 0.0f;
             spawn_payload[2] = 8.0f;
@@ -1053,7 +1054,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 2)
             velocity_x = 6.0f;
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 3)
-            dispatch_indexed_event_member(0x1Cu);
+            dispatch_indexed_event_member(SystemSoundSwingMedium);
         return;
 
     case FighterAttack3A: {
@@ -1107,7 +1108,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 2)
-            dispatch_indexed_event_member(0x1Du);
+            dispatch_indexed_event_member(SystemSoundSwingHeavy);
         return;
 
     case FighterAirAttackA:
@@ -1122,7 +1123,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
         if (advance_frame_and_dispatch())
             set_action(FighterFall);
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 4)
-            dispatch_indexed_event_member(0x1Bu);
+            dispatch_indexed_event_member(SystemSoundSwingLight);
         return;
 
     case FighterAirAttack6A: {
@@ -1142,7 +1143,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
         if (advance_frame_and_dispatch())
             set_action(FighterFall);
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 3) {
-            dispatch_indexed_event_member(0x1Du);
+            dispatch_indexed_event_member(SystemSoundSwingHeavy);
             spawn_payload[0] = 0.0f;
             spawn_payload[1] = 0.0f;
             spawn_payload[2] = 16.0f;
@@ -1178,7 +1179,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             && !static_cast<unsigned short>(frame_timer)
             && !static_cast<unsigned short>(frame_index)
             && static_cast<unsigned short>(sequence_index) == 1)
-            dispatch_indexed_event_member(0x1Du);
+            dispatch_indexed_event_member(SystemSoundSwingHeavy);
         if (!static_cast<unsigned short>(sequence_index)) {
             if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 4) {
 
@@ -1226,7 +1227,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             && !static_cast<unsigned short>(frame_timer)
             && !static_cast<unsigned short>(frame_index)
             && static_cast<unsigned short>(sequence_index) == 1)
-            dispatch_indexed_event_member(0x1Du);
+            dispatch_indexed_event_member(SystemSoundSwingHeavy);
         if (!static_cast<unsigned short>(sequence_index)
             && !static_cast<unsigned short>(frame_timer)
             && static_cast<unsigned short>(frame_index) == 3) {
@@ -1268,7 +1269,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             if (!static_cast<unsigned>(sequence_time))
                 velocity_x = 15.0f;
             if (!(sequence_time % 8))
-                dispatch_indexed_event_member(0x1Bu);
+                dispatch_indexed_event_member(SystemSoundSwingLight);
             if (static_cast<unsigned>(attack_state.collision_result)) {
                 if (static_cast<short>(++work_short_0) > 5) {
                     attack_state.collision_result = 0;
@@ -1311,7 +1312,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 2) {
-            dispatch_indexed_event_member(0x1Cu);
+            dispatch_indexed_event_member(SystemSoundSwingMedium);
             carry_dash_momentum = 0;
         }
         return;
@@ -1328,7 +1329,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             if (advance_frame_and_dispatch())
                 set_action(FighterStand);
             if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 3) {
-                dispatch_indexed_event_member(0x1Cu);
+                dispatch_indexed_event_member(SystemSoundSwingMedium);
                 velocity_x = 10.0f;
                 carry_dash_momentum = 0;
             }
@@ -1370,7 +1371,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 velocity_x = 15.0f;
             }
             if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 9) {
-                dispatch_indexed_event_member(0x1Du);
+                dispatch_indexed_event_member(SystemSoundSwingHeavy);
                 carry_dash_momentum = 0;
             }
         }
@@ -1378,7 +1379,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 11)
                 velocity_x = 19.0f;
             if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 12)
-                dispatch_indexed_event_member(0x1Du);
+                dispatch_indexed_event_member(SystemSoundSwingHeavy);
         }
         return;
     }
@@ -2737,7 +2738,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 8)
             velocity_x = 15.0f;
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 9) {
-            dispatch_indexed_event_member(0x1Du);
+            dispatch_indexed_event_member(SystemSoundSwingHeavy);
             carry_dash_momentum = 0;
         }
         return;

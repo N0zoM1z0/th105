@@ -73,7 +73,7 @@ void __cdecl update_weather_emission(int weather_id)
             if (T % 180u == 90) emit_weather_effect(154,static_cast<float>(R(640)+320.0),1980.0f,1,1);
             if (T % 180u == 135) emit_weather_effect(155,static_cast<float>(R(640)+320.0),1980.0f,-1,1);
         } else if (category == 0) {
-            if (T == 0) dispatch_indexed_event(100);
+            if (T == 0) dispatch_indexed_event(SystemSoundRainWeather);
             g_event_effect_state->target_background_red = 0.0f;
             g_event_effect_state->target_background_green = 0.0f;
             g_event_effect_state->target_background_blue = 0.0f;
@@ -130,7 +130,7 @@ void __cdecl update_weather_emission(int weather_id)
             g_event_effect_state->target_background_red = -0.1f;
             g_event_effect_state->target_background_green = -0.1f;
             g_event_effect_state->target_background_blue = -0.1f;
-            if (T == 0) dispatch_indexed_event(105);
+            if (T == 0) dispatch_indexed_event(SystemSoundHailWeather);
             if (T % 4u == 0) {
                 emit_weather_effect(41,static_cast<float>(R(1280)-480.0),static_cast<float>(1560.0 - R(280)),1,1);
             }
@@ -231,7 +231,7 @@ void __cdecl update_weather_emission(int weather_id)
             g_event_effect_state->target_background_green = 0.0f;
             g_event_effect_state->target_background_blue = 0.0f;
             if (T == 0) {
-                dispatch_indexed_event(101);
+                dispatch_indexed_event(SystemSoundSunshowerWeather);
                 emit_weather_effect(81,0.0f,860.0f,1,1);
                 emit_weather_effect(86,0.0f,0.0f,1,-1);
             }
@@ -252,7 +252,7 @@ void __cdecl update_weather_emission(int weather_id)
             if (T % 180u == 90) emit_weather_effect(154,static_cast<float>(R(640)+320.0),1980.0f,1,1);
             if (T % 180u == 135) emit_weather_effect(155,static_cast<float>(R(640)+320.0),1980.0f,-1,1);
         } else if (category == 0) {
-            if (T == 0) dispatch_indexed_event(100);
+            if (T == 0) dispatch_indexed_event(SystemSoundRainWeather);
             g_event_effect_state->target_background_red = 0.0f;
             g_event_effect_state->target_background_green = 0.0f;
             g_event_effect_state->target_background_blue = 0.0f;
@@ -279,7 +279,7 @@ void __cdecl update_weather_emission(int weather_id)
             g_event_effect_state->target_background_green = 0.0f;
             g_event_effect_state->target_background_blue = -0.15f;
             if (T == 0) {
-                dispatch_indexed_event(104);
+                dispatch_indexed_event(SystemSoundWindWeather);
                 emit_weather_effect(101,0.0f,-120.0f,1,1);
             }
         } else {
@@ -299,7 +299,7 @@ void __cdecl update_weather_emission(int weather_id)
             if (T % 180u == 90) emit_weather_effect(154,static_cast<float>(R(640)+320.0),1980.0f,1,1);
             if (T % 180u == 135) emit_weather_effect(155,static_cast<float>(R(640)+320.0),1980.0f,-1,1);
         } else if (category == 0) {
-            if (T == 0) dispatch_indexed_event(104);
+            if (T == 0) dispatch_indexed_event(SystemSoundWindWeather);
             g_event_effect_state->target_background_red = -0.1f;
             g_event_effect_state->target_background_green = -0.1f;
             g_event_effect_state->target_background_blue = -0.1f;
@@ -325,7 +325,7 @@ void __cdecl update_weather_emission(int weather_id)
             if (T % 180u == 90) emit_weather_effect(154,static_cast<float>(R(640)+320.0),1980.0f,1,1);
             if (T % 180u == 135) emit_weather_effect(155,static_cast<float>(R(640)+320.0),1980.0f,-1,1);
         } else if (category == 0) {
-            if (T == 0) dispatch_indexed_event(104);
+            if (T == 0) dispatch_indexed_event(SystemSoundWindWeather);
             g_event_effect_state->target_background_red = 0.0f;
             g_event_effect_state->target_background_green = 0.0f;
             g_event_effect_state->target_background_blue = 0.0f;
@@ -379,7 +379,7 @@ void __cdecl update_weather_emission(int weather_id)
             if (T % 180u == 90) emit_weather_effect(154,static_cast<float>(R(640)+320.0),1980.0f,1,1);
             if (T % 180u == 135) emit_weather_effect(155,static_cast<float>(R(640)+320.0),1980.0f,-1,1);
         } else if (category == 0) {
-            if (T == 0) dispatch_indexed_event(104);
+            if (T == 0) dispatch_indexed_event(SystemSoundWindWeather);
             g_event_effect_state->target_background_red = -0.2f;
             g_event_effect_state->target_background_green = -0.2f;
             g_event_effect_state->target_background_blue = -0.2f;

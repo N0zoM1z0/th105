@@ -1,4 +1,5 @@
 // JP1.06a53A1D0: complete independently reviewed Character initializer.
+#include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -298,7 +299,7 @@ void Youmu::finalize_action()
 
     case FighterStoryEntrance:
         zero_velocity_acceleration();
-        dispatch_indexed_event_member(31);
+        dispatch_indexed_event_member(SystemSoundDash);
         velocity_x = 17.5f;
         work_short_0 = 0;
         velocity_y = 0;
@@ -307,7 +308,7 @@ void Youmu::finalize_action()
 
     case FighterStoryAltEntrance:
         zero_velocity_acceleration();
-        dispatch_indexed_event_member(31);
+        dispatch_indexed_event_member(SystemSoundDash);
         velocity_x = 17.5f;
         work_short_0 = 0;
         velocity_y = 0;

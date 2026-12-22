@@ -1,4 +1,5 @@
 // JP1.06a 0x477830, exact.
+#include "audio/IndexedSoundEvents.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/FighterCommandBits.hpp"
@@ -49,7 +50,7 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case FighterLand:
-        dispatch_indexed_event_member(30);
+        dispatch_indexed_event_member(SystemSoundLand);
         zero_velocity_acceleration();
         return;
 
@@ -184,7 +185,7 @@ void CharacterEx::initialize_common_action_entry()
         velocity_y = 0;
         acceleration_y = 0;
         publish_battle_layout_scalar(2.0f);
-        dispatch_indexed_event_member(22);
+        dispatch_indexed_event_member(SystemSoundImpact);
         rotation_z = 0;
         return;
 
@@ -206,7 +207,7 @@ void CharacterEx::initialize_common_action_entry()
         velocity_y = 0;
         acceleration_y = 0;
         publish_battle_layout_scalar(4.0f);
-        dispatch_indexed_event_member(22);
+        dispatch_indexed_event_member(SystemSoundImpact);
         emit_effect(38, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), DIR, 1);
         emit_effect(59, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), DIR, 1);
         rotation_z = 0;
@@ -691,7 +692,7 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case FighterStoryLand:
-        dispatch_indexed_event_member(30);
+        dispatch_indexed_event_member(SystemSoundLand);
         zero_velocity_acceleration();
         return;
 

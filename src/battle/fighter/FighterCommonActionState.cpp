@@ -1,3 +1,4 @@
+#include "audio/IndexedSoundEvents.hpp"
 #include <stddef.h>
 #include "battle/WeatherIds.hpp"
 #include <deque>
@@ -86,7 +87,7 @@ void CharacterEx::update_common_action_state()
           velocity_x = -velocity_x;
           work_short_1 = 1;
           publish_battle_layout_scalar(2.0f);
-          dispatch_indexed_event_member(0x16u);
+          dispatch_indexed_event_member(SystemSoundImpact);
         }
         if (advance_frame_and_dispatch())
           set_action(FighterStand);
@@ -228,7 +229,7 @@ void CharacterEx::update_common_action_state()
           position_y = 0.0;
           set_action(FighterGroundImpact);
           publish_battle_layout_scalar(2.0f);
-          dispatch_indexed_event_member(0x16u);
+          dispatch_indexed_event_member(SystemSoundImpact);
           break;
         }
         if (work_short_0 > 0)
@@ -255,7 +256,7 @@ void CharacterEx::update_common_action_state()
           position_y = 0.0;
           set_action(FighterGroundImpact);
           publish_battle_layout_scalar(2.0f);
-          dispatch_indexed_event_member(0x16u);
+          dispatch_indexed_event_member(SystemSoundImpact);
           break;
         }
         if (classify_fighter_x_boundary() && velocity_x < 0.0) {
@@ -275,7 +276,7 @@ void CharacterEx::update_common_action_state()
           position_y = 0.0;
           set_action(FighterGroundImpact);
           publish_battle_layout_scalar(5.0f);
-          dispatch_indexed_event_member(0x16u);
+          dispatch_indexed_event_member(SystemSoundImpact);
           break;
         }
         advance_frame_and_dispatch();
@@ -317,7 +318,7 @@ void CharacterEx::update_common_action_state()
           position_y = 0.0;
           set_action(FighterGroundImpact);
           publish_battle_layout_scalar(2.0f);
-          dispatch_indexed_event_member(0x16u);
+          dispatch_indexed_event_member(SystemSoundImpact);
         } else {
           advance_frame_and_dispatch();
         }
@@ -331,7 +332,7 @@ void CharacterEx::update_common_action_state()
           position_y = 0.0;
           set_action(FighterGroundImpact);
           publish_battle_layout_scalar(5.0f);
-          dispatch_indexed_event_member(0x16u);
+          dispatch_indexed_event_member(SystemSoundImpact);
           break;
         }
         if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
@@ -366,7 +367,7 @@ finish_common_action:
           rotation_z -= 30.0f;
         velocity_y -= acceleration_y;
         if ((unsigned char)has_crossed_stage_surface_while_descending()) {
-          dispatch_indexed_event_member(0x16u);
+          dispatch_indexed_event_member(SystemSoundImpact);
           work_short_0 = 100 * (int)velocity_x;
           work_short_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
@@ -390,7 +391,7 @@ finish_common_action:
         rotation_z -= 30.0f;
         velocity_y -= acceleration_y;
         if ((unsigned char)has_crossed_stage_surface_while_descending()) {
-          dispatch_indexed_event_member(0x16u);
+          dispatch_indexed_event_member(SystemSoundImpact);
           work_short_0 = 100 * (int)velocity_x;
           work_short_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
@@ -407,7 +408,7 @@ finish_common_action:
       case FighterWallBounce:
         velocity_y -= acceleration_y;
         if ((unsigned char)has_crossed_stage_surface_while_descending()) {
-          dispatch_indexed_event_member(0x16u);
+          dispatch_indexed_event_member(SystemSoundImpact);
           work_short_0 = 100 * (int)velocity_x;
           work_short_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
@@ -433,7 +434,7 @@ finish_common_action:
           position_y = 0.0;
           set_action(FighterGroundBounce);
           publish_battle_layout_scalar(5.0f);
-          dispatch_indexed_event_member(0x16u);
+          dispatch_indexed_event_member(SystemSoundImpact);
           break;
         }
         advance_frame_and_dispatch();
@@ -466,7 +467,7 @@ finish_common_action:
           rotation_z = 0.0;
           publish_battle_layout_scalar(2.0);
           reset_transform();
-          dispatch_indexed_event_member(0x16u);
+          dispatch_indexed_event_member(SystemSoundImpact);
         }
         else
         {
@@ -962,7 +963,7 @@ finish_common_action:
         if (advance_frame_and_dispatch())
           set_action(FighterStand);
         if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )
-          dispatch_indexed_event_member(0x38u);
+          dispatch_indexed_event_member(SystemSoundCardEffect);
         break;
       case FIGHTER_USE_HEALING_CARD:
         resolve_stage_surface_landing_transition();
@@ -975,7 +976,7 @@ finish_common_action:
         if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )
         {
           healing_card_frames = 250;
-          dispatch_indexed_event_member(0x38u);
+          dispatch_indexed_event_member(SystemSoundCardEffect);
         }
         break;
       case FIGHTER_USE_SPIRIT_REPAIR_CARD:
@@ -1006,7 +1007,7 @@ advance_spirit_repair:
             set_action(FighterStand);
           if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )
           {
-            dispatch_indexed_event_member(0x38u);
+            dispatch_indexed_event_member(SystemSoundCardEffect);
             spirit += FullSpiritCapacity;
             spirit_capacity = max_spirit;
             if (spirit >= spirit_capacity)
@@ -1125,7 +1126,7 @@ advance_spirit_repair:
         if ( sequence_index == 2
           && (velocity_y = velocity_y - acceleration_y, (unsigned char)has_crossed_stage_surface_while_descending()) )
         {
-          dispatch_indexed_event_member(0x1Eu);
+          dispatch_indexed_event_member(SystemSoundLand);
           select_sequence(3);
           position_y = stage_surface_height_at_x(this);
           zero_velocity_acceleration();
@@ -1149,7 +1150,7 @@ advance_spirit_repair:
           && sequence_index < 4
           && (velocity_y = velocity_y - acceleration_y, (unsigned char)has_crossed_stage_surface_while_descending()))
         {
-          dispatch_indexed_event_member(0x1Eu);
+          dispatch_indexed_event_member(SystemSoundLand);
           position_x = 800.0;facing = -1;
           select_sequence(4);
           position_y = stage_surface_height_at_x(this);
@@ -1173,7 +1174,7 @@ advance_spirit_repair:
           && sequence_index < 4
           && (velocity_y = velocity_y - acceleration_y, (unsigned char)has_crossed_stage_surface_while_descending()))
         {
-          dispatch_indexed_event_member(0x1Eu);
+          dispatch_indexed_event_member(SystemSoundLand);
           position_x = 480.0;facing = 1;
           select_sequence(4);
           position_y = stage_surface_height_at_x(this);

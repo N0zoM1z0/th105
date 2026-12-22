@@ -1,3 +1,4 @@
+#include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/collision/CollisionResults.hpp"
@@ -110,7 +111,7 @@ namespace th105 {
     pending_time_stop = 40; \
     continuous_time_stop_ticks = 0; \
     alternating_time_stop_ticks = 0; \
-    dispatch_indexed_event_member(23); \
+    dispatch_indexed_event_member(SystemSoundSpellDeclare); \
     emit_effect(115,x,y,static_cast<unsigned char>(facing),1); \
     dispatch_indexed_sequence_window(0,cost,60); \
     advance_secondary_event_effect_cycle(); \
@@ -403,7 +404,7 @@ namespace th105 {
                     velocity_x=15.0;
                     emit_effect(125,80*facing+position_x,position_y+80.0,static_cast<unsigned char>(facing),1);
                     emit_effect(126,position_x,position_y+80.0,static_cast<unsigned char>(facing),1);
-                    dispatch_indexed_event_member(31);
+                    dispatch_indexed_event_member(SystemSoundDash);
                 }
                 return;
             }
@@ -444,7 +445,7 @@ namespace th105 {
                     velocity_x=-30.0;
                     emit_effect(125,position_x,position_y+80.0,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1);
                     emit_effect(126,position_x,position_y+80.0,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1);
-                    dispatch_indexed_event_member(31);
+                    dispatch_indexed_event_member(SystemSoundDash);
                 }
                 return;
             }
@@ -468,7 +469,7 @@ namespace th105 {
                     acceleration_y=0.6f;
                     emit_effect(125,80*facing+position_x,position_y+110.0,static_cast<unsigned char>(facing),1);
                     emit_effect(126,position_x,position_y+110.0,static_cast<unsigned char>(facing),1);
-                    dispatch_indexed_event_member(31);
+                    dispatch_indexed_event_member(SystemSoundDash);
                 }
                 if(ENTRY(2))face_opponent_and_flip_horizontal_velocity();
                 return;
@@ -493,7 +494,7 @@ namespace th105 {
                         acceleration_y=0.6f;
                         emit_effect(125,position_x,position_y+120.0,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1);
                         emit_effect(126,position_x,position_y+120.0,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1);
-                        dispatch_indexed_event_member(31);
+                        dispatch_indexed_event_member(SystemSoundDash);
                     }
                     if(ENTRY(2))face_opponent_and_flip_horizontal_velocity();
                 }
@@ -615,7 +616,7 @@ namespace th105 {
                     set_action(FighterFall);
                     return;
                 }
-                if(ENTRY(1))dispatch_indexed_event_member(31);
+                if(ENTRY(1))dispatch_indexed_event_member(SystemSoundDash);
                 if(ENTRY(6)) {
                     set_action(FighterFall);
                     return;
@@ -835,7 +836,7 @@ namespace th105 {
                     velocity_x=7.5;
                     emit_effect(125,80*facing+position_x,position_y+80.0,static_cast<unsigned char>(facing),1);
                     emit_effect(126,position_x,position_y+80.0,static_cast<unsigned char>(facing),1);
-                    dispatch_indexed_event_member(31);
+                    dispatch_indexed_event_member(SystemSoundDash);
                 }
                 return;
             }
@@ -876,7 +877,7 @@ namespace th105 {
                     velocity_x=-30.0;
                     emit_effect(125,position_x,position_y+80.0,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1);
                     emit_effect(126,position_x,position_y+80.0,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1);
-                    dispatch_indexed_event_member(31);
+                    dispatch_indexed_event_member(SystemSoundDash);
                 }
                 return;
             }
@@ -900,7 +901,7 @@ namespace th105 {
                         acceleration_y=0.6f;
                         emit_effect(125,position_x,position_y+120.0,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1);
                         emit_effect(126,position_x,position_y+120.0,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1);
-                        dispatch_indexed_event_member(31);
+                        dispatch_indexed_event_member(SystemSoundDash);
                     }
                     if(ENTRY(2))face_opponent_and_flip_horizontal_velocity();
                 }
@@ -926,7 +927,7 @@ namespace th105 {
                     acceleration_y=0.6f;
                     emit_effect(125,80*facing+position_x,position_y+110.0,static_cast<unsigned char>(facing),1);
                     emit_effect(126,position_x,position_y+110.0,static_cast<unsigned char>(facing),1);
-                    dispatch_indexed_event_member(31);
+                    dispatch_indexed_event_member(SystemSoundDash);
                 }
                 if(ENTRY(2))face_opponent_and_flip_horizontal_velocity();
                 return;
@@ -944,7 +945,7 @@ namespace th105 {
                 }
                 ADVANCE_TO(0);
                 if(!frame_timer&&frame_index==3) {
-                    dispatch_indexed_event_member(27);
+                    dispatch_indexed_event_member(SystemSoundSwingLight);
                     carry_dash_momentum=0;
                 }
                 return;
@@ -968,7 +969,7 @@ namespace th105 {
                 }
                 if(sequence_index<2) {
                     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                        dispatch_indexed_event_member(29);
+                        dispatch_indexed_event_member(SystemSoundSwingHeavy);
                         position_y=stage_surface_height_at_x(this);
                         zero_velocity_acceleration();
                         select_sequence(2);
@@ -976,11 +977,11 @@ namespace th105 {
                     }
                 }
                 else if(sequence_index==3&&static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                    dispatch_indexed_event_member(29);
+                    dispatch_indexed_event_member(SystemSoundSwingHeavy);
                     position_y=stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
                     select_sequence(4);
-                    dispatch_indexed_event_member(22);
+                    dispatch_indexed_event_member(SystemSoundImpact);
                     publish_battle_layout_scalar(2.0f);
                     emit_effect(58,135*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
                     return;
@@ -1008,7 +1009,7 @@ namespace th105 {
                     }
                 }
                 ADVANCE_TO(2);
-                if(!frame_timer&&frame_index==4)dispatch_indexed_event_member(28);
+                if(!frame_timer&&frame_index==4)dispatch_indexed_event_member(SystemSoundSwingMedium);
                 return;
             }
             case FighterAttack3A:
@@ -1069,7 +1070,7 @@ namespace th105 {
                             request, 3);
                     }
                     if(!frame_timer) {
-                        if(frame_index==2)dispatch_indexed_event_member(29);
+                        if(frame_index==2)dispatch_indexed_event_member(SystemSoundSwingHeavy);
                         if(!frame_timer&&frame_index==4)attack_state.collision_result=0;
                     }
                 }
@@ -1083,7 +1084,7 @@ namespace th105 {
                                                    request, 3);
                 }
                 if(frame_timer)return;
-                if(frame_index==2)dispatch_indexed_event_member(29);
+                if(frame_index==2)dispatch_indexed_event_member(SystemSoundSwingHeavy);
                 if(!frame_timer&&frame_index==4)attack_state.collision_result=0;
                 return;
             }
@@ -1096,14 +1097,14 @@ namespace th105 {
                     if(velocity_x<0.0)velocity_x=0.0;
                 }
                 ADVANCE_TO(0);
-                if(!frame_timer&&frame_index==3)dispatch_indexed_event_member(28);
+                if(!frame_timer&&frame_index==3)dispatch_indexed_event_member(SystemSoundSwingMedium);
                 return;
             }
             case FighterAirAttackA:
             {
                 FALL_LAND();
                 ADVANCE_TO(9);
-                if(!frame_timer&&frame_index==5)dispatch_indexed_event_member(28);
+                if(!frame_timer&&frame_index==5)dispatch_indexed_event_member(SystemSoundSwingMedium);
                 return;
             }
             case FighterAirAttack6A:
@@ -1115,7 +1116,7 @@ namespace th105 {
                     set_action(FighterFall);
                     return;
                 }
-                if((sequence_index==0&&frame_timer==0&&frame_index==2))dispatch_indexed_event_member(29);
+                if((sequence_index==0&&frame_timer==0&&frame_index==2))dispatch_indexed_event_member(SystemSoundSwingHeavy);
                 return;
             }
             case FighterAirAttack2A:
@@ -1129,7 +1130,7 @@ namespace th105 {
                 }
                 if(sequence_index||frame_timer)return;
                 if(frame_index==6) {
-                    dispatch_indexed_event_member(28);
+                    dispatch_indexed_event_member(SystemSoundSwingMedium);
                     float request[3]= {
                         0.0f,0.0f,0.0f
                     };
@@ -1163,7 +1164,7 @@ namespace th105 {
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                 }
-                if(!frame_timer&&frame_index==5)dispatch_indexed_event_member(29);
+                if(!frame_timer&&frame_index==5)dispatch_indexed_event_member(SystemSoundSwingHeavy);
                 return;
             }
             case FighterAirDiveAttack:
@@ -1174,7 +1175,7 @@ namespace th105 {
                 }
                 if(sequence_index==1) {
                     if(!sequence_time)velocity_x=15.0;
-                    if(!(sequence_time%8))dispatch_indexed_event_member(27);
+                    if(!(sequence_time%8))dispatch_indexed_event_member(SystemSoundSwingLight);
                     if(attack_state.collision_result&&++work_short_0>5) {
                         attack_state.collision_result=0;
                         work_short_0=0;
@@ -1207,7 +1208,7 @@ namespace th105 {
                 }
                 ADVANCE_TO(0);
                 if(!frame_timer&&frame_index==2) {
-                    dispatch_indexed_event_member(28);
+                    dispatch_indexed_event_member(SystemSoundSwingMedium);
                     carry_dash_momentum=0;
                 }
                 return;
@@ -1235,7 +1236,7 @@ namespace th105 {
                 }
                 if(!frame_timer&&frame_index==4) {
                     velocity_x=5.0;
-                    dispatch_indexed_event_member(28);
+                    dispatch_indexed_event_member(SystemSoundSwingMedium);
                 }
                 return;
             }
@@ -1247,7 +1248,7 @@ namespace th105 {
                 if(velocity_x<0.0)velocity_x=0.0;
                 ADVANCE_TO(0);
                 if(!frame_timer&&frame_index==3) {
-                    dispatch_indexed_event_member(29);
+                    dispatch_indexed_event_member(SystemSoundSwingHeavy);
                     carry_dash_momentum=0;
                 }
                 return;
@@ -1625,7 +1626,7 @@ namespace th105 {
                 if(attack_state.collision_result)work_short_0=1;
                 ADVANCE_TO(0);
                 if(sequence_index||frame_timer)return;
-                if(frame_index==2)dispatch_indexed_event_member(29);
+                if(frame_index==2)dispatch_indexed_event_member(SystemSoundSwingHeavy);
                 if(frame_timer)return;
                 if(frame_index==4)attack_state.collision_result=0;
                 if(frame_timer)return;
@@ -1974,7 +1975,7 @@ namespace th105 {
                 if(velocity_x<0.0)velocity_x=0.0;
                 ADVANCE_TO(0);
                 if(!frame_timer&&frame_index==4) {
-                    dispatch_indexed_event_member(29);
+                    dispatch_indexed_event_member(SystemSoundSwingHeavy);
                     velocity_x=20.0;
                     carry_dash_momentum=0;
                 }
@@ -4272,7 +4273,7 @@ namespace th105 {
                 if(sequence_time)return;
                 if(!frame_timer&&!frame_index&&sequence_index==2) {
                     pending_time_stop=40;
-                    dispatch_indexed_event_member(23);
+                    dispatch_indexed_event_member(SystemSoundSpellDeclare);
                     emit_effect(115,26*facing+position_x,position_y+88.0,static_cast<unsigned char>(facing),1);
                     dispatch_indexed_sequence_window(0,4,60);
                     continuous_time_stop_ticks = 0;
@@ -4379,7 +4380,7 @@ namespace th105 {
                 resolve_stage_surface_landing_transition();
                 ADVANCE_TO(0);
                 if(!(sequence_index==0&&frame_timer==0&&frame_index==8))return;
-                dispatch_indexed_event_member(55);
+                dispatch_indexed_event_member(SystemSoundSpiritualStrike);
                 emit_effect(140,position_x,position_y+100.0,static_cast<unsigned char>(facing),1);
                 emit_effect(140,position_x,position_y+100.0,static_cast<unsigned char>(facing),1);
                 emit_effect(140,position_x,position_y+100.0,static_cast<unsigned char>(facing),1);
@@ -4394,7 +4395,7 @@ namespace th105 {
                 if(velocity_x<0.0)velocity_x=0.0;
                 ADVANCE_TO(0);
                 if(!frame_timer&&frame_index==3) {
-                    dispatch_indexed_event_member(29);
+                    dispatch_indexed_event_member(SystemSoundSwingHeavy);
                     carry_dash_momentum=0;
                 }
                 return;
@@ -4413,7 +4414,7 @@ namespace th105 {
                     velocity_x=15.0;
                     emit_effect(125,80*facing+position_x,position_y+80.0,static_cast<unsigned char>(facing),1);
                     emit_effect(126,position_x,position_y+80.0,static_cast<unsigned char>(facing),1);
-                    dispatch_indexed_event_member(31);
+                    dispatch_indexed_event_member(SystemSoundDash);
                 }
                 if(sequence_index==1) {
                     if(!(sequence_time%5)) {
@@ -4459,7 +4460,7 @@ namespace th105 {
                     velocity_y=4.0;
                     emit_effect(125,position_x,position_y+80.0,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1);
                     emit_effect(126,position_x,position_y+80.0,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1);
-                    dispatch_indexed_event_member(31);
+                    dispatch_indexed_event_member(SystemSoundDash);
                 }
                 return;
             }
@@ -5204,7 +5205,7 @@ namespace th105 {
                 cpu_input_plan=CPU_PLAN_UNSELECTED;
                 control_delay=0;
                 cpu_combo_roll=0;
-                dispatch_indexed_event_member(23);
+                dispatch_indexed_event_member(SystemSoundSpellDeclare);
                 return;
             }
             case FighterStoryEntranceLeap:
@@ -5212,7 +5213,7 @@ namespace th105 {
                 if(!sequence_index) {
                     velocity_y-=static_cast<double>(0.3f);
                     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                        dispatch_indexed_event_member(30);
+                        dispatch_indexed_event_member(SystemSoundLand);
                         select_sequence(1);
                         position_y=stage_surface_height_at_x(this);
                         zero_velocity_acceleration();
@@ -5227,7 +5228,7 @@ namespace th105 {
                 if(sequence_index<3) {
                     velocity_y-=acceleration_y;
                     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                        dispatch_indexed_event_member(30);
+                        dispatch_indexed_event_member(SystemSoundLand);
                         select_sequence(3);
                         position_x=480.0f;
                         position_y=stage_surface_height_at_x(this);

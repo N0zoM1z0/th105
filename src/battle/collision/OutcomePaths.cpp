@@ -1,3 +1,4 @@
+#include "audio/IndexedSoundEvents.hpp"
 #include "Collision.hpp"
 #include "battle/collision/CollisionResults.hpp"
 
@@ -74,7 +75,7 @@ bool CBattleManagerBase::apply_matched_guard(
             (adjusted_amount / 2) * candidate->attack_state.credited_fighter->card_gauge_drain_fraction);
     }
     update_fighter_facing_from_other_x(fighter);
-    dispatch_indexed_event(0x14);
+    dispatch_indexed_event(SystemSoundGuard);
     emit_effect_at_collision_center(0x32, fighter->facing);
     reset_collision_extents();
     return false;
@@ -138,7 +139,7 @@ bool CBattleManagerBase::apply_wrong_stance_guard(
             candidate->attack_state.credited_fighter->card_gauge_drain_fraction);
     }
     update_fighter_facing_from_other_x(fighter);
-    dispatch_indexed_event(0x15);
+    dispatch_indexed_event(SystemSoundWrongStanceGuard);
     emit_effect_at_collision_center(0x33, fighter->facing);
     reset_collision_extents();
     return false;

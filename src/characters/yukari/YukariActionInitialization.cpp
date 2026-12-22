@@ -1,4 +1,5 @@
 // JP1.06a58A4F0: complete target-reviewed action initialization.
+#include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -82,7 +83,7 @@ void Yukari::finalize_action()
         velocity_y = 0;
         acceleration_y = 0;
         publish_battle_layout_scalar(6.0f);
-        dispatch_indexed_event_member(22);
+        dispatch_indexed_event_member(SystemSoundImpact);
         rotation_z = 0;
         return;
 
@@ -107,7 +108,7 @@ void Yukari::finalize_action()
         velocity_y = 0;
         acceleration_y = 0;
         publish_battle_layout_scalar(4.0f);
-        dispatch_indexed_event_member(22);
+        dispatch_indexed_event_member(SystemSoundImpact);
         emit_effect(38, static_cast<float>(position_x - facing * 50),
                     static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         emit_effect(59, static_cast<float>(position_x - facing * 50),
@@ -167,7 +168,7 @@ void Yukari::finalize_action()
             set_action(FighterStand);
         }
         if (frame_timer == 0 && frame_index == 3) {
-            dispatch_indexed_event_member(27);
+            dispatch_indexed_event_member(SystemSoundSwingLight);
             carry_dash_momentum = 0;
         }
         return;

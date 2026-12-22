@@ -1,4 +1,5 @@
 // JP 1.06a Reimu action initializer at 0x491C40.
+#include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -34,7 +35,7 @@ void Reimu::finalize_action()
   emit_effect(59,static_cast<float>(position_x-facing*50),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
   center_x=default_center_x;center_y=default_center_y;
   acceleration_y=velocity_y=velocity_x=0;
-  publish_battle_layout_scalar(6.0f);dispatch_indexed_event_member(22);rotation_z=0;return;
+  publish_battle_layout_scalar(6.0f);dispatch_indexed_event_member(SystemSoundImpact);rotation_z=0;return;
  case FighterAirHitSpinning:
   default_center_x=0;velocity_x=-attack_state.hit_velocity_x;default_center_y=85;
   velocity_y=attack_state.hit_velocity_y;acceleration_y=0.8f;center_x=0;center_y=85.0f;rotation_z=0;return;
@@ -42,7 +43,7 @@ void Reimu::finalize_action()
   advance_secondary_event_effect_cycle();
   for(int i=0;i<5;++i)emit_effect(201,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
   ++work_short_0;acceleration_y=velocity_y=velocity_x=0;
-  publish_battle_layout_scalar(4.0f);dispatch_indexed_event_member(22);
+  publish_battle_layout_scalar(4.0f);dispatch_indexed_event_member(SystemSoundImpact);
   emit_effect(38,static_cast<float>(position_x-facing*50),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
   emit_effect(59,static_cast<float>(position_x-facing*50),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
   rotation_z=0;return;
@@ -265,12 +266,18 @@ void Reimu::finalize_action()
      return;
  case ReimuSpellOnmyouHougyoku:
   work_short_4=work_short_1=work_short_0=0;attack_state.collision_result=th105::CollisionHitConfirm;zero_velocity_acceleration();
-  dispatch_indexed_sequence_window(0,2,60);advance_secondary_event_effect_cycle();pending_time_stop=40;dispatch_indexed_event_member(23);
+  dispatch_indexed_sequence_window(0, 2, 60);
+  advance_secondary_event_effect_cycle();
+  pending_time_stop = 40;
+  dispatch_indexed_event_member(SystemSoundSpellDeclare);
   emit_effect(115,static_cast<float>(facing*24+position_x),static_cast<float>(position_y+144.0),static_cast<unsigned char>(facing),1);
   orb_charge_locked=1;return;
  case ReimuSpellOnmyouKishinGyoku:
   work_short_1=work_short_0=0;attack_state.collision_result=th105::CollisionHitConfirm;zero_velocity_acceleration();
-  dispatch_indexed_sequence_window(0,4,60);advance_secondary_event_effect_cycle();pending_time_stop=40;dispatch_indexed_event_member(23);
+  dispatch_indexed_sequence_window(0, 4, 60);
+  advance_secondary_event_effect_cycle();
+  pending_time_stop = 40;
+  dispatch_indexed_event_member(SystemSoundSpellDeclare);
   emit_effect(115,static_cast<float>(facing*24+position_x),static_cast<float>(position_y+144.0),static_cast<unsigned char>(facing),1);
   orb_charge_locked=1;return;
  case FighterSpellActionFirst + 12:
@@ -335,7 +342,7 @@ void Reimu::finalize_action()
  case FighterStoryEntrance:work_short_0=0;return;
  case ReimuKyoukaiMikoPattern:
   zero_velocity_acceleration();work_short_0=0;set_story_card_banner(-1);story_spell_result_eligible=1;
-  publish_texture_state(6,-1);restore_health_to_max();dispatch_indexed_event_member(23);return;
+  publish_texture_state(6,-1);restore_health_to_max();dispatch_indexed_event_member(SystemSoundSpellDeclare);return;
  case FighterStoryAltEntrance:
   zero_velocity_acceleration();velocity_x=12.0f;work_short_0=0;velocity_y=0;acceleration_y=0.5f;return;
  default:initialize_common_action_entry();return;

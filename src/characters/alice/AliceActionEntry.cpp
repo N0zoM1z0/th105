@@ -1,3 +1,4 @@
+#include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/collision/CollisionResults.hpp"
@@ -355,7 +356,7 @@ void Alice::finalize_action()
 
             case FighterStoryEntrance:
                 zero_velocity_acceleration();
-                dispatch_indexed_event_member(31);
+                dispatch_indexed_event_member(SystemSoundDash);
                 velocity_x = 12.0f;
                 work_short_0 = 0;
                 velocity_y = 0.0f;
@@ -367,7 +368,7 @@ void Alice::finalize_action()
             }
         } else if (action == FighterStoryAltEntrance) {
             zero_velocity_acceleration();
-            dispatch_indexed_event_member(31);
+            dispatch_indexed_event_member(SystemSoundDash);
             velocity_x = 12.0f;
             work_short_0 = 0;
             velocity_y = 0.0f;
