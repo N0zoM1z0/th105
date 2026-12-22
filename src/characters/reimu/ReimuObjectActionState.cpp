@@ -1827,7 +1827,7 @@ advance_and_retire_on_completion:
                     owner_character->sequence_index > 1) ||
                     owner_character->current_action != ReimuSpellOnmyouHougyoku ||
                     attack_state.remaining_hits == 0) {
-                owner_character->work_short_4 = 1;
+                owner_character->flag_4 = 1;
                 scale_x = 3.0f;
                 scale_y = 3.0f;
                 select_sequence(2);
@@ -2710,7 +2710,7 @@ advance_and_retire_on_completion:
                 spawn_params[SpawnParamSpeed] * static_cast<float>(facing) + owner_character->position_x);
             position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
                 spawn_params[SpawnParamSpeed] * static_cast<double>(0.2f) + (owner_character->position_y + 100.0));
-            if (owner_character->work_short_0 == 1) {
+            if (owner_character->flag_0 == 1) {
                 float copied[4];
                 copied[0] = 0.0f;
                 copied[1] = 0.75f;
@@ -3325,12 +3325,12 @@ advance_and_retire_on_completion:
                 scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
                 scale_y = scale_x;
                 this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
-                if (owner_character->work_short_3 == 0) {
+                if (owner_character->delay_3 == 0) {
                     sequence_time = 0;
                     state_0 = 1;
                 }
             }
-            if (state_0 == 1 && owner_character->work_short_4 == 0) {
+            if (state_0 == 1 && owner_character->state_4 == 0) {
                 // Four packets remain alive through the shared second spawn/wave.
                 float mode0_packet[3], mode1_packet[3];
                 float mode2_packet[3], mode3_packet[3];
@@ -3506,12 +3506,12 @@ advance_and_retire_on_completion:
                 scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
                 scale_y = scale_x;
                 this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
-                if (owner_character->work_short_3 == 0) {
+                if (owner_character->delay_3 == 0) {
                     sequence_time = 0;
                     state_0 = 1;
                 }
             }
-            if (state_0 == 1 && owner_character->work_short_4 == 1) {
+            if (state_0 == 1 && owner_character->state_4 == 1) {
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:
                     if (sequence_time % 135 == 0) {
@@ -3711,12 +3711,12 @@ advance_and_retire_on_completion:
                 scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
                 scale_y = scale_x;
                 this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
-                if (owner_character->work_short_3 == 0) {
+                if (owner_character->delay_3 == 0) {
                     sequence_time = 0;
                     state_0 = 1;
                 }
             }
-            if (state_0 == 1 && owner_character->work_short_4 == 2) {
+            if (state_0 == 1 && owner_character->state_4 == 2) {
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:
                     if (sequence_time % 170 == 0) {
@@ -3946,12 +3946,12 @@ advance_and_retire_on_completion:
                 scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
                 scale_y = scale_x;
                 this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
-                if (owner_character->work_short_3 == 0) {
+                if (owner_character->delay_3 == 0) {
                     sequence_time = 0;
                     state_0 = 1;
                 }
             }
-            if (state_0 == 1 && owner_character->work_short_4 == 3) {
+            if (state_0 == 1 && owner_character->state_4 == 3) {
                 if (shake_1 > 0) {
                     if (shake_1 % 2 == 0) {
                         float copied[3] = {this->work_float_1, 4.0f, 6.0f};

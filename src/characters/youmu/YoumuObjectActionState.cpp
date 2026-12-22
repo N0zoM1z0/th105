@@ -986,7 +986,7 @@ void YoumuObject::update_action()
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
     }
-    if(flag_2==0 && owner_character->current_action==YoumuTennyoGaeshiPattern && owner_character->work_short_0==1) {
+    if(flag_2==0 && owner_character->current_action==YoumuTennyoGaeshiPattern && owner_character->flag_0==1) {
      flag_2=1;
      float x=static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading])*(scale_x*300.0)*facing+position_x);
      float y=static_cast<float>(scale_x*300.0*lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading])+position_y);

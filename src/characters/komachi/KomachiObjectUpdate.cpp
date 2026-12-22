@@ -480,7 +480,7 @@ void KomachiObject::update_action() {
                 if ((owner_character->current_action <= FighterSkillSlot3First - 1 ||
                      (owner_character->current_action >= KomachiSkillMugenNoMichi &&
                       owner_character->current_action != KomachiSoulGamePatternA + 1)) ||
-                    owner_character->work_short_4 == 1) {
+                    owner_character->flag_4 == 1) {
                     state_0 = 2;
                     return;
                 }
@@ -915,7 +915,7 @@ void KomachiObject::update_action() {
                 if (square_float_value(dx) + square_float_value(dy) <= 100.0) {
                     position_x = attack_state.opponent->position_x;
                     position_y = attack_state.opponent->position_y + 100.0;
-                    if (owner_character->work_short_0 == 0) owner_character->work_short_0 = 1;
+                    if (owner_character->state_0 == 0) owner_character->state_0 = 1;
                     RETIRE();
                 }
                 STEP();
@@ -1553,7 +1553,7 @@ void KomachiObject::update_action() {
             }
             if (state_0 <= 1) {
                 SCALE(scale_x + AS_DOUBLE(0.005f));
-                if (owner_character->current_action != KomachiSoulGamePatternB || owner_character->work_short_4 == 1) {
+                if (owner_character->current_action != KomachiSoulGamePatternB || owner_character->flag_4 == 1) {
                     state_0 = 2;
                     return;
                 }

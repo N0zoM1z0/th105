@@ -1381,7 +1381,7 @@ void RemiliaObject::update_action() {
                 scale_y = (1.0f - ease_0) * AS_DOUBLE(0.8f) + AS_DOUBLE(0.2f);
                 ease_0 *= AS_DOUBLE(0.95f);
                 if (owner_character->attack_state.health <= 0) flag_0 = 1;
-                if (owner_character->work_short_0 == 2) {
+                if (owner_character->state_0 == 2) {
                     flag_0 = 1;
                     float payload[3];
                     payload[0] = spawn_params[SpawnParamHeading];
@@ -1483,7 +1483,7 @@ void RemiliaObject::update_action() {
         case 7:
             scale_y = scale_x = static_cast<float>(1.0f - ease_0);
             ease_0 *= AS_DOUBLE(0.95f);
-            if (owner_character->work_short_0 != 1 || owner_character->current_action != RemiliaRemiliaStalkerFollowUp) flag_0 = 1;
+            if (owner_character->state_0 != 1 || owner_character->current_action != RemiliaRemiliaStalkerFollowUp) flag_0 = 1;
             if (flag_0 == 0) {
                 if (color_alpha <= 235) color_alpha += 20;
                 else color_alpha = 255;

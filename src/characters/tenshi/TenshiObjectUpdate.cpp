@@ -2247,13 +2247,13 @@ void TenshiObject::update_action()
                 return;
             }
             position_relative_to_owner_offsets(58, 107);
-            if (owner_character->work_short_4 == 1 && sequence_time%2 == 0) {
+            if (owner_character->state_4 == 1 && sequence_time%2 == 0) {
                 PACKET(story_scarlet_weather_rhapsody_params, RANDOM_FLOAT(360), RANDOM_FLOAT(600)+100.0, 1);
                 spawn_parented_related_object(
                     TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     story_scarlet_weather_rhapsody_params, 3);
             }
-            if (owner_character->work_short_4 == 2 && owner_character->work_short_1 == 0) {
+            if (owner_character->state_4 == 2 && owner_character->work_short_1 == 0) {
                 owner_character->work_short_1 = 1;
                 sequence_time = 0;
                 flag_0 = 0;
@@ -2278,7 +2278,7 @@ void TenshiObject::update_action()
                     story_scarlet_weather_rhapsody_params_7,
                     4);
             }
-            if (owner_character->work_short_4 == 3 && owner_character->work_short_1 == 0) {
+            if (owner_character->state_4 == 3 && owner_character->work_short_1 == 0) {
                 owner_character->work_short_1 = 1;
                 sequence_time = 0;
                 flag_0 = 0;
@@ -2309,7 +2309,7 @@ void TenshiObject::update_action()
                     5);
                 owner_character->dispatch_character_wave_handle(13);
             }
-            if (owner_character->work_short_4 == 4) {
+            if (owner_character->state_4 == 4) {
                 switch (g_battle_difficulty) {
                 case DifficultyNormal:
                     turn_heading_toward_related(0, 0.5f, 100);
@@ -2338,7 +2338,7 @@ void TenshiObject::update_action()
                 SPAWN(TenshiStoryObjectScarletWeatherRhapsody, 1, story_scarlet_weather_rhapsody_params_2);
                 fan_2 = 10;
             }
-            if (owner_character->work_short_4 == 5) {
+            if (owner_character->state_4 == 5) {
                 turn_heading_toward_related(0, 0.2f, 100);
                 if (owner_character->work_short_1 == 0) {
                     owner_character->work_short_1 = 1;
@@ -2350,7 +2350,7 @@ void TenshiObject::update_action()
                                                   3);
                 }
             }
-            if (owner_character->work_short_4 == 6) {
+            if (owner_character->state_4 == 6) {
                 turn_heading_toward_related(0, 0.2f, 100);
                 if (owner_character->work_short_1 == 0) {
                     owner_character->work_short_1 = 1;
@@ -2416,7 +2416,7 @@ void TenshiObject::update_action()
             count_projectile_graze(2);
             if (attack_state.collision_result != 0 ||
                 position_y <= stage_surface_height_at_x(this) ||
-                owner_character->attack_state.health <= 0 || owner_character->work_float_4 > 0.0) {
+                owner_character->attack_state.health <= 0 || owner_character->remaining_4 > 0.0) {
                 PACKET(story_scarlet_weather_rhapsody_params_burst, 0, 0, 3);
                 SPAWN(TenshiStoryObjectScarletWeatherRhapsody, 1, story_scarlet_weather_rhapsody_params_burst);
                 story_scarlet_weather_rhapsody_params_burst[2] = 5;
@@ -2468,7 +2468,7 @@ void TenshiObject::update_action()
             if (parent_object->frame_index >= 2) SCALE(scale_x*AS_DOUBLE(0.98f));
             break;
         case 7:
-            if (frame_index <= 1 && (owner_character->attack_state.health <= 0 || owner_character->work_float_4 > 0.0)) {
+            if (frame_index <= 1 && (owner_character->attack_state.health <= 0 || owner_character->remaining_4 > 0.0)) {
                 attack_state.remaining_hits = 0;
                 set_sequence_frame(2);
                 return;
@@ -2516,7 +2516,7 @@ void TenshiObject::update_action()
             }
             if (flag_0 == 0) {
                 if (owner_character->attack_state.health <= 0 ||
-                    owner_character->work_float_4 > 0.0 ||
+                    owner_character->remaining_4 > 0.0 ||
                     static_cast<double>(sequence_time) > spawn_params[SpawnParamSpeed]) {
                     flag_0 = 1;
                     return;

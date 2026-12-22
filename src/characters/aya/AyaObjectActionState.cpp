@@ -1646,13 +1646,13 @@ void AyaObject::update_action()
             }
             if (!(position_x >= 2000.0f || position_x <= -720.0f)) goto aya_story_sarutahiko_guidance_advance;
             // 61DC18..61DC64 reloads owner after each state publication.
-            if (!owner_character->work_short_0) {
-                owner_character->work_short_0 = 1;
+            if (!owner_character->state_0) {
+                owner_character->state_0 = 1;
                 if (g_battle_difficulty == DifficultyEasy || g_battle_difficulty == DifficultyNormal)
-                    owner_character->work_short_0 = 3;
+                    owner_character->state_0 = 3;
             }
-            if (owner_character->work_short_0 == 2)
-                owner_character->work_short_0 = 3;
+            if (owner_character->state_0 == 2)
+                owner_character->state_0 = 3;
             retire(); return;
         }
         case 1:
@@ -1694,7 +1694,7 @@ aya_story_sarutahiko_guidance_advance:
             position_x = static_cast<float>(static_cast<double>(facing) * velocity_x + position_x);
             position_y = static_cast<float>(position_y - velocity_y);
             velocity_x = static_cast<float>(velocity_x - 0.75); if (velocity_x < 10.0f) velocity_x = 10.0f;
-            if (sequence_time >= 20) { owner_character->work_short_0 = 1; retire(); return; }
+            if (sequence_time >= 20) { owner_character->state_0 = 1; retire(); return; }
             goto aya_story_sarutahiko_guidance_advance;
         }
         default: goto aya_story_sarutahiko_guidance_advance;

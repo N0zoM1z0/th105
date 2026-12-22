@@ -1710,7 +1710,7 @@ case MarisaObjectDragonMeteor: {
             (owner_character->sequence_index != 3 && owner_character->sequence_index != 2))
             next_sequence_block();
         if(sequence_time>90) next_sequence_block();
-        rotation_z=owner_character->work_float_0;
+        rotation_z=owner_character->aim_0;
     }
     if(sequence_index==1) {
         scale_y*=0.75;scale_x+=0.2f;
@@ -1726,7 +1726,7 @@ case MarisaObjectDragonMeteor: {
             (owner_character->sequence_index != 3 && owner_character->sequence_index != 2))
             next_sequence_block();
         if(sequence_time>70) next_sequence_block();
-        rotation_z=owner_character->work_float_0;
+        rotation_z=owner_character->aim_0;
     }
     if(sequence_index==3) {
         scale_y-=0.01f;scale_x-=0.01f;
@@ -1903,7 +1903,7 @@ case MarisaObjectBlazingStar: {
                 owner_character->current_action == MarisaSpellBlazingStar)
                 owner_character->velocity_x = 80.0f;
         }
-        if(position_x>2000.0 || position_x<-720.0f) {retire();owner_character->work_short_0=1;return;}
+        if(position_x>2000.0 || position_x<-720.0f) {retire();owner_character->flag_0=1;return;}
     }
     if(sequence_index==4) {
         velocity_x=80.0f;velocity_y=0.0f;
@@ -2511,8 +2511,8 @@ case MarisaStoryObjectOrrerysUniverse: {
         if(owner_character->current_action==MarisaOrrerysUniversePattern) {
             if(owner_character->sequence_index>=2 && owner_character->sequence_index<=4) count_0=0;
 
-            if(owner_character->sequence_index==5 && owner_character->work_short_4==1 && owner_character->work_short_3==sequence_index+1) {
-                owner_character->work_short_3=0;WAVE(0);
+            if(owner_character->sequence_index==5 && owner_character->flag_4==1 && owner_character->random_3==sequence_index+1) {
+                owner_character->random_3=0;WAVE(0);
                 float packet[3];
                 packet[0] =
                     -atan2_degrees(attack_state.opponent->position_y - owner_character->position_y,
@@ -2534,7 +2534,7 @@ case MarisaStoryObjectOrrerysUniverse: {
                                                 packet, 3);
             }
 
-            if(owner_character->sequence_index==6 && owner_character->work_short_4==1 && sequence_time%5==0) {
+            if(owner_character->sequence_index==6 && owner_character->flag_4==1 && sequence_time%5==0) {
                 ++count_0;WAVE(0);
                 float packet[3]={spawn_params[SpawnParamHeading]+owner_character->work_float_0,4.0f,static_cast<float>((count_0%4)+11.0)};
                 spawn_parented_related_object(MarisaStoryObjectOrrerysUniverse, position_x, position_y,
@@ -2546,7 +2546,7 @@ case MarisaStoryObjectOrrerysUniverse: {
                                                 packet, 3);
             }
 
-            if(owner_character->sequence_index==7 && owner_character->work_short_4==1 && count_0==0) {
+            if(owner_character->sequence_index==7 && owner_character->flag_4==1 && count_0==0) {
                 count_0=1;if(sequence_index==0) WAVE(10);
                 float packet[3]={spawn_params[SpawnParamHeading]+owner_character->work_float_0,0.0f,19.0f};
                 spawn_parented_related_object(MarisaStoryObjectOrrerysUniverse, position_x, position_y,
@@ -2621,7 +2621,7 @@ case MarisaStoryObjectOrrerysUniverse: {
         if(count_0==0) {
 
             if(owner_character->attack_state.health<=0) {count_0=1;attack_state.remaining_hits=0;return;}
-            if (owner_character->work_short_4 == 0 || owner_character->current_action != MarisaOrrerysUniversePattern ||
+            if (owner_character->flag_4 == 0 || owner_character->current_action != MarisaOrrerysUniversePattern ||
                 owner_character->sequence_index != 7) {
                 count_0 = 1;
                 attack_state.remaining_hits = 0;
@@ -2652,7 +2652,7 @@ case MarisaStoryObjectOrrerysUniverse: {
             scale_y = scale_x;
             if(color_alpha<=245) color_alpha+=10;else color_alpha=255;
 
-            if (owner_character->attack_state.health <= 0 || owner_character->work_short_4 == 0 ||
+            if (owner_character->attack_state.health <= 0 || owner_character->flag_4 == 0 ||
                 owner_character->current_action != MarisaOrrerysUniversePattern || owner_character->sequence_index != 7) {
                 count_0 = 1;
                 return;

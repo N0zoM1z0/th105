@@ -1342,11 +1342,11 @@ void SuikaObject::update_action()
                 {
                 position_x =
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) *
-                                           owner_character->work_float_0 +
+                                           owner_character->distance_0 +
                                        owner_character->position_x);
                 position_y =
                     static_cast<float>(lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) *
-                                           owner_character->work_float_0 +
+                                           owner_character->distance_0 +
                                        owner_character->position_y + 100.0);
                 if (sequence_time % 8 == 0) {
                     float packet[3];
@@ -1357,7 +1357,7 @@ void SuikaObject::update_action()
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
                 }
-                    if (owner_character->work_float_0 <= 0.0f) {
+                    if (owner_character->distance_0 <= 0.0f) {
                         retire();
                         return;
                     }
@@ -2072,7 +2072,7 @@ void SuikaObject::update_action()
                                     position_x = owner_character->position_x-7*facing;
                                     position_y = static_cast<float>(owner_character->position_y+155.0);
                                 }
-                                if (sequence_time%3 == 0 && owner_character->work_short_0 <= 50) {
+                                if (sequence_time%3 == 0 && owner_character->count_0 <= 50) {
                                     float packet[3];
                                     packet[0] = RANDOM_FLOAT(360);
                                     packet[1] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(20))+80.0);
@@ -2289,7 +2289,7 @@ void SuikaObject::update_action()
                                     position_x = owner_character->position_x-15*facing;
                                     position_y = static_cast<float>(owner_character->position_y+210.0);
                                 }
-                                if (sequence_time%3 == 0 && owner_character->work_short_0 <= 100) {
+                                if (sequence_time%3 == 0 && owner_character->count_0 <= 100) {
                                     float packet[3];
                                     packet[0] = RANDOM_FLOAT(360);
                                     packet[1] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(20))+80.0);
