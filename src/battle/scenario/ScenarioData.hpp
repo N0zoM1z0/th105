@@ -4,7 +4,6 @@
 #include "ScriptCommandRegistry.hpp"
 #include "battle/effects/SystemEffectManager.hpp"
 #include "ui/design/DesignBaseLifetime.hpp"
-#include "ui/design/UiPrimitives.hpp"
 #include "ui/design/Tile.hpp"
 #include "assets/TextFontOwner.hpp"
 
@@ -31,7 +30,6 @@ struct ScenarioResultResource {
 
     unsigned char active;
     signed char phase;
-    unsigned char reserved_002[2];
     int phase_frame;
     CDesignBase result_design;
     ::CDesignObjectBase *panels[1 + RankCount];
@@ -42,7 +40,6 @@ struct ScenarioResultResource {
     unsigned int rank_icon_argb[RankCount];
     float rank_icon_scale[RankCount];
     unsigned char presentation_alpha;
-    unsigned char reserved_125[3];
 
     ScenarioResultResource();
     ~ScenarioResultResource();
@@ -70,34 +67,34 @@ typedef char ScenarioResultResource_offsets[
     offsetof(ScenarioResultResource, rank_icon_scale) == 0x118 &&
     offsetof(ScenarioResultResource, presentation_alpha) == 0x124 ? 1 : -1];
 
-struct ScenarioRenderEntry9C {
+struct ScenarioRenderEntry {
     DesignTextureHandle resource_handle;
-    CSprite sprite_004;
+    CSprite sprite;
     unsigned char alpha;
     signed char delta;
 
-    __forceinline ScenarioRenderEntry9C()
+    __forceinline ScenarioRenderEntry()
     {
         alpha = 0;
         delta = 5;
         resource_handle = 0;
     }
 
-    ~ScenarioRenderEntry9C();
+    ~ScenarioRenderEntry();
 };
 
-typedef char ScenarioRenderEntry9C_size_must_be_0x9c[
-    sizeof(ScenarioRenderEntry9C) == 0x9c ? 1 : -1];
+typedef char ScenarioRenderEntry_size_must_be_0x9c[
+    sizeof(ScenarioRenderEntry) == 0x9c ? 1 : -1];
 
 struct ScenarioTextEntryDC {
     DesignTextureHandle resource_handle;
-    CSprite sprite_004;
+    CSprite sprite;
     std::string character_directory;
-    unsigned char flag_0b4;
+    unsigned char unused_color_byte;
     unsigned char dialogue_red, dialogue_green, dialogue_blue;
     int base_x, base_y;
     int slide_distance;
-    int value_0c4;
+    int vertical_offset;
     int unfocused_offset;
     int slide_out_frames;
     int pending_system_command;
@@ -138,15 +135,15 @@ public:
     enum { DialogueWindowOpenHalfHeight = 40 };
 
     SystemEffectManager< ::SystemEffectObject> system_effects;
-    CInputManager *input_064;
-    TextFontOwner194 dialogue_font;
-    TextFontConfig128 dialogue_font_config;
+    CInputManager *input;
+    TextFontOwner dialogue_font;
+    TextFontConfig dialogue_font_config;
     int dialogue_window_half_height;
     int dialogue_window_argb;
     std::map<std::string, ScenarioTextEntryDC> actors;
-    std::list<ScenarioRenderEntry9C> background_layers;
-    std::list<ScenarioRenderEntry9C> cg_layers;
-    std::list<ScenarioRenderEntry9C> dialogue_text_layers;
+    std::list<ScenarioRenderEntry> background_layers;
+    std::list<ScenarioRenderEntry> cg_layers;
+    std::list<ScenarioRenderEntry> dialogue_text_layers;
     CScript script;
     ScenarioResultResource story_result;
     std::string dialogue_markup;
@@ -154,11 +151,10 @@ public:
     std::string dialogue_speaker_key;
     unsigned char command_dispatch_paused;
     unsigned char dialogue_window_requested;
-    unsigned char state_50e;
+    unsigned char unread_reset_flag;
     unsigned char scenario_end_pending;
     unsigned char dialogue_page_reset_pending;
     unsigned char advance_without_input;
-    unsigned char reserved_512[2];
     int staff_roll_requested;
     int script_sleep_frames;
     int advance_delay_frames;
@@ -170,7 +166,7 @@ public:
     unsigned char select_label(std::string label);
     void trim_render_entries_and_begin_fade();
     void rebuild_text(std::string *text);
-    void update_list(std::list<ScenarioRenderEntry9C> *entries);
+    void update_list(std::list<ScenarioRenderEntry> *entries);
     void install_character(std::string actor_key, std::string character_directory,
                            int slot, int x, int y, unsigned char red,
                            unsigned char green, unsigned char blue);

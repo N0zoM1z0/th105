@@ -25,8 +25,8 @@ bool WaveServiceLifetime::initialize()
         ++spatial;
     } while(--remaining);
     master_gain=default_buffer_gain=1.0f;
-    unknown_448=0;
-    unknown_44c=0;
+    unread_silent_init_first=0;
+    unread_silent_init_second=0;
     return true;
 }
 } // namespace th105

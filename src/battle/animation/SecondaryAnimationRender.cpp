@@ -1,7 +1,7 @@
 #include "SecondaryAnimationRender.hpp"
 #include "battle/animation/AttackObject.hpp"
 #include "battle/BattleCamera.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 #include "ui/scene/Title.hpp"
 
 #include <stddef.h>
@@ -229,7 +229,7 @@ SecondaryAnimation::~SecondaryAnimation()
 
 void SecondaryAnimation::initialize(
     ::AnimationObject *object,
-    const PatRecord88 *frame,
+    const CharacterFrameData *frame,
     float half_width,
     int sample_span_limit,
     int subdivisions_per_span,
@@ -251,7 +251,7 @@ void SecondaryAnimation::initialize(
     strip_edge_points.push_front(motion_samples.front());
     strip_edge_points.push_front(motion_samples.front());
 
-    unknown_0c = -1;
+    unread_frame_marker = -1;
     texture_handle =
         owner->texture_handles->at(static_cast<short>(frame->texture_index_bits));
     unsigned int texture_width;
@@ -265,7 +265,7 @@ void SecondaryAnimation::initialize(
 
     int vertex_count =
         2 * this->sample_span_limit * this->subdivisions_per_span + 2;
-    vertices = new SpriteVertex28[vertex_count];
+    vertices = new SpriteVertex[vertex_count];
     for (int i = 0; i < vertex_count; ++i) {
         vertices[i].z = 0.0f;
         vertices[i].rhw = 1.0f;
@@ -301,16 +301,16 @@ void SecondaryAnimation::render_secondary()
         vertices[i].v = vertices[i + 1].v;
     }
 
-    g_render_mode_manager.set_blend_mode(blend_mode);
-    g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
-    g_render_mode_manager.submit_textured_primitive(
+    g_renderer.set_blend_mode(blend_mode);
+    g_renderer.set_sampler_filter(D3DFilterLinear);
+    g_renderer.submit_textured_primitive(
         texture_handle,
         5,
         point_count - 2,
         vertices,
-        sizeof(SpriteVertex28),
+        sizeof(SpriteVertex),
         0x144);
-    g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
+    g_renderer.set_sampler_filter(D3DFilterPoint);
 }
 
 typedef char SecondaryAnimationPoint_size[

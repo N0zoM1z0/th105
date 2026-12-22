@@ -5,7 +5,6 @@
 #ifndef TH105_MENU_CURSOR_BINDINGS_ELSEWHERE
 #include "ui/menu/MenuCursorBindings.cpp"
 #endif
-#include "ui/design/UiPrimitives.hpp"
 #include "ui/design/DesignBaseLifetime.hpp"
 #include "battle/GameMode.hpp"
 #include <stddef.h>

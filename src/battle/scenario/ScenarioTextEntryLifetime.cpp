@@ -6,7 +6,7 @@ ScenarioTextEntryDC::ScenarioTextEntryDC() throw()
 {
     slide_out_frames = 30;
     slide_distance = 400;
-    value_0c4 = 0;
+    vertical_offset = 0;
     unfocused_offset = 0;
     visible = 0;
     show_requested = 0;

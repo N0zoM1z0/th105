@@ -3,7 +3,7 @@
 
 namespace th105 {
 
-ScenarioRenderEntry9C::~ScenarioRenderEntry9C()
+ScenarioRenderEntry::~ScenarioRenderEntry()
 {
     g_title_resource_manager.release_title_resource_handle(
         resource_handle);
@@ -26,13 +26,13 @@ void CScenarioData::rebuild_text(std::string *text)
 {
     while (dialogue_text_layers.size() > 1)
         dialogue_text_layers.pop_front();
-    dialogue_text_layers.push_back(ScenarioRenderEntry9C());
+    dialogue_text_layers.push_back(ScenarioRenderEntry());
     dialogue_text_layers.back().resource_handle =
         g_title_resource_manager.create_text_texture(
             text->c_str(), &dialogue_font, 1024, 128, 0, 0);
-    dialogue_text_layers.back().sprite_004.set_texture_options(
+    dialogue_text_layers.back().sprite.set_texture_options(
         dialogue_text_layers.back().resource_handle, 0, 0, 640, 80, -32, 0);
-    dialogue_text_layers.back().sprite_004.set_color(0x00ffffffu);
+    dialogue_text_layers.back().sprite.set_color(0x00ffffffu);
     dialogue_text_layers.back().delta =
         static_cast<signed char>(dialogue_text_fade_in_step);
 }

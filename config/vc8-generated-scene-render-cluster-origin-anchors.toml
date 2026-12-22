@@ -16,9 +16,9 @@ symbol = "?_Buynode@?$list@URenderTimelineEntry@th105@@V?$allocator@URenderTimel
 [[anchors]]
 address = "0x0041EB90"
 size = 55
-symbol = "?_Buynode@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th105@@@std@@$00@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tset_traits@USceneInterpolationEntry24@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th105@@@std@@$00@std@@@2@XZ"
+symbol = "?_Buynode@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry@th105@@@std@@$00@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tset_traits@USceneInterpolationEntry@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry@th105@@@std@@$00@std@@@2@XZ"
 
 [[anchors]]
 address = "0x0041ECF0"
 size = 695
-symbol = "?erase@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th105@@@std@@$00@std@@@std@@QAE?AViterator@12@V312@@Z"
+symbol = "?erase@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry@th105@@@std@@$00@std@@@std@@QAE?AViterator@12@V312@@Z"

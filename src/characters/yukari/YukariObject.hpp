@@ -8,7 +8,7 @@ class Yukari;
 class YukariObject : public CharacterObjectEx<Yukari, YukariObject> {
 public:
     __forceinline YukariObject() {}
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
 };
 

@@ -45,7 +45,7 @@ extern "C" long __stdcall D3DXCreateTexture(
     TextTexture9 **);
 
 long __stdcall populate_text_texture(TextTexture9 **texture,
-    const char *text, TextFontOwner194 *font, unsigned width, unsigned requested_height,
+    const char *text, TextFontOwner *font, unsigned width, unsigned requested_height,
     unsigned *width_out, unsigned *height_out)
 {
     __declspec(align(8)) unsigned height = requested_height;
@@ -55,12 +55,12 @@ long __stdcall populate_text_texture(TextTexture9 **texture,
         else
             height = width;
     }
-    EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+    EnterCriticalSection(&g_d3d_backend.native.native);
     long status = D3DXCreateTexture(g_d3d_backend.device, width, height,
         1, 0, 21, 1, texture);
-    LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+    LeaveCriticalSection(&g_d3d_backend.native.native);
     if (status >= 0) {
-        EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+        EnterCriticalSection(&g_d3d_backend.native.native);
         TextTextureLockedRect locked;
         status = (*texture)->LockRect(0, &locked, 0, 0);
         if (status == 0) {
@@ -72,13 +72,13 @@ long __stdcall populate_text_texture(TextTexture9 **texture,
             font->render_text(text, width_out, height_out);
             (*texture)->UnlockRect(0);
         }
-        LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+        LeaveCriticalSection(&g_d3d_backend.native.native);
     }
     return status;
 }
 
 TextureHandleResult TitleResourceManager::create_text_texture(const char *text,
-    TextFontOwner194 *font, unsigned width, unsigned height,
+    TextFontOwner *font, unsigned width, unsigned height,
     unsigned *width_out, unsigned *height_out)
 {
     ResourceHandleToken token;

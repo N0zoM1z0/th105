@@ -8,7 +8,7 @@ class Youmu;
 class YoumuObject : public CharacterObjectEx<Youmu, YoumuObject> {
 public:
     __forceinline YoumuObject() {}
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
     unsigned char apply_delayed_owner_pose(unsigned int frames_ago);
 

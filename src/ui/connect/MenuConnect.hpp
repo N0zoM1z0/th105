@@ -52,10 +52,9 @@ public:
     CNetworkBase *network;
     signed char state;
     signed char substate;
-    unsigned char reserved_00a[2];
     CDesignBase design;
     ::CDesignObjectBase *items[7];
-    unsigned char reserved_05c[4];
+    unsigned char unused_before_glyphs[4];
     // Digits, the column marker and the address frame, drawn from one text
     // texture.
     DesignTextureHandle glyph_texture;
@@ -71,9 +70,8 @@ public:
     unsigned char join_as_player;
     // The hosting side's answer to "allow watchers?".
     unsigned char allow_watchers;
-    unsigned char reserved_3ba[2];
     MenuCursorState main_cursor;
-    unsigned char reserved_3d0[0x14];
+    unsigned char unused_cursor[0x14];
     MenuCursorState list_cursor;
     // The digit editors: [0] picks the column, [1] its digit (9 - value).
     MenuCursorState editor_cursors[2];
@@ -81,7 +79,7 @@ public:
     unsigned int port;
     std::string host;
     wchar_t endpoint_text[260];
-    unsigned char reserved_650[0x5F8];
+    unsigned char unused_before_config[0x5F8];
     GameConfig *config;
     GuideOverlay guides[8];
 };

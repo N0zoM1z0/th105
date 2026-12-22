@@ -6,7 +6,6 @@
 #include "ui/scene/Title.hpp"
 #include "ui/design/DesignBaseLifetime.hpp"
 #include "ui/design/Tile.hpp"
-#include "ui/design/UiPrimitives.hpp"
 
 namespace th105 {
 
@@ -36,8 +35,8 @@ private:
     CSprite character_stand;
     PlayerSlotRecord *edited_profile; // Borrowed.
     int character_id;
-    unsigned unknown_a4;
-    CSprite reserved_sprite_a8;
+    unsigned unread_constructor_value;
+    CSprite unused_sprite;
     CDesignBase design;
     ::CDesignObjectBase *cell_anchors[17];
     MenuCursorState roster_cursors[2];

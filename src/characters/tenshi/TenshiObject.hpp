@@ -8,7 +8,7 @@ class Tenshi;
 class TenshiObject : public CharacterObjectEx<Tenshi, TenshiObject> {
 public:
     __forceinline TenshiObject() {}
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
 };
 

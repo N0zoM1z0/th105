@@ -16,15 +16,13 @@ struct SpellCardBanner {
     unsigned char alpha_primary;
     unsigned char alpha_secondary;
     unsigned char mirrored;
-    unsigned char reserved_133;
     float x;
     float y;
     float velocity_x;
     float velocity_y;
     float name_scale;
-    unsigned char reserved_148[4];
+    unsigned char unused_after_scale[4];
     unsigned char active;
-    unsigned char reserved_14d[3];
     int duration;
 
     void bind(SpellDeck *deck, unsigned char side);

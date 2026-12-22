@@ -4,16 +4,16 @@
 
 namespace th105 {
 struct BgmLoadLookupLock {
-    CriticalSectionWrapper *lock;
-    BgmLoadLookupLock(CriticalSectionWrapper *p):lock(p) { EnterCriticalSection(&lock->critical_section_04); }
-    ~BgmLoadLookupLock() { LeaveCriticalSection(&lock->critical_section_04); }
+    CCriticalSection *lock;
+    BgmLoadLookupLock(CCriticalSection *p):lock(p) { EnterCriticalSection(&lock->native); }
+    ~BgmLoadLookupLock() { LeaveCriticalSection(&lock->native); }
 };
 BgmStreamRuntime *BgmStreamManager::lookup(unsigned handle)
 {
-    BgmLoadLookupLock guard(&lock_34);
+    BgmLoadLookupLock guard(&lock);
     ResourceHandleToken token;
     memcpy(&token, &handle, sizeof(token));
-    if (generations.size() <= token.slot_00 || generations[token.slot_00] != token.generation_02) return 0;
-    return streams.at(token.slot_00);
+    if (generations.size() <= token.slot || generations[token.slot] != token.generation) return 0;
+    return streams.at(token.slot);
 }
 } // namespace th105

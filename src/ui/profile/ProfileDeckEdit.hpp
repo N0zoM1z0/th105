@@ -58,8 +58,8 @@ private:
     ::CDesignObjectBase *objects[20];
     DesignTextureHandle description_texture;
     CSprite description_sprite;
-    unsigned field_12c;
-    CSprite sprite_130;
+    unsigned unread_constructor_value;
+    CSprite unused_sprite;
     CSprite card_art_sprite;
     DesignTextureHandle digit_atlas_texture;
     CTile card_count_digits;

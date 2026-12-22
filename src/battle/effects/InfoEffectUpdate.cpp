@@ -20,7 +20,7 @@ static inline void fade_late_info_effect(
 
 using namespace th105;
 
-void InfoEffectObject::update_slot_28()
+void InfoEffectObject::update_action()
 {
     switch (current_action) {
     case SpiritOrbCrushed:

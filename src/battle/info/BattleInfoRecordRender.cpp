@@ -2,8 +2,7 @@
 #include "ui/design/DesignObjects.hpp"
 #include "battle/collision/Collision.hpp"
 #include "battle/spell/SpellRuntime.hpp"
-#include "engine/RenderModeManager.hpp"
-#include "../../ui/design/UiPrimitives.hpp"
+#include "engine/CRenderer.hpp"
 
 #include <deque>
 
@@ -22,7 +21,7 @@ void PlayerInfoPanel::render_hand(float shift)
     if (fighter->hide_card_hand != 0)
         return;
 
-    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
+    g_renderer.set_blend_mode(RenderBlendAlpha);
     int index = fighter->hand_count - 1;
     if (index < 0)
         return;

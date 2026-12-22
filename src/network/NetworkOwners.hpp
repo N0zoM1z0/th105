@@ -6,14 +6,14 @@
 #include "network/transport/NetworkUdpEvent.hpp"
 #include "network/transport/NetworkWinsockOwner.hpp"
 #include "battle/animation/EffectSprite.hpp"
-#include "engine/CriticalSectionWrapper.hpp"
+#include "engine/CCriticalSection.hpp"
 #include <stddef.h>
 
 namespace th105 {
 
-class NetworkAckInfoPacket40;
-class NetworkRequestReplay10;
-class ReplayPacket28;
+class CDPP_ACK_INFO;
+class CDPP_REQ_REPLAY;
+class CDPP_REPLAY;
 struct PlayerSlotRecord;
 struct ReplayStorage;
 
@@ -46,9 +46,9 @@ public:
     virtual bool export_setup(MatchSetup *destination) = 0;
     virtual void send_ack_info_if_ready() = 0;
     virtual void send_request_info() = 0;
-    virtual void consume_ack_info(const NetworkAckInfoPacket40 *packet) = 0;
+    virtual void consume_ack_info(const CDPP_ACK_INFO *packet) = 0;
     virtual void publish_input() = 0;
-    virtual void consume_input(const InputPacket24 *packet) = 0;
+    virtual void consume_input(const CDPP_INPUT *packet) = 0;
     virtual bool advance_frame() = 0;
     // Enter a scene; true once the peer is in it too and input is buffered.
     virtual unsigned char enter_scene(signed char scene) = 0;
@@ -60,8 +60,8 @@ public:
     virtual unsigned char finish_session() = 0;
 
     NetworkSessionProfile profile;
-    CriticalSectionWrapper packet_lock;
-    ScenePacket0C scene_packets[2];
+    CCriticalSection packet_lock;
+    CDPP_SCENE scene_packets[2];
     unsigned short server_input;
     unsigned short client_input;
     signed char adaptive_delay;
@@ -69,16 +69,16 @@ public:
     signed char pacing;
     unsigned char wait_frames;
     NetworkFrameCounters frame_counters;
-    InputPacket24 input_packet;
+    CDPP_INPUT input_packet;
     std::deque<short> queues[2];
-    CriticalSectionWrapper input_lock;
-    NetworkInputEndpoint7C endpoints[2];
+    CCriticalSection input_lock;
+    NetworkInputEndpoint endpoints[2];
     PlayerInputLink links[2];
     PlayerInputLink *local_link;
     CInputManagerEx *local_input;
     CInputManagerEx *input;
     MatchSetup setup;
-    CriticalSectionWrapper setup_lock;
+    CCriticalSection setup_lock;
     DesignTextureHandle texture;
     ::CSprite sprites[2];
     unsigned char peer_joined;
@@ -86,15 +86,13 @@ public:
     unsigned char ack_pending;
     unsigned char terminated;
     unsigned char option_flag;
-    unsigned char reserved_3a9[3];
     int option_bits;
     int score_flags;
     CNetworkUDP transport;
     unsigned char packet_buffer[0x100];
     ReplayStorage *replay_storage;
-    unsigned char ack_sequence;
-    unsigned char reserved_6b9[3];
-    unsigned int replay_sequence;
+    unsigned char match_serial;
+    unsigned int replay_frames_received;
     // The replay length once the match has ended, 0 while it runs.
     unsigned int replay_end;
     unsigned int recovery_frames;
@@ -103,7 +101,7 @@ public:
     void apply_profile(const char *name, unsigned char option);
     void bind_result_input(CInputManager *input, PlayerSlotRecord *player);
     void create_name_texture();
-    void dispatch_replay_request(unsigned channel, const NetworkRequestReplay10 *request);
+    void dispatch_replay_request(unsigned channel, const CDPP_REQ_REPLAY *request);
     void flush_replay_values();
     void mark_replay_end();
     void save_replay_if_enabled();
@@ -118,9 +116,9 @@ public:
     virtual bool export_setup(MatchSetup *destination);
     virtual void send_ack_info_if_ready();
     virtual void send_request_info();
-    virtual void consume_ack_info(const NetworkAckInfoPacket40 *packet);
+    virtual void consume_ack_info(const CDPP_ACK_INFO *packet);
     virtual void publish_input();
-    virtual void consume_input(const InputPacket24 *packet);
+    virtual void consume_input(const CDPP_INPUT *packet);
     virtual bool advance_frame();
     virtual unsigned char enter_scene(signed char scene);
     virtual void set_peer_scene(signed char scene);
@@ -133,11 +131,11 @@ public:
     virtual int route_payload(unsigned slot, int *code,
         const unsigned char *payload, int size, void **reply, unsigned short *reply_size);
 
-    void send_packet(unsigned int channel, NetworkPacketBase8 *packet, int option);
+    void send_packet(unsigned int channel, IPacket *packet, int option);
 
     int delay_samples;
     int delay_sample_sum;
-    unsigned int acked_sequence;
+    unsigned int acked_frame_count;
 };
 
 class CNetworkClient : public CNetworkBase, public INetworkUDPEventProc {
@@ -148,9 +146,9 @@ public:
     virtual bool export_setup(MatchSetup *destination);
     virtual void send_ack_info_if_ready();
     virtual void send_request_info();
-    virtual void consume_ack_info(const NetworkAckInfoPacket40 *packet);
+    virtual void consume_ack_info(const CDPP_ACK_INFO *packet);
     virtual void publish_input();
-    virtual void consume_input(const InputPacket24 *packet);
+    virtual void consume_input(const CDPP_INPUT *packet);
     virtual bool advance_frame();
     virtual unsigned char enter_scene(signed char scene);
     virtual void set_peer_scene(signed char scene);
@@ -166,10 +164,10 @@ public:
     virtual int route_payload(unsigned slot, int *code,
         const unsigned char *payload, int size, void **reply, unsigned short *reply_size);
 
-    int send_packet(NetworkPacketBase8 *packet, int option);
-    int send_simple_packet(NetworkPacketBase8 *packet, int option);
+    int send_packet(IPacket *packet, int option);
+    int send_simple_packet(IPacket *packet, int option);
     int send_delay(unsigned char value);
-    void consume_replay(ReplayPacket28 *packet);
+    void consume_replay(CDPP_REPLAY *packet);
     void pump_replay_request();
 
     // 1 when the server accepted this client as a watcher.
@@ -201,7 +199,7 @@ typedef char NetworkBaseLayout[
     offsetof(CNetworkBase, replay_end) == 0x6c0 &&
     offsetof(CNetworkBase, replay_values) == 0x6c8 &&
     offsetof(CNetworkServer, delay_samples) == 0x6e0 &&
-    offsetof(CNetworkServer, acked_sequence) == 0x6e8 &&
+    offsetof(CNetworkServer, acked_frame_count) == 0x6e8 &&
     offsetof(CNetworkClient, watching) == 0x6e0 ? 1 : -1];
 
 extern CNetworkBase *g_network_session;

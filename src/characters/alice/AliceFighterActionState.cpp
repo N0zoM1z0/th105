@@ -5,6 +5,8 @@
 
 using namespace th105;
 
+class AnimationObject;
+
 namespace th105 {
 unsigned __cdecl mt19937_next_u32();
 } // namespace th105
@@ -28,7 +30,7 @@ __forceinline void Alice::dash_dust(bool reverse)
 
 namespace th105 {
 
-int __fastcall is_y_at_or_below_stage_surface(void *);
+int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object);
 extern int g_battle_difficulty;
 unsigned __cdecl mt19937_next_u32();
 int __cdecl selector_random_roll(int);
@@ -49,7 +51,7 @@ namespace th105 {
 #define ACTION(x) set_action(x)
 #define SEQUENCE(x) select_sequence(x)
 #define BLOCK() next_sequence_block()
-#define GATE(x) try_dispatch_directional_action_208_210(x)
+#define GATE(x) try_directional_high_jump(x)
 #define EVENT(x) dispatch_indexed_event_member(x)
 #define WAVE(x) dispatch_character_wave_handle(x)
 #define ADJUST(x,y) consume_spirit(x,y)
@@ -58,7 +60,7 @@ namespace th105 {
 #define SPAWN(n,x,y,d,z,p,c) spawn_owned_object_via_manager(n,x,y,d,z,reinterpret_cast<const unsigned *>(p),c)
 } // namespace th105
 
-void Alice::update_slot_28()
+void Alice::update_action()
 {
 
  default_center_x=0; default_center_y=100;
@@ -939,7 +941,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
 
     case 300:
         resolve_stage_surface_landing_transition();
-        if (try_dispatch_directional_action_208_210(0))
+        if (try_directional_high_jump(0))
             return;
         if (static_cast<unsigned char>(carry_dash_momentum)) {
             velocity_x = static_cast<float>(velocity_x - 0.5);
@@ -961,7 +963,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         int facing_value;
 
         resolve_stage_surface_landing_transition();
-        if (try_dispatch_directional_action_208_210(0))
+        if (try_directional_high_jump(0))
             return;
         if (static_cast<unsigned char>(carry_dash_momentum)) {
             velocity_x = static_cast<float>(velocity_x - 0.5);
@@ -994,7 +996,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         int facing_value;
 
         resolve_stage_surface_landing_transition();
-        if (try_dispatch_directional_action_208_210(1))
+        if (try_directional_high_jump(1))
             return;
         if (static_cast<unsigned char>(carry_dash_momentum)) {
             velocity_x = static_cast<float>(velocity_x - 0.5);
@@ -1025,7 +1027,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
 
     case 303:
         resolve_stage_surface_landing_transition();
-        if (try_dispatch_directional_action_208_210(0))
+        if (try_directional_high_jump(0))
             return;
         if (static_cast<signed char>(carry_dash_momentum) > 0
             || velocity_x > 0.0f) {
@@ -1049,7 +1051,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         int facing_value;
 
         resolve_stage_surface_landing_transition();
-        if (try_dispatch_directional_action_208_210(1))
+        if (try_directional_high_jump(1))
             return;
         if (velocity_x > 0.0f) {
             velocity_x = static_cast<float>(velocity_x - 1.0);
@@ -1084,7 +1086,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
 
     case 305:
         resolve_stage_surface_landing_transition();
-        if (try_dispatch_directional_action_208_210(1))
+        if (try_directional_high_jump(1))
             return;
         if (frame_index > 3) {
             velocity_x = static_cast<float>(velocity_x - 0.75);
@@ -1288,7 +1290,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
 
     case 320:
         resolve_stage_surface_landing_transition();
-        if (try_dispatch_directional_action_208_210(0))
+        if (try_directional_high_jump(0))
             return;
         if (frame_index > 1) {
             velocity_x = static_cast<float>(velocity_x - 2.0);
@@ -1305,7 +1307,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
 
     case 321:
         resolve_stage_surface_landing_transition();
-        if (try_dispatch_directional_action_208_210(0))
+        if (try_directional_high_jump(0))
             return;
             if (frame_index > 3) {
                 velocity_x = static_cast<float>(velocity_x - 1.0);
@@ -1325,7 +1327,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         int facing_value;
 
         resolve_stage_surface_landing_transition();
-        if (try_dispatch_directional_action_208_210(1))
+        if (try_directional_high_jump(1))
             return;
         velocity_x = static_cast<float>(velocity_x - 1.5);
             if (velocity_x < 0.0f)
@@ -1510,7 +1512,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         int facing_value;
 
         resolve_stage_surface_landing_transition();
-        if (try_dispatch_directional_action_208_210(1))
+        if (try_directional_high_jump(1))
             return;
         velocity_x = static_cast<float>(velocity_x - 0.25);
             if (velocity_x < 0.0f) {
@@ -2734,7 +2736,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
   if(FRAME()) ACTION(700);
   if(sequence_index!=0 || frame_timer!=0 || frame_index!=6) return;
   story_spell_result_eligible=1; set_story_card_banner(-1); publish_texture_state(3,-1); restore_health_to_max();
-  control_step=0; control_phase=1; cpu_input_plan=CPU_PLAN_UNSELECTED; control_delay=0; control_word_0=0; EVENT(23); return;
+  control_step=0; control_phase=1; cpu_input_plan=CPU_PLAN_UNSELECTED; control_delay=0; cpu_combo_roll=0; EVENT(23); return;
  case 795:
   if(sequence_index==0) {
    velocity_y-=D(0.3f);

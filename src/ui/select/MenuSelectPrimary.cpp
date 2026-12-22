@@ -31,15 +31,15 @@ bool CMenuSelect::update_primary_selection()
 
     if (input->buttons[0] == 1) {
         dispatch_indexed_event(0x28);
-        reserved_05 = 0;
+        unread_selection_flag = 0;
 
         switch (cursor.selection) {
         case 0:
-            state_04 = 1;
+            step = 1;
             active_player = 0;
             break;
         case 1:
-            state_04 = 1;
+            step = 1;
             active_player = 1;
             break;
         case 2:

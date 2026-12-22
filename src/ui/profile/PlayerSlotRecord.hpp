@@ -19,7 +19,6 @@ struct PlayerSlotRecord {
     InputBindings primary;
     InputBindings secondary;
     unsigned char requested_input_source; // Serialized as one byte, before validation.
-    unsigned char reserved_1a9[3];
     std::deque<short> saved_decks[SAVED_DECK_SLOTS];
 
     PlayerSlotRecord();

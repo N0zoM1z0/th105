@@ -55,12 +55,12 @@ bool CScript::load(const char *path, int option)
  clear_pending_commands();
  char delimiters[3]="\r\n";
  char *context;
- char *line=strtok_s(reinterpret_cast<char *>(file.data_00),delimiters,&context);
+ char *line=strtok_s(reinterpret_cast<char *>(file.data),delimiters,&context);
  while(line){
   if(*line!='#')th105::parse_script_line(this,line);
   line=strtok_s(0,delimiters,&context);
  }
- current_28=pending.begin();
+ cursor=pending.begin();
  return true;
 }
 

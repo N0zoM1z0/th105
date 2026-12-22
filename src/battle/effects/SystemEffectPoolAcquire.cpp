@@ -6,7 +6,7 @@ namespace {
 
 class PoolLockGuard {
 public:
-    PoolLockGuard(th105::CriticalSectionWrapper *lock)
+    PoolLockGuard(th105::CCriticalSection *lock)
         : lock_(lock)
     {
         lock_->enter();
@@ -18,7 +18,7 @@ public:
     }
 
 private:
-    th105::CriticalSectionWrapper *lock_;
+    th105::CCriticalSection *lock_;
 };
 
 } // namespace
@@ -26,20 +26,20 @@ private:
 template <>
 SystemEffectObject *CHandleManagerEx<SystemEffectObject>::acquire(unsigned *handle_token)
 {
-    PoolLockGuard guard(&lock_34);
+    PoolLockGuard guard(&lock);
     th105::ObjectPoolHandle *handle =
         reinterpret_cast<th105::ObjectPoolHandle *>(handle_token);
     unsigned slot;
 
     if (free_slots.empty()) {
-        slot = slots_04.size();
+        slot = slots.size();
         if (++generation_counter > 0xffff)
             generation_counter = 1;
         handle->slot = static_cast<unsigned short>(slot);
         handle->generation = static_cast<unsigned short>(generation_counter);
 
         SystemEffectObject *object = new SystemEffectObject;
-        slots_04.push_back(object);
+        slots.push_back(object);
         generations.push_back(handle->generation);
     } else {
         slot = free_slots.back();
@@ -51,8 +51,8 @@ SystemEffectObject *CHandleManagerEx<SystemEffectObject>::acquire(unsigned *hand
         free_slots.erase(--free_slots.end());
         unsigned generation = handle->generation;
         generations[slot] = generation;
-        new (slots_04.at(slot)) SystemEffectObject;
+        new (slots.at(slot)) SystemEffectObject;
     }
 
-    return slots_04.at(slot);
+    return slots.at(slot);
 }

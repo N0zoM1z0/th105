@@ -14,7 +14,7 @@ unsigned char CNetworkServer::disconnected()
 
 void CNetworkServer::send_packet(
     unsigned int channel,
-    NetworkPacketBase8 *packet,
+    IPacket *packet,
     int option)
 {
     transport.send_server(
@@ -22,36 +22,36 @@ void CNetworkServer::send_packet(
         packet_buffer,
         packet->serialize(packet_buffer),
         option,
-        &packet->result_004.value);
+        &packet->result.value);
 }
 
 // Resend input until the client has acknowledged all of it, then send the
 // terminate packet until the client answers with its own.
 unsigned char CNetworkServer::finish_session()
 {
-    CriticalSectionWrapper *critical = &packet_lock;
+    CCriticalSection *critical = &packet_lock;
     critical->enter();
     unsigned char *buffer = packet_buffer;
-    if (input_packet.sequence_008 != acked_sequence) {
-        NetworkPacketBase8 *packet = &input_packet;
+    if (input_packet.frame_count != acked_frame_count) {
+        IPacket *packet = &input_packet;
         transport.send_server(
             0,
             buffer,
             packet->serialize(buffer),
             0x50,
-            &packet->result_004.value);
+            &packet->result.value);
         critical->leave();
         return 0;
     }
 
-    NetworkTerminatePacket8 packet;
-    NetworkTerminatePacket8 *request = &packet;
+    CDPP_TERMINATE packet;
+    CDPP_TERMINATE *request = &packet;
     transport.send_server(
         0,
         buffer,
         request->serialize(buffer),
         0x50,
-        &request->result_004.value);
+        &request->result.value);
     const unsigned char pending = terminated;
     critical->leave();
     return pending;

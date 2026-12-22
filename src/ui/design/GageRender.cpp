@@ -1,5 +1,5 @@
 // JP1.06a CGage render, vslot +0x1C at 0x0041B3F0.
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 #include "ui/scene/Title.hpp"
 #include <stddef.h>
 #include "Gage.hpp"
@@ -24,15 +24,15 @@ void CGage::render(float x, float y)
         fraction = 1.0f;
     switch (fill_mode) {
     case FILL_FROM_RIGHT: {
-        float right = x - pivot_x_80 * scale_x + texture_width_78 * scale_x - 0.5f;
+        float right = x - pivot_x * scale_x + texture_width * scale_x - 0.5f;
         vertices[1].x = right;
-        float edge = y - pivot_y_84 * scale_y - 0.5f;
+        float edge = y - pivot_y * scale_y - 0.5f;
         vertices[1].y = edge;
-        float left = right - texture_width_78 * fraction * scale_x;
+        float left = right - texture_width * fraction * scale_x;
         vertices[0].x = left;
         vertices[2].x = left;
         vertices[0].y = edge;
-        edge = texture_height_7c * scale_y + edge;
+        edge = texture_height * scale_y + edge;
         vertices[2].y = edge;
         vertices[3].y = edge;
         vertices[3].x = right;
@@ -43,12 +43,12 @@ void CGage::render(float x, float y)
     }
     case FILL_FROM_BOTTOM: {
         // Live field binding; docs/GAGE_RENDER_CONTEXT_2026_10_21.md.
-        const float &height = texture_height_7c;
-        float left = x - pivot_x_80 * scale_x - 0.5f;
+        const float &height = texture_height;
+        float left = x - pivot_x * scale_x - 0.5f;
         vertices[2].x = left;
-        float bottom = y - pivot_y_84 * scale_y - 0.5f + scale_y * height;
+        float bottom = y - pivot_y * scale_y - 0.5f + scale_y * height;
         vertices[2].y = bottom;
-        float right = texture_width_78 * scale_x + left;
+        float right = texture_width * scale_x + left;
         vertices[3].x = right;
         vertices[3].y = bottom;
         vertices[0].x = left;
@@ -62,15 +62,15 @@ void CGage::render(float x, float y)
         break;
     }
     case FILL_FROM_LEFT: {
-        float left = x - pivot_x_80 * scale_x - 0.5f;
+        float left = x - pivot_x * scale_x - 0.5f;
         vertices[0].x = left;
-        float top = y - pivot_y_84 * scale_y - 0.5f;
+        float top = y - pivot_y * scale_y - 0.5f;
         vertices[0].y = top;
-        float right = texture_width_78 * fraction * scale_x + left;
+        float right = texture_width * fraction * scale_x + left;
         vertices[1].x = right;
         vertices[1].y = top;
         vertices[2].x = left;
-        float bottom = texture_height_7c * scale_y + top;
+        float bottom = texture_height * scale_y + top;
         vertices[2].y = bottom;
         vertices[3].y = bottom;
         vertices[3].x = right;
@@ -106,14 +106,14 @@ void CGage::render(float x, float y)
         vertices[3].y = y + (old_x - x) * sine + cosine * (old_y - y);
     }
 
-    g_title_resource_manager.bind_texture(value_04, 0);
-    g_render_mode_manager.device->SetFVF(0x144);
-    g_render_mode_manager.device->DrawPrimitiveUP(
-        5, 2, vertices, sizeof(SpriteVertex28));
+    g_title_resource_manager.bind_texture(texture_handle, 0);
+    g_renderer.device->SetFVF(0x144);
+    g_renderer.device->DrawPrimitiveUP(
+        5, 2, vertices, sizeof(SpriteVertex));
 }
 #pragma float_control(pop)
 
-typedef char GageVertexSize[sizeof(SpriteVertex28) == 0x1c ? 1 : -1];
+typedef char GageVertexSize[sizeof(SpriteVertex) == 0x1c ? 1 : -1];
 typedef char GageRenderSize[sizeof(CGage) == 0xa4 ? 1 : -1];
 typedef char GageVerticesOffset[offsetof(CGage, vertices) == 0x08 ? 1 : -1];
 typedef char GageUVSpanOffset[offsetof(CGage, u_span) == 0x94 ? 1 : -1];

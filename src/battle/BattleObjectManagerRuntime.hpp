@@ -4,7 +4,7 @@
 #include "engine/TextureHandleValue.hpp"
 
 #include "battle/BattleRenderHelpers.hpp"
-#include "battle/BattleBaseEffectLifetime.hpp"
+#include "battle/CBaseEffectLifetime.hpp"
 
 #include <list>
 #include <windows.h>
@@ -40,7 +40,6 @@ typedef char BattleOverlayVertex_format[
 struct BattleObjectManager {
     std::list<BattleRenderRequest> background_load_requests;
     unsigned char running;
-    unsigned char reserved_0d[3];
     BattleThreadHandle background_load_thread;
     BattleThreadHandle background_release_thread;
     HANDLE background_load_event;
@@ -49,16 +48,15 @@ struct BattleObjectManager {
     // pointer to the release worker's owning queue.
     std::list<BackgroundBase *> active_backgrounds;
     std::list<BackgroundBase *> retired_backgrounds;
-    BattleBaseEffect effect;
+    CBaseEffect effect;
     BattleOverlayVertex overlay_quad[4];
     DesignTextureHandle overlay_texture_handles[2];
     float overlay_u0_scroll;
     float overlay_u1_scroll;
     float overlay_v0_scroll;
     float overlay_v1_scroll;
-    unsigned char reserved_f0[0x08];
+    unsigned char unused_after_scroll[0x08];
     unsigned char overlay_transparency;
-    unsigned char reserved_f9[0x03];
     int overlay_transparency_delta;
     float background_red_adjustment;
     float background_green_adjustment;

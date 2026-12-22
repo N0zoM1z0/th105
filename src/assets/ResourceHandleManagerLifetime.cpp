@@ -1,5 +1,5 @@
 #include "assets/ResourceHandleManagerLifetime.hpp"
-#include "engine/CriticalSectionWrapper.cpp"
+#include "engine/CCriticalSection.cpp"
 
 template class CHandleManager<CWaveBuffer *>;
 template class CHandleManager<CDSBuffer *>;

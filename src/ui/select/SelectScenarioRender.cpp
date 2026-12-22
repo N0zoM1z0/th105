@@ -1,6 +1,6 @@
 #include "SelectScenario.hpp"
 #include "ui/design/DesignObjects.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 #include "config/ScoreData.hpp"
 
 #include <math.h>
@@ -11,11 +11,11 @@ static const unsigned int ScenarioDesignBeforeScenarioList = 501;
 
 bool CSelectScenario::render()
 {
-    if (!g_render_mode_manager.begin_frame())
+    if (!g_renderer.begin_frame())
         return false;
 
-    g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
-    g_render_mode_manager.prepare_frame();
+    g_renderer.set_sampler_filter(D3DFilterLinear);
+    g_renderer.prepare_frame();
     backdrop.render(0.0f, 0.0f);
     stand_image.render(0.0f, 0.0f);
     scenario_design.render_through(ScenarioDesignBeforeScenarioList);
@@ -60,9 +60,9 @@ bool CSelectScenario::render()
     profile_name_sprite->render(
         scenario->position_x + 88.0, scenario->position_y + 10.0);
 
-    g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
+    g_renderer.set_sampler_filter(D3DFilterPoint);
     guide.render();
-    g_render_mode_manager.finish_frame();
+    g_renderer.finish_frame();
     return true;
 }
 

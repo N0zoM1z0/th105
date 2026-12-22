@@ -72,8 +72,8 @@ unsigned char Character::consume_spell_sequence_entry()
     if (story_spell_result_eligible != 0 &&
         hand[0].record_id < 200) {
         get_score_data()->record_story_card_clear(
-            attack_state.opponent->character_key_330,
-            character_key_330,
+            attack_state.opponent->character_key,
+            character_key,
             static_cast<short>(
                 hand[0].record_id),
             story_time_remaining_frames);

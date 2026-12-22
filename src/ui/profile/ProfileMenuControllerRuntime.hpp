@@ -14,9 +14,9 @@ extern "C" LONG __stdcall ImmGetCompositionStringA(
 
 struct ProfileMenuControllerRuntime {
     HIMC ime_context;
-    unsigned unknown_004;
+    unsigned unread_reset_value;
     char edit_text[0x400];
-    char unrecovered_408[0x400];
+    char unused_text_buffer[0x400];
     char composition_text[0x100];
     signed char composition_attributes[0x100];
     int max_text_bytes;

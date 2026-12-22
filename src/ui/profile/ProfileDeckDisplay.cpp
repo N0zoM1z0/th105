@@ -2,7 +2,6 @@
 // Actual global nine-slot CSprite; no manually loaded vtable.
 #include "ui/scene/Title.hpp"
 #include "ui/design/DesignObjects.hpp"
-#include "ui/design/UiPrimitives.hpp"
 #include "battle/spell/SpellData.hpp"
 #include "battle/animation/EffectSprite.hpp"
 #include "ProfileDeckEdit.hpp"

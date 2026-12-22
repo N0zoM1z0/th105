@@ -45,9 +45,9 @@ void Reimu::dispatch_input()
     }
     if (allow_attack_input || movement_override) {
         if (SURFACE) {
-            if (movement_override && window >= 10 && try_dispatch_signed_gate_actions_208_210()) return;
+            if (movement_override && window >= 10 && try_high_jump_from_direction()) return;
             if (try_ground_border_escape()) return;
-            if (try_dispatch_threshold_gated_actions_208_210(window, movement_override)) return;
+            if (try_high_jump_cancel(window, movement_override)) return;
             if (try_ground_dash(window, movement_override)) return;
         } else {
             if (try_air_border_escape()) return;

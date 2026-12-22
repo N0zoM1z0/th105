@@ -1,5 +1,4 @@
 #include "battle/collision/CollisionResults.hpp"
-#include "CharacterObjectRuntime.hpp"
 #include "battle/animation/AttackObject.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/RosterObjectPools.hpp"

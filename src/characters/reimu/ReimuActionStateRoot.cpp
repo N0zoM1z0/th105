@@ -17,13 +17,13 @@ __forceinline void Reimu::emit_fighter_effect_byte_direction(
         emit_effect(code, x, y, static_cast<int>(direction), trailing);
     }
 
-void Reimu::update_slot_28()
+void Reimu::update_action()
 {
 // Shared source fragment; include only within the matching staging context.
-    register short reimu_frame_85;
+    register short reimu_center_height;
     default_center_x = 0;
-    reimu_frame_85 = 85;
-    default_center_y = static_cast<short>(reimu_frame_85);
+    reimu_center_height = 85;
+    default_center_y = static_cast<short>(reimu_center_height);
     if (current_action > 149 && current_action < 159 && !work_flag_1) {
         work_flag_1 = 1;
         // Each call can change owner state. Preserve the three later action
@@ -599,7 +599,7 @@ void Reimu::update_slot_28()
             velocity_y = static_cast<float>(static_cast<float>(-static_cast<int>(work_short_1)) * static_cast<double>(0.0025f));
             acceleration_y = 0.25f;
             default_center_x = 0;
-            default_center_y = static_cast<short>(reimu_frame_85);
+            default_center_y = static_cast<short>(reimu_center_height);
             center_x = static_cast<float>(default_center_x);
             center_y = static_cast<float>(default_center_y);
         }
@@ -791,7 +791,7 @@ void Reimu::update_slot_28()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!is_at_stage_surface() && sequence_time % 5 == 0) {
+        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) && sequence_time % 5 == 0) {
             const double x_base = static_cast<double>(position_x) + 50.0;
             emit_effect(124,
                 static_cast<float>(x_base - static_cast<float>(mt19937_next_u32() % 100)),
@@ -912,7 +912,7 @@ void Reimu::update_slot_28()
             zero_velocity_acceleration();
             return;
         }
-        if (is_at_stage_surface() || velocity_y > 0.0f)
+        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
@@ -953,7 +953,7 @@ void Reimu::update_slot_28()
             zero_velocity_acceleration();
             return;
         }
-        if (is_at_stage_surface() || velocity_y > 0.0f)
+        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
@@ -995,7 +995,7 @@ void Reimu::update_slot_28()
             zero_velocity_acceleration();
             return;
         }
-        if (is_at_stage_surface() || velocity_y > 0.0f)
+        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
@@ -1037,7 +1037,7 @@ void Reimu::update_slot_28()
             zero_velocity_acceleration();
             return;
         }
-        if (is_at_stage_surface() || velocity_y > 0.0f)
+        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
@@ -1078,7 +1078,7 @@ void Reimu::update_slot_28()
             zero_velocity_acceleration();
             return;
         }
-        if (is_at_stage_surface() || velocity_y > 0.0f)
+        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
@@ -1276,7 +1276,7 @@ void Reimu::update_slot_28()
             zero_velocity_acceleration();
             return;
         }
-        if (is_at_stage_surface() || velocity_y > 0.0f)
+        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
@@ -1317,7 +1317,7 @@ void Reimu::update_slot_28()
             zero_velocity_acceleration();
             return;
         }
-        if (is_at_stage_surface() || velocity_y > 0.0f)
+        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
@@ -1358,7 +1358,7 @@ void Reimu::update_slot_28()
             zero_velocity_acceleration();
             return;
         }
-        if (is_at_stage_surface() || velocity_y > 0.0f)
+        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
@@ -1432,7 +1432,7 @@ void Reimu::update_slot_28()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!is_at_stage_surface() && sequence_time % 5 == 0) {
+        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) && sequence_time % 5 == 0) {
             const double x_base = static_cast<double>(position_x) + 50.0;
             emit_effect(124,
                 static_cast<float>(x_base - static_cast<float>(mt19937_next_u32() % 100)),
@@ -1535,7 +1535,7 @@ void Reimu::update_slot_28()
         return;
         case 300: {
         resolve_stage_surface_landing_transition();
-        reimu_directional_result = try_dispatch_directional_action_208_210(0);
+        reimu_directional_result = try_directional_high_jump(0);
         if (reimu_directional_result)
             return;
         if (carry_dash_momentum != reimu_directional_result) {
@@ -1564,7 +1564,7 @@ reimu_action_300_320_event_gate:
 // Shared source fragment for the first middle-table group; no function boundary.
         case 301:
         resolve_stage_surface_landing_transition();
-        if (try_dispatch_directional_action_208_210(0))
+        if (try_directional_high_jump(0))
             return;
         if (carry_dash_momentum != 0) {
             velocity_x = static_cast<float>(velocity_x - 0.5);
@@ -1588,7 +1588,7 @@ reimu_action_300_320_event_gate:
         return;
         case 302:
         resolve_stage_surface_landing_transition();
-        if (try_dispatch_directional_action_208_210(1))
+        if (try_directional_high_jump(1))
             return;
         if (frame_index < 4 && input_a == 0)
             work_flag_0 = 0;
@@ -1637,7 +1637,7 @@ reimu_action_300_320_event_gate:
         return;
         case 303:
         resolve_stage_surface_landing_transition();
-        if (try_dispatch_directional_action_208_210(0))
+        if (try_directional_high_jump(0))
             return;
         if (static_cast<signed char>(carry_dash_momentum) > 0) {
             velocity_x = static_cast<float>(velocity_x - static_cast<double>(0.6f));
@@ -1732,7 +1732,7 @@ reimu_action_300_320_event_gate:
         return;
         case 305:
         resolve_stage_surface_landing_transition();
-        if (try_dispatch_directional_action_208_210(1))
+        if (try_directional_high_jump(1))
             return;
         if (frame_index > 4 && velocity_x > 0.0f)
             velocity_x = static_cast<float>(velocity_x - 1.0);
@@ -1972,7 +1972,7 @@ reimu_action_300_320_event_gate:
         return;
         case 320: {
         resolve_stage_surface_landing_transition();
-        reimu_directional_result = try_dispatch_directional_action_208_210(0);
+        reimu_directional_result = try_directional_high_jump(0);
         if (reimu_directional_result)
             return;
         if (carry_dash_momentum == reimu_directional_result)
@@ -1990,7 +1990,7 @@ reimu_action_320_advance:
     }
         case 321:
         resolve_stage_surface_landing_transition();
-        if (try_dispatch_directional_action_208_210(0))
+        if (try_directional_high_jump(0))
             return;
         if (frame_index > 1) {
             velocity_x = static_cast<float>(velocity_x - 2.0);
@@ -2006,7 +2006,7 @@ reimu_action_320_advance:
         return;
         case 322:
         resolve_stage_surface_landing_transition();
-        if (try_dispatch_directional_action_208_210(1))
+        if (try_directional_high_jump(1))
             return;
         if (velocity_x > 0.0f)
             velocity_x = static_cast<float>(velocity_x - 0.75);
@@ -7755,7 +7755,7 @@ reimu_action416_gravity:
                 publish_texture_state(6, static_cast<short>(600 == 600 ? 30 : 60));
         }
         if (sequence_index == 0 && frame_index == 2 && frame_timer == 0) {
-            set_pending_gate_48a(40);
+            request_time_stop(40);
             dispatch_indexed_event_member(23);
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(115,
@@ -7808,7 +7808,7 @@ reimu_action416_gravity:
                 publish_texture_state(6, static_cast<short>(601 == 600 ? 30 : 60));
         }
         if (sequence_index == 0 && frame_index == 2 && frame_timer == 0) {
-            set_pending_gate_48a(40);
+            request_time_stop(40);
             dispatch_indexed_event_member(23);
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(115,
@@ -7861,7 +7861,7 @@ reimu_action416_gravity:
                 publish_texture_state(6, static_cast<short>(602 == 600 ? 30 : 60));
         }
         if (sequence_index == 0 && frame_index == 2 && frame_timer == 0) {
-            set_pending_gate_48a(40);
+            request_time_stop(40);
             dispatch_indexed_event_member(23);
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(115,
@@ -7882,7 +7882,7 @@ reimu_action416_gravity:
             return;
         }
         if (sequence_index == 0 && frame_index == 6 && frame_timer == 0) {
-            set_pending_gate_48a(40);
+            request_time_stop(40);
             dispatch_indexed_event_member(23);
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(115, static_cast<float>(static_cast<float>(static_cast<signed char>(direction_bits) * 7) + position_x),
@@ -7920,7 +7920,7 @@ reimu_action416_gravity:
             return;
         }
         if (sequence_index == 0 && frame_index == 6 && frame_timer == 0) {
-            set_pending_gate_48a(40);
+            request_time_stop(40);
             dispatch_indexed_event_member(23);
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(115, static_cast<float>(static_cast<float>(static_cast<signed char>(direction_bits) * 7) + position_x),
@@ -7958,7 +7958,7 @@ reimu_action416_gravity:
             return;
         }
         if (sequence_index == 0 && frame_index == 6 && frame_timer == 0) {
-            set_pending_gate_48a(40);
+            request_time_stop(40);
             dispatch_indexed_event_member(23);
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(115, static_cast<float>(static_cast<float>(static_cast<signed char>(direction_bits) * 7) + position_x),
@@ -8012,7 +8012,7 @@ reimu_action416_gravity:
             if (frame_index == 4) {
                 dispatch_indexed_sequence_window(0, 1, 60);
                 advance_secondary_event_effect_cycle();
-                set_pending_gate_48a(40);
+                request_time_stop(40);
                 dispatch_indexed_event_member(23);
                 const int direction_bits = static_cast<unsigned char>(facing);
                 emit_effect(115, static_cast<float>(static_cast<float>(static_cast<signed char>(direction_bits) * 24) + position_x),
@@ -8142,7 +8142,7 @@ reimu_action416_gravity:
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 3) {
             dispatch_indexed_sequence_window(0, 2, 60);
             advance_secondary_event_effect_cycle();
-            set_pending_gate_48a(40);
+            request_time_stop(40);
             dispatch_indexed_event_member(23);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
@@ -8183,7 +8183,7 @@ reimu_action416_gravity:
             if (frame_index == 1) {
                 dispatch_indexed_sequence_window(0, 3, 60);
                 advance_secondary_event_effect_cycle();
-                set_pending_gate_48a(40);
+                request_time_stop(40);
                 dispatch_indexed_event_member(23);
                 emit_effect(115, static_cast<float>(static_cast<float>(facing * 24) + position_x),
                     static_cast<float>(position_y + 144.0), static_cast<unsigned char>(facing), 1);
@@ -8315,7 +8315,7 @@ reimu_action416_gravity:
             break;
         }
         if (advance_frame_and_dispatch()) {
-            goto reimu_complete_action0_619;
+            goto reimu_finish_grounded;
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             velocity_x = 0.0f;
@@ -8327,7 +8327,7 @@ reimu_action416_gravity:
                 static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(parameters), 3);
             dispatch_indexed_sequence_window(0, 3, 60);
             advance_secondary_event_effect_cycle();
-            set_pending_gate_48a(120);
+            request_time_stop(120);
             dispatch_indexed_event_member(23);
             const unsigned int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(115,
@@ -8335,7 +8335,7 @@ reimu_action416_gravity:
                 static_cast<float>(position_y + 144.0), direction_bits, 1);
         }
         if (sequence_index == 3 && frame_timer == 0 && frame_index == sequence_five_frame)
-            set_pending_gate_48a(1);
+            request_time_stop(1);
         return;
         }
 
@@ -8347,7 +8347,7 @@ reimu_action416_gravity:
             return;
         }
         if (advance_frame_and_dispatch()) {
-reimu_complete_action0_619:
+reimu_finish_grounded:
             set_action(0);
             return;
         }
@@ -8355,7 +8355,7 @@ reimu_complete_action0_619:
             if (frame_index == 3) {
                 dispatch_indexed_sequence_window(0, 5, 60);
                 advance_secondary_event_effect_cycle();
-                set_pending_gate_48a(40);
+                request_time_stop(40);
                 dispatch_indexed_event_member(23);
                 emit_effect(115, position_x, static_cast<float>(position_y + 120.0),
                     static_cast<unsigned char>(facing), 1);
@@ -8433,7 +8433,7 @@ reimu_complete_action0_619:
         if (advance_frame_and_dispatch())
             set_action(0);
         if (sequence_index == 0 && frame_index == 2 && frame_timer == 0) {
-            set_pending_gate_48a(40);
+            request_time_stop(40);
             dispatch_indexed_event_member(23);
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(115, static_cast<float>(position_x - static_cast<signed char>(direction_bits) * 2),
@@ -8493,7 +8493,7 @@ reimu_complete_action0_619:
         if (advance_frame_and_dispatch())
             set_action(0);
         if (sequence_index == 0 && frame_index == 2 && frame_timer == 0) {
-            set_pending_gate_48a(40);
+            request_time_stop(40);
             dispatch_indexed_event_member(23);
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(115, static_cast<float>(position_x - static_cast<signed char>(direction_bits) * 2),
@@ -8527,7 +8527,7 @@ reimu_complete_action0_619:
             if (frame_index == 4) {
                 dispatch_indexed_sequence_window(0, 1, 60);
                 advance_secondary_event_effect_cycle();
-                set_pending_gate_48a(40);
+                request_time_stop(40);
                 dispatch_indexed_event_member(23);
                 const int direction_bits = static_cast<unsigned char>(facing);
                 emit_effect(115, static_cast<float>(static_cast<float>(static_cast<signed char>(direction_bits) * 24) + position_x),
@@ -8631,7 +8631,7 @@ reimu_complete_action0_619:
         }
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 2) {
             advance_secondary_event_effect_cycle();
-            set_pending_gate_48a(40);
+            request_time_stop(40);
             dispatch_indexed_event_member(23);
             emit_effect(115, position_x, static_cast<float>(position_y + 120.0),
                 static_cast<unsigned char>(facing), 1);
@@ -9475,7 +9475,7 @@ reimu_complete_action0_619:
             control_phase = 1;
             cpu_input_plan = CPU_PLAN_UNSELECTED;
             control_delay = 0;
-            control_word_0 = 0;
+            cpu_combo_roll = 0;
             dispatch_indexed_event_member(23);
         }
         return;

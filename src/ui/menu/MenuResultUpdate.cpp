@@ -42,10 +42,10 @@ bool CMenuResult::update_active()
         if (*card_id >= 0) {
             dispatch_indexed_event(0x28);
             prepare_title_match_mode(GAME_MODE_SPELL_PRACTICE, SESSION_REPLAY_NONE);
-            get_match_setup()->sides[0].character_key_00 = selected_character;
+            get_match_setup()->sides[0].character_key = selected_character;
             get_match_setup()->difficulty =
                 results[selected_character].practice_difficulties[result_cursor.selection];
-            get_match_setup()->sides[1].character_key_00 =
+            get_match_setup()->sides[1].character_key =
                 results[selected_character].opponent_characters[result_cursor.selection];
 
             // The opponent's deck is the one spell card to face.

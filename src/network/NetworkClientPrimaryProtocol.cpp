@@ -1,5 +1,5 @@
 #include "network/packets/NetworkSimplePackets.hpp"
-#include "../engine/CriticalSectionWrapper.hpp"
+#include "../engine/CCriticalSection.hpp"
 #include "network/packets/NetworkInputPacket.hpp"
 #include "NetworkOwners.hpp"
 
@@ -22,7 +22,7 @@ unsigned char CNetworkClient::disconnected()
 // Keep sending the last input until the server's terminate packet arrives.
 unsigned char CNetworkClient::finish_session()
 {
-    CriticalSectionWrapper *critical = &packet_lock;
+    CCriticalSection *critical = &packet_lock;
     critical->enter();
     const unsigned char pending = terminated;
     critical->leave();
@@ -30,10 +30,10 @@ unsigned char CNetworkClient::finish_session()
         return true;
 
     critical->enter();
-    NetworkPacketBase8 *packet = &input_packet;
+    IPacket *packet = &input_packet;
     unsigned char *buffer = packet_buffer;
     transport.send_client(
-        buffer, packet->serialize(buffer), 0x50, &packet->result_004.value);
+        buffer, packet->serialize(buffer), 0x50, &packet->result.value);
     critical->leave();
     return false;
 }
@@ -41,21 +41,21 @@ unsigned char CNetworkClient::finish_session()
 int CNetworkClient::send_delay(unsigned char value)
 {
     delay = value;
-    NetworkDelayPacket12 packet;
-    NetworkDelayPacket12 *request = &packet;
+    CDPP_DELAY packet;
+    CDPP_DELAY *request = &packet;
     request->delay = value;
     return transport.send_client(
         packet_buffer, request->serialize(packet_buffer), 0, 0);
 }
 
-void NetworkInputEndpoint7C::advance_delay_queue()
+void NetworkInputEndpoint::advance_delay_queue()
 {
-    if (queue_068.size() != 0) {
-        input_000.injected_mask = queue_068.front();
-        queue_068.pop_front();
+    if (delayed_inputs.size() != 0) {
+        input.injected_mask = delayed_inputs.front();
+        delayed_inputs.pop_front();
     }
 }
 
-typedef char NetworkDelayPacket12_size[sizeof(NetworkDelayPacket12) == 0x0c ? 1 : -1];
+typedef char CDPP_DELAY_size[sizeof(CDPP_DELAY) == 0x0c ? 1 : -1];
 
 } // namespace th105

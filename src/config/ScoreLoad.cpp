@@ -4,11 +4,11 @@
 
 namespace th105 {
 unsigned __cdecl decode_score_payload(const unsigned char *, unsigned, unsigned char *, unsigned);
-bool ScoreData::load_42f6f0()
+bool ScoreData::load()
 {
     CFileReader file("score.dat");
     if (!file.is_open()) {
-        initialize_defaults_42ed70();
+        initialize_defaults();
         return false;
     }
     ScoreBuffer decoded(0x80000);
@@ -18,7 +18,7 @@ bool ScoreData::load_42f6f0()
     for (unsigned index = 0; index < count; ++index)
         encoded.data[index] = decoded.data[count - index - 1] ^ static_cast<unsigned char>(index * 7);
     if (!decode_score_payload(encoded.data, count, decoded.data, 0x80000)) {
-        initialize_defaults_42ed70();
+        initialize_defaults();
         return false;
     }
     decoded.position = 4;

@@ -59,10 +59,10 @@ void CSelect::on_scene_enter(int previous_scene)
         if (setup->character_was_random[side]) {
             cursors[side].horizontal.selection = 3;
             cursors[side].vertical.selection = 3;
-            setup->sides[side].character_key_00 = RANDOM_CHARACTER_ID;
+            setup->sides[side].character_key = RANDOM_CHARACTER_ID;
         } else {
             for (int cell = 0; cell < FULL_ROSTER_SIZE; ++cell) {
-                if (setup->sides[side].character_key_00 == select_character_grid_ids[cell]) {
+                if (setup->sides[side].character_key == select_character_grid_ids[cell]) {
                     cursors[side].horizontal.selection = cell % 4;
                     cursors[side].vertical.selection = cell / 4;
                     break;
@@ -83,7 +83,7 @@ void CSelect::on_scene_enter(int previous_scene)
     }
     stage_controls[ALTERNATE_BGM_CONTROL]->enabled=alternate_bgm_ids[stage_cursor.selection]>=0;
     setup->difficulty=get_game_config()->difficulty;
-    bind_character(0,setup->sides[0].character_key_00);
-    bind_character(1,setup->sides[1].character_key_00);
+    bind_character(0,setup->sides[0].character_key);
+    bind_character(1,setup->sides[1].character_key);
 }
 }

@@ -1,8 +1,8 @@
-#include "RenderModeManager.hpp"
+#include "CRenderer.hpp"
 
 namespace th105 {
 
-void RenderModeManager::set_blend_mode(int mode)
+void CRenderer::set_blend_mode(int mode)
 {
     int old_mode = render_state.blend_mode;
     if (old_mode == mode)
@@ -72,7 +72,7 @@ void RenderModeManager::set_blend_mode(int mode)
     render_state.blend_mode = mode;
 }
 
-int RenderModeManager::set_depth_state(
+int CRenderer::set_depth_state(
     unsigned char test_enable, unsigned char write_enable)
 {
     device->SetRenderState(D3DStateDepthEnable, test_enable);
@@ -82,7 +82,7 @@ int RenderModeManager::set_depth_state(
     return result;
 }
 
-int RenderModeManager::set_depth_compare(int compare)
+int CRenderer::set_depth_compare(int compare)
 {
     int result = device->SetRenderState(D3DStateDepthCompare, compare);
     render_state.depth_compare = compare;

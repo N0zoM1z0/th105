@@ -5,44 +5,42 @@
 
 namespace th105 {
 
-class NetworkRequestInfo8 : public NetworkPacketBase8 {
+class CDPP_REQ_INFO : public IPacket {
 public:
     virtual unsigned int serialize(void *buffer);
     virtual void parse(const unsigned char *) {}
 };
 
-class NetworkDelayPacket12 : public NetworkPacketBase8 {
+class CDPP_DELAY : public IPacket {
 public:
     virtual unsigned int serialize(void *buffer);
     virtual void parse(const unsigned char *input) { delay = input[1]; }
 
     unsigned char delay;
-    unsigned char reserved_009[3];
 };
 
-class SceneAckPacket0C : public NetworkPacketBase8 {
+class CDPP_SCENE_ACK : public IPacket {
 public:
     virtual unsigned int serialize(void *buffer);
-    virtual void parse(const unsigned char *input) { state_008 = input[1]; }
+    virtual void parse(const unsigned char *input) { scene = input[1]; }
 
-    unsigned char state_008;
-    unsigned char reserved_009[3];
+    unsigned char scene;
 };
 
-class NetworkTerminatePacket8 : public NetworkPacketBase8 {
+class CDPP_TERMINATE : public IPacket {
 public:
     virtual unsigned int serialize(void *buffer);
     virtual void parse(const unsigned char *) {}
 };
 
-typedef char NetworkRequestInfoExtent[sizeof(NetworkRequestInfo8) == 8 ? 1 : -1];
-typedef char NetworkDelayPacketExtent[sizeof(NetworkDelayPacket12) == 0x0c ? 1 : -1];
+typedef char NetworkRequestInfoExtent[sizeof(CDPP_REQ_INFO) == 8 ? 1 : -1];
+typedef char NetworkDelayPacketExtent[sizeof(CDPP_DELAY) == 0x0c ? 1 : -1];
 typedef char NetworkDelayPayloadOffset[
-    offsetof(NetworkDelayPacket12, delay) == 8 ? 1 : -1];
-typedef char SceneAckPacketExtent[sizeof(SceneAckPacket0C) == 0x0c ? 1 : -1];
+    offsetof(CDPP_DELAY, delay) == 8 ? 1 : -1];
+typedef char SceneAckPacketExtent[sizeof(CDPP_SCENE_ACK) == 0x0c ? 1 : -1];
 typedef char SceneAckPacketPayloadOffset[
-    offsetof(SceneAckPacket0C, state_008) == 8 ? 1 : -1];
+    offsetof(CDPP_SCENE_ACK, scene) == 8 ? 1 : -1];
 typedef char NetworkTerminatePacketExtent[
-    sizeof(NetworkTerminatePacket8) == 8 ? 1 : -1];
+    sizeof(CDPP_TERMINATE) == 8 ? 1 : -1];
 
 } // namespace th105

@@ -6,7 +6,7 @@
 class Iku : public th105::CharacterEx {
 public:
     explicit Iku(const th105::MatchSetup::Side *setup);
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
     virtual void initialize_battle_state();
     virtual void dispatch_input();
@@ -39,7 +39,7 @@ public:
     __forceinline void clamp_x(float upper, float lower);
     __forceinline void clamp_y(float upper, float lower);
     __forceinline void emit_813_aimed(int variant);
-    __forceinline void emit_823(bool second, bool wave_first);
+    __forceinline void emit_upper_burst(bool second, bool wave_first);
     __forceinline void emit_860_triplet(bool reverse_first);
     __forceinline void emit_920_ring(float speed, double offset, float *payload);
     __forceinline void emit_object818(float *payload);

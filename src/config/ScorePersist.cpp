@@ -5,7 +5,7 @@
 namespace th105 {
 int __cdecl get_current_replay_header_code();
 unsigned __cdecl encode_score_payload(const unsigned char *, unsigned, unsigned char *, unsigned);
-void ScoreData::persist_42d3f0()
+void ScoreData::save()
 {
     if (!initialized)
         return;

@@ -23,12 +23,11 @@ public:
 
     NetworkProtocolKey outbound_protocol;
     NetworkProtocolKey alternate_protocol;
-    unsigned short word_024;
-    unsigned char reserved_026[2];
+    unsigned short local_port;
     unsigned int socket;
-    NetworkReceiveAddress16 local_endpoint;
-    NetworkReceiveAddress16 published_endpoint;
-    NetworkReceiveAddress16 previous_endpoint;
+    NetworkSocketAddress local_endpoint;
+    NetworkSocketAddress published_endpoint;
+    NetworkSocketAddress previous_endpoint;
 };
 
 class CNetworkUDP : public CNetworkWinsock {
@@ -54,48 +53,46 @@ public:
     int status();
 
 private:
-    NetworkPeerIndex0C::iterator find_peer(const NetworkReceiveAddress16 &address);
+    NetworkPeerIndex::iterator find_peer(const NetworkSocketAddress &address);
 
 public:
     BattleThreadHandle send_worker;
     BattleThreadHandle receive_worker;
     BattleThreadHandle probe_worker;
-    unsigned char running_074;
-    unsigned char reserved_075[3];
+    unsigned char running;
     unsigned char *request_data;
     unsigned short request_size;
-    unsigned char reserved_07e[2];
     INetworkUDPEventProc *callback;
-    CriticalSectionWrapper callback_lock;
-    NetworkReceiveAddress16 connection_endpoint;
-    unsigned char reserved_0b0[0x10];
-    NetworkReceiveAddress16 primary_endpoint;
-    unsigned char reserved_0d0[4];
+    CCriticalSection callback_lock;
+    NetworkSocketAddress connection_endpoint;
+    unsigned char unused_endpoint_storage[0x10];
+    NetworkSocketAddress primary_endpoint;
+    unsigned char unused_after_primary_endpoint[4];
     unsigned int primary_missed_probes;
-    unsigned char reserved_0d8[4];
+    unsigned char unused_after_missed_probes[4];
     unsigned int primary_reported_capacity;
-    CriticalSectionWrapper endpoint_lock;
-    NetworkPeerIndex0C peer_index;
-    std::vector<NetworkPeerRecord20> records;
+    CCriticalSection endpoint_lock;
+    NetworkPeerIndex peer_index;
+    std::vector<NetworkPeerRecord> records;
     unsigned int active_count;
     // A watcher relays to at most this many peers.
     unsigned int peer_limit;
-    CriticalSectionWrapper peer_lock;
+    CCriticalSection peer_lock;
     BattleThreadHandle connection_worker;
     int connection_state;
     unsigned int endpoint_index;
-    std::vector<NetworkReceiveAddress16> endpoints_14c;
-    NetworkPendingTree0C pending;
+    std::vector<NetworkSocketAddress> endpoints;
+    NetworkPendingTree pending;
     std::deque<unsigned int> pending_tokens;
-    NetworkUdpPacketHandleManager64 send_pool;
+    NetworkUdpPacketHandleManager send_pool;
     void *send_ready_event;
-    CriticalSectionWrapper send_queue_lock;
+    CCriticalSection send_queue_lock;
 };
 
 typedef char NetworkUdpTransportLayout[
     offsetof(CNetworkWinsock, outbound_protocol) == 0x004 &&
     offsetof(CNetworkWinsock, alternate_protocol) == 0x014 &&
-    offsetof(CNetworkWinsock, word_024) == 0x024 &&
+    offsetof(CNetworkWinsock, local_port) == 0x024 &&
     offsetof(CNetworkWinsock, socket) == 0x028 &&
     offsetof(CNetworkWinsock, local_endpoint) == 0x02c &&
     offsetof(CNetworkWinsock, published_endpoint) == 0x03c &&
@@ -103,7 +100,7 @@ typedef char NetworkUdpTransportLayout[
     offsetof(CNetworkUDP, send_worker) == 0x05c &&
     offsetof(CNetworkUDP, receive_worker) == 0x064 &&
     offsetof(CNetworkUDP, probe_worker) == 0x06c &&
-    offsetof(CNetworkUDP, running_074) == 0x074 &&
+    offsetof(CNetworkUDP, running) == 0x074 &&
     offsetof(CNetworkUDP, request_data) == 0x078 &&
     offsetof(CNetworkUDP, request_size) == 0x07c &&
     offsetof(CNetworkUDP, callback) == 0x080 &&
@@ -121,7 +118,7 @@ typedef char NetworkUdpTransportLayout[
     offsetof(CNetworkUDP, connection_worker) == 0x13c &&
     offsetof(CNetworkUDP, connection_state) == 0x144 &&
     offsetof(CNetworkUDP, endpoint_index) == 0x148 &&
-    offsetof(CNetworkUDP, endpoints_14c) == 0x14c &&
+    offsetof(CNetworkUDP, endpoints) == 0x14c &&
     offsetof(CNetworkUDP, pending_tokens) == 0x168 &&
     offsetof(CNetworkUDP, send_pool) == 0x17c &&
     offsetof(CNetworkUDP, send_ready_event) == 0x1e0 &&

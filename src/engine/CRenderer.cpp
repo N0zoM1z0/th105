@@ -1,4 +1,4 @@
-#include "RenderModeManager.hpp"
+#include "CRenderer.hpp"
 
 #include "ui/scene/Title.hpp"
 
@@ -6,39 +6,39 @@
 
 namespace th105 {
 
-RenderModeManager::RenderModeManager() : render_state()
+CRenderer::CRenderer() : render_state()
 {
     render_state.depth_compare = D3DCompareLessEqual;
 }
 
-RenderModeManager g_render_mode_manager;
+CRenderer g_renderer;
 
-bool RenderModeManager::begin_frame()
+bool CRenderer::begin_frame()
 {
     if (TryEnterCriticalSection(
-            &g_d3d_backend.critical_section_000.critical_section_04) > 0) {
+            &g_d3d_backend.native.native) > 0) {
         if (g_d3d_backend.device->BeginScene() == 0)
             return true;
         LeaveCriticalSection(
-            &g_d3d_backend.critical_section_000.critical_section_04);
+            &g_d3d_backend.native.native);
     }
     return false;
 }
 
-void RenderModeManager::finish_frame()
+void CRenderer::finish_frame()
 {
     device->EndScene();
     LeaveCriticalSection(
-        &g_d3d_backend.critical_section_000.critical_section_04);
+        &g_d3d_backend.native.native);
 }
 
-void RenderModeManager::prepare_frame()
+void CRenderer::prepare_frame()
 {
     g_d3d_backend.device->Clear(
         0, 0, D3DClearTarget | D3DClearDepth, clear_color, 1.0f, 0);
 }
 
-void RenderModeManager::set_cull_mode(int mode)
+void CRenderer::set_cull_mode(int mode)
 {
     if (render_state.cull_mode == mode)
         return;
@@ -56,7 +56,7 @@ void RenderModeManager::set_cull_mode(int mode)
     render_state.cull_mode = mode;
 }
 
-int RenderModeManager::apply_stencil_pass(int pass, unsigned char argument)
+int CRenderer::apply_stencil_pass(int pass, unsigned char argument)
 {
     int result = pass - 1;
     switch (pass) {
@@ -108,7 +108,7 @@ int RenderModeManager::apply_stencil_pass(int pass, unsigned char argument)
     return result;
 }
 
-void RenderModeManager::on_device_reset()
+void CRenderer::on_device_reset()
 {
     for (int i = 0; i < 8; ++i) {
         g_d3d_backend.device->SetTexture(i, 0);

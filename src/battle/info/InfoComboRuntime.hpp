@@ -16,14 +16,13 @@ struct ComboLabel {
     float offset_x;
     int slide_timer;
     unsigned char modifier_slot;
-    unsigned char reserved_09[3];
 };
 
 // The combo count layout (data/battle/combo.dat), shared by both sides.
 class ComboDisplay {
 public:
     CDesignBase design;
-    unsigned char reserved_34[0x10];
+    unsigned char unused_after_design[0x10];
     CDesignObjectBase *labels[ComboModifierSlotCount];
     int hits;
     int damage;
@@ -51,7 +50,6 @@ struct ComboCounter {
     int visible_frames;
     // Highest mask reported on a hit-count change since the last reset.
     unsigned char reported_modifier_mask;
-    unsigned char reserved_1d[3];
     std::deque<ComboLabel> labels;
 
     void bind(ComboDisplay *combo, Character *owner);

@@ -5,7 +5,7 @@
 #endif
 #include "assets/FileReaderOperations.hpp"
 #include "ui/scene/Title.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 #include "platform/SystemUtilities.hpp"
 #include <deque>
 #include <list>
@@ -31,28 +31,28 @@ void CEffectManager<ObjectType>::load_effect_resource(const char *path)
     short texture_count;
     read_file_buffer(file.reader, &version, 1);
     read_file_buffer(file.reader, &texture_count, 2);
-    resources_64.assign(texture_count, DesignTextureHandle());
+    texture_handles.assign(texture_count, DesignTextureHandle());
     for (int index = 0; index < texture_count; ++index) {
         char filename[128];
         char resource_path[260];
         read_file_buffer(file.reader, filename, 128);
         wsprintfA(resource_path, "%s%s", directory, filename);
-        resources_64.at(index) =
+        texture_handles.at(index) =
             g_title_resource_manager.load_texture(resource_path, 0, 0);
     }
     std::list<int> alias_keys;
     std::list<int> alias_targets;
     int entry_count;
     read_file_buffer(file.reader, &entry_count, 4);
-    EffectResourceGroup *chain_root;
-    EffectResourceGroup *current;
+    PatternData *chain_root;
+    PatternData *current;
     for (int entry = 0; entry < entry_count; ++entry) {
         int key;
         read_file_buffer(file.reader, &key, 4);
         switch (key) {
         case PAT_APPEND_SEQUENCE_BLOCK: {
-            EffectResourceGroup *previous = &owned.back();
-            owned.push_back(EffectResourceGroup());
+            PatternData *previous = &owned.back();
+            owned.push_back(PatternData());
             current = &owned.back();
             previous->next_block = current;
             current->next_block = chain_root;
@@ -69,15 +69,15 @@ void CEffectManager<ObjectType>::load_effect_resource(const char *path)
             continue;
         }
         default: {
-            std::map<int, EffectResourceGroup *>::iterator found = lookup.find(key);
+            std::map<int, PatternData *>::iterator found = lookup.find(key);
             if (found != lookup.end())
                 lookup.erase(found);
-            owned.push_back(EffectResourceGroup());
+            owned.push_back(PatternData());
             current = &owned.back();
             current->previous_block = 0;
             current->next_block = current;
             chain_root = current;
-            lookup.insert(std::pair<int, EffectResourceGroup *>(key, current));
+            lookup.insert(std::pair<int, PatternData *>(key, current));
             break;
         }
         }
@@ -127,9 +127,9 @@ void CEffectManager<ObjectType>::load_effect_resource(const char *path)
         }
     }
     while (!alias_targets.empty()) {
-        std::map<int, EffectResourceGroup *>::iterator found = lookup.find(alias_targets.back());
+        std::map<int, PatternData *>::iterator found = lookup.find(alias_targets.back());
         if (found != lookup.end())
-            lookup.insert(std::pair<int, EffectResourceGroup *>(alias_keys.back(), found->second));
+            lookup.insert(std::pair<int, PatternData *>(alias_keys.back(), found->second));
         alias_keys.pop_back();
         alias_targets.pop_back();
     }

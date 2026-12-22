@@ -5,7 +5,6 @@
 #include "Menu.hpp"
 #include "MenuCursor.hpp"
 #include "ui/scene/Title.hpp"
-#include "ui/design/UiPrimitives.hpp"
 #include "ui/design/Tile.hpp"
 
 #include "battle/SharedBattleRuntime.hpp"
@@ -44,11 +43,10 @@ public:
 
     PracticeSettings *settings;
     GuideOverlay guide;
-    unsigned char field_0b0;
-    unsigned char reserved_0b1[3];
+    unsigned char unread_constructor_flag;
     DesignTextureHandle texture;
     CTile weather_tile;
-    unsigned int unknown_15c;
+    unsigned int unused_after_tile;
     CDesignBase design;
     ::CDesignObjectBase *row_items[RowCount];
     std::vector<::CDesignObjectBase *> option_items[RowCount];

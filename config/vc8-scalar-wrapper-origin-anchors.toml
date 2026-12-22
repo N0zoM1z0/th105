@@ -76,7 +76,7 @@ type_name = ".?AVCTitle@@"
 address = "0x0040ABE0"
 size = 41
 unit = "cross-v106a-critical-section-wrapper"
-symbol_base = "??_GCriticalSectionWrapper@th105@@UAEPAXI@Z"
+symbol_base = "??_GCCriticalSection@th105@@UAEPAXI@Z"
 sha256 = "ec3dd84cdf9f54f7dd7e4842d3d6d4ce612658b8ec15654626f83e5c80fcd7dc"
 
 [[anchors.owners]]
@@ -650,7 +650,7 @@ type_name = ".?AV?$TObjectManagerBase@VTenshiObject@@VCharacterObject@@@@"
 address = "0x004601E0"
 size = 30
 unit = "cross-v106a-pat-record-lifetime"
-symbol_base = "??_GPatRecord88@th105@@UAEPAXI@Z"
+symbol_base = "??_GCharacterFrameData@th105@@UAEPAXI@Z"
 sha256 = "2fec60c4419144bfcadd457da688d48260a51ce6088759ae4ba8b19801cc552c"
 
 [[anchors.owners]]
@@ -1609,7 +1609,7 @@ type_name = ".?AVCInfoManagerStory@@"
 address = "0x0046F920"
 size = 30
 unit = "cross-v106a-info-manager-normal-lifetime"
-symbol_base = "??_GCInfoManagerNormal@th105@@UAEPAXI@Z"
+symbol_base = "??_GCInfoManager@th105@@UAEPAXI@Z"
 sha256 = "ff864c5b99606eaf04ee0a3eea6f7933d59263bcaacd2b6df1b32fc0317f5277"
 
 [[anchors.owners]]

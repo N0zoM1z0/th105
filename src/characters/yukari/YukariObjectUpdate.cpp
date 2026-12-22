@@ -24,7 +24,7 @@ namespace th105 {
 #define SPAWN(a,l,p) spawn_unparented_related_object(a,position_x,position_y,static_cast<unsigned char>(facing),l,reinterpret_cast<const unsigned *>(p),3)
 } // namespace th105
 
-void YukariObject::update_slot_28()
+void YukariObject::update_action()
 {
     float p544[3], p568[3], p556[3], p36[3], p312[3], p448[3], p84[3], p460[3], p60[3], p300[3], p12[3], p144[3], p264[3], p72[3], p240[3], p120[3], p216[3], p24[3], p436[3], p192[3], p96[3], p168[3], p360[4], p344[4], p328[4], p376[4], p48[3], p532[3], p520[3], p288[3], p412[3], p252[3], p228[3], p204[3], p180[3], p592[3], p400[3], p156[3], p472[3], p108[3], p388[3], p580[3];
     float p484[3], p276[3], p132[3], p424[3], p508[3], p496[3];
@@ -1228,7 +1228,7 @@ void YukariObject::update_slot_28()
             }
             if (position_x > 1480.0f || position_x < -200.0) {
                 retire();
-                owner_character->unknown_7a8 = 0;
+                owner_character->unread_first_reset_flag = 0;
             }
             break;
         case 2:
@@ -1251,7 +1251,7 @@ void YukariObject::update_slot_28()
             scale_y += D(0.1f);
             if (scale_x <= 0.01f) {
                 retire();
-                owner_character->unknown_7a8 = 0;
+                owner_character->unread_first_reset_flag = 0;
                 return;
             }
             break;
@@ -1505,7 +1505,7 @@ void YukariObject::update_slot_28()
             scale_y += D(0.1f);
             if (scale_x <= 0.01f) {
                 retire();
-                owner_character->unknown_7a8 = 0;
+                owner_character->unread_first_reset_flag = 0;
                 return;
             }
             break;

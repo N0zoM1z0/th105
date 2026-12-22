@@ -14,7 +14,7 @@ bool SceneRenderCluster::load_script(const char *path)
     tempo_anchor_ms=0;
     // A notify event initializes only time/type. Native ignores its other
     // fields, so do not invent zero initialization for the reusable record.
-    SceneInterpolationEntry24 event;
+    SceneInterpolationEntry event;
     CCommandBase *command=script->next_command();
     while(command!=0) {
         switch(command->command_id) {

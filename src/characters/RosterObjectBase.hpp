@@ -30,7 +30,6 @@ public:
     short work_short_2;
     short work_short_3;
     short work_short_4;
-    unsigned char unknown_36e[2];
     float work_float_0;
     float work_float_1;
     float work_float_2;
@@ -59,5 +58,5 @@ public:
     unsigned char count_recoverable_clash(int limit);
     // The shared entry of object action 980: random spin and speed, offsets
     // from the owner, then the launch at the spawn heading.
-    void continue_action_980();
+    void start_common_particle();
 };

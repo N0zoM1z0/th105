@@ -6,7 +6,7 @@
 #include "battle/BattleManagerBase.hpp"
 
 #include "GameMode.hpp"
-#include "engine/CriticalSectionWrapper.hpp"
+#include "engine/CCriticalSection.hpp"
 #include "input/Input.hpp"
 #include "input/InputSelection.hpp"
 #include "ui/scene/SceneTransitionState.hpp"
@@ -30,7 +30,7 @@ struct SceneEventWait {
 static unsigned watch_buffered_control_count()
 {
     ReplayStorage *input = get_player2_input();
-    CriticalSectionWrapper *lock = &input->control_queue_lock;
+    CCriticalSection *lock = &input->control_queue_lock;
     lock->enter();
     unsigned value = input->selected_slot->controls.size();
     lock->leave();

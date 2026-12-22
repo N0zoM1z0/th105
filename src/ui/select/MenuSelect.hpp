@@ -22,14 +22,12 @@ private:
     bool update_primary_selection();
     bool update_player_assignment();
 
-    signed char state_04;
-    unsigned char reserved_05;
-    unsigned char reserved_06[2];
+    signed char step;
+    unsigned char unread_selection_flag;
     CDesignBase design;
     ::CDesignObjectBase *items[8];
     MenuCursorState cursor;
     signed char active_player;
-    unsigned char reserved_71[3];
     GuideOverlay guides[2];
 };
 

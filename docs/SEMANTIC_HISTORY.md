@@ -8166,3 +8166,26 @@ Both images agreed on thirteen guard routes and five hit selectors in
 emulation, including a negative offset and terminal remapping. The
 native link retained all 6,796 normalized bodies. See
 `build/semantic/pat-guard-reaction-*`.
+
+### Scanner categories closed — 2026-12-22
+
+Changes:
+- Types carry their RTTI names (`CRenderer`, `CCriticalSection`,
+  `CharacterFrameData`, `PatternData`, the `CDPP_*` packets and others).
+- Offset-named members became role names, or `unused_`/`unread_` names where
+  the target only stores them. Dead layout views (`UiPrimitives.hpp`,
+  `CharacterObjectRuntime`, `PointerBlockDeque`, `ShortTree`, the old fixed
+  battle-setup slot) were removed.
+- `network/NetworkProtocol.hpp` names the transport and session opcodes.
+- `report-semantic-debt.py` ignores layout-assertion names and Windows SDK
+  names, and lists three required overlays with their reasons instead of
+  counting them. Only the link bindings remain counted.
+
+`std::deque::empty()` does not reproduce the control-queue test in
+`ScenarioCommandUpdate.cpp`; it keeps a length read through
+`ShortDequeLayout`. Folding `CollisionGeometryObject` into `AttackObject`
+differs by one SIB byte, so that view also remains.
+
+All 810 replayed units matched. `gpt-web-collision-geometry-preparation` hashes
+its anonymous namespace from the source path, so it matches only in the main
+checkout, not in a temporary worktree.

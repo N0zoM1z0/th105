@@ -5,15 +5,14 @@
 
 namespace th105 {
 
-class InputPacket24 : public NetworkPacketBase8 {
+class CDPP_INPUT : public IPacket {
 public:
-    InputPacket24() {}
+    CDPP_INPUT() {}
     virtual unsigned int serialize(void *buffer);
     virtual void parse(const unsigned char *input);
-    unsigned int sequence_008;
-    signed char tag_00c;
-    unsigned char reserved_00d[3];
-    std::deque<unsigned short> values_010;
+    unsigned int frame_count;
+    signed char scene;
+    std::deque<unsigned short> inputs;
 };
 
 } // namespace th105

@@ -1,6 +1,6 @@
 #include "battle/fighter/FighterPhaseRenderState.hpp"
 #include "battle/BattleRenderHelpers.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 
 #include <list>
 #include <stddef.h>
@@ -51,13 +51,13 @@ void FighterPhaseRenderState::render_afterimages()
 
         switch (it->blend_mode) {
         case 0:
-            g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
+            g_renderer.set_blend_mode(RenderBlendAlpha);
             break;
         case 1:
-            g_render_mode_manager.set_blend_mode(RenderBlendAdditive);
+            g_renderer.set_blend_mode(RenderBlendAdditive);
             break;
         case 2:
-            g_render_mode_manager.set_blend_mode(RenderBlendReverseSubtract);
+            g_renderer.set_blend_mode(RenderBlendReverseSubtract);
             break;
         }
 

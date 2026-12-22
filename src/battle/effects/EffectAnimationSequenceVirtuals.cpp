@@ -1,11 +1,11 @@
 #include "EffectObjectHierarchy.hpp"
 
-using th105::EffectResourceGroup;
+using th105::PatternData;
 using th105::FrameData;
 
 void EffectObjectBase::apply_sequence_frame()
 {
-    EffectResourceGroup *const block = sequence_block;
+    PatternData *const block = sequence_block;
     unsigned int const index = static_cast<unsigned int>(frame_index);
     render_frame = &block->frames[index];
     frame_timer = 0;
@@ -36,7 +36,7 @@ void EffectObjectBase::previous_sequence_frame()
 
 unsigned char EffectObjectBase::next_sequence_block()
 {
-    EffectResourceGroup *block = sequence_block;
+    PatternData *block = sequence_block;
     if (block->next_block != 0) {
         ++sequence_index;
         sequence_time = 0;
@@ -55,7 +55,7 @@ unsigned char EffectObjectBase::next_sequence_block()
 
 void EffectObjectBase::previous_sequence_block()
 {
-    EffectResourceGroup *block = sequence_block;
+    PatternData *block = sequence_block;
     if (block->previous_block != 0) {
         --sequence_index;
         sequence_time = 0;
@@ -76,7 +76,7 @@ void EffectObjectBase::select_sequence(short sequence)
         --sequence;
         sequence_block = sequence_block->next_block;
     }
-    EffectResourceGroup *const block = sequence_block;
+    PatternData *const block = sequence_block;
     sequence_frame_count = static_cast<short>(block->frames.size());
     set_sequence_frame(0);
 }
@@ -87,7 +87,7 @@ void EffectObjectBase::reset_sequence()
     sequence_time = 0;
     int const key = current_action;
     sequence_block = action_tree->find(key)->second;
-    EffectResourceGroup *const block = sequence_block;
+    PatternData *const block = sequence_block;
     sequence_frame_count = static_cast<short>(block->frames.size());
     set_sequence_frame(0);
 }

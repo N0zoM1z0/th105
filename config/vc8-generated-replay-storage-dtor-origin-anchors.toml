@@ -12,5 +12,5 @@ alignment_tail_hex = ""
 address = "0x0043F260"
 size = 208
 symbol = "??1ReplayStorage@th105@@QAE@XZ"
-rel32_targets = ["??1CriticalSectionWrapper@th105@@UAE@XZ=0x0040AC10", "??3@YAXPAX@Z=0x006898EA", "??$_Destroy_range@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@YAXPAUReplayStorageSlot@th105@@0AAV?$allocator@UReplayStorageSlot@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z=0x0042B230", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9"]
+rel32_targets = ["??1CCriticalSection@th105@@UAE@XZ=0x0040AC10", "??3@YAXPAX@Z=0x006898EA", "??$_Destroy_range@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@YAXPAUReplayStorageSlot@th105@@0AAV?$allocator@UReplayStorageSlot@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z=0x0042B230", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9"]
 rel32_site_counts = { "??3@YAXPAX@Z" = 2 }

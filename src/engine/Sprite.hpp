@@ -6,7 +6,7 @@
 #include "engine/ColorInterface.hpp"
 #include "engine/TextureHandleValue.hpp"
 
-struct SpriteVertex28 {
+struct SpriteVertex {
     float x;
     float y;
     float z;
@@ -18,15 +18,15 @@ struct SpriteVertex28 {
 
 class CSpriteBase : public IColor {
 public:
-    CSpriteBase() : value_04(0) {}
-    th105::DesignTextureHandle value_04;
+    CSpriteBase() : texture_handle(0) {}
+    th105::DesignTextureHandle texture_handle;
     virtual ~CSpriteBase() {}
     virtual void set_color(unsigned int color);
     virtual void set_vertex_colors(const unsigned int *colors);
     virtual void multiply_color(unsigned int color);
-    SpriteVertex28 vertices[4];
-    float texture_width_78;
-    float texture_height_7c;
+    SpriteVertex vertices[4];
+    float texture_width;
+    float texture_height;
 };
 
 class CSprite : public CSpriteBase {
@@ -44,8 +44,8 @@ public:
         scale_x = x;
         scale_y = y;
     }
-    float pivot_x_80;
-    float pivot_y_84;
+    float pivot_x;
+    float pivot_y;
     float scale_x;
     float scale_y;
     float angle;
@@ -97,8 +97,8 @@ public:
 
     SpritePoint3 source_quad[4];
     SpritePoint3 working_quad[4];
-    float extra_e0;
-    float extra_e4;
+    float texcoord_width;
+    float texcoord_height;
 };
 
 // Native background vector assignment4663E0 copies0xE8 elements and publishes
@@ -109,13 +109,13 @@ public:
 };
 
 typedef char IColor_size_must_be_0x04[sizeof(IColor) == 0x04 ? 1 : -1];
-typedef char SpriteVertex28_size_must_be_0x1c[sizeof(SpriteVertex28) == 0x1c ? 1 : -1];
+typedef char SpriteVertex_size_must_be_0x1c[sizeof(SpriteVertex) == 0x1c ? 1 : -1];
 typedef char CSpriteBase_size_must_be_0x80[sizeof(CSpriteBase) == 0x80 ? 1 : -1];
-typedef char CSpriteBase_first_color_offset_must_be_0x18[offsetof(CSpriteBase, vertices) + offsetof(SpriteVertex28, color) == 0x18 ? 1 : -1];
+typedef char CSpriteBase_first_color_offset_must_be_0x18[offsetof(CSpriteBase, vertices) + offsetof(SpriteVertex, color) == 0x18 ? 1 : -1];
 typedef char CSprite_size_must_be_0x94[sizeof(CSprite) == 0x94 ? 1 : -1];
 // Fields are read/written by the complete native texture and rendering methods.
-typedef char CSprite_pivot_x_offset[offsetof(CSprite, pivot_x_80) == 0x80 ? 1 : -1];
-typedef char CSprite_pivot_y_offset[offsetof(CSprite, pivot_y_84) == 0x84 ? 1 : -1];
+typedef char CSprite_pivot_x_offset[offsetof(CSprite, pivot_x) == 0x80 ? 1 : -1];
+typedef char CSprite_pivot_y_offset[offsetof(CSprite, pivot_y) == 0x84 ? 1 : -1];
 typedef char CSprite_scale_x_offset[offsetof(CSprite, scale_x) == 0x88 ? 1 : -1];
 typedef char CSprite_scale_y_offset[offsetof(CSprite, scale_y) == 0x8c ? 1 : -1];
 typedef char CSprite_angle_offset[offsetof(CSprite, angle) == 0x90 ? 1 : -1];

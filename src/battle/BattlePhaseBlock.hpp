@@ -46,7 +46,6 @@ struct BattlePhaseBlock {
     signed char page_index;
     // The number of stages, the first value of the character's story.csv.
     signed char page_count;
-    unsigned char reserved_596[2];
     std::list<int> initial_round_transition_codes;
     std::list<int> remaining_round_transition_codes;
 };

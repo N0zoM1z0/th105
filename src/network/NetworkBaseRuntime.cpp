@@ -14,12 +14,12 @@ void CNetworkBase::reset_runtime()
     input_lock.enter();
     input->reset_counters();
 
-    NetworkInputEndpoint7C *endpoint = &endpoints[0];
-    endpoint->queue_068.clear();
-    endpoint->input_000.reset_counters();
+    NetworkInputEndpoint *endpoint = &endpoints[0];
+    endpoint->delayed_inputs.clear();
+    endpoint->input.reset_counters();
     endpoint = &endpoints[1];
-    endpoint->queue_068.clear();
-    endpoint->input_000.reset_counters();
+    endpoint->delayed_inputs.clear();
+    endpoint->input.reset_counters();
 
     wait_frames = 0;
     pacing = 0;
@@ -28,8 +28,8 @@ void CNetworkBase::reset_runtime()
     frame_counters.drift = 0;
     server_input = 0;
     client_input = 0;
-    input_packet.sequence_008 = 0;
-    input_packet.values_010.clear();
+    input_packet.frame_count = 0;
+    input_packet.inputs.clear();
     export_pending = 0;
     ack_pending = 0;
     terminated = 0;

@@ -4,26 +4,26 @@ namespace th105 {
 
 void **TextureTokenManager::acquire(ResourceHandleToken &token)
 {
-    ScopedTextureTokenLock scope(&lock_48);
+    ScopedTextureTokenLock scope(&lock);
     unsigned slot;
     if (free_slots.empty()) {
         slot = cells.size();
-        if (++generation_44 > 0xffff)
-            generation_44 = 1;
-        token.slot_00 = static_cast<unsigned short>(slot);
-        token.generation_02 = static_cast<unsigned short>(generation_44);
+        if (++last_generation > 0xffff)
+            last_generation = 1;
+        token.slot = static_cast<unsigned short>(slot);
+        token.generation = static_cast<unsigned short>(last_generation);
         void *cell = 0;
         cells.push_back(cell);
         slots.push_back(&cells.back());
-        generations.push_back(token.generation_02);
+        generations.push_back(token.generation);
     } else {
         slot = free_slots.back();
-        if (++generation_44 > 0xffff)
-            generation_44 = 1;
-        token.slot_00 = static_cast<unsigned short>(slot);
-        token.generation_02 = static_cast<unsigned short>(generation_44);
+        if (++last_generation > 0xffff)
+            last_generation = 1;
+        token.slot = static_cast<unsigned short>(slot);
+        token.generation = static_cast<unsigned short>(last_generation);
         free_slots.pop_back();
-        const unsigned generation = token.generation_02;
+        const unsigned generation = token.generation;
         generations[slot] = generation;
     }
     return slots.at(slot);

@@ -24,7 +24,7 @@ public:
 
 } // namespace th105
 
-void AyaObject::update_slot_28()
+void AyaObject::update_action()
 {
     float payload[3];
     float scale;

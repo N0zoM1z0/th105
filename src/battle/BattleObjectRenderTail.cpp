@@ -1,5 +1,5 @@
 #include "battle/BattleObjectManagerRuntime.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 #include "ui/scene/Title.hpp"
 #include "battle/animation/D3DXEffectInterface.hpp"
 
@@ -72,7 +72,7 @@ void BattleObjectManager::render_tail()
     service->CommitChanges();
     service->Begin(0, 0);
     service->BeginPass(0);
-    g_render_mode_manager.submit_primitive(
+    g_renderer.submit_primitive(
         5, 2, overlay_quad, sizeof(BattleOverlayVertex), BATTLE_OVERLAY_FVF);
     service->EndPass();
     service->End();

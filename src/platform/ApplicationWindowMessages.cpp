@@ -18,10 +18,10 @@ static bool __stdcall change_application_window_mode(
     if (!expected_current_fullscreen) {
         if (was_fullscreen) return false;
     } else if (!was_fullscreen) return false;
-    EnterCriticalSection(&owner->scene_lock.critical_section_04);
+    EnterCriticalSection(&owner->scene_lock.native);
     toggle_application_window_mode();
-    LeaveCriticalSection(&owner->scene_lock.critical_section_04);
-    if (owner->options_08.cursor_visible) {
+    LeaveCriticalSection(&owner->scene_lock.native);
+    if (owner->options.cursor_visible) {
         if (!was_fullscreen) {
             if (!g_d3d_backend.presentation.windowed) {
                 ShowCursor(0); return false;
@@ -37,7 +37,7 @@ static bool __stdcall change_application_window_mode(
 LRESULT __stdcall dispatch_application_window_message(
     ApplicationState *owner, ::HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    if (owner->options_08.ime_enabled && process_ime_window_message(window, message, wparam, lparam))
+    if (owner->options.ime_enabled && process_ime_window_message(window, message, wparam, lparam))
         return 0;
     switch (message) {
     case WM_CREATE:

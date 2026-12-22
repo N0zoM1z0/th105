@@ -80,7 +80,7 @@ typedef char FrameData_last_word_offset[offsetof(FrameData, texture_height_bits)
 typedef char FrameData_render_style_offset[offsetof(FrameData, render_style) == 0x14 ? 1 : -1];
 typedef char FrameData_payload_offset[offsetof(FrameData, render_options) == 0x18 ? 1 : -1];
 
-// Geometry controls in PatRecord88::state_flags. A supplied attack descriptor
+// Geometry controls in CharacterFrameData::state_flags. A supplied attack descriptor
 // takes precedence over rotation from the object's angle and pivot.
 enum PatFrameGeometryFlags {
     PatRotateLocalAttackBoxes = 0x00400000,
@@ -140,10 +140,10 @@ enum PatAttackFlags {
     PatGrazeCostsSpirit = 0x01000000,
 };
 
-class PatRecord88 : public FrameData {
+class CharacterFrameData : public FrameData {
 public:
-    PatRecord88();
-    virtual ~PatRecord88();
+    CharacterFrameData();
+    virtual ~CharacterFrameData();
 
     // Hit resolution reads these signed words through the prepared frame.
     // Object damage also uses base_hit_damage, without fighter scaling.
@@ -180,7 +180,7 @@ public:
 };
 
 struct PatGroup {
-    std::vector<PatRecord88> records;
+    std::vector<CharacterFrameData> records;
     // Command records use this as a window limit; object clashes also
     // compare it when one or both operands have no clash rank.
     short command_gate_or_clash_value;
@@ -204,8 +204,8 @@ struct PatTransientPairNode {
     void *payload;
 };
 
-int PatRecord88_finalize_owned_fields(PatRecord88 *self, int selector);
-int PatRecord88_resize_raw16_values(void *self, int count, void *source);
+int CharacterFrameData_finalize_owned_fields(CharacterFrameData *self, int selector);
+int CharacterFrameData_resize_raw16_values(void *self, int count, void *source);
 int __cdecl PatGroup_copy_construct(void *destination, void const *source);
 int PatGroup_resize_records(PatGroup *self, int count, void *source);
 
@@ -224,23 +224,23 @@ typedef char PatFrameRenderOptionsLayout[
     offsetof(PatFrameRenderOptions, rotation_x) == 0x14 ? 1 : -1];
 typedef char FrameData_size_must_be_0x1c[
     sizeof(FrameData) == 0x1C ? 1 : -1];
-typedef char PatRecord88_size_must_be_0x88[
-    sizeof(PatRecord88) == 0x88 ? 1 : -1];
-typedef char PatRecord88_render_style_must_be_at_0x14[
-    offsetof(PatRecord88, render_style) == 0x14 ? 1 : -1];
-typedef char PatRecord88_damage_and_card_offsets[
-    offsetof(PatRecord88, base_hit_damage) == 0x1c &&
-    offsetof(PatRecord88, combo_rate_per_thousand) == 0x1e &&
-    offsetof(PatRecord88, base_chip_damage) == 0x20 &&
-    offsetof(PatRecord88, hit_card_gain) == 0x32 &&
-    offsetof(PatRecord88, guard_card_gain) == 0x34 ? 1 : -1];
-typedef char PatRecord88_hitstop_word_offsets[
-    offsetof(PatRecord88, source_hitstop) == 0x2a &&
-    offsetof(PatRecord88, target_hitstop) == 0x2c ? 1 : -1];
-typedef char PatRecord88_state_flags_offset[
-    offsetof(PatRecord88, state_flags) == 0x4c ? 1 : -1];
-typedef char PatRecord88_nested_vectors_must_begin_at_0x58[
-    offsetof(PatRecord88, local_hurt_boxes) == 0x58 ? 1 : -1];
+typedef char CharacterFrameData_size_must_be_0x88[
+    sizeof(CharacterFrameData) == 0x88 ? 1 : -1];
+typedef char CharacterFrameData_render_style_must_be_at_0x14[
+    offsetof(CharacterFrameData, render_style) == 0x14 ? 1 : -1];
+typedef char CharacterFrameData_damage_and_card_offsets[
+    offsetof(CharacterFrameData, base_hit_damage) == 0x1c &&
+    offsetof(CharacterFrameData, combo_rate_per_thousand) == 0x1e &&
+    offsetof(CharacterFrameData, base_chip_damage) == 0x20 &&
+    offsetof(CharacterFrameData, hit_card_gain) == 0x32 &&
+    offsetof(CharacterFrameData, guard_card_gain) == 0x34 ? 1 : -1];
+typedef char CharacterFrameData_hitstop_word_offsets[
+    offsetof(CharacterFrameData, source_hitstop) == 0x2a &&
+    offsetof(CharacterFrameData, target_hitstop) == 0x2c ? 1 : -1];
+typedef char CharacterFrameData_state_flags_offset[
+    offsetof(CharacterFrameData, state_flags) == 0x4c ? 1 : -1];
+typedef char CharacterFrameData_nested_vectors_must_begin_at_0x58[
+    offsetof(CharacterFrameData, local_hurt_boxes) == 0x58 ? 1 : -1];
 typedef char PatTransientPairNode_size_must_be_0x0c[
     sizeof(PatTransientPairNode) == 0x0c ? 1 : -1];
 

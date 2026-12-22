@@ -1,5 +1,5 @@
 #include "SpellCardBanner.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 
 namespace th105 {
 
@@ -46,7 +46,7 @@ void SpellCardBanner::render()
     if (!active && alpha_primary == 0)
         return;
 
-    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
+    g_renderer.set_blend_mode(RenderBlendAlpha);
     CSprite *primary = &frame_sprite;
     primary->set_color(
         (static_cast<unsigned>(alpha_primary) << 24) | 0x00ffffff);

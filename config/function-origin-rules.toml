@@ -623,7 +623,7 @@ origin = "compiler_generated"
 subsystem = "battle"
 disposition = "exclude"
 confidence = "observed"
-evidence = "each current candidate is the inventory-unique non-relocation fingerprint of a checked std::vector<PatRecord88> COMDAT freshly generated from tracked PatGroup source by the SHA-pinned VC8 SP1 compiler; COMDAT size and relocation form are replayed fail-closed"
+evidence = "each current candidate is the inventory-unique non-relocation fingerprint of a checked std::vector<CharacterFrameData> COMDAT freshly generated from tracked PatGroup source by the SHA-pinned VC8 SP1 compiler; COMDAT size and relocation form are replayed fail-closed"
 
 [[rules]]
 id = "vc8-generated-pat-vector-insert-106a"
@@ -634,7 +634,7 @@ origin = "compiler_generated"
 subsystem = "battle"
 disposition = "exclude"
 confidence = "observed"
-evidence = "The actual PAT loader emits the complete checked vector<PatRecord88>::_Insert_n member with the record destructor visible in its TU. The native loader-to-assignment-to-insertion chain identifies the receiver. Full body and EH replay: docs/FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md."
+evidence = "The actual PAT loader emits the complete checked vector<CharacterFrameData>::_Insert_n member with the record destructor visible in its TU. The native loader-to-assignment-to-insertion chain identifies the receiver. Full body and EH replay: docs/FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md."
 required_body_hashes = [{ address = "0x00461640", size = 768, sha256 = "08ce7c97091f2cb8d600e6bf282bd65a30c847ea9fda9712e5b6a69403336753" }]
 required_direct_edges = [{ caller = "0x00461A30", site = "0x00461AC2", target = "0x00461640" }]
 
@@ -660,7 +660,7 @@ origin = "compiler_generated"
 subsystem = "battle"
 disposition = "exclude"
 confidence = "observed"
-evidence = "current PatGroup/PatRecord88/LocalAabb vector copy, checked copy/fill, uninitialized construction and std::_Construct helpers are inventory-unique relocation-masked COMDAT fingerprints freshly generated from a tracked VC8 probe; only one explicit 0xCC alignment byte is permitted after any recorded body"
+evidence = "current PatGroup/CharacterFrameData/LocalAabb vector copy, checked copy/fill, uninitialized construction and std::_Construct helpers are inventory-unique relocation-masked COMDAT fingerprints freshly generated from a tracked VC8 probe; only one explicit 0xCC alignment byte is permitted after any recorded body"
 
 [[rules]]
 id = "vc8-generated-pat-nested-value-erase-106a"
@@ -682,7 +682,7 @@ origin = "compiler_generated"
 subsystem = "battle"
 disposition = "exclude"
 confidence = "observed"
-evidence = "current PatRecord88 copy constructor is the inventory-unique relocation-masked implicit-copy COMDAT freshly generated from the tracked current 0x88 FrameData/vector layout by the SHA-pinned VC8 SP1 compiler"
+evidence = "current CharacterFrameData copy constructor is the inventory-unique relocation-masked implicit-copy COMDAT freshly generated from the tracked current 0x88 FrameData/vector layout by the SHA-pinned VC8 SP1 compiler"
 
 [[rules]]
 id = "vc8-generated-ui-map-find-106a"
@@ -1365,7 +1365,7 @@ origin = "compiler_generated"
 subsystem = "battle"
 disposition = "exclude"
 confidence = "observed"
-evidence = "SHA-pinned VC8 SP1 /GS rebuild of canonical-exact ScenarioRenderEntryFade.cpp regenerates checked list<ScenarioRenderEntry9C>::erase(iterator); its relocation-masked fingerprint must remain inventory-unique across all current spans."
+evidence = "SHA-pinned VC8 SP1 /GS rebuild of canonical-exact ScenarioRenderEntryFade.cpp regenerates checked list<ScenarioRenderEntry>::erase(iterator); its relocation-masked fingerprint must remain inventory-unique across all current spans."
 
 [[rules]]
 id = "vc8-generated-scene-render-cluster-runtime-std-comdats-106a"
@@ -1376,7 +1376,7 @@ origin = "compiler_generated"
 subsystem = "ui"
 disposition = "exclude"
 confidence = "observed"
-evidence = "SHA-pinned VC8 SP1 rebuild of canonical-exact SceneRenderClusterRuntime.cpp regenerates five checked start-time multiset<SceneInterpolationEntry24> iterator/rotation/Min/Max COMDATs; every relocation-masked fingerprint must remain inventory-unique across the full current inventory."
+evidence = "SHA-pinned VC8 SP1 rebuild of canonical-exact SceneRenderClusterRuntime.cpp regenerates five checked start-time multiset<SceneInterpolationEntry> iterator/rotation/Min/Max COMDATs; every relocation-masked fingerprint must remain inventory-unique across the full current inventory."
 
 [[rules]]
 id = "vc8-generated-input-merge-std-comdat-106a"
@@ -1398,7 +1398,7 @@ origin = "compiler_generated"
 subsystem = "ui"
 disposition = "exclude"
 confidence = "observed"
-evidence = "SHA-pinned VC8 SP1 rebuild of canonical-exact SceneRenderClusterCleanup.cpp regenerates list<SceneListRecord124>::clear and start-time multiset<SceneInterpolationEntry24>::_Erase; both relocation-masked fingerprints must remain inventory-unique across the complete current candidate inventory."
+evidence = "SHA-pinned VC8 SP1 rebuild of canonical-exact SceneRenderClusterCleanup.cpp regenerates list<SceneListRecord124>::clear and start-time multiset<SceneInterpolationEntry>::_Erase; both relocation-masked fingerprints must remain inventory-unique across the complete current candidate inventory."
 
 [[rules]]
 id = "vc8-generated-network-base-array-constructor-helper-106a"
@@ -1787,7 +1787,7 @@ origin = "authored_game"
 subsystem = "network"
 disposition = "authored"
 confidence = "observed"
-evidence = "Canonical-exact client/server secondary packet dispatchers own this ACK_INFO constructor. Existing typed NetworkAckInfoPacket40 source emits the complete two-deque constructor at43/41, still nonexact. Input parser44E050 moved to the canonical exact baseline after the Oct29 byte-indexed loop recovery."
+evidence = "Canonical-exact client/server secondary packet dispatchers own this ACK_INFO constructor. Existing typed CDPP_ACK_INFO source emits the complete two-deque constructor at43/41, still nonexact. Input parser44E050 moved to the canonical exact baseline after the Oct29 byte-indexed loop recovery."
 
 [[rules]]
 id = "network-deque-ushort-lifetime-generated-106a"
@@ -1799,7 +1799,7 @@ origin = "compiler_generated"
 subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Fresh pinned-VC8 NetworkAckInfoPacket40 construction names the two EH-vector callbacks as std::deque<unsigned short> constructor/destructor identities. Target 0x0044DAC0 passes exactly 0x00428A90/0x00448DE0 with element size 0x14 and count2 to eh vector ctor iterator; these are generated container lifetimes, not authored packet functions."
+evidence = "Fresh pinned-VC8 CDPP_ACK_INFO construction names the two EH-vector callbacks as std::deque<unsigned short> constructor/destructor identities. Target 0x0044DAC0 passes exactly 0x00428A90/0x00448DE0 with element size 0x14 and count2 to eh vector ctor iterator; these are generated container lifetimes, not authored packet functions."
 
 [[rules]]
 id = "cscript-private-container-helpers-generated-106a"
@@ -2370,7 +2370,7 @@ origin = "authored_game"
 subsystem = "assets"
 disposition = "authored"
 confidence = "observed"
-evidence = "Complete 107-byte two-RET target body binds or clears a texture handle through D3D device vslot 0x104, caches the handle in receiver slot array +0x64, and calls the separately reviewed game resource lookup 0x00417800 for nonzero handles. Canonical-exact RenderModeManager_submit_textured_primitive calls this binder; rendering helpers 0x00401180/0x004012A0 call it with zero handle. Full body and exact/identified E8 edges are replayed. Complete typed C++ source is now selected, with native0/160 and a detected80-case lookup-hoist control. Source class/TU remain hypotheses and the102-byte body remains nonexact at entry because callee-save placement differs. docs/TEXTURE_STAGE_BINDING_2026_10_21.md."
+evidence = "Complete 107-byte two-RET target body binds or clears a texture handle through D3D device vslot 0x104, caches the handle in receiver slot array +0x64, and calls the separately reviewed game resource lookup 0x00417800 for nonzero handles. Canonical-exact CRenderer_submit_textured_primitive calls this binder; rendering helpers 0x00401180/0x004012A0 call it with zero handle. Full body and exact/identified E8 edges are replayed. Complete typed C++ source is now selected, with native0/160 and a detected80-case lookup-hoist control. Source class/TU remain hypotheses and the102-byte body remains nonexact at entry because callee-save placement differs. docs/TEXTURE_STAGE_BINDING_2026_10_21.md."
 required_body_hashes = [
   { address = "0x00404DF0", size = 107, sha256 = "c507bdb541478a700181ff1d1bfd3637cbc78261eed2de6390ec68fa1fb239fc" },
 ]
@@ -2393,7 +2393,7 @@ origin = "authored_game"
 subsystem = "engine"
 disposition = "authored"
 confidence = "observed"
-evidence = "Complete 395-byte two-RET target body branches on filled/outline mode. Outline draws four untextured line segments through helper 0x00401180; filled mode clears texture slot zero through 0x00404DF0, constructs four color vertices and calls D3D9 SetFVF/DrawPrimitiveUP for a two-primitive triangle strip. Eight distinct canonical-exact scene/fade/profile/effect renderers call it, including exact RenderModeManager_draw_rect_int. Full body, all eight exact inbound E8s, and all five helper E8s are replayed. Class/TU and exact byte identity remain unresolved; source is present. See docs/ORIGIN_BOUNDARY_REVIEW_2026_09_26.md."
+evidence = "Complete 395-byte two-RET target body branches on filled/outline mode. Outline draws four untextured line segments through helper 0x00401180; filled mode clears texture slot zero through 0x00404DF0, constructs four color vertices and calls D3D9 SetFVF/DrawPrimitiveUP for a two-primitive triangle strip. Eight distinct canonical-exact scene/fade/profile/effect renderers call it, including exact CRenderer_draw_rect_int. Full body, all eight exact inbound E8s, and all five helper E8s are replayed. Class/TU and exact byte identity remain unresolved; source is present. See docs/ORIGIN_BOUNDARY_REVIEW_2026_09_26.md."
 required_body_hashes = [
   { address = "0x004012A0", size = 395, sha256 = "71aa186253ca2f14ce6ffc30ac72ef5a5ff29b01f2e2e85e3493c4f6d113b347" },
 ]
@@ -2919,7 +2919,7 @@ origin = "authored_game"
 subsystem = "rendering"
 disposition = "authored"
 confidence = "observed"
-evidence = "Exact BattleBaseEffect shutdown418040 calls global D3D listener removal at418044 before releasing its COM effect. Complete49-instruction140-byte CFG locks7036A4, searches list70384C/head703850 for this effect, conditionally erases and unlocks. Natural find/erase source140/140 remains nonexact first+10; private erase ABI/argument lifetime unknown. docs/D3D_LISTENER_REMOVAL_2026_10_29.md."
+evidence = "Exact CBaseEffect shutdown418040 calls global D3D listener removal at418044 before releasing its COM effect. Complete49-instruction140-byte CFG locks7036A4, searches list70384C/head703850 for this effect, conditionally erases and unlocks. Natural find/erase source140/140 remains nonexact first+10; private erase ABI/argument lifetime unknown. docs/D3D_LISTENER_REMOVAL_2026_10_29.md."
 required_body_hashes = [{ address = "0x00414D50", size = 140, sha256 = "70b69513f402cfbe3ff69959a6b972429b7e2abcb257ff63a3c1aab85fe30d18" }]
 required_direct_edges = [{ caller = "0x00418040", site = "0x00418044", target = "0x00414D50", caller_status = "matching" }]
 
@@ -3559,7 +3559,7 @@ origin = "compiler_generated"
 subsystem = "battle"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Actual PatRecord88 layout generates its implicit memberwise assignment305/305, including all3 canonical vector-assignment calls. Base fields are eight WORDs and byte14 with natural15..17 padding; no copied assignment implementation. Full inventory fingerprint uniqueness and native hash are pinned. All11 affected authored roots and32 dependent generated-origin bodies freshly retain their proofs. No authored credit. docs/PAT_BASE_FIELDS_2026_10_31.md."
+evidence = "Actual CharacterFrameData layout generates its implicit memberwise assignment305/305, including all3 canonical vector-assignment calls. Base fields are eight WORDs and byte14 with natural15..17 padding; no copied assignment implementation. Full inventory fingerprint uniqueness and native hash are pinned. All11 affected authored roots and32 dependent generated-origin bodies freshly retain their proofs. No authored credit. docs/PAT_BASE_FIELDS_2026_10_31.md."
 vc8_generated_anchor_file = "config/vc8-pat-record-assignment-origin-anchors.toml"
 required_body_hashes = [{ address = "0x00460DD0", size = 305, sha256 = "887079406c65a5624d4dbcf05cfb5bc56230624d17888f9ebdf51133850adb1d" }]
 
@@ -3617,7 +3617,7 @@ origin = "compiler_generated"
 subsystem = "std"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Original unmodified VC8 deque<EffectResourceGroup> gives three unique complete full-inventory patterns and full canonical518-byte witnesses. Shared grow-map and pop-front implementations establish library family, not exclusive original element identity. No authored credit. docs/EFFECT_GROUP_LIBRARY_ORIGINS_2026_10_31.md."
+evidence = "Original unmodified VC8 deque<PatternData> gives three unique complete full-inventory patterns and full canonical518-byte witnesses. Shared grow-map and pop-front implementations establish library family, not exclusive original element identity. No authored credit. docs/EFFECT_GROUP_LIBRARY_ORIGINS_2026_10_31.md."
 vc8_generated_anchor_file = "config/vc8-effect-group-deque-origin-anchors.toml"
 required_body_hashes = [
  { address = "0x00422770", size = 341, sha256 = "443b8a0e48554b2e9dd84603d9f09ad1faf6dc7db410ed2c263497b143700756" },
@@ -5028,7 +5028,7 @@ origin = "compiler_generated"
 subsystem = "network"
 disposition = "exclude"
 confidence = "observed"
-evidence = "The exact checked endpoint growth calls the SDK allocator for NetworkReceiveAddress16. The current mixed receive link reproduces all 81 bytes and 15 alignment bytes, natural ECX count, complete bad_alloc metadata, copy/destructor and the verified noncontinuable CRT throw. See docs/LINKED_ENDPOINT_ALLOCATOR_2026_11_01.md."
+evidence = "The exact checked endpoint growth calls the SDK allocator for NetworkSocketAddress. The current mixed receive link reproduces all 81 bytes and 15 alignment bytes, natural ECX count, complete bad_alloc metadata, copy/destructor and the verified noncontinuable CRT throw. See docs/LINKED_ENDPOINT_ALLOCATOR_2026_11_01.md."
 
 [[rules]]
 id = "vc8-linked-peer-allocator-106a"
@@ -5039,7 +5039,7 @@ origin = "compiler_generated"
 subsystem = "network"
 disposition = "exclude"
 confidence = "observed"
-evidence = "The original allocator<NetworkPeerRecord20> matches all 81 bytes, with its native ECX count, bad_alloc metadata/RTTI and noncontinuable throw, in the real UDP initialization and worker graph. The ordinary COFF receive entry keeps its exact 14 bytes. See docs/LINKED_PEER_ALLOCATOR_2026_11_01.md."
+evidence = "The original allocator<NetworkPeerRecord> matches all 81 bytes, with its native ECX count, bad_alloc metadata/RTTI and noncontinuable throw, in the real UDP initialization and worker graph. The ordinary COFF receive entry keeps its exact 14 bytes. See docs/LINKED_PEER_ALLOCATOR_2026_11_01.md."
 
 [[rules]]
 id = "vc8-network-initialize-peer-vector-106a"
@@ -5090,7 +5090,7 @@ origin = "compiler_generated"
 subsystem = "network"
 disposition = "exclude"
 confidence = "observed"
-evidence = "The linked endpoint-list caller reaches the checked std::vector<NetworkReceiveAddress16> append, insert, range erase and growth. The complete chain matches 1,204 callable bytes and 177 growth EH bytes. Replay scripts/compare-network-endpoint-growth.py; see docs/NETWORK_UDP_RECEIVE_HELPERS_2026_10_30.md."
+evidence = "The linked endpoint-list caller reaches the checked std::vector<NetworkSocketAddress> append, insert, range erase and growth. The complete chain matches 1,204 callable bytes and 177 growth EH bytes. Replay scripts/compare-network-endpoint-growth.py; see docs/NETWORK_UDP_RECEIVE_HELPERS_2026_10_30.md."
 required_body_hashes = [
   { address = "0x00416160", size = 127, sha256 = "6c9fcfb126fd46bcab111d50fcb6da642d6b8813d74784e45d952e3190522f62" },
   { address = "0x00416290", size = 137, sha256 = "3c4862e88c0e69d029c53330a343fd84399309d09a4a998b4092caeec1606468" },
@@ -5539,7 +5539,7 @@ origin = "compiler_generated"
 subsystem = "network"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Real InputPacket24 member atNetworkBase+90 has no declared destructor and owns deque<short> at+10. Full emitted8-byte cleanup matches43BE90. Actual source/native unwind funclet1 at6BA40B receives this+90 and tail-enters it; complete parent411/EH197/metadata116 replay independently. No manual cleanup body, mask, new group-helper inventory or authored credit."
+evidence = "Real CDPP_INPUT member atNetworkBase+90 has no declared destructor and owns deque<short> at+10. Full emitted8-byte cleanup matches43BE90. Actual source/native unwind funclet1 at6BA40B receives this+90 and tail-enters it; complete parent411/EH197/metadata116 replay independently. No manual cleanup body, mask, new group-helper inventory or authored credit."
 
 [[rules]]
 id = "implicit-design-base-lifetimes-106a"
@@ -6186,7 +6186,7 @@ origin = "compiler_generated"
 subsystem = "battle"
 disposition = "exclude"
 confidence = "observed"
-evidence = "The actual Fighter PAT loader automatically emits vector<PatRecord88>::size at 31/31, with no relocations or alignment tail and one complete-inventory hit. Its generated insert provider calls size at the same +0x100 site as native 461740; the loader-to-assign-to-insert chain establishes the actual PAT vector receiver. docs/PAT_VECTOR_SIZE_ORIGIN_2026_11_09.md."
+evidence = "The actual Fighter PAT loader automatically emits vector<CharacterFrameData>::size at 31/31, with no relocations or alignment tail and one complete-inventory hit. Its generated insert provider calls size at the same +0x100 site as native 461740; the loader-to-assign-to-insert chain establishes the actual PAT vector receiver. docs/PAT_VECTOR_SIZE_ORIGIN_2026_11_09.md."
 required_direct_edges = [
  { caller = "0x00461640", site = "0x00461740", target = "0x0045C090" },
 ]

@@ -15,7 +15,6 @@ struct BitmapSource {
     int height_pixels;
     int row_stride_pixels;
     unsigned char pixel_format;
-    unsigned char reserved_0d[3];
     unsigned int rle_byte_count;
     const unsigned char *pixel_bytes;
 };
@@ -38,12 +37,11 @@ public:
 private:
     friend struct th105::TextureFileLoading;
     unsigned char pixel_format;
-    unsigned char reserved_05[3];
     int width_pixels;
     int height_pixels;
     int row_stride_pixels;
     unsigned int rle_byte_count;
-    const unsigned short *indexed_palette_1555;
+    const unsigned short *indexed_palette_argb1555;
     unsigned char *pixel_bytes;
 };
 

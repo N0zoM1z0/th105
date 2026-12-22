@@ -7,10 +7,10 @@ namespace th105 {
 namespace {
 class CriticalSectionScopeProbe {
 public:
-    explicit CriticalSectionScopeProbe(CriticalSectionWrapper *lock) : lock_(lock) { lock_->enter(); }
+    explicit CriticalSectionScopeProbe(CCriticalSection *lock) : lock_(lock) { lock_->enter(); }
     ~CriticalSectionScopeProbe() { lock_->leave(); }
 private:
-    CriticalSectionWrapper *lock_;
+    CCriticalSection *lock_;
 };
 }
 

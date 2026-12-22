@@ -1,6 +1,5 @@
 #pragma once
 
-#include "UiPrimitives.hpp"
 #include "Tile.hpp"
 
 #include <new>
@@ -58,12 +57,11 @@ private:
     float glyph_width;
     float glyph_spacing;
     float horizontal_scale;
-    float scale_10; // Initialized to one; no consumer confirmed.
+    float unread_scale; // Initialized to one; no consumer confirmed.
     int glyph_columns;
     int integer_digit_count;
     int fractional_digit_count;
     unsigned char positive_sign_mode;
-    unsigned char reserved_21[3];
     th105::INumberValue *value_source; // Owns the adapter, not its sample.
     CTile tile;
 };

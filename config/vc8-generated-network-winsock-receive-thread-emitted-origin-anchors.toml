@@ -11,19 +11,19 @@ alignment_tail_hex = ""
 [[anchors]]
 address = "0x0045FA00"
 size = 48
-symbol = "??$_Fill@PAUNetworkReceiveAddress16@th105@@U12@@std@@YAXPAUNetworkReceiveAddress16@th105@@0ABU12@@Z"
+symbol = "??$_Fill@PAUNetworkSocketAddress@th105@@U12@@std@@YAXPAUNetworkSocketAddress@th105@@0ABU12@@Z"
 
 [[anchors]]
 address = "0x0045F890"
 size = 73
-symbol = "??$_Copy_backward_opt@PAUNetworkReceiveAddress16@th105@@PAU12@@std@@YAPAUNetworkReceiveAddress16@th105@@PAU12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+symbol = "??$_Copy_backward_opt@PAUNetworkSocketAddress@th105@@PAU12@@std@@YAPAUNetworkSocketAddress@th105@@PAU12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
 
 [[anchors]]
 address = "0x0040CE10"
 size = 55
-symbol = "??$_Uninit_fill_n@PAUNetworkReceiveAddress16@th105@@IU12@V?$allocator@UNetworkReceiveAddress16@th105@@@std@@@std@@YAXPAUNetworkReceiveAddress16@th105@@IABU12@AAV?$allocator@UNetworkReceiveAddress16@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+symbol = "??$_Uninit_fill_n@PAUNetworkSocketAddress@th105@@IU12@V?$allocator@UNetworkSocketAddress@th105@@@std@@@std@@YAXPAUNetworkSocketAddress@th105@@IABU12@AAV?$allocator@UNetworkSocketAddress@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
 
 [[anchors]]
 address = "0x0040C8B0"
 size = 55
-symbol = "?_Ufill@?$vector@UNetworkReceiveAddress16@th105@@V?$allocator@UNetworkReceiveAddress16@th105@@@std@@@std@@IAEPAUNetworkReceiveAddress16@th105@@PAU34@IABU34@@Z"
+symbol = "?_Ufill@?$vector@UNetworkSocketAddress@th105@@V?$allocator@UNetworkSocketAddress@th105@@@std@@@std@@IAEPAUNetworkSocketAddress@th105@@PAU34@IABU34@@Z"

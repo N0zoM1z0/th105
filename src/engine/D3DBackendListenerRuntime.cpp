@@ -1,13 +1,13 @@
 #include "D3DBackendListenerRuntime.hpp"
 #include <algorithm>
 namespace th105 {
-void D3DBackend::register_reset_listener(DeviceResetListener *listener)
+void D3DBackend::register_reset_listener(IRestore *listener)
 {
-    critical_section_000.enter();
-    std::list<DeviceResetListener *>::iterator found =
+    native.enter();
+    std::list<IRestore *>::iterator found =
         std::find(reset_listeners.begin(), reset_listeners.end(), listener);
     if (found == reset_listeners.end())
         reset_listeners.push_back(listener);
-    critical_section_000.leave();
+    native.leave();
 }
 }

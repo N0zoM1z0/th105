@@ -5,13 +5,13 @@
 #include "network/transport/NetworkWinsockTrees.hpp"
 #include <vector>
 
-typedef std::vector<th105::NetworkPeerRecord20> InitializePeers;
+typedef std::vector<th105::NetworkPeerRecord> InitializePeers;
 
 template<>
 template<>
-__declspec(noinline) th105::NetworkPeerRecord20 *InitializePeers::_Umove<th105::NetworkPeerRecord20 *>(
-    th105::NetworkPeerRecord20 *first, th105::NetworkPeerRecord20 *last,
-    th105::NetworkPeerRecord20 *destination)
+__declspec(noinline) th105::NetworkPeerRecord *InitializePeers::_Umove<th105::NetworkPeerRecord *>(
+    th105::NetworkPeerRecord *first, th105::NetworkPeerRecord *last,
+    th105::NetworkPeerRecord *destination)
 {
     return stdext::_Unchecked_uninitialized_move(first, last, destination, this->_Alval);
 }

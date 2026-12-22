@@ -3,7 +3,6 @@
 #include "battle/animation/AnimationAuxiliarySprite.hpp"
 #include "engine/AngleAtan2.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
-#include "characters/CharacterObjectRuntime.hpp"
 
 #include <stddef.h>
 #include "characters/RosterFighters.hpp"
@@ -486,7 +485,7 @@ void YoumuObject::finalize_action()
         return;
 
     case 980:
-        continue_action_980();
+        start_common_particle();
         return;
 
     case 999:

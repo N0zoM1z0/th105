@@ -6,10 +6,10 @@ extern template CCommandBase *const &std::_Deque_const_iterator<
 
 CCommandBase *CScript::next_command()
 {
-    if (current_28 == pending.end())
+    if (cursor == pending.end())
         return 0;
-    const PendingCommands::const_iterator &current = current_28;
+    const PendingCommands::const_iterator &current = cursor;
     CCommandBase *command = *current;
-    ++current_28;
+    ++cursor;
     return command;
 }

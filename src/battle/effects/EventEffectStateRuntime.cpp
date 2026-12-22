@@ -38,7 +38,7 @@ void EventEffectStateData::prepare_shutdown()
     emitter.clear_effects_and_resources();
 }
 
-void EventEffectStateData::reset_runtime_state_469f40()
+void EventEffectStateData::reset_runtime_state()
 {
     emitter.release_all_tracked_objects();
     selected_sky_id = -2;

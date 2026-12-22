@@ -1,8 +1,8 @@
 // JP1.06a connect-menu middle states, exact.
 #include "ui/connect/MenuConnectStateRuntime.hpp"
 namespace th105 {
-extern "C" const char connect_join_text_6c1d34[],connect_join_text_6c1d2c[],connect_join_text_6c1d0c[],
- connect_join_text_6c1ce4[],connect_join_text_6c1cf8[],connect_join_text_6c1ccc[],connect_join_text_6c1cb0[];
+extern "C" const char connect_play_prompt[],connect_connecting_message[],connect_watch_instead_prompt[],
+ connect_failed_message[],connect_match_in_progress_message[],connect_no_match_message[],connect_watching_refused_message[];
 bool CMenuConnect::update_join()
 {
  switch(substate) {
@@ -15,7 +15,7 @@ bool CMenuConnect::update_join()
   }
   break;
  case 1:
-  show_profile_message(connect_join_text_6c1d34,true);
+  show_profile_message(connect_play_prompt,true);
   substate=2;
   break;
  case 2:
@@ -24,10 +24,10 @@ bool CMenuConnect::update_join()
   case MESSAGE_CANCELLED:state=0;break;
   case MESSAGE_FIRST_CHOICE:
    substate=3;join_as_player=1;
-   show_profile_result(connect_join_text_6c1d2c);start_joining();break;
+   show_profile_result(connect_connecting_message);start_joining();break;
   case MESSAGE_SECOND_CHOICE:
    substate=6;join_as_player=0;
-   show_profile_result(connect_join_text_6c1d2c);start_joining();break;
+   show_profile_result(connect_connecting_message);start_joining();break;
   default:break;
   }
   break;
@@ -38,12 +38,12 @@ bool CMenuConnect::update_join()
   switch(status) {
   case 9:
    switch(network->option_bits) {
-   case 0:substate=10;show_profile_result(connect_join_text_6c1cf8);break;
-   case 1:substate=5;show_profile_message(connect_join_text_6c1d0c,true);break;
-   default:substate=10;show_profile_result(connect_join_text_6c1ce4);break;
+   case 0:substate=10;show_profile_result(connect_match_in_progress_message);break;
+   case 1:substate=5;show_profile_message(connect_watch_instead_prompt,true);break;
+   default:substate=10;show_profile_result(connect_failed_message);break;
    }
    break;
-  case 6:substate=10;show_profile_result(connect_join_text_6c1ce4);break;
+  case 6:substate=10;show_profile_result(connect_failed_message);break;
   case 0:
    dispatch_indexed_event(0x28);g_scene_mode=9;g_next_scene_mode=5;
    remember_endpoint();substate=-1;return true;
@@ -62,7 +62,7 @@ bool CMenuConnect::update_join()
    state=0;clear_network_session();network=0;break;
   case MESSAGE_FIRST_CHOICE:
    substate=6;join_as_player=0;
-   show_profile_result(connect_join_text_6c1d2c);start_joining();break;
+   show_profile_result(connect_connecting_message);start_joining();break;
   default:break;
   }
   break;
@@ -73,12 +73,12 @@ bool CMenuConnect::update_join()
   switch(status) {
   case 9:
    switch(network->option_bits) {
-   default:show_profile_result(connect_join_text_6c1ce4);substate=10;break;
-   case 1:show_profile_result(connect_join_text_6c1ccc);substate=10;break;
-   case 0:show_profile_result(connect_join_text_6c1cb0);substate=10;break;
+   default:show_profile_result(connect_failed_message);substate=10;break;
+   case 1:show_profile_result(connect_no_match_message);substate=10;break;
+   case 0:show_profile_result(connect_watching_refused_message);substate=10;break;
    }
    break;
-  case 6:substate=10;show_profile_result(connect_join_text_6c1ce4);break;
+  case 6:substate=10;show_profile_result(connect_failed_message);break;
   case 0:
    dispatch_indexed_event(0x28);g_scene_mode=12;g_next_scene_mode=6;
    remember_endpoint();substate=-1;return true;

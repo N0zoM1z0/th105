@@ -7,7 +7,7 @@ namespace th105 {
 namespace {
 class BattleInputReadyLock {
 public:
-    explicit BattleInputReadyLock(CriticalSectionWrapper *lock) : lock_(lock)
+    explicit BattleInputReadyLock(CCriticalSection *lock) : lock_(lock)
     {
         lock_->enter();
     }
@@ -16,7 +16,7 @@ public:
         lock_->leave();
     }
 private:
-    CriticalSectionWrapper *lock_;
+    CCriticalSection *lock_;
 };
 }
 

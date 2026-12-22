@@ -1,4 +1,4 @@
-#include "BattleBaseEffectLifetime.hpp"
+#include "CBaseEffectLifetime.hpp"
 #include "engine/D3DBackendListenerRuntime.hpp"
 
 namespace th105 {
@@ -14,13 +14,13 @@ extern "C" long __stdcall D3DXCreateEffect(
     D3DXEffectInterface **effect,
     void **errors);
 
-bool BattleBaseEffect::initialize(const void *data, unsigned size)
+bool CBaseEffect::initialize(const void *data, unsigned size)
 {
-    if (effect_04 != 0)
+    if (effect_ != 0)
         return false;
     g_d3d_backend.register_reset_listener(this);
     return D3DXCreateEffect(
-        g_d3d_backend.device, data, size, 0, 0, 0, 0, &effect_04, 0) == 0;
+        g_d3d_backend.device, data, size, 0, 0, 0, 0, &effect_, 0) == 0;
 }
 
 } // namespace th105

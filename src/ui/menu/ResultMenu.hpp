@@ -6,7 +6,6 @@
 #include "MenuCursor.hpp"
 #include "ui/select/SelectScenario.hpp"
 #include "ui/scene/Title.hpp"
-#include "ui/design/UiPrimitives.hpp"
 
 namespace th105 {
 
@@ -52,10 +51,9 @@ private:
     int selected_character;
     ResultList results[15];
     bool initialized[15];
-    unsigned char reserved_104f;
     CDesignBase design;
     ::CDesignObjectBase *selection;
-    int reserved_1088;
+    int unused_after_selection;
     MenuCursorState result_cursor;
     GuideOverlay guide;
 };

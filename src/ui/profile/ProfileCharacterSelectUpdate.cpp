@@ -5,7 +5,6 @@
 #include "ui/design/GuideOverlay.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #include "ui/scene/Title.hpp"
-#include "ui/design/UiPrimitives.hpp"
 #include "input/InputManager.hpp"
 
 #include <stddef.h>

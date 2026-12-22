@@ -60,7 +60,7 @@ void Patchouli::initialize_battle_state()
     story_target_respawn_ticks = 0;
     story_ring_cooldown_ticks = 0;
     story_lattice_tick = 0;
-    unknown_7ac = 0;
+    unused_reset_word = 0;
     story_lattice_ring = 0;
     linked_shot_redirect_ticks = 0;
     CharacterEx::initialize_battle_state();
@@ -89,9 +89,9 @@ void Yuyuko::initialize_battle_state()
 {
     stage_projection_y_offset = -6.0f;
     spiral_wave_ticks = 0;
-    unknown_7a8 = 0;
+    unread_spiral_countdown = 0;
     spiral_waves_emitted = 0;
-    unknown_7b0 = 0;
+    unused_reset_value = 0;
     CharacterEx::initialize_battle_state();
 }
 
@@ -106,7 +106,7 @@ void Suika::initialize_battle_state()
 void Udonge::initialize_battle_state()
 {
     stage_projection_y_offset = -6.0f;
-    unknown_7a4 = 0;
+    unused_reset_word = 0;
     opacity = 255;
     opacity_scale = 1.0f;
     self_buff_ticks = 0;
@@ -121,7 +121,7 @@ void Komachi::initialize_battle_state()
 {
     CharacterEx::initialize_battle_state();
     stage_projection_y_offset = -6.0f;
-    unknown_7a4 = 0;
+    unused_reset_word = 0;
     orb_burst_ticks = 0;
 }
 
@@ -201,6 +201,6 @@ void Yukari::initialize_battle_state()
     finale_ring_tick = 0;
     recovery_effect_spawned = 0;
     stored_shot_count = 0;
-    unknown_7a8 = 0;
-    unknown_7a9 = 0;
+    unread_first_reset_flag = 0;
+    unread_second_reset_flag = 0;
 }

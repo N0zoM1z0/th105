@@ -2,9 +2,9 @@
 #include "platform/ApplicationState.hpp"
 
 namespace th105 {
-struct ApplicationMessage28 {
-    void *window_00;
-    unsigned message_04;
+struct ApplicationMessage {
+    void *window;
+    unsigned message_kind;
     unsigned wparam;
     long lparam;
     unsigned time;
@@ -13,14 +13,14 @@ struct ApplicationMessage28 {
 extern "C" __declspec(dllimport) void *__stdcall CreateEventA(void *, int, int, const char *);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void *, unsigned long);
-extern "C" __declspec(dllimport) int __stdcall PeekMessageA(ApplicationMessage28 *, void *, unsigned, unsigned, unsigned);
-extern "C" __declspec(dllimport) int __stdcall GetMessageA(ApplicationMessage28 *, void *, unsigned, unsigned);
-extern "C" __declspec(dllimport) int __stdcall TranslateMessage(const ApplicationMessage28 *);
-extern "C" __declspec(dllimport) long __stdcall DispatchMessageA(const ApplicationMessage28 *);
+extern "C" __declspec(dllimport) int __stdcall PeekMessageA(ApplicationMessage *, void *, unsigned, unsigned, unsigned);
+extern "C" __declspec(dllimport) int __stdcall GetMessageA(ApplicationMessage *, void *, unsigned, unsigned);
+extern "C" __declspec(dllimport) int __stdcall TranslateMessage(const ApplicationMessage *);
+extern "C" __declspec(dllimport) long __stdcall DispatchMessageA(const ApplicationMessage *);
 bool __cdecl reset_application_d3d_device();
 void ApplicationState::run()
 {
-    ApplicationMessage28 message;
+    ApplicationMessage message;
     void *event = CreateEventA(0, 0, 0, 0);
     while (running) {
         if (PeekMessageA(&message, 0, 0, 0, 0)) {
@@ -39,6 +39,6 @@ void ApplicationState::run()
     }
     CloseHandle(event);
 }
-typedef char ApplicationMessageSize[sizeof(ApplicationMessage28) == 28 ? 1 : -1];
+typedef char ApplicationMessageSize[sizeof(ApplicationMessage) == 28 ? 1 : -1];
 typedef char ApplicationRunningOffset[offsetof(ApplicationState, running) == 0x4c ? 1 : -1];
 } // namespace th105

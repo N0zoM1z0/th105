@@ -1,8 +1,8 @@
-#include "battle/BattleBaseEffectLifetime.hpp"
+#include "battle/CBaseEffectLifetime.hpp"
 
 namespace th105 {
 
-BattleBaseEffect g_battle_effect;
+CBaseEffect g_battle_effect;
 // D3DX effect data recovered from the original executable by the game build.
 extern const unsigned char battle_effect_program[0xac8];
 

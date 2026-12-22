@@ -8,7 +8,7 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     ...);
 const char *__cdecl character_key_to_name(int character_key);
 
-unsigned char SpellDeck::load_spell_csv_via_325b0(
+unsigned char SpellDeck::load_spell_csv(
     int character_key,
     signed char story_mode,
     std::deque<short> *selected_spell_ids)
@@ -26,7 +26,7 @@ unsigned char SpellDeck::load_spell_csv_via_325b0(
             "data/csv/%s/spellcard.csv",
             character_key_to_name(character_key));
     }
-    parse_spell_csv_via_325b0(
+    parse_spell_csv(
         character_key_to_name(character_key),
         path,
         &owned_textures,

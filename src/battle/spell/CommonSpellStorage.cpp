@@ -12,6 +12,6 @@ unsigned g_spell_card_image_width;
 SpellTextureHandles g_common_spell_image_handles;
 DesignTextureHandle g_common_spell_extra_handle;
 SpellRecordMap g_common_spell_tree;
-TextFontOwner194 g_spell_name_atlas_font;
+TextFontOwner g_spell_name_atlas_font;
 
 } // namespace th105

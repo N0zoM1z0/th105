@@ -10,15 +10,15 @@ void CNetworkServer::import_setup(const MatchSetup *source)
     setup.sides[0].deck = source->sides[0].deck;
     setup.sides[0].transition_link->direct_combo_buttons =
         local_link->direct_combo_buttons;
-    setup.sides[0].character_key_00 = source->sides[0].character_key_00;
+    setup.sides[0].character_key = source->sides[0].character_key;
     setup.sides[0].palette = source->sides[0].palette;
     setup.sides[0].fighter_category = source->sides[0].fighter_category;
-    setup.sides[1].character_key_00 = source->sides[1].character_key_00;
+    setup.sides[1].character_key = source->sides[1].character_key;
     setup.sides[1].palette = source->sides[1].palette;
     setup.sides[1].fighter_category = source->sides[1].fighter_category;
     setup.stage = source->stage;
     setup.bgm_id = source->bgm_id;
-    setup.seed_48 = source->seed_48;
+    setup.seed = source->seed;
     ack_pending = 1;
     setup_lock.leave();
 }
@@ -30,20 +30,20 @@ bool CNetworkServer::export_setup(MatchSetup *destination)
     setup_lock.leave();
     if (pending) {
         input_lock.enter();
-        ++ack_sequence;
-        if (ack_sequence == 0)
-            ack_sequence = 1;
+        ++match_serial;
+        if (match_serial == 0)
+            match_serial = 1;
         replay_values.clear();
         input_lock.leave();
 
         setup_lock.enter();
-        destination->sides[0].character_key_00 = setup.sides[0].character_key_00;
+        destination->sides[0].character_key = setup.sides[0].character_key;
         destination->sides[0].player_index = setup.sides[0].player_index;
         destination->sides[0].palette = setup.sides[0].palette;
         destination->sides[0].fighter_category = setup.sides[0].fighter_category;
         destination->sides[0].deck = setup.sides[0].deck;
         destination->sides[0].transition_link = setup.sides[0].transition_link;
-        destination->sides[1].character_key_00 = setup.sides[1].character_key_00;
+        destination->sides[1].character_key = setup.sides[1].character_key;
         destination->sides[1].player_index = setup.sides[1].player_index;
         destination->sides[1].palette = setup.sides[1].palette;
         destination->sides[1].fighter_category = setup.sides[1].fighter_category;
@@ -51,7 +51,7 @@ bool CNetworkServer::export_setup(MatchSetup *destination)
         destination->sides[1].transition_link = setup.sides[1].transition_link;
         destination->bgm_id = setup.bgm_id;
         destination->stage = setup.stage;
-        destination->seed_48 = setup.seed_48;
+        destination->seed = setup.seed;
         export_pending = 0;
         setup_lock.leave();
         return true;
@@ -60,19 +60,19 @@ bool CNetworkServer::export_setup(MatchSetup *destination)
 }
 
 // The client's input packet acknowledges the server's frames up to its
-// sequence; its first value is the client's input.
-void CNetworkServer::consume_input(const InputPacket24 *packet)
+// frame count; its first value is the client's input.
+void CNetworkServer::consume_input(const CDPP_INPUT *packet)
 {
     packet_lock.enter();
-    if (packet->sequence_008 <= input_packet.sequence_008 &&
-        packet->tag_00c == scene_packets[0].scene) {
-        if (!packet->values_010.empty())
-            client_input = packet->values_010[0];
+    if (packet->frame_count <= input_packet.frame_count &&
+        packet->scene == scene_packets[0].scene) {
+        if (!packet->inputs.empty())
+            client_input = packet->inputs[0];
         else
             client_input = 0;
-        const unsigned int sequence = packet->sequence_008;
-        if (acked_sequence < sequence)
-            acked_sequence = sequence;
+        const unsigned int acked = packet->frame_count;
+        if (acked_frame_count < acked)
+            acked_frame_count = acked;
     }
     packet_lock.leave();
 }

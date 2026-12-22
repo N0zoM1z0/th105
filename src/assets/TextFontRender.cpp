@@ -55,7 +55,7 @@ enum {
     GdiGray4Bitmap = 5
 };
 
-static void __stdcall start_text_render(TextFontOwner194 *font)
+static void __stdcall start_text_render(TextFontOwner *font)
 {
     font->render_font = CreateFontA(font->config.height, 0, 0, 0,
         font->config.weight, font->config.italic, 0, 0,
@@ -79,7 +79,7 @@ static void __stdcall start_text_render(TextFontOwner194 *font)
 }
 
 // Kept in the renderer TU so LTCG can use its private ESI receiver.
-static void __stdcall finish_text_render(TextFontOwner194 *font)
+static void __stdcall finish_text_render(TextFontOwner *font)
 {
     while (!font->markup_color_rows.empty()) {
         delete[] font->markup_color_rows.front();
@@ -111,7 +111,7 @@ typedef char GlyphAdvanceOffset[offsetof(GlyphMetrics, gmCellIncX) == 16 ? 1 : -
 extern "C" __declspec(dllimport) unsigned long __stdcall GetGlyphOutlineA(
     HDC__ *, unsigned, unsigned, GlyphMetrics *, unsigned, void *, const GlyphTransform *);
 
-static void __stdcall draw_text_accent_dot(TextFontOwner194 *font, int center_x, int top_y)
+static void __stdcall draw_text_accent_dot(TextFontOwner *font, int center_x, int top_y)
 {
     // Read the measurement DC on entry; the fetch reads it again below.
     HDC__ *query_dc = static_cast<HDC__ *const volatile &>(font->render_dc);
@@ -165,7 +165,7 @@ static void __stdcall draw_text_accent_dot(TextFontOwner194 *font, int center_x,
     delete[] glyph;
 }
 
-static void __stdcall draw_font_glyph(TextFontOwner194 *font,
+static void __stdcall draw_font_glyph(TextFontOwner *font,
     unsigned character, unsigned *width_out, unsigned *height_out)
 {
     GlyphMetrics metrics = {0};
@@ -237,9 +237,9 @@ static void __stdcall draw_font_glyph(TextFontOwner194 *font,
 #pragma auto_inline(off)
 #endif
 #ifdef TH105_FONT_MARKUP_PROVIDER
-void __stdcall set_markup_color(TextFontOwner194 *, unsigned char, unsigned char, unsigned char);
+void __stdcall set_markup_color(TextFontOwner *, unsigned char, unsigned char, unsigned char);
 #else
-void __stdcall set_markup_color(TextFontOwner194 *font,
+void __stdcall set_markup_color(TextFontOwner *font,
     unsigned char red, unsigned char green, unsigned char blue)
 {
     if (font->base_color_rows) {
@@ -262,7 +262,7 @@ void __stdcall set_markup_color(TextFontOwner194 *font,
 }
 #endif
 
-static void __stdcall reset_markup_color(TextFontOwner194 *font)
+static void __stdcall reset_markup_color(TextFontOwner *font)
 {
     while (!font->markup_color_rows.empty()) {
         delete[] font->markup_color_rows.front();
@@ -285,7 +285,7 @@ struct TextSurfaceRows {
     unsigned height_pixels;
     int pitch_dwords;
 };
-static void __stdcall set_font_surface(TextFontOwner194 *, unsigned *, unsigned, TextSurfaceRows);
+static void __stdcall set_font_surface(TextFontOwner *, unsigned *, unsigned, TextSurfaceRows);
 static unsigned char __cdecl decode_markup_hex(unsigned char);
 #if !defined(TH105_TEXT_FONT_LINKED) || defined(TH105_FONT_MARKUP_PROVIDER) || defined(TH105_FONT_MARKUP_CIL)
 // In a native object the SDK member itself keeps the public thiscall ABI.
@@ -298,19 +298,19 @@ static char &__cdecl checked_markup_character(std::string *text, unsigned index)
 
 // The separate COFF parser keeps this register interface at the CIL call.
 #ifdef TH105_SEPARATE_FONT_MARKUP
-int __fastcall parse_text_markup(unsigned *height_out, TextFontOwner194 *font,
+int __fastcall parse_text_markup(unsigned *height_out, TextFontOwner *font,
     const char *cursor, unsigned *width_out);
 #else
 #if defined(TH105_FONT_MARKUP_CIL)
 // The renderer supplies the inherited alignment at the private LTCG call.
-int __stdcall parse_text_markup(TextFontOwner194 *font, const char *cursor,
+int __stdcall parse_text_markup(TextFontOwner *font, const char *cursor,
     unsigned *width_out, unsigned *height_out)
 #elif defined(TH105_FONT_MARKUP_PROVIDER)
-int __fastcall parse_text_markup(unsigned *height_out, TextFontOwner194 *font,
+int __fastcall parse_text_markup(unsigned *height_out, TextFontOwner *font,
     const char *cursor, unsigned *width_out)
 #else
 static int __stdcall parse_text_markup(
-    TextFontOwner194 *font, const char *cursor, unsigned *width_out, unsigned *height_out)
+    TextFontOwner *font, const char *cursor, unsigned *width_out, unsigned *height_out)
 #endif
 {
     std::deque<std::string> words;
@@ -349,8 +349,8 @@ static int __stdcall parse_text_markup(
             }
         } else if (words[0] == "/ruby") {
             if (font->ruby_open) {
-                TextFontOwner194 ruby;
-                TextFontConfig128 config;
+                TextFontOwner ruby;
+                TextFontConfig config;
                 const int ruby_height = font->config.height / 3;
                 config.set_face(font->config.face_name);
                 struct RubyColor { unsigned char blue, green, red; };
@@ -422,9 +422,9 @@ static int __stdcall parse_text_markup(
 }
 #endif
 
-static unsigned char *__stdcall blend_font_surface(TextFontOwner194 *, const unsigned *, unsigned *);
+static unsigned char *__stdcall blend_font_surface(TextFontOwner *, const unsigned *, unsigned *);
 #ifndef TH105_FONT_MARKUP_PROVIDER
-void TextFontOwner194::render_text(const char *text, unsigned *width_out, unsigned *height_out)
+void TextFontOwner::render_text(const char *text, unsigned *width_out, unsigned *height_out)
 {
     int offset = 0;
     struct __declspec(align(8)) RenderState {
@@ -503,7 +503,7 @@ static unsigned char __cdecl decode_markup_hex(unsigned char value)
 // The native ruby arm calls the separate surface setter at 0x00412359.
 #pragma auto_inline(off)
 #endif
-static void __stdcall set_font_surface(TextFontOwner194 *font,
+static void __stdcall set_font_surface(TextFontOwner *font,
     unsigned *pixels, unsigned width, TextSurfaceRows rows)
 {
     font->draw_pixels = font->output_pixels = pixels;
@@ -515,7 +515,7 @@ static void __stdcall set_font_surface(TextFontOwner194 *font,
 #pragma auto_inline(on)
 #endif
 
-static unsigned char *__stdcall blend_font_surface(TextFontOwner194 *font,
+static unsigned char *__stdcall blend_font_surface(TextFontOwner *font,
     const unsigned *source, unsigned *destination)
 {
     const int height = static_cast<int>(font->surface_height);

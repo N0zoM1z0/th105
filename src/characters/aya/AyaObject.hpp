@@ -8,7 +8,7 @@ class Aya;
 class AyaObject : public CharacterObjectEx<Aya, AyaObject> {
 public:
     __forceinline AyaObject() {}
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
     void update_action_state();
 };

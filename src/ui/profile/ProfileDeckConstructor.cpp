@@ -35,7 +35,7 @@ const char *__cdecl character_key_to_name(int);
 
 CProfileDeckEdit::CProfileDeckEdit(
     PlayerSlotRecord *player, int character, CSprite *stand)
-    : description_texture(0), field_12c(0), digit_atlas_texture(0), character_name_texture(0)
+    : description_texture(0), unread_constructor_value(0), digit_atlas_texture(0), character_name_texture(0)
 {
     edited_profile = player;
     character_id = character;
@@ -51,7 +51,7 @@ CProfileDeckEdit::CProfileDeckEdit(
     }
     character_name_sprite.set_texture(character_name_texture, 0, 0, width, height);
 
-    TextFontConfig128 config;
+    TextFontConfig config;
     strcpy_s(config.face_name, 256, profile_ui_effect_label);
     config.height = 14;
     config.weight = 300;

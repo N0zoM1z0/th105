@@ -13,7 +13,6 @@ namespace th105 {
 struct EventEffectStateData {
     int current_event_id;
     signed char selected_sky_id; // Negative means no sky sprite.
-    unsigned char reserved_05[3];
     std::vector<unsigned> resources;
     std::vector<CEffectSprite> sprites;
     // The newest sky is first. Older layers fade above it.
@@ -34,6 +33,6 @@ struct EventEffectStateData {
     void initialize_effect_runtime();
     void refresh_stage_sky(signed char stage_id);
     void prepare_shutdown();
-    void reset_runtime_state_469f40();
+    void reset_runtime_state();
 };
 }

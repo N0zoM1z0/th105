@@ -8,14 +8,13 @@ public:
     bool load_bmp_palette(const char *path, unsigned char output_format);
     bool load_raw_palette(const char *path);
     // Indexed texture callers request the 1555 palette format.
-    const unsigned short *entries_1555() const
+    const unsigned short *argb1555() const
     {
         return static_cast<const unsigned short *>(owned_entries);
     }
 
 private:
     unsigned char pixel_format;
-    unsigned char reserved_01[3];
     void *owned_entries;
 };
 

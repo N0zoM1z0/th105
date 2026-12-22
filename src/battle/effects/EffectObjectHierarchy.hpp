@@ -1,7 +1,7 @@
 #pragma once
 
 #include "characters/CharacterObject.hpp"
-#include "battle/effects/EffectResourceGroup.hpp"
+#include "battle/effects/PatternData.hpp"
 #include <map>
 
 #include <stddef.h>
@@ -24,7 +24,7 @@ public:
     virtual void set_sequence_frame(short frame);
     virtual unsigned char next_sequence_frame();
     virtual void previous_sequence_frame();
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void initialize_effect_action() = 0;
 
     void apply_sequence_frame();
@@ -32,13 +32,12 @@ public:
     // it, with int id and facing; identical-code folding merged the two.
     void emit_effect(int effect_id, float x, float y, int facing, int layer);
 
-    std::map<int, th105::EffectResourceGroup *> *action_tree;
+    std::map<int, th105::PatternData *> *action_tree;
     // The object that emitted the effect, passed through the effect managers
     // as an int; 0 once that object is released.
     int spawn_context;
-    th105::EffectResourceGroup *sequence_block;
+    th105::PatternData *sequence_block;
     signed char render_layer;
-    unsigned char unknown_16d[3];
 
     // The emitter for effects that only fighters emit.
     __forceinline th105::Character *context_fighter() const
@@ -76,7 +75,7 @@ public:
     };
 
     InfoEffectObject() {}
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void prepare_render_transform();
     virtual void initialize_effect_action();
     // 0x006609C0: a HUD effect; the object only provides the call.
@@ -91,19 +90,19 @@ public:
 
 class WeatherEffectObject : public EffectObjectBase {
 public:
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void initialize_effect_action();
     // Set once the weather has moved on; the effect then fades out.
     int retiring;
     // The weather (g_event_runtime_state, 16 for none) the effect belongs to.
     int spawn_weather;
     float drift;
-    float state_17c;
+    float unread_action_value;
 };
 
 class EffectObject : public EffectObjectBase {
 public:
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void initialize_effect_action();
     // Per-action scratch: a growth rate, a fade phase, an alpha decay or a spin.
     float work_float_0;

@@ -13,16 +13,16 @@ static void __stdcall initialize_texture_rectangle(CSpriteEx *self, float x, flo
 void CSpriteEx::set_texture_options(unsigned handle, int x, int y,
     int width, int height, int pivot_x, int pivot_y)
 {
-    value_04 = handle;
+    texture_handle = handle;
     if (handle) {
-        unsigned texture_width;
-        unsigned texture_height;
+        unsigned atlas_width;
+        unsigned atlas_height;
         th105::g_title_resource_manager.get_texture_size(
-            handle, &texture_width, &texture_height);
-        texture_width_78 = static_cast<float>(texture_width);
-        texture_height_7c = static_cast<float>(texture_height);
+            handle, &atlas_width, &atlas_height);
+        texture_width = static_cast<float>(atlas_width);
+        texture_height = static_cast<float>(atlas_height);
     } else {
-        texture_width_78 = texture_height_7c = 0.0f;
+        texture_width = texture_height = 0.0f;
     }
     source_quad[0].z = source_quad[1].z =
         source_quad[2].z = source_quad[3].z = 0.0f;
@@ -37,14 +37,14 @@ namespace th105 {
 static void __stdcall initialize_texture_rectangle(CSpriteEx *self, float x, float y,
     float width, float height, float pivot_x, float pivot_y)
 {
-    if (self->value_04) {
-        float u = width / self->texture_width_78;
-        self->extra_e0 = u;
-        float v = height / self->texture_height_7c;
-        self->extra_e4 = v;
-        float left = x / self->texture_width_78;
+    if (self->texture_handle) {
+        float u = width / self->texture_width;
+        self->texcoord_width = u;
+        float v = height / self->texture_height;
+        self->texcoord_height = v;
+        float left = x / self->texture_width;
         self->vertices[0].u = left;
-        float top = y / self->texture_height_7c;
+        float top = y / self->texture_height;
         self->vertices[0].v = top;
         float right = u + left;
         self->vertices[1].u = right;
@@ -55,7 +55,7 @@ static void __stdcall initialize_texture_rectangle(CSpriteEx *self, float x, flo
         self->vertices[3].v = bottom;
         self->vertices[3].u = right;
     } else {
-        self->extra_e0 = self->extra_e4 = 0.0f;
+        self->texcoord_width = self->texcoord_height = 0.0f;
     }
     float left = -pivot_x;
     self->source_quad[0].x = left;

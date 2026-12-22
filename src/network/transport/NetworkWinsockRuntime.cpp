@@ -28,8 +28,8 @@ bool CNetworkUDP::initialize(const NetworkProtocolKey *key, int port)
 {
     connection_state = 1;
     peer_limit = 16;
-    NetworkPeerRecord20 peer;
-    peer.slot_10 = -1;
+    NetworkPeerRecord peer;
+    peer.slot = -1;
     records.assign(16, peer);
     active_count = 0;
     outbound_protocol = *key;
@@ -50,7 +50,7 @@ bool CNetworkUDP::initialize(const NetworkProtocolKey *key, int port)
         delete[] request_data;
         request_data = 0;
     }
-    running_074 = 1;
+    running = 1;
     pending_tokens.clear();
     send_worker.start(network_winsock_send_thread, this);
     SetThreadPriority(send_worker.native_handle(), 15);
@@ -62,9 +62,9 @@ bool CNetworkUDP::initialize(const NetworkProtocolKey *key, int port)
 
 static bool __stdcall bind_udp_socket(CNetworkUDP *owner, int port)
 {
-    owner->local_endpoint.family_00 = AF_INET;
-    owner->local_endpoint.port_02 = htons(static_cast<unsigned short>(port));
-    owner->local_endpoint.address_04 = INADDR_ANY;
+    owner->local_endpoint.family = AF_INET;
+    owner->local_endpoint.port = htons(static_cast<unsigned short>(port));
+    owner->local_endpoint.address = INADDR_ANY;
     if (bind(owner->socket, reinterpret_cast<const sockaddr *>(&owner->local_endpoint),
              sizeof(owner->local_endpoint)) == SOCKET_ERROR) {
         show_winsock_error(network_udp_bind_error);

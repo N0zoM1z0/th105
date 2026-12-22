@@ -21,15 +21,15 @@ void CBattleManagerArcade::preload_next_opponent()
 
     const int character = arcade_progress.pending_opponents.front();
     MatchSetup *setup = get_match_setup();
-    setup->sides[1].character_key_00 = character;
-    if (setup->sides[0].character_key_00 == character)
+    setup->sides[1].character_key = character;
+    if (setup->sides[0].character_key == character)
         setup->sides[1].palette =
             setup->sides[0].palette == 0;
     else
         setup->sides[1].palette = 0;
 
     if ((get_score_data()->story_progress_flags & ScoreData::FINAL_STORY_ROUTE_CLEARED) != 0) {
-        if (setup->sides[0].character_key_00 == 6)
+        if (setup->sides[0].character_key == 6)
             setup->stage = selector_random_roll(2) ? 14 : 16;
         else
             setup->stage = get_stage_for_character(character);
@@ -67,8 +67,8 @@ void CBattleManagerArcade::preload_next_opponent()
             break;
         }
 
-        if (setup->sides[0].character_key_00 == 6 ||
-            setup->sides[1].character_key_00 == 6)
+        if (setup->sides[0].character_key == 6 ||
+            setup->sides[1].character_key == 6)
             setup->stage = 16;
     }
 
@@ -83,7 +83,7 @@ void CBattleManagerArcade::prepare_battle_setup(MatchSetup *setup)
 
     std::deque<int> available;
     for (int character = 0; character < 13; ++character) {
-        if (character != setup->sides[0].character_key_00) {
+        if (character != setup->sides[0].character_key) {
             int value = character;
             available.push_back(value);
         }
@@ -103,27 +103,27 @@ void CBattleManagerArcade::prepare_battle_setup(MatchSetup *setup)
     if (get_score_data()->arcade_reward_available[14])
         opponents.push_back(14);
 
-    setup->sides[1].character_key_00 = opponents.front();
+    setup->sides[1].character_key = opponents.front();
     opponents.erase(opponents.begin());
 
     get_player_slot_record(1)->load_default_deck(
-        &setup->sides[1].deck, setup->sides[1].character_key_00);
+        &setup->sides[1].deck, setup->sides[1].character_key);
 
     if ((get_score_data()->story_progress_flags & ScoreData::FINAL_STORY_ROUTE_CLEARED) != 0) {
-        if (setup->sides[0].character_key_00 == 6) {
+        if (setup->sides[0].character_key == 6) {
             setup->stage = static_cast<signed char>(
                 selector_random_roll(2) ? 14 : 16);
         } else {
             setup->stage = static_cast<signed char>(
-                get_stage_for_character(setup->sides[1].character_key_00));
+                get_stage_for_character(setup->sides[1].character_key));
         }
         setup->bgm_id = static_cast<signed char>(
-            get_bgm_for_character(setup->sides[1].character_key_00));
+            get_bgm_for_character(setup->sides[1].character_key));
     } else {
         setup->stage = 0;
         setup->bgm_id = 0;
-        if (setup->sides[0].character_key_00 == 6 ||
-            setup->sides[1].character_key_00 == 6) {
+        if (setup->sides[0].character_key == 6 ||
+            setup->sides[1].character_key == 6) {
             setup->stage = 16;
         }
     }

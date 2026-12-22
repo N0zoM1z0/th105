@@ -13,15 +13,15 @@ using th105::lookup_orientation_cosine_quantized_abs;
 
 void CSpriteEx::set_uv_size(float width, float height)
 {
-    const float u = width / texture_width_78;
+    const float u = width / texture_width;
     vertices[0].u = u;
-    const float v = height / texture_height_7c;
+    const float v = height / texture_height;
     vertices[0].v = v;
-    const float right = extra_e0 + u;
+    const float right = texcoord_width + u;
     vertices[1].u = right;
     vertices[1].v = v;
     vertices[2].u = u;
-    const float bottom = extra_e4 + v;
+    const float bottom = texcoord_height + v;
     vertices[2].v = bottom;
     vertices[3].v = bottom;
     vertices[3].u = right;

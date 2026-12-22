@@ -25,7 +25,7 @@ class NativeVtableAuditTests(unittest.TestCase):
     def test_rtti_names_pair_across_namespace_tag_and_rename(self):
         self.assertEqual(vt.normalize(".?AVCMenuResult@th105@@"), vt.normalize(".?AVCMenuResult@@"))
         self.assertEqual(vt.normalize(".?AUBG02@th105@@"), vt.normalize(".?AVBG02@@"))
-        self.assertEqual(vt.normalize(".?AVCDPP_INPUT@@"), vt.normalize(".?AVInputPacket24@th105@@"))
+        self.assertEqual(vt.normalize(".?AVCDPP_INPUT@@"), vt.normalize(".?AVCDPP_INPUT@th105@@"))
         self.assertNotEqual(vt.normalize(".?AVCSelectSV@@"), vt.normalize(".?AVCSelectCL@@"))
 
     def test_same_ignores_eh_data_but_not_a_different_callee(self):

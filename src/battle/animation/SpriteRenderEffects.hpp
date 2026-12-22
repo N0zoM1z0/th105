@@ -1,7 +1,7 @@
 #pragma once
 
 #include "AnimationRenderVirtuals.hpp"
-#include "battle/BattleBaseEffectLifetime.hpp"
+#include "battle/CBaseEffectLifetime.hpp"
 #include "D3DXEffectInterface.hpp"
 
 namespace th105 {

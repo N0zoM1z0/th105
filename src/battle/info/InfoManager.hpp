@@ -42,9 +42,9 @@ struct CInfoManagerBase : ::Environment {
 
 extern CInfoManagerBase *g_info_manager;
 
-struct CInfoManagerNormal : CInfoManagerBase {
-    CInfoManagerNormal();
-    virtual ~CInfoManagerNormal();
+struct CInfoManager : CInfoManagerBase {
+    CInfoManager();
+    virtual ~CInfoManager();
     virtual void load_resources();
     virtual void bind_fighters();
     virtual void update_info();
@@ -84,7 +84,7 @@ typedef char InfoManagerBaseOffsets[
     offsetof(CInfoManagerBase, fighter_portraits) == 0x47c &&
     offsetof(CInfoManagerBase, update_ticks) == 0x484 &&
     offsetof(CInfoManagerBase, slide_progress) == 0x494 ? 1 : -1];
-typedef char InfoManagerNormalSize[sizeof(CInfoManagerNormal) == 0x688 ? 1 : -1];
-typedef char InfoManagerNormalRecords[offsetof(CInfoManagerNormal, records) == 0x498 ? 1 : -1];
+typedef char InfoManagerNormalSize[sizeof(CInfoManager) == 0x688 ? 1 : -1];
+typedef char InfoManagerNormalRecords[offsetof(CInfoManager, records) == 0x498 ? 1 : -1];
 
 } // namespace th105

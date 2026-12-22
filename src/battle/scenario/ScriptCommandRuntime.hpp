@@ -68,10 +68,10 @@ class CComCharacter : public CCommandBase {
 public:
     virtual void parse(char *string);
 
-    std::string name_08;
-    int value_24;
-    int value_28;
-    unsigned char value_2c;
+    std::string directory;
+    int x;
+    int y;
+    unsigned char slot;
     unsigned char color[3];
 };
 

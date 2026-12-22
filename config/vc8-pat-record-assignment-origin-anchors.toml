@@ -11,4 +11,4 @@ alignment_tail_hex = ""
 [[anchors]]
 address = "0x00460DD0"
 size = 305
-symbol = "??4PatRecord88@th105@@QAEAAV01@ABV01@@Z"
+symbol = "??4CharacterFrameData@th105@@QAEAAV01@ABV01@@Z"

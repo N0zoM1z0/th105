@@ -22,13 +22,13 @@ void __cdecl prepare_scenario_match(int player)
     g_match_setup.sides[1].palette = static_cast<unsigned char>(zero);
     record->saved_deck(
         &g_match_setup.sides[0].deck,
-        g_match_setup.sides[0].character_key_00);
+        g_match_setup.sides[0].character_key);
 
     record->select_input_source(
         static_cast<unsigned char>(g_selected_input_sources[0]));
     g_match_setup.sides[0].transition_link = &record->input_link;
     g_match_setup.sides[1].transition_link = 0;
-    g_match_setup.seed_48 = mt19937_next_u32();
+    g_match_setup.seed = mt19937_next_u32();
     g_match_setup.stage = static_cast<unsigned char>(zero);
     g_match_setup.bgm_id = static_cast<unsigned char>(zero);
 }

@@ -1,5 +1,5 @@
 #include "ui/select/SelectScenario.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer, const char *format, ...);
@@ -27,7 +27,7 @@ void GuideOverlay::load(int guide_id)
     unsigned int width;
     unsigned int height;
     unsigned int loaded = g_title_resource_manager.load_texture(path, &width, &height);
-    sprite_08.set_texture(texture = loaded, 0, 0, width, height);
+    sprite.set_texture(texture = loaded, 0, 0, width, height);
     wrap_width = static_cast<float>(width);
     scroll = 0.0f;
     alpha = 0;
@@ -39,10 +39,10 @@ void GuideOverlay::render()
     if (alpha == 0)
         return;
 
-    g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
-    sprite_08.render(-scroll, 456.0f);
-    sprite_08.render(wrap_width - scroll, 456.0f);
-    g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
+    g_renderer.set_sampler_filter(D3DFilterLinear);
+    sprite.render(-scroll, 456.0f);
+    sprite.render(wrap_width - scroll, 456.0f);
+    g_renderer.set_sampler_filter(D3DFilterPoint);
 }
 
 } // namespace th105

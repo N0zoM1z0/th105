@@ -5,10 +5,10 @@ namespace th105 {
 namespace {
 class CriticalSectionScopeFlush {
 public:
-    explicit CriticalSectionScopeFlush(CriticalSectionWrapper *lock) : lock_(lock) { lock_->enter(); }
+    explicit CriticalSectionScopeFlush(CCriticalSection *lock) : lock_(lock) { lock_->enter(); }
     ~CriticalSectionScopeFlush() { lock_->leave(); }
 private:
-    CriticalSectionWrapper *lock_;
+    CCriticalSection *lock_;
 };
 }
 

@@ -1,18 +1,18 @@
 #pragma once
 
-#include "engine/CriticalSectionWrapper.hpp"
+#include "engine/CCriticalSection.hpp"
 
 namespace th105 {
 
 class NetworkReceiveLock {
 public:
-    explicit NetworkReceiveLock(CriticalSectionWrapper *lock) : lock_(lock)
-    { EnterCriticalSection(&lock_->critical_section_04); }
-    explicit NetworkReceiveLock(CriticalSectionWrapper &lock);
+    explicit NetworkReceiveLock(CCriticalSection *lock) : lock_(lock)
+    { EnterCriticalSection(&lock_->native); }
+    explicit NetworkReceiveLock(CCriticalSection &lock);
     ~NetworkReceiveLock()
-    { LeaveCriticalSection(&lock_->critical_section_04); }
+    { LeaveCriticalSection(&lock_->native); }
 private:
-    CriticalSectionWrapper *lock_;
+    CCriticalSection *lock_;
 };
 
 } // namespace th105

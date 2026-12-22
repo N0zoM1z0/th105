@@ -38,7 +38,7 @@ __forceinline bool AliceObject::is_vx_over5() const
         return velocity_x > 5.0f;
     }
 
-void AliceObject::update_slot_28() {
+void AliceObject::update_action() {
 float nextY;
 switch(current_action) {
 case 800: {

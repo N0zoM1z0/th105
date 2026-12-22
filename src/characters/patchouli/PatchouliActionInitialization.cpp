@@ -635,7 +635,7 @@ void Patchouli::finalize_action()
         control_phase = 1;
         cpu_input_plan = CPU_PLAN_UNSELECTED;
         control_delay = 0;
-        control_word_0 = 0;
+        cpu_combo_roll = 0;
         dispatch_indexed_event_member(23);
         return;
 

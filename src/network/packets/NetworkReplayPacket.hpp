@@ -5,16 +5,15 @@
 
 namespace th105 {
 
-class ReplayPacket28 : public NetworkPacketBase8 {
+class CDPP_REPLAY : public IPacket {
 public:
-    ReplayPacket28() {}
+    CDPP_REPLAY() {}
     virtual unsigned int serialize(void *buffer);
     virtual void parse(const unsigned char *input);
-    unsigned int sequence_008;
-    unsigned int metadata;
-    unsigned char tag_010;
-    unsigned char reserved_011[3];
-    std::deque<unsigned short> values_014;
+    unsigned int frame_count;
+    unsigned int replay_end;
+    unsigned char match_serial;
+    std::deque<unsigned short> inputs;
 };
 
 } // namespace th105

@@ -62,7 +62,7 @@ REVIEWED = {
     '?g_profile_ui_files@th105@@3VCProfileList@1@A':
         'the views declare member functions only and no storage',
     '_g_profile_ui_font':
-        'both declarations name th105::TextFontOwner194',
+        'both declarations name th105::TextFontOwner',
     '?render_debug_geometry@AttackObject@@QAEXXZ':
         'only CharacterObjectManagerBaseRuntime::invoke_each calls it, through a member pointer, '
         'and discards the result',

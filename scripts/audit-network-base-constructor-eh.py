@@ -13,13 +13,13 @@ from workflow_manifest import ROOT,load_manifest,unit_input_digest,compiler_sha2
 UNIT='gpt-web-network-base-constructor-runtime'
 SPRITE_UNIT='gpt-web-ui-sprite-lifetime'
 OWNER='??0CNetworkBase@th105@@QAE@XZ'
-PACKET='??1InputPacket24@th105@@QAE@XZ'
+PACKET='??1CDPP_INPUT@th105@@QAE@XZ'
 GROUP='??1MatchSetup@th105@@QAE@XZ'
 SLOT='??1Side@MatchSetup@th105@@QAE@XZ'
 ARRAY='??_M@YGXPAXIHP6EX0@Z@Z'
 OFFSETS=[0,11,25,49,63,87,101,115,142,156]
-CALLS={'??1CriticalSectionWrapper@th105@@UAE@XZ':0x40ac10,PACKET:0x43be90,ARRAY:0x68a2a9,GROUP:0x43c380,'??1CNetworkUDP@th105@@UAE@XZ':0x412cc0,'??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ':0x448de0,'??1?$deque@GV?$allocator@G@std@@@std@@QAE@XZ':0x448de0,'@__security_check_cookie@4':0x689d25,'___CxxFrameHandler3':0x6899e7}
-REFS=[(7,20,'??1CriticalSectionWrapper@th105@@UAE@XZ'),(21,20,PACKET),(26,6,'??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ'),(44,20,ARRAY),(59,20,'??1CriticalSectionWrapper@th105@@UAE@XZ'),(64,6,'??1NetworkInputEndpoint7C@th105@@QAE@XZ'),(82,20,ARRAY),(97,20,GROUP),(111,20,'??1CriticalSectionWrapper@th105@@UAE@XZ'),(116,6,'??1CSprite@@UAE@XZ'),(137,20,ARRAY),(152,20,'??1CNetworkUDP@th105@@UAE@XZ'),(166,20,'??1?$deque@GV?$allocator@G@std@@@std@@QAE@XZ'),(183,20,'@__security_check_cookie@4'),(188,6,'__ehfuncinfo$'+OWNER),(193,20,'___CxxFrameHandler3')]
+CALLS={'??1CCriticalSection@th105@@UAE@XZ':0x40ac10,PACKET:0x43be90,ARRAY:0x68a2a9,GROUP:0x43c380,'??1CNetworkUDP@th105@@UAE@XZ':0x412cc0,'??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ':0x448de0,'??1?$deque@GV?$allocator@G@std@@@std@@QAE@XZ':0x448de0,'@__security_check_cookie@4':0x689d25,'___CxxFrameHandler3':0x6899e7}
+REFS=[(7,20,'??1CCriticalSection@th105@@UAE@XZ'),(21,20,PACKET),(26,6,'??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ'),(44,20,ARRAY),(59,20,'??1CCriticalSection@th105@@UAE@XZ'),(64,6,'??1NetworkInputEndpoint@th105@@QAE@XZ'),(82,20,ARRAY),(97,20,GROUP),(111,20,'??1CCriticalSection@th105@@UAE@XZ'),(116,6,'??1CSprite@@UAE@XZ'),(137,20,ARRAY),(152,20,'??1CNetworkUDP@th105@@UAE@XZ'),(166,20,'??1?$deque@GV?$allocator@G@std@@@std@@QAE@XZ'),(183,20,'@__security_check_cookie@4'),(188,6,'__ehfuncinfo$'+OWNER),(193,20,'___CxxFrameHandler3')]
 def load(name,file):
     sp=importlib.util.spec_from_file_location(name,ROOT/'scripts'/file);m=importlib.util.module_from_spec(sp);sys.modules[name]=m;sp.loader.exec_module(m);return m
 EH=load('network_ctor_eh_sections','audit-select-constructor.py')
@@ -42,7 +42,7 @@ def audit(read=None):
     require(f['address']=='0x0044DB10'and f['symbol_base']==OWNER and r.section(OWNER).raw_size==411,'network actual complete constructor differs');targets=c.known_targets()|{n:int(v,0)for n,v in (x.rsplit('=',1)for x in f['rel32_targets'])};over=dict(x.rsplit('=',1)for x in f['dir32_targets']);main=c.coff_symbol_bytes(p,OWNER,0x44db10,411,targets,known,over)
     info='__ehfuncinfo$'+OWNER;unwind='__unwindtable$'+OWNER;handler='__ehhandler$'+OWNER;first='__unwindfunclet$'+OWNER+'$0';code_sec,meta_sec=check_eh_layout(r)
     require(known[over.get(handler,handler)][0]==0x6ba4aa and r.refs(first,197)==REFS,'network EH exact typed relocation roles differ')
-    data={n:(at,read(at,size),frozenset({0}),'address')for n,at,size in [('??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ',0x448de0,5),('??1NetworkInputEndpoint7C@th105@@QAE@XZ',0x43bea0,19),('??1CSprite@@UAE@XZ',0x40ad50,7),(info,0x6dfe98,36),(unwind,0x6dfebc,80)]}
+    data={n:(at,read(at,size),frozenset({0}),'address')for n,at,size in [('??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ',0x448de0,5),('??1NetworkInputEndpoint@th105@@QAE@XZ',0x43bea0,19),('??1CSprite@@UAE@XZ',0x40ad50,7),(info,0x6dfe98,36),(unwind,0x6dfebc,80)]}
     actions=[]
     for i,off in enumerate(OFFSETS):
         n='__unwindfunclet$'+OWNER+'$'+str(i);s=r.symbol(n);require(s.value==off and s.section_number==r.symbol(handler).section_number,'network source unwind action offset/owner differs');at=0x6ba400+off;data[n]=(at,read(at,1),frozenset({0}),'address');actions.append((n,at))

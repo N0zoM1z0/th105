@@ -5,17 +5,17 @@ template __declspec(noinline) std::deque<short>::iterator std::deque<short>::era
 
 namespace th105 {
 int __cdecl selector_random_roll(int modulus);
-typedef std::deque<short> NativeShortDeque;
+typedef std::deque<short> CardQueue;
 
 void SpellDeck::shuffle_draw_queue()
 {
     const unsigned count = draw_queue.size();
     if (count != 0) {
-        NativeShortDeque &draws = draw_queue;
+        CardQueue &draws = draw_queue;
         // Move one chosen position to the front on each of the 100 passes.
         int remaining = 100;
         do {
-            NativeShortDeque::iterator it = draws.begin();
+            CardQueue::iterator it = draws.begin();
             it += static_cast<unsigned>(selector_random_roll(static_cast<int>(count)));
             const short card_id = *it;
             draws.erase(it);

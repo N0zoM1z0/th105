@@ -19,7 +19,7 @@ FrameData::~FrameData()
         delete render_options;
 }
 
-PatRecord88::PatRecord88()
+CharacterFrameData::CharacterFrameData()
 {
     // This destructive zeroing looks unusual, but it is the current target's
     // observed constructor body after base/member construction.
@@ -30,7 +30,7 @@ PatRecord88::PatRecord88()
     attack_box_descriptors.clear();
 }
 
-PatRecord88::~PatRecord88()
+CharacterFrameData::~CharacterFrameData()
 {
     for (unsigned int index = 0; index < attack_box_descriptors.size(); ++index) {
         if (attack_box_descriptors[index] != 0)

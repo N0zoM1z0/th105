@@ -1,7 +1,7 @@
 #pragma once
 
 #include <list>
-#include "engine/CriticalSectionWrapper.hpp"
+#include "engine/CCriticalSection.hpp"
 
 #include <list>
 #include <stddef.h>
@@ -35,11 +35,11 @@ public:
     ObjectType *acquire(unsigned *handle_token);
     void release_handle(unsigned handle_token);
 
-    std::vector<ObjectType *> slots_04;
+    std::vector<ObjectType *> slots;
     std::vector<unsigned> generations;
     std::list<unsigned> free_slots;
     unsigned generation_counter;
-    th105::CriticalSectionWrapper lock_34;
+    th105::CCriticalSection lock;
 };
 
 

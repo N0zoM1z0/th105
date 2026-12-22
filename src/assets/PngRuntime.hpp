@@ -20,7 +20,7 @@ struct PngInfo {
     unsigned char interlace_type;
     unsigned char channels;
     unsigned char pixel_depth;
-    unsigned char spare_1f;
+    unsigned char spare;
 };
 
 typedef void (__cdecl *PngReadFn)(

@@ -9,7 +9,7 @@
 #include "ui/scene/SceneTransitionState.hpp"
 #include "config/GameConfig.hpp"
 #include "config/ScoreData.hpp"
-#include "battle/BattleBaseEffectLifetime.hpp"
+#include "battle/CBaseEffectLifetime.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "audio/WaveService.hpp"
 #include "network/NetworkSessionShutdown.hpp"
@@ -22,7 +22,7 @@ void __cdecl shutdown_scene_resources()
 {
     g_async_scene_thread.set_priority(0);
     g_async_scene_thread.wait_for_exit();
-    g_score_data.persist_42d3f0();
+    g_score_data.save();
     if (g_network_session) {
         CNetworkUDP *socket = &g_network_session->transport;
         CNetworkBase *session = g_network_session;

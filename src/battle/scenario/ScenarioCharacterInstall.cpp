@@ -12,8 +12,8 @@ void CScenarioData::install_character(
     entry.character_directory = character_directory;
     entry.fighter_slot = fighter_slot;
     if (fighter_slot > 0) {
-        entry.sprite_004.scale_x = -1.0f;
-        entry.sprite_004.scale_y = 1.0f;
+        entry.sprite.scale_x = -1.0f;
+        entry.sprite.scale_y = 1.0f;
         entry.facing = -1;
         entry.base_x = 640 - x;
     } else {
@@ -25,7 +25,7 @@ void CScenarioData::install_character(
     entry.dialogue_green = green;
     entry.dialogue_blue = blue;
     s.actors.insert(std::pair<std::string, ScenarioTextEntryDC>(actor_key, entry));
-    TextFontConfig128 *config = &s.dialogue_font_config;
+    TextFontConfig *config = &s.dialogue_font_config;
     config->gradient.top_red = 0xff;
     config->gradient.top_green = 0xff;
     config->gradient.top_blue = 0xff;

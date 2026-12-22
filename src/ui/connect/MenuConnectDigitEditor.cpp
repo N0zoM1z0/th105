@@ -3,7 +3,6 @@
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
-#include "ui/design/UiPrimitives.hpp"
 #include <stddef.h>
 namespace th105 {
 // The address editor: twelve address digits, then five port digits.

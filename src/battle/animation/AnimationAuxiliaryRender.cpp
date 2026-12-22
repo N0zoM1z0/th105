@@ -1,6 +1,6 @@
 #include "AnimationAuxiliarySprite.hpp"
 #include "battle/BattleRenderHelpers.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 
 namespace th105 {
 
@@ -10,10 +10,10 @@ void AuxiliarySprite::render_auxiliary()
 {
     if (g_battle_render_pass > 250) {
         g_battle_render_pass = 0;
-        g_render_mode_manager.apply_stencil_pass(StencilClear, 0);
+        g_renderer.apply_stencil_pass(StencilClear, 0);
     }
-    g_render_mode_manager.apply_stencil_pass(StencilToggle, 1);
-    g_render_mode_manager.apply_stencil_pass(
+    g_renderer.apply_stencil_pass(StencilToggle, 1);
+    g_renderer.apply_stencil_pass(
         StencilWriteReference, static_cast<unsigned char>(g_battle_render_pass + 2));
 
     sprite.reset_transform();
@@ -34,7 +34,7 @@ void AuxiliarySprite::render_auxiliary()
 
     g_battle_camera.apply_to_sprite(&sprite);
     sprite.finalize_render();
-    g_render_mode_manager.apply_stencil_pass(
+    g_renderer.apply_stencil_pass(
         StencilTestReference, static_cast<unsigned char>(g_battle_render_pass + 1));
 }
 

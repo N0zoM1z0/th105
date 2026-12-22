@@ -6,7 +6,6 @@
 #include "ReimuObject.hpp"
 #include "Reimu.hpp"
 // ReimuObject update root at 0x00496540 in the original Japanese v1.06a.
-#include "characters/CharacterObjectRuntime.hpp"
 #include <math.h>
 
 typedef char ReimuTimedObjectSkillOffset[offsetof(Reimu, skill_levels) + 9 == 0x60d ? 1 : -1];
@@ -46,7 +45,7 @@ static __forceinline void retire_sequence_effect(ReimuObject &object)
 
 } // namespace th105
 using namespace th105;
-void ReimuObject::update_slot_28()
+void ReimuObject::update_action()
 {
     switch (current_action) {
     case 800:

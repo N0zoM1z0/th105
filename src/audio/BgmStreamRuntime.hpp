@@ -11,10 +11,10 @@ namespace th105 {
 struct OggStreamSource : FileReaderOwner {
     unsigned long stream_size;
     long position_adjustment;
-    unsigned long unknown_0c;
+    unsigned long unused_after_adjustment;
     OggVorbisFile vorbis_file;
     VorbisInfo *vorbis_info;
-    unsigned char unknown_2e4[0x1004];
+    unsigned char unused_decode_scratch[0x1004];
     double loop_start;
     double loop_end;
     WaveFormatExStorage20 pcm_format;
@@ -49,7 +49,7 @@ struct BgmStreamRuntime {
     unsigned char retire_requested;
     BgmStreamRuntime *handoff_source;
     BgmStreamRuntime *handoff_destination;
-    unsigned unknown_1374;
+    unsigned unused_tail;
     BgmStreamRuntime();
     ~BgmStreamRuntime();
     bool start();

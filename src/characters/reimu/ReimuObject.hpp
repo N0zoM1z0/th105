@@ -8,7 +8,7 @@ class Reimu;
 class ReimuObject : public CharacterObjectEx<Reimu, ReimuObject> {
 public:
     __forceinline ReimuObject() {}
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
 };
 

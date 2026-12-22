@@ -8,7 +8,7 @@ class Patchouli;
 class PatchouliObject : public CharacterObjectEx<Patchouli, PatchouliObject> {
 public:
     __forceinline PatchouliObject() {}
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
 };
 

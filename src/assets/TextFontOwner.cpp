@@ -2,7 +2,7 @@
 #include "TextFontOwner.hpp"
 
 namespace th105 {
-TextFontOwner194::TextFontOwner194()
+TextFontOwner::TextFontOwner()
 {
     render_dc = 0;
     render_font = 0;
@@ -11,7 +11,7 @@ TextFontOwner194::TextFontOwner194()
     active_color_rows = 0;
     base_color_rows = 0;
 }
-TextFontOwner194::~TextFontOwner194()
+TextFontOwner::~TextFontOwner()
 {
     while (!markup_color_rows.empty()) {
         delete[] markup_color_rows.front();
@@ -22,7 +22,7 @@ TextFontOwner194::~TextFontOwner194()
         base_color_rows = 0;
     }
 }
-void TextFontOwner194::configure(const TextFontConfig128 *settings)
+void TextFontOwner::configure(const TextFontConfig *settings)
 {
     config = *settings;
     if (config.gradient.top_red == config.gradient.bottom_red &&

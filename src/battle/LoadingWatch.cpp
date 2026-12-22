@@ -15,10 +15,10 @@ unsigned char __cdecl start_async_engine_scene_load(int scene);
 int CLoadingWatch::update()
 {
     CNetworkClient *session = static_cast<CNetworkClient *>(get_network_session());
-    ++timer_9c;
+    ++frame;
     session->pump_replay_request();
 
-    int state = state_a0;
+    int state = load_started;
     if (state == 0) {
         if (session->disconnected() ||
             is_menu_initial_press(1, false, false, false) ||
@@ -30,7 +30,7 @@ int CLoadingWatch::update()
                 1, static_cast<signed char>(get_game_mode()));
             get_player2_input()->configure_watch_player(0, get_match_setup());
             start_async_engine_scene_load(3);
-            state_a0 = 1;
+            load_started = 1;
         }
         return 12;
     }

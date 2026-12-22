@@ -31,10 +31,10 @@ void GameConfig::save_config()
         if (length != 0)
             writer.write(connect_history[i].c_str(), length);
     }
-    writer.write(&flag_5c,1);
-    writer.write(&flag_5d,1);
-    writer.write(&flag_5e,1);
-    writer.write(&mode_60,4);
+    writer.write(&unused_option_first,1);
+    writer.write(&unused_option_second,1);
+    writer.write(&unused_option_third,1);
+    writer.write(&unused_option_value,4);
     writer.write(&difficulty,4);
     writer.write(&volume_bgm,4);
     writer.write(&volume_se,4);

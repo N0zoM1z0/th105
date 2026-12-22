@@ -1,6 +1,6 @@
 #include "InfoManager.hpp"
 #include "battle/WeatherIds.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 #include "ui/design/DesignObjects.hpp"
 
 namespace th105 {
@@ -9,7 +9,7 @@ float __cdecl lookup_orientation_cosine(int angle);
 extern short g_weather_timer;
 extern int g_weather;
 
-void CInfoManagerNormal::update_info()
+void CInfoManager::update_info()
 {
     SpellCardBanner *long_record = spell_banners;
     ComboCounter *short_record = combo_counters;
@@ -55,8 +55,8 @@ void CInfoManagerStory::bind_opponent_gauge_values()
 
 void CInfoManagerStory::render_info()
 {
-    g_render_mode_manager.set_cull_mode(D3DCullNone);
-    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
+    g_renderer.set_cull_mode(D3DCullNone);
+    g_renderer.set_blend_mode(RenderBlendAlpha);
 
     const float shift = static_cast<float>(
         (1.0f - lookup_orientation_cosine(

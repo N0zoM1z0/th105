@@ -8,7 +8,6 @@
 #include "MenuCursor.hpp"
 #include "ui/design/GuideOverlay.hpp"
 #include "ui/scene/Title.hpp"
-#include "ui/design/UiPrimitives.hpp"
 #include "input/InputManager.hpp"
 
 #include <vector>

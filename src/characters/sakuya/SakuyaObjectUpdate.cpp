@@ -3,7 +3,6 @@
 // Manual source hypothesis for JP1.06a SakuyaObject slot28, 4E0D30.
 #include "SakuyaObjectUpdate.hpp"
 #include "battle/BattleCamera.hpp"
-#include "characters/CharacterObjectRuntime.hpp"
 #include "battle/collision/Collision.hpp"
 #include "characters/RosterFighters.hpp"
 
@@ -79,7 +78,7 @@ static __forceinline void advance_fade_scale(SakuyaObject &object)
 
 } // namespace th105
 
-void SakuyaObject::update_slot_28()
+void SakuyaObject::update_action()
 {
  float *params;
  switch(current_action) {
@@ -192,7 +191,7 @@ void SakuyaObject::update_slot_28()
   case 2:
    if(!parent_object)RETIRE();facing=parent_object->facing;position_x=parent_object->position_x;position_y=parent_object->position_y;rotation_z=parent_object->rotation_z;
    if (!(parent_object->frame_index <= 0 && parent_object->attack_state.remaining_hits > 0)) {
-    if (color_alpha < 20) goto retire_803;
+    if (color_alpha < 20) goto retire_inline;
     color_alpha -= 20;
    }
    goto step803;
@@ -228,7 +227,7 @@ void SakuyaObject::update_slot_28()
  step803:
   STEP();
   if (advance_frame_and_dispatch()) {
-  retire_803:
+  retire_inline:
    --active;
    return;
   }

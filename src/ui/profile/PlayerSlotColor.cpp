@@ -11,8 +11,8 @@ void PlayerSlotRecord::set_name_color(
     unsigned char green,
     unsigned char blue)
 {
-    TextFontOwner194 text_owner;
-    TextFontConfig128 config;
+    TextFontOwner text_owner;
+    TextFontConfig config;
     config.set_face(profile_ui_effect_label);
     config.height = 14;
     config.weight = 300;

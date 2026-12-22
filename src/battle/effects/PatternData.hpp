@@ -4,17 +4,17 @@
 
 namespace th105 {
 
-// Native RTTI identifies this 32-byte group as PatternData.
-struct EffectResourceGroup {
-    EffectResourceGroup();
-    virtual ~EffectResourceGroup();
+// One block of an effect sequence, linked in playback order.
+struct PatternData {
+    PatternData();
+    virtual ~PatternData();
     std::vector<FrameData> frames;
     // Nonzero suppresses the frame-wrap signal used for automatic block advance.
     // Frames still wrap, and explicit block selection remains possible.
     unsigned char suppress_wrap_signal;
-    EffectResourceGroup *previous_block;
-    EffectResourceGroup *next_block;
+    PatternData *previous_block;
+    PatternData *next_block;
 };
-typedef char effect_group_size[sizeof(EffectResourceGroup) == 0x20 ? 1 : -1];
+typedef char effect_group_size[sizeof(PatternData) == 0x20 ? 1 : -1];
 
 } // namespace th105

@@ -1,6 +1,5 @@
 #include "ProfileUiInfrastructure.hpp"
 #include "ui/design/DesignObjects.hpp"
-#include "ui/design/UiPrimitives.hpp"
 #include "ui/select/UiSelectionState.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"

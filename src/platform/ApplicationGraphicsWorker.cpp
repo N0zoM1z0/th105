@@ -1,7 +1,7 @@
 // Complete graphics singleton worker, including the target-pinned catch(int).
 // Native EH layout: docs/APPLICATION_GRAPHICS_WORKER_2026_10_16.md.
 #include "platform/ApplicationState.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 #include "engine/SceneBase.hpp"
 #include "ui/scene/Fade.hpp"
 
@@ -16,10 +16,10 @@ extern "C" void __cdecl application_graphics_worker()
     void *const event = CreateEventA(0, 0, 0, 0);
     try {
         self.graphics_wake_event = event;
-        if (self.options_08.vsync_enabled) {
+        if (self.options.vsync_enabled) {
             bool wait = false;
             while (self.running) {
-                if (TryEnterCriticalSection(&self.scene_lock.critical_section_04) > 0) {
+                if (TryEnterCriticalSection(&self.scene_lock.native) > 0) {
                     bool rendered = false;
                     if (self.active_scene) {
                         rendered = self.active_scene->render();
@@ -32,7 +32,7 @@ extern "C" void __cdecl application_graphics_worker()
                     } else {
                         wait = true;
                     }
-                    LeaveCriticalSection(&self.scene_lock.critical_section_04);
+                    LeaveCriticalSection(&self.scene_lock.native);
                     if (!wait)
                         continue;
                 }
@@ -44,13 +44,13 @@ extern "C" void __cdecl application_graphics_worker()
             WaitForSingleObject(self.graphics_wake_event, 0xffffffffu);
             while (self.running) {
                 for (int attempt = 0; attempt < 16; ++attempt) {
-                    if (g_render_mode_manager.frame_pending_present
-                            && TryEnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04) > 0) {
+                    if (g_renderer.frame_pending_present
+                            && TryEnterCriticalSection(&g_d3d_backend.native.native) > 0) {
                         if (g_d3d_backend.swap_chain->Present(0, 0, 0, 0, 1) != 0) {
-                            LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+                            LeaveCriticalSection(&g_d3d_backend.native.native);
                         } else {
-                            g_render_mode_manager.frame_pending_present = 0;
-                            LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+                            g_renderer.frame_pending_present = 0;
+                            LeaveCriticalSection(&g_d3d_backend.native.native);
                             ++self.present_count;
                             break;
                         }

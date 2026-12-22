@@ -111,7 +111,7 @@ template <class Command>
 CCommandBase *CScript::CCommandFactory<Command>::create()
 {
     Command *command = new Command;
-    command->command_id = command_id_04;
+    command->command_id = command_id;
     return command;
 }
 

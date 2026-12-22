@@ -69,9 +69,9 @@ def validate(unit: dict, data_keys: set[str]) -> None:
     tables = unit.get("link_vtables", [])
     required = {
         VTABLE: (VTABLE, SCALAR + "=0x00405040", ".?AV?$CHandleManager@PAUIDirect3DTexture9@@@@"),
-        "??_7CriticalSectionWrapper@th105@@6B@": (
-            "??_7CriticalSectionWrapper@th105@@6B@",
-            "??_GCriticalSectionWrapper@th105@@UAEPAXI@Z=0x0040ABE0", ".?AVCCriticalSection@@"),
+        "??_7CCriticalSection@th105@@6B@": (
+            "??_7CCriticalSection@th105@@6B@",
+            "??_GCCriticalSection@th105@@UAEPAXI@Z=0x0040ABE0", ".?AVCCriticalSection@@"),
     }
     if (len(tables) != 2 or {t.get("symbol"): (t.get("target"), t.get("entry"), t.get("target_type_name")) for t in tables} != required):
         raise ValueError("texture lifecycle needs both concrete RTTI-owned member vtables")

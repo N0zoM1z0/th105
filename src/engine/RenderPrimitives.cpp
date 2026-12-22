@@ -1,11 +1,11 @@
-#include "RenderModeManager.hpp"
+#include "CRenderer.hpp"
 
 #include "ui/scene/Title.hpp"
 #include "FramePresent.cpp"
 
 namespace th105 {
 
-D3DHResult RenderModeManager::submit_primitive(
+D3DHResult CRenderer::submit_primitive(
     unsigned primitive_type,
     unsigned primitive_count,
     const void *vertices,
@@ -17,7 +17,7 @@ D3DHResult RenderModeManager::submit_primitive(
         primitive_type, primitive_count, vertices, stride);
 }
 
-D3DHResult RenderModeManager::submit_textured_primitive(
+D3DHResult CRenderer::submit_textured_primitive(
     DesignTextureHandle texture_handle,
     unsigned primitive_type,
     unsigned primitive_count,
@@ -31,7 +31,7 @@ D3DHResult RenderModeManager::submit_textured_primitive(
         primitive_type, primitive_count, vertices, stride);
 }
 
-int RenderModeManager::draw_rect_int(
+int CRenderer::draw_rect_int(
     const int *rect,
     unsigned color,
     unsigned char filled)
@@ -45,13 +45,13 @@ int RenderModeManager::draw_rect_int(
         filled);
 }
 
-D3DHResult RenderModeManager::set_sampler_state(
+D3DHResult CRenderer::set_sampler_state(
     unsigned sampler, unsigned state, unsigned value)
 {
     return device->SetSamplerState(sampler, state, value);
 }
 
-void RenderModeManager::set_sampler_filter(int filter)
+void CRenderer::set_sampler_filter(int filter)
 {
     if (render_state.sampler_filter == filter)
         return;

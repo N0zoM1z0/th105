@@ -12,7 +12,7 @@ int FighterPhaseContext::create_fighter_for_slot(
 {
     Character *fighter = 0;
 
-    switch (setup->character_key_00) {
+    switch (setup->character_key) {
     case 0: {
         fighter = new Reimu(setup);
         break;

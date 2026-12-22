@@ -37,7 +37,6 @@ public:
     short work_short_2;
     short work_short_3;
     short work_short_4;
-    unsigned char reserved_73a[2];
     float work_float_0;
     float work_float_1;
     float work_float_2;
@@ -56,19 +55,17 @@ public:
     unsigned char skill_cancel_blocked_4;
     unsigned char seal_aura_active;
     unsigned char opponent_in_spell_action; // Sampled from the opponent's action ID, 600..689.
-    unsigned char reserved_75b;
     int seal_aura_period;
     int seal_aura_duration;
-    short control_word_0;
+    short cpu_combo_roll;
     short cpu_input_plan; // CpuInputPlan; keep the target signed width.
     short control_delay;
     short control_phase;
     short control_step;
     short control_count;
-    short control_word_2;
-    unsigned short word_772;
-    unsigned short word_774;
-    short flag_776;
+    short unused_cpu_word;
+    unsigned short unused_reset_pair[2];
+    short story_pose_exit_requested;
     float motion_x;
     float motion_y;
     float policy_x;
@@ -82,11 +79,9 @@ public:
             short story_effect_resume_requested;
         };
     };
-    unsigned dword_790;
-    unsigned dword_794;
-    unsigned dword_798;
-    unsigned short word_79c;
-    unsigned char reserved_79e[2];
+    unsigned unused_reset_values[3];
+    unsigned short unused_reset_tail;
+    unsigned char unused_before_default_center[2];
     short default_center_x;
     short default_center_y;
 };

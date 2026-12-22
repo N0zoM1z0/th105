@@ -1,12 +1,11 @@
 #include "characters/ObjectPoolHandle.hpp"
 #include "characters/TObjectManagerBase.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
-#include "characters/CharacterObjectRuntime.hpp"
 
 #include <new>
 
 
-void EffectObjectBase::update_slot_28()
+void EffectObjectBase::update_action()
 {
     reinterpret_cast<AnimationObject *>(this)->advance_frame_and_dispatch();
 }
@@ -22,7 +21,7 @@ namespace {
 
 class PoolLockGuard {
 public:
-    __forceinline PoolLockGuard(th105::CriticalSectionWrapper *lock)
+    __forceinline PoolLockGuard(th105::CCriticalSection *lock)
         : lock_(lock)
     {
         lock_->enter();
@@ -34,7 +33,7 @@ public:
     }
 
 private:
-    th105::CriticalSectionWrapper *lock_;
+    th105::CCriticalSection *lock_;
 };
 
 } // namespace
@@ -44,13 +43,13 @@ private:
 template <>                                                                  \
 ObjectType *CHandleManagerEx<ObjectType>::acquire(unsigned *handle_token)    \
 {                                                                            \
-    PoolLockGuard guard(&lock_34);                                            \
+    PoolLockGuard guard(&lock);                                            \
     th105::ObjectPoolHandle *handle =                                         \
         reinterpret_cast<th105::ObjectPoolHandle *>(handle_token);             \
     unsigned slot;                                                           \
                                                                              \
     if (free_slots.empty()) {                                             \
-        slot = slots_04.size();                                              \
+        slot = slots.size();                                              \
         if (++generation_counter > 0xffff)                                \
             generation_counter = 1;                                      \
         handle->slot = static_cast<unsigned short>(slot);                    \
@@ -58,7 +57,7 @@ ObjectType *CHandleManagerEx<ObjectType>::acquire(unsigned *handle_token)    \
             static_cast<unsigned short>(generation_counter);              \
                                                                              \
         ObjectType *object = new ObjectType;                                 \
-        slots_04.push_back(object);                                          \
+        slots.push_back(object);                                          \
         generations.push_back(handle->generation);                        \
     } else {                                                                 \
         slot = free_slots.back();                                         \
@@ -71,10 +70,10 @@ ObjectType *CHandleManagerEx<ObjectType>::acquire(unsigned *handle_token)    \
         free_slots.erase(--free_slots.end());                          \
         unsigned generation = handle->generation;                            \
         generations[slot] = generation;                                  \
-        new (slots_04.at(slot)) ObjectType;                                  \
+        new (slots.at(slot)) ObjectType;                                  \
     }                                                                        \
                                                                              \
-    return slots_04.at(slot);                                                \
+    return slots.at(slot);                                                \
 }
 
 TH105_DEFINE_EFFECT_POOL_ACQUIRE(CSelectObject)

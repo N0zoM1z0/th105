@@ -2,7 +2,7 @@
 
 #include "audio/BgmHandleResult.hpp"
 #include "audio/BgmStreamRuntime.hpp"
-#include "engine/CriticalSectionWrapper.hpp"
+#include "engine/CCriticalSection.hpp"
 #include "platform/BattleThreadHandle.hpp"
 #include <list>
 #include <stddef.h>
@@ -17,8 +17,8 @@ struct BgmStreamManager {
     std::vector<BgmStreamRuntime *> streams;
     std::vector<unsigned> generations;
     std::list<unsigned> free;
-    unsigned generation_30;
-    CriticalSectionWrapper lock_34;
+    unsigned last_generation;
+    CCriticalSection lock;
 
     BgmStreamRuntime *acquire(BgmHandleResult &result);
     BgmStreamRuntime *lookup(unsigned handle);
@@ -46,7 +46,7 @@ struct BgmService {
     void *playback_event;
     void *loading_event;
     bool running;
-    CriticalSectionWrapper lock;
+    CCriticalSection lock;
     BgmStreamManager manager;
     std::list<BgmHandleResult> active_handles;
     std::list<BgmHandleResult> pending_load_handles;
@@ -62,8 +62,8 @@ void run_bgm_playback_worker();
 void run_bgm_loading_worker();
 
 typedef char BgmManagerExtent[sizeof(BgmStreamManager) == 0x50 ? 1 : -1];
-typedef char BgmManagerGenerationOffset[offsetof(BgmStreamManager, generation_30) == 0x30 ? 1 : -1];
-typedef char BgmManagerLockOffset[offsetof(BgmStreamManager, lock_34) == 0x34 ? 1 : -1];
+typedef char BgmManagerGenerationOffset[offsetof(BgmStreamManager, last_generation) == 0x30 ? 1 : -1];
+typedef char BgmManagerLockOffset[offsetof(BgmStreamManager, lock) == 0x34 ? 1 : -1];
 typedef char BgmServiceExtent[sizeof(BgmService) == 0xb4 ? 1 : -1];
 typedef char BgmPlaybackThreadOffset[offsetof(BgmService, playback_thread) == 0x00 ? 1 : -1];
 typedef char BgmLoadingThreadOffset[offsetof(BgmService, loading_thread) == 0x08 ? 1 : -1];

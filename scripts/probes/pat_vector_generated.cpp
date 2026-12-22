@@ -5,23 +5,23 @@ namespace th105 {
 
 void probe_pat_vector_copy(
     void *destination,
-    std::vector<PatRecord88> const &source)
+    std::vector<CharacterFrameData> const &source)
 {
-    new (destination) std::vector<PatRecord88>(source);
+    new (destination) std::vector<CharacterFrameData>(source);
 }
 
 void probe_pat_vector_insert(
-    std::vector<PatRecord88> &records,
+    std::vector<CharacterFrameData> &records,
     unsigned count,
-    PatRecord88 const &value)
+    CharacterFrameData const &value)
 {
     records.insert(records.begin(), count, value);
 }
 
 void probe_pat_vector_assign(
-    std::vector<PatRecord88> &records,
+    std::vector<CharacterFrameData> &records,
     unsigned count,
-    PatRecord88 const &value)
+    CharacterFrameData const &value)
 {
     records.assign(count, value);
 }

@@ -1,4 +1,4 @@
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 #include "ui/design/TextureHandleRuntime.cpp"
 #pragma float_control(precise, on)
 #pragma fenv_access(on)

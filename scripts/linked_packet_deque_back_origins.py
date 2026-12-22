@@ -13,8 +13,8 @@ from workflow_manifest import load_manifest, source_dependencies
 ROOT=Path(__file__).resolve().parents[1]
 ANCHORS=ROOT/'config/linked-packet-deque-back-origin-anchors.toml'
 UNIT='cross-v106a-network-winsock-send-client'
-SYMBOL='?back@?$deque@UNetworkUdpPacketBuffer41C@th105@@V?$allocator@UNetworkUdpPacketBuffer41C@th105@@@std@@@std@@QAEAAUNetworkUdpPacketBuffer41C@th105@@XZ'
-PARENT='?acquire@NetworkUdpPacketHandleManager64@th105@@QAEPAUNetworkUdpPacketBuffer41C@2@AAUResourceHandleToken@2@@Z'
+SYMBOL='?back@?$deque@UNET_PACKET_UDP_BUFFER@th105@@V?$allocator@UNET_PACKET_UDP_BUFFER@th105@@@std@@@std@@QAEAAUNET_PACKET_UDP_BUFFER@th105@@XZ'
+PARENT='?acquire@NetworkUdpPacketHandleManager@th105@@QAEPAUNET_PACKET_UDP_BUFFER@2@AAUResourceHandleToken@2@@Z'
 SHA='45252decccc5e54cbebe34eb2a4c5e49b3d25576f71d0df148891db407bc4fe2'
 PARENT_SHA='ffc37d12373208d75b91a5ce48359fc4247ae7a6775a05e824718ea56cbdd621'
 INVALID_SHA='cd349dae43dbf63016fe6ea9339dab15c59041e3224e48cf8a53004224b45e77'

@@ -66,64 +66,17 @@ typedef char SpellCardRecordOffsets[
 typedef char SpellCardRecord_size_must_be_0x4c[
     sizeof(SpellCardRecord) == 0x4c ? 1 : -1];
 
-struct ShortTree;
-
-struct ShortTreeNode {
-    ShortTreeNode *left;
-    ShortTreeNode *parent;
-    ShortTreeNode *right;
-    short key_0c;
-    unsigned char color;
-    unsigned char is_nil;
-};
-
-struct ShortTreeIterator {
-    ShortTree *owner;
-    ShortTreeNode *node;
-};
-
-struct ShortTreeInsertResult {
-    ShortTree *owner;
-    ShortTreeNode *node;
-    unsigned char inserted;
-    unsigned char padding[3];
-};
-
-struct ShortTree {
-    unsigned allocator_state;
-    ShortTreeNode *end_node;
-    unsigned node_count;
-
-    ShortTreeIterator *find_checked(
-        ShortTreeIterator *result,
-        const short *key);
-    ShortTreeInsertResult *insert_unique_key(
-        ShortTreeInsertResult *result,
-        const short *key);
-    ShortTreeIterator *erase_range_checked(
-        ShortTreeIterator *result,
-        ShortTreeIterator begin,
-        ShortTreeIterator end);
-};
-
-typedef char ShortTreeNode_size_must_be_0x10[
-    sizeof(ShortTreeNode) == 0x10 ? 1 : -1];
-typedef char ShortTree_size_must_be_0x0c[
-    sizeof(ShortTree) == 0x0c ? 1 : -1];
-
-struct ShortDeque8 {
-    unsigned unknown_00;
+// The layout of a VC8 std::deque<short>, for the two places that reproduce
+// inlined code by reading its length.
+struct ShortDequeLayout {
+    unsigned allocator;
     short **blocks;
     unsigned block_capacity;
-    unsigned head_0c;
+    unsigned first_offset;
     unsigned live_count;
-
-    short *front_checked();
-    short *push_back(const short *value);
-    void clear_storage();
 };
 
-typedef char NativeSpellIdDequeSize[sizeof(std::deque<short>) == 0x14 ? 1 : -1];
+typedef char ShortDequeSize[sizeof(std::deque<short>) == 0x14 ? 1 : -1];
 
 typedef std::deque<unsigned> SpellTextureHandles;
 typedef std::map<int, SpellCardRecord> SpellRecordMap;
@@ -167,7 +120,7 @@ struct SpellDeck : SpellCardResources {
     void initialize_side_deck(const std::deque<short> *cards);
     void clear_resources();
 
-    void parse_spell_csv_via_325b0(
+    void parse_spell_csv(
         const char *character_name,
         const char *path,
         SpellTextureHandles *image_owner,
@@ -181,7 +134,7 @@ struct SpellDeck : SpellCardResources {
         int character_key,
         signed char arg2,
         unsigned char alternate_loader);
-    unsigned char load_spell_csv_via_325b0(
+    unsigned char load_spell_csv(
         int character_key,
         signed char story_mode,
         std::deque<short> *selected_spell_ids);
@@ -200,7 +153,7 @@ extern DesignTextureHandle g_common_spell_extra_handle;
 // Both CSV loaders write these dimensions when they load a card image.
 extern unsigned g_spell_card_image_width;
 extern unsigned g_spell_card_image_height;
-struct TextFontOwner194;
-extern TextFontOwner194 g_spell_name_atlas_font;
+struct TextFontOwner;
+extern TextFontOwner g_spell_name_atlas_font;
 
 } // namespace th105

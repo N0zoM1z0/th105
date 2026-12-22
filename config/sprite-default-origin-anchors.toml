@@ -25,7 +25,7 @@ normalized_sha256 = "f2ea05f30cc7182752a5f2439af391b959200c0df7bb7d5dccf7b6999e9
 
 [[sources]]
 path = "src/ui/design/Tile.hpp"
-normalized_sha256 = "12cf071e0f1c20b53ab1780d28eb0a1a4fe5025d8748c325a79d17f105eb0d8b"
+normalized_sha256 = "f3f7392eb24ea4a9cdd924fa749e6e37ff42d1a7e47b6fe6178040d46924e5e5"
 
 [[sources]]
 path = "src/engine/TextureHandleValue.hpp"
@@ -37,7 +37,7 @@ normalized_sha256 = "c31bfbf3a77a0bc24165ae10ffc0879a45ecd8027bcb47f73b216266655
 
 [[sources]]
 path = "src/ui/design/GuideOverlay.hpp"
-normalized_sha256 = "413905f6f1216367c6268630dd44924b8bf6b662add5ec7789596f7ef94bdad4"
+normalized_sha256 = "cf9684fe49b870b43716a3b730e85da8780a38c7a4c278dbea8c8eb191856a9b"
 
 [[anchors]]
 address = "0x0041F6E0"

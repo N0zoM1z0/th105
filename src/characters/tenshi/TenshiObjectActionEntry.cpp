@@ -635,7 +635,7 @@ void TenshiObject::finalize_action() {
         return;
     }
     case 980:
-        continue_action_980();
+        start_common_particle();
         return;
     case Tenshi::FINALE_INTRO_EFFECT:
         velocity_x = 5;

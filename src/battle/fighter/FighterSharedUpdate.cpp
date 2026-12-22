@@ -78,12 +78,12 @@ void CharacterEx::update_shared_state()
     }
 
     if (limit >= 100 && limit_effect_shown == 0) {
-        const float effect_y_112 = static_cast<float>(position_y + 100.0);
+        const float burst_y = static_cast<float>(position_y + 100.0);
         emit_effect(
-            112, position_x, effect_y_112, static_cast<unsigned char>(facing), -1);
-        const float effect_y_137 = static_cast<float>(position_y + 100.0);
+            112, position_x, burst_y, static_cast<unsigned char>(facing), -1);
+        const float ring_y = static_cast<float>(position_y + 100.0);
         emit_effect(
-            137, position_x, effect_y_137, static_cast<unsigned char>(facing), -1);
+            137, position_x, ring_y, static_cast<unsigned char>(facing), -1);
         limit_effect_shown = 1;
     }
 

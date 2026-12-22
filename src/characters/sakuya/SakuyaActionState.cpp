@@ -60,7 +60,7 @@ namespace th105 {
 #define FALL_LAND() do {velocity_y-=acceleration_y;if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){set_action(10);position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;}}while(0)
 } // namespace th105
 
-    void Sakuya::update_slot_28() {
+    void Sakuya::update_action() {
         // Out-of-range difficulty retains the target's uninitialized stack read.
         int threshold;
         default_center_x=0;
@@ -847,7 +847,7 @@ namespace th105 {
             case 300:
             {
                 resolve_stage_surface_landing_transition();
-                if(try_dispatch_directional_action_208_210(0))return;
+                if(try_directional_high_jump(0))return;
                 if(static_cast<unsigned char>(carry_dash_momentum)) {
                     velocity_x-=0.5;
                     if(velocity_x<0.0) {
@@ -864,7 +864,7 @@ namespace th105 {
             }
             case 302:
             {
-                if(try_dispatch_directional_action_208_210(1))return;
+                if(try_directional_high_jump(1))return;
                 if(!sequence_index||sequence_index==2||sequence_index==4)resolve_stage_surface_landing_transition();
                 if(sequence_index==1) {
                     velocity_y-=acceleration_y;
@@ -912,7 +912,7 @@ namespace th105 {
             case 303:
             {
                 resolve_stage_surface_landing_transition();
-                if(try_dispatch_directional_action_208_210(0))return;
+                if(try_directional_high_jump(0))return;
                 if(static_cast<signed char>(carry_dash_momentum)>0) {
                     velocity_x-=static_cast<double>(0.6f);
                     if(velocity_x<0.0) {
@@ -996,7 +996,7 @@ namespace th105 {
             case 305:
             {
                 resolve_stage_surface_landing_transition();
-                if(try_dispatch_directional_action_208_210(1))return;
+                if(try_directional_high_jump(1))return;
                 if(frame_index>4) {
                     velocity_x-=1.0;
                     if(velocity_x<0.0)velocity_x=0.0;
@@ -1102,7 +1102,7 @@ namespace th105 {
             case 320:
             {
                 resolve_stage_surface_landing_transition();
-                if(try_dispatch_directional_action_208_210(0))return;
+                if(try_directional_high_jump(0))return;
                 if(frame_index>1) {
                     velocity_x-=2.0;
                     if(velocity_x<0.0)velocity_x=0.0;
@@ -1118,7 +1118,7 @@ namespace th105 {
             case 321:
             {
                 resolve_stage_surface_landing_transition();
-                if(try_dispatch_directional_action_208_210(0))return;
+                if(try_directional_high_jump(0))return;
                 if(static_cast<unsigned char>(carry_dash_momentum)) {
                     velocity_x-=0.5;
                     if(velocity_x<0.0) {
@@ -1144,7 +1144,7 @@ namespace th105 {
             case 322:
             {
                 resolve_stage_surface_landing_transition();
-                if(try_dispatch_directional_action_208_210(1))return;
+                if(try_directional_high_jump(1))return;
                 velocity_x-=0.5;
                 if(velocity_x<0.0)velocity_x=0.0;
                 ADVANCE_TO(0);
@@ -4186,7 +4186,7 @@ namespace th105 {
                 control_phase=1;
                 cpu_input_plan=CPU_PLAN_UNSELECTED;
                 control_delay=0;
-                control_word_0=0;
+                cpu_combo_roll=0;
                 dispatch_indexed_event_member(23);
                 return;
             }

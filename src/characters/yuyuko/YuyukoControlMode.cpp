@@ -16,9 +16,9 @@ void Yuyuko::update_control_mode()
     input_horizontal=0; input_vertical=0; input_a=0; input_b=0;
     input_c=0; input_d=0; input_ab=0; input_bc=0;
     if (current_action>49 && current_action<150) {
-        control_step=0; control_phase=0; cpu_input_plan=CPU_PLAN_UNSELECTED; control_delay=0; control_word_0=0;
+        control_step=0; control_phase=0; cpu_input_plan=CPU_PLAN_UNSELECTED; control_delay=0; cpu_combo_roll=0;
     }
-    if (current_action<=199) { control_step=0; control_word_0=0; }
+    if (current_action<=199) { control_step=0; cpu_combo_roll=0; }
     if (hand_count<1) return;
     switch (hand[0].record_id) {
     case 0: case 1: case 2: case 3:
@@ -79,7 +79,7 @@ void Yuyuko::update_control_mode()
         }
         if (current_action == STORY_HOVER && sequence_index == STORY_HOVER_BARRAGE) {
             --spiral_wave_ticks;
-            --unknown_7a8;
+            --unread_spiral_countdown;
             if (spiral_wave_ticks <= 0) {
                 float wave_limit;
                 switch (g_battle_difficulty) {

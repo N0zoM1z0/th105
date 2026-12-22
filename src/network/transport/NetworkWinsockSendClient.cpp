@@ -1,3 +1,4 @@
+#include "network/NetworkProtocol.hpp"
 #include "NetworkWinsockOwner.hpp"
 #include "assets/ResourceHandleManager.hpp"
 #include <string.h>
@@ -21,17 +22,17 @@ int CNetworkUDP::send_client(
     unsigned int timeout_ms, unsigned int *result)
 {
     unsigned int token = 0;
-    NetworkUdpPacketBuffer41C *packet = send_pool.acquire(
+    NET_PACKET_UDP_BUFFER *packet = send_pool.acquire(
         *reinterpret_cast<ResourceHandleToken *>(&token));
-    packet->payload_1c[0] = 0x0e;
-    packet->timeout_ms_14 = timeout_ms;
+    packet->payload[0] = TransportPeerData;
+    packet->timeout_ms = timeout_ms;
     packet->timestamp = timeGetTime();
-    EnterCriticalSection(&endpoint_lock.critical_section_04);
-    memcpy(packet->endpoint_00, &primary_endpoint, sizeof(primary_endpoint));
-    LeaveCriticalSection(&endpoint_lock.critical_section_04);
-    memcpy(packet->payload_1c + 1, payload, size);
-    packet->size_18 = size + 1;
-    EnterCriticalSection(&send_queue_lock.critical_section_04);
+    EnterCriticalSection(&endpoint_lock.native);
+    memcpy(packet->endpoint, &primary_endpoint, sizeof(primary_endpoint));
+    LeaveCriticalSection(&endpoint_lock.native);
+    memcpy(packet->payload + 1, payload, size);
+    packet->size = size + 1;
+    EnterCriticalSection(&send_queue_lock.native);
     if (result != 0) {
         for (std::deque<unsigned int>::iterator it = pending_tokens.begin();
              it != pending_tokens.end(); ++it) {
@@ -40,13 +41,13 @@ int CNetworkUDP::send_client(
                 pending_tokens.erase(it);
                 break;
             }
-            if (!running_074)
+            if (!running)
                 break;
         }
         *result = token;
     }
     pending_tokens.push_back(token);
-    LeaveCriticalSection(&send_queue_lock.critical_section_04);
+    LeaveCriticalSection(&send_queue_lock.native);
     return SetEvent(send_ready_event);
 }
 
@@ -54,20 +55,20 @@ void CNetworkUDP::send_server(
     unsigned int slot, const void *payload, unsigned int size,
     unsigned int timeout_ms, unsigned int *result)
 {
-    if (records[slot].slot_10 == -1)
+    if (records[slot].slot == -1)
         return;
     unsigned int token = 0;
-    NetworkUdpPacketBuffer41C *packet = send_pool.acquire(
+    NET_PACKET_UDP_BUFFER *packet = send_pool.acquire(
         *reinterpret_cast<ResourceHandleToken *>(&token));
-    packet->payload_1c[0] = 0x0d;
-    packet->timeout_ms_14 = timeout_ms;
+    packet->payload[0] = TransportHostData;
+    packet->timeout_ms = timeout_ms;
     packet->timestamp = timeGetTime();
-    EnterCriticalSection(&peer_lock.critical_section_04);
-    memcpy(packet->endpoint_00, &records[slot].endpoint_00, sizeof(packet->endpoint_00));
-    LeaveCriticalSection(&peer_lock.critical_section_04);
-    memcpy(packet->payload_1c + 1, payload, size);
-    packet->size_18 = size + 1;
-    EnterCriticalSection(&send_queue_lock.critical_section_04);
+    EnterCriticalSection(&peer_lock.native);
+    memcpy(packet->endpoint, &records[slot].endpoint, sizeof(packet->endpoint));
+    LeaveCriticalSection(&peer_lock.native);
+    memcpy(packet->payload + 1, payload, size);
+    packet->size = size + 1;
+    EnterCriticalSection(&send_queue_lock.native);
     if (result != 0) {
         for (std::deque<unsigned int>::iterator it = pending_tokens.begin();
              it != pending_tokens.end(); ++it) {
@@ -76,43 +77,43 @@ void CNetworkUDP::send_server(
                 pending_tokens.erase(it);
                 break;
             }
-            if (!running_074)
+            if (!running)
                 break;
         }
         *result = token;
     }
     pending_tokens.push_back(token);
-    LeaveCriticalSection(&send_queue_lock.critical_section_04);
+    LeaveCriticalSection(&send_queue_lock.native);
     SetEvent(send_ready_event);
 }
 
 void CNetworkUDP::send_loop()
 {
     send_ready_event = CreateEventA(0, 0, 0, 0);
-    while (running_074) {
+    while (running) {
         WaitForSingleObject(send_ready_event, 0xffffffffUL);
-        while (running_074) {
+        while (running) {
             unsigned int token;
-            EnterCriticalSection(&send_queue_lock.critical_section_04);
+            EnterCriticalSection(&send_queue_lock.native);
             if (!pending_tokens.empty()) {
                 token = pending_tokens.front();
                 pending_tokens.pop_front();
             } else {
                 token = 0;
             }
-            LeaveCriticalSection(&send_queue_lock.critical_section_04);
+            LeaveCriticalSection(&send_queue_lock.native);
             if (token == 0)
                 break;
-            NetworkUdpPacketHandleManager64 *pool = &send_pool;
-            NetworkUdpPacketBuffer41C *packet = pool->lookup(token);
+            NetworkUdpPacketHandleManager *pool = &send_pool;
+            NET_PACKET_UDP_BUFFER *packet = pool->lookup(token);
             if (packet != 0) {
-                if (packet->timeout_ms_14 != 0) {
-                    if (timeGetTime() - packet->timestamp < packet->timeout_ms_14)
-                        sendto(socket, reinterpret_cast<const char *>(packet->payload_1c),
-                            packet->size_18, 0, packet->endpoint_00, 16);
+                if (packet->timeout_ms != 0) {
+                    if (timeGetTime() - packet->timestamp < packet->timeout_ms)
+                        sendto(socket, reinterpret_cast<const char *>(packet->payload),
+                            packet->size, 0, packet->endpoint, 16);
                 } else {
-                    sendto(socket, reinterpret_cast<const char *>(packet->payload_1c),
-                        packet->size_18, 0, packet->endpoint_00, 16);
+                    sendto(socket, reinterpret_cast<const char *>(packet->payload),
+                        packet->size, 0, packet->endpoint, 16);
                 }
                 pool->release(token);
             }
@@ -129,66 +130,66 @@ extern "C" unsigned long __stdcall network_winsock_send_thread(void *parameter)
 }
 
 // Token recycling is shared by the manager's payload specializations.
-void NetworkUdpPacketHandleManager64::release(unsigned int packed_token)
+void NetworkUdpPacketHandleManager::release(unsigned int packed_token)
 {
     const ResourceHandleToken &token =
         *reinterpret_cast<const ResourceHandleToken *>(&packed_token);
-    EnterCriticalSection(&critical.critical_section_04);
-    if (generations[token.slot_00] == token.generation_02) {
-        generations[token.slot_00] = 0;
-        free_slots.push_back(token.slot_00);
+    EnterCriticalSection(&critical.native);
+    if (generations[token.slot] == token.generation) {
+        generations[token.slot] = 0;
+        free_slots.push_back(token.slot);
     }
-    LeaveCriticalSection(&critical.critical_section_04);
+    LeaveCriticalSection(&critical.native);
 }
 } // namespace th105
 
 namespace th105 {
 class NetworkUdpPacketPoolLock {
 public:
-    explicit NetworkUdpPacketPoolLock(CriticalSectionWrapper *lock)
-        : lock_(lock) { EnterCriticalSection(&lock_->critical_section_04); }
-    ~NetworkUdpPacketPoolLock() { LeaveCriticalSection(&lock_->critical_section_04); }
+    explicit NetworkUdpPacketPoolLock(CCriticalSection *lock)
+        : lock_(lock) { EnterCriticalSection(&lock_->native); }
+    ~NetworkUdpPacketPoolLock() { LeaveCriticalSection(&lock_->native); }
 private:
-    CriticalSectionWrapper *lock_;
+    CCriticalSection *lock_;
 };
 
-NetworkUdpPacketBuffer41C *NetworkUdpPacketHandleManager64::acquire(ResourceHandleToken &token)
+NET_PACKET_UDP_BUFFER *NetworkUdpPacketHandleManager::acquire(ResourceHandleToken &token)
 {
     NetworkUdpPacketPoolLock scope(&critical);
     unsigned int slot;
     if (free_slots.empty()) {
         slot = packets.size();
-        if (++generation_44 > 0xffff)
-            generation_44 = 1;
-        token.slot_00 = static_cast<unsigned short>(slot);
-        token.generation_02 = static_cast<unsigned short>(generation_44);
-        packets.push_back(NetworkUdpPacketBuffer41C());
+        if (++last_generation > 0xffff)
+            last_generation = 1;
+        token.slot = static_cast<unsigned short>(slot);
+        token.generation = static_cast<unsigned short>(last_generation);
+        packets.push_back(NET_PACKET_UDP_BUFFER());
         slots.push_back(&packets.back());
-        generations.push_back(token.generation_02);
+        generations.push_back(token.generation);
     } else {
         // Reuse preserves packet contents; only its token generation changes.
         slot = free_slots.back();
-        if (++generation_44 > 0xffff)
-            generation_44 = 1;
-        token.slot_00 = static_cast<unsigned short>(slot);
-        token.generation_02 = static_cast<unsigned short>(generation_44);
+        if (++last_generation > 0xffff)
+            last_generation = 1;
+        token.slot = static_cast<unsigned short>(slot);
+        token.generation = static_cast<unsigned short>(last_generation);
         free_slots.pop_back();
-        const unsigned generation = token.generation_02;
+        const unsigned generation = token.generation;
         generations[slot] = generation;
     }
     return slots.at(slot);
 }
 
 // The generation-checked lookup body is shared across payload specializations.
-NetworkUdpPacketBuffer41C *NetworkUdpPacketHandleManager64::lookup(unsigned int packed_token)
+NET_PACKET_UDP_BUFFER *NetworkUdpPacketHandleManager::lookup(unsigned int packed_token)
 {
     NetworkUdpPacketPoolLock scope(&critical);
     const ResourceHandleToken &token =
         *reinterpret_cast<const ResourceHandleToken *>(&packed_token);
-    if (generations.size() <= token.slot_00
-        || generations[token.slot_00] != token.generation_02)
+    if (generations.size() <= token.slot
+        || generations[token.slot] != token.generation)
         return 0;
-    return slots.at(token.slot_00);
+    return slots.at(token.slot);
 }
 } // namespace th105
 

@@ -4,7 +4,7 @@ extern template void CScript::CommandMap::const_iterator::_Inc();
 
 CScript::CScript()
     : commands(), pending(),
-      current_28()
+      cursor()
 {
     default_factory = 0;
 }

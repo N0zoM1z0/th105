@@ -4,8 +4,8 @@
 #include <stddef.h>
 namespace th105 {
 typedef char cpu_x[offsetof(Character,position_x)==0xec?1:-1];
-typedef char cpu_b4[offsetof(Character,input_horizontal)==0x6b4?1:-1];
-typedef char cpu_b8[offsetof(Character,input_vertical)==0x6b8?1:-1];
+typedef char InputHorizontalOffset[offsetof(Character,input_horizontal)==0x6b4?1:-1];
+typedef char InputVerticalOffset[offsetof(Character,input_vertical)==0x6b8?1:-1];
 void Character::update_cpu_input()
 {
     switch (g_practice_settings->dummy_stance) {

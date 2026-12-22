@@ -3,7 +3,6 @@
 #include "audio/IndexedSoundEvents.hpp"
 #include "audio/BgmTransition.hpp"
 #include "ui/menu/MenuCursor.hpp"
-#include "ui/design/UiPrimitives.hpp"
 #include <vector>
 #include <stddef.h>
 
@@ -39,11 +38,11 @@ int CSelect::update_stage()
         else
             setup->stage_was_random = 1;
         for (int side = 0; side < 2; ++side) {
-            if (setup->sides[side].character_key_00 == RANDOM_CHARACTER_ID) {
+            if (setup->sides[side].character_key == RANDOM_CHARACTER_ID) {
                 if (bonus_characters_locked)
-                    setup->sides[side].character_key_00 = selector_random_roll(BASE_ROSTER_SIZE);
+                    setup->sides[side].character_key = selector_random_roll(BASE_ROSTER_SIZE);
                 else
-                    setup->sides[side].character_key_00 = selector_random_roll(FULL_ROSTER_SIZE);
+                    setup->sides[side].character_key = selector_random_roll(FULL_ROSTER_SIZE);
                 setup->character_was_random[side] = 1;
             } else {
                 setup->character_was_random[side] = 0;
@@ -62,7 +61,7 @@ int CSelect::update_stage()
             if (alternate_bgm_ids[index] >= 0 && selector_random_roll(2))
                 setup->bgm_id = static_cast<signed char>(alternate_bgm_ids[index]);
         }
-        if (setup->sides[0].character_key_00 == 6 || setup->sides[1].character_key_00 == 6) {
+        if (setup->sides[0].character_key == 6 || setup->sides[1].character_key == 6) {
             if (setup->stage != 14 && setup->stage != 16) {
                 if (selector_random_roll(2))
                     setup->stage = 14;

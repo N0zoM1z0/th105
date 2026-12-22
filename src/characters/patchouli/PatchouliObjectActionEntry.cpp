@@ -675,7 +675,7 @@ void PatchouliObject::finalize_action() {
         }
         return;
     case 980:
-        continue_action_980();
+        start_common_particle();
         return;
     case 998:
         rotation_z = 0;

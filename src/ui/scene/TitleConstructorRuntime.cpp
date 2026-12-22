@@ -15,16 +15,16 @@ CTitle::CTitle()
     unsigned int height;
 
     {
-        texture_08.value = g_title_resource_manager.load_texture(title_base_path, &width, &height);
-        color_0c.set_texture(texture_08, 0, 0, 640, 480);
+        background_texture.value = g_title_resource_manager.load_texture(title_base_path, &width, &height);
+        background_sprite.set_texture(background_texture, 0, 0, 640, 480);
     }
 
     {
-        texture_a0.value = g_title_resource_manager.load_texture(title_menu_item_path, &width, &height);
-        color_a4.set_texture_options(
-            texture_a0, 0, 0, width, 16, width >> 1, 0);
-        color_138.set_texture_options(
-            texture_a0, 0, 16, width, 24, width >> 1, 0);
+        menu_item_texture.value = g_title_resource_manager.load_texture(title_menu_item_path, &width, &height);
+        menu_item_sprite.set_texture_options(
+            menu_item_texture, 0, 0, width, 16, width >> 1, 0);
+        menu_item_tile.set_texture_options(
+            menu_item_texture, 0, 16, width, 24, width >> 1, 0);
     }
 
     design.load(title_design_path);
@@ -44,7 +44,7 @@ CTitle::CTitle()
         menu_item_wave_offsets[i] = 0.0f;
     }
 
-    reserved_0284 = 0;
+    unread_constructor_value = 0;
     menu_item_wave_counter = 0;
 
     if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK && get_game_mode() != GAME_MODE_NETWORK_WATCH) {

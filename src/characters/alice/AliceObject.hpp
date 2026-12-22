@@ -8,12 +8,11 @@ class Alice;
 class AliceObject : public CharacterObjectEx<Alice, AliceObject> {
 public:
     __forceinline AliceObject() {}
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
 
     // Used only after the doll registers on its owner.
     short placed_doll_slot;
-    unsigned char unknown_38a[2];
     unsigned char update_from_owner_and_target(short expected_state);
     unsigned char update_owner_tracking_and_proximity();
     __forceinline bool emit_or_retire(int mode, int c1, int c2);

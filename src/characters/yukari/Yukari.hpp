@@ -6,7 +6,7 @@
 class Yukari : public th105::CharacterEx {
 public:
     explicit Yukari(const th105::MatchSetup::Side *setup);
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
     virtual void initialize_battle_state();
     virtual void dispatch_input();
@@ -55,9 +55,8 @@ public:
 
     short recovery_effect_spawned;
     short stored_shot_count;
-    unsigned char unknown_7a8;
-    unsigned char unknown_7a9;
-    unsigned char unknown_7aa[2];
+    unsigned char unread_first_reset_flag;
+    unsigned char unread_second_reset_flag;
     float paired_orb_x[2];
     float paired_orb_y[2];
     short paired_orb_count;
@@ -67,7 +66,6 @@ public:
     short story_edge_barrage_ticks;
     short story_edge_barrage_row;
     short finale_ring_tick;
-    unsigned char unknown_7ca[2];
     __forceinline void aim800(float cap);
     __forceinline void air802(float speed, float first_x, float first_square, float second_x, float second_square);
     __forceinline void air810(unsigned &control, int x);

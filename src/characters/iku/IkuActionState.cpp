@@ -291,7 +291,7 @@ __forceinline void Iku::emit_813_aimed(int variant)
         consume_spirit(200, 120);
     }
 
-__forceinline void Iku::emit_823(bool second, bool wave_first)
+__forceinline void Iku::emit_upper_burst(bool second, bool wave_first)
 {
         float payload[3] = {second ? -2.0f : 2.0f, 0.0f, 2.0f};
         emit_upper_object(823, payload);
@@ -469,7 +469,7 @@ __forceinline void Iku::opening_face_and_select_exit_frame(int sequence)
         }
     }
 
-void Iku::update_slot_28()
+void Iku::update_action()
 {
     default_center_x = 0;
     default_center_y = 117;
@@ -1141,7 +1141,7 @@ void Iku::update_slot_28()
         {
             resolve_stage_surface_landing_transition();
 
-            if (try_dispatch_directional_action_208_210(0)) return;
+            if (try_directional_high_jump(0)) return;
             {
                 bool braking = (carry_dash_momentum != 0);
                 if (braking) {
@@ -1170,7 +1170,7 @@ void Iku::update_slot_28()
         {
             resolve_stage_surface_landing_transition();
 
-            if (try_dispatch_directional_action_208_210(0)) return;
+            if (try_directional_high_jump(0)) return;
             {
                 bool braking = (carry_dash_momentum != 0);
                 if (braking) {
@@ -1199,7 +1199,7 @@ void Iku::update_slot_28()
         {
             resolve_stage_surface_landing_transition();
 
-            if (try_dispatch_directional_action_208_210(1)) return;
+            if (try_directional_high_jump(1)) return;
 
             {
                 if (input_a == 0) work_flag_0 = 0;
@@ -1242,7 +1242,7 @@ void Iku::update_slot_28()
         {
             resolve_stage_surface_landing_transition();
 
-            if (try_dispatch_directional_action_208_210(0)) return;
+            if (try_directional_high_jump(0)) return;
             {
                 bool braking = (static_cast<signed char>(carry_dash_momentum) > 0);
                 if (braking) {
@@ -1267,7 +1267,7 @@ void Iku::update_slot_28()
         {
             resolve_stage_surface_landing_transition();
 
-            if (try_dispatch_directional_action_208_210(1)) return;
+            if (try_directional_high_jump(1)) return;
 
             { if (input_a == 0) work_flag_0 = 0; middle_decelerate(0.5); }
 
@@ -1299,7 +1299,7 @@ void Iku::update_slot_28()
         {
             resolve_stage_surface_landing_transition();
 
-            if (try_dispatch_directional_action_208_210(1)) return;
+            if (try_directional_high_jump(1)) return;
 
             if (frame_index >= 4) middle_decelerate(0.5);
 
@@ -1429,7 +1429,7 @@ void Iku::update_slot_28()
         {
             resolve_stage_surface_landing_transition();
 
-            if (try_dispatch_directional_action_208_210(0)) return;
+            if (try_directional_high_jump(0)) return;
 
             if (frame_index > 1) middle_decelerate(2.0);
 
@@ -1445,7 +1445,7 @@ void Iku::update_slot_28()
         {
             resolve_stage_surface_landing_transition();
 
-            if (try_dispatch_directional_action_208_210(0)) return;
+            if (try_directional_high_jump(0)) return;
 
             if (frame_index > 3) middle_decelerate(0.5);
 
@@ -1462,7 +1462,7 @@ void Iku::update_slot_28()
         {
             resolve_stage_surface_landing_transition();
 
-            if (try_dispatch_directional_action_208_210(1)) return;
+            if (try_directional_high_jump(1)) return;
 
             if (frame_index > 5) middle_decelerate(3.0);
             advance_or_action(0);
@@ -2564,7 +2564,7 @@ void Iku::update_slot_28()
 
         if (sequence_index == 0 && frame_timer == 0) {
             if (frame_index == 7)
-                emit_823(false, false);
+                emit_upper_burst(false, false);
         }
         return;
     }
@@ -2577,7 +2577,7 @@ void Iku::update_slot_28()
 
         if (sequence_index == 0 && frame_timer == 0) {
             if (frame_index == 7)
-                emit_823(true, false);
+                emit_upper_burst(true, false);
         }
         return;
     }
@@ -2602,7 +2602,7 @@ void Iku::update_slot_28()
         }
         if (sequence_index == 0 && frame_timer == 0) {
             if (frame_index == 7)
-                emit_823(false, false);
+                emit_upper_burst(false, false);
             if ((frame_timer == 0) && frame_index == 9)
                 acceleration_y = 0.5f;
         }
@@ -2629,7 +2629,7 @@ void Iku::update_slot_28()
         }
         if (sequence_index == 0 && frame_timer == 0) {
             if (frame_index == 7)
-                emit_823(true, true);
+                emit_upper_burst(true, true);
             if ((frame_timer == 0) && frame_index == 9)
                 acceleration_y = 0.5f;
         }
@@ -3154,7 +3154,7 @@ void Iku::update_slot_28()
             control_phase = 1;
             cpu_input_plan = CPU_PLAN_UNSELECTED;
             control_delay = 0;
-            control_word_0 = 0;
+            cpu_combo_roll = 0;
             dispatch_indexed_event_member(23);
         }
         return;

@@ -1,48 +1,49 @@
+#include "network/NetworkProtocol.hpp"
 #include "NetworkSimplePackets.hpp"
 #include "network/NetworkBaseMembers.hpp"
 
 namespace th105 {
 
-unsigned int ScenePacket0C::serialize(void *buffer)
+unsigned int CDPP_SCENE::serialize(void *buffer)
 {
     unsigned char *out = static_cast<unsigned char *>(buffer);
-    out[0] = 1;
+    out[0] = SessionScene;
     out[1] = scene;
     return 2;
 }
 
-void ScenePacket0C::parse(const unsigned char *in)
+void CDPP_SCENE::parse(const unsigned char *in)
 {
     scene = in[1];
 }
 
-unsigned int SceneAckPacket0C::serialize(void *buffer)
+unsigned int CDPP_SCENE_ACK::serialize(void *buffer)
 {
     unsigned char *out = static_cast<unsigned char *>(buffer);
-    out[0] = 2;
-    out[1] = state_008;
+    out[0] = SessionSceneAck;
+    out[1] = scene;
     return 2;
 }
 
-unsigned int NetworkRequestInfo8::serialize(void *buffer)
+unsigned int CDPP_REQ_INFO::serialize(void *buffer)
 {
     unsigned char *out = static_cast<unsigned char *>(buffer);
-    out[0] = 5;
+    out[0] = SessionRequestInfo;
     return 1;
 }
 
-unsigned int NetworkDelayPacket12::serialize(void *buffer)
+unsigned int CDPP_DELAY::serialize(void *buffer)
 {
     unsigned char *out = static_cast<unsigned char *>(buffer);
-    out[0] = 7;
+    out[0] = SessionDelay;
     out[1] = delay;
     return 2;
 }
 
-unsigned int NetworkTerminatePacket8::serialize(void *buffer)
+unsigned int CDPP_TERMINATE::serialize(void *buffer)
 {
     unsigned char *out = static_cast<unsigned char *>(buffer);
-    out[0] = 8;
+    out[0] = SessionTerminate;
     return 1;
 }
 

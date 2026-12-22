@@ -14,9 +14,9 @@ public:
 
 private:
     th105::DesignTextureHandle texture;
-    CEffectSprite sprite_08;
+    CEffectSprite sprite;
     CTile tile;
-    int state_194;
+    int frame;
 };
 
 typedef char LogoExtent[sizeof(CLogo) == 0x198 ? 1 : -1];

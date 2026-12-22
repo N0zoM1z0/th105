@@ -43,7 +43,7 @@ enum PracticeRecovery {
 // The practice and versus training settings (0x006FA888), allocated by the
 // 0x00438F50 bootstrap.
 struct PracticeSettings : ::Environment {
-    unsigned char unknown_00; // Reset to 1; no confirmed reader.
+    unsigned char unread_reset_flag; // Reset to 1; no confirmed reader.
     // F-key toggles in versus play: refill health and spirit each frame,
     // and keep the chosen weather.
     int versus_refill;
@@ -62,9 +62,9 @@ struct PracticeSettings : ::Environment {
             int air_recovery;
         };
     };
-    unsigned char unknown_2c;
-    unsigned char unknown_2d;
-    unsigned char unknown_2e;
+    unsigned char unread_first_tail_flag;
+    unsigned char unused_tail_byte;
+    unsigned char unread_last_tail_flag;
 
     // 0x00428030
     void reset();
@@ -80,7 +80,7 @@ typedef char PracticeSettingsOptions[
     offsetof(PracticeSettings, menu_options) == 0x10 &&
     offsetof(PracticeSettings, weather_choice) == 0x10 &&
     offsetof(PracticeSettings, air_recovery) == 0x28 &&
-    offsetof(PracticeSettings, unknown_2c) == 0x2c ? 1 : -1];
+    offsetof(PracticeSettings, unread_first_tail_flag) == 0x2c ? 1 : -1];
 
 extern PracticeSettings *g_practice_settings;
 extern CEffectManager<EffectObject> *g_battle_effect_pool;

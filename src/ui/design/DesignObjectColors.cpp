@@ -2,17 +2,17 @@
 
 void CDesignSprite::set_color(unsigned int color)
 {
-    sprite_18.set_color(color);
+    sprite.set_color(color);
 }
 
 void CDesignSprite::set_vertex_colors(const unsigned int * colors)
 {
-    sprite_18.set_vertex_colors(colors);
+    sprite.set_vertex_colors(colors);
 }
 
 void CDesignSprite::multiply_color(unsigned int color)
 {
-    sprite_18.multiply_color(color);
+    sprite.multiply_color(color);
 }
 
 void CDesignGage::set_color(unsigned int color)

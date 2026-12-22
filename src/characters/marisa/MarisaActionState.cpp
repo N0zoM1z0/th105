@@ -190,7 +190,7 @@ namespace th105 {
                                                                                                                                                                                                                                                                         }
 // Original Japanese v1.06a action root at 0x004A3710.
 // Canonical unit: exact-first-marisa-action-state.
-    void Marisa::update_slot_28() {
+    void Marisa::update_action() {
         default_center_x=0;
         default_center_y=106;
         if(orbit_lifetime_ticks>0){
@@ -968,7 +968,7 @@ namespace th105 {
             return;
         case 300:
             resolve_stage_surface_landing_transition();
-            if(try_dispatch_directional_action_208_210(0))return;
+            if(try_directional_high_jump(0))return;
             if(static_cast<unsigned char>(carry_dash_momentum))decelerate(0.5,true);
             if(advance_frame_and_dispatch())set_action(0);
             if(!frame_timer && frame_index==4){
@@ -978,7 +978,7 @@ namespace th105 {
             return;
         case 301:
             resolve_stage_surface_landing_transition();
-            if(try_dispatch_directional_action_208_210(0))return;
+            if(try_directional_high_jump(0))return;
             if(static_cast<unsigned char>(carry_dash_momentum))decelerate(0.5,true);
             if(frame_index>4)decelerate(1.5,false);
             if(advance_frame_and_dispatch())set_action(0);
@@ -1038,14 +1038,14 @@ namespace th105 {
             return;
         case 303:
             resolve_stage_surface_landing_transition();
-            if(try_dispatch_directional_action_208_210(0))return;
+            if(try_directional_high_jump(0))return;
             if(static_cast<signed char>(carry_dash_momentum)>0)decelerate(static_cast<double>(0.6f),true);
             if(advance_frame_and_dispatch())set_action(2);
             if(!frame_timer && frame_index==3)dispatch_indexed_event_member(27);
             return;
         case 304:
             resolve_stage_surface_landing_transition();
-            if(try_dispatch_directional_action_208_210(1))return;
+            if(try_directional_high_jump(1))return;
             if(velocity_x>0.0f)decelerate(2.0,false);
             if(!input_a)work_flag_0=0;
             if(advance_frame_and_dispatch())set_action(0);
@@ -1072,7 +1072,7 @@ namespace th105 {
             return;
         case 305:
             resolve_stage_surface_landing_transition();
-            if(try_dispatch_directional_action_208_210(1))return;
+            if(try_directional_high_jump(1))return;
             if(frame_index>4)decelerate(1.0,false);
             if(advance_frame_and_dispatch())set_action(0);
             if(!frame_timer && frame_index==4)dispatch_indexed_event_member(28);
@@ -1239,7 +1239,7 @@ namespace th105 {
             return;
         case 320:
             resolve_stage_surface_landing_transition();
-            if(try_dispatch_directional_action_208_210(0))return;
+            if(try_directional_high_jump(0))return;
             if(frame_index>1)decelerate(2.0,false);
             if(advance_frame_and_dispatch())set_action(0);
             if(!frame_timer && frame_index==2){
@@ -1249,7 +1249,7 @@ namespace th105 {
             return;
         case 321:
             resolve_stage_surface_landing_transition();
-            if(try_dispatch_directional_action_208_210(0))return;
+            if(try_directional_high_jump(0))return;
             if(frame_index>3)decelerate(0.5,false);
             if(advance_frame_and_dispatch())set_action(0);
             if(!frame_timer && frame_index==3){
@@ -1260,7 +1260,7 @@ namespace th105 {
             return;
         case 322:
             resolve_stage_surface_landing_transition();
-            if(try_dispatch_directional_action_208_210(1))return;
+            if(try_directional_high_jump(1))return;
             if(frame_index>5)decelerate(3.0,false);
             if(advance_frame_and_dispatch())set_action(0);
             if(!frame_timer){
@@ -3815,7 +3815,7 @@ namespace th105 {
                 control_phase=1;
                 cpu_input_plan=CPU_PLAN_UNSELECTED;
                 control_delay=0;
-                control_word_0=0;
+                cpu_combo_roll=0;
                 dispatch_indexed_event_member(23);
             }
             return;

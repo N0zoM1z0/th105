@@ -40,7 +40,7 @@ __forceinline static float random_float(int n) {
 
 } // namespace th105
 
-void RemiliaObject::update_slot_28() {
+void RemiliaObject::update_action() {
     switch (current_action) {
     case 800: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered || OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0)) { retire(); return; }
@@ -99,13 +99,13 @@ void RemiliaObject::update_slot_28() {
                 spawn_params[1] = 2;
                 ++work_short_0;
                 if (work_short_0 >= 3) {
-                    if (attack_state.remaining_hits <= 0) goto burst_801;
+                    if (attack_state.remaining_hits <= 0) goto burst;
                     attack_state.collision_result = 0;
                     work_short_0 = 0;
                 }
             }
             if (attack_state.remaining_hits <= 0) {
-            burst_801:
+            burst:
                 float payload[3];
                 payload[0] = 0;
                 payload[1] = 0;
@@ -364,14 +364,14 @@ void RemiliaObject::update_slot_28() {
         case 0:
             if (owner_character->current_action != 540) { retire(); return; }
             if (owner_character->sequence_index <= 3) position_relative_to_owner_offsets(0, 0);
-            else { if (color_alpha <= 20) { retire(); return; } goto fade_820; }
+            else { if (color_alpha <= 20) { retire(); return; } goto fade; }
             break;
         case 1:
             if (owner_character->current_action != 541) { retire(); return; }
             if (owner_character->sequence_index <= 3) position_relative_to_owner_offsets(0, 0);
-            else { if (color_alpha <= 20) { retire(); return; } goto fade_820; }
+            else { if (color_alpha <= 20) { retire(); return; } goto fade; }
             break;
-        fade_820:
+        fade:
             color_alpha -= 20;
             color_green -= 20;
             color_blue -= 20;

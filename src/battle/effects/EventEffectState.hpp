@@ -9,7 +9,6 @@ namespace th105 {
 // Entry in the event state background-render deque.
 struct BackgroundRenderEntry {
     unsigned char alpha;
-    unsigned char reserved_01[3];
     CSpriteEx *sprite;
 };
 typedef char BackgroundRenderEntry_size_must_be_8[sizeof(BackgroundRenderEntry) == 8 ? 1 : -1];

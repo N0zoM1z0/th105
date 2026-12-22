@@ -7,7 +7,7 @@
 class Marisa : public th105::CharacterEx {
 public:
     explicit Marisa(const th105::MatchSetup::Side *setup);
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
     virtual void initialize_battle_state();
     virtual void dispatch_input();
@@ -27,7 +27,6 @@ public:
     short orbit_command;
     short orbit_lifetime_ticks;
     short orbit_attack_ticks;
-    unsigned char unknown_7aa[2];
     float orbit_angle;
     float orbit_angular_step;
     __forceinline void aim_short(short low,short high);

@@ -15,7 +15,6 @@ struct AnimationSpriteState {
     float acceleration_x;
     float acceleration_y;
     signed char facing;
-    unsigned char unknown_101[0x03];
     // Offset of the scale and rotation center from the frame pivot.
     float center_x;
     float center_y;

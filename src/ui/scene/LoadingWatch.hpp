@@ -14,14 +14,14 @@ public:
     virtual void on_scene_enter(int previous_scene);
 
     DesignTextureHandle texture;
-    CSprite sprite_08;
-    unsigned short timer_9c;
-    int state_a0;
+    CSprite sprite;
+    unsigned short frame;
+    int load_started;
 };
 
 typedef char LoadingWatchSize[sizeof(CLoadingWatch) == 0xa4 ? 1 : -1];
-typedef char LoadingWatchSprite[offsetof(CLoadingWatch, sprite_08) == 0x08 ? 1 : -1];
-typedef char LoadingWatchTimer[offsetof(CLoadingWatch, timer_9c) == 0x9c ? 1 : -1];
-typedef char LoadingWatchState[offsetof(CLoadingWatch, state_a0) == 0xa0 ? 1 : -1];
+typedef char LoadingWatchSprite[offsetof(CLoadingWatch, sprite) == 0x08 ? 1 : -1];
+typedef char LoadingWatchTimer[offsetof(CLoadingWatch, frame) == 0x9c ? 1 : -1];
+typedef char LoadingWatchState[offsetof(CLoadingWatch, load_started) == 0xa0 ? 1 : -1];
 
 } // namespace th105

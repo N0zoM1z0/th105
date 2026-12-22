@@ -9,13 +9,13 @@ struct DdsTexture9 : D3DTexture9 {
     virtual long __stdcall UnlockRect(unsigned)=0;
 };
 struct DdsPixelFormat { unsigned size,flags,fourcc,rgb_bits,red_mask,green_mask,blue_mask,alpha_mask; };
-struct DdsHeader124 {
+struct DdsHeader {
     unsigned size,flags,height,width,pitch_or_linear_size,depth,mipmap_count;
     unsigned reserved[11];
     DdsPixelFormat pixel_format;
     unsigned caps,caps2,caps3,caps4,reserved2;
 };
-typedef char DdsHeaderSize[sizeof(DdsHeader124)==124?1:-1];
+typedef char DdsHeaderSize[sizeof(DdsHeader)==124?1:-1];
 extern "C" long __stdcall D3DXCreateTexture(D3DDevice9 *,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,DdsTexture9 **);
 static inline long create_file_texture_with_caps(
     const unsigned &input_width, const unsigned &input_height,
@@ -26,9 +26,9 @@ static inline long create_file_texture_with_caps(
         if (width<height) width=height;
         else height=width;
     }
-    EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+    EnterCriticalSection(&g_d3d_backend.native.native);
     long status=D3DXCreateTexture(g_d3d_backend.device,width,height,levels,0,format,1,texture);
-    LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+    LeaveCriticalSection(&g_d3d_backend.native.native);
     return status;
 }
 
@@ -46,7 +46,7 @@ long __stdcall load_dds_texture(DdsTexture9 **output,const char *path,unsigned *
     unsigned signature;
     reader->read(&signature,4);
     if (signature!=0x20534444) return 0x8876086c;
-    DdsHeader124 header;
+    DdsHeader header;
     reader->read(&header,sizeof(header));
     if (header.caps2&0x200) return 0x8876086c;
     unsigned format;

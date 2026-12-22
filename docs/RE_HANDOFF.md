@@ -79,7 +79,7 @@ and `/MP1`. Keep each executable with its matching map. If those objects are
 unavailable, `nice -n 12 scripts/repo-python scripts/probe-game-link.py --jobs 1`
 regenerates the default application, and `--variant reloc --relocatable --jobs 1`
 relinks the regenerated objects. The ordinary local gate is
-`python3 scripts/ci.py`; commit with `gpt-6.2-sol: …`. Prose-only edits need
+`python3 scripts/ci.py`; commit with a plain subject (no model prefix or trailer). Prose-only edits need
 no compiler, relink, analyzer or receipt refresh.
 
 ## Local runtime and storage

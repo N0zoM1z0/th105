@@ -16,7 +16,7 @@ void CBattleManagerBase::resolve_general_attack_hit(
     ::AttackObject *candidate,
     Character *fighter)
 {
-    PatRecord88 *frame = candidate->attack_state.prepared_frame;
+    CharacterFrameData *frame = candidate->attack_state.prepared_frame;
     bool boosted_path = false;
 
     if (static_cast<signed char>(

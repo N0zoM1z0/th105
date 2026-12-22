@@ -4,7 +4,6 @@
 #include "ui/menu/MenuCursor.hpp"
 #include "input/InputCluster.hpp"
 #include "ui/select/SelectSetupState.hpp"
-#include "ui/design/UiPrimitives.hpp"
 #include "ui/design/Tile.hpp"
 #include "ui/design/GuideOverlay.hpp"
 #include "ui/design/DesignBaseLifetime.hpp"
@@ -89,7 +88,6 @@ public:
  DesignTextureHandle back_textures[2];CSpriteEx back_images[2];
  int backdrop_scroll_phase;
  unsigned char character_confirmed[2];
- unsigned char unknown_7fa[2];
  CEffectManager<CSelectObject> effects[15][2];
  // The effects of each side's chosen character; null for random.
  CEffectManager<CSelectObject> *selected_effects[2];

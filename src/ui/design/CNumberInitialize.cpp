@@ -20,7 +20,7 @@ void CNumber::initialize(
     integer_digit_count = integer_digits;
     fractional_digit_count = fractional_digits;
     positive_sign_mode = static_cast<unsigned char>(show_positive_sign);
-    horizontal_scale = scale_10 = 1.0f;
+    horizontal_scale = unread_scale = 1.0f;
 
     tile.set_texture_options(
         texture,

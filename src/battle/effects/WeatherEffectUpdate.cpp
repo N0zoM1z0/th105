@@ -14,7 +14,7 @@ float __cdecl lookup_orientation_sine_quantized_abs(float);
 
 } // namespace th105
 
-void WeatherEffectObject::update_slot_28()
+void WeatherEffectObject::update_action()
 {
     short category = 0;
     switch (static_cast<signed char>(g_battle_stage)) {

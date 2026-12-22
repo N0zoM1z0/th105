@@ -37,10 +37,10 @@ int CSelect::update_characters()
                         character_cursors[i].horizontal.selection +
                         4 * character_cursors[i].vertical.selection);
                     if (selected >= FULL_ROSTER_SIZE)
-                        setup->sides[i].character_key_00 = RANDOM_CHARACTER_ID;
+                        setup->sides[i].character_key = RANDOM_CHARACTER_ID;
                     else
-                        setup->sides[i].character_key_00 = select_character_grid_ids[selected];
-                    bind_character(i, setup->sides[i].character_key_00);
+                        setup->sides[i].character_key = select_character_grid_ids[selected];
+                    bind_character(i, setup->sides[i].character_key);
                 } else if (inputs[i]->hold.buttons[0] == 1) {
                     dispatch_indexed_event(40);
                     setup->sides[i].palette =
@@ -63,11 +63,11 @@ int CSelect::update_characters()
             return 2;
     } else if (get_game_mode() == GAME_MODE_ARCADE) {
         if (character_confirmed[0] == 1) {
-            if (setup->sides[0].character_key_00 == RANDOM_CHARACTER_ID) {
+            if (setup->sides[0].character_key == RANDOM_CHARACTER_ID) {
                 if (bonus_characters_locked)
-                    setup->sides[0].character_key_00 = selector_random_roll(BASE_ROSTER_SIZE);
+                    setup->sides[0].character_key = selector_random_roll(BASE_ROSTER_SIZE);
                 else
-                    setup->sides[0].character_key_00 = selector_random_roll(FULL_ROSTER_SIZE);
+                    setup->sides[0].character_key = selector_random_roll(FULL_ROSTER_SIZE);
                 setup->character_was_random[0] = 1;
             } else {
                 setup->character_was_random[0] = 0;

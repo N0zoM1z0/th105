@@ -18,16 +18,16 @@ public:
     void advance_menu_item_wave();
 
 private:
-    DesignTextureHandle texture_08;
-    CSprite color_0c;
-    DesignTextureHandle texture_a0;
-    CSprite color_a4;
-    CTile color_138;
+    DesignTextureHandle background_texture;
+    CSprite background_sprite;
+    DesignTextureHandle menu_item_texture;
+    CSprite menu_item_sprite;
+    CTile menu_item_tile;
     CDesignBase design;
     MenuCursorState cursor;
     ::CDesignObjectBase *menu_items[12];
     float menu_item_wave_offsets[12];
-    int reserved_0284;
+    int unread_constructor_value;
     int menu_item_wave_counter;
 };
 

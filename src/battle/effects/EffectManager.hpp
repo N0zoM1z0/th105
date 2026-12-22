@@ -1,7 +1,7 @@
 #pragma once
 
 #include "characters/TObjectManagerBase.hpp"
-#include "battle/effects/EffectResourceGroup.hpp"
+#include "battle/effects/PatternData.hpp"
 
 #include <deque>
 #include <map>
@@ -24,8 +24,8 @@ public:
 };
 
 
-typedef std::deque<th105::EffectResourceGroup> EffectResourceDeque;
-typedef std::map<int, th105::EffectResourceGroup *> EffectResourceMap;
+typedef std::deque<th105::PatternData> EffectResourceDeque;
+typedef std::map<int, th105::PatternData *> EffectResourceMap;
 
 
 template <typename ObjectType>
@@ -53,7 +53,7 @@ public:
     virtual void clear_effect_context(int context);
 
     // VC8 checked containers observed at +0x64, +0x74, and +0x88.
-    std::vector<th105::DesignTextureHandle> resources_64;
+    std::vector<th105::DesignTextureHandle> texture_handles;
     EffectResourceDeque owned;
     EffectResourceMap lookup;
 };
@@ -63,7 +63,7 @@ typedef char IEffectManager_size_must_be_0x04[
     sizeof(IEffectManager) == 0x04 ? 1 : -1];
 typedef char EffectResourceDequeSize[sizeof(EffectResourceDeque) == 0x14 ? 1 : -1];
 typedef CEffectManager<CSelectObject> SelectEffectManager;
-typedef char SelectEffectResources[offsetof(SelectEffectManager, resources_64) == 0x64 ? 1 : -1];
+typedef char SelectEffectResources[offsetof(SelectEffectManager, texture_handles) == 0x64 ? 1 : -1];
 typedef char SelectEffectBlocks[offsetof(SelectEffectManager, owned) == 0x74 ? 1 : -1];
 typedef char SelectEffectLookup[offsetof(SelectEffectManager, lookup) == 0x88 ? 1 : -1];
 typedef char SelectEffectManagerSize[sizeof(SelectEffectManager) == 0x94 ? 1 : -1];

@@ -6,7 +6,7 @@
 class Komachi : public th105::CharacterEx {
 public:
     explicit Komachi(const th105::MatchSetup::Side *setup);
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
     virtual void initialize_battle_state();
     virtual void dispatch_input();
@@ -24,8 +24,7 @@ public:
         ORB_BURST_FLASH = 2
     };
 
-    short unknown_7a4;
-    unsigned char unknown_7a6[2];
+    short unused_reset_word;
     int orb_burst_ticks;
     __forceinline void accelerate822();
     __forceinline void aim(float low,float high);

@@ -15,7 +15,7 @@ namespace th105 {
 
 extern const char profile_file_pattern[] = "profile/*.dat";
 
-extern "C" { TextFontOwner194 g_profile_ui_font; }
+extern "C" { TextFontOwner g_profile_ui_font; }
 CSprite g_menu_cursor_sprite;
 CSprite g_profile_message_sprite;
 CTile g_profile_tile;

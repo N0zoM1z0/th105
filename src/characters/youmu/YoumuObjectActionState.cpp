@@ -47,7 +47,7 @@ extern int g_battle_difficulty;
 }
 } // namespace th105
 
-void YoumuObject::update_slot_28()
+void YoumuObject::update_action()
 {
  float payload[5];
  switch(current_action) {

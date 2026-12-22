@@ -11,7 +11,7 @@
 namespace th105 {
 const char *__cdecl character_key_to_name(int);
 int __cdecl resolve_scenario_event_name(std::string);
-void ScoreData::initialize_defaults_42ed70()
+void ScoreData::initialize_defaults()
 {
     PlayerSlotRecord defaults;
     defaults.initialize_defaults();
@@ -20,8 +20,8 @@ void ScoreData::initialize_defaults_42ed70()
     std::memset(arcade_reward_available, 0, sizeof(arcade_reward_available));
     available_items.clear();
     music_paths.clear();
-    auxiliary_indices_7c.erase(auxiliary_indices_7c.begin(), auxiliary_indices_7c.end());
-    auxiliary_indices_8c.erase(auxiliary_indices_8c.begin(), auxiliary_indices_8c.end());
+    unused_route_ids.erase(unused_route_ids.begin(), unused_route_ids.end());
+    unused_reward_ids.erase(unused_reward_ids.begin(), unused_reward_ids.end());
     SpellCardResources resources;
     typedef std::map<int, SpellCardRecord> SpellMap;
     SpellMap &common = g_common_spell_tree;

@@ -16,7 +16,7 @@ HANDLER, INFO, TABLE = (prefix + OWNER for prefix in ("__ehhandler$", "__ehfunci
 CODE, HANDLER_AT, META = 0x6BAAD0, 0x6BAB30, 0x6E0600
 STRING = "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
 EVENT, STAND = "??1ScenarioEventHandle@th105@@QAE@XZ", "??1ScenarioStandPath@th105@@QAE@XZ"
-ENTRY = "??1ScenarioRenderEntry9C@th105@@QAE@XZ"
+ENTRY = "??1ScenarioRenderEntry@th105@@QAE@XZ"
 COOKIE, FRAME = "@__security_check_cookie@4", "___CxxFrameHandler3"
 CALLS = {STRING: 0x401E00, EVENT: 0x426080, STAND: 0x401E00, ENTRY: 0x434C60,
          COOKIE: 0x689D25, FRAME: 0x6899E7}

@@ -9,7 +9,7 @@ InfoEffectObject *CEffectManager<InfoEffectObject>::spawn_effect(
     InfoEffectObject *object =
         TObjectManagerBase<InfoEffectObject, EffectObjectBase>::acquire_and_link_object();
     object->spawn_context = spawn_context;
-    object->texture_handles = &resources_64;
+    object->texture_handles = &texture_handles;
     object->action_tree = &lookup;
     object->set_action(effect_id);
     object->position_x = x;

@@ -8,7 +8,7 @@ class Marisa;
 class MarisaObject : public CharacterObjectEx<Marisa, MarisaObject> {
 public:
     __forceinline MarisaObject() {}
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
 };
 

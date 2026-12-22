@@ -16,7 +16,7 @@ public:
     virtual bool render();
     virtual void on_scene_exit(int next_scene);
 
-    unsigned field_04;
+    unsigned unused_value;
 };
 
 class CBattleSV : public CBattle {

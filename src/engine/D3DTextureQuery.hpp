@@ -6,14 +6,14 @@ namespace th105 {
 
 // Direct3D9 surface description; all enum and DWORD fields are 32-bit.
 struct D3DSurfaceDescription32 {
-    unsigned format_00;
+    unsigned format;
     unsigned resource_type;
     unsigned usage;
     unsigned pool;
     unsigned multisample_type;
     unsigned multisample_quality;
-    unsigned width_18;
-    unsigned height_1c;
+    unsigned width;
+    unsigned height;
 };
 
 struct D3DResource9 : D3DUnknown {
@@ -48,8 +48,8 @@ struct D3DTexture9 : D3DBaseTexture9 {
 
 typedef char D3DSurfaceDescription32_size[sizeof(D3DSurfaceDescription32) == 32 ? 1 : -1];
 typedef char D3DSurfaceDescription32_width_offset[
-    offsetof(D3DSurfaceDescription32, width_18) == 0x18 ? 1 : -1];
+    offsetof(D3DSurfaceDescription32, width) == 0x18 ? 1 : -1];
 typedef char D3DSurfaceDescription32_height_offset[
-    offsetof(D3DSurfaceDescription32, height_1c) == 0x1c ? 1 : -1];
+    offsetof(D3DSurfaceDescription32, height) == 0x1c ? 1 : -1];
 
 } // namespace th105

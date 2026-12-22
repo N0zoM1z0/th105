@@ -222,14 +222,14 @@ void BattleCamera::reset_tracking(
 
 void PracticeSettings::reset()
 {
-    unknown_2c = 0;
-    unknown_2e = 0;
+    unread_first_tail_flag = 0;
+    unread_last_tail_flag = 0;
     versus_refill = 0;
     weather_locked = 0;
     dummy_guard_start_allowed = 0;
     weather_choice = 0;
     dummy_stance = PracticeStanceStand;
-    unknown_00 = 1;
+    unread_reset_flag = 1;
     dummy_spirit_fifths = 5;
     dummy_movement = PracticeMoveStill;
     guard_policy = PracticeGuardOff;

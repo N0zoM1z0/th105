@@ -1,5 +1,5 @@
 #include "SystemEffectObject.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 
 #include "ui/scene/Title.hpp"
 
@@ -98,7 +98,7 @@ void SystemEffectObject::update_state()
 
 void SystemEffectObjectBase::render_effect()
 {
-    th105::g_render_mode_manager.set_sampler_filter(th105::D3DFilterLinear);
+    th105::g_renderer.set_sampler_filter(th105::D3DFilterLinear);
     sprite.reset_transform();
     sprite.scale_x(scale_x, center_x);
     sprite.scale_y(scale_y, center_y);
@@ -114,5 +114,5 @@ void SystemEffectObjectBase::render_effect()
     IColor *color_target = &sprite;
     color_target->set_color(color);
     sprite.finalize_render();
-    th105::g_render_mode_manager.set_sampler_filter(th105::D3DFilterPoint);
+    th105::g_renderer.set_sampler_filter(th105::D3DFilterPoint);
 }

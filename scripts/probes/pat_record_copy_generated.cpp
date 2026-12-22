@@ -4,9 +4,9 @@
 
 namespace th105 {
 
-void probe_pat_record_copy(void *destination, PatRecord88 const &source)
+void probe_pat_record_copy(void *destination, CharacterFrameData const &source)
 {
-    new (destination) PatRecord88(source);
+    new (destination) CharacterFrameData(source);
 }
 
 } // namespace th105

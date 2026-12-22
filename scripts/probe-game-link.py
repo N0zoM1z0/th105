@@ -33,9 +33,9 @@ engine/D3DBackend.cpp
 engine/D3DBackendLifetime.cpp
 engine/D3DBackendReset.cpp
 engine/D3DBackendListenerRemoval.cpp
-engine/RenderModeManager.cpp
-engine/RenderModeInitialize.cpp
-engine/RenderModeLost.cpp
+engine/CRenderer.cpp
+engine/CRendererInitialize.cpp
+engine/CRendererLost.cpp
 engine/RenderPrimitives.cpp
 engine/RenderStatePolicy.cpp
 engine/RenderPairState.cpp
@@ -119,9 +119,9 @@ ui/scene/RenderTimelineEntryLifetime.cpp
 ui/scene/RenderTimelineEntryDestructor.cpp
 battle/GameMode.cpp
 battle/BattleEffectBootstrap.cpp
-battle/BattleBaseEffectLifetime.cpp
+battle/CBaseEffectLifetime.cpp
 battle/effects/EffectResourceLoading.cpp
-battle/effects/EffectResourceGroupLifetime.cpp
+battle/effects/PatternDataLifetime.cpp
 battle/effects/EffectManagerLifetime.cpp
 battle/effects/EffectManagerSpawn.cpp
 battle/effects/EffectManagerVirtuals.cpp
@@ -802,7 +802,6 @@ def object_helper(name, signature, view):
 
 
 LINK_ALIASES = (
-
     # The Story vtable shares two Normal slots. The other entries below use
     # the established Story receiver layout in BattleController.hpp.
     ('?run_full_pipeline@CBattleManagerStory@th105@@UAEHXZ',
@@ -818,8 +817,6 @@ LINK_ALIASES = (
     # Replay and result menus use the existing title options and replay input owners.
     ('?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z',
      '?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z'),  # 0x00404C90; hidden result spelled out
-    ('_compress_network_replay', '?encode_score_payload@th105@@YAIPBEIPAEI@Z'),  # 0x004067F0; AL
-    ('_decompress_network_replay', '?decode_score_payload@th105@@YAIPBEIPAEI@Z'),  # 0x00406890; ignored result
     # Spawn forwarding preserves all seven dword argument slots; the manager
     # consumes facing and layer as bytes.
     *((view, '?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z') for view in (  # 0x00465190
@@ -827,54 +824,6 @@ LINK_ALIASES = (
     )),
     *((view, object_helper('spawn_unparented_related_object', 'QAEPAXHMMCCPBIH@Z', view)) for view in (  # 0x0064CCB0
         '?spawn_unparented_related_object@AyaObjectSpawnWordCallView@th105@@QAEPAXHMMHHPBIH@Z',
-    )),
-    *((view, object_helper('spawn_parented_related_object', 'QAEPAXHMMCCPBIH@Z', view)) for view in (  # 0x004FCA60
-    )),
-    *((view, '?initialize_common_action_entry@CharacterEx@th105@@QAEXXZ') for view in (  # 0x00477830
-    )),
-    *((view, '?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z') for view in (  # 0x00435DC0
-        '?is_at_stage_surface@Character@th105@@QAEEXZ',
-        '?is_y_at_or_below_stage_surface@th105@@YIHPAX@Z',
-    )),
-    *((view, object_helper('continue_action_980', 'QAEXXZ', view)) for view in (  # 0x00596370
-    )),
-    *((view, object_helper('update_ping_pong_motion_and_periodic_spawn', 'QAEXXZ', view)) for view in (  # 0x0053CBC0
-    )),
-    *((view, '?turn_heading_toward_related@CharacterObject@@QAEXMMM@Z') for view in (  # 0x004E0BF0
-    )),
-    *((view, object_helper('emit_repeated_effects_for_owner_state', 'QAEEHHH@Z', view)) for view in (  # 0x005575C0
-    )),
-    *((view, '?atan2_degrees@th105@@YAMMM@Z') for view in (  # 0x00406540
-    )),
-    *((view, '?mt19937_next_u32@th105@@YAIXZ') for view in (  # 0x004066B0
-    )),
-    *((view, '?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z') for view in (  # 0x004063D0
-    )),
-    *((view, '?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z') for view in (  # 0x00406360
-    )),
-    *((view, '?selector_random_roll@th105@@YAHH@Z') for view in (  # 0x004067D0
-    )),
-    *((view, object_helper('position_relative_to_owner_offsets', 'QAEPAVCharacter@th105@@HH@Z', view)) for view in (  # 0x005B0400
-    )),
-    *((view, '?publish_bounds_descriptor@AttackObject@@QAEXHHHHFFF@Z') for view in (  # 0x004FC710
-    )),
-    *((view, '?set_secondary_animation_alpha@CharacterObject@@QAEXE@Z') for view in (  # 0x00496370
-    )),
-    *((view, '?replace_auxiliary_sprite@AttackObject@@QAEXF@Z') for view in (  # 0x0045CD70
-    )),
-    *((view, '?square_float_value@th105@@YAMM@Z') for view in (  # 0x00406580
-    )),
-    *((view, '?absolute_scalar_float@th105@@YAMM@Z') for view in (  # 0x00406330
-    )),
-    *((view, '?forward_hit_quantity@AttackObject@@QAEXHHFC@Z') for view in (  # 0x0045C060
-    )),
-    *((view, '?release_secondary_animation_renderer@CharacterObject@@QAEXXZ') for view in (  # 0x004963F0
-    )),
-    *((view, '?Environment_set_background_offset@Environment@@QAEPAXMM@Z') for view in (  # 0x00434E10
-    )),
-    *((view, '?set_sprite_uv_size@AnimationObject@@QAEXMM@Z') for view in (  # 0x00435520
-    )),
-    *((view, '?set_pending_gate_48a@Character@th105@@QAEXF@Z') for view in (  # 0x004776C0
     )),
     # Concrete fighter and pooled object slots, followed by each manager's
     # secondary-base preallocation and primary spawn slot. All use ECX
@@ -885,12 +834,11 @@ LINK_ALIASES = (
     *((f'?update_cpu_action_policy@{fighter}@@UAEXXZ', '?update_cpu_action_policy@Komachi@@UAEXXZ')
       for fighter in ('Sakuya', 'Patchouli', 'Youmu', 'Remilia', 'Yuyuko', 'Yukari', 'Suika',
                       'Udonge', 'Iku', 'Tenshi')),  # 0x005F1F80
-    ('?update_slot_28@WeatherEffectObject@@UAEXXZ', '?update_slot_28@WeatherEffectObject@@QAEXXZ'),
+    ('?update_action@WeatherEffectObject@@UAEXXZ', '?update_action@WeatherEffectObject@@QAEXXZ'),
     ('?emit_effect@EffectObjectBase@@QAEXHMMHH@Z',
      '?emit_effect@AnimationObject@@QAEXFMMEH@Z'),  # 0x00435240
-    ('?update_slot_28@EffectObject@@UAEXXZ', '?update_slot_28@EffectObject@@QAEXXZ'),
+    ('?update_action@EffectObject@@UAEXXZ', '?update_action@EffectObject@@QAEXXZ'),
     ('?initialize_effect_action@EffectObject@@UAEXXZ', '?initialize_effect_action@EffectObject@@QAEXXZ'),
-    # VC8 returns the texture handle via the same hidden output pointer.
 )
 
 

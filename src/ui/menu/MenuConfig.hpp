@@ -26,7 +26,7 @@ public:
     unsigned meter_texture_width;
     unsigned meter_texture_height;
     CDesignBase design;
-    unsigned char unknown_21c[8];
+    unsigned char unused_tail[8];
     ::CDesignObjectBase *setting_rows[6];
     ::CDesignObjectBase *difficulty_labels[4];
     ::CDesignObjectBase *meter_and_display_objects[4];

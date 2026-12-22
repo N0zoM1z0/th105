@@ -13,11 +13,11 @@ void CTile::set_texture_options(
     int anchor_x,
     int anchor_y)
 {
-    texture_width_78 = static_cast<float>(width);
-    texture_height_7c = static_cast<float>(height);
-    pivot_x_80 = static_cast<float>(anchor_x);
-    pivot_y_84 = static_cast<float>(anchor_y);
-    value_04 = handle;
+    texture_width = static_cast<float>(width);
+    texture_height = static_cast<float>(height);
+    pivot_x = static_cast<float>(anchor_x);
+    pivot_y = static_cast<float>(anchor_y);
+    texture_handle = handle;
 
     g_title_resource_manager.get_texture_size(
         handle,
@@ -32,8 +32,8 @@ void CTile::set_texture_options(
     u_origin = static_cast<float>(x) / handle;
     v_origin = static_cast<float>(y) /
         static_cast<unsigned int>(width);
-    u_step = texture_width_78 / handle;
-    v_step = texture_height_7c / static_cast<unsigned int>(width);
+    u_step = texture_width / handle;
+    v_step = texture_height / static_cast<unsigned int>(width);
 
     vertices[0].z = 0.5f;
     vertices[0].rhw = 1.0f;

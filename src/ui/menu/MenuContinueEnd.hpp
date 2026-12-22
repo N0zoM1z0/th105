@@ -51,7 +51,7 @@ private:
     unsigned char state;
     CDesignBase design;
     CBattleManagerBase *battle_owner;
-    unsigned char reserved_40[4];
+    unsigned char unused_tail[4];
 };
 
 typedef char MenuContinueSize[sizeof(CMenuContinue) == 0x40 ? 1 : -1];

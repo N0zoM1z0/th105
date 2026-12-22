@@ -14,14 +14,14 @@ unsigned int __cdecl case_insensitive_crc32(const unsigned char *, int);
 static __forceinline bool update_existing_package_entry(PackageFileIndexNode *&node,
     const char *path, unsigned archive_index, unsigned size, unsigned offset)
 {
-    while (_stricmp(node->path_00, path) != 0) {
+    while (_stricmp(node->path, path) != 0) {
         if (node->next == 0)
             return false;
         node = node->next;
     }
-    node->archive_index_04 = archive_index;
-    node->size_08 = size;
-    node->offset_0c.value = offset;
+    node->archive_index = archive_index;
+    node->size = size;
+    node->offset.value = offset;
     return true;
 }
 

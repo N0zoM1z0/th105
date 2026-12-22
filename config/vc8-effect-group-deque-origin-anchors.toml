@@ -9,15 +9,15 @@ min_nonreloc_bytes = 24
 [[anchors]]
 address = "0x00422770"
 size = 341
-symbol = "?_Growmap@?$deque@UEffectResourceGroup@th105@@V?$allocator@UEffectResourceGroup@th105@@@std@@@std@@IAEXI@Z"
+symbol = "?_Growmap@?$deque@UPatternData@th105@@V?$allocator@UPatternData@th105@@@std@@@std@@IAEXI@Z"
 
 [[anchors]]
 address = "0x00422E00"
 size = 117
-symbol = "??$_Construct@UEffectResourceGroup@th105@@U12@@std@@YAXPAUEffectResourceGroup@th105@@ABU12@@Z"
+symbol = "??$_Construct@UPatternData@th105@@U12@@std@@YAXPAUPatternData@th105@@ABU12@@Z"
 
 [[anchors]]
 address = "0x004505A0"
 size = 60
-symbol = "?pop_front@?$deque@UEffectResourceGroup@th105@@V?$allocator@UEffectResourceGroup@th105@@@std@@@std@@QAEXXZ"
+symbol = "?pop_front@?$deque@UPatternData@th105@@V?$allocator@UPatternData@th105@@@std@@@std@@QAEXXZ"
 

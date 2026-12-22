@@ -1,8 +1,8 @@
-#include "engine/CriticalSectionWrapper.cpp"
+#include "engine/CCriticalSection.cpp"
 #include "DirectSoundResourceLifetime.cpp"
 #include "audio/BgmHandleResult.hpp"
 #include "assets/ResourceHandleManager.hpp"
-#include "engine/CriticalSectionWrapper.hpp"
+#include "engine/CCriticalSection.hpp"
 #include <string>
 #include <vector>
 #include <list>

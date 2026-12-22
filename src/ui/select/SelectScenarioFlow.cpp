@@ -83,7 +83,7 @@ void CSelectScenario::on_scene_enter(int previous_scene)
 
     int index = 0;
     while (index < scenario_count) {
-        if (match_setup->sides[0].character_key_00 ==
+        if (match_setup->sides[0].character_key ==
             scenario_ids[index]) {
             scenario_cursor.selection = index;
             break;
@@ -94,7 +94,7 @@ void CSelectScenario::on_scene_enter(int previous_scene)
     match_setup->difficulty = get_game_config()->difficulty;
     difficulty_indicators[match_setup->difficulty]->enabled = true;
     difficulty_cursor.selection = match_setup->difficulty;
-    apply_scenario(match_setup->sides[0].character_key_00);
+    apply_scenario(match_setup->sides[0].character_key);
 }
 
 int CSelectScenario::update_selection()
@@ -121,9 +121,9 @@ int CSelectScenario::update_selection()
     if (scenario_cursor.update()) {
         dispatch_indexed_event(0x27);
         unsigned int index = scenario_cursor.selection;
-        match_setup->sides[0].character_key_00 =
+        match_setup->sides[0].character_key =
             scenario_ids[index];
-        apply_scenario(match_setup->sides[0].character_key_00);
+        apply_scenario(match_setup->sides[0].character_key);
         if (scenario_input->hold.vertical > 0) {
             list_scroll_ticks = 10;
             list_row_offset = static_cast<float>(list_row_offset + 1.0);

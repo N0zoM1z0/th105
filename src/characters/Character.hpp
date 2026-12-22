@@ -49,10 +49,9 @@ public:
     virtual void update_cpu_action_policy() = 0;
     virtual void update_control_mode() = 0;
 
-    int character_key_330;
+    int character_key;
     signed char player_index;
     unsigned char palette;
-    unsigned char reserved_336[2];
     DesignTextureHandle face_texture;
     CSprite face_sprite;
     SpellCutIn cut_in;
@@ -60,8 +59,7 @@ public:
     // Selected actions keep or decay existing dash motion while this is set.
     signed char carry_dash_momentum;
     unsigned char air_action_count; // Air dashes and flight starts since the last reset.
-    unsigned char byte_480;
-    unsigned char unknown_481;
+    unsigned char unread_airborne_latch;
     short spirit;
     short max_spirit;
     short spirit_regen_delay;
@@ -71,7 +69,6 @@ public:
     short guard_disabled_time;
     unsigned char contact_was_nonprojectile; // Last admitted attack overlap, even if guarded or grazed.
     unsigned char combo_modifiers;
-    unsigned char unknown_492[2];
     float combo_rate;
     short combo_hits;
     short combo_damage;
@@ -90,7 +87,6 @@ public:
     short weather_seal_time;
     short healing_card_frames;
     unsigned char weather_card_drain_active;
-    unsigned char unknown_4b7;
     int weather;
     float attack_multiplier;
     float damage_taken_multiplier;
@@ -114,13 +110,12 @@ public:
     unsigned char lost_match;
     unsigned char phase_ready;
     unsigned char bypass_guard_direction_check; // Only checked outside guard/recovery.
-    unsigned char unknown_4ee[2];
     SpellDeck spell_deck;
     short card_gauge;
     signed char hand_count;
     signed char hand_capacity;
     std::deque<FighterSequenceSlot> hand;
-    CSprite sprite_570;
+    CSprite unused_sprite;
     // Effective levels are rebuilt from the learned slots each frame.
     // Negative learned levels disable that skill variant.
     signed char skill_levels[0x20];
@@ -129,23 +124,20 @@ public:
     int story_card_damage_threshold;
     int story_time_remaining_frames;
     int story_time_limit_frames;
-    unsigned char byte_654;
+    unsigned char unread_story_flag;
     // The declaration arms the result; round resolution can invalidate it.
     unsigned char story_spell_result_eligible;
-    unsigned char reserved_656[2];
     ICharacterObjectManager *object_manager;
-    std::deque<PatGroup> groups_65c;
+    std::deque<PatGroup> pat_groups;
     // Frames the render history keeps recording; at or below zero it drains.
     int render_countdown;
     FighterPhaseRenderState render_history;
-    unsigned char field_688;
-    unsigned char unknown_689[3];
+    unsigned char unused_render_flag;
     std::deque<unsigned> spell_background_handles;
     short spell_overlay_ticks; // Positive values tick down; -1 stays active.
     signed char spell_background_index;
-    unsigned char byte_6a3;
     float body_overlap_x;
-    float unknown_float_6a8; // Only observed being cleared during battle initialization.
+    float unread_cleared_offset; // Only observed being cleared during battle initialization.
     // Add to the opponent's facing-relative X motion before their movement scale.
     float outgoing_push_x;
     PlayerInputLink *input_binding;
@@ -164,9 +156,8 @@ public:
     unsigned released_d;
     unsigned released_ab;
     unsigned released_bc;
-    signed char snapshot_timer_70c;
-    unsigned char unknown_70d[3];
-    std::deque<short> history_710;
+    signed char buffered_press_frames;
+    std::deque<short> input_history;
     unsigned primary_command_flags;
     unsigned secondary_command_flags;
     signed char fighter_category; // Selected at construction, after binding this side's input.
@@ -180,11 +171,7 @@ public:
     int configure_render_history(int countdown, signed char period, int color_mask);
     // Action gain applies card_gain_multiplier before crediting the meter.
     int charge_card_gauge(int base_charge);
-    // At or below the stage surface, as a byte. Its body is the free
-    // is_y_at_or_below_stage_surface (0x00435DC0); the two declarations
-    // reach the same identical-code-folded function.
-    unsigned char is_at_stage_surface();
-    unsigned char try_dispatch_directional_action_208_210(int option);
+    unsigned char try_directional_high_jump(int option);
     // These forward to g_battle_camera and do not read the fighter.
     char force_camera_center_x(char enabled, float target);
     char force_camera_center_y(char enabled, float target);
@@ -210,17 +197,17 @@ public:
     bool can_afford_hand_entry(signed char index);
     unsigned char consume_spell_sequence_entry();
     void draw_card_into_hand();
-    void set_pending_gate_48a(short value);
+    void request_time_stop(short value);
     void update_cpu_input();
     int reset_input_snapshot();
     void load_pat_data_and_palette_resources();
     void load_indexed_character_wave_resources();
     void initialize_fighter_spell_resources();
     void crush_spirit_orbs(char count);
-    unsigned char try_dispatch_signed_gate_actions_208_210();
+    unsigned char try_high_jump_from_direction();
     void dispatch_spell_card_action(int action_id, int window_value);
     short lookup_command_gate_value(short command_key);
-    unsigned char try_dispatch_threshold_gated_actions_208_210(
+    unsigned char try_high_jump_cancel(
         int window_value,
         int bypass_window_gate);
     unsigned char try_ground_dash(
@@ -281,7 +268,7 @@ typedef char CharacterSpellSize[sizeof(SpellDeck) == 0x68 ? 1 : -1];
 typedef char CharacterSize[sizeof(Character) == 0x730 ? 1 : -1];
 #define TH105_CHARACTER_OFFSET(member, offset) \
     typedef char CharacterOffset_##member[offsetof(Character, member) == offset ? 1 : -1]
-TH105_CHARACTER_OFFSET(character_key_330, 0x330);
+TH105_CHARACTER_OFFSET(character_key, 0x330);
 TH105_CHARACTER_OFFSET(face_sprite, 0x33c);
 TH105_CHARACTER_OFFSET(cut_in, 0x3d0);
 TH105_CHARACTER_OFFSET(health_bar_target, 0x47c);
@@ -319,7 +306,7 @@ TH105_CHARACTER_OFFSET(force_max_skill_levels, 0x4e5);
 TH105_CHARACTER_OFFSET(story_card_damage_remaining, 0x644);
 TH105_CHARACTER_OFFSET(story_card_damage_threshold, 0x648);
 TH105_CHARACTER_OFFSET(story_spell_result_eligible, 0x655);
-TH105_CHARACTER_OFFSET(unknown_float_6a8, 0x6a8);
+TH105_CHARACTER_OFFSET(unread_cleared_offset, 0x6a8);
 TH105_CHARACTER_OFFSET(outgoing_push_x, 0x6ac);
 TH105_CHARACTER_OFFSET(input_horizontal, 0x6b4);
 TH105_CHARACTER_OFFSET(previous_input, 0x6d4);
@@ -328,15 +315,15 @@ TH105_CHARACTER_OFFSET(card_gauge, 0x558);
 TH105_CHARACTER_OFFSET(hand_count, 0x55a);
 TH105_CHARACTER_OFFSET(hand_capacity, 0x55b);
 TH105_CHARACTER_OFFSET(hand, 0x55c);
-TH105_CHARACTER_OFFSET(sprite_570, 0x570);
+TH105_CHARACTER_OFFSET(unused_sprite, 0x570);
 TH105_CHARACTER_OFFSET(skill_levels, 0x604);
 TH105_CHARACTER_OFFSET(object_manager, 0x658);
-TH105_CHARACTER_OFFSET(groups_65c, 0x65c);
+TH105_CHARACTER_OFFSET(pat_groups, 0x65c);
 TH105_CHARACTER_OFFSET(render_history, 0x674);
 TH105_CHARACTER_OFFSET(spell_background_handles, 0x68c);
 TH105_CHARACTER_OFFSET(spell_overlay_ticks, 0x6a0);
 TH105_CHARACTER_OFFSET(spell_background_index, 0x6a2);
-TH105_CHARACTER_OFFSET(history_710, 0x710);
+TH105_CHARACTER_OFFSET(input_history, 0x710);
 TH105_CHARACTER_OFFSET(fighter_category, 0x72c);
 #undef TH105_CHARACTER_OFFSET
 

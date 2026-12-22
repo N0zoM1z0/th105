@@ -33,9 +33,9 @@ template <typename ObjectType>
 void CEffectManager<ObjectType>::clear_effects_and_resources()
 {
     TObjectManagerBase<ObjectType, EffectObjectBase>::release_all_tracked_objects();
-    for (unsigned i = 0; i < resources_64.size(); ++i)
-        th105::g_title_resource_manager.release_title_resource_handle(resources_64.at(i));
-    resources_64.clear();
+    for (unsigned i = 0; i < texture_handles.size(); ++i)
+        th105::g_title_resource_manager.release_title_resource_handle(texture_handles.at(i));
+    texture_handles.clear();
 }
 
 
@@ -50,7 +50,7 @@ template <typename ObjectType>
 void CEffectManager<ObjectType>::update_effects()
 {
     TObjectManagerBase<ObjectType, EffectObjectBase>::update_and_prune(
-        &EffectObjectBase::update_slot_28);
+        &EffectObjectBase::update_action);
 }
 
 

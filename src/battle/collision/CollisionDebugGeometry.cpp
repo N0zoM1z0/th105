@@ -1,7 +1,7 @@
 #include "battle/animation/PatResourceContracts.hpp"
 #include "characters/Character.hpp"
 #include "battle/BattleCamera.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 
 namespace th105 {
 
@@ -11,7 +11,7 @@ using namespace th105;
 
 #define DX(value) static_cast<float>(((value) + g_battle_camera.offset_x) * g_battle_camera.scale)
 #define DY(value) static_cast<float>(((value) + g_battle_camera.offset_y) * g_battle_camera.scale)
-#define LINE(x1,y1,x2,y2,color) g_render_mode_manager.draw_line(DX(x1), DY(y1), DX(x2), DY(y2), color)
+#define LINE(x1,y1,x2,y2,color) g_renderer.draw_line(DX(x1), DY(y1), DX(x2), DY(y2), color)
 
 // 0x0045E950: outline the object's boxes (debug builds of the data).
 void AttackObject::render_debug_geometry()
@@ -78,7 +78,7 @@ void AttackObject::render_debug_geometry()
         int width = owner->untech_time * facing;
         if (width >= 300)
             width = 300;
-        g_render_mode_manager.draw_rect(
+        g_renderer.draw_rect(
             static_cast<float>((position_x + g_battle_camera.offset_x) * g_battle_camera.scale),
             static_cast<float>((g_battle_camera.offset_y - position_y) * g_battle_camera.scale),
             static_cast<float>((width + position_x + g_battle_camera.offset_x) * g_battle_camera.scale),

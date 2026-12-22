@@ -24,9 +24,9 @@ class TextureLifecycleTests(unittest.TestCase):
             "link_vtables": [
                 {"symbol": texture.VTABLE, "target": texture.VTABLE,
                  "entry": texture.SCALAR + "=0x00405040", "target_type_name": ".?AV?$CHandleManager@PAUIDirect3DTexture9@@@@"},
-                {"symbol": "??_7CriticalSectionWrapper@th105@@6B@",
-                 "target": "??_7CriticalSectionWrapper@th105@@6B@",
-                 "entry": "??_GCriticalSectionWrapper@th105@@UAEPAXI@Z=0x0040ABE0",
+                {"symbol": "??_7CCriticalSection@th105@@6B@",
+                 "target": "??_7CCriticalSection@th105@@6B@",
+                 "entry": "??_GCCriticalSection@th105@@UAEPAXI@Z=0x0040ABE0",
                  "target_type_name": ".?AVCCriticalSection@@"},
             ],
         }

@@ -11,4 +11,4 @@ alignment_tail_hex = ""
 [[anchors]]
 address = "0x0045C090"
 size = 31
-symbol = "?size@?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@std@@QBEIXZ"
+symbol = "?size@?$vector@VCharacterFrameData@th105@@V?$allocator@VCharacterFrameData@th105@@@std@@@std@@QBEIXZ"

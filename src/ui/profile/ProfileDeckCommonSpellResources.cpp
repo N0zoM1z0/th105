@@ -26,7 +26,7 @@ unsigned char ProfileDeckRefreshFacade::reload_common_resources(
 {
     g_common_spell_extra_handle = g_title_resource_manager.load_texture(common_spell_bar_path, 0, 0);
 
-    TextFontConfig128 config;
+    TextFontConfig config;
     config.set_face(profile_ui_effect_label);
     config.gradient.top_red = 255;
     config.gradient.top_green = 255;

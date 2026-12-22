@@ -67,7 +67,7 @@ void BgmStreamRuntime::transition(int delay_ms, float target_gain, int retire_af
 
 void BgmService::schedule_or_start(unsigned handle, int delay_ms)
 {
-    EnterCriticalSection(&lock.critical_section_04);
+    EnterCriticalSection(&lock.native);
     BgmStreamRuntime *stream = manager.lookup(handle);
     if (stream != 0) {
         stream->start_mode = BgmStartWhenReady;
@@ -80,12 +80,12 @@ void BgmService::schedule_or_start(unsigned handle, int delay_ms)
             stream->start_deadline_ms = timeGetTime();
         }
     }
-    LeaveCriticalSection(&lock.critical_section_04);
+    LeaveCriticalSection(&lock.native);
 }
 
 void BgmService::stop(unsigned handle)
 {
-    EnterCriticalSection(&lock.critical_section_04);
+    EnterCriticalSection(&lock.native);
     BgmStreamRuntime *stream = manager.lookup(handle);
     if (stream != 0) {
         stream->start_mode = BgmWaitForStart;
@@ -93,25 +93,25 @@ void BgmService::stop(unsigned handle)
             is_playing(stream->playback_buffer))
             stop_buffer(stream->playback_buffer);
     }
-    LeaveCriticalSection(&lock.critical_section_04);
+    LeaveCriticalSection(&lock.native);
 }
 
 void BgmService::fade(unsigned handle, int duration_ms, int delay_ms, int retire_after_fade)
 {
-    EnterCriticalSection(&lock.critical_section_04);
+    EnterCriticalSection(&lock.native);
     BgmStreamRuntime *stream = manager.lookup(handle);
     if (stream != 0)
         stream->transition(delay_ms, 0.0f, retire_after_fade, duration_ms);
-    LeaveCriticalSection(&lock.critical_section_04);
+    LeaveCriticalSection(&lock.native);
 }
 
 void BgmService::set_level(unsigned handle, int duration_ms, int delay_ms, float gain)
 {
-    EnterCriticalSection(&lock.critical_section_04);
+    EnterCriticalSection(&lock.native);
     BgmStreamRuntime *stream = manager.lookup(handle);
     if (stream != 0)
         stream->transition(delay_ms, gain, 0, duration_ms);
-    LeaveCriticalSection(&lock.critical_section_04);
+    LeaveCriticalSection(&lock.native);
 }
 
 } // namespace th105

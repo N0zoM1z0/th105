@@ -16,7 +16,7 @@ namespace th105 {
 #define FINISH() do { if (advance_frame_and_dispatch()) retire(); return; } while(0)
 } // namespace th105
 
-void MarisaObject::update_slot_28() {
+void MarisaObject::update_action() {
     int count;
 switch(current_action) {
 // Native primary800:4BBE37, nested phases0..8 at4C7DF4.

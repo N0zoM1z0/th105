@@ -25,10 +25,10 @@ public:
     float apply_easing(int mode, float value);
     void interpolate_scene_byte(
         unsigned char *output, unsigned char *base,
-        const SceneInterpolationEntry24 *entry, unsigned int elapsed_ms);
+        const SceneInterpolationEntry *entry, unsigned int elapsed_ms);
     void interpolate_scene_float(
         float *output, float *base,
-        const SceneInterpolationEntry24 *entry, unsigned int elapsed_ms);
+        const SceneInterpolationEntry *entry, unsigned int elapsed_ms);
 
     int bpm;
     unsigned playback_start_ms;

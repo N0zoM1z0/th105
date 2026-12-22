@@ -66,10 +66,9 @@ public:
 
     th105::SecondaryAnimation *secondary_renderer;
     signed char draw_layer;
-    unsigned char unknown_33d[0x03];
     float *spawn_params;
     short ignores_time_stop;
-    short field_346;
+    short unused_constructor_word;
 };
 
 

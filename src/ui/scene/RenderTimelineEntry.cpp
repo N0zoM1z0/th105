@@ -1,5 +1,5 @@
 #include "RenderTimeline.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 
 namespace th105 {
 
@@ -22,9 +22,9 @@ void RenderTimelineEntry::render()
     sprite.scale_z(1.0f);
     sprite.rotate_xyz(0.0f, 0.0f, rotation_z, 0.0f, 0.0f, 0.0f);
     sprite.translate(translate_x, translate_y, 0.0f);
-    g_render_mode_manager.set_blend_mode(blend_mode);
-    g_render_mode_manager.set_sampler_state(0, D3DSamplerAddressU, address_u);
-    g_render_mode_manager.set_sampler_state(0, D3DSamplerAddressV, address_v);
+    g_renderer.set_blend_mode(blend_mode);
+    g_renderer.set_sampler_state(0, D3DSamplerAddressU, address_u);
+    g_renderer.set_sampler_state(0, D3DSamplerAddressV, address_v);
     sprite.finalize_render();
 }
 

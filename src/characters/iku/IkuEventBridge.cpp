@@ -164,7 +164,7 @@ unsigned char Iku::handle_character_event(int event_code)
         work_short_1 = 0;
         work_short_0 = 0;
         work_short_4 = 700;
-        control_word_2 = 255;
+        unused_cpu_word = 255;
         announce_weather(WEATHER_TYPHOON);
         story_backdrop_y = 300.0f;
         set_background_offset(0.0f, 300.0f);
@@ -180,7 +180,7 @@ unsigned char Iku::handle_character_event(int event_code)
         work_short_1 = 0;
         work_short_0 = 0;
         work_short_4 = 700;
-        control_word_2 = 255;
+        unused_cpu_word = 255;
         announce_weather(WEATHER_TYPHOON);
         story_backdrop_y = 300.0f;
         set_background_offset(0.0f, 300.0f);

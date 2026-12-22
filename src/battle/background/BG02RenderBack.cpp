@@ -1,7 +1,7 @@
 #include "battle/animation/AnimationRenderVirtuals.hpp"
 #include "battle/background/BackgroundDerived.hpp"
 #include "battle/BattleCamera.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 
 namespace th105 {
 
@@ -10,8 +10,8 @@ void BG02::render_back()
     render_base_sprites();
 
     const int base = 3 * (animation_tick / 6 % 16);
-    g_render_mode_manager.set_blend_mode(RenderBlendAdditive);
-    g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
+    g_renderer.set_blend_mode(RenderBlendAdditive);
+    g_renderer.set_sampler_filter(D3DFilterLinear);
 
     detail_sprites[base].reset_transform();
     {
@@ -51,8 +51,8 @@ void BG02::render_back()
         &detail_sprites[base + 2], 1.0f, 1.0f);
     detail_sprites[base + 2].render_rgb(rgb_adjust_red, rgb_adjust_green, rgb_adjust_blue);
 
-    g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
-    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
+    g_renderer.set_sampler_filter(D3DFilterPoint);
+    g_renderer.set_blend_mode(RenderBlendAlpha);
 }
 
 } // namespace th105

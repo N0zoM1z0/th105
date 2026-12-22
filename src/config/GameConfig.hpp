@@ -24,10 +24,10 @@ struct GameConfig {
     unsigned short remote_address[4];
     int remote_port;
     std::deque<std::string> connect_history;
-    unsigned char flag_5c;
-    unsigned char flag_5d;
-    unsigned char flag_5e;
-    int mode_60;
+    unsigned char unused_option_first;
+    unsigned char unused_option_second;
+    unsigned char unused_option_third;
+    int unused_option_value;
     int difficulty;
     int volume_bgm;
     int volume_se;
@@ -46,8 +46,8 @@ typedef char GameConfigLayout[
     offsetof(GameConfig, remote_address) == 0x3c &&
     offsetof(GameConfig, remote_port) == 0x44 &&
     offsetof(GameConfig, connect_history) == 0x48 &&
-    offsetof(GameConfig, flag_5c) == 0x5c &&
-    offsetof(GameConfig, mode_60) == 0x60 &&
+    offsetof(GameConfig, unused_option_first) == 0x5c &&
+    offsetof(GameConfig, unused_option_value) == 0x60 &&
     offsetof(GameConfig, difficulty) == 0x64 &&
     offsetof(GameConfig, volume_bgm) == 0x68 &&
     offsetof(GameConfig, fullscreen) == 0x70 &&

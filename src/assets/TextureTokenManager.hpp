@@ -2,7 +2,7 @@
 
 #include "assets/ResourceHandleManager.hpp"
 #include "assets/ResourceHandleManagerLifetime.hpp"
-#include "engine/CriticalSectionWrapper.hpp"
+#include "engine/CCriticalSection.hpp"
 #include <deque>
 #include <list>
 #include <vector>
@@ -19,22 +19,22 @@ struct TextureTokenManager {
     std::vector<void **> slots;
     std::vector<unsigned int> generations;
     std::list<unsigned int> free_slots;
-    unsigned int generation_44;
-    CriticalSectionWrapper lock_48;
+    unsigned int last_generation;
+    CCriticalSection lock;
 };
 
 typedef char TextureTokenManagerSize[sizeof(TextureTokenManager) == 0x64 ? 1 : -1];
 typedef char TextureTokenManagerSlots[offsetof(TextureTokenManager, slots) == 0x18 ? 1 : -1];
 typedef char TextureTokenManagerGenerations[offsetof(TextureTokenManager, generations) == 0x28 ? 1 : -1];
 typedef char TextureTokenManagerFreeSlots[offsetof(TextureTokenManager, free_slots) == 0x38 ? 1 : -1];
-typedef char TextureTokenManagerLock[offsetof(TextureTokenManager, lock_48) == 0x48 ? 1 : -1];
+typedef char TextureTokenManagerLock[offsetof(TextureTokenManager, lock) == 0x48 ? 1 : -1];
 
 // The texture service adds eight binding-cache entries after the manager.
-struct CHandleManager4 {
+struct TextureHandleManager {
     TextureManagerLayout tokens;
     unsigned int cached_handles[8];
 
-    CHandleManager4()
+    TextureHandleManager()
     {
         for (unsigned stage = 0; stage < 8; ++stage)
             cached_handles[stage] = 0;
@@ -43,29 +43,29 @@ struct CHandleManager4 {
     void **lookup_token(unsigned int packed_token);
 };
 
-typedef char TextureServiceExtent[sizeof(CHandleManager4) == 0x84 ? 1 : -1];
-typedef char TextureServiceTokenOffset[offsetof(CHandleManager4, tokens) == 0 ? 1 : -1];
-typedef char TextureServiceCacheOffset[offsetof(CHandleManager4, cached_handles) == 0x64 ? 1 : -1];
+typedef char TextureServiceExtent[sizeof(TextureHandleManager) == 0x84 ? 1 : -1];
+typedef char TextureServiceTokenOffset[offsetof(TextureHandleManager, tokens) == 0 ? 1 : -1];
+typedef char TextureServiceCacheOffset[offsetof(TextureHandleManager, cached_handles) == 0x64 ? 1 : -1];
 
 class ScopedTextureTokenLock {
 public:
-    explicit ScopedTextureTokenLock(CriticalSectionWrapper *lock) : lock_(lock)
-    { EnterCriticalSection(&lock_->critical_section_04); }
-    ~ScopedTextureTokenLock() { LeaveCriticalSection(&lock_->critical_section_04); }
+    explicit ScopedTextureTokenLock(CCriticalSection *lock) : lock_(lock)
+    { EnterCriticalSection(&lock_->native); }
+    ~ScopedTextureTokenLock() { LeaveCriticalSection(&lock_->native); }
 
 private:
-    CriticalSectionWrapper *lock_;
+    CCriticalSection *lock_;
 };
 
 // The concrete texture manager owns the same Win32 lock as the token view.
 class ScopedTextureManagerLock {
 public:
-    explicit ScopedTextureManagerLock(CriticalSectionWrapper *lock) : lock_(lock)
-    { EnterCriticalSection(&lock_->critical_section_04); }
-    ~ScopedTextureManagerLock() { LeaveCriticalSection(&lock_->critical_section_04); }
+    explicit ScopedTextureManagerLock(CCriticalSection *lock) : lock_(lock)
+    { EnterCriticalSection(&lock_->native); }
+    ~ScopedTextureManagerLock() { LeaveCriticalSection(&lock_->native); }
 
 private:
-    CriticalSectionWrapper *lock_;
+    CCriticalSection *lock_;
 };
 
 } // namespace th105

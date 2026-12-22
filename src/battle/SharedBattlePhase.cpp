@@ -10,10 +10,10 @@ namespace th105 {
 void CBattleManagerBase::render_world_layers()
 {
     g_battle_object_manager->render_back_layer();
-    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
-    g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
+    g_renderer.set_blend_mode(RenderBlendAlpha);
+    g_renderer.set_sampler_filter(D3DFilterLinear);
     g_fighter_phase_context->render_stage_projections();
-    g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
+    g_renderer.set_sampler_filter(D3DFilterPoint);
     g_battle_object_manager->render_middle_layer();
     g_fighter_phase_context->render_objects_for_layer(-2);
     g_fighter_phase_context->render_spell_cut_ins();
@@ -29,7 +29,7 @@ void CBattleManagerBase::render_world_layers()
 
 void CBattleManagerBase::render_battle()
 {
-    g_render_mode_manager.prepare_frame();
+    g_renderer.prepare_frame();
     render_world_layers();
 
     g_info_manager->render_info();

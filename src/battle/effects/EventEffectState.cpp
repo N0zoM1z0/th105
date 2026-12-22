@@ -2,7 +2,7 @@
 #include "EventEffectStateData.hpp"
 #include "battle/BattleCamera.hpp"
 #include "battle/animation/EffectSprite.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 
 namespace th105 {
 
@@ -29,9 +29,9 @@ void EventEffectStateData::dispatch_emitter_state(signed char layer)
 
 void EventEffectStateData::render_background_effects()
 {
-    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
-    g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
-    g_render_mode_manager.set_sampler_state(0, 2, 3);
+    g_renderer.set_blend_mode(RenderBlendAlpha);
+    g_renderer.set_sampler_filter(D3DFilterLinear);
+    g_renderer.set_sampler_state(0, 2, 3);
 
     for (std::deque<BackgroundRenderEntry>::iterator it =
              sky_layers.begin();
@@ -48,14 +48,14 @@ void EventEffectStateData::render_background_effects()
                               0x00ffffffu);
             sprite->finalize_render();
         } else if (it != sky_layers.begin()) {
-            g_render_mode_manager.draw_rect(
+            g_renderer.draw_rect(
                 0.0f, 0.0f, 640.0f, 480.0f,
                 static_cast<unsigned int>(it->alpha) << 24, 1);
         }
     }
 
-    g_render_mode_manager.set_sampler_state(0, 2, 1);
-    g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
+    g_renderer.set_sampler_state(0, 2, 1);
+    g_renderer.set_sampler_filter(D3DFilterPoint);
 }
 
 } // namespace th105

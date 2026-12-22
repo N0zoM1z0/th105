@@ -4,14 +4,13 @@
 
 namespace th105 {
 
-class NetworkRequestReplay10 : public NetworkPacketBase8 {
+class CDPP_REQ_REPLAY : public IPacket {
 public:
-    NetworkRequestReplay10() {}
+    CDPP_REQ_REPLAY() {}
     virtual unsigned int serialize(void *buffer);
     virtual void parse(const unsigned char *input);
-    unsigned int value_008;
-    unsigned char tag_00c;
-    unsigned char reserved_00d[3];
+    unsigned int first_frame;
+    unsigned char match_serial;
 };
 
 } // namespace th105

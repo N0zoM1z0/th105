@@ -3,7 +3,6 @@
 #include "MenuConnect.hpp"
 #include "ui/connect/MenuConnectStateRuntime.hpp"
 #include "ui/scene/Title.hpp"
-#include "ui/design/UiPrimitives.hpp"
 #include "config/GameConfig.hpp"
 #include <deque>
 #include <string>

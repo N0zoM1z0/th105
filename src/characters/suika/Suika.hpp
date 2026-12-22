@@ -6,7 +6,7 @@
 class Suika : public th105::CharacterEx {
 public:
     explicit Suika(const th105::MatchSetup::Side *setup);
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
     virtual void initialize_battle_state();
     virtual void dispatch_input();

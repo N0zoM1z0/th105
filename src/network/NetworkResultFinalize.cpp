@@ -11,8 +11,8 @@ namespace th105 {
 // Both players' names, the peer's in red, on one 256x64 text texture.
 void CNetworkBase::create_name_texture()
 {
-    TextFontOwner194 text_owner;
-    TextFontConfig128 config;
+    TextFontOwner text_owner;
+    TextFontConfig config;
     config.set_face(profile_ui_effect_label);
     config.height = 14;
     config.weight = 300;

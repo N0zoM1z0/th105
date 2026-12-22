@@ -3,7 +3,6 @@
 #include "ui/design/DesignObjects.hpp"
 #include "battle/collision/Collision.hpp"
 #include "../../ui/design/DesignBaseLifetime.hpp"
-#include "../../ui/design/UiPrimitives.hpp"
 
 namespace th105 {
 
@@ -15,11 +14,11 @@ static __forceinline void set_enabled(::CDesignObjectBase *object)
 }
 
 typedef char HandSlotGaugeWidthOffset[
-    offsetof(CDesignGage, gauge) + offsetof(CSpriteBase, texture_width_78) == 0x90 ? 1 : -1];
+    offsetof(CDesignGage, gauge) + offsetof(CSpriteBase, texture_width) == 0x90 ? 1 : -1];
 
 static __forceinline float hand_slot_texture_width(::CDesignObjectBase *object)
 {
-    return static_cast<CDesignGage *>(object)->gauge.texture_width_78;
+    return static_cast<CDesignGage *>(object)->gauge.texture_width;
 }
 
 void PlayerInfoPanel::initialize(
@@ -91,7 +90,7 @@ void StoryOpponentPanel::initialize_story(
     upper_design->bind_object_alt(&countdown_number, StoryUpperCountdownNumber);
     upper_design->bind_object_alt(&secondary_countdown_number, StoryUpperSecondaryCountdownNumber);
     upper_design->bind_object_alt(&countdown_companion, StoryUpperCountdownCompanion);
-    upper_design->bind_object_alt(&control_121, StoryUpperControl121);
+    upper_design->bind_object_alt(&unused_upper_control, StoryUpperControl121);
 }
 
 void StoryOpponentPanel::attach_story_fighter(Character *fighter)

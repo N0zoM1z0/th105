@@ -22,9 +22,9 @@ void CharacterObject::replace_secondary_animation(
 
     // A real temporary checked iterator lets VC8 reuse the completed new
     // expression's cleanup slot. An explicit out-parameter facade does not.
-    AnimationSequenceBlock *const block =
+    PatGroup *const block =
         attack_state.action_tree->find(key)->second;
-    AnimationSequenceFrame &frame = block->records[0];
+    CharacterFrameData &frame = block->records[0];
     secondary_renderer->initialize(
         this, &frame,
         half_width, sample_span_limit, subdivisions_per_span, blend_mode);

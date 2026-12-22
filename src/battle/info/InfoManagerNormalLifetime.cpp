@@ -3,12 +3,12 @@
 
 namespace th105 {
 
-CInfoManagerNormal::CInfoManagerNormal()
+CInfoManager::CInfoManager()
 {
-    CInfoManagerNormal::load_resources();
+    CInfoManager::load_resources();
 }
 
-CInfoManagerNormal::~CInfoManagerNormal()
+CInfoManager::~CInfoManager()
 {
     upper.virtual_cleanup();
     lower.virtual_cleanup();
@@ -16,7 +16,7 @@ CInfoManagerNormal::~CInfoManagerNormal()
     hud_effects.clear_effects_and_resources();
 }
 
-void CInfoManagerNormal::load_resources()
+void CInfoManager::load_resources()
 {
     hud_effects.load_effect_resource_and_preallocate("data/infoEffect/effect.pat", 0);
     combo_display.load_combo();

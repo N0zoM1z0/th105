@@ -2,9 +2,9 @@
 
 namespace th105 {
 
-NetworkReceiveLock::NetworkReceiveLock(CriticalSectionWrapper &lock) : lock_(&lock)
+NetworkReceiveLock::NetworkReceiveLock(CCriticalSection &lock) : lock_(&lock)
 {
-    EnterCriticalSection(&lock.critical_section_04);
+    EnterCriticalSection(&lock.native);
 }
 
 } // namespace th105

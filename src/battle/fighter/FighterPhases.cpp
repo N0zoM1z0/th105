@@ -21,7 +21,7 @@ void __fastcall run_active_character_and_owned_object_callbacks(
         context->active_fighters[index]->object_manager->invoke_slot_40_each();
     }
     for (index = 0; index < context->active_fighters.size(); ++index) {
-        context->active_fighters[index]->update_slot_28();
+        context->active_fighters[index]->update_action();
     }
     for (index = 0; index < context->active_fighters.size(); ++index) {
         run_common_character_update(context->active_fighters[index]);

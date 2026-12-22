@@ -18,7 +18,7 @@ namespace th105 {
 CProfileCharacterSelect::CProfileCharacterSelect(
     PlayerSlotRecord *player)
     : stand_texture(0),
-      unknown_a4(0)
+      unread_constructor_value(0)
 {
     typedef char CSprite_size[
         sizeof(CSprite) == 0x94 ? 1 : -1];
@@ -27,7 +27,7 @@ CProfileCharacterSelect::CProfileCharacterSelect(
     typedef char CProfileCharacterSelect_stand[
         offsetof(CProfileCharacterSelect, character_stand) == 0x08 ? 1 : -1];
     typedef char CProfileCharacterSelect_portrait[
-        offsetof(CProfileCharacterSelect, reserved_sprite_a8) == 0xa8 ? 1 : -1];
+        offsetof(CProfileCharacterSelect, unused_sprite) == 0xa8 ? 1 : -1];
     typedef char CProfileCharacterSelect_design[
         offsetof(CProfileCharacterSelect, design) == 0x13c ? 1 : -1];
     typedef char CProfileCharacterSelect_guide[

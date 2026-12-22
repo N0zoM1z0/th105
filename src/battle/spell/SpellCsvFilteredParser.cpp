@@ -16,7 +16,7 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(
 extern "C" void __cdecl _invalid_parameter_noinfo(void);
 
 
-void SpellDeck::parse_spell_csv_via_325b0(
+void SpellDeck::parse_spell_csv(
     const char *character_name,
     const char *path,
     SpellTextureHandles *image_owner,

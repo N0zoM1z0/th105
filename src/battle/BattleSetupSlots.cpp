@@ -20,7 +20,7 @@ void ReplayStorage::save_setup_slot(signed char slot, MatchSetup *setup)
     selected_slot = &slots[slot];
     for (int side = 0; side < 2; ++side) {
         selected_slot->character_keys[side] =
-            static_cast<signed char>(setup->sides[side].character_key_00);
+            static_cast<signed char>(setup->sides[side].character_key);
         selected_slot->palettes[side] = setup->sides[side].palette;
         selected_slot->decks[side] = setup->sides[side].deck;
         selected_slot->player_indices[side] = setup->sides[side].player_index;
@@ -37,7 +37,7 @@ void ReplayStorage::save_setup_slot(signed char slot, MatchSetup *setup)
     selected_slot->difficulty = static_cast<signed char>(setup->difficulty);
     selected_slot->stage = setup->stage;
     selected_slot->bgm_id = setup->bgm_id;
-    selected_slot->seed = setup->seed_48;
+    selected_slot->seed = setup->seed;
     last_recorded_slot_index = slot > last_recorded_slot_index ? slot : last_recorded_slot_index;
 }
 
@@ -58,7 +58,7 @@ void ReplayStorage::load_setup_slot(signed char slot, MatchSetup *setup)
     storage->playback_slot_index = slot;
     storage->selected_slot = selected;
     for (int side = 0; side < 2; ++side) {
-        setup->sides[side].character_key_00 = storage->selected_slot->character_keys[side];
+        setup->sides[side].character_key = storage->selected_slot->character_keys[side];
         setup->sides[side].palette = storage->selected_slot->palettes[side];
         setup->sides[side].deck = storage->selected_slot->decks[side];
         setup->sides[side].player_index = storage->selected_slot->player_indices[side];
@@ -76,7 +76,7 @@ void ReplayStorage::load_setup_slot(signed char slot, MatchSetup *setup)
     setup->difficulty = storage->selected_slot->difficulty;
     setup->stage = storage->selected_slot->stage;
     setup->bgm_id = storage->selected_slot->bgm_id;
-    setup->seed_48 = storage->selected_slot->seed;
+    setup->seed = storage->selected_slot->seed;
 }
 
 static inline void rebind_link(

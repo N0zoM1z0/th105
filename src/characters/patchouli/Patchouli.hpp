@@ -6,7 +6,7 @@
 class Patchouli : public th105::CharacterEx {
 public:
     explicit Patchouli(const th105::MatchSetup::Side *setup);
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
     virtual void initialize_battle_state();
     virtual void dispatch_input();
@@ -30,10 +30,9 @@ public:
     short story_target_respawn_ticks; // -1 after the target is issued.
     short story_ring_cooldown_ticks;
     short story_lattice_tick;
-    short unknown_7ac;
+    short unused_reset_word;
     short story_lattice_ring;
     short linked_shot_redirect_ticks;
-    unsigned char unknown_7b2[2];
     float skill_pushback_speed;
     __forceinline void aim(float low,float high);
     __forceinline void air_fan_motion();

@@ -75,6 +75,17 @@ PATTERNS = {
 # Decimal indices of a recorded protocol (renderer group 10, draw mode 9)
 # are names, not offsets.
 PROTOCOL_INDEX = re.compile(r"_(?:group|mode|layer|stage|opcode|command)_?\d+$|_[23]d$")
+# Overlays the exact build needs. Each has a comment at its declaration and is
+# listed separately rather than counted.
+JUSTIFIED = {
+    "AyaObjectSpawnWordCallView": "action 811 keeps its own call signature; the shared one reverses two loads",
+    "ReimuObjectOwnerSpawnView": "the typed call reschedules action 869's x87 heading update",
+    "PatGroupDequeReadView": "reads the deque fields that the inlined checked iterator read",
+}
+# Names taken from the Windows SDK or standard library, and the 16.16 fixed-point format.
+SDK_NAMES = re.compile(r"data[1-4]|\w*_buffer8|native_handle|Fixed16_16")
+# The name of a compile-time layout assertion describes the offset it checks.
+ASSERT_NAME = re.compile(r"(typedef\s+char\s+)(\w+)(?=\s*\[)")
 COMMENT = re.compile(r"//.*?$|/\*.*?\*/|\"(?:\\.|[^\"\\\n])*\"", re.DOTALL | re.MULTILINE)
 
 
@@ -96,8 +107,9 @@ def main() -> int:
     base = (ROOT / args.path).resolve()
     files = [base] if base.is_file() else sorted(p for p in base.rglob("*") if p.suffix in (".cpp", ".hpp", ".h", ".inl", ".inc"))
     findings: list[dict] = []
+    justified: Counter = Counter()
     for path in files:
-        text = strip_comments(path.read_text(errors="replace"))
+        text = ASSERT_NAME.sub(r"\1assertion", strip_comments(path.read_text(errors="replace")))
         for category in selected:
             pattern = PATTERNS.get(category)
             if pattern is None:
@@ -105,6 +117,11 @@ def main() -> int:
             for match in pattern.finditer(text):
                 if category == "offset-suffix" and (PROTOCOL_INDEX.search(match.group(0))
                                                     or match.group(0).isupper()):  # SDK constants (VK_OEM_102)
+                    continue
+                if SDK_NAMES.fullmatch(match.group(0)):
+                    continue
+                if match.group(0) in JUSTIFIED:
+                    justified[match.group(0)] += 1
                     continue
                 findings.append({"category": category, "path": str(path.relative_to(ROOT)),
                                  "line": text.count("\n", 0, match.start()) + 1, "match": match.group(0)[:80]})
@@ -121,11 +138,14 @@ def main() -> int:
     distinct = {c: len({f["match"] for f in findings if f["category"] == c}) for c in selected}
     per_file = Counter(f["path"] for f in findings if f["category"] != "link-binding")
     if args.json:
-        print(json.dumps({"totals": totals, "distinct": distinct, "findings": findings}, indent=1))
+        print(json.dumps({"totals": totals, "distinct": distinct, "findings": findings,
+                          "justified": justified}, indent=1))
         return 0
     print(f"{len(files)} source files")
     for category in selected:
         print(f"{category:18} {totals.get(category, 0):6} occurrences  {distinct.get(category, 0):5} distinct")
+    for name, count in sorted(justified.items()):
+        print(f"justified          {count:6} {name}: {JUSTIFIED[name]}")
     print(f"\ntop {args.top} files")
     for path, count in per_file.most_common(args.top):
         print(f"{count:6}  {path}")

@@ -8,7 +8,7 @@ class Udonge;
 class UdongeObject : public CharacterObjectEx<Udonge, UdongeObject> {
 public:
     __forceinline UdongeObject() {}
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
 };
 

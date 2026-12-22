@@ -5,7 +5,6 @@
 #include "assets/TextFontOwner.hpp"
 #include "ui/select/UiSelectionState.hpp"
 #include "ui/scene/Title.hpp"
-#include "ui/design/UiPrimitives.hpp"
 
 #include "input/InputManager.hpp"
 
@@ -25,7 +24,7 @@ bool __cdecl initialize_profile_ui(CInputManager *input)
 {
     g_active_menu_input = input;
 
-    TextFontConfig128 config;
+    TextFontConfig config;
     config.set_face(profile_ui_effect_label);
     config.height = 14;
     config.weight = 300;

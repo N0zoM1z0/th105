@@ -2,7 +2,7 @@
 
 #include "platform/BattleThreadHandle.hpp"
 
-#include "../engine/CriticalSectionWrapper.hpp"
+#include "../engine/CCriticalSection.hpp"
 
 #include <list>
 
@@ -17,7 +17,7 @@ struct AudioSchedulerState {
     AudioSchedulerState();
     ~AudioSchedulerState();
 
-    CriticalSectionWrapper listener_lock;
+    CCriticalSection listener_lock;
     BattleThreadHandle thread;
     int tick_wait_ms;
     int next_wait_adjustment_ms;

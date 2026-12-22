@@ -139,7 +139,7 @@ def render_replay(source, target, symbols, functions, owner, ledger):
     calls = {unique_symbol(symbols, name, owner): (name, va) for name, va in (
         ("?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z", 0x4063D0),
         ("?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z", 0x406360),
-        ("?lookup_token@CHandleManager4@th105@@QAEPAPAXI@Z", 0x417800),
+        ("?lookup_token@TextureHandleManager@th105@@QAEPAPAXI@Z", 0x417800),
         ("?bind_texture@TitleResourceManager@th105@@QAEXUDesignTextureHandle@2@H@Z", 0x404DF0),
     )}
     def span(pe):
@@ -296,7 +296,7 @@ def token_lookup(source, target, symbols, functions, owner, read):
     from linked_lifecycle import cleanup_eh
     from workflow_manifest import load_manifest
 
-    lookup = "?lookup_token@CHandleManager4@th105@@QAEPAPAXI@Z"
+    lookup = "?lookup_token@TextureHandleManager@th105@@QAEPAPAXI@Z"
     release = "??1ScopedTextureManagerLock@th105@@QAE@XZ"
     calls = {unique_symbol(symbols, name, file): (name, address) for name, file, address in (
         (release, owner, 0x401870),

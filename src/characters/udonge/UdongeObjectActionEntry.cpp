@@ -239,11 +239,11 @@ void UdongeObject::finalize_action()
 
     case 820:
         attack_state.skill_index = 2;
-        goto entry_820_821;
+        goto select_skill_sequence;
 
     case 821:
         attack_state.skill_index = 6;
-    entry_820_821:
+    select_skill_sequence:
         SELECT();
         if (sequence_index == 3) {
             input_scale = spawn_params[0]-static_cast<double>(0.3f);
@@ -711,7 +711,7 @@ void UdongeObject::finalize_action()
     }
 
     case 980:
-        continue_action_980();
+        start_common_particle();
         return;
 
     case 998:

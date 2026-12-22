@@ -9,4 +9,4 @@ min_nonreloc_bytes = 24
 [[anchors]]
 address = "0x00460C90"
 size = 311
-symbol = "??0PatRecord88@th105@@QAE@ABV01@@Z"
+symbol = "??0CharacterFrameData@th105@@QAE@ABV01@@Z"

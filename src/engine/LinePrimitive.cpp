@@ -1,11 +1,11 @@
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 #include "ui/scene/Title.hpp"
 namespace th105 {
 struct LineVertex { float x, y, z, rhw; unsigned color; };
 typedef char LineVertexSize[sizeof(LineVertex) == 20 ? 1 : -1];
 // Preserve the observed single-precision subtraction/store graph.
 #pragma fenv_access(on)
-int RenderModeManager::draw_line(float x1, float y1, float x2, float y2, unsigned color)
+int CRenderer::draw_line(float x1, float y1, float x2, float y2, unsigned color)
 {
     LineVertex vertices[2];
     vertices[0].x = x1 - 0.5f;

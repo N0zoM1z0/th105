@@ -1,4 +1,4 @@
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 #include "ui/scene/Title.hpp"
 
 namespace th105 {
@@ -24,7 +24,7 @@ __forceinline const void *vertex_stream_data(RectangleStrip strip)
 
 // Keep each coordinate subtraction and its final float store distinct.
 #pragma fenv_access(on)
-int RenderModeManager::draw_rect(
+int CRenderer::draw_rect(
     float left, float top, float right, float bottom,
     unsigned color, unsigned char filled)
 {

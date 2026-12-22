@@ -15,8 +15,8 @@ from workflow_manifest import load_manifest
 ROOT=Path(__file__).resolve().parents[1]
 ANCHORS=ROOT/'config/linked-endpoint-allocator-origin-anchors.toml'
 UNIT='exact-first-network-rejection'
-SYMBOL='?allocate@?$allocator@UNetworkReceiveAddress16@th105@@@std@@QAEPAUNetworkReceiveAddress16@th105@@I@Z'
-GROWTH_PREFIX='?_Insert_n@?$vector@UNetworkReceiveAddress16@th105@@'
+SYMBOL='?allocate@?$allocator@UNetworkSocketAddress@th105@@@std@@QAEPAUNetworkSocketAddress@th105@@I@Z'
+GROWTH_PREFIX='?_Insert_n@?$vector@UNetworkSocketAddress@th105@@'
 CALLS={
  '??2@YAPAXI@Z':('libcmt:new.obj',0x689dcb),
  '??0exception@std@@QAE@ABQBD@Z':('libcmt:stdexcpt.obj',0x689f1c),

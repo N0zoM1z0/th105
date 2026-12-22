@@ -8,7 +8,7 @@ namespace th105 {
 
 // A fighter pose with a borrowed PAT frame and an optional hit reload for the phantom.
 struct YoumuObjectRecord {
-    PatRecord88 *frame;
+    CharacterFrameData *frame;
     float position_x;
     float position_y;
     float center_x;

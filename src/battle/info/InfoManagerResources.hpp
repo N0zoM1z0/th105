@@ -71,21 +71,20 @@ typedef char PlayerInfoPanel_card_rows_layout[
     offsetof(PlayerInfoPanel, card_ready_glows) == 0xd8 ? 1 : -1];
 
 struct StoryOpponentPanel {
-    unsigned char reserved_00[8];
+    unsigned char unused_head[8];
     int shown_health;
     int shown_trail;
     float countdown_seconds;
     unsigned char countdown_alpha;
-    unsigned char reserved_15[3];
     InfoEffectManager *effects;
     Character *opponent;
     ::CDesignObjectBase *health_bar;
     ::CDesignObjectBase *trail_bar;
-    unsigned char unrecovered_28[0x48];
+    unsigned char unused_objects[0x48];
     ::CDesignObjectBase *countdown_number;
     ::CDesignObjectBase *secondary_countdown_number;
     ::CDesignObjectBase *countdown_companion;
-    ::CDesignObjectBase *control_121;
+    ::CDesignObjectBase *unused_upper_control;
 
     void initialize_story(CDesignBase *upper, CDesignBase *lower,
                           InfoEffectManager *effect_manager);
@@ -107,6 +106,6 @@ typedef char StoryOpponentPanelLayout[
     offsetof(StoryOpponentPanel, countdown_number) == 0x70 &&
     offsetof(StoryOpponentPanel, secondary_countdown_number) == 0x74 &&
     offsetof(StoryOpponentPanel, countdown_companion) == 0x78 &&
-    offsetof(StoryOpponentPanel, control_121) == 0x7c ? 1 : -1];
+    offsetof(StoryOpponentPanel, unused_upper_control) == 0x7c ? 1 : -1];
 
 } // namespace th105

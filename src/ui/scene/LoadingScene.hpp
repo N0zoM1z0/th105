@@ -13,10 +13,10 @@ public:
     virtual bool render();
 
     th105::DesignTextureHandle texture;
-    CSprite sprite_08;
-    unsigned char reserved_9c[8];
+    CSprite sprite;
+    unsigned char unused_before_queue[8];
     std::deque<unsigned char> queue;
-    unsigned short timer_b8;
+    unsigned short frame;
 };
 
 class CLoadingSV : public CLoading {
@@ -32,7 +32,7 @@ public:
 };
 
 typedef char LoadingQueueOffset[offsetof(CLoading, queue) == 0xa4 ? 1 : -1];
-typedef char LoadingTimerOffset[offsetof(CLoading, timer_b8) == 0xb8 ? 1 : -1];
+typedef char LoadingTimerOffset[offsetof(CLoading, frame) == 0xb8 ? 1 : -1];
 typedef char LoadingExtent[sizeof(CLoading) == 0xbc ? 1 : -1];
 typedef char LoadingServerExtent[sizeof(CLoadingSV) == sizeof(CLoading) ? 1 : -1];
 typedef char LoadingClientExtent[sizeof(CLoadingCL) == sizeof(CLoading) ? 1 : -1];

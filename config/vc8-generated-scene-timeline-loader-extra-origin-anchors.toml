@@ -16,4 +16,4 @@ symbol = "?push_back@?$deque@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@@std@@QA
 [[anchors]]
 address = "0x004519E0"
 size = 107
-symbol = "?insert@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th105@@@std@@$00@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th105@@@std@@$00@std@@@std@@_N@2@ABUSceneInterpolationEntry24@th105@@@Z"
+symbol = "?insert@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry@th105@@@std@@$00@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry@th105@@@std@@$00@std@@@std@@_N@2@ABUSceneInterpolationEntry@th105@@@Z"

@@ -480,7 +480,7 @@ void AyaObject::finalize_action()
     }
 
     case 980:
-        continue_action_980();
+        start_common_particle();
         return;
 
     case 990:

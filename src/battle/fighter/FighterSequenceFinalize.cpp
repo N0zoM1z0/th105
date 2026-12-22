@@ -18,8 +18,8 @@ void Character::set_story_card_banner(int hold_frames)
         }
 
         get_score_data()->record_story_card_attempt(
-            attack_state.opponent->character_key_330,
-            character_key_330,
+            attack_state.opponent->character_key,
+            character_key,
             (&hand[0])->record_id);
         cut_in.start();
     }

@@ -23,13 +23,13 @@ void CharacterEx::initialize_battle_state()
     policy_y = 0.0f;
     control_delay = 0;
     policy_scale = 0.0f;
-    control_word_0 = 0;
+    cpu_combo_roll = 0;
     control_phase = 0;
     control_step = 0;
     control_count = 0;
-    control_word_2 = 0;
-    word_772 = 0;
-    word_774 = 0;
+    unused_cpu_word = 0;
+    unused_reset_pair[0] = 0;
+    unused_reset_pair[1] = 0;
     default_center_x = 0;
     default_center_y = 0;
     skill_and_card_lock_frames = 0;
@@ -44,7 +44,7 @@ void CharacterEx::initialize_battle_state()
     skill_cancel_blocked_4 = 0;
     seal_aura_active = 0;
     opponent_in_spell_action = 0;
-    flag_776 = 0;
+    story_pose_exit_requested = 0;
     weather_card_drain_active = 0;
     seal_aura_period = 0;
     seal_aura_duration = 0;
@@ -53,10 +53,10 @@ void CharacterEx::initialize_battle_state()
     learned_skill_levels[2] = 0;
     learned_skill_levels[3] = 0;
     story_effect_cues = 0;
-    dword_790 = 0;
-    dword_794 = 0;
-    dword_798 = 0;
-    word_79c = 0;
+    unused_reset_values[0] = 0;
+    unused_reset_values[1] = 0;
+    unused_reset_values[2] = 0;
+    unused_reset_tail = 0;
 }
 
 } // namespace th105

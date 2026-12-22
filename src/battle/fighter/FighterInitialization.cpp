@@ -27,7 +27,7 @@ typedef char FighterSequenceDeque_size[
     sizeof(FighterSequenceDeque) == 0x14 ? 1 : -1];
 typedef char FighterDrawQueueCount_offset[
     offsetof(Character, spell_deck) + offsetof(SpellDeck, draw_queue) +
-        offsetof(ShortDeque8, live_count) == 0x534 ? 1 : -1];
+        offsetof(ShortDequeLayout, live_count) == 0x534 ? 1 : -1];
 
 __forceinline FighterSequenceSlot *checked_front_sequence_slot(
     FighterSequenceDeque *controller)
@@ -73,7 +73,7 @@ void __fastcall reset_input_history(Character *fighter)
     packed |= fighter->input_horizontal < 0;
 
     const short sample = packed;
-    fighter->history_710.assign(FIGHTER_INPUT_HISTORY_SAMPLES, sample);
+    fighter->input_history.assign(FIGHTER_INPUT_HISTORY_SAMPLES, sample);
 }
 
 void Character::initialize_battle_state()
@@ -108,7 +108,7 @@ void Character::initialize_battle_state()
     velocity_x = 0.0f;
     velocity_y = 0.0f;
     body_overlap_x = 0.0f;
-    unknown_float_6a8 = 0.0f;
+    unread_cleared_offset = 0.0f;
     outgoing_push_x = 0.0f;
     attack_state.hit_velocity_x = 0.0f;
     attack_state.hit_velocity_y = 0.0f;
@@ -138,7 +138,7 @@ void Character::initialize_battle_state()
     contact_was_nonprojectile = 0;
     carry_dash_momentum = 0;
     air_action_count = 0;
-    byte_480 = 0;
+    unread_airborne_latch = 0;
     healing_card_frames = 0;
     card_gauge = 0;
     max_spirit = FullSpiritCapacity;
@@ -181,11 +181,11 @@ void Character::initialize_battle_state()
     primary_command_flags = 0;
     secondary_command_flags = 0;
     stage_projection_enabled = 1;
-    field_688 = 0;
+    unused_render_flag = 0;
     render_countdown = 0;
     story_card_damage_threshold = 0;
     story_card_damage_remaining = 0;
-    byte_654 = 0;
+    unread_story_flag = 0;
     story_spell_result_eligible = 0;
     story_time_remaining_frames = -1;
 

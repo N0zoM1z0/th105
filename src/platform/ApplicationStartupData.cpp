@@ -62,6 +62,6 @@ ModulePathText g_module_path_text;
 HWND__ *g_main_window;
 HINSTANCE__ *g_bootstrap_instance;
 PaletteDecodeMode g_bootstrap_mode;
-ControlMouseState20 g_control_mouse_state;
+ControlMouseState g_control_mouse_state;
 
 } // namespace th105

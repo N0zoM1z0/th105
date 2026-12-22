@@ -12,8 +12,8 @@ extern template __declspec(noinline) std::string &std::string::assign(const char
 namespace th105 {
 void CFileList::finalize()
 {
- TextFontOwner194 owner;
- TextFontConfig128 config;
+ TextFontOwner owner;
+ TextFontConfig config;
  strcpy_s(config.face_name,256,profile_ui_effect_label);
  config.height=14;
  config.weight=300;

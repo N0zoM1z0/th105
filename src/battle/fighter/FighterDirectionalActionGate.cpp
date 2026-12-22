@@ -4,7 +4,7 @@
 
 namespace th105 {
 
-unsigned char Character::try_dispatch_directional_action_208_210(
+unsigned char Character::try_directional_high_jump(
     int option)
 {
     if (weather != WEATHER_WIND_AND_RAIN || weather_seal_time != 0)

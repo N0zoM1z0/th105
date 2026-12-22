@@ -27,7 +27,7 @@ public:
     virtual void render_offset(float, float);
     virtual void render();
     virtual void set_render_parameters(unsigned int, unsigned int, float);
-    CSprite sprite_18;
+    CSprite sprite;
 };
 
 class CDesignGage : public CDesignObjectBase {
@@ -61,6 +61,6 @@ typedef char DesignObjectEnabled[offsetof(CDesignObjectBase, enabled) == 0x14 ? 
 typedef char DesignSpriteSize[sizeof(CDesignSprite) == 0xac ? 1 : -1];
 typedef char DesignGageSize[sizeof(CDesignGage) == 0xbc ? 1 : -1];
 typedef char DesignNumberSize[sizeof(CDesignNumber) == 0xe4 ? 1 : -1];
-typedef char DesignSpriteMember[offsetof(CDesignSprite, sprite_18) == 0x18 ? 1 : -1];
+typedef char DesignSpriteMember[offsetof(CDesignSprite, sprite) == 0x18 ? 1 : -1];
 typedef char DesignGageMember[offsetof(CDesignGage, gauge) == 0x18 ? 1 : -1];
 typedef char DesignNumberMember[offsetof(CDesignNumber, number) == 0x18 ? 1 : -1];

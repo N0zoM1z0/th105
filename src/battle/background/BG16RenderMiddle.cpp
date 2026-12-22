@@ -1,12 +1,12 @@
 #include "battle/background/BackgroundDerived.hpp"
 #include "battle/BattleCamera.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 namespace th105 {
 extern float __cdecl lookup_orientation_sine(int angle);
 
 void BG16::render_middle()
 {
-    g_render_mode_manager.set_blend_mode(RenderBlendAdditive);
+    g_renderer.set_blend_mode(RenderBlendAdditive);
 
     detail_sprites[0].reset_transform();
     detail_sprites[0].rotate_xyz(
@@ -38,7 +38,7 @@ void BG16::render_middle()
     g_battle_camera.place_background_sprite(&detail_sprites[1], 1.0f, 1.0f);
     detail_sprites[1].finalize_render();
 
-    g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
+    g_renderer.set_sampler_filter(D3DFilterLinear);
 
     float x_positions[4];
     float y_positions[4];
@@ -68,7 +68,7 @@ void BG16::render_middle()
         detail_sprites[3].finalize_render();
     }
 
-    g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
-    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
+    g_renderer.set_sampler_filter(D3DFilterPoint);
+    g_renderer.set_blend_mode(RenderBlendAlpha);
 }
 }

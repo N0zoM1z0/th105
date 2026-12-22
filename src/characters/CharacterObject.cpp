@@ -9,7 +9,7 @@ CharacterObject::CharacterObject()
     spawn_params = 0;
     secondary_renderer = 0;
     ignores_time_stop = 0;
-    field_346 = 0;
+    unused_constructor_word = 0;
     attack_state.health = 0;
     attack_state.max_health = 0;
 }

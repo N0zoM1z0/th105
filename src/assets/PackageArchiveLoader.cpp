@@ -21,10 +21,10 @@ static bool load_package_archive_impl(const char *path)
     if (file == reinterpret_cast<FileHandle>(-1))
         return false;
 
-    unsigned int archive_index = g_package_archive_store.names_1c.size();
-    g_package_archive_store.names_1c.push_back(std::string(path));
-    const unsigned int archive_count = g_package_archive_store.names_1c.size();
-    g_package_archive_store.count_38 = archive_count;
+    unsigned int archive_index = g_package_archive_store.names.size();
+    g_package_archive_store.names.push_back(std::string(path));
+    const unsigned int archive_count = g_package_archive_store.names.size();
+    g_package_archive_store.archive_count = archive_count;
 
     // The target ignores read statuses/counts and trusts the index metadata.
     unsigned short entry_count;

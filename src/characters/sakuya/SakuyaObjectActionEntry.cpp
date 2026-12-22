@@ -1,6 +1,5 @@
 #include "characters/RosterObjectPools.hpp"
 #include "SakuyaObjectActionEntry.hpp"
-#include "characters/CharacterObjectRuntime.hpp"
 #include "characters/RosterFighters.hpp"
 
 using namespace th105;
@@ -331,7 +330,7 @@ void SakuyaObject::finalize_action()
         if (sequence_index==3) { ignores_time_stop=1; rotation_z=spawn_params[0]; }
         return;
     }
-    case 980: continue_action_980(); return;
+    case 980: start_common_particle(); return;
     case 998: return;
     case 999:
         select_sequence(static_cast<int>(spawn_params[2]));

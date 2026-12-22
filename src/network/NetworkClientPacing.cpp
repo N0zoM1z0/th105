@@ -39,7 +39,7 @@ bool CNetworkClient::advance_frame()
         return false;
     }
     input_lock.enter();
-    int queued = static_cast<int>(endpoints[0].queue_068.size());
+    int queued = static_cast<int>(endpoints[0].delayed_inputs.size());
     input_lock.leave();
     if (queued) {
         if (pacing) {

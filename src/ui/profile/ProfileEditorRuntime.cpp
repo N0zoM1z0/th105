@@ -4,7 +4,7 @@
 
 namespace th105 {
 
-void ProfileEditor168::initialize(TextFontOwner194 *text_font, int byte_limit)
+void ProfileEditor::initialize(TextFontOwner *text_font, int byte_limit)
 {
     font = text_font;
     configured_byte_limit = byte_limit;
@@ -16,12 +16,12 @@ void ProfileEditor168::initialize(TextFontOwner194 *text_font, int byte_limit)
     // member access folds it into the displacements at 0x00427C00.
     const unsigned char *settings = reinterpret_cast<const unsigned char *>(font);
     cell_size = *reinterpret_cast<const int *>(settings +
-        offsetof(TextFontOwner194, config) + offsetof(TextFontConfig128, height));
-    settings += offsetof(TextFontOwner194, config);
-    atlas_x = *reinterpret_cast<const int *>(settings + offsetof(TextFontConfig128, origin_x))
-        + settings[offsetof(TextFontConfig128, outline)];
-    atlas_y = *reinterpret_cast<const int *>(settings + offsetof(TextFontConfig128, origin_y))
-        + settings[offsetof(TextFontConfig128, outline)];
+        offsetof(TextFontOwner, config) + offsetof(TextFontConfig, height));
+    settings += offsetof(TextFontOwner, config);
+    atlas_x = *reinterpret_cast<const int *>(settings + offsetof(TextFontConfig, origin_x))
+        + settings[offsetof(TextFontConfig, outline)];
+    atlas_y = *reinterpret_cast<const int *>(settings + offsetof(TextFontConfig, origin_y))
+        + settings[offsetof(TextFontConfig, outline)];
     caret_blink_tick = 0;
 }
 

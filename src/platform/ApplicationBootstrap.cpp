@@ -37,17 +37,17 @@ extern const char sound_error_title[], sound_create_error[], sound_initialize_er
 extern const char sound_cooperative_error[], sound_buffer_error[], sound_listener_error[];
 extern const Guid sound_class_id, sound_interface_id, sound_listener_id;
 void __cdecl mt19937_seed_u32(unsigned);
-bool initialize_render_mode_manager();
+bool initialize_renderer();
 unsigned char initialize_gamepad_devices();
 void __cdecl initialize_ime_window_state();
 extern "C" unsigned long __stdcall bootstrap_control_thread(void *);
 extern "C" unsigned long __stdcall bootstrap_graphics_thread(void *);
 extern "C" unsigned long __stdcall bootstrap_scene_thread(void *);
 
-struct BootstrapRect16 { long left, top, right, bottom; };
-struct BootstrapWindowInfo60 {
+struct BootstrapRect { long left, top, right, bottom; };
+struct BootstrapWindowInfo {
     unsigned size;
-    BootstrapRect16 window, client;
+    BootstrapRect window, client;
     unsigned style, extended_style, status, border_x, border_y;
     unsigned short window_type, creator_version;
 };
@@ -70,9 +70,9 @@ struct BootstrapDirect3D9 : D3DUnknown {
 };
 extern "C" BootstrapDirect3D9 *__stdcall Direct3DCreate9(unsigned);
 
-struct BootstrapSoundCaps96 { unsigned size; unsigned fields[23]; };
+struct BootstrapSoundCaps { unsigned size; unsigned fields[23]; };
 struct BootstrapDirectSound8 : DirectSound8 {
-    virtual HResult __stdcall get_caps(BootstrapSoundCaps96 *) = 0;
+    virtual HResult __stdcall get_caps(BootstrapSoundCaps *) = 0;
     virtual HResult __stdcall duplicate_buffer(DirectSoundBuffer *, DirectSoundBuffer **) = 0;
     virtual HResult __stdcall set_cooperative_level(void *, ULong) = 0;
     virtual HResult __stdcall compact() = 0;
@@ -86,36 +86,36 @@ static void __stdcall initialize_window_paths(HINSTANCE__ *instance, HWND__ *win
 static bool __stdcall initialize_graphics(HWND__ *window, int width, int height, bool vsync_enabled);
 static bool __stdcall initialize_audio(HWND__ *window, BootstrapAudioOptions flags);
 
-bool ApplicationState::initialize(const ApplicationStartupOptions *options)
+bool ApplicationState::initialize(const ApplicationStartupOptions *startup)
 {
-    options_08 = *options;
-    void *const window = options_08.window_00;
-    void *const instance = options_08.instance_04;
-    window_00 = window;
-    instance_04 = instance;
-    const bool mode = options_08.flag_27 != 0;
+    options = *startup;
+    void *const startup_window = options.window;
+    void *const startup_instance = options.instance;
+    window = startup_window;
+    instance = startup_instance;
+    const bool mode = options.encoded_assets != 0;
     memcpy(&g_bootstrap_mode.encoded, &mode, sizeof(mode));
-    manager = static_cast<CSceneManager *>(options_08.application_callbacks);
-    fade = static_cast<CFade *>(options_08.secondary_callbacks);
+    manager = static_cast<CSceneManager *>(options.application_callbacks);
+    fade = static_cast<CFade *>(options.secondary_callbacks);
     timeBeginPeriod(1);
     mt19937_seed_u32(timeGetTime());
     if (CoInitialize(0) < 0)
         return false;
-    initialize_window_paths(static_cast<HINSTANCE__ *>(instance_04), static_cast<HWND__ *>(window_00));
-    if (!options_08.cursor_visible)
+    initialize_window_paths(static_cast<HINSTANCE__ *>(instance), static_cast<HWND__ *>(window));
+    if (!options.cursor_visible)
         ShowCursor(0);
     running = true;
-    if (options_08.graphics_enabled) {
-        if (!initialize_graphics(static_cast<HWND__ *>(window_00),
-                options_08.requested_back_buffer_width, options_08.requested_back_buffer_height,
-                options_08.vsync_enabled))
+    if (options.graphics_enabled) {
+        if (!initialize_graphics(static_cast<HWND__ *>(window),
+                options.requested_back_buffer_width, options.requested_back_buffer_height,
+                options.vsync_enabled))
             return false;
         graphics.start(bootstrap_graphics_thread, 0);
         graphics.set_priority(-15);
-        initialize_render_mode_manager();
+        initialize_renderer();
     }
-    if (options_08.input_enabled) {
-        if (!initialize_direct_input(static_cast<HWND__ *>(window_00), static_cast<HINSTANCE__ *>(instance_04)))
+    if (options.input_enabled) {
+        if (!initialize_direct_input(static_cast<HWND__ *>(window), static_cast<HINSTANCE__ *>(instance)))
             return false;
         if (!initialize_keyboard_device())
             return false;
@@ -123,17 +123,17 @@ bool ApplicationState::initialize(const ApplicationStartupOptions *options)
             return false;
         initialize_mouse_device();
     }
-    if (options_08.audio_enabled) {
-        if (!initialize_audio(static_cast<HWND__ *>(window_00), options_08.audio_option))
+    if (options.audio_enabled) {
+        if (!initialize_audio(static_cast<HWND__ *>(window), options.audio_option))
             return false;
     }
-    if (options_08.ime_enabled)
+    if (options.ime_enabled)
         initialize_ime_window_state();
     timestamp = timeGetTime();
     manager->initialize();
     if (fade)
         fade->initialize();
-    requested_scene_id = options_08.initial_state;
+    requested_scene_id = options.initial_state;
     active_scene = pending_scene = 0;
     active_scene_id = -1;
     pending_scene = manager->create_scene(requested_scene_id);
@@ -177,9 +177,9 @@ static bool __stdcall initialize_graphics(HWND__ *window, int width, int height,
     } else {
         struct __declspec(align(16)) ClientAreaQuery {
             long width;
-            BootstrapWindowInfo60 info;
+            BootstrapWindowInfo info;
         } client;
-        BootstrapWindowInfo60 &info = client.info;
+        BootstrapWindowInfo &info = client.info;
         memset(&info, 0, sizeof(info));
         GetWindowInfo(window, &info);
         client.width = info.client.right - info.client.left;
@@ -219,7 +219,7 @@ static bool __stdcall initialize_graphics(HWND__ *window, int width, int height,
 
 static bool __stdcall initialize_audio(HWND__ *window, BootstrapAudioOptions flags)
 {
-    BootstrapSoundCaps96 caps;
+    BootstrapSoundCaps caps;
     if (CoCreateInstance(sound_class_id, 0, 3, sound_interface_id,
             reinterpret_cast<void **>(&g_direct_sound_globals.direct_sound)) < 0) {
         MessageBoxA(0, sound_create_error, sound_error_title, 0);
@@ -258,8 +258,8 @@ static bool __stdcall initialize_audio(HWND__ *window, BootstrapAudioOptions fla
     return true;
 }
 
-typedef char BootstrapWindowInfoSize[sizeof(BootstrapWindowInfo60) == 60 ? 1 : -1];
-typedef char BootstrapSoundCapsSize[sizeof(BootstrapSoundCaps96) == 96 ? 1 : -1];
+typedef char BootstrapWindowInfoSize[sizeof(BootstrapWindowInfo) == 60 ? 1 : -1];
+typedef char BootstrapSoundCapsSize[sizeof(BootstrapSoundCaps) == 96 ? 1 : -1];
 typedef char BootstrapRunningOffset[offsetof(ApplicationState, running) == 0x4c ? 1 : -1];
 typedef char BootstrapManagerOffset[offsetof(ApplicationState, manager) == 0x74 ? 1 : -1];
 typedef char BootstrapRequestedStateOffset[offsetof(ApplicationState, requested_scene_id) == 0xb0 ? 1 : -1];

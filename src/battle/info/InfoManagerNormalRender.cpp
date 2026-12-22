@@ -3,11 +3,10 @@
 #include "battle/BattleManagerBase.hpp"
 #include "battle/collision/Collision.hpp"
 #include "battle/info/InfoManager.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 #include "input/InputSelection.hpp"
 #include "network/NetworkOwners.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"
-#include "ui/design/UiPrimitives.hpp"
 
 #include <string>
 #include <string.h>
@@ -31,10 +30,10 @@ static __forceinline const char *network_profile_name(CNetworkBase *session)
 
 static const unsigned int UpperDesignBeforeLowerHud = 26;
 
-void CInfoManagerNormal::render_info()
+void CInfoManager::render_info()
 {
-    g_render_mode_manager.set_cull_mode(D3DCullNone);
-    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
+    g_renderer.set_cull_mode(D3DCullNone);
+    g_renderer.set_blend_mode(RenderBlendAlpha);
 
     const float shift = static_cast<float>(
         (1.0f - lookup_orientation_cosine(
@@ -73,7 +72,7 @@ void CInfoManagerNormal::render_info()
 
     InfoEffectManager *effect = &hud_effects;
     effect->render_effects_for_layer(2);
-    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
+    g_renderer.set_blend_mode(RenderBlendAlpha);
     combo_counters[0].render();
     combo_counters[1].render();
     records[0].render_hand(shift);
@@ -81,7 +80,7 @@ void CInfoManagerNormal::render_info()
     spell_banners[0].render();
     spell_banners[1].render();
     effect->render_effects_for_layer(1);
-    g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
+    g_renderer.set_blend_mode(RenderBlendAlpha);
     upper.render_offset(0.0f, negative_shift);
     effect->render_effects_for_layer(0);
 }

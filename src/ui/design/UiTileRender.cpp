@@ -1,5 +1,5 @@
 #include "Tile.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 #include "ui/scene/Title.hpp"
 
 #include <stddef.h>
@@ -18,15 +18,15 @@ using namespace th105;
 void CTile::render(float x, float y, int column, int row)
 {
     struct TileSamples { float first, second; } samples;
-    const float left = x - pivot_x_80 * scale_x - 0.5f;
+    const float left = x - pivot_x * scale_x - 0.5f;
     vertices[0].x = left;
-    const float top = y - pivot_y_84 * scale_y - 0.5f;
+    const float top = y - pivot_y * scale_y - 0.5f;
     vertices[0].y = top;
-    float right = texture_width_78 * scale_x + left;
+    float right = texture_width * scale_x + left;
     vertices[1].x = right;
     vertices[1].y = top;
     vertices[2].x = left;
-    const float bottom = texture_height_7c * scale_y + top;
+    const float bottom = texture_height * scale_y + top;
     vertices[2].y = bottom;
     vertices[3].y = bottom;
     vertices[3].x = right;
@@ -70,7 +70,7 @@ void CTile::render(float x, float y, int column, int row)
         vertices[3].y = y + (old_x - x) * sine + cosine * (old_y - y);
     }
 
-    unsigned handle = value_04;
+    unsigned handle = texture_handle;
     if (handle == 0) {
         g_d3d_backend.device->SetTexture(0, 0);
         g_title_resource_manager.cached_handles[0] = handle;
@@ -79,17 +79,17 @@ void CTile::render(float x, float y, int column, int row)
         g_d3d_backend.device->SetTexture(0, *texture);
         g_title_resource_manager.cached_handles[0] = handle;
     }
-    g_render_mode_manager.device->SetFVF(0x144);
-    g_render_mode_manager.device->DrawPrimitiveUP(
-        5, 2, vertices, sizeof(SpriteVertex28));
+    g_renderer.device->SetFVF(0x144);
+    g_renderer.device->DrawPrimitiveUP(
+        5, 2, vertices, sizeof(SpriteVertex));
 }
 #pragma float_control(pop)
 
-typedef char SpriteVertex28Size[sizeof(SpriteVertex28) == 0x1c ? 1 : -1];
+typedef char SpriteVertexSize[sizeof(SpriteVertex) == 0x1c ? 1 : -1];
 typedef char CTileSize[sizeof(CTile) == 0xa4 ? 1 : -1];
 typedef char UiTileRenderVerticesOffset[
     offsetof(CTile, vertices) == 0x08 ? 1 : -1];
 typedef char UiTileRenderPivotOffset[
-    offsetof(CTile, pivot_x_80) == 0x80 ? 1 : -1];
+    offsetof(CTile, pivot_x) == 0x80 ? 1 : -1];
 typedef char UiTileRenderUvStepOffset[
     offsetof(CTile, u_step) == 0x9c ? 1 : -1];

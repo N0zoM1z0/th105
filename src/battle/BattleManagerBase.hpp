@@ -22,7 +22,7 @@ struct CBattleManagerBase : ::Environment {
     CBattleManagerBase();
     virtual ~CBattleManagerBase();
     virtual void prepare_battle_setup(MatchSetup *setup) = 0;
-    virtual void slot_08();
+    virtual void on_runtime_reset();
     virtual int update_frame() = 0;
     virtual int run_pipeline_and_transition() = 0;
     virtual int run_reset_pipeline() = 0;
@@ -143,7 +143,7 @@ struct CBattleManagerBase : ::Environment {
     // Cleared before each HUD update, then set by the round-start cue.
     int round_start_request;
     Character *fighters[2];
-    unsigned char reserved_14[0x08];
+    unsigned char unused_after_fighters[0x08];
     // Running intersection bounds in collision coordinates.
     int overlap_left;
     int overlap_top;

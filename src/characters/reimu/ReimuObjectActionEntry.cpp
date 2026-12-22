@@ -4,7 +4,6 @@
 #include "battle/animation/AnimationSpriteState.hpp"
 #include "engine/AngleAtan2.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
-#include "characters/CharacterObjectRuntime.hpp"
 
 #include <stddef.h>
 #include "characters/RosterFighters.hpp"
@@ -553,7 +552,7 @@ zero_scales_angle_and_positive_sequence:
         center_y = 45.0f;
         return;
     case 980:
-        continue_action_980();
+        start_common_particle();
         return;
     case 998:
         rotation_z = 0.0f;

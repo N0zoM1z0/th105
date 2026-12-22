@@ -17,7 +17,7 @@ namespace th105 {
 
 } // namespace th105
 
-void PatchouliObject::update_slot_28()
+void PatchouliObject::update_action()
 {
     switch (current_action) {
     case 800:

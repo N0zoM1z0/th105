@@ -122,7 +122,7 @@ unsigned char Sakuya::handle_character_event(int event_code)
     }
 
     case 110:
-        goto action_796;
+        goto enter_exit_pose;
 
     case 113:
         announce_weather(WEATHER_CLOUDY);
@@ -130,7 +130,7 @@ unsigned char Sakuya::handle_character_event(int event_code)
 
     case 120:
         facing = 1;
-    action_796:
+    enter_exit_pose:
         set_action(796);
         return 0;
     }

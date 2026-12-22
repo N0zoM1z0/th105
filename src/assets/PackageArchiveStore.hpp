@@ -1,7 +1,7 @@
 #pragma once
 
 #include "PackageFileIndexNode.hpp"
-#include "engine/CriticalSectionWrapper.hpp"
+#include "engine/CCriticalSection.hpp"
 #include <map>
 #include <string>
 #include <vector>
@@ -18,20 +18,20 @@ struct PackageArchiveStore {
     PackageArchiveStore();
     ~PackageArchiveStore();
 
-    CriticalSectionWrapper critical;
-    PackageArchiveNames names_1c;
+    CCriticalSection critical;
+    PackageArchiveNames names;
     PackageEntryMap entries;
-    unsigned int count_38;
+    unsigned int archive_count;
 };
 
 extern PackageArchiveStore g_package_archive_store;
 
 typedef char PackageArchiveStoreSize[sizeof(PackageArchiveStore) == 0x3c ? 1 : -1];
 typedef char PackageArchiveNamesOffset[
-    offsetof(PackageArchiveStore, names_1c) == 0x1c ? 1 : -1];
+    offsetof(PackageArchiveStore, names) == 0x1c ? 1 : -1];
 typedef char PackageArchiveEntriesOffset[
     offsetof(PackageArchiveStore, entries) == 0x2c ? 1 : -1];
 typedef char PackageArchiveCountOffset[
-    offsetof(PackageArchiveStore, count_38) == 0x38 ? 1 : -1];
+    offsetof(PackageArchiveStore, archive_count) == 0x38 ? 1 : -1];
 
 } // namespace th105

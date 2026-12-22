@@ -36,15 +36,14 @@ struct ScoreData {
     ScoreData();
     bool contains_bgm_path(const char *path);
     void publish_bgm_path(const char *path);
-    bool load_42f6f0();
-    void persist_42d3f0();
-    void initialize_defaults_42ed70();
+    bool load();
+    void save();
+    void initialize_defaults();
     void refresh_story_progress();
     void record_story_clear(int scenario_id, int difficulty);
     bool grant_card_reward(int character_key, std::string *name_out);
 
     unsigned char initialized;
-    unsigned char unknown_01[3];
     unsigned story_progress_flags;
     unsigned char story_clear_difficulty_bits[20];
     unsigned char story_route_available[20];
@@ -53,8 +52,8 @@ struct ScoreData {
     std::set<unsigned> available_items;
     std::vector<int> available_story_route_ids;
     std::vector<int> reward_character_ids;
-    std::vector<int> auxiliary_indices_7c;
-    std::vector<int> auxiliary_indices_8c;
+    std::vector<int> unused_route_ids;
+    std::vector<int> unused_reward_ids;
     std::map<int, int> common_counts;
     std::map<int, int> character_counts[20];
     std::vector<StoryCardResultRecord> story_card_results[20];

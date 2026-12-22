@@ -30,11 +30,11 @@ CBitmapData::CBitmapData()
         offsetof(CBitmapData, height_pixels) == 0x0c &&
         offsetof(CBitmapData, row_stride_pixels) == 0x10 &&
         offsetof(CBitmapData, rle_byte_count) == 0x14 &&
-        offsetof(CBitmapData, indexed_palette_1555) == 0x18 &&
+        offsetof(CBitmapData, indexed_palette_argb1555) == 0x18 &&
         offsetof(CBitmapData, pixel_bytes) == 0x1c ? 1 : -1];
     pixel_format = th105::BitmapFormatAuto;
     pixel_bytes = 0;
-    indexed_palette_1555 = 0;
+    indexed_palette_argb1555 = 0;
     rle_byte_count = 0;
 }
 
@@ -94,7 +94,7 @@ bool CBitmapData::load_bitmap(const char *path)
     }
     if (pixel_format == BitmapArgb32 && source_bpp <= 24)
         pixel_format = BitmapRgb24;
-    if (pixel_format == BitmapIndexed8 && indexed_palette_1555 == 0)
+    if (pixel_format == BitmapIndexed8 && indexed_palette_argb1555 == 0)
         pixel_format = BitmapArgb1555;
 
     width_pixels = info->width;

@@ -32,7 +32,7 @@ CMenuSelect::CMenuSelect()
     } while (object_id < 180);
 
     initialize_profile_menu();
-    state_04 = 0;
+    step = 0;
     guides[0].load(5);
     guides[1].load(11);
     g_scene_mode = 22;
@@ -54,7 +54,7 @@ bool CMenuSelect::update()
         --count;
     } while (count != 0);
 
-    switch (state_04) {
+    switch (step) {
     case 0:
         return update_primary_selection();
     case 1:
@@ -66,7 +66,7 @@ bool CMenuSelect::update()
 
 void CMenuSelect::render()
 {
-    if (state_04 == 1) {
+    if (step == 1) {
         render_menu_list(true);
     } else {
         render_menu_list(false);

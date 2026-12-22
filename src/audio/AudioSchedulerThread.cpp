@@ -62,12 +62,12 @@ unsigned long __stdcall AudioScheduler_thread_main(void *)
             WaitForSingleObject(wait_event, g_audio_scheduler_state.tick_wait_ms + extra_wait_ms);
         }
 
-        EnterCriticalSection(&g_audio_scheduler_state.listener_lock.critical_section_04);
+        EnterCriticalSection(&g_audio_scheduler_state.listener_lock.native);
         std::list<void *>::const_iterator it = g_audio_scheduler_state.listener_events.begin();
         std::list<void *>::const_iterator end = g_audio_scheduler_state.listener_events.end();
         for (; it != end; ++it)
             SetEvent(*it);
-        LeaveCriticalSection(&g_audio_scheduler_state.listener_lock.critical_section_04);
+        LeaveCriticalSection(&g_audio_scheduler_state.listener_lock.native);
     }
     CloseHandle(wait_event);
     return 0;

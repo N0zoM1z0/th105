@@ -6,8 +6,8 @@ namespace th105 {
 
 void CScenarioData::configure(CInputManager *input)
 {
-    input_064 = input;
-    TextFontConfig128 *config = &dialogue_font_config;
+    this->input = input;
+    TextFontConfig *config = &dialogue_font_config;
     dialogue_window_argb = static_cast<int>(0x80000000u);
 
     config->gradient.top_red = 0xff;
@@ -24,7 +24,7 @@ void CScenarioData::configure(CInputManager *input)
 void CScenarioData::set_effect_color_bytes(
     unsigned char red, unsigned char green, unsigned char blue)
 {
-    TextFontConfig128 *config = &dialogue_font_config;
+    TextFontConfig *config = &dialogue_font_config;
     config->gradient.top_red = 0xff;
     config->gradient.top_green = 0xff;
     config->gradient.top_blue = 0xff;
@@ -53,7 +53,7 @@ void CScenarioData::reset_runtime_state()
         ScenarioTextEntryDC &entry = it->second;
         entry.slide_out_frames = 30;
         entry.slide_distance = 400;
-        entry.value_0c4 = 0;
+        entry.vertical_offset = 0;
         entry.unfocused_offset = 0;
         entry.visible = 0;
         entry.show_requested = 0;
@@ -65,7 +65,7 @@ void CScenarioData::reset_runtime_state()
     command_dispatch_paused = 0;
     dialogue_window_requested = 0;
     scenario_end_pending = 0;
-    state_50e = 0;
+    unread_reset_flag = 0;
     dialogue_page_reset_pending = 0;
     advance_without_input = 0;
     staff_roll_requested = 0;
@@ -94,16 +94,16 @@ void ScenarioTextEntryDC::render_dynamic()
         return;
 
     if (focused)
-        sprite_004.set_color(0xffffffffu);
+        sprite.set_color(0xffffffffu);
     else
-        sprite_004.set_color(0x80ffffffu);
+        sprite.set_color(0x80ffffffu);
 
-    sprite_004.render(
+    sprite.render(
         static_cast<float>(
             static_cast<double>(base_x) -
             ((1.0 - lookup_orientation_cosine(3 * slide_out_frames)) *
                  slide_distance + unfocused_offset) * facing),
-        static_cast<float>(value_0c4 + base_y + unfocused_offset));
+        static_cast<float>(vertical_offset + base_y + unfocused_offset));
 }
 
 } // namespace th105

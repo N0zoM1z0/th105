@@ -1,19 +1,16 @@
 #pragma once
 
-#include "UiPrimitives.hpp"
 #include "engine/Sprite.hpp"
 
 namespace th105 {
 
 struct GuideOverlay {
     bool visible;
-    unsigned char reserved_01[3];
     DesignTextureHandle texture;
-    CSprite sprite_08;
+    CSprite sprite;
     float scroll;
     float wrap_width;
     unsigned char alpha;
-    unsigned char reserved_a5[3];
 
     GuideOverlay();
     ~GuideOverlay();

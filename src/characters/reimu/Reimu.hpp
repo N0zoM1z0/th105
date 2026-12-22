@@ -7,7 +7,7 @@
 class Reimu : public th105::CharacterEx {
 public:
     explicit Reimu(const th105::MatchSetup::Side *setup);
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
     virtual void initialize_battle_state();
     virtual void dispatch_input();
@@ -37,7 +37,6 @@ public:
     };
 
     short knockdown_effect_spawned;
-    unsigned char unknown_7a6[2];
     // Corresponding edges are interleaved in the original fighter.
     float inner_boundary_min_x;
     float outer_boundary_min_x;
@@ -50,7 +49,6 @@ public:
     short orb_charge_ticks;
     short orb_charges;
     short orb_charge_locked;
-    unsigned char unknown_7ce[2];
     __forceinline void emit_fighter_effect_byte_direction( int code, float x, float y, unsigned char direction, int trailing);
 };
 

@@ -8,7 +8,7 @@
 
 namespace th105 {
 
-struct DeviceResetListener {
+struct IRestore {
     virtual void on_device_lost() = 0;
     virtual void on_device_reset() = 0;
 };
@@ -35,25 +35,21 @@ struct RenderStateCache {
     int stencil_pass;
     unsigned char depth_test;
     unsigned char depth_write;
-    unsigned char unknown_12;
-    unsigned char unknown_13;
     unsigned depth_compare;
     unsigned char alpha_blend;
     unsigned char alpha_test;
     unsigned char stencil_argument;
-    unsigned char unknown_1b;
 };
 
-struct RenderModeManager : DeviceResetListener {
-    RenderModeManager();
+struct CRenderer : IRestore {
+    CRenderer();
 
     D3DDevice9 *device;
-    unsigned unknown_08;
+    unsigned unused_after_device;
     RenderStateCache render_state;
-    unsigned char unknown_28[2];
+    unsigned char unused_before_present[2];
     unsigned char frame_pending_present;
-    unsigned char unknown_2b;
-    unsigned state_2c;
+    unsigned unused_present_state;
     unsigned clear_color;
 
     bool begin_frame();
@@ -98,7 +94,7 @@ struct RenderModeManager : DeviceResetListener {
     virtual void on_device_reset();
 };
 
-extern RenderModeManager g_render_mode_manager;
+extern CRenderer g_renderer;
 
 bool present_d3d_frame();
 
@@ -113,15 +109,15 @@ typedef char RenderStateCache_layout[
     offsetof(RenderStateCache, alpha_blend) == 0x18 &&
     offsetof(RenderStateCache, alpha_test) == 0x19 &&
     offsetof(RenderStateCache, stencil_argument) == 0x1a ? 1 : -1];
-typedef char RenderModeManager_size_must_be_0x34[
-    sizeof(RenderModeManager) == 0x34 ? 1 : -1];
-typedef char RenderModeManager_device_offset_must_be_0x04[
-    offsetof(RenderModeManager, device) == 0x04 ? 1 : -1];
-typedef char RenderModeManager_state_offset_must_be_0x0c[
-    offsetof(RenderModeManager, render_state) == 0x0c ? 1 : -1];
-typedef char RenderModeManager_frame_pending_present_offset_must_be_0x2a[
-    offsetof(RenderModeManager, frame_pending_present) == 0x2a ? 1 : -1];
-typedef char RenderModeManager_clear_color_offset_must_be_0x30[
-    offsetof(RenderModeManager, clear_color) == 0x30 ? 1 : -1];
+typedef char CRenderer_size_must_be_0x34[
+    sizeof(CRenderer) == 0x34 ? 1 : -1];
+typedef char CRenderer_device_offset_must_be_0x04[
+    offsetof(CRenderer, device) == 0x04 ? 1 : -1];
+typedef char CRenderer_state_offset_must_be_0x0c[
+    offsetof(CRenderer, render_state) == 0x0c ? 1 : -1];
+typedef char CRenderer_frame_pending_present_offset_must_be_0x2a[
+    offsetof(CRenderer, frame_pending_present) == 0x2a ? 1 : -1];
+typedef char CRenderer_clear_color_offset_must_be_0x30[
+    offsetof(CRenderer, clear_color) == 0x30 ? 1 : -1];
 
 } // namespace th105

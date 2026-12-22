@@ -1,12 +1,12 @@
 #include "ui/profile/ProfileMenu.hpp"
 #include "ui/profile/ProfileMenuControllerRuntime.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 #include <cstring>
 #include <windows.h>
 
 namespace th105 {
 
-void ProfileEditor168::render(float x, float y)
+void ProfileEditor::render(float x, float y)
 {
     ProfileMenuControllerRuntime &controller = g_profile_menu_controller;
     if (!controller.editing)
@@ -45,7 +45,7 @@ void ProfileEditor168::render(float x, float y)
                 break;
             }
             if (color)
-                g_render_mode_manager.draw_rect_int(reinterpret_cast<const int *>(&rect), color, 1);
+                g_renderer.draw_rect_int(reinterpret_cast<const int *>(&rect), color, 1);
             if (composition_texture)
                 composition_tile.render(static_cast<float>(left), y, composition_index, 0);
         } else if (edit_texture) {
@@ -60,7 +60,7 @@ void ProfileEditor168::render(float x, float y)
             static_cast<int>(y),
             static_cast<int>(x) + cursor * cell_size / 2 + 1,
             static_cast<int>(y) + cell_size + 1);
-        g_render_mode_manager.draw_rect_int(reinterpret_cast<const int *>(&rect), 0xffffffffu, 1);
+        g_renderer.draw_rect_int(reinterpret_cast<const int *>(&rect), 0xffffffffu, 1);
     }
 }
 

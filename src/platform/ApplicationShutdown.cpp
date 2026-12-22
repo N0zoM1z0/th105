@@ -1,6 +1,6 @@
 #include "platform/ApplicationState.hpp"
 #include "engine/D3DBackendListenerRuntime.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 #include "engine/SceneBase.hpp"
 #include "engine/SceneManager.hpp"
 #include "ui/scene/Fade.hpp"
@@ -24,7 +24,7 @@ void ApplicationState::shutdown()
     SetEvent(graphics_wake_event);
     graphics.wait_for_exit();
     control.wait_for_exit();
-    EnterCriticalSection(&scene_lock.critical_section_04);
+    EnterCriticalSection(&scene_lock.native);
     if (active_scene) {
         delete active_scene;
         active_scene = 0;
@@ -33,7 +33,7 @@ void ApplicationState::shutdown()
         delete pending_scene;
         pending_scene = 0;
     }
-    LeaveCriticalSection(&scene_lock.critical_section_04);
+    LeaveCriticalSection(&scene_lock.native);
     manager->shutdown();
     if (manager) {
         delete manager;
@@ -46,11 +46,11 @@ void ApplicationState::shutdown()
             fade = 0;
         }
     }
-    if (options_08.ime_enabled)
+    if (options.ime_enabled)
         ImmReleaseContext(g_main_window, g_profile_menu_controller.ime_context);
     shutdown_direct_sound();
     shutdown_direct_input();
-    remove_reset_listener(&g_render_mode_manager);
+    remove_reset_listener(&g_renderer);
     shutdown_d3d_backend();
     CoUninitialize();
 }

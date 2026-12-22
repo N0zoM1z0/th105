@@ -58,7 +58,7 @@ void CBattleManagerBase::initialize_fighter_pair()
 
     g_info_manager->bind_fighters();
 
-    g_event_effect_state->reset_runtime_state_469f40();
+    g_event_effect_state->reset_runtime_state();
 
     g_weather_timer = static_cast<short>(zero);
     set_weather(WEATHER_NONE, 1);

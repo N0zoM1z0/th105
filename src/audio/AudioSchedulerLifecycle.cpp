@@ -9,7 +9,7 @@ extern template void std::list<void *>::_Tidy();
 #undef TH105_SEPARATE_BATTLE_THREAD_WAIT
 #endif
 #ifndef TH105_CRITICAL_SECTION_RUNTIME_ELSEWHERE
-#include "engine/CriticalSectionWrapper.cpp"
+#include "engine/CCriticalSection.cpp"
 #endif
 
 namespace th105 {
@@ -22,7 +22,7 @@ AudioSchedulerState::~AudioSchedulerState()
     running = 0;
     thread.wait_for_exit();
     EnterCriticalSection(
-        &listener_lock.critical_section_04);
+        &listener_lock.native);
 
     for (std::list<void *>::iterator it = listener_events.begin(),
          end = listener_events.end();
@@ -34,7 +34,7 @@ AudioSchedulerState::~AudioSchedulerState()
     listener_events.clear();
 
     LeaveCriticalSection(
-        &listener_lock.critical_section_04);
+        &listener_lock.native);
 }
 
 AudioSchedulerState g_audio_scheduler_state;

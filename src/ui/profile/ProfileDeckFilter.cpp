@@ -4,7 +4,6 @@
 #include "ui/design/DesignObjects.hpp"
 #include <deque>
 #include "battle/spell/SpellData.hpp"
-#include "ui/design/UiPrimitives.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #include "input/InputManager.hpp"
 #include "ProfileDeckEdit.hpp"

@@ -30,11 +30,11 @@ void Komachi::update_control_mode()
         control_phase = 0;
         cpu_input_plan = CPU_PLAN_UNSELECTED;
         control_delay = 0;
-        control_word_0 = 0;
+        cpu_combo_roll = 0;
     }
     if (current_action <= 199) {
         control_step = 0;
-        control_word_0 = 0;
+        cpu_combo_roll = 0;
     }
 
     if (hand_count >= 1) {

@@ -1,7 +1,7 @@
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 
 namespace th105 {
-void RenderModeManager::set_alpha_state(
+void CRenderer::set_alpha_state(
     unsigned char blend_enable, unsigned char test_enable)
 {
     device->SetRenderState(D3DStateAlphaBlendEnable, blend_enable);

@@ -12,7 +12,7 @@ __forceinline static float unsigned_random_as_float(int limit)
 }
 
 template <typename FighterType, typename ObjectType>
-void CharacterObjectEx<FighterType, ObjectType>::continue_action_980()
+void CharacterObjectEx<FighterType, ObjectType>::start_common_particle()
 {
     if (spawn_params[2] > 0.0f)
         select_sequence(static_cast<int>(spawn_params[2]));
@@ -42,7 +42,7 @@ void CharacterObjectEx<FighterType, ObjectType>::continue_action_980()
 }
 
 #define TH105_OBJECT_ACTION_980(Fighter) \
-    template void CharacterObjectEx<Fighter, Fighter##Object>::continue_action_980();
+    template void CharacterObjectEx<Fighter, Fighter##Object>::start_common_particle();
 
 TH105_OBJECT_ACTION_980(Reimu)
 TH105_OBJECT_ACTION_980(Marisa)

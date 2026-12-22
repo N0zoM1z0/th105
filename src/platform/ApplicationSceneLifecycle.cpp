@@ -18,11 +18,11 @@ extern "C" void __cdecl application_commit_pending_scene()
         return;
     // Publish the incoming pointer under the render lock. The callbacks
     // get the old and new IDs before active_scene_id is advanced.
-    EnterCriticalSection(&self.scene_lock.critical_section_04);
+    EnterCriticalSection(&self.scene_lock.native);
     IScene *outgoing_scene = self.active_scene;
     self.active_scene = self.pending_scene;
     self.pending_scene = 0;
-    LeaveCriticalSection(&self.scene_lock.critical_section_04);
+    LeaveCriticalSection(&self.scene_lock.native);
     if (outgoing_scene) {
         outgoing_scene->on_scene_exit(self.requested_scene_id);
         self.retired_scenes.push_back(outgoing_scene);

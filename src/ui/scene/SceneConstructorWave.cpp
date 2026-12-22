@@ -37,8 +37,8 @@ Ending::Ending()
 CLoadingWatch::CLoadingWatch()
 {
     texture.value = g_title_resource_manager.load_texture("data/scene/logo/0002.bmp", 0, 0);
-    sprite_08.set_texture(texture, 0, 0, 128, 32);
-    state_a0 = 0;
+    sprite.set_texture(texture, 0, 0, 128, 32);
+    load_started = 0;
     get_network_session()->set_peer_scene(3);
 }
 

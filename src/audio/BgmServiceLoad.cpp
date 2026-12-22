@@ -37,9 +37,9 @@ bool BgmService::play(BgmHandleResult handle, const char *path, bool queued, flo
             return true;
         }
         if (stream->start()) {
-            EnterCriticalSection(&lock.critical_section_04);
+            EnterCriticalSection(&lock.native);
             active_handles.push_back(handle);
-            LeaveCriticalSection(&lock.critical_section_04);
+            LeaveCriticalSection(&lock.native);
             return true;
         }
         retired_handles.push_back(handle);
@@ -62,7 +62,7 @@ void BgmService::set_master_gain(float requested_gain)
     if (gain < 0.0f) master_gain = 0.0f;
     else if (gain > 1.0f) master_gain = 1.0f;
     else master_gain = gain;
-    EnterCriticalSection(&lock.critical_section_04);
+    EnterCriticalSection(&lock.native);
     for (std::list<BgmHandleResult>::iterator it = active_handles.begin(); it != active_handles.end(); ++it) {
         BgmStreamRuntime *stream = manager.lookup(it->value);
         if (stream) {
@@ -75,7 +75,7 @@ void BgmService::set_master_gain(float requested_gain)
             }
         }
     }
-    LeaveCriticalSection(&lock.critical_section_04);
+    LeaveCriticalSection(&lock.native);
 }
 #pragma fenv_access(off)
 #pragma float_control(pop)

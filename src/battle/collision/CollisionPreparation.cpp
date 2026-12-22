@@ -14,33 +14,32 @@ namespace {
 // Flat view of the AttackObject fields used here. Accessing the composed
 // owner directly changes the VC8 encoding in the mirrored descriptor path.
 struct CollisionGeometryObject {
-    unsigned char unknown_000[0xec];
+    unsigned char unaccessed_head[0xec];
     float position_x;
     float position_y;
-    unsigned char unknown_f4[0x10];
+    unsigned char unaccessed_before_facing[0x10];
     signed char facing;
-    unsigned char unknown_105[3];
     float center_x;
     float center_y;
-    unsigned char unknown_110[0x1c];
+    unsigned char unaccessed_before_rotation[0x1c];
     float rotation_z;
-    unsigned char unknown_130[0x0c];
+    unsigned char unaccessed_before_action[0x0c];
     short current_action;
-    unsigned char unknown_13e[0x1a];
-    PatRecord88 *collision_frame;
+    unsigned char unaccessed_before_frame[0x1a];
+    CharacterFrameData *collision_frame;
     PatGroup *sequence_block;
-    unsigned char unknown_160[0x14];
+    unsigned char unaccessed_before_health[0x14];
     short health;
-    unsigned char unknown_176[0x0a];
+    unsigned char unaccessed_before_result[0x0a];
     unsigned collision_result;
     signed char remaining_hits;
-    unsigned char unknown_185[0x0f];
+    unsigned char unaccessed_before_bounds[0x0f];
     AttackBounds *bounds;
     short prepared_health;
     unsigned prepared_collision_result;
     unsigned char prepared_remaining_hits;
-    unsigned short unknown_snapshot_word_04a;
-    PatRecord88 *prepared_frame;
+    unsigned short unread_prepared_word;
+    CharacterFrameData *prepared_frame;
     PatGroup *prepared_sequence;
     short prepared_action;
     signed char prepared_facing;
@@ -63,11 +62,11 @@ struct CollisionGeometryObject {
 };
 
 typedef char CollisionFrameGeometryLayout[
-    offsetof(PatRecord88, state_flags) == 0x4c &&
-    offsetof(PatRecord88, primary_collision_box) == 0x54 &&
-    offsetof(PatRecord88, local_hurt_boxes) == 0x58 &&
-    offsetof(PatRecord88, local_attack_boxes) == 0x68 &&
-    offsetof(PatRecord88, attack_box_descriptors) == 0x78 ? 1 : -1];
+    offsetof(CharacterFrameData, state_flags) == 0x4c &&
+    offsetof(CharacterFrameData, primary_collision_box) == 0x54 &&
+    offsetof(CharacterFrameData, local_hurt_boxes) == 0x58 &&
+    offsetof(CharacterFrameData, local_attack_boxes) == 0x68 &&
+    offsetof(CharacterFrameData, attack_box_descriptors) == 0x78 ? 1 : -1];
 typedef char CollisionBoundsGeometryLayout[
     offsetof(AttackBounds, box) == 0 &&
     offsetof(AttackBounds, angle) == 0x10 &&
@@ -80,7 +79,7 @@ typedef char CollisionGeometrySnapshotLayout[
     offsetof(CollisionGeometryObject, prepared_health) == 0x198 &&
     offsetof(CollisionGeometryObject, prepared_collision_result) == 0x19c &&
     offsetof(CollisionGeometryObject, prepared_remaining_hits) == 0x1a0 &&
-    offsetof(CollisionGeometryObject, unknown_snapshot_word_04a) == 0x1a2 &&
+    offsetof(CollisionGeometryObject, unread_prepared_word) == 0x1a2 &&
     offsetof(CollisionGeometryObject, prepared_frame) == 0x1a4 &&
     offsetof(CollisionGeometryObject, prepared_sequence) == 0x1a8 &&
     offsetof(CollisionGeometryObject, prepared_action) == 0x1ac &&
@@ -254,7 +253,7 @@ void __fastcall prepare_collision_geometry_from_frame(::AttackObject *object)
     self->prepared_health = self->health;
     self->prepared_collision_result = self->collision_result;
     self->prepared_remaining_hits = self->remaining_hits;
-    self->unknown_snapshot_word_04a = 0;
+    self->unread_prepared_word = 0;
     self->prepared_action = self->current_action;
     self->prepared_facing = self->facing;
     self->prepared_sequence = self->sequence_block;

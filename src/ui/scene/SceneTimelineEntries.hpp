@@ -5,7 +5,7 @@
 #include <set>
 
 namespace th105 {
-struct SceneInterpolationEntry24 {
+struct SceneInterpolationEntry {
     int object_id;
     unsigned int start_ms;
     unsigned int end_ms;
@@ -20,11 +20,11 @@ struct SceneInterpolationEntry24 {
 };
 
 struct SceneTimelineStartLess {
-    bool operator()(const SceneInterpolationEntry24 &a,
-                    const SceneInterpolationEntry24 &b) const
+    bool operator()(const SceneInterpolationEntry &a,
+                    const SceneInterpolationEntry &b) const
     { return a.start_ms < b.start_ms; }
 };
-typedef std::multiset<SceneInterpolationEntry24,SceneTimelineStartLess> SceneTimelineEntries;
+typedef std::multiset<SceneInterpolationEntry,SceneTimelineStartLess> SceneTimelineEntries;
 
-typedef char SceneTimelineEntrySize[sizeof(SceneInterpolationEntry24)==0x18?1:-1];
+typedef char SceneTimelineEntrySize[sizeof(SceneInterpolationEntry)==0x18?1:-1];
 }

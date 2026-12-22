@@ -746,7 +746,7 @@ void MarisaObject::finalize_action() {
         return;
     }
     case 980:
-        continue_action_980();
+        start_common_particle();
         return;
     case 990:
         screen_space = 0;

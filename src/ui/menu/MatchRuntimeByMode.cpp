@@ -21,8 +21,8 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
     g_match_setup.sides[1].fighter_category = mode == GAME_MODE_PRACTICE
         ? FighterCategoryPracticeDummy : FighterCategoryStandard;
 
-    const int deck_index = g_match_setup.sides[0].character_key_00;
-    if (deck_index == g_match_setup.sides[1].character_key_00 &&
+    const int deck_index = g_match_setup.sides[0].character_key;
+    if (deck_index == g_match_setup.sides[1].character_key &&
         g_match_setup.sides[0].palette == g_match_setup.sides[1].palette) {
         g_match_setup.sides[1].palette =
             static_cast<unsigned char>(
@@ -36,7 +36,7 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
             &g_match_setup.sides[0].deck, deck_index);
         g_player_slot_records[1].load_default_deck(
             &g_match_setup.sides[1].deck,
-            g_match_setup.sides[1].character_key_00);
+            g_match_setup.sides[1].character_key);
         g_player_slot_records[0].select_input_source(
             g_selected_input_sources[0]);
         g_match_setup.sides[0].transition_link =
@@ -81,7 +81,7 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
             &g_match_setup.sides[0].deck, deck_index);
         g_player_slot_records[1].saved_deck(
             &g_match_setup.sides[1].deck,
-            g_match_setup.sides[1].character_key_00);
+            g_match_setup.sides[1].character_key);
         g_player_slot_records[0].select_input_source(
             g_selected_input_sources[0]);
         g_match_setup.sides[0].transition_link =
@@ -101,11 +101,11 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
         break;
     }
 
-    g_match_setup.seed_48 = mt19937_next_u32();
+    g_match_setup.seed = mt19937_next_u32();
     // The configured difficulty (GameConfig +0x64, 0x006FC5FC) selects the
     // match difficulty.
     g_match_setup.difficulty = g_game_config.difficulty;
-    return g_match_setup.seed_48;
+    return g_match_setup.seed;
 }
 
 } // namespace th105

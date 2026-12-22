@@ -21,7 +21,6 @@ struct AttackBounds {
     short angle;
     short pivot_x;
     short pivot_y;
-    short reserved_16;
 };
 }
 
@@ -49,7 +48,6 @@ public:
     float acceleration_x;
     float acceleration_y;
     signed char facing;
-    unsigned char unknown_101[0x03];
     // Offset of the scale and rotation center from the frame pivot.
     float center_x;
     float center_y;
@@ -107,7 +105,7 @@ public:
     virtual void set_sequence_frame(short frame) = 0;
     virtual unsigned char next_sequence_frame() = 0;
     virtual void previous_sequence_frame() = 0;
-    virtual void update_slot_28() = 0;
+    virtual void update_action() = 0;
     virtual void render_main();
     virtual void render_stage_projection();
     virtual void prepare_render_transform();
@@ -131,7 +129,6 @@ public:
     std::vector<th105::DesignTextureHandle> *texture_handles;
     unsigned char screen_space;
     unsigned char stage_projection_enabled;
-    unsigned char unknown_006[2];
     float stage_projection_y_offset;
     short current_action;
     short sequence_index;
@@ -139,9 +136,8 @@ public:
     short frame_timer;
     int sequence_time;
     short sequence_frame_count;
-    short field_14a;
+    short unused_after_frame_count;
     short frame_duration;
-    short field_14e;
     // The frame on screen: a pattern record of the current block.
     th105::FrameData *render_frame;
     // Owned by replace_auxiliary_sprite45CD70:0x108, with CSpriteEx at zero.
@@ -184,7 +180,7 @@ public:
     }
 
     // The pattern record collision tests use (usually the frame on screen).
-    th105::PatRecord88 *collision_frame;
+    th105::CharacterFrameData *collision_frame;
     // The current block of the current action's sequence chain.
     th105::PatGroup *sequence_block;
     // The fighter's actions: action number to the first block of its chain.
@@ -201,15 +197,12 @@ public:
     short max_health;
     int round_damage;
     signed char skill_index;
-    unsigned char unknown_025[0x03];
     unsigned collision_result;
     signed char remaining_hits;
-    unsigned char unknown_02d;
     short hit_stop;
     // A reflection increments this on both the reflector and its target.
     unsigned char reflection_count;
     unsigned char reflection_disabled;
-    unsigned char unknown_032[0x02];
     float hit_velocity_x;
     float hit_velocity_y;
     th105::AttackBounds *bounds;
@@ -217,19 +210,16 @@ public:
     // Damage scaling reads prepared_health; collision filters and responses
     // read the saved frame, sequence, and remaining-hit byte.
     short prepared_health;
-    unsigned char unknown_042[0x02];
     unsigned prepared_collision_result;
     unsigned char prepared_remaining_hits;
-    unsigned char unknown_049;
-    unsigned short unknown_snapshot_word_04a; // Cleared during preparation; no confirmed reader.
+    unsigned short unread_prepared_word; // Cleared during preparation; no confirmed reader.
     // Also keys the cache of box counts and shape pointers.
-    th105::PatRecord88 *prepared_frame;
+    th105::CharacterFrameData *prepared_frame;
     th105::PatGroup *prepared_sequence;
     short prepared_action;
     signed char prepared_facing;
     signed char attack_box_count;
     signed char hurt_box_count;
-    unsigned char unknown_059[0x03];
     // The current frame's boxes in world coordinates; a box rotated by the
     // frame carries its two edge vectors as a shape.
     th105::LocalAabb hurt_boxes[5];

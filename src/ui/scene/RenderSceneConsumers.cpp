@@ -3,11 +3,10 @@
 #include "battle/BattlePhaseBlock.hpp"
 #include "Opening.hpp"
 #include "Ending.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 #include "battle/BattleController.hpp"
 #include "battle/BattleScenes.hpp"
 #include "battle/animation/EffectSprite.hpp"
-#include "ui/design/UiPrimitives.hpp"
 
 #include <stddef.h>
 
@@ -17,9 +16,9 @@ extern float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
 
 bool CBattle::render()
 {
-    if (g_render_mode_manager.begin_frame()) {
+    if (g_renderer.begin_frame()) {
         g_scene_renderer->render_battle();
-        g_render_mode_manager.finish_frame();
+        g_renderer.finish_frame();
         return true;
     }
     return false;
@@ -27,7 +26,7 @@ bool CBattle::render()
 
 } // namespace th105
 
-using th105::g_render_mode_manager;
+using th105::g_renderer;
 
 namespace {
 enum {
@@ -70,21 +69,21 @@ bool CFade::render()
     if (fade_tick == 0)
         return true;
 
-    if (g_render_mode_manager.begin_frame()) {
+    if (g_renderer.begin_frame()) {
         int alpha_numerator;
         if (fade_tick > FADE_MIDPOINT_TICK)
             alpha_numerator = 255 * (FADE_END_TICK - fade_tick);
         else
             alpha_numerator = 255 * fade_tick;
 
-        g_render_mode_manager.draw_rect(
+        g_renderer.draw_rect(
             0.0f,
             0.0f,
             640.0f,
             480.0f,
             tint_rgb | ((alpha_numerator / FADE_MIDPOINT_TICK) << 24),
             1);
-        g_render_mode_manager.finish_frame();
+        g_renderer.finish_frame();
         return true;
     }
     return false;
@@ -94,18 +93,18 @@ namespace th105 {
 
 bool Ending::render()
 {
-    bool result = g_render_mode_manager.begin_frame();
+    bool result = g_renderer.begin_frame();
     if (!result)
         return result;
 
-    g_render_mode_manager.prepare_frame();
+    g_renderer.prepare_frame();
     if (cluster.ending_alpha < 0xff) {
         g_battle_phase_block->render_scenario();
         cluster.render();
     }
 
     if (cluster.ending_alpha != 0) {
-        g_render_mode_manager.draw_rect(
+        g_renderer.draw_rect(
             0.0f,
             0.0f,
             640.0f,
@@ -114,7 +113,7 @@ bool Ending::render()
             1);
     }
 
-    g_render_mode_manager.finish_frame();
+    g_renderer.finish_frame();
     return 1;
 }
 
@@ -122,10 +121,10 @@ bool Ending::render()
 
 bool Opening::render()
 {
-    if (g_render_mode_manager.begin_frame()) {
-        g_render_mode_manager.prepare_frame();
+    if (g_renderer.begin_frame()) {
+        g_renderer.prepare_frame();
         cluster.render();
-        g_render_mode_manager.finish_frame();
+        g_renderer.finish_frame();
         return true;
     }
     return false;

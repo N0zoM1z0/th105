@@ -6,7 +6,7 @@ namespace th105 {
 
 // The linked receive caller gives the owner and sender their private registers.
 void __stdcall network_udp_accept(CNetworkUDP *owner,
-    const NetworkReceiveAddress16 *sender, const NetworkAcceptPacketHeader0C *packet)
+    const NetworkSocketAddress *sender, const NetworkAcceptPacketHeader *packet)
 {
     if (owner->connection_state == 3) {
         NetworkReceiveLock endpoint_lock(&owner->endpoint_lock);

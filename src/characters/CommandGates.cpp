@@ -9,7 +9,7 @@
 
 namespace th105 {
 
-unsigned char Character::try_dispatch_signed_gate_actions_208_210()
+unsigned char Character::try_high_jump_from_direction()
 {
     if (input_vertical < 0) {
         int const product =
@@ -129,7 +129,7 @@ short Character::lookup_command_gate_value(short command_key)
     return attack_state.action_tree->find(signed_command_key)->second->command_gate_or_clash_value;
 }
 
-unsigned char Character::try_dispatch_threshold_gated_actions_208_210(
+unsigned char Character::try_high_jump_cancel(
     int window_value,
     int bypass_window_gate)
 {

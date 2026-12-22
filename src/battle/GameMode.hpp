@@ -40,11 +40,10 @@ enum FighterCategory {
 // builds two Side records at g_match_setup + 8 before WinMain.
 struct MatchSetup {
     struct Side {
-        int character_key_00;
+        int character_key;
         unsigned char player_index;
         unsigned char palette;
         unsigned char fighter_category;
-        unsigned char unknown_07;
         std::deque<short> deck;
         th105::PlayerInputLink *transition_link;
     };
@@ -52,9 +51,8 @@ struct MatchSetup {
     int difficulty;
     signed char stage;
     signed char bgm_id;
-    unsigned char unknown_06[2];
     Side sides[2];
-    unsigned seed_48;
+    unsigned seed;
     // Restore the Random menu choices after the resolved IDs have been used.
     unsigned char character_was_random[2];
     unsigned char stage_was_random;

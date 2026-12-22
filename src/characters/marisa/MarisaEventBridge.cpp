@@ -121,7 +121,7 @@ unsigned char Marisa::handle_character_event(int event_code)
         return false;
 
     case 110:
-        goto action_796;
+        goto enter_exit_pose;
 
     case 113:
         announce_weather(WEATHER_DRIZZLE);
@@ -129,7 +129,7 @@ unsigned char Marisa::handle_character_event(int event_code)
 
     case 120:
         facing = 1;
-    action_796:
+    enter_exit_pose:
         set_action(796);
         return false;
     }

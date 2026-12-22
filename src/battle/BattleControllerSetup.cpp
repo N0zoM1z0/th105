@@ -87,7 +87,7 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
     info_manager = static_cast<CInfoManagerStory *>(g_info_manager);
     if (g_battle_phase_block != 0) {
         g_battle_phase_block->initialize_story(
-            setup->sides[0].character_key_00,
+            setup->sides[0].character_key,
             get_selected_input(0),
             setup->difficulty);
         g_battle_phase_block->read_opponent_row(
@@ -101,7 +101,7 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
         get_player2_input()->save_setup_slot(0, setup);
     }
 
-    mt19937_seed_u32(setup->seed_48);
+    mt19937_seed_u32(setup->seed);
     int match_identifier = setup->difficulty;
     BattleObjectManager *object_manager = g_battle_object_manager;
     g_battle_difficulty = match_identifier;
@@ -113,14 +113,14 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
     if (g_battle_phase_block != 0) {
         g_battle_phase_block->load_next_story_page();
     } else {
-        if (setup->sides[0].character_key_00 == 6) {
+        if (setup->sides[0].character_key == 6) {
             setup->stage = 16;
         } else {
             setup->stage = get_stage_for_character(
-                setup->sides[1].character_key_00);
+                setup->sides[1].character_key);
         }
         setup->bgm_id = get_bgm_for_character(
-            setup->sides[1].character_key_00);
+            setup->sides[1].character_key);
         change_stage(setup->stage, 0);
         wsprintfA(
             path,

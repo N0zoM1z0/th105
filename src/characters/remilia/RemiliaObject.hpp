@@ -8,7 +8,7 @@ class Remilia;
 class RemiliaObject : public CharacterObjectEx<Remilia, RemiliaObject> {
 public:
     __forceinline RemiliaObject() {}
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
 };
 

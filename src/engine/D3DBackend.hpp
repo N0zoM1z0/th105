@@ -1,6 +1,6 @@
 #pragma once
 
-#include "CriticalSectionWrapper.hpp"
+#include "CCriticalSection.hpp"
 
 #include <list>
 #include <stddef.h>
@@ -194,13 +194,13 @@ struct D3DDeviceCaps {
 
 enum { D3DTextureCapsSquareOnly = 0x20 };
 
-struct DeviceResetListener;
+struct IRestore;
 
 struct D3DBackend {
     D3DBackend();
     ~D3DBackend();
 
-    CriticalSectionWrapper critical_section_000;
+    CCriticalSection native;
     D3DUnknown *direct3d;
     D3DDevice9 *device;
     D3DSwapChain9 *swap_chain;
@@ -209,16 +209,16 @@ struct D3DBackend {
     D3DDisplayMode adapter_display_mode;
     long saved_window_style;
     D3DHResult cooperative_result;
-    unsigned unknown_1a8;
-    std::list<DeviceResetListener *> reset_listeners;
+    unsigned unused_before_listeners;
+    std::list<IRestore *> reset_listeners;
 
-    void register_reset_listener(DeviceResetListener *listener);
+    void register_reset_listener(IRestore *listener);
 };
 
 extern D3DBackend g_d3d_backend;
 
 extern "C" __declspec(dllimport) int __stdcall TryEnterCriticalSection(
-    Win32CriticalSection24 *critical_section);
+    Win32CriticalSection *critical_section);
 
 void shutdown_d3d_backend();
 

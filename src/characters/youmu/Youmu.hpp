@@ -9,7 +9,7 @@
 class Youmu : public th105::CharacterEx {
 public:
     explicit Youmu(const th105::MatchSetup::Side *setup);
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
     virtual void initialize_battle_state();
     virtual void dispatch_input();
@@ -38,12 +38,10 @@ public:
     short phantom_follow_opponent_ticks;
     short phantom_mimic_ticks;
     short mimic_no_card_gain;
-    unsigned char unknown_7ee[2];
     float story_slash_origin_x;
     float story_slash_origin_y;
     float story_slash_angle;
     unsigned char story_slash_line_active;
-    unsigned char unknown_7fd[3];
     __forceinline void opening_brake(double amount, bool clear_motion);
     __forceinline bool sequence_entry(short sequence);
 };

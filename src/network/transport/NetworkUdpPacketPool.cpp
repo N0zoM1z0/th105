@@ -2,12 +2,12 @@
 
 namespace th105 {
 
-NetworkUdpPacketHandleManager64::NetworkUdpPacketHandleManager64()
+NetworkUdpPacketHandleManager::NetworkUdpPacketHandleManager()
 {
-    generation_44 = 0;
+    last_generation = 0;
 }
 
-NetworkUdpPacketHandleManager64::~NetworkUdpPacketHandleManager64()
+NetworkUdpPacketHandleManager::~NetworkUdpPacketHandleManager()
 {
 }
 

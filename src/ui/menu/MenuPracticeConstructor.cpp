@@ -33,7 +33,7 @@ CMenuPractice::CMenuPractice(CBattleManagerBase *owner) : texture(0)
     weather_tile.set_texture(texture, 0, 0, width, 24);
     guide.load(7);
     guide.visible = true;
-    field_0b0 = 0;
+    unread_constructor_flag = 0;
     configure_subcursor(ResumeRow);
     g_scene_mode = 22;
 }

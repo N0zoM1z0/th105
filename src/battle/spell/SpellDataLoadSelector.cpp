@@ -11,7 +11,7 @@ unsigned char SpellDeck::load_spell_data(
         if (load_character_card_resources(character_key, arg2, 1) == 0) {
             return 0;
         }
-    } else if (load_spell_csv_via_325b0(
+    } else if (load_spell_csv(
                    character_key, arg2, &starting_card_ids) == 0) {
         return 0;
     }

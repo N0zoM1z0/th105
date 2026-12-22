@@ -8,7 +8,7 @@ class Iku;
 class IkuObject : public CharacterObjectEx<Iku, IkuObject> {
 public:
     __forceinline IkuObject() {}
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
 };
 

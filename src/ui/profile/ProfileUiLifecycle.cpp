@@ -8,9 +8,8 @@
 #include "ui/replay/FileList.hpp"
 #include "ui/scene/Title.hpp"
 #include "network/NetworkOwners.hpp"
-#include "ui/design/UiPrimitives.hpp"
 
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 #include "input/InputManager.hpp"
 
 namespace th105 {
@@ -21,7 +20,7 @@ extern PlayerSlotRecord *get_player_slot_record(unsigned slot);
 
 void draw_profile_overlay(unsigned char alpha)
 {
-    g_render_mode_manager.draw_rect(0.0f, 0.0f, 640.0f, 480.0f,
+    g_renderer.draw_rect(0.0f, 0.0f, 640.0f, 480.0f,
                                     (3 * alpha / 4) << 24, 1);
     g_profile_overlay_list.CDesignBase::set_color(
         (static_cast<unsigned int>(alpha) << 24) | 0x00ffffffu);
@@ -38,11 +37,11 @@ bool __cdecl render_profile_ui_frame()
     if (g_ui_selection_fade &&
         (g_ui_selection_snapshot < g_ui_selection_menu_stack.size() ||
          g_ui_selection_snapshot <= 0)) {
-        bool result = g_render_mode_manager.begin_frame();
+        bool result = g_renderer.begin_frame();
         if (!result)
             return result;
 
-        g_render_mode_manager.set_blend_mode(RenderBlendAlpha);
+        g_renderer.set_blend_mode(RenderBlendAlpha);
         unsigned int color =
             (static_cast<unsigned int>(g_ui_selection_fade) << 24) |
             0x00ffffffu;
@@ -73,7 +72,7 @@ bool __cdecl render_profile_ui_frame()
 
         if (g_ui_selection_menu_stack.size() != 0)
             g_ui_selection_menu_stack.back()->render();
-        g_render_mode_manager.finish_frame();
+        g_renderer.finish_frame();
     }
     return true;
 }

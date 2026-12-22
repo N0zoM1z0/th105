@@ -112,7 +112,6 @@ public:
     th105::PackageByteOffset entry_offset;
     th105::FileSize position;
     unsigned char xor_key;
-    unsigned char reserved_19[3];
 };
 
 namespace th105 {

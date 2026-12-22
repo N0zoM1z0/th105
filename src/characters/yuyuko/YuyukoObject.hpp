@@ -8,7 +8,7 @@ class Yuyuko;
 class YuyukoObject : public CharacterObjectEx<Yuyuko, YuyukoObject> {
 public:
     __forceinline YuyukoObject() {}
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
 };
 

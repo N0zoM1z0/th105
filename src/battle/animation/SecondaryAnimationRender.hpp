@@ -68,7 +68,7 @@ public:
 
     void initialize(
         ::AnimationObject *object,
-        const PatRecord88 *frame,
+        const CharacterFrameData *frame,
         float half_width,
         int sample_span_limit,
         int subdivisions_per_span,
@@ -89,7 +89,7 @@ private:
     ::AnimationObject *owner;
     int sample_span_limit;
     int subdivisions_per_span;
-    int unknown_0c; // Initialized to -1; no confirmed reader.
+    int unread_frame_marker; // Initialized to -1; no confirmed reader.
     float half_width;
     int blend_mode;
     float texture_u_extent;
@@ -97,10 +97,9 @@ private:
     DesignTextureHandle texture_handle;
     unsigned char append_samples;
     signed char span_expiry_step;
-    unsigned char reserved_26[2];
     std::deque<SecondaryAnimationPoint> motion_samples;
     std::deque<SecondaryAnimationPoint> strip_edge_points;
-    SpriteVertex28 *vertices;
+    SpriteVertex *vertices;
 };
 
 struct SecondaryAnimationLayout {

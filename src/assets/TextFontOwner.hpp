@@ -17,7 +17,7 @@ struct TextFontGradient {
     unsigned char top_blue, bottom_blue;
 };
 
-struct TextFontConfig128 {
+struct TextFontConfig {
     char face_name[256];
     TextFontGradient gradient;
     int height;
@@ -25,13 +25,13 @@ struct TextFontConfig128 {
     unsigned char italic;
     unsigned char outline;
     unsigned char wrap;
-    int unknown_114;
+    int unread_limit;
     int origin_x;
     int origin_y;
     int spacing_x;
     int spacing_y;
 
-    TextFontConfig128()
+    TextFontConfig()
     {
         weight = 400;
         italic = 0;
@@ -41,7 +41,7 @@ struct TextFontConfig128 {
         spacing_y = 0;
         origin_x = 0;
         origin_y = 0;
-        unknown_114 = 100000;
+        unread_limit = 100000;
     }
     void set_face(const char *face)
     {
@@ -70,11 +70,11 @@ struct TextFontConfig128 {
 };
 struct TextFontPosition { int x, y; };
 
-struct TextFontOwner194 {
+struct TextFontOwner {
     HDC__ *render_dc;
     HFONT__ *render_font;
     HFONT__ *previous_font;
-    TextFontConfig128 config;
+    TextFontConfig config;
     TextFontPosition pen_position;
     int font_ascent;
     unsigned *draw_pixels;
@@ -91,13 +91,13 @@ struct TextFontOwner194 {
     std::string ruby_annotation;
     TextFontPosition ruby_start;
 
-    TextFontOwner194();
+    TextFontOwner();
 #if defined(TH105_FONT_MARKUP_PROVIDER) || defined(TH105_FONT_MARKUP_CIL)
     // The parser sees the release-only destructor through its COFF boundary.
     __declspec(nothrow)
 #endif
-    ~TextFontOwner194();
-    void configure(const TextFontConfig128 *settings);
+    ~TextFontOwner();
+    void configure(const TextFontConfig *settings);
     void render_text(const char *text, unsigned *width_out, unsigned *height_out);
 };
 
@@ -111,32 +111,32 @@ typedef char FontGradientLayout[
     offsetof(TextFontGradient, top_blue) == 4 &&
     offsetof(TextFontGradient, bottom_blue) == 5 ? 1 : -1];
 typedef char FontConfigLayout[
-    sizeof(TextFontConfig128) == 0x128 &&
-    offsetof(TextFontConfig128, face_name) == 0x000 &&
-    offsetof(TextFontConfig128, gradient) == 0x100 &&
-    offsetof(TextFontConfig128, height) == 0x108 &&
-    offsetof(TextFontConfig128, italic) == 0x110 ? 1 : -1];
-typedef char OwnerSize[sizeof(TextFontOwner194) == 0x194 ? 1 : -1];
+    sizeof(TextFontConfig) == 0x128 &&
+    offsetof(TextFontConfig, face_name) == 0x000 &&
+    offsetof(TextFontConfig, gradient) == 0x100 &&
+    offsetof(TextFontConfig, height) == 0x108 &&
+    offsetof(TextFontConfig, italic) == 0x110 ? 1 : -1];
+typedef char OwnerSize[sizeof(TextFontOwner) == 0x194 ? 1 : -1];
 typedef char FontGdiOffsets[
-    offsetof(TextFontOwner194, render_dc) == 0x000 &&
-    offsetof(TextFontOwner194, render_font) == 0x004 &&
-    offsetof(TextFontOwner194, previous_font) == 0x008 ? 1 : -1];
-typedef char ConfigOffset[offsetof(TextFontOwner194, config) == 0x00c ? 1 : -1];
-typedef char PenPositionOffset[offsetof(TextFontOwner194, pen_position) == 0x134 ? 1 : -1];
-typedef char RubyStartOffset[offsetof(TextFontOwner194, ruby_start) == 0x18c ? 1 : -1];
+    offsetof(TextFontOwner, render_dc) == 0x000 &&
+    offsetof(TextFontOwner, render_font) == 0x004 &&
+    offsetof(TextFontOwner, previous_font) == 0x008 ? 1 : -1];
+typedef char ConfigOffset[offsetof(TextFontOwner, config) == 0x00c ? 1 : -1];
+typedef char PenPositionOffset[offsetof(TextFontOwner, pen_position) == 0x134 ? 1 : -1];
+typedef char RubyStartOffset[offsetof(TextFontOwner, ruby_start) == 0x18c ? 1 : -1];
 typedef char FontColorOffsets[
-    offsetof(TextFontOwner194, active_color_rows) == 0x154 &&
-    offsetof(TextFontOwner194, base_color_rows) == 0x158 &&
-    offsetof(TextFontOwner194, markup_color_rows) == 0x15c &&
-    offsetof(TextFontOwner194, solid_rgb) == 0x168 ? 1 : -1];
-typedef char RubyAnnotationOffset[offsetof(TextFontOwner194, ruby_annotation) == 0x170 ? 1 : -1];
-typedef char RubyOpenOffset[offsetof(TextFontOwner194, ruby_open) == 0x16d ? 1 : -1];
+    offsetof(TextFontOwner, active_color_rows) == 0x154 &&
+    offsetof(TextFontOwner, base_color_rows) == 0x158 &&
+    offsetof(TextFontOwner, markup_color_rows) == 0x15c &&
+    offsetof(TextFontOwner, solid_rgb) == 0x168 ? 1 : -1];
+typedef char RubyAnnotationOffset[offsetof(TextFontOwner, ruby_annotation) == 0x170 ? 1 : -1];
+typedef char RubyOpenOffset[offsetof(TextFontOwner, ruby_open) == 0x16d ? 1 : -1];
 typedef char TextFontAccentOffset[
-    offsetof(TextFontOwner194, accent) == 0x16c ? 1 : -1];
+    offsetof(TextFontOwner, accent) == 0x16c ? 1 : -1];
 typedef char TextFontSurfaceOffsets[
-    offsetof(TextFontOwner194, draw_pixels) == 0x140 &&
-    offsetof(TextFontOwner194, output_pixels) == 0x144 &&
-    offsetof(TextFontOwner194, surface_height) == 0x148 &&
-    offsetof(TextFontOwner194, surface_width) == 0x14c &&
-    offsetof(TextFontOwner194, surface_pitch_dwords) == 0x150 ? 1 : -1];
+    offsetof(TextFontOwner, draw_pixels) == 0x140 &&
+    offsetof(TextFontOwner, output_pixels) == 0x144 &&
+    offsetof(TextFontOwner, surface_height) == 0x148 &&
+    offsetof(TextFontOwner, surface_width) == 0x14c &&
+    offsetof(TextFontOwner, surface_pitch_dwords) == 0x150 ? 1 : -1];
 }

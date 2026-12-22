@@ -10,7 +10,6 @@ struct ArcadeOpponentProgress {
     std::list<int> pending_opponents;
     unsigned int match_number;
     unsigned char opponent_swap_pending;
-    unsigned char unknown_11[3];
 };
 
 typedef char ArcadeOpponentProgress_match_offset[

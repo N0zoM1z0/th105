@@ -4,7 +4,7 @@
 
 #include "ui/select/UiSelectionState.hpp"
 
-#include "engine/CriticalSectionWrapper.hpp"
+#include "engine/CCriticalSection.hpp"
 #include "battle/spell/SpellData.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 

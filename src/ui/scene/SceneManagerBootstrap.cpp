@@ -11,13 +11,13 @@ void __cdecl initialize_story_managers();
 void __cdecl initialize_normal_scene_managers()
 {
     g_scene_renderer = new CBattleManager;
-    g_info_manager = new CInfoManagerNormal;
+    g_info_manager = new CInfoManager;
 }
 
 void __cdecl initialize_arcade_scene_managers()
 {
     g_scene_renderer = new CBattleManagerArcade;
-    g_info_manager = new CInfoManagerNormal;
+    g_info_manager = new CInfoManager;
 }
 
 void __cdecl initialize_story_scene_managers()

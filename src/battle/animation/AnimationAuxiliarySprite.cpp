@@ -19,7 +19,7 @@ void AttackObject::replace_auxiliary_sprite(short resource_id)
 
     // The checked iterator remains alive through the frame access. Splitting
     // off a sequence pointer changes its lifetime and the target stack reuse.
-    PatRecord88 &frame =
+    CharacterFrameData &frame =
         attack_state.action_tree->find(resource_id)->second->records[0];
     int const height = static_cast<short>(frame.texture_height_bits);
     int const width = static_cast<short>(frame.texture_width_bits);

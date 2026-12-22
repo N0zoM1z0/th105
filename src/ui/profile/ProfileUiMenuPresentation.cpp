@@ -2,7 +2,6 @@
 #include "battle/CardRewards.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "ProfileMenu.hpp"
-#include "ui/design/UiPrimitives.hpp"
 #include "ProfileUiInfrastructure.hpp"
 #include "ui/replay/FileList.hpp"
 #include "ui/design/DesignBaseLifetime.hpp"

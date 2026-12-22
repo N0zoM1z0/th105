@@ -15,7 +15,7 @@ namespace th105 {
 
 } // namespace th105
 
-void UdongeObject::update_slot_28()
+void UdongeObject::update_action()
 {
     int count;
     switch (current_action) {

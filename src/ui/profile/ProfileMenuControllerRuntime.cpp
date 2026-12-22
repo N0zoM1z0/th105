@@ -29,7 +29,7 @@ static bool profile_non_lead(unsigned char value)
 ProfileMenuControllerRuntime *__cdecl initialize_profile_menu_controller()
 {
     g_profile_menu_controller.ime_context = 0;
-    g_profile_menu_controller.unknown_004 = 0;
+    g_profile_menu_controller.unread_reset_value = 0;
     g_profile_menu_controller.max_text_bytes = 1023;
     memset(g_profile_menu_controller.edit_text, 0,
         sizeof(g_profile_menu_controller.edit_text));

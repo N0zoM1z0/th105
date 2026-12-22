@@ -12,16 +12,16 @@ void TitleResourceManager::get_texture_size(
         return;
     }
 
-    EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+    EnterCriticalSection(&g_d3d_backend.native.native);
     D3DTexture9 *const texture = static_cast<D3DTexture9 *>(*lookup_token(handle));
     D3DSurface9 *surface;
     texture->GetSurfaceLevel(0, &surface);
     D3DSurfaceDescription32 description;
     surface->GetDesc(&description);
-    *width = description.width_18;
-    *height = description.height_1c;
+    *width = description.width;
+    *height = description.height;
     surface->Release();
-    LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+    LeaveCriticalSection(&g_d3d_backend.native.native);
 }
 
 } // namespace th105

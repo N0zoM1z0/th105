@@ -34,7 +34,7 @@ def build_node_control(unit):
     main.write_text(source.replace(marker, PEER_NODE +
         'extern template PeerTreeNode *std::_Allocate(unsigned int, PeerTreeNode *);\n' + marker))
     provider.write_text('''#include "network/transport/NetworkWinsockTrees.hpp"
-typedef th105::NetworkPeerIndex0C::_Mybase ReceiveAdmissionTree;
+typedef th105::NetworkPeerIndex::_Mybase ReceiveAdmissionTree;
 ''' + PEER_NODE + '''
 // Both native internal calls pass a positive count, without a zero path.
 template<>
@@ -71,7 +71,7 @@ def qualify(pe, game, maps, owner, read, *, node_owner=None):
         return logic.named(names, symbol, file)
 
     def member(prefix, target):
-        name, = (s for s in names if s.startswith(prefix) and 'IPAUNetworkPeerRecord20@th105@@' in s)
+        name, = (s for s in names if s.startswith(prefix) and 'IPAUNetworkPeerRecord@th105@@' in s)
         a = loc(name)
         logic.require(functions[a] == [(name, 'i ' + owner)] and
                       all(core.IMAGE_BASE + e.address != a for e in pe.DIRECTORY_ENTRY_EXPORT.symbols),
@@ -179,7 +179,7 @@ def qualify(pe, game, maps, owner, read, *, node_owner=None):
                                 for src, dst, _, callee in edges])
     if node_owner is not None:
         allocator_name, = (s for s in names if s.startswith('??$_Allocate@U_Node@') and
-                           'IPAUNetworkPeerRecord20@th105@@' in s)
+                           'IPAUNetworkPeerRecord@th105@@' in s)
         allocator = loc(allocator_name, node_owner)
         logic.require(functions[allocator] == [(allocator_name, node_owner)] and
                       all(core.IMAGE_BASE + e.address != allocator for e in pe.DIRECTORY_ENTRY_EXPORT.symbols),

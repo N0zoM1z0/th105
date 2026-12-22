@@ -15,7 +15,7 @@ Character::Character(const MatchSetup::Side *setup)
 
     input_binding = 0;
 
-    character_key_330 = setup->character_key_00;
+    character_key = setup->character_key;
     palette = setup->palette;
     player_index = setup->player_index;
     spell_deck.initialize_side_deck(

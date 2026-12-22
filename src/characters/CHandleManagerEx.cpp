@@ -7,7 +7,7 @@
 
 template <typename ObjectType>
 CHandleManagerEx<ObjectType>::CHandleManagerEx()
-    : slots_04(), generations(), free_slots(), lock_34()
+    : slots(), generations(), free_slots(), lock()
 {
     generation_counter = 0;
 }
@@ -16,8 +16,8 @@ CHandleManagerEx<ObjectType>::CHandleManagerEx()
 template <typename ObjectType>
 CHandleManagerEx<ObjectType>::~CHandleManagerEx()
 {
-    for (unsigned index = 0; index < slots_04.size(); ++index) {
-        ObjectType *object = slots_04[index];
+    for (unsigned index = 0; index < slots.size(); ++index) {
+        ObjectType *object = slots[index];
         if (object != 0)
             delete object;
     }
@@ -27,17 +27,17 @@ CHandleManagerEx<ObjectType>::~CHandleManagerEx()
 template <typename ObjectType>
 void CHandleManagerEx<ObjectType>::release_handle(unsigned handle_token)
 {
-    lock_34.enter();
+    lock.enter();
     const unsigned index =
         reinterpret_cast<th105::ObjectPoolHandle *>(&handle_token)->slot;
     if (generations[index] ==
         reinterpret_cast<th105::ObjectPoolHandle *>(&handle_token)->generation) {
         generations[index] = 0;
-        slots_04.at(index)->~ObjectType();
+        slots.at(index)->~ObjectType();
         handle_token = index;
         free_slots.push_back(handle_token);
     }
-    lock_34.leave();
+    lock.leave();
 }
 
 

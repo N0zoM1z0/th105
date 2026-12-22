@@ -1187,10 +1187,10 @@ LABEL_522:
       case 789:
         zero_velocity_acceleration();
         advance_frame_and_dispatch();
-        if ( !frame_index && !frame_timer && flag_776 )
+        if ( !frame_index && !frame_timer && story_pose_exit_requested )
         {
           set_action(0);
-          flag_776 = 0;
+          story_pose_exit_requested = 0;
         }
         break;
       case 790:

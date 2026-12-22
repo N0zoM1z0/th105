@@ -9,7 +9,7 @@ void Character::update_movement_action_state()
     Character *fighter = reinterpret_cast<Character *>(this);
     if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter))) {
         air_action_count = 0;
-        byte_480 = 0;
+        unread_airborne_latch = 0;
     }
 
     if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter)))

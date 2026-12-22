@@ -9,7 +9,7 @@ namespace th105 {
 class Tenshi : public th105::CharacterEx {
 public:
     explicit Tenshi(const th105::MatchSetup::Side *setup);
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
     virtual void initialize_battle_state();
     virtual void dispatch_input();
@@ -53,15 +53,12 @@ public:
     float next_rain_pillar_slot;
     float terrain_backdrop_shift;
     unsigned char terrain_targets_active;
-    unsigned char unknown_82d;
     short orbiter_window_ticks;
     short orbiter_release_command;
-    unsigned char unknown_832[2];
     int held_orbiter_count;
     int armor_buff_frames;
     int pillar_rain_tick;
     short finale_intro_state;
-    unsigned char unknown_842[2];
     __forceinline void aim(float low,float high);
     __forceinline void burst848(int offset,float mode);
     __forceinline void burst_payload(float *p,float count,double step,int xoff,double yoff,bool surface,int object);
@@ -72,9 +69,9 @@ public:
     __forceinline void effect127_pair();
     __forceinline void ground_face();
     __forceinline void idle_motion();
-    __forceinline void pair_821();
+    __forceinline void spawn_vertical_pair();
     __forceinline void recover_air_sequence();
-    __forceinline void ring_801(double height);
+    __forceinline void spawn_object_ring(double height);
     __forceinline void spell_flash(int xoff,double yoff,int outcome);
 };
 

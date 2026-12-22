@@ -6,9 +6,9 @@
 
 namespace th105 {
 
-class NetworkAckInfoPacket40 : public NetworkPacketBase8 {
+class CDPP_ACK_INFO : public IPacket {
 public:
-    NetworkAckInfoPacket40() {}
+    CDPP_ACK_INFO() {}
     virtual unsigned int serialize(void *buffer);
     virtual void parse(const unsigned char *input);
 
@@ -20,11 +20,10 @@ public:
     signed char stage;
     signed char bgm_id;
     unsigned int seed;
-    unsigned char sequence;
-    unsigned char reserved_03d[3];
+    unsigned char match_serial;
 };
 
-typedef char NetworkAckInfoPacket40_size[
-    sizeof(NetworkAckInfoPacket40) == 0x40 ? 1 : -1];
+typedef char CDPP_ACK_INFO_size[
+    sizeof(CDPP_ACK_INFO) == 0x40 ? 1 : -1];
 
 } // namespace th105

@@ -19,7 +19,7 @@ void AnimationObject::set_action_sequence(short action, int sequence)
 
 void AttackObject::apply_sequence_frame()
 {
-    AnimationSequenceBlock *const block = attack_state.sequence_block;
+    PatGroup *const block = attack_state.sequence_block;
     unsigned int const index = static_cast<unsigned int>(frame_index);
     render_frame = attack_state.collision_frame = &block->records[index];
     frame_timer = 0;
@@ -51,7 +51,7 @@ void AttackObject::previous_sequence_frame()
 
 unsigned char AttackObject::next_sequence_block()
 {
-    AnimationSequenceBlock *block = attack_state.sequence_block;
+    PatGroup *block = attack_state.sequence_block;
     if (block->next_block != 0) {
         ++sequence_index;
         sequence_time = 0;
@@ -70,7 +70,7 @@ unsigned char AttackObject::next_sequence_block()
 
 void AttackObject::previous_sequence_block()
 {
-    AnimationSequenceBlock *block = attack_state.sequence_block;
+    PatGroup *block = attack_state.sequence_block;
     if (block->previous_block != 0) {
         --sequence_index;
         sequence_time = 0;
@@ -92,7 +92,7 @@ void AttackObject::select_sequence(short sequence)
         --sequence;
         attack_state.sequence_block = attack_state.sequence_block->next_block;
     }
-    AnimationSequenceBlock *const block = attack_state.sequence_block;
+    PatGroup *const block = attack_state.sequence_block;
     sequence_frame_count = static_cast<short>(block->records.size());
     set_sequence_frame(0);
 }
@@ -103,7 +103,7 @@ void AttackObject::reset_sequence()
     sequence_index = 0;
     int const key = current_action;
     attack_state.sequence_block = attack_state.action_tree->find(key)->second;
-    AnimationSequenceBlock *const block = attack_state.sequence_block;
+    PatGroup *const block = attack_state.sequence_block;
     sequence_frame_count = static_cast<short>(block->records.size());
     set_sequence_frame(0);
 }

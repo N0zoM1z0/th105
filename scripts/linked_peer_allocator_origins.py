@@ -18,9 +18,9 @@ from workflow_manifest import load_manifest
 ROOT=Path(__file__).resolve().parents[1]
 ANCHORS=ROOT/'config/linked-peer-allocator-origin-anchors.toml'
 UNIT='cross-v106a-network-winsock-runtime'
-SYMBOL='?allocate@?$allocator@UNetworkPeerRecord20@th105@@@std@@QAEPAUNetworkPeerRecord20@th105@@I@Z'
+SYMBOL='?allocate@?$allocator@UNetworkPeerRecord@th105@@@std@@QAEPAUNetworkPeerRecord@th105@@I@Z'
 PARENT=network.EXPORTS[0]
-PEER_VECTOR='@?$vector@UNetworkPeerRecord20@th105@@'
+PEER_VECTOR='@?$vector@UNetworkPeerRecord@th105@@'
 HEADERS={
  'include/xmemory':'83a2121ebc455b25493a689a4fb299db0ca848ffc29668159bc9fb5faa95e50b',
  'include/new':'f780d7ea19c2a9666ae5ad3ad7cc9e42d2fc91b0a182d48dbc4d40489c5f4a61',
@@ -129,7 +129,7 @@ def qualify_assignment(pe,functions,symbols,owner,parent,read):
 
 def qualify_growth(pe,functions,symbols,owner,read):
     address=0x413ec0
-    peer='NetworkPeerRecord20@th105@@'
+    peer='NetworkPeerRecord@th105@@'
     def member(prefix,member_owner):
         names=[n for n in symbols if n.startswith(prefix)]
         require(len(names)==1,'expected one growth member: '+prefix)

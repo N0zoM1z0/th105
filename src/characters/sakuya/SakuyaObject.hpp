@@ -8,7 +8,7 @@ class Sakuya;
 class SakuyaObject : public CharacterObjectEx<Sakuya, SakuyaObject> {
 public:
     __forceinline SakuyaObject() {}
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
     void advance_orbit();
     // Far enough off the stage to retire, with wide horizontal margins.

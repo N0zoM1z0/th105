@@ -15,7 +15,7 @@ extern int g_event_runtime_state;
 void WeatherEffectObject::initialize_effect_action()
 {
     drift = 0.0f;
-    state_17c = 0.0f;
+    unread_action_value = 0.0f;
     retiring = 0;
     spawn_weather = 0;
     switch (current_action) {

@@ -47,8 +47,8 @@ unsigned char Character::match_command(
 {
     typedef std::deque<short>::const_iterator InputIterator;
 
-    InputIterator cursor = history_710.end() - static_cast<signed char>(window);
-    const InputIterator finish = history_710.end();
+    InputIterator cursor = input_history.end() - static_cast<signed char>(window);
+    const InputIterator finish = input_history.end();
     char translated[20];
 
     if (facing > 0) {

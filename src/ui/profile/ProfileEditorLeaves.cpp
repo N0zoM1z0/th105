@@ -8,13 +8,13 @@ extern template std::string &std::string::assign(const char *, std::size_t);
 
 namespace th105 {
 
-void ProfileEditor168::read_profile_name(std::string *output)
+void ProfileEditor::read_profile_name(std::string *output)
 {
     char *text = g_profile_menu_controller.read_edit_text();
     output->assign(text, std::strlen(text));
 }
 
-void ProfileEditor168::shutdown()
+void ProfileEditor::shutdown()
 {
     g_title_resource_manager.release_title_resource_handle(edit_texture);
     g_title_resource_manager.release_title_resource_handle(composition_texture);
@@ -24,7 +24,7 @@ void ProfileEditor168::shutdown()
 
 namespace th105 {
 
-ProfileEditor168::~ProfileEditor168()
+ProfileEditor::~ProfileEditor()
 {
 }
 

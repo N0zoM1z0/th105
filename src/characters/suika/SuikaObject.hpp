@@ -8,7 +8,7 @@ class Suika;
 class SuikaObject : public CharacterObjectEx<Suika, SuikaObject> {
 public:
     __forceinline SuikaObject() {}
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
 };
 

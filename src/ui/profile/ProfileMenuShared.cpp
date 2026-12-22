@@ -4,7 +4,6 @@
 #include "ProfileUiInfrastructure.hpp"
 #include "ProfileUiFont.hpp"
 #include "ui/scene/Title.hpp"
-#include "ui/design/UiPrimitives.hpp"
 #include "ui/select/UiSelectionState.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"

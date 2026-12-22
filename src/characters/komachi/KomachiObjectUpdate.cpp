@@ -125,7 +125,7 @@ namespace th105 {
 
 } // namespace th105
 
-void KomachiObject::update_slot_28() {
+void KomachiObject::update_action() {
 
     switch (current_action) {
     case 800:

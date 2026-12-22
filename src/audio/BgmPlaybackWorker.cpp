@@ -18,7 +18,7 @@ void run_bgm_playback_worker()
 {
     while (g_bgm_service.running) {
         WaitForSingleObject(g_bgm_service.playback_event, 16);
-        EnterCriticalSection(&g_bgm_service.lock.critical_section_04);
+        EnterCriticalSection(&g_bgm_service.lock.native);
         std::list<BgmHandleResult>::iterator current =
             g_bgm_service.active_handles.begin();
         while (current != g_bgm_service.active_handles.end()) {
@@ -32,7 +32,7 @@ void run_bgm_playback_worker()
                 ++current;
             }
         }
-        LeaveCriticalSection(&g_bgm_service.lock.critical_section_04);
+        LeaveCriticalSection(&g_bgm_service.lock.native);
     }
 }
 
@@ -40,7 +40,7 @@ typedef char BgmWorkerPlaybackEvent[offsetof(BgmService, playback_event) == 0x10
 typedef char BgmWorkerLoadingEvent[offsetof(BgmService, loading_event) == 0x14 ? 1 : -1];
 typedef char BgmWorkerRunning[offsetof(BgmService, running) == 0x18 ? 1 : -1];
 typedef char BgmWorkerLock[offsetof(BgmService, lock) +
-    offsetof(CriticalSectionWrapper, critical_section_04) == 0x20 ? 1 : -1];
+    offsetof(CCriticalSection, native) == 0x20 ? 1 : -1];
 typedef char BgmWorkerManager[offsetof(BgmService, manager) == 0x38 ? 1 : -1];
 typedef char BgmWorkerActive[offsetof(BgmService, active_handles) == 0x88 ? 1 : -1];
 typedef char BgmWorkerRetired[offsetof(BgmService, retired_handles) == 0xa0 ? 1 : -1];

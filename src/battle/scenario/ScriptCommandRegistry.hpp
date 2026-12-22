@@ -26,13 +26,13 @@ public:
     class CCommandFactory : public CCommandFactoryBase {
     public:
         explicit CCommandFactory(int command_id)
-            : command_id_04(command_id)
+            : command_id(command_id)
         {
         }
 
         virtual CCommandBase *create();
 
-        int command_id_04;
+        int command_id;
     };
 
     typedef std::map<std::string, CCommandFactoryBase *> CommandMap;
@@ -41,7 +41,7 @@ public:
     ~CScript();
     void clear_commands();
     CCommandBase *next_command();
-    void seek(int index) { current_28 = pending.begin() + index; }
+    void seek(int index) { cursor = pending.begin() + index; }
     bool load(const char *path, int option);
     void clear_pending_commands();
 
@@ -53,7 +53,7 @@ public:
     void *runtime;
     typedef std::deque<CCommandBase *> PendingCommands;
     PendingCommands pending;
-    PendingCommands::iterator current_28;
+    PendingCommands::iterator cursor;
 };
 
 typedef char CScriptCommandMap_size_must_be_0x0c[
@@ -61,6 +61,6 @@ typedef char CScriptCommandMap_size_must_be_0x0c[
 typedef char CScript_iterator_size_must_be_0x0c[
     sizeof(CScript::PendingCommands::iterator) == 0x0c ? 1 : -1];
 typedef char CScript_iterator_offset_must_be_0x28[
-    offsetof(CScript, current_28) == 0x28 ? 1 : -1];
+    offsetof(CScript, cursor) == 0x28 ? 1 : -1];
 typedef char CScript_size_must_be_0x34[
     sizeof(CScript) == 0x34 ? 1 : -1];

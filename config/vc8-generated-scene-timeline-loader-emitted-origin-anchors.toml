@@ -11,7 +11,7 @@ alignment_tail_hex = ""
 [[anchors]]
 address = "0x004505E0"
 size = 87
-symbol = "?_Buynode@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th105@@@std@@$00@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tset_traits@USceneInterpolationEntry24@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th105@@@std@@$00@std@@@2@PAU342@00ABUSceneInterpolationEntry24@th105@@D@Z"
+symbol = "?_Buynode@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry@th105@@@std@@$00@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tset_traits@USceneInterpolationEntry@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry@th105@@@std@@$00@std@@@2@PAU342@00ABUSceneInterpolationEntry@th105@@D@Z"
 
 [[anchors]]
 address = "0x00450A30"

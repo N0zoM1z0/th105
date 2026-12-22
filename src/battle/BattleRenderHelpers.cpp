@@ -16,8 +16,8 @@ void BattleCamera::apply_to_sprite(CSpriteEx *sprite)
 // 0x00466AB0: hand the sprite to the topmost background renderer.
 void BattleObjectManager::apply_stage_projection(CSpriteEx *sprite)
 {
-    if (!renderers.empty())
-        renderers.back()->apply_stage_projection(sprite);
+    if (!active_backgrounds.empty())
+        active_backgrounds.back()->apply_stage_projection(sprite);
 }
 
 } // namespace th105

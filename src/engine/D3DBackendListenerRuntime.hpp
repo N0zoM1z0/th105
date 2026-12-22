@@ -7,7 +7,7 @@
 
 namespace th105 {
 
-struct DeviceResetListener;
-extern "C" void __stdcall remove_reset_listener(DeviceResetListener *listener);
+struct IRestore;
+extern "C" void __stdcall remove_reset_listener(IRestore *listener);
 
 } // namespace th105

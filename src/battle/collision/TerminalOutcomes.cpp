@@ -7,7 +7,7 @@ void CBattleManagerBase::apply_guard_crush(
     ::AttackObject *candidate,
     Character *fighter)
 {
-    PatRecord88 *frame = candidate->attack_state.prepared_frame;
+    CharacterFrameData *frame = candidate->attack_state.prepared_frame;
     fighter->crush_spirit_orbs(1);
     reset_hit_exchange_scratch(candidate->attack_state.credited_fighter, fighter);
 

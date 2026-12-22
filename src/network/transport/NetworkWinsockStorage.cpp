@@ -5,7 +5,7 @@ namespace th105 {
 
 // The CRT initializes the lock at 0x006FA260; Winsock takes the +4 member.
 extern "C" {
-CriticalSectionWrapper g_winsock_runtime_lock;
+CCriticalSection g_winsock_runtime_lock;
 WSADATA g_winsock_data;
 unsigned int g_winsock_refcount;
 }

@@ -22,7 +22,7 @@ bool CBattleManagerBase::apply_matched_guard(
     ::AttackObject *candidate,
     Character *fighter)
 {
-    PatRecord88 *frame = candidate->attack_state.prepared_frame;
+    CharacterFrameData *frame = candidate->attack_state.prepared_frame;
     if (is_in_hit_reaction(fighter) == 0 && fighter->hit_exchange_hold_frames == 0) {
         reset_hit_exchange_scratch(candidate->attack_state.credited_fighter, fighter);
     }
@@ -84,7 +84,7 @@ bool CBattleManagerBase::apply_wrong_stance_guard(
     ::AttackObject *candidate,
     Character *fighter)
 {
-    PatRecord88 *frame = candidate->attack_state.prepared_frame;
+    CharacterFrameData *frame = candidate->attack_state.prepared_frame;
     if (is_in_hit_reaction(fighter) == 0 && fighter->hit_exchange_hold_frames == 0) {
         reset_hit_exchange_scratch(candidate->attack_state.credited_fighter, fighter);
     }

@@ -26,12 +26,12 @@ PLACEMENT_DELETE = "??3@YAXPAX0@Z"
 DEQUE = "@?$deque@V?$basic_string"
 FONT_OWNER_SOURCE = "src/assets/TextFontOwner.cpp"
 FONT_OWNER = "GptWeb_TextFontOwner.ltcg.obj"
-FONT_PARSER = "?parse_text_markup@th105@@YGHPAUTextFontOwner194@1@PBDPAI2@Z"
+FONT_PARSER = "?parse_text_markup@th105@@YGHPAUTextFontOwner@1@PBDPAI2@Z"
 FONT_REGIONS = (
-    (0x4113E0, 67, "??0TextFontConfig128@th105@@QAE@XZ"),
-    (0x411430, 138, "??0TextFontOwner194@th105@@QAE@XZ"),
-    (0x4114C0, 210, "??1TextFontOwner194@th105@@QAE@XZ"),
-    (0x4115A0, 439, "?configure@TextFontOwner194@th105@@QAEXPBUTextFontConfig128@2@@Z"),
+    (0x4113E0, 67, "??0TextFontConfig@th105@@QAE@XZ"),
+    (0x411430, 138, "??0TextFontOwner@th105@@QAE@XZ"),
+    (0x4114C0, 210, "??1TextFontOwner@th105@@QAE@XZ"),
+    (0x4115A0, 439, "?configure@TextFontOwner@th105@@QAEXPBUTextFontConfig@2@@Z"),
     (0x4040B0, 26, "?_Buynode@?$list@PAIV?$allocator@PAI@std@@@std@@IAEPAU_Node@?$_List_nod@PAIV?$allocator@PAI@std@@@2@XZ"),
     (0x408A00, 71, "?_Tidy@?$list@PAIV?$allocator@PAI@std@@@std@@IAEXXZ"),
 )

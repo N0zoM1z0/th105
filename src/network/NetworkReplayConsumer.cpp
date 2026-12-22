@@ -6,20 +6,20 @@ namespace th105 {
 
 // A watcher's replay frames, newest first, enter both the session's replay
 // and the replay storage that drives the match.
-void CNetworkClient::consume_replay(ReplayPacket28 *packet)
+void CNetworkClient::consume_replay(CDPP_REPLAY *packet)
 {
- if(packet->tag_010!=ack_sequence) {
+ if(packet->match_serial!=match_serial) {
   set_peer_scene(3);
   return;
  }
- unsigned count=packet->sequence_008-replay_sequence;
- replay_end=packet->metadata;
- if(count<=packet->values_014.size()) {
-  replay_sequence=packet->sequence_008;
+ unsigned count=packet->frame_count-replay_frames_received;
+ replay_end=packet->replay_end;
+ if(count<=packet->inputs.size()) {
+  replay_frames_received=packet->frame_count;
   while(count) {
    --count;
    input_lock.enter();
-   unsigned short value=packet->values_014[count];
+   unsigned short value=packet->inputs[count];
    replay_values.push_back(value);
    input_lock.leave();
    replay_storage->queue_control_word(value);

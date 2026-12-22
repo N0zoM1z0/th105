@@ -1,7 +1,6 @@
 #include "ui/menu/MenuConfig.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "ui/scene/Title.hpp"
-#include "ui/design/UiPrimitives.hpp"
 #include "ui/select/UiSelectionState.hpp"
 #include "config/GameConfig.hpp"
 #include "engine/MinMax.hpp"

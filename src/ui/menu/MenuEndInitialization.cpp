@@ -26,15 +26,15 @@ void CMenuEnd::initialize_runtime()
     case GAME_MODE_VS_COM:
     case GAME_MODE_NETWORK_SERVER:
         character_keys[0] = character_keys[1] =
-            get_match_setup()->sides[0].character_key_00;
+            get_match_setup()->sides[0].character_key;
         break;
     case GAME_MODE_VS_PLAYER:
-        character_keys[0] = get_match_setup()->sides[0].character_key_00;
-        character_keys[1] = get_match_setup()->sides[1].character_key_00;
+        character_keys[0] = get_match_setup()->sides[0].character_key;
+        character_keys[1] = get_match_setup()->sides[1].character_key;
         break;
     case GAME_MODE_NETWORK_CLIENT:
         character_keys[0] = character_keys[1] =
-            get_match_setup()->sides[1].character_key_00;
+            get_match_setup()->sides[1].character_key;
         break;
     default:
         break;
@@ -59,7 +59,7 @@ void CMenuEnd::initialize_runtime()
         text.c_str(), &g_profile_ui_font, 512, 512, 0, 0).value;
     g_profile_back_texture = handle;
     g_profile_tile.set_texture(handle, 0, 0, 512, 16);
-    get_score_data()->persist_42d3f0();
+    get_score_data()->save();
 }
 
 } // namespace th105

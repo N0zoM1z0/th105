@@ -22,7 +22,7 @@ extern short g_weather_timer;
 #define KILL { --active; return; }
 } // namespace th105
 
-void EffectObject::update_slot_28()
+void EffectObject::update_action()
 {
     short action = current_action;
     switch (action) {

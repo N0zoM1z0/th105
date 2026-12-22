@@ -5,5 +5,5 @@ unit = "exact-first-network-rejection"
 [[anchors]]
 address = "0x00413CC0"
 size = 81
-symbol = "?allocate@?$allocator@UNetworkReceiveAddress16@th105@@@std@@QAEPAUNetworkReceiveAddress16@th105@@I@Z"
+symbol = "?allocate@?$allocator@UNetworkSocketAddress@th105@@@std@@QAEPAUNetworkSocketAddress@th105@@I@Z"
 sha256 = "6d08e87ac96f69df979580b5d6383bfb4812b3bd4bc6be9a373f9e844a0c684d"

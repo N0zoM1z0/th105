@@ -3,7 +3,7 @@
 // Concrete pointer-resource CHandleManager lifetimes.
 // Shared genuine critical-section member and original VC8 containers.
 #include "assets/ResourceHandleManager.hpp"
-#include "engine/CriticalSectionWrapper.hpp"
+#include "engine/CCriticalSection.hpp"
 #include <deque>
 #include <list>
 #include <vector>
@@ -19,15 +19,15 @@ public:
     T *acquire(th105::ResourceHandleToken &token);
     T *lookup_token(unsigned packed_token);
     void release(unsigned packed_token);
-    std::deque<T> resources_04;
+    std::deque<T> resources;
     std::vector<T *> slots;
     std::vector<unsigned> generations;
     std::list<unsigned> free_slots;
-    unsigned generation_44;
-    th105::CriticalSectionWrapper critical;
+    unsigned last_generation;
+    th105::CCriticalSection critical;
 };
 template<class T>
-CHandleManager<T>::CHandleManager() { generation_44 = 0; }
+CHandleManager<T>::CHandleManager() { last_generation = 0; }
 template<class T>
 CHandleManager<T>::~CHandleManager() {}
 

@@ -1,3 +1,4 @@
+#include "network/NetworkProtocol.hpp"
 #include "NetworkOwners.hpp"
 #include "network/packets/NetworkReplayRequestPacket.hpp"
 #include <string.h>
@@ -5,10 +6,10 @@
 namespace th105 {
 
 #pragma pack(push, 1)
-struct NetworkInboundReplay6 {
-    unsigned char type_000;
-    unsigned int value_001;
-    unsigned char tag;
+struct NetworkInboundReplay {
+    unsigned char opcode;
+    unsigned int first_frame;
+    unsigned char match_serial;
 };
 #pragma pack(pop)
 
@@ -36,17 +37,17 @@ void CNetworkClient::on_rejected(unsigned code)
 // A watcher of this client asks for replay frames.
 void CNetworkClient::on_peer_data(unsigned slot, const void *payload, int)
 {
-    const NetworkInboundReplay6 *packet =
-        static_cast<const NetworkInboundReplay6 *>(payload);
-    if (packet->type_000 == 11) {
-        NetworkRequestReplay10 request;
-        request.value_008 = packet->value_001;
-        request.tag_00c = packet->tag;
+    const NetworkInboundReplay *packet =
+        static_cast<const NetworkInboundReplay *>(payload);
+    if (packet->opcode == SessionRequestReplay) {
+        CDPP_REQ_REPLAY request;
+        request.first_frame = packet->first_frame;
+        request.match_serial = packet->match_serial;
         dispatch_replay_request(slot, &request);
     }
 }
 
-typedef char NetworkInboundReplay6_size_must_be_0x06[
-    sizeof(NetworkInboundReplay6) == 0x06 ? 1 : -1];
+typedef char NetworkInboundReplay_size_must_be_0x06[
+    sizeof(NetworkInboundReplay) == 0x06 ? 1 : -1];
 
 } // namespace th105

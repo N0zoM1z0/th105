@@ -23,7 +23,7 @@ const char *__cdecl character_key_to_name(int character_key);
 void Character::load_indexed_character_wave_resources()
 {
     char path[260];
-    const char *const character_name = character_key_to_name(character_key_330);
+    const char *const character_name = character_key_to_name(character_key);
 
     for (int index = 0; index < 64; ++index) {
         wsprintfA(
@@ -76,11 +76,11 @@ void Character::initialize_fighter_spell_resources()
     load_indexed_character_wave_resources();
 
     spell_deck.load_spell_data(
-        character_key_330,
+        character_key,
         fighter_category == FighterCategoryStoryOpponent,
         0);
 
-    const char *const character_name = character_key_to_name(character_key_330);
+    const char *const character_name = character_key_to_name(character_key);
     wsprintfA(
         path,
         "data/character/%s/face/face%03d.bmp",
@@ -116,7 +116,7 @@ void Character::initialize_fighter_spell_resources()
         spell_background_handles.push_back(loaded_handle.value);
     }
 
-    cut_in.load(character_key_330, static_cast<signed char>(player_index));
+    cut_in.load(character_key, static_cast<signed char>(player_index));
 }
 
 } // namespace th105

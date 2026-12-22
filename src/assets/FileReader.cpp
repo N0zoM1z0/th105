@@ -90,7 +90,7 @@ bool FileReaderOwner::open(const char *path)
 {
     if (reader != 0)
         delete reader;
-    if (g_package_archive_store.count_38 != 0)
+    if (g_package_archive_store.archive_count != 0)
         reader = new CPackageFileReader(path);
     else
         reader = new CFileReader(path);

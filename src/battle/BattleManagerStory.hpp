@@ -30,7 +30,6 @@ struct CBattleManagerStory : CBattleManagerBase {
     signed char round_transition_code;
     // Remembers a player defeat until the opponent's segment ends.
     unsigned char player_defeated_in_segment;
-    unsigned char reserved_92[2];
     int damage_rank_delta;
     int time_rank_delta;
     int spell_rank_delta;

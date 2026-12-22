@@ -24,7 +24,7 @@ void __cdecl reset_story_loading_runtime()
 {
     g_battle_object_manager->reset_render_state();
     g_fighter_phase_context->release_slots_and_signal();
-    g_scene_renderer->slot_08();
+    g_scene_renderer->on_runtime_reset();
 }
 
 void __cdecl initialize_story_managers()

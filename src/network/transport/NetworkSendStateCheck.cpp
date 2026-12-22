@@ -4,21 +4,21 @@ namespace th105 {
 
 void CNetworkUDP::publish_callback(INetworkUDPEventProc *listener)
 {
-    EnterCriticalSection(&callback_lock.critical_section_04);
+    EnterCriticalSection(&callback_lock.native);
     callback = listener;
-    LeaveCriticalSection(&callback_lock.critical_section_04);
+    LeaveCriticalSection(&callback_lock.native);
 }
 
 bool CNetworkUDP::peer_disconnected(int slot)
 {
-    EnterCriticalSection(&peer_lock.critical_section_04);
-    if (records[slot].slot_10 == -1) {
-        LeaveCriticalSection(&peer_lock.critical_section_04);
+    EnterCriticalSection(&peer_lock.native);
+    if (records[slot].slot == -1) {
+        LeaveCriticalSection(&peer_lock.native);
         return true;
     }
 
     bool disconnected = records[slot].missed_probes > 10;
-    LeaveCriticalSection(&peer_lock.critical_section_04);
+    LeaveCriticalSection(&peer_lock.native);
     return disconnected;
 }
 

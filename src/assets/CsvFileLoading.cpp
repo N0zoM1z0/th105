@@ -15,10 +15,10 @@
 namespace th105 {
 class FileBufferContext {
 public:
- unsigned char *data_00;
- unsigned size_04;
- FileBufferContext():data_00(0),size_04(0){}
- ~FileBufferContext(){if(data_00)delete[] data_00;}
+ unsigned char *data;
+ unsigned size;
+ FileBufferContext():data(0),size(0){}
+ ~FileBufferContext(){if(data)delete[] data;}
  bool load_plain(const char *);
  bool load_encoded(const char *);
  bool load_text(const char *);
@@ -29,12 +29,12 @@ bool FileBufferContext::load_plain(const char *path)
  FileReaderOwner file;
  if(!file.open(path))return false;
  CFileReader *reader=file.reader;
- size_04=reader->size();
- if(size_04!=0){
-  if(data_00!=0)delete[] data_00;
-  data_00=new unsigned char[size_04+1];
-  data_00[size_04]=0;
-  read_file_buffer(reader,data_00,size_04);
+ size=reader->size();
+ if(size!=0){
+  if(data!=0)delete[] data;
+  data=new unsigned char[size+1];
+  data[size]=0;
+  read_file_buffer(reader,data,size);
  }
  return true;
 }
@@ -43,15 +43,15 @@ bool FileBufferContext::load_encoded(const char *path)
  FileReaderOwner file;
  if(!file.open(path))return false;
  CFileReader *reader=file.reader;
- size_04=reader->size();
- if(size_04!=0){
-  if(data_00!=0)delete[] data_00;
-  data_00=new unsigned char[size_04+1];
-  data_00[size_04]=0;
-  read_file_buffer(reader,data_00,size_04);
+ size=reader->size();
+ if(size!=0){
+  if(data!=0)delete[] data;
+  data=new unsigned char[size+1];
+  data[size]=0;
+  read_file_buffer(reader,data,size);
   unsigned char key=0x8b,delta=0x71;
-  unsigned char *cursor=data_00;
-  for(unsigned i=0;i<size_04;++i,++cursor){
+  unsigned char *cursor=data;
+  for(unsigned i=0;i<size;++i,++cursor){
    *cursor^=key;key=static_cast<unsigned char>(key+delta);delta=static_cast<unsigned char>(delta-107);
   }
  }
@@ -85,7 +85,7 @@ bool CsvContext::load(const char *path)
 {
  FileBufferContext file;
  if(!file.load_csv(path))return false;
- parse(reinterpret_cast<const char *>(file.data_00));
+ parse(reinterpret_cast<const char *>(file.data));
  reset();
  return true;
 }

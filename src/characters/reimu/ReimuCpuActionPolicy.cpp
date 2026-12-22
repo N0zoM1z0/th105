@@ -16,8 +16,8 @@ unsigned int __cdecl mt19937_next_u32();
 int __cdecl selector_random_roll(int limit);
 
 #define RNG(n) static_cast<unsigned>(selector_random_roll(n))
-#define PREPARE() if (static_cast<int>(attack_state.collision_result)==0) control_word_0=0; else if (static_cast<int>(attack_state.collision_result)!=th105::CollisionReversalContact && control_word_0==0) control_word_0=static_cast<short>(selector_random_roll(100))
-#define RANGE(a,b) (control_word_0>=(a) && control_word_0<=(b))
+#define PREPARE() if (static_cast<int>(attack_state.collision_result)==0) cpu_combo_roll=0; else if (static_cast<int>(attack_state.collision_result)!=th105::CollisionReversalContact && cpu_combo_roll==0) cpu_combo_roll=static_cast<short>(selector_random_roll(100))
+#define RANGE(a,b) (cpu_combo_roll>=(a) && cpu_combo_roll<=(b))
 #define PRESS_AND_BREAK(button,x,y) { (button)=2; input_horizontal=(x); input_vertical=(y); break; }
 #define AIM(limit) (-(int)(short)(int)atan2_degrees(attack_state.opponent->position_y-position_y, (float)facing*(attack_state.opponent->position_x-position_x)) >= (limit))
 
@@ -33,18 +33,18 @@ void Reimu::update_cpu_action_policy()
     input_a=0; input_b=0; input_c=0;
     input_d=0; input_ab=0; input_bc=0;
     if (current_action>49 && current_action<150) {
-        control_step=0; control_phase=0; cpu_input_plan=CPU_PLAN_UNSELECTED; control_delay=0; control_word_0=0;
+        control_step=0; control_phase=0; cpu_input_plan=CPU_PLAN_UNSELECTED; control_delay=0; cpu_combo_roll=0;
         if (mt19937_next_u32()%100<=10) { input_a=1; input_horizontal=selector_random_roll(3)-1; }
     }
-    if (current_action<=199) { control_step=0; control_word_0=0; }
+    if (current_action<=199) { control_step=0; cpu_combo_roll=0; }
     control_count=static_cast<short>(selector_random_roll(1000));
     if (attack_state.opponent->attack_state.health<=0) return;
 
     switch (current_action) {
     case 200:
-        if (control_word_0==0) { control_word_0=100; if (h>=700.0f) control_word_0=static_cast<short>(selector_random_roll(100)+1); }
+        if (cpu_combo_roll==0) { cpu_combo_roll=100; if (h>=700.0f) cpu_combo_roll=static_cast<short>(selector_random_roll(100)+1); }
         if ((position_x>attack_state.opponent->position_x && facing==-1) || (position_x<attack_state.opponent->position_x && facing==1)) {
-            if (control_word_0<50) break;
+            if (cpu_combo_roll<50) break;
             if (h<220.0 && RNG(1000)<85 && v<50.0) { input_horizontal=facing; input_a=2; }
             else if (h>=400.0 && h<=600.0f && v<80.0f && RNG(1000)<50) { input_horizontal=facing; input_b=2; }
             else if (h>=200.0 && h<=350.0f && v<150.0f && RNG(1000)<50) { input_horizontal=facing; input_c=2; }
@@ -53,7 +53,7 @@ void Reimu::update_cpu_action_policy()
     case 300:
         PREPARE();
         if (RANGE(10,90)) PRESS_AND_BREAK(input_a,0,0)
-        if (control_word_0>=90) PRESS_AND_BREAK(input_a,facing,0)
+        if (cpu_combo_roll>=90) PRESS_AND_BREAK(input_a,facing,0)
         break;
     case 301:
         PREPARE();

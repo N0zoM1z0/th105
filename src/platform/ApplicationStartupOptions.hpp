@@ -13,8 +13,8 @@ typedef char BootstrapAudioOptionsSize[sizeof(BootstrapAudioOptions) == 4 ? 1 : 
 struct ApplicationStartupOptions {
     ApplicationStartupOptions();
 
-    void *window_00;
-    void *instance_04;
+    void *window;
+    void *instance;
     unsigned requested_back_buffer_width;
     unsigned requested_back_buffer_height;
     BootstrapAudioOptions audio_option;
@@ -28,7 +28,7 @@ struct ApplicationStartupOptions {
     bool cursor_visible;
     bool vsync_enabled; // Also selects rendering on the graphics worker.
     bool show_fps_in_title;
-    bool flag_27;
+    bool encoded_assets;
 };
 
 typedef char ApplicationStartupOptionsSize[

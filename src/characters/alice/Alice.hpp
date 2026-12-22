@@ -6,7 +6,7 @@
 class Alice : public th105::CharacterEx {
 public:
     explicit Alice(const th105::MatchSetup::Side *setup);
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
     virtual void initialize_battle_state();
     virtual void dispatch_input();
@@ -38,12 +38,10 @@ public:
         unsigned int doll_counter_pair; // Defeat clears the first two counters together.
     };
     short doll_orbit_phase;
-    unsigned char unknown_7ae[2];
     float placed_doll_x[4];
     float placed_doll_y[4];
     unsigned char orbit_doll_command_pending;
     unsigned char placed_doll_consumed[4];
-    unsigned char unknown_7d5[3];
     __forceinline void dash_dust(bool reverse);
     __forceinline void idle_motion();
 };

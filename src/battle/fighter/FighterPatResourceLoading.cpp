@@ -5,7 +5,7 @@
 #include "assets/CBitmapData.hpp"
 #include "assets/PaletteData.hpp"
 #include "ui/scene/Title.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 #include <deque>
 #include <list>
 #include <map>
@@ -19,15 +19,15 @@ namespace th105 {
 const char *__cdecl character_key_to_name(int character_key);
 
 typedef char PatActionOffsetAndOwnerFlags[
-    offsetof(PatRecord88, airborne_hit_action) == 0x36 &&
-    offsetof(PatRecord88, ground_hit_action_override) == 0x38 &&
-    offsetof(PatRecord88, reaction_action_offset) == 0x48 &&
-    offsetof(PatRecord88, owner_combo_modifier_bits) == 0x49 ? 1 : -1];
+    offsetof(CharacterFrameData, airborne_hit_action) == 0x36 &&
+    offsetof(CharacterFrameData, ground_hit_action_override) == 0x38 &&
+    offsetof(CharacterFrameData, reaction_action_offset) == 0x48 &&
+    offsetof(CharacterFrameData, owner_combo_modifier_bits) == 0x49 ? 1 : -1];
 
 // PatGroup occupies a full deque block; these are the checked iterator's
 // reads from the 0x65c deque after an append.
 struct PatGroupDequeReadView {
-    unsigned unknown_00;
+    unsigned allocator;
     PatGroup **block_map;
     unsigned map_capacity;
     unsigned first_element_offset;
@@ -64,7 +64,7 @@ static __forceinline PatGroup &checked_last_pat_group(const std::deque<PatGroup>
 
 void Character::load_pat_data_and_palette_resources()
 {
-    const char *const character = character_key_to_name(character_key_330);
+    const char *const character = character_key_to_name(character_key);
     PatFileReaderOwner file;
     char pat_path[260];
     char filename[128];
@@ -99,9 +99,9 @@ void Character::load_pat_data_and_palette_resources()
         read_file_buffer(file.reader, &key, 4);
         switch (key) {
         case PAT_APPEND_SEQUENCE_BLOCK: {
-            PatGroup *previous = &groups_65c.back();
-            groups_65c.push_back(PatGroup());
-            current = &checked_last_pat_group(groups_65c);
+            PatGroup *previous = &pat_groups.back();
+            pat_groups.push_back(PatGroup());
+            current = &checked_last_pat_group(pat_groups);
             previous->next_block = current;
             current->next_block = chain_root;
             current->previous_block = previous;
@@ -120,8 +120,8 @@ void Character::load_pat_data_and_palette_resources()
             std::map<int, PatGroup *>::iterator found = attack_state.action_tree->find(key);
             if (found != attack_state.action_tree->end())
                 attack_state.action_tree->erase(found);
-            groups_65c.push_back(PatGroup());
-            current = &checked_last_pat_group(groups_65c);
+            pat_groups.push_back(PatGroup());
+            current = &checked_last_pat_group(pat_groups);
             current->previous_block = 0;
             current->next_block = current;
             chain_root = current;
@@ -135,9 +135,9 @@ void Character::load_pat_data_and_palette_resources()
         read_file_buffer(file.reader, &current->suppress_wrap_signal, 1);
         int frame_count;
         read_file_buffer(file.reader, &frame_count, 4);
-        current->records.assign(frame_count, PatRecord88());
+        current->records.assign(frame_count, CharacterFrameData());
         for (int frame_index = 0; frame_index < frame_count; ++frame_index) {
-            PatRecord88 &frame = current->records[frame_index];
+            CharacterFrameData &frame = current->records[frame_index];
             int texture_index;
             read_file_buffer(file.reader, &texture_index, 4);
             frame.texture_index_bits = static_cast<short>(texture_index);
@@ -198,7 +198,7 @@ void Character::load_pat_data_and_palette_resources()
             read_file_buffer(file.reader, &frame.effect, 2);
             // The file stores a word here, then a separate combo-modifier byte.
             read_file_buffer(file.reader, reinterpret_cast<unsigned char *>(&frame) +
-                             offsetof(PatRecord88, reaction_action_offset), 2);
+                             offsetof(CharacterFrameData, reaction_action_offset), 2);
             read_file_buffer(file.reader, &frame.owner_combo_modifier_bits, 1);
             read_file_buffer(file.reader, &frame.state_flags, 4);
             read_file_buffer(file.reader, &frame.attack_flags, 4);

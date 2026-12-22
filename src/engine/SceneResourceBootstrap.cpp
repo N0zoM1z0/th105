@@ -10,7 +10,7 @@
 #include "input/MenuInputRuntime.hpp"
 #include "config/GameConfig.hpp"
 #include "battle/effects/EventEffectRecords.hpp"
-#include "battle/BattleBaseEffectLifetime.hpp"
+#include "battle/CBaseEffectLifetime.hpp"
 #include "battle/fighter/CharacterPolicyMaps.hpp"
 #include "config/ScoreData.hpp"
 #include "ui/menu/ConfigAudioHelpers.hpp"
@@ -152,7 +152,7 @@ void __cdecl initialize_scene_resources()
     initialize_scene_auxiliary();
     initialize_player_profiles_from_game_config();
     g_bootstrap_deck_refresh.reload_common_resources(255, 96, 96);
-    g_score_data.load_42f6f0();
+    g_score_data.load();
     if (g_game_config.fullscreen)
         SendMessageA(g_main_window, WM_SYSKEYDOWN, VK_RETURN, 0);
     const float volume = static_cast<float>(

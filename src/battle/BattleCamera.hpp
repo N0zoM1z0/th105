@@ -31,7 +31,6 @@ struct BattleCamera {
     unsigned char center_x_forced;
     unsigned char center_y_forced;
     unsigned char scale_forced;
-    unsigned char reserved_2f;
     // Shake: offset, the two phases in degrees and the decaying amplitude.
     float shake_x;
     float shake_y;

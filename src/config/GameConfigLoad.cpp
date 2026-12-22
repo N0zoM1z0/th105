@@ -49,10 +49,10 @@ unsigned char GameConfig::load_config()
         }
     }
 
-    reader.read(&flag_5c, 1);
-    reader.read(&flag_5d, 1);
-    reader.read(&flag_5e, 1);
-    reader.read(&mode_60, 4);
+    reader.read(&unused_option_first, 1);
+    reader.read(&unused_option_second, 1);
+    reader.read(&unused_option_third, 1);
+    reader.read(&unused_option_value, 4);
     reader.read(&difficulty, 4);
     reader.read(&volume_bgm, 4);
     reader.read(&volume_se, 4);

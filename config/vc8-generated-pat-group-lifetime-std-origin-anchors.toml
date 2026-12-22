@@ -37,12 +37,12 @@ equivalence_group = "pat-group-lifetime-std-02-clones"
 [[anchors]]
 address = "0x0045F7A0"
 size = 91
-symbol = "??$_Allocate@VPatRecord88@th105@@@std@@YAPAVPatRecord88@th105@@IPAV12@@Z"
+symbol = "??$_Allocate@VCharacterFrameData@th105@@@std@@YAPAVCharacterFrameData@th105@@IPAV12@@Z"
 
 [[anchors]]
 address = "0x004610C0"
 size = 88
-symbol = "??$_Copy_opt@PAVPatRecord88@th105@@PAV12@@std@@YAPAVPatRecord88@th105@@PAV12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+symbol = "??$_Copy_opt@PAVCharacterFrameData@th105@@PAV12@@std@@YAPAVCharacterFrameData@th105@@PAV12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
 
 [[anchors]]
 address = "0x0040CD40"
@@ -62,7 +62,7 @@ symbol = "??$_Copy_opt@PAULocalAabb@th105@@PAU12@@std@@YAPAULocalAabb@th105@@PAU
 [[anchors]]
 address = "0x00460F10"
 size = 56
-symbol = "??$_Copy_opt@PAVPatRecord88@th105@@PAV12@Uforward_iterator_tag@std@@@std@@YAPAVPatRecord88@th105@@PAV12@00Uforward_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+symbol = "??$_Copy_opt@PAVCharacterFrameData@th105@@PAV12@Uforward_iterator_tag@std@@@std@@YAPAVCharacterFrameData@th105@@PAV12@00Uforward_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
 
 [[anchors]]
 address = "0x0045F850"
@@ -77,4 +77,4 @@ symbol = "??$_Copy_opt@PAPAULocalAabb@th105@@PAPAU12@Urandom_access_iterator_tag
 [[anchors]]
 address = "0x0045FB70"
 size = 41
-symbol = "?_Destroy@?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@std@@IAEXPAVPatRecord88@th105@@0@Z"
+symbol = "?_Destroy@?$vector@VCharacterFrameData@th105@@V?$allocator@VCharacterFrameData@th105@@@std@@@std@@IAEXPAVCharacterFrameData@th105@@0@Z"

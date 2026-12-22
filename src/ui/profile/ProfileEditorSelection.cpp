@@ -4,7 +4,7 @@
 
 namespace th105 {
 
-signed char ProfileEditor168::update_selection()
+signed char ProfileEditor::update_selection()
 {
     if (g_profile_menu_controller.editing) {
         ++caret_blink_tick;

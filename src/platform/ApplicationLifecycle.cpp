@@ -3,7 +3,7 @@
 #include "platform/ApplicationStartupOptions.cpp"
 #include "platform/BattleThreadHandleRuntime.cpp"
 #ifndef TH105_CRITICAL_SECTION_RUNTIME_ELSEWHERE
-#include "engine/CriticalSectionWrapper.cpp"
+#include "engine/CCriticalSection.cpp"
 #endif
 
 namespace th105 {

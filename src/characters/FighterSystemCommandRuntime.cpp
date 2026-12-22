@@ -28,7 +28,7 @@ unsigned char CharacterEx::handle_system_command(int command)
         set_action(790);
         return 0;
     case 152:
-        flag_776 = 1;
+        story_pose_exit_requested = 1;
         return 0;
     case 153:
         announce_weather(WEATHER_NONE);

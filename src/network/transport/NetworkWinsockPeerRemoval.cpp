@@ -1,3 +1,4 @@
+#include "network/NetworkProtocol.hpp"
 #include "network/transport/NetworkWinsockOwner.hpp"
 #include "network/transport/NetworkUdpPacketPool.hpp"
 #include "network/transport/NetworkReceiveLock.hpp"
@@ -9,16 +10,16 @@ extern "C" __declspec(dllimport) int __stdcall sendto(
     const char *buffer,
     int size,
     int flags,
-    const NetworkReceiveAddress16 *destination,
+    const NetworkSocketAddress *destination,
     int destination_size);
 
-NetworkPeerIndex0C::iterator CNetworkUDP::find_peer(
-    const NetworkReceiveAddress16 &address)
+NetworkPeerIndex::iterator CNetworkUDP::find_peer(
+    const NetworkSocketAddress &address)
 {
-    std::pair<NetworkPeerIndex0C::iterator, NetworkPeerIndex0C::iterator> range =
-        peer_index.equal_range(address.address_04);
-    for (NetworkPeerIndex0C::iterator it = range.first; it != range.second; ++it) {
-        if (it->second->endpoint_00.port_02 == address.port_02)
+    std::pair<NetworkPeerIndex::iterator, NetworkPeerIndex::iterator> range =
+        peer_index.equal_range(address.address);
+    for (NetworkPeerIndex::iterator it = range.first; it != range.second; ++it) {
+        if (it->second->endpoint.port == address.port)
             return it;
     }
     return peer_index.end();
@@ -27,14 +28,14 @@ NetworkPeerIndex0C::iterator CNetworkUDP::find_peer(
 void CNetworkUDP::remove_peer(unsigned int slot)
 {
     NetworkReceiveLock peers_scope(&peer_lock);
-    if (records[slot].slot_10 != -1) {
+    if (records[slot].slot != -1) {
         NetworkUdpPacketStorage storage;
-        storage.packet.payload_1c[0] = 11;
-        sendto(socket, reinterpret_cast<const char *>(storage.packet.payload_1c), 1, 0,
-               &records[slot].endpoint_00, sizeof(NetworkReceiveAddress16));
-        peer_index.erase(find_peer(records[slot].endpoint_00));
+        storage.packet.payload[0] = TransportDisconnect;
+        sendto(socket, reinterpret_cast<const char *>(storage.packet.payload), 1, 0,
+               &records[slot].endpoint, sizeof(NetworkSocketAddress));
+        peer_index.erase(find_peer(records[slot].endpoint));
         records[slot].missed_probes = 10;
-        records[slot].slot_10 = -1;
+        records[slot].slot = -1;
 
         NetworkReceiveLock callback_scope(&callback_lock);
         if (callback)
@@ -44,6 +45,6 @@ void CNetworkUDP::remove_peer(unsigned int slot)
 }
 
 typedef char NetworkPeerVectorSize[
-    sizeof(std::vector<NetworkPeerRecord20>) == 16 ? 1 : -1];
+    sizeof(std::vector<NetworkPeerRecord>) == 16 ? 1 : -1];
 
 } // namespace th105

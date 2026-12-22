@@ -13,12 +13,12 @@ struct EnumDirectInput { EnumDirectInputVtable *vtable; };
 struct GamepadCaps { unsigned size,flags,type,axes,buttons,povs,sample_period,min_resolution,firmware,hardware,driver; };
 struct EnumGamepadDevice;
 struct EnumGamepadVtable {
- void *unused_00[3];
+ void *iunknown_methods[3];
  long (__stdcall *get_caps)(EnumGamepadDevice *,GamepadCaps *);
  long (__stdcall *enum_objects)(EnumGamepadDevice *,int (__stdcall *)(const DIDEVICEOBJECTINSTANCE *,void *),void *,unsigned);
- void *unused_14[6];
+ void *property_to_data_methods[6];
  long (__stdcall *set_format)(EnumGamepadDevice *,const void *);
- void *unused_30;
+ void *set_event_notification;
  long (__stdcall *set_cooperative)(EnumGamepadDevice *,void *,unsigned);
 };
 struct EnumGamepadDevice { EnumGamepadVtable *vtable; };
@@ -50,7 +50,7 @@ extern "C" __declspec(dllimport) int __stdcall MessageBoxA(void *,const char *,c
 namespace th105 {
 struct DirectInputEnum8;
 struct DirectInputEnumVtable {
- void *slots_00[4];
+ void *leading_methods[4];
  long (__stdcall *enum_devices)(DirectInputEnum8 *,unsigned,int (__stdcall *)(const EnumDeviceInstance *,void *),void *,unsigned);
 };
 struct DirectInputEnum8 { DirectInputEnumVtable *vtable; };

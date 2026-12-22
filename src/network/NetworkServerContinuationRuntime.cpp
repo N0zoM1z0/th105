@@ -10,14 +10,14 @@ void CNetworkServer::reset_runtime()
     adaptive_delay = 2;
     delay_samples = 0;
     delay_sample_sum = 0;
-    acked_sequence = 0;
+    acked_frame_count = 0;
     packet_lock.leave();
 }
 
 bool CNetworkServer::advance_frame()
 {
     input_lock.enter();
-    if (endpoints[0].queue_068.size() > static_cast<unsigned int>(adaptive_delay)) {
+    if (endpoints[0].delayed_inputs.size() > static_cast<unsigned int>(adaptive_delay)) {
         endpoints[0].advance_delay_queue();
         endpoints[1].advance_delay_queue();
         input_lock.leave();
@@ -28,7 +28,7 @@ bool CNetworkServer::advance_frame()
 }
 
 // The client's ACK info carries its deck and combo buttons.
-void CNetworkServer::consume_ack_info(const NetworkAckInfoPacket40 *packet)
+void CNetworkServer::consume_ack_info(const CDPP_ACK_INFO *packet)
 {
     setup_lock.enter();
     setup.sides[1].deck = packet->decks[1];
@@ -39,7 +39,7 @@ void CNetworkServer::consume_ack_info(const NetworkAckInfoPacket40 *packet)
 
 bool CNetworkClient::export_setup(MatchSetup *destination)
 {
-    CriticalSectionWrapper *state_lock = &setup_lock;
+    CCriticalSection *state_lock = &setup_lock;
     state_lock->enter();
     const unsigned char pending = export_pending;
     state_lock->leave();
@@ -47,23 +47,23 @@ bool CNetworkClient::export_setup(MatchSetup *destination)
         input_lock.enter();
         replay_values.clear();
         const bool player = watching == 0;
-        replay_sequence = 0;
+        replay_frames_received = 0;
         replay_end = 0;
         if (player) {
-            ++ack_sequence;
-            if (ack_sequence == 0)
-                ack_sequence = 1;
+            ++match_serial;
+            if (match_serial == 0)
+                match_serial = 1;
         }
         input_lock.leave();
 
         state_lock->enter();
-        destination->sides[0].character_key_00 = setup.sides[0].character_key_00;
+        destination->sides[0].character_key = setup.sides[0].character_key;
         destination->sides[0].player_index = setup.sides[0].player_index;
         destination->sides[0].palette = setup.sides[0].palette;
         destination->sides[0].fighter_category = setup.sides[0].fighter_category;
         destination->sides[0].deck = setup.sides[0].deck;
         destination->sides[0].transition_link = setup.sides[0].transition_link;
-        destination->sides[1].character_key_00 = setup.sides[1].character_key_00;
+        destination->sides[1].character_key = setup.sides[1].character_key;
         destination->sides[1].player_index = setup.sides[1].player_index;
         destination->sides[1].palette = setup.sides[1].palette;
         destination->sides[1].fighter_category = setup.sides[1].fighter_category;
@@ -71,7 +71,7 @@ bool CNetworkClient::export_setup(MatchSetup *destination)
         destination->sides[1].transition_link = setup.sides[1].transition_link;
         destination->bgm_id = setup.bgm_id;
         destination->stage = setup.stage;
-        destination->seed_48 = setup.seed_48;
+        destination->seed = setup.seed;
         const bool still_player = watching == 0;
         export_pending = 0;
         if (!still_player)

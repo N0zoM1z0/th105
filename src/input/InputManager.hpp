@@ -89,13 +89,12 @@ using ::CInputManagerEx;
 struct PlayerInputLink {
     CInputManagerEx *manager;
     unsigned char direct_combo_buttons;
-    unsigned char reserved_05[3];
 };
 
 struct RawGamepadState {
     int x;
     int y;
-    unsigned char reserved_08[0x28];
+    unsigned char unused_axes_and_povs[0x28];
     unsigned char buttons[32];
 };
 

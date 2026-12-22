@@ -11,9 +11,9 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 namespace th105 {
 
-typedef char SceneInterpolationEntry24_size[
-    sizeof(SceneInterpolationEntry24) == 0x18 &&
-    offsetof(SceneInterpolationEntry24, command_id) == 0x14 ? 1 : -1];
+typedef char SceneInterpolationEntry_size[
+    sizeof(SceneInterpolationEntry) == 0x18 &&
+    offsetof(SceneInterpolationEntry, command_id) == 0x14 ? 1 : -1];
 bool SceneRenderCluster::advance_timeline()
 {
     notify_fired = 0;

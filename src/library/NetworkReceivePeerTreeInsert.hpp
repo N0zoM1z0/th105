@@ -2,7 +2,7 @@
 
 #include "network/transport/NetworkWinsockTrees.hpp"
 
-typedef th105::NetworkPeerIndex0C::_Mybase ReceiveAdmissionTree;
+typedef th105::NetworkPeerIndex::_Mybase ReceiveAdmissionTree;
 
 // Keep the SDK right rotation callable for an inside child. The outside
 // right rotation stays in the fixup, as do both left rotations.

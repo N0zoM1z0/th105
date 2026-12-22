@@ -766,7 +766,7 @@ void AliceObject::finalize_action()
     }
 
     case 980:
-        continue_action_980();
+        start_common_particle();
         return;
         // Explicit no-op state has its own observed switch-table entry.
 

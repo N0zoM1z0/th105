@@ -1,7 +1,7 @@
 #include "ui/select/SelectConstructor.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "ui/menu/MenuCursor.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 #include <math.h>
 namespace th105 {
 extern "C" const int select_character_grid_ids[];
@@ -12,13 +12,13 @@ static const unsigned int CharacterDesignBeforeProfileNames = 301;
 
 bool CSelect::render()
 {
-    if (!g_render_mode_manager.begin_frame())
+    if (!g_renderer.begin_frame())
         return false;
-    g_render_mode_manager.set_sampler_filter(D3DFilterLinear);
+    g_renderer.set_sampler_filter(D3DFilterLinear);
     character_backdrop.render(0.0f, 0.0f);
     for (int i = 0; i < 16; ++i) {
         if (character_cell_anchors[i]->enabled) {
-            g_render_mode_manager.draw_rect(character_cell_anchors[i]->position_x,
+            g_renderer.draw_rect(character_cell_anchors[i]->position_x,
                 static_cast<float>(character_cell_anchors[i]->position_y + 95.0),
                 static_cast<float>(character_cell_anchors[i]->position_x + 47.0),
                 static_cast<float>(character_cell_anchors[i]->position_y + 95.0 + 5.0), 0x60000000, 1);
@@ -55,7 +55,7 @@ bool CSelect::render()
     character_design.render();
     if (stage_panel_alpha) {
         draw_profile_overlay(stage_panel_alpha);
-        g_render_mode_manager.draw_rect(0.0f,
+        g_renderer.draw_rect(0.0f,
             static_cast<float>(stage_preview_anchor->position_y - 6.0),
             640.0f, static_cast<float>(stage_preview_anchor->position_y + 80.0 - 6.0),
             (static_cast<unsigned>(stage_panel_alpha) << 23) | 0xFFFFFF, 1);
@@ -92,10 +92,10 @@ bool CSelect::render()
             stage_controls[i]->set_color((static_cast<unsigned>(static_cast<unsigned char>(alpha)) << 24) | 0xFFFFFF);
         stage_design.render();
     }
-    g_render_mode_manager.set_sampler_filter(D3DFilterPoint);
+    g_renderer.set_sampler_filter(D3DFilterPoint);
     guides[0].render();
     guides[1].render();
-    g_render_mode_manager.finish_frame();
+    g_renderer.finish_frame();
     return true;
 }
 } // namespace th105

@@ -18,8 +18,8 @@ void CTitle::unknown_scene_method()
 
 CTitle::~CTitle()
 {
-    g_title_resource_manager.release_title_resource_handle(texture_08.value);
-    g_title_resource_manager.release_title_resource_handle(texture_a0.value);
+    g_title_resource_manager.release_title_resource_handle(background_texture.value);
+    g_title_resource_manager.release_title_resource_handle(menu_item_texture.value);
     design.virtual_cleanup();
 }
 

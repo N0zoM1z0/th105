@@ -20,14 +20,3 @@ public:
     // 0x00434EE0: set the stage surface height over [begin_x, end_x].
     void fill_stage_surface_range(float begin_x, float end_x, float height);
 };
-
-namespace th105 {
-
-// The 12 bytes at +0x130 as the per-character views lay them out.
-struct BattleEnvironment : ::Environment {
-    unsigned char storage_00[0x0c];
-};
-
-typedef char BattleEnvironmentSize[sizeof(BattleEnvironment) == 0x0c ? 1 : -1];
-
-} // namespace th105

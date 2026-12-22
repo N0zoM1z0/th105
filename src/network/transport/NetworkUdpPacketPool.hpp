@@ -1,6 +1,6 @@
 #pragma once
 
-#include "engine/CriticalSectionWrapper.hpp"
+#include "engine/CCriticalSection.hpp"
 
 #include <deque>
 #include <list>
@@ -10,54 +10,52 @@ namespace th105 {
 
 struct ResourceHandleToken;
 
-// RTTI names the original payload NET_PACKET_UDP_BUFFER. Slot allocation
-// zeroes0x41C bytes; send paths write the opcode at+1C and payload at+1D.
-struct NetworkUdpPacketBuffer41C {
-    unsigned char endpoint_00[16];
+// One queued datagram. The payload starts with the transport opcode.
+struct NET_PACKET_UDP_BUFFER {
+    unsigned char endpoint[16];
     unsigned int timestamp;
-    unsigned int timeout_ms_14; // Zero disables expiry; otherwise compare unsigned packet age.
-    unsigned int size_18;
-    unsigned char payload_1c[1024];
+    unsigned int timeout_ms; // Zero disables expiry; otherwise compare unsigned packet age.
+    unsigned int size;
+    unsigned char payload[1024];
 };
 
 // UDP code keeps its stack packets on eight-byte boundaries: the shutdown,
 // probe and peer-removal frames place this 0x420-byte object below the GS
 // cookie, and the handshake worker spaces its two packets 0x420 apart.
 struct __declspec(align(8)) NetworkUdpPacketStorage {
-    NetworkUdpPacketBuffer41C packet;
+    NET_PACKET_UDP_BUFFER packet;
 };
 
-// Method-focused view of CHandleManager<NET_PACKET_UDP_BUFFER>.
-// The owner's event at+1E0 follows this0x64-byte member at+17C.
-class NetworkUdpPacketHandleManager64 {
+// The CHandleManager<NET_PACKET_UDP_BUFFER> of the UDP send queue.
+class NetworkUdpPacketHandleManager {
 public:
-    NetworkUdpPacketHandleManager64();
-    virtual ~NetworkUdpPacketHandleManager64();
-    NetworkUdpPacketBuffer41C *acquire(ResourceHandleToken &token);
-    NetworkUdpPacketBuffer41C *lookup(unsigned int packed_token);
+    NetworkUdpPacketHandleManager();
+    virtual ~NetworkUdpPacketHandleManager();
+    NET_PACKET_UDP_BUFFER *acquire(ResourceHandleToken &token);
+    NET_PACKET_UDP_BUFFER *lookup(unsigned int packed_token);
     void release(unsigned int packed_token);
 
-    std::deque<NetworkUdpPacketBuffer41C> packets;
-    std::vector<NetworkUdpPacketBuffer41C *> slots;
+    std::deque<NET_PACKET_UDP_BUFFER> packets;
+    std::vector<NET_PACKET_UDP_BUFFER *> slots;
     std::vector<unsigned int> generations;
     std::list<unsigned int> free_slots;
-    unsigned int generation_44;
-    CriticalSectionWrapper critical;
+    unsigned int last_generation;
+    CCriticalSection critical;
 };
 
 typedef char NetworkUdpPacketSize[
-    sizeof(NetworkUdpPacketBuffer41C) == 0x41c ? 1 : -1];
+    sizeof(NET_PACKET_UDP_BUFFER) == 0x41c ? 1 : -1];
 typedef char NetworkUdpPacketPayloadOffset[
-    offsetof(NetworkUdpPacketBuffer41C, payload_1c) == 0x1c ? 1 : -1];
+    offsetof(NET_PACKET_UDP_BUFFER, payload) == 0x1c ? 1 : -1];
 typedef char NetworkUdpPacketPoolSize[
-    sizeof(NetworkUdpPacketHandleManager64) == 0x64 ? 1 : -1];
+    sizeof(NetworkUdpPacketHandleManager) == 0x64 ? 1 : -1];
 typedef char NetworkUdpPacketPoolSlotsOffset[
-    offsetof(NetworkUdpPacketHandleManager64, slots) == 0x18 ? 1 : -1];
+    offsetof(NetworkUdpPacketHandleManager, slots) == 0x18 ? 1 : -1];
 typedef char NetworkUdpPacketPoolGenerationOffset[
-    offsetof(NetworkUdpPacketHandleManager64, generations) == 0x28 ? 1 : -1];
+    offsetof(NetworkUdpPacketHandleManager, generations) == 0x28 ? 1 : -1];
 typedef char NetworkUdpPacketPoolFreeSlotsOffset[
-    offsetof(NetworkUdpPacketHandleManager64, free_slots) == 0x38 ? 1 : -1];
+    offsetof(NetworkUdpPacketHandleManager, free_slots) == 0x38 ? 1 : -1];
 typedef char NetworkUdpPacketPoolLockOffset[
-    offsetof(NetworkUdpPacketHandleManager64, critical) == 0x48 ? 1 : -1];
+    offsetof(NetworkUdpPacketHandleManager, critical) == 0x48 ? 1 : -1];
 
 } // namespace th105

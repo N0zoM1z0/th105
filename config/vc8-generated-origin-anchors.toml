@@ -9,9 +9,9 @@ min_nonreloc_bytes = 24
 [[anchors]]
 address = "0x0045FC30"
 size = 76
-symbol = "?_Tidy@?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@std@@IAEXXZ"
+symbol = "?_Tidy@?$vector@VCharacterFrameData@th105@@V?$allocator@VCharacterFrameData@th105@@@std@@@std@@IAEXXZ"
 
 [[anchors]]
 address = "0x00461320"
 size = 129
-symbol = "?erase@?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@2@V32@0@Z"
+symbol = "?erase@?$vector@VCharacterFrameData@th105@@V?$allocator@VCharacterFrameData@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@VCharacterFrameData@th105@@V?$allocator@VCharacterFrameData@th105@@@std@@@2@V32@0@Z"

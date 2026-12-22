@@ -1,7 +1,7 @@
 // Complete singleton control loop; target/EH facts and residuals in
 // docs/APPLICATION_CONTROL_WORKER_2026_10_16.md.
 #include "platform/ApplicationState.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 #include "engine/SceneBase.hpp"
 #include "engine/SceneManager.hpp"
 #include "input/DirectInputInterfaces.hpp"
@@ -58,13 +58,13 @@ extern "C" void __cdecl application_control_worker()
                 self.control_count = 0;
                 self.render_count = 0;
                 self.present_count = 0;
-                if (self.options_08.show_fps_in_title) {
+                if (self.options.show_fps_in_title) {
                     wsprintfA(title, control_fps_format, control_fps_prefix,
                         self.control_fps, self.render_fps, self.present_fps);
-                    SetWindowTextA(self.window_00, title);
+                    SetWindowTextA(self.window, title);
                 }
             }
-            if (self.options_08.input_enabled) {
+            if (self.options.input_enabled) {
                 poll_direct_input_gamepads();
                 IDirectInputDevice8 *keyboard = static_cast<IDirectInputDevice8 *>(
                     g_direct_input_backend.keyboard_device);
@@ -100,20 +100,20 @@ extern "C" void __cdecl application_control_worker()
                 application_commit_pending_scene();
             }
         frame_pacing:
-            if (!self.options_08.vsync_enabled) {
-                if (!g_render_mode_manager.frame_pending_present) {
-                    EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
-                    g_render_mode_manager.frame_pending_present = 0;
-                    LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+            if (!self.options.vsync_enabled) {
+                if (!g_renderer.frame_pending_present) {
+                    EnterCriticalSection(&g_d3d_backend.native.native);
+                    g_renderer.frame_pending_present = 0;
+                    LeaveCriticalSection(&g_d3d_backend.native.native);
                     IScene *const scene = self.active_scene;
                     ready = scene ? static_cast<unsigned char>(scene->render()) & 1 : 0;
                     ready &= self.manager->render();
                     if (self.fade)
                         ready &= static_cast<unsigned char>(self.fade->render());
                     if (ready) {
-                        EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
-                        g_render_mode_manager.frame_pending_present = 1;
-                        LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+                        EnterCriticalSection(&g_d3d_backend.native.native);
+                        g_renderer.frame_pending_present = 1;
+                        LeaveCriticalSection(&g_d3d_backend.native.native);
                         if (present_d3d_frame())
                             ++self.render_count;
                         else

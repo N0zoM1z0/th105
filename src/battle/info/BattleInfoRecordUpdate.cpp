@@ -4,7 +4,6 @@
 #include "battle/spell/SpellRuntime.hpp"
 #include "battle/info/InfoManagerResources.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
-#include "ui/design/UiPrimitives.hpp"
 #include <deque>
 
 namespace th105 {

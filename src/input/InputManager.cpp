@@ -65,12 +65,12 @@ namespace {
 
 struct DirectInputPollDevice;
 struct DirectInputPollVtable {
-    void *slots_00[6];
+    void *property_prefix_methods[6];
     long (__stdcall *set_property)(DirectInputPollDevice *, const void *, const void *);
     long (__stdcall *acquire)(DirectInputPollDevice *);
-    void *slot_20;
+    void *unacquire;
     long (__stdcall *get_device_state)(DirectInputPollDevice *, unsigned int, void *);
-    void *slots_28[15];
+    void *middle_methods[15];
     long (__stdcall *poll)(DirectInputPollDevice *);
 };
 struct DirectInputPollDevice {
@@ -107,8 +107,8 @@ void poll_direct_input_gamepads()
 
 
 struct DIDEVICEOBJECTINSTANCE {
-    unsigned char reserved_000[24];
-    unsigned int type_018;
+    unsigned char guid_and_offset[24];
+    unsigned int type;
 };
 
 struct DirectInputRangeProperty {
@@ -124,7 +124,7 @@ int __stdcall configure_gamepad_axis(
     const DIDEVICEOBJECTINSTANCE *object, void *)
 {
     DirectInputRangeProperty property;
-    property.object = object->type_018;
+    property.object = object->type;
     property.size = sizeof(property);
     property.header_size = 16;
     property.how = 2;

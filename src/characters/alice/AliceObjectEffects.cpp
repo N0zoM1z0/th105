@@ -1,5 +1,4 @@
 #include "engine/AngleAtan2.hpp"
-#include "characters/CharacterObjectRuntime.hpp"
 
 #include <math.h>
 #include "characters/RosterObjectPools.hpp"

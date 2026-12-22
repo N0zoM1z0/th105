@@ -82,7 +82,7 @@ void ScoreData::record_story_clear(
     arcade_reward_available[13] = 1;
     arcade_reward_available[14] = 1;
     refresh_story_progress();
-    persist_42d3f0();
+    save();
 }
 
 } // namespace th105

@@ -39,17 +39,17 @@ LINK = ROOT / 'build' / 'game-link' / 'application'
 # Native classes whose RTTI name differs from the target's. Keys are target
 # names; values are the native RTTI names that took their place.
 RENAMED = {
-    'CDPP_ACK_INFO': 'NetworkAckInfoPacket40', 'CDPP_DELAY': 'NetworkDelayPacket12',
-    'CDPP_INPUT': 'InputPacket24', 'CDPP_REPLAY': 'ReplayPacket28',
-    'CDPP_REQ_INFO': 'NetworkRequestInfo8', 'CDPP_REQ_REPLAY': 'NetworkRequestReplay10',
-    'CDPP_SCENE': 'ScenePacket0C', 'CDPP_SCENE_ACK': 'SceneAckPacket0C',
-    'CDPP_TERMINATE': 'NetworkTerminatePacket8', 'CInfoManager': 'CInfoManagerNormal',
-    'CRenderer': 'RenderModeManager', 'CBaseEffect': 'BattleBaseEffect',
-    'CCriticalSection': 'CriticalSectionWrapper', 'CharacterFrameData': 'PatRecord88',
-    '?$CHandleManager@UNET_PACKET_UDP_BUFFER@@': 'NetworkUdpPacketHandleManager64',
+    'CDPP_ACK_INFO': 'CDPP_ACK_INFO', 'CDPP_DELAY': 'CDPP_DELAY',
+    'CDPP_INPUT': 'CDPP_INPUT', 'CDPP_REPLAY': 'CDPP_REPLAY',
+    'CDPP_REQ_INFO': 'CDPP_REQ_INFO', 'CDPP_REQ_REPLAY': 'CDPP_REQ_REPLAY',
+    'CDPP_SCENE': 'CDPP_SCENE', 'CDPP_SCENE_ACK': 'CDPP_SCENE_ACK',
+    'CDPP_TERMINATE': 'CDPP_TERMINATE', 'CInfoManager': 'CInfoManager',
+    'CRenderer': 'CRenderer', 'CBaseEffect': 'CBaseEffect',
+    'CCriticalSection': 'CCriticalSection', 'CharacterFrameData': 'CharacterFrameData',
+    '?$CHandleManager@UNET_PACKET_UDP_BUFFER@@': 'NetworkUdpPacketHandleManager',
     '?$CHandleManagerEx@VBgmBuffer@@': 'BgmStreamManager',
     'ICommandFactory@CScript': 'CCommandFactoryBase@CScript',
-    'PatternData': 'EffectResourceGroup',
+    'PatternData': 'PatternData',
 }
 
 

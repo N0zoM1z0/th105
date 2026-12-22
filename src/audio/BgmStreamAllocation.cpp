@@ -5,38 +5,38 @@
 namespace th105 {
 
 struct BgmAllocationLock {
-    explicit BgmAllocationLock(CriticalSectionWrapper *p) : lock(p)
+    explicit BgmAllocationLock(CCriticalSection *p) : lock(p)
     {
-        EnterCriticalSection(&lock->critical_section_04);
+        EnterCriticalSection(&lock->native);
     }
     ~BgmAllocationLock()
     {
-        LeaveCriticalSection(&lock->critical_section_04);
+        LeaveCriticalSection(&lock->native);
     }
-    CriticalSectionWrapper *lock;
+    CCriticalSection *lock;
 };
 
 BgmStreamRuntime *BgmStreamManager::acquire(BgmHandleResult &result)
 {
-    BgmAllocationLock lock(&lock_34);
+    BgmAllocationLock lock(&lock);
     ResourceHandleToken &token = *reinterpret_cast<ResourceHandleToken *>(&result.value);
     unsigned slot;
     if (free.empty()) {
         slot = streams.size();
-        if (++generation_30 > 0xffff)
-            generation_30 = 1;
-        token.slot_00 = static_cast<unsigned short>(slot);
-        token.generation_02 = static_cast<unsigned short>(generation_30);
+        if (++last_generation > 0xffff)
+            last_generation = 1;
+        token.slot = static_cast<unsigned short>(slot);
+        token.generation = static_cast<unsigned short>(last_generation);
         streams.push_back(new BgmStreamRuntime);
-        generations.push_back(token.generation_02);
+        generations.push_back(token.generation);
     } else {
         slot = free.back();
-        if (++generation_30 > 0xffff)
-            generation_30 = 1;
-        token.slot_00 = static_cast<unsigned short>(slot);
-        token.generation_02 = static_cast<unsigned short>(generation_30);
+        if (++last_generation > 0xffff)
+            last_generation = 1;
+        token.slot = static_cast<unsigned short>(slot);
+        token.generation = static_cast<unsigned short>(last_generation);
         free.pop_back();
-        const unsigned generation = token.generation_02;
+        const unsigned generation = token.generation;
         generations[slot] = generation;
         BgmStreamRuntime *stream = streams.at(slot);
         if (stream)
@@ -60,7 +60,7 @@ BgmStreamManager::~BgmStreamManager()
 
 BgmStreamManager::BgmStreamManager()
 {
-    generation_30 = 0;
+    last_generation = 0;
 }
 
 } // namespace th105

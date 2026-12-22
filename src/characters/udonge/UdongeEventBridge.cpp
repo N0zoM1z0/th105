@@ -116,7 +116,7 @@ unsigned char Udonge::handle_character_event(int event_code)
     }
 
     case 110:
-        goto action_796;
+        goto enter_exit_pose;
 
     case 113:
         announce_weather(WEATHER_MOUNTAIN_VAPOR);
@@ -129,7 +129,7 @@ unsigned char Udonge::handle_character_event(int event_code)
         velocity_x = 13.0f;
         velocity_y = 15.0f;
         acceleration_y = 0.5f;
-    action_796:
+    enter_exit_pose:
         set_action(796);
         return false;
     }

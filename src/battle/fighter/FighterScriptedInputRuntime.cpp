@@ -27,7 +27,7 @@ void Character::update_scripted_input_state()
             (input_a==1 || input_b==1 || input_c==1 ||
              input_d==1 || input_ab==1 || input_bc==1)) {
             previous_input.horizontal=input_horizontal;
-            snapshot_timer_70c=10;
+            buffered_press_frames=10;
             previous_input.vertical=input_vertical;
             previous_input.buttons[0]=input_a==1;
             previous_input.buttons[1]=input_b==1;
@@ -35,7 +35,7 @@ void Character::update_scripted_input_state()
             previous_input.buttons[3]=input_d==1;
             previous_input.buttons[4]=input_ab==1;
             previous_input.buttons[5]=input_bc==1;
-        } else if(current_action<300 || snapshot_timer_70c<=0) {
+        } else if(current_action<300 || buffered_press_frames<=0) {
             previous_input.horizontal=0;
             previous_input.vertical=0;
             previous_input.buttons[0]=0;
@@ -44,11 +44,11 @@ void Character::update_scripted_input_state()
             previous_input.buttons[3]=0;
             previous_input.buttons[4]=0;
             previous_input.buttons[5]=0;
-            snapshot_timer_70c=0;
+            buffered_press_frames=0;
         }
-        if(snapshot_timer_70c!=0)--snapshot_timer_70c;
-        history_710.push_back(sample);
-        history_710.pop_front();
+        if(buffered_press_frames!=0)--buffered_press_frames;
+        input_history.push_back(sample);
+        input_history.pop_front();
         build_command_flags();
         return;
     }

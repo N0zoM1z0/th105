@@ -23,12 +23,12 @@ namespace th105 {
 static void __stdcall initialize_design_gage(CGage *gage,
     int mode, DesignTextureHandle handle, int width, int height)
 {
-    gage->texture_width_78 = static_cast<float>(width);
+    gage->texture_width = static_cast<float>(width);
     gage->fill_mode = mode;
-    gage->texture_height_7c = static_cast<float>(height);
-    gage->pivot_x_80 = 0;
-    gage->pivot_y_84 = 0;
-    gage->value_04 = handle;
+    gage->texture_height = static_cast<float>(height);
+    gage->pivot_x = 0;
+    gage->pivot_y = 0;
+    gage->texture_handle = handle;
     unsigned int texture_width, texture_height;
     g_title_resource_manager.get_texture_size(handle, &texture_width, &texture_height);
     gage->u_span = static_cast<float>(width) / texture_width;
@@ -150,15 +150,15 @@ void CDesignBase::load(const char *path)
             CDesignSprite *object = new CDesignSprite;
             unsigned int texture;
             reader->read(&texture, 4);
-            CSprite &sprite = object->sprite_18;
+            CSprite &sprite = object->sprite;
             const DesignTextureRectangle &rectangle = rectangles[texture];
             sprite.set_texture_options(texture_handles[texture], rectangle.x, rectangle.y,
                 rectangle.width, rectangle.height, -rectangle.x, -rectangle.y);
             read_design_position(*reader, *object, coordinate);
             reader->read(&input_sprite_flags, 4);
             if (input_sprite_flags & 1) {
-                object->sprite_18.scale_x = -1;
-                object->sprite_18.scale_y = 1;
+                object->sprite.scale_x = -1;
+                object->sprite.scale_y = 1;
             }
             CDesignObjectBase *const entry = object;
             if (object_id != 0) {

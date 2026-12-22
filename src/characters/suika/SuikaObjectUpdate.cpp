@@ -15,7 +15,7 @@ namespace th105 {
 
 } // namespace th105
 
-void SuikaObject::update_slot_28()
+void SuikaObject::update_action()
 {
     int &ownerMode = owner_character->weather;
     switch (current_action) {

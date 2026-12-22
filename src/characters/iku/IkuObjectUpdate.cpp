@@ -24,7 +24,7 @@ namespace th105 {
 #define OUTSIDE(xh,xl,yh,yl) (position_x>xh || position_x<xl || position_y>yh || position_y<yl)
 } // namespace th105
 
-void IkuObject::update_slot_28()
+void IkuObject::update_action()
 {
     // Each packet is consumed by a real object request. Names are provisional.
     float p312[3], p24[3], p384[3], p192[3], p468[3], p360[3], p96[3], p336[3], p556[3], p168[3], p420[3], p48[3], p288[3], p456[3], p504[3], p144[3], p264[3], p568[3], p444[3], p72[3], p240[3], p120[3], p216[3], p408[3], p492[3], p396[3], p372[3], p540[3], p348[3], p324[3], p300[3], p276[3], p252[3], p228[3], p432[3], p480[3], p204[3], p516[3], p180[3], p156[3], p132[3], p108[3], p528[3], p84[3], p60[3], p36[3], p580[3], p12[3];

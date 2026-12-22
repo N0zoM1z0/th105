@@ -6,7 +6,7 @@
 class Yuyuko : public th105::CharacterEx {
 public:
     explicit Yuyuko(const th105::MatchSetup::Side *setup);
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
     virtual void initialize_battle_state();
     virtual void dispatch_input();
@@ -29,9 +29,9 @@ public:
     };
 
     int spiral_wave_ticks;
-    int unknown_7a8;
+    int unread_spiral_countdown;
     int spiral_waves_emitted;
-    unsigned unknown_7b0;
+    unsigned unused_reset_value;
     __forceinline void aim_fan();
     __forceinline void arc812_emit(float limit,double angle_scale,double speed_scale);
     __forceinline void charge_flash(int xoff,double height);

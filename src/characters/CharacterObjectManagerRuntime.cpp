@@ -12,7 +12,7 @@ void CharacterObject::update_for_manager()
             return;
         }
 
-        update_slot_28();
+        update_action();
         if (secondary_renderer)
             secondary_renderer->update_secondary();
     }

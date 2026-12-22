@@ -42,12 +42,12 @@ bool CMenuSelect::update_player_assignment()
             else if (active_player == 1)
                 rebind_selected_input(1, 1);
             close_config_menu();
-            state_04 = 0;
+            step = 0;
         }
         break;
     }
     case 2:
-        state_04 = 0;
+        step = 0;
         break;
     }
     return true;

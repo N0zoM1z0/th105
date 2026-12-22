@@ -51,7 +51,6 @@ private:
 
     signed char view;
     signed char delete_phase;
-    unsigned char reserved_06[2];
     CReplayList replay_list;
     CDesignBase design;
     ::CDesignObjectBase *action_rows[ACTION_COUNT];

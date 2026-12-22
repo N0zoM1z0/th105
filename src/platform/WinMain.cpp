@@ -66,13 +66,13 @@ extern "C" int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous,
     UpdateWindow(window);
 
     th105::ApplicationStartupOptions options;
-    options.window_00 = window;
-    options.instance_04 = instance;
+    options.window = window;
+    options.instance = instance;
     options.application_callbacks = new th105::CSceneManager;
     options.secondary_callbacks = new th105::CFade;
     options.vsync_enabled = false;
     options.ime_enabled = true;
-    options.flag_27 = true;
+    options.encoded_assets = true;
     if (!th105::load_package_archive(th105::startup_package_b)) {
         CloseHandle(mutex);
         delete static_cast<th105::CSceneManager *>(options.application_callbacks);

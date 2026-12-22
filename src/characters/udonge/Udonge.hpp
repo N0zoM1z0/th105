@@ -6,7 +6,7 @@
 class Udonge : public th105::CharacterEx {
 public:
     explicit Udonge(const th105::MatchSetup::Side *setup);
-    virtual void update_slot_28();
+    virtual void update_action();
     virtual void finalize_action();
     virtual void initialize_battle_state();
     virtual void dispatch_input();
@@ -14,7 +14,7 @@ public:
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);
 
-    short unknown_7a4;
+    short unused_reset_word;
     short opacity;
     float opacity_scale;
     short bullet_shroud_ticks;

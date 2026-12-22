@@ -42,7 +42,6 @@ protected:
     int label_byte_limit;  // Stop at a Shift-JIS character boundary.
     int label_suffix_bytes;
     unsigned char browse_subdirectories;
-    unsigned char reserved_b1[3];
 };
 
 class CProfileList : public CFileList {

@@ -28,10 +28,10 @@ void run_bgm_loading_worker()
                 pending.front().value);
             if (stream) {
                 if (stream->start()) {
-                    EnterCriticalSection(&g_bgm_service.lock.critical_section_04);
+                    EnterCriticalSection(&g_bgm_service.lock.native);
                     const BgmHandleResult &token = pending.front();
                     active.push_back(token);
-                    LeaveCriticalSection(&g_bgm_service.lock.critical_section_04);
+                    LeaveCriticalSection(&g_bgm_service.lock.native);
                 } else {
                     const BgmHandleResult &token = pending.front();
                     retired.push_back(token);
@@ -50,7 +50,7 @@ void run_bgm_loading_worker()
 typedef char LoadingWorkerEvent[offsetof(BgmService, loading_event)==0x14?1:-1];
 typedef char LoadingWorkerRunning[offsetof(BgmService, running)==0x18?1:-1];
 typedef char LoadingWorkerLock[offsetof(BgmService, lock) +
-    offsetof(CriticalSectionWrapper, critical_section_04)==0x20?1:-1];
+    offsetof(CCriticalSection, native)==0x20?1:-1];
 typedef char LoadingWorkerManager[offsetof(BgmService, manager)==0x38?1:-1];
 typedef char LoadingWorkerPending[offsetof(BgmService, pending_load_handles)==0x94?1:-1];
 typedef char LoadingWorkerRetired[offsetof(BgmService, retired_handles)==0xa0?1:-1];

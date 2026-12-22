@@ -1,6 +1,6 @@
 #pragma once
 
-#include "engine/CriticalSectionWrapper.hpp"
+#include "engine/CCriticalSection.hpp"
 #include "input/InputManager.hpp"
 #include <stddef.h>
 #include <deque>
@@ -40,14 +40,14 @@ struct ReplayStorageSlot {
 // The replay file's header: its game mode, the number of matches and which
 // sides were played through a linked input.
 struct ReplayHeader {
-    unsigned char reserved_00[2];
+    unsigned char version_bytes[2];
     unsigned char month;
     unsigned char day;
     signed char game_mode;
-    unsigned char reserved_05[2];
+    unsigned char unused_after_mode[2];
     signed char recorded_slot_count;
     signed char link_mask;
-    unsigned char reserved_09;
+    unsigned char unused_tail;
 };
 
 // Records and plays the control words of both sides. The first two words
@@ -58,11 +58,10 @@ struct ReplayStorage {
     CInputManagerEx injected[2];
     PlayerInputLink links[2];
     ReplayHeader header;
-    unsigned char reserved_0f2[2];
     std::vector<ReplayStorageSlot> slots;
     ReplayStorageSlot *selected_slot; // Borrows an entry in slots.
     std::string filename;
-    CriticalSectionWrapper control_queue_lock;
+    CCriticalSection control_queue_lock;
     signed char last_recorded_slot_index;
     signed char playback_slot_index;
 

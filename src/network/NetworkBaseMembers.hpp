@@ -7,28 +7,27 @@
 
 namespace th105 {
 
-class ScenePacket0C : public NetworkPacketBase8 {
+class CDPP_SCENE : public IPacket {
 public:
-    ScenePacket0C() {}
+    CDPP_SCENE() {}
     virtual unsigned int serialize(void *buffer);
     virtual void parse(const unsigned char *input);
 
     signed char scene;
-    unsigned char reserved_009[3];
 };
 
-struct NetworkInputEndpoint7C {
-    NetworkInputEndpoint7C();
-    ~NetworkInputEndpoint7C();
+struct NetworkInputEndpoint {
+    NetworkInputEndpoint();
+    ~NetworkInputEndpoint();
     // Feeds the next delayed input word to the injected input.
     void advance_delay_queue();
 
-    CInputManagerEx input_000;
-    std::deque<short> queue_068;
+    CInputManagerEx input;
+    std::deque<short> delayed_inputs;
 };
 
-typedef char NetworkMembersInputExtent[sizeof(NetworkInputEndpoint7C) == 0x7c ? 1 : -1];
-typedef char NetworkMembersPacketExtent[sizeof(InputPacket24) == 0x24 ? 1 : -1];
-typedef char NetworkMembersEndpointQueue[offsetof(NetworkInputEndpoint7C, queue_068) == 0x68 ? 1 : -1];
+typedef char NetworkMembersInputExtent[sizeof(NetworkInputEndpoint) == 0x7c ? 1 : -1];
+typedef char NetworkMembersPacketExtent[sizeof(CDPP_INPUT) == 0x24 ? 1 : -1];
+typedef char NetworkMembersEndpointQueue[offsetof(NetworkInputEndpoint, delayed_inputs) == 0x68 ? 1 : -1];
 
 } // namespace th105

@@ -27,9 +27,9 @@ CNetworkUDP::~CNetworkUDP()
 
 typedef char CNetworkWinsockSize[
     sizeof(CNetworkWinsock) == 0x5c ? 1 : -1];
-typedef char NetworkPeerIndex0C_size[
-    sizeof(NetworkPeerIndex0C) == 0x0c ? 1 : -1];
-typedef char NetworkPendingTreeSize[sizeof(NetworkPendingTree0C)==0x0c?1:-1];
+typedef char NetworkPeerIndex_size[
+    sizeof(NetworkPeerIndex) == 0x0c ? 1 : -1];
+typedef char NetworkPendingTreeSize[sizeof(NetworkPendingTree)==0x0c?1:-1];
 typedef char CNetworkUDP_size[
     sizeof(CNetworkUDP) == 0x200 ? 1 : -1];
 typedef char CNetworkUDP_heap_offset[
@@ -37,7 +37,7 @@ typedef char CNetworkUDP_heap_offset[
 typedef char CNetworkUDP_records_offset[
     offsetof(CNetworkUDP, records) == 0x108 ? 1 : -1];
 typedef char CNetworkUDP_endpoint_offset[
-    offsetof(CNetworkUDP, endpoints_14c) == 0x14c ? 1 : -1];
+    offsetof(CNetworkUDP, endpoints) == 0x14c ? 1 : -1];
 typedef char CNetworkUDP_pending_tokens_offset[
     offsetof(CNetworkUDP, pending_tokens) == 0x168 ? 1 : -1];
 typedef char CNetworkUDP_event_offset[

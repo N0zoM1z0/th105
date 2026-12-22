@@ -17,5 +17,5 @@ void TitleResourceManager::bind_texture(DesignTextureHandle handle, int stage)
     }
 }
 typedef char TextureCacheOffset[
-    offsetof(CHandleManager4, cached_handles) == 0x64 ? 1 : -1];
+    offsetof(TextureHandleManager, cached_handles) == 0x64 ? 1 : -1];
 } // namespace th105

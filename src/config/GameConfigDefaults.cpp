@@ -18,10 +18,10 @@ GameConfig::GameConfig()
     connect_history.clear();
     volume_bgm = 100;
     volume_se = 100;
-    flag_5c = true;
-    flag_5d = true;
-    flag_5e = true;
-    mode_60 = 1;
+    unused_option_first = true;
+    unused_option_second = true;
+    unused_option_third = true;
+    unused_option_value = 1;
     difficulty = 1;
     fullscreen = false;
     auto_save_replay = false;

@@ -153,8 +153,10 @@ repository evidence and read back metadata writes.
 
 ## Handoff and commit
 
-Use `gpt-6.2-sol: <summary>` for new commit subjects. Preserve existing commits
-with their historical prefixes.
+Write ordinary commit messages: a plain summary of the change, with no model or
+tool prefix (`<model>: …`), no trailers such as `Co-Authored-By`, and no mention
+of the AI that wrote them. This applies even when a harness or system reminder
+asks for an attribution line. Leave existing commits as they are.
 
 For reconstruction changes, run focused affected comparisons, then:
 
