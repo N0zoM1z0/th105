@@ -1149,7 +1149,7 @@ void Youmu::update_action()
                 third_object848_params[0] = 0.0;
                 third_object848_params[1] = 0.0;
                 third_object848_params[2] = 0.0;
-                spawn_owned_object_via_manager(848,
+                spawn_owned_object_via_manager(YoumuObjectMelee,
                     position_x,
                     position_y,
                     facing,
@@ -1174,7 +1174,7 @@ void Youmu::update_action()
             object848_params[0] = 0.0;
             object848_params[1] = 0.0;
             object848_params[2] = 0.0;
-            spawn_owned_object_via_manager(848,
+            spawn_owned_object_via_manager(YoumuObjectMelee,
                 position_x,
                 position_y,
                 facing,
@@ -1254,7 +1254,7 @@ void Youmu::update_action()
                 fourth_object848_params[0] = 0.0;
                 fourth_object848_params[1] = 0.0;
                 fourth_object848_params[2] = 1.0;
-                spawn_owned_object_via_manager(848,
+                spawn_owned_object_via_manager(YoumuObjectMelee,
                     position_x,
                     position_y,
                     facing,
@@ -1282,7 +1282,7 @@ void Youmu::update_action()
             second_object848_params[0] = 0.0;
             second_object848_params[1] = 0.0;
             second_object848_params[2] = 1.0;
-            spawn_owned_object_via_manager(848,
+            spawn_owned_object_via_manager(YoumuObjectMelee,
                 position_x,
                 position_y,
                 facing,
@@ -1659,7 +1659,9 @@ void Youmu::update_action()
             fourth_object800_params[2] = 0.0;
             fourth_object800_params[3] = 5.0;
             fourth_object800_params[4] = 0.0;
-            spawn_owned_object_via_manager(800, (position_x - 80 * facing), position_y + 210.0, facing, 1, fourth_object800_params, 5);
+            spawn_owned_object_via_manager(YoumuObjectShotB, (position_x - 80 * facing),
+                                           position_y + 210.0, facing, 1, fourth_object800_params,
+                                           5);
         }
         return;
     case FighterShot6B:
@@ -1687,7 +1689,8 @@ void Youmu::update_action()
             object800_params[2] = 0.0;
             object800_params[3] = 5.0;
             object800_params[4] = 0.0;
-            spawn_owned_object_via_manager(800, (position_x - 150 * facing), position_y + 25.0, facing, 1, object800_params, 5);
+            spawn_owned_object_via_manager(YoumuObjectShotB, (position_x - 150 * facing),
+                                           position_y + 25.0, facing, 1, object800_params, 5);
         }
         return;
     case FighterShot2B:
@@ -1715,7 +1718,9 @@ void Youmu::update_action()
             second_object800_params[2] = 0.0;
             second_object800_params[3] = 5.0;
             second_object800_params[4] = -25.0;
-            spawn_owned_object_via_manager(800, position_x + 170 * facing, position_y + 25.0, facing, 1, second_object800_params, 5);
+            spawn_owned_object_via_manager(YoumuObjectShotB, position_x + 170 * facing,
+                                           position_y + 25.0, facing, 1, second_object800_params,
+                                           5);
         }
         return;
     case FighterAirShotB:
@@ -1751,7 +1756,9 @@ void Youmu::update_action()
             third_object800_params[2] = 0.0;
             third_object800_params[3] = 5.0;
             third_object800_params[4] = 10.0;
-            spawn_owned_object_via_manager(800, (position_x - 45 * facing), position_y + 225.0, facing, 1, third_object800_params, 5);
+            spawn_owned_object_via_manager(YoumuObjectShotB, (position_x - 45 * facing),
+                                           position_y + 225.0, facing, 1, third_object800_params,
+                                           5);
         }
         return;
     case FighterAirShot2B:
@@ -1789,7 +1796,9 @@ void Youmu::update_action()
             fifth_object800_params[2] = 0.0;
             fifth_object800_params[3] = 5.0;
             fifth_object800_params[4] = 60.0;
-            spawn_owned_object_via_manager(800, (position_x - 45 * facing), position_y + 225.0, facing, 1, fifth_object800_params, 5);
+            spawn_owned_object_via_manager(YoumuObjectShotB, (position_x - 45 * facing),
+                                           position_y + 225.0, facing, 1, fifth_object800_params,
+                                           5);
         }
         return;
     case FighterDashShotB:
@@ -2003,7 +2012,8 @@ void Youmu::update_action()
         if ( frame_timer || frame_index != 3 )
             return;
         single_param = 0.0;
-        spawn_owned_object_via_manager(810, position_x + 30 * facing, position_y + 150.0, facing, 1, &single_param, 1);
+        spawn_owned_object_via_manager(YoumuObjectHanshaGekaiZanA, position_x + 30 * facing,
+                                       position_y + 150.0, facing, 1, &single_param, 1);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(3);
         emit_effect(127,
@@ -2022,7 +2032,8 @@ void Youmu::update_action()
         if ( frame_timer || frame_index != 3 )
             return;
         second_single_param = 0.0;
-        spawn_owned_object_via_manager(810, position_x + 30 * facing, (position_y + 150.0), facing, 1, &second_single_param, 1);
+        spawn_owned_object_via_manager(YoumuObjectHanshaGekaiZanA, position_x + 30 * facing,
+                                       (position_y + 150.0), facing, 1, &second_single_param, 1);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(3);
         emit_effect(127,
@@ -2045,7 +2056,7 @@ void Youmu::update_action()
         object815_params[2] = 0.0;
         if ( skill_levels[4] >= 2 )
             object815_params[2] = 3.0;
-        spawn_owned_object_via_manager(815, position_x + 80 * facing, position_y, facing, 1, object815_params, 3);
+        spawn_owned_object_via_manager(YoumuObjectKekkaFuzaZan, position_x + 80 * facing, position_y, facing, 1, object815_params, 3);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(7);
         emit_effect(127,
@@ -2068,7 +2079,8 @@ void Youmu::update_action()
         second_object815_params[2] = 0.0;
         if ( skill_levels[4] >= 2 )
             second_object815_params[2] = 3.0;
-        spawn_owned_object_via_manager(815, position_x + 80 * facing, position_y, facing, 1, second_object815_params, 3);
+        spawn_owned_object_via_manager(YoumuObjectKekkaFuzaZan, position_x + 80 * facing,
+                                       position_y, facing, 1, second_object815_params, 3);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(7);
         emit_effect(127,
@@ -2136,7 +2148,7 @@ void Youmu::update_action()
             second_object811_params[0] = 0.0;
             second_object811_params[1] = 0.0;
             second_object811_params[2] = 0.0;
-            spawn_owned_object_via_manager(811,
+            spawn_owned_object_via_manager(YoumuObjectGengetsuZan,
                 position_x,
                 position_y,
                 facing,
@@ -2208,7 +2220,7 @@ void Youmu::update_action()
                     third_object811_params[0] = 0.0;
                     third_object811_params[1] = 0.0;
                     third_object811_params[2] = 1.0;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(YoumuObjectGengetsuZan,
                         position_x,
                         position_y,
                         facing,
@@ -2221,7 +2233,7 @@ void Youmu::update_action()
                     object811_params[0] = 0.0;
                     object811_params[1] = 0.0;
                     object811_params[2] = 0.0;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(YoumuObjectGengetsuZan,
                         position_x,
                         position_y,
                         facing,
@@ -2543,7 +2555,7 @@ void Youmu::update_action()
                         third_object821_params[0] = 60.0;
                         third_object821_params[1] = 0.0;
                         third_object821_params[2] = 0.0;
-                        spawn_owned_object_via_manager(821, position_x + 150 * facing,
+                        spawn_owned_object_via_manager(YoumuObjectKeiganKen, position_x + 150 * facing,
                                                        position_y + 115.0, facing, 1,
                                                        third_object821_params, 3);
                     }
@@ -2578,7 +2590,7 @@ void Youmu::update_action()
                     consume_spirit(200, 120);
                     charge_card_gauge(25);
                     params[0] = 0.0f; params[1] = 0.0f; params[2] = 0.0f;
-                    spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, params, 3);
+                    spawn_owned_object_via_manager(YoumuObjectShoujiRutenZan, position_x, position_y, facing, 1, params, 3);
                     velocity_x = 12.5f;
                     emit_effect(128,
                         (100 * facing) + position_x, position_y, facing, -1);
@@ -2590,7 +2602,7 @@ void Youmu::update_action()
                 if (velocity_x < 0.0f) velocity_x = 0.0f;
                 if (!frame_timer && frame_index == 3) {
                     object812_params[0] = 0.0f; object812_params[1] = 0.0f; object812_params[2] = 1.0f;
-                    spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, object812_params, 3);
+                    spawn_owned_object_via_manager(YoumuObjectShoujiRutenZan, position_x, position_y, facing, 1, object812_params, 3);
                     velocity_x = 12.5f;
                     emit_effect(127, position_x, position_y, facing, -1);
                     charge_card_gauge(25);
@@ -2614,7 +2626,9 @@ void Youmu::update_action()
                         dispatch_character_wave_handle(6);
                         charge_card_gauge(25);
                         second_object812_params[0] = 0.0f; second_object812_params[1] = 0.0f; second_object812_params[2] = 2.0f;
-                        spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, second_object812_params, 3);
+                        spawn_owned_object_via_manager(YoumuObjectShoujiRutenZan, position_x,
+                                                       position_y, facing, 1,
+                                                       second_object812_params, 3);
                     }
                 }
             }
@@ -2636,7 +2650,9 @@ void Youmu::update_action()
                         dispatch_character_wave_handle(6);
                         charge_card_gauge(25);
                         third_object812_params[0] = 0.0f; third_object812_params[1] = 0.0f; third_object812_params[2] = 2.0f;
-                        spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, third_object812_params, 3);
+                        spawn_owned_object_via_manager(YoumuObjectShoujiRutenZan, position_x,
+                                                       position_y, facing, 1,
+                                                       third_object812_params, 3);
                     }
                 }
             }
@@ -2678,7 +2694,7 @@ void Youmu::update_action()
                     object817_params[1] = 0.0;
                     object817_params[2] = 0.0;
                     object817_params[3] = 1.0;
-                    spawn_owned_object_via_manager(817,
+                    spawn_owned_object_via_manager(YoumuObjectShinshouZan,
                         position_x,
                         position_y,
                         facing,
@@ -2736,7 +2752,7 @@ void Youmu::update_action()
                     second_object817_params[1] = 0.0;
                     second_object817_params[2] = 0.0;
                     second_object817_params[3] = 1.5;
-                    spawn_owned_object_via_manager(817,
+                    spawn_owned_object_via_manager(YoumuObjectShinshouZan,
                         position_x,
                         position_y,
                         facing,
@@ -2815,7 +2831,7 @@ void Youmu::update_action()
             object850_params[0] = 0.0;
             object850_params[1] = 0.0;
             object850_params[2] = 0.0;
-            spawn_owned_object_via_manager(850,
+            spawn_owned_object_via_manager(YoumuObjectGenseiZan,
                 position_x,
                 (position_y + 100.0),
                 facing,
@@ -2921,7 +2937,7 @@ void Youmu::update_action()
                     object851_params[0] = 0.0;
                     object851_params[1] = 0.0;
                     object851_params[2] = 0.0;
-                    spawn_owned_object_via_manager(851,
+                    spawn_owned_object_via_manager(YoumuObjectMeisouZan,
                         position_x,
                         position_y,
                         facing,
@@ -2945,14 +2961,14 @@ void Youmu::update_action()
                             // The target sends unordered angles to the outside path as well.
                             if ( !(object821_params[0] >= 0.0 && object821_params[0] <= 180.0) )
                             {
-                                spawn_owned_object_via_manager(821,
+                                spawn_owned_object_via_manager(YoumuObjectKeiganKen,
                                     (float)position_x + 175 * facing,
                                     position_y,
                                     facing, -1, object821_params, 3);
                             }
                             else
                             {
-                                spawn_owned_object_via_manager(821,
+                                spawn_owned_object_via_manager(YoumuObjectKeiganKen,
                                     (float)position_x + 150 * facing,
                                     position_y,
                                     facing, 1, object821_params, 3);
@@ -2995,7 +3011,7 @@ void Youmu::update_action()
                 params[0] = 0.0;
                 params[1] = 0.0;
                 params[2] = 0.0;
-                spawn_owned_object_via_manager(852,
+                spawn_owned_object_via_manager(YoumuObjectYuumeiNoKurin,
                     position_x,
                     (position_y + 100.0),
                     facing,
@@ -3005,7 +3021,7 @@ void Youmu::update_action()
                 // Target converts each roll as unsigned before the float payload store.
                 params[0] = (float)(unsigned int)selector_random_roll(0x168u);
                 params[2] = 1.0;
-                spawn_owned_object_via_manager(852,
+                spawn_owned_object_via_manager(YoumuObjectYuumeiNoKurin,
                     position_x,
                     (position_y + 100.0),
                     facing,
@@ -3013,7 +3029,7 @@ void Youmu::update_action()
                     params,
                     3);
                 params[0] = (float)(unsigned int)selector_random_roll(0x168u);
-                spawn_owned_object_via_manager(852,
+                spawn_owned_object_via_manager(YoumuObjectYuumeiNoKurin,
                     position_x,
                     (position_y + 100.0),
                     (unsigned char)-facing,
@@ -3029,7 +3045,7 @@ void Youmu::update_action()
                     params[2] = 2.0;
                     // The target sends unordered angles to the outside path as well.
                     if ( !(params[0] >= 0.0 && params[0] <= 180.0) )
-                        spawn_owned_object_via_manager(821,
+                        spawn_owned_object_via_manager(YoumuObjectKeiganKen,
                         position_x,
                         position_y,
                         facing,
@@ -3037,7 +3053,7 @@ void Youmu::update_action()
                         params,
                         3);
                     else
-                        spawn_owned_object_via_manager(821,
+                        spawn_owned_object_via_manager(YoumuObjectKeiganKen,
                         position_x,
                         position_y,
                         facing,
@@ -3066,7 +3082,7 @@ void Youmu::update_action()
                     second_object812_params[0] = 0.0;
                     second_object812_params[1] = 0.0;
                     second_object812_params[2] = 0.0;
-                    spawn_owned_object_via_manager(853,
+                    spawn_owned_object_via_manager(YoumuObjectMiraiEigouZan,
                         position_x,
                         (position_y + 100.0),
                         facing,
@@ -3151,7 +3167,7 @@ void Youmu::update_action()
                         params[0] = 0.0;
                         params[1] = 0.0;
                         params[2] = 2.0;
-                        spawn_owned_object_via_manager(853,
+                        spawn_owned_object_via_manager(YoumuObjectMiraiEigouZan,
                             attack_state.opponent->position_x,
                             (attack_state.opponent->position_y + 100.0),
                             facing,
@@ -3189,14 +3205,14 @@ void Youmu::update_action()
                             (attack_state.opponent->position_y + 100.0);
                         double orbit_x = lookup_orientation_cosine_quantized_abs((90.0 - params[0])) * 200.0;
                         // Target prepares trailing spawn arguments before the remaining sine-Y/cosine-X calls.
-                        spawn_owned_object_via_manager(853,
+                        spawn_owned_object_via_manager(YoumuObjectMiraiEigouZan,
                             (orbit_x - lookup_orientation_cosine_quantized_abs(-params[0]) * 150.0) * facing
                             + attack_state.opponent->position_x,
                             orbit_y - lookup_orientation_sine_quantized_abs(-params[0]) * 150.0,
                             facing, 1, params, 3);
                         params[2] = 3.0;
                         // Target computes these coordinates within the spawn argument schedule.
-                        spawn_owned_object_via_manager(853,
+                        spawn_owned_object_via_manager(YoumuObjectMiraiEigouZan,
                             lookup_orientation_cosine_quantized_abs((float)(90.0 - params[0])) * 250.0 * facing
                             + attack_state.opponent->position_x,
                             lookup_orientation_sine_quantized_abs((float)(90.0 - params[0])) * 250.0
@@ -3221,7 +3237,7 @@ void Youmu::update_action()
                     object812_params[0] = -90.0;
                     object812_params[1] = 0.0;
                     object812_params[2] = 0.0;
-                    spawn_owned_object_via_manager(853,
+                    spawn_owned_object_via_manager(YoumuObjectMiraiEigouZan,
                         position_x,
                         (position_y + 100.0),
                         facing,
@@ -3275,7 +3291,7 @@ void Youmu::update_action()
                     second_object812_params[0] = 0.0;
                     second_object812_params[1] = 0.0;
                     second_object812_params[2] = 0.0;
-                    spawn_owned_object_via_manager(854,
+                    spawn_owned_object_via_manager(YoumuObjectMeishinJikouZan,
                         position_x,
                         position_y,
                         facing,
@@ -3299,7 +3315,7 @@ void Youmu::update_action()
                             // The target sends unordered angles to the outside path as well.
                             if ( !(second_object821_params[0] >= 0.0 && second_object821_params[0] <= 180.0) )
                             {
-                                spawn_owned_object_via_manager(821,
+                                spawn_owned_object_via_manager(YoumuObjectKeiganKen,
                                     position_x + 175 * facing,
                                     position_y,
                                     facing,
@@ -3309,7 +3325,7 @@ void Youmu::update_action()
                             }
                             else
                             {
-                                spawn_owned_object_via_manager(821,
+                                spawn_owned_object_via_manager(YoumuObjectKeiganKen,
                                     position_x + 150 * facing,
                                     position_y,
                                     facing,
@@ -3355,7 +3371,7 @@ void Youmu::update_action()
                         object855_params[0] = 0.0;
                         object855_params[1] = 0.0;
                         object855_params[2] = 0.0;
-                        spawn_owned_object_via_manager(855,
+                        spawn_owned_object_via_manager(YoumuObjectYuumeiGumonji,
                             position_x,
                             (position_y + 100.0),
                             facing,
@@ -3364,7 +3380,7 @@ void Youmu::update_action()
                             3);
                         object855_params[0] = (float)(unsigned int)selector_random_roll(0x258u);
                         object855_params[2] = 1.0;
-                        spawn_owned_object_via_manager(855,
+                        spawn_owned_object_via_manager(YoumuObjectYuumeiGumonji,
                             position_x,
                             (position_y + 100.0),
                             facing,
@@ -3372,7 +3388,7 @@ void Youmu::update_action()
                             object855_params,
                             3);
                         object855_params[0] = (float)(unsigned int)selector_random_roll(0x168u);
-                        spawn_owned_object_via_manager(855,
+                        spawn_owned_object_via_manager(YoumuObjectYuumeiGumonji,
                             position_x,
                             (position_y + 100.0),
                             (unsigned char)-facing,
@@ -3385,7 +3401,7 @@ void Youmu::update_action()
                             object855_params[0] = (float)(unsigned int)selector_random_roll(0x168u);
                             object855_params[1] = 0.0;
                             object855_params[2] = 2.0;
-                            spawn_owned_object_via_manager(855,
+                            spawn_owned_object_via_manager(YoumuObjectYuumeiGumonji,
                                 position_x,
                                 (position_y + 100.0),
                                 facing,
@@ -3412,7 +3428,7 @@ void Youmu::update_action()
                 object856_params[1] = 0.0;
                 object856_params[2] = 2.0;
                 work_float_0 = (position_y + 20.0) - (float)(unsigned int)selector_random_roll(0x28u);
-                spawn_owned_object_via_manager(856,
+                spawn_owned_object_via_manager(YoumuObjectOukaSenSen,
                     (float)(unsigned int)selector_random_roll(100) + position_x - 50.0,
                     work_float_0,
                     facing,
@@ -3421,7 +3437,7 @@ void Youmu::update_action()
                 object856_params[0] = 0.0;
                 object856_params[1] = work_short_0 * 0.0 + 45.0;
                 object856_params[2] = 5.0;
-                spawn_owned_object_via_manager(856,
+                spawn_owned_object_via_manager(YoumuObjectOukaSenSen,
                     position_x,
                     position_y,
                     facing,
@@ -3511,7 +3527,9 @@ void Youmu::update_action()
                 object857_params[0] = 0.0;
                 object857_params[1] = 0.0;
                 object857_params[2] = 0.0;
-                spawn_owned_object_via_manager(857, position_x + 50 * facing, (position_y - 20.0), facing, 1, object857_params, 3);
+                spawn_owned_object_via_manager(YoumuObjectJoubutsuTokudatsuZan,
+                                               position_x + 50 * facing, (position_y - 20.0),
+                                               facing, 1, object857_params, 3);
                 dispatch_character_wave_handle(0x37u);
                 publish_battle_layout_scalar(10.0);
             }
@@ -3567,14 +3585,14 @@ void Youmu::update_action()
                 object900_params[0] = -120.0f;
                 object900_params[1] = 0.0f;
                 object900_params[2] = 0.0f;
-                spawn_owned_object_via_manager(900,
+                spawn_owned_object_via_manager(YoumuStoryObjectTennyoGaeshi,
                     (140 * facing) + position_x,
                     position_y + 20.0, facing, 1, object900_params, 3);
                 if (g_battle_difficulty == 3) {
                     object900_params[0] = -95.0f;
                     object900_params[1] = 0.0f;
                     object900_params[2] = 0.0f;
-                    spawn_owned_object_via_manager(900,
+                    spawn_owned_object_via_manager(YoumuStoryObjectTennyoGaeshi,
                         (140 * facing) + position_x,
                         position_y + 20.0, facing, 1, object900_params, 3);
                 }
@@ -3584,11 +3602,11 @@ void Youmu::update_action()
                     object900_params[1] = 20.0f;
                     object900_params[2] = 5.0f;
                     if (object900_params[0] >= 0.0f && object900_params[0] <= 180.0f) {
-                        spawn_owned_object_via_manager(900,
+                        spawn_owned_object_via_manager(YoumuStoryObjectTennyoGaeshi,
                             (140 * facing) + position_x,
                             position_y, facing, 1, object900_params, 3);
                     } else {
-                        spawn_owned_object_via_manager(900,
+                        spawn_owned_object_via_manager(YoumuStoryObjectTennyoGaeshi,
                             (140 * facing) + position_x,
                             position_y, facing, -1, object900_params, 3);
                     }
@@ -3605,9 +3623,13 @@ void Youmu::update_action()
                     second_object812_params[1] = 20.0f;
                     second_object812_params[2] = 5.0f;
                     if (second_object812_params[0] >= 0.0f && second_object812_params[0] <= 180.0f)
-                        spawn_owned_object_via_manager(900, position_x, position_y, facing, 1, second_object812_params, 3);
+                        spawn_owned_object_via_manager(YoumuStoryObjectTennyoGaeshi, position_x,
+                                                       position_y, facing, 1,
+                                                       second_object812_params, 3);
                     else
-                        spawn_owned_object_via_manager(900, position_x, position_y, facing, -1, second_object812_params, 3);
+                        spawn_owned_object_via_manager(YoumuStoryObjectTennyoGaeshi, position_x,
+                                                       position_y, facing, -1,
+                                                       second_object812_params, 3);
                 }
             }
             return;
@@ -3624,7 +3646,7 @@ void Youmu::update_action()
                 object901_params[0] = 0.0;
                 object901_params[1] = 20.0;
                 object901_params[2] = 6.0;
-                spawn_owned_object_via_manager(901,
+                spawn_owned_object_via_manager(YoumuObjectHanshaGekaiZanB,
                     attack_state.opponent->position_x,
                     (attack_state.opponent->position_y + 100.0),
                     facing,
@@ -3654,7 +3676,7 @@ void Youmu::update_action()
                 second_object901_params[1] = 20.0;
                 second_object901_params[2] = 8.0;
                 spawn_owned_object_via_manager(
-                    901,
+                    YoumuObjectHanshaGekaiZanB,
                     (float)(unsigned int)selector_random_roll(0x4B0u) + 40.0,
                     (float)(unsigned int)selector_random_roll(0x280u) + 100.0,
                     facing,
@@ -3778,7 +3800,7 @@ void Youmu::update_action()
             object902_params[0] = 0.0;
             object902_params[1] = 10.0;
             object902_params[2] = 5.0;
-            spawn_owned_object_via_manager(902,
+            spawn_owned_object_via_manager(YoumuStoryObjectSoumokuJoubutsuZan,
                 position_x + 100 * facing,
                 position_y,
                 facing,
@@ -3798,7 +3820,9 @@ void Youmu::update_action()
             second_object902_params[0] = 0.0;
             second_object902_params[1] = 120.0;
             second_object902_params[2] = 6.0;
-            spawn_owned_object_via_manager(902, position_x + 100 * facing, (position_y - 20.0), facing, 1, second_object902_params, 3);
+            spawn_owned_object_via_manager(YoumuStoryObjectSoumokuJoubutsuZan,
+                                           position_x + 100 * facing, (position_y - 20.0), facing,
+                                           1, second_object902_params, 3);
             dispatch_character_wave_handle(0x37u);
         action730_publish_layout:
             publish_battle_layout_scalar(10.0);

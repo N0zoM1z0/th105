@@ -62,4 +62,32 @@ enum KomachiStoryAction {
     KomachiSoulGamePatternB = 732
 };
 
+// Object actions, named after the move that spawns them.
+enum KomachiObjectAction {
+    KomachiObjectShotB = 800,
+    KomachiObjectShotC = 801,
+    KomachiObjectLazyFuyuureiA = 808,
+    KomachiObjectMayowazuIkitaHitodama = 810,
+    KomachiObjectReaperScythe = 811,
+    KomachiObjectPassingHitodama = 812,
+    KomachiObjectJibakurei = 815,
+    KomachiObjectDakkonNoGiA = 817,
+    KomachiObjectDakkonNoGiB = 820,
+    KomachiObjectTrialWelcome = 822,
+    KomachiObjectLonelyJibakureiA = 824,
+    KomachiObjectLazyFuyuureiB = 825,
+    KomachiObjectLonelyJibakureiB = 827,
+    KomachiObjectRiverFlow = 850,
+    KomachiObjectWanderingFuyuurei = 852,
+    KomachiObjectYaegiriFerry = 853,
+    KomachiObjectFushakuShinmyou = 854,
+    KomachiObjectGrudgeJibakurei = 855,
+    KomachiObjectSenbetsuScythe = 856,
+    KomachiObjectMugenNoHazama = 861,
+    KomachiStoryObjectAwakenedJibakurei = 900,
+    KomachiStoryObjectSenbetsuScythe = 901,
+    KomachiStoryObjectSoulGameA = 902,
+    KomachiStoryObjectSoulGameB = 930
+};
+
 } // namespace th105

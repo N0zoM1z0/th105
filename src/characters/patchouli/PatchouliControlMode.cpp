@@ -52,7 +52,7 @@ void Patchouli::update_control_mode()
             if (story_target_respawn_ticks==0) {
                 params[0]=0.0f; params[1]=0.0f; params[2]=0.0f;
                 story_target_respawn_ticks=-1;
-                spawn_owned_object_via_manager(910,position_x,
+                spawn_owned_object_via_manager(PatchouliObjectJellyfishPrincessChild,position_x,
                     static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,params,3);
                 dispatch_character_wave_handle(12);
             }
@@ -67,7 +67,7 @@ void Patchouli::update_control_mode()
                         params[0]=static_cast<float>(n*30.0+phase);
                         params[1]=6.0f; params[2]=3.0f;
                         spawn_owned_object_via_manager(
-                            910, position_x, static_cast<float>(position_y + 100.0),
+                            PatchouliObjectJellyfishPrincessChild, position_x, static_cast<float>(position_y + 100.0),
                             static_cast<unsigned char>(facing), 1,
                             params, 3);
                     }
@@ -78,7 +78,7 @@ void Patchouli::update_control_mode()
                         params[0]=static_cast<float>(n*40.0+phase);
                         params[1]=6.0f; params[2]=3.0f;
                         spawn_owned_object_via_manager(
-                            910, position_x, static_cast<float>(position_y + 100.0),
+                            PatchouliObjectJellyfishPrincessChild, position_x, static_cast<float>(position_y + 100.0),
                             static_cast<unsigned char>(facing), 1,
                             params, 3);
                     }
@@ -89,7 +89,7 @@ void Patchouli::update_control_mode()
                         params[0]=static_cast<float>(n*45.0+phase);
                         params[1]=6.0f; params[2]=3.0f;
                         spawn_owned_object_via_manager(
-                            910, position_x, static_cast<float>(position_y + 100.0),
+                            PatchouliObjectJellyfishPrincessChild, position_x, static_cast<float>(position_y + 100.0),
                             static_cast<unsigned char>(facing), 1,
                             params, 3);
                     }
@@ -100,7 +100,7 @@ void Patchouli::update_control_mode()
                         params[0]=static_cast<float>(n*60.0+phase);
                         params[1]=6.0f; params[2]=3.0f;
                         spawn_owned_object_via_manager(
-                            910, position_x, static_cast<float>(position_y + 100.0),
+                            PatchouliObjectJellyfishPrincessChild, position_x, static_cast<float>(position_y + 100.0),
                             static_cast<unsigned char>(facing), 1,
                             params, 3);
                     }

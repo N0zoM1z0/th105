@@ -36,7 +36,7 @@ void IkuObject::update_action()
         p300[3], p276[3], p252[3], p228[3], p432[3], p480[3], p204[3], p516[3], p180[3], p156[3],
         p132[3], p108[3], p528[3], p84[3], p60[3], p36[3], p580[3], p12[3];
     switch (current_action) {
-    case 800:
+    case IkuObjectShotB:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
@@ -67,7 +67,7 @@ void IkuObject::update_action()
         if (advance_frame_and_dispatch()) retire();
         if (ENTRY(2)) retire();
         return;
-    case 801:
+    case IkuObjectShotC:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
@@ -101,7 +101,7 @@ void IkuObject::update_action()
                 p312[2] = 1;
                 for (int angle = 0; angle < 360; angle += 90) {
                     p312[0] = angle+45.0;
-                    SPAWN(801, 1, p312);
+                    SPAWN(IkuObjectShotC, 1, p312);
                 }
                 {
                     retire();
@@ -138,7 +138,7 @@ void IkuObject::update_action()
             if (attack_state.collision_result == th105::CollisionClashInterrupted ||
                 attack_state.collision_result == th105::CollisionClashResisted) {
                 PACKET(p24, RND(360), 0, 2);
-                SPAWN(801, 1, p24);
+                SPAWN(IkuObjectShotC, 1, p24);
                 attack_state.collision_result = 0;
                 {
                     retire();
@@ -147,7 +147,7 @@ void IkuObject::update_action()
             }
             if (attack_state.collision_result != 0) {
                 PACKET(p384, RND(360), 0, 2);
-                SPAWN(801, 1, p384);
+                SPAWN(IkuObjectShotC, 1, p384);
                 attack_state.collision_result = 0;
                 attack_state.remaining_hits = 0;
             }
@@ -202,7 +202,7 @@ void IkuObject::update_action()
                 }
                 if (sequence_time%5 == 0) {
                     PACKET(p192, -atan2_degrees(velocity_y, velocity_x), 0, 6);
-                    SPAWN(801, 1, p192);
+                    SPAWN(IkuObjectShotC, 1, p192);
                 }
                 if (D(velocity_y)+position_y <= stage_surface_height_at_x(this) && velocity_y < 0.0) velocity_y *= -1.0;
                 if (position_x > 1380.0f || position_x < -100.0 || position_y > 1280.0f) {
@@ -222,7 +222,7 @@ void IkuObject::update_action()
         if (advance_frame_and_dispatch()) retire();
         if (ENTRY(3)) retire();
         return;
-    case 802:
+    case IkuObjectShot2C:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
@@ -263,13 +263,13 @@ void IkuObject::update_action()
                             p468[2] = 2;
                             if (p468[0] >= 0.0 && p468[0] <= 180.0f) {
                                 spawn_unparented_related_object(
-                                    802, position_x, stage_surface_height_at_x(this),
+                                    IkuObjectShot2C, position_x, stage_surface_height_at_x(this),
                                     static_cast<unsigned char>(facing), 1,
                                     p468,
                                     3);
                             } else {
                                 spawn_unparented_related_object(
-                                    802, position_x, stage_surface_height_at_x(this),
+                                    IkuObjectShot2C, position_x, stage_surface_height_at_x(this),
                                     static_cast<unsigned char>(facing), -1,
                                     p468,
                                     3);
@@ -309,7 +309,7 @@ void IkuObject::update_action()
                     FADEGT(10, 10);
                 } else if (sequence_time%10 == 0) {
                     PACKET(p360, rotation_x, 0, 4);
-                    SPAWN(802, 1, p360);
+                    SPAWN(IkuObjectShot2C, 1, p360);
                 }
             } else {
                 FADEGT(10, 10);
@@ -335,7 +335,7 @@ void IkuObject::update_action()
         }
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 810:
+    case IkuObjectRyuugyoStrike:
         if (attack_state.collision_result == th105::CollisionClashOverpowered ||
             (owner_character->current_action != IkuSkillRyuugyoStrike &&
              owner_character->current_action != IkuSkillRyuugyoStrike + SkillStrong)) {
@@ -350,7 +350,7 @@ void IkuObject::update_action()
         if (owner_character->attack_state.hit_stop > 0 && sequence_index <= 1) return;
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 811:
+    case IkuObjectHagoromoWaterA:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
@@ -379,7 +379,7 @@ void IkuObject::update_action()
         if (owner_character->attack_state.hit_stop == 0 && advance_frame_and_dispatch()) retire();
         if (ENTRY(2)) retire();
         return;
-    case 812:
+    case IkuObjectRyuugyoWrath:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
@@ -466,7 +466,7 @@ void IkuObject::update_action()
         }
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 813:
+    case IkuObjectStaticHomingBullet:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
@@ -487,11 +487,11 @@ void IkuObject::update_action()
                 count_recoverable_clash(3);
                 if (sequence_time%5 == 0) {
                     PACKET(p96, spawn_params[0], 0, 2);
-                    SPAWN(813, 1, p96);
+                    SPAWN(IkuObjectStaticHomingBullet, 1, p96);
                 }
                 if (sequence_time%2 == 0) {
                     PACKET(p336, RND(360), RND(10)+2.0, 4);
-                    SPAWN(813, 1, p336);
+                    SPAWN(IkuObjectStaticHomingBullet, 1, p336);
                 }
                 if (sequence_time >= 25 && owner_character->work_flag_0 != 0 && work_short_0 == 0) {
                     attack_state.remaining_hits = 0;
@@ -530,23 +530,23 @@ void IkuObject::update_action()
                                        facing * (attack_state.opponent->position_x - position_x));
                     attack_state.remaining_hits = 1;
                     PACKET(p556, RND(360), 0, 1);
-                    SPAWN(813, 1, p556);
+                    SPAWN(IkuObjectStaticHomingBullet, 1, p556);
                     if (owner_character->skill_levels[3] >= 4) {
                         PACKET(p556, spawn_params[0]+20.0, spawn_params[1], 5);
-                        SPAWN(813, 1, p556);
+                        SPAWN(IkuObjectStaticHomingBullet, 1, p556);
                         PACKET(p556, spawn_params[0]-20.0, spawn_params[1], 5);
-                        SPAWN(813, 1, p556);
+                        SPAWN(IkuObjectStaticHomingBullet, 1, p556);
                     }
                 }
             } else {
                 MOVE();
                 if (sequence_time%5 == 0) {
                     PACKET(p168, spawn_params[0], 0, 2);
-                    SPAWN(813, 1, p168);
+                    SPAWN(IkuObjectStaticHomingBullet, 1, p168);
                 }
                 if (sequence_time%2 == 0) {
                     PACKET(p420, RND(360), RND(10)+2.0, 4);
-                    SPAWN(813, 1, p420);
+                    SPAWN(IkuObjectStaticHomingBullet, 1, p420);
                 }
             }
             STEP();
@@ -582,11 +582,11 @@ void IkuObject::update_action()
             MOVE();
             if (sequence_time%5 == 0) {
                 PACKET(p48, spawn_params[0], 0, 2);
-                SPAWN(813, 1, p48);
+                SPAWN(IkuObjectStaticHomingBullet, 1, p48);
             }
             if (sequence_time%10 == 0) {
                 PACKET(p288, RND(360), RND(10)+2.0, 4);
-                SPAWN(813, 1, p288);
+                SPAWN(IkuObjectStaticHomingBullet, 1, p288);
             }
             STEP();
             break;
@@ -598,7 +598,7 @@ void IkuObject::update_action()
         }
         if (ENTRY(3)) retire();
         return;
-    case 815:
+    case IkuObjectHagoromoWaterB:
         switch (sequence_index) {
         case 0:
             if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
@@ -750,7 +750,7 @@ void IkuObject::update_action()
         }
         if (ENTRY(3)) retire();
         return;
-    case 816:
+    case IkuObjectHagoromoWind:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
@@ -773,9 +773,9 @@ void IkuObject::update_action()
                     for (int angle = 0; angle < 360; angle += 60) {
                         PACKET(p456, angle+30.0+RND(30), 20, 2);
                         if (p456[0] >= 0.0 && p456[0] <= 180.0f) {
-                            SPAWN(816, 1, p456);
+                            SPAWN(IkuObjectHagoromoWind, 1, p456);
                         } else {
-                            SPAWN(816, -1, p456);
+                            SPAWN(IkuObjectHagoromoWind, -1, p456);
                         }
                     }
                     select_sequence(1);
@@ -787,13 +787,13 @@ void IkuObject::update_action()
                             PACKET(p504, angle+30.0+RND(30), 20, 2);
                             if (p504[0] >= 0.0 && p504[0] <= 180.0f) {
                                 spawn_unparented_related_object(
-                                    816, position_x, stage_surface_height_at_x(this),
+                                    IkuObjectHagoromoWind, position_x, stage_surface_height_at_x(this),
                                     static_cast<unsigned char>(facing), 1,
                                     p504,
                                     3);
                             } else {
                                 spawn_unparented_related_object(
-                                    816, position_x, stage_surface_height_at_x(this),
+                                    IkuObjectHagoromoWind, position_x, stage_surface_height_at_x(this),
                                     static_cast<unsigned char>(facing), -1,
                                     p504,
                                     3);
@@ -831,7 +831,7 @@ void IkuObject::update_action()
                 if (parent_object->sequence_index == 0 || parent_object->sequence_index == 6) {
                     if (sequence_time%10 == 0) {
                         PACKET(p144, rotation_z, 0, 4);
-                        SPAWN(816, 1, p144);
+                        SPAWN(IkuObjectHagoromoWind, 1, p144);
                     }
                     break;
                 }
@@ -859,7 +859,7 @@ void IkuObject::update_action()
         }
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 817:
+    case IkuObjectRyuujinWrath:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
@@ -931,7 +931,7 @@ void IkuObject::update_action()
             scale_y += 0.5;
             if (scale_x <= 0.01f && work_short_0 == 0) {
                 PACKET(p264, 0, spawn_params[1], 8);
-                SPAWN(817, 1, p264);
+                SPAWN(IkuObjectRyuujinWrath, 1, p264);
                 {
                     retire();
                     return;
@@ -946,25 +946,25 @@ void IkuObject::update_action()
                 retire();
                 PACKET(p568, 0, 0, 2);
                 spawn_unparented_related_object(
-                    817, position_x, 0, static_cast<unsigned char>(facing), 1,
+                    IkuObjectRyuujinWrath, position_x, 0, static_cast<unsigned char>(facing), 1,
                     p568,
                     3);
                 p568[2] = 3;
                 spawn_unparented_related_object(
-                    817, position_x, 0, static_cast<unsigned char>(facing), -1,
+                    IkuObjectRyuujinWrath, position_x, 0, static_cast<unsigned char>(facing), -1,
                     p568,
                     3);
                 p568[2] = 7;
                 spawn_unparented_related_object(
-                    817, position_x, 0, static_cast<unsigned char>(facing), 1,
+                    IkuObjectRyuujinWrath, position_x, 0, static_cast<unsigned char>(facing), 1,
                     p568,
                     3);
                 for (int angle = 0; angle < 360; angle += 45) {
                     PACKET(p568, angle+22.5+work_float_0, 30, 4);
                     if (p568[0] >= 0.0 && p568[0] <= 180.0f) {
-                        SPAWN(817, 1, p568);
+                        SPAWN(IkuObjectRyuujinWrath, 1, p568);
                     } else {
-                        SPAWN(817, -1, p568);
+                        SPAWN(IkuObjectRyuujinWrath, -1, p568);
                     }
                 }
                 owner_character->dispatch_character_wave_handle(13);
@@ -997,12 +997,12 @@ void IkuObject::update_action()
                 (owner_character->input_c == 0 && spawn_params[1] == 1.0)) {
                 PACKET(p444, 0, 0, 6);
                 if (spawn_params[1] == 0.0) {
-                    spawn_unparented_related_object(817, attack_state.opponent->position_x, 640,
+                    spawn_unparented_related_object(IkuObjectRyuujinWrath, attack_state.opponent->position_x, 640,
                                                     static_cast<unsigned char>(facing), 1,
                                                     p444,
                                                     3);
                 } else {
-                    spawn_unparented_related_object(817, owner_character->position_x, 640,
+                    spawn_unparented_related_object(IkuObjectRyuujinWrath, owner_character->position_x, 640,
                                                     static_cast<unsigned char>(facing), 1,
                                                     p444,
                                                     3);
@@ -1057,7 +1057,7 @@ void IkuObject::update_action()
             if (attack_state.collision_result == th105::CollisionClashInterrupted ||
                 attack_state.collision_result == th105::CollisionClashResisted) {
                 PACKET(p72, RND(360), 0, 2);
-                SPAWN(801, 1, p72);
+                SPAWN(IkuObjectShotC, 1, p72);
                 attack_state.collision_result = 0;
                 {
                     retire();
@@ -1066,7 +1066,7 @@ void IkuObject::update_action()
             }
             if (attack_state.collision_result != 0) {
                 PACKET(p240, RND(360), 0, 2);
-                SPAWN(801, 1, p240);
+                SPAWN(IkuObjectShotC, 1, p240);
                 attack_state.collision_result = 0;
                 attack_state.remaining_hits = 0;
             }
@@ -1150,7 +1150,7 @@ void IkuObject::update_action()
         if (advance_frame_and_dispatch()) retire();
         if (ENTRY(3)) retire();
         return;
-    case 823:
+    case IkuObjectDragonEye:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
@@ -1166,7 +1166,7 @@ void IkuObject::update_action()
                 if (parent_object) {
                     if (sequence_time%60 == 0) {
                         PACKET(p216, 0, 0, 1);
-                        spawn_parented_related_object(823, position_x, position_y,
+                        spawn_parented_related_object(IkuObjectDragonEye, position_x, position_y,
                                                       static_cast<unsigned char>(facing), 1,
                                                       p216,
                                                       3);
@@ -1181,7 +1181,7 @@ void IkuObject::update_action()
                     if (parent_object->attack_state.remaining_hits > 0) {
                         if (sequence_time%5 == 0) {
                             PACKET(p408, RND(360), RND(7)+4.0, 3);
-                            SPAWN(823, 1, p408);
+                            SPAWN(IkuObjectDragonEye, 1, p408);
                         }
                         break;
                     }
@@ -1282,7 +1282,7 @@ void IkuObject::update_action()
         }
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 850:
+    case IkuObjectRaikoDan:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
@@ -1297,10 +1297,10 @@ void IkuObject::update_action()
                 p492[2] = 1;
                 for (int angle = 0; angle < 360; angle += 45) {
                     p492[0] = static_cast<float>(angle);
-                    SPAWN(850, 1, p492);
+                    SPAWN(IkuObjectRaikoDan, 1, p492);
                 }
                 p492[2] = 4;
-                SPAWN(850, 1, p492);
+                SPAWN(IkuObjectRaikoDan, 1, p492);
                 owner_character->dispatch_character_wave_handle(51);
                 {
                     retire();
@@ -1310,7 +1310,7 @@ void IkuObject::update_action()
             MOVE();
             if (sequence_time%5 == 0) {
                 PACKET(p396, 0, 0, 5);
-                SPAWN(850, 1, p396);
+                SPAWN(IkuObjectRaikoDan, 1, p396);
             }
             if (count_projectile_graze(15)) {
                 rotation_z = RND(360);
@@ -1341,7 +1341,7 @@ void IkuObject::update_action()
                 select_sequence(2);
                 for (int n = 0; n < 6; ++n) {
                     PACKET(p372, RND(360), RND(6)+6.0, 3);
-                    SPAWN(850, 1, p372);
+                    SPAWN(IkuObjectRaikoDan, 1, p372);
                 }
                 rotation_z = RND(360);
                 break;
@@ -1398,7 +1398,7 @@ void IkuObject::update_action()
         if (advance_frame_and_dispatch()) retire();
         if (ENTRY(3)) retire();
         return;
-    case 851:
+    case IkuObjectRyuugyoDrill:
         if (attack_state.collision_result == th105::CollisionClashOverpowered || owner_character->current_action != IkuSpellRyuugyoDrill) {
             retire();
             return;
@@ -1411,7 +1411,7 @@ void IkuObject::update_action()
         if (owner_character->attack_state.hit_stop > 0 && sequence_index <= 1) return;
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 852:
+    case IkuObjectElekiRyuuguu:
         switch (sequence_index) {
         case 0:
             {
@@ -1506,7 +1506,7 @@ void IkuObject::update_action()
         }
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 853:
+    case IkuObjectKouryuuBreath:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
@@ -1521,18 +1521,18 @@ void IkuObject::update_action()
                     for (int angle = 0; angle < 360; angle += 45) {
                         PACKET(p540, angle+22.5+work_float_0, 40, 4);
                         if (p540[0] >= 0.0 && p540[0] <= 180.0f) {
-                            SPAWN(853, 1, p540);
+                            SPAWN(IkuObjectKouryuuBreath, 1, p540);
                         } else {
-                            SPAWN(853, -1, p540);
+                            SPAWN(IkuObjectKouryuuBreath, -1, p540);
                         }
                     }
                     PACKET(p540, 0, 0, 2);
-                    spawn_parented_related_object(853, position_x, position_y,
+                    spawn_parented_related_object(IkuObjectKouryuuBreath, position_x, position_y,
                                                   static_cast<unsigned char>(facing), 1,
                                                   p540,
                                                   3);
                     p540[2] = 1;
-                    SPAWN(853, 1, p540);
+                    SPAWN(IkuObjectKouryuuBreath, 1, p540);
                 }
             }
             if (work_short_0 == 1) {
@@ -1581,7 +1581,7 @@ void IkuObject::update_action()
             if (work_short_0 == 0) {
                 if (sequence_time%7 == 0) {
                     PACKET(p348, 0, 0, 3);
-                    SPAWN(853, 1, p348);
+                    SPAWN(IkuObjectKouryuuBreath, 1, p348);
                 }
                 SCALE((1.0-work_float_0)+1.0);
                 work_float_0 *= D(0.9f);
@@ -1621,7 +1621,7 @@ void IkuObject::update_action()
         }
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 856:
+    case IkuObjectThunderFishSwarm:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
@@ -1632,11 +1632,11 @@ void IkuObject::update_action()
             count_recoverable_clash(3);
             if (sequence_time%5 == 0) {
                 PACKET(p324, spawn_params[0], 0, 2);
-                SPAWN(856, 1, p324);
+                SPAWN(IkuObjectThunderFishSwarm, 1, p324);
             }
             if (sequence_time%2 == 0) {
                 PACKET(p300, RND(360), RND(10)+2.0, 4);
-                SPAWN(856, 1, p300);
+                SPAWN(IkuObjectThunderFishSwarm, 1, p300);
             }
             if (sequence_time >= 30) {
                 attack_state.remaining_hits = 0;
@@ -1670,17 +1670,17 @@ void IkuObject::update_action()
                                        facing * (attack_state.opponent->position_x - position_x));
                     attack_state.remaining_hits = 1;
                     PACKET(p276, RND(360), 0, 1);
-                    SPAWN(856, 1, p276);
+                    SPAWN(IkuObjectThunderFishSwarm, 1, p276);
                 }
             } else {
                 MOVE();
                 if (sequence_time%5 == 0) {
                     PACKET(p252, spawn_params[0], 0, 2);
-                    SPAWN(856, 1, p252);
+                    SPAWN(IkuObjectThunderFishSwarm, 1, p252);
                 }
                 if (sequence_time%2 == 0) {
                     PACKET(p228, RND(360), RND(10)+2.0, 4);
-                    SPAWN(856, 1, p228);
+                    SPAWN(IkuObjectThunderFishSwarm, 1, p228);
                 }
                 if (sequence_time >= 30 && work_short_0 < 2) {
                     ++work_short_0;
@@ -1767,9 +1767,9 @@ void IkuObject::update_action()
                             for (int angle = 0; angle < 360; angle += 60) {
                                 PACKET(p480, angle+30.0+RND(30), 12, 2);
                                 if (p480[0] >= 0.0 && p480[0] <= 180.0f) {
-                                    SPAWN(815, 1, p480);
+                                    SPAWN(IkuObjectHagoromoWaterB, 1, p480);
                                 } else {
-                                    SPAWN(815, -1, p480);
+                                    SPAWN(IkuObjectHagoromoWaterB, -1, p480);
                                 }
                             }
                         }
@@ -1790,7 +1790,7 @@ void IkuObject::update_action()
         }
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 859:
+    case IkuObjectThunderThornfish:
         if (owner_character->attack_state.health <= 0 && work_short_0 == 0) work_short_0 = 1;
         switch (sequence_index) {
         case 1:
@@ -1828,7 +1828,7 @@ void IkuObject::update_action()
                     rotation_z = RND(360);
                     SCALE(static_cast<float>(RND(75)*D(0.01f))+0.75);
                     PACKET(p204, RND(360), RND(15)+10.0, 4);
-                    SPAWN(859, 1, p204);
+                    SPAWN(IkuObjectThunderThornfish, 1, p204);
                 }
                 if (attack_state.collision_result == th105::CollisionGrazed) {
                     attack_state.remaining_hits = 1;
@@ -1857,17 +1857,17 @@ void IkuObject::update_action()
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                     PACKET(p516, 0, 0, 6);
-                    spawn_parented_related_object(859, position_x, position_y,
+                    spawn_parented_related_object(IkuObjectThunderThornfish, position_x, position_y,
                                                   static_cast<unsigned char>(facing), 1,
                                                   p516,
                                                   3);
                     p516[2] = 5;
-                    spawn_parented_related_object(859, position_x, position_y,
+                    spawn_parented_related_object(IkuObjectThunderThornfish, position_x, position_y,
                                                   static_cast<unsigned char>(facing), 1,
                                                   p516,
                                                   3);
                     p516[2] = 9;
-                    spawn_parented_related_object(859, position_x, position_y,
+                    spawn_parented_related_object(IkuObjectThunderThornfish, position_x, position_y,
                                                   static_cast<unsigned char>(facing), -1,
                                                   p516,
                                                   3);
@@ -2001,7 +2001,7 @@ void IkuObject::update_action()
         if (ENTRY(2)) retire();
         if (ENTRY(9)) retire();
         return;
-    case 860:
+    case IkuObjectRyuuguuMessengerSwarm:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
@@ -2021,7 +2021,7 @@ void IkuObject::update_action()
                 count_recoverable_clash(3);
                 if (sequence_time >= 8 && sequence_time%8 == 0) {
                     PACKET(p180, spawn_params[0], 0, 2);
-                    SPAWN(860, 1, p180);
+                    SPAWN(IkuObjectRyuuguuMessengerSwarm, 1, p180);
                 }
                 if (sequence_time >= 300) {
                     work_short_0 = 1;
@@ -2152,7 +2152,7 @@ void IkuObject::update_action()
         }
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 899:
+    case IkuObjectMelee:
         switch (sequence_index) {
         case 4:
             {
@@ -2217,7 +2217,7 @@ void IkuObject::update_action()
         }
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 900:
+    case IkuStoryObjectDragonEyes:
         if (owner_character->attack_state.health <= 0 && work_short_0 == 0) work_short_0 = 1;
         switch (sequence_index) {
         case 0:
@@ -2226,7 +2226,7 @@ void IkuObject::update_action()
                 if (parent_object) {
                     if (sequence_time%60 == 0) {
                         PACKET(p156, 0, 0, 1);
-                        spawn_parented_related_object(900, position_x, position_y,
+                        spawn_parented_related_object(IkuStoryObjectDragonEyes, position_x, position_y,
                                                       static_cast<unsigned char>(facing), 1,
                                                       p156,
                                                       3);
@@ -2253,11 +2253,11 @@ void IkuObject::update_action()
                     } else {
                         if (sequence_time%5 == 0) {
                             PACKET(p132, RND(360), RND(7)+4.0, 3);
-                            SPAWN(900, 1, p132);
+                            SPAWN(IkuStoryObjectDragonEyes, 1, p132);
                         }
                         if (sequence_time%10 == 0 && g_battle_difficulty == 3) {
                             PACKET(p108, parent_object->rotation_z+90.0, 0, 7);
-                            SPAWN(900, 1, p108);
+                            SPAWN(IkuStoryObjectDragonEyes, 1, p108);
                         }
                     }
                 } else {
@@ -2416,12 +2416,12 @@ void IkuObject::update_action()
             p528[1] = -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y,
                                      facing * (attack_state.opponent->position_x - position_x));
             p528[2] = 2;
-            SPAWN(900, 1, p528);
+            SPAWN(IkuStoryObjectDragonEyes, 1, p528);
             PACKET(p528, 0, 0, 6);
-            SPAWN(900, 1, p528);
+            SPAWN(IkuStoryObjectDragonEyes, 1, p528);
         }
         return;
-    case 910:
+    case IkuStoryObjectKaminariHome:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
@@ -2460,7 +2460,7 @@ void IkuObject::update_action()
                     ++work_short_0;
                     PACKET(p84, 0, 45, 4);
                     spawn_unparented_related_object(
-                        910, attack_state.opponent->position_x,
+                        IkuStoryObjectKaminariHome, attack_state.opponent->position_x,
                         stage_surface_height_at_x(attack_state.opponent),
                         static_cast<unsigned char>(
                             1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) > 50)),
@@ -2497,7 +2497,7 @@ void IkuObject::update_action()
                     ++work_short_0;
                     PACKET(p60, 0, 15, 4);
                     spawn_unparented_related_object(
-                        910, RND(600) + position_x - 300.0, stage_surface_height_at_x(this),
+                        IkuStoryObjectKaminariHome, RND(600) + position_x - 300.0, stage_surface_height_at_x(this),
                         static_cast<unsigned char>(
                             1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) > 50)),
                         1,
@@ -2533,7 +2533,7 @@ void IkuObject::update_action()
                     ++work_short_0;
                     PACKET(p36, 0, 45, 4);
                     spawn_unparented_related_object(
-                        910, RND(1280), 0,
+                        IkuStoryObjectKaminariHome, RND(1280), 0,
                         static_cast<unsigned char>(
                             1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) > 50)),
                         1,
@@ -2595,31 +2595,31 @@ void IkuObject::update_action()
                 retire();
                 PACKET(p580, 0, 0, 5);
                 spawn_unparented_related_object(
-                    910, position_x, 0, static_cast<unsigned char>(facing), 1,
+                    IkuStoryObjectKaminariHome, position_x, 0, static_cast<unsigned char>(facing), 1,
                     p580,
                     3);
                 p580[2] = 1;
                 spawn_unparented_related_object(
-                    910, position_x, 0, static_cast<unsigned char>(facing), 1,
+                    IkuStoryObjectKaminariHome, position_x, 0, static_cast<unsigned char>(facing), 1,
                     p580,
                     3);
                 p580[2] = 2;
                 spawn_unparented_related_object(
-                    910, position_x, 0, static_cast<unsigned char>(facing), -1,
+                    IkuStoryObjectKaminariHome, position_x, 0, static_cast<unsigned char>(facing), -1,
                     p580,
                     3);
                 for (int angle = 0; angle < 360; angle += 45) {
                     PACKET(p580, angle+22.5+work_float_0, 30, 3);
                     if (p580[0] >= 0.0 && p580[0] <= 180.0f) {
-                        SPAWN(910, 1, p580);
+                        SPAWN(IkuStoryObjectKaminariHome, 1, p580);
                     } else {
-                        SPAWN(910, -1, p580);
+                        SPAWN(IkuStoryObjectKaminariHome, -1, p580);
                     }
                 }
                 if (g_battle_difficulty == 3) {
                     for (int n = 0; n < 7; ++n) {
                         PACKET(p580, -10.0-RND(160), RND(25)+10.0, 7);
-                        SPAWN(910, 1, p580);
+                        SPAWN(IkuStoryObjectKaminariHome, 1, p580);
                     }
                 }
                 owner_character->dispatch_character_wave_handle(13);
@@ -2676,7 +2676,7 @@ void IkuObject::update_action()
         if (advance_frame_and_dispatch()) retire();
         if (ENTRY(2)) retire();
         return;
-    case 920:
+    case IkuStoryObjectThunderThornfish:
         if (owner_character->attack_state.health <= 0 && work_short_0 == 0) work_short_0 = 1;
         switch (sequence_index) {
         case 1:
@@ -2704,7 +2704,7 @@ void IkuObject::update_action()
                     rotation_z = RND(360);
                     SCALE(static_cast<float>(RND(75)*D(0.01f))+0.75);
                     PACKET(p12, RND(360), RND(15)+10.0, 4);
-                    SPAWN(920, 1, p12);
+                    SPAWN(IkuStoryObjectThunderThornfish, 1, p12);
                 }
                 if (attack_state.collision_result == th105::CollisionGrazed) {
                     attack_state.remaining_hits = 1;

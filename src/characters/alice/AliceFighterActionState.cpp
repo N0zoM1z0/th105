@@ -987,7 +987,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             spawn_payload[2] = 1.0f;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
-                849,
+                AliceObjectMelee,
                 position_x + static_cast<float>(30 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 100.0),
                 facing_value,
@@ -1021,7 +1021,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             spawn_payload[2] = 8.0f;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
-                849,
+                AliceObjectMelee,
                 position_x + static_cast<float>(110 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 105.0),
                 facing_value,
@@ -1075,7 +1075,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 spawn_payload[2] = 11.0f;
                 facing_value = static_cast<unsigned char>(facing);
                 spawn_owned_object_via_manager(
-                    849,
+                    AliceObjectMelee,
                     static_cast<float>(position_x + 30.0),
                     static_cast<float>(position_y + 100.0),
                     facing_value,
@@ -1144,7 +1144,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             spawn_payload[2] = 16.0f;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
-                849,
+                AliceObjectMelee,
                 position_x + static_cast<float>(50 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 140.0),
                 facing_value,
@@ -1183,7 +1183,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                     spawn_payload[1] = 13.0f;
                     spawn_payload[2] = 17.0f;
                     spawn_owned_object_via_manager(
-                        849,
+                        AliceObjectMelee,
                         position_x + static_cast<float>(25 * facing),
                         static_cast<float>(position_y + 95.0),
                         static_cast<unsigned char>(facing),
@@ -1232,7 +1232,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 spawn_payload[1] = 13.0f;
                 spawn_payload[2] = 24.0f;
                 spawn_owned_object_via_manager(
-                    849,
+                    AliceObjectMelee,
                     position_x + static_cast<float>(30 * facing),
                     static_cast<float>(position_y + 120.0),
                     static_cast<unsigned char>(facing),
@@ -1387,11 +1387,13 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
     SEQUENCE(4);
     EFFECT(62,static_cast<float>(25*facing+position_x),static_cast<float>(position_y+148.0),static_cast<unsigned char>(facing),1);
     float packet[3]={-74,100,0};
-    SPAWN(802,static_cast<float>(position_x-74*facing),static_cast<float>(position_y+104.0),static_cast<unsigned char>(facing),1,packet,3);
+    SPAWN(AliceObjectShotBB, static_cast<float>(position_x - 74 * facing),
+          static_cast<float>(position_y + 104.0), static_cast<unsigned char>(facing), 1, packet, 3);
     WAVE(2); ADJUST(200,45); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(30); return;
    }
    float packet[3]={-74,100,0};
-   SPAWN(801,static_cast<float>(position_x-74*facing),static_cast<float>(position_y+104.0),static_cast<unsigned char>(facing),1,packet,3);
+   SPAWN(AliceObjectShotBA, static_cast<float>(position_x - 74 * facing),
+         static_cast<float>(position_y + 104.0), static_cast<unsigned char>(facing), 1, packet, 3);
    WAVE(2); ADJUST(200,45); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(30);
   }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==4) { ACTION(FighterStand); return; }
@@ -1417,7 +1419,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             spawn_payload[1] = 100.0f;
             spawn_payload[2] = 0.0f;
             facing_value = static_cast<unsigned char>(facing);
-            spawn_owned_object_via_manager(803,
+            spawn_owned_object_via_manager(AliceObjectShot6B,
                 position_x - static_cast<float>(74 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 104.0),
                 facing_value, 1, spawn_payload, 3);
@@ -1454,7 +1456,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             spawn_payload[1] = 0.0f;
             spawn_payload[2] = 7.0f;
             facing_value = static_cast<unsigned char>(facing);
-            spawn_owned_object_via_manager(801,
+            spawn_owned_object_via_manager(AliceObjectShotBA,
                 position_x + static_cast<float>(20 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 90.0),
                 facing_value, 1, spawn_payload, 3);
@@ -1478,7 +1480,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
        EFFECT(62, static_cast<float>(25 * facing + position_x),
               static_cast<float>(position_y + 148.0), static_cast<unsigned char>(facing), 1);
        float packet[3] = {-74, 100, 0};
-       SPAWN(802, static_cast<float>(position_x - 74 * facing),
+       SPAWN(AliceObjectShotBB, static_cast<float>(position_x - 74 * facing),
              static_cast<float>(position_y + 104.0), static_cast<unsigned char>(facing), 1, packet,
              3);
        WAVE(2);
@@ -1488,7 +1490,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
        return;
    }
    float packet[3]={-74,100,0};
-   SPAWN(801,static_cast<float>(position_x-74*facing),static_cast<float>(position_y+104.0),static_cast<unsigned char>(facing),1,packet,3);
+   SPAWN(AliceObjectShotBA, static_cast<float>(position_x - 74 * facing),
+         static_cast<float>(position_y + 104.0), static_cast<unsigned char>(facing), 1, packet, 3);
    WAVE(2); ADJUST(200,45); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(30);
   }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==4) { ACTION(FighterFall); return; }
@@ -1510,7 +1513,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
        EFFECT(62, static_cast<float>(25 * facing + position_x),
               static_cast<float>(position_y + 148.0), static_cast<unsigned char>(facing), 1);
        float packet[3] = {-74, 100, 1};
-       SPAWN(802, static_cast<float>(position_x - 74 * facing),
+       SPAWN(AliceObjectShotBB, static_cast<float>(position_x - 74 * facing),
              static_cast<float>(position_y + 104.0), static_cast<unsigned char>(facing), 1, packet,
              3);
        WAVE(2);
@@ -1520,7 +1523,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
        return;
    }
    float packet[3]={-74,100,1};
-   SPAWN(801,static_cast<float>(position_x-74*facing),static_cast<float>(position_y+104.0),static_cast<unsigned char>(facing),1,packet,3);
+   SPAWN(AliceObjectShotBA, static_cast<float>(position_x - 74 * facing),
+         static_cast<float>(position_y + 104.0), static_cast<unsigned char>(facing), 1, packet, 3);
    WAVE(2); ADJUST(200,45); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(30);
   }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==4) { ACTION(FighterFall); return; }
@@ -1550,7 +1554,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             spawn_payload[2] = 19.0f;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
-                849,
+                AliceObjectMelee,
                 position_x + static_cast<float>(30 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 100.0),
                 facing_value,
@@ -1807,25 +1811,25 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(FRAME()) ACTION(FighterStand);
   if(frame_timer==0 && frame_index==2) {
    float packet[3]={0,0,21};
-   SPAWN(849, static_cast<float>(position_x + 0.0), static_cast<float>(position_y + 50.0),
+   SPAWN(AliceObjectMelee, static_cast<float>(position_x + 0.0), static_cast<float>(position_y + 50.0),
          static_cast<unsigned char>(facing), -1, packet, 3);
    EVENT(29);
   }
   if(frame_timer==0 && frame_index==3) {
    float packet[3]={0,0,23};
-   SPAWN(849, static_cast<float>(position_x + 0.0), static_cast<float>(position_y + 50.0),
+   SPAWN(AliceObjectMelee, static_cast<float>(position_x + 0.0), static_cast<float>(position_y + 50.0),
          static_cast<unsigned char>(facing), 1, packet, 3);
    EVENT(29);
   }
   if(frame_timer==0 && frame_index==4) {
    float packet[3]={0,0,21};
-   SPAWN(849, static_cast<float>(position_x + 0.0), static_cast<float>(position_y + 50.0),
+   SPAWN(AliceObjectMelee, static_cast<float>(position_x + 0.0), static_cast<float>(position_y + 50.0),
          static_cast<unsigned char>(facing), -1, packet, 3);
    EVENT(29);
   }
   if(frame_timer==0 && frame_index==5) {
    float packet[3]={0,0,23};
-   SPAWN(849, static_cast<float>(position_x + 0.0), static_cast<float>(position_y + 50.0),
+   SPAWN(AliceObjectMelee, static_cast<float>(position_x + 0.0), static_cast<float>(position_y + 50.0),
          static_cast<unsigned char>(facing), 1, packet, 3);
    EVENT(29);
   }
@@ -1844,7 +1848,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             spawn_payload[2] = 0.0f;
             attack_state.collision_result = th105::CollisionHitConfirm;
             facing_value = static_cast<unsigned char>(facing);
-            spawn_owned_object_via_manager(810,
+            spawn_owned_object_via_manager(AliceObjectNingyouSousou,
                 position_x + static_cast<float>(8 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 100.0),
                 facing_value, 1, spawn_payload, 3);
@@ -1869,7 +1873,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             spawn_payload[2] = 0.0f;
             attack_state.collision_result = th105::CollisionHitConfirm;
             facing_value = static_cast<unsigned char>(facing);
-            spawn_owned_object_via_manager(810,
+            spawn_owned_object_via_manager(AliceObjectNingyouSousou,
                 position_x + static_cast<float>(8 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 100.0),
                 facing_value, 1, spawn_payload, 3);
@@ -1894,7 +1898,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             spawn_payload[2] = 0.0f;
             attack_state.collision_result = th105::CollisionHitConfirm;
             facing_value = static_cast<unsigned char>(facing);
-            spawn_owned_object_via_manager(811,
+            spawn_owned_object_via_manager(AliceObjectNingyouKisou,
                 position_x + static_cast<float>(8 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 100.0),
                 facing_value, 1, spawn_payload, 3);
@@ -1919,7 +1923,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             spawn_payload[2] = 0.0f;
             attack_state.collision_result = th105::CollisionHitConfirm;
             facing_value = static_cast<unsigned char>(facing);
-            spawn_owned_object_via_manager(811,
+            spawn_owned_object_via_manager(AliceObjectNingyouKisou,
                 position_x + static_cast<float>(8 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 100.0),
                 facing_value, 1, spawn_payload, 3);
@@ -1959,7 +1963,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 spawn_payload[2] = 0.0f;
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 facing_value = static_cast<unsigned char>(facing);
-                spawn_owned_object_via_manager(811,
+                spawn_owned_object_via_manager(AliceObjectNingyouKisou,
                     position_x + static_cast<float>(17 * static_cast<signed char>(facing_value)),
                     static_cast<float>(position_y + 104.0),
                     facing_value, 1, spawn_payload, 3);
@@ -2005,7 +2009,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 spawn_payload[2] = 0.0f;
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 facing_value = static_cast<unsigned char>(facing);
-                spawn_owned_object_via_manager(811,
+                spawn_owned_object_via_manager(AliceObjectNingyouKisou,
                     position_x + static_cast<float>(17 * static_cast<signed char>(facing_value)),
                     static_cast<float>(position_y + 104.0),
                     facing_value, 1, spawn_payload, 3);
@@ -2030,7 +2034,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    if(sequence_time%6==0 && work_short_0<work_short_1) {
     attack_state.collision_result=th105::CollisionHitConfirm; SCALE(10); ++work_short_0;
     float packet[3]; packet[0]=static_cast<float>(-25*work_short_0+70); packet[1]=15; packet[2]=0;
-    SPAWN(815,static_cast<float>(14*facing+position_x),static_cast<float>(position_y+111.0),static_cast<unsigned char>(facing),1,packet,3);
+    SPAWN(AliceObjectNingyouMusou, static_cast<float>(14 * facing + position_x),
+          static_cast<float>(position_y + 111.0), static_cast<unsigned char>(facing), 1, packet, 3);
     WAVE(5); if(work_short_0==1) ADJUST(200,120);
    }
   }
@@ -2039,7 +2044,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    if(sequence_time%3==0 && work_short_0<work_short_1) {
     attack_state.collision_result=th105::CollisionHitConfirm; ++work_short_0; SCALE(10);
     float packet[3]; packet[0]=static_cast<float>((5-work_short_0)*15); packet[1]=15; packet[2]=0;
-    SPAWN(815,static_cast<float>(14*facing+position_x),static_cast<float>(position_y+111.0),static_cast<unsigned char>(facing),1,packet,3);
+    SPAWN(AliceObjectNingyouMusou, static_cast<float>(14 * facing + position_x),
+          static_cast<float>(position_y + 111.0), static_cast<unsigned char>(facing), 1, packet, 3);
     WAVE(5); if(work_short_0==1) ADJUST(200,120);
    }
   }
@@ -2066,7 +2072,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    if(sequence_time%6==0 && work_short_0<work_short_1) {
     attack_state.collision_result=th105::CollisionHitConfirm; SCALE(10); ++work_short_0;
     float packet[3]; packet[0]=static_cast<float>(-25*work_short_0+40); packet[1]=15; packet[2]=0;
-    SPAWN(815,static_cast<float>(14*facing+position_x),static_cast<float>(position_y+111.0),static_cast<unsigned char>(facing),1,packet,3);
+    SPAWN(AliceObjectNingyouMusou, static_cast<float>(14 * facing + position_x),
+          static_cast<float>(position_y + 111.0), static_cast<unsigned char>(facing), 1, packet, 3);
     WAVE(5); if(work_short_0==1) ADJUST(200,120);
    }
   }
@@ -2075,7 +2082,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    if(sequence_time%3==0 && work_short_0<work_short_1) {
     attack_state.collision_result=th105::CollisionHitConfirm; ++work_short_0; SCALE(10);
     float packet[3]; packet[0]=static_cast<float>((5-work_short_0)*15); packet[1]=15; packet[2]=0;
-    SPAWN(815,static_cast<float>(14*facing+position_x),static_cast<float>(position_y+111.0),static_cast<unsigned char>(facing),1,packet,3);
+    SPAWN(AliceObjectNingyouMusou, static_cast<float>(14 * facing + position_x),
+          static_cast<float>(position_y + 111.0), static_cast<unsigned char>(facing), 1, packet, 3);
     WAVE(5); if(work_short_0==1) ADJUST(200,120);
    }
   }
@@ -2102,7 +2110,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    if(sequence_time%6==0 && work_short_0<work_short_1) {
     attack_state.collision_result=th105::CollisionHitConfirm; SCALE(10); ++work_short_0;
     float packet[3]; packet[0]=static_cast<float>(-25*work_short_0+70); packet[1]=15; packet[2]=0;
-    SPAWN(815,static_cast<float>(14*facing+position_x),static_cast<float>(position_y+111.0),static_cast<unsigned char>(facing),1,packet,3);
+    SPAWN(AliceObjectNingyouMusou, static_cast<float>(14 * facing + position_x),
+          static_cast<float>(position_y + 111.0), static_cast<unsigned char>(facing), 1, packet, 3);
     WAVE(5); if(work_short_0==1) ADJUST(200,120);
    }
   }
@@ -2111,7 +2120,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    if(sequence_time%3==0 && work_short_0<work_short_1) {
     attack_state.collision_result=th105::CollisionHitConfirm; ++work_short_0; SCALE(10);
     float packet[3]; packet[0]=static_cast<float>((5-work_short_0)*15); packet[1]=15; packet[2]=0;
-    SPAWN(815,static_cast<float>(14*facing+position_x),static_cast<float>(position_y+111.0),static_cast<unsigned char>(facing),1,packet,3);
+    SPAWN(AliceObjectNingyouMusou, static_cast<float>(14 * facing + position_x),
+          static_cast<float>(position_y + 111.0), static_cast<unsigned char>(facing), 1, packet, 3);
     WAVE(5); if(work_short_0==1) ADJUST(200,120);
    }
   }
@@ -2138,7 +2148,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    if(sequence_time%6==0 && work_short_0<work_short_1) {
     attack_state.collision_result=th105::CollisionHitConfirm; SCALE(10); ++work_short_0;
     float packet[3]; packet[0]=static_cast<float>(-25*work_short_0+40); packet[1]=15; packet[2]=0;
-    SPAWN(815,static_cast<float>(14*facing+position_x),static_cast<float>(position_y+111.0),static_cast<unsigned char>(facing),1,packet,3);
+    SPAWN(AliceObjectNingyouMusou, static_cast<float>(14 * facing + position_x),
+          static_cast<float>(position_y + 111.0), static_cast<unsigned char>(facing), 1, packet, 3);
     WAVE(5); if(work_short_0==1) ADJUST(200,120);
    }
   }
@@ -2147,7 +2158,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    if(sequence_time%3==0 && work_short_0<work_short_1) {
     attack_state.collision_result=th105::CollisionHitConfirm; ++work_short_0; SCALE(10);
     float packet[3]; packet[0]=static_cast<float>((5-work_short_0)*15); packet[1]=15; packet[2]=0;
-    SPAWN(815,static_cast<float>(14*facing+position_x),static_cast<float>(position_y+111.0),static_cast<unsigned char>(facing),1,packet,3);
+    SPAWN(AliceObjectNingyouMusou, static_cast<float>(14 * facing + position_x),
+          static_cast<float>(position_y + 111.0), static_cast<unsigned char>(facing), 1, packet, 3);
     WAVE(5); if(work_short_0==1) ADJUST(200,120);
    }
   }
@@ -2180,7 +2192,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    if(frame_timer==0 && frame_index==10) {
     for(float n=0;n<skill_levels[5]+1;n+=1.0) {
      float packet[3]; packet[0]=2.0+n*2.0; packet[1]=n*2.0+21.0; packet[2]=0;
-     SPAWN(816, static_cast<float>(124 * facing + position_x),
+     SPAWN(AliceObjectNingyouKasou, static_cast<float>(124 * facing + position_x),
            static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1, packet,
            3);
     }
@@ -2191,7 +2203,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_index==2 && frame_timer==0 && frame_index==2) {
    for(float n=0;n<skill_levels[5]+3;n+=1.0) {
     float packet[3]; packet[0]=1.0+n*2.0; packet[1]=n*2.0+21.0; packet[2]=0;
-    SPAWN(816,static_cast<float>(124*facing+position_x),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,packet,3);
+    SPAWN(AliceObjectNingyouKasou, static_cast<float>(124 * facing + position_x),
+          static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1, packet, 3);
    }
    WAVE(3); attack_state.collision_result=th105::CollisionHitConfirm; ADJUST(200,120); SCALE(50);
   }
@@ -2211,7 +2224,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    if(frame_timer==0 && frame_index==10) {
     for(float n=0;n<skill_levels[5]+1;n+=1.0) {
      float packet[3]; packet[0]=10.0+n*2.0; packet[1]=n*2.0+21.0; packet[2]=0;
-     SPAWN(816, static_cast<float>(124 * facing + position_x),
+     SPAWN(AliceObjectNingyouKasou, static_cast<float>(124 * facing + position_x),
            static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1, packet,
            3);
     }
@@ -2222,7 +2235,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_index==2 && frame_timer==0 && frame_index==2) {
    for(float n=0;n<skill_levels[5]+3;n+=1.0) {
     float packet[3]; packet[0]=2.0+n*2.0; packet[1]=n*2.0+21.0; packet[2]=0;
-    SPAWN(816,static_cast<float>(124*facing+position_x),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,packet,3);
+    SPAWN(AliceObjectNingyouKasou, static_cast<float>(124 * facing + position_x),
+          static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1, packet, 3);
    }
    WAVE(3); attack_state.collision_result=th105::CollisionHitConfirm; ADJUST(200,120); SCALE(50);
   }
@@ -2232,8 +2246,13 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   RESOLVE(); if(input_b==0) work_flag_0=0;
   if(FRAME()) ACTION(FighterStand);
   if(sequence_index==0 && frame_timer==0 && frame_index==3) {
-   float packet[3]={3,5,0}; SPAWN(817,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,packet,3);
-   WAVE(3); attack_state.collision_result=th105::CollisionHitConfirm; ADJUST(200,120); SCALE(50);
+      float packet[3] = {3, 5, 0};
+      SPAWN(AliceObjectOoedoKarakuriDoll, position_x, static_cast<float>(position_y + 100.0),
+            static_cast<unsigned char>(facing), 1, packet, 3);
+      WAVE(3);
+      attack_state.collision_result = th105::CollisionHitConfirm;
+      ADJUST(200, 120);
+      SCALE(50);
   }
   return;
  }
@@ -2241,8 +2260,13 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   RESOLVE(); if(input_c==0) work_flag_0=0;
   if(FRAME()) ACTION(FighterStand);
   if(sequence_index==0 && frame_timer==0 && frame_index==3) {
-   float packet[3]={3,5,9}; SPAWN(817,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,packet,3);
-   WAVE(3); attack_state.collision_result=th105::CollisionHitConfirm; ADJUST(200,120); SCALE(50);
+      float packet[3] = {3, 5, 9};
+      SPAWN(AliceObjectOoedoKarakuriDoll, position_x, static_cast<float>(position_y + 100.0),
+            static_cast<unsigned char>(facing), 1, packet, 3);
+      WAVE(3);
+      attack_state.collision_result = th105::CollisionHitConfirm;
+      ADJUST(200, 120);
+      SCALE(50);
   }
   return;
  }
@@ -2252,13 +2276,17 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
    WAVE(3); ADJUST(200,120); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(50);
    float packet[4]={4,15,0,30};
-   SPAWN(820,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,4);
+   SPAWN(AliceObjectNingyouOkisou, static_cast<float>(position_x + 0.0),
+         static_cast<float>(position_y + 120.0), static_cast<unsigned char>(facing), -1, packet, 4);
    packet[0]=-4; packet[1]=15; packet[3]=15;
-   SPAWN(820,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,4);
+   SPAWN(AliceObjectNingyouOkisou, static_cast<float>(position_x + 0.0),
+         static_cast<float>(position_y + 120.0), static_cast<unsigned char>(facing), -1, packet, 4);
    packet[0]=8; packet[1]=14; packet[3]=45;
-   SPAWN(820,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,4);
+   SPAWN(AliceObjectNingyouOkisou, static_cast<float>(position_x + 0.0),
+         static_cast<float>(position_y + 120.0), static_cast<unsigned char>(facing), -1, packet, 4);
    packet[0]=-8; packet[1]=14; packet[3]=0;
-   SPAWN(820,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,4);
+   SPAWN(AliceObjectNingyouOkisou, static_cast<float>(position_x + 0.0),
+         static_cast<float>(position_y + 120.0), static_cast<unsigned char>(facing), -1, packet, 4);
   }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==4) ACTION(FighterStand);
   return;
@@ -2269,13 +2297,17 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
    WAVE(3); ADJUST(200,120); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(50);
    float packet[4]={5,17,0,0};
-   SPAWN(820,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,4);
+   SPAWN(AliceObjectNingyouOkisou, static_cast<float>(position_x + 0.0),
+         static_cast<float>(position_y + 120.0), static_cast<unsigned char>(facing), -1, packet, 4);
    packet[0]=10; packet[1]=17; packet[3]=5;
-   SPAWN(820,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,4);
+   SPAWN(AliceObjectNingyouOkisou, static_cast<float>(position_x + 0.0),
+         static_cast<float>(position_y + 120.0), static_cast<unsigned char>(facing), -1, packet, 4);
    packet[0]=5; packet[1]=12; packet[3]=10;
-   SPAWN(820,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,4);
+   SPAWN(AliceObjectNingyouOkisou, static_cast<float>(position_x + 0.0),
+         static_cast<float>(position_y + 120.0), static_cast<unsigned char>(facing), -1, packet, 4);
    packet[0]=10; packet[1]=12; packet[3]=15;
-   SPAWN(820,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,4);
+   SPAWN(AliceObjectNingyouOkisou, static_cast<float>(position_x + 0.0),
+         static_cast<float>(position_y + 120.0), static_cast<unsigned char>(facing), -1, packet, 4);
   }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==4) ACTION(FighterStand);
   return;
@@ -2290,13 +2322,17 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
    WAVE(3); ADJUST(200,120); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(50);
    float packet[4]={4,15,0,30};
-   SPAWN(820,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,4);
+   SPAWN(AliceObjectNingyouOkisou, static_cast<float>(position_x + 0.0),
+         static_cast<float>(position_y + 120.0), static_cast<unsigned char>(facing), -1, packet, 4);
    packet[0]=-4; packet[1]=15; packet[3]=15;
-   SPAWN(820,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,4);
+   SPAWN(AliceObjectNingyouOkisou, static_cast<float>(position_x + 0.0),
+         static_cast<float>(position_y + 120.0), static_cast<unsigned char>(facing), -1, packet, 4);
    packet[0]=8; packet[1]=14; packet[3]=45;
-   SPAWN(820,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,4);
+   SPAWN(AliceObjectNingyouOkisou, static_cast<float>(position_x + 0.0),
+         static_cast<float>(position_y + 120.0), static_cast<unsigned char>(facing), -1, packet, 4);
    packet[0]=-8; packet[1]=14; packet[3]=0;
-   SPAWN(820,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,4);
+   SPAWN(AliceObjectNingyouOkisou, static_cast<float>(position_x + 0.0),
+         static_cast<float>(position_y + 120.0), static_cast<unsigned char>(facing), -1, packet, 4);
   }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==4) { ACTION(FighterFall); return; }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==8) ACTION(FighterFall);
@@ -2312,13 +2348,17 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
    WAVE(3); ADJUST(200,120); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(50);
    float packet[4]={5,17,0,0};
-   SPAWN(820,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,4);
+   SPAWN(AliceObjectNingyouOkisou, static_cast<float>(position_x + 0.0),
+         static_cast<float>(position_y + 120.0), static_cast<unsigned char>(facing), -1, packet, 4);
    packet[0]=10; packet[1]=17; packet[3]=5;
-   SPAWN(820,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,4);
+   SPAWN(AliceObjectNingyouOkisou, static_cast<float>(position_x + 0.0),
+         static_cast<float>(position_y + 120.0), static_cast<unsigned char>(facing), -1, packet, 4);
    packet[0]=5; packet[1]=12; packet[3]=10;
-   SPAWN(820,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,4);
+   SPAWN(AliceObjectNingyouOkisou, static_cast<float>(position_x + 0.0),
+         static_cast<float>(position_y + 120.0), static_cast<unsigned char>(facing), -1, packet, 4);
    packet[0]=10; packet[1]=12; packet[3]=15;
-   SPAWN(820,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,4);
+   SPAWN(AliceObjectNingyouOkisou, static_cast<float>(position_x + 0.0),
+         static_cast<float>(position_y + 120.0), static_cast<unsigned char>(facing), -1, packet, 4);
   }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==4) { ACTION(FighterFall); return; }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==8) ACTION(FighterFall);
@@ -2331,7 +2371,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%170)+10.0); packet[2]=0;
    if(static_cast<unsigned>(selector_random_roll(100))<=50) work_short_1=1; else work_short_1=-1;
    const unsigned int doll_facing = static_cast<unsigned char>(facing);
-   SPAWN(821, static_cast<float>(static_cast<signed char>(doll_facing) * packet[0] + position_x),
+   SPAWN(AliceObjectNingyouSensou, static_cast<float>(static_cast<signed char>(doll_facing) * packet[0] + position_x),
          static_cast<float>(position_y + packet[1]), doll_facing,
          static_cast<unsigned char>(work_short_1), packet, 3);
    ++work_short_0;
@@ -2350,7 +2390,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
     packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%170)+10.0); packet[2]=0;
     if(static_cast<unsigned>(selector_random_roll(100))<=50) work_short_1=1; else work_short_1=-1;
     const unsigned int doll_facing = static_cast<unsigned char>(facing);
-    SPAWN(821, static_cast<float>(static_cast<signed char>(doll_facing) * packet[0] + position_x),
+    SPAWN(AliceObjectNingyouSensou, static_cast<float>(static_cast<signed char>(doll_facing) * packet[0] + position_x),
           static_cast<float>(position_y + packet[1]), doll_facing,
           static_cast<unsigned char>(work_short_1), packet, 3);
     ++work_short_0;
@@ -2368,7 +2408,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%170)+10.0); packet[2]=0;
    if(static_cast<unsigned>(selector_random_roll(100))<=50) work_short_1=1; else work_short_1=-1;
    const unsigned int doll_facing = static_cast<unsigned char>(facing);
-   SPAWN(821, static_cast<float>(static_cast<signed char>(doll_facing) * packet[0] + position_x),
+   SPAWN(AliceObjectNingyouSensou, static_cast<float>(static_cast<signed char>(doll_facing) * packet[0] + position_x),
          static_cast<float>(position_y + packet[1]), doll_facing,
          static_cast<unsigned char>(work_short_1), packet, 3);
    ++work_short_0;
@@ -2388,7 +2428,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%170)+10.0); packet[2]=0;
    if(static_cast<unsigned>(selector_random_roll(100))<=50) work_short_1=1; else work_short_1=-1;
    const unsigned int doll_facing = static_cast<unsigned char>(facing);
-   SPAWN(821, static_cast<float>(static_cast<signed char>(doll_facing) * packet[0] + position_x),
+   SPAWN(AliceObjectNingyouSensou, static_cast<float>(static_cast<signed char>(doll_facing) * packet[0] + position_x),
          static_cast<float>(position_y + packet[1]), doll_facing,
          static_cast<unsigned char>(work_short_1), packet, 3);
    ++work_short_0;
@@ -2443,7 +2483,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    WAVE(3); ADJUST(200,45); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(50);
    ++doll_counters[ORBIT_DOLL_COUNT]; if(doll_counters[ORBIT_DOLL_COUNT]>=3) doll_counters[ORBIT_DOLL_COUNT]=3;
    float packet[3]; packet[0]=0; packet[1]=0; packet[2]=doll_counters[ORBIT_DOLL_COUNT];
-   SPAWN(830,static_cast<float>(position_x+0.0),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),-1,packet,3);
+   SPAWN(AliceObjectSummonOrbitDoll, static_cast<float>(position_x + 0.0),
+         static_cast<float>(position_y + 120.0), static_cast<unsigned char>(facing), -1, packet, 3);
   }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==4) ACTION(FighterStand);
   return;
@@ -2502,7 +2543,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   }
   if(sequence_index==2 && frame_index==2 && frame_timer==0) {
    WAVE(20); float packet[3]={0,0,0};
-   SPAWN(850,static_cast<float>(125*facing+position_x),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,packet,3);
+   SPAWN(AliceObjectArtfulSacrifice, static_cast<float>(125 * facing + position_x),
+         static_cast<float>(position_y + 120.0), static_cast<unsigned char>(facing), 1, packet, 3);
   }
   return;
  }
@@ -2519,7 +2561,9 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    WAVE(22);
    for(int n=0;n<360;n+=60) {
     float packet[4]; packet[0]=0; packet[1]=0; packet[2]=0; packet[3]=static_cast<float>(n);
-    SPAWN(851,static_cast<float>(32*facing+position_x),static_cast<float>(position_y+104.0),static_cast<unsigned char>(facing),-1,packet,4);
+    SPAWN(AliceObjectLittleLegion, static_cast<float>(32 * facing + position_x),
+          static_cast<float>(position_y + 104.0), static_cast<unsigned char>(facing), -1, packet,
+          4);
    }
   }
   return;
@@ -2537,7 +2581,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   }
   if(frame_timer==0 && frame_index==4) {
    float packet[3]={0,0,0};
-   SPAWN(852,static_cast<float>(position_x-50*facing),static_cast<float>(position_y+184.0),static_cast<unsigned char>(facing),-1,packet,3);
+   SPAWN(AliceObjectShanghaiDoll, static_cast<float>(position_x - 50 * facing),
+         static_cast<float>(position_y + 184.0), static_cast<unsigned char>(facing), -1, packet, 3);
   }
   return;
  }
@@ -2552,7 +2597,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   }
   if(sequence_index==2 && frame_index==2 && frame_timer==0) {
    WAVE(24); float packet[3]={0,0,0};
-   SPAWN(853,static_cast<float>(125*facing+position_x),static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,packet,3);
+   SPAWN(AliceObjectReturnInanimateness, static_cast<float>(125 * facing + position_x),
+         static_cast<float>(position_y + 120.0), static_cast<unsigned char>(facing), 1, packet, 3);
   }
   return;
  }
@@ -2569,7 +2615,9 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    WAVE(26);
    for(int n=0;n<720;n+=60) {
     float packet[4]; packet[0]=0; packet[1]=0; packet[2]=0; packet[3]=static_cast<float>(n);
-    SPAWN(854,static_cast<float>(32*facing+position_x),static_cast<float>(position_y+104.0),static_cast<unsigned char>(facing),-1,packet,4);
+    SPAWN(AliceObjectDollsWar, static_cast<float>(32 * facing + position_x),
+          static_cast<float>(position_y + 104.0), static_cast<unsigned char>(facing), -1, packet,
+          4);
    }
   }
   return;
@@ -2588,7 +2636,9 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(frame_timer==0 && frame_index==4) {
    for(int n=0;n<6;++n) {
     float packet[4]; packet[0]=0; packet[1]=0; packet[2]=0; packet[3]=static_cast<float>(n);
-    SPAWN(855,static_cast<float>(position_x-50*facing),static_cast<float>(position_y+184.0),static_cast<unsigned char>(facing),-1,packet,4);
+    SPAWN(AliceObjectHouraiDoll, static_cast<float>(position_x - 50 * facing),
+          static_cast<float>(position_y + 184.0), static_cast<unsigned char>(facing), -1, packet,
+          4);
    }
   }
   return;
@@ -2600,7 +2650,9 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
     WAVE(28);
     float packet[4]; packet[0]=static_cast<float>((work_short_0%4)*6-60.0); packet[1]=work_short_0*3.0+20.0;
     packet[2]=0; packet[3]=work_short_0;
-    SPAWN(856,position_x,static_cast<float>(position_y+110.0),static_cast<unsigned char>(facing),-1,packet,4); ++work_short_0;
+    SPAWN(AliceObjectSeekerDolls, position_x, static_cast<float>(position_y + 110.0),
+          static_cast<unsigned char>(facing), -1, packet, 4);
+    ++work_short_0;
    }
    if(sequence_time>=20) BLOCK();
   }
@@ -2622,7 +2674,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   }
   if(frame_timer==0 && frame_index==9) {
    WAVE(5); float packet[3]={-30,30,0};
-   SPAWN(857,static_cast<float>(20*facing+position_x),static_cast<float>(position_y+110.0),static_cast<unsigned char>(facing),1,packet,3);
+   SPAWN(AliceObjectHollandDoll, static_cast<float>(20 * facing + position_x),
+         static_cast<float>(position_y + 110.0), static_cast<unsigned char>(facing), 1, packet, 3);
   }
   return;
  }
@@ -2637,7 +2690,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
    float packet[3]={0,0,1};
-   SPAWN(858,static_cast<float>(30*facing+position_x),static_cast<float>(position_y+130.0),static_cast<unsigned char>(facing),1,packet,3);
+   SPAWN(AliceObjectFutureBunraku, static_cast<float>(30 * facing + position_x),
+         static_cast<float>(position_y + 130.0), static_cast<unsigned char>(facing), 1, packet, 3);
   }
   return;
  }
@@ -2689,7 +2743,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_index==0 && frame_index==3 && sequence_time%8==0 && work_short_0>0) {
    float packet[3]; packet[0]=-100.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(60)));
    packet[1]=static_cast<float>(static_cast<unsigned>(selector_random_roll(30)))+15.0; packet[2]=0;
-   SPAWN(900,static_cast<float>(position_x-20*facing),static_cast<float>(position_y+105.0),static_cast<unsigned char>(facing),-1,packet,3);
+   SPAWN(AliceStoryObjectSuicideSquad, static_cast<float>(position_x - 20 * facing),
+         static_cast<float>(position_y + 105.0), static_cast<unsigned char>(facing), -1, packet, 3);
    WAVE(31); --work_short_0;
   }
   if(sequence_index==1 && sequence_time>=120) { BLOCK(); return; }
@@ -2717,7 +2772,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_index==2 && sequence_time%8==0 && work_short_0>0) {
    float packet[3]; packet[0]=-80.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(60)));
    packet[1]=static_cast<float>(static_cast<unsigned>(selector_random_roll(30)))+15.0; packet[2]=0;
-   SPAWN(900,static_cast<float>(position_x-45*facing),static_cast<float>(position_y+108.0),static_cast<unsigned char>(facing),-1,packet,3);
+   SPAWN(AliceStoryObjectSuicideSquad, static_cast<float>(position_x - 45 * facing),
+         static_cast<float>(position_y + 108.0), static_cast<unsigned char>(facing), -1, packet, 3);
    WAVE(31); --work_short_0;
   }
   if(sequence_index==1 || sequence_index==2) {
@@ -2757,25 +2813,33 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   case DifficultyLunatic:
    for(float n=0;n<12;n+=1.0) {
     float packet[4]; packet[0]=n*30.0+work_float_0; packet[1]=15; packet[2]=0; packet[3]=0;
-    SPAWN(901,position_x,static_cast<float>(position_y+105.0),static_cast<unsigned char>(facing),-1,packet,4); WAVE(32);
+    SPAWN(AliceStoryObjectSoldierOfCross, position_x, static_cast<float>(position_y + 105.0),
+          static_cast<unsigned char>(facing), -1, packet, 4);
+    WAVE(32);
    }
    return;
   case DifficultyHard:
    for(float n=0;n<9;n+=1.0) {
     float packet[4]; packet[0]=n*40.0+work_float_0; packet[1]=15; packet[2]=0; packet[3]=0;
-    SPAWN(901,position_x,static_cast<float>(position_y+105.0),static_cast<unsigned char>(facing),-1,packet,4); WAVE(32);
+    SPAWN(AliceStoryObjectSoldierOfCross, position_x, static_cast<float>(position_y + 105.0),
+          static_cast<unsigned char>(facing), -1, packet, 4);
+    WAVE(32);
    }
    return;
   case DifficultyNormal:
    for(float n=0;n<6;n+=1.0) {
     float packet[4]; packet[0]=n*60.0+work_float_0; packet[1]=15; packet[2]=0; packet[3]=0;
-    SPAWN(901,position_x,static_cast<float>(position_y+105.0),static_cast<unsigned char>(facing),-1,packet,4); WAVE(32);
+    SPAWN(AliceStoryObjectSoldierOfCross, position_x, static_cast<float>(position_y + 105.0),
+          static_cast<unsigned char>(facing), -1, packet, 4);
+    WAVE(32);
    }
    return;
   case DifficultyEasy:
    for(float n=0;n<4;n+=1.0) {
     float packet[4]; packet[0]=n*90.0+work_float_0; packet[1]=15; packet[2]=0; packet[3]=0;
-    SPAWN(901,position_x,static_cast<float>(position_y+105.0),static_cast<unsigned char>(facing),-1,packet,4); WAVE(32);
+    SPAWN(AliceStoryObjectSoldierOfCross, position_x, static_cast<float>(position_y + 105.0),
+          static_cast<unsigned char>(facing), -1, packet, 4);
+    WAVE(32);
    }
    return;
   default: return;
@@ -2791,26 +2855,34 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    for(float n=0;n<4;n+=1.0) {
     double offset=n*10.0;
     float packet[4]; packet[0]=offset+(work_float_0-15.0); packet[1]=n*3.0+15.0; packet[2]=0; packet[3]=1;
-    SPAWN(901,position_x,static_cast<float>(position_y+110.0),static_cast<unsigned char>(facing),-1,packet,4); WAVE(32);
+    SPAWN(AliceStoryObjectSoldierOfCross, position_x, static_cast<float>(position_y + 110.0),
+          static_cast<unsigned char>(facing), -1, packet, 4);
+    WAVE(32);
    }
    return;
   case DifficultyHard:
    for(float n=0;n<3;n+=1.0) {
     double offset=n*10.0;
     float packet[4]; packet[0]=offset+(work_float_0-10.0); packet[1]=n*3.0+15.0; packet[2]=0; packet[3]=1;
-    SPAWN(901,position_x,static_cast<float>(position_y+110.0),static_cast<unsigned char>(facing),-1,packet,4); WAVE(32);
+    SPAWN(AliceStoryObjectSoldierOfCross, position_x, static_cast<float>(position_y + 110.0),
+          static_cast<unsigned char>(facing), -1, packet, 4);
+    WAVE(32);
    }
    return;
   case DifficultyNormal:
    for(float n=0;n<2;n+=1.0) {
     float packet[4]; packet[0]=10.0*n+work_float_0; packet[1]=n*3.0+15.0; packet[2]=0; packet[3]=1;
-    SPAWN(901,position_x,static_cast<float>(position_y+110.0),static_cast<unsigned char>(facing),-1,packet,4); WAVE(32);
+    SPAWN(AliceStoryObjectSoldierOfCross, position_x, static_cast<float>(position_y + 110.0),
+          static_cast<unsigned char>(facing), -1, packet, 4);
+    WAVE(32);
    }
    return;
   case DifficultyEasy:
    for(float n=0;n<1;n+=1.0) {
     float packet[4]; packet[0]=work_float_0; packet[1]=n*3.0+15.0; packet[2]=0; packet[3]=1;
-    SPAWN(901,position_x,static_cast<float>(position_y+110.0),static_cast<unsigned char>(facing),-1,packet,4); WAVE(32);
+    SPAWN(AliceStoryObjectSoldierOfCross, position_x, static_cast<float>(position_y + 110.0),
+          static_cast<unsigned char>(facing), -1, packet, 4);
+    WAVE(32);
    }
    return;
   default: return;
@@ -2838,25 +2910,29 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   case DifficultyLunatic:
    for(float n=0;n<6;n+=1.0) {
     float packet[3]; packet[0]=n*60.0+heading; packet[1]=20; packet[2]=0;
-    SPAWN(902,position_x,static_cast<float>(position_y+110.0),static_cast<signed char>(2*(control_phase==4)-1),-1,packet,3);
+    SPAWN(AliceStoryObjectSoullessFolkDance, position_x, static_cast<float>(position_y + 110.0),
+          static_cast<signed char>(2 * (control_phase == 4) - 1), -1, packet, 3);
    }
    return;
   case DifficultyHard:
    for(float n=0;n<5;n+=1.0) {
     float packet[3]; packet[0]=n*72.0+heading; packet[1]=20; packet[2]=0;
-    SPAWN(902,position_x,static_cast<float>(position_y+110.0),static_cast<signed char>(2*(control_phase==4)-1),-1,packet,3);
+    SPAWN(AliceStoryObjectSoullessFolkDance, position_x, static_cast<float>(position_y + 110.0),
+          static_cast<signed char>(2 * (control_phase == 4) - 1), -1, packet, 3);
    }
    return;
   case DifficultyNormal:
    for(float n=0;n<4;n+=1.0) {
     float packet[3]; packet[0]=n*90.0+heading; packet[1]=20; packet[2]=0;
-    SPAWN(902,position_x,static_cast<float>(position_y+110.0),static_cast<signed char>(2*(control_phase==4)-1),-1,packet,3);
+    SPAWN(AliceStoryObjectSoullessFolkDance, position_x, static_cast<float>(position_y + 110.0),
+          static_cast<signed char>(2 * (control_phase == 4) - 1), -1, packet, 3);
    }
    return;
   case DifficultyEasy:
    for(float n=0;n<3;n+=1.0) {
     float packet[3]; packet[0]=n*120.0+heading; packet[1]=20; packet[2]=0;
-    SPAWN(902,position_x,static_cast<float>(position_y+110.0),static_cast<signed char>(2*(control_phase==4)-1),-1,packet,3);
+    SPAWN(AliceStoryObjectSoullessFolkDance, position_x, static_cast<float>(position_y + 110.0),
+          static_cast<signed char>(2 * (control_phase == 4) - 1), -1, packet, 3);
    }
    return;
   default: return;

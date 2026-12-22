@@ -2,6 +2,7 @@
 #include "battle/WeatherIds.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/tenshi/TenshiActions.hpp"
 
 using namespace th105;
 
@@ -41,7 +42,7 @@ void TenshiObject::finalize_action() {
     work_short_3 = 0;
     work_short_4 = 0;
     switch (current_action) {
-    case 800: {
+    case TenshiObjectShotB: {
         float payload[3];
         rotation_z = spawn_params[0];
         SELECT();
@@ -50,9 +51,9 @@ void TenshiObject::finalize_action() {
             payload[1] = 0;
             payload[2] = 2;
             attack_state.remaining_hits = 1;
-            UNSPAWN(800, 1);
+            UNSPAWN(TenshiObjectShotB, 1);
             payload[2] = 3;
-            UNSPAWN(800, 1);
+            UNSPAWN(TenshiObjectShotB, 1);
         }
         if (sequence_index == 3)
             rotation_y = 60;
@@ -61,13 +62,13 @@ void TenshiObject::finalize_action() {
             payload[1] = 0;
             payload[2] = 2;
             attack_state.remaining_hits = 6;
-            UNSPAWN(800, 1);
+            UNSPAWN(TenshiObjectShotB, 1);
             payload[2] = 3;
-            UNSPAWN(800, 1);
+            UNSPAWN(TenshiObjectShotB, 1);
         }
         return;
     }
-    case 801:
+    case TenshiObjectShotC:
         SELECT();
         if (sequence_index == 0) {
             MOVE();
@@ -86,7 +87,7 @@ void TenshiObject::finalize_action() {
             work_short_4 = static_cast<unsigned>(selector_random_roll(100)) <= 50;
         }
         return;
-    case 810:
+    case TenshiObjectKongiNoKen:
         attack_state.skill_index = 0;
         rotation_z = spawn_params[0];
         SELECT();
@@ -116,7 +117,7 @@ void TenshiObject::finalize_action() {
         if (sequence_index == 6)
             attack_state.remaining_hits = 1;
         return;
-    case 811:
+    case TenshiObjectSixQuakes:
         attack_state.skill_index = 4;
         rotation_z = spawn_params[0];
         SELECT();
@@ -135,7 +136,7 @@ void TenshiObject::finalize_action() {
         if (sequence_index == 6)
             attack_state.remaining_hits = 1;
         return;
-    case 815:
+    case TenshiObjectPunishmentPillar:
         attack_state.skill_index = 1;
         SELECT();
         if (sequence_index == 0) {
@@ -178,7 +179,7 @@ void TenshiObject::finalize_action() {
             work_float_1 = random_float(20) - 10.0;
         }
         return;
-    case 820: {
+    case TenshiObjectHisouNoIkou: {
         float payload[3];
         attack_state.skill_index = 2;
         SELECT();
@@ -188,7 +189,7 @@ void TenshiObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 0;
-            SPAWN(820, position_x, position_y, draw_layer);
+            SPAWN(TenshiObjectHisouNoIkou, position_x, position_y, draw_layer);
             rotation_z = spawn_params[0];
             scale_y = 0;
             if (parent_object) {
@@ -217,7 +218,7 @@ void TenshiObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 4;
-            SPAWN(820, position_x, position_y, draw_layer);
+            SPAWN(TenshiObjectHisouNoIkou, position_x, position_y, draw_layer);
             rotation_z = spawn_params[0];
             scale_y = 0;
             if (parent_object) {
@@ -228,7 +229,7 @@ void TenshiObject::finalize_action() {
         }
         return;
     }
-    case 821:
+    case TenshiObjectHeavenEarthPress:
         attack_state.skill_index = 6;
         SELECT();
         if (sequence_index == 1) {
@@ -247,7 +248,7 @@ void TenshiObject::finalize_action() {
         if (sequence_index == 8)
             rotation_z = spawn_params[0];
         return;
-    case 825:
+    case TenshiObjectHisouNoKenA:
         attack_state.skill_index = 3;
         SELECT();
         if (sequence_index == 0) {
@@ -255,7 +256,7 @@ void TenshiObject::finalize_action() {
             rotation_z = random_float(360);
         }
         return;
-    case 848:
+    case TenshiObjectHisouNoKenB:
         SELECT();
         if (sequence_index == 0)
             work_float_0 = spawn_params[0];
@@ -277,7 +278,7 @@ void TenshiObject::finalize_action() {
                 work_float_1 = -1;
         }
         return;
-    case 850:
+    case TenshiObjectFujouDojouNoKen:
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 1) {
@@ -306,14 +307,14 @@ void TenshiObject::finalize_action() {
         if (sequence_index == 6)
             attack_state.remaining_hits = 1;
         return;
-    case 851:
+    case TenshiObjectHisouHiHisouNoKen:
         SELECT();
         if (sequence_index == 0)
             scale_y = scale_x = static_cast<float>(spawn_params[1] + 1.0);
         if (sequence_index == 5)
             scale_y = scale_x = static_cast<float>(random_float(15) * static_cast<double>(0.1f) + 0.5);
         return;
-    case 852:
+    case TenshiObjectTendouZehiNoKen:
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 1) {
@@ -328,7 +329,7 @@ void TenshiObject::finalize_action() {
             work_float_0 = random_float(10) - 5.0;
         }
         return;
-    case 853:
+    case TenshiObjectSenyuuKourakuNoKen:
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 2 || sequence_index == 3 || sequence_index == 4) {
@@ -346,7 +347,7 @@ void TenshiObject::finalize_action() {
         if (sequence_index == 6 || sequence_index == 7)
             attack_state.remaining_hits = 1;
         return;
-    case 854:
+    case TenshiObjectTenkeiKishouNoKen:
         SELECT();
         if (sequence_index == 0) {
             attack_state.remaining_hits = 5;
@@ -391,7 +392,7 @@ void TenshiObject::finalize_action() {
                 work_float_1 = -1;
         }
         return;
-    case 855:
+    case TenshiObjectKanameishiPress:
         SELECT();
         if (sequence_index == 0)
             attack_state.remaining_hits = 1;
@@ -402,7 +403,7 @@ void TenshiObject::finalize_action() {
             work_float_1 = random_float(20) - 10.0;
         }
         return;
-    case 856:
+    case TenshiObjectMunenMusou:
         SELECT();
         if (sequence_index == 1) {
             rotation_z = spawn_params[0];
@@ -412,7 +413,7 @@ void TenshiObject::finalize_action() {
             work_float_1 = random_float(20) - 10.0;
         }
         return;
-    case 857: {
+    case TenshiObjectScarletWeatherRhapsody: {
         float payload[3];
         SELECT();
         if (sequence_index == 1) {
@@ -431,7 +432,7 @@ void TenshiObject::finalize_action() {
             payload[0] = spawn_params[0];
             payload[1] = 0;
             payload[2] = 5;
-            SPAWN(857, position_x, position_y, 1);
+            SPAWN(TenshiObjectScarletWeatherRhapsody, position_x, position_y, 1);
         }
         if (sequence_index == 6)
             rotation_z = spawn_params[0];
@@ -443,7 +444,7 @@ void TenshiObject::finalize_action() {
         if (sequence_index == 1)
             rotation_z = random_float(360);
         return;
-    case 900:
+    case TenshiStoryObjectSkyStone:
         SELECT();
         if (sequence_index == 0) {
             color_alpha = 0;
@@ -460,7 +461,7 @@ void TenshiObject::finalize_action() {
             MOVE();
         }
         return;
-    case 920: {
+    case TenshiStoryObjectEarthCalmingStone: {
         float payload[3];
         SELECT();
         if (sequence_index == 0) {
@@ -506,7 +507,7 @@ void TenshiObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 10;
-            SPAWN(920, position_x, stage_surface_height_at_x(this), -1);
+            SPAWN(TenshiStoryObjectEarthCalmingStone, position_x, stage_surface_height_at_x(this), -1);
             replace_auxiliary_sprite(990);
             aux_sprite->scale_x = 4;
             aux_sprite->scale_y = 4;
@@ -637,12 +638,12 @@ void TenshiObject::finalize_action() {
             for (float n = 0; n < 8; n += 1.0) {
                 payload[0] = random_float(30) + n * 45.0;
                 if (payload[0] >= 0 && payload[0] <= 180)
-                    spawn_unparented_related_object(815, position_x,
+                    spawn_unparented_related_object(TenshiObjectPunishmentPillar, position_x,
                                                     stage_surface_height_at_x(this),
                                                     static_cast<unsigned char>(facing), 1,
                                                     payload, 3);
                 else
-                    spawn_unparented_related_object(815, position_x,
+                    spawn_unparented_related_object(TenshiObjectPunishmentPillar, position_x,
                                                     stage_surface_height_at_x(this),
                                                     static_cast<unsigned char>(facing), -1,
                                                     payload, 3);

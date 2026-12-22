@@ -81,7 +81,7 @@ __forceinline void Tenshi::spawn_object_ring(double height)
             p[0]=static_cast<float>(p[3]+90.0);p[1]=15.0f;p[2]=0.0f;
             {
                 spawn_owned_object_via_manager(
-                    801,
+                    TenshiObjectShotC,
                     lookup_orientation_cosine_quantized_abs(-p[3]) * 80.0 * facing + position_x,
                     lookup_orientation_sine_quantized_abs(-p[3]) * 80.0 + position_y + height,
                     static_cast<unsigned char>(facing), 1, p,
@@ -90,7 +90,7 @@ __forceinline void Tenshi::spawn_object_ring(double height)
             p[2]=2.0f;
             {
                 spawn_owned_object_via_manager(
-                    801,
+                    TenshiObjectShotC,
                     lookup_orientation_cosine_quantized_abs(-p[3]) * 80.0 * facing + position_x,
                     lookup_orientation_sine_quantized_abs(-p[3]) * 80.0 + position_y + height,
                     static_cast<unsigned char>(facing), 1, p,
@@ -102,11 +102,11 @@ __forceinline void Tenshi::spawn_object_ring(double height)
 __forceinline void Tenshi::spawn_vertical_pair()
 {
         float p[3]={0.0f,1.0f,1.0f};
-        spawn_owned_object_via_manager(821, position_x, static_cast<float>(position_y + 200.0),
+        spawn_owned_object_via_manager(TenshiObjectHeavenEarthPress, position_x, static_cast<float>(position_y + 200.0),
                                        static_cast<unsigned char>(facing), 1,
                                        p, 3);
         p[1]=-1.0f;p[2]=1.0f;
-        spawn_owned_object_via_manager(821, position_x, static_cast<float>(position_y - 100.0),
+        spawn_owned_object_via_manager(TenshiObjectHeavenEarthPress, position_x, static_cast<float>(position_y - 100.0),
                                        static_cast<unsigned char>(facing), 1,
                                        p, 3);
         consume_spirit(200,120);charge_card_gauge(50);
@@ -121,12 +121,12 @@ __forceinline void Tenshi::burst848(int offset,float mode)
                 int direction=static_cast<unsigned char>(facing);
                 float y=position_y;
                 float x=static_cast<float>(offset*static_cast<signed char>(direction)+static_cast<double>(position_x));
-                spawn_owned_object_via_manager(848,x,y,direction,1,p,3);
+                spawn_owned_object_via_manager(TenshiObjectHisouNoKenB,x,y,direction,1,p,3);
             } else {
                 int direction=static_cast<unsigned char>(facing);
                 float y=position_y;
                 float x=static_cast<float>(offset*static_cast<signed char>(direction)+static_cast<double>(position_x));
-                spawn_owned_object_via_manager(848,x,y,direction,-1,p,3);
+                spawn_owned_object_via_manager(TenshiObjectHisouNoKenB,x,y,direction,-1,p,3);
             }
         }
     }
@@ -139,7 +139,7 @@ __forceinline void Tenshi::dash825()
         int direction=static_cast<unsigned char>(facing);
         float y=static_cast<float>(position_y+112.0);
         float x=static_cast<float>(36*static_cast<signed char>(direction)+static_cast<double>(position_x));
-        spawn_owned_object_via_manager(825,x,y,direction,-1,p,3);
+        spawn_owned_object_via_manager(TenshiObjectHisouNoKenA,x,y,direction,-1,p,3);
     }
 
 __forceinline void Tenshi::spell_flash(int xoff,double yoff,int outcome)
@@ -966,15 +966,15 @@ case FighterAirAttack6A:
     if(ENTRY(1)){set_action(FighterFall);return;}
     if(sequence_index==0 && !frame_timer && frame_index==3) {
         float payload[4]={0.0f,150.0f,0.0f,0.0f};
-        spawn_owned_object_via_manager(848, position_x, position_y,
+        spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y,
                                        static_cast<unsigned char>(facing), 1,
                                        payload, 4);
         payload[0] = 120.0f;
-        spawn_owned_object_via_manager(848, position_x, position_y,
+        spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y,
                                        static_cast<unsigned char>(facing), 1,
                                        payload, 4);
         payload[0] = 240.0f;
-        spawn_owned_object_via_manager(848, position_x, position_y,
+        spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y,
                                        static_cast<unsigned char>(facing), 1,
                                        payload, 4);
         velocity_x=15.0f;velocity_y=8.0f;acceleration_y=0.5f;work_short_0=1;
@@ -989,11 +989,11 @@ case FighterAirAttack2A:
         for(float n=0.0f;n<8.0f;n=static_cast<float>(n+1.0)) {
             payload[0]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(30)))+n*45.0);
             if (payload[0] >= 0.0f && payload[0] <= 180.0f)
-                spawn_owned_object_via_manager(848, position_x, position_y,
+                spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y,
                                                static_cast<unsigned char>(facing), 1,
                                                payload, 3);
             else
-                spawn_owned_object_via_manager(848, position_x, position_y,
+                spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y,
                                                static_cast<unsigned char>(facing), -1,
                                                payload, 3);
         }
@@ -1064,7 +1064,7 @@ case FighterShotB:
         int direction=static_cast<unsigned char>(facing);
         float y=static_cast<float>(position_y+110.0);
         float x=static_cast<float>(50*static_cast<signed char>(direction)+static_cast<double>(position_x));
-        spawn_owned_object_via_manager(800, x, y, direction, 1,
+        spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1,
                                        p, 3);
         charge_card_gauge(30);
         attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1082,7 +1082,7 @@ case FighterShot6B:
         int direction=static_cast<unsigned char>(facing);
         float y=static_cast<float>(position_y+110.0);
         float x=static_cast<float>(50*static_cast<signed char>(direction)+static_cast<double>(position_x));
-        spawn_owned_object_via_manager(800, x, y, direction, 1,
+        spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1,
                                        p, 3);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(0);
@@ -1099,7 +1099,7 @@ case FighterShot2B:
         int direction=static_cast<unsigned char>(facing);
         float y=static_cast<float>(position_y+50.0);
         float x=static_cast<float>(70*static_cast<signed char>(direction)+static_cast<double>(position_x));
-        spawn_owned_object_via_manager(800, x, y, direction, 1,
+        spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1,
                                        p, 3);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(0);
@@ -1125,7 +1125,7 @@ case FighterAirShotB: {
                 int direction=static_cast<unsigned char>(facing);
                 float y=static_cast<float>(position_y+115.0);
                 float x=static_cast<float>(70*static_cast<signed char>(direction)+static_cast<double>(position_x));
-                spawn_owned_object_via_manager(800,x,y,direction,1,p,3);
+                spawn_owned_object_via_manager(TenshiObjectShotB,x,y,direction,1,p,3);
                 dispatch_character_wave_handle(0);consume_spirit(200,45);charge_card_gauge(30);
             }
             if(!frame_timer && frame_index==15)acceleration_y=0.5f;
@@ -1151,7 +1151,7 @@ case FighterAirShot6B: {
                 int direction=static_cast<unsigned char>(facing);
                 float y=static_cast<float>(position_y+115.0);
                 float x=static_cast<float>(70*static_cast<signed char>(direction)+static_cast<double>(position_x));
-                spawn_owned_object_via_manager(800,x,y,direction,1,p,3);
+                spawn_owned_object_via_manager(TenshiObjectShotB,x,y,direction,1,p,3);
                 dispatch_character_wave_handle(0);consume_spirit(200,45);charge_card_gauge(30);
             }
             if(!frame_timer && frame_index==15)acceleration_y=0.5f;
@@ -1177,7 +1177,7 @@ case FighterAirShot2B: {
                 int direction=static_cast<unsigned char>(facing);
                 float y=static_cast<float>(position_y+115.0);
                 float x=static_cast<float>(70*static_cast<signed char>(direction)+static_cast<double>(position_x));
-                spawn_owned_object_via_manager(800,x,y,direction,1,p,3);
+                spawn_owned_object_via_manager(TenshiObjectShotB,x,y,direction,1,p,3);
                 dispatch_character_wave_handle(0);consume_spirit(200,45);charge_card_gauge(30);
             }
             if(!frame_timer && frame_index==15)acceleration_y=0.5f;
@@ -1211,7 +1211,7 @@ case FighterShotC:
         attack_state.collision_result=th105::CollisionHitConfirm;float p[3]={-10.0f,20.0f,4.0f};
         int direction=static_cast<unsigned char>(facing);float y=static_cast<float>(position_y+115.0);
         float x=static_cast<float>(70*facing+static_cast<double>(position_x));
-        spawn_owned_object_via_manager(801, x, y, direction, 1,
+        spawn_owned_object_via_manager(TenshiObjectShotC, x, y, direction, 1,
                                        p, 3);
         consume_spirit(200, 60);
         charge_card_gauge(50);
@@ -1224,7 +1224,7 @@ case FighterShot6C:
         attack_state.collision_result=th105::CollisionHitConfirm;float p[3]={-10.0f,20.0f,4.0f};
         int direction=static_cast<unsigned char>(facing);float y=static_cast<float>(position_y+115.0);
         float x=static_cast<float>(70*facing+static_cast<double>(position_x));
-        spawn_owned_object_via_manager(801, x, y, direction, 1,
+        spawn_owned_object_via_manager(TenshiObjectShotC, x, y, direction, 1,
                                        p, 3);
         consume_spirit(200, 60);
         charge_card_gauge(50);
@@ -1255,7 +1255,7 @@ case FighterAirShotC: {
             int direction=static_cast<unsigned char>(facing);
             float y=static_cast<float>(position_y+115.0);
             float x=static_cast<float>(70*facing+static_cast<double>(position_x));
-            spawn_owned_object_via_manager(801, x, y, direction, 1,
+            spawn_owned_object_via_manager(TenshiObjectShotC, x, y, direction, 1,
                                            p, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
@@ -1281,7 +1281,7 @@ case FighterAirShot6C: {
             int direction=static_cast<unsigned char>(facing);
             float y=static_cast<float>(position_y+115.0);
             float x=static_cast<float>(70*facing+static_cast<double>(position_x));
-            spawn_owned_object_via_manager(801, x, y, direction, 1,
+            spawn_owned_object_via_manager(TenshiObjectShotC, x, y, direction, 1,
                                            p, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
@@ -1318,8 +1318,8 @@ case TenshiSkillKongiNoKen: {
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(sequence_index || frame_timer || frame_index!=10)return;
     float p[3]={0.0f,15.0f,0.0f};
-    spawn_owned_object_via_manager(810,position_x,position_y,static_cast<unsigned char>(facing),1,p,3);
-    spawn_owned_object_via_manager(810, position_x, position_y,
+    spawn_owned_object_via_manager(TenshiObjectKongiNoKen,position_x,position_y,static_cast<unsigned char>(facing),1,p,3);
+    spawn_owned_object_via_manager(TenshiObjectKongiNoKen, position_x, position_y,
                                    static_cast<unsigned char>(-static_cast<unsigned char>(facing)),
                                    1, p, 3);
     emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
@@ -1331,8 +1331,8 @@ case TenshiSkillKongiNoKen + SkillStrong: {
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(sequence_index || frame_timer || frame_index!=10)return;
     float p[3]={0.0f,30.0f,0.0f};
-    spawn_owned_object_via_manager(810,position_x,position_y,static_cast<unsigned char>(facing),1,p,3);
-    spawn_owned_object_via_manager(810, position_x, position_y,
+    spawn_owned_object_via_manager(TenshiObjectKongiNoKen,position_x,position_y,static_cast<unsigned char>(facing),1,p,3);
+    spawn_owned_object_via_manager(TenshiObjectKongiNoKen, position_x, position_y,
                                    static_cast<unsigned char>(-static_cast<unsigned char>(facing)),
                                    1, p, 3);
     emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
@@ -1350,13 +1350,13 @@ case TenshiSkillSixQuakes:
         if(stage_surface_height_at_x(attack_state.opponent)>=peer_y) {
             p[0]=0.0f;p[1]=0.0f;p[2]=6.0f;
             spawn_owned_object_via_manager(
-                811, attack_state.opponent->position_x, attack_state.opponent->position_y,
+                TenshiObjectSixQuakes, attack_state.opponent->position_x, attack_state.opponent->position_y,
                 static_cast<unsigned char>(facing), 1, p, 3);
         }
         for(float n=0.0f;n<22.0f;n=static_cast<float>(n+1.0)) {
             p[0]=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));p[1]=20.0f;p[2]=5.0f;
             spawn_owned_object_via_manager(
-                811, static_cast<float>(static_cast<unsigned>(selector_random_roll(40))) + n * 60.0,
+                TenshiObjectSixQuakes, static_cast<float>(static_cast<unsigned>(selector_random_roll(40))) + n * 60.0,
                 20.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(40))),
                 static_cast<unsigned char>(facing), 1, p, 3);
         }
@@ -1364,7 +1364,7 @@ case TenshiSkillSixQuakes:
             p[0]=static_cast<float>(-static_cast<float>(static_cast<unsigned>(selector_random_roll(90)))-45.0);
             p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(10)))+5.0);p[2]=2.0f;
             spawn_owned_object_via_manager(
-                811, static_cast<float>(static_cast<unsigned>(selector_random_roll(60))) + n * 90.0,
+                TenshiObjectSixQuakes, static_cast<float>(static_cast<unsigned>(selector_random_roll(60))) + n * 90.0,
                 20.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(40))),
                 static_cast<unsigned char>(facing), 1, p, 3);
         }
@@ -1372,7 +1372,7 @@ case TenshiSkillSixQuakes:
             p[0]=static_cast<float>(-static_cast<float>(static_cast<unsigned>(selector_random_roll(90)))-45.0);
             p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8)))+4.0);p[2]=3.0f;
             spawn_owned_object_via_manager(
-                811,
+                TenshiObjectSixQuakes,
                 static_cast<float>(static_cast<unsigned>(selector_random_roll(100))) + n * 120.0,
                 20.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(40))),
                 static_cast<unsigned char>(facing), 1, p, 3);
@@ -1381,7 +1381,7 @@ case TenshiSkillSixQuakes:
             p[0]=static_cast<float>(-static_cast<float>(static_cast<unsigned>(selector_random_roll(90)))-45.0);
             p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(6)))+3.0);p[2]=4.0f;
             spawn_owned_object_via_manager(
-                811,
+                TenshiObjectSixQuakes,
                 static_cast<float>(static_cast<unsigned>(selector_random_roll(120))) + n * 160.0,
                 20.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(40))),
                 static_cast<unsigned char>(facing), 1, p, 3);
@@ -1396,12 +1396,12 @@ case TenshiSkillPunishmentPillar:
     if(!sequence_index && !frame_timer && frame_index==6) {
         float p[3]={90.0f,30.0f,0.0f};
         spawn_owned_object_via_manager(
-            815, static_cast<float>(position_x - static_cast<float>(150 * facing)), 1000.0f,
+            TenshiObjectPunishmentPillar, static_cast<float>(position_x - static_cast<float>(150 * facing)), 1000.0f,
             static_cast<unsigned char>(facing), 1, p, 3);
         if(skill_levels[1]>=4) {
             int direction=static_cast<unsigned char>(facing);
             float x=static_cast<float>(150*static_cast<signed char>(direction)+static_cast<double>(position_x));
-            spawn_owned_object_via_manager(815,x,1000.0f,direction,1,p,3);
+            spawn_owned_object_via_manager(TenshiObjectPunishmentPillar,x,1000.0f,direction,1,p,3);
         }
         consume_spirit(200,120);charge_card_gauge(50);dispatch_character_wave_handle(11);
     }return;
@@ -1411,12 +1411,12 @@ case TenshiSkillPunishmentPillar + SkillStrong:
     if(!sequence_index && !frame_timer && frame_index==6) {
         float p[3]={90.0f,30.0f,0.0f};
         spawn_owned_object_via_manager(
-            815, static_cast<float>(static_cast<double>(150 * facing) + position_x), 1000.0f,
+            TenshiObjectPunishmentPillar, static_cast<float>(static_cast<double>(150 * facing) + position_x), 1000.0f,
             static_cast<unsigned char>(facing), 1, p, 3);
         if(skill_levels[1]>=4) {
             int direction=static_cast<unsigned char>(facing);
             float x=static_cast<float>(position_x-static_cast<float>(150*static_cast<signed char>(direction)));
-            spawn_owned_object_via_manager(815,x,1000.0f,direction,1,p,3);
+            spawn_owned_object_via_manager(TenshiObjectPunishmentPillar,x,1000.0f,direction,1,p,3);
         }
         consume_spirit(200,120);charge_card_gauge(50);dispatch_character_wave_handle(11);
     }return;
@@ -1480,7 +1480,7 @@ case TenshiSkillHisouNoIkou:
         float p[3]={-10.0f,20.0f,3.0f};
         int direction=static_cast<unsigned char>(facing);float y=static_cast<float>(position_y+115.0);
         float x=static_cast<float>(70*static_cast<signed char>(direction)+static_cast<double>(position_x));
-        spawn_owned_object_via_manager(820, x, y, direction, 1,
+        spawn_owned_object_via_manager(TenshiObjectHisouNoIkou, x, y, direction, 1,
                                        p, 3);
         consume_spirit(200, 120);
         charge_card_gauge(50);
@@ -1496,7 +1496,7 @@ case TenshiSkillHisouNoIkou + SkillStrong:
         float p[3]={-10.0f,20.0f,3.0f};
         int direction=static_cast<unsigned char>(facing);float y=static_cast<float>(position_y+115.0);
         float x=static_cast<float>(70*static_cast<signed char>(direction)+static_cast<double>(position_x));
-        spawn_owned_object_via_manager(820, x, y, direction, 1,
+        spawn_owned_object_via_manager(TenshiObjectHisouNoIkou, x, y, direction, 1,
                                        p, 3);
         consume_spirit(200, 120);
         charge_card_gauge(50);
@@ -1609,12 +1609,12 @@ case TenshiSkillHisouNoKen:
                 int direction=static_cast<unsigned char>(facing);
                 float y=position_y;
                 float x=static_cast<float>(150*static_cast<signed char>(direction)+static_cast<double>(position_x));
-                spawn_owned_object_via_manager(848,x,y,direction,1,p,3);
+                spawn_owned_object_via_manager(TenshiObjectHisouNoKenB,x,y,direction,1,p,3);
             } else {
                 int direction=static_cast<unsigned char>(facing);
                 float y=position_y;
                 float x=static_cast<float>(150*static_cast<signed char>(direction)+static_cast<double>(position_x));
-                spawn_owned_object_via_manager(848,x,y,direction,-1,p,3);
+                spawn_owned_object_via_manager(TenshiObjectHisouNoKenB,x,y,direction,-1,p,3);
             }
         }
             }
@@ -1650,12 +1650,12 @@ case TenshiSkillHisouNoKen + SkillStrong:
                 int direction=static_cast<unsigned char>(facing);
                 float y=position_y;
                 float x=static_cast<float>(150*static_cast<signed char>(direction)+static_cast<double>(position_x));
-                spawn_owned_object_via_manager(848,x,y,direction,1,p,3);
+                spawn_owned_object_via_manager(TenshiObjectHisouNoKenB,x,y,direction,1,p,3);
             } else {
                 int direction=static_cast<unsigned char>(facing);
                 float y=position_y;
                 float x=static_cast<float>(150*static_cast<signed char>(direction)+static_cast<double>(position_x));
-                spawn_owned_object_via_manager(848,x,y,direction,-1,p,3);
+                spawn_owned_object_via_manager(TenshiObjectHisouNoKenB,x,y,direction,-1,p,3);
             }
         }
             }
@@ -1728,11 +1728,11 @@ case TenshiSkillScarletThoughtSword + SkillAirborne:
         charge_card_gauge(50);
         float p[3]={0.0f,0.0f,0.0f};
         if(work_short_4==1)
-            spawn_owned_object_via_manager(824, 48 * facing + position_x, position_y + 104.0,
+            spawn_owned_object_via_manager(TenshiObjectScarletThoughtSword, 48 * facing + position_x, position_y + 104.0,
                                            static_cast<unsigned char>(facing), 1,
                                            p, 3);
         else
-            spawn_owned_object_via_manager(824, position_x + 48 * facing, position_y + 104.0,
+            spawn_owned_object_via_manager(TenshiObjectScarletThoughtSword, position_x + 48 * facing, position_y + 104.0,
                                            static_cast<unsigned char>(facing), 1,
                                            p, 3);
     }
@@ -1741,7 +1741,7 @@ case TenshiSkillScarletThoughtSword + SkillAirborne:
         float p[3]={0.0f,0.0f,4.0f};
         int direction=static_cast<unsigned char>(facing);float y=static_cast<float>(position_y+104.0);
         float x=static_cast<float>(position_x-static_cast<float>(48*static_cast<signed char>(direction)));
-        spawn_owned_object_via_manager(824,x,y,direction,1,p,3);
+        spawn_owned_object_via_manager(TenshiObjectScarletThoughtSword,x,y,direction,1,p,3);
     }
     if(ENTRY(5)){set_action(FighterFall);return;}
     if(sequence_index==1 && sequence_time>10 && (!work_flag_0 || sequence_time>25))next_sequence_block();
@@ -1761,7 +1761,7 @@ case 599:
         p[0]=static_cast<float>(mt19937_next_u32()%360u);p[1]=0.0f;p[2]=1.0f;
         direction=static_cast<unsigned char>(facing);
         x=static_cast<float>(20*static_cast<signed char>(direction)*(work_short_0+1)+static_cast<double>(position_x));
-        spawn_owned_object_via_manager(801,x,position_y,direction,1,p,3);
+        spawn_owned_object_via_manager(TenshiObjectShotC,x,position_y,direction,1,p,3);
         if(work_short_0==1){dispatch_character_wave_handle(0);consume_spirit(200,120);}
         ++work_short_0;
     }
@@ -1774,11 +1774,11 @@ case TenshiSpellFujouDojouNoKen:
         if(frame_index==8)spell_flash(0,190.0,2);
         if(!frame_timer && frame_index==10) {
             float p[3]={0.0f,10.0f,0.0f};
-            spawn_owned_object_via_manager(850, position_x, position_y,
+            spawn_owned_object_via_manager(TenshiObjectFujouDojouNoKen, position_x, position_y,
                                            static_cast<unsigned char>(facing), 1,
                                            p, 3);
             spawn_owned_object_via_manager(
-                850, position_x, position_y,
+                TenshiObjectFujouDojouNoKen, position_x, position_y,
                 static_cast<unsigned char>(-static_cast<unsigned char>(facing)), 1,
                 p, 3);
             effect127_pair();publish_battle_layout_scalar(10.0f);
@@ -1790,7 +1790,7 @@ case TenshiSpellHisouHiHisouNoKen:
         attack_state.opponent->set_action(102);attack_state.opponent->zero_velocity_acceleration();next_sequence_block();
         float p[3]={0.0f,4.0f,0.0f};
         float y=static_cast<float>(attack_state.opponent->position_y+100.0);
-        spawn_owned_object_via_manager(851, attack_state.opponent->position_x, y, 1, 1,
+        spawn_owned_object_via_manager(TenshiObjectHisouHiHisouNoKen, attack_state.opponent->position_x, y, 1, 1,
                                        p, 3);
         dispatch_character_wave_handle(51);
         return;
@@ -1821,11 +1821,11 @@ case TenshiSpellTendouZehiNoKen:
         p[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(10)))+5.0);p[2]=2.0f;
         int direction=static_cast<unsigned char>(facing);float y=static_cast<float>(position_y+166.0);
         float x=static_cast<float>(45*static_cast<signed char>(direction)+static_cast<double>(position_x));
-        spawn_owned_object_via_manager(852,x,y,direction,1,p,3);
+        spawn_owned_object_via_manager(TenshiObjectTendouZehiNoKen,x,y,direction,1,p,3);
         if(sequence_time%2==0) {
             p[1]=0.5f;p[2]=3.0f;direction=static_cast<unsigned char>(facing);y=static_cast<float>(position_y+166.0);
             x=static_cast<float>(45*static_cast<signed char>(direction)+static_cast<double>(position_x));
-            spawn_owned_object_via_manager(852,x,y,direction,1,p,3);
+            spawn_owned_object_via_manager(TenshiObjectTendouZehiNoKen,x,y,direction,1,p,3);
         }
         if(sequence_time>=20){next_sequence_block();velocity_y=static_cast<float>(velocity_y*0.25);}
     }
@@ -1847,7 +1847,7 @@ case TenshiSpellTendouZehiNoKen:
             burst_payload(p,18.0f,20.0,100,0.0,false,848);
             velocity_x=15.0f;velocity_y=35.0f;acceleration_y=0.5f;dispatch_character_wave_handle(50);
             p[2] = 4.0f;
-            spawn_owned_object_via_manager(852, position_x, position_y,
+            spawn_owned_object_via_manager(TenshiObjectTendouZehiNoKen, position_x, position_y,
                                            static_cast<unsigned char>(facing), -1,
                                            p, 3);
         }
@@ -1858,7 +1858,7 @@ case TenshiSpellSenyuuKourakuNoKen:
         if(frame_index==8)spell_flash(0,190.0,5);
         if(!frame_timer && frame_index==11) {
             float p[3]={0.0f,10.0f,0.0f};
-            spawn_owned_object_via_manager(853, position_x, position_y,
+            spawn_owned_object_via_manager(TenshiObjectSenyuuKourakuNoKen, position_x, position_y,
                                            static_cast<unsigned char>(facing), 1,
                                            p, 3);
             effect127_pair();publish_battle_layout_scalar(3.0f);dispatch_character_wave_handle(10);
@@ -1870,7 +1870,7 @@ case TenshiSpellTenkeiKishouNoKen:
     if(work_short_0==1) {
         work_float_0=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
         float p[3]={static_cast<float>(work_float_0+180.0),300.0f,3.0f};
-        spawn_owned_object_via_manager(854, position_x, static_cast<float>(position_y + 100.0),
+        spawn_owned_object_via_manager(TenshiObjectTenkeiKishouNoKen, position_x, static_cast<float>(position_y + 100.0),
                                        static_cast<unsigned char>(facing), 1,
                                        p, 3);
     }
@@ -1885,12 +1885,12 @@ case TenshiSpellTenkeiKishouNoKen:
                     float p[3]={0.0f,40.0f,0.0f};
                     int direction=static_cast<unsigned char>(facing);float y=static_cast<float>(position_y+90.0);
                     float x=static_cast<float>(120*static_cast<signed char>(direction)+static_cast<double>(position_x));
-                    spawn_owned_object_via_manager(854,x,y,direction,1,p,3);
+                    spawn_owned_object_via_manager(TenshiObjectTenkeiKishouNoKen,x,y,direction,1,p,3);
                 } else {
                     float p[3];p[0]=0.0f;g_weather_timer=0;p[1]=60.0f;p[2]=6.0f;
                     int direction=static_cast<unsigned char>(facing);float y=static_cast<float>(position_y+90.0);
                     float x=static_cast<float>(120*static_cast<signed char>(direction)+static_cast<double>(position_x));
-                    spawn_owned_object_via_manager(854,x,y,direction,1,p,3);
+                    spawn_owned_object_via_manager(TenshiObjectTenkeiKishouNoKen,x,y,direction,1,p,3);
                     for(int n=0;n<4;++n) {
                         p[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
                         p[1] = static_cast<float>(
@@ -1899,14 +1899,14 @@ case TenshiSpellTenkeiKishouNoKen:
                         p[2] = 7.0f;
                         direction=static_cast<unsigned char>(facing);y=static_cast<float>(position_y+90.0);
                         x=static_cast<float>(120*static_cast<signed char>(direction)+static_cast<double>(position_x));
-                        spawn_owned_object_via_manager(854,x,y,direction,1,p,3);
+                        spawn_owned_object_via_manager(TenshiObjectTenkeiKishouNoKen,x,y,direction,1,p,3);
                     }
                 }
                 // Native mode1 request writes only slot2 at6460EE; slots0/1 are not initialized here.
                 float p[3];p[2]=1.0f;
                 int direction=static_cast<unsigned char>(facing);float y=static_cast<float>(position_y+90.0);
                 float x=static_cast<float>(120*static_cast<signed char>(direction)+static_cast<double>(position_x));
-                spawn_owned_object_via_manager(854,x,y,direction,1,p,3);
+                spawn_owned_object_via_manager(TenshiObjectTenkeiKishouNoKen,x,y,direction,1,p,3);
                 p[1]=20.0f;p[2]=5.0f;burst_payload(p,12.0f,30.0,120,90.0,false,854);
                 dispatch_character_wave_handle(55);
             }
@@ -1922,7 +1922,7 @@ case TenshiSpellKanameishiPress:
     if(sequence_index==2 && sequence_time>=30) {
         next_sequence_block();velocity_y=-50.0f;attack_state.remaining_hits=1;dispatch_character_wave_handle(53);
         float p[3] = {0.0f, 0.0f, 0.0f};
-        spawn_owned_object_via_manager(855, position_x, position_y,
+        spawn_owned_object_via_manager(TenshiObjectKanameishiPress, position_x, position_y,
                                        static_cast<unsigned char>(facing), -1,
                                        p, 3);
         return;
@@ -1939,12 +1939,12 @@ case TenshiSpellKanameishiPress:
                 p[0]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(30)))+n*20.0);
                 if(p[0]>=0.0f && p[0]<=180.0f)
                     spawn_owned_object_via_manager(
-                        848, static_cast<float>(100 * facing + static_cast<double>(position_x)),
+                        TenshiObjectHisouNoKenB, static_cast<float>(100 * facing + static_cast<double>(position_x)),
                         stage_surface_height_at_x(this), static_cast<unsigned char>(facing), 1,
                         p, 3);
                 else
                     spawn_owned_object_via_manager(
-                        848, static_cast<float>(100 * facing + static_cast<double>(position_x)),
+                        TenshiObjectHisouNoKenB, static_cast<float>(100 * facing + static_cast<double>(position_x)),
                         stage_surface_height_at_x(this), static_cast<unsigned char>(facing), -1,
                         p, 3);
             }
@@ -1981,26 +1981,26 @@ case TenshiSpellMunenMusou:
         for(float n=0.0f;n<12.0f;n=static_cast<float>(n+1.0)) {
             p[0]=static_cast<float>(n*30.0);p[1]=30.0f;p[2]=1.0f;
             if(std::sin(p[0])>0.0)
-                spawn_owned_object_via_manager(856, position_x, position_y,
+                spawn_owned_object_via_manager(TenshiObjectMunenMusou, position_x, position_y,
                                                static_cast<unsigned char>(facing), -1,
                                                p, 3);
             else
-                spawn_owned_object_via_manager(856, position_x, position_y,
+                spawn_owned_object_via_manager(TenshiObjectMunenMusou, position_x, position_y,
                                                static_cast<unsigned char>(facing), 1,
                                                p, 3);
         }
         p[0] = 0.0f;
         p[1] = 0.0f;
         p[2] = 0.0f;
-        spawn_owned_object_via_manager(856, position_x, position_y,
+        spawn_owned_object_via_manager(TenshiObjectMunenMusou, position_x, position_y,
                                        static_cast<unsigned char>(facing), 1,
                                        p, 3);
         p[2] = 2.0f;
-        spawn_owned_object_via_manager(856, position_x, static_cast<float>(position_y + 100.0),
+        spawn_owned_object_via_manager(TenshiObjectMunenMusou, position_x, static_cast<float>(position_y + 100.0),
                                        static_cast<unsigned char>(facing), -1,
                                        p, 3);
         p[2] = 3.0f;
-        spawn_owned_object_via_manager(856, position_x, static_cast<float>(position_y + 100.0),
+        spawn_owned_object_via_manager(TenshiObjectMunenMusou, position_x, static_cast<float>(position_y + 100.0),
                                        static_cast<unsigned char>(facing), 1,
                                        p, 3);
     }
@@ -2017,7 +2017,7 @@ case TenshiSpellScarletWeatherRhapsody:
         float p[3]={15.0f,0.0f,3.0f};int direction=static_cast<unsigned char>(facing);
         float y=static_cast<float>(position_y+130.0);
         float x=static_cast<float>(90*static_cast<signed char>(direction)+static_cast<double>(position_x));
-        spawn_owned_object_via_manager(857,x,y,direction,1,p,3);
+        spawn_owned_object_via_manager(TenshiObjectScarletWeatherRhapsody,x,y,direction,1,p,3);
     }
     if(!sequence_index && !frame_timer && frame_index==8)spell_flash(-55,220.0,5);
     return;
@@ -2040,7 +2040,7 @@ case TenshiSpellScarletWeatherRhapsody + SpellAirborne:
         float p[3]={15.0f,0.0f,3.0f};int direction=static_cast<unsigned char>(facing);
         float y=static_cast<float>(position_y+130.0);
         float x=static_cast<float>(90*static_cast<signed char>(direction)+static_cast<double>(position_x));
-        spawn_owned_object_via_manager(857,x,y,direction,1,p,3);
+        spawn_owned_object_via_manager(TenshiObjectScarletWeatherRhapsody,x,y,direction,1,p,3);
     }
     if(!sequence_index && !frame_timer && frame_index==8)spell_flash(-55,220.0,5);
     if(sequence_index==3 && !frame_timer && frame_index==1)acceleration_y=0.2f;
@@ -2073,7 +2073,7 @@ case TenshiSkyStonePattern:
         float p[3]={0.0f,0.0f,0.0f};
         int direction=static_cast<unsigned char>(facing);float y=static_cast<float>(position_y+115.0);
         float x=static_cast<float>(80*static_cast<signed char>(direction)+static_cast<double>(position_x));
-        spawn_owned_object_via_manager(900,x,y,direction,1,p,3);
+        spawn_owned_object_via_manager(TenshiStoryObjectSkyStone,x,y,direction,1,p,3);
     }
     return;
 case TenshiMotherEarthPattern:
@@ -2152,7 +2152,7 @@ case 730:
     if(sequence_index==1) {
         if(work_short_0%5==0 && work_float_0<=5.0f) {
             float p[3]={work_float_0,0.0f,0.0f};
-            spawn_owned_object_via_manager(920,
+            spawn_owned_object_via_manager(TenshiStoryObjectEarthCalmingStone,
                                            (static_cast<double>(static_cast<float>(
                                                 static_cast<unsigned>(selector_random_roll(100)))) +
                                             200.0 + 200.0 * work_float_0) *
@@ -2162,7 +2162,7 @@ case 730:
                                            p, 3);
             p[0]=static_cast<float>(work_float_0+6.0);p[1]=0.0f;p[2]=0.0f;
             spawn_owned_object_via_manager(
-                920,
+                TenshiStoryObjectEarthCalmingStone,
                 position_x - (static_cast<double>(static_cast<float>(
                                   static_cast<unsigned>(selector_random_roll(100)))) +
                               200.0 + 200.0 * work_float_0) *
@@ -2193,7 +2193,7 @@ case TenshiEarthCalmingStonePattern:
         float p[3]={-10.0f,20.0f,8.0f};int direction=static_cast<unsigned char>(facing);
         float y=static_cast<float>(position_y+115.0);
         float x=static_cast<float>(70*static_cast<signed char>(direction)+static_cast<double>(position_x));
-        spawn_owned_object_via_manager(920,x,y,direction,1,p,3);
+        spawn_owned_object_via_manager(TenshiStoryObjectEarthCalmingStone,x,y,direction,1,p,3);
     }
     if((sequence_index==1 && sequence_time>=180) || (sequence_index==2 && sequence_time>=120))next_sequence_block();
     return;

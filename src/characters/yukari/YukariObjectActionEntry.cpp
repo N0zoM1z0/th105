@@ -1,6 +1,7 @@
 #include "characters/yukari/YukariObjectActionEntry.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/yukari/YukariActions.hpp"
 
 using namespace th105;
 
@@ -40,7 +41,7 @@ void YukariObject::finalize_action() {
     work_short_3 = 0;
     work_short_4 = 0;
     switch (current_action) {
-    case 800:
+    case YukariObjectShotB:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         SELECT();
@@ -57,7 +58,7 @@ void YukariObject::finalize_action() {
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         return;
-    case 801:
+    case YukariObjectShotC:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         work_float_0 = 255;
@@ -65,7 +66,7 @@ void YukariObject::finalize_action() {
         if (sequence_index == 4)
             scale_y = scale_x = static_cast<float>(selector_random_range(5, 15) * static_cast<double>(0.1f));
         return;
-    case 810:
+    case YukariObjectTamatebako:
         attack_state.remaining_hits = 1;
         attack_state.skill_index = 0;
         SELECT();
@@ -79,7 +80,7 @@ void YukariObject::finalize_action() {
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         return;
-    case 811:
+    case YukariObjectItarutokoroSeizan:
         attack_state.remaining_hits = 1;
         attack_state.skill_index = 4;
         rotation_z = spawn_params[0];
@@ -97,7 +98,7 @@ void YukariObject::finalize_action() {
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         return;
-    case 812: {
+    case YukariObjectMiwakuNoEsa: {
         float payload[3];
         attack_state.skill_index = 8;
         rotation_z = spawn_params[0];
@@ -109,7 +110,7 @@ void YukariObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 5;
-            UNSPAWN(812, position_x, position_y, 1, 3);
+            UNSPAWN(YukariObjectMiwakuNoEsa, position_x, position_y, 1, 3);
         }
         if (sequence_index == 1)
             work_float_0 = 18;
@@ -124,15 +125,15 @@ void YukariObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 5;
-            UNSPAWN(812, position_x, position_y, 1, 3);
+            UNSPAWN(YukariObjectMiwakuNoEsa, position_x, position_y, 1, 3);
         }
         return;
     }
-    case 815:
+    case YukariObjectZenjiYouchouB:
         attack_state.skill_index = 1;
         SELECT();
         return;
-    case 816:
+    case YukariObjectGensouManjiGasa:
         attack_state.remaining_hits = 0;
         if (owner_character->skill_levels[5] >= 3)
             attack_state.remaining_hits = 1;
@@ -175,7 +176,7 @@ void YukariObject::finalize_action() {
             scale_y = 0.5f;
         }
         return;
-    case 825:
+    case YukariObjectGensouKyousouAna:
         attack_state.skill_index = 3;
         SELECT();
         if (sequence_index == 0) {
@@ -201,7 +202,7 @@ void YukariObject::finalize_action() {
             owner_character->aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         return;
-    case 826: {
+    case YukariObjectNikutaiBunkaiKi: {
         float payload[3];
         SELECT();
         if (sequence_index == 0) {
@@ -241,7 +242,7 @@ void YukariObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 0;
-            SPAWN(826, position_x, static_cast<float>(position_y + 130.0), 1, 3);
+            SPAWN(YukariObjectNikutaiBunkaiKi, position_x, static_cast<float>(position_y + 130.0), 1, 3);
         }
         if (sequence_index == 10) {
             center_x = 0;
@@ -257,14 +258,14 @@ void YukariObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 0;
-            SPAWN(826, position_x, static_cast<float>(position_y + 130.0), 1, 3);
+            SPAWN(YukariObjectNikutaiBunkaiKi, position_x, static_cast<float>(position_y + 130.0), 1, 3);
         }
         return;
     }
-    case 848:
+    case YukariObjectMelee:
         SELECT();
         return;
-    case 849:
+    case YukariObjectFightergrounddashback:
         SELECT();
         if (sequence_index == 0) {
             velocity_x = -6;
@@ -273,7 +274,7 @@ void YukariObject::finalize_action() {
         if (sequence_index == 1)
             velocity_x = 6;
         return;
-    case 850:
+    case YukariObjectShijuuKekkai:
         rotation_z = spawn_params[0];
         rotation_x = -30 * facing;
         rotation_y = 60;
@@ -285,7 +286,7 @@ void YukariObject::finalize_action() {
         if (sequence_index == 2)
             scale_y = scale_x = spawn_params[1];
         return;
-    case 851:
+    case YukariObjectRanYakumo:
         MAYSELECT();
         if (sequence_index == 0) {
             work_float_0 = 1;
@@ -294,12 +295,12 @@ void YukariObject::finalize_action() {
             scale_y = 3;
         }
         return;
-    case 852:
+    case YukariObjectDimensionBoundary:
         MAYSELECT();
         if (sequence_index == 0)
             attack_state.remaining_hits = 1;
         return;
-    case 853:
+    case YukariObjectCharmingShijuuKekkai:
         rotation_z = spawn_params[0];
         rotation_x = -30 * facing;
         rotation_y = 60;
@@ -319,7 +320,7 @@ void YukariObject::finalize_action() {
             rotation_y = 0;
         }
         return;
-    case 854:
+    case YukariObjectChen:
         MAYSELECT();
         if (sequence_index == 0) {
             work_float_0 = 1;
@@ -329,7 +330,7 @@ void YukariObject::finalize_action() {
             scale_y = 3;
         }
         return;
-    case 855:
+    case YukariObjectKyakkanKekkai:
         MAYSELECT();
         if (sequence_index == 1)
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);
@@ -343,7 +344,7 @@ void YukariObject::finalize_action() {
             rotation_z = spawn_params[0];
         }
         return;
-    case 856:
+    case YukariObjectHikouchuuNest:
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
@@ -367,7 +368,7 @@ void YukariObject::finalize_action() {
         if (sequence_index == 2)
             work_float_0 = 0.4f;
         return;
-    case 857: {
+    case YukariObjectAddictiveBait: {
         float payload[3];
         rotation_z = spawn_params[0];
         SELECT();
@@ -378,7 +379,7 @@ void YukariObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 5;
-            UNSPAWN(857, position_x, position_y, 1, 3);
+            UNSPAWN(YukariObjectAddictiveBait, position_x, position_y, 1, 3);
         }
         if (sequence_index == 1)
             work_float_0 = 18;
@@ -393,11 +394,11 @@ void YukariObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 5;
-            UNSPAWN(857, position_x, position_y, 1, 3);
+            UNSPAWN(YukariObjectAddictiveBait, position_x, position_y, 1, 3);
         }
         return;
     }
-    case 865:
+    case YukariObjectAbandonedStation:
         attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0)
@@ -438,7 +439,7 @@ void YukariObject::finalize_action() {
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         return;
-    case 900:
+    case YukariStoryObjectDopplerEffect:
         SELECT();
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
@@ -453,7 +454,7 @@ void YukariObject::finalize_action() {
             work_float_1 = position_y;
         }
         return;
-    case 910: {
+    case YukariStoryObjectSplitEverything: {
         float payload[3];
         SELECT();
         if (sequence_index == 0) {
@@ -493,7 +494,7 @@ void YukariObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 0;
-            SPAWN(910, position_x, static_cast<float>(position_y + 130.0), 1, 3);
+            SPAWN(YukariStoryObjectSplitEverything, position_x, static_cast<float>(position_y + 130.0), 1, 3);
         }
         if (sequence_index == 10) {
             center_x = 0;
@@ -509,7 +510,7 @@ void YukariObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 0;
-            SPAWN(910, position_x, static_cast<float>(position_y + 130.0), 1, 3);
+            SPAWN(YukariStoryObjectSplitEverything, position_x, static_cast<float>(position_y + 130.0), 1, 3);
         }
         if (sequence_index == 12) {
             set_velocity_polar(spawn_params[0], spawn_params[1]);
@@ -519,7 +520,7 @@ void YukariObject::finalize_action() {
                 payload[0] = -10.0 - random_float(80);
                 payload[1] = random_float(8) + 5.0;
                 payload[2] = 13;
-                UNSPAWN(910, position_x, position_y, 1, 3);
+                UNSPAWN(YukariStoryObjectSplitEverything, position_x, position_y, 1, 3);
             }
         }
         if (sequence_index == 13) {

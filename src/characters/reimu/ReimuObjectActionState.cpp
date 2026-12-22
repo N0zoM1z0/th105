@@ -49,7 +49,7 @@ using namespace th105;
 void ReimuObject::update_action()
 {
     switch (current_action) {
-    case 800:
+    case ReimuObjectShotB:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             --active;
             return;
@@ -105,7 +105,7 @@ void ReimuObject::update_action()
             next_sequence_block();
             float copied[3] = {-rotation_z, 0.0f, 2.0f};
             reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)->
-                spawn_owned_object_via_manager(800, position_x, position_y,
+                spawn_owned_object_via_manager(ReimuObjectShotB, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
                     reinterpret_cast<int>(copied), 3);
             return;
@@ -121,7 +121,7 @@ void ReimuObject::update_action()
         return;
 
 
-    case 801:
+    case ReimuObjectShotC:
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -240.0 ||
                 attack_state.collision_result == th105::CollisionClashOverpowered || (sequence_index < 2 &&
                     emit_repeated_effects_for_owner_state(0, 3, 8)))
@@ -150,7 +150,7 @@ void ReimuObject::update_action()
                 turn_heading_toward_related(0.0f, 2.5f, 100.0f);
                 if (sequence_time % 5 == 0) {
                     float copied[3] = {rotation_z, 0.0f, 3.0f};
-                    spawn_unparented_related_object(801, position_x, position_y,
+                    spawn_unparented_related_object(ReimuObjectShotC, position_x, position_y,
                             static_cast<unsigned char>(facing), 1,
                             copied, 3);
                 }
@@ -307,7 +307,7 @@ void ReimuObject::update_action()
             --active;
         return;
 
-    case 807:
+    case ReimuObjectShot2B:
         if ((sequence_index == 0 && emit_repeated_effects_for_owner_state(0, 3, 10)) ||
                 (sequence_index == 1 && emit_repeated_effects_for_owner_state(0, 0, 0)))
             {
@@ -344,7 +344,7 @@ advance_and_retire_on_completion:
             return;
         }
 
-    case 808:
+    case ReimuObjectShot2C:
         if (sequence_index == 0) {
             if (emit_repeated_effects_for_owner_state(1, 2, 5))
                 {
@@ -356,11 +356,11 @@ advance_and_retire_on_completion:
             count_projectile_graze(0);
             if (sequence_time == 5 && position_y < 960.0) {
                 float copied[3] = {0.0f, 0.0f, 0.0f};
-                spawn_unparented_related_object(808, position_x, static_cast<float>(position_y + 80.0),
+                spawn_unparented_related_object(ReimuObjectShot2C, position_x, static_cast<float>(position_y + 80.0),
                         static_cast<unsigned char>(facing), 1,
                         copied, 3);
                 copied[2] = 1.0f;
-                spawn_unparented_related_object(808, position_x, static_cast<float>(position_y + 80.0),
+                spawn_unparented_related_object(ReimuObjectShot2C, position_x, static_cast<float>(position_y + 80.0),
                         static_cast<unsigned char>(facing), 1,
                         copied, 3);
             }
@@ -394,7 +394,7 @@ advance_and_retire_on_completion:
             return;
         }
 
-    case 810:
+    case ReimuObjectHakureiAmulet:
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -240.0 ||
                 attack_state.collision_result == th105::CollisionClashOverpowered || (sequence_index < 3 &&
                     emit_repeated_effects_for_owner_state(0, 2, 8)))
@@ -446,7 +446,7 @@ advance_and_retire_on_completion:
             turn_heading_toward_related(0.0f, 2.0f, 100.0f);
             if (sequence_time % 5 == 0) {
                 float copied[3] = {rotation_z, 0.0f, 4.0f};
-                spawn_unparented_related_object(810, position_x, position_y,
+                spawn_unparented_related_object(ReimuObjectHakureiAmulet, position_x, position_y,
                         static_cast<unsigned char>(facing), 1,
                         copied, 3);
             }
@@ -501,7 +501,7 @@ advance_and_retire_on_completion:
             --active;
         return;
 
-    case 811:
+    case ReimuObjectYoukaiBuster:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
@@ -525,7 +525,7 @@ advance_and_retire_on_completion:
             if (sequence_time % 4 == 0) {
                 float copied[3] = {rotation_z, 5.0f, 5.0f};
                 // Prepare facing and outgoing fields before the coordinate RNG calls.
-                spawn_unparented_related_object(811,
+                spawn_unparented_related_object(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(32))) + position_x - 16.0),
                         static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(32))) + position_y - 16.0),
                         static_cast<unsigned char>(facing), 1,
@@ -536,17 +536,17 @@ advance_and_retire_on_completion:
                 select_sequence(2);
                 scale_y = 2.0f;
                 float copied[3] = {0.0f, 0.0f, 3.0f};
-                spawn_unparented_related_object(811, position_x, position_y,
+                spawn_unparented_related_object(ReimuObjectYoukaiBuster, position_x, position_y,
                         static_cast<unsigned char>(facing), 1,
                         copied, 3);
                 copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                 copied[2] = 4.0f;
-                spawn_unparented_related_object(811, position_x, position_y,
+                spawn_unparented_related_object(ReimuObjectYoukaiBuster, position_x, position_y,
                         static_cast<unsigned char>(facing), 1,
                         copied, 3);
                 copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                 copied[2] = 4.0f;
-                spawn_unparented_related_object(811, position_x, position_y,
+                spawn_unparented_related_object(ReimuObjectYoukaiBuster, position_x, position_y,
                         static_cast<unsigned char>(facing), 1,
                         copied, 3);
                 return;
@@ -635,7 +635,7 @@ advance_and_retire_on_completion:
             --active;
         return;
 
-    case 812: {
+    case ReimuObjectSpreadAmulet: {
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -240.0 ||
                 attack_state.collision_result == th105::CollisionClashOverpowered || (sequence_index <= 1 &&
                     emit_repeated_effects_for_owner_state(0, 2, 8)) ||
@@ -666,7 +666,7 @@ advance_and_retire_on_completion:
                 work_short_0 = static_cast<short>(work_short_0 + 1);
                 if (sequence_time % 3 == 0) {
                     float copied[3] = {rotation_z, 0.0f, 3.0f};
-                    spawn_unparented_related_object(812, position_x, position_y,
+                    spawn_unparented_related_object(ReimuObjectSpreadAmulet, position_x, position_y,
                             static_cast<unsigned char>(facing), 1,
                             copied, 3);
                 }
@@ -675,7 +675,7 @@ advance_and_retire_on_completion:
                     copied[0] = spawn_params[0];
                     copied[1] = 0.0f;
                     copied[2] = 3.0f;
-                    spawn_unparented_related_object(812, position_x, position_y,
+                    spawn_unparented_related_object(ReimuObjectSpreadAmulet, position_x, position_y,
                             static_cast<unsigned char>(facing), 1,
                             copied, 3);
                     for (float sector = 0.0f; sector < 8.0f; sector = static_cast<float>(sector + 1.0)) {
@@ -683,7 +683,7 @@ advance_and_retire_on_completion:
                         copied[1] = 0.0f;
                         copied[2] = 2.0f;
                         copied[3] = static_cast<float>(sector * 45.0 + copied[0]);
-                        spawn_unparented_related_object(812, position_x, position_y,
+                        spawn_unparented_related_object(ReimuObjectSpreadAmulet, position_x, position_y,
                                 static_cast<unsigned char>(facing), 1,
                                 copied, 4);
                     }
@@ -705,7 +705,7 @@ advance_and_retire_on_completion:
             spawn_params[1] = static_cast<float>(spawn_params[1] + 0.5);
             if (sequence_time % 5 == 0) {
                 float copied[3] = {rotation_z, 0.0f, 4.0f};
-                spawn_unparented_related_object(812, position_x, position_y,
+                spawn_unparented_related_object(ReimuObjectSpreadAmulet, position_x, position_y,
                         static_cast<unsigned char>(facing), 1,
                         copied, 3);
             }
@@ -743,7 +743,7 @@ advance_and_retire_on_completion:
         return;
     }
 
-    case 815:
+    case ReimuObjectKeiseijin:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
@@ -752,7 +752,7 @@ advance_and_retire_on_completion:
         if (sequence_index == 0 && sequence_time == 15) {
             float copied[3] = {0.0f, 0.0f, 4.0f};
             reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)->
-                spawn_owned_object_via_manager(815, position_x, position_y,
+                spawn_owned_object_via_manager(ReimuObjectKeiseijin, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, reinterpret_cast<int>(copied), 3);
             owner_character->dispatch_character_wave_handle(5);
             {
@@ -817,7 +817,7 @@ advance_and_retire_on_completion:
         if (sequence_index == 4 && sequence_time == 5) {
             float copied[3] = {0.0f, 0.0f, 3.0f};
             reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)->
-                spawn_owned_object_via_manager(815, position_x, position_y,
+                spawn_owned_object_via_manager(ReimuObjectKeiseijin, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, reinterpret_cast<int>(copied), 3);
         }
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -120.0)
@@ -831,7 +831,7 @@ advance_and_retire_on_completion:
             --active;
         return;
 
-    case 816:
+    case ReimuObjectKeibakujin:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
@@ -849,7 +849,7 @@ advance_and_retire_on_completion:
                 if (sequence_time % 3 == 0) {
                     float copied[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
-                        816, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuObjectKeibakujin, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         copied, 3);
                 }
                 if (velocity_x > -1.0f)
@@ -880,7 +880,7 @@ advance_and_retire_on_completion:
                     ++work_short_0;
                     float copied[3] = {0.0f, 0.0f, 2.0f};
                     spawn_unparented_related_object(
-                        816, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuObjectKeibakujin, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         copied, 3);
                 }
                 if (color_alpha < 40)
@@ -912,7 +912,7 @@ advance_and_retire_on_completion:
                 if (sequence_time % 3 == 0) {
                     float copied[3] = {-rotation_z, 0.0f, 7.0f};
                     spawn_unparented_related_object(
-                        816, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuObjectKeibakujin, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         copied, 3);
                 }
                 if (color_alpha <= 235) color_alpha = static_cast<unsigned char>(color_alpha + 20); else color_alpha = 255;
@@ -948,7 +948,7 @@ advance_and_retire_on_completion:
                     ++work_short_0;
                     float copied[3] = {-rotation_z, 0.0f, 6.0f};
                     spawn_unparented_related_object(
-                        816, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuObjectKeibakujin, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         copied, 3);
                 }
                 if (color_alpha < 40)
@@ -993,7 +993,7 @@ advance_and_retire_on_completion:
             return;
         }
 
-    case 817: {
+    case ReimuObjectJoochijin: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
@@ -1009,7 +1009,7 @@ advance_and_retire_on_completion:
                     select_sequence(6);
                     float copied[3] = {0.0f, 0.0f, 4.0f};
                     spawn_parented_related_object(
-                        817, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuObjectJoochijin, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         copied, 3);
                     int remaining = 14;
                     do {
@@ -1017,7 +1017,7 @@ advance_and_retire_on_completion:
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(25))) + 15.0);
                         copied[2] = 8.0f;
                         spawn_parented_related_object(
-                            817, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuObjectJoochijin, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             copied, 3);
                     } while (--remaining != 0);
                     return;
@@ -1031,7 +1031,7 @@ advance_and_retire_on_completion:
                     const double origin_y = position_y + 50.0;
                     const double origin_x = position_x + 100.0;
                     reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)->spawn_owned_object_via_manager(
-                        817,
+                        ReimuObjectJoochijin,
                         static_cast<float>(origin_x - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)))),
                         static_cast<float>(origin_y - static_cast<float>(static_cast<unsigned int>(selector_random_roll(100)))),
                         static_cast<unsigned char>(facing), 1, reinterpret_cast<int>(copied), 3);
@@ -1153,8 +1153,11 @@ advance_and_retire_on_completion:
                 if (sequence_time % 10 == 0) {
                     owner_character->dispatch_character_wave_handle(16);
                     float copied[3] = {0.0f, 0.0f, 1.0f};
-                    reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)->spawn_owned_object_via_manager(
-                        817, position_x, position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<int>(copied), 3);
+                    reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)
+                        ->spawn_owned_object_via_manager(ReimuObjectJoochijin, position_x,
+                                                         position_y,
+                                                         static_cast<unsigned char>(facing), -1,
+                                                         reinterpret_cast<int>(copied), 3);
                 }
             }
             break;
@@ -1193,7 +1196,7 @@ advance_and_retire_on_completion:
                     select_sequence(6);
                     float copied[3] = {0.0f, 0.0f, 4.0f};
                     spawn_parented_related_object(
-                        817, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuObjectJoochijin, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         copied, 3);
                     int remaining = 14;
                     do {
@@ -1201,7 +1204,7 @@ advance_and_retire_on_completion:
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(25))) + 15.0);
                         copied[2] = 8.0f;
                         spawn_parented_related_object(
-                            817, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuObjectJoochijin, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             copied, 3);
                     } while (--remaining != 0);
                     return;
@@ -1215,7 +1218,7 @@ advance_and_retire_on_completion:
                     const double origin_y = position_y + 50.0;
                     const double origin_x = position_x + 100.0;
                     reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)->spawn_owned_object_via_manager(
-                        817,
+                        ReimuObjectJoochijin,
                         static_cast<float>(origin_x - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)))),
                         static_cast<float>(origin_y - static_cast<float>(static_cast<unsigned int>(selector_random_roll(100)))),
                         static_cast<unsigned char>(facing), 1, reinterpret_cast<int>(copied), 3);
@@ -1255,7 +1258,7 @@ advance_and_retire_on_completion:
 
     }
 
-    case 821:
+    case ReimuObjectFuumaAkuuketsu:
         if (attack_state.collision_result == th105::CollisionClashOverpowered || (sequence_index == 0 &&
                 emit_repeated_effects_for_owner_state(0, 0, 3)))
             {
@@ -1278,7 +1281,7 @@ advance_and_retire_on_completion:
             if (static_cast<signed char>(attack_state.remaining_hits) <= 0 && attack_state.collision_result != th105::CollisionHitConfirm) {
                 float copied[3] = {-rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
-                    821, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuObjectFuumaAkuuketsu, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 3);
                 release_secondary_animation_renderer();
                 next_sequence_block();
@@ -1292,7 +1295,7 @@ advance_and_retire_on_completion:
             if (position_y <= 0.0f) {
                 float copied[3] = {-rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
-                    821, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuObjectFuumaAkuuketsu, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 3);
                 release_secondary_animation_renderer();
                 next_sequence_block();
@@ -1367,7 +1370,7 @@ advance_and_retire_on_completion:
             --active;
         return;
 
-    case 822: {
+    case ReimuObjectSetsunaAkuuketsu: {
         float packet_822_health[4];
         float packet_822_phase[4];
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
@@ -1383,11 +1386,11 @@ advance_and_retire_on_completion:
                 packet_822_health[2] = 2.0f;
                 packet_822_health[3] = 0.0f;
                 spawn_unparented_related_object(
-                    822, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuObjectSetsunaAkuuketsu, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     packet_822_health, 4);
                 packet_822_health[2] = 3.0f;
                 spawn_unparented_related_object(
-                    822, position_x, position_y,
+                    ReimuObjectSetsunaAkuuketsu, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
                     packet_822_health, 4);
                 --active;
@@ -1413,7 +1416,7 @@ advance_and_retire_on_completion:
                     rotation_z = heading;
                     float copied[4] = {heading, 0.0f, 1.0f, 0.0f};
                     spawn_parented_related_object(
-                        822, position_x, position_y, static_cast<unsigned char>(facing), -1,
+                        ReimuObjectSetsunaAkuuketsu, position_x, position_y, static_cast<unsigned char>(facing), -1,
                         copied, 4);
                     return;
                 }
@@ -1428,11 +1431,11 @@ advance_and_retire_on_completion:
                     packet_822_phase[2] = 2.0f;
                     packet_822_phase[3] = 0.0f;
                     spawn_unparented_related_object(
-                        822, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuObjectSetsunaAkuuketsu, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         packet_822_phase, 4);
                     packet_822_phase[2] = 3.0f;
                     spawn_unparented_related_object(
-                        822, position_x, position_y,
+                        ReimuObjectSetsunaAkuuketsu, position_x, position_y,
                         static_cast<unsigned char>(facing), 1,
                         packet_822_phase, 4);
                     --active;
@@ -1505,7 +1508,7 @@ advance_and_retire_on_completion:
                 const double origin_x = position_x + 100.0;
                 // Actual arguments retain VC8's metadata/direction/Y/X preparation order.
                 spawn_unparented_related_object(
-                    822,
+                    ReimuObjectSetsunaAkuuketsu,
                     static_cast<float>(origin_x - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)))),
                     static_cast<float>(origin_y - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)))),
                     static_cast<char>(1 - 2 * (static_cast<unsigned int>(selector_random_roll(100)) > 50u)),
@@ -1555,7 +1558,7 @@ advance_and_retire_on_completion:
         return;
     }
 
-    case 825: {
+    case ReimuObjectShoutenkyaku: {
         if (sequence_index == 0) {
             if (owner_character->current_action != ReimuSkillShoutenkyaku &&
                     owner_character->current_action != ReimuSkillShoutenkyaku + SkillStrong &&
@@ -1598,7 +1601,7 @@ advance_and_retire_on_completion:
         }
     }
 
-    case 848:
+    case ReimuObjectMelee:
         switch (sequence_index) {
         case 1:
             scale_x = static_cast<float>(scale_x + static_cast<double>(0.025f));
@@ -1622,7 +1625,7 @@ advance_and_retire_on_completion:
                 if (sequence_time % 3 == 0) {
                     float copied[3] = {rotation_z, 0.0f, 4.0f};
                     spawn_unparented_related_object(
-                        848, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuObjectMelee, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         copied, 3);
                 }
                 if (owner_character->current_action != FighterAirAttackA) {
@@ -1684,7 +1687,7 @@ advance_and_retire_on_completion:
         }
         return;
 
-    case 850:
+    case ReimuObjectMusouMyouju:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
@@ -1705,12 +1708,12 @@ advance_and_retire_on_completion:
             scale_y = 4.0f;
             float copied[3] = {0.0f, 0.0f, static_cast<float>(sequence_index)};
             spawn_unparented_related_object(
-                860, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                ReimuObjectMusouFuuinB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                 copied, 3);
             for (int remaining = 4; remaining != 0; --remaining) {
                 copied[0] = static_cast<float>(mt19937_next_u32() % 360u);
                 spawn_unparented_related_object(
-                    861, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuObjectMusouMyoujuChild, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 3);
             }
             return;
@@ -1812,7 +1815,7 @@ advance_and_retire_on_completion:
             return;
         }
 
-    case 852:
+    case ReimuObjectOnmyouHougyoku:
         if (owner_character->current_action == ReimuSpellOnmyouHougyoku) {
             position_x = static_cast<float>(facing * 228 + owner_character->position_x);
             position_y = static_cast<float>(owner_character->position_y + 93.0);
@@ -1831,7 +1834,7 @@ advance_and_retire_on_completion:
             if (sequence_time % 10 == 0) {
                 float copied[3] = {0.0f, 0.0f, 3.0f};
                 spawn_unparented_related_object(
-                    852, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuObjectOnmyouHougyoku, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 3);
             }
         }
@@ -1876,7 +1879,7 @@ advance_and_retire_on_completion:
         }
         return;
 
-    case 853:
+    case ReimuObjectMusouFuuinA:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
@@ -1899,12 +1902,12 @@ advance_and_retire_on_completion:
             scale_y = 4.0f;
             float copied[3] = {0.0f, 0.0f, static_cast<float>(sequence_index)};
             spawn_unparented_related_object(
-                860, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                ReimuObjectMusouFuuinB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                 copied, 3);
             for (int remaining = 4; remaining != 0; --remaining) {
                 copied[0] = static_cast<float>(mt19937_next_u32() % 360u);
                 spawn_unparented_related_object(
-                    861, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuObjectMusouMyoujuChild, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 3);
             }
             return;
@@ -2087,7 +2090,7 @@ advance_and_retire_on_completion:
             return;
         }
 
-    case 856:
+    case ReimuObjectHappouKibakujin:
         if (owner_character->current_action == ReimuSpellHappouKibakujin) {
             position_x = owner_character->position_x;
             position_y = owner_character->position_y;
@@ -2104,7 +2107,7 @@ advance_and_retire_on_completion:
                 sequence_time = 121;
                 float copied = 2.0f;
                 reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)->spawn_owned_object_via_manager(
-                    856, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuObjectHappouKibakujin, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     reinterpret_cast<int>(&copied), 1);
             }
             if (sequence_time > 120) {
@@ -2136,7 +2139,7 @@ advance_and_retire_on_completion:
             return;
         }
 
-    case 858:
+    case ReimuObjectMeijuAntou:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
@@ -2223,7 +2226,7 @@ advance_and_retire_on_completion:
             release_secondary_animation_renderer();
         return;
 
-    case 859:
+    case ReimuObjectOnmyouKishinGyoku:
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 &&
                 sequence_index == 0) {
             attack_state.remaining_hits = 99;
@@ -2260,7 +2263,7 @@ advance_and_retire_on_completion:
             return;
         }
 
-    case 860: {
+    case ReimuObjectMusouFuuinB: {
         const double pulse = lookup_orientation_sine_quantized_abs(
             static_cast<float>(sequence_time * 6));
         scale_x = static_cast<float>(pulse * 2.0 + 1.0);
@@ -2281,7 +2284,7 @@ advance_and_retire_on_completion:
             return;
         }
     }
-    case 861: {
+    case ReimuObjectMusouMyoujuChild: {
         const float *const parameters = spawn_params;
         rotation_z = parameters[0];
         set_velocity_polar(parameters[0], parameters[1]);
@@ -2544,7 +2547,7 @@ advance_and_retire_on_completion:
 
     }
 
-    case 900: {
+    case ReimuStoryObjectYakuyokeKigan: {
         float dead_sequence_zero[3];
         float completed_sequence_zero[4];
         float dead_sequence_one[3];
@@ -2555,7 +2558,7 @@ advance_and_retire_on_completion:
                 dead_sequence_zero[1] = 0.0f;
                 dead_sequence_zero[2] = 2.0f;
                 spawn_unparented_related_object(
-                    900, position_x, position_y,
+                    ReimuStoryObjectYakuyokeKigan, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
                     dead_sequence_zero, 3);
                 --active;
@@ -2578,7 +2581,7 @@ advance_and_retire_on_completion:
                 else if (match_identifier == 0)
                     completed_sequence_zero[3] = 8.0f;
                 spawn_unparented_related_object(
-                    900, position_x, position_y,
+                    ReimuStoryObjectYakuyokeKigan, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
                     completed_sequence_zero, 4);
                 --active;
@@ -2591,7 +2594,7 @@ advance_and_retire_on_completion:
                 dead_sequence_one[1] = 0.0f;
                 dead_sequence_one[2] = 2.0f;
                 spawn_unparented_related_object(
-                    900, position_x, position_y,
+                    ReimuStoryObjectYakuyokeKigan, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
                     dead_sequence_one, 3);
                 --active;
@@ -2630,18 +2633,18 @@ advance_and_retire_on_completion:
                 const float radius = static_cast<float>(this->work_float_0 * 40.0);
                 if (this->work_float_0 == 0.0f) {
                     spawn_unparented_related_object(
-                        900, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuStoryObjectYakuyokeKigan, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         copied, 3);
                 } else {
                     spawn_unparented_related_object(
-                        900, static_cast<float>(lookup_orientation_cosine_quantized_abs(
+                        ReimuStoryObjectYakuyokeKigan, static_cast<float>(lookup_orientation_cosine_quantized_abs(
                             static_cast<float>(90.0 - copied[0])) * radius * static_cast<float>(facing) + position_x),
                         static_cast<float>(lookup_orientation_sine_quantized_abs(
                             static_cast<float>(90.0 - copied[0])) * radius + position_y),
                         static_cast<unsigned char>(facing), 1,
                         copied, 3);
                     spawn_unparented_related_object(
-                        900, static_cast<float>(lookup_orientation_cosine_quantized_abs(
+                        ReimuStoryObjectYakuyokeKigan, static_cast<float>(lookup_orientation_cosine_quantized_abs(
                             static_cast<float>(-copied[0] - 90.0)) * radius * static_cast<float>(facing) + position_x),
                         static_cast<float>(lookup_orientation_sine_quantized_abs(
                             static_cast<float>(-copied[0] - 90.0)) * radius + position_y),
@@ -2668,7 +2671,7 @@ advance_and_retire_on_completion:
 
     }
 
-    case 901: {
+    case ReimuStoryObjectOdoruOnmyouDama: {
         switch (sequence_index) {
         case 0: {
             float *params = spawn_params;
@@ -2682,19 +2685,19 @@ advance_and_retire_on_completion:
             if (owner_character->attack_state.health <= 0 || attack_state.health <= -1500) {
                 float copied[3] = {0.0f, 0.0f, 4.0f};
                 spawn_unparented_related_object(
-                    901, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 3);
                 copied[1] = 0.75f;
                 copied[2] = 3.0f;
                 spawn_unparented_related_object(
-                    901, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 3);
                 for (int particle = 0; particle < 8; ++particle) {
                     copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                     copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(20))) + 5.0);
                     copied[2] = 5.0f;
                     spawn_unparented_related_object(
-                        901, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         copied, 3);
                 }
                 --active;
@@ -2712,14 +2715,14 @@ advance_and_retire_on_completion:
                 copied[2] = 3.0f;
                 copied[3] = 0.0f;
                 spawn_unparented_related_object(
-                    901, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 3);
                 copied[0] = spawn_params[0];
                 copied[1] = static_cast<float>(attack_state.health * 0.25);
                 copied[2] = 1.0f;
                 copied[3] = spawn_params[3];
                 spawn_unparented_related_object(
-                    901, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 4);
                 --active;
                 return;
@@ -2746,20 +2749,20 @@ advance_and_retire_on_completion:
                 health_packet[1] = 0.0f;
                 health_packet[2] = 4.0f;
                 spawn_unparented_related_object(
-                    901, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     health_packet, 3);
                 for (int particle = 0; particle < 8; ++particle) {
                     health_packet[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                     health_packet[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(20))) + 5.0);
                     health_packet[2] = 5.0f;
                     spawn_unparented_related_object(
-                        901, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         health_packet, 3);
                 }
                 health_packet[1] = 0.75f;
                 health_packet[2] = 3.0f;
                 spawn_unparented_related_object(
-                    901, position_x, position_y,
+                    ReimuStoryObjectOdoruOnmyouDama, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
                     health_packet, 3);
                 --active;
@@ -2780,7 +2783,7 @@ advance_and_retire_on_completion:
                     velocity_y = static_cast<float>(-velocity_y * static_cast<double>(0.95f));
                     float copied[3] = {0.0f, 0.0f, 6.0f};
                     spawn_unparented_related_object(
-                        901, position_x, stage_surface_height_at_x(this),
+                        ReimuStoryObjectOdoruOnmyouDama, position_x, stage_surface_height_at_x(this),
                         static_cast<unsigned char>(facing), 1,
                         copied, 3);
                 } else {
@@ -2789,7 +2792,7 @@ advance_and_retire_on_completion:
                     exhausted_packet[1] = 0.0f;
                     exhausted_packet[2] = 4.0f;
                     spawn_unparented_related_object(
-                        901, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         exhausted_packet, 3);
                     for (int particle = 0; particle < 8; ++particle) {
                         exhausted_packet[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
@@ -2799,13 +2802,13 @@ advance_and_retire_on_completion:
                                                5.0);
                         exhausted_packet[2] = 5.0f;
                         spawn_unparented_related_object(
-                            901, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             exhausted_packet, 3);
                     }
                     exhausted_packet[2] = 3.0f;
                     exhausted_packet[1] = 0.75f;
                     spawn_unparented_related_object(
-                        901, position_x, position_y,
+                        ReimuStoryObjectOdoruOnmyouDama, position_x, position_y,
                         static_cast<unsigned char>(facing), 1,
                         exhausted_packet, 3);
                     --active;
@@ -3092,7 +3095,7 @@ advance_and_retire_on_completion:
         }
     }
 
-    case 903: {
+    case ReimuStoryObjectShinreiHouju: {
         float packet_903_health[3];
         float packet_903_burst[3];
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
@@ -3109,7 +3112,7 @@ advance_and_retire_on_completion:
                 packet_903_health[1] = 0.0f;
                 packet_903_health[2] = static_cast<float>(sequence_index + 6.0);
                 spawn_unparented_related_object(
-                    903, position_x, position_y,
+                    ReimuStoryObjectShinreiHouju, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
                     packet_903_health, 3);
                 --active;
@@ -3135,7 +3138,7 @@ advance_and_retire_on_completion:
                         2.0);
                     copied[2] = static_cast<float>(sequence_index + 3.0);
                     spawn_unparented_related_object(
-                        903, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuStoryObjectShinreiHouju, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         copied, 3);
                 }
             }
@@ -3155,7 +3158,7 @@ advance_and_retire_on_completion:
                         packet_903_burst[1] = width;
                         packet_903_burst[2] = static_cast<float>(sequence_index);
                         spawn_unparented_related_object(
-                            904, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectShinreiHoujuChild, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet_903_burst, 3);
                     }
                     break;
@@ -3165,7 +3168,7 @@ advance_and_retire_on_completion:
                         packet_903_burst[1] = width;
                         packet_903_burst[2] = static_cast<float>(sequence_index);
                         spawn_unparented_related_object(
-                            904, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectShinreiHoujuChild, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet_903_burst, 3);
                     }
                     break;
@@ -3175,7 +3178,7 @@ advance_and_retire_on_completion:
                         packet_903_burst[1] = width;
                         packet_903_burst[2] = static_cast<float>(sequence_index);
                         spawn_unparented_related_object(
-                            904, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectShinreiHoujuChild, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet_903_burst, 3);
                     }
                     break;
@@ -3184,7 +3187,7 @@ advance_and_retire_on_completion:
                 packet_903_burst[1] = 0.5f;
                 packet_903_burst[2] = static_cast<float>(sequence_index + 6.0);
                 spawn_unparented_related_object(
-                    903, position_x, position_y,
+                    ReimuStoryObjectShinreiHouju, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
                     packet_903_burst, 3);
                 --active;
@@ -3229,7 +3232,7 @@ advance_and_retire_on_completion:
 
     }
 
-    case 904:
+    case ReimuStoryObjectShinreiHoujuChild:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
@@ -3250,7 +3253,7 @@ advance_and_retire_on_completion:
                         5.0);
                     copied[2] = static_cast<float>(sequence_index + 3.0);
                     spawn_unparented_related_object(
-                        904, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuStoryObjectShinreiHoujuChild, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         copied, 3);
                 }
                 {
@@ -3269,7 +3272,7 @@ advance_and_retire_on_completion:
                     2.0);
                 copied[2] = static_cast<float>(sequence_index + 3.0);
                 spawn_unparented_related_object(
-                    903, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectShinreiHouju, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 3);
             }
             break;
@@ -3298,7 +3301,7 @@ advance_and_retire_on_completion:
             return;
         }
 
-    case 905:
+    case ReimuStoryObjectKyoukaiMikoA:
         switch (sequence_index) {
         case 0:
             rotation_z += spawn_params[1];
@@ -3306,11 +3309,11 @@ advance_and_retire_on_completion:
                 work_short_0 = 2;
                 float copied[3] = {rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
-                    905, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 3);
                 copied[2] = 3.0f;
                 spawn_unparented_related_object(
-                    905, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 3);
                 owner_character->dispatch_indexed_event_member(38);
             }
@@ -3336,11 +3339,11 @@ advance_and_retire_on_completion:
                         mode3_packet[1] = 2.0f;
                         mode3_packet[2] = 4.0f;
                         spawn_unparented_related_object(
-                            905, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             mode3_packet, 3);
                         mode3_packet[2] = 5.0f;
                         spawn_unparented_related_object(
-                            905, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             mode3_packet, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -3351,11 +3354,11 @@ advance_and_retire_on_completion:
                         mode2_packet[1] = 2.0f;
                         mode2_packet[2] = 4.0f;
                         spawn_unparented_related_object(
-                            905, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             mode2_packet, 3);
                         mode2_packet[2] = 5.0f;
                         spawn_unparented_related_object(
-                            905, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             mode2_packet, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -3366,11 +3369,11 @@ advance_and_retire_on_completion:
                         mode1_packet[1] = 2.0f;
                         mode1_packet[2] = 4.0f;
                         spawn_unparented_related_object(
-                            905, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             mode1_packet, 3);
                         mode1_packet[2] = 5.0f;
                         spawn_unparented_related_object(
-                            905, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             mode1_packet, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -3381,11 +3384,11 @@ advance_and_retire_on_completion:
                         mode0_packet[1] = 2.0f;
                         mode0_packet[2] = 4.0f;
                         spawn_unparented_related_object(
-                            905, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             mode0_packet, 3);
                         mode0_packet[2] = 5.0f;
                         spawn_unparented_related_object(
-                            905, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             mode0_packet, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -3479,7 +3482,7 @@ advance_and_retire_on_completion:
             return;
         }
 
-    case 906:
+    case ReimuStoryObjectKyoukaiMikoB:
         switch (sequence_index) {
         case 0:
             rotation_z += spawn_params[1];
@@ -3487,11 +3490,11 @@ advance_and_retire_on_completion:
                 work_short_0 = 2;
                 float copied[3] = {rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
-                    906, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 3);
                 copied[2] = 3.0f;
                 spawn_unparented_related_object(
-                    906, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 3);
                 owner_character->dispatch_indexed_event_member(38);
             }
@@ -3516,13 +3519,13 @@ advance_and_retire_on_completion:
                             copied[1] = 10.0f;
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
-                                906, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                                 copied, 3);
                         }
                         copied[0] = rotation_z;
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
-                            906, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -3535,13 +3538,13 @@ advance_and_retire_on_completion:
                             copied[1] = 10.0f;
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
-                                906, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                                 copied, 3);
                         }
                         copied[0] = rotation_z;
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
-                            906, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -3554,13 +3557,13 @@ advance_and_retire_on_completion:
                             copied[1] = 10.0f;
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
-                                906, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                                 copied, 3);
                         }
                         copied[0] = rotation_z;
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
-                            906, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -3573,13 +3576,13 @@ advance_and_retire_on_completion:
                             copied[1] = 10.0f;
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
-                                906, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                                 copied, 3);
                         }
                         copied[0] = rotation_z;
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
-                            906, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -3684,7 +3687,7 @@ advance_and_retire_on_completion:
         }
         return;
 
-    case 907:
+    case ReimuStoryObjectKyoukaiMikoC:
         switch (sequence_index) {
         case 0:
             rotation_z += spawn_params[1];
@@ -3692,11 +3695,11 @@ advance_and_retire_on_completion:
                 work_short_0 = 2;
                 float copied[3] = {rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
-                    907, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectKyoukaiMikoC, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 3);
                 copied[2] = 3.0f;
                 spawn_unparented_related_object(
-                    907, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectKyoukaiMikoC, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 3);
                 owner_character->dispatch_indexed_event_member(38);
             }
@@ -3725,7 +3728,7 @@ advance_and_retire_on_completion:
                             copied[1] = 6.0f;
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
-                                907, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                ReimuStoryObjectKyoukaiMikoC, position_x, position_y, static_cast<unsigned char>(facing), 1,
                                 copied, 3);
                         }
                         owner_character->dispatch_character_wave_handle(19);
@@ -3743,7 +3746,7 @@ advance_and_retire_on_completion:
                             copied[1] = 6.0f;
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
-                                907, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                ReimuStoryObjectKyoukaiMikoC, position_x, position_y, static_cast<unsigned char>(facing), 1,
                                 copied, 3);
                         }
                         owner_character->dispatch_character_wave_handle(19);
@@ -3761,7 +3764,7 @@ advance_and_retire_on_completion:
                             copied[1] = 6.0f;
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
-                                907, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                ReimuStoryObjectKyoukaiMikoC, position_x, position_y, static_cast<unsigned char>(facing), 1,
                                 copied, 3);
                         }
                         owner_character->dispatch_character_wave_handle(19);
@@ -3779,7 +3782,7 @@ advance_and_retire_on_completion:
                             copied[1] = 6.0f;
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
-                                907, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                ReimuStoryObjectKyoukaiMikoC, position_x, position_y, static_cast<unsigned char>(facing), 1,
                                 copied, 3);
                         }
                         owner_character->dispatch_character_wave_handle(19);
@@ -3917,7 +3920,7 @@ advance_and_retire_on_completion:
             return;
         }
 
-    case 908: {
+    case ReimuStoryObjectKyoukaiMikoD: {
         float packet_908_sequence_6[3];
         float packet_908_sequence_7[3];
         switch (sequence_index) {
@@ -3927,11 +3930,11 @@ advance_and_retire_on_completion:
                 work_short_0 = 2;
                 float copied[3] = {rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
-                    908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 3);
                 copied[2] = 3.0f;
                 spawn_unparented_related_object(
-                    908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 3);
                 owner_character->dispatch_indexed_event_member(38);
             }
@@ -3951,7 +3954,7 @@ advance_and_retire_on_completion:
                     if (work_short_1 % 2 == 0) {
                         float copied[3] = {this->work_float_1, 4.0f, 6.0f};
                         spawn_unparented_related_object(
-                            908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(1);
                         this->work_float_1 += work_short_1;
@@ -3962,7 +3965,7 @@ advance_and_retire_on_completion:
                     if (work_short_2 % 2 == 1) {
                         float copied[3] = {this->work_float_2, 4.0f, 7.0f};
                         spawn_unparented_related_object(
-                            908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             copied, 3);
                         this->work_float_2 -= work_short_2;
                     }
@@ -3977,7 +3980,7 @@ advance_and_retire_on_completion:
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0);
                         copied[2] = 4.0f;
                         spawn_unparented_related_object(
-                            908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -3988,7 +3991,7 @@ advance_and_retire_on_completion:
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0);
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
-                            908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -4006,7 +4009,7 @@ advance_and_retire_on_completion:
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0);
                         copied[2] = 4.0f;
                         spawn_unparented_related_object(
-                            908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -4016,7 +4019,7 @@ advance_and_retire_on_completion:
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0);
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
-                            908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -4032,7 +4035,7 @@ advance_and_retire_on_completion:
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0);
                         copied[2] = 4.0f;
                         spawn_unparented_related_object(
-                            908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -4042,7 +4045,7 @@ advance_and_retire_on_completion:
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0);
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
-                            908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -4058,7 +4061,7 @@ advance_and_retire_on_completion:
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0);
                         copied[2] = 4.0f;
                         spawn_unparented_related_object(
-                            908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -4068,7 +4071,7 @@ advance_and_retire_on_completion:
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0);
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
-                            908, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -4170,7 +4173,7 @@ advance_and_retire_on_completion:
                 packet_908_sequence_6[1] = 0.5f;
                 packet_908_sequence_6[2] = 8.0f;
                 spawn_unparented_related_object(
-                    908, position_x, position_y,
+                    ReimuStoryObjectKyoukaiMikoD, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
                     packet_908_sequence_6, 3);
                 --active;
@@ -4195,7 +4198,7 @@ advance_and_retire_on_completion:
                 packet_908_sequence_7[1] = 0.5f;
                 packet_908_sequence_7[2] = 9.0f;
                 spawn_unparented_related_object(
-                    908, position_x, position_y,
+                    ReimuStoryObjectKyoukaiMikoD, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
                     packet_908_sequence_7, 3);
                 --active;

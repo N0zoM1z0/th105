@@ -10,6 +10,11 @@ Fighter action numbers follow the card tables the game loads:
 - **Story records** are `4 * spell + difficulty`; records 248-255 run no pattern.
   The story controller picks the 710-771 actions per spell.
 
+Object actions (800-979) take the name of the move whose action spawns them
+(`<Name>Object...`), with `Child` for an object spawned by another object and a
+letter when one move owns several. Ids spawned only from unnamed follow-up
+actions or through a variable stay numeric.
+
 The tables give the Japanese name behind each enumerator in
 `src/characters/<name>/<Name>Actions.hpp`. They come from
 `data/csv/<name>/spellcard.csv` and `storyspell.csv` in `th105a.dat`.

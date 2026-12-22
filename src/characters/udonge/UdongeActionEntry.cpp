@@ -217,7 +217,7 @@ void Udonge::finalize_action()
             acceleration_y=0.5f;
             payload[0]=velocity_x; payload[1]=velocity_y; payload[2]=5.0f;
             work_flag_0=1; attack_state.remaining_hits=1; attack_state.collision_result=0; opacity=0;
-            spawn_owned_object_via_manager(848, position_x, position_y,
+            spawn_owned_object_via_manager(UdongeObjectMeleeA, position_x, position_y,
                                            static_cast<unsigned char>(facing), 1,
                                            payload, 3);
             work_short_0=0; velocity_y=5.5f; return;

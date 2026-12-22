@@ -19,7 +19,7 @@ namespace th105 {
 void PatchouliObject::update_action()
 {
     switch (current_action) {
-    case 800:
+    case PatchouliObjectShot4B:
         {
             if (position_x > 1380.0f) {
                 retire();
@@ -56,7 +56,7 @@ void PatchouliObject::update_action()
                             packet[1] = static_cast<float>(static_cast<float>(RF(70)*static_cast<double>(0.1f))+8.0);
                             packet[2] = 1.0f;
                             spawn_unparented_related_object(
-                                800, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                PatchouliObjectShot4B, position_x, position_y, static_cast<unsigned char>(facing), 1,
                                 packet, 3);
                         }
                         return;
@@ -128,7 +128,7 @@ void PatchouliObject::update_action()
                             }
                             ;
                             spawn_unparented_related_object(
-                                800, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                PatchouliObjectShot4B, position_x, position_y, static_cast<unsigned char>(facing), 1,
                                 packet, 3);
                         }
                     }
@@ -156,7 +156,7 @@ void PatchouliObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) retire();
             return;
         }
-    case 801:
+    case PatchouliObjectShotC:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -188,7 +188,7 @@ void PatchouliObject::update_action()
                         }
                         ;
                         spawn_unparented_related_object(
-                            801, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectShotC, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
                     break;
@@ -246,7 +246,7 @@ void PatchouliObject::update_action()
                         }
                         ;
                         spawn_unparented_related_object(
-                            801, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectShotC, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
                     break;
@@ -271,7 +271,7 @@ void PatchouliObject::update_action()
                             float speed = static_cast<float>(RF(20)*static_cast<double>(0.1f));
                             packet[1] = static_cast<float>(speed+4.0);
                             spawn_unparented_related_object(
-                                801, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                PatchouliObjectShotC, position_x, position_y, static_cast<unsigned char>(facing), 1,
                                 packet, 3);
                         }
                         return;
@@ -339,7 +339,7 @@ void PatchouliObject::update_action()
                     packet[0] = RF(360);
                     packet[1] = static_cast<float>(static_cast<double>(RF(5))+5.0);
                     packet[2] = 10.0f;
-                    spawn_unparented_related_object(801, position_x, position_y,
+                    spawn_unparented_related_object(PatchouliObjectShotC, position_x, position_y,
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
                 }
@@ -370,7 +370,7 @@ void PatchouliObject::update_action()
             STEP();
             return;
         }
-    case 810:
+    case PatchouliObjectSummerRed:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -387,7 +387,7 @@ void PatchouliObject::update_action()
                     packet[1] = static_cast<float>(RF(50)*static_cast<double>(0.1f));
                     packet[2] = 5.0f;
                     spawn_unparented_related_object(
-                        810, static_cast<float>(static_cast<double>(RF(100)) + position_x - 50.0),
+                        PatchouliObjectSummerRed, static_cast<float>(static_cast<double>(RF(100)) + position_x - 50.0),
                         static_cast<float>(static_cast<double>(RF(100)) + position_y - 50.0),
                         static_cast<unsigned char>(facing), 1,
                         packet, 3);
@@ -401,11 +401,11 @@ void PatchouliObject::update_action()
                         0.0f, 0.0f, 2.0f
                     }
                     ;
-                    spawn_unparented_related_object(810, position_x, position_y,
+                    spawn_unparented_related_object(PatchouliObjectSummerRed, position_x, position_y,
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
                     packet[2] = 3.0f;
-                    spawn_unparented_related_object(810, position_x, position_y,
+                    spawn_unparented_related_object(PatchouliObjectSummerRed, position_x, position_y,
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
                     {
@@ -428,11 +428,11 @@ void PatchouliObject::update_action()
                         0.0f, 0.0f, 2.0f
                     }
                     ;
-                    spawn_unparented_related_object(810, position_x, position_y,
+                    spawn_unparented_related_object(PatchouliObjectSummerRed, position_x, position_y,
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
                     packet[2] = 3.0f;
-                    spawn_unparented_related_object(810, position_x, position_y,
+                    spawn_unparented_related_object(PatchouliObjectSummerRed, position_x, position_y,
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
                     {
@@ -500,7 +500,7 @@ void PatchouliObject::update_action()
                         packet[1] = static_cast<float>(RF(50)*static_cast<double>(0.1f));
                         packet[2] = 5.0f;
                         spawn_unparented_related_object(
-                            810,
+                            PatchouliObjectSummerRed,
                             static_cast<float>(static_cast<double>(RF(100)) + position_x - 50.0),
                             static_cast<float>(static_cast<double>(RF(100)) + position_y - 50.0),
                             static_cast<unsigned char>(facing), 1,
@@ -515,7 +515,7 @@ void PatchouliObject::update_action()
                     packet[1] = 15.0f;
                     packet[2] = 7.0f;
                     spawn_unparented_related_object(
-                        810, position_x,
+                        PatchouliObjectSummerRed, position_x,
                         static_cast<float>(lookup_orientation_sine_quantized_abs(
                                                static_cast<float>(sequence_time * 6.0)) *
                                                50.0 +
@@ -526,7 +526,7 @@ void PatchouliObject::update_action()
                     packet[1] = 15.0f;
                     packet[2] = 7.0f;
                     spawn_unparented_related_object(
-                        810, position_x,
+                        PatchouliObjectSummerRed, position_x,
                         static_cast<float>(
                             lookup_orientation_sine_quantized_abs(
                                 static_cast<float>(-static_cast<float>(sequence_time)) * 6.0f) *
@@ -544,11 +544,11 @@ void PatchouliObject::update_action()
                         0.0f, 0.0f, 2.0f
                     }
                     ;
-                    spawn_unparented_related_object(810, position_x, position_y,
+                    spawn_unparented_related_object(PatchouliObjectSummerRed, position_x, position_y,
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
                     packet[2] = 3.0f;
-                    spawn_unparented_related_object(810, position_x, position_y,
+                    spawn_unparented_related_object(PatchouliObjectSummerRed, position_x, position_y,
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
                     {
@@ -586,7 +586,7 @@ void PatchouliObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) retire();
             return;
         }
-    case 811:
+    case PatchouliObjectSummerFlame:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -626,7 +626,7 @@ void PatchouliObject::update_action()
             STEP();
             return;
         }
-    case 815:
+    case PatchouliObjectWinterElement:
         {
             if (sequence_index == 0) {
                 if (velocity_y > 0.0f) {
@@ -642,12 +642,12 @@ void PatchouliObject::update_action()
                         0.0f, 0.0f, 2.0f
                     }
                     ;
-                    spawn_unparented_related_object(815, position_x,
+                    spawn_unparented_related_object(PatchouliObjectWinterElement, position_x,
                                                     stage_surface_height_at_x(this),
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
                     packet[2] = 3.0f;
-                    spawn_unparented_related_object(815, position_x,
+                    spawn_unparented_related_object(PatchouliObjectWinterElement, position_x,
                                                     stage_surface_height_at_x(this),
                                                     static_cast<unsigned char>(facing), -1,
                                                     packet, 3);
@@ -712,7 +712,7 @@ void PatchouliObject::update_action()
                         0.0f, 0.0f, 3.0f
                     }
                     ;
-                    spawn_unparented_related_object(815, position_x,
+                    spawn_unparented_related_object(PatchouliObjectWinterElement, position_x,
                                                     stage_surface_height_at_x(this),
                                                     static_cast<unsigned char>(facing), -1,
                                                     packet, 3);
@@ -724,7 +724,7 @@ void PatchouliObject::update_action()
                     }
                     ;
                     spawn_unparented_related_object(
-                        815, position_x,
+                        PatchouliObjectWinterElement, position_x,
                         static_cast<float>(stage_surface_height_at_x(this) - 800.0),
                         static_cast<unsigned char>(facing), -1,
                         packet, 3);
@@ -733,7 +733,7 @@ void PatchouliObject::update_action()
                         packet[1] = static_cast<float>(static_cast<double>(RF(5))+10.0);
                         packet[2] = 5.0f;
                         spawn_unparented_related_object(
-                            815, position_x, stage_surface_height_at_x(this),
+                            PatchouliObjectWinterElement, position_x, stage_surface_height_at_x(this),
                             static_cast<unsigned char>(facing), -1,
                             packet, 3);
                     }
@@ -760,7 +760,7 @@ void PatchouliObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) retire();
             return;
         }
-    case 816:
+    case PatchouliObjectCondensedBubble:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -786,7 +786,7 @@ void PatchouliObject::update_action()
                             packet[1] = static_cast<float>(static_cast<double>(RF(5))+10.0);
                             packet[2] = 2.0f;
                             spawn_unparented_related_object(
-                                816,
+                                PatchouliObjectCondensedBubble,
                                 static_cast<float>(
                                     lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 +
                                     position_x),
@@ -802,7 +802,7 @@ void PatchouliObject::update_action()
                                 packet[1] = static_cast<float>(static_cast<double>(RF(15))+10.0);
                                 packet[2] = 5.0f;
                                 spawn_unparented_related_object(
-                                    816,
+                                    PatchouliObjectCondensedBubble,
                                     static_cast<float>(
                                         lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
                                             static_cast<double>(facing) +
@@ -826,7 +826,7 @@ void PatchouliObject::update_action()
                             packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
                             packet[2] = 2.0f;
                             spawn_unparented_related_object(
-                                816,
+                                PatchouliObjectCondensedBubble,
                                 static_cast<float>(
                                     lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
                                         static_cast<double>(facing) +
@@ -885,7 +885,7 @@ void PatchouliObject::update_action()
                             packet[1] = static_cast<float>(static_cast<double>(RF(5))+10.0);
                             packet[2] = 2.0f;
                             spawn_unparented_related_object(
-                                816,
+                                PatchouliObjectCondensedBubble,
                                 static_cast<float>(
                                     lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 +
                                     position_x),
@@ -900,7 +900,7 @@ void PatchouliObject::update_action()
                             packet[1] = static_cast<float>(static_cast<double>(RF(15))+10.0);
                             packet[2] = 6.0f;
                             spawn_unparented_related_object(
-                                816,
+                                PatchouliObjectCondensedBubble,
                                 static_cast<float>(
                                     lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
                                         static_cast<double>(facing) +
@@ -925,7 +925,7 @@ void PatchouliObject::update_action()
                             packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
                             packet[2] = 2.0f;
                             spawn_unparented_related_object(
-                                816,
+                                PatchouliObjectCondensedBubble,
                                 static_cast<float>(
                                     lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
                                         static_cast<double>(facing) +
@@ -1020,7 +1020,7 @@ void PatchouliObject::update_action()
                     packet[1] = static_cast<float>(static_cast<double>(RF(5))+10.0);
                     packet[2] = 2.0f;
                     spawn_unparented_related_object(
-                        816,
+                        PatchouliObjectCondensedBubble,
                         static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) *
                                                60.0 +
                                            position_x),
@@ -1043,7 +1043,7 @@ void PatchouliObject::update_action()
                     packet[1] = static_cast<float>(static_cast<double>(RF(5))+10.0);
                     packet[2] = 2.0f;
                     spawn_unparented_related_object(
-                        816,
+                        PatchouliObjectCondensedBubble,
                         static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) *
                                                60.0 +
                                            position_x),
@@ -1056,7 +1056,7 @@ void PatchouliObject::update_action()
             }
             return;
         }
-    case 820:
+    case PatchouliObjectSpringWind:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -1117,7 +1117,7 @@ void PatchouliObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) retire();
             return;
         }
-    case 821:
+    case PatchouliObjectFlashOfSpring:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -1134,7 +1134,7 @@ void PatchouliObject::update_action()
                         }
                         ;
                         spawn_parented_related_object(
-                            821, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectFlashOfSpring, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
                     if (sequence_time%20 == 0) {
@@ -1143,7 +1143,7 @@ void PatchouliObject::update_action()
                         }
                         ;
                         spawn_parented_related_object(
-                            821, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectFlashOfSpring, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
                     short action = owner_character->current_action;
@@ -1154,7 +1154,7 @@ void PatchouliObject::update_action()
                             }
                             ;
                             spawn_unparented_related_object(
-                                821, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                PatchouliObjectFlashOfSpring, position_x, position_y, static_cast<unsigned char>(facing), 1,
                                 packet, 3);
                             {
                                 retire();
@@ -1167,7 +1167,7 @@ void PatchouliObject::update_action()
                         }
                         ;
                         spawn_unparented_related_object(
-                            821, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectFlashOfSpring, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                         {
                             retire();
@@ -1180,23 +1180,23 @@ void PatchouliObject::update_action()
                         }
                         ;
                         spawn_unparented_related_object(
-                            821, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectFlashOfSpring, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                         packet[0] = 0.4f;
                         packet[1] = 7.0f;
                         spawn_unparented_related_object(
-                            821, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectFlashOfSpring, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                         packet[0] = 0.6f;
                         packet[1] = 9.0f;
                         spawn_unparented_related_object(
-                            821, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectFlashOfSpring, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                         packet[0] = 0.0f;
                         packet[1] = 100.0f;
                         packet[2] = 3.0f;
                         spawn_unparented_related_object(
-                            821, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectFlashOfSpring, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                         owner_character->dispatch_character_wave_handle(15);
                         for (float index = 0.0f;index < 8.0f;index += 1.0) {
@@ -1205,12 +1205,12 @@ void PatchouliObject::update_action()
                             packet[2] = 7.0f;
                             if (packet[0] <= 180.0f)
                                 spawn_unparented_related_object(
-                                    821, position_x, stage_surface_height_at_x(this),
+                                    PatchouliObjectFlashOfSpring, position_x, stage_surface_height_at_x(this),
                                     static_cast<unsigned char>(facing), 1,
                                     packet, 3);
                             else
                                 spawn_unparented_related_object(
-                                    821, position_x, stage_surface_height_at_x(this),
+                                    PatchouliObjectFlashOfSpring, position_x, stage_surface_height_at_x(this),
                                     static_cast<unsigned char>(facing), -1,
                                     packet, 3);
                         }
@@ -1260,12 +1260,12 @@ void PatchouliObject::update_action()
                         RF(360), 2.0f, 5.0f
                     }
                     ;
-                    spawn_unparented_related_object(821, position_x, position_y,
+                    spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x, position_y,
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
                     packet[0] = RF(360);
                     packet[1] = 1.0f;
-                    spawn_unparented_related_object(821, position_x - 50 * facing, position_y,
+                    spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x - 50 * facing, position_y,
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
                     if (owner_character->skill_levels[7] >= 3 &&
@@ -1276,20 +1276,20 @@ void PatchouliObject::update_action()
                         }
                         ;
                         spawn_unparented_related_object(
-                            821, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectFlashOfSpring, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             burst, 3);
                         burst[0] = 40.0f;
                         burst[1] = 15.0f;
                         if (owner_character->skill_levels[7] >= 4) burst[1] = 30.0f;
                         burst[2] = 8.0f;
                         spawn_unparented_related_object(
-                            821, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectFlashOfSpring, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             burst, 3);
                         for (float index = 0.0f;index < 3.0f;index += 1.0) {
                             burst[1] = 3.0f;
                             burst[2] = 9.0f;
                             spawn_unparented_related_object(
-                                821, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                PatchouliObjectFlashOfSpring, position_x, position_y, static_cast<unsigned char>(facing), 1,
                                 burst, 3);
                         }
                         for (float index = 0.0f;index < 8.0f;index += 1.0) {
@@ -1298,12 +1298,12 @@ void PatchouliObject::update_action()
                             burst[2] = 7.0f;
                             if (burst[0] <= 180.0f)
                                 spawn_unparented_related_object(
-                                    821, position_x, stage_surface_height_at_x(this),
+                                    PatchouliObjectFlashOfSpring, position_x, stage_surface_height_at_x(this),
                                     static_cast<unsigned char>(facing), 1,
                                     burst, 3);
                             else
                                 spawn_unparented_related_object(
-                                    821, position_x, stage_surface_height_at_x(this),
+                                    PatchouliObjectFlashOfSpring, position_x, stage_surface_height_at_x(this),
                                     static_cast<unsigned char>(facing), -1,
                                     burst, 3);
                         }
@@ -1318,7 +1318,7 @@ void PatchouliObject::update_action()
                         }
                         ;
                         spawn_unparented_related_object(
-                            821, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectFlashOfSpring, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             burst, 3);
                         for (float index = 0.0f;index < 8.0f;index += 1.0) {
                             burst[0] = static_cast<float>(static_cast<double>(RF(20))+index*45.0);
@@ -1326,12 +1326,12 @@ void PatchouliObject::update_action()
                             burst[2] = 7.0f;
                             if (burst[0] <= 180.0f)
                                 spawn_unparented_related_object(
-                                    821, position_x, stage_surface_height_at_x(this),
+                                    PatchouliObjectFlashOfSpring, position_x, stage_surface_height_at_x(this),
                                     static_cast<unsigned char>(facing), 1,
                                     burst, 3);
                             else
                                 spawn_unparented_related_object(
-                                    821, position_x, stage_surface_height_at_x(this),
+                                    PatchouliObjectFlashOfSpring, position_x, stage_surface_height_at_x(this),
                                     static_cast<unsigned char>(facing), -1,
                                     burst, 3);
                         }
@@ -1422,7 +1422,7 @@ void PatchouliObject::update_action()
                         }
                         ;
                         spawn_unparented_related_object(
-                            821, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectFlashOfSpring, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
                     count_projectile_graze(0);
@@ -1457,7 +1457,7 @@ void PatchouliObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) retire();
             return;
         }
-    case 825:
+    case PatchouliObjectAutumnEdge:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -1525,7 +1525,7 @@ void PatchouliObject::update_action()
                             }
                             ;
                             spawn_unparented_related_object(
-                                825, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                PatchouliObjectAutumnEdge, position_x, position_y, static_cast<unsigned char>(facing), 1,
                                 packet, 3);
                             next_sequence_block();
                             color_alpha = 255;
@@ -1581,7 +1581,7 @@ void PatchouliObject::update_action()
                         }
                         ;
                         spawn_unparented_related_object(
-                            825, position_x, position_y, static_cast<unsigned char>(facing), -1,
+                            PatchouliObjectAutumnEdge, position_x, position_y, static_cast<unsigned char>(facing), -1,
                             packet, 3);
                     }
                     set_velocity_polar(
@@ -1630,7 +1630,7 @@ void PatchouliObject::update_action()
                         work_float_2, 0.0f, 4.0f
                     }
                     ;
-                    spawn_unparented_related_object(825, position_x, position_y,
+                    spawn_unparented_related_object(PatchouliObjectAutumnEdge, position_x, position_y,
                                                     static_cast<unsigned char>(facing), -1,
                                                     packet, 3);
                 }
@@ -1655,7 +1655,7 @@ void PatchouliObject::update_action()
             }
             return;
         }
-    case 826:
+    case PatchouliObjectAutumnBlade:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -1675,7 +1675,7 @@ void PatchouliObject::update_action()
                         }
                         ;
                         spawn_unparented_related_object(
-                            826, position_x, position_y, static_cast<unsigned char>(facing), -1,
+                            PatchouliObjectAutumnBlade, position_x, position_y, static_cast<unsigned char>(facing), -1,
                             packet, 3);
                     }
                     if (position_y <= 0.0f && velocity_y < 0.0f) velocity_y = -velocity_y;
@@ -1810,7 +1810,7 @@ void PatchouliObject::update_action()
             STEP();
             return;
         }
-    case 830:
+    case PatchouliObjectDoyouSpear:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -1849,7 +1849,7 @@ void PatchouliObject::update_action()
                         packet[1] = static_cast<float>(static_cast<double>(RF(5))+10.0);
                         packet[2] = 5.0f;
                         spawn_unparented_related_object(
-                            830, position_x, static_cast<float>(position_y - 50.0),
+                            PatchouliObjectDoyouSpear, position_x, static_cast<float>(position_y - 50.0),
                             static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
@@ -1864,7 +1864,7 @@ void PatchouliObject::update_action()
                     packet[1] = static_cast<float>(3.0-RF(60)*static_cast<double>(0.1f));
                     packet[2] = 4.0f;
                     spawn_unparented_related_object(
-                        830, static_cast<float>(static_cast<double>(RF(100)) + position_x - 50.0),
+                        PatchouliObjectDoyouSpear, static_cast<float>(static_cast<double>(RF(100)) + position_x - 50.0),
                         static_cast<float>(static_cast<double>(RF(150)) + position_y),
                         static_cast<unsigned char>(facing), 1,
                         packet, 3);
@@ -1881,7 +1881,7 @@ void PatchouliObject::update_action()
                         packet[1] = static_cast<float>(static_cast<double>(RF(5))+10.0);
                         packet[2] = 5.0f;
                         spawn_unparented_related_object(
-                            830, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectDoyouSpear, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
                     {
@@ -1938,7 +1938,7 @@ void PatchouliObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) retire();
             return;
         }
-    case 831:
+    case PatchouliObjectEmeraldCity:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -1957,7 +1957,7 @@ void PatchouliObject::update_action()
                         ;
                         double centerX = position_x+100.0;
                         spawn_unparented_related_object(
-                            831, static_cast<float>(centerX - static_cast<double>(RF(200))),
+                            PatchouliObjectEmeraldCity, static_cast<float>(centerX - static_cast<double>(RF(200))),
                             static_cast<float>(static_cast<double>(RF(200)) +
                                                (static_cast<double>(position_y) + 150.0)),
                             static_cast<unsigned char>(facing), 1,
@@ -2027,7 +2027,7 @@ void PatchouliObject::update_action()
                         ;
                         double centerX = position_x+100.0;
                         spawn_unparented_related_object(
-                            831, static_cast<float>(centerX - static_cast<double>(RF(200))),
+                            PatchouliObjectEmeraldCity, static_cast<float>(centerX - static_cast<double>(RF(200))),
                             static_cast<float>(static_cast<double>(RF(200)) +
                                                (static_cast<double>(position_y) + 150.0)),
                             static_cast<unsigned char>(facing), 1,
@@ -2053,7 +2053,7 @@ void PatchouliObject::update_action()
             STEP();
             return;
         }
-    case 848:
+    case PatchouliObjectMelee:
         {
             {
                 int collision = attack_state.collision_result;
@@ -2232,7 +2232,7 @@ void PatchouliObject::update_action()
                                     }
                                     ;
                                     spawn_unparented_related_object(
-                                        848, position_x, static_cast<float>(position_y + 90.0),
+                                        PatchouliObjectMelee, position_x, static_cast<float>(position_y + 90.0),
                                         static_cast<unsigned char>(facing), 1,
                                         packet, 3);
                                 }
@@ -2268,7 +2268,7 @@ void PatchouliObject::update_action()
                 return;
             }
         }
-    case 850:
+    case PatchouliObjectStElmoPillarA:
         {
             switch (sequence_index) {
             case 0:
@@ -2304,7 +2304,7 @@ void PatchouliObject::update_action()
                     double centerY = position_y+40.0;
                     double centerX = position_x+40.0;
                     spawn_unparented_related_object(
-                        850, static_cast<float>(centerX - static_cast<double>(RF(80))),
+                        PatchouliObjectStElmoPillarA, static_cast<float>(centerX - static_cast<double>(RF(80))),
                         static_cast<float>(centerY - static_cast<double>(RF(80))),
                         static_cast<unsigned char>(facing), 1,
                         packet, 3);
@@ -2317,20 +2317,20 @@ void PatchouliObject::update_action()
                         }
                         ;
                         spawn_unparented_related_object(
-                            850, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectStElmoPillarA, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             burst, 3);
                         burst[0] = 0.0f;
                         burst[1] = 0.0f;
                         burst[2] = 3.0f;
                         spawn_unparented_related_object(
-                            850, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectStElmoPillarA, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             burst, 3);
                         for (int count = 0;count < 16;++count) {
                             burst[0] = RF(360);
                             burst[1] = static_cast<float>(static_cast<double>(RF(25))+5.0);
                             burst[2] = 4.0f;
                             spawn_unparented_related_object(
-                                850, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                PatchouliObjectStElmoPillarA, position_x, position_y, static_cast<unsigned char>(facing), 1,
                                 burst, 3);
                         }
                         for (int angle = 0;angle < 360;angle += 45) {
@@ -2338,7 +2338,7 @@ void PatchouliObject::update_action()
                             burst[1] = 22.0f;
                             burst[2] = 5.0f;
                             spawn_unparented_related_object(
-                                850, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                PatchouliObjectStElmoPillarA, position_x, position_y, static_cast<unsigned char>(facing), 1,
                                 burst, 3);
                         }
                         {
@@ -2417,7 +2417,7 @@ void PatchouliObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) retire();
             return;
         }
-    case 851:
+    case PatchouliObjectNoachianDeluge:
         {
             {
                 int collision = attack_state.collision_result;
@@ -2447,7 +2447,7 @@ void PatchouliObject::update_action()
                                     float speed = static_cast<float>(RF(20)*static_cast<double>(0.1f));
                                     packet[1] = static_cast<float>(speed+4.0);
                                     spawn_unparented_related_object(
-                                        851, position_x, position_y,
+                                        PatchouliObjectNoachianDeluge, position_x, position_y,
                                         static_cast<unsigned char>(facing), 1,
                                         packet, 3);
                                 }
@@ -2504,7 +2504,7 @@ void PatchouliObject::update_action()
                 return;
             }
         }
-    case 852:
+    case PatchouliObjectElementalHarvester:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -2603,7 +2603,7 @@ void PatchouliObject::update_action()
             STEP();
             return;
         }
-    case 853:
+    case PatchouliObjectRoyalFlare:
         {
             switch (sequence_index) {
             case 0:
@@ -2615,7 +2615,7 @@ void PatchouliObject::update_action()
                         }
                         ;
                         spawn_unparented_related_object(
-                            853, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectRoyalFlare, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
                     if (sequence_time%3 == 0) {
@@ -2624,7 +2624,7 @@ void PatchouliObject::update_action()
                         packet[1] = static_cast<float>(static_cast<double>(RF(200))+60.0);
                         packet[2] = 6.0f;
                         spawn_parented_related_object(
-                            853,
+                            PatchouliObjectRoyalFlare,
                             static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) *
                                                    packet[1] * static_cast<double>(facing) +
                                                position_x),
@@ -2650,7 +2650,7 @@ void PatchouliObject::update_action()
                             packet[1] = 0.0f;
                             packet[2] = 4.0f;
                             spawn_parented_related_object(
-                                853, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                PatchouliObjectRoyalFlare, position_x, position_y, static_cast<unsigned char>(facing), 1,
                                 packet, 3);
                         }
                         for (float index = 0.0f;index < 4.0f;index += 1.0) {
@@ -2658,7 +2658,7 @@ void PatchouliObject::update_action()
                             packet[1] = 1.0f;
                             packet[2] = 4.0f;
                             spawn_parented_related_object(
-                                853, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                PatchouliObjectRoyalFlare, position_x, position_y, static_cast<unsigned char>(facing), 1,
                                 packet, 3);
                         }
                     }
@@ -2678,7 +2678,7 @@ void PatchouliObject::update_action()
                         packet[1] = static_cast<float>(static_cast<double>(RF(40))+20.0);
                         packet[2] = 2.0f;
                         spawn_unparented_related_object(
-                            853, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectRoyalFlare, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
                     if (sequence_time%2 == 0) {
@@ -2687,7 +2687,7 @@ void PatchouliObject::update_action()
                         packet[1] = static_cast<float>(static_cast<double>(RF(15))+10.0);
                         packet[2] = 7.0f;
                         spawn_unparented_related_object(
-                            853, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectRoyalFlare, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
                     if (sequence_time%15 == 0) {
@@ -2696,7 +2696,7 @@ void PatchouliObject::update_action()
                         }
                         ;
                         spawn_unparented_related_object(
-                            853, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectRoyalFlare, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
                     if (attack_state.collision_result != 0 && ++work_short_1 >= 3) {
@@ -2855,7 +2855,7 @@ void PatchouliObject::update_action()
             STEP();
             return;
         }
-    case 854:
+    case PatchouliObjectSilentSelene:
         {
             switch (sequence_index) {
             case 0:
@@ -2880,20 +2880,20 @@ void PatchouliObject::update_action()
                             if (work_short_1%2 == 0) {
                                 if (packet[0] <= 180.0f)
                                     spawn_parented_related_object(
-                                        854, position_x, position_y, 1, 1,
+                                        PatchouliObjectSilentSelene, position_x, position_y, 1, 1,
                                         packet, 3);
                                 else
                                     spawn_parented_related_object(
-                                        854, position_x, position_y, 1, -1,
+                                        PatchouliObjectSilentSelene, position_x, position_y, 1, -1,
                                         packet, 3);
                             } else {
                                 if (packet[0] <= 180.0f)
                                     spawn_parented_related_object(
-                                        854, position_x, position_y, -1, 1,
+                                        PatchouliObjectSilentSelene, position_x, position_y, -1, 1,
                                         packet, 3);
                                 else
                                     spawn_parented_related_object(
-                                        854, position_x, position_y, -1, -1,
+                                        PatchouliObjectSilentSelene, position_x, position_y, -1, -1,
                                         packet, 3);
                             }
                             owner_character->dispatch_character_wave_handle(56);
@@ -2906,11 +2906,11 @@ void PatchouliObject::update_action()
                             ;
                             if (work_short_2 % 2 == 0)
                                 spawn_parented_related_object(
-                                    854, position_x, position_y, static_cast<unsigned char>(facing),
+                                    PatchouliObjectSilentSelene, position_x, position_y, static_cast<unsigned char>(facing),
                                     1, packet, 3);
                             else
                                 spawn_parented_related_object(
-                                    854, position_x, position_y,
+                                    PatchouliObjectSilentSelene, position_x, position_y,
                                     static_cast<unsigned char>(-static_cast<unsigned char>(facing)),
                                     1, packet, 3);
                             ++work_short_2;
@@ -3093,7 +3093,7 @@ void PatchouliObject::update_action()
                         packet[1] = static_cast<float>(speed+2.0);
                         packet[2] = 7.0f;
                         spawn_unparented_related_object(
-                            854, position_x, position_y, static_cast<unsigned char>(facing),
+                            PatchouliObjectSilentSelene, position_x, position_y, static_cast<unsigned char>(facing),
                             draw_layer, packet, 3);
                     }
                     position_x = parent_object->position_x;
@@ -3140,7 +3140,7 @@ void PatchouliObject::update_action()
                         }
                         ;
                         spawn_unparented_related_object(
-                            854, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectSilentSelene, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 4);
                     }
                     if (sequence_time >= 20) {
@@ -3423,7 +3423,7 @@ void PatchouliObject::update_action()
             }
             return;
         }
-    case 856:
+    case PatchouliObjectJellyfishPrincess:
         {
             switch (sequence_index) {
             case 0:
@@ -3440,7 +3440,7 @@ void PatchouliObject::update_action()
                             packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
                             packet[2] = 2.0f;
                             spawn_unparented_related_object(
-                                856,
+                                PatchouliObjectJellyfishPrincess,
                                 static_cast<float>(
                                     lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
                                         static_cast<double>(facing) +
@@ -3500,7 +3500,7 @@ void PatchouliObject::update_action()
                                     packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
                                     packet[2] = 2.0f;
                                     spawn_unparented_related_object(
-                                        856,
+                                        PatchouliObjectJellyfishPrincess,
                                         static_cast<float>(
                                             lookup_orientation_cosine_quantized_abs(-packet[0]) *
                                                 60.0 * static_cast<double>(facing) +
@@ -3522,7 +3522,7 @@ void PatchouliObject::update_action()
                             packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
                             packet[2] = 2.0f;
                             spawn_unparented_related_object(
-                                856,
+                                PatchouliObjectJellyfishPrincess,
                                 static_cast<float>(
                                     lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
                                         static_cast<double>(facing) +
@@ -3582,7 +3582,7 @@ void PatchouliObject::update_action()
                             packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
                             packet[2] = 4.0f;
                             spawn_unparented_related_object(
-                                910,
+                                PatchouliObjectJellyfishPrincessChild,
                                 static_cast<float>(
                                     lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
                                         static_cast<double>(facing) +
@@ -3602,7 +3602,7 @@ void PatchouliObject::update_action()
                             packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
                             packet[2] = 4.0f;
                             spawn_unparented_related_object(
-                                910,
+                                PatchouliObjectJellyfishPrincessChild,
                                 static_cast<float>(
                                     lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
                                         static_cast<double>(facing) +
@@ -3620,7 +3620,7 @@ void PatchouliObject::update_action()
                                 packet[1] = static_cast<float>(static_cast<double>(RF(10))+5.0);
                                 packet[2] = 5.0f;
                                 spawn_unparented_related_object(
-                                    910,
+                                    PatchouliObjectJellyfishPrincessChild,
                                     static_cast<float>(
                                         lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
                                             static_cast<double>(facing) +
@@ -3638,7 +3638,7 @@ void PatchouliObject::update_action()
                                 packet[1] = static_cast<float>(static_cast<double>(RF(5))+4.0);
                                 packet[2] = 5.0f;
                                 spawn_unparented_related_object(
-                                    910,
+                                    PatchouliObjectJellyfishPrincessChild,
                                     static_cast<float>(
                                         lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
                                             static_cast<double>(facing) +
@@ -3677,7 +3677,7 @@ void PatchouliObject::update_action()
                         packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
                         packet[2] = 4.0f;
                         spawn_unparented_related_object(
-                            910,
+                            PatchouliObjectJellyfishPrincessChild,
                             static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) *
                                                    60.0 * static_cast<double>(facing) +
                                                position_x),
@@ -3719,7 +3719,7 @@ void PatchouliObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) retire();
             return;
         }
-    case 857:
+    case PatchouliObjectSatelliteHimawari:
         {
             switch (sequence_index) {
             case 0:
@@ -3750,7 +3750,7 @@ void PatchouliObject::update_action()
                         static_cast<float>(7.0 - (static_cast<double>(sequence_time % 60) - 30.0) *
                                                      static_cast<double>(0.2f)),
                         static_cast<float>((sequence_index == 1) + 4.0)};
-                    spawn_unparented_related_object(857, position_x, position_y,
+                    spawn_unparented_related_object(PatchouliObjectSatelliteHimawari, position_x, position_y,
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
                     owner_character->dispatch_character_wave_handle(0);
@@ -3762,7 +3762,7 @@ void PatchouliObject::update_action()
                         }
                         ;
                         spawn_parented_related_object(
-                            857, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectSatelliteHimawari, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
                     if (attack_state.opponent->attack_state.health > 0 &&
@@ -3772,7 +3772,7 @@ void PatchouliObject::update_action()
                         0.0f, 0.0f, static_cast<float>((sequence_index == 1)+8.0)
                     }
                     ;
-                    spawn_unparented_related_object(857, position_x, position_y,
+                    spawn_unparented_related_object(PatchouliObjectSatelliteHimawari, position_x, position_y,
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
                     for (int count = 0;count < 12;++count) {
@@ -3781,7 +3781,7 @@ void PatchouliObject::update_action()
                         packet[1] = static_cast<float>(speed+5.0);
                         packet[2] = static_cast<float>((sequence_index == 1)+10.0);
                         spawn_unparented_related_object(
-                            857, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectSatelliteHimawari, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
                     {
@@ -3815,7 +3815,7 @@ void PatchouliObject::update_action()
                         0.0f, 0.0f, static_cast<float>((sequence_index == 5)+6.0)
                     }
                     ;
-                    spawn_unparented_related_object(857, position_x, position_y,
+                    spawn_unparented_related_object(PatchouliObjectSatelliteHimawari, position_x, position_y,
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
                     for (int count = 0;count < 4;++count) {
@@ -3824,7 +3824,7 @@ void PatchouliObject::update_action()
                         packet[1] = static_cast<float>(speed+3.0);
                         packet[2] = static_cast<float>((sequence_index == 5)+10.0);
                         spawn_unparented_related_object(
-                            857, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            PatchouliObjectSatelliteHimawari, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
                     {
@@ -3873,7 +3873,7 @@ void PatchouliObject::update_action()
             STEP();
             return;
         }
-    case 860:
+    case PatchouliObjectPhotosynthesis:
         {
             if (sequence_index == 0) {
                 if (work_short_0 == 0) {
@@ -3951,7 +3951,7 @@ void PatchouliObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) retire();
             return;
         }
-    case 890:
+    case PatchouliObjectStElmoPillarB:
         {
             if (owner_character->current_action != PatchouliSpellStElmoPillar) {
                 retire();
@@ -4160,7 +4160,7 @@ void PatchouliObject::update_action()
             STEP();
             return;
         }
-    case 910:
+    case PatchouliObjectJellyfishPrincessChild:
         {
             switch (sequence_index) {
             case 0:
@@ -4176,7 +4176,7 @@ void PatchouliObject::update_action()
                             packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
                             packet[2] = 2.0f;
                             spawn_unparented_related_object(
-                                910,
+                                PatchouliObjectJellyfishPrincessChild,
                                 static_cast<float>(
                                     lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
                                         static_cast<double>(facing) +
@@ -4248,7 +4248,7 @@ void PatchouliObject::update_action()
                                 packet[1] = static_cast<float>(RF(60)*static_cast<double>(0.1f)+4.0);
                                 packet[2] = 3.0f;
                                 spawn_unparented_related_object(
-                                    910, position_x, position_y, static_cast<unsigned char>(facing),
+                                    PatchouliObjectJellyfishPrincessChild, position_x, position_y, static_cast<unsigned char>(facing),
                                     1, packet, 3);
                             }
                         }
@@ -4261,7 +4261,7 @@ void PatchouliObject::update_action()
                                 packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
                                 packet[2] = 2.0f;
                                 spawn_unparented_related_object(
-                                    910,
+                                    PatchouliObjectJellyfishPrincessChild,
                                     static_cast<float>(
                                         lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
                                             static_cast<double>(facing) +
@@ -4324,7 +4324,7 @@ void PatchouliObject::update_action()
                             packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
                             packet[2] = 4.0f;
                             spawn_unparented_related_object(
-                                910,
+                                PatchouliObjectJellyfishPrincessChild,
                                 static_cast<float>(
                                     lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
                                         static_cast<double>(facing) +
@@ -4344,7 +4344,7 @@ void PatchouliObject::update_action()
                             packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
                             packet[2] = 4.0f;
                             spawn_unparented_related_object(
-                                910,
+                                PatchouliObjectJellyfishPrincessChild,
                                 static_cast<float>(
                                     lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
                                         static_cast<double>(facing) +
@@ -4362,7 +4362,7 @@ void PatchouliObject::update_action()
                                 packet[1] = static_cast<float>(static_cast<double>(RF(10))+5.0);
                                 packet[2] = 5.0f;
                                 spawn_unparented_related_object(
-                                    910,
+                                    PatchouliObjectJellyfishPrincessChild,
                                     static_cast<float>(
                                         lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
                                             static_cast<double>(facing) +
@@ -4380,7 +4380,7 @@ void PatchouliObject::update_action()
                                 packet[1] = static_cast<float>(static_cast<double>(RF(5))+4.0);
                                 packet[2] = 5.0f;
                                 spawn_unparented_related_object(
-                                    910,
+                                    PatchouliObjectJellyfishPrincessChild,
                                     static_cast<float>(
                                         lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
                                             static_cast<double>(facing) +
@@ -4419,7 +4419,7 @@ void PatchouliObject::update_action()
                         packet[1] = static_cast<float>(static_cast<double>(RF(5))+3.0);
                         packet[2] = 4.0f;
                         spawn_unparented_related_object(
-                            910,
+                            PatchouliObjectJellyfishPrincessChild,
                             static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) *
                                                    60.0 * static_cast<double>(facing) +
                                                position_x),

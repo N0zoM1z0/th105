@@ -46,7 +46,7 @@ void MarisaObject::finalize_action() {
     work_short_3 = 0;
     work_short_4 = 0;
     switch (current_action) {
-    case 800:
+    case MarisaObjectShotB:
         scale_y = scale_x = 2;
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
@@ -60,7 +60,7 @@ void MarisaObject::finalize_action() {
             spawn_params[1] = magnitude;
         }
         return;
-    case 801:
+    case MarisaObjectShotC:
         attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0)
@@ -84,7 +84,7 @@ void MarisaObject::finalize_action() {
             spawn_params[0] = static_cast<float>(heading);
         }
         return;
-    case 802:
+    case MarisaObjectShot2C:
         attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
@@ -110,11 +110,11 @@ void MarisaObject::finalize_action() {
             spawn_params[0] = static_cast<float>(heading);
         }
         return;
-    case 803:
+    case MarisaObjectShot6C:
         center_x = -40;
         attack_state.remaining_hits = 10;
         return;
-    case 804:
+    case MarisaObjectMeleeA:
         attack_state.remaining_hits = 1;
         return;
     case 809:
@@ -124,12 +124,12 @@ void MarisaObject::finalize_action() {
         SELECT();
         rotation_z = spawn_params[0];
         return;
-    case 810:
+    case MarisaObjectWitchLeyLineA:
         rotation_z = random_float(360);
         SELECT();
         scale_y = scale_x = static_cast<float>(random_float(50) * static_cast<double>(0.01f) + 0.5);
         return;
-    case 811: {
+    case MarisaObjectRadialStrike: {
         float payload[4];
         attack_state.skill_index = 4;
         SELECT();
@@ -141,13 +141,13 @@ void MarisaObject::finalize_action() {
                 payload[1] = static_cast<float>(random_float(250) * static_cast<double>(0.1f) + 10.0);
                 payload[2] = 3;
                 payload[3] = random_float(45);
-                UNSPAWN(811, 1, 4);
+                UNSPAWN(MarisaObjectRadialStrike, 1, 4);
             }
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 4;
             payload[3] = 0;
-            UNSPAWN(811, 1, 4);
+            UNSPAWN(MarisaObjectRadialStrike, 1, 4);
             MOVE();
             rotation_z = spawn_params[0];
         }
@@ -167,12 +167,12 @@ void MarisaObject::finalize_action() {
         }
         return;
     }
-    case 812:
+    case MarisaObjectUpSweep:
         attack_state.skill_index = 8;
         attack_state.remaining_hits = 4;
         SELECT();
         return;
-    case 817:
+    case MarisaObjectStellarMissile:
         attack_state.skill_index = 9;
         rotation_z = spawn_params[0];
         SELECT();
@@ -187,7 +187,7 @@ void MarisaObject::finalize_action() {
             rotation_z = modulo_float(360);
         }
         return;
-    case 820: {
+    case MarisaObjectGroundStardust: {
         float payload[3];
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
@@ -198,7 +198,7 @@ void MarisaObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 7;
-            SPAWN(820, -1, 3);
+            SPAWN(MarisaObjectGroundStardust, -1, 3);
         }
         if (sequence_index == 1) {
             velocity_y = -25;
@@ -206,7 +206,7 @@ void MarisaObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 7;
-            SPAWN(820, -1, 3);
+            SPAWN(MarisaObjectGroundStardust, -1, 3);
         }
         if (sequence_index == 5) {
             scale_y = scale_x = static_cast<float>(modulo_float(100) * static_cast<double>(0.01f) + 1.0);
@@ -214,7 +214,7 @@ void MarisaObject::finalize_action() {
         }
         return;
     }
-    case 821: {
+    case MarisaObjectDevildomTorchB: {
         float payload[1];
         attack_state.skill_index = 6;
         attack_state.remaining_hits = 1;
@@ -226,9 +226,9 @@ void MarisaObject::finalize_action() {
         if (sequence_index == 5) {
             velocity_y = spawn_params[1];
             payload[0] = 7;
-            UNSPAWN(821, 1, 1);
+            UNSPAWN(MarisaObjectDevildomTorchB, 1, 1);
             payload[0] = 8;
-            UNSPAWN(821, -1, 1);
+            UNSPAWN(MarisaObjectDevildomTorchB, -1, 1);
         }
         if (sequence_index == 6)
             velocity_y = 0;
@@ -258,7 +258,7 @@ void MarisaObject::finalize_action() {
         }
         return;
     }
-    case 825:
+    case MarisaObjectMeteonicDebris:
         attack_state.skill_index = 3;
         attack_state.remaining_hits = 1;
         SELECT();
@@ -266,7 +266,7 @@ void MarisaObject::finalize_action() {
             replace_secondary_animation(sequence_index + 991, 20, 6, 2, 2);
         work_short_0 = 0;
         return;
-    case 826:
+    case MarisaObjectNarrowSpark:
         attack_state.skill_index = 7;
         attack_state.remaining_hits = 15;
         SELECT();
@@ -281,7 +281,7 @@ void MarisaObject::finalize_action() {
             scale_y = 1.8f;
         }
         return;
-    case 827:
+    case MarisaObjectGreenSpread:
         work_float_1 = 255;
         attack_state.skill_index = 11;
         SELECT();
@@ -297,7 +297,7 @@ void MarisaObject::finalize_action() {
             scale_y = scale_x = static_cast<float>(product + 1.0);
         }
         return;
-    case 848:
+    case MarisaObjectMeleeB:
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 2) {
@@ -308,7 +308,7 @@ void MarisaObject::finalize_action() {
                 work_float_1 = -1;
         }
         return;
-    case 849:
+    case MarisaObjectWitchLeyLineB:
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 2)
@@ -318,7 +318,7 @@ void MarisaObject::finalize_action() {
             attack_state.remaining_hits = 5;
         }
         return;
-    case 850:
+    case MarisaObjectMasterSpark:
         attack_state.remaining_hits = 1;
         scale_x = 3;
         scale_y = 1.5f;
@@ -333,7 +333,7 @@ void MarisaObject::finalize_action() {
         if (sequence_index == 2)
             scale_y = scale_x = 2;
         return;
-    case 852:
+    case MarisaObjectFinalSpark:
         scale_x = 4;
         scale_y = 0;
         rotation_z = -30;
@@ -348,7 +348,7 @@ void MarisaObject::finalize_action() {
             rotation_z = modulo_float(360);
         }
         return;
-    case 853:
+    case MarisaObjectDragonMeteor:
         scale_x = 4;
         scale_y = 0;
         rotation_z = spawn_params[0];
@@ -401,11 +401,11 @@ void MarisaObject::finalize_action() {
             attack_state.remaining_hits = 1;
         }
         return;
-    case 857:
+    case MarisaObjectStardustReverie:
         rotation_z = spawn_params[0];
         SELECT();
         return;
-    case 858:
+    case MarisaObjectBlazingStar:
         ignores_time_stop = 1;
         SELECT();
         if (sequence_index == 4) {
@@ -415,7 +415,7 @@ void MarisaObject::finalize_action() {
         if (sequence_index == 5)
             rotation_z = modulo_float(360);
         return;
-    case 859: {
+    case MarisaObjectMeteonicShower: {
         float payload[4];
         if (static_cast<unsigned>(selector_random_roll(100)) <= 50)
             work_float_0 = 8;
@@ -432,14 +432,14 @@ void MarisaObject::finalize_action() {
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
             owner_character->spawn_owned_object_via_manager(
-                859, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                MarisaObjectMeteonicShower, position_x, position_y, static_cast<unsigned char>(facing), 1,
                 payload, 4);
         }
         if (sequence_index < 4 && frame_index == 1)
             rotation_z = spawn_params[0];
         return;
     }
-    case 860: {
+    case MarisaObjectLuminousStrike: {
         float payload[4];
         SELECT();
         FRAME();
@@ -450,10 +450,10 @@ void MarisaObject::finalize_action() {
             payload[2] = 3;
             payload[3] = 0;
             attack_state.remaining_hits = 6;
-            UNSPAWN(860, 1, 4);
+            UNSPAWN(MarisaObjectLuminousStrike, 1, 4);
             payload[2] = 4;
             payload[3] = 0;
-            SPAWN(860, 1, 4);
+            SPAWN(MarisaObjectLuminousStrike, 1, 4);
         }
         if (sequence_index == 2) {
             rotation_z = random_float(360);
@@ -543,7 +543,7 @@ void MarisaObject::finalize_action() {
             scale_y = 0.1f;
         }
         return;
-    case 869: {
+    case MarisaObjectFruitfulMasterSpark: {
         float payload[4];
         rotation_z = spawn_params[0];
         SELECT();
@@ -563,20 +563,20 @@ void MarisaObject::finalize_action() {
             payload[0] = spawn_params[0];
             payload[1] = 0;
             payload[2] = 10;
-            SPAWN(869, 1, 3);
+            SPAWN(MarisaObjectFruitfulMasterSpark, 1, 3);
             payload[1] = 5;
             payload[2] = 9;
             payload[3] = 0.2f;
-            SPAWN(869, 1, 4);
+            SPAWN(MarisaObjectFruitfulMasterSpark, 1, 4);
             payload[1] = 15;
             payload[3] = 0.4f;
-            SPAWN(869, 1, 4);
+            SPAWN(MarisaObjectFruitfulMasterSpark, 1, 4);
         }
         if (sequence_index == 12)
             scale_y = scale_x = static_cast<float>(random_float(5) * static_cast<double>(0.1f) + 0.5);
         return;
     }
-    case 900: {
+    case MarisaStoryObjectPolarisUnique: {
         float payload[4];
         SELECT();
         if (sequence_index <= 3) {
@@ -589,7 +589,7 @@ void MarisaObject::finalize_action() {
             payload[1] = 0;
             payload[2] = static_cast<float>(sequence_index + 4);
             payload[3] = 0;
-            UNSPAWN(900, 1, 4);
+            UNSPAWN(MarisaStoryObjectPolarisUnique, 1, 4);
             work_float_2 = static_cast<float>(random_float(10) - 5.0);
         }
         if (sequence_index == 12) {
@@ -611,7 +611,7 @@ void MarisaObject::finalize_action() {
             attack_state.remaining_hits = 1;
         return;
     }
-    case 901:
+    case MarisaStoryObjectOrrerysUniverse:
         SELECT();
         if (sequence_index == 8) {
             double const heading = spawn_params[0];
@@ -702,7 +702,7 @@ void MarisaObject::finalize_action() {
             MOVE();
         }
         return;
-    case 920: {
+    case MarisaStoryObjectFruitfulMasterSpark: {
         float payload[4];
         rotation_z = spawn_params[0];
         SELECT();
@@ -722,20 +722,20 @@ void MarisaObject::finalize_action() {
             payload[0] = spawn_params[0];
             payload[1] = 0;
             payload[2] = 10;
-            SPAWN(920, 1, 3);
+            SPAWN(MarisaStoryObjectFruitfulMasterSpark, 1, 3);
             payload[1] = 5;
             payload[2] = 9;
             payload[3] = 0.2f;
-            SPAWN(920, 1, 4);
+            SPAWN(MarisaStoryObjectFruitfulMasterSpark, 1, 4);
             payload[1] = 15;
             payload[3] = 0.4f;
-            SPAWN(920, 1, 4);
+            SPAWN(MarisaStoryObjectFruitfulMasterSpark, 1, 4);
         }
         if (sequence_index == 12)
             scale_y = scale_x = static_cast<float>(random_float(5) * static_cast<double>(0.1f) + 0.5);
         return;
     }
-    case 921:
+    case MarisaStoryObjectFruitfulMasterSparkChild:
         rotation_z = random_float(360);
         SELECT();
         attack_state.remaining_hits = 1;

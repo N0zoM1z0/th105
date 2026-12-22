@@ -66,4 +66,38 @@ enum ReimuStoryAction {
     ReimuKyoukaiMikoPattern = 760
 };
 
+// Object actions, named after the move that spawns them.
+enum ReimuObjectAction {
+    ReimuObjectShotB = 800,
+    ReimuObjectShotC = 801,
+    ReimuObjectShot2B = 807,
+    ReimuObjectShot2C = 808,
+    ReimuObjectHakureiAmulet = 810,
+    ReimuObjectYoukaiBuster = 811,
+    ReimuObjectSpreadAmulet = 812,
+    ReimuObjectKeiseijin = 815,
+    ReimuObjectKeibakujin = 816,
+    ReimuObjectJoochijin = 817,
+    ReimuObjectFuumaAkuuketsu = 821,
+    ReimuObjectSetsunaAkuuketsu = 822,
+    ReimuObjectShoutenkyaku = 825,
+    ReimuObjectMelee = 848,
+    ReimuObjectMusouMyouju = 850,
+    ReimuObjectOnmyouHougyoku = 852,
+    ReimuObjectMusouFuuinA = 853,
+    ReimuObjectHappouKibakujin = 856,
+    ReimuObjectMeijuAntou = 858,
+    ReimuObjectOnmyouKishinGyoku = 859,
+    ReimuObjectMusouFuuinB = 860,
+    ReimuObjectMusouMyoujuChild = 861,
+    ReimuStoryObjectYakuyokeKigan = 900,
+    ReimuStoryObjectOdoruOnmyouDama = 901,
+    ReimuStoryObjectShinreiHouju = 903,
+    ReimuStoryObjectShinreiHoujuChild = 904,
+    ReimuStoryObjectKyoukaiMikoA = 905,
+    ReimuStoryObjectKyoukaiMikoB = 906,
+    ReimuStoryObjectKyoukaiMikoC = 907,
+    ReimuStoryObjectKyoukaiMikoD = 908
+};
+
 } // namespace th105

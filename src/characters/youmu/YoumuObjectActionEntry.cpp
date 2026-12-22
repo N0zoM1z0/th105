@@ -44,7 +44,7 @@ void YoumuObject::finalize_action()
 
     //821 enters848 after its pointer load;812/854 enter before it.
     switch (current_action) {
-    case 800: {
+    case YoumuObjectShotB: {
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         select_sequence(static_cast<int>(spawn_params[2]));
@@ -78,7 +78,7 @@ void YoumuObject::finalize_action()
         return;
     }
 
-    case 810: {
+    case YoumuObjectHanshaGekaiZanA: {
         rotation_y = -60.0f;
         rotation_x =
             static_cast<float>(30 * static_cast<int>(facing));
@@ -101,11 +101,11 @@ void YoumuObject::finalize_action()
         return;
     }
 
-    case 811:
+    case YoumuObjectGengetsuZan:
         attack_state.skill_index = 1;
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
-    case 812:
+    case YoumuObjectShoujiRutenZan:
         attack_state.skill_index = 2;
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
@@ -127,7 +127,7 @@ void YoumuObject::finalize_action()
         }
         return;
 
-    case 815:
+    case YoumuObjectKekkaFuzaZan:
         attack_state.skill_index = 4;
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0)
@@ -138,7 +138,7 @@ void YoumuObject::finalize_action()
         velocity_y = spawn_params[1];
         return;
 
-    case 817: {
+    case YoumuObjectShinshouZan: {
         float const scale = spawn_params[3];
         scale_x = scale;
         scale_y = scale;
@@ -174,7 +174,7 @@ void YoumuObject::finalize_action()
         rotation_z = spawn_params[0];
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
-    case 821:
+    case YoumuObjectKeiganKen:
         rotation_z = spawn_params[0];
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
@@ -209,23 +209,23 @@ void YoumuObject::finalize_action()
         return;
     }
 
-    case 848:
+    case YoumuObjectMelee:
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
 
-    case 850:
+    case YoumuObjectGenseiZan:
         scale_x = 2.0f;
         scale_y = 2.0f;
         rotation_z = spawn_params[0];
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
 
-    case 851:
+    case YoumuObjectMeisouZan:
         ignores_time_stop = 1;
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
 
-    case 852:
+    case YoumuObjectYuumeiNoKurin:
         rotation_z = spawn_params[0];
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 1) {
@@ -235,7 +235,7 @@ void YoumuObject::finalize_action()
         }
         return;
 
-    case 853:
+    case YoumuObjectMiraiEigouZan:
         ignores_time_stop = 1;
         rotation_z = spawn_params[0];
         select_sequence(static_cast<int>(spawn_params[2]));
@@ -245,12 +245,12 @@ void YoumuObject::finalize_action()
             scale_y = 3.0f;
         return;
 
-    case 854:
+    case YoumuObjectMeishinJikouZan:
         ignores_time_stop = 1;
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
 
-    case 855:
+    case YoumuObjectYuumeiGumonji:
         ignores_time_stop = 1;
         rotation_z = spawn_params[0];
         select_sequence(static_cast<int>(spawn_params[2]));
@@ -267,7 +267,7 @@ void YoumuObject::finalize_action()
         }
         return;
 
-    case 856:
+    case YoumuObjectOukaSenSen:
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 1) {
             rotation_z = unsigned_random_as_float(360);
@@ -298,7 +298,7 @@ void YoumuObject::finalize_action()
             attack_state.remaining_hits = 1;
         return;
 
-    case 857:
+    case YoumuObjectJoubutsuTokudatsuZan:
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0)
             attack_state.remaining_hits = 1;
@@ -330,7 +330,7 @@ void YoumuObject::finalize_action()
         }
         return;
 
-    case 900:
+    case YoumuStoryObjectTennyoGaeshi:
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0 || sequence_index == 1) {
             velocity_y = 0.0f;
@@ -349,7 +349,7 @@ void YoumuObject::finalize_action()
         }
         return;
 
-    case 901:
+    case YoumuObjectHanshaGekaiZanB:
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 1) {
             rotation_z = unsigned_random_as_float(360);
@@ -413,7 +413,7 @@ void YoumuObject::finalize_action()
         }
         return;
 
-    case 902:
+    case YoumuStoryObjectSoumokuJoubutsuZan:
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 1) {
             rotation_z = unsigned_random_as_float(360);

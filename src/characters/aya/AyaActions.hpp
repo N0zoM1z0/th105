@@ -63,4 +63,34 @@ enum AyaStoryAction {
     AyaGensouFuubiPattern = 740
 };
 
+// Object actions, named after the move that spawns them.
+enum AyaObjectAction {
+    AyaObjectShotB = 800,
+    AyaObjectShotC = 801,
+    AyaObjectShot6C = 804,
+    AyaObjectShot2B = 807,
+    AyaObjectShippuusen = 810,
+    AyaObjectReppuusen = 811,
+    AyaObjectShissoufuubi = 815,
+    AyaObjectShissouYuubi = 816,
+    AyaObjectTenguNameshi = 817,
+    AyaObjectTenguTachiTsumuji = 820,
+    AyaObjectTenguDownburst = 821,
+    AyaObjectTenguDrum = 822,
+    AyaObjectAnyaNoTsubute = 825,
+    AyaObjectKamaitachiVeiling = 826,
+    AyaObjectMomijiSenpuu = 850,
+    AyaObjectTensonKourin = 851,
+    AyaObjectNingenKinsei = 852,
+    AyaObjectTenguMacroburst = 853,
+    AyaObjectTenguDouKaifuu = 855,
+    AyaObjectGensouFuubi = 856,
+    AyaObjectKamaitachiBailing = 861,
+    AyaObjectSarutahikoGuidance = 862,
+    AyaStoryObjectSarutahikoGuidance = 900,
+    AyaStoryObjectHyouyouSen = 901,
+    AyaStoryObjectToriiTsumuji = 902,
+    AyaStoryObjectGensouFuubi = 903
+};
+
 } // namespace th105

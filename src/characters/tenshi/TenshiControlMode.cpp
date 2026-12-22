@@ -74,7 +74,7 @@ void Tenshi::update_control_mode()
         if (pillar_rain_tick % period == 0) {
             params[0]=static_cast<float>(R(40))+70.0;
             params[1]=6.0f; params[2]=9.0f;
-            spawn_owned_object_via_manager(920,
+            spawn_owned_object_via_manager(TenshiStoryObjectEarthCalmingStone,
                 static_cast<float>(static_cast<float>(R(1000))+120.0),900.0f,
                 static_cast<unsigned char>(facing),1,params,3);
         }

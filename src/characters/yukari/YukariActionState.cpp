@@ -165,7 +165,7 @@ __forceinline void Yukari::decelerate(double amount, bool clear)
 __forceinline void Yukari::packet848(float mode, int layer)
 {
     float p[3] = {0.0f, 0.0f, mode};
-    spawn_owned_object_via_manager(848, position_x, position_y, facing, layer,
+    spawn_owned_object_via_manager(YukariObjectMelee, position_x, position_y, facing, layer,
                                    p, 3);
     }
 
@@ -199,7 +199,7 @@ __forceinline void Yukari::fan800(double height, bool air)
                     p[0] = static_cast<float>((work_float_2 - 20.0) + 10 * work_short_2 + n - 15.0);
                     p[1] = 10.0f;
                     p[2] = 0.0f;
-                    spawn_offset(800, 82, height, p, 3);
+                    spawn_offset(YukariObjectShotB, 82, height, p, 3);
                 }
                 charge_card_gauge(10); dispatch_character_wave_handle(2); ++work_short_2;
             }
@@ -211,7 +211,7 @@ __forceinline void Yukari::fan800(double height, bool air)
                     p[0] = static_cast<float>((work_float_2 - 20.0) + 10 * work_short_2 + n - 30.0);
                     p[1] = 10.0f;
                     p[2] = 0.0f;
-                    spawn_offset(800, 82, height, p, 3);
+                    spawn_offset(YukariObjectShotB, 82, height, p, 3);
                 }
                 charge_card_gauge(10); dispatch_character_wave_handle(2); ++work_short_2;
             }
@@ -246,16 +246,16 @@ __forceinline void Yukari::fan801(int x, double y, float angle)
             p[1] = 10.0f;
             p[2] = 0.0f;
             p[3] = static_cast<float>(5.0 + n * 5.0);
-            spawn_offset(801, x, y, p, 4);
+            spawn_offset(YukariObjectShotC, x, y, p, 4);
         }
         for (float n = 0.0f; n < 2.0f; n = static_cast<float>(n + 1.0)) {
             p[0] = angle;
             p[1] = -10.0f;
             p[2] = 0.0f;
             p[3] = static_cast<float>(n * 5.0 + 5.0);
-            spawn_offset(801, x, y, p, 4);
+            spawn_offset(YukariObjectShotC, x, y, p, 4);
         }
-        p[0] = angle; p[1] = 0.0f; p[2] = 0.0f; p[3] = 0.0f; spawn_offset(801, x, y, p, 4);
+        p[0] = angle; p[1] = 0.0f; p[2] = 0.0f; p[3] = 0.0f; spawn_offset(YukariObjectShotC, x, y, p, 4);
     }
 
 __forceinline void Yukari::split801(int x, double y)
@@ -266,14 +266,14 @@ __forceinline void Yukari::split801(int x, double y)
             p[1] = 10.0f;
             p[2] = 5.0f;
             p[3] = static_cast<float>(n * 5.0 + 10.0);
-            spawn_offset(801, x, y, p, 4);
+            spawn_offset(YukariObjectShotC, x, y, p, 4);
         }
         for (float n = 0.0f; n < 3.0f; n = static_cast<float>(n + 1.0)) {
             p[0] = 90.0f;
             p[1] = 10.0f;
             p[2] = 6.0f;
             p[3] = static_cast<float>(n * 5.0 + 10.0);
-            spawn_offset(801, x, y, p, 4);
+            spawn_offset(YukariObjectShotC, x, y, p, 4);
         }
     }
 
@@ -287,7 +287,7 @@ __forceinline void Yukari::ground810(unsigned &control, int frame, int x)
             charge_card_gauge(50);
             float p[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(
-                810, static_cast<float>(x * facing + static_cast<double>(position_x)), 0.0f, facing,
+                YukariObjectTamatebako, static_cast<float>(x * facing + static_cast<double>(position_x)), 0.0f, facing,
                 1, p, 3);
             dispatch_character_wave_handle(10);
         }
@@ -304,7 +304,7 @@ __forceinline void Yukari::air810(unsigned &control, int x)
                 charge_card_gauge(50);
                 float p[3] = {0.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(
-                    810, static_cast<float>(x * facing + static_cast<double>(position_x)), 640.0f,
+                    YukariObjectTamatebako, static_cast<float>(x * facing + static_cast<double>(position_x)), 640.0f,
                     facing, 1, p, 3);
                 dispatch_character_wave_handle(10);
             }
@@ -321,7 +321,7 @@ __forceinline void Yukari::ground811(unsigned &control)
             consume_spirit(200, 120);
             charge_card_gauge(50);
             float p[3] = {0.0f, 0.0f, 0.0f};
-            spawn_offset(811, 100, 145.0, p, 3);
+            spawn_offset(YukariObjectItarutokoroSeizan, 100, 145.0, p, 3);
             dispatch_character_wave_handle(17);
         }
     }
@@ -342,7 +342,7 @@ __forceinline void Yukari::ground812(unsigned &control, int x, double y)
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
                 float p[3] = {0.0f, 0.0f, 0.0f};
-                spawn_offset(812, x, y, p, 3);
+                spawn_offset(YukariObjectMiwakuNoEsa, x, y, p, 3);
                 dispatch_character_wave_handle(21);
             }
         }
@@ -350,7 +350,7 @@ __forceinline void Yukari::ground812(unsigned &control, int x, double y)
             consume_spirit(200, 120);
             charge_card_gauge(50);
             float p[3] = {0.0f, 0.0f, 4.0f};
-            spawn_offset(812, x, y, p, 3);
+            spawn_offset(YukariObjectMiwakuNoEsa, x, y, p, 3);
             dispatch_character_wave_handle(21);
         }
     }
@@ -373,18 +373,18 @@ __forceinline void Yukari::air802(float speed, float first_x, float first_square
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             float p[3] = {0.0f, speed, 0.0f};
-            spawn_offset(802, 43, 107.0, p, 3);
+            spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, p, 3);
             p[0] = atan2_degrees(135.0f, first_x);
             float first_speed = static_cast<float>(sqrt_float_value(first_square) / 15.0);
             p[1] = first_speed;
             p[2] = 2.0f;
-            spawn_offset(802, 43, 107.0, p, 3);
-            p[0] = atan2_degrees(-135.0f, first_x); p[1] = first_speed; spawn_offset(802, 43, 107.0, p, 3);
+            spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, p, 3);
+            p[0] = atan2_degrees(-135.0f, first_x); p[1] = first_speed; spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, p, 3);
             p[0] = atan2_degrees(-115.0f, second_x);
             float second_speed = static_cast<float>(sqrt_float_value(second_square) / 15.0);
             p[1] = second_speed;
-            spawn_offset(802, 43, 107.0, p, 3);
-            p[0] = atan2_degrees(115.0f, second_x); p[1] = second_speed; spawn_offset(802, 43, 107.0, p, 3);
+            spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, p, 3);
+            p[0] = atan2_degrees(115.0f, second_x); p[1] = second_speed; spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, p, 3);
         }
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
@@ -415,7 +415,7 @@ __forceinline void Yukari::hold816(unsigned &control, float angle)
             float p[3] = {angle, 15.0f, 0.0f};
             if (skill_levels[5] >= 4)
                 p[2] = 2.0f;
-            spawn_offset(816, 0, 135.0, p, 3);
+            spawn_offset(YukariObjectGensouManjiGasa, 0, 135.0, p, 3);
             center_x = 0.0f;
             center_y = 135.0f;
             dispatch_character_wave_handle(12);
@@ -504,7 +504,7 @@ __forceinline void Yukari::opening825()
 {
     dispatch_character_wave_handle(15);
     float p[3] = {0.0f, 0.0f, 0.0f};
-    spawn_owned_object_via_manager(825, position_x, static_cast<float>(position_y + 100.0), facing,
+    spawn_owned_object_via_manager(YukariObjectGensouKyousouAna, position_x, static_cast<float>(position_y + 100.0), facing,
                                    -1, p, 3);
     }
 
@@ -536,7 +536,7 @@ __forceinline void Yukari::ground825()
                 dispatch_character_wave_handle(16);
                 float p[3] = {0.0f, 0.0f, 1.0f};
                 spawn_owned_object_via_manager(
-                    825, static_cast<float>(70 * facing + static_cast<double>(position_x)),
+                    YukariObjectGensouKyousouAna, static_cast<float>(70 * facing + static_cast<double>(position_x)),
                     static_cast<float>(position_y + 100.0), facing, -1,
                     p, 3);
                 sequence_time = 0;
@@ -592,7 +592,7 @@ __forceinline void Yukari::diving825()
             if (!work_short_0) {
                 dispatch_character_wave_handle(16);
                 float p[3] = {0.0f, 0.0f, 2.0f};
-                spawn_owned_object_via_manager(825, position_x, position_y, facing, -1,
+                spawn_owned_object_via_manager(YukariObjectGensouKyousouAna, position_x, position_y, facing, -1,
                                                p, 3);
                 sequence_time = 0;
                 scale_x = 1.0f;
@@ -611,15 +611,15 @@ __forceinline void Yukari::opening826()
     center_x = 0.0f;
     center_y = 135.0f;
     float p[3] = {0.0f, 0.0f, 1.0f};
-    spawn_owned_object_via_manager(826, position_x, position_y, facing, -1,
+    spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y, facing, -1,
                                    p, 3);
     p[1] = 0.5f;
     p[2] = 4.0f;
-    spawn_owned_object_via_manager(826, position_x, position_y, facing, -1,
+    spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y, facing, -1,
                                    p, 3);
     p[2] = 4.0f;
     p[1] = 0.25f;
-    spawn_owned_object_via_manager(826, position_x, position_y, facing, -1,
+    spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y, facing, -1,
                                    p, 3);
     dispatch_character_wave_handle(1);
     consume_spirit(200, 120);
@@ -629,7 +629,7 @@ __forceinline void Yukari::opening826()
 __forceinline void Yukari::packet826(float mode)
 {
     float p[3] = {0.0f, 0.0f, mode};
-    spawn_owned_object_via_manager(826, position_x, position_y, facing, 1,
+    spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y, facing, 1,
                                    p, 3);
     }
 
@@ -637,14 +637,14 @@ __forceinline void Yukari::launch826(float mode)
 {
     velocity_x = 6.0f;
     float p[3] = {0.0f, 0.5f, 4.0f};
-    spawn_owned_object_via_manager(826, position_x, position_y, facing, -1,
+    spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y, facing, -1,
                                    p, 3);
     p[2] = 4.0f;
     p[1] = 0.25f;
-    spawn_owned_object_via_manager(826, position_x, position_y, facing, -1,
+    spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y, facing, -1,
                                    p, 3);
     p[2] = mode;
-    spawn_owned_object_via_manager(826, position_x, static_cast<float>(position_y - 250.0), facing,
+    spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, static_cast<float>(position_y - 250.0), facing,
                                    1, p, 3);
     dispatch_character_wave_handle(1);
     }
@@ -703,7 +703,7 @@ __forceinline void Yukari::shower856()
             dispatch_character_wave_handle(21); float p[3] = {0.0f, work_float_0, 0.0f};
             double base_y = position_y + 350.0;
             spawn_owned_object_via_manager(
-                856,
+                YukariObjectHikouchuuNest,
                 static_cast<float>(
                     (100.0 - static_cast<double>(static_cast<float>(
                                  static_cast<unsigned>(selector_random_roll(300))))) *
@@ -723,12 +723,12 @@ __forceinline void Yukari::difficulty900(int period, int extra_modulus)
         for (float n = 0.0f; n < 12.0f; n = static_cast<float>(n + 1.0)) {
             p[0] = static_cast<float>(n * 30.0);
             if (work_short_2 % 2 == 0)
-                spawn_owned_object_via_manager(900, position_x,
+                spawn_owned_object_via_manager(YukariStoryObjectDopplerEffect, position_x,
                                                static_cast<float>(100.0 + position_y), facing, 1,
                                                p, 3);
             else
                 spawn_owned_object_via_manager(
-                    900, position_x, static_cast<float>(100.0 + position_y),
+                    YukariStoryObjectDopplerEffect, position_x, static_cast<float>(100.0 + position_y),
                     static_cast<signed char>(-facing), 1, p, 3);
         }
         if (extra_modulus && work_short_2 % extra_modulus == 0) {
@@ -736,11 +736,11 @@ __forceinline void Yukari::difficulty900(int period, int extra_modulus)
             for (float n = 0.0f; n < 12.0f; n = static_cast<float>(n + 1.0)) {
                 p[0] = static_cast<float>(n * 30.0);
                 if (work_short_2 % 4 == 0)
-                    spawn_owned_object_via_manager(900, position_x,
+                    spawn_owned_object_via_manager(YukariStoryObjectDopplerEffect, position_x,
                                                    static_cast<float>(position_y + 100.0), facing,
                                                    1, p, 3);
                 else
-                    spawn_owned_object_via_manager(900, position_x,
+                    spawn_owned_object_via_manager(YukariStoryObjectDopplerEffect, position_x,
                                                    static_cast<float>(position_y + 100.0),
                                                    static_cast<signed char>(-facing), 1,
                                                    p, 3);
@@ -754,15 +754,15 @@ __forceinline void Yukari::opening910()
     center_x = 0.0f;
     center_y = 135.0f;
     float p[3] = {0.0f, 0.0f, 1.0f};
-    spawn_owned_object_via_manager(910, position_x, position_y, facing, -1,
+    spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y, facing, -1,
                                    p, 3);
     p[1] = 0.5f;
     p[2] = 4.0f;
-    spawn_owned_object_via_manager(910, position_x, position_y, facing, -1,
+    spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y, facing, -1,
                                    p, 3);
     p[2] = 4.0f;
     p[1] = 0.25f;
-    spawn_owned_object_via_manager(910, position_x, position_y, facing, -1,
+    spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y, facing, -1,
                                    p, 3);
     dispatch_character_wave_handle(1);
     }
@@ -770,7 +770,7 @@ __forceinline void Yukari::opening910()
 __forceinline void Yukari::packet910(float mode)
 {
     float p[3] = {0.0f, 0.0f, mode};
-    spawn_owned_object_via_manager(910, position_x, position_y, facing, 1,
+    spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y, facing, 1,
                                    p, 3);
     }
 
@@ -778,14 +778,14 @@ __forceinline void Yukari::launch910(float mode, float vx)
 {
     velocity_x = vx;
     float p[3] = {0.0f, 0.5f, 4.0f};
-    spawn_owned_object_via_manager(910, position_x, position_y, facing, -1,
+    spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y, facing, -1,
                                    p, 3);
     p[2] = 4.0f;
     p[1] = 0.25f;
-    spawn_owned_object_via_manager(910, position_x, position_y, facing, -1,
+    spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y, facing, -1,
                                    p, 3);
     p[2] = mode;
-    spawn_owned_object_via_manager(910, position_x, static_cast<float>(position_y - 250.0), facing,
+    spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, static_cast<float>(position_y - 250.0), facing,
                                    1, p, 3);
     dispatch_character_wave_handle(1);
     }
@@ -802,7 +802,7 @@ __forceinline void Yukari::burst910(float *p, int count, double angle, int range
             p[2] = 12.0f;
             double base = position_x + 100.0;
             spawn_owned_object_via_manager(
-                910,
+                YukariStoryObjectSplitEverything,
                 static_cast<float>(
                     base - static_cast<float>(static_cast<unsigned>(selector_random_roll(200)))),
                 attack_state.owner_fighter->position_y, facing, 1,
@@ -1105,7 +1105,7 @@ case FighterGroundDashBack:
         if (sequence_time == 70) {
             float p[3] = {0.0f, 0.0f, 1.0f};
             spawn_owned_object_via_manager(
-                849, static_cast<float>(200 * facing + static_cast<double>(position_x)),
+                YukariObjectFightergrounddashback, static_cast<float>(200 * facing + static_cast<double>(position_x)),
                 static_cast<float>(position_y + 70.0), static_cast<signed char>(-facing), -1,
                 p, 3);
         }
@@ -1119,7 +1119,7 @@ case FighterGroundDashBack:
         else
             dispatch_character_wave_handle(5);
         float p[3] = {0.0f, 0.0f, 0.0f};
-        spawn_owned_object_via_manager(849, position_x, position_y, facing, -1,
+        spawn_owned_object_via_manager(YukariObjectFightergrounddashback, position_x, position_y, facing, -1,
                                        p, 3);
     }
     return;
@@ -1733,7 +1733,7 @@ case FighterShot2B:
     resolve_stage_surface_landing_transition();if(!input_b)work_flag_0=0;
     if (entry(0)) {
         float p[3] = {0.0f, 0.0f, 3.0f};
-        spawn_owned_object_via_manager(800, position_x, position_y, facing, -1,
+        spawn_owned_object_via_manager(YukariObjectShotB, position_x, position_y, facing, -1,
                                        p, 3);
     }
     if (work_short_0 == 1) {
@@ -1746,7 +1746,7 @@ case FighterShot2B:
                 p[1] = 10.0f;
                 p[2] = 1.0f;
                 spawn_owned_object_via_manager(
-                    800, static_cast<float>((20.0 + work_float_1 * 15.0) * facing + position_x),
+                    YukariObjectShotB, static_cast<float>((20.0 + work_float_1 * 15.0) * facing + position_x),
                     static_cast<float>(position_y - 20.0), facing, 1,
                     p, 3);
             }
@@ -1816,7 +1816,7 @@ case FighterAirShot2B:
     }
     if (entry(0)) {
         float p[3] = {0.0f, 0.0f, 3.0f};
-        spawn_owned_object_via_manager(800, position_x, static_cast<float>(position_y + 30.0),
+        spawn_owned_object_via_manager(YukariObjectShotB, position_x, static_cast<float>(position_y + 30.0),
                                        facing, -1, p, 3);
     }
     if(!input_b)work_flag_0=0;
@@ -1831,7 +1831,7 @@ case FighterAirShot2B:
                 p[1] = 10.0f;
                 p[2] = 2.0f;
                 spawn_owned_object_via_manager(
-                    800, static_cast<float>((work_float_1 * 15.0 + 20.0) * facing + position_x),
+                    YukariObjectShotB, static_cast<float>((work_float_1 * 15.0 + 20.0) * facing + position_x),
                     static_cast<float>(position_y + 40.0), facing, 1,
                     p, 3);
             }
@@ -1916,7 +1916,7 @@ case FighterShot2C:
             p[1] = 10.0f;
             p[2] = p[0];
             p[3] = static_cast<float>(n * 5.0 + 10.0);
-            spawn_offset(801, 75, 50.0, p, 4);
+            spawn_offset(YukariObjectShotC, 75, 50.0, p, 4);
         }
     }
     if(sequence_index==1 && sequence_time>20)next_sequence_block();return;
@@ -2064,7 +2064,7 @@ case YukariSkillZenjiYouchou:
         if (skill_levels[1] >= 4)
             melee_invulnerable_time = 5;
         float p[3] = {0.0f, 0.0f, 1.0f};
-        spawn_offset(815, 0, 135.0, p, 3);
+        spawn_offset(YukariObjectZenjiYouchouB, 0, 135.0, p, 3);
         velocity_y = 20.0f;
         acceleration_y = 0.75f;
         dispatch_character_wave_handle(12);
@@ -2086,7 +2086,7 @@ case YukariSkillZenjiYouchou + SkillStrong:
         consume_spirit(200, 120);
         charge_card_gauge(50);
         float p[3] = {0.0f, 0.0f, 0.0f};
-        spawn_offset(815, 0, 135.0, p, 3);
+        spawn_offset(YukariObjectZenjiYouchouB, 0, 135.0, p, 3);
         center_x = 0.0f;
         center_y = 135.0f;
         velocity_x = 20.0f;
@@ -2178,8 +2178,8 @@ case YukariSkillNikutaiBunkaiKi + SkillStrong:
         if(frame_index==1){velocity_x=static_cast<float>(velocity_x+0.5);if(velocity_x>15.0f)velocity_x=15.0f;interval_clear();}}
     if(sequence_index==2)falling826();return;
 
-case YukariSpellShijuuKekkai:simple_spell(850,2,-55,122.0,3,5,150,145.0,50);return;
-case YukariSpellRanYakumo:simple_spell(851,3,0,100.0,3,4,75,135.0,51);return;
+case YukariSpellShijuuKekkai:simple_spell(YukariObjectShijuuKekkai,2,-55,122.0,3,5,150,145.0,50);return;
+case YukariSpellRanYakumo:simple_spell(YukariObjectRanYakumo,3,0,100.0,3,4,75,135.0,51);return;
 case YukariSpellDimensionBoundary:
     resolve_stage_surface_landing_transition();
     publish_texture_state(2, 2);
@@ -2193,20 +2193,20 @@ case YukariSpellDimensionBoundary:
         if(!frame_timer && frame_index==4 && input_horizontal*facing<0){next_sequence_block();return;}
         if (!frame_timer && frame_index == 6) {
             float p[3] = {0.0f, 14.0f, 0.0f};
-            spawn_owned_object_via_manager(852, position_x, 0.0f, facing, 1,
+            spawn_owned_object_via_manager(YukariObjectDimensionBoundary, position_x, 0.0f, facing, 1,
                                            p, 3);
             dispatch_character_wave_handle(56);
         }
     }
     if (sequence_index == 1 && !frame_timer && frame_index == 2) {
         float p[3] = {0.0f, 14.0f, 0.0f};
-        spawn_owned_object_via_manager(852, position_x, 0.0f, static_cast<signed char>(-facing), 1,
+        spawn_owned_object_via_manager(YukariObjectDimensionBoundary, position_x, 0.0f, static_cast<signed char>(-facing), 1,
                                        p, 3);
         dispatch_character_wave_handle(56);
     }
     return;
-case YukariSpellCharmingShijuuKekkai:simple_spell(853,2,-55,122.0,4,5,150,145.0,50);return;
-case YukariSpellChen:simple_spell(854,3,0,100.0,1,4,75,135.0,51);return;
+case YukariSpellCharmingShijuuKekkai:simple_spell(YukariObjectCharmingShijuuKekkai,2,-55,122.0,4,5,150,145.0,50);return;
+case YukariSpellChen:simple_spell(YukariObjectChen,3,0,100.0,1,4,75,135.0,51);return;
 case YukariSpellKyakkanKekkai:
     resolve_stage_surface_landing_transition();
     publish_texture_state(2, 2);
@@ -2220,22 +2220,22 @@ case YukariSpellKyakkanKekkai:
         if (!frame_timer && frame_index == 6) {
             float p[3] = {0.0f, 20.0f, 0.0f};
             spawn_owned_object_via_manager(
-                855, static_cast<float>(100 * facing + static_cast<double>(position_x)),
+                YukariObjectKyakkanKekkai, static_cast<float>(100 * facing + static_cast<double>(position_x)),
                 static_cast<float>(position_y + 115.0), 1, 1, p,
                 3);
             p[0] = 90.0f;
             spawn_owned_object_via_manager(
-                855, static_cast<float>(100 * facing + static_cast<double>(position_x)),
+                YukariObjectKyakkanKekkai, static_cast<float>(100 * facing + static_cast<double>(position_x)),
                 static_cast<float>(position_y + 115.0), 1, 1, p,
                 3);
             p[0] = -90.0f;
             spawn_owned_object_via_manager(
-                855, static_cast<float>(100 * facing + static_cast<double>(position_x)),
+                YukariObjectKyakkanKekkai, static_cast<float>(100 * facing + static_cast<double>(position_x)),
                 static_cast<float>(position_y + 115.0), 1, 1, p,
                 3);
             p[0] = 180.0f;
             spawn_owned_object_via_manager(
-                855, static_cast<float>(100 * facing + static_cast<double>(position_x)),
+                YukariObjectKyakkanKekkai, static_cast<float>(100 * facing + static_cast<double>(position_x)),
                 static_cast<float>(position_y + 115.0), 1, 1, p,
                 3);
             dispatch_character_wave_handle(56);
@@ -2282,7 +2282,7 @@ case YukariSpellAddictiveBait:
     if(work_short_0==1){if(work_short_1%5==0){if(work_short_2<4){dispatch_character_wave_handle(21);float p[3]={0.0f,0.0f,0.0f};
                 if (!work_short_2)
                     spawn_owned_object_via_manager(
-                        857, attack_state.opponent->position_x,
+                        YukariObjectAddictiveBait, attack_state.opponent->position_x,
                         static_cast<float>(attack_state.opponent->position_y + 100.0), facing, 1,
                         p, 3);
                 else {
@@ -2300,7 +2300,7 @@ case YukariSpellAddictiveBait:
                         y = -50.0f;
                     else if (y > 680.0f)
                         y = 680.0f;
-                    spawn_owned_object_via_manager(857, x, y, facing, 1,
+                    spawn_owned_object_via_manager(YukariObjectAddictiveBait, x, y, facing, 1,
                                                    p, 3);
                 }
             }
@@ -2316,7 +2316,7 @@ case YukariSpellAbandonedStation:
             spell_flash(-43, 150.0, 5);
         if (!frame_timer && frame_index == 6) {
             float p[3] = {0.0f, 0.0f, 0.0f};
-            spawn_owned_object_via_manager(865, static_cast<float>(position_x - 150 * facing),
+            spawn_owned_object_via_manager(YukariObjectAbandonedStation, static_cast<float>(position_x - 150 * facing),
                                            200.0f, facing, -2,
                                            p, 3);
             dispatch_character_wave_handle(53);

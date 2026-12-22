@@ -50,7 +50,7 @@ __forceinline bool AliceObject::is_vx_over5() const
 void AliceObject::update_action() {
 float nextY;
 switch(current_action) {
-case 800: {
+case AliceObjectShotBChild: {
 
     if(retire_on_collision5()) return;
     if(sequence_index<=6) {
@@ -59,7 +59,7 @@ case 800: {
             if (attack_state.collision_result != 0) {
                 next_sequence_frame();
                 float packet[3] = {0.0f, 0.0f, static_cast<float>(sequence_index + 7)};
-                spawn_unparented_related_object(800, position_x, position_y, facing, 1,
+                spawn_unparented_related_object(AliceObjectShotBChild, position_x, position_y, facing, 1,
                                                 packet, 3);
                 return;
             }
@@ -71,7 +71,7 @@ case 800: {
     FINISH();
 
 }
-case 801: {
+case AliceObjectShotBA: {
  {
     if(sequence_index<=6) {
         if (owner_character->current_action > FighterLastBeforeHitReaction &&
@@ -139,12 +139,12 @@ case 801: {
                 packet[1] = 12.5f;
                 packet[2] = static_cast<float>(work_short_0 % 7);
                 spawn_unparented_related_object(
-                    800, static_cast<float>(static_cast<double>(20 * facing) + position_x),
+                    AliceObjectShotBChild, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                     static_cast<float>(position_y + 5.0), facing, 1,
                     packet, 3);
                 packet[2] = static_cast<float>(static_cast<double>(work_short_0 % 7) + 7.0);
                 spawn_unparented_related_object(
-                    800, static_cast<float>(static_cast<double>(20 * facing) + position_x),
+                    AliceObjectShotBChild, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                     static_cast<float>(position_y + 5.0), facing, 1,
                     packet, 3);
                 owner_character->dispatch_character_wave_handle(0);
@@ -202,7 +202,7 @@ case 801: {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 9) {
                 float packet[3] = {0.0f, 0.0f, 10.0f};
                 spawn_parented_related_object(
-                    801, static_cast<float>(static_cast<double>(45 * facing) + position_x),
+                    AliceObjectShotBA, static_cast<float>(static_cast<double>(45 * facing) + position_x),
                     static_cast<float>(position_y + 5.0), facing, 1,
                     packet, 3);
             }
@@ -270,7 +270,7 @@ case 801: {
 }
 
 }
-case 802: {
+case AliceObjectShotBB: {
  {
      if (owner_character->current_action > FighterLastBeforeHitReaction &&
          owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 5)
@@ -334,12 +334,12 @@ case 802: {
             packet[1] = 17.5f;
             packet[2] = static_cast<float>(work_short_0 % 7);
             spawn_unparented_related_object(
-                800, static_cast<float>(static_cast<double>(20 * facing) + position_x),
+                AliceObjectShotBChild, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                 static_cast<float>(position_y + 5.0), facing, 1,
                 packet, 3);
             packet[2] = static_cast<float>(static_cast<double>(work_short_0 % 7) + 7.0);
             spawn_unparented_related_object(
-                800, static_cast<float>(static_cast<double>(20 * facing) + position_x),
+                AliceObjectShotBChild, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                 static_cast<float>(position_y + 5.0), facing, 1,
                 packet, 3);
             owner_character->dispatch_character_wave_handle(0);
@@ -379,7 +379,7 @@ case 802: {
 }
 
 }
-case 803: {
+case AliceObjectShot6B: {
  {
      if (owner_character->current_action > FighterLastBeforeHitReaction &&
          owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 4)
@@ -407,12 +407,12 @@ case 803: {
             packet[1] = 30.0f;
             packet[2] = static_cast<float>(work_short_0 % 7);
             spawn_unparented_related_object(
-                804, static_cast<float>(static_cast<double>(20 * facing) + position_x),
+                AliceObjectShot6BChild, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                 static_cast<float>(position_y + 5.0), facing, 1,
                 packet, 3);
             packet[2] += 7.0;
             spawn_unparented_related_object(
-                800, static_cast<float>(static_cast<double>(20 * facing) + position_x),
+                AliceObjectShotBChild, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                 static_cast<float>(position_y + 5.0), facing, 1,
                 packet, 3);
             owner_character->dispatch_character_wave_handle(0);
@@ -446,7 +446,7 @@ case 803: {
 }
 
 }
-case 804: {
+case AliceObjectShot6BChild: {
 
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     if(sequence_index<=6) {
@@ -468,7 +468,7 @@ case 804: {
                     packet[0] = RF(360);
                     packet[1] = static_cast<float>(static_cast<double>(RF(30)) + 10.0);
                     packet[2] = static_cast<float>(sequence_index + 7);
-                    spawn_unparented_related_object(804, position_x, position_y, facing, 1,
+                    spawn_unparented_related_object(AliceObjectShot6BChild, position_x, position_y, facing, 1,
                                                     packet, 3);
                 }
                 return;
@@ -744,7 +744,7 @@ case 807: {
 }
 
 }
-case 810: {
+case AliceObjectNingyouSousou: {
 
     if(sequence_index<=2 && (emit_repeated_effects_for_owner_state(0,1,3) || attack_state.health<=-750)) select_sequence(3);
     if (sequence_index == 0) {
@@ -763,7 +763,7 @@ case 810: {
     if(sequence_index==1) {
         if (sequence_time == 0) {
             float packet[3] = {0.0f, 0.0f, 5.0f};
-            spawn_parented_related_object(810, position_x, position_y, facing, 1,
+            spawn_parented_related_object(AliceObjectNingyouSousou, position_x, position_y, facing, 1,
                                           packet, 3);
         }
         if (sequence_time % 15 == 0)
@@ -836,13 +836,13 @@ case 810: {
     }
     return;
 }
-case 811: {
+case AliceObjectNingyouKisou: {
 
     if(sequence_index==0) {
         if(emit_repeated_effects_for_owner_state(0,1,3) || attack_state.health<=-500) select_sequence(1);
         if (sequence_time == 0) {
             float packet[3] = {0.0f, 0.0f, 3.0f};
-            spawn_parented_related_object(811, position_x, position_y, facing, 1,
+            spawn_parented_related_object(AliceObjectNingyouKisou, position_x, position_y, facing, 1,
                                           packet, 3);
         }
         count_projectile_graze(0);
@@ -925,7 +925,7 @@ case 811: {
     }
     FINISH();
 }
-case 815: {
+case AliceObjectNingyouMusou: {
 
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     switch(sequence_index) {
@@ -937,7 +937,7 @@ case 815: {
             publish_battle_layout_scalar(5.0f);
             next_sequence_block();
             float packet[3] = {0.0f, 0.0f, 2.0f};
-            spawn_unparented_related_object(815, position_x, position_y, facing, 1,
+            spawn_unparented_related_object(AliceObjectNingyouMusou, position_x, position_y, facing, 1,
                                             packet, 3);
             owner_character->dispatch_character_wave_handle(6);
             position_y = stage_surface_height_at_x(this);
@@ -1008,7 +1008,7 @@ case 815: {
     }FINISH();
 
 }
-case 816: {
+case AliceObjectNingyouKasou: {
 
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     switch(sequence_index) {
@@ -1021,7 +1021,7 @@ case 816: {
                 publish_battle_layout_scalar(5.0f);
                 next_sequence_block();
                 float packet[3] = {0.0f, 0.0f, 2.0f};
-                spawn_unparented_related_object(816, position_x, position_y, facing, 1,
+                spawn_unparented_related_object(AliceObjectNingyouKasou, position_x, position_y, facing, 1,
                                                 packet, 3);
                 owner_character->dispatch_character_wave_handle(6);
                 velocity_y = static_cast<float>(-velocity_y * 0.25);
@@ -1034,7 +1034,7 @@ case 816: {
             publish_battle_layout_scalar(5.0f);
             next_sequence_block();
             float packet[3] = {0.0f, 0.0f, 2.0f};
-            spawn_unparented_related_object(816, position_x, position_y, facing, 1,
+            spawn_unparented_related_object(AliceObjectNingyouKasou, position_x, position_y, facing, 1,
                                             packet, 3);
             owner_character->dispatch_character_wave_handle(6);
             velocity_y = static_cast<float>(-velocity_y * 0.25);
@@ -1104,7 +1104,7 @@ case 816: {
         if (sequence_time % 2 == 0) {
             float packet[3] = {0.0f, 0.0f, 2.0f};
             spawn_unparented_related_object(
-                816, position_x, static_cast<float>(50 * sequence_time + position_y), facing, 1,
+                AliceObjectNingyouKasou, position_x, static_cast<float>(50 * sequence_time + position_y), facing, 1,
                 packet, 3);
         }
         if (sequence_time == 4)
@@ -1113,7 +1113,7 @@ case 816: {
     }FINISH();
 
 }
-case 817: {
+case AliceObjectOoedoKarakuriDoll: {
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     switch(sequence_index) {
     case 0: {
@@ -1178,7 +1178,7 @@ case 817: {
             select_sequence(6);
             stage_projection_enabled = 0;
             float packet[3] = {0.0f, 0.0f, 2.0f};
-            spawn_unparented_related_object(817, position_x, position_y, facing, 1,
+            spawn_unparented_related_object(AliceObjectOoedoKarakuriDoll, position_x, position_y, facing, 1,
                                             packet, 3);
             owner_character->dispatch_character_wave_handle(6);
             position_y = stage_surface_height_at_x(this);
@@ -1239,7 +1239,7 @@ case 817: {
         if (sequence_time % 2 == 0) {
             float packet[3] = {0.0f, 0.0f, 2.0f};
             spawn_unparented_related_object(
-                817, position_x, static_cast<float>(50 * sequence_time + position_y), facing, 1,
+                AliceObjectOoedoKarakuriDoll, position_x, static_cast<float>(50 * sequence_time + position_y), facing, 1,
                 packet, 3);
         }
         if (sequence_time == 4)
@@ -1279,7 +1279,7 @@ case 817: {
             select_sequence(6);
             stage_projection_enabled = 0;
             float packet[3] = {0.0f, 0.0f, 2.0f};
-            spawn_unparented_related_object(817, position_x, position_y, facing, 1,
+            spawn_unparented_related_object(AliceObjectOoedoKarakuriDoll, position_x, position_y, facing, 1,
                                             packet, 3);
             owner_character->dispatch_character_wave_handle(6);
             velocity_y = 12.0f;
@@ -1305,7 +1305,7 @@ case 817: {
             select_sequence(6);
             stage_projection_enabled = 0;
             float packet[3] = {0.0f, 0.0f, 2.0f};
-            spawn_unparented_related_object(817, position_x, position_y, facing, 1,
+            spawn_unparented_related_object(AliceObjectOoedoKarakuriDoll, position_x, position_y, facing, 1,
                                             packet, 3);
             owner_character->dispatch_character_wave_handle(6);
             velocity_y = 12.0f;
@@ -1381,7 +1381,7 @@ case 817: {
             select_sequence(6);
             stage_projection_enabled = 0;
             float packet[3] = {0.0f, 0.0f, 2.0f};
-            spawn_unparented_related_object(817, position_x, position_y, facing, 1,
+            spawn_unparented_related_object(AliceObjectOoedoKarakuriDoll, position_x, position_y, facing, 1,
                                             packet, 3);
             owner_character->dispatch_character_wave_handle(6);
             position_y = stage_surface_height_at_x(this);
@@ -1398,7 +1398,7 @@ case 817: {
     }
     }FINISH();
 }
-case 820: {
+case AliceObjectNingyouOkisou: {
 
     attack_state.skill_index = 2;
     if (sequence_index <= 4 &&
@@ -1476,7 +1476,7 @@ case 820: {
     if(sequence_index==6 && update_from_owner_and_target(5)) return;FINISH();
 
 }
-case 821: {
+case AliceObjectNingyouSensou: {
  {
      attack_state.skill_index = 6;
      if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst &&
@@ -1535,7 +1535,7 @@ case 821: {
         owner_character->dispatch_character_wave_handle(12);
         float packet[3] = {0.0f, 0.0f, 4.0f};
         spawn_unparented_related_object(
-            821, static_cast<float>(static_cast<double>(130 * facing) + position_x),
+            AliceObjectNingyouSensou, static_cast<float>(static_cast<double>(130 * facing) + position_x),
             static_cast<float>(position_y + 4.0), facing, draw_layer,
             packet, 3);
     }
@@ -1804,7 +1804,7 @@ case Alice::DOLL_CHAIN_PROJECTILE: {
     }FINISH();
 
 }
-case 830: {
+case AliceObjectSummonOrbitDoll: {
 
     if(sequence_index==0) {
         work_float_0+=work_float_1;work_float_1-=1.5;if(work_float_1<0.0f) work_float_1=0.0f;facing=owner_character->facing;
@@ -2188,7 +2188,7 @@ case 834: {
 }
 
 }
-case 849: {
+case AliceObjectMelee: {
  {
     switch(sequence_index) {
     case 1:case 2:case 3: {
@@ -2216,7 +2216,7 @@ case 849: {
                 work_float_2 = static_cast<float>(static_cast<double>(RF(90)) - 45.0);
                 float packet[3] = {work_float_2, 0.0f, 5.0f};
                 spawn_unparented_related_object(
-                    849,
+                    AliceObjectMelee,
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-work_float_2) *
                                            100.0 * static_cast<double>(facing) +
                                        position_x),
@@ -2295,7 +2295,7 @@ case 849: {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
                 float packet[3] = {0.0f, 0.0f, 9.0f};
                 spawn_unparented_related_object(
-                    849,
+                    AliceObjectMelee,
                     static_cast<float>(
                         (lookup_orientation_cosine_quantized_abs(spawn_params[0]) * 5.0 + 135.0) *
                             static_cast<double>(facing) +
@@ -2442,7 +2442,7 @@ case 849: {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
                 float packet[3] = {0.0f, 0.0f, 9.0f};
                 spawn_unparented_related_object(
-                    849,
+                    AliceObjectMelee,
                     static_cast<float>(
                         (lookup_orientation_cosine_quantized_abs(spawn_params[0]) * 5.0 + 135.0) *
                             static_cast<double>(facing) +
@@ -2522,7 +2522,7 @@ case 849: {
         if (sequence_index == 18) {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
                 float packet[3] = {45.0f, 2.0f, 13.0f};
-                spawn_unparented_related_object(849, position_x, position_y, facing, 1,
+                spawn_unparented_related_object(AliceObjectMelee, position_x, position_y, facing, 1,
                                                 packet, 3);
                 spawn_params[0] = 45.0f;
                 spawn_params[1] = 30.0f;
@@ -2580,7 +2580,7 @@ case 849: {
                 work_float_2 = static_cast<float>(static_cast<double>(RF(90)) - 45.0);
                 float packet[3] = {work_float_2, 0.0f, 5.0f};
                 spawn_unparented_related_object(
-                    849,
+                    AliceObjectMelee,
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-work_float_2) *
                                            100.0 * static_cast<double>(facing) +
                                        position_x),
@@ -2594,7 +2594,7 @@ case 849: {
     case 21:
         if (sequence_time == 0) {
             float packet[3] = {0.0f, 0.0f, 22.0f};
-            spawn_parented_related_object(849, position_x, position_y, facing, 1,
+            spawn_parented_related_object(AliceObjectMelee, position_x, position_y, facing, 1,
                                           packet, 3);
         }
         {
@@ -2658,7 +2658,7 @@ case 849: {
     case 23:
         if (sequence_time == 0) {
             float packet[3] = {0.0f, 0.0f, 22.0f};
-            spawn_parented_related_object(849, position_x, position_y, facing, 1,
+            spawn_parented_related_object(AliceObjectMelee, position_x, position_y, facing, 1,
                                           packet, 3);
         }
         {
@@ -2724,7 +2724,7 @@ case 849: {
         if (sequence_index == 25) {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
                 float packet[3] = {-45.0f, 2.0f, 13.0f};
-                spawn_unparented_related_object(849, position_x, position_y, facing, 1,
+                spawn_unparented_related_object(AliceObjectMelee, position_x, position_y, facing, 1,
                                                 packet, 3);
                 spawn_params[0] = -45.0f;
                 spawn_params[1] = 30.0f;
@@ -2778,7 +2778,7 @@ case 849: {
                 sequence_index == 12) {
                 owner_character->dispatch_indexed_event_member(27);
                 float packet[3] = {spawn_params[0], 3.0f, 13.0f};
-                spawn_unparented_related_object(849, position_x, position_y, facing, 1,
+                spawn_unparented_related_object(AliceObjectMelee, position_x, position_y, facing, 1,
                                                 packet, 3);
             }
         }
@@ -2786,7 +2786,7 @@ case 849: {
 }
 
 }
-case 850: {
+case AliceObjectArtfulSacrifice: {
 
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     if (sequence_index == 0) {
@@ -2796,7 +2796,7 @@ case 850: {
             next_sequence_block();
             float packet[3] = {0.0f, 0.0f, 2.0f};
             position_y = stage_surface_height_at_x(this);
-            spawn_unparented_related_object(850, position_x, position_y, facing, 1,
+            spawn_unparented_related_object(AliceObjectArtfulSacrifice, position_x, position_y, facing, 1,
                                             packet, 3);
             owner_character->dispatch_character_wave_handle(21);
             velocity_y = static_cast<float>(-velocity_y * 0.5);
@@ -2874,7 +2874,7 @@ case 850: {
     }
     FINISH();
 }
-case 851: {
+case AliceObjectLittleLegion: {
 
     if(sequence_index<=1) {
         work_float_0 = facing * work_float_2 + work_float_0;
@@ -2909,7 +2909,7 @@ case 851: {
     if(sequence_index==1) {
         if (sequence_time == 0) {
             float packet[4] = {0.0f, 0.0f, 5.0f, 0.0f};
-            spawn_parented_related_object(851, position_x, position_y, facing, 1,
+            spawn_parented_related_object(AliceObjectLittleLegion, position_x, position_y, facing, 1,
                                           packet, 4);
         }
         count_projectile_graze(0);
@@ -2980,7 +2980,7 @@ case 851: {
     }
     return;
 }
-case 852: {
+case AliceObjectShanghaiDoll: {
  {
     ::Alice *owner = owner_character;
     if (owner->current_action > FighterLastBeforeHitReaction && owner->current_action < FighterStandingGuardFirst && sequence_index <= 3) {
@@ -3023,7 +3023,7 @@ case 852: {
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
             float packet[3] = {0.0f, 0.0f, 5.0f};
             spawn_parented_related_object(
-                852, static_cast<float>(static_cast<double>(60 * facing) + position_x),
+                AliceObjectShanghaiDoll, static_cast<float>(static_cast<double>(60 * facing) + position_x),
                 static_cast<float>(position_y + 5.0), facing, 1,
                 packet, 3);
             owner_character->dispatch_character_wave_handle(23);
@@ -3109,7 +3109,7 @@ case 852: {
             if (sequence_time % 2 == 0) {
                 float packet[3] = {0.0f, 0.0f, 7.0f};
                 spawn_parented_related_object(
-                    852, static_cast<float>(static_cast<double>(RF(960)) * facing + position_x),
+                    AliceObjectShanghaiDoll, static_cast<float>(static_cast<double>(RF(960)) * facing + position_x),
                     position_y, facing, 1, packet, 3);
             }
             if (parent_object) {
@@ -3147,7 +3147,7 @@ case 852: {
 }
 
 }
-case 853: {
+case AliceObjectReturnInanimateness: {
 
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     if (sequence_index == 0) {
@@ -3157,7 +3157,7 @@ case 853: {
             next_sequence_block();
             float packet[3] = {0.0f, 0.0f, 2.0f};
             position_y = stage_surface_height_at_x(this);
-            spawn_unparented_related_object(853, position_x, position_y, facing, 1,
+            spawn_unparented_related_object(AliceObjectReturnInanimateness, position_x, position_y, facing, 1,
                                             packet, 3);
             owner_character->dispatch_character_wave_handle(25);
             velocity_y = static_cast<float>(-velocity_y * 0.5);
@@ -3230,7 +3230,7 @@ case 853: {
         --active;
     return;
 }
-case 854: {
+case AliceObjectDollsWar: {
 
     if(sequence_index<=1) {
         if(spawn_params[3]<=359.0f) {
@@ -3288,7 +3288,7 @@ case 854: {
     if(sequence_index==1) {
         if (sequence_time == 0) {
             float packet[4] = {0.0f, 0.0f, spawn_params[3] < 360.0f ? 5.0f : 6.0f, 0.0f};
-            spawn_parented_related_object(854, position_x, position_y, facing, 1,
+            spawn_parented_related_object(AliceObjectDollsWar, position_x, position_y, facing, 1,
                                           packet, 4);
         }
         count_projectile_graze(0);
@@ -3359,7 +3359,7 @@ case 854: {
     }
     return;
 }
-case 855: {
+case AliceObjectHouraiDoll: {
  {
      if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst &&
          sequence_index <= 3) {
@@ -3410,7 +3410,7 @@ case 855: {
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
             float packet[3] = {0.0f, 0.0f, 5.0f};
             spawn_parented_related_object(
-                855, static_cast<float>(static_cast<double>(60 * facing) + position_x),
+                AliceObjectHouraiDoll, static_cast<float>(static_cast<double>(60 * facing) + position_x),
                 static_cast<float>(position_y + 5.0), facing, 1,
                 packet, 3);
             owner_character->dispatch_character_wave_handle(27);
@@ -3522,7 +3522,7 @@ case 855: {
 }
 
 }
-case 856: {
+case AliceObjectSeekerDolls: {
  {
      if (owner_character->current_action > FighterLastBeforeHitReaction &&
          owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 5)
@@ -3546,7 +3546,7 @@ case 856: {
                     static_cast<double>(-8 * (static_cast<int>(spawn_params[3]) % 4)) + 60.0),
                 0.0f, 8.0f, spawn_params[3]};
             spawn_parented_related_object(
-                856, static_cast<float>(static_cast<double>(20 * facing) + position_x),
+                AliceObjectSeekerDolls, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                 static_cast<float>(position_y + 5.0), facing, 1,
                 packet, 4);
         }
@@ -3636,7 +3636,7 @@ case 856: {
 }
 
 }
-case 857: {
+case AliceObjectHollandDoll: {
 
     if(sequence_index==0 || sequence_index==1) {
         if(owner_character->attack_state.health<=0) {select_sequence(5);return;}
@@ -3651,14 +3651,14 @@ case 857: {
                                        facing));
                 float packet[3] = {0.0f, 0.0f, 3.0f};
                 spawn_parented_related_object(
-                    857, static_cast<float>(static_cast<double>(40 * facing) + position_x),
+                    AliceObjectHollandDoll, static_cast<float>(static_cast<double>(40 * facing) + position_x),
                     static_cast<float>(position_y + 5.0), facing, 1,
                     packet, 3);
                 packet[0] = work_float_0;
                 packet[1] = 0.0f;
                 packet[2] = 2.0f;
                 spawn_parented_related_object(
-                    857, static_cast<float>(static_cast<double>(40 * facing) + position_x),
+                    AliceObjectHollandDoll, static_cast<float>(static_cast<double>(40 * facing) + position_x),
                     static_cast<float>(position_y + 5.0), facing, -1,
                     packet, 3);
             }
@@ -3666,7 +3666,7 @@ case 857: {
                 owner_character->dispatch_character_wave_handle(30);
                 float packet[3] = {static_cast<float>(work_float_0 - 90.0), 0.0f, 2.0f};
                 spawn_parented_related_object(
-                    857, static_cast<float>(static_cast<double>(40 * facing) + position_x),
+                    AliceObjectHollandDoll, static_cast<float>(static_cast<double>(40 * facing) + position_x),
                     static_cast<float>(position_y + 5.0), facing, -1,
                     packet, 3);
             }
@@ -3674,7 +3674,7 @@ case 857: {
                 owner_character->dispatch_character_wave_handle(30);
                 float packet[3] = {static_cast<float>(work_float_0 - 180.0), 0.0f, 2.0f};
                 spawn_parented_related_object(
-                    857, static_cast<float>(static_cast<double>(40 * facing) + position_x),
+                    AliceObjectHollandDoll, static_cast<float>(static_cast<double>(40 * facing) + position_x),
                     static_cast<float>(position_y + 5.0), facing, -1,
                     packet, 3);
             }
@@ -3682,7 +3682,7 @@ case 857: {
                 owner_character->dispatch_character_wave_handle(30);
                 float packet[3] = {static_cast<float>(work_float_0 - 270.0), 0.0f, 2.0f};
                 spawn_parented_related_object(
-                    857, static_cast<float>(static_cast<double>(40 * facing) + position_x),
+                    AliceObjectHollandDoll, static_cast<float>(static_cast<double>(40 * facing) + position_x),
                     static_cast<float>(position_y + 5.0), facing, -1,
                     packet, 3);
             }
@@ -3744,7 +3744,7 @@ case 857: {
             }
             if (sequence_time % 15 == 0) {
                 float packet[3] = {0.0f, 0.0f, 4.0f};
-                spawn_parented_related_object(857, position_x, position_y, facing, 1,
+                spawn_parented_related_object(AliceObjectHollandDoll, position_x, position_y, facing, 1,
                                               packet, 3);
             }
             if (!parent_object)
@@ -3823,7 +3823,7 @@ case 857: {
     }
     return;
 }
-case 858: {
+case AliceObjectFutureBunraku: {
  {
      if (sequence_index != 15 && sequence_index <= 19) {
          if (owner_character->current_action >= FighterHitReactionFirst && owner_character->current_action <= FighterHitReactionLast) {
@@ -3958,7 +3958,7 @@ case 858: {
             work_float_2 = static_cast<float>(static_cast<double>(RF(90)) - 45.0);
             float packet[3] = {work_float_2, 0.0f, 21.0f};
             spawn_unparented_related_object(
-                858,
+                AliceObjectFutureBunraku,
                 static_cast<float>(lookup_orientation_cosine_quantized_abs(-work_float_2) * 100.0 *
                                        static_cast<double>(facing) +
                                    position_x),
@@ -4077,7 +4077,7 @@ case 858: {
             owner_character->dispatch_character_wave_handle(7);
             float packet[3] = {45.0f, 25.0f, 22.0f};
             spawn_unparented_related_object(
-                858, static_cast<float>(static_cast<double>(105 * facing) + position_x),
+                AliceObjectFutureBunraku, static_cast<float>(static_cast<double>(105 * facing) + position_x),
                 static_cast<float>(position_y - 105.0), facing, 1,
                 packet, 3);
             spawn_params[0] = 45.0f;
@@ -4190,7 +4190,7 @@ case 858: {
     case 10: {
         if (sequence_time == 0) {
             float packet[3] = {0.0f, 0.0f, 23.0f};
-            spawn_parented_related_object(858, position_x, position_y, facing, 1,
+            spawn_parented_related_object(AliceObjectFutureBunraku, position_x, position_y, facing, 1,
                                           packet, 3);
         }
         if (sequence_time % 15 == 0)
@@ -4251,12 +4251,12 @@ case 858: {
             packet[1] = 12.5f;
             packet[2] = static_cast<float>(static_cast<double>(work_short_0 % 7) + 26.0);
             spawn_unparented_related_object(
-                858, static_cast<float>(static_cast<double>(20 * facing) + position_x),
+                AliceObjectFutureBunraku, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                 static_cast<float>(position_y + 5.0), facing, 1,
                 packet, 3);
             packet[2] = static_cast<float>(static_cast<double>(work_short_0 % 7) + 7.0);
             spawn_unparented_related_object(
-                800, static_cast<float>(static_cast<double>(20 * facing) + position_x),
+                AliceObjectShotBChild, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                 static_cast<float>(position_y + 5.0), facing, 1,
                 packet, 3);
             owner_character->dispatch_character_wave_handle(0);
@@ -4321,7 +4321,7 @@ case 858: {
             owner_character->dispatch_character_wave_handle(9);
             float packet[3] = {0.0f, 0.0f, 33.0f};
             spawn_parented_related_object(
-                858, static_cast<float>(static_cast<double>(20 * facing) + position_x),
+                AliceObjectFutureBunraku, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                 static_cast<float>(position_y + 5.0), facing, 1,
                 packet, 3);
         }
@@ -4408,7 +4408,7 @@ case 858: {
             if (attack_state.collision_result != 0) {
                 next_sequence_frame();
                 float packet[3] = {0.0f, 0.0f, static_cast<float>(sequence_index + 7)};
-                spawn_unparented_related_object(800, position_x, position_y, facing, 1,
+                spawn_unparented_related_object(AliceObjectShotBChild, position_x, position_y, facing, 1,
                                                 packet, 3);
                 return;
             }
@@ -4474,7 +4474,7 @@ case 858: {
     if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
         float packet[3] = {0.0f, 0.0f, 22.0f};
         spawn_unparented_related_object(
-            858, static_cast<float>(static_cast<double>(40 * facing) + position_x), position_y,
+            AliceObjectFutureBunraku, static_cast<float>(static_cast<double>(40 * facing) + position_x), position_y,
             facing, 1, packet, 3);
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
@@ -4608,7 +4608,7 @@ case Alice::SPELL_COMMANDED_DOLL: {
 }
 
 }
-case 900: {
+case AliceStoryObjectSuicideSquad: {
 
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     switch(sequence_index) {
@@ -4639,7 +4639,7 @@ case 900: {
         if(owner_character->attack_state.health<=0 || attack_state.health<-500) {select_sequence(2);return;}
         if (sequence_time % 3 == 0) {
             float packet[3] = {0.0f, 0.0f, 6.0f};
-            spawn_unparented_related_object(900, position_x, position_y, facing, -1,
+            spawn_unparented_related_object(AliceStoryObjectSuicideSquad, position_x, position_y, facing, -1,
                                             packet, 3);
         }
         if (static_cast<double>(position_y) + velocity_y <= stage_surface_height_at_x(this) ||
@@ -4651,7 +4651,7 @@ case 900: {
             publish_battle_layout_scalar(5.0f);
             next_sequence_block();
             float packet[3] = {0.0f, 0.0f, 3.0f};
-            spawn_unparented_related_object(900, position_x, position_y, facing, 1,
+            spawn_unparented_related_object(AliceStoryObjectSuicideSquad, position_x, position_y, facing, 1,
                                             packet, 3);
             owner_character->dispatch_character_wave_handle(6);
             velocity_y = static_cast<float>(static_cast<double>(RF(5)) + 8.0);
@@ -4766,13 +4766,13 @@ case 900: {
     }FINISH();
 
 }
-case 901: {
+case AliceStoryObjectSoldierOfCross: {
 
     if(sequence_index==0) {
         if(attack_state.health<=-500 || owner_character->attack_state.health<=0) select_sequence(1);
         if (sequence_time == 0) {
             float packet[3] = {0.0f, 0.0f, spawn_params[3] == 0.0f ? 3.0f : 4.0f};
-            spawn_parented_related_object(901, position_x, position_y, facing, 1,
+            spawn_parented_related_object(AliceStoryObjectSoldierOfCross, position_x, position_y, facing, 1,
                                           packet, 3);
         }
         count_projectile_graze(0);
@@ -4864,7 +4864,7 @@ case 901: {
     }FINISH();
 
 }
-case 902: {
+case AliceStoryObjectSoullessFolkDance: {
  {
     short phase=sequence_index;if(phase<=3 && owner_character->attack_state.health<=0) {select_sequence(4);return;}
     switch(phase) {
@@ -4891,7 +4891,7 @@ case 902: {
             work_float_2 = static_cast<float>(static_cast<double>(RF(90)) + spawn_params[0] - 45.0);
             float packet[3] = {work_float_2, 0.0f, 5.0f};
             spawn_unparented_related_object(
-                902,
+                AliceStoryObjectSoullessFolkDance,
                 static_cast<float>(lookup_orientation_cosine_quantized_abs(-work_float_2) * 100.0 *
                                        static_cast<double>(facing) +
                                    position_x),
@@ -4909,7 +4909,7 @@ case 902: {
                 packet[1] = static_cast<float>(RF(60) * static_cast<double>(0.1f) + 7.0);
                 packet[2] = static_cast<float>(work_short_2 % 7);
                 spawn_unparented_related_object(
-                    903,
+                    AliceStoryObjectSoullessFolkDanceChild,
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-work_float_2) *
                                            50.0 * static_cast<double>(facing) +
                                        position_x),
@@ -4929,7 +4929,7 @@ case 902: {
                 packet[1] = static_cast<float>(RF(60) * static_cast<double>(0.1f) + 7.0);
                 packet[2] = static_cast<float>(work_short_2 % 7);
                 spawn_unparented_related_object(
-                    903,
+                    AliceStoryObjectSoullessFolkDanceChild,
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-work_float_2) *
                                            50.0 * static_cast<double>(facing) +
                                        position_x),
@@ -4949,7 +4949,7 @@ case 902: {
                 packet[1] = static_cast<float>(RF(60) * static_cast<double>(0.1f) + 7.0);
                 packet[2] = static_cast<float>(work_short_2 % 7);
                 spawn_unparented_related_object(
-                    903,
+                    AliceStoryObjectSoullessFolkDanceChild,
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-work_float_2) *
                                            50.0 * static_cast<double>(facing) +
                                        position_x),
@@ -4969,7 +4969,7 @@ case 902: {
                 packet[1] = static_cast<float>(RF(60) * static_cast<double>(0.1f) + 7.0);
                 packet[2] = static_cast<float>(work_short_2 % 7);
                 spawn_unparented_related_object(
-                    903,
+                    AliceStoryObjectSoullessFolkDanceChild,
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-work_float_2) *
                                            50.0 * static_cast<double>(facing) +
                                        position_x),
@@ -5034,7 +5034,7 @@ case 902: {
 }
 
 }
-case 903: {
+case AliceStoryObjectSoullessFolkDanceChild: {
  {
     int collision=attack_state.collision_result;if(collision==5) RETIRE();
     if (sequence_index <= 6) {

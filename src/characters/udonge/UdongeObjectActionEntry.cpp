@@ -2,6 +2,7 @@
 #include "UdongeObjectActionEntry.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/udonge/UdongeActions.hpp"
 
 using namespace th105;
 
@@ -43,7 +44,7 @@ void UdongeObject::finalize_action()
     work_short_3 = 0;
     work_short_4 = 0;
     switch (current_action) {
-    case 800: {
+    case UdongeObjectShotB: {
         float payload[3];
         rotation_z = spawn_params[0];
         SELECT();
@@ -52,7 +53,7 @@ void UdongeObject::finalize_action()
             payload[1] = 0;
             payload[2] = 3;
             attack_state.remaining_hits = 1;
-            SPAWN(800, -1, 3);
+            SPAWN(UdongeObjectShotB, -1, 3);
         }
         if (sequence_index == 1) {
             owner_character->dispatch_character_wave_handle(2);
@@ -62,7 +63,7 @@ void UdongeObject::finalize_action()
                 payload[0] = random_float(360);
                 payload[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(15) + 10));
                 payload[2] = 2;
-                UNSPAWN(800, 1, 3);
+                UNSPAWN(UdongeObjectShotB, 1, 3);
             }
         }
         if (sequence_index == 2) {
@@ -75,13 +76,13 @@ void UdongeObject::finalize_action()
             payload[1] = 0;
             payload[2] = 3;
             attack_state.remaining_hits = 0;
-            SPAWN(800, -1, 3);
+            SPAWN(UdongeObjectShotB, -1, 3);
             color_alpha = 128;
         }
         return;
     }
 
-    case 801:
+    case UdongeObjectShotC:
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0 || sequence_index == 7)
@@ -104,11 +105,11 @@ void UdongeObject::finalize_action()
         }
         return;
 
-    case 802:
+    case UdongeObjectShot2C:
         attack_state.remaining_hits = 1;
         return;
 
-    case 810:
+    case UdongeObjectMindExplosion:
         attack_state.skill_index = 0;
         SELECT();
         if (sequence_index == 0) {
@@ -143,7 +144,7 @@ void UdongeObject::finalize_action()
         }
         return;
 
-    case 811:
+    case UdongeObjectMindBending:
         attack_state.skill_index = 4;
         SELECT();
         if (sequence_index == 0) {
@@ -169,7 +170,7 @@ void UdongeObject::finalize_action()
         }
         return;
 
-    case 812:
+    case UdongeObjectMindDropping:
         attack_state.skill_index = 8;
         rotation_z = spawn_params[0];
         SELECT();
@@ -198,7 +199,7 @@ void UdongeObject::finalize_action()
         }
         return;
 
-    case 815: {
+    case UdongeObjectIllusionaryBlast: {
         float payload[3];
         attack_state.skill_index = 1;
         attack_state.remaining_hits = 10;
@@ -210,12 +211,12 @@ void UdongeObject::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 3;
-            SPAWN(815, 1, 3);
+            SPAWN(UdongeObjectIllusionaryBlast, 1, 3);
         }
         return;
     }
 
-    case 816:
+    case UdongeObjectEyesightCleaning:
         attack_state.skill_index = 5;
         rotation_z = spawn_params[0];
         SELECT();
@@ -225,7 +226,7 @@ void UdongeObject::finalize_action()
             attack_state.remaining_hits = 7;
         return;
 
-    case 817:
+    case UdongeObjectRippleVision:
         rotation_y = 60;
         attack_state.skill_index = 9;
         rotation_x = static_cast<signed char>(facing)*spawn_params[0];
@@ -245,11 +246,11 @@ void UdongeObject::finalize_action()
         }
         return;
 
-    case 820:
+    case UdongeObjectFieldUltraRed:
         attack_state.skill_index = 2;
         goto select_skill_sequence;
 
-    case 821:
+    case UdongeObjectFieldUltraViolet:
         attack_state.skill_index = 6;
     select_skill_sequence:
         SELECT();
@@ -259,7 +260,7 @@ void UdongeObject::finalize_action()
         }
         return;
 
-    case 822:
+    case UdongeObjectUnderSenseBreak:
         attack_state.skill_index = 10;
         rotation_z = random_float(360);
         SELECT();
@@ -278,7 +279,7 @@ void UdongeObject::finalize_action()
         }
         return;
 
-    case 825: {
+    case UdongeObjectDisbeliefAspect: {
         float payload[3];
         attack_state.skill_index = 3;
         rotation_z = spawn_params[0];
@@ -295,7 +296,7 @@ void UdongeObject::finalize_action()
             payload[1] = 0;
             payload[2] = 3;
             attack_state.remaining_hits = 1;
-            SPAWN(800, -1, 3);
+            SPAWN(UdongeObjectShotB, -1, 3);
         }
         if (sequence_index == 9)
             attack_state.remaining_hits = 1;
@@ -304,7 +305,7 @@ void UdongeObject::finalize_action()
         return;
     }
 
-    case 826:
+    case UdongeObjectDisorderEye:
         acceleration_y = 0;
         attack_state.skill_index = 7;
         SELECT();
@@ -319,7 +320,7 @@ void UdongeObject::finalize_action()
         rotation_z = -spawn_params[0]*static_cast<signed char>(facing);
         return;
 
-    case 848:
+    case UdongeObjectMeleeA:
         SELECT();
         if (sequence_index <= 2)
             set_sequence_frame(static_cast<short>(spawn_params[1]));
@@ -333,11 +334,11 @@ void UdongeObject::finalize_action()
         }
         return;
 
-    case 849:
+    case UdongeObjectMeleeB:
         SELECT();
         return;
 
-    case 850: {
+    case UdongeObjectCorollaVision: {
         float payload[3];
         rotation_y = 60;
         SELECT();
@@ -347,7 +348,7 @@ void UdongeObject::finalize_action()
             payload[2] = 1;
             for (float n = 0; n < 4; n += 1.0) {
                 payload[0] = n * 90.0;
-                SPAWN(850, 1, 3);
+                SPAWN(UdongeObjectCorollaVision, 1, 3);
             }
         }
         if (sequence_index == 2) {
@@ -357,7 +358,7 @@ void UdongeObject::finalize_action()
         return;
     }
 
-    case 852:
+    case UdongeObjectMindStarmine:
         SELECT();
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
@@ -382,7 +383,7 @@ void UdongeObject::finalize_action()
             rotation_z = random_float(360);
         return;
 
-    case 853: {
+    case UdongeObjectCrownVision: {
         float payload[3];
         rotation_y = 60;
         SELECT();
@@ -391,7 +392,7 @@ void UdongeObject::finalize_action()
             payload[2] = 1;
             payload[0] = 0;
             attack_state.remaining_hits = 1;
-            SPAWN(853, 1, 3);
+            SPAWN(UdongeObjectCrownVision, 1, 3);
         }
         if (sequence_index == 2) {
         input3_scales:
@@ -401,12 +402,12 @@ void UdongeObject::finalize_action()
         return;
     }
 
-    case 855:
+    case UdongeObjectLunaticRedEyes:
         attack_state.remaining_hits = 1;
         SELECT();
         return;
 
-    case 856: {
+    case UdongeObjectDemotivation: {
         float payload[3];
         SELECT();
         if (sequence_index == 0) {
@@ -414,7 +415,7 @@ void UdongeObject::finalize_action()
             payload[1] = 0;
             payload[2] = 2;
             attack_state.remaining_hits = 1;
-            UNSPAWN(856, 1, 3);
+            UNSPAWN(UdongeObjectDemotivation, 1, 3);
         }
         if (sequence_index == 2)
             work_float_0 = 0.3f;
@@ -438,7 +439,7 @@ void UdongeObject::finalize_action()
         return;
     }
 
-    case 857: {
+    case UdongeObjectDiscarder: {
         float payload[3];
         SELECT();
         if (sequence_index == 0) {
@@ -446,12 +447,12 @@ void UdongeObject::finalize_action()
             payload[1] = 0;
             payload[2] = 2;
             attack_state.remaining_hits = 1;
-            UNSPAWN(857, 1, 3);
+            UNSPAWN(UdongeObjectDiscarder, 1, 3);
             for (int n = 0; n < 6; ++n) {
                 payload[0] = random_float(360);
                 payload[1] = 0;
                 payload[2] = 12;
-                UNSPAWN(857, 1, 3);
+                UNSPAWN(UdongeObjectDiscarder, 1, 3);
             }
         }
         if (sequence_index == 2)
@@ -491,7 +492,7 @@ void UdongeObject::finalize_action()
         return;
     }
 
-    case 858:
+    case UdongeObjectGasWeaveBall:
         SELECT();
         switch (sequence_index) {
         case 0:
@@ -514,7 +515,7 @@ void UdongeObject::finalize_action()
         }
         return;
 
-    case 859: {
+    case UdongeObjectKokushiMusouPill: {
         float payload[3];
         SELECT();
         switch (sequence_index) {
@@ -549,16 +550,16 @@ void UdongeObject::finalize_action()
             payload[1] = 0;
             payload[2] = 7;
             attack_state.remaining_hits = 1;
-            UNSPAWN(859, 1, 3);
-            UNSPAWN(859, 1, 3);
-            UNSPAWN(859, 1, 3);
+            UNSPAWN(UdongeObjectKokushiMusouPill, 1, 3);
+            UNSPAWN(UdongeObjectKokushiMusouPill, 1, 3);
+            UNSPAWN(UdongeObjectKokushiMusouPill, 1, 3);
             for (float n = 0; n < 4; ++n) {
                 float const angle = random_float(40)-n * 60.0 - 20.0;
                 for (input_scale = 0; input_scale < 8; ++input_scale) {
                     payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) + static_cast<double>(angle) - 15.0;
                     payload[1] = random_float(6) + input_scale * 7.0 + 12.0;
                     payload[2] = 10;
-                    UNSPAWN(859, 1, 3);
+                    UNSPAWN(UdongeObjectKokushiMusouPill, 1, 3);
                 }
             }
             return;
@@ -581,7 +582,7 @@ void UdongeObject::finalize_action()
         return;
     }
 
-    case 900: {
+    case UdongeStoryObjectObsessioner: {
         float payload[3];
         SELECT();
         if (sequence_index == 0) {
@@ -590,7 +591,7 @@ void UdongeObject::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 5;
-            UNSPAWN(900, 1, 3);
+            UNSPAWN(UdongeStoryObjectObsessioner, 1, 3);
         }
         if (sequence_index == 1)
             scale_y = scale_x = 0.2f;
@@ -637,7 +638,7 @@ void UdongeObject::finalize_action()
                 payload[0] = random_float(360);
                 payload[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(15) + 10));
                 payload[2] = 2;
-                UNSPAWN(800, 1, 3);
+                UNSPAWN(UdongeObjectShotB, 1, 3);
             }
         }
         if (sequence_index == 2) {
@@ -658,7 +659,7 @@ void UdongeObject::finalize_action()
         return;
     }
 
-    case 911:
+    case UdongeStoryObjectBluffBarrageA:
         SELECT();
         if (sequence_index == 0) {
             work_float_1 = -atan2_degrees(
@@ -675,14 +676,14 @@ void UdongeObject::finalize_action()
         }
         return;
 
-    case 912:
+    case UdongeStoryObjectBluffBarrageB:
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0 || sequence_index == 4)
             scale_x = 35;
         return;
 
-    case 920: {
+    case UdongeStoryObjectParallelCross: {
         float payload[3];
         SELECT();
         if (sequence_index == 1) {
@@ -697,11 +698,11 @@ void UdongeObject::finalize_action()
             payload[1] = 0;
             payload[2] = 15;
             attack_state.remaining_hits = 1;
-            UNSPAWN(920, 1, 3);
+            UNSPAWN(UdongeStoryObjectParallelCross, 1, 3);
             payload[0] = rotation_z;
             payload[1] = 0;
             payload[2] = 17;
-            SPAWN(920, -1, 3);
+            SPAWN(UdongeStoryObjectParallelCross, -1, 3);
         }
         if (sequence_index == 15) {
             rotation_z = random_float(360);
@@ -710,7 +711,7 @@ void UdongeObject::finalize_action()
                 payload[0] = random_float(360);
                 payload[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(15) + 10));
                 payload[2] = 16;
-                UNSPAWN(920, 1, 3);
+                UNSPAWN(UdongeStoryObjectParallelCross, 1, 3);
             }
         }
         if (sequence_index == 16) {

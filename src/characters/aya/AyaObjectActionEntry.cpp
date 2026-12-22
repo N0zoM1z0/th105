@@ -2,6 +2,7 @@
 #include "characters/aya/AyaObject.hpp"
 #include "engine/AngleAtan2.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/aya/AyaActions.hpp"
 
 using namespace th105;
 
@@ -44,7 +45,7 @@ void AyaObject::finalize_action()
     float shared_scalar;
 
     switch (current_action) {
-    case 800:
+    case AyaObjectShotB:
         attack_state.remaining_hits = 1;
         scale_x = 2.0f;
         scale_y = 2.0f;
@@ -53,7 +54,7 @@ void AyaObject::finalize_action()
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
 
-    case 801:
+    case AyaObjectShotC:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         select_sequence(static_cast<int>(spawn_params[2]));
@@ -68,12 +69,12 @@ void AyaObject::finalize_action()
         return;
     }
 
-    case 804:
+    case AyaObjectShot6C:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         return;
 
-    case 807: {
+    case AyaObjectShot2B: {
         attack_state.remaining_hits = 1;
         scale_x = 2.0f;
         scale_y = 2.0f;
@@ -85,7 +86,7 @@ void AyaObject::finalize_action()
         return;
     }
 
-    case 810:
+    case AyaObjectShippuusen:
         attack_state.skill_index = 0;
         scale_x = 1.5f;
         attack_state.remaining_hits = 1;
@@ -94,7 +95,7 @@ void AyaObject::finalize_action()
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
 
-    case 811:
+    case AyaObjectReppuusen:
         attack_state.skill_index = 4;
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
@@ -122,15 +123,15 @@ void AyaObject::finalize_action()
         return;
     }
 
-    case 815:
+    case AyaObjectShissoufuubi:
         rotation_z = spawn_params[0];
         return;
 
-    case 816:
+    case AyaObjectShissouYuubi:
         rotation_z = spawn_params[0];
         return;
 
-    case 817: {
+    case AyaObjectTenguNameshi: {
         {
             float *const heading = spawn_params;
             attack_state.skill_index = 9;
@@ -155,7 +156,7 @@ void AyaObject::finalize_action()
             rotation_z = heading[0];
             float payload[3] = {0.0f, 0.0f, 1.0f};
             reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(
-                817,
+                AyaObjectTenguNameshi,
                 position_x,
                 position_y,
                 static_cast<unsigned char>(facing),
@@ -168,7 +169,7 @@ void AyaObject::finalize_action()
         return;
     }
 
-    case 820: {
+    case AyaObjectTenguTachiTsumuji: {
         work_float_0 = 0.5f;
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
@@ -190,7 +191,7 @@ void AyaObject::finalize_action()
         return;
     }
 
-    case 821: {
+    case AyaObjectTenguDownburst: {
         {
             float *const heading = spawn_params;
             attack_state.skill_index = 6;
@@ -218,7 +219,7 @@ void AyaObject::finalize_action()
         return;
     }
 
-    case 822: {
+    case AyaObjectTenguDrum: {
         {
             float *const heading = spawn_params;
             attack_state.skill_index = 10;
@@ -243,7 +244,7 @@ void AyaObject::finalize_action()
             rotation_z = heading[0];
             float payload[3] = {0.0f, 0.0f, 1.0f};
             reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(
-                822,
+                AyaObjectTenguDrum,
                 position_x,
                 position_y,
                 static_cast<unsigned char>(facing),
@@ -256,13 +257,13 @@ void AyaObject::finalize_action()
         return;
     }
 
-    case 825:
+    case AyaObjectAnyaNoTsubute:
         attack_state.skill_index = 3;
         attack_state.remaining_hits = 1;
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
 
-    case 826: {
+    case AyaObjectKamaitachiVeiling: {
         attack_state.skill_index = 7;
         attack_state.remaining_hits = 1;
         if (owner_character->skill_levels[7] == 3)
@@ -272,20 +273,20 @@ void AyaObject::finalize_action()
         goto action826_861_shared;
     }
 
-    case 850:
+    case AyaObjectMomijiSenpuu:
         attack_state.remaining_hits = 1;
         scale_x = 1.0f;
         scale_y = 2.0f;
         velocity_x = 10.0f;
         return;
 
-    case 851:
+    case AyaObjectTensonKourin:
         attack_state.remaining_hits = 1;
         scale_x = 1.2f;
         scale_y = 1.2f;
         return;
 
-    case 852: {
+    case AyaObjectNingenKinsei: {
         attack_state.remaining_hits = 1;
         float scale = unsigned_random_as_float(50) * 0.01f + 1.0f;
         scale_x = scale;
@@ -306,7 +307,7 @@ void AyaObject::finalize_action()
         return;
     }
 
-    case 853: {
+    case AyaObjectTenguMacroburst: {
         work_float_0 = 0.5f;
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0)
@@ -336,14 +337,14 @@ void AyaObject::finalize_action()
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
 
-    case 855:
+    case AyaObjectTenguDouKaifuu:
         attack_state.remaining_hits = 10;
         velocity_x = 30.0f;
         scale_x = 2.0f;
         scale_y = 2.0f;
         return;
 
-    case 856: {
+    case AyaObjectGensouFuubi: {
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 1 || sequence_index == 2 || sequence_index == 3) {
             if (sequence_index == 1) {
@@ -374,7 +375,7 @@ void AyaObject::finalize_action()
         return;
     }
 
-    case 861:
+    case AyaObjectKamaitachiBailing:
         attack_state.remaining_hits = 10;
     action826_861_shared: {
         work_float_0 = 0.3f;
@@ -389,7 +390,7 @@ void AyaObject::finalize_action()
         return;
     }
 
-    case 862: {
+    case AyaObjectSarutahikoGuidance: {
         float *const heading = spawn_params;
         scale_x = 3.0f;
         scale_y = 2.0f;
@@ -398,12 +399,12 @@ void AyaObject::finalize_action()
         return;
     }
 
-    case 900: {
+    case AyaStoryObjectSarutahikoGuidance: {
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
             float payload[3] = {0.0f, 0.0f, 1.0f};
             reinterpret_cast< ::AyaObject *>(this)->spawn_parented_related_object(
-                900,
+                AyaStoryObjectSarutahikoGuidance,
                 position_x,
                 position_y + 100.0f,
                 static_cast<unsigned char>(facing),
@@ -429,7 +430,7 @@ void AyaObject::finalize_action()
         return;
     }
 
-    case 901: {
+    case AyaStoryObjectHyouyouSen: {
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
             rotation_z = spawn_params[0];
@@ -448,14 +449,14 @@ void AyaObject::finalize_action()
         return;
     }
 
-    case 902:
+    case AyaStoryObjectToriiTsumuji:
         attack_state.remaining_hits = 1;
         scale_x = 1.0f;
         scale_y = 2.0f;
         velocity_x = spawn_params[1];
         return;
 
-    case 903: {
+    case AyaStoryObjectGensouFuubi: {
         select_sequence(static_cast<int>(spawn_params[2]));
         short const sequence = sequence_index;
         if (sequence == 1 || sequence == 2 || sequence == 3) {

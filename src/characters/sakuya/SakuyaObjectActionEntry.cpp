@@ -1,6 +1,7 @@
 #include "characters/RosterObjectPools.hpp"
 #include "SakuyaObjectActionEntry.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/sakuya/SakuyaActions.hpp"
 
 using namespace th105;
 
@@ -32,7 +33,7 @@ void SakuyaObject::finalize_action()
     graze_count=0; work_float_4=0.0f; clash_count=0; attack_state.remaining_hits=0;
     work_short_0=0; work_short_1=0; work_short_2=0; work_short_3=0; work_short_4=0;
     switch (current_action) {
-    case 800: {
+    case SakuyaObjectShot6B: {
         float payload[4];
         attack_state.remaining_hits=1; rotation_z=spawn_params[0]; select_requested_sequence(this);
         if (sequence_index<=2) {
@@ -45,7 +46,7 @@ void SakuyaObject::finalize_action()
         }
         return;
     }
-    case 801: {
+    case SakuyaObjectShotCA: {
         float payload[4];
         attack_state.remaining_hits=1; rotation_z=spawn_params[0]; select_requested_sequence(this);
         if (sequence_index<=2) {
@@ -54,11 +55,11 @@ void SakuyaObject::finalize_action()
         }
         return;
     }
-    case 802:
+    case SakuyaObjectShot2C:
         attack_state.remaining_hits=1; rotation_z=spawn_params[0]; select_requested_sequence(this);
         if (sequence_index<=2) set_velocity_polar(spawn_params[0], spawn_params[1]);
         return;
-    case 803: {
+    case SakuyaObjectShotCB: {
         float payload[4];
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
@@ -75,11 +76,11 @@ void SakuyaObject::finalize_action()
     }
     case 804:
         attack_state.remaining_hits=1; rotation_z=spawn_params[0]; select_requested_sequence(this); return;
-    case 805:
+    case SakuyaObjectCloseUpMagicChild:
         attack_state.remaining_hits=1; rotation_z=spawn_params[0]; select_requested_sequence(this); return;
-    case 810:
+    case SakuyaObjectCloseUpMagic:
         rotation_x=0.0f; attack_state.skill_index=0; rotation_y=0.0f; ignores_time_stop=1; select_requested_sequence(this); return;
-    case 811: {
+    case SakuyaObjectBounceNoBounce: {
         float payload[4];
         attack_state.skill_index=1; attack_state.remaining_hits=3; select_requested_sequence(this);
         if (sequence_index==0) {
@@ -89,13 +90,13 @@ void SakuyaObject::finalize_action()
         }
         return;
     }
-    case 812: {
+    case SakuyaObjectMagicStarSword: {
         float payload[4];
         attack_state.skill_index=2; attack_state.remaining_hits=1; rotation_z=spawn_params[0]; select_requested_sequence(this);
         if (sequence_index==0) { payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=1.0f; spawn_entry_child(this, 812, payload, 3); }
         return;
     }
-    case 813:
+    case SakuyaObjectVanishingEverythingB:
         work_float_0=1.0f; attack_state.skill_index=3; ignores_time_stop=1; select_requested_sequence(this);
         if (sequence_index<=5) {
             rotation_z=random_float(90)-45.0;
@@ -111,7 +112,7 @@ void SakuyaObject::finalize_action()
             velocity_y=spawn_params[1]; velocity_x=spawn_params[0];
         }
         return;
-    case 815:
+    case SakuyaObjectPropellingSilver:
         rotation_x=0.0f; attack_state.skill_index=4; rotation_y=0.0f;
         work_short_0=static_cast<short>(static_cast<int>(position_x));
         work_short_1=static_cast<short>(static_cast<int>(position_y));
@@ -120,7 +121,7 @@ void SakuyaObject::finalize_action()
         if (sequence_index==3) work_float_0=0.5f;
         if (sequence_index==4) work_float_0=0.6f;
         return;
-    case 816: {
+    case SakuyaObjectSquareRicochet: {
         float payload[4];
         attack_state.skill_index=5;
         if (owner_character->skill_levels[5]==4) {
@@ -134,12 +135,12 @@ void SakuyaObject::finalize_action()
         }
         return;
     }
-    case 817:
+    case SakuyaObjectRikenNoKen:
         attack_state.skill_index=6;
         attack_state.remaining_hits=1; rotation_z=spawn_params[0]; select_requested_sequence(this);
         if (sequence_index<=2) set_velocity_polar(spawn_params[0], spawn_params[1]);
         return;
-    case 818:
+    case SakuyaObjectPerfectMaidA:
         attack_state.skill_index = 7;
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
@@ -151,11 +152,11 @@ void SakuyaObject::finalize_action()
         }
         if (sequence_index==2) { ignores_time_stop=1; scale_x=1.5f; scale_y=1.5f; }
         return;
-    case 849: ignores_time_stop=1; select_requested_sequence(this); return;
-    case 850:
+    case SakuyaObjectMelee: ignores_time_stop=1; select_requested_sequence(this); return;
+    case SakuyaObjectKillingDoll:
         attack_state.remaining_hits=1; rotation_z=spawn_params[0]; select_requested_sequence(this); return;
     case Sakuya::ALTERNATING_STOP_SCREEN_EFFECT: ignores_time_stop=1; color_alpha=0; select_requested_sequence(this); return;
-    case 852: {
+    case SakuyaObjectInscribeRedSoul: {
         scale_y=scale_x=static_cast<float>(random_float(7)*static_cast<double>(0.1f)+1.0);
         rotation_x=static_cast<unsigned>(selector_random_roll(50))+30.0f+(static_cast<unsigned>(selector_random_roll(100))<50)*180;
         rotation_z=random_float(60); rotation_y=random_float(90)-25.0;
@@ -167,7 +168,7 @@ void SakuyaObject::finalize_action()
         }
         return;
     }
-    case 853: {
+    case SakuyaObjectNightMistMurderer: {
         float payload[4];
         attack_state.remaining_hits=1; rotation_z=spawn_params[0]; select_requested_sequence(this);
         if (sequence_index==1) {
@@ -177,7 +178,7 @@ void SakuyaObject::finalize_action()
         return;
     }
     case Sakuya::CONTINUOUS_STOP_SCREEN_EFFECT: color_alpha=0; ignores_time_stop=1; select_requested_sequence(this); return;
-    case 855:
+    case SakuyaObjectSoulSculpture:
         select_requested_sequence(this);
         if (sequence_index==0) {
             velocity_x=random_float(12);
@@ -196,7 +197,7 @@ void SakuyaObject::finalize_action()
             set_velocity_polar(static_cast<float>(random_float(80)-40.0),60.0f);
         }
         return;
-    case 856: {
+    case SakuyaObjectSilverBound: {
         float payload[4];
         attack_state.remaining_hits=1; select_requested_sequence(this);
         if (sequence_index==0) {
@@ -206,7 +207,7 @@ void SakuyaObject::finalize_action()
         }
         return;
     }
-    case 857: {
+    case SakuyaObjectEternalMeek: {
         float payload[4];
         attack_state.remaining_hits=1; rotation_z=spawn_params[0]; select_requested_sequence(this);
         if (sequence_index==0 || sequence_index==1) {
@@ -226,7 +227,7 @@ void SakuyaObject::finalize_action()
         }
         return;
     }
-    case 858: {
+    case SakuyaObjectLuminesRicochet: {
         float payload[4];
         attack_state.remaining_hits=1; rotation_z=spawn_params[0]; select_requested_sequence(this);
         if (sequence_index==0) {
@@ -236,27 +237,27 @@ void SakuyaObject::finalize_action()
         if (sequence_index==2) {
             payload[0]=0.0f; payload[1]=0.0f; payload[2]=3.0f; payload[3]=0.0f;
             spawn_unparented_related_object(
-                858, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                SakuyaObjectLuminesRicochet, position_x, position_y, static_cast<unsigned char>(facing), 1,
                 payload, 4);
         }
         return;
     }
-    case 859: {
+    case SakuyaObjectStopwatch: {
         float payload[4];
         select_requested_sequence(this);
         if (sequence_index==0) {
             scale_x=0.0f; scale_y=0.0f; color_alpha=128;
             payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=1.0f;
             spawn_parented_related_object(
-                859, position_x, position_y, 1, -1,
+                SakuyaObjectStopwatch, position_x, position_y, 1, -1,
                 payload, 3);
             payload[2] = 2.0f;
             spawn_parented_related_object(
-                859, position_x, position_y, 1, -1,
+                SakuyaObjectStopwatch, position_x, position_y, 1, -1,
                 payload, 3);
             payload[2] = 3.0f;
             spawn_parented_related_object(
-                859, position_x, position_y, 1, -1,
+                SakuyaObjectStopwatch, position_x, position_y, 1, -1,
                 payload, 3);
             set_velocity_polar(spawn_params[0], spawn_params[1]);
         }
@@ -268,7 +269,7 @@ void SakuyaObject::finalize_action()
         if (sequence_index==6) work_float_0=0.9f;
         return;
     }
-    case 900: {
+    case SakuyaStoryObjectSilverBound: {
         float payload[4];
         attack_state.remaining_hits=1; select_requested_sequence(this);
         if (sequence_index==0) {
@@ -278,22 +279,22 @@ void SakuyaObject::finalize_action()
         }
         return;
     }
-    case 901: {
+    case SakuyaStoryObjectStopwatch: {
         float payload[4];
         select_requested_sequence(this);
         if (sequence_index==0) {
             scale_x=0.0f; scale_y=0.0f; color_alpha=128;
             payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=1.0f;
             spawn_parented_related_object(
-                901, position_x, position_y, 1, -1,
+                SakuyaStoryObjectStopwatch, position_x, position_y, 1, -1,
                 payload, 3);
             payload[2] = 2.0f;
             spawn_parented_related_object(
-                901, position_x, position_y, 1, -1,
+                SakuyaStoryObjectStopwatch, position_x, position_y, 1, -1,
                 payload, 3);
             payload[2] = 3.0f;
             spawn_parented_related_object(
-                901, position_x, position_y, 1, -1,
+                SakuyaStoryObjectStopwatch, position_x, position_y, 1, -1,
                 payload, 3);
             set_velocity_polar(spawn_params[0], spawn_params[1]);
         }

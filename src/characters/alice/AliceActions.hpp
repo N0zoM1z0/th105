@@ -66,4 +66,35 @@ enum AliceStoryAction {
     AliceSoullessFolkDancePattern = 730
 };
 
+// Object actions, named after the move that spawns them.
+enum AliceObjectAction {
+    AliceObjectShotBChild = 800,
+    AliceObjectShotBA = 801,
+    AliceObjectShotBB = 802,
+    AliceObjectShot6B = 803,
+    AliceObjectShot6BChild = 804,
+    AliceObjectNingyouSousou = 810,
+    AliceObjectNingyouKisou = 811,
+    AliceObjectNingyouMusou = 815,
+    AliceObjectNingyouKasou = 816,
+    AliceObjectOoedoKarakuriDoll = 817,
+    AliceObjectNingyouOkisou = 820,
+    AliceObjectNingyouSensou = 821,
+    AliceObjectSummonOrbitDoll = 830,
+    AliceObjectMelee = 849,
+    AliceObjectArtfulSacrifice = 850,
+    AliceObjectLittleLegion = 851,
+    AliceObjectShanghaiDoll = 852,
+    AliceObjectReturnInanimateness = 853,
+    AliceObjectDollsWar = 854,
+    AliceObjectHouraiDoll = 855,
+    AliceObjectSeekerDolls = 856,
+    AliceObjectHollandDoll = 857,
+    AliceObjectFutureBunraku = 858,
+    AliceStoryObjectSuicideSquad = 900,
+    AliceStoryObjectSoldierOfCross = 901,
+    AliceStoryObjectSoullessFolkDance = 902,
+    AliceStoryObjectSoullessFolkDanceChild = 903
+};
+
 } // namespace th105

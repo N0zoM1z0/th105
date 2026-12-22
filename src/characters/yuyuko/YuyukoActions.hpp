@@ -63,4 +63,32 @@ enum YuyukoStoryAction {
     YuyukoShishiteDaidanenPattern = 730
 };
 
+// Object actions, named after the move that spawns them.
+enum YuyukoObjectAction {
+    YuyukoObjectShotB = 800,
+    YuyukoObjectShotC = 801,
+    YuyukoObjectKochouYumeNoMaiA = 808,
+    YuyukoObjectKoushiNoRei = 811,
+    YuyukoObjectSphereBloom = 812,
+    YuyukoObjectMishouNoHikari = 815,
+    YuyukoObjectAgehaYari = 816,
+    YuyukoObjectShikkaiHoukou = 820,
+    YuyukoObjectYuureiNoKanmitsu = 821,
+    YuyukoObjectKochouYumeNoMaiB = 825,
+    YuyukoObjectSakasaByoubu = 826,
+    YuyukoObjectMelee = 848,
+    YuyukoObjectGhastlyDream = 850,
+    YuyukoObjectYomotsuHirasaka = 851,
+    YuyukoObjectMujuNoYume = 852,
+    YuyukoObjectKashoNoEimin = 853,
+    YuyukoObjectGensoukyouYomigaeri = 854,
+    YuyukoObjectMujuPromissoryNote = 855,
+    YuyukoObjectChouNoHane = 856,
+    YuyukoObjectAgehaShisou = 857,
+    YuyukoObjectYuugaYuugatou = 858,
+    YuyukoStoryObjectMeikaiMysterySpot = 900,
+    YuyukoStoryObjectChouNoHane = 901,
+    YuyukoStoryObjectChouNoHaneChild = 902
+};
+
 } // namespace th105

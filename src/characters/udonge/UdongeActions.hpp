@@ -62,4 +62,36 @@ enum UdongeStoryAction {
     UdongeParallelCrossPattern = 730
 };
 
+// Object actions, named after the move that spawns them.
+enum UdongeObjectAction {
+    UdongeObjectShotB = 800,
+    UdongeObjectShotC = 801,
+    UdongeObjectShot2C = 802,
+    UdongeObjectMindExplosion = 810,
+    UdongeObjectMindBending = 811,
+    UdongeObjectMindDropping = 812,
+    UdongeObjectIllusionaryBlast = 815,
+    UdongeObjectEyesightCleaning = 816,
+    UdongeObjectRippleVision = 817,
+    UdongeObjectFieldUltraRed = 820,
+    UdongeObjectFieldUltraViolet = 821,
+    UdongeObjectUnderSenseBreak = 822,
+    UdongeObjectDisbeliefAspect = 825,
+    UdongeObjectDisorderEye = 826,
+    UdongeObjectMeleeA = 848,
+    UdongeObjectMeleeB = 849,
+    UdongeObjectCorollaVision = 850,
+    UdongeObjectMindStarmine = 852,
+    UdongeObjectCrownVision = 853,
+    UdongeObjectLunaticRedEyes = 855,
+    UdongeObjectDemotivation = 856,
+    UdongeObjectDiscarder = 857,
+    UdongeObjectGasWeaveBall = 858,
+    UdongeObjectKokushiMusouPill = 859,
+    UdongeStoryObjectObsessioner = 900,
+    UdongeStoryObjectBluffBarrageA = 911,
+    UdongeStoryObjectBluffBarrageB = 912,
+    UdongeStoryObjectParallelCross = 920
+};
+
 } // namespace th105

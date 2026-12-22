@@ -21,7 +21,7 @@ void MarisaObject::update_action() {
     int count;
 switch(current_action) {
 // Native primary800:4BBE37, nested phases0..8 at4C7DF4.
-case 800: {
+case MarisaObjectShotB: {
 
     if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
     if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
@@ -47,12 +47,12 @@ case 800: {
             for (int count = 0; count < 6; ++count) {
                 packet[0] = RF(360);
                 packet[2] = 7.0f;
-                spawn_unparented_related_object(800, position_x, position_y,
+                spawn_unparented_related_object(MarisaObjectShotB, position_x, position_y,
                                                 static_cast<unsigned char>(facing), 1,
                                                 packet, 3);
             }
             packet[2] = 8.0f;
-            spawn_unparented_related_object(800, position_x, position_y,
+            spawn_unparented_related_object(MarisaObjectShotB, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
         }
@@ -63,11 +63,11 @@ case 800: {
         rotation_z += 30.0;
         if (sequence_time == 10) {
             float packet[3] = {0.0f,0.0f,8.0f};
-            SPAWN_OWNED(800,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
+            SPAWN_OWNED(MarisaObjectShotB,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
             for (int count = 0; count < 4; ++count) {
                 packet[0] = RF(360);
                 packet[2] = 7.0f;
-                spawn_unparented_related_object(800, position_x, position_y,
+                spawn_unparented_related_object(MarisaObjectShotB, position_x, position_y,
                                                 static_cast<unsigned char>(facing), 1,
                                                 packet, 3);
             }
@@ -115,7 +115,7 @@ case 800: {
 // Native801:4BC36A; nested phases0..7 at4C7E18.
 
 }
-case 801: {
+case MarisaObjectShotC: {
 
     switch (sequence_index) {
     case 0: {
@@ -129,7 +129,7 @@ case 801: {
         scale_x=scale; scale_y=scale;
         if (sequence_time%7==0) {
             float trail[3]={spawn_params[0],0.0f,2.0f};
-            spawn_unparented_related_object(801, position_x, position_y,
+            spawn_unparented_related_object(MarisaObjectShotC, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             trail, 3);
         }
@@ -144,19 +144,19 @@ case 801: {
             WAVE(3);
             retire();
             float packet[3]={0.0f,0.0f,3.0f};
-            spawn_unparented_related_object(801, position_x, position_y,
+            spawn_unparented_related_object(MarisaObjectShotC, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
             for (int count = 0; count < 12; ++count) {
                 packet[0]=RF(360);
                 packet[1]=static_cast<float>(RF(10)+5.0);
                 packet[2]=5.0f;
-                spawn_unparented_related_object(801, position_x, position_y,
+                spawn_unparented_related_object(MarisaObjectShotC, position_x, position_y,
                                                 static_cast<unsigned char>(facing), 1,
                                                 packet, 3);
             }
             packet[2]=6.0f;
-            spawn_unparented_related_object(801, position_x, position_y,
+            spawn_unparented_related_object(MarisaObjectShotC, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
         }
@@ -172,7 +172,7 @@ case 801: {
         scale_x=scale; scale_y=scale;
         if (sequence_time%4==0) {
             float trail[3]={spawn_params[0],0.0f,2.0f};
-            spawn_unparented_related_object(801, position_x, position_y,
+            spawn_unparented_related_object(MarisaObjectShotC, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             trail, 3);
         }
@@ -187,19 +187,19 @@ case 801: {
             WAVE(3);
             retire();
             float packet[3]={0.0f,0.0f,4.0f};
-            spawn_unparented_related_object(801, position_x, position_y,
+            spawn_unparented_related_object(MarisaObjectShotC, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
             for (int count = 0; count < 12; ++count) {
                 packet[0]=RF(360);
                 packet[1]=static_cast<float>(static_cast<unsigned>(selector_random_roll(15)+5));
                 packet[2]=5.0f;
-                spawn_unparented_related_object(801, position_x, position_y,
+                spawn_unparented_related_object(MarisaObjectShotC, position_x, position_y,
                                                 static_cast<unsigned char>(facing), 1,
                                                 packet, 3);
             }
             packet[2]=7.0f;
-            spawn_unparented_related_object(801, position_x, position_y,
+            spawn_unparented_related_object(MarisaObjectShotC, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
         }
@@ -269,7 +269,7 @@ case 801: {
 // Primary802:4BCD47, five nested phases; owner348 is receiver of465190/45C030.
 
 }
-case 802: {
+case MarisaObjectShot2C: {
 
     if (attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     switch (sequence_index) {
@@ -287,19 +287,19 @@ case 802: {
             retire();
             float packet[3]={0.0f,0.0f,1.0f};
             WAVE(3);
-            SPAWN_OWNED(802,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
+            SPAWN_OWNED(MarisaObjectShot2C,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
             for (count = 0; count < 8; ++count) {
                 packet[0]=static_cast<float>(mt19937_next_u32()%360u);
                 packet[2]=2.0f;
-                SPAWN_OWNED(802,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
+                SPAWN_OWNED(MarisaObjectShot2C,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
             }
             for (count = 0; count < 8; ++count) {
                 packet[0]=static_cast<float>(mt19937_next_u32()%360u);
                 packet[2]=3.0f;
-                SPAWN_OWNED(802,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
+                SPAWN_OWNED(MarisaObjectShot2C,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
             }
             packet[2]=4.0f;
-            SPAWN_OWNED(802,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
+            SPAWN_OWNED(MarisaObjectShot2C,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
             return;
         }
         break;
@@ -350,7 +350,7 @@ case 802: {
     MOVE();FINISH();
 
 }
-case 803: {
+case MarisaObjectShot6C: {
 
     if(sequence_index==0 || sequence_index==1) {
         if(work_short_0%3==0) attack_state.collision_result=0;
@@ -381,7 +381,7 @@ case 803: {
     FINISH();
 
 }
-case 804: {
+case MarisaObjectMeleeA: {
 
     if(sequence_index==0) {
         set_velocity_polar(spawn_params[0],spawn_params[1]);
@@ -411,7 +411,7 @@ case 804: {
     FINISH();
 
 }
-case 810: {
+case MarisaObjectWitchLeyLineA: {
 
     set_velocity_polar(spawn_params[0],spawn_params[1]);
     spawn_params[1]-=0.5;
@@ -423,7 +423,7 @@ case 810: {
     MOVE();FINISH();
 
 }
-case 811: {
+case MarisaObjectRadialStrike: {
 
     switch(sequence_index) {
     case 0:
@@ -436,7 +436,7 @@ case 811: {
                 packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%50u)*static_cast<double>(0.1f)+15.0);
                 packet[2]=5.0f;
                 if(packet[0]<0.0) work_short_0=1;else work_short_0=-1;
-                SPAWN_OWNED(811, static_cast<float>(20 * sequence_time * facing + position_x),
+                SPAWN_OWNED(MarisaObjectRadialStrike, static_cast<float>(20 * sequence_time * facing + position_x),
                             position_y, static_cast<unsigned char>(facing),
                             static_cast<unsigned char>(work_short_0), packet, 3);
             }
@@ -493,7 +493,7 @@ case 811: {
     return;
 
 }
-case 812: {
+case MarisaObjectUpSweep: {
 
     switch(sequence_index) {
     case 1: {
@@ -528,7 +528,7 @@ case 812: {
         float speed=static_cast<float>(RF(150)*static_cast<double>(0.1f));
         packet[1]=static_cast<float>(speed+10.0);
         packet[2]=static_cast<float>(mt19937_next_u32()&3u);
-        spawn_unparented_related_object(810, position_x, position_y,
+        spawn_unparented_related_object(MarisaObjectWitchLeyLineA, position_x, position_y,
                                         static_cast<unsigned char>(facing), 1,
                                         packet, 3);
         if(attack_state.collision_result==th105::CollisionGrazed) {++attack_state.remaining_hits;attack_state.collision_result=0;}
@@ -544,7 +544,7 @@ case 812: {
     return;
 
 }
-case 817: {
+case MarisaObjectStellarMissile: {
 
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     switch(sequence_index) {
@@ -562,7 +562,7 @@ case 817: {
             trail[0]=static_cast<float>(RF(30)-15.0+spawn_params[0]+180.0);
             trail[1]=static_cast<float>(RF(15)+15.0);
             trail[2]=5.0f;
-            spawn_unparented_related_object(817, position_x, position_y,
+            spawn_unparented_related_object(MarisaObjectStellarMissile, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             trail, 3);
         }
@@ -575,11 +575,11 @@ case 817: {
         WAVE(31);
         float packet[3];packet[0]=0.0f;packet[1]=0.0f;
         packet[2]=owner_character->skill_levels[9]>=4?6.0f:1.0f;
-        spawn_unparented_related_object(817, position_x, position_y,
+        spawn_unparented_related_object(MarisaObjectStellarMissile, position_x, position_y,
                                         static_cast<unsigned char>(facing), 1,
                                         packet, 3);
         packet[2]=2.0f;
-        spawn_unparented_related_object(817, position_x, position_y,
+        spawn_unparented_related_object(MarisaObjectStellarMissile, position_x, position_y,
                                         static_cast<unsigned char>(facing), 1,
                                         packet, 3);
         for (count = 0; count < 6; ++count) {
@@ -587,7 +587,9 @@ case 817: {
             packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%50u)*static_cast<double>(0.1f)+15.0);
             packet[2]=5.0f;
             if(packet[0]<0.0) work_short_0=1;else work_short_0=-1;
-            SPAWN_OWNED(820,position_x,position_y,static_cast<unsigned char>(facing),static_cast<unsigned char>(work_short_0),packet,3);
+            SPAWN_OWNED(MarisaObjectGroundStardust, position_x, position_y,
+                        static_cast<unsigned char>(facing),
+                        static_cast<unsigned char>(work_short_0), packet, 3);
         }
         RETIRE();
     }
@@ -630,7 +632,7 @@ case 817: {
     return;
 
 }
-case 820: {
+case MarisaObjectGroundStardust: {
 
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     switch(sequence_index) {
@@ -649,7 +651,7 @@ case 820: {
             trail[0]=static_cast<float>(mt19937_next_u32()%360u);
             trail[1]=5.0f;
             trail[2]=static_cast<float>(mt19937_next_u32()&3u);
-            spawn_unparented_related_object(810, position_x, position_y,
+            spawn_unparented_related_object(MarisaObjectWitchLeyLineA, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             trail, 3);
         }
@@ -662,16 +664,18 @@ case 820: {
             packet[2]=8.0f;
             if(owner_character->skill_levels[2]>=2) packet[2]=9.0f;
             if(owner_character->skill_levels[2]>=4) packet[2]=10.0f;
-            SPAWN_OWNED(820,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
+            SPAWN_OWNED(MarisaObjectGroundStardust,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
             packet[2]=6.0f;
-            SPAWN_OWNED(820,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
+            SPAWN_OWNED(MarisaObjectGroundStardust,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
             WAVE(8);
             for (count = 0; count < 6; ++count) {
                 packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%360u)-180.0);
                 packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%50u)*static_cast<double>(0.1f)+25.0);
                 packet[2]=5.0f;
                 if(packet[0]<0.0) work_short_0=1;else work_short_0=-1;
-                SPAWN_OWNED(820,position_x,position_y,static_cast<unsigned char>(facing),static_cast<unsigned char>(work_short_0),packet,3);
+                SPAWN_OWNED(MarisaObjectGroundStardust, position_x, position_y,
+                            static_cast<unsigned char>(facing),
+                            static_cast<unsigned char>(work_short_0), packet, 3);
             }
             RETIRE();
         }
@@ -682,30 +686,34 @@ case 820: {
         if(sequence_time==5 && owner_character->skill_levels[2]>=1) {
             float packet[3];
             packet[0]=0.0f;packet[1]=0.0f;packet[2]=4.0f;
-            SPAWN_OWNED(820,static_cast<float>(position_x-100.0),position_y,static_cast<unsigned char>(facing),1,packet,3);
+            SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x - 100.0),
+                        position_y, static_cast<unsigned char>(facing), 1, packet, 3);
             packet[2]=6.0f;
-            SPAWN_OWNED(820,static_cast<float>(position_x-100.0),position_y,static_cast<unsigned char>(facing),1,packet,3);
+            SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x - 100.0),
+                        position_y, static_cast<unsigned char>(facing), 1, packet, 3);
             WAVE(8);
             for (count = 0; count < 6; ++count) {
                 packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%360u)-180.0);
                 packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%50u)*static_cast<double>(0.1f)+15.0);
                 packet[2]=5.0f;
                 if(packet[0]<0.0) work_short_0=1;else work_short_0=-1;
-                SPAWN_OWNED(820, static_cast<float>(position_x - 100.0), position_y,
+                SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x - 100.0), position_y,
                             static_cast<unsigned char>(facing),
                             static_cast<unsigned char>(work_short_0), packet, 3);
             }
             packet[0]=0.0f;packet[1]=0.0f;packet[2]=4.0f;
-            SPAWN_OWNED(820,static_cast<float>(position_x+100.0),position_y,static_cast<unsigned char>(facing),1,packet,3);
+            SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x + 100.0),
+                        position_y, static_cast<unsigned char>(facing), 1, packet, 3);
             packet[2]=6.0f;
-            SPAWN_OWNED(820,static_cast<float>(position_x+100.0),position_y,static_cast<unsigned char>(facing),1,packet,3);
+            SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x + 100.0),
+                        position_y, static_cast<unsigned char>(facing), 1, packet, 3);
             WAVE(8);
             for (count = 0; count < 6; ++count) {
                 packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%360u)-180.0);
                 packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%50u)*static_cast<double>(0.1f)+15.0);
                 packet[2]=5.0f;
                 if(packet[0]<0.0) work_short_0=1;else work_short_0=-1;
-                SPAWN_OWNED(820, static_cast<float>(position_x + 100.0), position_y,
+                SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x + 100.0), position_y,
                             static_cast<unsigned char>(facing),
                             static_cast<unsigned char>(work_short_0), packet, 3);
             }
@@ -713,30 +721,34 @@ case 820: {
         if(sequence_time==10 && owner_character->skill_levels[2]>=4) {
             float packet[3];
             packet[0]=0.0f;packet[1]=0.0f;packet[2]=4.0f;
-            SPAWN_OWNED(820,static_cast<float>(position_x-200.0),position_y,static_cast<unsigned char>(facing),1,packet,3);
+            SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x - 200.0),
+                        position_y, static_cast<unsigned char>(facing), 1, packet, 3);
             packet[2]=6.0f;
-            SPAWN_OWNED(820,static_cast<float>(position_x-200.0),position_y,static_cast<unsigned char>(facing),1,packet,3);
+            SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x - 200.0),
+                        position_y, static_cast<unsigned char>(facing), 1, packet, 3);
             WAVE(8);
             for (count = 0; count < 6; ++count) {
                 packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%360u)-180.0);
                 packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%50u)*static_cast<double>(0.1f)+15.0);
                 packet[2]=5.0f;
                 if(packet[0]<0.0) work_short_0=1;else work_short_0=-1;
-                SPAWN_OWNED(820, static_cast<float>(position_x - 200.0), position_y,
+                SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x - 200.0), position_y,
                             static_cast<unsigned char>(facing),
                             static_cast<unsigned char>(work_short_0), packet, 3);
             }
             packet[0]=0.0f;packet[1]=0.0f;packet[2]=4.0f;
-            SPAWN_OWNED(820,static_cast<float>(position_x+200.0),position_y,static_cast<unsigned char>(facing),1,packet,3);
+            SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x + 200.0),
+                        position_y, static_cast<unsigned char>(facing), 1, packet, 3);
             packet[2]=6.0f;
-            SPAWN_OWNED(820,static_cast<float>(position_x+200.0),position_y,static_cast<unsigned char>(facing),1,packet,3);
+            SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x + 200.0),
+                        position_y, static_cast<unsigned char>(facing), 1, packet, 3);
             WAVE(8);
             for (count = 0; count < 6; ++count) {
                 packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%360u)-180.0);
                 packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%50u)*static_cast<double>(0.1f)+15.0);
                 packet[2]=5.0f;
                 if(packet[0]<0.0) work_short_0=1;else work_short_0=-1;
-                SPAWN_OWNED(820, static_cast<float>(position_x + 200.0), position_y,
+                SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x + 200.0), position_y,
                             static_cast<unsigned char>(facing),
                             static_cast<unsigned char>(work_short_0), packet, 3);
             }
@@ -748,12 +760,12 @@ case 820: {
             float packet[3];
             packet[0]=0.0f;packet[1]=0.0f;packet[2]=4.0f;
             SPAWN_OWNED(
-                820,
+                MarisaObjectGroundStardust,
                 static_cast<float>(static_cast<double>(20 * sequence_time * facing) + position_x),
                 position_y, static_cast<unsigned char>(facing), 1, packet, 3);
             packet[2]=6.0f;
             SPAWN_OWNED(
-                820,
+                MarisaObjectGroundStardust,
                 static_cast<float>(static_cast<double>(20 * sequence_time * facing) + position_x),
                 position_y, static_cast<unsigned char>(facing), 1, packet, 3);
             WAVE(8);
@@ -762,17 +774,17 @@ case 820: {
                 packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%50u)*static_cast<double>(0.1f)+15.0);
                 packet[2]=5.0f;
                 if(packet[0]<0.0) work_short_0=1;else work_short_0=-1;
-                SPAWN_OWNED(820,
+                SPAWN_OWNED(MarisaObjectGroundStardust,
                             static_cast<float>(static_cast<double>(20 * sequence_time * facing) +
                                                position_x),
                             position_y, static_cast<unsigned char>(facing),
                             static_cast<unsigned char>(work_short_0), packet, 3);
             }
             packet[0]=0.0f;packet[1]=0.0f;packet[2]=4.0f;
-            SPAWN_OWNED(820, static_cast<float>(position_x - 20 * sequence_time * facing),
+            SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x - 20 * sequence_time * facing),
                         position_y, static_cast<unsigned char>(facing), 1, packet, 3);
             packet[2]=6.0f;
-            SPAWN_OWNED(820, static_cast<float>(position_x - 20 * sequence_time * facing),
+            SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x - 20 * sequence_time * facing),
                         position_y, static_cast<unsigned char>(facing), 1, packet, 3);
             WAVE(1);
             for (count = 0; count < 6; ++count) {
@@ -780,7 +792,7 @@ case 820: {
                 packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%50u)*static_cast<double>(0.1f)+15.0);
                 packet[2]=5.0f;
                 if(packet[0]<0.0) work_short_0=1;else work_short_0=-1;
-                SPAWN_OWNED(820, static_cast<float>(position_x - 20 * sequence_time * facing),
+                SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x - 20 * sequence_time * facing),
                             position_y, static_cast<unsigned char>(facing),
                             static_cast<unsigned char>(work_short_0), packet, 3);
             }
@@ -847,7 +859,7 @@ case 820: {
     return;
 
 }
-case 821: {
+case MarisaObjectDevildomTorchB: {
 
     if(sequence_index==0) {
         if(emit_repeated_effects_for_owner_state(0,3,7)) RETIRE();
@@ -874,7 +886,7 @@ case 821: {
             if(owner_character->skill_levels[6]>=3) packet[1]=13.0f;
             if(owner_character->skill_levels[6]>=4) packet[1]=18.0f;
             spawn_unparented_related_object(
-                821, static_cast<float>(20 * sequence_time * facing + position_x), position_y,
+                MarisaObjectDevildomTorchB, static_cast<float>(20 * sequence_time * facing + position_x), position_y,
                 static_cast<unsigned char>(facing), 1, packet,
                 2);
             ++work_short_0;
@@ -898,7 +910,7 @@ case 821: {
         if(sequence_time%3==0 && sequence_time<20) {
             float packet[1]={6.0f};
             spawn_unparented_related_object(
-                821, static_cast<float>(RF(60) + static_cast<double>(position_x) - 30.0),
+                MarisaObjectDevildomTorchB, static_cast<float>(RF(60) + static_cast<double>(position_x) - 30.0),
                 static_cast<float>(RF(60) + static_cast<double>(position_y) - 30.0),
                 static_cast<unsigned char>(facing), 1, packet,
                 1);
@@ -1080,7 +1092,7 @@ case 822: {
     MOVE();FINISH();
 
 }
-case 825: {
+case MarisaObjectMeteonicDebris: {
 
     switch(sequence_index) {
     case 0:case 1:case 2:case 3: {
@@ -1096,7 +1108,7 @@ case 825: {
         if(position_x>1380.0f || position_x<-100.0 || position_y>1000.0 || position_y<-100.0) RETIRE();
         if(frame_timer<=45 && attack_state.collision_result==0) {MOVE();FINISH();}
         float packet[3]={0.0f,0.0f,7.0f};
-        spawn_unparented_related_object(825, position_x, position_y,
+        spawn_unparented_related_object(MarisaObjectMeteonicDebris, position_x, position_y,
                                         static_cast<unsigned char>(facing), 1,
                                         packet, 3);
         select_sequence(6);
@@ -1105,7 +1117,7 @@ case 825: {
     case 4: {
         if(sequence_time%8!=0) {
             float packet[3]={0.0f,0.0f,5.0f};
-            spawn_parented_related_object(810, position_x, position_y,
+            spawn_parented_related_object(MarisaObjectWitchLeyLineA, position_x, position_y,
                                           static_cast<unsigned char>(facing), 1,
                                           packet, 3);
         }
@@ -1194,13 +1206,13 @@ case 825: {
     FINISH();
 
 }
-case 826: {
+case MarisaObjectNarrowSpark: {
 
     if(sequence_index==0 || sequence_index==1 || sequence_index==6 || sequence_index==7) {
         if(work_short_0%3==0) attack_state.collision_result=0;
         if(work_short_0%6==0) {
             float packet[3]={0.0f,0.0f,3.0f};
-            spawn_parented_related_object(826, position_x, position_y,
+            spawn_parented_related_object(MarisaObjectNarrowSpark, position_x, position_y,
                                           static_cast<unsigned char>(facing), 1,
                                           packet, 3);
         }
@@ -1242,7 +1254,7 @@ case 826: {
     if(sequence_index==4) {
         if(sequence_time%8!=0) {
             float packet[3]={0.0f,0.0f,5.0f};
-            spawn_parented_related_object(826, position_x, position_y,
+            spawn_parented_related_object(MarisaObjectNarrowSpark, position_x, position_y,
                                           static_cast<unsigned char>(facing), 1,
                                           packet, 3);
         }
@@ -1321,7 +1333,7 @@ case 826: {
     FINISH();
 
 }
-case 827: {
+case MarisaObjectGreenSpread: {
 
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     switch(sequence_index) {
@@ -1364,7 +1376,7 @@ case 827: {
             float speed=static_cast<float>(RF(250)*static_cast<double>(0.01f));
             packet[1]=static_cast<float>(speed+10.0);
             packet[2]=5.0f;
-            spawn_unparented_related_object(827, position_x, position_y,
+            spawn_unparented_related_object(MarisaObjectGreenSpread, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
             break;
@@ -1381,15 +1393,15 @@ case 827: {
         if(work_float_0>=180.0) {
             WAVE(35);
             float packet[3]={0.0f,0.0f,1.0f};
-            spawn_unparented_related_object(827, position_x, position_y,
+            spawn_unparented_related_object(MarisaObjectGreenSpread, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
             packet[2]=2.0f;
-            spawn_unparented_related_object(827, position_x, position_y,
+            spawn_unparented_related_object(MarisaObjectGreenSpread, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
             packet[2]=3.0f;
-            spawn_unparented_related_object(827, position_x, stage_surface_height_at_x(this),
+            spawn_unparented_related_object(MarisaObjectGreenSpread, position_x, stage_surface_height_at_x(this),
                                             static_cast<unsigned char>(facing), -1,
                                             packet, 3);
             RETIRE();
@@ -1432,7 +1444,7 @@ case 827: {
     FINISH();
 
 }
-case 848: {
+case MarisaObjectMeleeB: {
 
     switch(sequence_index){case 0: {
 
@@ -1488,7 +1500,7 @@ case 848: {
             float speed = static_cast<float>(RF(10) * static_cast<double>(0.1f));
             packet[1] = static_cast<float>(speed + 1.0);
             packet[2] = 2.0f;
-            spawn_unparented_related_object(848, position_x, position_y,
+            spawn_unparented_related_object(MarisaObjectMeleeB, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
         }
@@ -1496,7 +1508,7 @@ case 848: {
     return;
 
 }
-case 849: {
+case MarisaObjectWitchLeyLineB: {
 
     if(sequence_index==0) {
 
@@ -1534,7 +1546,7 @@ case 849: {
     return;
 
 }
-case 850: {
+case MarisaObjectMasterSpark: {
 
     switch(sequence_index) {
     case 0: {
@@ -1627,7 +1639,7 @@ case 851: {
     FINISH();
 
 }
-case 852: {
+case MarisaObjectFinalSpark: {
 
     if(sequence_index==0) {
         count_projectile_graze(0);
@@ -1672,7 +1684,7 @@ case 852: {
     FINISH();
 
 }
-case 853: {
+case MarisaObjectDragonMeteor: {
 
     if(sequence_index==0) {
         count_projectile_graze(0);
@@ -1726,7 +1738,7 @@ case 853: {
             scale_x=static_cast<float>(1.0-work_float_0);scale_y=scale_x;
             work_float_0*=0.8f;
             float packet[3]={rotation_z,scale_x,11.0f};
-            spawn_unparented_related_object(853, position_x, position_y,
+            spawn_unparented_related_object(MarisaObjectDragonMeteor, position_x, position_y,
                                             static_cast<unsigned char>(facing), -1,
                                             packet, 3);
         } else {
@@ -1835,7 +1847,7 @@ case 856: {
     FINISH();
 
 }
-case 857: {
+case MarisaObjectStardustReverie: {
 
     if(sequence_index==0) {
          position_x=owner_character->position_x;position_y=owner_character->position_y;
@@ -1850,7 +1862,7 @@ case 857: {
     return;
 
 }
-case 858: {
+case MarisaObjectBlazingStar: {
 
     if(sequence_index==1 || sequence_index==2) {velocity_x=-30.0f;velocity_y=9.99f;}
     if(sequence_index==3) {
@@ -1861,7 +1873,7 @@ case 858: {
             packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%80u)-40.0);
             packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%15u)+10.0);
             packet[2]=5.0f;
-            SPAWN_OWNED(858, static_cast<float>(position_x - 83 * facing),
+            SPAWN_OWNED(MarisaObjectBlazingStar, static_cast<float>(position_x - 83 * facing),
                         static_cast<float>(position_y + 77.0),
                         static_cast<unsigned char>(-static_cast<unsigned char>(facing)), 1, packet,
                         3);
@@ -1895,7 +1907,7 @@ case 858: {
     MOVE();FINISH();
 
 }
-case 859: {
+case MarisaObjectMeteonicShower: {
 
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     if(frame_index==0 && sequence_index<4) {
@@ -1904,12 +1916,12 @@ case 859: {
         if(position_x>1380.0f || position_x<-100.0 || position_y>1000.0 || position_y<-100.0) RETIRE();
         if(frame_timer%2==0) {
             float packet[4]={rotation_z,0.0f,static_cast<float>(sequence_index),1.0f};
-            SPAWN_OWNED(859,position_x,position_y,static_cast<unsigned char>(facing),1,packet,4);
+            SPAWN_OWNED(MarisaObjectMeteonicShower,position_x,position_y,static_cast<unsigned char>(facing),1,packet,4);
         }
         if(attack_state.collision_result==th105::CollisionGrazed) {attack_state.collision_result=0;++attack_state.remaining_hits;}
         if(frame_timer>240 || attack_state.collision_result!=0) {
             retire();float packet[4]={rotation_z,0.0f,static_cast<float>(sequence_index),1.0f};
-            SPAWN_OWNED(859,position_x,position_y,static_cast<unsigned char>(facing),1,packet,4);
+            SPAWN_OWNED(MarisaObjectMeteonicShower,position_x,position_y,static_cast<unsigned char>(facing),1,packet,4);
         }
         MOVE();
     }
@@ -1924,7 +1936,7 @@ case 859: {
     FINISH();
 
 }
-case 860: {
+case MarisaObjectLuminousStrike: {
 
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     if(sequence_index==0) {
@@ -1933,7 +1945,7 @@ case 860: {
         if(position_x>1380.0f || position_x<-100.0 || position_y>1060.0f || position_y<-100.0) RETIRE();
         if(sequence_time%10==0) {
             float packet[4]={0.0f,0.0f,1.0f,0.0f};
-            spawn_parented_related_object(860, position_x, position_y,
+            spawn_parented_related_object(MarisaObjectLuminousStrike, position_x, position_y,
                                           static_cast<unsigned char>(facing), 1,
                                           packet, 4);
         }
@@ -1942,7 +1954,7 @@ case 860: {
             retire();WAVE(21);
             for (count = 0; count < 12; ++count) {
                 float packet[4]={0.0f,0.0f,2.0f,0.0f};
-                spawn_unparented_related_object(860, position_x, position_y,
+                spawn_unparented_related_object(MarisaObjectLuminousStrike, position_x, position_y,
                                                 static_cast<unsigned char>(facing), 1,
                                                 packet, 4);
             }
@@ -2240,7 +2252,7 @@ case Marisa::ORBITER_OBJECT: {
     FINISH();
 
 }
-case 869: {
+case MarisaObjectFruitfulMasterSpark: {
 
     switch(sequence_index) {
     case 1:case 3:case 5:
@@ -2267,7 +2279,7 @@ case 869: {
         if(work_short_0!=0) {if(color_alpha>10) color_alpha-=10; else RETIRE();break;}
         if(sequence_time%2==0) {
             float packet[3];packet[0]=RF(360);packet[1]=static_cast<float>(RF(70)*static_cast<double>(0.1f)+10.0);packet[2]=12.0f;
-            spawn_unparented_related_object(920, position_x, position_y,
+            spawn_unparented_related_object(MarisaStoryObjectFruitfulMasterSpark, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
         }
@@ -2314,7 +2326,7 @@ case 869: {
             if(owner_character->sequence_index==4) {
                 float packet[3];packet[0]=rotation_z;select_sequence(5);packet[2]=6.0f;
                 scale_x=4.0f;scale_y=2.0f;work_short_0=0;work_short_1=0;packet[1]=0.0f;
-                spawn_unparented_related_object(869, position_x, position_y,
+                spawn_unparented_related_object(MarisaObjectFruitfulMasterSpark, position_x, position_y,
                                                 static_cast<unsigned char>(facing), 1,
                                                 packet, 3);
                 WAVE(11);
@@ -2338,7 +2350,7 @@ case 869: {
         if(work_short_0!=0) {if(color_alpha>10) color_alpha-=10; else RETIRE();break;}
         if(sequence_time%2==0) {
             float packet[3];packet[0]=RF(360);packet[1]=static_cast<float>(RF(30)*static_cast<double>(0.1f)+2.0);packet[2]=12.0f;
-            spawn_unparented_related_object(869, position_x, position_y,
+            spawn_unparented_related_object(MarisaObjectFruitfulMasterSpark, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
         }
@@ -2362,7 +2374,7 @@ case 869: {
     FINISH();
 
 }
-case 900: {
+case MarisaStoryObjectPolarisUnique: {
 
     switch(sequence_index) {
     case 0:case 1:case 2:case 3: {
@@ -2370,13 +2382,13 @@ case 900: {
         if(sequence_time%5==0) {
             float packet[3];packet[0]=static_cast<float>(static_cast<double>(RF(60))+(spawn_params[0]+150.0));
             packet[1]=static_cast<float>(RF(9)+6.0);packet[2]=static_cast<float>(sequence_index+14.0);
-            spawn_parented_related_object(900, position_x, position_y,
+            spawn_parented_related_object(MarisaStoryObjectPolarisUnique, position_x, position_y,
                                           static_cast<unsigned char>(facing), 1,
                                           packet, 3);
         }
         if(sequence_time%20==0) {
             float packet[3]={0.0f,0.0f,static_cast<float>(sequence_index+8.0)};
-            spawn_parented_related_object(900, position_x, position_y,
+            spawn_parented_related_object(MarisaStoryObjectPolarisUnique, position_x, position_y,
                                           static_cast<unsigned char>(facing), 1,
                                           packet, 3);
         }
@@ -2384,16 +2396,16 @@ case 900: {
         double verticalSquared=square_float_value(position_y-work_float_1);
         if(square_float_value(position_x-work_float_0)+verticalSquared<=10000.0 || attack_state.collision_result!=0) {
             WAVE(3);float packet[3]={0.0f,0.0f,12.0f};
-            spawn_unparented_related_object(900, position_x, position_y,
+            spawn_unparented_related_object(MarisaStoryObjectPolarisUnique, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
             packet[2] = 13.0f;
-            spawn_unparented_related_object(900, position_x, position_y,
+            spawn_unparented_related_object(MarisaStoryObjectPolarisUnique, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
             switch(g_battle_difficulty) {
             case DifficultyNormal: {float index=0.0f;do {packet[0]=static_cast<float>(index*60.0);packet[1]=6.0f;packet[2]=18.0f;
-                    spawn_unparented_related_object(900, position_x, position_y,
+                    spawn_unparented_related_object(MarisaStoryObjectPolarisUnique, position_x, position_y,
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
                     index += 1.0;
@@ -2401,7 +2413,7 @@ case 900: {
                 break;
             }
             case DifficultyHard: {float index=0.0f;do {packet[0]=static_cast<float>(index*36.0);packet[1]=6.0f;packet[2]=18.0f;
-                    spawn_unparented_related_object(900, position_x, position_y,
+                    spawn_unparented_related_object(MarisaStoryObjectPolarisUnique, position_x, position_y,
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
                     index += 1.0;
@@ -2409,7 +2421,7 @@ case 900: {
                 break;
             }
             case DifficultyLunatic: {float index=0.0f;do {packet[0]=static_cast<float>(index*22.5);packet[1]=6.0f;packet[2]=18.0f;
-                    spawn_unparented_related_object(900, position_x, position_y,
+                    spawn_unparented_related_object(MarisaStoryObjectPolarisUnique, position_x, position_y,
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
                     index += 1.0;
@@ -2450,14 +2462,14 @@ case 900: {
     case 18:
         if(owner_character->attack_state.health<=0 || attack_state.remaining_hits<=0) {
             float packet[3] = {0.0f, 0.0f, 4.0f};
-            spawn_parented_related_object(900, position_x, position_y,
+            spawn_parented_related_object(MarisaStoryObjectPolarisUnique, position_x, position_y,
                                           static_cast<unsigned char>(facing), 1,
                                           packet, 3);
             RETIRE();
         }
         if(sequence_time%20==0) {
             float packet[3] = {0.0f, 0.0f, 10.0f};
-            spawn_parented_related_object(900, position_x, position_y,
+            spawn_parented_related_object(MarisaStoryObjectPolarisUnique, position_x, position_y,
                                           static_cast<unsigned char>(facing), 1,
                                           packet, 3);
         }
@@ -2467,18 +2479,18 @@ case 900: {
     FINISH();
 
 }
-case 901: {
+case MarisaStoryObjectOrrerysUniverse: {
 
     switch(sequence_index) {
     case 0:case 1:case 2:case 3:case 4:case 5: {
 
         if(owner_character->attack_state.health<=0) {
             float packet[3] = {0.0f, 0.0f, 6.0f};
-            spawn_unparented_related_object(901, position_x, position_y,
+            spawn_unparented_related_object(MarisaStoryObjectOrrerysUniverse, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
             packet[2] = 7.0f;
-            spawn_unparented_related_object(901, position_x, position_y,
+            spawn_unparented_related_object(MarisaStoryObjectOrrerysUniverse, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
             RETIRE();
@@ -2496,15 +2508,15 @@ case 901: {
                                                       static_cast<double>(facing)));
                 packet[1] = 7.0f;
                 packet[2] = 8.0f;
-                spawn_unparented_related_object(901, position_x, position_y,
+                spawn_unparented_related_object(MarisaStoryObjectOrrerysUniverse, position_x, position_y,
                                                 static_cast<unsigned char>(facing), 1,
                                                 packet, 3);
                 packet[2] = 9.0f;
-                spawn_unparented_related_object(901, position_x, position_y,
+                spawn_unparented_related_object(MarisaStoryObjectOrrerysUniverse, position_x, position_y,
                                                 static_cast<unsigned char>(facing), 1,
                                                 packet, 3);
                 packet[2] = 10.0f;
-                spawn_unparented_related_object(901, position_x, position_y,
+                spawn_unparented_related_object(MarisaStoryObjectOrrerysUniverse, position_x, position_y,
                                                 static_cast<unsigned char>(facing), 1,
                                                 packet, 3);
             }
@@ -2512,11 +2524,11 @@ case 901: {
             if(owner_character->sequence_index==6 && owner_character->work_short_4==1 && sequence_time%5==0) {
                 ++work_short_0;WAVE(0);
                 float packet[3]={spawn_params[0]+owner_character->work_float_0,4.0f,static_cast<float>((work_short_0%4)+11.0)};
-                spawn_parented_related_object(901, position_x, position_y,
+                spawn_parented_related_object(MarisaStoryObjectOrrerysUniverse, position_x, position_y,
                                               static_cast<unsigned char>(facing), 1,
                                               packet, 3);
                 packet[2] = 9.0f;
-                spawn_unparented_related_object(901, position_x, position_y,
+                spawn_unparented_related_object(MarisaStoryObjectOrrerysUniverse, position_x, position_y,
                                                 static_cast<unsigned char>(facing), 1,
                                                 packet, 3);
             }
@@ -2524,11 +2536,11 @@ case 901: {
             if(owner_character->sequence_index==7 && owner_character->work_short_4==1 && work_short_0==0) {
                 work_short_0=1;if(sequence_index==0) WAVE(10);
                 float packet[3]={spawn_params[0]+owner_character->work_float_0,0.0f,19.0f};
-                spawn_parented_related_object(901, position_x, position_y,
+                spawn_parented_related_object(MarisaStoryObjectOrrerysUniverse, position_x, position_y,
                                               static_cast<unsigned char>(facing), 1,
                                               packet, 3);
                 packet[2] = 21.0f;
-                spawn_parented_related_object(901, position_x, position_y,
+                spawn_parented_related_object(MarisaStoryObjectOrrerysUniverse, position_x, position_y,
                                               static_cast<unsigned char>(facing), 1,
                                               packet, 3);
             }
@@ -2556,11 +2568,11 @@ case 901: {
             if(position_x>1380.0f || position_x<-100.0 || position_y>1060.0f || position_y<-100.0) RETIRE();break;
         }
         float packet[3] = {0.0f, 0.0f, 9.0f};
-        spawn_unparented_related_object(901, position_x, position_y,
+        spawn_unparented_related_object(MarisaStoryObjectOrrerysUniverse, position_x, position_y,
                                         static_cast<unsigned char>(facing), 1,
                                         packet, 3);
         packet[2] = 10.0f;
-        spawn_unparented_related_object(901, position_x, position_y,
+        spawn_unparented_related_object(MarisaStoryObjectOrrerysUniverse, position_x, position_y,
                                         static_cast<unsigned char>(facing), 1,
                                         packet, 3);
         RETIRE();
@@ -2569,7 +2581,7 @@ case 901: {
         rotation_z=work_float_0+rotation_z;count_projectile_graze(1);
         if(owner_character->attack_state.health<=0 || attack_state.remaining_hits<=0) {
             float packet[3];packet[0]=rotation_z;packet[1]=0.0f;packet[2]=static_cast<float>(sequence_index+4.0);
-            spawn_unparented_related_object(901, position_x, position_y,
+            spawn_unparented_related_object(MarisaStoryObjectOrrerysUniverse, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
             RETIRE();
@@ -2640,7 +2652,7 @@ case 901: {
     FINISH();
 
 }
-case 920: {
+case MarisaStoryObjectFruitfulMasterSpark: {
 
     switch(sequence_index) {
     case 1:case 3:case 5:
@@ -2667,7 +2679,7 @@ case 920: {
         if(work_short_0!=0) {if(color_alpha>10) color_alpha-=10; else RETIRE();break;}
         if(sequence_time%2==0) {
             float packet[3];packet[0]=RF(360);packet[1]=static_cast<float>(RF(70)*static_cast<double>(0.1f)+10.0);packet[2]=12.0f;
-            spawn_unparented_related_object(920, position_x, position_y,
+            spawn_unparented_related_object(MarisaStoryObjectFruitfulMasterSpark, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
         }
@@ -2675,7 +2687,7 @@ case 920: {
             double center=spawn_params[0]+180.0+60.0;float packet[4];
             packet[0]=static_cast<float>(center-static_cast<double>(RF(120)));packet[1]=static_cast<float>(RF(13)+12.0);packet[2]=RF(4);
             packet[3]=static_cast<float>(RF(60)*static_cast<double>(0.1f)-3.0);
-            spawn_unparented_related_object(921, position_x, position_y,
+            spawn_unparented_related_object(MarisaStoryObjectFruitfulMasterSparkChild, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 4);
         }
@@ -2683,7 +2695,7 @@ case 920: {
             double center=spawn_params[0]+180.0+40.0;float packet[4];
             packet[0]=static_cast<float>(center-static_cast<double>(RF(80)));packet[1]=static_cast<float>(RF(13)+12.0);packet[2]=RF(4);
             packet[3]=static_cast<float>(RF(60)*static_cast<double>(0.1f)-3.0);
-            spawn_unparented_related_object(921, position_x, position_y,
+            spawn_unparented_related_object(MarisaStoryObjectFruitfulMasterSparkChild, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 4);
         }
@@ -2743,7 +2755,7 @@ case 920: {
                 case DifficultyEasy:select_sequence(1);packet[2]=2.0f;scale_x=10.0f;scale_y=1.0f;break;
                 }
                 work_short_0=0;work_short_1=0;packet[1]=0.0f;
-                spawn_unparented_related_object(920, position_x, position_y,
+                spawn_unparented_related_object(MarisaStoryObjectFruitfulMasterSpark, position_x, position_y,
                                                 static_cast<unsigned char>(facing), 1,
                                                 packet, 3);
                 WAVE(11);
@@ -2772,7 +2784,7 @@ case 920: {
         if(work_short_0!=0) {if(color_alpha>10) color_alpha-=10; else RETIRE();break;}
         if(sequence_time%2==0) {
             float packet[3];packet[0]=RF(360);packet[1]=static_cast<float>(RF(30)*static_cast<double>(0.1f)+2.0);packet[2]=12.0f;
-            spawn_unparented_related_object(920, position_x, position_y,
+            spawn_unparented_related_object(MarisaStoryObjectFruitfulMasterSpark, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
         }
@@ -2797,7 +2809,7 @@ case 920: {
     FINISH();
 
 }
-case 921: {
+case MarisaStoryObjectFruitfulMasterSparkChild: {
 
     rotation_z=spawn_params[3]+rotation_z;
     if(frame_index==0) {

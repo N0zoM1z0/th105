@@ -193,7 +193,7 @@ void Udonge::dispatch_input()
                 if (current_action == FighterAttackAAA) {
                     float parameters[3] = {0.0f, static_cast<float>(frame_index), 2.0f};
                     spawn_owned_object_via_manager(
-                        848, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        UdongeObjectMeleeA, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         parameters, 3);
                     set_action(FighterAttackAAAA);
                     reset_input_snapshot();
@@ -203,7 +203,7 @@ void Udonge::dispatch_input()
                 if (current_action == FighterAttackAA) {
                     float parameters[3] = {0.0f, static_cast<float>(frame_index), 1.0f};
                     spawn_owned_object_via_manager(
-                        848, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        UdongeObjectMeleeA, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         parameters, 3);
                     set_action(FighterAttackAAA);
                     reset_input_snapshot();

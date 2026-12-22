@@ -66,4 +66,36 @@ enum SuikaStoryAction {
     SuikaMillionOniPattern = 750
 };
 
+// Object actions, named after the move that spawns them.
+enum SuikaObjectAction {
+    SuikaObjectShotB = 800,
+    SuikaObjectShotC = 801,
+    SuikaObjectSuikiA = 808,
+    SuikaObjectYoukiMitsu = 810,
+    SuikaObjectJireiMitsu = 811,
+    SuikaObjectYoukiSo = 812,
+    SuikaObjectSuikiB = 813,
+    SuikaObjectGanKiDama = 815,
+    SuikaObjectJireiSo = 816,
+    SuikaObjectEnmu = 817,
+    SuikaObjectSoki = 818,
+    SuikaObjectHiOni = 821,
+    SuikaObjectMelee = 848,
+    SuikaObjectTogakushiyamaNage = 850,
+    SuikaObjectKibakuNoJutsu = 851,
+    SuikaObjectMissingPower = 852,
+    SuikaObjectTajikaraNage = 853,
+    SuikaObjectSpiritDrainGrab = 854,
+    SuikaStoryObjectMissingPurplePowerA = 855,
+    SuikaObjectUnshuuMusan = 856,
+    SuikaObjectRinkaJutsu = 857,
+    SuikaObjectOoeyamaMinagoroshi = 858,
+    SuikaStoryObjectOniDeepBreathA = 900,
+    SuikaStoryObjectOniDeepBreathB = 901,
+    SuikaStoryObjectActiveJirei = 910,
+    SuikaStoryObjectMissingPurplePowerB = 920,
+    SuikaStoryObjectMissingPurplePowerC = 921,
+    SuikaStoryObjectMouMouMeiMu = 930
+};
+
 } // namespace th105

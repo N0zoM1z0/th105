@@ -63,4 +63,32 @@ enum PatchouliStoryAction {
     PatchouliSunshineReflectorPattern = 730
 };
 
+// Object actions, named after the move that spawns them.
+enum PatchouliObjectAction {
+    PatchouliObjectShot4B = 800,
+    PatchouliObjectShotC = 801,
+    PatchouliObjectSummerRed = 810,
+    PatchouliObjectSummerFlame = 811,
+    PatchouliObjectWinterElement = 815,
+    PatchouliObjectCondensedBubble = 816,
+    PatchouliObjectAttackAAAA = 819,
+    PatchouliObjectSpringWind = 820,
+    PatchouliObjectFlashOfSpring = 821,
+    PatchouliObjectAutumnEdge = 825,
+    PatchouliObjectAutumnBlade = 826,
+    PatchouliObjectDoyouSpear = 830,
+    PatchouliObjectEmeraldCity = 831,
+    PatchouliObjectMelee = 848,
+    PatchouliObjectStElmoPillarA = 850,
+    PatchouliObjectNoachianDeluge = 851,
+    PatchouliObjectElementalHarvester = 852,
+    PatchouliObjectRoyalFlare = 853,
+    PatchouliObjectSilentSelene = 854,
+    PatchouliObjectJellyfishPrincess = 856,
+    PatchouliObjectSatelliteHimawari = 857,
+    PatchouliObjectPhotosynthesis = 860,
+    PatchouliObjectStElmoPillarB = 890,
+    PatchouliObjectJellyfishPrincessChild = 910
+};
+
 } // namespace th105

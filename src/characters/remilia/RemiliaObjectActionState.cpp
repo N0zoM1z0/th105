@@ -41,7 +41,7 @@ namespace th105 {
             payload[0] = rotation_z;                                                \
             payload[1] = 0;                                                         \
             payload[2] = 1;                                                         \
-            SPAWN(821, 1, 3);                                                       \
+            SPAWN(RemiliaObjectDemonLordWalkB, 1, 3);                                                       \
         }                                                                           \
         MOVE();                                                                     \
         rotation_z = spawn_params[0];                                               \
@@ -55,7 +55,7 @@ __forceinline static float random_float(int n) {
 
 void RemiliaObject::update_action() {
     switch (current_action) {
-    case 800: {
+    case RemiliaObjectShotB: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered ||
             OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0)) {
             retire();
@@ -70,13 +70,13 @@ void RemiliaObject::update_action() {
                 for (int n = 0; n < 3; ++n) {
                     payload[0] = random_float(360);
                     payload[1] = random_float(5) + 10.0;
-                    SPAWN(800, 1, 3);
+                    SPAWN(RemiliaObjectShotB, 1, 3);
                 }
                 payload[2] = 3;
                 for (int n = 0; n < 3; ++n) {
                     payload[0] = random_float(360);
                     payload[1] = random_float(10) + 5.0;
-                    SPAWN(800, 1, 3);
+                    SPAWN(RemiliaObjectShotB, 1, 3);
                 }
                 return;
             }
@@ -101,7 +101,7 @@ void RemiliaObject::update_action() {
         return;
     }
 
-    case 801: {
+    case RemiliaObjectShotC: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         if (sequence_index == 0) {
             if (emit_repeated_effects_for_owner_state(0, 2, 2)) { retire(); return; }
@@ -130,7 +130,7 @@ void RemiliaObject::update_action() {
                 payload[0] = 0;
                 payload[1] = 0;
                 payload[2] = 1;
-                SPAWN(801, 1, 3);
+                SPAWN(RemiliaObjectShotC, 1, 3);
                 retire();
                 return;
             }
@@ -156,7 +156,7 @@ void RemiliaObject::update_action() {
         return;
     }
 
-    case 810:
+    case RemiliaObjectDemonLordWalkA:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         if (sequence_index == 0) {
             spawn_params[1] *= D(0.9f);
@@ -171,7 +171,7 @@ void RemiliaObject::update_action() {
         if (advance_frame_and_dispatch()) retire();
         return;
 
-    case 811:
+    case RemiliaObjectVampireClaw:
         if (owner_character->current_action != RemiliaSkillVampireClaw &&
             owner_character->current_action != RemiliaSkillVampireClaw + SkillStrong) {
             retire();
@@ -269,7 +269,7 @@ void RemiliaObject::update_action() {
         return;
     }
 
-    case 816: {
+    case RemiliaObjectChainGang: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         switch (sequence_index) {
         case 0:
@@ -308,17 +308,17 @@ void RemiliaObject::update_action() {
                 payload[3] = spawn_params[3] + 1.0;
                 if (sequence_index == 1) {
                     payload[2] = 2;
-                    SPAWN_AT(816,
+                    SPAWN_AT(RemiliaObjectChainGang,
                         static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 28.0 * facing + position_x),
                         static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 28.0 + position_y), 1, 4);
                 } else {
                     payload[2] = 1;
-                    SPAWN_AT(816,
+                    SPAWN_AT(RemiliaObjectChainGang,
                         static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 28.0 * facing + position_x),
                         static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 28.0 + position_y), 1, 4);
                 }
                 payload[2] = 3;
-                SPAWN_AT(816,
+                SPAWN_AT(RemiliaObjectChainGang,
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 28.0 * facing + position_x),
                     static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 28.0 + position_y), 1, 4);
                 next_sequence_frame();
@@ -329,7 +329,7 @@ void RemiliaObject::update_action() {
                 payload[1] = 0;
                 payload[2] = 4;
                 payload[3] = 0;
-                SPAWN_AT(816,
+                SPAWN_AT(RemiliaObjectChainGang,
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 28.0 * facing + position_x),
                     static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 28.0 + position_y), 1, 4);
                 owner_character->dispatch_character_wave_handle(17);
@@ -397,7 +397,7 @@ void RemiliaObject::update_action() {
         if (advance_frame_and_dispatch()) retire();
         return;
 
-    case 820:
+    case RemiliaObjectDemonLordCradle:
         switch (sequence_index) {
         case 0:
             if (owner_character->current_action != RemiliaSkillDemonLordCradle) { retire(); return; }
@@ -419,7 +419,7 @@ void RemiliaObject::update_action() {
         if (advance_frame_and_dispatch()) retire();
         return;
 
-    case 821:
+    case RemiliaObjectDemonLordWalkB:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         if (sequence_index == 0) ACTIVE_821(10);
         if (sequence_index == 1) {
@@ -447,7 +447,7 @@ void RemiliaObject::update_action() {
         if (advance_frame_and_dispatch()) retire();
         return;
 
-    case 825:
+    case RemiliaObjectDemonLordArrow:
         if (sequence_index == 0) {
             if ((owner_character->current_action != RemiliaSkillDemonLordArrow &&
                  owner_character->current_action != RemiliaSkillDemonLordArrow + SkillStrong) ||
@@ -460,7 +460,7 @@ void RemiliaObject::update_action() {
         if (advance_frame_and_dispatch()) retire();
         return;
 
-    case 826: {
+    case RemiliaObjectSealingFear: {
         if (OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0) ||
             attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
@@ -523,7 +523,7 @@ void RemiliaObject::update_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 5;
-            SPAWN_AT(826,
+            SPAWN_AT(RemiliaObjectSealingFear,
                      static_cast<float>(
                          static_cast<float>(static_cast<unsigned>(selector_random_roll(40))) +
                          position_x - 20.0),
@@ -550,7 +550,7 @@ void RemiliaObject::update_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 7;
-            SPAWN_AT(826,
+            SPAWN_AT(RemiliaObjectSealingFear,
                      static_cast<float>(
                          static_cast<float>(static_cast<unsigned>(selector_random_roll(40))) +
                          position_x - 20.0),
@@ -579,7 +579,7 @@ void RemiliaObject::update_action() {
         return;
     }
 
-    case 848:
+    case RemiliaObjectMelee:
         switch (sequence_index) {
         case 0:
             position_relative_to_owner_offsets(0, 0);
@@ -612,7 +612,7 @@ void RemiliaObject::update_action() {
         retire();
         return;
 
-    case 850:
+    case RemiliaObjectRedNightlessCastle:
         if (attack_state.collision_result == th105::CollisionGrazed) {
             ++graze_count;
             ++attack_state.remaining_hits;
@@ -635,7 +635,7 @@ void RemiliaObject::update_action() {
         if (advance_frame_and_dispatch()) retire();
         return;
 
-    case 851:
+    case RemiliaObjectHeartBreak:
         switch (sequence_index) {
         case 0:
         case 1:
@@ -656,7 +656,7 @@ void RemiliaObject::update_action() {
             payload[0] = angle;
             payload[1] = 5;
             payload[2] = 3;
-            SPAWN(851, 1, 3);
+            SPAWN(RemiliaObjectHeartBreak, 1, 3);
             break;
         }
         case 3:
@@ -686,7 +686,7 @@ void RemiliaObject::update_action() {
         retire();
         return;
 
-    case 852:
+    case RemiliaObjectDemonKingCradle:
         switch (sequence_index) {
         case 0:
             if (color_alpha < 10) { retire(); return; }
@@ -716,7 +716,7 @@ void RemiliaObject::update_action() {
         if (advance_frame_and_dispatch()) retire();
         return;
 
-    case 853:
+    case RemiliaObjectScarletDevil:
         if (attack_state.collision_result == th105::CollisionGrazed) {
             ++graze_count;
             ++attack_state.remaining_hits;
@@ -770,7 +770,7 @@ void RemiliaObject::update_action() {
         if (advance_frame_and_dispatch()) retire();
         return;
 
-    case 854:
+    case RemiliaObjectSpearTheGungnir:
         switch (sequence_index) {
         case 0:
         case 1:
@@ -796,7 +796,7 @@ void RemiliaObject::update_action() {
             payload[0] = angle;
             payload[1] = 5;
             payload[2] = 3;
-            SPAWN(854, 1, 3);
+            SPAWN(RemiliaObjectSpearTheGungnir, 1, 3);
             if (sequence_time % 2 == 0) {
                 double const y = position_y;
                 if (stage_surface_height_at_x(this) <= y) {
@@ -807,7 +807,7 @@ void RemiliaObject::update_action() {
                         ground_payload[1] = 0;
                         ground_payload[2] = 7;
                         spawn_unparented_related_object(
-                            854, position_x, stage_surface_height_at_x(this), facing, 1,
+                            RemiliaObjectSpearTheGungnir, position_x, stage_surface_height_at_x(this), facing, 1,
                             ground_payload, 3);
                     }
                 }
@@ -869,7 +869,7 @@ void RemiliaObject::update_action() {
         retire();
         return;
 
-    case 855:
+    case RemiliaObjectDraculaCradle:
         switch (sequence_index) {
         case 0:
             if (color_alpha < 10) { retire(); return; }
@@ -905,7 +905,7 @@ void RemiliaObject::update_action() {
         if (advance_frame_and_dispatch()) retire();
         return;
 
-    case 856:
+    case RemiliaObjectBadLadyScramble:
         switch (sequence_index) {
         case 0:
             if (color_alpha < 10) { retire(); return; }
@@ -945,7 +945,7 @@ void RemiliaObject::update_action() {
         if (advance_frame_and_dispatch()) retire();
         return;
 
-    case 857: {
+    case RemiliaObjectMiserableFate: {
         switch (sequence_index) {
         case 0:
             if (owner_character->current_action != RemiliaSpellMiserableFate || owner_character->sequence_index >= 2) {
@@ -979,17 +979,17 @@ void RemiliaObject::update_action() {
                 payload[3] = spawn_params[3] + 1.0;
                 if (sequence_index == 1) {
                     payload[2] = 2;
-                    SPAWN_AT(857,
+                    SPAWN_AT(RemiliaObjectMiserableFate,
                         static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 28.0 * facing + position_x),
                         static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 28.0 + position_y), 1, 4);
                 } else {
                     payload[2] = 1;
-                    SPAWN_AT(857,
+                    SPAWN_AT(RemiliaObjectMiserableFate,
                         static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 28.0 * facing + position_x),
                         static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 28.0 + position_y), 1, 4);
                 }
                 payload[2] = 3;
-                SPAWN_AT(857,
+                SPAWN_AT(RemiliaObjectMiserableFate,
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 28.0 * facing + position_x),
                     static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 28.0 + position_y), 1, 4);
                 next_sequence_frame();
@@ -1000,7 +1000,7 @@ void RemiliaObject::update_action() {
                 payload[1] = 0;
                 payload[2] = 4;
                 payload[3] = 0;
-                SPAWN_AT(857,
+                SPAWN_AT(RemiliaObjectMiserableFate,
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 28.0 * facing + position_x),
                     static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 28.0 + position_y), 1, 4);
                 owner_character->dispatch_character_wave_handle(17);
@@ -1029,7 +1029,7 @@ void RemiliaObject::update_action() {
         return;
     }
 
-    case 900: {
+    case RemiliaStoryObjectMiserableFate: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         switch (sequence_index) {
         case 0:
@@ -1068,17 +1068,17 @@ void RemiliaObject::update_action() {
                 payload[3] = spawn_params[3] + 1.0;
                 if (sequence_index == 1) {
                     payload[2] = 2;
-                    SPAWN_AT(900,
+                    SPAWN_AT(RemiliaStoryObjectMiserableFate,
                         static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 28.0 * facing + position_x),
                         static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 28.0 + position_y), 1, 4);
                 } else {
                     payload[2] = 1;
-                    SPAWN_AT(900,
+                    SPAWN_AT(RemiliaStoryObjectMiserableFate,
                         static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 28.0 * facing + position_x),
                         static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 28.0 + position_y), 1, 4);
                 }
                 payload[2] = 3;
-                SPAWN_AT(900,
+                SPAWN_AT(RemiliaStoryObjectMiserableFate,
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 28.0 * facing + position_x),
                     static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 28.0 + position_y), 1, 4);
                 next_sequence_frame();
@@ -1089,7 +1089,7 @@ void RemiliaObject::update_action() {
                 payload[1] = 0;
                 payload[2] = 4;
                 payload[3] = 0;
-                SPAWN_AT(900,
+                SPAWN_AT(RemiliaStoryObjectMiserableFate,
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 28.0 * facing + position_x),
                     static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 28.0 + position_y), 1, 4);
                 owner_character->dispatch_character_wave_handle(17);
@@ -1118,7 +1118,7 @@ void RemiliaObject::update_action() {
         return;
     }
 
-    case 901: {
+    case RemiliaStoryObjectBombardNight: {
         if (OUTSIDE(1380.0f, -100.0, 1360.0f, -100.0) ||
             attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
@@ -1190,7 +1190,7 @@ void RemiliaObject::update_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 5;
-            SPAWN_AT(901,
+            SPAWN_AT(RemiliaStoryObjectBombardNight,
                      static_cast<float>(
                          static_cast<float>(static_cast<unsigned>(selector_random_roll(40))) +
                          position_x - 20.0),
@@ -1240,7 +1240,7 @@ void RemiliaObject::update_action() {
                 payload[0] = rotation_z;
                 payload[1] = 0;
                 payload[2] = 8;
-                SPAWN(901, 1, 3);
+                SPAWN(RemiliaStoryObjectBombardNight, 1, 3);
             }
             if (attack_state.collision_result != 0) { retire(); return; }
             position_x += facing * velocity_x;
@@ -1272,7 +1272,7 @@ void RemiliaObject::update_action() {
         return;
     }
 
-    case 902:
+    case RemiliaStoryObjectVampireSwoop:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         switch (sequence_index) {
         case 0:
@@ -1281,7 +1281,7 @@ void RemiliaObject::update_action() {
                 payload[0] = 0;
                 payload[1] = 0;
                 payload[2] = 4;
-                SPAWN(902, 1, 3);
+                SPAWN(RemiliaStoryObjectVampireSwoop, 1, 3);
                 retire();
                 return;
             }
@@ -1302,7 +1302,7 @@ void RemiliaObject::update_action() {
                 payload[0] = 0;
                 payload[1] = 0;
                 payload[2] = 4;
-                SPAWN(902, 1, 3);
+                SPAWN(RemiliaStoryObjectVampireSwoop, 1, 3);
                 retire();
                 return;
             }
@@ -1353,7 +1353,7 @@ void RemiliaObject::update_action() {
                 payload[0] = 0;
                 payload[1] = 0;
                 payload[2] = 4;
-                SPAWN(902, 1, 3);
+                SPAWN(RemiliaStoryObjectVampireSwoop, 1, 3);
                 retire();
                 return;
             }

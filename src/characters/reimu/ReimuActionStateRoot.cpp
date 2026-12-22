@@ -1543,7 +1543,7 @@ reimu_action_300_320_event_gate:
             if (frame_timer == 0 && frame_index == 4) {
                 dispatch_indexed_event_member(28);
                 const float parameters[3] = {0.0f, 0.0f, 1.0f};
-                spawn_owned_object_via_manager(848,
+                spawn_owned_object_via_manager(ReimuObjectMelee,
                     static_cast<float>(static_cast<float>(facing * 130) + position_x),
                     static_cast<float>(position_y + 80.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -1555,7 +1555,7 @@ reimu_action_300_320_event_gate:
             if (frame_timer == 0 && frame_index == 1) {
                 dispatch_indexed_event_member(28);
                 const float parameters[3] = {0.0f, 0.0f, 1.0f};
-                spawn_owned_object_via_manager(848,
+                spawn_owned_object_via_manager(ReimuObjectMelee,
                     static_cast<float>(static_cast<float>(facing * 130) + position_x),
                     static_cast<float>(position_y + 80.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -1688,7 +1688,7 @@ reimu_action_300_320_event_gate:
                 && frame_index == 1 && frame_timer == 0) {
             dispatch_indexed_event_member(27);
             const float parameters[3] = {0.0f, 0.0f, 3.0f};
-            spawn_owned_object_via_manager(848,
+            spawn_owned_object_via_manager(ReimuObjectMelee,
                 static_cast<float>(static_cast<float>(facing * 150) + position_x),
                 static_cast<float>(position_y + 65.0),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -1734,7 +1734,7 @@ reimu_action_300_320_event_gate:
             if (frame_timer == 0 && frame_index == 4) {
                 dispatch_indexed_event_member(29);
                 const float parameters[3] = {0.0f, 0.0f, 5.0f};
-                spawn_owned_object_via_manager(848, position_x, position_y,
+                spawn_owned_object_via_manager(ReimuObjectMelee, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, parameters, 3);
             }
             if (sequence_index == 1 && sequence_time > 10)
@@ -1861,7 +1861,7 @@ reimu_action_320_advance:
                     float parameters[3] = {
                         static_cast<float>((work_short_1 - 2) * 5 + work_short_2), 15.0f, 0.0f};
                     charge_card_gauge(10);
-                    spawn_owned_object_via_manager(800,
+                    spawn_owned_object_via_manager(ReimuObjectShotB,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -1883,7 +1883,7 @@ reimu_action_320_advance:
                             AnimationObjectBase::selector_random_range(0, 30) + work_short_2 - 15);
                         parameters[1] = static_cast<float>(
                             15 - AnimationObjectBase::selector_random_range(0, 5));
-                        spawn_owned_object_via_manager(800,
+                        spawn_owned_object_via_manager(ReimuObjectShotB,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
                             static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -1963,7 +1963,7 @@ reimu_action_320_advance:
                     const double y_offset = 158.0;
                     float parameters[3] = {
                         static_cast<float>((work_short_1 - 2) * 5 + work_short_2), 15.0f, 0.0f};
-                    spawn_owned_object_via_manager(800,
+                    spawn_owned_object_via_manager(ReimuObjectShotB,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -1985,7 +1985,7 @@ reimu_action_320_advance:
                             AnimationObjectBase::selector_random_range(0, 30) + work_short_2 - 15);
                         parameters[1] = static_cast<float>(
                             15 - AnimationObjectBase::selector_random_range(0, 5));
-                        spawn_owned_object_via_manager(800,
+                        spawn_owned_object_via_manager(ReimuObjectShotB,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
                             static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -2067,11 +2067,11 @@ reimu_action_320_advance:
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(30);
             float parameters[3] = {0.0f, 0.0f, 0.0f};
-            spawn_owned_object_via_manager(807,
+            spawn_owned_object_via_manager(ReimuObjectShot2B,
                 static_cast<float>(static_cast<float>(facing * 94) + position_x),
                 position_y, static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[2] = 1.0f;
-            spawn_owned_object_via_manager(807,
+            spawn_owned_object_via_manager(ReimuObjectShot2B,
                 static_cast<float>(static_cast<float>(facing * 94) + position_x),
                 position_y, static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(1);
@@ -2110,7 +2110,7 @@ reimu_action_320_advance:
                     const double y_offset = 117.0;
                     float parameters[3] = {
                         static_cast<float>((work_short_1 - 2) * 5 + work_short_2), 15.0f, 0.0f};
-                    spawn_owned_object_via_manager(800,
+                    spawn_owned_object_via_manager(ReimuObjectShotB,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -2132,7 +2132,7 @@ reimu_action_320_advance:
                             AnimationObjectBase::selector_random_range(0, 30) + work_short_2 - 15);
                         parameters[1] = static_cast<float>(
                             15 - AnimationObjectBase::selector_random_range(0, 5));
-                        spawn_owned_object_via_manager(800,
+                        spawn_owned_object_via_manager(ReimuObjectShotB,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
                             static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -2230,7 +2230,7 @@ reimu_action_320_advance:
                     const double y_offset = 75.0;
                     float parameters[3] = {
                         static_cast<float>((work_short_1 - 2) * 5 + work_short_2), 15.0f, 0.0f};
-                    spawn_owned_object_via_manager(800,
+                    spawn_owned_object_via_manager(ReimuObjectShotB,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -2252,7 +2252,7 @@ reimu_action_320_advance:
                             AnimationObjectBase::selector_random_range(0, 30) + work_short_2 - 15);
                         parameters[1] = static_cast<float>(
                             15 - AnimationObjectBase::selector_random_range(0, 5));
-                        spawn_owned_object_via_manager(800,
+                        spawn_owned_object_via_manager(ReimuObjectShotB,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
                             static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -2405,7 +2405,7 @@ reimu_action410_frame3_done:
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 const float parameters[4] = {static_cast<float>(work_short_2), 10.0f, 1.0f, 0.0f};
                 charge_card_gauge(50);
-                spawn_owned_object_via_manager(801,
+                spawn_owned_object_via_manager(ReimuObjectShotC,
                     static_cast<float>(static_cast<float>(facing * (48)) + position_x),
                     static_cast<float>(position_y + (100.0)),
                     static_cast<unsigned char>(facing), 1, parameters, 4);
@@ -2431,7 +2431,7 @@ reimu_action410_after_frame_gates:
             attack_state.collision_result = th105::CollisionHitConfirm;
             const float parameters[4] = {static_cast<float>(work_short_2), 10.0f, 1.0f, 1.0f};
             charge_card_gauge(50);
-            spawn_owned_object_via_manager(801,
+            spawn_owned_object_via_manager(ReimuObjectShotC,
                 static_cast<float>(static_cast<float>(facing * (48)) + position_x),
                 static_cast<float>(position_y + (100.0)),
                 static_cast<unsigned char>(facing), 1, parameters, 4);
@@ -2455,10 +2455,10 @@ reimu_action410_after_frame_gates:
             charge_card_gauge(50);
             dispatch_character_wave_handle(3);
             float parameters[3] = {0.0f, 0.0f, 0.0f};
-            spawn_owned_object_via_manager(808, position_x, position_y,
+            spawn_owned_object_via_manager(ReimuObjectShot2C, position_x, position_y,
                 static_cast<unsigned char>(facing), -1, parameters, 3);
             parameters[2] = 1.0f;
-            spawn_owned_object_via_manager(808, position_x, position_y,
+            spawn_owned_object_via_manager(ReimuObjectShot2C, position_x, position_y,
                 static_cast<unsigned char>(facing), -1, parameters, 3);
         }
         if (sequence_index == 1 && sequence_time > 20)
@@ -2519,7 +2519,7 @@ reimu_action414_set_action9_exit:
                 consume_spirit(200, 60);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 const float parameters[4] = {static_cast<float>(work_short_2), 10.0f, 1.0f, 0.0f};
-                spawn_owned_object_via_manager(801,
+                spawn_owned_object_via_manager(ReimuObjectShotC,
                     static_cast<float>(static_cast<float>(facing * (62)) + position_x),
                     static_cast<float>(position_y + (108.0)),
                     static_cast<unsigned char>(facing), 1, parameters, frame_threshold);
@@ -2545,7 +2545,7 @@ reimu_action414_set_action9_exit:
             consume_spirit(200, 60);
             attack_state.collision_result = th105::CollisionHitConfirm;
             const float parameters[4] = {static_cast<float>(work_short_2), 10.0f, 1.0f, 1.0f};
-            spawn_owned_object_via_manager(801,
+            spawn_owned_object_via_manager(ReimuObjectShotC,
                 static_cast<float>(static_cast<float>(facing * (62)) + position_x),
                 static_cast<float>(position_y + (108.0)),
                 static_cast<unsigned char>(facing), 1, parameters, frame_threshold);
@@ -2597,7 +2597,7 @@ reimu_action416_frame_threshold_check:
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             const float parameters[4] = {work_float_2, 10.0f, 1.0f, 0.0f};
-            spawn_owned_object_via_manager(801,
+            spawn_owned_object_via_manager(ReimuObjectShotC,
                 static_cast<float>(static_cast<float>(facing * 55) + position_x),
                 static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(facing), 1, parameters, frame_threshold);
@@ -2617,7 +2617,7 @@ reimu_action416_after_frame_threshold:
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             const float parameters[4] = {work_float_2, 10.0f, 1.0f, 1.0f};
-            spawn_owned_object_via_manager(801,
+            spawn_owned_object_via_manager(ReimuObjectShotC,
                 static_cast<float>(static_cast<float>(facing * 55) + position_x),
                 static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(facing), 1, parameters, frame_threshold);
@@ -2677,14 +2677,14 @@ reimu_action416_gravity:
             {
                 if (work_short_3 == 0) {
                     float parameters[3] = {20.0f, 15.0f, 0.0f};
-                    spawn_owned_object_via_manager(810,
+                    spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(810,
+                    spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -2692,14 +2692,14 @@ reimu_action416_gravity:
                 if (work_short_3 == 1) {
                     for (int angle = 20; angle < 60; angle += 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(810,
+                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
                             static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -60; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(810,
+                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
                             static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -2708,14 +2708,14 @@ reimu_action416_gravity:
                 if (work_short_3 == 2) {
                     for (int angle = 20; angle < 80; angle += 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(810,
+                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
                             static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -80; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(810,
+                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
                             static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -2762,14 +2762,14 @@ reimu_action416_gravity:
             {
                 if (work_short_3 == 0) {
                     float parameters[3] = {20.0f, 15.0f, 0.0f};
-                    spawn_owned_object_via_manager(810,
+                    spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(810,
+                    spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -2777,14 +2777,14 @@ reimu_action416_gravity:
                 if (work_short_3 == 1) {
                     for (int angle = 20; angle < 60; angle += 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(810,
+                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
                             static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -60; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(810,
+                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
                             static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -2793,14 +2793,14 @@ reimu_action416_gravity:
                 if (work_short_3 == 2) {
                     for (int angle = 20; angle < 80; angle += 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(810,
+                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
                             static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -80; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(810,
+                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
                             static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -2860,14 +2860,14 @@ reimu_action416_gravity:
             {
                 if (work_short_3 == 0) {
                     float parameters[3] = {20.0f, 15.0f, 0.0f};
-                    spawn_owned_object_via_manager(810,
+                    spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(810,
+                    spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -2875,14 +2875,14 @@ reimu_action416_gravity:
                 if (work_short_3 == 1) {
                     for (int angle = 20; angle < 60; angle += 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(810,
+                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
                             static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -60; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(810,
+                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
                             static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -2891,14 +2891,14 @@ reimu_action416_gravity:
                 if (work_short_3 == 2) {
                     for (int angle = 20; angle < 80; angle += 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(810,
+                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
                             static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -80; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(810,
+                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
                             static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -2963,14 +2963,14 @@ reimu_action416_gravity:
             {
                 if (work_short_3 == 0) {
                     float parameters[3] = {20.0f, 15.0f, 0.0f};
-                    spawn_owned_object_via_manager(810,
+                    spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(810,
+                    spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -2978,14 +2978,14 @@ reimu_action416_gravity:
                 if (work_short_3 == 1) {
                     for (int angle = 20; angle < 60; angle += 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(810,
+                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
                             static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -60; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(810,
+                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
                             static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -2994,14 +2994,14 @@ reimu_action416_gravity:
                 if (work_short_3 == 2) {
                     for (int angle = 20; angle < 80; angle += 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(810,
+                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
                             static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -80; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(810,
+                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
                             static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -3053,66 +3053,66 @@ reimu_action416_gravity:
             {
                 if (work_short_3 == 0) {
                     float parameters[3] = {10.0f, 23.0f, 0.0f};
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 23.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {15.0f, 25.0f, 0.0f};
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {20.0f, 26.0f, 0.0f};
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 29.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f; parameters[1] = 26.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -3158,66 +3158,66 @@ reimu_action416_gravity:
             {
                 if (work_short_3 == 0) {
                     float parameters[3] = {10.0f, 23.0f, 0.0f};
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 23.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {15.0f, 25.0f, 0.0f};
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {20.0f, 26.0f, 0.0f};
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 29.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f; parameters[1] = 26.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -3278,66 +3278,66 @@ reimu_action416_gravity:
             {
                 if (work_short_3 == 0) {
                     float parameters[3] = {10.0f, 23.0f, 0.0f};
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 23.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {15.0f, 25.0f, 0.0f};
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {20.0f, 26.0f, 0.0f};
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 29.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f; parameters[1] = 26.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -3403,66 +3403,66 @@ reimu_action416_gravity:
             {
                 if (work_short_3 == 0) {
                     float parameters[3] = {10.0f, 23.0f, 0.0f};
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 23.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {15.0f, 25.0f, 0.0f};
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {20.0f, 26.0f, 0.0f};
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 29.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f; parameters[1] = 26.0f; parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(811,
+                    spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -3513,84 +3513,84 @@ reimu_action416_gravity:
             {
                 if (work_short_3 == 0) {
                     float parameters[3] = {30.0f, 15.0f, 0.0f};
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {45.0f, 15.0f, 0.0f};
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -45.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {60.0f, 15.0f, 0.0f};
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -60.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -3636,84 +3636,84 @@ reimu_action416_gravity:
             {
                 if (work_short_3 == 0) {
                     float parameters[3] = {30.0f, 15.0f, 0.0f};
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {45.0f, 15.0f, 0.0f};
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -45.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {60.0f, 15.0f, 0.0f};
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -60.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -3774,84 +3774,84 @@ reimu_action416_gravity:
             {
                 if (work_short_3 == 0) {
                     float parameters[3] = {30.0f, 15.0f, 0.0f};
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {45.0f, 15.0f, 0.0f};
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -45.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {60.0f, 15.0f, 0.0f};
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -60.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -3917,84 +3917,84 @@ reimu_action416_gravity:
             {
                 if (work_short_3 == 0) {
                     float parameters[3] = {30.0f, 15.0f, 0.0f};
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {45.0f, 15.0f, 0.0f};
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -45.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {60.0f, 15.0f, 0.0f};
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -60.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(812,
+                    spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -4039,7 +4039,7 @@ reimu_action416_gravity:
             const int x_offset = 114;
             const double y_offset = 96.0;
             float parameters[3] = {0.0f, 12.0f, 0.0f};
-            spawn_owned_object_via_manager(815,
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -4047,26 +4047,26 @@ reimu_action416_gravity:
             float shot_speed = static_cast<float>(sqrt_float_value(37825.0f) / 15.0);
             parameters[1] = shot_speed;
             parameters[2] = 2.0f;
-            spawn_owned_object_via_manager(815,
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(-135.0f, 135.0f);
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(815,
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(-115.0f, 225.0f);
             shot_speed = static_cast<float>(sqrt_float_value(65025.0f) / 15.0);
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(815,
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(115.0f, 225.0f);
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(815,
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -4088,7 +4088,7 @@ reimu_action416_gravity:
             const int x_offset = 114;
             const double y_offset = 96.0;
             float parameters[3] = {0.0f, 25.0f, 0.0f};
-            spawn_owned_object_via_manager(815,
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -4096,26 +4096,26 @@ reimu_action416_gravity:
             float shot_speed = static_cast<float>(sqrt_float_value(128500.0f) / 15.0);
             parameters[1] = shot_speed;
             parameters[2] = 2.0f;
-            spawn_owned_object_via_manager(815,
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(-135.0f, 330.0f);
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(815,
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(-115.0f, 420.0f);
             shot_speed = static_cast<float>(sqrt_float_value(190800.0f) / 15.0);
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(815,
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(115.0f, 420.0f);
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(815,
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -4150,7 +4150,7 @@ reimu_action416_gravity:
             const int x_offset = 43;
             const double y_offset = 107.0;
             float parameters[3] = {0.0f, 12.0f, 0.0f};
-            spawn_owned_object_via_manager(815,
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -4158,26 +4158,26 @@ reimu_action416_gravity:
             float shot_speed = static_cast<float>(sqrt_float_value(37825.0f) / 15.0);
             parameters[1] = shot_speed;
             parameters[2] = 2.0f;
-            spawn_owned_object_via_manager(815,
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(-135.0f, 135.0f);
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(815,
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(-115.0f, 225.0f);
             shot_speed = static_cast<float>(sqrt_float_value(65025.0f) / 15.0);
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(815,
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(115.0f, 225.0f);
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(815,
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -4217,7 +4217,7 @@ reimu_action416_gravity:
             const int x_offset = 43;
             const double y_offset = 107.0;
             float parameters[3] = {0.0f, 25.0f, 0.0f};
-            spawn_owned_object_via_manager(815,
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -4225,26 +4225,26 @@ reimu_action416_gravity:
             float shot_speed = static_cast<float>(sqrt_float_value(128500.0f) / 15.0);
             parameters[1] = shot_speed;
             parameters[2] = 2.0f;
-            spawn_owned_object_via_manager(815,
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(-135.0f, 330.0f);
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(815,
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(-115.0f, 420.0f);
             shot_speed = static_cast<float>(sqrt_float_value(190800.0f) / 15.0);
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(815,
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(115.0f, 420.0f);
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(815,
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -4280,11 +4280,11 @@ reimu_action416_gravity:
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 parameters[2] = 0.0f;
-                spawn_owned_object_via_manager(816,
+                spawn_owned_object_via_manager(ReimuObjectKeibakujin,
                     static_cast<float>(attack_state.opponent->position_x - static_cast<float>(facing * 50)),
                     static_cast<float>(attack_state.opponent->position_y + 125.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
-                spawn_owned_object_via_manager(816,
+                spawn_owned_object_via_manager(ReimuObjectKeibakujin,
                     static_cast<float>(static_cast<float>(facing * 50) + attack_state.opponent->position_x),
                     static_cast<float>(attack_state.opponent->position_y + 125.0),
                     static_cast<unsigned char>(-facing), 1, parameters, 3);
@@ -4293,11 +4293,11 @@ reimu_action416_gravity:
                 parameters[0] = 90.0f;
                 parameters[1] = 30.0f;
                 parameters[2] = 4.0f;
-                spawn_owned_object_via_manager(816, attack_state.opponent->position_x,
+                spawn_owned_object_via_manager(ReimuObjectKeibakujin, attack_state.opponent->position_x,
                     static_cast<float>(attack_state.opponent->position_y + 50.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
                 parameters[0] = -90.0f;
-                spawn_owned_object_via_manager(816, attack_state.opponent->position_x,
+                spawn_owned_object_via_manager(ReimuObjectKeibakujin, attack_state.opponent->position_x,
                     static_cast<float>(attack_state.opponent->position_y + 150.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
             }
@@ -4323,11 +4323,11 @@ reimu_action416_gravity:
                 parameters[0] = 90.0f;
                 parameters[1] = 30.0f;
                 parameters[2] = 4.0f;
-                spawn_owned_object_via_manager(816, attack_state.opponent->position_x,
+                spawn_owned_object_via_manager(ReimuObjectKeibakujin, attack_state.opponent->position_x,
                     static_cast<float>(attack_state.opponent->position_y + 50.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
                 parameters[0] = -90.0f;
-                spawn_owned_object_via_manager(816, attack_state.opponent->position_x,
+                spawn_owned_object_via_manager(ReimuObjectKeibakujin, attack_state.opponent->position_x,
                     static_cast<float>(attack_state.opponent->position_y + 150.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
             }
@@ -4335,11 +4335,11 @@ reimu_action416_gravity:
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 parameters[2] = 0.0f;
-                spawn_owned_object_via_manager(816,
+                spawn_owned_object_via_manager(ReimuObjectKeibakujin,
                     static_cast<float>(attack_state.opponent->position_x - static_cast<float>(facing * 50)),
                     static_cast<float>(attack_state.opponent->position_y + 125.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
-                spawn_owned_object_via_manager(816,
+                spawn_owned_object_via_manager(ReimuObjectKeibakujin,
                     static_cast<float>(static_cast<float>(facing * 50) + attack_state.opponent->position_x),
                     static_cast<float>(attack_state.opponent->position_y + 125.0),
                     static_cast<unsigned char>(-facing), 1, parameters, 3);
@@ -4363,7 +4363,7 @@ reimu_action416_gravity:
             attack_state.collision_result = th105::CollisionHitConfirm;
             const float parameters[3] = {0.0f, 0.0f,
                 0.0f};
-            spawn_owned_object_via_manager(817,
+            spawn_owned_object_via_manager(ReimuObjectJoochijin,
                 static_cast<float>(static_cast<float>(facing * (10)) + position_x),
                 static_cast<float>(position_y - 10.0),
                 static_cast<unsigned char>(facing), -1, parameters, 3);
@@ -4388,7 +4388,7 @@ reimu_action416_gravity:
             attack_state.collision_result = th105::CollisionHitConfirm;
             const float parameters[3] = {0.0f, 20.0f,
                 9.0f};
-            spawn_owned_object_via_manager(817,
+            spawn_owned_object_via_manager(ReimuObjectJoochijin,
                 static_cast<float>(static_cast<float>(facing * (50)) + position_x),
                 static_cast<float>(position_y - 10.0),
                 static_cast<unsigned char>(facing), -1, parameters, 3);
@@ -4628,7 +4628,7 @@ reimu_action416_gravity:
                 acceleration_y = 0.5f;
                 dispatch_character_wave_handle(6);
                 const float parameters[3] = {0.0f, 0.0f, 3.0f};
-                spawn_owned_object_via_manager(821, position_x, static_cast<float>(position_y + 100.0),
+                spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu, position_x, static_cast<float>(position_y + 100.0),
                     static_cast<unsigned char>(facing), -1, parameters, 3);
             }
             if (sequence_time == 0 && frame_timer == 0
@@ -4641,7 +4641,7 @@ reimu_action416_gravity:
                         parameters[0] = static_cast<float>(i * 9.0 + 34.5);
                         parameters[1] = 22.0f;
                         parameters[2] = 0.0f;
-                        spawn_owned_object_via_manager(821,
+                        spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu,
                             static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                                 * static_cast<float>(facing * 50) + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
@@ -4651,7 +4651,7 @@ reimu_action416_gravity:
                     parameters[0] = static_cast<float>(i * 9.0 + 30.0);
                     parameters[1] = 25.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(821,
+                    spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu,
                         static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                             * static_cast<float>(facing * 50) + position_x),
                         static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
@@ -4661,7 +4661,7 @@ reimu_action416_gravity:
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 parameters[2] = 4.0f;
-                spawn_owned_object_via_manager(821, position_x, static_cast<float>(position_y + 100.0),
+                spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu, position_x, static_cast<float>(position_y + 100.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
             }
@@ -4744,7 +4744,7 @@ reimu_action416_gravity:
                 acceleration_y = 0.5f;
                 dispatch_character_wave_handle(6);
                 const float parameters[3] = {0.0f, 0.0f, 3.0f};
-                spawn_owned_object_via_manager(821, position_x, static_cast<float>(position_y + 100.0),
+                spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu, position_x, static_cast<float>(position_y + 100.0),
                     static_cast<unsigned char>(facing), -1, parameters, 3);
             }
             if (sequence_time == 0 && frame_timer == 0
@@ -4757,7 +4757,7 @@ reimu_action416_gravity:
                         parameters[0] = static_cast<float>(35.5 - i * 9.0);
                         parameters[1] = 22.0f;
                         parameters[2] = 0.0f;
-                        spawn_owned_object_via_manager(821,
+                        spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu,
                             static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                                 * static_cast<float>(facing * 50) + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
@@ -4767,7 +4767,7 @@ reimu_action416_gravity:
                     parameters[0] = static_cast<float>(40.0 - i * 9.0);
                     parameters[1] = 25.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(821,
+                    spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu,
                         static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                             * static_cast<float>(facing * 50) + position_x),
                         static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
@@ -4777,7 +4777,7 @@ reimu_action416_gravity:
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 parameters[2] = 4.0f;
-                spawn_owned_object_via_manager(821, position_x, static_cast<float>(position_y + 100.0),
+                spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu, position_x, static_cast<float>(position_y + 100.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
             }
@@ -4819,7 +4819,7 @@ reimu_action416_gravity:
                     for (float i = 0.0f; i < 8.0f; i += 1.0f) {
                         const unsigned int random = static_cast<unsigned int>(selector_random_roll(45));
                         parameters[0] = static_cast<float>(static_cast<double>(static_cast<float>(random)) + i * 45.0);
-                        spawn_owned_object_via_manager(822,
+                        spawn_owned_object_via_manager(ReimuObjectSetsunaAkuuketsu,
                             static_cast<float>(lookup_orientation_cosine_quantized_abs(parameters[0])
                                 * static_cast<float>(frame_timer * 20) * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(parameters[0])
@@ -4835,7 +4835,7 @@ reimu_action416_gravity:
                             parameters[0] = static_cast<float>(sector * 72.0 - 90.0 + 162.0);
                             parameters[1] = static_cast<float>(layer * 18.0 + 8.0);
                             parameters[3] = static_cast<float>(layer + 30.0);
-                            spawn_owned_object_via_manager(822,
+                            spawn_owned_object_via_manager(ReimuObjectSetsunaAkuuketsu,
                                 static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(90.0 - sector * 72.0))
                                     * 250.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(90.0 - sector * 72.0))
@@ -4898,7 +4898,7 @@ reimu_action416_gravity:
             set_action(FighterStand);
         if (frame_timer == 0 && frame_index == 3 && sequence_index == 0) {
             const float parameters[3] = {0.0f, 12.0f, 0.0f};
-            spawn_owned_object_via_manager(825, position_x, position_y,
+            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, position_x, position_y,
                 static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(7);
         }
@@ -4930,7 +4930,7 @@ reimu_action416_gravity:
             set_action(FighterStand);
         if (frame_timer == 0 && frame_index == 3 && sequence_index == 0) {
             const float parameters[3] = {0.0f, 12.0f, 0.0f};
-            spawn_owned_object_via_manager(825, position_x, position_y,
+            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, position_x, position_y,
                 static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(7);
         }
@@ -5014,7 +5014,7 @@ reimu_action416_gravity:
         }
         if (sequence_index == 7 && frame_timer == 0 && frame_index == 1) {
             const float parameters[3] = {-75.0f, 12.0f, 1.0f};
-            spawn_owned_object_via_manager(825,
+            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku,
                 static_cast<float>(static_cast<float>(facing * 85) + position_x),
                 static_cast<float>(position_y + 117.0),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -5026,7 +5026,7 @@ reimu_action416_gravity:
             velocity_y = 10.0f;
             acceleration_y = 0.5f;
             const float parameters[3] = {0.0f, 12.0f, 0.0f};
-            spawn_owned_object_via_manager(825, position_x, position_y,
+            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, position_x, position_y,
                 static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(7);
         }
@@ -5105,7 +5105,7 @@ reimu_action416_gravity:
         }
         if (sequence_index == 7 && frame_timer == 0 && frame_index == 1) {
             const float parameters[3] = {-75.0f, 12.0f, 1.0f};
-            spawn_owned_object_via_manager(825,
+            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku,
                 static_cast<float>(static_cast<float>(facing * 85) + position_x),
                 static_cast<float>(position_y + 117.0),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -5117,7 +5117,7 @@ reimu_action416_gravity:
             velocity_y = 10.0f;
             acceleration_y = 0.5f;
             const float parameters[3] = {0.0f, 12.0f, 0.0f};
-            spawn_owned_object_via_manager(825, position_x, position_y,
+            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, position_x, position_y,
                 static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(7);
         }
@@ -5139,7 +5139,7 @@ reimu_action416_gravity:
             float angle;
             angle = static_cast<float>((work_short_0 - 2) * 45);
             float parameters[3] = {angle, 0.0f, static_cast<float>(work_short_0 % 3)};
-            spawn_owned_object_via_manager(850,
+            spawn_owned_object_via_manager(ReimuObjectMusouMyouju,
                 static_cast<float>(static_cast<float>(facing * 18) + position_x),
                 static_cast<float>(position_y + 120.0),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -5175,14 +5175,14 @@ reimu_action416_gravity:
             float angle;
             angle = static_cast<float>(work_short_0 * -36.0);
             float parameters[3] = {angle, 0.0f, static_cast<float>(work_short_0 % 3)};
-            spawn_owned_object_via_manager(853,
+            spawn_owned_object_via_manager(ReimuObjectMusouFuuinA,
                 static_cast<float>(static_cast<float>(facing * 18) + position_x),
                 static_cast<float>(position_y + 120.0),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
             {
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
-                spawn_owned_object_via_manager(860,
+                spawn_owned_object_via_manager(ReimuObjectMusouFuuinB,
                     static_cast<float>(static_cast<float>(facing * 18) + position_x),
                     static_cast<float>(position_y + 120.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -5326,7 +5326,7 @@ reimu_action416_gravity:
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 8) {
             const float parameters[1] = {0.0f};
             {
-                spawn_owned_object_via_manager(856, position_x, position_y,
+                spawn_owned_object_via_manager(ReimuObjectHappouKibakujin, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, parameters, 1);
             }
             dispatch_character_wave_handle(9);
@@ -5380,14 +5380,14 @@ reimu_action416_gravity:
             work_short_1 = static_cast<short>(work_short_1 - 1);
             if (work_short_1 <= 0 && work_short_2 < 3) {
                 float parameters[3] = {static_cast<float>(work_short_2 * 10.0 - 80.0), 0.0f, 0.0f};
-                spawn_owned_object_via_manager(858,
+                spawn_owned_object_via_manager(ReimuObjectMeijuAntou,
                     static_cast<float>(static_cast<float>(facing * 78) + position_x),
                     static_cast<float>(position_y + 120.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 parameters[2] = 2.0f;
-                spawn_owned_object_via_manager(858,
+                spawn_owned_object_via_manager(ReimuObjectMeijuAntou,
                     static_cast<float>(static_cast<float>(facing * 78) + position_x),
                     static_cast<float>(position_y + 120.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -5409,7 +5409,7 @@ reimu_action416_gravity:
             set_action(FighterStand);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 5) {
             const float parameters[3] = {0.0f, 0.0f, 0.0f};
-            spawn_owned_object_via_manager(852,
+            spawn_owned_object_via_manager(ReimuObjectOnmyouHougyoku,
                 static_cast<float>(static_cast<float>(facing * 228) + position_x),
                 static_cast<float>(position_y + 93.0),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -5428,7 +5428,7 @@ reimu_action416_gravity:
             publish_texture_state(6, 120);
         }
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 7) {
-            spawn_owned_object_via_manager(859,
+            spawn_owned_object_via_manager(ReimuObjectOnmyouKishinGyoku,
                 static_cast<float>(static_cast<float>(facing * 280) + position_x),
                 static_cast<float>(position_y + 93.0),
                 static_cast<unsigned char>(facing), 1, 0, 0);
@@ -5538,7 +5538,7 @@ reimu_action416_gravity:
             }
             if (frame_timer == 0 && frame_index == 3) {
                 const float parameters[3] = {0.0f, 12.0f, 0.0f};
-                spawn_owned_object_via_manager(825, position_x, position_y,
+                spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, parameters, 3);
                 dispatch_character_wave_handle(7);
             }
@@ -5557,13 +5557,13 @@ reimu_action416_gravity:
             frame_timer = 0;
             frame_index = 3;
             const float parameters[3] = {0.0f, 12.0f, 0.0f};
-            spawn_owned_object_via_manager(825, position_x, position_y,
+            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, position_x, position_y,
                 static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(7);
         }
         if (sequence_index == 4 && frame_timer == 0 && frame_index == 2) {
             const float parameters[3] = {0.0f, 12.0f, 0.0f};
-            spawn_owned_object_via_manager(825, position_x, position_y,
+            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, position_x, position_y,
                 static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(7);
         }
@@ -5579,7 +5579,7 @@ reimu_action416_gravity:
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
                 const float parameters[3] = {-75.0f, 12.0f, 1.0f};
-                spawn_owned_object_via_manager(825,
+                spawn_owned_object_via_manager(ReimuObjectShoutenkyaku,
                     static_cast<float>(static_cast<float>(facing * 85) + position_x),
                     static_cast<float>(position_y + 117.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -5754,7 +5754,7 @@ reimu_finish_grounded:
             float parameters[3] = {
                 static_cast<float>((work_short_0 - 2) * 30),
                 0.0f, static_cast<float>(work_short_0 % 3)};
-            spawn_owned_object_via_manager(850,
+            spawn_owned_object_via_manager(ReimuObjectMusouMyouju,
                 static_cast<float>(static_cast<float>(facing * 18) + position_x),
                 static_cast<float>(position_y + 120.0),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -5787,14 +5787,14 @@ reimu_finish_grounded:
             float parameters[3] = {
                 static_cast<float>(work_short_0 * -45.0),
                 0.0f, static_cast<float>(work_short_0 % 3)};
-            spawn_owned_object_via_manager(853,
+            spawn_owned_object_via_manager(ReimuObjectMusouFuuinA,
                 static_cast<float>(static_cast<float>(facing * 18) + position_x),
                 static_cast<float>(position_y + 120.0),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
             {
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
-                spawn_owned_object_via_manager(860,
+                spawn_owned_object_via_manager(ReimuObjectMusouFuuinB,
                     static_cast<float>(static_cast<float>(facing * 18) + position_x),
                     static_cast<float>(position_y + 120.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -5867,14 +5867,14 @@ reimu_finish_grounded:
             work_short_1 = static_cast<short>(work_short_1 - 1);
             if (work_short_1 <= 0 && work_short_2 < 3) {
                 float parameters[3] = {static_cast<float>(work_short_2 * 10.0 - 80.0), 0.0f, 0.0f};
-                spawn_owned_object_via_manager(858,
+                spawn_owned_object_via_manager(ReimuObjectMeijuAntou,
                     static_cast<float>(static_cast<float>(facing * 78) + position_x),
                     static_cast<float>(position_y + 120.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 parameters[2] = 2.0f;
-                spawn_owned_object_via_manager(858,
+                spawn_owned_object_via_manager(ReimuObjectMeijuAntou,
                     static_cast<float>(static_cast<float>(facing * 78) + position_x),
                     static_cast<float>(position_y + 120.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -6034,7 +6034,7 @@ reimu_finish_grounded:
                                     static_cast<float>((static_cast<double>(attack_state.opponent->position_x) - position_x) * facing)))));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
-                            spawn_owned_object_via_manager(900,
+                            spawn_owned_object_via_manager(ReimuStoryObjectYakuyokeKigan,
                                 static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
@@ -6050,7 +6050,7 @@ reimu_finish_grounded:
                                     static_cast<float>((static_cast<double>(attack_state.opponent->position_x) - position_x) * facing)))));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
-                            spawn_owned_object_via_manager(900,
+                            spawn_owned_object_via_manager(ReimuStoryObjectYakuyokeKigan,
                                 static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
@@ -6066,7 +6066,7 @@ reimu_finish_grounded:
                                     static_cast<float>((static_cast<double>(attack_state.opponent->position_x) - position_x) * facing)))));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
-                            spawn_owned_object_via_manager(900,
+                            spawn_owned_object_via_manager(ReimuStoryObjectYakuyokeKigan,
                                 static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
@@ -6082,7 +6082,7 @@ reimu_finish_grounded:
                                     static_cast<float>((static_cast<double>(attack_state.opponent->position_x) - position_x) * facing)))));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
-                            spawn_owned_object_via_manager(900,
+                            spawn_owned_object_via_manager(ReimuStoryObjectYakuyokeKigan,
                                 static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
@@ -6150,7 +6150,7 @@ reimu_finish_grounded:
                                  90.0));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
-                            spawn_owned_object_via_manager(900,
+                            spawn_owned_object_via_manager(ReimuStoryObjectYakuyokeKigan,
                                 static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
@@ -6173,7 +6173,7 @@ reimu_finish_grounded:
                                  90.0));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
-                            spawn_owned_object_via_manager(900,
+                            spawn_owned_object_via_manager(ReimuStoryObjectYakuyokeKigan,
                                 static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
@@ -6196,7 +6196,7 @@ reimu_finish_grounded:
                                  90.0));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
-                            spawn_owned_object_via_manager(900,
+                            spawn_owned_object_via_manager(ReimuStoryObjectYakuyokeKigan,
                                 static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
@@ -6219,7 +6219,7 @@ reimu_finish_grounded:
                                  60.0));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
-                            spawn_owned_object_via_manager(900,
+                            spawn_owned_object_via_manager(ReimuStoryObjectYakuyokeKigan,
                                 static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0])
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
@@ -6301,7 +6301,7 @@ reimu_finish_grounded:
                         parameters[1] = 10.0f;
                         parameters[2] = 0.0f;
                         parameters[3] = 3.0f;
-                        spawn_owned_object_via_manager(901, position_x, static_cast<float>(position_y + 100.0),
+                        spawn_owned_object_via_manager(ReimuStoryObjectOdoruOnmyouDama, position_x, static_cast<float>(position_y + 100.0),
                             static_cast<unsigned char>(facing), 1, parameters, 4);
                     }
                     break;
@@ -6313,7 +6313,7 @@ reimu_finish_grounded:
                         parameters[1] = 10.0f;
                         parameters[2] = 0.0f;
                         parameters[3] = 2.0f;
-                        spawn_owned_object_via_manager(901, position_x, static_cast<float>(position_y + 100.0),
+                        spawn_owned_object_via_manager(ReimuStoryObjectOdoruOnmyouDama, position_x, static_cast<float>(position_y + 100.0),
                             static_cast<unsigned char>(facing), 1, parameters, 4);
                     }
                     break;
@@ -6325,7 +6325,7 @@ reimu_finish_grounded:
                         parameters[1] = 10.0f;
                         parameters[2] = 0.0f;
                         parameters[3] = 2.0f;
-                        spawn_owned_object_via_manager(901, position_x, static_cast<float>(position_y + 100.0),
+                        spawn_owned_object_via_manager(ReimuStoryObjectOdoruOnmyouDama, position_x, static_cast<float>(position_y + 100.0),
                             static_cast<unsigned char>(facing), 1, parameters, 4);
                     }
                     break;
@@ -6337,7 +6337,7 @@ reimu_finish_grounded:
                         parameters[1] = 10.0f;
                         parameters[2] = 0.0f;
                         parameters[3] = 1.0f;
-                        spawn_owned_object_via_manager(901, position_x, static_cast<float>(position_y + 100.0),
+                        spawn_owned_object_via_manager(ReimuStoryObjectOdoruOnmyouDama, position_x, static_cast<float>(position_y + 100.0),
                             static_cast<unsigned char>(facing), 1, parameters, 4);
                     }
                     break;
@@ -6476,7 +6476,7 @@ reimu_finish_grounded:
                 parameters[0] = static_cast<float>(10.0 - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200))));
                 parameters[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) + 15.0);
                 parameters[2] = static_cast<float>(work_short_0 % 3);
-                spawn_owned_object_via_manager(903,
+                spawn_owned_object_via_manager(ReimuStoryObjectShinreiHouju,
                     static_cast<float>(static_cast<float>(facing * 18) + position_x),
                     static_cast<float>(position_y + 120.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -6521,16 +6521,16 @@ reimu_finish_grounded:
             zero_velocity_acceleration();
             {
                 float parameters[3] = {0.0f, 1.0f, 0.0f};
-                spawn_owned_object_via_manager(905, position_x, static_cast<float>(position_y + 100.0),
+                spawn_owned_object_via_manager(ReimuStoryObjectKyoukaiMikoA, position_x, static_cast<float>(position_y + 100.0),
                     1, 1, parameters, 3);
                 parameters[0] = 0.0f; parameters[1] = -1.5f; parameters[2] = 0.0f;
-                spawn_owned_object_via_manager(906, position_x, static_cast<float>(position_y + 100.0),
+                spawn_owned_object_via_manager(ReimuStoryObjectKyoukaiMikoB, position_x, static_cast<float>(position_y + 100.0),
                     1, 1, parameters, 3);
                 parameters[0] = 0.0f; parameters[1] = 2.0f; parameters[2] = 0.0f;
-                spawn_owned_object_via_manager(907, position_x, static_cast<float>(position_y + 100.0),
+                spawn_owned_object_via_manager(ReimuStoryObjectKyoukaiMikoC, position_x, static_cast<float>(position_y + 100.0),
                     1, 1, parameters, 3);
                 parameters[0] = 0.0f; parameters[1] = -2.5f; parameters[2] = 0.0f;
-                spawn_owned_object_via_manager(908, position_x, static_cast<float>(position_y + 100.0),
+                spawn_owned_object_via_manager(ReimuStoryObjectKyoukaiMikoD, position_x, static_cast<float>(position_y + 100.0),
                     1, 1, parameters, 3);
             }
         }

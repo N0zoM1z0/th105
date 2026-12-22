@@ -1,6 +1,7 @@
 #include "characters/suika/SuikaObjectActionEntry.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/suika/SuikaActions.hpp"
 
 using namespace th105;
 
@@ -37,7 +38,7 @@ void SuikaObject::finalize_action() {
     work_short_3 = 0;
     work_short_4 = 0;
     switch (current_action) {
-    case 800:
+    case SuikaObjectShotB:
         attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
@@ -52,7 +53,7 @@ void SuikaObject::finalize_action() {
             work_float_0 = random_float(40) * static_cast<double>(0.1f) - 2.0;
         }
         return;
-    case 801:
+    case SuikaObjectShotC:
         attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
@@ -64,7 +65,7 @@ void SuikaObject::finalize_action() {
         if (sequence_index == 4)
             MOVE();
         return;
-    case 810: {
+    case SuikaObjectYoukiMitsu: {
         float payload[3];
         attack_state.skill_index = 0;
         attack_state.remaining_hits = 1;
@@ -76,7 +77,7 @@ void SuikaObject::finalize_action() {
             for (float n = 0; n < 4; n += 1.0) {
                 payload[0] = random_float(360);
                 payload[1] = random_float(8) + 4.0;
-                SPAWN(810, 1);
+                SPAWN(SuikaObjectYoukiMitsu, 1);
             }
         }
         if (sequence_index == 2) {
@@ -91,7 +92,7 @@ void SuikaObject::finalize_action() {
         }
         return;
     }
-    case 811:
+    case SuikaObjectJireiMitsu:
         attack_state.skill_index = 1;
         attack_state.remaining_hits = 1;
         SELECT();
@@ -123,7 +124,7 @@ void SuikaObject::finalize_action() {
                 work_float_0 = 0.15f;
         }
         return;
-    case 812:
+    case SuikaObjectYoukiSo:
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
         SELECT();
@@ -138,7 +139,7 @@ void SuikaObject::finalize_action() {
         if (sequence_index == 2)
             MOVE();
         return;
-    case 813:
+    case SuikaObjectSuikiB:
         attack_state.skill_index = 3;
         attack_state.remaining_hits = 5;
         SELECT();
@@ -149,7 +150,7 @@ void SuikaObject::finalize_action() {
         if (sequence_index == 2 || sequence_index == 5)
             rotation_z = random_float(360);
         return;
-    case 815:
+    case SuikaObjectGanKiDama:
         attack_state.skill_index = 4;
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
@@ -180,7 +181,7 @@ void SuikaObject::finalize_action() {
             }
         }
         return;
-    case 816:
+    case SuikaObjectJireiSo:
         attack_state.skill_index = 5;
         rotation_z = spawn_params[0];
         SELECT();
@@ -201,7 +202,7 @@ void SuikaObject::finalize_action() {
         if (sequence_index == 3)
             rotation_x = 80;
         return;
-    case 817:
+    case SuikaObjectEnmu:
         attack_state.skill_index = 6;
         rotation_z = spawn_params[0];
         SELECT();
@@ -215,7 +216,7 @@ void SuikaObject::finalize_action() {
         if (sequence_index == 3)
             attack_state.remaining_hits = 1;
         return;
-    case 818:
+    case SuikaObjectSoki:
         attack_state.skill_index = 7;
         SELECT();
         if (sequence_index == 0 || sequence_index == 3) {
@@ -230,7 +231,7 @@ void SuikaObject::finalize_action() {
             scale_y = scale_x = static_cast<float>(random_float(40) * static_cast<double>(0.01f) + static_cast<double>(0.9f));
         }
         return;
-    case 821: {
+    case SuikaObjectHiOni: {
         float payload[3];
         attack_state.skill_index = 9;
         SELECT();
@@ -240,7 +241,7 @@ void SuikaObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 1;
-            SPAWN(821, -1);
+            SPAWN(SuikaObjectHiOni, -1);
         }
         if (sequence_index == 2 || sequence_index == 3 || sequence_index == 8) {
             rotation_z = spawn_params[0];
@@ -264,12 +265,12 @@ void SuikaObject::finalize_action() {
         }
         return;
     }
-    case 848:
+    case SuikaObjectMelee:
         SELECT();
         if (sequence_index == 2)
             rotation_z = spawn_params[0];
         return;
-    case 850:
+    case SuikaObjectTogakushiyamaNage:
         ignores_time_stop = 1;
         SELECT();
         if (sequence_index == 0)
@@ -281,7 +282,7 @@ void SuikaObject::finalize_action() {
             rotation_z = random_float(360);
         }
         return;
-    case 851:
+    case SuikaObjectKibakuNoJutsu:
         SELECT();
         if (sequence_index == 0) {
             color_alpha = 0;
@@ -289,10 +290,10 @@ void SuikaObject::finalize_action() {
             color_green = 0;
         }
         return;
-    case 852:
+    case SuikaObjectMissingPower:
         SELECT();
         return;
-    case 853:
+    case SuikaObjectTajikaraNage:
         SELECT();
         if (sequence_index == 1) {
             MOVE();
@@ -301,7 +302,7 @@ void SuikaObject::finalize_action() {
             rotation_z = random_float(360);
         }
         return;
-    case 854:
+    case SuikaObjectSpiritDrainGrab:
         SELECT();
         if (sequence_index == 0)
             color_alpha = 0;
@@ -310,7 +311,7 @@ void SuikaObject::finalize_action() {
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);
         }
         return;
-    case 855: {
+    case SuikaStoryObjectMissingPurplePowerA: {
         float payload[3];
         SELECT();
         if (sequence_index == 1) {
@@ -338,7 +339,7 @@ void SuikaObject::finalize_action() {
             for (float n = 0; n < 4; n += 1.0) {
                 payload[0] = random_float(360);
                 payload[1] = random_float(8) + 4.0;
-                SPAWN(855, 1);
+                SPAWN(SuikaStoryObjectMissingPurplePowerA, 1);
             }
         }
         if (sequence_index == 7) {
@@ -353,7 +354,7 @@ void SuikaObject::finalize_action() {
         }
         return;
     }
-    case 856:
+    case SuikaObjectUnshuuMusan:
         SELECT();
         if (sequence_index == 0)
             attack_state.remaining_hits = 1;
@@ -372,7 +373,7 @@ void SuikaObject::finalize_action() {
             MOVE();
         }
         return;
-    case 857: {
+    case SuikaObjectRinkaJutsu: {
         float payload[3];
         SELECT();
         if (sequence_index == 0 || sequence_index == 9) {
@@ -381,7 +382,7 @@ void SuikaObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 1;
-            SPAWN(857, -1);
+            SPAWN(SuikaObjectRinkaJutsu, -1);
         }
         if (sequence_index == 2 || sequence_index == 3 || sequence_index == 8) {
             rotation_z = spawn_params[0];
@@ -405,7 +406,7 @@ void SuikaObject::finalize_action() {
         }
         return;
     }
-    case 858:
+    case SuikaObjectOoeyamaMinagoroshi:
         SELECT();
         if (sequence_index == 0) {
             rotation_z = random_float(360);
@@ -415,7 +416,7 @@ void SuikaObject::finalize_action() {
         if (sequence_index == 4)
             rotation_z = spawn_params[0];
         return;
-    case 900:
+    case SuikaStoryObjectOniDeepBreathA:
         SELECT();
         if (sequence_index == 0) {
             scale_x = 0;
@@ -429,7 +430,7 @@ void SuikaObject::finalize_action() {
             MOVE();
         }
         return;
-    case 901:
+    case SuikaStoryObjectOniDeepBreathB:
         SELECT();
         if (sequence_index == 0) {
             scale_x = 0;
@@ -443,7 +444,7 @@ void SuikaObject::finalize_action() {
             MOVE();
         }
         return;
-    case 910: {
+    case SuikaStoryObjectActiveJirei: {
         float payload[3];
         SELECT();
         if (sequence_index == 0) {
@@ -452,7 +453,7 @@ void SuikaObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 1;
-            SPAWN(910, -1);
+            SPAWN(SuikaStoryObjectActiveJirei, -1);
         }
         if (sequence_index == 2 || sequence_index == 3 || sequence_index == 8) {
             rotation_z = spawn_params[0];
@@ -476,14 +477,14 @@ void SuikaObject::finalize_action() {
         }
         return;
     }
-    case 920:
+    case SuikaStoryObjectMissingPurplePowerB:
         SELECT();
         if (sequence_index == 2) {
             rotation_z = random_float(360);
             work_float_0 = random_float(10) - 5.0;
         }
         return;
-    case 921: {
+    case SuikaStoryObjectMissingPurplePowerC: {
         float payload[3];
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
@@ -494,7 +495,7 @@ void SuikaObject::finalize_action() {
             for (float n = 0; n < 4; n += 1.0) {
                 payload[0] = random_float(360);
                 payload[1] = random_float(8) + 4.0;
-                SPAWN(921, 1);
+                SPAWN(SuikaStoryObjectMissingPurplePowerC, 1);
             }
         }
         if (sequence_index == 2) {
@@ -513,7 +514,7 @@ void SuikaObject::finalize_action() {
         }
         return;
     }
-    case 930:
+    case SuikaStoryObjectMouMouMeiMu:
         SELECT();
         if (sequence_index == 1) {
             work_float_0 = random_float(60) * static_cast<double>(0.1f) - 3.0;

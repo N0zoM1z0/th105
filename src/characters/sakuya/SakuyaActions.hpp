@@ -66,4 +66,34 @@ enum SakuyaStoryAction {
     SakuyaSilverAcute360Pattern = 740
 };
 
+// Object actions, named after the move that spawns them.
+enum SakuyaObjectAction {
+    SakuyaObjectShot6B = 800,
+    SakuyaObjectShotCA = 801,
+    SakuyaObjectShot2C = 802,
+    SakuyaObjectShotCB = 803,
+    SakuyaObjectCloseUpMagicChild = 805,
+    SakuyaObjectVanishingEverythingA = 808,
+    SakuyaObjectCloseUpMagic = 810,
+    SakuyaObjectBounceNoBounce = 811,
+    SakuyaObjectMagicStarSword = 812,
+    SakuyaObjectVanishingEverythingB = 813,
+    SakuyaObjectPropellingSilver = 815,
+    SakuyaObjectSquareRicochet = 816,
+    SakuyaObjectRikenNoKen = 817,
+    SakuyaObjectPerfectMaidA = 818,
+    SakuyaObjectPerfectMaidB = 824,
+    SakuyaObjectMelee = 849,
+    SakuyaObjectKillingDoll = 850,
+    SakuyaObjectInscribeRedSoul = 852,
+    SakuyaObjectNightMistMurderer = 853,
+    SakuyaObjectSoulSculpture = 855,
+    SakuyaObjectSilverBound = 856,
+    SakuyaObjectEternalMeek = 857,
+    SakuyaObjectLuminesRicochet = 858,
+    SakuyaObjectStopwatch = 859,
+    SakuyaStoryObjectSilverBound = 900,
+    SakuyaStoryObjectStopwatch = 901
+};
+
 } // namespace th105

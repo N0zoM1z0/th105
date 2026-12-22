@@ -1064,7 +1064,7 @@ namespace th105 {
                             0.0f,1.0f,1.0f
                         };
                         spawn_owned_object_via_manager(
-                            849, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            SakuyaObjectMelee, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             request, 3);
                     }
                     if(!frame_timer) {
@@ -1077,7 +1077,7 @@ namespace th105 {
                     float request[3]= {
                         0.0f,1.0f,1.0f
                     };
-                    spawn_owned_object_via_manager(849, position_x, position_y,
+                    spawn_owned_object_via_manager(SakuyaObjectMelee, position_x, position_y,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                 }
@@ -1132,7 +1132,7 @@ namespace th105 {
                     float request[3]= {
                         0.0f,0.0f,0.0f
                     };
-                    spawn_owned_object_via_manager(849, position_x, position_y,
+                    spawn_owned_object_via_manager(SakuyaObjectMelee, position_x, position_y,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                 }
@@ -1158,7 +1158,7 @@ namespace th105 {
                     float request[3]= {
                         0.0f,0.0f,1.0f
                     };
-                    spawn_owned_object_via_manager(849, position_x, position_y,
+                    spawn_owned_object_via_manager(SakuyaObjectMelee, position_x, position_y,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                 }
@@ -1330,7 +1330,7 @@ namespace th105 {
                             request[1]=25.0f;
                             request[2]=4.0f;
                             spawn_owned_object_via_manager(
-                                800, 77 * facing + position_x, position_y + 40.0 + y,
+                                SakuyaObjectShot6B, 77 * facing + position_x, position_y + 40.0 + y,
                                 static_cast<unsigned char>(facing), 1,
                                 request, 3);
                         }
@@ -1347,7 +1347,7 @@ namespace th105 {
                         request[1]=25.0f;
                         request[2]=4.0f;
                         spawn_owned_object_via_manager(
-                            800, 77 * facing + position_x, position_y + 25.0 + y,
+                            SakuyaObjectShot6B, 77 * facing + position_x, position_y + 25.0 + y,
                             static_cast<unsigned char>(facing), 1,
                             request, 3);
                     }
@@ -1657,7 +1657,7 @@ namespace th105 {
                         request[1]=20.0f;
                         request[2]=0.0f;
                         spawn_owned_object_via_manager(
-                            803,
+                            SakuyaObjectShotCB,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 80.0 + 20.0) *
                                     facing +
                                 position_x,
@@ -1691,7 +1691,7 @@ namespace th105 {
                         request[1]=35.0-request[1];
                         request[2]=0.0f;
                         spawn_owned_object_via_manager(
-                            801, 77 * facing + position_x, position_y + 25.0 + i * 15.0,
+                            SakuyaObjectShotCA, 77 * facing + position_x, position_y + 25.0 + i * 15.0,
                             static_cast<unsigned char>(facing), 1,
                             request, 3);
                     }
@@ -1723,7 +1723,7 @@ namespace th105 {
                             request[1]=30.0-absolute_scalar_float(2.0-i)*2.0;
                             request[2]=0.0f;
                             spawn_owned_object_via_manager(
-                                801, 77 * facing + position_x, position_y + 40.0 + i * 20.0,
+                                SakuyaObjectShotCA, 77 * facing + position_x, position_y + 40.0 + i * 20.0,
                                 static_cast<unsigned char>(facing), 1,
                                 request, 3);
                         }
@@ -1741,7 +1741,7 @@ namespace th105 {
                         request[1]=35.0-request[1];
                         request[2]=0.0f;
                         spawn_owned_object_via_manager(
-                            801, 77 * facing + position_x, position_y + 25.0 + i * 15.0,
+                            SakuyaObjectShotCA, 77 * facing + position_x, position_y + 25.0 + i * 15.0,
                             static_cast<unsigned char>(facing), 1,
                             request, 3);
                     }
@@ -1765,7 +1765,7 @@ namespace th105 {
                     request[1]=absolute_scalar_float(2.0-i);
                     request[1]=40.0-request[1];
                     request[2]=0.0f;
-                    spawn_owned_object_via_manager(802, 100 * facing + position_x,
+                    spawn_owned_object_via_manager(SakuyaObjectShot2C, 100 * facing + position_x,
                                                    20.0 + position_y + i * 20.0,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
@@ -1793,7 +1793,7 @@ namespace th105 {
                         request[1]=20.0f;
                         request[2]=3.0f;
                         spawn_owned_object_via_manager(
-                            803,
+                            SakuyaObjectShotCB,
                             lookup_orientation_cosine_quantized_abs(-request[0]) * 80.0 * facing +
                                 position_x,
                             lookup_orientation_sine_quantized_abs(-request[0]) * 80.0 + position_y +
@@ -1869,7 +1869,7 @@ namespace th105 {
                                 request[1]=30.0-absolute_scalar_float(2.0-i)*2.0;
                                 request[2]=0.0f;
                                 spawn_owned_object_via_manager(
-                                    801, 80 * facing + position_x, position_y + 60.0 + i * 20.0,
+                                    SakuyaObjectShotCA, 80 * facing + position_x, position_y + 60.0 + i * 20.0,
                                     static_cast<unsigned char>(facing), 1,
                                     request, 3);
                             }
@@ -1890,7 +1890,7 @@ namespace th105 {
                         request[1]=35.0-request[1];
                         request[2]=0.0f;
                         spawn_owned_object_via_manager(
-                            801, 80 * facing + position_x, position_y + 60.0 + i * 20.0,
+                            SakuyaObjectShotCA, 80 * facing + position_x, position_y + 60.0 + i * 20.0,
                             static_cast<unsigned char>(facing), 1,
                             request, 3);
                     }
@@ -1935,7 +1935,7 @@ namespace th105 {
                             request[1]=30.0-absolute_scalar_float(2.0-i)*2.0;
                             request[2]=0.0f;
                             spawn_owned_object_via_manager(
-                                801, (i * 20.0 + 10.0) * facing + position_x,
+                                SakuyaObjectShotCA, (i * 20.0 + 10.0) * facing + position_x,
                                 30.0 + position_y + i * 6.0, static_cast<unsigned char>(facing), 1,
                                 request, 3);
                         }
@@ -1955,7 +1955,7 @@ namespace th105 {
                         request[1]=30.0-absolute_scalar_float(2.0-i)*2.0;
                         request[2]=0.0f;
                         spawn_owned_object_via_manager(
-                            801, (i * 20.0 + 10.0) * facing + position_x,
+                            SakuyaObjectShotCA, (i * 20.0 + 10.0) * facing + position_x,
                             30.0 + position_y + i * 6.0, static_cast<unsigned char>(facing), 1,
                             request, 3);
                     }
@@ -2012,11 +2012,11 @@ namespace th105 {
                     request[0]=i*60.0;
                     request[1]=150.0f;
                     request[2]=2.0f;
-                    spawn_owned_object_via_manager(810, position_x, position_y + 118.0,
+                    spawn_owned_object_via_manager(SakuyaObjectCloseUpMagic, position_x, position_y + 118.0,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                     request[2]=3.0f;
-                    spawn_owned_object_via_manager(810, position_x, position_y + 118.0,
+                    spawn_owned_object_via_manager(SakuyaObjectCloseUpMagic, position_x, position_y + 118.0,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                 }
@@ -2062,11 +2062,11 @@ namespace th105 {
                     request[0]=i*60.0;
                     request[1]=200.0f;
                     request[2]=2.0f;
-                    spawn_owned_object_via_manager(810, position_x, position_y + 118.0,
+                    spawn_owned_object_via_manager(SakuyaObjectCloseUpMagic, position_x, position_y + 118.0,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                     request[2]=3.0f;
-                    spawn_owned_object_via_manager(810, position_x, position_y + 118.0,
+                    spawn_owned_object_via_manager(SakuyaObjectCloseUpMagic, position_x, position_y + 118.0,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                 }
@@ -2113,11 +2113,11 @@ namespace th105 {
                     request[0]=i*60.0;
                     request[1]=150.0f;
                     request[2]=2.0f;
-                    spawn_owned_object_via_manager(810, position_x, position_y + 118.0,
+                    spawn_owned_object_via_manager(SakuyaObjectCloseUpMagic, position_x, position_y + 118.0,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                     request[2]=3.0f;
-                    spawn_owned_object_via_manager(810, position_x, position_y + 118.0,
+                    spawn_owned_object_via_manager(SakuyaObjectCloseUpMagic, position_x, position_y + 118.0,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                 }
@@ -2164,11 +2164,11 @@ namespace th105 {
                     request[0]=i*60.0;
                     request[1]=150.0f;
                     request[2]=2.0f;
-                    spawn_owned_object_via_manager(810, position_x, position_y + 118.0,
+                    spawn_owned_object_via_manager(SakuyaObjectCloseUpMagic, position_x, position_y + 118.0,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                     request[2]=3.0f;
-                    spawn_owned_object_via_manager(810, position_x, position_y + 118.0,
+                    spawn_owned_object_via_manager(SakuyaObjectCloseUpMagic, position_x, position_y + 118.0,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                 }
@@ -2192,7 +2192,7 @@ namespace th105 {
                     request[0]=i*120.0;
                     request[1]=14.0f;
                     request[2]=0.0f;
-                    spawn_owned_object_via_manager(815, position_x, position_y + 118.0,
+                    spawn_owned_object_via_manager(SakuyaObjectPropellingSilver, position_x, position_y + 118.0,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                 }
@@ -2201,24 +2201,24 @@ namespace th105 {
                     request[1]=14.0f;
                     request[2]=0.0f;
                     spawn_owned_object_via_manager(
-                        815, position_x, position_y + 118.0,
+                        SakuyaObjectPropellingSilver, position_x, position_y + 118.0,
                         static_cast<unsigned char>(-static_cast<unsigned char>(facing)), 1,
                         request, 3);
                 }
                 request[0]=URAND(360);
                 request[1]=15.0f;
                 request[2]=2.0f;
-                spawn_owned_object_via_manager(815, position_x, position_y + 118.0,
+                spawn_owned_object_via_manager(SakuyaObjectPropellingSilver, position_x, position_y + 118.0,
                                                static_cast<unsigned char>(facing), 1,
                                                request, 3);
                 request[1]=15.0f;
                 request[2]=3.0f;
-                spawn_owned_object_via_manager(815, position_x, position_y + 118.0,
+                spawn_owned_object_via_manager(SakuyaObjectPropellingSilver, position_x, position_y + 118.0,
                                                static_cast<unsigned char>(facing), 1,
                                                request, 3);
                 request[1]=-15.0f;
                 request[2]=4.0f;
-                spawn_owned_object_via_manager(815, position_x, position_y + 118.0,
+                spawn_owned_object_via_manager(SakuyaObjectPropellingSilver, position_x, position_y + 118.0,
                                                static_cast<unsigned char>(facing), 1,
                                                request, 3);
                 emit_effect(128,200*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
@@ -2238,7 +2238,7 @@ namespace th105 {
                     request[0]=i*90.0;
                     request[1]=15.0f;
                     request[2]=0.0f;
-                    spawn_owned_object_via_manager(815, position_x, position_y + 118.0,
+                    spawn_owned_object_via_manager(SakuyaObjectPropellingSilver, position_x, position_y + 118.0,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                 }
@@ -2247,24 +2247,24 @@ namespace th105 {
                     request[1]=15.0f;
                     request[2]=0.0f;
                     spawn_owned_object_via_manager(
-                        815, position_x, position_y + 118.0,
+                        SakuyaObjectPropellingSilver, position_x, position_y + 118.0,
                         static_cast<unsigned char>(-static_cast<unsigned char>(facing)), 1,
                         request, 3);
                 }
                 request[0]=URAND(360);
                 request[1]=15.0f;
                 request[2]=2.0f;
-                spawn_owned_object_via_manager(815, position_x, position_y + 118.0,
+                spawn_owned_object_via_manager(SakuyaObjectPropellingSilver, position_x, position_y + 118.0,
                                                static_cast<unsigned char>(facing), 1,
                                                request, 3);
                 request[1]=15.0f;
                 request[2]=3.0f;
-                spawn_owned_object_via_manager(815, position_x, position_y + 118.0,
+                spawn_owned_object_via_manager(SakuyaObjectPropellingSilver, position_x, position_y + 118.0,
                                                static_cast<unsigned char>(facing), 1,
                                                request, 3);
                 request[1]=-15.0f;
                 request[2]=4.0f;
-                spawn_owned_object_via_manager(815, position_x, position_y + 118.0,
+                spawn_owned_object_via_manager(SakuyaObjectPropellingSilver, position_x, position_y + 118.0,
                                                static_cast<unsigned char>(facing), 1,
                                                request, 3);
                 emit_effect(128,200*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
@@ -2290,7 +2290,7 @@ namespace th105 {
                         for(float i=0.0f;i<3.0f;i+=1.0) {
                             request[0]=i*5.0-5.0-70.0-work_float_0*3.0;
                             spawn_owned_object_via_manager(
-                                811,
+                                SakuyaObjectBounceNoBounce,
                                 (lookup_orientation_cosine_quantized_abs(-request[0]) * 70.0 +
                                  15.0) * facing +
                                     position_x,
@@ -2315,7 +2315,7 @@ namespace th105 {
                             request[1]=14.0-work_float_0;
                             request[2]=0.0f;
                             spawn_owned_object_via_manager(
-                                811,
+                                SakuyaObjectBounceNoBounce,
                                 (lookup_orientation_cosine_quantized_abs(-request[0]) * 70.0 +
                                  15.0) * facing +
                                     position_x,
@@ -2371,7 +2371,7 @@ namespace th105 {
                         for(float i=0.0f;i<3.0f;i+=1.0) {
                             request[0]=i*5.0-5.0-135.0-work_float_0*3.0;
                             spawn_owned_object_via_manager(
-                                811,
+                                SakuyaObjectBounceNoBounce,
                                 (lookup_orientation_cosine_quantized_abs(-request[0]) * 70.0 -
                                  20.0) * facing +
                                     position_x,
@@ -2396,7 +2396,7 @@ namespace th105 {
                         for(float i=0.0f;i<4.0f;i+=1.0) {
                             request[0]=i*5.0-5.0-135.0-work_float_0*3.0;
                             spawn_owned_object_via_manager(
-                                811,
+                                SakuyaObjectBounceNoBounce,
                                 (lookup_orientation_cosine_quantized_abs(-request[0]) * 70.0 -
                                  20.0) * facing +
                                     position_x,
@@ -2456,7 +2456,7 @@ namespace th105 {
                             -45.0f,15.0f,0.0f,0.0f
                         };
                         spawn_owned_object_via_manager(
-                            816,
+                            SakuyaObjectSquareRicochet,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 70.0 - 20.0) *
                                     facing +
                                 position_x,
@@ -2474,7 +2474,7 @@ namespace th105 {
                         -45.0f,15.0f,0.0f,1.0f
                     };
                     spawn_owned_object_via_manager(
-                        816,
+                        SakuyaObjectSquareRicochet,
                         (lookup_orientation_cosine_quantized_abs(-request[0]) * 70.0 - 20.0) *
                                 facing +
                             position_x,
@@ -2508,7 +2508,7 @@ namespace th105 {
                             -135.0f,15.0f,0.0f,0.0f
                         };
                         spawn_owned_object_via_manager(
-                            816,
+                            SakuyaObjectSquareRicochet,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 70.0 + 15.0) *
                                     facing +
                                 position_x,
@@ -2526,7 +2526,7 @@ namespace th105 {
                         -135.0f,15.0f,0.0f,1.0f
                     };
                     spawn_owned_object_via_manager(
-                        816,
+                        SakuyaObjectSquareRicochet,
                         (lookup_orientation_cosine_quantized_abs(-request[0]) * 70.0 + 15.0) *
                                 facing +
                             position_x,
@@ -2561,7 +2561,7 @@ namespace th105 {
                         request[0]=2.0f;
                         request[1]=work_float_0*30.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2574,7 +2574,7 @@ namespace th105 {
                         request[0]=5.0f;
                         request[1]=work_float_0*27.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2587,7 +2587,7 @@ namespace th105 {
                         request[0]=5.5f;
                         request[1]=work_float_0*24.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2600,7 +2600,7 @@ namespace th105 {
                         request[0]=4.0f;
                         request[1]=work_float_0*21.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2613,7 +2613,7 @@ namespace th105 {
                         request[0]=-2.0f;
                         request[1]=work_float_0*30.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2626,7 +2626,7 @@ namespace th105 {
                         request[0]=-5.0f;
                         request[1]=work_float_0*27.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2639,7 +2639,7 @@ namespace th105 {
                         request[0]=-5.5f;
                         request[1]=work_float_0*24.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2652,7 +2652,7 @@ namespace th105 {
                         request[0]=-4.0f;
                         request[1]=work_float_0*21.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2691,7 +2691,7 @@ namespace th105 {
                         request[0]=3.0f;
                         request[1]=work_float_0*30.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2704,7 +2704,7 @@ namespace th105 {
                         request[0]=8.0f;
                         request[1]=work_float_0*27.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2717,7 +2717,7 @@ namespace th105 {
                         request[0]=10.0f;
                         request[1]=work_float_0*24.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2730,7 +2730,7 @@ namespace th105 {
                         request[0]=11.0f;
                         request[1]=work_float_0*21.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2743,7 +2743,7 @@ namespace th105 {
                         request[0]=-3.0f;
                         request[1]=work_float_0*30.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2756,7 +2756,7 @@ namespace th105 {
                         request[0]=-8.0f;
                         request[1]=work_float_0*27.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2769,7 +2769,7 @@ namespace th105 {
                         request[0]=-10.0f;
                         request[1]=work_float_0*24.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2782,7 +2782,7 @@ namespace th105 {
                         request[0]=-11.0f;
                         request[1]=work_float_0*21.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2829,7 +2829,7 @@ namespace th105 {
                         request[0]=2.0f;
                         request[1]=work_float_0*30.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2842,7 +2842,7 @@ namespace th105 {
                         request[0]=5.0f;
                         request[1]=work_float_0*27.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2855,7 +2855,7 @@ namespace th105 {
                         request[0]=5.5f;
                         request[1]=work_float_0*24.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2868,7 +2868,7 @@ namespace th105 {
                         request[0]=4.0f;
                         request[1]=work_float_0*21.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2881,7 +2881,7 @@ namespace th105 {
                         request[0]=-2.0f;
                         request[1]=work_float_0*30.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2894,7 +2894,7 @@ namespace th105 {
                         request[0]=-5.0f;
                         request[1]=work_float_0*27.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2907,7 +2907,7 @@ namespace th105 {
                         request[0]=-5.5f;
                         request[1]=work_float_0*24.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2920,7 +2920,7 @@ namespace th105 {
                         request[0]=-4.0f;
                         request[1]=work_float_0*21.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2964,7 +2964,7 @@ namespace th105 {
                         request[0]=3.0f;
                         request[1]=work_float_0*30.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2977,7 +2977,7 @@ namespace th105 {
                         request[0]=8.0f;
                         request[1]=work_float_0*27.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -2990,7 +2990,7 @@ namespace th105 {
                         request[0]=10.0f;
                         request[1]=work_float_0*24.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -3003,7 +3003,7 @@ namespace th105 {
                         request[0]=11.0f;
                         request[1]=work_float_0*21.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -3016,7 +3016,7 @@ namespace th105 {
                         request[0]=-3.0f;
                         request[1]=work_float_0*30.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -3029,7 +3029,7 @@ namespace th105 {
                         request[0]=-8.0f;
                         request[1]=work_float_0*27.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -3042,7 +3042,7 @@ namespace th105 {
                         request[0]=-10.0f;
                         request[1]=work_float_0*24.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -3055,7 +3055,7 @@ namespace th105 {
                         request[0]=-11.0f;
                         request[1]=work_float_0*21.0;
                         spawn_owned_object_via_manager(
-                            812,
+                            SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -3087,7 +3087,7 @@ namespace th105 {
                     {
                         for(float i=0.0f;i<3.0f;i+=1.0) {
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(i * 45.0 + 45.0) * 150.0 -
                                  50.0) * facing +
                                     position_x,
@@ -3096,7 +3096,7 @@ namespace th105 {
                         }
                         for(float i=0.0f;i<2.0f;i+=1.0) {
                             spawn_owned_object_via_manager(
-                                817, (URAND(100) + 50.0 + 0.0) * facing + position_x,
+                                SakuyaObjectRikenNoKen, (URAND(100) + 50.0 + 0.0) * facing + position_x,
                                 URAND(250) + position_y, static_cast<unsigned char>(facing), 1,
                                 request, 3);
                         }
@@ -3106,7 +3106,7 @@ namespace th105 {
                     {
                         for(float i=0.0f;i<4.0f;i+=1.0) {
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(i * 45.0 + 22.5) * 150.0 -
                                  50.0) * facing +
                                     position_x,
@@ -3115,7 +3115,7 @@ namespace th105 {
                         }
                         for(float i=0.0f;i<3.0f;i+=1.0) {
                             spawn_owned_object_via_manager(
-                                817, (URAND(100) + 50.0 + 0.0) * facing + position_x,
+                                SakuyaObjectRikenNoKen, (URAND(100) + 50.0 + 0.0) * facing + position_x,
                                 URAND(250) + position_y, static_cast<unsigned char>(facing), 1,
                                 request, 3);
                         }
@@ -3125,7 +3125,7 @@ namespace th105 {
                     {
                         for(float i=0.0f;i<5.0f;i+=1.0) {
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(i * 45.0) * 150.0 - 50.0) *
                                         facing +
                                     position_x,
@@ -3134,7 +3134,7 @@ namespace th105 {
                         }
                         for(float i=0.0f;i<4.0f;i+=1.0) {
                             spawn_owned_object_via_manager(
-                                817, (URAND(100) + 50.0 + 0.0) * facing + position_x,
+                                SakuyaObjectRikenNoKen, (URAND(100) + 50.0 + 0.0) * facing + position_x,
                                 URAND(250) + position_y, static_cast<unsigned char>(facing), 1,
                                 request, 3);
                         }
@@ -3144,7 +3144,7 @@ namespace th105 {
                     {
                         for(float i=0.0f;i<6.0f;i+=1.0) {
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(i * 30.0) * 150.0 - 50.0) *
                                         facing +
                                     position_x,
@@ -3153,7 +3153,7 @@ namespace th105 {
                         }
                         for(float i=0.0f;i<5.0f;i+=1.0) {
                             spawn_owned_object_via_manager(
-                                817, (URAND(100) + 50.0 + 0.0) * facing + position_x,
+                                SakuyaObjectRikenNoKen, (URAND(100) + 50.0 + 0.0) * facing + position_x,
                                 URAND(250) + position_y, static_cast<unsigned char>(facing), 1,
                                 request, 3);
                         }
@@ -3182,7 +3182,7 @@ namespace th105 {
                         for(float i=0.0f;i<4.0;i+=1.0) {
                             request[0]=45.0-30.0*i;
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(i * 45.0 + 22.5) * 150.0 -
                                  50.0) * facing +
                                     position_x,
@@ -3192,7 +3192,7 @@ namespace th105 {
                         for(float i=0.0f;i<3.0;i+=1.0) {
                             request[0]=30.0-i*30.0;
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(30.0 + 60.0 * i) * 120.0 -
                                  50.0) * facing +
                                     position_x,
@@ -3206,7 +3206,7 @@ namespace th105 {
                         for(float i=0.0f;i<5.0;i+=1.0) {
                             request[0]=60.0-30.0*i;
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(i * 45.0) * 150.0 - 50.0) *
                                         facing +
                                     position_x,
@@ -3216,7 +3216,7 @@ namespace th105 {
                         for(float i=0.0f;i<4.0;i+=1.0) {
                             request[0]=45.0-30.0*i;
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(i * 60.0) * 120.0 - 50.0) *
                                         facing +
                                     position_x,
@@ -3230,7 +3230,7 @@ namespace th105 {
                         for(float i=0.0f;i<6.0;i+=1.0) {
                             request[0]=75.0-30.0*i;
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(i * 36.0) * 150.0 - 50.0) *
                                         facing +
                                     position_x,
@@ -3240,7 +3240,7 @@ namespace th105 {
                         for(float i=0.0f;i<5.0;i+=1.0) {
                             request[0]=60.0-30.0*i;
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(i * 45.0) * 120.0 - 50.0) *
                                         facing +
                                     position_x,
@@ -3254,7 +3254,7 @@ namespace th105 {
                         for(float i=0.0f;i<7.0;i+=1.0) {
                             request[0]=90.0-30.0*i;
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(30.0 * i) * 150.0 - 50.0) *
                                         facing +
                                     position_x,
@@ -3264,7 +3264,7 @@ namespace th105 {
                         for(float i=0.0f;i<6.0;i+=1.0) {
                             request[0]=75.0-30.0*i;
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(i * 36.0) * 120.0 - 50.0) *
                                         facing +
                                     position_x,
@@ -3310,7 +3310,7 @@ namespace th105 {
                     {
                         for(float i=0.0f;i<3.0f;i+=1.0) {
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(i * 45.0 + 45.0) * 150.0 -
                                  50.0) * facing +
                                     position_x,
@@ -3319,7 +3319,7 @@ namespace th105 {
                         }
                         for(float i=0.0f;i<2.0f;i+=1.0) {
                             spawn_owned_object_via_manager(
-                                817, (URAND(100) + 50.0 + 0.0) * facing + position_x,
+                                SakuyaObjectRikenNoKen, (URAND(100) + 50.0 + 0.0) * facing + position_x,
                                 URAND(250) + position_y, static_cast<unsigned char>(facing), 1,
                                 request, 3);
                         }
@@ -3329,7 +3329,7 @@ namespace th105 {
                     {
                         for(float i=0.0f;i<4.0f;i+=1.0) {
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(i * 45.0 + 22.5) * 150.0 -
                                  50.0) * facing +
                                     position_x,
@@ -3338,7 +3338,7 @@ namespace th105 {
                         }
                         for(float i=0.0f;i<3.0f;i+=1.0) {
                             spawn_owned_object_via_manager(
-                                817, (URAND(100) + 50.0 + 0.0) * facing + position_x,
+                                SakuyaObjectRikenNoKen, (URAND(100) + 50.0 + 0.0) * facing + position_x,
                                 URAND(250) + position_y, static_cast<unsigned char>(facing), 1,
                                 request, 3);
                         }
@@ -3348,7 +3348,7 @@ namespace th105 {
                     {
                         for(float i=0.0f;i<5.0f;i+=1.0) {
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(i * 45.0) * 150.0 - 50.0) *
                                         facing +
                                     position_x,
@@ -3357,7 +3357,7 @@ namespace th105 {
                         }
                         for(float i=0.0f;i<4.0f;i+=1.0) {
                             spawn_owned_object_via_manager(
-                                817, (URAND(100) + 50.0 + 0.0) * facing + position_x,
+                                SakuyaObjectRikenNoKen, (URAND(100) + 50.0 + 0.0) * facing + position_x,
                                 URAND(250) + position_y, static_cast<unsigned char>(facing), 1,
                                 request, 3);
                         }
@@ -3367,7 +3367,7 @@ namespace th105 {
                     {
                         for(float i=0.0f;i<6.0f;i+=1.0) {
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(i * 30.0) * 150.0 - 50.0) *
                                         facing +
                                     position_x,
@@ -3376,7 +3376,7 @@ namespace th105 {
                         }
                         for(float i=0.0f;i<5.0f;i+=1.0) {
                             spawn_owned_object_via_manager(
-                                817, (URAND(100) + 50.0 + 0.0) * facing + position_x,
+                                SakuyaObjectRikenNoKen, (URAND(100) + 50.0 + 0.0) * facing + position_x,
                                 URAND(250) + position_y, static_cast<unsigned char>(facing), 1,
                                 request, 3);
                         }
@@ -3420,7 +3420,7 @@ namespace th105 {
                         for(float i=0.0f;i<4.0;i+=1.0) {
                             request[0]=45.0-30.0*i;
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(i * 45.0 + 22.5) * 150.0 -
                                  50.0) * facing +
                                     position_x,
@@ -3430,7 +3430,7 @@ namespace th105 {
                         for(float i=0.0f;i<3.0;i+=1.0) {
                             request[0]=30.0-i*30.0;
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(30.0 + 60.0 * i) * 120.0 -
                                  50.0) * facing +
                                     position_x,
@@ -3444,7 +3444,7 @@ namespace th105 {
                         for(float i=0.0f;i<5.0;i+=1.0) {
                             request[0]=60.0-30.0*i;
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(i * 45.0) * 150.0 - 50.0) *
                                         facing +
                                     position_x,
@@ -3454,7 +3454,7 @@ namespace th105 {
                         for(float i=0.0f;i<4.0;i+=1.0) {
                             request[0]=45.0-30.0*i;
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(i * 60.0) * 120.0 - 50.0) *
                                         facing +
                                     position_x,
@@ -3468,7 +3468,7 @@ namespace th105 {
                         for(float i=0.0f;i<6.0;i+=1.0) {
                             request[0]=75.0-30.0*i;
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(i * 36.0) * 150.0 - 50.0) *
                                         facing +
                                     position_x,
@@ -3478,7 +3478,7 @@ namespace th105 {
                         for(float i=0.0f;i<5.0;i+=1.0) {
                             request[0]=60.0-30.0*i;
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(i * 45.0) * 120.0 - 50.0) *
                                         facing +
                                     position_x,
@@ -3492,7 +3492,7 @@ namespace th105 {
                         for(float i=0.0f;i<7.0;i+=1.0) {
                             request[0]=90.0-30.0*i;
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(30.0 * i) * 150.0 - 50.0) *
                                         facing +
                                     position_x,
@@ -3502,7 +3502,7 @@ namespace th105 {
                         for(float i=0.0f;i<6.0;i+=1.0) {
                             request[0]=75.0-30.0*i;
                             spawn_owned_object_via_manager(
-                                817,
+                                SakuyaObjectRikenNoKen,
                                 (lookup_orientation_sine_quantized_abs(i * 36.0) * 120.0 - 50.0) *
                                         facing +
                                     position_x,
@@ -3527,12 +3527,12 @@ namespace th105 {
                     float request[3]= {
                         10.0f,0.0f,6.0f
                     };
-                    spawn_owned_object_via_manager(813, position_x, position_y,
+                    spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x, position_y,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                     request[0]=-10.0f;
                     request[2]=7.0f;
-                    spawn_owned_object_via_manager(813, position_x, position_y,
+                    spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x, position_y,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                     next_sequence_block();
@@ -3559,17 +3559,17 @@ namespace th105 {
                             0.0f,0.0f,8.0f
                         };
                         spawn_owned_object_via_manager(
-                            813, position_x, position_y + 100.0, static_cast<unsigned char>(facing),
+                            SakuyaObjectVanishingEverythingB, position_x, position_y + 100.0, static_cast<unsigned char>(facing),
                             1, request, 3);
                         request[0]=10.0f;
                         request[2]=9.0f;
                         spawn_owned_object_via_manager(
-                            813, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            SakuyaObjectVanishingEverythingB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             request, 3);
                         request[0]=-10.0f;
                         request[2]=10.0f;
                         spawn_owned_object_via_manager(
-                            813, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            SakuyaObjectVanishingEverythingB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             request, 3);
                     }
                     if(ENTRY(1)) {
@@ -3580,7 +3580,7 @@ namespace th105 {
                                 0.0f,0.0f,i
                             };
                             spawn_owned_object_via_manager(
-                                813, position_x - 8 * facing, position_y + 115.0,
+                                SakuyaObjectVanishingEverythingB, position_x - 8 * facing, position_y + 115.0,
                                 static_cast<unsigned char>(facing), 1,
                                 request, 3);
                         }
@@ -3601,12 +3601,12 @@ namespace th105 {
                     float request[3]= {
                         10.0f,0.0f,6.0f
                     };
-                    spawn_owned_object_via_manager(813, position_x, position_y,
+                    spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x, position_y,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                     request[0]=-10.0f;
                     request[2]=7.0f;
-                    spawn_owned_object_via_manager(813, position_x, position_y,
+                    spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x, position_y,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                     next_sequence_block();
@@ -3633,17 +3633,17 @@ namespace th105 {
                             0.0f,0.0f,8.0f
                         };
                         spawn_owned_object_via_manager(
-                            813, position_x, position_y + 100.0, static_cast<unsigned char>(facing),
+                            SakuyaObjectVanishingEverythingB, position_x, position_y + 100.0, static_cast<unsigned char>(facing),
                             1, request, 3);
                         request[0]=10.0f;
                         request[2]=9.0f;
                         spawn_owned_object_via_manager(
-                            813, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            SakuyaObjectVanishingEverythingB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             request, 3);
                         request[0]=-10.0f;
                         request[2]=10.0f;
                         spawn_owned_object_via_manager(
-                            813, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            SakuyaObjectVanishingEverythingB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             request, 3);
                     }
                     if(ENTRY(1)) {
@@ -3654,7 +3654,7 @@ namespace th105 {
                                 0.0f,0.0f,i
                             };
                             spawn_owned_object_via_manager(
-                                813, position_x - 8 * facing, position_y + 115.0,
+                                SakuyaObjectVanishingEverythingB, position_x - 8 * facing, position_y + 115.0,
                                 static_cast<unsigned char>(facing), 1,
                                 request, 3);
                         }
@@ -3696,7 +3696,7 @@ namespace th105 {
                             request[1]=15.0f;
                             request[2]=URAND(4);
                             spawn_owned_object_via_manager(
-                                808, 44 * facing + position_x, position_y + 85.0,
+                                SakuyaObjectVanishingEverythingA, 44 * facing + position_x, position_y + 85.0,
                                 static_cast<unsigned char>(facing), 1,
                                 request, 3);
                         }
@@ -3707,7 +3707,7 @@ namespace th105 {
                             request[1]=15.0f;
                             request[2]=URAND(4);
                             spawn_owned_object_via_manager(
-                                808, 44 * facing + position_x, position_y + 85.0,
+                                SakuyaObjectVanishingEverythingA, 44 * facing + position_x, position_y + 85.0,
                                 static_cast<unsigned char>(facing), 1,
                                 request, 3);
                         }
@@ -3725,7 +3725,7 @@ namespace th105 {
                     float request[3]= {
                         0.0f,0.0f,4.0f
                     };
-                    spawn_owned_object_via_manager(808, position_x - 23 * facing,
+                    spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingA, position_x - 23 * facing,
                                                    position_y + 107.0,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
@@ -3746,7 +3746,7 @@ namespace th105 {
                     float request[3]= {
                         0.0f,20.0f,2.0f
                     };
-                    spawn_owned_object_via_manager(818,position_x,position_y+200.0,1,1,request,3);
+                    spawn_owned_object_via_manager(SakuyaObjectPerfectMaidA,position_x,position_y+200.0,1,1,request,3);
                     pending_time_stop=60;
                     next_sequence_block();
                     dispatch_character_wave_handle(16);
@@ -3764,7 +3764,7 @@ namespace th105 {
                         request[0]=i*18.0+176.0;
                         float angle=-i*18.0;
                         spawn_owned_object_via_manager(
-                            818,
+                            SakuyaObjectPerfectMaidA,
                             lookup_orientation_cosine_quantized_abs(angle) * 300.0 * facing +
                                 attack_state.opponent->position_x,
                             lookup_orientation_sine_quantized_abs(angle) * 300.0 +
@@ -3776,7 +3776,7 @@ namespace th105 {
                         request[0]=i*18.0+184.0;
                         float angle=-i*18.0;
                         spawn_owned_object_via_manager(
-                            818,
+                            SakuyaObjectPerfectMaidA,
                             lookup_orientation_cosine_quantized_abs(angle) * 400.0 * facing +
                                 attack_state.opponent->position_x,
                             lookup_orientation_sine_quantized_abs(angle) * 400.0 +
@@ -3802,7 +3802,7 @@ namespace th105 {
                     float request[3]= {
                         0.0f,20.0f,2.0f
                     };
-                    spawn_owned_object_via_manager(818,position_x,position_y+200.0,1,1,request,3);
+                    spawn_owned_object_via_manager(SakuyaObjectPerfectMaidA,position_x,position_y+200.0,1,1,request,3);
                     pending_time_stop=60;
                     next_sequence_block();
                     dispatch_character_wave_handle(16);
@@ -3820,7 +3820,7 @@ namespace th105 {
                         request[0]=i*18.0+176.0;
                         float angle=-i*18.0;
                         spawn_owned_object_via_manager(
-                            818,
+                            SakuyaObjectPerfectMaidA,
                             lookup_orientation_cosine_quantized_abs(angle) * 300.0 * facing +
                                 attack_state.opponent->position_x,
                             lookup_orientation_sine_quantized_abs(angle) * 300.0 +
@@ -3832,7 +3832,7 @@ namespace th105 {
                         request[0]=i*18.0+184.0;
                         float angle=-i*18.0;
                         spawn_owned_object_via_manager(
-                            818,
+                            SakuyaObjectPerfectMaidA,
                             lookup_orientation_cosine_quantized_abs(angle) * 400.0 * facing +
                                 attack_state.opponent->position_x,
                             lookup_orientation_sine_quantized_abs(angle) * 400.0 +
@@ -3880,12 +3880,12 @@ namespace th105 {
                     };
                     if (work_short_4 == 1)
                         spawn_owned_object_via_manager(
-                            824, 48 * facing + position_x, position_y + 104.0,
+                            SakuyaObjectPerfectMaidB, 48 * facing + position_x, position_y + 104.0,
                             static_cast<unsigned char>(facing), 1,
                             request, 3);
                     else
                         spawn_owned_object_via_manager(
-                            824, 48 * facing + position_x, position_y + 104.0,
+                            SakuyaObjectPerfectMaidB, 48 * facing + position_x, position_y + 104.0,
                             static_cast<unsigned char>(facing), 1,
                             request, 3);
                 }
@@ -3894,7 +3894,7 @@ namespace th105 {
                     float request[3]= {
                         0.0f,0.0f,4.0f
                     };
-                    spawn_owned_object_via_manager(824, position_x - 48 * facing,
+                    spawn_owned_object_via_manager(SakuyaObjectPerfectMaidB, position_x - 48 * facing,
                                                    position_y + 104.0,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
@@ -3924,7 +3924,7 @@ namespace th105 {
                     request[1]=0.0f;
                     request[2]=1.0f;
                     spawn_owned_object_via_manager(
-                        801, (work_short_0 + 1) * facing * 20 + position_x, position_y,
+                        SakuyaObjectShotCA, (work_short_0 + 1) * facing * 20 + position_x, position_y,
                         static_cast<unsigned char>(facing), 1,
                         request, 3);
                     if(work_short_0==1) {
@@ -3954,7 +3954,7 @@ namespace th105 {
                         request[3]=90.0f;
                         {
                             spawn_owned_object_via_manager(
-                                850,
+                                SakuyaObjectKillingDoll,
                                 lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 *
                                         facing +
                                     position_x,
@@ -3966,7 +3966,7 @@ namespace th105 {
                         request[0]=sequence_time*12+270.0;
                         {
                             spawn_owned_object_via_manager(
-                                850,
+                                SakuyaObjectKillingDoll,
                                 lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 *
                                         facing +
                                     position_x,
@@ -4015,12 +4015,12 @@ namespace th105 {
                             0.0f,0.0f,0.0f
                         };
                         spawn_owned_object_via_manager(
-                            852, 60 * facing + position_x, position_y + 130.0,
+                            SakuyaObjectInscribeRedSoul, 60 * facing + position_x, position_y + 130.0,
                             static_cast<unsigned char>(facing), 1,
                             request, 3);
                         request[2]=1.0f;
                         spawn_owned_object_via_manager(
-                            852, 60 * facing + position_x, position_y + 130.0,
+                            SakuyaObjectInscribeRedSoul, 60 * facing + position_x, position_y + 130.0,
                             static_cast<unsigned char>(facing), 1,
                             request, 3);
                         dispatch_character_wave_handle(54);
@@ -4072,7 +4072,7 @@ namespace th105 {
                     request[0]=angle+15.0;
                     request[3]=i*4.0+60.0;
                     spawn_owned_object_via_manager(
-                        853,
+                        SakuyaObjectNightMistMurderer,
                         lookup_orientation_cosine_quantized_abs(-request[0]) * 20.0 * facing +
                             position_x,
                         position_y + 150.0 +
@@ -4115,17 +4115,17 @@ namespace th105 {
                             0.0f,0.0f,0.0f
                         };
                         spawn_owned_object_via_manager(
-                            855, 60 * facing + position_x, position_y + 130.0,
+                            SakuyaObjectSoulSculpture, 60 * facing + position_x, position_y + 130.0,
                             static_cast<unsigned char>(facing), 1,
                             request, 3);
                         request[2]=1.0f;
                         spawn_owned_object_via_manager(
-                            855, position_x - 640 * facing, position_y + 300.0 - URAND(400),
+                            SakuyaObjectSoulSculpture, position_x - 640 * facing, position_y + 300.0 - URAND(400),
                             static_cast<unsigned char>(facing), 1,
                             request, 3);
                         request[2]=2.0f;
                         spawn_owned_object_via_manager(
-                            855, 60 * facing + position_x, position_y + 130.0,
+                            SakuyaObjectSoulSculpture, 60 * facing + position_x, position_y + 130.0,
                             static_cast<unsigned char>(facing), 1,
                             request, 3);
                         dispatch_character_wave_handle(54);
@@ -4176,7 +4176,7 @@ namespace th105 {
                     request[1]=6.0f;
                     request[2]=0.0f;
                     spawn_owned_object_via_manager(
-                        856,
+                        SakuyaObjectSilverBound,
                         lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 * facing +
                             position_x,
                         position_y + 150.0 +
@@ -4205,7 +4205,7 @@ namespace th105 {
                             request[2]=0.0f;
                         }
                         spawn_owned_object_via_manager(
-                            857,
+                            SakuyaObjectEternalMeek,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
                                     facing +
                                 position_x,
@@ -4255,7 +4255,7 @@ namespace th105 {
                 request[1]=100.0f;
                 request[2]=0.0f;
                 request[3]=14.0f;
-                spawn_owned_object_via_manager(858, 100 * facing + position_x, position_y + 110.0,
+                spawn_owned_object_via_manager(SakuyaObjectLuminesRicochet, 100 * facing + position_x, position_y + 110.0,
                                                static_cast<unsigned char>(facing), 1,
                                                request, 4);
                 dispatch_character_wave_handle(15);
@@ -4282,45 +4282,45 @@ namespace th105 {
                 float request[3]= {
                     0.0f,25.0f,0.0f
                 };
-                spawn_owned_object_via_manager(859,position_x,position_y+130.0,1,-1,request,3);
+                spawn_owned_object_via_manager(SakuyaObjectStopwatch,position_x,position_y+130.0,1,-1,request,3);
                 request[0]=-180.0f;
-                spawn_owned_object_via_manager(859,position_x,position_y+130.0,1,-1,request,3);
+                spawn_owned_object_via_manager(SakuyaObjectStopwatch,position_x,position_y+130.0,1,-1,request,3);
                 request[0]=-60.0f;
-                spawn_owned_object_via_manager(859,position_x,position_y+130.0,1,-1,request,3);
+                spawn_owned_object_via_manager(SakuyaObjectStopwatch,position_x,position_y+130.0,1,-1,request,3);
                 request[0]=-120.0f;
-                spawn_owned_object_via_manager(859,position_x,position_y+130.0,1,-1,request,3);
+                spawn_owned_object_via_manager(SakuyaObjectStopwatch,position_x,position_y+130.0,1,-1,request,3);
                 request[0]=60.0f;
-                spawn_owned_object_via_manager(859,position_x,position_y+130.0,1,-1,request,3);
+                spawn_owned_object_via_manager(SakuyaObjectStopwatch,position_x,position_y+130.0,1,-1,request,3);
                 request[0]=120.0f;
-                spawn_owned_object_via_manager(859,position_x,position_y+130.0,1,-1,request,3);
+                spawn_owned_object_via_manager(SakuyaObjectStopwatch,position_x,position_y+130.0,1,-1,request,3);
                 request[0]=30.0f;
                 request[1]=5.0f;
                 request[2]=0.0f;
-                spawn_owned_object_via_manager(859,position_x,position_y+130.0,1,-1,request,3);
+                spawn_owned_object_via_manager(SakuyaObjectStopwatch,position_x,position_y+130.0,1,-1,request,3);
                 request[0]=-150.0f;
-                spawn_owned_object_via_manager(859,position_x,position_y+130.0,1,-1,request,3);
+                spawn_owned_object_via_manager(SakuyaObjectStopwatch,position_x,position_y+130.0,1,-1,request,3);
                 request[0]=-30.0f;
-                spawn_owned_object_via_manager(859,position_x,position_y+130.0,1,-1,request,3);
+                spawn_owned_object_via_manager(SakuyaObjectStopwatch,position_x,position_y+130.0,1,-1,request,3);
                 request[0]=-90.0f;
-                spawn_owned_object_via_manager(859,position_x,position_y+130.0,1,-1,request,3);
+                spawn_owned_object_via_manager(SakuyaObjectStopwatch,position_x,position_y+130.0,1,-1,request,3);
                 request[0]=90.0f;
-                spawn_owned_object_via_manager(859,position_x,position_y+130.0,1,-1,request,3);
+                spawn_owned_object_via_manager(SakuyaObjectStopwatch,position_x,position_y+130.0,1,-1,request,3);
                 request[0]=150.0f;
-                spawn_owned_object_via_manager(859,position_x,position_y+130.0,1,-1,request,3);
+                spawn_owned_object_via_manager(SakuyaObjectStopwatch,position_x,position_y+130.0,1,-1,request,3);
                 request[0]=URAND(360);
                 request[1]=15.0f;
                 request[2]=4.0f;
-                spawn_owned_object_via_manager(859, position_x, position_y + 130.0,
+                spawn_owned_object_via_manager(SakuyaObjectStopwatch, position_x, position_y + 130.0,
                                                static_cast<unsigned char>(facing), 1,
                                                request, 3);
                 request[1]=15.0f;
                 request[2]=5.0f;
-                spawn_owned_object_via_manager(859, position_x, position_y + 130.0,
+                spawn_owned_object_via_manager(SakuyaObjectStopwatch, position_x, position_y + 130.0,
                                                static_cast<unsigned char>(facing), 1,
                                                request, 3);
                 request[1]=-15.0f;
                 request[2]=6.0f;
-                spawn_owned_object_via_manager(859, position_x, position_y + 130.0,
+                spawn_owned_object_via_manager(SakuyaObjectStopwatch, position_x, position_y + 130.0,
                                                static_cast<unsigned char>(facing), 1,
                                                request, 3);
                 emit_effect(128,200*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
@@ -4359,7 +4359,7 @@ namespace th105 {
                             request[1]=6.0f;
                             request[2]=0.0f;
                             spawn_owned_object_via_manager(
-                                856,
+                                SakuyaObjectSilverBound,
                                 lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 *
                                         facing +
                                     position_x,
@@ -4482,7 +4482,7 @@ namespace th105 {
                             request[1]=8.0f;
                             request[2]=0.0f;
                             spawn_owned_object_via_manager(
-                                900,
+                                SakuyaStoryObjectSilverBound,
                                 lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 *
                                         facing +
                                     position_x,
@@ -4497,7 +4497,7 @@ namespace th105 {
                             request[1]=6.0f;
                             request[2]=0.0f;
                             spawn_owned_object_via_manager(
-                                900,
+                                SakuyaStoryObjectSilverBound,
                                 lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 *
                                         facing +
                                     position_x,
@@ -4516,7 +4516,7 @@ namespace th105 {
                             request[1]=8.0f;
                             request[2]=0.0f;
                             spawn_owned_object_via_manager(
-                                900,
+                                SakuyaStoryObjectSilverBound,
                                 lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 *
                                         facing +
                                     position_x,
@@ -4535,7 +4535,7 @@ namespace th105 {
                             request[1]=8.0f;
                             request[2]=0.0f;
                             spawn_owned_object_via_manager(
-                                900,
+                                SakuyaStoryObjectSilverBound,
                                 lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 *
                                         facing +
                                     position_x,
@@ -4554,7 +4554,7 @@ namespace th105 {
                             request[1]=6.0f;
                             request[2]=0.0f;
                             spawn_owned_object_via_manager(
-                                900,
+                                SakuyaStoryObjectSilverBound,
                                 lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 *
                                         facing +
                                     position_x,
@@ -4609,7 +4609,7 @@ namespace th105 {
                                 request[1]=8.0f;
                                 request[2]=0.0f;
                                 spawn_owned_object_via_manager(
-                                    900,
+                                    SakuyaStoryObjectSilverBound,
                                     lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 *
                                             facing +
                                         position_x,
@@ -4624,7 +4624,7 @@ namespace th105 {
                                 request[1]=6.0f;
                                 request[2]=0.0f;
                                 spawn_owned_object_via_manager(
-                                    900,
+                                    SakuyaStoryObjectSilverBound,
                                     lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 *
                                             facing +
                                         position_x,
@@ -4643,7 +4643,7 @@ namespace th105 {
                                 request[1]=8.0f;
                                 request[2]=0.0f;
                                 spawn_owned_object_via_manager(
-                                    900,
+                                    SakuyaStoryObjectSilverBound,
                                     lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 *
                                             facing +
                                         position_x,
@@ -4662,7 +4662,7 @@ namespace th105 {
                                 request[1]=8.0f;
                                 request[2]=0.0f;
                                 spawn_owned_object_via_manager(
-                                    900,
+                                    SakuyaStoryObjectSilverBound,
                                     lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 *
                                             facing +
                                         position_x,
@@ -4681,7 +4681,7 @@ namespace th105 {
                                 request[1]=6.0f;
                                 request[2]=0.0f;
                                 spawn_owned_object_via_manager(
-                                    900,
+                                    SakuyaStoryObjectSilverBound,
                                     lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 *
                                             facing +
                                         position_x,
@@ -4708,17 +4708,17 @@ namespace th105 {
                 float request[3]= {
                     URAND(360),15.0f,4.0f
                 };
-                spawn_owned_object_via_manager(901, position_x, position_y + 130.0,
+                spawn_owned_object_via_manager(SakuyaStoryObjectStopwatch, position_x, position_y + 130.0,
                                                static_cast<unsigned char>(facing), 1,
                                                request, 3);
                 request[1]=15.0f;
                 request[2]=5.0f;
-                spawn_owned_object_via_manager(901, position_x, position_y + 130.0,
+                spawn_owned_object_via_manager(SakuyaStoryObjectStopwatch, position_x, position_y + 130.0,
                                                static_cast<unsigned char>(facing), 1,
                                                request, 3);
                 request[1]=-15.0f;
                 request[2]=6.0f;
-                spawn_owned_object_via_manager(901, position_x, position_y + 130.0,
+                spawn_owned_object_via_manager(SakuyaStoryObjectStopwatch, position_x, position_y + 130.0,
                                                static_cast<unsigned char>(facing), 1,
                                                request, 3);
                 float angle;
@@ -4731,7 +4731,7 @@ namespace th105 {
                         for(float i=0.0f;i<8.0f;i+=1.0) {
                             request[0]=i*45.0+angle;
                             spawn_owned_object_via_manager(
-                                901, position_x, position_y + 130.0, 1, -1,
+                                SakuyaStoryObjectStopwatch, position_x, position_y + 130.0, 1, -1,
                                 request, 3);
                         }
                         return;
@@ -4744,7 +4744,7 @@ namespace th105 {
                         for(float i=0.0f;i<6.0f;i+=1.0) {
                             request[0]=i*60.0+angle;
                             spawn_owned_object_via_manager(
-                                901, position_x, position_y + 130.0, 1, -1,
+                                SakuyaStoryObjectStopwatch, position_x, position_y + 130.0, 1, -1,
                                 request, 3);
                         }
                         return;
@@ -4757,7 +4757,7 @@ namespace th105 {
                         for(float i=0.0f;i<5.0f;i+=1.0) {
                             request[0]=i*72.0+angle;
                             spawn_owned_object_via_manager(
-                                901, position_x, position_y + 130.0, 1, -1,
+                                SakuyaStoryObjectStopwatch, position_x, position_y + 130.0, 1, -1,
                                 request, 3);
                         }
                         return;
@@ -4770,7 +4770,7 @@ namespace th105 {
                         for(float i=0.0f;i<4.0f;i+=1.0) {
                             request[0]=i*90.0+angle;
                             spawn_owned_object_via_manager(
-                                901, position_x, position_y + 130.0, 1, -1,
+                                SakuyaStoryObjectStopwatch, position_x, position_y + 130.0, 1, -1,
                                 request, 3);
                         }
                         return;
@@ -4810,7 +4810,7 @@ namespace th105 {
                                 request[1]=15.0-work_float_1;
                                 request[2]=7.0f;
                                 spawn_owned_object_via_manager(
-                                    901,
+                                    SakuyaStoryObjectStopwatch,
                                     lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 *
                                             facing +
                                         position_x,
@@ -4831,7 +4831,7 @@ namespace th105 {
                                 request[1]=15.0-work_float_1;
                                 request[2]=7.0f;
                                 spawn_owned_object_via_manager(
-                                    901,
+                                    SakuyaStoryObjectStopwatch,
                                     lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 *
                                             facing +
                                         position_x,
@@ -4852,7 +4852,7 @@ namespace th105 {
                                 request[1]=15.0-work_float_1;
                                 request[2]=7.0f;
                                 spawn_owned_object_via_manager(
-                                    901,
+                                    SakuyaStoryObjectStopwatch,
                                     lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 *
                                             facing +
                                         position_x,
@@ -4873,7 +4873,7 @@ namespace th105 {
                                 request[1]=15.0-work_float_1;
                                 request[2]=7.0f;
                                 spawn_owned_object_via_manager(
-                                    901,
+                                    SakuyaStoryObjectStopwatch,
                                     lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 *
                                             facing +
                                         position_x,
@@ -4916,12 +4916,12 @@ namespace th105 {
                     float request[3]= {
                         10.0f,0.0f,6.0f
                     };
-                    spawn_owned_object_via_manager(813, position_x, position_y,
+                    spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x, position_y,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                     request[0]=-10.0f;
                     request[2]=7.0f;
-                    spawn_owned_object_via_manager(813, position_x, position_y,
+                    spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x, position_y,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                     next_sequence_block();
@@ -4954,17 +4954,17 @@ namespace th105 {
                             0.0f,0.0f,8.0f
                         };
                         spawn_owned_object_via_manager(
-                            813, position_x, position_y + 100.0, static_cast<unsigned char>(facing),
+                            SakuyaObjectVanishingEverythingB, position_x, position_y + 100.0, static_cast<unsigned char>(facing),
                             1, request, 3);
                         request[0]=10.0f;
                         request[2]=9.0f;
                         spawn_owned_object_via_manager(
-                            813, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            SakuyaObjectVanishingEverythingB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             request, 3);
                         request[0]=-10.0f;
                         request[2]=10.0f;
                         spawn_owned_object_via_manager(
-                            813, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            SakuyaObjectVanishingEverythingB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             request, 3);
                     }
                     if(ENTRY(1)) {
@@ -4973,7 +4973,7 @@ namespace th105 {
                                 0.0f,0.0f,i
                             };
                             spawn_owned_object_via_manager(
-                                813, position_x - 8 * facing, position_y + 115.0,
+                                SakuyaObjectVanishingEverythingB, position_x - 8 * facing, position_y + 115.0,
                                 static_cast<unsigned char>(facing), 1,
                                 request, 3);
                         }
@@ -5251,12 +5251,12 @@ namespace th105 {
                     float request[3]= {
                         10.0f,0.0f,6.0f
                     };
-                    spawn_owned_object_via_manager(813, position_x, position_y,
+                    spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x, position_y,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                     request[0]=-10.0f;
                     request[2]=7.0f;
-                    spawn_owned_object_via_manager(813, position_x, position_y,
+                    spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x, position_y,
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                     dispatch_character_wave_handle(13);

@@ -60,14 +60,14 @@ __forceinline void Iku::emit_860_triplet(bool reverse_first)
         payload[0] = static_cast<float>(random_roll(360));
         payload[1] = 12.0f;
         payload[2] = 0.0f;
-        spawn_owned_object_via_manager(860, position_x,
+        spawn_owned_object_via_manager(IkuObjectRyuuguuMessengerSwarm, position_x,
             static_cast<float>(position_y + 275.0),
             reverse_first ? reverse_facing() : facing, 1, payload, 3);
         payload[2] = 5.0f;
-        spawn_owned_object_via_manager(860, position_x,
+        spawn_owned_object_via_manager(IkuObjectRyuuguuMessengerSwarm, position_x,
             static_cast<float>(position_y + 275.0), reverse_facing(), 1, payload, 3);
         payload[2] = 6.0f;
-        spawn_owned_object_via_manager(860, position_x,
+        spawn_owned_object_via_manager(IkuObjectRyuuguuMessengerSwarm, position_x,
             static_cast<float>(position_y + 275.0), reverse_facing(), 1, payload, 3);
     }
 
@@ -79,11 +79,11 @@ __forceinline void Iku::emit_six_ring(float speed, bool ahead, float *payload)
             payload[1] = speed;
             payload[2] = 2.0f;
             if (payload[0] >= 0.0f && payload[0] <= 180.0f) {
-                spawn_owned_object_via_manager(815,
+                spawn_owned_object_via_manager(IkuObjectHagoromoWaterB,
                     ahead ? static_cast<float>(signed_facing() * 55) + position_x : position_x,
                     position_y, facing, 1, payload, 3);
             } else {
-                spawn_owned_object_via_manager(815,
+                spawn_owned_object_via_manager(IkuObjectHagoromoWaterB,
                     ahead ? static_cast<float>(signed_facing() * 55) + position_x : position_x,
                     position_y, facing, -1, payload, 3);
             }
@@ -104,7 +104,7 @@ __forceinline void Iku::emit_920_ring(float speed, double offset, float *payload
             payload[0] = static_cast<float>(offset == 0.0 ? ray * 30.0 : ray * 30.0 + offset);
             payload[1] = speed;
             payload[2] = 7.0f;
-            spawn_owned_object_via_manager(920, position_x,
+            spawn_owned_object_via_manager(IkuStoryObjectThunderThornfish, position_x,
                 static_cast<float>(position_y + 100.0), facing, 1, payload, 3);
         }
     }
@@ -250,14 +250,14 @@ __forceinline void Iku::emit_object860_triplet(bool reverse_first)
         payload[0] = static_cast<float>(random_roll(360));
         payload[1] = 12.0f;
         payload[2] = 0.0f;
-        spawn_owned_object_via_manager(860, position_x,
+        spawn_owned_object_via_manager(IkuObjectRyuuguuMessengerSwarm, position_x,
             static_cast<float>(position_y + 275.0),
             reverse_first ? reverse_facing() : facing, 1, payload, 3);
         payload[2] = 5.0f;
-        spawn_owned_object_via_manager(860, position_x,
+        spawn_owned_object_via_manager(IkuObjectRyuuguuMessengerSwarm, position_x,
             static_cast<float>(position_y + 275.0), reverse_facing(), 1, payload, 3);
         payload[2] = 6.0f;
-        spawn_owned_object_via_manager(860, position_x,
+        spawn_owned_object_via_manager(IkuObjectRyuuguuMessengerSwarm, position_x,
             static_cast<float>(position_y + 275.0), reverse_facing(), 1, payload, 3);
     }
 
@@ -286,7 +286,7 @@ __forceinline void Iku::emit_813_aimed(int variant)
         }
         charge_card_gauge(50);
         float payload[3] = {variant == 1 ? -45.0f : variant == 2 ? 45.0f : 0.0f, 17.5f, 0.0f};
-        emit_upper_object(813, payload);
+        emit_upper_object(IkuObjectStaticHomingBullet, payload);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(14);
         consume_spirit(200, 120);
@@ -295,7 +295,7 @@ __forceinline void Iku::emit_813_aimed(int variant)
 __forceinline void Iku::emit_upper_burst(bool second, bool wave_first)
 {
         float payload[3] = {second ? -2.0f : 2.0f, 0.0f, 2.0f};
-        emit_upper_object(823, payload);
+        emit_upper_object(IkuObjectDragonEye, payload);
         attack_state.collision_result = th105::CollisionHitConfirm;
         // Only airborne573 publishes the wave before the scaled counter.
         if (wave_first) dispatch_character_wave_handle(22);
@@ -360,7 +360,7 @@ __forceinline void Iku::middle_fan800(int ahead, double height, double first, in
         float payload[3] = {0.0f, 8.0f, 0.0f};
         for (int ray = 0; ray < limit; ray += step) {
             payload[0] = static_cast<float>(first - ray);
-            spawn_owned_object_via_manager(800,
+            spawn_owned_object_via_manager(IkuObjectShotB,
                 static_cast<float>(signed_facing() * ahead) + position_x,
                 static_cast<float>(position_y + height),
                 facing, 1, payload, 3);
@@ -370,16 +370,16 @@ __forceinline void Iku::middle_fan800(int ahead, double height, double first, in
 __forceinline void Iku::middle_scatter801(bool second_sequence)
 {
         float payload[3] = {second_sequence ? 15.0f : 10.0f, 35.0f, 3.0f};
-        spawn_middle(801, 70, 140.0, payload);
+        spawn_middle(IkuObjectShotC, 70, 140.0, payload);
         payload[0] = second_sequence ? 0.0f : -10.0f;
-        spawn_middle(801, 70, 140.0, payload);
+        spawn_middle(IkuObjectShotC, 70, 140.0, payload);
         payload[0] = second_sequence ? -15.0f : 20.0f;
-        spawn_middle(801, 70, 140.0, payload);
+        spawn_middle(IkuObjectShotC, 70, 140.0, payload);
         payload[0] = second_sequence ? 35.0f : -20.0f;
-        spawn_middle(801, 70, 140.0, payload);
+        spawn_middle(IkuObjectShotC, 70, 140.0, payload);
         if (second_sequence) {
             payload[0] = -35.0f;
-            spawn_middle(801, 70, 140.0, payload);
+            spawn_middle(IkuObjectShotC, 70, 140.0, payload);
         }
     }
 
@@ -1204,7 +1204,7 @@ void Iku::update_action()
             advance_or_action(0);
             if (middle_frame(4)) {
                 float payload[3] = {0.0f, 0.0f, 6.0f};
-                spawn_middle(899, 96, 129.0, payload);
+                spawn_middle(IkuObjectMelee, 96, 129.0, payload);
                 dispatch_indexed_event_member(27);
                 carry_dash_momentum = 0;
             }
@@ -1235,7 +1235,11 @@ void Iku::update_action()
 
             {
                 if (middle_frame(3)) velocity_x = 10.0f;
-                if (middle_frame(4)) { middle_ring(815, 155, 25.0f, false); dispatch_indexed_event_member(28); carry_dash_momentum = 0; }
+                if (middle_frame(4)) {
+                    middle_ring(IkuObjectHagoromoWaterB, 155, 25.0f, false);
+                    dispatch_indexed_event_member(28);
+                    carry_dash_momentum = 0;
+                }
             }
 
             return;
@@ -1273,11 +1277,11 @@ void Iku::update_action()
                         }
                         velocity_x = 11.0f;
                     }
-                    if (middle_frame(6)) { dispatch_indexed_event_member(29); middle_ring(815, 125, 25.0f, false); }
+                    if (middle_frame(6)) { dispatch_indexed_event_member(29); middle_ring(IkuObjectHagoromoWaterB, 125, 25.0f, false); }
                 }
                 if (sequence_index == 1) {
                     if (middle_frame(1)) velocity_x = 20.0f;
-                    if (middle_frame(2)) { dispatch_indexed_event_member(29); middle_ring(815, 125, 25.0f, false); }
+                    if (middle_frame(2)) { dispatch_indexed_event_member(29); middle_ring(IkuObjectHagoromoWaterB, 125, 25.0f, false); }
                 }
             }
 
@@ -1334,7 +1338,7 @@ void Iku::update_action()
                 }
                 if (sequence_index == 1) {
                     if (middle_frame(2)) { velocity_x = 25.0f; dispatch_indexed_event_member(29); }
-                    if (middle_frame(3)) { velocity_x = 10.0f; middle_ring(815, 155, 25.0f, false); }
+                    if (middle_frame(3)) { velocity_x = 10.0f; middle_ring(IkuObjectHagoromoWaterB, 155, 25.0f, false); }
                 }
             }
 
@@ -1516,7 +1520,7 @@ void Iku::update_action()
 
             {
                 if (middle_frame(5)) { dispatch_indexed_event_member(29); velocity_x = 15.0f; carry_dash_momentum = 0; }
-                if (middle_frame(6)) { float payload[3] = {0.0f, 0.0f, 5.0f}; spawn_middle(899, 166, 137.0, payload); }
+                if (middle_frame(6)) { float payload[3] = {0.0f, 0.0f, 5.0f}; spawn_middle(IkuObjectMelee, 166, 137.0, payload); }
                 if (middle_frame(7)) velocity_x = 0.0f;
             }
             return;
@@ -1687,7 +1691,7 @@ void Iku::update_action()
         if (velocity_x < 0.0f) velocity_x = 0.0f;
         advance_or_action(0);
         if (middle_frame(6)) {
-            float payload[3] = {0.0f, 0.0f, 4.0f}; spawn_middle(899, 166, 137.0, payload);
+            float payload[3] = {0.0f, 0.0f, 4.0f}; spawn_middle(IkuObjectMelee, 166, 137.0, payload);
             dispatch_indexed_event_member(29); carry_dash_momentum = 0;
         }
         return;
@@ -1735,7 +1739,7 @@ void Iku::update_action()
                         dispatch_character_wave_handle(1);
                         {
                             float payload[3] = {(0.0f), 15.0f, 0.0f};
-                            spawn_middle(801, (130),
+                            spawn_middle(IkuObjectShotC, (130),
                                 ((140.0)), payload);
                         }
                     }
@@ -1746,7 +1750,7 @@ void Iku::update_action()
                     middle_cost(60, 50); attack_state.collision_result = th105::CollisionHitConfirm; dispatch_character_wave_handle(1);
                     {
                         float payload[3] = {(0.0f), 22.5f, 0.0f};
-                        spawn_middle(801, (130),
+                        spawn_middle(IkuObjectShotC, (130),
                             ((140.0)), payload);
                     }
                 }
@@ -1805,8 +1809,8 @@ void Iku::update_action()
             if (middle_frame(2)) { velocity_x = 6.0f; velocity_y = 6.0f; acceleration_y = 0.2f; }
             if (middle_frame(9)) {
                 middle_cost(60, 50); attack_state.collision_result = th105::CollisionHitConfirm; dispatch_character_wave_handle(16);
-                float payload[3] = {-20.0f, 13.0f, 0.0f}; spawn_middle(802, 75, 168.0, payload);
-                middle_ring(802, 0, 15.0f, true, payload);
+                float payload[3] = {-20.0f, 13.0f, 0.0f}; spawn_middle(IkuObjectShot2C, 75, 168.0, payload);
+                middle_ring(IkuObjectShot2C, 0, 15.0f, true, payload);
             }
         }
         return;
@@ -1841,7 +1845,7 @@ void Iku::update_action()
                         dispatch_character_wave_handle(1);
                         {
                             float payload[3] = {0.0f, 15.0f, 0.0f};
-                            spawn_middle(801, 130, 145.0, payload);
+                            spawn_middle(IkuObjectShotC, 130, 145.0, payload);
                         }
                 }
                 if (middle_frame(9)) acceleration_y = 0.5f;
@@ -1851,7 +1855,7 @@ void Iku::update_action()
                     middle_cost(60, 50); attack_state.collision_result = th105::CollisionHitConfirm; dispatch_character_wave_handle(1);
                     {
                         float payload[3] = {(0.0f), 22.5f, 0.0f};
-                        spawn_middle(801, (130),
+                        spawn_middle(IkuObjectShotC, (130),
                             ((145.0)), payload);
                     }
                 }
@@ -1934,7 +1938,7 @@ void Iku::update_action()
                         dispatch_character_wave_handle(1);
                         {
                             float payload[3] = {30.0f, 15.0f, 5.0f};
-                            spawn_middle(801, 62, 114.0, payload);
+                            spawn_middle(IkuObjectShotC, 62, 114.0, payload);
                         }
                 }
                 if (middle_frame(7)) acceleration_y = 0.5f;
@@ -1944,9 +1948,9 @@ void Iku::update_action()
                     middle_cost(60, 50); attack_state.collision_result = th105::CollisionHitConfirm; dispatch_character_wave_handle(1);
                     {
                         float payload[3] = {30.0f, 15.0f, 5.0f};
-                        spawn_middle(801, 62, 114.0, payload);
+                        spawn_middle(IkuObjectShotC, 62, 114.0, payload);
                         payload[0] = 50.0f; payload[1] = 15.0f; payload[2] = 5.0f;
-                        spawn_middle(801, 62, 114.0, payload);
+                        spawn_middle(IkuObjectShotC, 62, 114.0, payload);
                     }
                 }
                 if (middle_frame(6)) acceleration_y = 0.5f;
@@ -1985,7 +1989,7 @@ void Iku::update_action()
                         dispatch_character_wave_handle(1);
                         {
                             float payload[3] = {50.0f, 15.0f, 5.0f};
-                            spawn_middle(801, 46, 106.0, payload);
+                            spawn_middle(IkuObjectShotC, 46, 106.0, payload);
                         }
                 }
                 if (middle_frame(7)) acceleration_y = 0.5f;
@@ -1995,9 +1999,9 @@ void Iku::update_action()
                     middle_cost(60, 50); attack_state.collision_result = th105::CollisionHitConfirm; dispatch_character_wave_handle(1);
                     {
                         float payload[3] = {50.0f, 15.0f, 5.0f};
-                        spawn_middle(801, 46, 106.0, payload);
+                        spawn_middle(IkuObjectShotC, 46, 106.0, payload);
                         payload[0] = 70.0f; payload[1] = 15.0f; payload[2] = 5.0f;
-                        spawn_middle(801, 46, 106.0, payload);
+                        spawn_middle(IkuObjectShotC, 46, 106.0, payload);
                     }
                 }
                 if (middle_frame(6)) acceleration_y = 0.5f;
@@ -2038,7 +2042,7 @@ void Iku::update_action()
         }
         advance_or_action(0);
         if (sequence_index == 0) {
-            if (middle_frame(8)) spawn_owned_object_via_manager(810,
+            if (middle_frame(8)) spawn_owned_object_via_manager(IkuObjectRyuugyoStrike,
                 static_cast<float>(signed_facing() * 130) + position_x, static_cast<float>(position_y + 125.0), facing, 1, 0, 0);
             if (middle_frame(7)) {
                 charge_card_gauge(50);
@@ -2066,7 +2070,7 @@ void Iku::update_action()
         }
         advance_or_action(0);
         if (sequence_index == 0) {
-            if (middle_frame(8)) spawn_owned_object_via_manager(810,
+            if (middle_frame(8)) spawn_owned_object_via_manager(IkuObjectRyuugyoStrike,
                 static_cast<float>(signed_facing() * 130) + position_x, static_cast<float>(position_y + 125.0), facing, 1, 0, 0);
             if (middle_frame(7)) {
                 charge_card_gauge(50);
@@ -2092,16 +2096,16 @@ void Iku::update_action()
                 }
                 if (frame_timer == 0 && frame_index == 10) {
                     float payload[3] = {0.0f, 0.0f, 0.0f};
-                    spawn_middle(815, 150, 120.0, payload);
+                    spawn_middle(IkuObjectHagoromoWaterB, 150, 120.0, payload);
                     charge_card_gauge(50); consume_spirit(200, 120);
-                    middle_ring(815, 55, 20.0f, false, payload); dispatch_character_wave_handle(19);
+                    middle_ring(IkuObjectHagoromoWaterB, 55, 20.0f, false, payload); dispatch_character_wave_handle(19);
                 }
             }
             if (sequence_index == 1 && middle_frame(4)) {
                 float payload[3] = {0.0f, 0.0f, 1.0f};
-                spawn_middle(815, 150, 120.0, payload);
+                spawn_middle(IkuObjectHagoromoWaterB, 150, 120.0, payload);
                 charge_card_gauge(50); consume_spirit(200, 120);
-                middle_ring(815, 55, 20.0f, false, payload); dispatch_character_wave_handle(19);
+                middle_ring(IkuObjectHagoromoWaterB, 55, 20.0f, false, payload); dispatch_character_wave_handle(19);
             }
             return;
         }
@@ -2121,16 +2125,16 @@ void Iku::update_action()
                 }
                 if (frame_timer == 0 && frame_index == 10) {
                     float payload[3] = {0.0f, 0.0f, 3.0f};
-                    spawn_middle(815, 150, 195.0, payload);
+                    spawn_middle(IkuObjectHagoromoWaterB, 150, 195.0, payload);
                     charge_card_gauge(50); consume_spirit(200, 120);
-                    middle_ring(815, 55, 20.0f, false, payload); dispatch_character_wave_handle(19);
+                    middle_ring(IkuObjectHagoromoWaterB, 55, 20.0f, false, payload); dispatch_character_wave_handle(19);
                 }
             }
             if (sequence_index == 1 && middle_frame(4)) {
                 float payload[3] = {0.0f, 0.0f, 4.0f};
-                spawn_middle(815, 150, 195.0, payload);
+                spawn_middle(IkuObjectHagoromoWaterB, 150, 195.0, payload);
                 charge_card_gauge(50); consume_spirit(200, 120);
-                middle_ring(815, 55, 20.0f, false, payload); dispatch_character_wave_handle(19);
+                middle_ring(IkuObjectHagoromoWaterB, 55, 20.0f, false, payload); dispatch_character_wave_handle(19);
             }
             return;
         }
@@ -2142,10 +2146,10 @@ void Iku::update_action()
             if (middle_frame(3)) consume_spirit(200, 120);
             if (middle_frame(10)) {
                 float payload[3];
-                middle_ring(815, 55, 25.0f, false, payload);
+                middle_ring(IkuObjectHagoromoWaterB, 55, 25.0f, false, payload);
                 payload[0] = 0.0f; payload[1] = 0.0f; payload[2] = 1.0f;
                 charge_card_gauge(50);
-                spawn_owned_object_via_manager(811, position_x, position_y, facing, -1, payload, 3);
+                spawn_owned_object_via_manager(IkuObjectHagoromoWaterA, position_x, position_y, facing, -1, payload, 3);
                 dispatch_character_wave_handle(11);
             }
         }
@@ -2159,9 +2163,9 @@ void Iku::update_action()
             if (middle_frame(3)) consume_spirit(200, 120);
             if (middle_frame(10)) {
                 float payload[3];
-                middle_ring(815, 55, 25.0f, false, payload); charge_card_gauge(50);
+                middle_ring(IkuObjectHagoromoWaterB, 55, 25.0f, false, payload); charge_card_gauge(50);
                 payload[0] = 0.0f; payload[1] = 0.0f; payload[2] = 1.0f;
-                spawn_owned_object_via_manager(811, position_x, position_y, facing, -1, payload, 3);
+                spawn_owned_object_via_manager(IkuObjectHagoromoWaterA, position_x, position_y, facing, -1, payload, 3);
                 dispatch_character_wave_handle(11);
             }
         }
@@ -2172,7 +2176,7 @@ void Iku::update_action()
     case IkuSkillHagoromoWind: {
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 5; advance_or_action(0);
         if (sequence_index == 0 && middle_frame(9)) {
-            float payload[3] = {0.0f, 10.0f, 0.0f}; spawn_middle(816, 90, 105.0, payload);
+            float payload[3] = {0.0f, 10.0f, 0.0f}; spawn_middle(IkuObjectHagoromoWind, 90, 105.0, payload);
             charge_card_gauge(50);
             consume_spirit(200, 120);
             dispatch_character_wave_handle(16);
@@ -2184,7 +2188,7 @@ void Iku::update_action()
     case IkuSkillHagoromoWind + SkillStrong: {
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 5; advance_or_action(0);
         if (sequence_index == 0 && middle_frame(9)) {
-            float payload[3] = {0.0f, 10.0f, 6.0f}; spawn_middle(816, 90, 105.0, payload);
+            float payload[3] = {0.0f, 10.0f, 6.0f}; spawn_middle(IkuObjectHagoromoWind, 90, 105.0, payload);
             charge_card_gauge(50);
             consume_spirit(200, 120);
             dispatch_character_wave_handle(16);
@@ -2202,26 +2206,26 @@ void Iku::update_action()
             if (middle_frame(8)) {
                 charge_card_gauge(50); consume_spirit(200, 120);
                 float payload[3] = {0.0f, 0.0f, 1.0f};
-                spawn_owned_object_via_manager(812, position_x, static_cast<float>((position_y + 320.0) + 1000.0),
+                spawn_owned_object_via_manager(IkuObjectRyuugyoWrath, position_x, static_cast<float>((position_y + 320.0) + 1000.0),
                     facing, 1, payload, 3);
             }
             if (middle_frame(12)) {
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 float payload[3] = {0.0f, 0.0f, 2.0f};
-                spawn_middle(812, 0, 320.0, payload);
+                spawn_middle(IkuObjectRyuugyoWrath, 0, 320.0, payload);
                 payload[2] = 3.0f;
                 spawn_owned_object_via_manager(
-                    812, position_x, static_cast<float>(position_y + 320.0), reverse_facing(), 1,
+                    IkuObjectRyuugyoWrath, position_x, static_cast<float>(position_y + 320.0), reverse_facing(), 1,
                     payload, 3);
                 dispatch_character_wave_handle(13); work_float_0 = static_cast<float>(random_roll(360));
                 for (int angle = 0; angle < 360; angle += 45) {
                     payload[0] = static_cast<float>(angle + 22.5 + work_float_0); payload[1] = 30.0f; payload[2] = 4.0f;
                     if (payload[0] >= 0.0f && payload[0] <= 180.0f)
-                        spawn_owned_object_via_manager(812, position_x, position_y, facing, 1,
+                        spawn_owned_object_via_manager(IkuObjectRyuugyoWrath, position_x, position_y, facing, 1,
                                                        payload,
                                                        3);
                     else
-                        spawn_owned_object_via_manager(812, position_x, position_y, facing, -1,
+                        spawn_owned_object_via_manager(IkuObjectRyuugyoWrath, position_x, position_y, facing, -1,
                                                        payload,
                                                        3);
                 }
@@ -2242,26 +2246,26 @@ void Iku::update_action()
             if (middle_frame(8)) {
                 charge_card_gauge(50); consume_spirit(200, 120);
                 float payload[3] = {0.0f, 0.0f, 1.0f};
-                spawn_owned_object_via_manager(812, position_x, static_cast<float>((position_y + 320.0) + 1000.0),
+                spawn_owned_object_via_manager(IkuObjectRyuugyoWrath, position_x, static_cast<float>((position_y + 320.0) + 1000.0),
                     facing, 1, payload, 3);
             }
             if (middle_frame(12)) {
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 float payload[3] = {0.0f, 0.0f, 2.0f};
-                spawn_middle(812, 0, 320.0, payload);
+                spawn_middle(IkuObjectRyuugyoWrath, 0, 320.0, payload);
                 payload[2] = 3.0f;
                 spawn_owned_object_via_manager(
-                    812, position_x, static_cast<float>(position_y + 320.0), reverse_facing(), 1,
+                    IkuObjectRyuugyoWrath, position_x, static_cast<float>(position_y + 320.0), reverse_facing(), 1,
                     payload, 3);
                 dispatch_character_wave_handle(13); work_float_0 = static_cast<float>(random_roll(360));
                 for (int angle = 0; angle < 360; angle += 45) {
                     payload[0] = static_cast<float>(angle + 22.5 + work_float_0); payload[1] = 30.0f; payload[2] = 4.0f;
                     if (payload[0] >= 0.0f && payload[0] <= 180.0f)
-                        spawn_owned_object_via_manager(812, position_x, position_y, facing, 1,
+                        spawn_owned_object_via_manager(IkuObjectRyuugyoWrath, position_x, position_y, facing, 1,
                                                        payload,
                                                        3);
                     else
-                        spawn_owned_object_via_manager(812, position_x, position_y, facing, -1,
+                        spawn_owned_object_via_manager(IkuObjectRyuugyoWrath, position_x, position_y, facing, -1,
                                                        payload,
                                                        3);
                 }
@@ -2278,8 +2282,8 @@ void Iku::update_action()
         if (sequence_entry(1)) { set_action(FighterStand); return; }
         if (sequence_index == 0 && middle_frame(12)) {
             charge_card_gauge(50); consume_spirit(200, 120); attack_state.collision_result = th105::CollisionHitConfirm;
-            float payload[3] = {0.0f, 0.0f, 0.0f}; spawn_middle(817, 0, 320.0, payload);
-            payload[2] = 5.0f; spawn_middle(817, 0, 320.0, payload); dispatch_character_wave_handle(17);
+            float payload[3] = {0.0f, 0.0f, 0.0f}; spawn_middle(IkuObjectRyuujinWrath, 0, 320.0, payload);
+            payload[2] = 5.0f; spawn_middle(IkuObjectRyuujinWrath, 0, 320.0, payload); dispatch_character_wave_handle(17);
         }
         return;
     }
@@ -2289,8 +2293,8 @@ void Iku::update_action()
         if (sequence_entry(1)) { set_action(FighterStand); return; }
         if (sequence_index == 0 && middle_frame(12)) {
             charge_card_gauge(50); consume_spirit(200, 120); attack_state.collision_result = th105::CollisionHitConfirm;
-            float payload[3] = {0.0f, 1.0f, 0.0f}; spawn_middle(817, 0, 320.0, payload);
-            payload[2] = 5.0f; spawn_middle(817, 0, 320.0, payload); dispatch_character_wave_handle(17);
+            float payload[3] = {0.0f, 1.0f, 0.0f}; spawn_middle(IkuObjectRyuujinWrath, 0, 320.0, payload);
+            payload[2] = 5.0f; spawn_middle(IkuObjectRyuujinWrath, 0, 320.0, payload); dispatch_character_wave_handle(17);
         }
         return;
     }
@@ -2317,7 +2321,7 @@ void Iku::update_action()
                 velocity_x = -4.0f;
                 velocity_y = 8.0f;
                 acceleration_y = 0.5f;
-                spawn_owned_object_via_manager(816, static_cast<float>(signed_facing() * 30) + position_x,
+                spawn_owned_object_via_manager(IkuObjectHagoromoWind, static_cast<float>(signed_facing() * 30) + position_x,
                     static_cast<float>(position_y + 62.0), facing, 1, 0, 0);
                 consume_spirit(200, 120); charge_card_gauge(50);
             }
@@ -2738,7 +2742,7 @@ void Iku::update_action()
             payload[0] = static_cast<float>(mt19937_next_u32() % 360U);
             payload[1] = 0.0f;
             payload[2] = 1.0f;
-            spawn_owned_object_via_manager(801,
+            spawn_owned_object_via_manager(IkuObjectShotC,
                 static_cast<float>((work_short_0 + 1) * signed_facing() * 20) + position_x,
                 position_y, facing, 1, payload, 3);
             if (work_short_0 == 1) {
@@ -2770,7 +2774,7 @@ void Iku::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             dispatch_character_wave_handle(50);
             float payload[3] = {0.0f, 25.0f, 0.0f};
-            spawn_owned_object_via_manager(850, static_cast<float>(signed_facing() * 130) + position_x,
+            spawn_owned_object_via_manager(IkuObjectRaikoDan, static_cast<float>(signed_facing() * 130) + position_x,
                 static_cast<float>(position_y + 140.0), facing, 1, payload, 3);
         }
         return;
@@ -2806,7 +2810,7 @@ void Iku::update_action()
             finish_spell_effect(3);
         }
         if (frame_timer == 0 && frame_index == 8)
-            spawn_owned_object_via_manager(851, static_cast<float>(signed_facing() * 130) + position_x,
+            spawn_owned_object_via_manager(IkuObjectRyuugyoDrill, static_cast<float>(signed_facing() * 130) + position_x,
             static_cast<float>(position_y + 125.0), facing, 1, 0, 0);
         if (frame_timer == 0 && frame_index == 7) {
             velocity_x = 20.0f;
@@ -2818,10 +2822,10 @@ void Iku::update_action()
                 payload[1] = 20.0f;
                 payload[2] = 2.0f;
                 if (payload[0] >= 0.0f && payload[0] <= 180.0f)
-                    spawn_owned_object_via_manager(815, static_cast<float>(signed_facing() * 55) + position_x,
+                    spawn_owned_object_via_manager(IkuObjectHagoromoWaterB, static_cast<float>(signed_facing() * 55) + position_x,
                         position_y, facing, 1, payload, 3);
                 else
-                    spawn_owned_object_via_manager(815, static_cast<float>(signed_facing() * 55) + position_x,
+                    spawn_owned_object_via_manager(IkuObjectHagoromoWaterB, static_cast<float>(signed_facing() * 55) + position_x,
                         position_y, facing, -1, payload, 3);
             }
         }
@@ -2844,17 +2848,17 @@ void Iku::update_action()
             if (frame_timer == 0) {
                 if (frame_index == 8) {
                     float payload[3] = {0.0f, 0.0f, 1.0f};
-                    spawn_owned_object_via_manager(852, position_x,
+                    spawn_owned_object_via_manager(IkuObjectElekiRyuuguu, position_x,
                         static_cast<float>(position_y + 320.0 + 1000.0),
                         facing, 1, payload, 3);
                 }
                 if (frame_timer == 0 && frame_index == 12) {
                     attack_state.collision_result = th105::CollisionHitConfirm;
                     float payload[3] = {0.0f, 0.0f, 2.0f};
-                    spawn_owned_object_via_manager(852, position_x, position_y,
+                    spawn_owned_object_via_manager(IkuObjectElekiRyuuguu, position_x, position_y,
                         facing, 1, payload, 3);
                     payload[2] = 3.0f;
-                    spawn_owned_object_via_manager(852, position_x, position_y,
+                    spawn_owned_object_via_manager(IkuObjectElekiRyuuguu, position_x, position_y,
                         reverse_facing(), 1, payload, 3);
                     dispatch_character_wave_handle(12);
                     work_float_0 = static_cast<float>(random_roll(360));
@@ -2863,10 +2867,10 @@ void Iku::update_action()
                         payload[1] = 40.0f;
                         payload[2] = 4.0f;
                         if (payload[0] >= 0.0f && payload[0] <= 180.0f)
-                            spawn_owned_object_via_manager(852, position_x, position_y,
+                            spawn_owned_object_via_manager(IkuObjectElekiRyuuguu, position_x, position_y,
                                 facing, 1, payload, 3);
                         else
-                            spawn_owned_object_via_manager(852, position_x, position_y,
+                            spawn_owned_object_via_manager(IkuObjectElekiRyuuguu, position_x, position_y,
                                 facing, -1, payload, 3);
                     }
                 }
@@ -2876,7 +2880,7 @@ void Iku::update_action()
             return;
         if (sequence_time % 6 == 0) {
             float payload[3] = {0.0f, 0.0f, 5.0f};
-            spawn_owned_object_via_manager(852,
+            spawn_owned_object_via_manager(IkuObjectElekiRyuuguu,
                 static_cast<float>(static_cast<unsigned>(selector_random_roll(400)) - 200U) + position_x,
                 static_cast<float>(static_cast<unsigned>(selector_random_roll(500))) + position_y,
                 facing, 1, payload, 3);
@@ -2907,7 +2911,7 @@ void Iku::update_action()
         if (frame_timer == 0 && frame_index == 12) {
             dispatch_character_wave_handle(23);
             float payload[3] = {0.0f, 0.0f, 0.0f};
-            spawn_owned_object_via_manager(853, position_x,
+            spawn_owned_object_via_manager(IkuObjectKouryuuBreath, position_x,
                 static_cast<float>(position_y + 360.0), facing, 1, payload, 3);
         }
         return;
@@ -2931,7 +2935,7 @@ void Iku::update_action()
         }
         if (frame_timer == 0 && frame_index == 7) {
             float payload[3] = {0.0f, 20.0f, 0.0f};
-            spawn_owned_object_via_manager(856, static_cast<float>(signed_facing() * 99) + position_x,
+            spawn_owned_object_via_manager(IkuObjectThunderFishSwarm, static_cast<float>(signed_facing() * 99) + position_x,
                 static_cast<float>(position_y + 145.0), facing, 1, payload, 3);
             attack_state.collision_result = th105::CollisionHitConfirm;
             dispatch_character_wave_handle(13);
@@ -2972,10 +2976,10 @@ void Iku::update_action()
         advance_spell_frame();
         if (sequence_entry(1)) {
             float payload[3] = {0.0f, 0.0f, 1.0f};
-            spawn_owned_object_via_manager(859, position_x,
+            spawn_owned_object_via_manager(IkuObjectThunderThornfish, position_x,
                 static_cast<float>(position_y + 100.0), facing, -1, payload, 3);
             payload[2] = 2.0f;
-            spawn_owned_object_via_manager(859, position_x,
+            spawn_owned_object_via_manager(IkuObjectThunderThornfish, position_x,
                 static_cast<float>(position_y + 100.0), facing, -1, payload, 3);
             dispatch_character_wave_handle(13);
         }
@@ -3014,7 +3018,7 @@ void Iku::update_action()
                 payload[0] = static_cast<float>(random_roll(360));
                 payload[1] = 0.0f;
                 payload[2] = 4.0f;
-                spawn_owned_object_via_manager(860, position_x,
+                spawn_owned_object_via_manager(IkuObjectRyuuguuMessengerSwarm, position_x,
                     static_cast<float>(position_y + 275.0), facing, 1, payload, 3);
             }
         }
@@ -3047,7 +3051,7 @@ void Iku::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             dispatch_character_wave_handle(50);
             float payload[3] = {0.0f, 25.0f, 0.0f};
-            spawn_owned_object_via_manager(850, static_cast<float>(signed_facing() * 130) + position_x,
+            spawn_owned_object_via_manager(IkuObjectRaikoDan, static_cast<float>(signed_facing() * 130) + position_x,
                 static_cast<float>(position_y + 145.0), facing, 1, payload, 3);
         }
         if (frame_timer == 0 && frame_index == 9) acceleration_y = 0.5f;
@@ -3075,7 +3079,7 @@ void Iku::update_action()
             }
             if (frame_timer == 0 && frame_index == 5) {
                 float payload[3] = {static_cast<float>(random_roll(360)), 0.0f, 4.0f};
-                spawn_owned_object_via_manager(860, position_x,
+                spawn_owned_object_via_manager(IkuObjectRyuuguuMessengerSwarm, position_x,
                     static_cast<float>(position_y + 275.0), facing, 1, payload, 3);
             }
         }
@@ -3117,7 +3121,7 @@ void Iku::update_action()
         }
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 7) {
             float payload[3] = {0.0f, 0.0f, 5.0f};
-            spawn_owned_object_via_manager(900, static_cast<float>(signed_facing() * 99) + position_x,
+            spawn_owned_object_via_manager(IkuStoryObjectDragonEyes, static_cast<float>(signed_facing() * 99) + position_x,
                 static_cast<float>(position_y + 145.0), facing, 1, payload, 3);
             dispatch_character_wave_handle(13);
         }
@@ -3133,7 +3137,7 @@ void Iku::update_action()
         if (sequence_entry(1)) {
             sequence_time = 0;
             float payload[3] = {0.0f, static_cast<float>(control_step), 0.0f};
-            spawn_owned_object_via_manager(910, position_x, position_y, facing, 1, payload, 3);
+            spawn_owned_object_via_manager(IkuStoryObjectKaminariHome, position_x, position_y, facing, 1, payload, 3);
             emit_six_ring(25.0f, false, payload);
         }
         return;
@@ -3170,11 +3174,11 @@ void Iku::update_action()
         if (sequence_entry(5)) {
             sequence_time = 0;
             float payload[3] = {0.0f, 0.0f, 1.0f};
-            spawn_owned_object_via_manager(920, position_x, static_cast<float>(position_y + 100.0),
+            spawn_owned_object_via_manager(IkuStoryObjectThunderThornfish, position_x, static_cast<float>(position_y + 100.0),
                                            facing, -1, payload,
                                            3);
             payload[2] = 2.0f;
-            spawn_owned_object_via_manager(920, position_x, static_cast<float>(position_y + 100.0),
+            spawn_owned_object_via_manager(IkuStoryObjectThunderThornfish, position_x, static_cast<float>(position_y + 100.0),
                                            facing, -1, payload,
                                            3);
             switch (g_battle_difficulty) {

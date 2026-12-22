@@ -63,4 +63,30 @@ enum RemiliaStoryAction {
     RemiliaRemiliaStalkerPattern = 740
 };
 
+// Object actions, named after the move that spawns them.
+enum RemiliaObjectAction {
+    RemiliaObjectShotB = 800,
+    RemiliaObjectShotC = 801,
+    RemiliaObjectDemonLordWalkA = 810,
+    RemiliaObjectVampireClaw = 811,
+    RemiliaObjectChainGang = 816,
+    RemiliaObjectDashShotC = 819,
+    RemiliaObjectDemonLordCradle = 820,
+    RemiliaObjectDemonLordWalkB = 821,
+    RemiliaObjectDemonLordArrow = 825,
+    RemiliaObjectSealingFear = 826,
+    RemiliaObjectMelee = 848,
+    RemiliaObjectRedNightlessCastle = 850,
+    RemiliaObjectHeartBreak = 851,
+    RemiliaObjectDemonKingCradle = 852,
+    RemiliaObjectScarletDevil = 853,
+    RemiliaObjectSpearTheGungnir = 854,
+    RemiliaObjectDraculaCradle = 855,
+    RemiliaObjectBadLadyScramble = 856,
+    RemiliaObjectMiserableFate = 857,
+    RemiliaStoryObjectMiserableFate = 900,
+    RemiliaStoryObjectBombardNight = 901,
+    RemiliaStoryObjectVampireSwoop = 902
+};
+
 } // namespace th105

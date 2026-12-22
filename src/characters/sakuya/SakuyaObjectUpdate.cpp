@@ -67,14 +67,14 @@ static __forceinline void spawn_805_child(
     SakuyaObject &object, const float (&parameters)[3])
 {
  object.owner_character->spawn_owned_object_via_manager(
-     805, object.position_x, object.position_y, static_cast<unsigned char>(object.facing),
+     SakuyaObjectCloseUpMagicChild, object.position_x, object.position_y, static_cast<unsigned char>(object.facing),
      -1, parameters, 3);
 }
 
 static __forceinline void spawn_853_child(
     SakuyaObject &object, const float (&parameters)[4])
 {
- object.spawn_unparented_related_object(853, object.position_x, object.position_y,
+ object.spawn_unparented_related_object(SakuyaObjectNightMistMurderer, object.position_x, object.position_y,
                          static_cast<unsigned char>(object.facing), 1,
                          parameters, 4);
 }
@@ -93,7 +93,7 @@ void SakuyaObject::update_action()
 {
  float *params;
  switch(current_action) {
- case 800:
+ case SakuyaObjectShot6B:
   if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
   if(sequence_index<=2) {
    if(frame_index<2 && emit_repeated_effects_for_owner_state(0,0,2))RETIRE();
@@ -141,7 +141,7 @@ void SakuyaObject::update_action()
   }
   STEP();if(OUTSIDE(1380.0f,-100.0,1000.0,-160.0f))RETIRE();
   if(advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==2)--active;return;
- case 801:
+ case SakuyaObjectShotCA:
   if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
   switch(sequence_index){case 0:case 1:case 2: {
    if(frame_index<2 && emit_repeated_effects_for_owner_state(0,0,4))RETIRE();
@@ -178,7 +178,7 @@ void SakuyaObject::update_action()
   break;}
   STEP();if(OUTSIDE(1380.0f,-100.0,1000.0,-160.0f))RETIRE();
   if(advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==2)--active;return;
- case 802:
+ case SakuyaObjectShot2C:
   if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
   switch(sequence_index){case 0:case 1:case 2: {
    if(frame_timer==0 && frame_index==0)replace_secondary_animation(994,4.0f,10,2,2);
@@ -216,7 +216,7 @@ void SakuyaObject::update_action()
       PARENTED(802, -1, 3);
   }
   return;
- case 803:
+ case SakuyaObjectShotCB:
   if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
   // VC8 shares the frame-index-1 update while retaining both alpha calls.
   switch(sequence_index) {
@@ -401,7 +401,7 @@ void SakuyaObject::update_action()
   }
   return;
  }
- case 805: {
+ case SakuyaObjectCloseUpMagicChild: {
   if (attack_state.collision_result == th105::CollisionClashOverpowered ||
       (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst &&
        frame_index < 2)) {
@@ -476,7 +476,7 @@ void SakuyaObject::update_action()
   }
   return;
  }
- case 810:
+ case SakuyaObjectCloseUpMagic:
   if(sequence_index<=1) {
       if (owner_character->current_action < FighterSkillActionFirst ||
           owner_character->current_action > SakuyaSkillCloseUpMagic + SkillAirborneStrong ||
@@ -516,7 +516,7 @@ void SakuyaObject::update_action()
       }
   }
   if(advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
- case 811:
+ case SakuyaObjectBounceNoBounce:
   if(attack_state.collision_result==th105::CollisionClashOverpowered || is_outside_wide())RETIRE();
   if(sequence_index<=2 && frame_index<2 && emit_repeated_effects_for_owner_state(0,0,3))RETIRE();
   if(sequence_index==0 || sequence_index==1 || sequence_index==2) {
@@ -582,7 +582,7 @@ void SakuyaObject::update_action()
           RETIRE();
   }
   STEP();FRAME_EXIT();
- case 812:
+ case SakuyaObjectMagicStarSword:
   if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==0)replace_secondary_animation(994,6.0f,30,2,2);
   if (sequence_index == 0) {
@@ -623,7 +623,7 @@ void SakuyaObject::update_action()
   }
   STEP();if(OUTSIDE(1680.0,-400.0,1000.0,-160.0f))RETIRE();
   if(advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
- case 813:
+ case SakuyaObjectVanishingEverythingB:
   if (sequence_index <= 5) {
    velocity_y -= D(0.1f);
    position_y += velocity_y;
@@ -668,7 +668,7 @@ void SakuyaObject::update_action()
       color_alpha -= 20;
   }
   FRAME_EXIT();
- case 815:
+ case SakuyaObjectPropellingSilver:
   switch(sequence_index) {
   case 0:
    if(emit_repeated_effects_for_owner_state(0,1,2))RETIRE();rotation_z+=20.0;
@@ -688,12 +688,12 @@ void SakuyaObject::update_action()
        if (frame_index == 1) {
            if (frame_timer == 0) {
                float child[3] = {0, 0, 1};
-               spawn_parented_related_object(815, position_x, position_y,
+               spawn_parented_related_object(SakuyaObjectPropellingSilver, position_x, position_y,
                                              static_cast<unsigned char>(facing), 1,
                                              WORDS(child), 3);
                child[1] = -15;
                child[2] = 4;
-               spawn_unparented_related_object(815, position_x, position_y,
+               spawn_unparented_related_object(SakuyaObjectPropellingSilver, position_x, position_y,
                                                static_cast<unsigned char>(facing), 1,
                                                WORDS(child), 3);
            }
@@ -772,7 +772,7 @@ void SakuyaObject::update_action()
    break;
   }
   if(advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
- case 816:
+ case SakuyaObjectSquareRicochet:
   if (attack_state.collision_result == th105::CollisionClashOverpowered ||
       (sequence_index <= 2 && frame_index < 2 && emit_repeated_effects_for_owner_state(1, 3, 5))) RETIRE();
   if (sequence_index == 0 || sequence_index == 1 || sequence_index == 2) {
@@ -861,7 +861,7 @@ void SakuyaObject::update_action()
   }
   STEP();
   FRAME_EXIT();
- case 817:
+ case SakuyaObjectRikenNoKen:
   if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
   switch(sequence_index){case 0:case 1:case 2:{
    if(frame_index<2 && emit_repeated_effects_for_owner_state(0,2,5))RETIRE();
@@ -915,7 +915,7 @@ void SakuyaObject::update_action()
   if (frame_timer == 0 && frame_index == 3)
       --active;
   return;
- case 818:
+ case SakuyaObjectPerfectMaidA:
   if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
   switch(sequence_index){case 0:{
    if(frame_index<2 && emit_repeated_effects_for_owner_state(0,0,3))RETIRE();
@@ -977,7 +977,7 @@ void SakuyaObject::update_action()
   }
   STEP();if(OUTSIDE(1580.0f,-300.0f,1200.0f,-300.0f))RETIRE();if(advance_frame_and_dispatch())RETIRE();
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)RETIRE();if(frame_timer==0 && frame_index==3)RETIRE();return;
- case 849:
+ case SakuyaObjectMelee:
      switch (sequence_index) {
      case 0: {
          position_x = owner_character->position_x;
@@ -1013,7 +1013,7 @@ void SakuyaObject::update_action()
   if(owner_character->attack_state.hit_stop!=0)return;if(advance_frame_and_dispatch())--active;
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==2)--active;return;
- case 850:
+ case SakuyaObjectKillingDoll:
   if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
   if(sequence_index==0){spawn_params[1]-=2.0;if(spawn_params[1]<1){spawn_params[1]=1;next_sequence_block();}MOVE();}
   if (sequence_index == 1) {
@@ -1028,10 +1028,10 @@ void SakuyaObject::update_action()
     rotation_z = heading;
 
     float children[4] = {spawn_params[0], 0, 4, 0};
-    spawn_parented_related_object(850, position_x, position_y, static_cast<unsigned char>(facing),
+    spawn_parented_related_object(SakuyaObjectKillingDoll, position_x, position_y, static_cast<unsigned char>(facing),
                                   -1, WORDS(children), 4);
     children[2] = 5;
-    spawn_parented_related_object(850, position_x, position_y, static_cast<unsigned char>(facing),
+    spawn_parented_related_object(SakuyaObjectKillingDoll, position_x, position_y, static_cast<unsigned char>(facing),
                                   -1, WORDS(children), 4);
     spawn_params[1] = 35.0f;
     return;
@@ -1074,14 +1074,14 @@ void SakuyaObject::update_action()
     RETIRE();
   }
   return;
- case 852:
+ case SakuyaObjectInscribeRedSoul:
   if(sequence_index==0){scale_x+=D(0.1f);scale_y+=D(0.02f);}
   if (sequence_index == 1 &&
       ((owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) ||
        owner_character->current_action != SakuyaSpellInscribeRedSoul || sequence_time >= 15))
       RETIRE();
   STEP();FRAME_EXIT();
- case 853:
+ case SakuyaObjectNightMistMurderer:
   if (attack_state.collision_result == th105::CollisionClashOverpowered) {
    --active;
    return;
@@ -1181,7 +1181,7 @@ void SakuyaObject::update_action()
    else RETIRE();
   }
   return;
- case 855:
+ case SakuyaObjectSoulSculpture:
   if(sequence_index==0){scale_x+=0.5;scale_y+=D(0.02f);}
   if(sequence_index==1){scale_x+=0.5;scale_y*=D(0.98f);spawn_params[1]+=1.0;MOVE();if(sequence_time>=120 || scale_y<=D(0.1f))RETIRE();}
   if (sequence_index == 2 &&
@@ -1194,7 +1194,7 @@ void SakuyaObject::update_action()
   if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
       --active;
   return;
- case 856:
+ case SakuyaObjectSilverBound:
   if(attack_state.collision_result==th105::CollisionClashOverpowered || is_outside_wide())RETIRE();
   if(sequence_index<=2){
    if(frame_index==0){
@@ -1266,7 +1266,7 @@ void SakuyaObject::update_action()
           RETIRE();
   }
   STEP();FRAME_EXIT();
- case 857:
+ case SakuyaObjectEternalMeek:
   if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
   if(sequence_index==0){if(frame_index==0)MOVE();else velocity_y-=0.5;spawn_params[1]+=0.5;
       if (frame_index < 2 &&
@@ -1304,14 +1304,14 @@ void SakuyaObject::update_action()
       facing = parent_object->facing;
   }
   STEP();if(OUTSIDE(1380.0f,-100.0,1000.0,-160.0f))RETIRE();FRAME_EXIT();
- case 858:
+ case SakuyaObjectLuminesRicochet:
   if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
   if(sequence_index==0){if(sequence_time==0 && frame_timer==0 && frame_index==0)replace_secondary_animation(994,4.0f,10,2,2);
    if(frame_index==0){
        if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right &&
            sequence_time <= 150) {
            float child[4] = {0, 0, 2, 0};
-           spawn_unparented_related_object(858, 1280.0f, position_y,
+           spawn_unparented_related_object(SakuyaObjectLuminesRicochet, 1280.0f, position_y,
                                            static_cast<unsigned char>(facing), 1,
                                            WORDS(child), 4);
            owner_character->dispatch_character_wave_handle(7);
@@ -1323,7 +1323,7 @@ void SakuyaObject::update_action()
        if (facing * velocity_x < 0 && position_x <= g_battle_camera.viewport_left &&
            sequence_time <= 150) {
            float child[4] = {0, 0, 2, 0};
-           spawn_unparented_related_object(858, 0, position_y, static_cast<unsigned char>(facing),
+           spawn_unparented_related_object(SakuyaObjectLuminesRicochet, 0, position_y, static_cast<unsigned char>(facing),
                                            1, WORDS(child), 4);
            owner_character->dispatch_character_wave_handle(7);
            velocity_x = -velocity_x;
@@ -1333,7 +1333,7 @@ void SakuyaObject::update_action()
        }
        if (velocity_y > 0 && position_y >= g_battle_camera.viewport_top && sequence_time <= 150) {
            float child[4] = {0, 0, 2, 0};
-           spawn_unparented_related_object(858, position_x, position_y,
+           spawn_unparented_related_object(SakuyaObjectLuminesRicochet, position_x, position_y,
                                            static_cast<unsigned char>(facing), 1,
                                            WORDS(child), 4);
            owner_character->dispatch_character_wave_handle(7);
@@ -1344,7 +1344,7 @@ void SakuyaObject::update_action()
        }
        if (velocity_y < 0 && position_y <= 0 && sequence_time <= 150) {
            float child[4] = {0, 0, 2, 0};
-           spawn_unparented_related_object(858, position_x, position_y,
+           spawn_unparented_related_object(SakuyaObjectLuminesRicochet, position_x, position_y,
                                            static_cast<unsigned char>(facing), 1,
                                            WORDS(child), 4);
            owner_character->dispatch_character_wave_handle(7);
@@ -1381,7 +1381,7 @@ void SakuyaObject::update_action()
   if(sequence_index==2){scale_y=scale_x=static_cast<float>(scale_x-D(0.01f));if(color_alpha<=20)RETIRE();color_alpha-=20;}
   if(sequence_index==3){scale_y=scale_x=static_cast<float>(scale_x+D(0.1f));if(color_alpha<=30)RETIRE();color_alpha-=30;}
   STEP();FRAME_EXIT();
- case 859:
+ case SakuyaObjectStopwatch:
   if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
   switch(sequence_index){
   case 0:{
@@ -1466,7 +1466,7 @@ void SakuyaObject::update_action()
    break;
   }
   FRAME_EXIT();
- case 900:
+ case SakuyaStoryObjectSilverBound:
   if(attack_state.collision_result==th105::CollisionClashOverpowered || is_outside_wide())RETIRE();
   if(sequence_index<=2){
    if(frame_index==0){count_projectile_graze(3);
@@ -1554,7 +1554,7 @@ void SakuyaObject::update_action()
           RETIRE();
   }
   STEP();FRAME_EXIT();
- case 901:
+ case SakuyaStoryObjectStopwatch:
   if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
   switch(sequence_index){
   case 0:{

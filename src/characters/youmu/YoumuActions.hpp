@@ -63,4 +63,27 @@ enum YoumuStoryAction {
     YoumuRoukanMindsEyePattern = 740
 };
 
+// Object actions, named after the move that spawns them.
+enum YoumuObjectAction {
+    YoumuObjectShotB = 800,
+    YoumuObjectHanshaGekaiZanA = 810,
+    YoumuObjectGengetsuZan = 811,
+    YoumuObjectShoujiRutenZan = 812,
+    YoumuObjectKekkaFuzaZan = 815,
+    YoumuObjectShinshouZan = 817,
+    YoumuObjectKeiganKen = 821,
+    YoumuObjectMelee = 848,
+    YoumuObjectGenseiZan = 850,
+    YoumuObjectMeisouZan = 851,
+    YoumuObjectYuumeiNoKurin = 852,
+    YoumuObjectMiraiEigouZan = 853,
+    YoumuObjectMeishinJikouZan = 854,
+    YoumuObjectYuumeiGumonji = 855,
+    YoumuObjectOukaSenSen = 856,
+    YoumuObjectJoubutsuTokudatsuZan = 857,
+    YoumuStoryObjectTennyoGaeshi = 900,
+    YoumuObjectHanshaGekaiZanB = 901,
+    YoumuStoryObjectSoumokuJoubutsuZan = 902
+};
+
 } // namespace th105

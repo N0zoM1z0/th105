@@ -144,7 +144,7 @@ void Tenshi::finalize_action()
         payload404[0] = 0;
         payload404[1] = 0;
         payload404[2] = 2;
-        spawn_owned_object_via_manager(848, position_x, position_y,
+        spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y,
                                        static_cast<unsigned char>(facing), -1,
                                        payload404, 3);
         return;
@@ -163,7 +163,7 @@ void Tenshi::finalize_action()
         payload[0] = 0;
         payload[1] = 0;
         payload[2] = 2;
-        spawn_owned_object_via_manager(848, position_x, position_y,
+        spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y,
                                        static_cast<unsigned char>(facing), -1,
                                        payload, 3);
         return;
@@ -208,7 +208,7 @@ void Tenshi::finalize_action()
         payload[0] = 0;
         payload[1] = 0;
         payload[2] = 2;
-        spawn_owned_object_via_manager(848, position_x, position_y,
+        spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y,
                                        static_cast<unsigned char>(facing), -1,
                                        payload, 3);
         return;
@@ -224,7 +224,7 @@ void Tenshi::finalize_action()
         payload[0] = 0;
         payload[1] = 0;
         payload[2] = 2;
-        spawn_owned_object_via_manager(848, position_x, position_y,
+        spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y,
                                        static_cast<unsigned char>(facing), -1,
                                        payload, 3);
         return;
@@ -319,7 +319,7 @@ void Tenshi::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 2;
-            spawn_owned_object_via_manager(848, position_x, position_y,
+            spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y,
                                            static_cast<unsigned char>(facing), -1,
                                            payload, 3);
         }

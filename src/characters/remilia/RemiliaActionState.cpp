@@ -126,7 +126,7 @@ __forceinline void Remilia::decelerate(double amount, bool clear)
 __forceinline void Remilia::packet848(float mode)
 {
     float p[3] = {0.0f, 0.0f, mode};
-    spawn_owned_object_via_manager(848, position_x, position_y, facing, 1,
+    spawn_owned_object_via_manager(RemiliaObjectMelee, position_x, position_y, facing, 1,
                                    p, 3);
     }
 
@@ -166,7 +166,7 @@ __forceinline void Remilia::fan800(int count, int random_range, double bias, dou
                                       (work_float_2 - bias));
             p[1] = static_cast<float>(n + speed);
             p[2] = 0.0f;
-            spawn_offset(800, x, y, p, 3);
+            spawn_offset(RemiliaObjectShotB, x, y, p, 3);
         }
     }
 
@@ -201,7 +201,7 @@ __forceinline void Remilia::air800(float low, float high, int x, double y)
 
 __forceinline void Remilia::packet801(float angle, float speed, int x, double y)
 {
-        float p[3] = {angle, speed, 0.0f}; spawn_offset(801, x, y, p, 3); dispatch_character_wave_handle(1);
+        float p[3] = {angle, speed, 0.0f}; spawn_offset(RemiliaObjectShotC, x, y, p, 3); dispatch_character_wave_handle(1);
     }
 
 __forceinline void Remilia::start801(int x, double y, float angle)
@@ -221,7 +221,7 @@ __forceinline void Remilia::ring810()
                                       n * 45.0);
             signed char layer = static_cast<signed char>(
                 2 * (lookup_orientation_sine_quantized_abs(p[0]) >= 0.0) - 1);
-            spawn_owned_object_via_manager(810, position_x, position_y, facing, layer,
+            spawn_owned_object_via_manager(RemiliaObjectDemonLordWalkA, position_x, position_y, facing, layer,
                                            p, 3);
         }
     }
@@ -229,7 +229,7 @@ __forceinline void Remilia::ring810()
 __forceinline void Remilia::packet811(float mode)
 {
     float p[3] = {0.0f, 0.0f, mode};
-    spawn_owned_object_via_manager(811, position_x, position_y, facing, 1,
+    spawn_owned_object_via_manager(RemiliaObjectVampireClaw, position_x, position_y, facing, 1,
                                    p, 3);
     }
 
@@ -290,9 +290,9 @@ __forceinline void Remilia::ground816(unsigned &control)
             set_action(FighterStand);
         if (entry(1)) {
             float p[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-            spawn_offset(816, 20, 100.0, p, 4);
+            spawn_offset(RemiliaObjectChainGang, 20, 100.0, p, 4);
             p[2] = 1.0f;
-            spawn_offset(816, 20, 100.0, p, 4);
+            spawn_offset(RemiliaObjectChainGang, 20, 100.0, p, 4);
             dispatch_character_wave_handle(16);
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -370,12 +370,12 @@ __forceinline void Remilia::ground821(float angle)
             p[2] = 3.0f;
         if (skill_levels[6] <= 1)
             p[2] = 0.0f;
-        spawn_offset(821, 110, 227.0, p, 3);
+        spawn_offset(RemiliaObjectDemonLordWalkB, 110, 227.0, p, 3);
         p[0] = 0.0f;
         p[1] = 0.5f;
         p[2] = 2.0f;
         spawn_owned_object_via_manager(
-            821, static_cast<float>(80 * facing + static_cast<double>(position_x)), position_y,
+            RemiliaObjectDemonLordWalkB, static_cast<float>(80 * facing + static_cast<double>(position_x)), position_y,
             facing, -1, p, 3);
         dispatch_character_wave_handle(23);
     }
@@ -387,7 +387,7 @@ __forceinline void Remilia::diving826(float vx)
         if (sequence_index == 3) {
             if (!(sequence_time % 2)) {
                 float p[3] = {0.0f, 0.0f, 3.0f};
-                spawn_owned_object_via_manager(826, position_x,
+                spawn_owned_object_via_manager(RemiliaObjectSealingFear, position_x,
                                                static_cast<float>(position_y + 100.0), facing, -1,
                                                p, 3);
             }
@@ -398,7 +398,7 @@ __forceinline void Remilia::diving826(float vx)
                 position_y = stage_surface_height_at_x(this);
                 velocity_x = -15.0f; velocity_y = 12.5f; acceleration_y = 0.5f;
                 float p[3] = {0.0f, 0.0f, 0.0f};
-                spawn_owned_object_via_manager(826, position_x, position_y, facing, -1,
+                spawn_owned_object_via_manager(RemiliaObjectSealingFear, position_x, position_y, facing, -1,
                                                p, 3);
                 p[1] = 15.0f; p[2] = 1.0f;
                 for (float n = 0.0f; n < 6.0f; n = static_cast<float>(n + 1.0)) {
@@ -407,18 +407,18 @@ __forceinline void Remilia::diving826(float vx)
                                                static_cast<unsigned>(selector_random_roll(30)))) +
                                            (n * 60.0 + 30.0));
                     if (p[0] >= 0.0f && p[0] <= 180.0f)
-                        spawn_owned_object_via_manager(826, position_x, position_y, facing, 1,
+                        spawn_owned_object_via_manager(RemiliaObjectSealingFear, position_x, position_y, facing, 1,
                                                        p, 3);
-                    else spawn_owned_object_via_manager(826, position_x, position_y, facing, -1, p, 3);
+                    else spawn_owned_object_via_manager(RemiliaObjectSealingFear, position_x, position_y, facing, -1, p, 3);
                 }
                 p[0] = 0.0f; p[1] = 50.0f; p[2] = 6.0f;
                 if (skill_levels[7] <= 3) { p[1] = 42.5f; p[2] = 4.0f; }
                 if (skill_levels[7] <= 1) { p[1] = 35.0f; p[2] = 4.0f; }
                 spawn_owned_object_via_manager(
-                    826, static_cast<float>(50 * facing + static_cast<double>(position_x)),
+                    RemiliaObjectSealingFear, static_cast<float>(50 * facing + static_cast<double>(position_x)),
                     position_y, facing, 1, p, 3);
                 spawn_owned_object_via_manager(
-                    826, static_cast<float>(50 * facing + static_cast<double>(position_x)),
+                    RemiliaObjectSealingFear, static_cast<float>(50 * facing + static_cast<double>(position_x)),
                     position_y, static_cast<signed char>(-facing), 1,
                     p, 3);
             }
@@ -443,7 +443,7 @@ __forceinline void Remilia::diving826(float vx)
         if (entry(2)) zero_velocity_acceleration();
         if (entry(3)) {
             float p[3] = {0.0f, 0.0f, 2.0f};
-            spawn_owned_object_via_manager(826, position_x, position_y, facing, 1,
+            spawn_owned_object_via_manager(RemiliaObjectSealingFear, position_x, position_y, facing, 1,
                                            p, 3);
             velocity_y = -50.0f;
             charge_card_gauge(50);
@@ -493,7 +493,7 @@ __forceinline void Remilia::random902(int range)
                                       static_cast<double>(0.1f) +
                                   4.0);
         p[2] = 0.0f;
-        spawn_offset(902, 30, 90.0, p, 3);
+        spawn_offset(RemiliaStoryObjectVampireSwoop, 30, 90.0, p, 3);
     }
 
 __forceinline void Remilia::ring902(float *p, int count)
@@ -505,7 +505,7 @@ __forceinline void Remilia::ring902(float *p, int count)
                                       18.0);
             p[2] = 1.0f;
             spawn_owned_object_via_manager(
-                902,
+                RemiliaStoryObjectVampireSwoop,
                 static_cast<float>(
                     lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0 - p[0])) *
                         (p[1] * 60.0) * facing +
@@ -526,7 +526,7 @@ __forceinline void Remilia::burst902(float *p, int count, double bias)
                                       static_cast<unsigned>(selector_random_roll(10)))) +
                                   bias);
         p[2] = 5.0f;
-        spawn_offset(902, 0, 100.0, p, 3);
+        spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, p, 3);
     }
     }
 
@@ -587,15 +587,17 @@ __forceinline void Remilia::teleport902(float vx, float vy)
                     break;
                 }
                 p[0] = 0.0f; p[1] = 0.0f; p[2] = 2.0f;
-                spawn_offset(902, 0, 100.0, p, 3); spawn_offset(902, 0, 100.0, p, 3); spawn_offset(902, 0, 100.0, p, 3);
-                p[2] = 4.0f; spawn_offset(902, 0, 100.0, p, 3); p[2] = 3.0f;
+                spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, p, 3);
+                spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, p, 3);
+                spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, p, 3);
+                p[2] = 4.0f; spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, p, 3); p[2] = 3.0f;
                 for (float n = 0.0f; n < 8.0f; n = static_cast<float>(n + 1.0)) {
                     p[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
                     p[1] =
                         static_cast<float>(static_cast<double>(static_cast<float>(
                                                static_cast<unsigned>(selector_random_roll(22)))) +
                                            8.0);
-                    spawn_offset(902, 0, 100.0, p, 3);
+                    spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, p, 3);
                 }
                 select_sequence(4); return;
             }
@@ -1389,7 +1391,7 @@ case FighterShotB:
                                           (work_float_2 - 10.0));
                 p[1] = static_cast<float>(n + 15.0);
                 p[2] = 0.0f;
-                spawn_offset(800, 70, 108.0, p, 3);
+                spawn_offset(RemiliaObjectShotB, 70, 108.0, p, 3);
             }
         }
     }
@@ -1425,7 +1427,7 @@ case FighterAirShot2B:air800(35.0f,45.0f,37,86.0);return;
 // Native passes count three from one written scalar; extra values are unrecovered.
 case FighterDashShotB:
     resolve_stage_surface_landing_transition();decelerate(0.5,false);if(advance_frame_and_dispatch())set_action(FighterStand);
-    if(!sequence_index && !frame_timer && frame_index==5){float p=0.0f;spawn_offset(825,106,103.0,&p,3);}return;
+    if(!sequence_index && !frame_timer && frame_index==5){float p=0.0f;spawn_offset(RemiliaObjectDemonLordArrow,106,103.0,&p,3);}return;
 case FighterAirShot4B:
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1565,7 +1567,7 @@ case FighterAirShot2C:
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            spawn_offset(801, 30, 60.0, p, 3);
+            spawn_offset(RemiliaObjectShotC, 30, 60.0, p, 3);
         }
     }
     if (sequence_index == 1 && !frame_timer && frame_index == 3) {
@@ -1577,11 +1579,11 @@ case FighterAirShot2C:
         attack_state.collision_result = th105::CollisionHitConfirm;
         consume_spirit(200, 60);
         charge_card_gauge(50);
-        spawn_offset(801, 30, 60.0, p, 3);
+        spawn_offset(RemiliaObjectShotC, 30, 60.0, p, 3);
         p[0] = 70.0f;
         p[1] = 12.5f;
         p[2] = 0.0f;
-        spawn_offset(801, 30, 60.0, p, 3);
+        spawn_offset(RemiliaObjectShotC, 30, 60.0, p, 3);
     }
     return;
 case FighterDashShotC:
@@ -1589,7 +1591,7 @@ case FighterDashShotC:
     if (!frame_timer) {
         if (frame_index == 4) {
             float p[3] = {0.0f, 0.0f, 0.0f};
-            spawn_owned_object_via_manager(819, position_x, position_y,
+            spawn_owned_object_via_manager(RemiliaObjectDashShotC, position_x, position_y,
                                            static_cast<unsigned char>(facing), 1,
                                            p, 3);
         }
@@ -1781,7 +1783,7 @@ case RemiliaSkillDemonLordCradle:
         velocity_y = 12.5f;
         acceleration_y = 0.4f;
         float p[3] = {0.0f, 0.0f, 0.0f};
-        spawn_owned_object_via_manager(820, position_x, position_y, facing, 1,
+        spawn_owned_object_via_manager(RemiliaObjectDemonLordCradle, position_x, position_y, facing, 1,
                                        p, 3);
     }
     if(entry(4))velocity_x=static_cast<float>(velocity_x*0.5);return;
@@ -1812,7 +1814,7 @@ case RemiliaSkillDemonLordCradle + SkillStrong:
         velocity_y = 11.0f;
         acceleration_y = 0.35f;
         float p[3] = {0.0f, 0.0f, 1.0f};
-        spawn_owned_object_via_manager(820, position_x, position_y, facing, 1,
+        spawn_owned_object_via_manager(RemiliaObjectDemonLordCradle, position_x, position_y, facing, 1,
                                        p, 3);
     }
     if(entry(4))velocity_x=static_cast<float>(velocity_x*0.5);return;
@@ -1852,7 +1854,7 @@ case RemiliaSkillRocketKickUp + SkillAirborne:
             velocity_y = 8.0f;
             acceleration_y = 0.5f;
             spawn_owned_object_via_manager(
-                816, static_cast<float>(30 * facing + static_cast<double>(position_x)),
+                RemiliaObjectChainGang, static_cast<float>(30 * facing + static_cast<double>(position_x)),
                 static_cast<float>(position_y + 62.0), facing, 1, 0, 0);
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -1886,7 +1888,7 @@ case RemiliaSkillDemonLordArrow + SkillStrong:
         rotation_z = work_float_2;
         dispatch_character_wave_handle(14);
         float p[3] = {rotation_z, 0.0f, 0.0f};
-        spawn_owned_object_via_manager(825, position_x, position_y,
+        spawn_owned_object_via_manager(RemiliaObjectDemonLordArrow, position_x, position_y,
                                        static_cast<unsigned char>(facing), -1,
                                        p, 3);
     }else{
@@ -1953,7 +1955,7 @@ case 599:
             p, 3);
         p[0]=static_cast<float>(mt19937_next_u32()%360u);p[1]=0.0f;p[2]=1.0f;
         spawn_owned_object_via_manager(
-            801,
+            RemiliaObjectShotC,
             static_cast<float>(20 * facing * (work_short_0 + 1) + static_cast<double>(position_x)),
             position_y, static_cast<unsigned char>(facing), 1,
             p, 3);
@@ -1977,7 +1979,7 @@ case RemiliaSpellRedNightlessCastle:
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1))velocity_y=0.0f;
     if (entry(2)) {
         float p[3] = {0.0f, 0.0f, 0.0f};
-        spawn_owned_object_via_manager(850, position_x, stage_surface_height_at_x(this), facing, 1,
+        spawn_owned_object_via_manager(RemiliaObjectRedNightlessCastle, position_x, stage_surface_height_at_x(this), facing, 1,
                                        p, 3);
         dispatch_character_wave_handle(50);
     }
@@ -1987,16 +1989,16 @@ case RemiliaSpellHeartBreak:
         spell_flash(-14, 190.0, 2);
         dispatch_character_wave_handle(52);
         float p[3] = {0.0f, 0.0f, 0.0f};
-        spawn_owned_object_via_manager(851, position_x, position_y,
+        spawn_owned_object_via_manager(RemiliaObjectHeartBreak, position_x, position_y,
                                        static_cast<unsigned char>(facing), 1,
                                        p, 3);
     }
     resolve_stage_surface_landing_transition();publish_texture_state(6,2);if(advance_frame_and_dispatch())set_action(FighterStand);
     if (!frame_timer && frame_index == 12) {
         float p[3] = {0.0f, 60.0f, 2.0f};
-        spawn_offset(851, 100, 160.0, p, 3);
+        spawn_offset(RemiliaObjectHeartBreak, 100, 160.0, p, 3);
         p[2] = 4.0f;
-        spawn_offset(851, 100, 160.0, p, 3);
+        spawn_offset(RemiliaObjectHeartBreak, 100, 160.0, p, 3);
         dispatch_character_wave_handle(53);
     }
     return;
@@ -2015,7 +2017,7 @@ case RemiliaSpellDemonKingCradle:
     if (sequence_index == 2 || sequence_index == 3) {
         float p[3] = {0.0f, 0.0f,
                       static_cast<float>(static_cast<unsigned>(selector_random_roll(2)))};
-        spawn_offset(852, 75, 145.0, p, 3);
+        spawn_offset(RemiliaObjectDemonKingCradle, 75, 145.0, p, 3);
     }
     if (sequence_index == 4 || sequence_index == 5) {
         velocity_x = static_cast<float>(velocity_x - static_cast<double>(0.2f));
@@ -2037,7 +2039,7 @@ case RemiliaSpellScarletDevil:
     if(sequence_index==2){
         if(!(sequence_time%7)){float p[3]={0.0f,0.0f,6.0f};
             spawn_owned_object_via_manager(
-                853,
+                RemiliaObjectScarletDevil,
                 static_cast<float>((position_x + 400.0) -
                                    static_cast<double>(static_cast<float>(
                                        static_cast<unsigned>(selector_random_roll(800))))),
@@ -2063,12 +2065,12 @@ case RemiliaSpellScarletDevil:
     if(!sequence_index && !frame_timer && frame_index==3)spell_flash(0,200.0,5);
     if (entry(1)) {
         float p[3] = {0.0f, 0.0f, 0.0f};
-        spawn_owned_object_via_manager(853, position_x, stage_surface_height_at_x(this), facing, 1,
+        spawn_owned_object_via_manager(RemiliaObjectScarletDevil, position_x, stage_surface_height_at_x(this), facing, 1,
                                        p, 3);
         p[2] = 4.0f;
-        spawn_owned_object_via_manager(853, position_x, stage_surface_height_at_x(this), facing, 1,
+        spawn_owned_object_via_manager(RemiliaObjectScarletDevil, position_x, stage_surface_height_at_x(this), facing, 1,
                                        p, 3);
-        p[2]=5.0f;spawn_offset(853,0,200.0,p,3);dispatch_character_wave_handle(51);
+        p[2]=5.0f;spawn_offset(RemiliaObjectScarletDevil,0,200.0,p,3);dispatch_character_wave_handle(51);
     }
     return;
 case RemiliaSpellSpearTheGungnir:
@@ -2076,18 +2078,18 @@ case RemiliaSpellSpearTheGungnir:
         spell_flash(-14, 190.0, 4);
         dispatch_character_wave_handle(52);
         float p[3] = {0.0f, 0.0f, 0.0f};
-        spawn_owned_object_via_manager(854, position_x, position_y,
+        spawn_owned_object_via_manager(RemiliaObjectSpearTheGungnir, position_x, position_y,
                                        static_cast<unsigned char>(facing), 1,
                                        p, 3);
     }
     resolve_stage_surface_landing_transition();publish_texture_state(6,2);if(advance_frame_and_dispatch())set_action(FighterStand);
     if (!frame_timer && frame_index == 12) {
         float p[3] = {0.0f, 100.0f, 2.0f};
-        spawn_offset(854, 100, 160.0, p, 3);
+        spawn_offset(RemiliaObjectSpearTheGungnir, 100, 160.0, p, 3);
         p[2] = 4.0f;
-        spawn_offset(854, 100, 160.0, p, 3);
+        spawn_offset(RemiliaObjectSpearTheGungnir, 100, 160.0, p, 3);
         p[2] = 5.0f;
-        spawn_offset(854, 100, 160.0, p, 3);
+        spawn_offset(RemiliaObjectSpearTheGungnir, 100, 160.0, p, 3);
         dispatch_character_wave_handle(53);
     }
     return;
@@ -2106,7 +2108,7 @@ case RemiliaSpellDraculaCradle:
     if (sequence_index == 1) {
         float p[3] = {0.0f, 0.0f,
                       static_cast<float>(static_cast<unsigned>(selector_random_roll(2)))};
-        spawn_offset(855, 90, 125.0, p, 3);
+        spawn_offset(RemiliaObjectDraculaCradle, 90, 125.0, p, 3);
     }
     if (sequence_index == 2 || sequence_index == 3) {
         velocity_x = static_cast<float>(velocity_x - static_cast<double>(0.2f));
@@ -2127,7 +2129,7 @@ case RemiliaSpellDraculaCradle:
         velocity_y = 15.0f;
         dispatch_character_wave_handle(55);
         float p[3] = {0.0f, 0.0f, 2.0f};
-        spawn_offset(855, 90, 125.0, p, 3);
+        spawn_offset(RemiliaObjectDraculaCradle, 90, 125.0, p, 3);
     }
     return;
 case RemiliaSpellBadLadyScramble:
@@ -2139,7 +2141,7 @@ case RemiliaSpellBadLadyScramble:
         velocity_y = static_cast<float>(velocity_y - 25.0);
         dispatch_character_wave_handle(55);
         float p[3] = {0.0f, 0.0f, 2.0f};
-        spawn_offset(856, 90, 25.0, p, 3);
+        spawn_offset(RemiliaObjectBadLadyScramble, 90, 25.0, p, 3);
         return;
     }
     if(sequence_index==1 || sequence_index==2)velocity_y-=acceleration_y;
@@ -2162,7 +2164,7 @@ case RemiliaSpellBadLadyScramble:
     if (sequence_index == 4) {
         float p[3] = {0.0f, 0.0f,
                       static_cast<float>(static_cast<unsigned>(selector_random_roll(2)))};
-        spawn_offset(856, 90, 125.0, p, 3);
+        spawn_offset(RemiliaObjectBadLadyScramble, 90, 125.0, p, 3);
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             reset_transform();
             position_y = stage_surface_height_at_x(this);
@@ -2175,10 +2177,10 @@ case RemiliaSpellMiserableFate:
     if(sequence_index==1){if(sequence_time>=120){next_sequence_block();return;}
         if (!(sequence_time % 15) && work_float_0 < 4.0f) {
             float p[4] = {static_cast<float>(work_float_0 * 90.0 + work_float_2), 0.0f, 1.0f, 0.0f};
-            spawn_offset(857, 20, 100.0, p, 4);
+            spawn_offset(RemiliaObjectMiserableFate, 20, 100.0, p, 4);
             if (work_float_0 == 0.0f) {
                 p[2] = 0.0f;
-                spawn_offset(857, 20, 100.0, p, 4);
+                spawn_offset(RemiliaObjectMiserableFate, 20, 100.0, p, 4);
             }
             attack_state.owner_fighter->dispatch_character_wave_handle(16);
             work_float_0 = static_cast<float>(work_float_0 + 1.0);
@@ -2276,10 +2278,10 @@ case RemiliaMiserableFatePattern:{
                 p[1] = 0.0f;
                 p[2] = 1.0f;
                 p[3] = 0.0f;
-                spawn_offset(900, 20, 100.0, p, 4);
+                spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, p, 4);
                 if (work_float_0 == 0.0f) {
                     p[2] = 0.0f;
-                    spawn_offset(900, 20, 100.0, p, 4);
+                    spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, p, 4);
                 }
                 attack_state.owner_fighter->dispatch_character_wave_handle(16);
                 work_float_0 = static_cast<float>(work_float_0 + 1.0);
@@ -2291,11 +2293,11 @@ case RemiliaMiserableFatePattern:{
                 p[1] = 0.0f;
                 p[2] = 1.0f;
                 p[3] = 0.0f;
-                spawn_offset(900, 20, 100.0, p, 4);
+                spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, p, 4);
                 p[0] = 0.0f;
                 if (work_float_0 == 0.0f) {
                     p[2] = 0.0f;
-                    spawn_offset(900, 20, 100.0, p, 4);
+                    spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, p, 4);
                 }
                 attack_state.owner_fighter->dispatch_character_wave_handle(16);
                 work_float_0 = static_cast<float>(work_float_0 + 1.0);
@@ -2309,11 +2311,11 @@ case RemiliaMiserableFatePattern:{
                 p[1] = 0.0f;
                 p[2] = 1.0f;
                 p[3] = 0.0f;
-                spawn_offset(900, 20, 100.0, p, 4);
+                spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, p, 4);
                 p[0] = static_cast<float>(work_float_0 * 90.0 + work_float_2);
                 if (work_float_0 == 0.0f) {
                     p[2] = 0.0f;
-                    spawn_offset(900, 20, 100.0, p, 4);
+                    spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, p, 4);
                 }
                 attack_state.owner_fighter->dispatch_character_wave_handle(16);
                 work_float_0 = static_cast<float>(work_float_0 + 1.0);
@@ -2326,9 +2328,9 @@ case RemiliaMiserableFatePattern:{
                 p[1] = 0.0f;
                 p[2] = 1.0f;
                 p[3] = 0.0f;
-                spawn_offset(900, 20, 100.0, p, 4);
+                spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, p, 4);
                 p[2] = 0.0f;
-                spawn_offset(900, 20, 100.0, p, 4);
+                spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, p, 4);
                 attack_state.owner_fighter->dispatch_character_wave_handle(16);
                 work_float_0 = static_cast<float>(work_float_0 + 1.0);
             }
@@ -2360,7 +2362,7 @@ case 711:
     if(advance_frame_and_dispatch())set_action(FighterStoryIdle);if(entry(1))velocity_y=0.0f;
     if (entry(2)) {
         float p[3] = {0.0f, 0.0f, 0.0f};
-        spawn_owned_object_via_manager(850, position_x, stage_surface_height_at_x(this), facing, 1,
+        spawn_owned_object_via_manager(RemiliaObjectRedNightlessCastle, position_x, stage_surface_height_at_x(this), facing, 1,
                                        p, 3);
         dispatch_character_wave_handle(50);
     }
@@ -2375,7 +2377,7 @@ case RemiliaBombardNightPatternA:
                 position_x = attack_state.opponent->position_x;
                 work_float_0 = position_x;
                 float p[3] = {0.0f, 0.0f, 6.0f};
-                spawn_owned_object_via_manager(901, position_x, 0.0f,
+                spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, 0.0f,
                                                static_cast<unsigned char>(facing), -1,
                                                p, 3);
             }
@@ -2387,7 +2389,7 @@ case RemiliaBombardNightPatternA:
                 position_x = attack_state.opponent->position_x;
                 work_float_0 = position_x;
                 float p[3] = {0.0f, 0.0f, 6.0f};
-                spawn_owned_object_via_manager(901, position_x, 0.0f,
+                spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, 0.0f,
                                                static_cast<unsigned char>(facing), -1,
                                                p, 3);
             }
@@ -2399,7 +2401,7 @@ case RemiliaBombardNightPatternA:
                 position_x = attack_state.opponent->position_x;
                 work_float_0 = position_x;
                 float p[3] = {0.0f, 0.0f, 6.0f};
-                spawn_owned_object_via_manager(901, position_x, 0.0f,
+                spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, 0.0f,
                                                static_cast<unsigned char>(facing), -1,
                                                p, 3);
             }
@@ -2411,7 +2413,7 @@ case RemiliaBombardNightPatternA:
                 position_x = attack_state.opponent->position_x;
                 work_float_0 = position_x;
                 float p[3] = {0.0f, 0.0f, 6.0f};
-                spawn_owned_object_via_manager(901, position_x, 0.0f,
+                spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, 0.0f,
                                                static_cast<unsigned char>(facing), -1,
                                                p, 3);
             }
@@ -2422,7 +2424,7 @@ case RemiliaBombardNightPatternA:
         if (sequence_time >= 60) {
             next_sequence_block();
             float p[3] = {0.0f, 0.0f, 2.0f};
-            spawn_owned_object_via_manager(901, position_x, position_y,
+            spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
                                            static_cast<unsigned char>(facing), 1,
                                            p, 3);
             velocity_y = -70.0f;
@@ -2431,7 +2433,7 @@ case RemiliaBombardNightPatternA:
     if(sequence_index==3){
         position_x = work_float_0;
         float trail[3] = {0.0f, 0.0f, 3.0f};
-        spawn_owned_object_via_manager(901, position_x, static_cast<float>(position_y + 100.0),
+        spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, static_cast<float>(position_y + 100.0),
                                        static_cast<unsigned char>(facing), -1,
                                        trail, 3);
         if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){
@@ -2443,7 +2445,7 @@ case RemiliaBombardNightPatternA:
             velocity_y = 15.0f;
             acceleration_y = 0.4f;
             float p[3] = {0.0f, 0.0f, 0.0f};
-            spawn_owned_object_via_manager(901, position_x, position_y,
+            spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
                                            static_cast<unsigned char>(facing), -1,
                                            p, 3);
             p[1] = 25.0f;
@@ -2453,20 +2455,20 @@ case RemiliaBombardNightPatternA:
                                               static_cast<unsigned>(selector_random_roll(30)))) +
                                           (n * 45.0 + 30.0));
                 if (p[0] >= 0.0f && p[0] <= 180.0f)
-                    spawn_owned_object_via_manager(901, position_x, position_y,
+                    spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
                                                    static_cast<unsigned char>(facing), 1,
                                                    p, 3);
                 else
-                    spawn_owned_object_via_manager(901, position_x, position_y,
+                    spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
                                                    static_cast<unsigned char>(facing), -1,
                                                    p, 3);
             }
             p[0]=0.0f;p[1]=35.0f;p[2]=4.0f;
             spawn_owned_object_via_manager(
-                901, static_cast<float>(50 * facing + static_cast<double>(position_x)), position_y,
+                RemiliaStoryObjectBombardNight, static_cast<float>(50 * facing + static_cast<double>(position_x)), position_y,
                 static_cast<unsigned char>(facing), 1, p, 3);
             spawn_owned_object_via_manager(
-                901, static_cast<float>(50 * facing + static_cast<double>(position_x)), position_y,
+                RemiliaStoryObjectBombardNight, static_cast<float>(50 * facing + static_cast<double>(position_x)), position_y,
                 static_cast<signed char>(-facing), 1, p, 3);
             switch(g_battle_difficulty){
             case DifficultyNormal:
@@ -2474,7 +2476,7 @@ case RemiliaBombardNightPatternA:
                     p[0] = static_cast<float>(-45.0 - n * 45.0);
                     p[1] = 10.0f;
                     p[2] = 7.0f;
-                    spawn_owned_object_via_manager(901, position_x, position_y,
+                    spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
                                                    static_cast<unsigned char>(facing), 1,
                                                    p, 3);
                 }
@@ -2484,7 +2486,7 @@ case RemiliaBombardNightPatternA:
                     p[0] = static_cast<float>(-30.0 - n * 30.0);
                     p[1] = 10.0f;
                     p[2] = 7.0f;
-                    spawn_owned_object_via_manager(901, position_x, position_y,
+                    spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
                                                    static_cast<unsigned char>(facing), 1,
                                                    p, 3);
                 }
@@ -2494,7 +2496,7 @@ case RemiliaBombardNightPatternA:
                     p[0] = static_cast<float>(-30.0 - n * 20.0);
                     p[1] = 10.0f;
                     p[2] = 7.0f;
-                    spawn_owned_object_via_manager(901, position_x, position_y,
+                    spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
                                                    static_cast<unsigned char>(facing), 1,
                                                    p, 3);
                 }
@@ -2550,7 +2552,7 @@ case RemiliaBombardNightPatternB:
         rotation_z = work_float_2;
         dispatch_character_wave_handle(14);
         float p[3] = {rotation_z, 0.0f, 9.0f};
-        spawn_owned_object_via_manager(901, position_x, position_y,
+        spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
                                        static_cast<unsigned char>(facing), 1,
                                        p, 3);
         return;
@@ -2575,7 +2577,7 @@ case RemiliaBombardNightPatternB:
     if(sequence_index==4){
         float p[3] = {0.0f, 0.0f, 10.0f};
         spawn_owned_object_via_manager(
-            901, static_cast<float>(50 * facing + static_cast<double>(position_x)),
+            RemiliaStoryObjectBombardNight, static_cast<float>(50 * facing + static_cast<double>(position_x)),
             static_cast<float>(position_y + 80.0), static_cast<unsigned char>(facing), -1,
             p, 3);
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -2599,7 +2601,7 @@ case RemiliaBombardNightPatternB:
                     impact[0] = static_cast<float>(-135.0 - n * 45.0);
                     impact[1] = 10.0f;
                     impact[2] = 7.0f;
-                    spawn_owned_object_via_manager(901, position_x, position_y,
+                    spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
                                                    static_cast<unsigned char>(facing), 1,
                                                    impact, 3);
                 }
@@ -2609,7 +2611,7 @@ case RemiliaBombardNightPatternB:
                     impact[0] = static_cast<float>(-120.0 - n * 30.0);
                     impact[1] = 10.0f;
                     impact[2] = 7.0f;
-                    spawn_owned_object_via_manager(901, position_x, position_y,
+                    spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
                                                    static_cast<unsigned char>(facing), 1,
                                                    impact, 3);
                 }
@@ -2619,7 +2621,7 @@ case RemiliaBombardNightPatternB:
                     impact[0] = static_cast<float>(-120.0 - n * 20.0);
                     impact[1] = 10.0f;
                     impact[2] = 7.0f;
-                    spawn_owned_object_via_manager(901, position_x, position_y,
+                    spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
                                                    static_cast<unsigned char>(facing), 1,
                                                    impact, 3);
                 }

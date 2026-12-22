@@ -49,7 +49,7 @@ void PatchouliObject::finalize_action() {
     work_short_3 = 0;
     work_short_4 = 0;
     switch (current_action) {
-    case 800:
+    case PatchouliObjectShot4B:
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0)
@@ -59,7 +59,7 @@ void PatchouliObject::finalize_action() {
         if (sequence_index == 2)
             attack_state.remaining_hits = 3;
         return;
-    case 801:
+    case PatchouliObjectShotC:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         SELECT();
@@ -83,7 +83,7 @@ void PatchouliObject::finalize_action() {
         if (sequence_index == 11)
             ROUND_SCALE(50, 0.01f, 1.0);
         return;
-    case 810: {
+    case PatchouliObjectSummerRed: {
         float payload[3];
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
@@ -93,7 +93,7 @@ void PatchouliObject::finalize_action() {
             payload[0] = spawn_params[0];
             payload[1] = 0;
             payload[2] = 4;
-            UNSPAWN(810, 1, 3);
+            UNSPAWN(PatchouliObjectSummerRed, 1, 3);
         }
         if (sequence_index == 0 || sequence_index == 1 || sequence_index == 6)
             MOVE();
@@ -103,7 +103,7 @@ void PatchouliObject::finalize_action() {
         }
         return;
     }
-    case 811:
+    case PatchouliObjectSummerFlame:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         attack_state.skill_index = 5;
@@ -114,7 +114,7 @@ void PatchouliObject::finalize_action() {
             work_float_0 = random_float(10) - 5.0;
         }
         return;
-    case 815:
+    case PatchouliObjectWinterElement:
         work_float_0 = 0.5f;
         rotation_z = spawn_params[0];
         attack_state.skill_index = 1;
@@ -138,7 +138,7 @@ void PatchouliObject::finalize_action() {
             MOVE();
         }
         return;
-    case 816:
+    case PatchouliObjectCondensedBubble:
         attack_state.skill_index = 6;
         SELECT();
         if (sequence_index == 0 || sequence_index == 3) {
@@ -161,7 +161,7 @@ void PatchouliObject::finalize_action() {
             attack_state.remaining_hits = 1;
         }
         return;
-    case 820:
+    case PatchouliObjectSpringWind:
         work_float_0 = random_float(10) + 5.0;
         attack_state.skill_index = 2;
         SELECT();
@@ -173,7 +173,7 @@ void PatchouliObject::finalize_action() {
         if (sequence_index == 2)
             attack_state.remaining_hits = 1;
         return;
-    case 821:
+    case PatchouliObjectFlashOfSpring:
         attack_state.skill_index = 7;
         SELECT();
         if (sequence_index == 1) {
@@ -199,7 +199,7 @@ void PatchouliObject::finalize_action() {
             rotation_x = random_float(150) - 75.0;
         }
         return;
-    case 825: {
+    case PatchouliObjectAutumnEdge: {
         float payload[3];
         rotation_z = spawn_params[0];
         attack_state.skill_index = 3;
@@ -211,7 +211,7 @@ void PatchouliObject::finalize_action() {
             payload[0] = spawn_params[0];
             payload[1] = 40;
             payload[2] = 2;
-            UNSPAWN(825, 1, 3);
+            UNSPAWN(PatchouliObjectAutumnEdge, 1, 3);
         }
         if (sequence_index == 2) {
             color_alpha = 0;
@@ -221,7 +221,7 @@ void PatchouliObject::finalize_action() {
         }
         return;
     }
-    case 826: {
+    case PatchouliObjectAutumnBlade: {
         float payload[3];
         attack_state.skill_index = 8;
         SELECT();
@@ -235,7 +235,7 @@ void PatchouliObject::finalize_action() {
             payload[0] = rotation_z;
             payload[1] = 0;
             payload[2] = 1;
-            SPAWN(826, 1, 3);
+            SPAWN(PatchouliObjectAutumnBlade, 1, 3);
         }
         if (sequence_index == 2)
             rotation_z = spawn_params[0];
@@ -262,7 +262,7 @@ void PatchouliObject::finalize_action() {
         }
         return;
     }
-    case 830: {
+    case PatchouliObjectDoyouSpear: {
         float payload[4];
         attack_state.skill_index = 4;
         SELECT();
@@ -278,7 +278,7 @@ void PatchouliObject::finalize_action() {
             payload[3] = 0;
             for (float n = 0; n < 6; n += 1.0) {
                 payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(40) - 20)) + n * 60.0;
-                UNSPAWN(830, 1, 4);
+                UNSPAWN(PatchouliObjectDoyouSpear, 1, 4);
             }
         }
         if (sequence_index == 2) {
@@ -304,7 +304,7 @@ void PatchouliObject::finalize_action() {
         }
         return;
     }
-    case 831: {
+    case PatchouliObjectEmeraldCity: {
         float payload[3];
         attack_state.skill_index = 9;
         SELECT();
@@ -321,7 +321,7 @@ void PatchouliObject::finalize_action() {
             payload[2] = 1;
             for (float n = 0; n < 6; n += 1.0) {
                 payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(40) - 20)) + n * 60.0;
-                spawn_unparented_related_object(831, position_x,
+                spawn_unparented_related_object(PatchouliObjectEmeraldCity, position_x,
                                                 static_cast<float>(position_y + 320.0),
                                                 static_cast<unsigned char>(facing), 1,
                                                 payload, 3);
@@ -350,7 +350,7 @@ void PatchouliObject::finalize_action() {
             payload[2] = 1;
             for (float n = 0; n < 6; n += 1.0) {
                 payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(40) - 20)) + n * 60.0;
-                spawn_unparented_related_object(831, position_x,
+                spawn_unparented_related_object(PatchouliObjectEmeraldCity, position_x,
                                                 static_cast<float>(position_y + 480.0),
                                                 static_cast<unsigned char>(facing), 1,
                                                 payload, 3);
@@ -369,7 +369,7 @@ void PatchouliObject::finalize_action() {
         attack_state.remaining_hits = 1;
         scale_y = scale_x = 2;
         return;
-    case 848: {
+    case PatchouliObjectMelee: {
         float payload[3];
         SELECT();
         if (sequence_index == 5) {
@@ -394,7 +394,7 @@ void PatchouliObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 11;
-            UNSPAWN(848, 1, 3);
+            UNSPAWN(PatchouliObjectMelee, 1, 3);
         }
         if (sequence_index == 11) {
             work_short_0 = 1;
@@ -413,7 +413,7 @@ void PatchouliObject::finalize_action() {
         }
         return;
     }
-    case 850:
+    case PatchouliObjectStElmoPillarA:
         attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
@@ -440,7 +440,7 @@ void PatchouliObject::finalize_action() {
             rotation_z = random_float(360);
         }
         return;
-    case 851:
+    case PatchouliObjectNoachianDeluge:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         SELECT();
@@ -452,7 +452,7 @@ void PatchouliObject::finalize_action() {
             ROUND_SCALE(50, 0.01f, 1.0);
         }
         return;
-    case 852:
+    case PatchouliObjectElementalHarvester:
         scale_y = scale_x = 0;
         SELECT();
         if (sequence_index == 3) {
@@ -461,7 +461,7 @@ void PatchouliObject::finalize_action() {
             work_float_0 = random_float(10) + 10.0;
         }
         return;
-    case 853:
+    case PatchouliObjectRoyalFlare:
         rotation_z = spawn_params[0];
         ignores_time_stop = 1;
         SELECT();
@@ -487,7 +487,7 @@ void PatchouliObject::finalize_action() {
         if (sequence_index == 7)
             ROUND_SCALE(125, 0.01f, 0.75);
         return;
-    case 854: {
+    case PatchouliObjectSilentSelene: {
         float payload[3];
         SELECT();
         if (sequence_index == 0) {
@@ -497,9 +497,9 @@ void PatchouliObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 1;
-            SPAWN(854, -1, 3);
+            SPAWN(PatchouliObjectSilentSelene, -1, 3);
             payload[2] = 2;
-            SPAWN(854, -1, 3);
+            SPAWN(PatchouliObjectSilentSelene, -1, 3);
             rotation_x = 75;
         }
         if (sequence_index == 1) {
@@ -541,9 +541,9 @@ void PatchouliObject::finalize_action() {
             payload[1] = 0;
             payload[2] = 5;
             attack_state.remaining_hits = 99;
-            SPAWN(854, draw_layer, 3);
+            SPAWN(PatchouliObjectSilentSelene, draw_layer, 3);
             payload[2] = 6;
-            SPAWN(854, draw_layer, 3);
+            SPAWN(PatchouliObjectSilentSelene, draw_layer, 3);
         }
         if (sequence_index == 5 || sequence_index == 6)
             scale_y = scale_x = 0.1f;
@@ -576,7 +576,7 @@ void PatchouliObject::finalize_action() {
         if (sequence_index >= 15 && sequence_index <= 19)
             attack_state.remaining_hits = 1;
         return;
-    case 856:
+    case PatchouliObjectJellyfishPrincess:
         SELECT();
         if (sequence_index == 0)
             scale_y = scale_x = 0.1f;
@@ -595,7 +595,7 @@ void PatchouliObject::finalize_action() {
             SCALE(20, 0.01f, 0.9f);
         }
         return;
-    case 857:
+    case PatchouliObjectSatelliteHimawari:
         SELECT();
         if (sequence_index == 0 || sequence_index == 1) {
             work_float_0 = position_x;
@@ -614,7 +614,7 @@ void PatchouliObject::finalize_action() {
         if (sequence_index == 10 || sequence_index == 11)
             ROUND_SCALE(10, 0.1f, 0.5);
         return;
-    case 860:
+    case PatchouliObjectPhotosynthesis:
         SELECT();
         if (sequence_index == 0) {
             color_alpha = 0;
@@ -631,7 +631,7 @@ void PatchouliObject::finalize_action() {
             rotation_z = random_float(180) - 90.0;
         }
         return;
-    case 890:
+    case PatchouliObjectStElmoPillarB:
         ignores_time_stop = 1;
         return;
     case 900:
@@ -662,7 +662,7 @@ void PatchouliObject::finalize_action() {
             SCALE(10, 0.1f, 0.5);
         }
         return;
-    case 910:
+    case PatchouliObjectJellyfishPrincessChild:
         SELECT();
         if (sequence_index == 0)
             scale_y = scale_x = 0.1f;

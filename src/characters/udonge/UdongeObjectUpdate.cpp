@@ -20,7 +20,7 @@ void UdongeObject::update_action()
 {
     int count;
     switch (current_action) {
-    case 800:
+    case UdongeObjectShotB:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -48,7 +48,7 @@ void UdongeObject::update_action()
                             packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(15)+10));
                             packet[2] = 2.0f;
                             spawn_unparented_related_object(
-                                800, position_x, position_y, facing, 1,
+                                UdongeObjectShotB, position_x, position_y, facing, 1,
                                 packet, 3);
                         }
                         {
@@ -143,7 +143,7 @@ void UdongeObject::update_action()
                             packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(15)+10));
                             packet[2] = 2.0f;
                             spawn_unparented_related_object(
-                                800, position_x, position_y, facing, 1,
+                                UdongeObjectShotB, position_x, position_y, facing, 1,
                                 packet, 3);
                         }
                         {
@@ -165,7 +165,7 @@ void UdongeObject::update_action()
             }
             return;
         }
-    case 801:
+    case UdongeObjectShotC:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -186,7 +186,7 @@ void UdongeObject::update_action()
                         rotation_z, 0.0f, 3.0f
                     }
                     ;
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, trail, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, trail, 3);
                 }
                 position_x = velocity_x*facing+position_x;
                 position_y = velocity_y+position_y;
@@ -197,13 +197,13 @@ void UdongeObject::update_action()
                         0.0f, 0.0f, 1.0f
                     }
                     ;
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
                     packet[2] = 5.0f;
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
                     packet[2] = 6.0f;
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
                     {
                         retire();
                         return;
@@ -326,7 +326,7 @@ void UdongeObject::update_action()
                         rotation_z, 0.0f, 3.0f
                     }
                     ;
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, trail, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, trail, 3);
                 }
                 position_x = velocity_x*facing+position_x;
                 position_y = velocity_y+position_y;
@@ -337,15 +337,15 @@ void UdongeObject::update_action()
                         0.0f, 0.0f, 12.0f
                     }
                     ;
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
                     packet[2] = 11.0f;
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
                     packet[2] = 5.0f;
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
                     packet[2] = 6.0f;
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
                     {
                         retire();
                         return;
@@ -366,7 +366,7 @@ void UdongeObject::update_action()
                             rotation_z, 0.0f, 3.0f
                         }
                         ;
-                        spawn_unparented_related_object(801, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1,
                                                         trail,
                                                         3);
                     }
@@ -392,13 +392,13 @@ void UdongeObject::update_action()
                         0.0f, 0.0f, 10.0f
                     }
                     ;
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
                     packet[2] = 5.0f;
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
                     packet[2] = 6.0f;
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
                     {
                         retire();
                         return;
@@ -419,7 +419,7 @@ void UdongeObject::update_action()
                             rotation_z, 0.0f, 3.0f
                         }
                         ;
-                        spawn_unparented_related_object(801, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1,
                                                         trail,
                                                         3);
                     }
@@ -445,15 +445,15 @@ void UdongeObject::update_action()
                         0.0f, 0.0f, 12.0f
                     }
                     ;
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
                     packet[2] = 11.0f;
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
                     packet[2] = 5.0f;
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
                     packet[2] = 6.0f;
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
-                    spawn_unparented_related_object(801, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1, packet, 3);
                     {
                         retire();
                         return;
@@ -508,7 +508,7 @@ void UdongeObject::update_action()
                     }
                     ;
                     spawn_unparented_related_object(
-                        801, static_cast<float>((position_x + 80.0) - RF(160)),
+                        UdongeObjectShotC, static_cast<float>((position_x + 80.0) - RF(160)),
                         static_cast<float>((position_y + 80.0) - RF(160)), facing, 1,
                         packet, 3);
                 }
@@ -563,7 +563,7 @@ void UdongeObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) retire();
             return;
         }
-    case 802:
+    case UdongeObjectShot2C:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -600,7 +600,7 @@ void UdongeObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) retire();
             return;
         }
-    case 810:
+    case UdongeObjectMindExplosion:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -620,7 +620,7 @@ void UdongeObject::update_action()
                             spawn_params[0], 0.0f, 4.0f
                         }
                         ;
-                        spawn_unparented_related_object(810, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectMindExplosion, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                     }
@@ -630,7 +630,7 @@ void UdongeObject::update_action()
                         packet[1] = 10.0f;
                         packet[2] = 3.0f;
                         spawn_unparented_related_object(
-                            810,
+                            UdongeObjectMindExplosion,
                             static_cast<float>(position_x - lookup_orientation_cosine_quantized_abs(
                                                                 -spawn_params[0]) *
                                                                 static_cast<float>(35 * facing)),
@@ -650,7 +650,7 @@ void UdongeObject::update_action()
                             0.0f, 0.0f, 1.0f
                         }
                         ;
-                        spawn_unparented_related_object(810, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectMindExplosion, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         packet[2] = 2.0f;
@@ -658,21 +658,21 @@ void UdongeObject::update_action()
                             packet[0] = RF(360);
                             packet[1] = static_cast<float>(static_cast<float>(RF(50)*static_cast<double>(0.1f))+15.0);
                             spawn_unparented_related_object(
-                                810, position_x, position_y, facing, 1,
+                                UdongeObjectMindExplosion, position_x, position_y, facing, 1,
                                 packet, 3);
                         }
                         packet[2] = 6.0f;
-                        spawn_unparented_related_object(810, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectMindExplosion, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
-                        spawn_unparented_related_object(810, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectMindExplosion, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         packet[2] = 7.0f;
-                        spawn_unparented_related_object(810, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectMindExplosion, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
-                        spawn_unparented_related_object(810, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectMindExplosion, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         {
@@ -825,7 +825,7 @@ void UdongeObject::update_action()
             }
             return;
         }
-    case 811:
+    case UdongeObjectMindBending:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -850,11 +850,11 @@ void UdongeObject::update_action()
                             0.0f, 0.0f, 1.0f
                         }
                         ;
-                        spawn_unparented_related_object(811, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectMindBending, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         packet[2] = 2.0f;
-                        spawn_unparented_related_object(811, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectMindBending, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         {
@@ -868,7 +868,7 @@ void UdongeObject::update_action()
                         packet[1] = 10.0f;
                         packet[2] = 5.0f;
                         spawn_unparented_related_object(
-                            811,
+                            UdongeObjectMindBending,
                             static_cast<float>(position_x - lookup_orientation_cosine_quantized_abs(
                                                                 -spawn_params[0]) *
                                                                 static_cast<float>(35 * facing)),
@@ -882,11 +882,11 @@ void UdongeObject::update_action()
                         packet[0] = 0.0f;
                         packet[1] = 0.0f;
                         packet[2] = 2.0f;
-                        spawn_unparented_related_object(811, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectMindBending, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         packet[2] = 6.0f;
-                        spawn_unparented_related_object(811, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectMindBending, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         packet[2] = 7.0f;
@@ -897,7 +897,7 @@ void UdongeObject::update_action()
                             packet[1] = static_cast<float>(RF(150)*static_cast<double>(0.1f)+20.0);
                             packet[3] = static_cast<float>(index+index+10.0);
                             spawn_unparented_related_object(
-                                811, position_x, position_y, facing, 1,
+                                UdongeObjectMindBending, position_x, position_y, facing, 1,
                                 packet, 4);
                             index += 1.0;
                         } while (index < 8.0f);
@@ -991,7 +991,7 @@ void UdongeObject::update_action()
                         if (owner_character->skill_levels[4] <= 1) packet[2] = 8.0f;
                         else if (owner_character->skill_levels[4] <= 3) packet[2] = 10.0f;
                         else packet[2] = 11.0f;
-                        spawn_unparented_related_object(811, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectMindBending, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         packet[2] = 9.0f;
@@ -999,7 +999,7 @@ void UdongeObject::update_action()
                             packet[0] = RF(360);
                             packet[1] = static_cast<float>(RF(10)+10.0);
                             spawn_unparented_related_object(
-                                811, position_x, position_y, facing, 1,
+                                UdongeObjectMindBending, position_x, position_y, facing, 1,
                                 packet, 3);
                         }
                         {
@@ -1073,7 +1073,7 @@ void UdongeObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) retire();
             return;
         }
-    case 812:
+    case UdongeObjectMindDropping:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -1091,7 +1091,7 @@ void UdongeObject::update_action()
                             spawn_params[0], 0.0f, 4.0f
                         }
                         ;
-                        spawn_unparented_related_object(810, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectMindExplosion, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                     }
@@ -1101,7 +1101,7 @@ void UdongeObject::update_action()
                         packet[1] = 10.0f;
                         packet[2] = 7.0f;
                         spawn_unparented_related_object(
-                            812,
+                            UdongeObjectMindDropping,
                             static_cast<float>(position_x - lookup_orientation_cosine_quantized_abs(
                                                                 -spawn_params[0]) *
                                                                 static_cast<float>(35 * facing)),
@@ -1126,11 +1126,11 @@ void UdongeObject::update_action()
                             0.0f, 0.0f, 2.0f
                         }
                         ;
-                        spawn_unparented_related_object(812, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectMindDropping, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         packet[2] = 6.0f;
-                        spawn_unparented_related_object(812, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectMindDropping, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         packet[2] = 1.0f;
@@ -1139,7 +1139,7 @@ void UdongeObject::update_action()
                             packet[0] = static_cast<float>(RF(40)+index*360.0/count);
                             packet[1] = static_cast<float>(RF(20)*static_cast<double>(0.1f)+8.0);
                             spawn_unparented_related_object(
-                                812, position_x, position_y, facing, 1,
+                                UdongeObjectMindDropping, position_x, position_y, facing, 1,
                                 packet, 3);
                         }
                         {
@@ -1167,11 +1167,11 @@ void UdongeObject::update_action()
                             0.0f, 0.0f, 3.0f
                         }
                         ;
-                        spawn_unparented_related_object(812, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectMindDropping, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         packet[2] = 6.0f;
-                        spawn_unparented_related_object(812, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectMindDropping, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         {
@@ -1288,7 +1288,7 @@ void UdongeObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) retire();
             return;
         }
-    case 815:
+    case UdongeObjectIllusionaryBlast:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -1352,7 +1352,7 @@ void UdongeObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) retire();
             return;
         }
-    case 816:
+    case UdongeObjectEyesightCleaning:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -1417,7 +1417,7 @@ void UdongeObject::update_action()
                     }
                     if (sequence_time%5 == 0) {
                         float packet[3] = { RF(360), 0.0f, 2.0f };
-                        spawn_unparented_related_object(816, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectEyesightCleaning, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                     }
@@ -1490,7 +1490,7 @@ void UdongeObject::update_action()
             if (advance_frame_and_dispatch()) retire();
             return;
         }
-    case 817:
+    case UdongeObjectRippleVision:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -1515,7 +1515,7 @@ void UdongeObject::update_action()
                         }
                         ;
                         if (owner_character->skill_levels[9] >= 4) packet[2] = 3.0f;
-                        spawn_unparented_related_object(817, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectRippleVision, position_x, position_y, facing, 1,
                                                         packet,
                                                         4);
                     }
@@ -1560,7 +1560,7 @@ void UdongeObject::update_action()
                         }
                         ;
                         if (owner_character->skill_levels[9] >= 4) packet[2] = 3.0f;
-                        spawn_unparented_related_object(817, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectRippleVision, position_x, position_y, facing, 1,
                                                         packet,
                                                         4);
                     }
@@ -1653,7 +1653,7 @@ void UdongeObject::update_action()
                     if (advance_frame_and_dispatch()) retire();
             return;
         }
-    case 820:
+    case UdongeObjectFieldUltraRed:
         {
             {
                 if (attack_state.collision_result == th105::CollisionClashOverpowered) {
@@ -1690,7 +1690,7 @@ void UdongeObject::update_action()
                             spawn_params[0], 0.0f, 3.0f
                         }
                         ;
-                        spawn_unparented_related_object(820, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectFieldUltraRed, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                     }
@@ -1724,7 +1724,7 @@ void UdongeObject::update_action()
                 { if (advance_frame_and_dispatch()) retire(); return; }
             }
         }
-    case 821:
+    case UdongeObjectFieldUltraViolet:
         {
             {
                 if (attack_state.collision_result == th105::CollisionClashOverpowered) {
@@ -1760,7 +1760,7 @@ void UdongeObject::update_action()
                             spawn_params[0], 0.0f, 3.0f
                         }
                         ;
-                        spawn_unparented_related_object(821, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectFieldUltraViolet, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                     }
@@ -1794,7 +1794,7 @@ void UdongeObject::update_action()
                 { if (advance_frame_and_dispatch()) retire(); return; }
             }
         }
-    case 822:
+    case UdongeObjectUnderSenseBreak:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -1813,7 +1813,7 @@ void UdongeObject::update_action()
                         0.0f, 0.0f, 1.0f
                     }
                     ;
-                    spawn_unparented_related_object(822, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectUnderSenseBreak, position_x, position_y, facing, 1, packet, 3);
                 }
                 if (sequence_time%8 == 0) {
                     float packet[3] = {
@@ -1821,7 +1821,7 @@ void UdongeObject::update_action()
                     }
                     ;
                     spawn_parented_related_object(
-                        822, position_x, position_y,
+                        UdongeObjectUnderSenseBreak, position_x, position_y,
                         static_cast<unsigned char>(
                             1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) > 50u)),
                         1, packet, 3);
@@ -1874,7 +1874,7 @@ void UdongeObject::update_action()
             }
             { if (advance_frame_and_dispatch()) retire(); return; }
         }
-    case 825:
+    case UdongeObjectDisbeliefAspect:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -2029,7 +2029,7 @@ void UdongeObject::update_action()
                             }
                             ;
                             spawn_unparented_related_object(
-                                800, position_x, position_y, facing, 1,
+                                UdongeObjectShotB, position_x, position_y, facing, 1,
                                 packet, 3);
                         }
                         {
@@ -2061,7 +2061,7 @@ void UdongeObject::update_action()
                             rotation_z, 0.0f, 3.0f
                         }
                         ;
-                        spawn_unparented_related_object(801, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                     }
@@ -2074,21 +2074,21 @@ void UdongeObject::update_action()
                             0.0f, 0.0f, 10.0f
                         }
                         ;
-                        spawn_unparented_related_object(825, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectDisbeliefAspect, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         packet[2] = 5.0f;
-                        spawn_unparented_related_object(801, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
-                        spawn_unparented_related_object(801, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         packet[2] = 6.0f;
-                        spawn_unparented_related_object(801, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
-                        spawn_unparented_related_object(801, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         {
@@ -2166,12 +2166,12 @@ void UdongeObject::update_action()
                     }
                     ;
                     spawn_unparented_related_object(
-                        825, static_cast<float>(56 * facing + position_x),
+                        UdongeObjectDisbeliefAspect, static_cast<float>(56 * facing + position_x),
                         static_cast<float>(position_y + 106.0), facing, 1,
                         packet, 3);
                     packet[2] = 1.0f;
                     spawn_unparented_related_object(
-                        800, static_cast<float>(56 * facing + position_x),
+                        UdongeObjectShotB, static_cast<float>(56 * facing + position_x),
                         static_cast<float>(position_y + 106.0), facing, 1,
                         packet, 3);
                 }
@@ -2194,12 +2194,12 @@ void UdongeObject::update_action()
                     }
                     ;
                     spawn_unparented_related_object(
-                        825, static_cast<float>(56 * facing + position_x),
+                        UdongeObjectDisbeliefAspect, static_cast<float>(56 * facing + position_x),
                         static_cast<float>(position_y + 100.0), facing, 1,
                         packet, 3);
                     packet[2] = 1.0f;
                     spawn_unparented_related_object(
-                        800, static_cast<float>(56 * facing + position_x),
+                        UdongeObjectShotB, static_cast<float>(56 * facing + position_x),
                         static_cast<float>(position_y + 100.0), facing, 1,
                         packet, 3);
                 }
@@ -2219,11 +2219,11 @@ void UdongeObject::update_action()
                     work_float_2, 5.0f, 9.0f
                 }
                 ;
-                spawn_unparented_related_object(825, static_cast<float>(72 * facing + position_x),
+                spawn_unparented_related_object(UdongeObjectDisbeliefAspect, static_cast<float>(72 * facing + position_x),
                                                 static_cast<float>(position_y + 95.0), facing, 1,
                                                 packet, 3);
                 packet[2] = 4.0f;
-                spawn_unparented_related_object(801, static_cast<float>(72 * facing + position_x),
+                spawn_unparented_related_object(UdongeObjectShotC, static_cast<float>(72 * facing + position_x),
                                                 static_cast<float>(position_y + 95.0), facing, 1,
                                                 packet, 3);
                 owner_character->dispatch_character_wave_handle(3);
@@ -2243,11 +2243,11 @@ void UdongeObject::update_action()
                     work_float_2, 5.0f, 9.0f
                 }
                 ;
-                spawn_unparented_related_object(825, static_cast<float>(64 * facing + position_x),
+                spawn_unparented_related_object(UdongeObjectDisbeliefAspect, static_cast<float>(64 * facing + position_x),
                                                 static_cast<float>(position_y + 105.0), facing, 1,
                                                 packet, 3);
                 packet[2] = 4.0f;
-                spawn_unparented_related_object(801, static_cast<float>(64 * facing + position_x),
+                spawn_unparented_related_object(UdongeObjectShotC, static_cast<float>(64 * facing + position_x),
                                                 static_cast<float>(position_y + 105.0), facing, 1,
                                                 packet, 3);
                 owner_character->dispatch_character_wave_handle(3);
@@ -2258,7 +2258,7 @@ void UdongeObject::update_action()
             }
             return;
         }
-    case 826:
+    case UdongeObjectDisorderEye:
         {
             {
                 if (attack_state.collision_result == th105::CollisionClashOverpowered) {
@@ -2308,7 +2308,7 @@ void UdongeObject::update_action()
                 { if (advance_frame_and_dispatch()) retire(); return; }
             }
         }
-    case 848:
+    case UdongeObjectMeleeA:
         {
             if (sequence_index <= 2) {
                 velocity_x = 0.0f;
@@ -2359,7 +2359,7 @@ void UdongeObject::update_action()
             }
             return;
         }
-    case 849:
+    case UdongeObjectMeleeB:
         {
             switch (sequence_index) {
             case 1:
@@ -2428,7 +2428,7 @@ void UdongeObject::update_action()
                 return;
             }
         }
-    case 850:
+    case UdongeObjectCorollaVision:
         {
             switch (sequence_index) {
             case 0:
@@ -2510,7 +2510,7 @@ void UdongeObject::update_action()
                             spawn_params[0], 1.0f, 2.0f, scale_x
                         }
                         ;
-                        spawn_unparented_related_object(850, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectCorollaVision, position_x, position_y, facing, 1,
                                                         packet,
                                                         4);
                     }
@@ -2538,7 +2538,7 @@ void UdongeObject::update_action()
             }
             { if (advance_frame_and_dispatch()) retire(); return; }
         }
-    case 852:
+    case UdongeObjectMindStarmine:
         {
             switch (sequence_index) {
             case 0:
@@ -2550,7 +2550,7 @@ void UdongeObject::update_action()
                         packet[1] = 10.0f;
                         packet[2] = 3.0f;
                         spawn_unparented_related_object(
-                            852,
+                            UdongeObjectMindStarmine,
                             static_cast<float>(position_x - lookup_orientation_cosine_quantized_abs(
                                                                 -spawn_params[0]) *
                                                                 static_cast<float>(35 * facing)),
@@ -2570,7 +2570,7 @@ void UdongeObject::update_action()
                             0.0f, 0.0f, 1.0f
                         }
                         ;
-                        spawn_unparented_related_object(852, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectMindStarmine, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         packet[2] = 2.0f;
@@ -2578,7 +2578,7 @@ void UdongeObject::update_action()
                             packet[0] = RF(360);
                             packet[1] = static_cast<float>(static_cast<float>(RF(50)*static_cast<double>(0.1f))+15.0);
                             spawn_unparented_related_object(
-                                852, position_x, position_y, facing, 1,
+                                UdongeObjectMindStarmine, position_x, position_y, facing, 1,
                                 packet, 3);
                         }
                         {
@@ -2693,7 +2693,7 @@ void UdongeObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) retire();
             return;
         }
-    case 853:
+    case UdongeObjectCrownVision:
         {
             switch (sequence_index) {
             case 0:
@@ -2765,7 +2765,7 @@ void UdongeObject::update_action()
                             spawn_params[0], 1.0f, 2.0f, scale_x
                         }
                         ;
-                        spawn_unparented_related_object(853, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectCrownVision, position_x, position_y, facing, 1,
                                                         packet,
                                                         4);
                     }
@@ -2793,7 +2793,7 @@ void UdongeObject::update_action()
             }
             { if (advance_frame_and_dispatch()) retire(); return; }
         }
-    case 855:
+    case UdongeObjectLunaticRedEyes:
         {
             if (sequence_index <= 1) {
                 scale_x += 0.8f;
@@ -2826,7 +2826,7 @@ void UdongeObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) retire();
             return;
         }
-    case 856:
+    case UdongeObjectDemotivation:
         {
             switch (sequence_index) {
             case 0:
@@ -2926,7 +2926,7 @@ void UdongeObject::update_action()
                     packet[1] = static_cast<float>(RF(60)*static_cast<double>(0.1f)+4.0);
                     packet[2] = static_cast<float>(RF(4)+3.0);
                     spawn_unparented_related_object(
-                        856,
+                        UdongeObjectDemotivation,
                         static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) *
                                                (packet[1] * 10.0) * facing +
                                            position_x),
@@ -2940,7 +2940,7 @@ void UdongeObject::update_action()
                     packet[0] = RF(360);
                     packet[1] = static_cast<float>(RF(100)*static_cast<double>(0.1f)+6.0);
                     packet[2] = 7.0f;
-                    spawn_unparented_related_object(856, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectDemotivation, position_x, position_y, facing, 1, packet, 3);
                 }
                 if ((attack_state.collision_result == th105::CollisionHitConfirm ||
                      attack_state.collision_result == th105::CollisionHitBelowReactionThreshold) &&
@@ -2949,7 +2949,7 @@ void UdongeObject::update_action()
             }
             return;
         }
-    case 857:
+    case UdongeObjectDiscarder:
         {
             switch (sequence_index) {
             case 0:
@@ -3050,14 +3050,14 @@ void UdongeObject::update_action()
                 if (spawn_params[1] >= 40.0f)
                     spawn_params[1] = 40.0f;
                 float packet[3] = {static_cast<float>(sequence_time * 10.0), 0.0f, 10.0f};
-                spawn_unparented_related_object(857, static_cast<float>(20 * facing + position_x),
+                spawn_unparented_related_object(UdongeObjectDiscarder, static_cast<float>(20 * facing + position_x),
                                                 position_y, facing, 1,
                                                 packet, 3);
                 count_projectile_graze(0);
                 count_recoverable_clash(3);
                 if (attack_state.collision_result != 0) {
                     float explosion[3] = {0.0f, 0.0f, 0.0f};
-                    spawn_unparented_related_object(857, position_x, position_y, facing, 1,
+                    spawn_unparented_related_object(UdongeObjectDiscarder, position_x, position_y, facing, 1,
                                                     explosion,
                                                     3);
                     owner_character->dispatch_character_wave_handle(55);
@@ -3120,7 +3120,7 @@ void UdongeObject::update_action()
                     packet[1] = static_cast<float>(RF(60)*static_cast<double>(0.1f)+4.0);
                     packet[2] = static_cast<float>(RF(5)+4.0);
                     spawn_unparented_related_object(
-                        856,
+                        UdongeObjectDemotivation,
                         static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) *
                                                (packet[1] * 10.0) * facing +
                                            position_x),
@@ -3134,7 +3134,7 @@ void UdongeObject::update_action()
                     packet[0] = RF(360);
                     packet[1] = static_cast<float>(RF(100)*static_cast<double>(0.1f)+6.0);
                     packet[2] = 7.0f;
-                    spawn_unparented_related_object(856, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectDemotivation, position_x, position_y, facing, 1, packet, 3);
                 }
                 if ((attack_state.collision_result == th105::CollisionHitConfirm ||
                      attack_state.collision_result == th105::CollisionHitBelowReactionThreshold) &&
@@ -3145,7 +3145,7 @@ void UdongeObject::update_action()
             }
             return;
         }
-    case 858:
+    case UdongeObjectGasWeaveBall:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -3160,11 +3160,11 @@ void UdongeObject::update_action()
                             0.0f, 0.0f, 1.0f
                         }
                         ;
-                        spawn_unparented_related_object(858, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectGasWeaveBall, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         packet[2] = 3.0f;
-                        spawn_unparented_related_object(858, 640.0f, -200.0f, facing, 1, packet, 3);
+                        spawn_unparented_related_object(UdongeObjectGasWeaveBall, 640.0f, -200.0f, facing, 1, packet, 3);
                         owner_character->dispatch_character_wave_handle(52);
                         {
                             retire();
@@ -3181,7 +3181,7 @@ void UdongeObject::update_action()
                     packet[0] = static_cast<float>(-70.0-RF(40));
                     packet[1] = static_cast<float>(RF(5)+10.0);
                     packet[2] = 2.0f;
-                    spawn_unparented_related_object(858, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectGasWeaveBall, position_x, position_y, facing, 1, packet, 3);
                 }
                 if (sequence_time%30 == 0) owner_character->dispatch_character_wave_handle(53);
                 if (attack_state.opponent->attack_state.health <= 0 || sequence_time >= 600) {
@@ -3231,7 +3231,7 @@ void UdongeObject::update_action()
             }
             { if (advance_frame_and_dispatch()) retire(); return; }
         }
-    case 859:
+    case UdongeObjectKokushiMusouPill:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -3244,14 +3244,14 @@ void UdongeObject::update_action()
                         0.0f, 0.0f, 2.0f
                     }
                     ;
-                    spawn_unparented_related_object(859, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectKokushiMusouPill, position_x, position_y, facing, 1, packet, 3);
                 }
                 if (sequence_time == 0 || sequence_time == 10 || sequence_time == 20) {
                     float packet[3] = {
                         0.0f, 0.0f, 1.0f
                     }
                     ;
-                    spawn_unparented_related_object(859, position_x, position_y, facing, 1, packet, 3);
+                    spawn_unparented_related_object(UdongeObjectKokushiMusouPill, position_x, position_y, facing, 1, packet, 3);
                 }
                 if (sequence_time%5 == 0 && sequence_time >= 15) {
                     float packet[3] = {
@@ -3259,7 +3259,7 @@ void UdongeObject::update_action()
                     }
                     ;
                     spawn_unparented_related_object(
-                        859, static_cast<float>(RF(200) + (owner_character->position_x - 100.0)),
+                        UdongeObjectKokushiMusouPill, static_cast<float>(RF(200) + (owner_character->position_x - 100.0)),
                         static_cast<float>(RF(200) + (owner_character->position_y + 50.0)), facing,
                         1, packet, 3);
                 }
@@ -3374,7 +3374,7 @@ void UdongeObject::update_action()
             }
             { if (advance_frame_and_dispatch()) retire(); return; }
         }
-    case 900:
+    case UdongeStoryObjectObsessioner:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -3392,7 +3392,7 @@ void UdongeObject::update_action()
                             spawn_params[0], 0.0f, 4.0f
                         }
                         ;
-                        spawn_unparented_related_object(900, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeStoryObjectObsessioner, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                     }
@@ -3402,7 +3402,7 @@ void UdongeObject::update_action()
                         packet[1] = 10.0f;
                         packet[2] = 3.0f;
                         spawn_unparented_related_object(
-                            900,
+                            UdongeStoryObjectObsessioner,
                             static_cast<float>(position_x - lookup_orientation_cosine_quantized_abs(
                                                                 -spawn_params[0]) *
                                                                 static_cast<float>(35 * facing)),
@@ -3422,11 +3422,11 @@ void UdongeObject::update_action()
                     count_recoverable_clash(4);
                     if (attack_state.health <= -600) {
                         float packet[3] = { 0.0f, 0.0f, 6.0f };
-                        spawn_unparented_related_object(900, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeStoryObjectObsessioner, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         packet[2] = 7.0f;
-                        spawn_unparented_related_object(900, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeStoryObjectObsessioner, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         retire();
@@ -3435,7 +3435,7 @@ void UdongeObject::update_action()
                         if (attack_state.collision_result == 0 && sequence_time < 300) break;
                         owner_character->dispatch_character_wave_handle(6);
                         float packet[3] = { 0.0f, 0.0f, 1.0f };
-                        spawn_unparented_related_object(900, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeStoryObjectObsessioner, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         packet[2] = 2.0f;
@@ -3443,15 +3443,15 @@ void UdongeObject::update_action()
                             packet[0] = RF(360);
                             packet[1] = static_cast<float>(static_cast<float>(RF(50)*static_cast<double>(0.1f))+15.0);
                             spawn_unparented_related_object(
-                                900, position_x, position_y, facing, 1,
+                                UdongeStoryObjectObsessioner, position_x, position_y, facing, 1,
                                 packet, 3);
                         }
                         packet[2] = 6.0f;
-                        spawn_unparented_related_object(900, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeStoryObjectObsessioner, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         packet[2] = 7.0f;
-                        spawn_unparented_related_object(900, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeStoryObjectObsessioner, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                         retire();
@@ -3716,7 +3716,7 @@ void UdongeObject::update_action()
             }
             return;
         }
-    case 911:
+    case UdongeStoryObjectBluffBarrageA:
         {
             {
                 if (attack_state.collision_result == th105::CollisionClashOverpowered) {
@@ -3748,7 +3748,7 @@ void UdongeObject::update_action()
                             spawn_params[0], 0.0f, 3.0f
                         }
                         ;
-                        spawn_unparented_related_object(911, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeStoryObjectBluffBarrageA, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                     }
@@ -3789,7 +3789,7 @@ void UdongeObject::update_action()
                 { if (advance_frame_and_dispatch()) retire(); return; }
             }
         }
-    case 912:
+    case UdongeStoryObjectBluffBarrageB:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -3835,7 +3835,7 @@ void UdongeObject::update_action()
                     }
                     if (sequence_time%5 == 0) {
                         float packet[3] = { RF(360), 0.0f, 2.0f };
-                        spawn_unparented_related_object(816, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeObjectEyesightCleaning, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                     }
@@ -3901,7 +3901,7 @@ void UdongeObject::update_action()
             if (advance_frame_and_dispatch()) retire();
             return;
         }
-    case 920:
+    case UdongeStoryObjectParallelCross:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -3971,7 +3971,7 @@ void UdongeObject::update_action()
                                 }
                                 ;
                                 spawn_unparented_related_object(
-                                    920, static_cast<float>(58 * facing + position_x),
+                                    UdongeStoryObjectParallelCross, static_cast<float>(58 * facing + position_x),
                                     static_cast<float>(position_y + 110.0), facing, 1,
                                     packet, 3);
                             }
@@ -4015,7 +4015,7 @@ void UdongeObject::update_action()
                             RF(360), static_cast<float>(static_cast<unsigned>(selector_random_roll(15)+10)), 16.0f
                         }
                         ;
-                        spawn_unparented_related_object(920, position_x, position_y, facing, 1,
+                        spawn_unparented_related_object(UdongeStoryObjectParallelCross, position_x, position_y, facing, 1,
                                                         packet,
                                                         3);
                     }

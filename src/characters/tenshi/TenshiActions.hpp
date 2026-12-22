@@ -62,4 +62,28 @@ enum TenshiStoryAction {
     TenshiScarletWeatherRhapsodyPattern = 771
 };
 
+// Object actions, named after the move that spawns them.
+enum TenshiObjectAction {
+    TenshiObjectShotB = 800,
+    TenshiObjectShotC = 801,
+    TenshiObjectKongiNoKen = 810,
+    TenshiObjectSixQuakes = 811,
+    TenshiObjectPunishmentPillar = 815,
+    TenshiObjectHisouNoIkou = 820,
+    TenshiObjectHeavenEarthPress = 821,
+    TenshiObjectScarletThoughtSword = 824,
+    TenshiObjectHisouNoKenA = 825,
+    TenshiObjectHisouNoKenB = 848,
+    TenshiObjectFujouDojouNoKen = 850,
+    TenshiObjectHisouHiHisouNoKen = 851,
+    TenshiObjectTendouZehiNoKen = 852,
+    TenshiObjectSenyuuKourakuNoKen = 853,
+    TenshiObjectTenkeiKishouNoKen = 854,
+    TenshiObjectKanameishiPress = 855,
+    TenshiObjectMunenMusou = 856,
+    TenshiObjectScarletWeatherRhapsody = 857,
+    TenshiStoryObjectSkyStone = 900,
+    TenshiStoryObjectEarthCalmingStone = 920
+};
+
 } // namespace th105

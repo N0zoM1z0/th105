@@ -67,4 +67,37 @@ enum MarisaStoryAction {
     MarisaFruitfulMasterSparkPatternB = 732
 };
 
+// Object actions, named after the move that spawns them.
+enum MarisaObjectAction {
+    MarisaObjectShotB = 800,
+    MarisaObjectShotC = 801,
+    MarisaObjectShot2C = 802,
+    MarisaObjectShot6C = 803,
+    MarisaObjectMeleeA = 804,
+    MarisaObjectWitchLeyLineA = 810,
+    MarisaObjectRadialStrike = 811,
+    MarisaObjectUpSweep = 812,
+    MarisaObjectDevildomTorchA = 816,
+    MarisaObjectStellarMissile = 817,
+    MarisaObjectGroundStardust = 820,
+    MarisaObjectDevildomTorchB = 821,
+    MarisaObjectMeteonicDebris = 825,
+    MarisaObjectNarrowSpark = 826,
+    MarisaObjectGreenSpread = 827,
+    MarisaObjectMeleeB = 848,
+    MarisaObjectWitchLeyLineB = 849,
+    MarisaObjectMasterSpark = 850,
+    MarisaObjectFinalSpark = 852,
+    MarisaObjectDragonMeteor = 853,
+    MarisaObjectStardustReverie = 857,
+    MarisaObjectBlazingStar = 858,
+    MarisaObjectMeteonicShower = 859,
+    MarisaObjectLuminousStrike = 860,
+    MarisaObjectFruitfulMasterSpark = 869,
+    MarisaStoryObjectPolarisUnique = 900,
+    MarisaStoryObjectOrrerysUniverse = 901,
+    MarisaStoryObjectFruitfulMasterSpark = 920,
+    MarisaStoryObjectFruitfulMasterSparkChild = 921
+};
+
 } // namespace th105

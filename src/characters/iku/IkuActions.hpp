@@ -61,4 +61,30 @@ enum IkuStoryAction {
     IkuThunderGardenPattern = 740
 };
 
+// Object actions, named after the move that spawns them.
+enum IkuObjectAction {
+    IkuObjectShotB = 800,
+    IkuObjectShotC = 801,
+    IkuObjectShot2C = 802,
+    IkuObjectRyuugyoStrike = 810,
+    IkuObjectHagoromoWaterA = 811,
+    IkuObjectRyuugyoWrath = 812,
+    IkuObjectStaticHomingBullet = 813,
+    IkuObjectHagoromoWaterB = 815,
+    IkuObjectHagoromoWind = 816,
+    IkuObjectRyuujinWrath = 817,
+    IkuObjectDragonEye = 823,
+    IkuObjectRaikoDan = 850,
+    IkuObjectRyuugyoDrill = 851,
+    IkuObjectElekiRyuuguu = 852,
+    IkuObjectKouryuuBreath = 853,
+    IkuObjectThunderFishSwarm = 856,
+    IkuObjectThunderThornfish = 859,
+    IkuObjectRyuuguuMessengerSwarm = 860,
+    IkuObjectMelee = 899,
+    IkuStoryObjectDragonEyes = 900,
+    IkuStoryObjectKaminariHome = 910,
+    IkuStoryObjectThunderThornfish = 920
+};
+
 } // namespace th105

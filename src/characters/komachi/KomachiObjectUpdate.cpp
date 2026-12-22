@@ -137,7 +137,7 @@ namespace th105 {
 void KomachiObject::update_action() {
 
     switch (current_action) {
-    case 800:
+    case KomachiObjectShotB:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         if (sequence_index <= 2 && emit_repeated_effects_for_owner_state(0, 0, 4)) RETIRE();
         switch (sequence_index) {
@@ -173,7 +173,7 @@ void KomachiObject::update_action() {
         if (RETURN_ON_ENTRY_PHASE(2)) RETIRE();
         return;
 
-    case 801:
+    case KomachiObjectShotC:
     {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
@@ -206,7 +206,7 @@ void KomachiObject::update_action() {
                     pkt[0] = rotation_z;
                     pkt[1] = 0;
                     pkt[2] = 3;
-                    SPAWN(801, 1, pkt);
+                    SPAWN(KomachiObjectShotC, 1, pkt);
                 }
             }
             if (frame_index == 1) {
@@ -235,7 +235,7 @@ void KomachiObject::update_action() {
         return;
 
     }
-    case 810:
+    case KomachiObjectMayowazuIkitaHitodama:
     {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
@@ -255,31 +255,31 @@ void KomachiObject::update_action() {
                     pkt[0] = -90;
                     pkt[1] = 0;
                     pkt[2] = 1;
-                    SPAWN(810, 1, pkt);
+                    SPAWN(KomachiObjectMayowazuIkitaHitodama, 1, pkt);
                 }
                 if (owner_character->skill_levels[0] == 3) {
                     pkt[0] = -70;
                     pkt[1] = 0;
                     pkt[2] = 4;
-                    SPAWN(810, 1, pkt);
+                    SPAWN(KomachiObjectMayowazuIkitaHitodama, 1, pkt);
                     pkt[0] = -110;
                     pkt[2] = 4;
-                    SPAWN(810, 1, pkt);
+                    SPAWN(KomachiObjectMayowazuIkitaHitodama, 1, pkt);
                 }
                 if (owner_character->skill_levels[0] == 4) {
                     pkt[0] = -70;
                     pkt[1] = 0;
                     pkt[2] = 4;
-                    SPAWN(810, 1, pkt);
+                    SPAWN(KomachiObjectMayowazuIkitaHitodama, 1, pkt);
                     pkt[0] = -110;
                     pkt[2] = 4;
-                    SPAWN(810, 1, pkt);
+                    SPAWN(KomachiObjectMayowazuIkitaHitodama, 1, pkt);
                     pkt[0] = -50;
                     pkt[2] = 4;
-                    SPAWN(810, 1, pkt);
+                    SPAWN(KomachiObjectMayowazuIkitaHitodama, 1, pkt);
                     pkt[0] = -130;
                     pkt[2] = 4;
-                    SPAWN(810, 1, pkt);
+                    SPAWN(KomachiObjectMayowazuIkitaHitodama, 1, pkt);
                 }
                 RETIRE();
             }
@@ -344,7 +344,7 @@ void KomachiObject::update_action() {
         FRAME_EXIT();
 
     }
-    case 811:
+    case KomachiObjectReaperScythe:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0: count_projectile_graze(0); break;
@@ -361,7 +361,7 @@ void KomachiObject::update_action() {
         if (RETURN_ON_ENTRY_PHASE(5)) RETIRE();
         return;
 
-    case 812:
+    case KomachiObjectPassingHitodama:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0:
@@ -406,7 +406,7 @@ void KomachiObject::update_action() {
         STEP();
         FRAME_EXIT();
 
-    case 815:
+    case KomachiObjectJibakurei:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0:
@@ -435,7 +435,7 @@ void KomachiObject::update_action() {
         STEP();
         FRAME_EXIT();
 
-    case 817:
+    case KomachiObjectDakkonNoGiA:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0:
@@ -461,7 +461,7 @@ void KomachiObject::update_action() {
         }
         FRAME_EXIT();
 
-    case 820:
+    case KomachiObjectDakkonNoGiB:
     {
         switch (sequence_index) {
         case 0:
@@ -523,7 +523,7 @@ void KomachiObject::update_action() {
                 pkt[0] = 0;
                 pkt[1] = 0;
                 pkt[2] = 5;
-                spawn_unparented_related_object(820, (RND(50) - 25.0) + position_x,
+                spawn_unparented_related_object(KomachiObjectDakkonNoGiB, (RND(50) - 25.0) + position_x,
                                                 (RND(50) - 25.0) + position_y, facing, -1,
                                                 pkt, 3);
             }
@@ -628,7 +628,7 @@ void KomachiObject::update_action() {
         FRAME_EXIT();
 
     }
-    case 822:
+    case KomachiObjectTrialWelcome:
         if (sequence_index == 0) {
             if (lookup_orientation_sine_quantized_abs(spawn_params[0]) > 0.0) draw_layer = -1;
             else draw_layer = 1;
@@ -655,7 +655,7 @@ void KomachiObject::update_action() {
         }
         FRAME_EXIT();
 
-    case 825:
+    case KomachiObjectLazyFuyuureiB:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0:
@@ -726,7 +726,7 @@ void KomachiObject::update_action() {
         FRAME_EXIT();
 
     }
-    case 827:
+    case KomachiObjectLonelyJibakureiB:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0:
@@ -771,7 +771,7 @@ void KomachiObject::update_action() {
         if (RETURN_ON_ENTRY_PHASE(2)) RETIRE();
         return;
 
-    case 850:
+    case KomachiObjectRiverFlow:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 1:
@@ -785,7 +785,7 @@ void KomachiObject::update_action() {
         }
         FRAME_EXIT();
 
-    case 852:
+    case KomachiObjectWanderingFuyuurei:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0:
@@ -808,7 +808,7 @@ void KomachiObject::update_action() {
         if (RETURN_ON_ENTRY_PHASE(2)) RETIRE();
         return;
 
-    case 853:
+    case KomachiObjectYaegiriFerry:
     {
         switch (sequence_index) {
         case 0: {
@@ -820,7 +820,7 @@ void KomachiObject::update_action() {
                 pkt[0] = 0;
                 pkt[1] = 0;
                 pkt[2] = 1;
-                spawn_unparented_related_object(853, (RND(50) - 25.0) + position_x,
+                spawn_unparented_related_object(KomachiObjectYaegiriFerry, (RND(50) - 25.0) + position_x,
                                                 (RND(50) - 25.0) + position_y, facing, -1,
                                                 pkt, 3);
             }
@@ -844,7 +844,7 @@ void KomachiObject::update_action() {
         FRAME_EXIT();
 
     }
-    case 854:
+    case KomachiObjectFushakuShinmyou:
         switch (sequence_index) {
         case 0:
             if (owner_character->current_action != KomachiSpellFushakuShinmyou) RETIRE();
@@ -1016,7 +1016,7 @@ void KomachiObject::update_action() {
         }
         FRAME_EXIT();
 
-    case 855:
+    case KomachiObjectGrudgeJibakurei:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0:
@@ -1058,7 +1058,7 @@ void KomachiObject::update_action() {
         if (RETURN_ON_ENTRY_PHASE(2)) RETIRE();
         return;
 
-    case 856:
+    case KomachiObjectSenbetsuScythe:
     {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
@@ -1068,7 +1068,7 @@ void KomachiObject::update_action() {
                 pkt[0] = RND(360);
                 pkt[1] = RND(50) * D(0.01f) + 5.0;
                 pkt[2] = 1;
-                spawn_unparented_related_object(856, (30.0 + position_x) - RND(60),
+                spawn_unparented_related_object(KomachiObjectSenbetsuScythe, (30.0 + position_x) - RND(60),
                                                 (position_y + 30.0) - RND(60), facing, 1,
                                                 pkt, 3);
             }
@@ -1077,7 +1077,7 @@ void KomachiObject::update_action() {
                 pkt[0] = spawn_params[0];
                 pkt[1] = 0;
                 pkt[2] = 4;
-                SPAWN(856, 1, pkt);
+                SPAWN(KomachiObjectSenbetsuScythe, 1, pkt);
             }
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) == 0) {
                 position_y += velocity_y;
@@ -1091,12 +1091,12 @@ void KomachiObject::update_action() {
                     p[0] = -RND(160) - 10.0;
                     p[1] = RND(200) * D(0.01f) + 20.0;
                     p[2] = 1;
-                    SPAWN(856, 1, p);
+                    SPAWN(KomachiObjectSenbetsuScythe, 1, p);
                 }
                 p[0] = 0;
                 p[1] = 0;
                 p[2] = 2;
-                SPAWN(856, -1, p);
+                SPAWN(KomachiObjectSenbetsuScythe, -1, p);
             }
             RETIRE();
         }
@@ -1126,7 +1126,7 @@ void KomachiObject::update_action() {
         FRAME_EXIT();
 
     }
-    case 861:
+    case KomachiObjectMugenNoHazama:
     {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
@@ -1138,7 +1138,7 @@ void KomachiObject::update_action() {
                     pkt[0] = 0;
                     pkt[1] = 0;
                     pkt[2] = 1;
-                    SPAWN(861, 1, pkt);
+                    SPAWN(KomachiObjectMugenNoHazama, 1, pkt);
                 }
                 FADE_GE(10);
             }
@@ -1156,9 +1156,9 @@ void KomachiObject::update_action() {
                     pkt[0] = 0;
                     pkt[1] = 0;
                     pkt[2] = 2;
-                    SPAWN(861, 1, pkt);
+                    SPAWN(KomachiObjectMugenNoHazama, 1, pkt);
                     pkt[2] = 3;
-                    SPAWN(861, 1, pkt);
+                    SPAWN(KomachiObjectMugenNoHazama, 1, pkt);
                 }
             } else {
                 FADE_GE(10);
@@ -1195,7 +1195,7 @@ void KomachiObject::update_action() {
         FRAME_EXIT();
 
     }
-    case 900:
+    case KomachiStoryObjectAwakenedJibakurei:
     {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
@@ -1206,7 +1206,7 @@ void KomachiObject::update_action() {
                     pkt[0] = RND(360);
                     pkt[1] = RND(10) + 6.0;
                     pkt[2] = 1;
-                    SPAWN(900, 1, pkt);
+                    SPAWN(KomachiStoryObjectAwakenedJibakurei, 1, pkt);
                 }
                 RETIRE();
             }
@@ -1230,13 +1230,13 @@ void KomachiObject::update_action() {
                     pkt[1] = 0;
                     pkt[2] = 3;
                     color_alpha = 255;
-                    SPAWN(900, 1, pkt);
+                    SPAWN(KomachiStoryObjectAwakenedJibakurei, 1, pkt);
                     if (g_battle_difficulty == 3) {
                         for (float n = 0; n < 4.0f; n += 1.0) {
                             pkt[0] = RND(360);
                             pkt[1] = RND(16) + 6.0;
                             pkt[2] = 4;
-                            SPAWN(900, 1, pkt);
+                            SPAWN(KomachiStoryObjectAwakenedJibakurei, 1, pkt);
                         }
                     }
                     RESET_MOTION_RETURN();
@@ -1293,7 +1293,7 @@ void KomachiObject::update_action() {
         FRAME_EXIT();
 
     }
-    case 901:
+    case KomachiStoryObjectSenbetsuScythe:
     {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
@@ -1305,7 +1305,7 @@ void KomachiObject::update_action() {
                     pkt[0] = 0;
                     pkt[1] = 0;
                     pkt[2] = 1;
-                    SPAWN(901, 1, pkt);
+                    SPAWN(KomachiStoryObjectSenbetsuScythe, 1, pkt);
                 }
                 FADE_GE(10);
             }
@@ -1323,9 +1323,9 @@ void KomachiObject::update_action() {
                     pkt[0] = 0;
                     pkt[1] = 0;
                     pkt[2] = 2;
-                    SPAWN(901, 1, pkt);
+                    SPAWN(KomachiStoryObjectSenbetsuScythe, 1, pkt);
                     pkt[2] = 3;
-                    SPAWN(901, 1, pkt);
+                    SPAWN(KomachiStoryObjectSenbetsuScythe, 1, pkt);
                 }
             } else {
                 FADE_GE(10);
@@ -1393,7 +1393,7 @@ void KomachiObject::update_action() {
             pkt[0] = RND(360);
             pkt[1] = RND(50) * D(0.01f) + 5.0;
             pkt[2] = 6;
-            SPAWN(901, 1, pkt);
+            SPAWN(KomachiStoryObjectSenbetsuScythe, 1, pkt);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
                 owner_character->dispatch_character_wave_handle(54);
                 float p[3];
@@ -1401,14 +1401,14 @@ void KomachiObject::update_action() {
                     p[0] = -RND(160) - 10.0;
                     p[1] = RND(200) * D(0.01f) + 20.0;
                     p[2] = 7;
-                    SPAWN(901, 1, p);
+                    SPAWN(KomachiStoryObjectSenbetsuScythe, 1, p);
                 }
                 p[0] = 0;
                 p[1] = 0;
                 p[2] = 8;
-                SPAWN(901, -1, p);
+                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, p);
                 p[2] = 9;
-                SPAWN(901, -1, p);
+                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, p);
                 RETIRE();
             }
             position_y += velocity_y;
@@ -1419,7 +1419,7 @@ void KomachiObject::update_action() {
             pkt[0] = RND(360);
             pkt[1] = RND(50) * D(0.01f) + 5.0;
             pkt[2] = 6;
-            SPAWN(901, 1, pkt);
+            SPAWN(KomachiStoryObjectSenbetsuScythe, 1, pkt);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
                 owner_character->dispatch_character_wave_handle(54);
                 float p[3];
@@ -1427,14 +1427,14 @@ void KomachiObject::update_action() {
                     p[0] = -RND(160) - 10.0;
                     p[1] = RND(200) * D(0.01f) + 20.0;
                     p[2] = 7;
-                    SPAWN(901, 1, p);
+                    SPAWN(KomachiStoryObjectSenbetsuScythe, 1, p);
                 }
                 p[0] = 0;
                 p[1] = 0;
                 p[2] = 8;
-                SPAWN(901, -1, p);
+                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, p);
                 p[2] = 9;
-                SPAWN(901, -1, p);
+                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, p);
                 RETIRE();
             }
             position_y += velocity_y;
@@ -1445,7 +1445,7 @@ void KomachiObject::update_action() {
             pkt[0] = RND(360);
             pkt[1] = RND(50) * D(0.01f) + 5.0;
             pkt[2] = 6;
-            SPAWN(901, 1, pkt);
+            SPAWN(KomachiStoryObjectSenbetsuScythe, 1, pkt);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
                 owner_character->dispatch_character_wave_handle(54);
                 float p[3];
@@ -1453,14 +1453,14 @@ void KomachiObject::update_action() {
                     p[0] = -RND(160) - 10.0;
                     p[1] = RND(200) * D(0.01f) + 20.0;
                     p[2] = 7;
-                    SPAWN(901, 1, p);
+                    SPAWN(KomachiStoryObjectSenbetsuScythe, 1, p);
                 }
                 p[0] = 0;
                 p[1] = 0;
                 p[2] = 8;
-                SPAWN(901, -1, p);
+                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, p);
                 p[2] = 9;
-                SPAWN(901, -1, p);
+                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, p);
                 RETIRE();
             }
             position_y += velocity_y;
@@ -1471,7 +1471,7 @@ void KomachiObject::update_action() {
             pkt[0] = RND(360);
             pkt[1] = RND(50) * D(0.01f) + 5.0;
             pkt[2] = 6;
-            SPAWN(901, 1, pkt);
+            SPAWN(KomachiStoryObjectSenbetsuScythe, 1, pkt);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
                 owner_character->dispatch_character_wave_handle(54);
                 float p[3];
@@ -1479,14 +1479,14 @@ void KomachiObject::update_action() {
                     p[0] = -RND(160) - 10.0;
                     p[1] = RND(200) * D(0.01f) + 20.0;
                     p[2] = 7;
-                    SPAWN(901, 1, p);
+                    SPAWN(KomachiStoryObjectSenbetsuScythe, 1, p);
                 }
                 p[0] = 0;
                 p[1] = 0;
                 p[2] = 8;
-                SPAWN(901, -1, p);
+                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, p);
                 p[2] = 9;
-                SPAWN(901, -1, p);
+                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, p);
                 RETIRE();
             }
             position_y += velocity_y;
@@ -1496,7 +1496,7 @@ void KomachiObject::update_action() {
         FRAME_EXIT();
 
     }
-    case 902:
+    case KomachiStoryObjectSoulGameA:
     {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
@@ -1509,7 +1509,7 @@ void KomachiObject::update_action() {
                     pkt[0] = n * 90.0 + RND(40);
                     pkt[1] = RND(150) * D(0.01f) + 15.0;
                     pkt[2] = 1;
-                    SPAWN(902, 1, pkt);
+                    SPAWN(KomachiStoryObjectSoulGameA, 1, pkt);
                 }
                 RETIRE();
             }
@@ -1538,7 +1538,7 @@ void KomachiObject::update_action() {
         FRAME_EXIT();
 
     }
-    case 930:
+    case KomachiStoryObjectSoulGameB:
         switch (sequence_index) {
         case 0:
             rotation_z += 2.0;

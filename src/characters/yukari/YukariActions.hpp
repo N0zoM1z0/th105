@@ -66,4 +66,31 @@ enum YukariStoryAction {
     YukariYakumoNestPattern = 771
 };
 
+// Object actions, named after the move that spawns them.
+enum YukariObjectAction {
+    YukariObjectShotB = 800,
+    YukariObjectShotC = 801,
+    YukariObjectZenjiYouchouA = 802,
+    YukariObjectTamatebako = 810,
+    YukariObjectItarutokoroSeizan = 811,
+    YukariObjectMiwakuNoEsa = 812,
+    YukariObjectZenjiYouchouB = 815,
+    YukariObjectGensouManjiGasa = 816,
+    YukariObjectGensouKyousouAna = 825,
+    YukariObjectNikutaiBunkaiKi = 826,
+    YukariObjectMelee = 848,
+    YukariObjectFightergrounddashback = 849,
+    YukariObjectShijuuKekkai = 850,
+    YukariObjectRanYakumo = 851,
+    YukariObjectDimensionBoundary = 852,
+    YukariObjectCharmingShijuuKekkai = 853,
+    YukariObjectChen = 854,
+    YukariObjectKyakkanKekkai = 855,
+    YukariObjectHikouchuuNest = 856,
+    YukariObjectAddictiveBait = 857,
+    YukariObjectAbandonedStation = 865,
+    YukariStoryObjectDopplerEffect = 900,
+    YukariStoryObjectSplitEverything = 910
+};
+
 } // namespace th105
