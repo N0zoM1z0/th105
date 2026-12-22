@@ -12,11 +12,11 @@ void Alice::finalize_action()
     if (action <= 500) {
         if (action != 500) {
             switch (current_action) {
-            case 4:
+            case FighterWalkForward:
                 velocity_x = 6.0f;
                 return;
 
-            case 5:
+            case FighterWalkBackward:
                 velocity_x = -6.0f;
                 return;
 

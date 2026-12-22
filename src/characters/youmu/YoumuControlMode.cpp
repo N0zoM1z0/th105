@@ -46,14 +46,14 @@ void Youmu::update_control_mode()
     case 2:
     case 3:
         if (control_phase == 0) {
-            if (current_action == 700 || current_action == 0) {
+            if (current_action == 700 || current_action == FighterStand) {
                 set_action(770);
                 control_phase = 1;
                 return;
             }
         }
         if (control_phase == 1 && attack_state.opponent->attack_state.health > 0) {
-            if (current_action == 700 || current_action == 0) {
+            if (current_action == 700 || current_action == FighterStand) {
                 face_opponent_and_flip_horizontal_velocity();
                 policy_x = static_cast<float>(
                     static_cast<unsigned int>(selector_random_roll(20)));
@@ -70,7 +70,7 @@ void Youmu::update_control_mode()
                 control_phase = 1;
                 return;
             }
-            if (current_action == 700 || current_action == 0) {
+            if (current_action == 700 || current_action == FighterStand) {
                 face_opponent_and_flip_horizontal_velocity();
                 set_action(710);
                 control_phase = 1;
@@ -83,13 +83,13 @@ void Youmu::update_control_mode()
     case 6:
     case 7:
         if (control_phase == 0) {
-            if (current_action == 700 || current_action == 0) {
+            if (current_action == 700 || current_action == FighterStand) {
                 set_action(770);
                 control_phase = 1;
                 return;
             }
         }
-        if (control_phase == 1 && (current_action == 700 || current_action == 0)) {
+        if (control_phase == 1 && (current_action == 700 || current_action == FighterStand)) {
             set_action(720);
             control_phase = 1;
         }
@@ -100,14 +100,14 @@ void Youmu::update_control_mode()
     case 10:
     case 11:
         if (control_phase == 0) {
-            if (current_action == 700 || current_action == 0) {
+            if (current_action == 700 || current_action == FighterStand) {
                 set_action(770);
                 control_phase = 1;
                 return;
             }
         }
         if (control_phase == 1 && attack_state.opponent->attack_state.health > 0) {
-            if (current_action == 700 || current_action == 0) {
+            if (current_action == 700 || current_action == FighterStand) {
                 face_opponent_and_flip_horizontal_velocity();
                 policy_x = static_cast<float>(
                     static_cast<unsigned int>(selector_random_roll(20)));
@@ -124,7 +124,7 @@ void Youmu::update_control_mode()
                 control_phase = 1;
                 return;
             }
-            if (current_action == 700 || current_action == 0) {
+            if (current_action == 700 || current_action == FighterStand) {
                 face_opponent_and_flip_horizontal_velocity();
                 if (static_cast<unsigned int>(selector_random_roll(100)) <= 50)
                     set_action(731);
@@ -144,7 +144,7 @@ void Youmu::update_control_mode()
     case 254:
     case 255:
         if (current_action == 700)
-            set_action(0);
+            set_action(FighterStand);
         update_cpu_action_policy();
         return;
 
@@ -153,13 +153,13 @@ void Youmu::update_control_mode()
     case 14:
     case 15:
         if (control_phase == 0) {
-            if (current_action == 700 || current_action == 0) {
+            if (current_action == 700 || current_action == FighterStand) {
                 set_action(770);
                 control_phase = 1;
                 return;
             }
         }
-        if (control_phase == 1 && (current_action == 700 || current_action == 0)) {
+        if (control_phase == 1 && (current_action == 700 || current_action == FighterStand)) {
             control_phase = 2;
             set_action(740);
         }

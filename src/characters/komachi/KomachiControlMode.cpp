@@ -45,21 +45,21 @@ void Komachi::update_control_mode()
         case 2:
         case 3:
             if (control_phase == 0) {
-                if (current_action == 700 || current_action == 0) {
+                if (current_action == 700 || current_action == FighterStand) {
                     set_action(770);
                     control_phase = 1;
                     return;
                 }
             }
             if (control_phase == 1 && attack_state.opponent->attack_state.health > 0) {
-                if (current_action == 700 || current_action == 0) {
+                if (current_action == 700 || current_action == FighterStand) {
                     set_action(710);
                     control_phase = 2;
                     return;
                 }
             }
             if (control_phase == 2 && attack_state.opponent->attack_state.health > 0) {
-                if (current_action == 700 || current_action == 0) {
+                if (current_action == 700 || current_action == FighterStand) {
                     set_action(711);
                     control_phase = 3;
                     return;
@@ -67,7 +67,7 @@ void Komachi::update_control_mode()
             }
             if (control_phase == 3) {
                 if (attack_state.opponent->attack_state.health > 0 &&
-                    (current_action == 700 || current_action == 0)) {
+                    (current_action == 700 || current_action == FighterStand)) {
                     face_opponent_and_flip_horizontal_velocity();
                 if (facing == 1) {
                     if (position_x < 180.0f) {
@@ -119,14 +119,14 @@ void Komachi::update_control_mode()
         case 6:
         case 7:
             if (control_phase == 0) {
-                if (current_action == 700 || current_action == 0) {
+                if (current_action == 700 || current_action == FighterStand) {
                     set_action(770);
                     control_phase = 1;
                     return;
                 }
             }
             if (control_phase == 1 && attack_state.opponent->attack_state.health > 0) {
-                if (current_action == 700 || current_action == 0) {
+                if (current_action == 700 || current_action == FighterStand) {
                     face_opponent_and_flip_horizontal_velocity();
                     policy_x = static_cast<float>(
                         10.0 - static_cast<float>(
@@ -140,7 +140,7 @@ void Komachi::update_control_mode()
                 }
             }
             if (control_phase == 2 && attack_state.opponent->attack_state.health > 0) {
-                if (current_action == 700 || current_action == 0) {
+                if (current_action == 700 || current_action == FighterStand) {
                     face_opponent_and_flip_horizontal_velocity();
                     set_action(720);
                     control_phase = 1;
@@ -153,14 +153,14 @@ void Komachi::update_control_mode()
         case 10:
         case 11:
             if (control_phase == 0) {
-                if (current_action == 700 || current_action == 0) {
+                if (current_action == 700 || current_action == FighterStand) {
                     set_action(770);
                     control_phase = 1;
                     return;
                 }
             }
             if (control_phase == 1 && attack_state.opponent->attack_state.health > 0) {
-                if (current_action == 700 || current_action == 0) {
+                if (current_action == 700 || current_action == FighterStand) {
                     set_action(730);
                     control_phase = 2;
                     return;
@@ -168,7 +168,7 @@ void Komachi::update_control_mode()
             }
             if (control_phase == 2) {
                 if (attack_state.opponent->attack_state.health > 0 &&
-                    (current_action == 700 || current_action == 0)) {
+                    (current_action == 700 || current_action == FighterStand)) {
                     face_opponent_and_flip_horizontal_velocity();
                 if (static_cast<unsigned int>(selector_random_roll(100)) < 50) {
                     control_phase = 1;
@@ -222,13 +222,13 @@ void Komachi::update_control_mode()
         case 14:
         case 15:
             if (control_phase == 0) {
-                if (current_action == 700 || current_action == 0) {
+                if (current_action == 700 || current_action == FighterStand) {
                     set_action(770);
                     control_phase = 1;
                     return;
                 }
             }
-            if (control_phase == 1 && (current_action == 700 || current_action == 0)) {
+            if (control_phase == 1 && (current_action == 700 || current_action == FighterStand)) {
                 control_phase = 2;
                 set_action(740);
             }
@@ -243,7 +243,7 @@ void Komachi::update_control_mode()
         case 254:
         case 255:
             if (current_action == 700)
-                set_action(0);
+                set_action(FighterStand);
             update_cpu_action_policy();
             return;
 

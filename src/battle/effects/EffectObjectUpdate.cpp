@@ -10,7 +10,6 @@ int __cdecl selector_random_roll(int limit);
 float __cdecl lookup_orientation_sine(int angle);
 extern int g_weather;
 extern short g_weather_timer;
-// Pointer-only EffectObject runtime view; never instantiated or allocated.
 
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define RF(n) static_cast<float>(R(n))

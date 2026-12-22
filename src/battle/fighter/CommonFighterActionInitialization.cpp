@@ -10,15 +10,15 @@ namespace th105 {
 void CharacterEx::initialize_common_action_entry()
 {
     switch (current_action) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
+    case FighterStand:
+    case FighterCrouchDown:
+    case FighterCrouch:
+    case FighterStandUp:
         if (carry_dash_momentum == 0)
             zero_velocity_acceleration();
         return;
 
-    case 6:
+    case FighterNeutralJump:
         if ((primary_command_flags&COMMAND_HIGH_JUMP_NEUTRAL) || (input_d>0 && input_vertical < 0 && input_horizontal == 0)) {
             set_action(208);
             return;
@@ -28,7 +28,7 @@ void CharacterEx::initialize_common_action_entry()
         acceleration_y = 0;
         return;
 
-    case 7:
+    case FighterForwardJump:
         if ((primary_command_flags&COMMAND_HIGH_JUMP_FORWARD) || (input_d>0 && input_vertical < 0 && facing*input_horizontal>0))
             set_action(209);
         else {
@@ -38,7 +38,7 @@ void CharacterEx::initialize_common_action_entry()
         }
         return;
 
-    case 8:
+    case FighterBackwardJump:
         if ((primary_command_flags&COMMAND_HIGH_JUMP_BACK) || (input_d>0 && input_vertical < 0 && facing*input_horizontal < 0))
             set_action(210);
         else {
@@ -48,7 +48,7 @@ void CharacterEx::initialize_common_action_entry()
         }
         return;
 
-    case 10:
+    case FighterLand:
         dispatch_indexed_event_member(30);
         zero_velocity_acceleration();
         return;

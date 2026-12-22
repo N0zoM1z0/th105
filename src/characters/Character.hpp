@@ -9,6 +9,7 @@
 #include "battle/spell/SpellRuntime.hpp"
 #include "battle/fighter/FighterInputSnapshot.hpp"
 #include "battle/spell/SpellData.hpp"
+#include "characters/FighterCommandBits.hpp"
 
 #include <deque>
 #include <map>

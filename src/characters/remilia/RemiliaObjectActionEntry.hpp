@@ -5,8 +5,6 @@
 
 namespace th105 {
 
-// Pointer-only primary-vtable view. Never construct or embed this receiver.
-// Slot names and complete owner layout remain provisional.
 
 int __cdecl selector_random_roll(int limit);
 

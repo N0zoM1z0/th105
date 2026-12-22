@@ -16,8 +16,8 @@ namespace th105 {
 void Reimu::finalize_action()
 {
  switch (current_action) {
- case 4:velocity_x=4.5f;return;
- case 5:velocity_x=-4.5f;return;
+ case FighterWalkForward:velocity_x=4.5f;return;
+ case FighterWalkBackward:velocity_x=-4.5f;return;
  case 70:
   work_short_0=0;velocity_x=-attack_state.hit_velocity_x;velocity_y=attack_state.hit_velocity_y;acceleration_y=0.8f;
   if(velocity_x>0.0f)work_short_0=1;

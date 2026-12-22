@@ -47,14 +47,14 @@ void Marisa::update_control_mode()
     case 2:
     case 3: {
         if (control_phase == 0) {
-            if (current_action == 700 || current_action == 0) {
+            if (current_action == 700 || current_action == FighterStand) {
                 set_action(770);
                 control_phase = 1;
                 return;
             }
         }
         if (control_phase == 1 && attack_state.opponent->attack_state.health > 0 &&
-            (current_action == 700 || current_action == 0)) {
+            (current_action == 700 || current_action == FighterStand)) {
             face_opponent_and_flip_horizontal_velocity();
             policy_x = -static_cast<float>(
                 static_cast<unsigned int>(selector_random_roll(10))) - 10.0;
@@ -66,7 +66,7 @@ void Marisa::update_control_mode()
         }
         if (control_phase == 2) {
             if (attack_state.opponent->attack_state.health > 0) {
-                if (current_action == 700 || current_action == 0) {
+                if (current_action == 700 || current_action == FighterStand) {
                     set_action(710);
                     control_phase = 3;
                     if (static_cast<unsigned int>(selector_random_roll(100)) < 50)
@@ -78,7 +78,7 @@ void Marisa::update_control_mode()
             }
         }
         if (control_phase == 3 && attack_state.opponent->attack_state.health > 0 &&
-            (current_action == 700 || current_action == 0)) {
+            (current_action == 700 || current_action == FighterStand)) {
             if (position_x > 640.0f) facing = -1;
             else facing = 1;
             policy_x = static_cast<float>(
@@ -90,7 +90,7 @@ void Marisa::update_control_mode()
             return;
         }
         if (control_phase == 4 && attack_state.opponent->attack_state.health > 0 &&
-            (current_action == 700 || current_action == 0)) {
+            (current_action == 700 || current_action == FighterStand)) {
             set_action(711);
             control_phase = 3;
         }
@@ -102,13 +102,13 @@ void Marisa::update_control_mode()
     case 6:
     case 7: {
         if (control_phase == 0) {
-            if (current_action == 700 || current_action == 0) {
+            if (current_action == 700 || current_action == FighterStand) {
                 set_action(770);
                 control_phase = 1;
                 return;
             }
         }
-        if (control_phase == 1 && (current_action == 700 || current_action == 0)) {
+        if (control_phase == 1 && (current_action == 700 || current_action == FighterStand)) {
             face_opponent_and_flip_horizontal_velocity();
             set_action(720);
             control_phase = 2;
@@ -163,14 +163,14 @@ void Marisa::update_control_mode()
     case 10:
     case 11: {
         if (control_phase == 0) {
-            if (current_action == 700 || current_action == 0) {
+            if (current_action == 700 || current_action == FighterStand) {
                 set_action(770);
                 control_phase = 1;
                 return;
             }
         }
         if (control_phase == 1 && attack_state.opponent->attack_state.health > 0 &&
-            (current_action == 700 || current_action == 0)) {
+            (current_action == 700 || current_action == FighterStand)) {
             face_opponent_and_flip_horizontal_velocity();
             policy_x = -static_cast<float>(
                 static_cast<unsigned int>(selector_random_roll(10))) - 10.0;
@@ -182,7 +182,7 @@ void Marisa::update_control_mode()
         }
         if (control_phase == 2) {
             if (attack_state.opponent->attack_state.health > 0) {
-                if (current_action == 700 || current_action == 0) {
+                if (current_action == 700 || current_action == FighterStand) {
                     face_opponent_and_flip_horizontal_velocity();
                     if (static_cast<unsigned int>(selector_random_roll(100)) < 50)
                         set_action(730);
@@ -196,7 +196,7 @@ void Marisa::update_control_mode()
             }
         }
         if (control_phase == 3 && attack_state.opponent->attack_state.health > 0 &&
-            (current_action == 700 || current_action == 0)) {
+            (current_action == 700 || current_action == FighterStand)) {
             if (position_x > 640.0f) facing = -1;
             else facing = 1;
             policy_x = static_cast<float>(
@@ -208,7 +208,7 @@ void Marisa::update_control_mode()
             return;
         }
         if (control_phase == 4 && attack_state.opponent->attack_state.health > 0 &&
-            (current_action == 700 || current_action == 0)) {
+            (current_action == 700 || current_action == FighterStand)) {
             face_opponent_and_flip_horizontal_velocity();
             if (static_cast<unsigned int>(selector_random_roll(100)) < 50)
                 set_action(730);
@@ -228,7 +228,7 @@ void Marisa::update_control_mode()
     case 254:
     case 255:
         if (current_action == 700)
-            set_action(0);
+            set_action(FighterStand);
         update_cpu_action_policy();
         return;
 

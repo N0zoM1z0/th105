@@ -18,8 +18,8 @@ void Udonge::finalize_action()
 {
     float payload[3];
         switch (current_action) {
-        case 4: velocity_x=4.0f; return;
-        case 5: velocity_x=-4.0f; return;
+        case FighterWalkForward: velocity_x=4.0f; return;
+        case FighterWalkBackward: velocity_x=-4.0f; return;
         case 50:
         case 57:
         case 63:

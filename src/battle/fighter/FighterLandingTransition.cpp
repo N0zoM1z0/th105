@@ -54,7 +54,7 @@ unsigned char Character::resolve_stage_surface_landing_transition()
     if (velocity_x < -10.0f)
         velocity_x = -10.0f;
     acceleration_y = 0.5f;
-    set_action(9);
+    set_action(FighterFall);
     return 1;
 }
 

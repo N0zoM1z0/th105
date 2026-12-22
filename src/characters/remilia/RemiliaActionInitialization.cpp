@@ -7,11 +7,11 @@ using namespace th105;
 void Remilia::finalize_action()
 {
     switch (current_action) {
-    case 4:
+    case FighterWalkForward:
         velocity_x = 6.5f;
         return;
 
-    case 5:
+    case FighterWalkBackward:
         velocity_x = -6.5f;
         return;
 

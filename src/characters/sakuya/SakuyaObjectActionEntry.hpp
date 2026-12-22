@@ -3,10 +3,6 @@
 #include <stddef.h>
 
 namespace th105 {
-// Pointer-only primary-vtable view. Never construct or embed this receiver.
-// Slot names and complete owner layout remain provisional.
-// Local slot0C call view uses a signed-WORD carrier in a four-byte slot.
-// The existing shared selector implementation/prototype is not changed.
 
 
 

@@ -7,11 +7,11 @@ using namespace th105;
 void Yuyuko::finalize_action()
 {
     switch (current_action) {
-    case 4:
+    case FighterWalkForward:
         velocity_x = 4.0f;
         return;
 
-    case 5:
+    case FighterWalkBackward:
         velocity_x = -4.0f;
         return;
 

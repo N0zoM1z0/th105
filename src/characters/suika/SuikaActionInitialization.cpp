@@ -8,11 +8,11 @@ using namespace th105;
 void Suika::finalize_action()
 {
     switch (current_action) {
-    case 4:
+    case FighterWalkForward:
         velocity_x = 5.5f;
         return;
 
-    case 5:
+    case FighterWalkBackward:
         velocity_x = -5.5f;
         return;
 

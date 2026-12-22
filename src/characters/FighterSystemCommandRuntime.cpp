@@ -83,7 +83,7 @@ unsigned char CharacterEx::handle_system_command(int command)
         select_sequence(3);
         return 0;
     case 202:
-        return current_action != 0;
+        return current_action != FighterStand;
     default:
         return handle_character_event(command);
     }

@@ -52,7 +52,7 @@ unsigned char Alice::handle_character_event(int event_code)
         position_x = 0.0f;
         position_y = 0.0f;
         zero_velocity_acceleration();
-        set_action(0);
+        set_action(FighterStand);
         return false;
 
     case 6:
@@ -67,7 +67,7 @@ unsigned char Alice::handle_character_event(int event_code)
 
     case 7:
     case 51:
-        return current_action != 0;
+        return current_action != FighterStand;
 
     case 8: {
         set_action(139);

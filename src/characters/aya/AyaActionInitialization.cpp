@@ -7,11 +7,11 @@ using namespace th105;
 void Aya::finalize_action()
 {
     switch (current_action) {
-    case 4:
+    case FighterWalkForward:
         velocity_x = 5.5f;
         return;
 
-    case 5:
+    case FighterWalkBackward:
         velocity_x = -5.5f;
         return;
 
@@ -162,7 +162,7 @@ void Aya::finalize_action()
             velocity_x = 0;
         }
         if (advance_frame_and_dispatch()) {
-            set_action(0);
+            set_action(FighterStand);
         }
         if (frame_timer == 0 && frame_index == 6) {
             dispatch_character_wave_handle(27);

@@ -14,8 +14,6 @@ extern int g_battle_difficulty;
 extern int g_weather;
 extern short g_weather_timer;
 extern unsigned char g_battle_stage;
-// Pointer-only receiver view, not a recovered complete Character allocation.
-// Declaration-only helpers describe this caller; no callee implementation credit.
 
 
 }

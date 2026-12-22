@@ -1,4 +1,4 @@
-// Complete JP1.06a4231A0 hypothesis, including natural member unwinding.
+// The select scene constructor (0x004231A0), with its natural member unwinding.
 #include "SelectConstructor.hpp"
 #include "battle/GameMode.hpp"
 #include "network/NetworkOwners.hpp"

@@ -49,7 +49,7 @@ unsigned char Iku::handle_character_event(int event_code)
         position_x = 0.0f;
         position_y = 0.0f;
         zero_velocity_acceleration();
-        set_action(0);
+        set_action(FighterStand);
         return false;
     case 6:
         set_action(790);
@@ -62,7 +62,7 @@ unsigned char Iku::handle_character_event(int event_code)
         return false;
     case 7:
     case 51:
-        return current_action != 0;
+        return current_action != FighterStand;
     case 8:
         set_action(139);
         spawn_999_words[0] = 0.0f;
@@ -154,7 +154,7 @@ unsigned char Iku::handle_character_event(int event_code)
         return false;
     case 138:
         position_x = 0.0f;
-        set_action(0);
+        set_action(FighterStand);
         work_float_0 = 0.0f;
         work_float_1 = 100.0f;
         work_float_2 = 800.0f;

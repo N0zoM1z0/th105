@@ -178,9 +178,6 @@ void Tenshi::initialize_battle_state()
 
 namespace th105 {
 
-// Pointer-only Yukari slot44 view. The paired portal coordinates are two
-// x/y arrays cleared in one loop; its unrolled x87 stores stay grouped ahead
-// of the counter stores. No full allocation-size claim.
 
 } // namespace th105
 

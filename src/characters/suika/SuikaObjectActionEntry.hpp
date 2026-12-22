@@ -5,9 +5,6 @@
 
 namespace th105 {
 
-// Pointer-only call view; never construct or embed this receiver.
-// Complete owner size/identity remain unknown; local slot0C signed-WORD
-// carrier occupies four stack bytes without changing the shared selector.
 
 int __cdecl selector_random_roll(int limit);
 float __cdecl lookup_orientation_cosine_quantized_abs(float phase);

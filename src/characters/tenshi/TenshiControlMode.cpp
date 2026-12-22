@@ -49,7 +49,7 @@ void Tenshi::update_control_mode()
             set_action(770); control_phase=1; return;
         }
         if (attack_state.opponent->attack_state.health<=0) return;
-        if (control_phase==1 && (current_action==0 || current_action==700)) set_action(720);
+        if (control_phase==1 && (current_action==FighterStand || current_action==700)) set_action(720);
         return;
     case 8: case 9: case 10: case 11: {
         if (control_phase==0 && current_action==700) {
@@ -73,7 +73,7 @@ void Tenshi::update_control_mode()
                 static_cast<float>(static_cast<float>(R(1000))+120.0),900.0f,
                 static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
         }
-        if (current_action == 0 || current_action == 700) {
+        if (current_action == FighterStand || current_action == 700) {
             set_action(731);
             return;
         }
@@ -95,7 +95,7 @@ void Tenshi::update_control_mode()
         return;
     case 248: case 249: case 250: case 251:
     case 252: case 253: case 254: case 255:
-        if (current_action==700) set_action(0);
+        if (current_action==700) set_action(FighterStand);
         update_cpu_action_policy(); return;
     case 16: case 17: case 18: case 19: {
         if (READY) { set_action(771); return; }

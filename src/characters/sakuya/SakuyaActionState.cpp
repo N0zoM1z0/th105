@@ -125,7 +125,7 @@ namespace th105 {
     do {                                                                                \
         velocity_y -= acceleration_y;                                                   \
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { \
-            set_action(10);                                                             \
+            set_action(FighterLand);                                                             \
             position_y = stage_surface_height_at_x(this);                               \
             zero_velocity_acceleration();                                               \
             return;                                                                     \
@@ -182,46 +182,46 @@ namespace th105 {
         }
         if(attack_state.hit_stop||attack_state.opponent->time_stop)return;
         switch(current_action) {
-            case 0:
+            case FighterStand:
             {
                 resolve_stage_surface_landing_transition();
                 if(velocity_x==0.0)carry_dash_momentum=0;
                 idle_motion();
                 break;
             }
-            case 1:
+            case FighterCrouchDown:
             {
                 resolve_stage_surface_landing_transition();
                 idle_motion();
-                if(advance_frame_and_dispatch()&&!frame_index)set_action(2);
+                if(advance_frame_and_dispatch()&&!frame_index)set_action(FighterCrouch);
                 return;
             }
-            case 2:
+            case FighterCrouch:
             {
                 resolve_stage_surface_landing_transition();
                 idle_motion();
                 break;
             }
-            case 3:
+            case FighterStandUp:
             {
                 resolve_stage_surface_landing_transition();
                 idle_motion();
-                if(advance_frame_and_dispatch()&&!frame_index)set_action(0);
+                if(advance_frame_and_dispatch()&&!frame_index)set_action(FighterStand);
                 return;
             }
-            case 4:
+            case FighterWalkForward:
             {
                 resolve_stage_surface_landing_transition();
                 velocity_x=6.0;
                 break;
             }
-            case 5:
+            case FighterWalkBackward:
             {
                 resolve_stage_surface_landing_transition();
                 velocity_x=-6.0;
                 break;
             }
-            case 6:
+            case FighterNeutralJump:
             {
                 if(!sequence_index) {
                     resolve_stage_surface_landing_transition();
@@ -238,7 +238,7 @@ namespace th105 {
                 carry_dash_momentum=0;
                 return;
             }
-            case 7:
+            case FighterForwardJump:
             {
                 if(!sequence_index) {
                     resolve_stage_surface_landing_transition();
@@ -255,7 +255,7 @@ namespace th105 {
                 carry_dash_momentum=0;
                 return;
             }
-            case 8:
+            case FighterBackwardJump:
             {
                 if(!sequence_index) {
                     resolve_stage_surface_landing_transition();
@@ -272,19 +272,19 @@ namespace th105 {
                 carry_dash_momentum=0;
                 return;
             }
-            case 9:
+            case FighterFall:
             {
                 if(acceleration_y==0.0)acceleration_y=0.6f;
                 FALL_LAND();
                 break;
             }
-            case 10:
+            case FighterLand:
             {
                 resolve_stage_surface_landing_transition();
                 zero_velocity_acceleration();
                 if(advance_frame_and_dispatch()) {
-                    if(input_vertical==0)set_action(0);
-                    else set_action(2);
+                    if(input_vertical==0)set_action(FighterStand);
+                    else set_action(FighterCrouch);
                 }
                 return;
             }
@@ -307,8 +307,8 @@ namespace th105 {
                         bullet_invulnerable_time=3;
                         return;
                     }
-                    set_action(0);
-                    if(input_vertical>0)set_action(1);
+                    set_action(FighterStand);
+                    if(input_vertical>0)set_action(FighterCrouchDown);
                 }
                 if((sequence_index==2&&frame_index==1&&frame_timer==0)) {
                     if(position_x>attack_state.opponent->position_x)facing=-1;
@@ -340,8 +340,8 @@ namespace th105 {
                         bullet_invulnerable_time=3;
                         return;
                     }
-                    set_action(0);
-                    if(input_vertical>0)set_action(1);
+                    set_action(FighterStand);
+                    if(input_vertical>0)set_action(FighterCrouchDown);
                 }
                 if((sequence_index==2&&frame_index==3&&frame_timer==0)) {
                     if(position_x>attack_state.opponent->position_x)facing=-1;
@@ -364,8 +364,8 @@ namespace th105 {
                         bullet_invulnerable_time=3;
                         return;
                     }
-                    set_action(0);
-                    if(input_vertical>0)set_action(1);
+                    set_action(FighterStand);
+                    if(input_vertical>0)set_action(FighterCrouchDown);
                 }
                 if((sequence_index==0&&frame_index==9&&frame_timer==0)) {
                     if(position_x>attack_state.opponent->position_x)facing=-1;
@@ -431,7 +431,7 @@ namespace th105 {
                     }
                 }
                 if(advance_frame_and_dispatch()) {
-                    set_action(0);
+                    set_action(FighterStand);
                     velocity_x=0.0;
                     return;
                 }
@@ -452,7 +452,7 @@ namespace th105 {
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                     zero_velocity_acceleration();
                     position_y=stage_surface_height_at_x(this);
-                    set_action(10);
+                    set_action(FighterLand);
                     return;
                 }
                 if((sequence_index==1||sequence_index==2)&&!(sequence_time%5)) {
@@ -477,7 +477,7 @@ namespace th105 {
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                     zero_velocity_acceleration();
                     position_y=stage_surface_height_at_x(this);
-                    set_action(10);
+                    set_action(FighterLand);
                     return;
                 }
                 if(sequence_index<3&&!(sequence_time%5)) {
@@ -506,7 +506,7 @@ namespace th105 {
                     carry_dash_momentum=0;
                 }
                 if(advance_frame_and_dispatch()) {
-                    set_action(0);
+                    set_action(FighterStand);
                     carry_dash_momentum=0;
                 }
                 return;
@@ -515,7 +515,7 @@ namespace th105 {
             {
                 if(!sequence_index)resolve_stage_surface_landing_transition();
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                    set_action(10);
+                    set_action(FighterLand);
                     position_y=stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
                     return;
@@ -539,7 +539,7 @@ namespace th105 {
             {
                 if(!sequence_index)resolve_stage_surface_landing_transition();
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                    set_action(10);
+                    set_action(FighterLand);
                     position_y=stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
                     return;
@@ -563,7 +563,7 @@ namespace th105 {
             {
                 if(!sequence_index)resolve_stage_surface_landing_transition();
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                    set_action(10);
+                    set_action(FighterLand);
                     position_y=stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
                     return;
@@ -587,7 +587,7 @@ namespace th105 {
             {
                 if(!sequence_index)resolve_stage_surface_landing_transition();
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                    set_action(10);
+                    set_action(FighterLand);
                     position_y=stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
                     return;
@@ -610,12 +610,12 @@ namespace th105 {
             case 214:
             {
                 if (advance_frame_and_dispatch()) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(ENTRY(1))dispatch_indexed_event_member(31);
                 if(ENTRY(6)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if (input_vertical > 0) {
@@ -719,7 +719,7 @@ namespace th105 {
                         set_action(215);
                     }
                     else {
-                        set_action(10);
+                        set_action(FighterLand);
                         zero_velocity_acceleration();
                     }
                 }
@@ -743,7 +743,7 @@ namespace th105 {
             {
                 if(!sequence_index)resolve_stage_surface_landing_transition();
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                    set_action(10);
+                    set_action(FighterLand);
                     position_y=stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
                     return;
@@ -768,7 +768,7 @@ namespace th105 {
             {
                 if(!sequence_index)resolve_stage_surface_landing_transition();
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                    set_action(10);
+                    set_action(FighterLand);
                     position_y=stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
                     return;
@@ -793,7 +793,7 @@ namespace th105 {
             {
                 if(!sequence_index)resolve_stage_surface_landing_transition();
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                    set_action(10);
+                    set_action(FighterLand);
                     position_y=stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
                     return;
@@ -863,7 +863,7 @@ namespace th105 {
                     }
                 }
                 if(advance_frame_and_dispatch()) {
-                    set_action(0);
+                    set_action(FighterStand);
                     velocity_x=0.0;
                     return;
                 }
@@ -884,13 +884,13 @@ namespace th105 {
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                     zero_velocity_acceleration();
                     position_y=stage_surface_height_at_x(this);
-                    set_action(10);
+                    set_action(FighterLand);
                     return;
                 }
                 if(sequence_index<3&&!(sequence_time%5)) {
                     SMOKE(static_cast<unsigned char>(-static_cast<unsigned char>(facing)));
                 }
-                if(advance_frame_and_dispatch())set_action(9);
+                if(advance_frame_and_dispatch())set_action(FighterFall);
                 if(!sequence_time) {
                     if(ENTRY(1)) {
                         velocity_x=-11.0;
@@ -910,13 +910,13 @@ namespace th105 {
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                     zero_velocity_acceleration();
                     position_y=stage_surface_height_at_x(this);
-                    set_action(10);
+                    set_action(FighterLand);
                     return;
                 }
                 if((sequence_index==1||sequence_index==2)&&!(sequence_time%5)) {
                     SMOKE(static_cast<unsigned char>(facing));
                 }
-                if(advance_frame_and_dispatch())set_action(9);
+                if(advance_frame_and_dispatch())set_action(FighterFall);
                 if((sequence_index==0&&frame_timer==0&&frame_index==2)) {
                     work_short_0=0;
                     velocity_x=11.0;
@@ -986,7 +986,7 @@ namespace th105 {
                 if(!input_a)work_flag_0=0;
                 ADVANCE_TO(0);
                 if(sequence_time)return;
-                if(!frame_timer&&!frame_index&&sequence_index==3)set_action(0);
+                if(!frame_timer&&!frame_index&&sequence_index==3)set_action(FighterStand);
                 if(ENTRY(1)) {
                     velocity_x=15.0;
                     velocity_y=4.0;
@@ -1045,7 +1045,7 @@ namespace th105 {
                     acceleration_y=1.0;
                 }
                 if(!sequence_time) {
-                    if(ENTRY(4))set_action(0);
+                    if(ENTRY(4))set_action(FighterStand);
                     if(ENTRY(5)) {
                         velocity_x=15.5;
                         velocity_y=13.5;
@@ -1110,7 +1110,7 @@ namespace th105 {
                 FALL_LAND();
                 ADVANCE_TO(9);
                 if(ENTRY(1)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if((sequence_index==0&&frame_timer==0&&frame_index==2))dispatch_indexed_event_member(29);
@@ -1122,7 +1122,7 @@ namespace th105 {
                 FALL_LAND();
                 ADVANCE_TO(9);
                 if(ENTRY(1)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(sequence_index||frame_timer)return;
@@ -1144,7 +1144,7 @@ namespace th105 {
                 FALL_LAND();
                 ADVANCE_TO(9);
                 if(ENTRY(1)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(sequence_index||frame_timer)return;
@@ -1188,7 +1188,7 @@ namespace th105 {
                     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                         velocity_y=0.0;
                         position_y=stage_surface_height_at_x(this);
-                        set_action(9);
+                        set_action(FighterFall);
                         return;
                     }
                 }
@@ -1287,7 +1287,7 @@ namespace th105 {
                 }
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
-                    set_action(0);
+                    set_action(FighterStand);
                     return;
                 }
                 if(!sequence_index&&!frame_timer) {
@@ -1310,7 +1310,7 @@ namespace th105 {
                 if(!input_b)work_flag_0=0;
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
-                    set_action(0);
+                    set_action(FighterStand);
                     return;
                 }
                 if(!sequence_index&&!frame_timer) {
@@ -1390,7 +1390,7 @@ namespace th105 {
                 }
                 ADVANCE_TO(2);
                 if(ENTRY(1)) {
-                    set_action(2);
+                    set_action(FighterCrouch);
                     return;
                 }
                 if(FRAME(0,5)) {
@@ -1444,11 +1444,11 @@ namespace th105 {
                 }
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(ENTRY(2)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(!sequence_index&&!frame_timer) {
@@ -1516,11 +1516,11 @@ namespace th105 {
                 }
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(ENTRY(2)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(!sequence_index&&!frame_timer) {
@@ -1588,11 +1588,11 @@ namespace th105 {
                 }
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(ENTRY(2)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(!sequence_index&&!frame_timer) {
@@ -1635,7 +1635,7 @@ namespace th105 {
             {
                 velocity_y-=acceleration_y;
                 if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                    set_action(10);
+                    set_action(FighterLand);
                     zero_velocity_acceleration();
                     position_y=stage_surface_height_at_x(this);
                     return;
@@ -1669,7 +1669,7 @@ namespace th105 {
                 }
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
-                    set_action(0);
+                    set_action(FighterStand);
                     return;
                 }
                 if(FRAME(0,4)) {
@@ -1703,7 +1703,7 @@ namespace th105 {
                 if(!input_c)work_flag_0=0;
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
-                    set_action(0);
+                    set_action(FighterStand);
                     return;
                 }
                 if(!sequence_index&&!frame_timer) {
@@ -1752,7 +1752,7 @@ namespace th105 {
                 resolve_stage_surface_landing_transition();
                 if(sequence_index<2&&!input_c)work_short_4=1;
                 ADVANCE_TO(2);
-                if(ENTRY(1))set_action(2);
+                if(ENTRY(1))set_action(FighterCrouch);
                 if(!FRAME(0,5))return;
                 dispatch_character_wave_handle(2);
                 attack_state.collision_result=th105::CollisionHitConfirm;
@@ -1804,11 +1804,11 @@ namespace th105 {
                 }
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(ENTRY(2)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(!sequence_index&&!frame_timer) {
@@ -1844,11 +1844,11 @@ namespace th105 {
                 if(!input_c)work_flag_0=0;
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(ENTRY(2)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(!sequence_index&&!frame_timer) {
@@ -1911,11 +1911,11 @@ namespace th105 {
                 if(!input_c)work_flag_0=0;
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(ENTRY(2)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(!sequence_index&&!frame_timer) {
@@ -2101,7 +2101,7 @@ namespace th105 {
                         return;
                     }
                     if(sequence_index==4&&sequence_time>=20) {
-                        set_action(9);
+                        set_action(FighterFall);
                         return;
                     }
                 }
@@ -2152,7 +2152,7 @@ namespace th105 {
                         return;
                     }
                     if(sequence_index==4&&sequence_time>=30) {
-                        set_action(9);
+                        set_action(FighterFall);
                         return;
                     }
                 }
@@ -2329,7 +2329,7 @@ namespace th105 {
                 }
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
-                    set_action(0);
+                    set_action(FighterStand);
                     return;
                 }
                 if(!sequence_index) {
@@ -2410,7 +2410,7 @@ namespace th105 {
                 }
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
-                    set_action(0);
+                    set_action(FighterStand);
                     return;
                 }
                 if(!sequence_index) {
@@ -2441,7 +2441,7 @@ namespace th105 {
                 if(!input_b)work_flag_0=0;
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
-                    set_action(0);
+                    set_action(FighterStand);
                     return;
                 }
                 if(!sequence_index) {
@@ -2493,7 +2493,7 @@ namespace th105 {
                 if(!input_c)work_flag_0=0;
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
-                    set_action(0);
+                    set_action(FighterStand);
                     return;
                 }
                 if(!sequence_index) {
@@ -2545,7 +2545,7 @@ namespace th105 {
                 if(!input_b)work_flag_0=0;
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
-                    set_action(0);
+                    set_action(FighterStand);
                     return;
                 }
                 if(FRAME(0,7)) {
@@ -2675,7 +2675,7 @@ namespace th105 {
                 if(!input_b)work_flag_0=0;
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
-                    set_action(0);
+                    set_action(FighterStand);
                     return;
                 }
                 if(FRAME(0,7)) {
@@ -2812,7 +2812,7 @@ namespace th105 {
                 if(!input_c)work_flag_0=0;
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(sequence_index||frame_timer)return;
@@ -2947,7 +2947,7 @@ namespace th105 {
                 if(!input_c)work_flag_0=0;
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(sequence_index||frame_timer)return;
@@ -3291,7 +3291,7 @@ namespace th105 {
                 }
                 ADVANCE_TO(0);
                 if(ENTRY(4)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(!ENTRY(1))return;
@@ -3400,7 +3400,7 @@ namespace th105 {
                 }
                 ADVANCE_TO(0);
                 if(ENTRY(4)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(!ENTRY(1))return;
@@ -3715,7 +3715,7 @@ namespace th105 {
                 }
                 ADVANCE_TO(0);
                 if(ENTRY(5)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(sequence_index==1&&sequence_time>4&&(!work_flag_0||sequence_time>25))next_sequence_block();
@@ -3752,7 +3752,7 @@ namespace th105 {
                 }
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
-                    set_action(0);
+                    set_action(FighterStand);
                     return;
                 }
                 if(ENTRY(2)) {
@@ -3808,7 +3808,7 @@ namespace th105 {
                 }
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
-                    set_action(0);
+                    set_action(FighterStand);
                     return;
                 }
                 if(ENTRY(2)) {
@@ -3899,7 +3899,7 @@ namespace th105 {
                                                    reinterpret_cast<const unsigned *>(request), 3);
                 }
                 if(ENTRY(5)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(sequence_index==1&&sequence_time>10&&(!work_flag_0||sequence_time>25))next_sequence_block();
@@ -4344,7 +4344,7 @@ namespace th105 {
                 }
                 ADVANCE_TO(0);
                 if(ENTRY(3)) {
-                    set_action(9);
+                    set_action(FighterFall);
                     return;
                 }
                 if(!sequence_index) {

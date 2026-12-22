@@ -49,14 +49,14 @@ void Udonge::update_control_mode()
                 case 2:
                 case 3:
                     if (control_phase == 0 &&
-                        (current_action == 700 || current_action == 0)) {
+                        (current_action == 700 || current_action == FighterStand)) {
                         set_action(770);
                         control_phase = 1;
                         return;
                     }
                     if (control_phase == 1) {
                         if (attack_state.opponent->attack_state.health > 0) {
-                            if (current_action == 700 || current_action == 0) {
+                            if (current_action == 700 || current_action == FighterStand) {
                                 face_opponent_and_flip_horizontal_velocity();
                                 set_action(710);
                                 control_phase = 2;
@@ -67,7 +67,7 @@ void Udonge::update_control_mode()
                         }
                     }
                     if (control_phase == 2 && attack_state.opponent->attack_state.health > 0 &&
-                        (current_action == 700 || current_action == 0)) {
+                        (current_action == 700 || current_action == FighterStand)) {
                         face_opponent_and_flip_horizontal_velocity();
                         policy_x = static_cast<float>(
                             static_cast<unsigned int>(selector_random_roll(15)));
@@ -84,7 +84,7 @@ void Udonge::update_control_mode()
                 case 6:
                 case 7: {
                     if (control_phase == 0) {
-                        if (current_action == 700 || current_action == 0) {
+                        if (current_action == 700 || current_action == FighterStand) {
                             set_action(770);
                             control_phase = 1;
                             control_step = 0;
@@ -120,7 +120,7 @@ void Udonge::update_control_mode()
                     }
 
                     if (control_phase == 1) {
-                        if (current_action == 700 || current_action == 0) {
+                        if (current_action == 700 || current_action == FighterStand) {
                             if (static_cast<unsigned int>(selector_random_roll(100)) < 50u) {
                                 face_opponent_and_flip_horizontal_velocity();
                                 policy_x = static_cast<float>(
@@ -179,7 +179,7 @@ void Udonge::update_control_mode()
                             control_phase = 1;
                             return;
                         }
-                        if (current_action == 700 || current_action == 0) {
+                        if (current_action == 700 || current_action == FighterStand) {
                             face_opponent_and_flip_horizontal_velocity();
                             if (static_cast<unsigned int>(selector_random_roll(100)) <= 60u)
                                 set_action(725);
@@ -196,14 +196,14 @@ void Udonge::update_control_mode()
                 }
             } else {
                     if (control_phase == 0 &&
-                        (current_action == 700 || current_action == 0)) {
+                        (current_action == 700 || current_action == FighterStand)) {
                         set_action(770);
                         control_phase = 1;
                         return;
                     }
                     if (control_phase == 1) {
                         if (attack_state.opponent->attack_state.health > 0) {
-                            if (current_action == 700 || current_action == 0) {
+                            if (current_action == 700 || current_action == FighterStand) {
                                 face_opponent_and_flip_horizontal_velocity();
                                 set_action(730);
                                 control_phase = 2;
@@ -215,7 +215,7 @@ void Udonge::update_control_mode()
                     }
                     if (control_phase == 2 && attack_state.opponent->attack_state.health > 0 &&
                         control_delay <= 0 &&
-                        (current_action == 700 || current_action == 0)) {
+                        (current_action == 700 || current_action == FighterStand)) {
                         face_opponent_and_flip_horizontal_velocity();
                         policy_x = static_cast<float>(
                             static_cast<float>(static_cast<unsigned int>(selector_random_roll(5))) + 10.0);
@@ -231,7 +231,7 @@ void Udonge::update_control_mode()
                 record_id -= 248;
                 if (static_cast<unsigned int>(record_id) <= 7u) {
                     if (current_action == 700)
-                        set_action(0);
+                        set_action(FighterStand);
                     update_cpu_action_policy();
                 }
                 return;

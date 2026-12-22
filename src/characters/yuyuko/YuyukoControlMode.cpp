@@ -116,7 +116,7 @@ void Yuyuko::update_control_mode()
         return;
     case 248: case 249: case 250: case 251:
     case 252: case 253: case 254: case 255:
-        if (current_action==700) set_action(0);
+        if (current_action==700) set_action(FighterStand);
         update_cpu_action_policy(); return;
     }
 }

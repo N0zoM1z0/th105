@@ -9,11 +9,11 @@ void Tenshi::finalize_action()
 {
     float payload404[3];
     switch (current_action) {
-    case 4:
+    case FighterWalkForward:
         velocity_x = 4.5f;
         return;
 
-    case 5:
+    case FighterWalkBackward:
         velocity_x = -4.5f;
         return;
 

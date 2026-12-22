@@ -28,7 +28,7 @@ namespace th105 {
 
 void IkuObject::update_action()
 {
-    // Each packet is consumed by a real object request. Names are provisional.
+    // Each packet is consumed by a real object request.
     float p312[3], p24[3], p384[3], p192[3], p468[3], p360[3], p96[3], p336[3], p556[3], p168[3],
         p420[3], p48[3], p288[3], p456[3], p504[3], p144[3], p264[3], p568[3], p444[3], p72[3],
         p240[3], p120[3], p216[3], p408[3], p492[3], p396[3], p372[3], p540[3], p348[3], p324[3],

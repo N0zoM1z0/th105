@@ -13,6 +13,21 @@ enum FighterMovementCommand {
     COMMAND_DOUBLE_D = 0x20 // Two D press samples in the 15-sample command window.
 };
 
+// Actions every fighter shares, as the movement and landing code selects them.
+enum FighterStanceAction {
+    FighterStand = 0,
+    FighterCrouchDown = 1,
+    FighterCrouch = 2,
+    FighterStandUp = 3,
+    FighterWalkForward = 4,
+    FighterWalkBackward = 5,
+    FighterNeutralJump = 6,
+    FighterForwardJump = 7,
+    FighterBackwardJump = 8,
+    FighterFall = 9,
+    FighterLand = 10
+};
+
 enum FighterGroundDashAction {
     FighterGroundDashForward = 200,
     FighterGroundDashBack = 201,

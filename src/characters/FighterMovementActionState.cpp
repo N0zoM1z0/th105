@@ -15,38 +15,38 @@ void Character::update_movement_action_state()
     if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter)))
         return;
 
-    if (current_action == 6 || current_action == 7 || current_action == 8)
+    if (current_action == FighterNeutralJump || current_action == FighterForwardJump || current_action == FighterBackwardJump)
         return;
 
     if (input_vertical < 0) {
         update_fighter_facing_from_other_x(fighter);
         if (input_horizontal == 0) {
-            if (current_action != 6)
-                set_action(6);
+            if (current_action != FighterNeutralJump)
+                set_action(FighterNeutralJump);
             return;
         }
 
         int const direction = static_cast<signed char>(facing) * input_horizontal;
         if (direction > 0) {
-            if (current_action != 7)
-                set_action(7);
+            if (current_action != FighterForwardJump)
+                set_action(FighterForwardJump);
             return;
         }
-        if (direction < 0 && current_action != 8)
-            set_action(8);
+        if (direction < 0 && current_action != FighterBackwardJump)
+            set_action(FighterBackwardJump);
         return;
     }
 
     if (input_vertical > 0) {
-        if (current_action != 2) {
-            if (current_action != 1) {
-                set_action(1);
+        if (current_action != FighterCrouch) {
+            if (current_action != FighterCrouchDown) {
+                set_action(FighterCrouchDown);
                 update_fighter_facing_from_other_x(fighter);
                 return;
             }
         }
-        if (current_action != 1) {
-            set_action(2);
+        if (current_action != FighterCrouchDown) {
+            set_action(FighterCrouch);
             update_fighter_facing_from_other_x(fighter);
             return;
         }
@@ -54,23 +54,23 @@ void Character::update_movement_action_state()
         update_fighter_facing_from_other_x(fighter);
         int const direction = static_cast<signed char>(facing) * input_horizontal;
         if (direction > 0) {
-            if (current_action != 4) {
-                set_action(4);
+            if (current_action != FighterWalkForward) {
+                set_action(FighterWalkForward);
                 update_fighter_facing_from_other_x(fighter);
                 return;
             }
         } else {
-            if (current_action != 5) {
-                set_action(5);
+            if (current_action != FighterWalkBackward) {
+                set_action(FighterWalkBackward);
                 update_fighter_facing_from_other_x(fighter);
                 return;
             }
         }
     } else {
-        if (current_action == 1 || current_action == 2) {
-            set_action(3);
-        } else if (current_action != 0 && current_action != 3 && current_action != 10) {
-            set_action(0);
+        if (current_action == FighterCrouchDown || current_action == FighterCrouch) {
+            set_action(FighterStandUp);
+        } else if (current_action != FighterStand && current_action != FighterStandUp && current_action != FighterLand) {
+            set_action(FighterStand);
             update_fighter_facing_from_other_x(fighter);
             return;
         }

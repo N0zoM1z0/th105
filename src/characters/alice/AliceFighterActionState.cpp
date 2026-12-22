@@ -77,14 +77,14 @@ void Alice::update_action()
  }
  if(attack_state.hit_stop!=0 || attack_state.opponent->time_stop!=0) return;
  switch(current_action) {
-case 0: RESOLVE();if(velocity_x==0.0)carry_dash_momentum=0;idle_motion();break;
-case 1: RESOLVE();idle_motion();if(FRAME()&&!frame_index)ACTION(2);return;
-case 2: RESOLVE();idle_motion();break;
-case 3: RESOLVE();idle_motion();if(FRAME()&&!frame_index)ACTION(0);return;
-case 4: RESOLVE();velocity_x=6.0;break;
-case 5: RESOLVE();velocity_x=-6.0;break;
+case FighterStand: RESOLVE();if(velocity_x==0.0)carry_dash_momentum=0;idle_motion();break;
+case FighterCrouchDown: RESOLVE();idle_motion();if(FRAME()&&!frame_index)ACTION(2);return;
+case FighterCrouch: RESOLVE();idle_motion();break;
+case FighterStandUp: RESOLVE();idle_motion();if(FRAME()&&!frame_index)ACTION(0);return;
+case FighterWalkForward: RESOLVE();velocity_x=6.0;break;
+case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
 
-    case 6:
+    case FighterNeutralJump:
         if (!static_cast<unsigned short>(sequence_index)) {
             resolve_stage_surface_landing_transition();
             if (!static_cast<unsigned short>(sequence_index) && !carry_dash_momentum)
@@ -94,7 +94,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             velocity_y =
                 velocity_y - acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                set_action(10);
+                set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 return;
@@ -112,7 +112,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         carry_dash_momentum = 0;
         return;
 
-    case 7:
+    case FighterForwardJump:
         if (!static_cast<unsigned short>(sequence_index)) {
             resolve_stage_surface_landing_transition();
             if (!static_cast<unsigned short>(sequence_index) && !carry_dash_momentum)
@@ -122,7 +122,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             velocity_y =
                 velocity_y - acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                set_action(10);
+                set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 return;
@@ -140,7 +140,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         carry_dash_momentum = 0;
         return;
 
-    case 8:
+    case FighterBackwardJump:
         if (!static_cast<unsigned short>(sequence_index)) {
             resolve_stage_surface_landing_transition();
             if (!static_cast<unsigned short>(sequence_index) && !carry_dash_momentum)
@@ -150,7 +150,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             velocity_y =
                 velocity_y - acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                set_action(10);
+                set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 return;
@@ -168,27 +168,27 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         carry_dash_momentum = 0;
         return;
 
-    case 9:
+    case FighterFall:
         if (!acceleration_y)
             acceleration_y = 0.6000000238418579f;
         velocity_y =
             velocity_y - acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            set_action(10);
+            set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
         break;
 
-    case 10:
+    case FighterLand:
         resolve_stage_surface_landing_transition();
         zero_velocity_acceleration();
         if (advance_frame_and_dispatch()) {
             if (!static_cast<unsigned>(input_vertical))
-                set_action(0);
+                set_action(FighterStand);
             else
-                set_action(2);
+                set_action(FighterCrouch);
         }
         return;
 
@@ -202,9 +202,9 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 bullet_invulnerable_time = 3;
                 return;
             }
-            set_action(0);
+            set_action(FighterStand);
             if (input_vertical > 0)
-                set_action(1);
+                set_action(FighterCrouchDown);
         }
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 8)
             zero_velocity_acceleration();
@@ -227,9 +227,9 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 bullet_invulnerable_time = 3;
                 return;
             }
-            set_action(0);
+            set_action(FighterStand);
             if (input_vertical > 0)
-                set_action(1);
+                set_action(FighterCrouchDown);
         }
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 8)
             zero_velocity_acceleration();
@@ -252,9 +252,9 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 bullet_invulnerable_time = 3;
                 return;
             }
-            set_action(0);
+            set_action(FighterStand);
             if (input_vertical > 0)
-                set_action(1);
+                set_action(FighterCrouchDown);
         }
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 5) {
             if (position_x > attack_state.opponent->position_x)
@@ -320,7 +320,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
     case 201: {
 
         if (!static_cast<unsigned short>(sequence_index)
-            && static_cast<__int16>(static_cast<unsigned short>(frame_index)) <= 1)
+            && static_cast<short>(static_cast<unsigned short>(frame_index)) <= 1)
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned short>(sequence_index) == 3) {
             resolve_stage_surface_landing_transition();
@@ -331,7 +331,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) && !(sequence_time % 5)) {
             dash_dust(true);
         }
-        if (static_cast<__int16>(static_cast<unsigned short>(sequence_index)) < 3) {
+        if (static_cast<short>(static_cast<unsigned short>(sequence_index)) < 3) {
             velocity_y =
                 velocity_y - acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -342,7 +342,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             }
         }
         if (advance_frame_and_dispatch()) {
-            set_action(0);
+            set_action(FighterStand);
             velocity_x = 0.0f;
             return;
         }
@@ -376,7 +376,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
-            set_action(10);
+            set_action(FighterLand);
             return;
         }
         if ((static_cast<unsigned short>(sequence_index) == 1 || static_cast<unsigned short>(sequence_index) == 2)
@@ -421,10 +421,10 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             frame_timer = 0;
-            set_action(10);
+            set_action(FighterLand);
             return;
         }
-        if (static_cast<__int16>(static_cast<unsigned short>(sequence_index)) < 3
+        if (static_cast<short>(static_cast<unsigned short>(sequence_index)) < 3
             && !(sequence_time % 5)) {
             dash_dust(true);
         }
@@ -465,7 +465,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             carry_dash_momentum = 0;
         }
         if (advance_frame_and_dispatch()) {
-            set_action(0);
+            set_action(FighterStand);
             carry_dash_momentum = 0;
         }
         return;
@@ -474,14 +474,14 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         if (!static_cast<unsigned short>(sequence_index))
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            set_action(10);
+            set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
             graze_time = 2;
-        if (static_cast<__int16>(static_cast<unsigned short>(sequence_index)) > 0) {
+        if (static_cast<short>(static_cast<unsigned short>(sequence_index)) > 0) {
             velocity_y = velocity_y - acceleration_y;
             if (velocity_y < -20.0f)
                 velocity_y = -20.0f;
@@ -508,14 +508,14 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         if (!static_cast<unsigned short>(sequence_index))
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            set_action(10);
+            set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
             graze_time = 2;
-        if (static_cast<__int16>(static_cast<unsigned short>(sequence_index)) > 0) {
+        if (static_cast<short>(static_cast<unsigned short>(sequence_index)) > 0) {
             velocity_y = velocity_y - acceleration_y;
             if (velocity_y < -20.0f)
                 velocity_y = -20.0f;
@@ -645,7 +645,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                         set_action(215);
                     }
                     else {
-                        set_action(10);
+                        set_action(FighterLand);
                         zero_velocity_acceleration();
                     }
                 }
@@ -664,21 +664,21 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 velocity_x = 0.0f;
         }
         if (advance_frame_and_dispatch())
-            set_action(0);
+            set_action(FighterStand);
         return;
 
     case 220:
         if (!static_cast<unsigned short>(sequence_index))
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            set_action(10);
+            set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
             graze_time = 2;
-        if (static_cast<__int16>(static_cast<unsigned short>(sequence_index)) > 0) {
+        if (static_cast<short>(static_cast<unsigned short>(sequence_index)) > 0) {
             velocity_y = velocity_y - acceleration_y;
             if (velocity_y < -20.0f)
                 velocity_y = -20.0f;
@@ -707,14 +707,14 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         if (!static_cast<unsigned short>(sequence_index))
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            set_action(10);
+            set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
             graze_time = 2;
-        if (static_cast<__int16>(static_cast<unsigned short>(sequence_index)) > 0) {
+        if (static_cast<short>(static_cast<unsigned short>(sequence_index)) > 0) {
             velocity_y = velocity_y - acceleration_y;
             if (velocity_y < -20.0f)
                 velocity_y = -20.0f;
@@ -742,14 +742,14 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         if (!static_cast<unsigned short>(sequence_index))
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            set_action(10);
+            set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
             graze_time = 2;
-        if (static_cast<__int16>(static_cast<unsigned short>(sequence_index)) > 0) {
+        if (static_cast<short>(static_cast<unsigned short>(sequence_index)) > 0) {
             velocity_y = velocity_y - acceleration_y;
             if (velocity_y < -20.0f)
                 velocity_y = -20.0f;
@@ -832,7 +832,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             }
         }
         if (advance_frame_and_dispatch()) {
-            set_action(0);
+            set_action(FighterStand);
             velocity_x = 0.0f;
             return;
         }
@@ -866,7 +866,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
-            set_action(10);
+            set_action(FighterLand);
             return;
         }
         if ((static_cast<unsigned short>(sequence_index) == 1 || static_cast<unsigned short>(sequence_index) == 2)
@@ -874,7 +874,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             dash_dust(true);
         }
         if (advance_frame_and_dispatch())
-            set_action(9);
+            set_action(FighterFall);
         if (!sequence_time
             && !static_cast<unsigned short>(frame_timer)
             && !static_cast<unsigned short>(frame_index)
@@ -906,7 +906,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
-            set_action(10);
+            set_action(FighterLand);
             return;
         }
         if ((static_cast<unsigned short>(sequence_index) == 1 || static_cast<unsigned short>(sequence_index) == 2)
@@ -914,7 +914,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             dash_dust(false);
         }
         if (advance_frame_and_dispatch())
-            set_action(9);
+            set_action(FighterFall);
         if (!sequence_time
             && !static_cast<unsigned short>(frame_timer)
             && !static_cast<unsigned short>(frame_index)
@@ -957,7 +957,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             }
         }
         if (advance_frame_and_dispatch())
-            set_action(0);
+            set_action(FighterStand);
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 2) {
             dispatch_indexed_event_member(0x1Bu);
             carry_dash_momentum = 0;
@@ -979,7 +979,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             }
         }
         if (advance_frame_and_dispatch())
-            set_action(0);
+            set_action(FighterStand);
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 2) {
             spawn_payload[0] = 0.0f;
             spawn_payload[1] = 0.0f;
@@ -1012,7 +1012,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             }
         }
         if (advance_frame_and_dispatch())
-            set_action(0);
+            set_action(FighterStand);
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 3) {
             dispatch_indexed_event_member(0x1Du);
             spawn_payload[0] = 0.0f;
@@ -1044,7 +1044,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             }
         }
         if (advance_frame_and_dispatch())
-            set_action(2);
+            set_action(FighterCrouch);
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 2)
             velocity_x = 6.0f;
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 3)
@@ -1066,7 +1066,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         }
         if (frame_index >= 4
             && frame_index <= 6) {
-            if (static_cast<__int16>(static_cast<unsigned short>(work_short_0)) % 4 == 0
+            if (static_cast<short>(static_cast<unsigned short>(work_short_0)) % 4 == 0
                 && work_short_1 <= 4) {
                 spawn_index = work_short_1;
                 spawn_payload[0] = static_cast<float>(-10.0 - 13.0 * spawn_index);
@@ -1086,7 +1086,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             ++work_short_0;
         }
         if (advance_frame_and_dispatch())
-            set_action(2);
+            set_action(FighterCrouch);
         return;
     }
 
@@ -1100,7 +1100,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 velocity_x = 0.0f;
         }
         if (advance_frame_and_dispatch())
-            set_action(0);
+            set_action(FighterStand);
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 2)
             dispatch_indexed_event_member(0x1Du);
         return;
@@ -1109,13 +1109,13 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         velocity_y =
             velocity_y - acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            set_action(10);
+            set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
         if (advance_frame_and_dispatch())
-            set_action(9);
+            set_action(FighterFall);
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 4)
             dispatch_indexed_event_member(0x1Bu);
         return;
@@ -1129,13 +1129,13 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 velocity_y - acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())
             && frame_index >= 11) {
-            set_action(10);
+            set_action(FighterLand);
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             return;
         }
         if (advance_frame_and_dispatch())
-            set_action(9);
+            set_action(FighterFall);
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 3) {
             dispatch_indexed_event_member(0x1Du);
             spawn_payload[0] = 0.0f;
@@ -1162,13 +1162,13 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         velocity_y =
             velocity_y - acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            set_action(10);
+            set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
         if (advance_frame_and_dispatch())
-            set_action(9);
+            set_action(FighterFall);
         if (!static_cast<unsigned>(sequence_time)
             && !static_cast<unsigned short>(frame_timer)
             && !static_cast<unsigned short>(frame_index)
@@ -1210,13 +1210,13 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         velocity_y =
             velocity_y - acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            set_action(10);
+            set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
         if (advance_frame_and_dispatch())
-            set_action(9);
+            set_action(FighterFall);
         if (!static_cast<unsigned>(sequence_time)
             && !static_cast<unsigned short>(frame_timer)
             && !static_cast<unsigned short>(frame_index)
@@ -1254,7 +1254,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         double next_y;
 
         if (static_cast<unsigned>(attack_state.collision_result)) {
-            if (static_cast<__int16>(++work_short_0) > 5) {
+            if (static_cast<short>(++work_short_0) > 5) {
                 attack_state.collision_result = 0;
                 work_short_0 = 0;
             }
@@ -1265,7 +1265,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             if (!(sequence_time % 8))
                 dispatch_indexed_event_member(0x1Bu);
             if (static_cast<unsigned>(attack_state.collision_result)) {
-                if (static_cast<__int16>(++work_short_0) > 5) {
+                if (static_cast<short>(++work_short_0) > 5) {
                     attack_state.collision_result = 0;
                     work_short_0 = 0;
                 }
@@ -1283,12 +1283,12 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             if (stage_surface_height_at_x(this) >= next_y) {
                 velocity_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
-                set_action(9);
+                set_action(FighterFall);
                 return;
             }
         }
         if (advance_frame_and_dispatch()) {
-            set_action(9);
+            set_action(FighterFall);
             return;
         }
         return;
@@ -1304,7 +1304,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 velocity_x = 0.0f;
         }
         if (advance_frame_and_dispatch())
-            set_action(0);
+            set_action(FighterStand);
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 2) {
             dispatch_indexed_event_member(0x1Cu);
             carry_dash_momentum = 0;
@@ -1321,7 +1321,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                     velocity_x = 0.0f;
             }
             if (advance_frame_and_dispatch())
-                set_action(0);
+                set_action(FighterStand);
             if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 3) {
                 dispatch_indexed_event_member(0x1Cu);
                 velocity_x = 10.0f;
@@ -1341,12 +1341,12 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         if (!input_a)
             work_flag_0 = 0;
         if (advance_frame_and_dispatch())
-            set_action(0);
+            set_action(FighterStand);
         if (!static_cast<unsigned>(sequence_time)
             && !static_cast<unsigned short>(frame_timer)
             && !static_cast<unsigned short>(frame_index)
             && static_cast<unsigned short>(sequence_index) == 1) {
-            set_action(0);
+            set_action(FighterStand);
             return;
         }
         if (!static_cast<unsigned short>(sequence_index)) {
@@ -1407,7 +1407,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         if (!static_cast<unsigned>(input_b))
             work_flag_0 = 0;
         if (advance_frame_and_dispatch())
-            set_action(0);
+            set_action(FighterStand);
         if (!static_cast<unsigned>(sequence_time)
             && !static_cast<unsigned short>(frame_timer)
             && !static_cast<unsigned short>(frame_index)
@@ -1429,7 +1429,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             && !static_cast<unsigned short>(frame_timer)
             && !static_cast<unsigned short>(frame_index)
             && static_cast<unsigned short>(sequence_index) == 4) {
-            set_action(0);
+            set_action(FighterStand);
             return;
         }
         if (static_cast<unsigned short>(sequence_index) == 2 && sequence_time >= 30)
@@ -1446,7 +1446,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         int facing_value;
         resolve_stage_surface_landing_transition();
         if (advance_frame_and_dispatch())
-            set_action(2);
+            set_action(FighterCrouch);
         if (!static_cast<unsigned short>(frame_timer)
             && static_cast<unsigned short>(frame_index) == 4) {
             spawn_payload[0] = 0.0f;
@@ -1542,7 +1542,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             carry_dash_momentum = 0;
         }
         if (advance_frame_and_dispatch())
-            set_action(0);
+            set_action(FighterStand);
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 2) {
             spawn_payload[0] = 0.0f;
             spawn_payload[1] = 0.0f;
@@ -1564,14 +1564,14 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         velocity_y =
             velocity_y - acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            set_action(10);
+            set_action(FighterLand);
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             return;
         }
         if (!advance_frame_and_dispatch())
             return;
-        set_action(9);
+        set_action(FighterFall);
         return;
 
     case 410: {
@@ -1581,7 +1581,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         if (!static_cast<unsigned>(input_c))
             work_flag_0 = 0;
         if (advance_frame_and_dispatch())
-            set_action(0);
+            set_action(FighterStand);
         if (!static_cast<unsigned short>(sequence_index)
             && !static_cast<unsigned short>(frame_timer)
             && static_cast<unsigned short>(frame_index) == 3) {
@@ -1604,7 +1604,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             && !static_cast<unsigned short>(frame_index)
             && static_cast<unsigned short>(sequence_index) == 1) {
             if (!work_flag_0) {
-                set_action(0);
+                set_action(FighterStand);
                 return;
             }
             facing_value = static_cast<unsigned char>(facing);
@@ -1624,7 +1624,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         if (!static_cast<unsigned>(input_c))
             work_flag_0 = 0;
         if (advance_frame_and_dispatch())
-            set_action(0);
+            set_action(FighterStand);
         if (!static_cast<unsigned short>(sequence_index)
             && !static_cast<unsigned short>(frame_timer)
             && static_cast<unsigned short>(frame_index) == 3) {
@@ -1651,7 +1651,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             && !static_cast<unsigned short>(frame_index)
             && static_cast<unsigned short>(sequence_index) == 1) {
             if (!work_flag_0) {
-                set_action(0);
+                set_action(FighterStand);
                 return;
             }
             facing_value = static_cast<unsigned char>(facing);
@@ -1678,7 +1678,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             && static_cast<unsigned short>(frame_index) == 10)
             velocity_x = 0.0f;
         if (advance_frame_and_dispatch())
-            set_action(0);
+            set_action(FighterStand);
         if (!static_cast<unsigned short>(sequence_index)) {
             if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 9) {
                 spawn_payload[0] = -80.0f;
@@ -1707,7 +1707,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             && !static_cast<unsigned short>(frame_index)
             && static_cast<unsigned short>(sequence_index) == 1) {
             if (!work_flag_0) {
-                set_action(0);
+                set_action(FighterStand);
                 return;
             }
             facing_value = static_cast<unsigned char>(facing);
@@ -1834,7 +1834,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         int facing_value;
         resolve_stage_surface_landing_transition();
         if (advance_frame_and_dispatch())
-            set_action(0);
+            set_action(FighterStand);
         if (!static_cast<unsigned short>(sequence_index)
             && !static_cast<unsigned short>(frame_timer)
             && static_cast<unsigned short>(frame_index) == 3) {
@@ -1859,7 +1859,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         int facing_value;
         resolve_stage_surface_landing_transition();
         if (advance_frame_and_dispatch())
-            set_action(0);
+            set_action(FighterStand);
         if (!static_cast<unsigned short>(sequence_index)
             && !static_cast<unsigned short>(frame_timer)
             && static_cast<unsigned short>(frame_index) == 3) {
@@ -1884,7 +1884,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         int facing_value;
         resolve_stage_surface_landing_transition();
         if (advance_frame_and_dispatch())
-            set_action(0);
+            set_action(FighterStand);
         if (!static_cast<unsigned short>(sequence_index)
             && !static_cast<unsigned short>(frame_timer)
             && static_cast<unsigned short>(frame_index) == 7) {
@@ -1909,7 +1909,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
         int facing_value;
         resolve_stage_surface_landing_transition();
         if (advance_frame_and_dispatch())
-            set_action(0);
+            set_action(FighterStand);
         if (!static_cast<unsigned short>(sequence_index)
             && !static_cast<unsigned short>(frame_timer)
             && static_cast<unsigned short>(frame_index) == 7) {
@@ -1945,7 +1945,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             }
         }
         if (advance_frame_and_dispatch())
-            set_action(0);
+            set_action(FighterStand);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 5) {
                 velocity_x = -5.0f;
@@ -1971,7 +1971,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             && !static_cast<unsigned short>(frame_timer)
             && !static_cast<unsigned short>(frame_index)
             && static_cast<unsigned short>(sequence_index) == 3)
-            set_action(9);
+            set_action(FighterFall);
         return;
     }
 
@@ -1991,7 +1991,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             }
         }
         if (advance_frame_and_dispatch())
-            set_action(0);
+            set_action(FighterStand);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 5) {
                 velocity_x = -5.0f;
@@ -2017,7 +2017,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             && !static_cast<unsigned short>(frame_timer)
             && !static_cast<unsigned short>(frame_index)
             && static_cast<unsigned short>(sequence_index) == 3)
-            set_action(9);
+            set_action(FighterFall);
         return;
     }
 
@@ -2672,7 +2672,7 @@ case 5: RESOLVE();velocity_x=-6.0;break;
             if (velocity_x < 0.0f)
             velocity_x = 0.0f;
         if (advance_frame_and_dispatch())
-            set_action(0);
+            set_action(FighterStand);
         if (static_cast<unsigned short>(sequence_index))
             return;
         if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 8)

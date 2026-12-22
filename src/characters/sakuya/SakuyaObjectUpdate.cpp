@@ -1,6 +1,6 @@
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/RosterObjectPools.hpp"
-// Manual source hypothesis for JP1.06a SakuyaObject slot28, 4E0D30.
+// SakuyaObject::update_action (0x004E0D30).
 #include "SakuyaObjectUpdate.hpp"
 #include "battle/BattleCamera.hpp"
 #include "battle/collision/Collision.hpp"

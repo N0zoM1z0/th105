@@ -41,7 +41,7 @@ unsigned char Yuyuko::handle_character_event(int event_code)
     case 5:
         position_x = 0.0f; position_y = 0.0f;
         zero_velocity_acceleration();
-        set_action(0);
+        set_action(FighterStand);
         result = 0;
         break;
     case 6:
@@ -53,7 +53,7 @@ unsigned char Yuyuko::handle_character_event(int event_code)
         break;
     case 7:
     case 51:
-        result = current_action != 0;
+        result = current_action != FighterStand;
         break;
     case 8: {
         set_action(139);

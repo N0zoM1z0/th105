@@ -7,7 +7,6 @@ int __cdecl selector_random_roll(int);
 float __cdecl lookup_orientation_cosine_quantized_abs(float);
 float __cdecl lookup_orientation_sine_quantized_abs(float);
 extern int g_event_runtime_state;
-// Pointer-only access view; not a complete allocatable owner.
 
 #define R(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
 } // namespace th105

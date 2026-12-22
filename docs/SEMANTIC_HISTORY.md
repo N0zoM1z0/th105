@@ -8189,3 +8189,14 @@ differs by one SIB byte, so that view also remains.
 All 810 replayed units matched. `gpt-web-collision-geometry-preparation` hashes
 its anonymous namespace from the source path, so it matches only in the main
 checkout, not in a temporary worktree.
+
+### Common fighter actions and temporary locals — 2026-12-22
+
+`FighterStanceAction` names actions 0–10 from the movement, landing and event
+code: stand, the three crouch phases, walking, the three jumps, falling and
+landing. Fighter action states, event bridges and input policies use the names.
+Object actions keep their numbers: each object family numbers its own PAT keys.
+
+`FighterCommonActionState.cpp` lost its decompiler temporaries. Each fold was
+accepted only when the unit still matched. The object action headers dropped comments about call views that no longer
+exist.

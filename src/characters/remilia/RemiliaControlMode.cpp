@@ -45,14 +45,14 @@ void Remilia::update_control_mode()
         case 2:
         case 3:
             if (control_phase == 0) {
-                if (current_action == 700 || current_action == 0) {
+                if (current_action == 700 || current_action == FighterStand) {
                     set_action(770);
                     control_phase = 1;
                     break;
                 }
             }
             if (control_phase == 1 && attack_state.opponent->attack_state.health > 0) {
-                if (current_action == 700 || current_action == 0) {
+                if (current_action == 700 || current_action == FighterStand) {
                     face_opponent_and_flip_horizontal_velocity();
                     policy_x = static_cast<float>(
                         15.0 - static_cast<float>(
@@ -71,7 +71,7 @@ void Remilia::update_control_mode()
                     control_phase = 1;
                     break;
                 }
-                if (current_action == 700 || current_action == 0) {
+                if (current_action == 700 || current_action == FighterStand) {
                     face_opponent_and_flip_horizontal_velocity();
                     set_action(710);
                     control_phase = 1;
@@ -84,14 +84,14 @@ void Remilia::update_control_mode()
         case 6:
         case 7:
             if (control_phase == 0) {
-                if (current_action == 700 || current_action == 0) {
+                if (current_action == 700 || current_action == FighterStand) {
                     set_action(770);
                     control_phase = 1;
                     break;
                 }
             }
             if (control_phase == 1) {
-                if (current_action == 700 || current_action == 0) {
+                if (current_action == 700 || current_action == FighterStand) {
                     face_opponent_and_flip_horizontal_velocity();
                     set_action(720);
                     control_phase = 3;
@@ -99,7 +99,7 @@ void Remilia::update_control_mode()
                 }
             }
             if (control_phase == 2 && attack_state.opponent->attack_state.health > 0) {
-                if (current_action == 700 || current_action == 0) {
+                if (current_action == 700 || current_action == FighterStand) {
                     face_opponent_and_flip_horizontal_velocity();
                     policy_x = static_cast<float>(
                         15.0 - static_cast<float>(
@@ -114,7 +114,7 @@ void Remilia::update_control_mode()
                 }
             }
             if (control_phase == 3) {
-                if (current_action == 700 || current_action == 0) {
+                if (current_action == 700 || current_action == FighterStand) {
                     face_opponent_and_flip_horizontal_velocity();
                     set_action(721);
                     control_phase = 1;
@@ -127,7 +127,7 @@ void Remilia::update_control_mode()
         case 10:
         case 11:
             if (control_phase == 0) {
-                if (current_action == 700 || current_action == 0) {
+                if (current_action == 700 || current_action == FighterStand) {
                     set_action(770);
                     control_phase = 1;
                     break;
@@ -135,7 +135,7 @@ void Remilia::update_control_mode()
             }
             if (control_phase == 1) {
                 face_opponent_and_flip_horizontal_velocity();
-                if (current_action == 700 || current_action == 0) {
+                if (current_action == 700 || current_action == FighterStand) {
                     control_phase = 1;
                     if (static_cast<unsigned int>(selector_random_roll(100)) <= 50)
                         set_action(731);
@@ -154,7 +154,7 @@ void Remilia::update_control_mode()
         case 254:
         case 255:
             if (current_action == 700)
-                set_action(0);
+                set_action(FighterStand);
             update_cpu_action_policy();
             break;
 
@@ -163,7 +163,7 @@ void Remilia::update_control_mode()
         case 14:
         case 15:
             if (control_phase == 0 &&
-                (current_action == 700 || current_action == 0)) {
+                (current_action == 700 || current_action == FighterStand)) {
                 set_action(740);
                 control_phase = 1;
             }

@@ -378,7 +378,7 @@ void Yukari::update_control_mode()
     case 254:
     case 255:
         if (current_action == 700)
-            set_action(0);
+            set_action(FighterStand);
         update_cpu_action_policy();
         return;
 

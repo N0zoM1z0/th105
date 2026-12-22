@@ -16,11 +16,11 @@ void Youmu::finalize_action()
 
     unsigned char hit_reload;
     switch (current_action) {
-    case 4:
+    case FighterWalkForward:
         velocity_x = 4.0f;
         return;
 
-    case 5:
+    case FighterWalkBackward:
         velocity_x = -4.0f;
         return;
 

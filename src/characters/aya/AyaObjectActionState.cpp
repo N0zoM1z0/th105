@@ -19,8 +19,7 @@ public:
         int copied_word_count);
 };
 
-// Complete semantic source probe for AyaObject RTTI primary-vtable +0x28
-// update root @ 0x0061A290. Canonical exactness remains a whole-function gate.
+// AyaObject::update_action (0x0061A290).
 
 } // namespace th105
 
