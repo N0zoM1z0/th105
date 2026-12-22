@@ -82,7 +82,7 @@ void KomachiObject::finalize_action() {
         if (sequence_index == 3) {
             float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
-            work_short_0 = static_cast<short>(selector_random_roll(20) + 10);
+            delay_0 = static_cast<short>(selector_random_roll(20) + 10);
             rotation_z = random_float(360);
         }
         return;
@@ -101,7 +101,7 @@ void KomachiObject::finalize_action() {
         if (sequence_index == 1) {
             float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
-            work_short_0 = static_cast<short>(selector_random_roll(20) + 10);
+            delay_0 = static_cast<short>(selector_random_roll(20) + 10);
             rotation_z = random_float(360);
         }
         if (sequence_index == 2) {
@@ -112,7 +112,7 @@ void KomachiObject::finalize_action() {
             float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
             rotation_z = random_float(360);
-            work_float_0 = static_cast<float>(random_float(25) * static_cast<double>(0.01f) + 0.25);
+            velocity_0 = static_cast<float>(random_float(25) * static_cast<double>(0.01f) + 0.25);
         }
         return;
     case KomachiObjectJibakurei:
@@ -144,9 +144,9 @@ void KomachiObject::finalize_action() {
         if (sequence_index == 2) {
             rotation_z = spawn_params[SpawnParamHeading];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
         }
         return;
     case KomachiObjectDakkonNoGiB: {
@@ -319,7 +319,7 @@ void KomachiObject::finalize_action() {
         if (sequence_index == 1) {
             float scale = static_cast<float>(random_float(25) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
-            work_short_0 = static_cast<short>(selector_random_roll(20) + 10);
+            delay_0 = static_cast<short>(selector_random_roll(20) + 10);
             rotation_z = random_float(360);
         }
         if (sequence_index == 2)
@@ -327,9 +327,9 @@ void KomachiObject::finalize_action() {
         if (sequence_index == 3) {
             float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
-            work_short_0 = static_cast<short>(selector_random_roll(20) + 10);
+            delay_0 = static_cast<short>(selector_random_roll(20) + 10);
             rotation_z = random_float(360);
-            work_float_1 = static_cast<float>(random_float(8) - 4.0);
+            spin_1 = static_cast<float>(random_float(8) - 4.0);
         }
         if (sequence_index == 4)
             work_float_0 = 0.6f;
@@ -377,7 +377,7 @@ void KomachiObject::finalize_action() {
             scale_y = scale_x = static_cast<float>(scale + 1.0);
             work_short_0 = static_cast<short>(selector_random_roll(20) + 10);
             rotation_z = random_float(360);
-            work_float_1 = static_cast<float>(random_float(8) - 4.0);
+            spin_1 = static_cast<float>(random_float(8) - 4.0);
         }
         if (sequence_index == 7) {
             float scale = static_cast<float>(random_float(25) * static_cast<double>(0.1f));
@@ -403,15 +403,15 @@ void KomachiObject::finalize_action() {
             payload[2] = 3;
             SPAWN(KomachiStoryObjectSoulGameA);
             switch (g_battle_difficulty) {
-            case DifficultyHard: case DifficultyLunatic: work_short_0 = 480; break;
-            case DifficultyNormal: work_short_0 = 300; break;
-            case DifficultyEasy: work_short_0 = 240; break;
+            case DifficultyHard: case DifficultyLunatic: delay_0 = 480; break;
+            case DifficultyNormal: delay_0 = 300; break;
+            case DifficultyEasy: delay_0 = 240; break;
             }
         }
         if (sequence_index == 1) {
             float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
-            work_short_0 = static_cast<short>(selector_random_roll(20) + 10);
+            delay_0 = static_cast<short>(selector_random_roll(20) + 10);
             rotation_z = random_float(360);
         }
         return;

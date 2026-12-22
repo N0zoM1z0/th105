@@ -2681,7 +2681,7 @@ case STORY_HOVER:
     }
     if (sequence_index == STORY_HOVER_BARRAGE) {
         position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3.0)) *
-                                        work_float_2 + work_float_1);
+                                        work_float_2 + saved_y_1);
         work_float_2 = static_cast<float>(work_float_2 + static_cast<double>(0.1f));
         if (work_float_2 >= 60.0f)
             work_float_2 = 60.0f;

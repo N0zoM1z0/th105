@@ -145,7 +145,7 @@ void AyaObject::finalize_action()
             scale_x = scale;
             scale_y = scale;
             rotation_z = unsigned_random_as_float(360);
-            work_float_0 = unsigned_random_as_float(20) + 10.0f;
+            spin_0 = unsigned_random_as_float(20) + 10.0f;
             rotation_y = unsigned_random_as_float(25) + 50.0f;
             rotation_x =
                 static_cast<float>(facing) * spawn_params[0];
@@ -233,7 +233,7 @@ void AyaObject::finalize_action()
             scale_x = scale;
             scale_y = scale;
             rotation_z = unsigned_random_as_float(360);
-            work_float_0 = unsigned_random_as_float(20) + 10.0f;
+            spin_0 = unsigned_random_as_float(20) + 10.0f;
             rotation_y = unsigned_random_as_float(25) + 50.0f;
             rotation_x =
                 static_cast<float>(facing) * spawn_params[0];
@@ -476,7 +476,7 @@ void AyaObject::finalize_action()
         if (sequence_index == 7) {
             attack_state.remaining_hits = 1;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            work_float_0 = -5.0f - unsigned_random_as_float(50) * 0.1f;
+            velocity_0 = -5.0f - unsigned_random_as_float(50) * 0.1f;
         }
         return;
     }

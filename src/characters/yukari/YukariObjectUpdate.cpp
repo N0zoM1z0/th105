@@ -371,7 +371,7 @@ void YukariObject::update_action()
         switch (sequence_index) {
         case 0:
             {
-                if (work_short_0 == 0) {
+                if (state_0 == 0) {
                     SCALE(work_float_0+scale_x);
                     work_float_0 *= AS_DOUBLE(0.8f);
                     if (work_float_0 <= 0.01f) work_float_0 = 0;
@@ -404,46 +404,46 @@ void YukariObject::update_action()
                 if (owner_character->current_action != YukariSkillItarutokoroSeizan ||
                     (owner_character->sequence_index == 0 && owner_character->frame_index >= 8) ||
                     (owner_character->sequence_index == 1 && owner_character->frame_index >= 6))
-                    work_short_0 = 1;
+                    state_0 = 1;
             }
             break;
         case 1:
             {
                 MOVE();
                 count_projectile_graze(0);
-                if (sequence_time >= 4 && work_short_0 == 0) {
+                if (sequence_time >= 4 && state_0 == 0) {
                     if (work_short_4 == 0) work_short_4 = attack_state.remaining_hits != 0 ? 2 : 1;
                     attack_state.remaining_hits = 0;
                     spawn_params[SpawnParamSpeed] *= 0.25;
                     if (spawn_params[SpawnParamSpeed] <= 0.01f) {
                         spawn_params[SpawnParamSpeed] = 0;
                         attack_state.remaining_hits = 0;
-                        work_short_0 = 1;
+                        state_0 = 1;
                         sequence_time = 0;
                     }
                     if (owner_character->current_action != YukariSkillItarutokoroSeizan) {
-                        work_short_0 = 1;
+                        state_0 = 1;
                         attack_state.remaining_hits = 0;
                         sequence_time = 0;
                     }
                 }
-                if (work_short_0 == 1 && (sequence_time >= 20 || owner_character->current_action != YukariSkillItarutokoroSeizan)) {
-                    work_short_0 = 2;
+                if (state_0 == 1 && (sequence_time >= 20 || owner_character->current_action != YukariSkillItarutokoroSeizan)) {
+                    state_0 = 2;
                     if (sequence_time >= 20 && owner_character->skill_levels[4] >= 4 && work_short_4 == 2) {
-                        work_short_0 = 3;
+                        state_0 = 3;
                         attack_state.remaining_hits = 1;
                         attack_state.collision_result = 0;
                     }
                     sequence_time = 0;
                 }
-                if (work_short_0 == 2) {
+                if (state_0 == 2) {
                     spawn_params[SpawnParamSpeed] = -40;
                     if (sequence_time >= 10) {
                         retire();
                         return;
                     }
                 }
-                if (work_short_0 == 3) {
+                if (state_0 == 3) {
                     if (emit_repeated_effects_for_owner_state(0, 1, 2)) {
                         retire();
                         return;
@@ -1472,7 +1472,7 @@ void YukariObject::update_action()
                 if (scale_x != 1.0) {
                     SCALE(lookup_orientation_sine(sequence_time*18));
                     if (scale_x == 1.0) {
-                        work_short_0 = 1;
+                        state_0 = 1;
                         attack_state.remaining_hits = 1;
                     }
                 } else {
@@ -1537,18 +1537,18 @@ void YukariObject::update_action()
             STEP();
             break;
         case 4:
-            if (work_short_0 == 0) {
+            if (state_0 == 0) {
                 if (color_alpha <= 240) color_alpha += 15;
                 else {
                     color_alpha = 255;
-                    work_short_0 = 1;
+                    state_0 = 1;
                 }
                 if (owner_character->current_action != YukariSpellCharmingShijuuKekkai ||
                     owner_character->frame_index > 7)
-                    work_short_0 = 2;
+                    state_0 = 2;
             }
-            if (work_short_0 == 1 && scale_x < 0.25f) FADE(10, 10);
-            if (work_short_0 == 2) FADE(10, 10);
+            if (state_0 == 1 && scale_x < 0.25f) FADE(10, 10);
+            if (state_0 == 2) FADE(10, 10);
             SCALE(scale_x*AS_DOUBLE(0.9f));
             break;
         }
@@ -2094,8 +2094,8 @@ void YukariObject::update_action()
         switch (sequence_index) {
         case 0:
             {
-                position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]))*spawn_params[1]+work_float_0;
-                position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]))*spawn_params[1]+work_float_1;
+                position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]))*spawn_params[1]+saved_x_0;
+                position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]))*spawn_params[1]+saved_y_1;
                 if (flag_0 == 0) {
                     count_projectile_graze(0);
                     count_recoverable_clash(0);
@@ -2120,8 +2120,8 @@ void YukariObject::update_action()
             break;
         case 1:
             {
-                position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]))*spawn_params[1]+work_float_0;
-                position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]))*spawn_params[1]+work_float_1;
+                position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]))*spawn_params[1]+saved_x_0;
+                position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]))*spawn_params[1]+saved_y_1;
                 if (flag_0 == 0) {
                     count_projectile_graze(0);
                     count_recoverable_clash(0);

@@ -100,7 +100,7 @@ void PatchouliObject::finalize_action() {
             MOVE();
         if (sequence_index == 5) {
             SCALE(70, 0.01f, 0.8f);
-            work_float_0 = 3.0 - random_float(6);
+            angle_0 = 3.0 - random_float(6);
         }
         return;
     }
@@ -112,7 +112,7 @@ void PatchouliObject::finalize_action() {
         if (sequence_index == 0) {
             rotation_z = random_float(360);
             MOVE();
-            work_float_0 = random_float(10) - 5.0;
+            angle_0 = random_float(10) - 5.0;
         }
         return;
     case PatchouliObjectWinterElement:
@@ -146,7 +146,7 @@ void PatchouliObject::finalize_action() {
             scale_y = scale_x = 0.1f;
             attack_state.remaining_hits = 1;
             MOVE();
-            work_float_0 = velocity_x;
+            velocity_0 = velocity_x;
             work_float_1 = velocity_y;
             velocity_x = 0;
             velocity_y = 0;
@@ -163,7 +163,7 @@ void PatchouliObject::finalize_action() {
         }
         return;
     case PatchouliObjectSpringWind:
-        work_float_0 = random_float(10) + 5.0;
+        angle_0 = random_float(10) + 5.0;
         attack_state.skill_index = 2;
         SELECT();
         if (sequence_index == 1) {
@@ -283,7 +283,7 @@ void PatchouliObject::finalize_action() {
             }
         }
         if (sequence_index == 2) {
-            work_float_0 = random_float(10) - 5.0;
+            angle_0 = random_float(10) - 5.0;
             attack_state.remaining_hits = 1;
             rotation_z = random_float(360);
             MOVE();
@@ -298,7 +298,7 @@ void PatchouliObject::finalize_action() {
             ROUND_SCALE(10, 0.1f, 0.5);
         }
         if (sequence_index == 5) {
-            work_float_0 = random_float(14) - 7.0;
+            angle_0 = random_float(14) - 7.0;
             rotation_z = random_float(360);
             MOVE();
             SCALE(100, 0.01f, 0.5);
@@ -383,7 +383,7 @@ void PatchouliObject::finalize_action() {
             scale_y = scale_x = 1.5f;
         if (sequence_index == 8) {
             scale_y = scale_x = 0.2f;
-            work_short_1 = 0;
+            count_1 = 0;
             offset_0 = position_x - owner_character->position_x;
             offset_1 = position_y - owner_character->position_y;
             attack_state.remaining_hits = 0;
@@ -430,7 +430,7 @@ void PatchouliObject::finalize_action() {
             work_float_0 = 0.5f;
         if (sequence_index == 4) {
             ROUND_SCALE(10, 0.1f, 0.25);
-            work_short_0 = selector_random_roll(40);
+            delay_0 = selector_random_roll(40);
         }
         if (sequence_index == 5) {
             MOVE();
@@ -459,7 +459,7 @@ void PatchouliObject::finalize_action() {
         if (sequence_index == 3) {
             ROUND_SCALE(75, 0.01f, 0.75);
             rotation_z = random_float(360);
-            work_float_0 = random_float(10) + 10.0;
+            spin_0 = random_float(10) + 10.0;
         }
         return;
     case PatchouliObjectRoyalFlare:
@@ -471,13 +471,13 @@ void PatchouliObject::finalize_action() {
         if (sequence_index == 4) {
             scale_y = 0;
             if (spawn_params[1] == 0) {
-                work_float_2 = 2;
+                angle_2 = 2;
                 float product = random_float(5) * static_cast<double>(0.1f);
                 work_float_0 = product + 0.5;
                 work_float_1 = 1;
             }
             if (spawn_params[1] == 1) {
-                work_float_2 = -4;
+                angle_2 = -4;
                 float product = random_float(2) * static_cast<double>(0.1f);
                 work_float_0 = product + static_cast<double>(0.2f);
                 work_float_1 = 1;
@@ -492,7 +492,7 @@ void PatchouliObject::finalize_action() {
         float payload[3];
         SELECT();
         if (sequence_index == 0) {
-            work_float_0 = 1;
+            angle_0 = 1;
             scale_y = scale_x = 0;
             ignores_time_stop = 1;
             payload[0] = 0;
@@ -505,26 +505,26 @@ void PatchouliObject::finalize_action() {
         }
         if (sequence_index == 1) {
             color_alpha = 0;
-            work_float_0 = 1;
+            angle_0 = 1;
             ignores_time_stop = 1;
             scale_y = scale_x = 0;
             rotation_x = 75;
         }
         if (sequence_index == 2) {
             ignores_time_stop = 1;
-            work_float_0 = 1;
+            angle_0 = 1;
             scale_y = scale_x = 0;
             rotation_x = 75;
         }
         if (sequence_index == 3) {
             color_alpha = 0;
-            work_float_0 = 1;
+            angle_0 = 1;
             color_green = 0;
             color_red = 0;
             ROUND_SCALE(20, 0.1f, 1.0);
-            work_float_0 = random_float(4) + 2.0;
+            angle_0 = random_float(4) + 2.0;
             if (static_cast<unsigned>(selector_random_roll(100)) <= 50)
-                work_float_0 = work_float_0 * -1.0;
+                angle_0 = angle_0 * -1.0;
             rotation_x = 75;
         }
         if (sequence_index == 4) {
@@ -619,7 +619,7 @@ void PatchouliObject::finalize_action() {
         SELECT();
         if (sequence_index == 0) {
             color_alpha = 0;
-            work_float_0 = 1;
+            angle_0 = 1;
         }
         return;
     case 861:
@@ -642,24 +642,24 @@ void PatchouliObject::finalize_action() {
             attack_state.remaining_hits = 1;
             rotation_z = random_float(360);
             MOVE();
-            work_float_0 = random_float(10) - 5.0;
+            angle_0 = random_float(10) - 5.0;
             switch (g_battle_difficulty) {
-            case DifficultyLunatic: work_short_3 = 90; break;
-            case DifficultyHard: work_short_3 = 85; break;
-            case DifficultyNormal: work_short_3 = 75; break;
-            case DifficultyEasy: work_short_3 = 60; break;
+            case DifficultyLunatic: delay_3 = 90; break;
+            case DifficultyHard: delay_3 = 85; break;
+            case DifficultyNormal: delay_3 = 75; break;
+            case DifficultyEasy: delay_3 = 60; break;
             }
         }
         if (sequence_index == 1 || sequence_index == 3) {
             MOVE();
             rotation_z = random_float(360);
-            work_float_0 = random_float(10) - 5.0;
+            angle_0 = random_float(10) - 5.0;
             SCALE(10, 0.1f, 0.75);
         }
         if (sequence_index == 4 || sequence_index == 5) {
             MOVE();
             rotation_z = random_float(360);
-            work_float_0 = random_float(10) - 5.0;
+            angle_0 = random_float(10) - 5.0;
             SCALE(10, 0.1f, 0.5);
         }
         return;

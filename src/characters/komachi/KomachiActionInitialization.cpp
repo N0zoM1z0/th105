@@ -21,7 +21,7 @@ void Komachi::finalize_action()
     case FighterFlight:
         reset_transform();
         velocity_x = 0;
-        work_short_3 = 0;
+        count_3 = 0;
         velocity_y = 0;
         acceleration_y = 0.6f;
         center_x = 0;
@@ -338,12 +338,12 @@ void Komachi::finalize_action()
         zero_velocity_acceleration();
         work_short_1 = 0;
         work_short_3 = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         work_short_4 = 0;
         return;
 
     case KomachiSpellRiverFlow:
-        work_short_0 = 0;
+        count_0 = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         zero_velocity_acceleration();
@@ -375,8 +375,8 @@ void Komachi::finalize_action()
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         zero_velocity_acceleration();
-        work_short_0 = 0;
-        work_short_1 = 0;
+        state_0 = 0;
+        count_1 = 0;
         return;
 
     case KomachiSpellMugenNoHazama:
@@ -411,13 +411,13 @@ void Komachi::finalize_action()
     case KomachiAwakenedJibakureiPatternB:
         zero_velocity_acceleration();
         work_short_0 = 0;
-        work_short_1 = 0;
+        count_1 = 0;
         return;
 
     case KomachiSoulGamePatternB:
         zero_velocity_acceleration();
         work_short_0 = 0;
-        work_short_4 = 0;
+        flag_4 = 0;
         return;
 
     case FighterStoryEntrance:

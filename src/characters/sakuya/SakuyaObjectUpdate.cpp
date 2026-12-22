@@ -1386,11 +1386,11 @@ void SakuyaObject::update_action()
   switch(sequence_index){
   case 0:{
    rotation_z+=1.0;
-   if(work_short_0==0){scale_x+=AS_DOUBLE(0.05f);if(scale_x>=1.0f){scale_x=1;scale_y=1;work_short_0=1;}scale_y=scale_x;}
-   if (work_short_0 == 1) {
+   if(state_0==0){scale_x+=AS_DOUBLE(0.05f);if(scale_x>=1.0f){scale_x=1;scale_y=1;state_0=1;}scale_y=scale_x;}
+   if (state_0 == 1) {
        ++count_1;
        if (count_1 >= 300)
-           work_short_0 = 2;
+           state_0 = 2;
        float radius = static_cast<float>(scale_x * 90.0);
        double y_square = square_float_value(
            static_cast<float>(attack_state.opponent->position_y + 100.0 - position_y));
@@ -1399,7 +1399,7 @@ void SakuyaObject::update_action()
            radius)
            attack_state.opponent->attack_state.hit_stop = 2;
    }
-   if(work_short_0==2){scale_y=scale_x=static_cast<float>(scale_x-AS_DOUBLE(0.025f));if(color_alpha <= 10)RETIRE();color_alpha-=10;}
+   if(state_0==2){scale_y=scale_x=static_cast<float>(scale_x-AS_DOUBLE(0.025f));if(color_alpha <= 10)RETIRE();color_alpha-=10;}
    MOVE();spawn_params[SpawnParamSpeed]*=AS_DOUBLE(0.9f);if(spawn_params[SpawnParamSpeed]<1)spawn_params[SpawnParamSpeed]=1;STEP();if(OUTSIDE(1480.0f,-200.0,1000.0,-260.0f))RETIRE();break;
   }
   case 1:
@@ -1559,11 +1559,11 @@ void SakuyaObject::update_action()
   switch(sequence_index){
   case 0:{
    rotation_z+=1.0;
-   if(work_short_0==0){scale_x+=AS_DOUBLE(0.05f);if(scale_x>=1){scale_x=1;scale_y=1;work_short_0=1;}scale_y=scale_x;}
-   if (work_short_0 == 1) {
+   if(state_0==0){scale_x+=AS_DOUBLE(0.05f);if(scale_x>=1){scale_x=1;scale_y=1;state_0=1;}scale_y=scale_x;}
+   if (state_0 == 1) {
        ++count_1;
        if (count_1 >= 600 || count_2 > 180)
-           work_short_0 = 2;
+           state_0 = 2;
        float radius = static_cast<float>(scale_x * 90.0);
        double y_square = square_float_value(
            static_cast<float>(attack_state.opponent->position_y + 100.0 - position_y));
@@ -1574,7 +1574,7 @@ void SakuyaObject::update_action()
            attack_state.opponent->attack_state.hit_stop = 2;
        }
    }
-   if(work_short_0==2){scale_y=scale_x=static_cast<float>(scale_x-AS_DOUBLE(0.025f));if(color_alpha <= 10)RETIRE();color_alpha-=10;}
+   if(state_0==2){scale_y=scale_x=static_cast<float>(scale_x-AS_DOUBLE(0.025f));if(color_alpha <= 10)RETIRE();color_alpha-=10;}
    MOVE();
    spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.9f);
    if (spawn_params[SpawnParamSpeed] < 1.5f)

@@ -2698,13 +2698,13 @@ case RemiliaRemiliaStalkerFollowUp:
         velocity_x = static_cast<float>((640.0 - position_x) / 20.0 * facing);
     }
     if(sequence_index==2){
-        if(!work_short_0){switch(g_battle_difficulty){
-            case DifficultyLunatic:if(count_1>=60){count_1=0;work_short_0=1;}else ++count_1;break;
-            case DifficultyHard:if(count_1>=60){count_1=0;work_short_0=1;}else ++count_1;break;
-            case DifficultyNormal:if(count_1>=60){count_1=0;work_short_0=1;}else ++count_1;break;
-            case DifficultyEasy:if(count_1>=60){count_1=0;work_short_0=1;}else ++count_1;break;
+        if(!state_0){switch(g_battle_difficulty){
+            case DifficultyLunatic:if(count_1>=60){count_1=0;state_0=1;}else ++count_1;break;
+            case DifficultyHard:if(count_1>=60){count_1=0;state_0=1;}else ++count_1;break;
+            case DifficultyNormal:if(count_1>=60){count_1=0;state_0=1;}else ++count_1;break;
+            case DifficultyEasy:if(count_1>=60){count_1=0;state_0=1;}else ++count_1;break;
         }}
-        if(work_short_0==1){
+        if(state_0==1){
             float p[3];
             if (!count_1) {
                 dispatch_character_wave_handle(61);
@@ -2734,7 +2734,7 @@ case RemiliaRemiliaStalkerFollowUp:
                     ring_story_remilia_stalker(p, 12, 30.0);
                 if (count_1 >= 90) {
                     count_1 = 0;
-                    work_short_0 = 2;
+                    state_0 = 2;
                 } else
                     ++count_1;
                 break;
@@ -2743,7 +2743,7 @@ case RemiliaRemiliaStalkerFollowUp:
                     ring_story_remilia_stalker(p, 10, 36.0);
                 if (count_1 >= 90) {
                     count_1 = 0;
-                    work_short_0 = 2;
+                    state_0 = 2;
                 } else
                     ++count_1;
                 break;
@@ -2752,7 +2752,7 @@ case RemiliaRemiliaStalkerFollowUp:
                     ring_story_remilia_stalker(p, 8, 45.0);
                 if (count_1 >= 90) {
                     count_1 = 0;
-                    work_short_0 = 2;
+                    state_0 = 2;
                 } else
                     ++count_1;
                 break;
@@ -2761,13 +2761,13 @@ case RemiliaRemiliaStalkerFollowUp:
                     ring_story_remilia_stalker(p, 6, 60.0);
                 if (count_1 >= 90) {
                     count_1 = 0;
-                    work_short_0 = 2;
+                    state_0 = 2;
                 } else
                     ++count_1;
                 break;
             }
         }
-        if(work_short_0==2){
+        if(state_0==2){
             if (!count_1) {
                 publish_battle_layout_scalar(10.0f);
                 dispatch_character_wave_handle(62);
@@ -2791,7 +2791,7 @@ case RemiliaRemiliaStalkerFollowUp:
                     break;
                 }
             }
-            if(count_1>=30){count_1=0;work_short_0=0;}else ++count_1;
+            if(count_1>=30){count_1=0;state_0=0;}else ++count_1;
         }
     }
     if (advance_frame_and_dispatch()) {

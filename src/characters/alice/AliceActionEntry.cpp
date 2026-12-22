@@ -36,7 +36,7 @@ void Alice::finalize_action()
             case FighterFlight:
             reset_transform();
             velocity_x = 0.0f;
-            work_short_3 = 0;
+            count_3 = 0;
             velocity_y = 0.0f;
             acceleration_y = 0.6000000238418579f;
             center_x = 0.0f;
@@ -66,8 +66,8 @@ void Alice::finalize_action()
             attack_state.remaining_hits = 0;
             attack_state.collision_result = 0;
             zero_velocity_acceleration();
-            work_short_0 = 0;
-            work_short_1 = 0;
+            count_0 = 0;
+            count_1 = 0;
             return;
 
             case FighterDashAttackA:
@@ -96,14 +96,14 @@ void Alice::finalize_action()
             case FighterAirAttack2A:
             attack_state.collision_result = 0;
             work_short_0 = 0;
-            work_short_1 = 0;
+            count_1 = 0;
             attack_state.remaining_hits = 4;
             return;
 
             case FighterAirAttack8A:
             attack_state.collision_result = 0;
             work_short_0 = 0;
-            work_short_1 = 0;
+            count_1 = 0;
             attack_state.remaining_hits = 4;
             velocity_x = static_cast<float>(velocity_x * 0.2f);
             velocity_y = static_cast<float>(0.2f * velocity_y);
@@ -112,7 +112,7 @@ void Alice::finalize_action()
 
             case FighterAirDiveAttack:
             velocity_x = 0.0f;
-            work_short_0 = 0;
+            count_0 = 0;
             velocity_y = 0.0f;
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 99;
@@ -340,7 +340,7 @@ void Alice::finalize_action()
 
                 case AliceSuicideSquadPatternA:
                 zero_velocity_acceleration();
-                work_short_0 = 0;
+                count_0 = 0;
                 return;
 
                 case AliceSuicideSquadPatternB:

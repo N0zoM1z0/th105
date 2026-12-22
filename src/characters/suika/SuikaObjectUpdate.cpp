@@ -2041,7 +2041,7 @@ void SuikaObject::update_action()
             switch (sequence_index) {
             case 0:
                 {
-                    if (work_short_0 == 0) {
+                    if (state_0 == 0) {
                         if (owner_character->current_action == SuikaSpellTogakushiyamaNage) {
                             if (owner_character->sequence_index == 2) {
                                 if (owner_character->frame_index == 0) {
@@ -2104,7 +2104,7 @@ void SuikaObject::update_action()
                                 }
                                 if (owner_character->frame_index == 2) {
                                     ignores_time_stop = 0;
-                                    work_short_0 = 1;
+                                    state_0 = 1;
                                     owner_character->dispatch_character_wave_handle(51);
                                     float dx =
                                         static_cast<float>((attack_state.opponent->position_x -
@@ -2121,9 +2121,9 @@ void SuikaObject::update_action()
                                     set_sequence_frame(1);
                                 }
                             }
-                        } else work_short_0 = 2;
+                        } else state_0 = 2;
                     }
-                    if (work_short_0 == 1) {
+                    if (state_0 == 1) {
                         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                         MOVE();
                         double currentY = position_y;
@@ -2136,7 +2136,7 @@ void SuikaObject::update_action()
                             }
                         }
                     }
-                    if (work_short_0 == 2) {
+                    if (state_0 == 2) {
                         retire();
                         return;
                     }
@@ -2150,12 +2150,12 @@ void SuikaObject::update_action()
             case 1:
                 {
                     if (parent_object) {
-                        if (work_short_0 == 0) {
+                        if (state_0 == 0) {
                             double dySquared = square_float_value(position_y-parent_object->position_y);
                             if (square_float_value(position_x-parent_object->position_x)+dySquared <= 5625.0) {
                                 offset_0 = position_x-parent_object->position_x;
                                 offset_1 = position_y-parent_object->position_y;
-                                work_short_0 = 1;
+                                state_0 = 1;
                             }
                             if (sequence_time >= 60) {
                                 if (color_alpha < 10) {
@@ -2166,7 +2166,7 @@ void SuikaObject::update_action()
                             }
                             MOVE();
                         }
-                        if (work_short_0 == 1) {
+                        if (state_0 == 1) {
                             position_x = parent_object->position_x+offset_0;
                             position_y = parent_object->position_y+offset_1;
                         }
@@ -2256,7 +2256,7 @@ void SuikaObject::update_action()
             switch (sequence_index) {
             case 0:
                 {
-                    if (work_short_0 == 0) {
+                    if (state_0 == 0) {
                         attack_state.opponent->melee_invulnerable_time = 2;
                         attack_state.opponent->bullet_invulnerable_time = 2;
                         if (owner_character->current_action == SuikaSpellTajikaraNage) {
@@ -2320,13 +2320,13 @@ void SuikaObject::update_action()
                                     position_y = static_cast<float>(owner_character->position_y+89.0);
                                 }
                                 if (owner_character->frame_index == 2) {
-                                    work_short_0 = 1;
+                                    state_0 = 1;
                                     owner_character->dispatch_character_wave_handle(51);
                                 }
                             }
-                        } else work_short_0 = 2;
+                        } else state_0 = 2;
                     }
-                    if (work_short_0 == 1) {
+                    if (state_0 == 1) {
                         attack_state.opponent->melee_invulnerable_time = 2;
                         attack_state.opponent->bullet_invulnerable_time = 2;
                         position_x = attack_state.opponent->position_x;
@@ -2344,7 +2344,7 @@ void SuikaObject::update_action()
                             }
                         }
                     }
-                    if (work_short_0 == 2) {
+                    if (state_0 == 2) {
                         retire();
                         return;
                     }
@@ -2358,12 +2358,12 @@ void SuikaObject::update_action()
             case 1:
                 {
                     if (parent_object) {
-                        if (work_short_0 == 0) {
+                        if (state_0 == 0) {
                             double dySquared = square_float_value(position_y-parent_object->position_y);
                             if (square_float_value(position_x-parent_object->position_x)+dySquared <= 10000.0) {
                                 offset_0 = position_x-parent_object->position_x;
                                 offset_1 = position_y-parent_object->position_y;
-                                work_short_0 = 1;
+                                state_0 = 1;
                             }
                             if (sequence_time >= 60) {
                                 if (color_alpha < 10) {
@@ -2374,7 +2374,7 @@ void SuikaObject::update_action()
                             }
                             MOVE();
                         }
-                        if (work_short_0 == 1) {
+                        if (state_0 == 1) {
                             position_x = parent_object->position_x+offset_0;
                             position_y = parent_object->position_y+offset_1;
                         }
@@ -4184,9 +4184,9 @@ void SuikaObject::update_action()
                             return;
                         }
                         rotation_z += 40.0;
-                        if (work_short_0 == 0) {
+                        if (state_0 == 0) {
                             if (owner_character->attack_state.health <= 0) {
-                                work_short_0 = 1;
+                                state_0 = 1;
                                 return;
                             }
                             if (sequence_time%4 == 0) {
@@ -4266,9 +4266,9 @@ void SuikaObject::update_action()
                             return;
                         }
                         rotation_z += 40.0;
-                        if (work_short_0 == 0) {
+                        if (state_0 == 0) {
                             if (owner_character->attack_state.health <= 0) {
-                                work_short_0 = 1;
+                                state_0 = 1;
                                 return;
                             }
                             if (sequence_time%4 == 0) {
@@ -4347,9 +4347,9 @@ void SuikaObject::update_action()
                             return;
                         }
                         rotation_z += 40.0;
-                        if (work_short_0 == 0) {
+                        if (state_0 == 0) {
                             if (owner_character->attack_state.health <= 0) {
-                                work_short_0 = 1;
+                                state_0 = 1;
                                 return;
                             }
                             if (sequence_time%4 == 0) {
@@ -4795,8 +4795,8 @@ void SuikaObject::update_action()
                     }
                     break;
                 case 14:
-                    if (owner_character->attack_state.health <= 0) work_short_0 = 1;
-                    if (work_short_0 == 0) {
+                    if (owner_character->attack_state.health <= 0) state_0 = 1;
+                    if (state_0 == 0) {
                         if (velocity_y > 0.0f) velocity_y = 0.0f;
                         scale_x = static_cast<float>(work_float_0+static_cast<double>(0.005f)+scale_x);
                         scale_y = scale_x;
@@ -4812,7 +4812,7 @@ void SuikaObject::update_action()
                             attack_state.collision_result = 0;
                             attack_state.remaining_hits = 1;
                         }
-                        if (sequence_time >= spawn_params[3]) work_short_0 = 1;
+                        if (sequence_time >= spawn_params[3]) state_0 = 1;
                     } else {
                         attack_state.remaining_hits = 0;
                         if (color_alpha >= 5) {
@@ -4838,14 +4838,14 @@ void SuikaObject::update_action()
                     }
                     break;
                 case 16:
-                    if (work_short_0 == 0) {
+                    if (state_0 == 0) {
                         scale_x += work_float_0;
                         scale_y = scale_x;
                         work_float_0 *= static_cast<double>(0.9f);
                         if (color_alpha >= 245) color_alpha += 10;
                         else {
                             color_alpha = 255;
-                            work_short_0 = 1;
+                            state_0 = 1;
                         }
                     } else {
                         scale_x += static_cast<double>(0.005f);
@@ -4859,9 +4859,9 @@ void SuikaObject::update_action()
                     }
                     break;
                 case 17:
-                    if (work_short_0 == 0) {
+                    if (state_0 == 0) {
                         if (collision != 0 || owner_character->attack_state.health <= 0 || !parent_object || sequence_time >= 55) {
-                            work_short_0 = 1;
+                            state_0 = 1;
                             scale_x += scale_x;
                             scale_y = scale_x;
                             velocity_x = 0.0f;
@@ -4883,18 +4883,18 @@ void SuikaObject::update_action()
                     break;
                 case 18:
                     rotation_z -= 20.0;
-                    if (work_short_0 == 0) {
+                    if (state_0 == 0) {
                         if (owner_character->attack_state.health <= 0 ||
                             owner_character->current_action != SuikaMillionOniFollowUp)
-                            work_short_0 = 2;
+                            state_0 = 2;
                         scale_x += static_cast<double>(0.1f);
                         if (scale_x >= 1.0f) scale_x = 1.0f;
                         scale_y = scale_x;
                         position_x = owner_character->position_x-10*owner_character->facing;
                         position_y = static_cast<float>(owner_character->position_y+250.0);
-                        if (owner_character->sequence_index == 2 && owner_character->frame_index >= 1) work_short_0 = 1;
+                        if (owner_character->sequence_index == 2 && owner_character->frame_index >= 1) state_0 = 1;
                     }
-                    if (work_short_0 == 1) {
+                    if (state_0 == 1) {
                         if (color_alpha >= 10) {
                             color_alpha -= 10;
                         } else {
@@ -4902,7 +4902,7 @@ void SuikaObject::update_action()
                             return;
                         }
                     }
-                    if (work_short_0 == 2) {
+                    if (state_0 == 2) {
                         scale_x += static_cast<double>(0.1f);
                         scale_y = scale_x;
                         if (color_alpha >= 5) {

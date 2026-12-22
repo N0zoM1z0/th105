@@ -2269,11 +2269,11 @@ case MarisaObjectFruitfulMasterSpark: {
 
     switch(sequence_index) {
     case 1:case 3:case 5:
-        if(parent_object) {position_x=parent_object->position_x;position_y=parent_object->position_y;}else work_short_0=2;
-        if(work_short_0==0) {
+        if(parent_object) {position_x=parent_object->position_x;position_y=parent_object->position_y;}else state_0=2;
+        if(state_0==0) {
 
-            if(owner_character->current_action!=MarisaSpellFruitfulMasterSpark) {work_short_0=2;return;}
-            if(owner_character->sequence_index>=5) {work_short_0=2;return;}
+            if(owner_character->current_action!=MarisaSpellFruitfulMasterSpark) {state_0=2;return;}
+            if(owner_character->sequence_index>=5) {state_0=2;return;}
             count_projectile_graze(0);count_recoverable_clash(0);
             if (attack_state.collision_result != 0 && ++count_1 >= 5) {
                 count_1 = 0;
@@ -2281,7 +2281,7 @@ case MarisaObjectFruitfulMasterSpark: {
                 attack_state.collision_result = 0;
             }
         }
-        if(work_short_0==2) {
+        if(state_0==2) {
             attack_state.remaining_hits=0;scale_y*=0.99f;scale_x+=0.2f;
             if(color_alpha>5) color_alpha-=5; else RETIRE();
         }
@@ -2289,7 +2289,7 @@ case MarisaObjectFruitfulMasterSpark: {
     case 2:case 4:case 6:
         scale_y+=0.2f;scale_x+=0.05f;if(color_alpha>5) color_alpha-=5; else RETIRE();break;
     case 7: {
-        if(work_short_0!=0) {if(color_alpha>10) color_alpha-=10; else RETIRE();break;}
+        if(state_0!=0) {if(color_alpha>10) color_alpha-=10; else RETIRE();break;}
         if(sequence_time%2==0) {
             float packet[3];packet[0]=RANDOM_FLOAT(360);packet[1]=static_cast<float>(RANDOM_FLOAT(70)*static_cast<double>(0.1f)+10.0);packet[2]=12.0f;
             spawn_unparented_related_object(MarisaStoryObjectFruitfulMasterSpark, position_x, position_y,
@@ -2300,45 +2300,45 @@ case MarisaObjectFruitfulMasterSpark: {
         if(owner_character->current_action==MarisaSpellFruitfulMasterSpark) {
             position_x = static_cast<float>(100 * facing + owner_character->position_x);
             position_y = static_cast<float>(owner_character->position_y + 105.0);
-            if(owner_character->current_action==MarisaSpellFruitfulMasterSpark && owner_character->sequence_index>=5) work_short_0=1;
-        } else work_short_0=1;
+            if(owner_character->current_action==MarisaSpellFruitfulMasterSpark && owner_character->sequence_index>=5) state_0=1;
+        } else state_0=1;
         break;
     }
     case 9: {
-        if(work_short_0==0) {
+        if(state_0==0) {
             work_float_0+=spawn_params[SpawnParamSpeed];spawn_params[SpawnParamSpeed]*=0.95f;
             scale_x+=spawn_params[3];scale_y=scale_x;spawn_params[3]*=0.8f;
             if (owner_character->current_action == MarisaSpellFruitfulMasterSpark && owner_character->sequence_index == 4) {
                 spawn_params[3] = 0.75f;
                 spawn_params[SpawnParamSpeed] = 7.0f;
-                work_short_0 = 1;
+                state_0 = 1;
             }
-            if(owner_character->current_action!=MarisaSpellFruitfulMasterSpark) {work_short_0=2;return;}
+            if(owner_character->current_action!=MarisaSpellFruitfulMasterSpark) {state_0=2;return;}
         }
-        if(work_short_0==1) {
+        if(state_0==1) {
             work_float_0+=spawn_params[SpawnParamSpeed];spawn_params[SpawnParamSpeed]*=0.9f;
             scale_x=spawn_params[3]+scale_x;scale_y=scale_x;spawn_params[3]=0.95f*spawn_params[3];
             if(color_alpha>5) color_alpha-=5; else RETIRE();
         }
-        if(!parent_object) {work_short_0=2;return;}
+        if(!parent_object) {state_0=2;return;}
         double cosine=lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]);
         position_x=static_cast<float>(cosine*work_float_0*facing+parent_object->position_x);
         double sine=lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]);
         position_y=static_cast<float>(sine*work_float_0+parent_object->position_y);
-        if(work_short_0==2) {if(color_alpha>10) color_alpha-=10; else RETIRE();}break;
+        if(state_0==2) {if(color_alpha>10) color_alpha-=10; else RETIRE();}break;
     }
     case 10:
         if(parent_object) {position_x=parent_object->position_x;position_y=parent_object->position_y;}
-        if(work_short_0==0) {
-            if(owner_character->current_action!=MarisaSpellFruitfulMasterSpark) {work_short_0=2;return;}
+        if(state_0==0) {
+            if(owner_character->current_action!=MarisaSpellFruitfulMasterSpark) {state_0=2;return;}
             if(scale_y<static_cast<double>(0.1f)) scale_y+=0.005f;
-            else {scale_y=0.1f;attack_state.remaining_hits=1;work_short_0=1;}
+            else {scale_y=0.1f;attack_state.remaining_hits=1;state_0=1;}
         }
-        if(work_short_0==1) {
-            if(owner_character->current_action!=MarisaSpellFruitfulMasterSpark) {work_short_0=2;return;}
+        if(state_0==1) {
+            if(owner_character->current_action!=MarisaSpellFruitfulMasterSpark) {state_0=2;return;}
             if(owner_character->sequence_index==4) {
                 float packet[3];packet[0]=rotation_z;select_sequence(5);packet[2]=6.0f;
-                scale_x=4.0f;scale_y=2.0f;work_short_0=0;count_1=0;packet[1]=0.0f;
+                scale_x=4.0f;scale_y=2.0f;state_0=0;count_1=0;packet[1]=0.0f;
                 spawn_unparented_related_object(MarisaObjectFruitfulMasterSpark, position_x, position_y,
                                                 static_cast<unsigned char>(facing), 1,
                                                 packet, 3);
@@ -2354,13 +2354,13 @@ case MarisaObjectFruitfulMasterSpark: {
                 attack_state.collision_result = 0;
             }
         }
-        if(work_short_0==2) {
+        if(state_0==2) {
             attack_state.remaining_hits=0;scale_y*=0.99f;scale_x+=0.2f;
             if(color_alpha>5) color_alpha-=5; else RETIRE();
         }
         break;
     case 11: {
-        if(work_short_0!=0) {if(color_alpha>10) color_alpha-=10; else RETIRE();break;}
+        if(state_0!=0) {if(color_alpha>10) color_alpha-=10; else RETIRE();break;}
         if(sequence_time%2==0) {
             float packet[3];packet[0]=RANDOM_FLOAT(360);packet[1]=static_cast<float>(RANDOM_FLOAT(30)*static_cast<double>(0.1f)+2.0);packet[2]=12.0f;
             spawn_unparented_related_object(MarisaObjectFruitfulMasterSpark, position_x, position_y,
@@ -2377,7 +2377,7 @@ case MarisaObjectFruitfulMasterSpark: {
                 return;
             }
         }
-        if(owner_character->current_action!=MarisaSpellFruitfulMasterSpark) {work_short_0=1;return;}
+        if(owner_character->current_action!=MarisaSpellFruitfulMasterSpark) {state_0=1;return;}
         break;
     }
     case 12:
@@ -2670,12 +2670,12 @@ case MarisaStoryObjectFruitfulMasterSpark: {
     switch(sequence_index) {
     case 1:case 3:case 5:
         if(parent_object) {position_x=parent_object->position_x;position_y=parent_object->position_y;}
-        if(work_short_0==0) {
+        if(state_0==0) {
 
             if (owner_character->current_action <= MarisaFruitfulMasterSparkPatternA - 1 ||
                 owner_character->current_action >= MarisaFruitfulMasterSparkFollowUpB + 1 ||
                 owner_character->sequence_index >= 2)
-                work_short_0 = 2;
+                state_0 = 2;
             count_projectile_graze(0);count_recoverable_clash(0);
             if (attack_state.collision_result != 0 && ++count_1 >= 5) {
                 count_1 = 0;
@@ -2683,14 +2683,14 @@ case MarisaStoryObjectFruitfulMasterSpark: {
                 attack_state.collision_result = 0;
             }
         }
-        if(work_short_0==2) {
+        if(state_0==2) {
             attack_state.remaining_hits=0;scale_y*=0.99f;scale_x+=0.2f;if(color_alpha>5) color_alpha-=5; else RETIRE();
         }
         break;
     case 2:case 4:case 6:
         scale_y+=0.2f;scale_x+=0.05f;if(color_alpha>5) color_alpha-=5; else RETIRE();break;
     case 7: {
-        if(work_short_0!=0) {if(color_alpha>10) color_alpha-=10; else RETIRE();break;}
+        if(state_0!=0) {if(color_alpha>10) color_alpha-=10; else RETIRE();break;}
         if(sequence_time%2==0) {
             float packet[3];packet[0]=RANDOM_FLOAT(360);packet[1]=static_cast<float>(RANDOM_FLOAT(70)*static_cast<double>(0.1f)+10.0);packet[2]=12.0f;
             spawn_unparented_related_object(MarisaStoryObjectFruitfulMasterSpark, position_x, position_y,
@@ -2717,16 +2717,16 @@ case MarisaStoryObjectFruitfulMasterSpark: {
         if(action==MarisaFruitfulMasterSparkPatternA || action==MarisaFruitfulMasterSparkFollowUpA) {
             position_x = static_cast<float>(100 * facing + owner_character->position_x);
             position_y = static_cast<float>(owner_character->position_y + 105.0);
-            if(owner_character->current_action==MarisaFruitfulMasterSparkFollowUpA && owner_character->sequence_index>1) work_short_0=1;
+            if(owner_character->current_action==MarisaFruitfulMasterSparkFollowUpA && owner_character->sequence_index>1) state_0=1;
         }else if(action==MarisaFruitfulMasterSparkPatternB || action==MarisaFruitfulMasterSparkFollowUpB) {
             position_x = static_cast<float>(90 * facing + owner_character->position_x);
             position_y = static_cast<float>(owner_character->position_y + 130.0);
-            if(owner_character->current_action==MarisaFruitfulMasterSparkFollowUpB && owner_character->sequence_index>1) work_short_0=1;
-        }else {work_short_0=1;break;}
+            if(owner_character->current_action==MarisaFruitfulMasterSparkFollowUpB && owner_character->sequence_index>1) state_0=1;
+        }else {state_0=1;break;}
         break;
     }
     case 9: {
-        if(work_short_0==0) {
+        if(state_0==0) {
             work_float_0+=spawn_params[SpawnParamSpeed];spawn_params[SpawnParamSpeed]*=0.95f;
             scale_x+=spawn_params[3];scale_y=scale_x;spawn_params[3]*=0.8f;
             short action=owner_character->current_action;
@@ -2735,10 +2735,10 @@ case MarisaStoryObjectFruitfulMasterSpark: {
                 owner_character->sequence_index == 1) {
                 spawn_params[3] = 0.75f;
                 spawn_params[SpawnParamSpeed] = 7.0f;
-                work_short_0 = 1;
+                state_0 = 1;
             }
         }
-        if(work_short_0==1) {
+        if(state_0==1) {
             work_float_0+=spawn_params[SpawnParamSpeed];spawn_params[SpawnParamSpeed]*=0.9f;
             scale_x=spawn_params[3]+scale_x;scale_y=scale_x;spawn_params[3]=0.95f*spawn_params[3];
             if(color_alpha>5) color_alpha-=5; else RETIRE();
@@ -2749,20 +2749,20 @@ case MarisaStoryObjectFruitfulMasterSpark: {
             double sine=lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]);
             position_y=static_cast<float>(sine*work_float_0+parent_object->position_y);
         }
-        if(work_short_0==2) {if(color_alpha>10) color_alpha-=10; else RETIRE();}break;
+        if(state_0==2) {if(color_alpha>10) color_alpha-=10; else RETIRE();}break;
     }
     case 10:
         if(parent_object) {position_x=parent_object->position_x;position_y=parent_object->position_y;}
-        if(work_short_0==0) {
-            if(owner_character->current_action<=MarisaFruitfulMasterSparkPatternA - 1) work_short_0=2;
-            else if(owner_character->current_action>=MarisaFruitfulMasterSparkFollowUpB + 1) work_short_0=2;
+        if(state_0==0) {
+            if(owner_character->current_action<=MarisaFruitfulMasterSparkPatternA - 1) state_0=2;
+            else if(owner_character->current_action>=MarisaFruitfulMasterSparkFollowUpB + 1) state_0=2;
             if(scale_y<static_cast<double>(0.1f)) scale_y+=0.005f;
-            else {scale_y=0.1f;attack_state.remaining_hits=1;work_short_0=1;}
+            else {scale_y=0.1f;attack_state.remaining_hits=1;state_0=1;}
         }
-        if(work_short_0==1) {
+        if(state_0==1) {
             if (owner_character->current_action <= MarisaFruitfulMasterSparkPatternA - 1 ||
                 owner_character->current_action >= MarisaFruitfulMasterSparkFollowUpB + 1)
-                work_short_0 = 2;
+                state_0 = 2;
 
             if ((owner_character->current_action == MarisaFruitfulMasterSparkFollowUpA ||
                  owner_character->current_action == MarisaFruitfulMasterSparkFollowUpB) &&
@@ -2774,7 +2774,7 @@ case MarisaStoryObjectFruitfulMasterSpark: {
                 case DifficultyNormal:select_sequence(3);packet[2]=2.0f;scale_x=10.0f;scale_y=1.0f;break;
                 case DifficultyEasy:select_sequence(1);packet[2]=2.0f;scale_x=10.0f;scale_y=1.0f;break;
                 }
-                work_short_0=0;count_1=0;packet[1]=0.0f;
+                state_0=0;count_1=0;packet[1]=0.0f;
                 spawn_unparented_related_object(MarisaStoryObjectFruitfulMasterSpark, position_x, position_y,
                                                 static_cast<unsigned char>(facing), 1,
                                                 packet, 3);
@@ -2790,7 +2790,7 @@ case MarisaStoryObjectFruitfulMasterSpark: {
                 attack_state.collision_result = 0;
             }
         }
-        if (work_short_0 == 2) {
+        if (state_0 == 2) {
             attack_state.remaining_hits = 0;
             scale_y *= 0.99f;
             scale_x += 0.2f;
@@ -2801,7 +2801,7 @@ case MarisaStoryObjectFruitfulMasterSpark: {
         }
         break;
     case 11: {
-        if(work_short_0!=0) {if(color_alpha>10) color_alpha-=10; else RETIRE();break;}
+        if(state_0!=0) {if(color_alpha>10) color_alpha-=10; else RETIRE();break;}
         if(sequence_time%2==0) {
             float packet[3];packet[0]=RANDOM_FLOAT(360);packet[1]=static_cast<float>(RANDOM_FLOAT(30)*static_cast<double>(0.1f)+2.0);packet[2]=12.0f;
             spawn_unparented_related_object(MarisaStoryObjectFruitfulMasterSpark, position_x, position_y,
@@ -2828,8 +2828,8 @@ case MarisaStoryObjectFruitfulMasterSpark: {
                 return;
             }
         }
-        if(owner_character->current_action<=MarisaFruitfulMasterSparkPatternA - 1) work_short_0=1;
-        else if(owner_character->current_action>=MarisaFruitfulMasterSparkFollowUpB + 1) work_short_0=1;
+        if(owner_character->current_action<=MarisaFruitfulMasterSparkPatternA - 1) state_0=1;
+        else if(owner_character->current_action>=MarisaFruitfulMasterSparkFollowUpB + 1) state_0=1;
         break;
     }
     case 12:

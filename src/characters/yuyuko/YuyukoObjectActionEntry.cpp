@@ -329,7 +329,7 @@ void YuyukoObject::finalize_action() {
             payload[2] = sequence_index + 8;
             SPAWN(YuyukoObjectGhastlyDream, 1, 3);
             spawn_params[SpawnParamHeading] = spawn_params[SpawnParamHeading] + 30.0;
-            work_float_0 = 2;
+            spin_0 = 2;
         }
         if (sequence_index >= 4 && sequence_index <= 7) {
             JITTER();
@@ -356,7 +356,7 @@ void YuyukoObject::finalize_action() {
         }
         if (sequence_index == 4) {
             scale_y = scale_x = 0;
-            work_float_0 = 1;
+            velocity_0 = 1;
         }
         return;
     case YuyukoObjectMujuNoYume:
@@ -376,9 +376,9 @@ void YuyukoObject::finalize_action() {
             work_short_0 = selector_random_roll(180) + 60;
             work_float_0 = random_float(360);
             float const product = random_float(20) * static_cast<double>(0.1f);
-            work_float_1 = product + 1.0;
+            velocity_1 = product + 1.0;
             if (static_cast<unsigned>(selector_random_roll(100)) < 50)
-                work_float_1 = work_float_1 * -1.0;
+                velocity_1 = velocity_1 * -1.0;
             color_alpha = 0;
         }
         if (sequence_index == 4)
@@ -394,7 +394,7 @@ void YuyukoObject::finalize_action() {
             payload[2] = sequence_index + 8;
             SPAWN(YuyukoObjectKashoNoEimin, 1, 3);
             spawn_params[SpawnParamHeading] = spawn_params[SpawnParamHeading] + 30.0;
-            work_float_0 = 2;
+            spin_0 = 2;
         }
         if (sequence_index >= 4 && sequence_index <= 7) {
             JITTER();
@@ -415,7 +415,7 @@ void YuyukoObject::finalize_action() {
             attack_state.remaining_hits = 1;
             sequence_time = static_cast<short>(selector_random_roll(360));
             ROUND_SCALE(100, 0.01f, 1.0);
-            work_float_1 = random_float(5) + 3.0;
+            spin_1 = random_float(5) + 3.0;
         }
         if (sequence_index == 2) {
             rotation_z = random_float(360);
@@ -424,13 +424,13 @@ void YuyukoObject::finalize_action() {
         if (sequence_index == 3) {
             rotation_z = random_float(360);
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
         }
         if (sequence_index == 4) {
             scale_y = scale_x = 0;
-            work_float_0 = 1;
+            velocity_0 = 1;
         }
         if (sequence_index == 5) {
             JITTER();
@@ -460,10 +460,10 @@ void YuyukoObject::finalize_action() {
         if (sequence_index == 3) {
             work_float_0 = random_float(360);
             float const product = random_float(20) * static_cast<double>(0.1f);
-            work_float_1 = product + 1.0;
+            velocity_1 = product + 1.0;
             work_float_2 = 200;
             if (static_cast<unsigned>(selector_random_roll(100)) < 50)
-                work_float_1 = work_float_1 * -1.0;
+                velocity_1 = velocity_1 * -1.0;
             color_alpha = 0;
         }
         if (sequence_index == 4)
@@ -543,7 +543,7 @@ void YuyukoObject::finalize_action() {
         if (sequence_index == 14) {
             scale_y = scale_x = 0.1f;
             ignores_time_stop = 1;
-            work_float_0 = 1;
+            spin_0 = 1;
             center_y = 200;
         }
         return;
@@ -556,10 +556,10 @@ void YuyukoObject::finalize_action() {
             saved_y_1 = position_y;
             attack_state.remaining_hits = 1;
             position_x =
-                lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading] + work_short_4 * 4) *
+                lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading] + count_4 * 4) *
                     spawn_params[1] * facing +
                 saved_x_0;
-            position_y = lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading] + work_short_4 * 4) * spawn_params[1] + saved_y_1;
+            position_y = lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading] + count_4 * 4) * spawn_params[1] + saved_y_1;
         }
         if (sequence_index == 3) {
             velocity_y = 5;

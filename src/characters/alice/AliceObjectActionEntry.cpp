@@ -157,7 +157,7 @@ void AliceObject::finalize_action()
         scale_y = 0.1f;
         rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
-        work_short_0 = 0;
+        count_0 = 0;
         return;
 
     case AliceObjectNingyouSousou: {
@@ -346,7 +346,7 @@ void AliceObject::finalize_action()
         if (sequence_index == 0 || sequence_index == 3 || sequence_index == 5 || sequence_index == 6)
             attack_state.remaining_hits = 1;
         if (sequence_index == 2 || sequence_index == 4)
-            work_float_0 = 0.4f;
+            growth_0 = 0.4f;
         return;
 
     case AliceObjectSummonOrbitDoll:
@@ -653,7 +653,7 @@ void AliceObject::finalize_action()
             SPAWN(AliceObjectHollandDoll, -1, 3);
         }
         if (sequence_index == 3) {
-            work_float_0 = 1;
+            angle_0 = 1;
             scale_y = scale_x = 0.25f;
         }
         if (sequence_index == 2) {

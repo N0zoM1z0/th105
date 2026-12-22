@@ -51,7 +51,7 @@ void SuikaObject::finalize_action() {
         if (sequence_index == 5) {
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 1.0);
             rotation_z = random_float(360);
-            work_float_0 = random_float(40) * static_cast<double>(0.1f) - 2.0;
+            angle_0 = random_float(40) * static_cast<double>(0.1f) - 2.0;
         }
         return;
     case SuikaObjectShotC:
@@ -87,7 +87,7 @@ void SuikaObject::finalize_action() {
         }
         if (sequence_index == 3) {
             float product = random_float(100) * static_cast<double>(0.1f);
-            work_float_0 = product - 5.0;
+            angle_0 = product - 5.0;
             rotation_z = random_float(360);
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 1.0);
         }
@@ -212,7 +212,7 @@ void SuikaObject::finalize_action() {
                 color_alpha = 0;
             float product = random_float(50) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(product + 1.0);
-            work_float_0 = random_float(10) - 5.0;
+            spin_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 3)
             attack_state.remaining_hits = 1;
@@ -321,7 +321,7 @@ void SuikaObject::finalize_action() {
             work_float_0 = random_float(10);
             if (static_cast<unsigned>(selector_random_roll(100)) <= 50)
                 work_float_0 = work_float_0 * -1.0;
-            work_short_0 = selector_random_roll(35) + 45;
+            delay_0 = selector_random_roll(35) + 45;
             MOVE();
         }
         if (sequence_index == 2) {
@@ -412,7 +412,7 @@ void SuikaObject::finalize_action() {
         if (sequence_index == 0) {
             rotation_z = random_float(360);
             scale_y = scale_x = static_cast<float>(random_float(75) * static_cast<double>(0.01f) + 0.75);
-            work_float_0 = random_float(50) * static_cast<double>(0.1f) - 2.5;
+            spin_0 = random_float(50) * static_cast<double>(0.1f) - 2.5;
         }
         if (sequence_index == 4)
             rotation_z = spawn_params[SpawnParamHeading];
@@ -482,7 +482,7 @@ void SuikaObject::finalize_action() {
         SELECT();
         if (sequence_index == 2) {
             rotation_z = random_float(360);
-            work_float_0 = random_float(10) - 5.0;
+            spin_0 = random_float(10) - 5.0;
         }
         return;
     case SuikaStoryObjectMissingPurplePowerC: {
@@ -505,7 +505,7 @@ void SuikaObject::finalize_action() {
         }
         if (sequence_index == 3) {
             float product = random_float(100) * static_cast<double>(0.1f);
-            work_float_0 = product - 5.0;
+            angle_0 = product - 5.0;
             rotation_z = random_float(360);
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 1.0);
         }
@@ -518,7 +518,7 @@ void SuikaObject::finalize_action() {
     case SuikaStoryObjectMouMouMeiMu:
         SELECT();
         if (sequence_index == 1) {
-            work_float_0 = random_float(60) * static_cast<double>(0.1f) - 3.0;
+            spin_0 = random_float(60) * static_cast<double>(0.1f) - 3.0;
             scale_y = scale_x = static_cast<float>(random_float(75) * static_cast<double>(0.01f) + 1.0);
             rotation_z = random_float(360);
         }
@@ -526,7 +526,7 @@ void SuikaObject::finalize_action() {
             rotation_z = random_float(360);
             float product = random_float(50) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(product + 1.0);
-            work_float_0 = random_float(10) - 5.0;
+            spin_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 4) {
             scale_y = scale_x = 3;
@@ -596,13 +596,13 @@ void SuikaObject::finalize_action() {
             rotation_z = random_float(360);
             float product = random_float(50) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(product + 1.0);
-            work_float_0 = random_float(10) - 5.0;
+            spin_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 1) {
             rotation_z = random_float(360);
             float product = random_float(50) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(product + 1.0);
-            work_float_0 = random_float(10) - 5.0;
+            spin_0 = random_float(10) - 5.0;
         }
         return;
     }

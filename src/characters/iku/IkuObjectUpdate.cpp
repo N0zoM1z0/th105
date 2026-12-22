@@ -1338,7 +1338,7 @@ void IkuObject::update_action()
                 count_projectile_graze(0);
                 count_recoverable_clash(2);
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamSpeed]*facing+work_float_0;
-                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamSpeed]+work_float_1;
+                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamSpeed]+saved_y_1;
                 if (sequence_time < 60 && attack_state.remaining_hits > 0) break;
                 select_sequence(2);
                 for (int n = 0; n < 6; ++n) {
@@ -2012,8 +2012,8 @@ void IkuObject::update_action()
         case 0:
             if (work_short_0 == 0) {
                 if (sequence_time >= 2) {
-                    float dx = position_x-work_float_0;
-                    float dy = position_y-work_float_1;
+                    float dx = position_x-saved_x_0;
+                    float dy = position_y-saved_y_1;
                     float radius = sqrt_float_value(dx*dx+dy*dy);
                     velocity_x = (dx*2.0+facing*dy*7.0)/radius;
                     velocity_y = (dy*2.0-dx*facing*7.0)/radius;

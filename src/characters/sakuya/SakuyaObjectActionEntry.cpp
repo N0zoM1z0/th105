@@ -317,8 +317,8 @@ void SakuyaObject::finalize_action()
         float payload[4];
         rotation_z=spawn_params[SpawnParamHeading]; select_requested_sequence(this);
         if (sequence_index<=1) {
-            work_float_1=10.0f; work_float_0=random_float(10)+20.0;
-            if (static_cast<unsigned>(selector_random_roll(100))<50) work_float_0*=-1.0;
+            work_float_1=10.0f; spin_0=random_float(10)+20.0;
+            if (static_cast<unsigned>(selector_random_roll(100))<50) spin_0*=-1.0;
             attack_state.remaining_hits=1; ignores_time_stop=1;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             payload[0] = spawn_params[SpawnParamHeading];

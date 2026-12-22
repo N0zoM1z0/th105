@@ -2406,11 +2406,11 @@ case AyaSkillShissouYuubi + 4:{
  if(!sequence_time){
   if(!frame_timer&&!frame_index&&sequence_index==1){
    float packet[3];
-   if(work_short_0==0){packet[0]=0.0f;packet[1]=80.0f;packet[2]=0.0f;select_sequence(1);set_velocity_polar(0.0f,20.0f);}
-   if(work_short_0==1){packet[0]=-45.0f;packet[1]=100.0f;packet[2]=0.0f;select_sequence(4);set_velocity_polar(-45.0f,20.0f);}
-   if(work_short_0==2){packet[0]=-90.0f;packet[1]=120.0f;packet[2]=0.0f;select_sequence(10);set_velocity_polar(-90.0f,20.0f);}
-   if(work_short_0==-1){packet[0]=45.0f;packet[1]=100.0f;packet[2]=0.0f;select_sequence(7);set_velocity_polar(45.0f,20.0f);}
-   if(work_short_0==-2){packet[0]=90.0f;packet[1]=100.0f;packet[2]=0.0f;select_sequence(13);set_velocity_polar(90.0f,20.0f);}
+   if(state_0==0){packet[0]=0.0f;packet[1]=80.0f;packet[2]=0.0f;select_sequence(1);set_velocity_polar(0.0f,20.0f);}
+   if(state_0==1){packet[0]=-45.0f;packet[1]=100.0f;packet[2]=0.0f;select_sequence(4);set_velocity_polar(-45.0f,20.0f);}
+   if(state_0==2){packet[0]=-90.0f;packet[1]=120.0f;packet[2]=0.0f;select_sequence(10);set_velocity_polar(-90.0f,20.0f);}
+   if(state_0==-1){packet[0]=45.0f;packet[1]=100.0f;packet[2]=0.0f;select_sequence(7);set_velocity_polar(45.0f,20.0f);}
+   if(state_0==-2){packet[0]=90.0f;packet[1]=100.0f;packet[2]=0.0f;select_sequence(13);set_velocity_polar(90.0f,20.0f);}
    spawn_owned_object_via_manager(AyaObjectShissouYuubi,position_x,packet[2]+position_y,facing,1,packet,3);
    if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))emit_effect(CommonEffectSmokeB,position_x,position_y,facing,-1);
    dispatch_character_wave_handle(5);
@@ -3623,7 +3623,7 @@ case FIGHTER_USE_GUARD_REVERSAL_CARD: {
 case AyaSarutahikoGuidancePattern:{
  if(!sequence_index||sequence_index==6)resolve_stage_surface_landing_transition();
  if(sequence_index==1||sequence_index==2){
-     if (work_short_0 == 1) {
+     if (state_0 == 1) {
          if (count_2 <= 60)
              ++count_2;
          else {
@@ -3634,23 +3634,23 @@ case AyaSarutahikoGuidancePattern:{
                                             position_y, facing, 1,
                                             packet, 3);
              dispatch_character_wave_handle(5);
-             work_short_0 = 2;
+             state_0 = 2;
          }
      }
-     if (work_short_0 == 3) {
+     if (state_0 == 3) {
          velocity_x = -60.0;
          if (classify_fighter_x_boundary() == facing) {
              float packet[3] = {0.0f, 0.0f, 5.0f};
              spawn_owned_object_via_manager(AyaStoryObjectSarutahikoGuidance, position_x - 300 * facing, position_y + 150.0,
                                             facing, 1, packet,
                                             3);
-             work_short_0 = 0;
+             state_0 = 0;
              select_sequence(3);
              return;
          }
      }
  }
- if(sequence_index==3&&work_short_0==1){velocity_x=10.0;velocity_y=-2.0;acceleration_y=0.45f;select_sequence(4);return;}
+ if(sequence_index==3&&state_0==1){velocity_x=10.0;velocity_y=-2.0;acceleration_y=0.45f;select_sequence(4);return;}
  if (sequence_index == 4 || sequence_index == 5) {
      velocity_y -= acceleration_y;
      if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {

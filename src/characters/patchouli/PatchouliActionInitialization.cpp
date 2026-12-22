@@ -33,7 +33,7 @@ void Patchouli::finalize_action()
     case FighterFlight:
         reset_transform();
         velocity_x = 0;
-        work_short_3 = 0;
+        count_3 = 0;
         velocity_y = 0;
         acceleration_y = 0.6f;
         work_float_0 = 9.0f;
@@ -86,7 +86,7 @@ void Patchouli::finalize_action()
         return;
 
     case FighterAirAttackA:
-        work_short_0 = 0;
+        count_0 = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 3;
         return;
@@ -114,7 +114,7 @@ void Patchouli::finalize_action()
 
     case FighterAirDiveAttack:
         velocity_x = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         velocity_y = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 99;
@@ -122,7 +122,7 @@ void Patchouli::finalize_action()
         return;
 
     case FighterAttackAA:
-        work_short_0 = 0;
+        count_0 = 0;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
         attack_state.collision_result = 0;
@@ -157,7 +157,7 @@ void Patchouli::finalize_action()
 
     case FighterDashShotB:
         velocity_y = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         carry_dash_momentum = 0;
         velocity_x = 10.0f;
         attack_state.collision_result = 0;
@@ -178,7 +178,7 @@ void Patchouli::finalize_action()
     case FighterShot6C:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_short_0 = 0;
+        flag_0 = 0;
         work_short_1 = 0;
         work_flag_0 = 1;
         return;
@@ -350,7 +350,7 @@ void Patchouli::finalize_action()
         return;
 
     case PatchouliSpellElementalHarvester:
-        work_short_0 = 0;
+        count_0 = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 99;
         zero_velocity_acceleration();

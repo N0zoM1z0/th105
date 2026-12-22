@@ -70,7 +70,7 @@ void Reimu::finalize_action()
  case FighterAirGuardCrush:
   velocity_x=-10.0f;velocity_y=14.0f;acceleration_y=0.5f;work_short_0=7;rotation_z=0;return;
  case FighterFlight:
-  velocity_x=0;work_short_3=0;velocity_y=0;acceleration_y=0.6f;center_x=0;
+  velocity_x=0;count_3=0;velocity_y=0;acceleration_y=0.6f;center_x=0;
   center_y=95.0f;work_float_0=10.0f;work_float_4=0;return;
  case FighterAttackA:
   if(static_cast<unsigned char>(carry_dash_momentum)==0)zero_velocity_acceleration();
@@ -107,7 +107,7 @@ void Reimu::finalize_action()
  case FighterAirAttack2A:case FighterAirAttack8A:
   attack_state.collision_result=0;orb_charge_locked=0;attack_state.remaining_hits=1;return;
  case FighterAirDiveAttack:
-  velocity_x=15.0f;work_short_0=0;acceleration_y=0.5f;attack_state.collision_result=0;
+  velocity_x=15.0f;count_0=0;acceleration_y=0.5f;attack_state.collision_result=0;
   orb_charge_locked=0;center_x=0;attack_state.remaining_hits=3;center_y=105.0f;return;
  case FighterAttackAAAA:
   if (static_cast<unsigned char>(carry_dash_momentum) == 0) {
@@ -131,7 +131,7 @@ void Reimu::finalize_action()
  case FighterShot2B:
      attack_state.collision_result = 0;
      zero_velocity_acceleration();
-     work_short_4 = work_short_3 = work_short_1 = work_short_0 = 0;
+     work_short_4 = work_short_3 = work_short_1 = count_0 = 0;
      orb_charge_locked = 1;
      return;
  case FighterAirShotB:
@@ -301,7 +301,7 @@ void Reimu::finalize_action()
      orb_charge_locked = 1;
      return;
  case ReimuSpellTenhaFuujinkyaku:
-  velocity_y=velocity_x=0;work_short_0=0;attack_state.collision_result=0;acceleration_y=0;orb_charge_locked=0;return;
+  velocity_y=velocity_x=0;count_0=0;attack_state.collision_result=0;acceleration_y=0;orb_charge_locked=0;return;
  case FighterSpellActionFirst + 16:
      zero_velocity_acceleration();
      work_float_0 = 0;

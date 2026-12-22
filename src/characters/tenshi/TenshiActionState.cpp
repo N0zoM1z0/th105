@@ -2301,7 +2301,7 @@ case TenshiWorldOverlookFollowUp:
     if(ENTRY(1) && !flag_0){flag_0=1;sequence_time=0;}
     return;
 case TenshiScarletWeatherRhapsodyTerrainStage:
-    if(work_short_4==5 && sequence_time%5==0)publish_battle_layout_scalar(5.0f);
+    if(state_4==5 && sequence_time%5==0)publish_battle_layout_scalar(5.0f);
     if(!sequence_index) {
         if(!sequence_time && !frame_timer && !frame_index) {
             float *height=&terrain_segment_heights[0];
@@ -2357,7 +2357,7 @@ case TenshiScarletWeatherRhapsodyTerrainStage:
         position_y=static_cast<float>(stage_surface_height_at_x(this)+200.0);position_x=800.0f;
     }
     if(sequence_index==2) {
-        control_delay=240;control_phase=0;work_short_4=0;
+        control_delay=240;control_phase=0;state_4=0;
         position_y=static_cast<float>(stage_surface_height_at_x(this)+200.0);position_x=800.0f;
         if(color_alpha<=252)color_alpha+=3;
         else {color_alpha=255;select_sequence(1);return;}

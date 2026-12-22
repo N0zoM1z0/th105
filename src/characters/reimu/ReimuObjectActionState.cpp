@@ -665,14 +665,14 @@ advance_and_retire_on_completion:
             spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] - 1.5);
             if (spawn_params[SpawnParamSpeed] <= 0.0) {
                 spawn_params[SpawnParamSpeed] = 0.0f;
-                work_short_0 = static_cast<short>(work_short_0 + 1);
+                count_0 = static_cast<short>(count_0 + 1);
                 if (sequence_time % 3 == 0) {
                     float copied[3] = {rotation_z, 0.0f, 3.0f};
                     spawn_unparented_related_object(ReimuObjectSpreadAmulet, position_x, position_y,
                             static_cast<unsigned char>(facing), 1,
                             copied, 3);
                 }
-                if (work_short_0 > 3) {
+                if (count_0 > 3) {
                     float copied[4];
                     copied[0] = spawn_params[SpawnParamHeading];
                     copied[1] = 0.0f;
@@ -1775,9 +1775,9 @@ advance_and_retire_on_completion:
             position_y = owner_character->position_y;
         }
         if (attack_state.collision_result != 0) {
-            work_short_0 = static_cast<short>(work_short_0 + 1);
-            if (work_short_0 > 2) {
-                work_short_0 = 0;
+            count_0 = static_cast<short>(count_0 + 1);
+            if (count_0 > 2) {
+                count_0 = 0;
                 attack_state.collision_result = 0;
             }
         }
@@ -1846,9 +1846,9 @@ advance_and_retire_on_completion:
             attack_state.collision_result = 0;
         }
         if (attack_state.collision_result != 0) {
-            work_short_0 = static_cast<short>(work_short_0 + 1);
-            if (work_short_0 > 5) {
-                work_short_0 = 0;
+            count_0 = static_cast<short>(count_0 + 1);
+            if (count_0 > 5) {
+                count_0 = 0;
                 attack_state.collision_result = 0;
             }
         }
@@ -2043,33 +2043,33 @@ advance_and_retire_on_completion:
             work_short_3 = 90;
         scale_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_3)));
         scale_x = static_cast<float>(4.0 - lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_3)) * 3.0);
-        if (work_short_0 == 0) {
+        if (state_0 == 0) {
             velocity_x = 1.5f;
             velocity_y = 0.0f;
             if (sequence_time > 10) {
                 scale_x = 1.0f;
                 scale_y = scale_x;
-                work_short_2 = 0;
-                work_short_1 = 0;
-                work_short_0 = 1;
+                count_2 = 0;
+                count_1 = 0;
+                state_0 = 1;
             }
         }
-        if (work_short_0 == 1) {
+        if (state_0 == 1) {
             attack_state.remaining_hits = 1;
             if (attack_state.collision_result == th105::CollisionGrazed)
                 attack_state.collision_result = 0;
             if (attack_state.collision_result != 0) {
-                work_short_2 = static_cast<short>(work_short_2 + 1);
-                if (work_short_2 > 10) {
-                    work_short_2 = 0;
+                count_2 = static_cast<short>(count_2 + 1);
+                if (count_2 > 10) {
+                    count_2 = 0;
                     attack_state.collision_result = 0;
                 }
             }
-            work_short_1 = static_cast<short>(work_short_1 + 1);
-            if (work_short_1 > 300)
-                work_short_0 = 2;
+            count_1 = static_cast<short>(count_1 + 1);
+            if (count_1 > 300)
+                state_0 = 2;
         }
-        if (work_short_0 == 2) {
+        if (state_0 == 2) {
             attack_state.remaining_hits = 0;
             if (color_alpha < 8)
                 {
@@ -2098,9 +2098,9 @@ advance_and_retire_on_completion:
             position_y = owner_character->position_y;
         }
         if (attack_state.collision_result != 0) {
-            work_short_0 = static_cast<short>(work_short_0 + 1);
-            if (work_short_0 > 2) {
-                work_short_0 = 0;
+            count_0 = static_cast<short>(count_0 + 1);
+            if (count_0 > 2) {
+                count_0 = 0;
                 attack_state.collision_result = 0;
             }
         }
@@ -2158,13 +2158,13 @@ advance_and_retire_on_completion:
                 set_velocity_polar(spawn_params[SpawnParamHeading], 15.0f);
             velocity_y = static_cast<float>(velocity_y - 0.5);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                work_short_0 = static_cast<short>(work_short_0 + 1);
+                count_0 = static_cast<short>(count_0 + 1);
                 release_secondary_animation_renderer();
                 velocity_y = -velocity_y;
                 if (velocity_y > 17.5f)
                     velocity_y = 17.5f;
                 attack_state.collision_result = 0;
-                if (work_short_0 >= 2 && frame_index == 0) {
+                if (count_0 >= 2 && frame_index == 0) {
                     set_sequence_frame(1);
                     attack_state.remaining_hits = 0;
                     sequence_time = 0;
@@ -2312,9 +2312,9 @@ advance_and_retire_on_completion:
     }
     case ReimuObjectUnlistedSpell216:
         if (attack_state.collision_result != 0) {
-            work_short_1 = static_cast<short>(work_short_1 + 1);
-            if (work_short_1 > 15) {
-                work_short_1 = 0;
+            count_1 = static_cast<short>(count_1 + 1);
+            if (count_1 > 15) {
+                count_1 = 0;
                 attack_state.collision_result = 0;
             }
         }
@@ -2336,7 +2336,7 @@ advance_and_retire_on_completion:
                         if (scale_y < 1.0f)
                             scale_y = static_cast<float>(scale_y + static_cast<double>(0.005f));
                         if (owner->sequence_index == 5) {
-                            if (work_short_2 % 30 == 0) {
+                            if (count_2 % 30 == 0) {
                                 float copied[3];
                                 copied[2] = 2.0f;
                                 for (float beam = 0.0f; beam < 8.0f; beam += 1.0f) {
@@ -2353,7 +2353,7 @@ advance_and_retire_on_completion:
                         }
                         position_x = owner_character->position_x;
                         position_y = static_cast<float>(owner_character->position_y - 150.0);
-                        work_short_2 = static_cast<short>(work_short_2 + 1);
+                        count_2 = static_cast<short>(count_2 + 1);
                     } else {
                         flag_0 = 1;
                         attack_state.remaining_hits = 0;
@@ -2776,8 +2776,8 @@ advance_and_retire_on_completion:
                 facing = static_cast<signed char>(-facing);
             velocity_y = static_cast<float>(velocity_y - 0.5);
             if (position_y <= 80.0f && velocity_y < 0.0f) {
-                if (work_short_0 < spawn_params[3]) {
-                    work_short_0 = static_cast<short>(work_short_0 + 1);
+                if (count_0 < spawn_params[3]) {
+                    count_0 = static_cast<short>(count_0 + 1);
                     flag_1 = 0;
                     attack_state.health = static_cast<short>(attack_state.health - 250);
                     attack_state.remaining_hits = 1;
@@ -2892,8 +2892,8 @@ advance_and_retire_on_completion:
         switch (sequence_index) {
         case Reimu::INNER_BOUNDARY:
             if (owner_character->attack_state.health <= 0)
-                work_short_0 = 2;
-            if (work_short_0 == 0) {
+                state_0 = 2;
+            if (state_0 == 0) {
                 this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
                     static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.2f) + 5.0);
                 scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
@@ -2904,7 +2904,7 @@ advance_and_retire_on_completion:
                 owner_character->inner_boundary_max_y = static_cast<float>(scale_x * 45.0 + position_y);
                 owner_character->inner_boundary_min_y = static_cast<float>(position_y - scale_x * 45.0);
             }
-            if (work_short_0 == 2) {
+            if (state_0 == 2) {
                 scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
                 scale_y = scale_x;
                 if (color_alpha >= 10) {
@@ -2919,8 +2919,8 @@ advance_and_retire_on_completion:
             break;
         case Reimu::OUTER_BOUNDARY:
             if (owner_character->attack_state.health <= 0)
-                work_short_0 = 2;
-            if (work_short_0 == 0) {
+                state_0 = 2;
+            if (state_0 == 0) {
                 this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
                     static_cast<float>(sequence_time * 2.0)) * 0.5 + 10.0);
                 scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
@@ -2931,7 +2931,7 @@ advance_and_retire_on_completion:
                 owner_character->outer_boundary_max_y = static_cast<float>(scale_x * 45.0 + position_y);
                 owner_character->outer_boundary_min_y = static_cast<float>(position_y - scale_x * 45.0);
             }
-            if (work_short_0 == 2) {
+            if (state_0 == 2) {
                 scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
                 scale_y = scale_x;
                 if (color_alpha >= 10) {
@@ -2960,7 +2960,7 @@ advance_and_retire_on_completion:
             directed_x_heading *= velocity_x;
             rotation_z = atan2_degrees(velocity_y, static_cast<float>(directed_x_heading));
             // A crossing flips the velocity and wraps the shot to the opposite edge.
-            if (work_short_0 == 0) {
+            if (state_0 == 0) {
                 if (velocity_y > 0.0 && position_y > owner_character->inner_boundary_max_y) {
                     velocity_y = -velocity_y;
                     float flash[3] = {0.0f, 0.0f, 3.0f};
@@ -2968,7 +2968,7 @@ advance_and_retire_on_completion:
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         flash, 3);
                     position_y = owner_character->inner_boundary_min_y;
-                    work_short_0 = 1;
+                    state_0 = 1;
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         flash, 3);
@@ -2980,7 +2980,7 @@ advance_and_retire_on_completion:
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         flash, 3);
                     position_y = owner_character->inner_boundary_max_y;
-                    work_short_0 = 1;
+                    state_0 = 1;
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         flash, 3);
@@ -2994,7 +2994,7 @@ advance_and_retire_on_completion:
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         flash, 3);
                     position_x = owner_character->inner_boundary_min_x;
-                    work_short_0 = 1;
+                    state_0 = 1;
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         flash, 3);
@@ -3008,13 +3008,13 @@ advance_and_retire_on_completion:
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         flash, 3);
                     position_x = owner_character->inner_boundary_max_x;
-                    work_short_0 = 1;
+                    state_0 = 1;
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         flash, 3);
                 }
             }
-            if ((g_battle_difficulty == DifficultyLunatic || g_battle_difficulty == DifficultyHard) && work_short_0 == 1) {
+            if ((g_battle_difficulty == DifficultyLunatic || g_battle_difficulty == DifficultyHard) && state_0 == 1) {
                 if (velocity_y > 0.0 && position_y > owner_character->outer_boundary_max_y) {
                     velocity_y = -velocity_y;
                     float flash[3] = {0.0f, 0.0f, 3.0f};
@@ -3022,7 +3022,7 @@ advance_and_retire_on_completion:
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         flash, 3);
                     position_y = owner_character->outer_boundary_min_y;
-                    work_short_0 = 2;
+                    state_0 = 2;
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         flash, 3);
@@ -3034,7 +3034,7 @@ advance_and_retire_on_completion:
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         flash, 3);
                     position_y = owner_character->outer_boundary_max_y;
-                    work_short_0 = 2;
+                    state_0 = 2;
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         flash, 3);
@@ -3048,7 +3048,7 @@ advance_and_retire_on_completion:
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         flash, 3);
                     position_x = owner_character->outer_boundary_min_x;
-                    work_short_0 = 2;
+                    state_0 = 2;
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         flash, 3);
@@ -3062,7 +3062,7 @@ advance_and_retire_on_completion:
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         flash, 3);
                     position_x = owner_character->outer_boundary_max_x;
-                    work_short_0 = 2;
+                    state_0 = 2;
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         flash, 3);
@@ -3307,8 +3307,8 @@ advance_and_retire_on_completion:
         switch (sequence_index) {
         case 0:
             rotation_z += spawn_params[SpawnParamSpeed];
-            if (owner_character->attack_state.health <= 7500 && work_short_0 != 2) {
-                work_short_0 = 2;
+            if (owner_character->attack_state.health <= 7500 && state_0 != 2) {
+                state_0 = 2;
                 float copied[3] = {rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
                     ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
@@ -3319,7 +3319,7 @@ advance_and_retire_on_completion:
                     copied, 3);
                 owner_character->dispatch_indexed_event_member(th105::SystemSoundBorderCrash);
             }
-            if (work_short_0 == 0) {
+            if (state_0 == 0) {
                 this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
                     static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.2f) + 1.0);
                 scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
@@ -3327,10 +3327,10 @@ advance_and_retire_on_completion:
                 this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
                 if (owner_character->work_short_3 == 0) {
                     sequence_time = 0;
-                    work_short_0 = 1;
+                    state_0 = 1;
                 }
             }
-            if (work_short_0 == 1 && owner_character->work_short_4 == 0) {
+            if (state_0 == 1 && owner_character->work_short_4 == 0) {
                 // Four packets remain alive through the shared second spawn/wave.
                 float mode0_packet[3], mode1_packet[3];
                 float mode2_packet[3], mode3_packet[3];
@@ -3397,7 +3397,7 @@ advance_and_retire_on_completion:
                     break;
                 }
             }
-            if (work_short_0 == 2) {
+            if (state_0 == 2) {
                 scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
                 scale_y = scale_x;
                 if (color_alpha < 10)
@@ -3432,21 +3432,21 @@ advance_and_retire_on_completion:
             break;
         case 4:
             if (owner_character->attack_state.health <= 7500)
-                work_short_0 = 1;
+                state_0 = 1;
             spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] + static_cast<double>(0.1f));
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = static_cast<float>(rotation_z + 2.0);
             count_projectile_graze(0);
             count_recoverable_clash(0);
             if (attack_state.collision_result != 0) {
-                if (work_short_1 >= 10) {
-                    work_short_1 = 0;
+                if (count_1 >= 10) {
+                    count_1 = 0;
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 1;
                 }
-                work_short_1 = static_cast<short>(work_short_1 + 1);
+                count_1 = static_cast<short>(count_1 + 1);
             }
-            if (work_short_0 == 1) {
+            if (state_0 == 1) {
                 attack_state.remaining_hits = 0;
                 scale_x = static_cast<float>(scale_x + static_cast<double>(0.05f));
                 scale_y = scale_x;
@@ -3488,8 +3488,8 @@ advance_and_retire_on_completion:
         switch (sequence_index) {
         case 0:
             rotation_z += spawn_params[SpawnParamSpeed];
-            if (owner_character->attack_state.health <= 5000 && work_short_0 != 2) {
-                work_short_0 = 2;
+            if (owner_character->attack_state.health <= 5000 && state_0 != 2) {
+                state_0 = 2;
                 float copied[3] = {rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
                     ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
@@ -3500,7 +3500,7 @@ advance_and_retire_on_completion:
                     copied, 3);
                 owner_character->dispatch_indexed_event_member(th105::SystemSoundBorderCrash);
             }
-            if (work_short_0 == 0) {
+            if (state_0 == 0) {
                 this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
                     static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.2f) + 1.0);
                 scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
@@ -3508,10 +3508,10 @@ advance_and_retire_on_completion:
                 this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
                 if (owner_character->work_short_3 == 0) {
                     sequence_time = 0;
-                    work_short_0 = 1;
+                    state_0 = 1;
                 }
             }
-            if (work_short_0 == 1 && owner_character->work_short_4 == 1) {
+            if (state_0 == 1 && owner_character->work_short_4 == 1) {
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:
                     if (sequence_time % 135 == 0) {
@@ -3591,7 +3591,7 @@ advance_and_retire_on_completion:
                     break;
                 }
             }
-            if (work_short_0 == 2) {
+            if (state_0 == 2) {
                 scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
                 scale_y = scale_x;
                 if (color_alpha < 10)
@@ -3626,14 +3626,14 @@ advance_and_retire_on_completion:
             break;
         case 4:
             if (owner_character->attack_state.health <= 5000)
-                work_short_0 = 2;
-            if (work_short_0 == 0) {
+                state_0 = 2;
+            if (state_0 == 0) {
                 if (color_alpha < 250)
                     color_alpha = static_cast<unsigned char>(color_alpha + 5);
                 else {
                     color_alpha = 255;
                     attack_state.remaining_hits = 1;
-                    work_short_0 = 1;
+                    state_0 = 1;
                 }
             }
             scale_x = static_cast<float>(scale_x + static_cast<double>(0.05f));
@@ -3646,14 +3646,14 @@ advance_and_retire_on_completion:
             count_projectile_graze(0);
             count_recoverable_clash(0);
             if (attack_state.collision_result != 0) {
-                if (work_short_1 >= 10) {
-                    work_short_1 = 0;
+                if (count_1 >= 10) {
+                    count_1 = 0;
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 1;
                 }
-                work_short_1 = static_cast<short>(work_short_1 + 1);
+                count_1 = static_cast<short>(count_1 + 1);
             }
-            if (work_short_0 == 2) {
+            if (state_0 == 2) {
                 attack_state.remaining_hits = 0;
                 if (color_alpha < 10)
                     {
@@ -3665,7 +3665,7 @@ advance_and_retire_on_completion:
                 color_red = static_cast<unsigned char>(color_red - 10);
             }
             if (position_x >= 1800.0 || position_x < -520.0f || position_y > 1400.0f || position_y < -800.0)
-                work_short_0 = 2;
+                state_0 = 2;
             break;
         case 5:
             scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
@@ -3928,8 +3928,8 @@ advance_and_retire_on_completion:
         switch (sequence_index) {
         case 0:
             rotation_z += spawn_params[SpawnParamSpeed];
-            if (owner_character->attack_state.health <= 0 && work_short_0 != 2) {
-                work_short_0 = 2;
+            if (owner_character->attack_state.health <= 0 && state_0 != 2) {
+                state_0 = 2;
                 float copied[3] = {rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
                     ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
@@ -3940,7 +3940,7 @@ advance_and_retire_on_completion:
                     copied, 3);
                 owner_character->dispatch_indexed_event_member(th105::SystemSoundBorderCrash);
             }
-            if (work_short_0 == 0) {
+            if (state_0 == 0) {
                 this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
                     static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.2f) + 1.0);
                 scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
@@ -3948,10 +3948,10 @@ advance_and_retire_on_completion:
                 this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
                 if (owner_character->work_short_3 == 0) {
                     sequence_time = 0;
-                    work_short_0 = 1;
+                    state_0 = 1;
                 }
             }
-            if (work_short_0 == 1 && owner_character->work_short_4 == 3) {
+            if (state_0 == 1 && owner_character->work_short_4 == 3) {
                 if (work_short_1 > 0) {
                     if (work_short_1 % 2 == 0) {
                         float copied[3] = {this->work_float_1, 4.0f, 6.0f};
@@ -4080,7 +4080,7 @@ advance_and_retire_on_completion:
                     break;
                 }
             }
-            if (work_short_0 == 2) {
+            if (state_0 == 2) {
                 scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
                 scale_y = scale_x;
                 if (color_alpha >= 10) {
@@ -4115,13 +4115,13 @@ advance_and_retire_on_completion:
             break;
         case 4:
             if (owner_character->attack_state.health <= 0 || attack_state.health <= -800)
-                work_short_0 = 1;
+                state_0 = 1;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = static_cast<float>(rotation_z + 2.0);
             count_projectile_graze(10);
             if (static_cast<signed char>(attack_state.remaining_hits) <= 0)
-                work_short_0 = 1;
-            if (work_short_0 == 1) {
+                state_0 = 1;
+            if (state_0 == 1) {
                 attack_state.remaining_hits = 0;
                 scale_x = static_cast<float>(scale_x + static_cast<double>(0.05f));
                 scale_y = scale_x;
@@ -4139,13 +4139,13 @@ advance_and_retire_on_completion:
             break;
         case 5:
             if (owner_character->attack_state.health <= 0 || attack_state.health <= -1200)
-                work_short_0 = 1;
+                state_0 = 1;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = static_cast<float>(rotation_z - 2.0);
             count_projectile_graze(10);
             if (static_cast<signed char>(attack_state.remaining_hits) <= 0)
-                work_short_0 = 1;
-            if (work_short_0 == 1) {
+                state_0 = 1;
+            if (state_0 == 1) {
                 attack_state.remaining_hits = 0;
                 scale_x = static_cast<float>(scale_x + static_cast<double>(0.05f));
                 scale_y = scale_x;
@@ -4163,14 +4163,14 @@ advance_and_retire_on_completion:
             break;
         case 6:
             if (owner_character->attack_state.health <= 0)
-                work_short_0 = 1;
+                state_0 = 1;
             spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] + 0.25);
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = static_cast<float>(rotation_z + 2.0);
             count_projectile_graze(3);
             if (static_cast<signed char>(attack_state.remaining_hits) <= 0)
-                work_short_0 = 1;
-            if (work_short_0 == 1) {
+                state_0 = 1;
+            if (state_0 == 1) {
                 packet_story_kyoukai_miko_d_sequence_6[0] = rotation_z;
                 packet_story_kyoukai_miko_d_sequence_6[1] = 0.5f;
                 packet_story_kyoukai_miko_d_sequence_6[2] = 8.0f;
@@ -4188,14 +4188,14 @@ advance_and_retire_on_completion:
             break;
         case 7:
             if (owner_character->attack_state.health <= 0)
-                work_short_0 = 1;
+                state_0 = 1;
             spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] + 0.25);
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = static_cast<float>(rotation_z - 2.0);
             count_projectile_graze(3);
             if (static_cast<signed char>(attack_state.remaining_hits) <= 0)
-                work_short_0 = 1;
-            if (work_short_0 == 1) {
+                state_0 = 1;
+            if (state_0 == 1) {
                 packet_story_kyoukai_miko_d_sequence_7[0] = rotation_z;
                 packet_story_kyoukai_miko_d_sequence_7[1] = 0.5f;
                 packet_story_kyoukai_miko_d_sequence_7[2] = 9.0f;

@@ -1616,7 +1616,7 @@ case PatchouliSkillFlashOfSpring + SkillStrong:
 case PatchouliSkillAutumnEdge:
     resolve_stage_surface_landing_transition();attack_state.skill_index=3;if(!input_b)work_flag_0=0;
     if(sequence_index<=1) {
-        if(work_short_0==1) {
+        if(state_0==1) {
             float limit;
             if(skill_levels[3]<=3)limit=4.0f;
             if(skill_levels[3]<=2)limit=3.0f;
@@ -1638,15 +1638,15 @@ case PatchouliSkillAutumnEdge:
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!sequence_index && !frame_timer && frame_index==2) {
-        charge_card_gauge(50);consume_spirit(200,60);attack_state.collision_result=th105::CollisionHitConfirm;work_short_0=1;
+        charge_card_gauge(50);consume_spirit(200,60);attack_state.collision_result=th105::CollisionHitConfirm;state_0=1;
     }
-    if(sequence_index==2 && !frame_timer && frame_index==1){work_short_0=2;dispatch_character_wave_handle(8);}
+    if(sequence_index==2 && !frame_timer && frame_index==1){state_0=2;dispatch_character_wave_handle(8);}
     return;
 
 case PatchouliSkillAutumnEdge + SkillStrong:
     resolve_stage_surface_landing_transition();attack_state.skill_index=3;if(!input_c)work_flag_0=0;
     if(sequence_index<=1) {
-        if(work_short_0==1) {
+        if(state_0==1) {
             float limit;
             if(skill_levels[3]<=3)limit=4.0f;
             if(skill_levels[3]<=2)limit=3.0f;
@@ -1668,9 +1668,9 @@ case PatchouliSkillAutumnEdge + SkillStrong:
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!sequence_index && !frame_timer && frame_index==2) {
-        charge_card_gauge(50);consume_spirit(200,60);attack_state.collision_result=th105::CollisionHitConfirm;work_short_0=1;
+        charge_card_gauge(50);consume_spirit(200,60);attack_state.collision_result=th105::CollisionHitConfirm;state_0=1;
     }
-    if(sequence_index==2 && !frame_timer && frame_index==1){work_short_0=2;dispatch_character_wave_handle(8);}
+    if(sequence_index==2 && !frame_timer && frame_index==1){state_0=2;dispatch_character_wave_handle(8);}
     return;
 case PatchouliSkillAutumnBlade:
     resolve_stage_surface_landing_transition();attack_state.skill_index=8;if(!input_b)work_flag_0=0;

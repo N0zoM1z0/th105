@@ -18,7 +18,7 @@ void Yuyuko::finalize_action()
         return;
 
     case FighterFlight:
-        work_short_3 = 0;
+        count_3 = 0;
         velocity_x = 0;
         velocity_y = 0;
         acceleration_y = 0.6f;
@@ -86,7 +86,7 @@ void Yuyuko::finalize_action()
 
     case FighterAirDiveAttack:
         velocity_x = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         velocity_y = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 99;
@@ -319,7 +319,7 @@ void Yuyuko::finalize_action()
         work_short_3 = 0;
         work_short_1 = 0;
         acceleration_y = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         attack_state.collision_result = 0;
         work_flag_0 = 1;
         velocity_x *= 0.2f;
@@ -339,7 +339,7 @@ void Yuyuko::finalize_action()
     case FighterSkillActionLast:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
-        work_short_0 = 0;
+        count_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
@@ -374,9 +374,9 @@ void Yuyuko::finalize_action()
         return;
 
     case YuyukoSpellKashoNoEimin:
-        work_short_0 = 0;
+        flag_0 = 0;
         work_float_1 = 0;
-        work_short_1 = 0;
+        count_1 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
@@ -435,7 +435,7 @@ void Yuyuko::finalize_action()
         return;
 
     case FighterStoryLand:
-        work_short_0 = 0;
+        count_0 = 0;
         return;
 
     case YuyukoMeikaiMysterySpotPattern:

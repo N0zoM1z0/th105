@@ -2293,7 +2293,7 @@ namespace th105 {
                 resolve_stage_surface_landing_transition();
                 attack_state.skill_index=1;
                 if(!input_b)work_flag_0=0;
-                if(work_short_0==1) {
+                if(state_0==1) {
                     float limit;
                     if(skill_levels[1]==0)limit=3.0f;
                     if(skill_levels[1]>=1)limit=4.0f;
@@ -2318,7 +2318,7 @@ namespace th105 {
                     }
                     ++count_1;
                 }
-                if(work_short_0==2) {
+                if(state_0==2) {
                     float limit;
                     if(skill_levels[1]==0)limit=3.0f;
                     if(skill_levels[1]>=1)limit=4.0f;
@@ -2355,14 +2355,14 @@ namespace th105 {
                         return;
                     }
                     if(!frame_timer&&frame_index==5) {
-                        work_short_0=1;
+                        state_0=1;
                         dispatch_character_wave_handle(11);
                         consume_spirit(200,120);
                         charge_card_gauge(50);
                     }
                 }
                 if(FRAME(1,2)) {
-                    work_short_0=2;
+                    state_0=2;
                     dispatch_character_wave_handle(11);
                     consume_spirit(200,120);
                     charge_card_gauge(50);
@@ -2374,7 +2374,7 @@ namespace th105 {
                 resolve_stage_surface_landing_transition();
                 attack_state.skill_index=1;
                 if(!input_c)work_flag_0=0;
-                if(work_short_0==1) {
+                if(state_0==1) {
                     float limit;
                     if(skill_levels[1]==0)limit=3.0f;
                     if(skill_levels[1]>=1)limit=4.0f;
@@ -2399,7 +2399,7 @@ namespace th105 {
                     }
                     ++count_1;
                 }
-                if(work_short_0==2) {
+                if(state_0==2) {
                     float limit;
                     if(skill_levels[1]==0)limit=3.0f;
                     if(skill_levels[1]>=1)limit=4.0f;
@@ -2436,14 +2436,14 @@ namespace th105 {
                         return;
                     }
                     if(!frame_timer&&frame_index==5) {
-                        work_short_0=1;
+                        state_0=1;
                         dispatch_character_wave_handle(11);
                         consume_spirit(200,120);
                         charge_card_gauge(50);
                     }
                 }
                 if(FRAME(1,2)) {
-                    work_short_0=2;
+                    state_0=2;
                     dispatch_character_wave_handle(11);
                     consume_spirit(200,120);
                     charge_card_gauge(50);

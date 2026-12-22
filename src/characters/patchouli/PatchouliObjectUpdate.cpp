@@ -3733,7 +3733,7 @@ void PatchouliObject::update_action()
                 position_y =
                     static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
                                            (spawn_params[SpawnParamSpeed] * static_cast<double>(0.15f)) +
-                                       work_float_1);
+                                       saved_y_1);
                 double scale = 2.0 - lookup_orientation_cosine_quantized_abs(
                                          static_cast<float>(6 * sequence_time));
                 scale_x = static_cast<float>(scale);
@@ -3741,7 +3741,7 @@ void PatchouliObject::update_action()
                 spawn_params[SpawnParamHeading] -= 3.0;
                 spawn_params[SpawnParamSpeed] =
                     static_cast<float>(work_float_2 + static_cast<double>(1.7f) + spawn_params[SpawnParamSpeed]);
-                work_float_1 += 2.0;
+                saved_y_1 += 2.0;
                 work_float_2 *= static_cast<double>(0.95f);
                 int phaseAge = sequence_time % 60;
                 if (phaseAge == 30 || phaseAge == 33 || phaseAge == 36 || phaseAge == 39 ||
@@ -3877,34 +3877,34 @@ void PatchouliObject::update_action()
     case PatchouliObjectPhotosynthesis:
         {
             if (sequence_index == 0) {
-                if (work_short_0 == 0) {
+                if (state_0 == 0) {
                     scale_x = static_cast<float>(1.0-angle_0*0.75);
                     angle_0 *= static_cast<double>(0.92f);
                     if (color_alpha <= 250) color_alpha += 5;
                     else {
                         color_alpha = 255;
                         scale_x = 1.0f;
-                        work_short_0 = 1;
+                        state_0 = 1;
                     }
                 }
-                if (work_short_0 == 1) {
+                if (state_0 == 1) {
                     work_float_1 += 1.0;
                     scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(angle_0)*static_cast<double>(0.1f)+1.0);
                     ++count_1;
                     if (attack_state.opponent->attack_state.health <= 0) {
-                        work_short_0 = 2;
+                        state_0 = 2;
                         return;
                     }
                     ::Patchouli *owner = owner_character;
                     if (owner->attack_state.health <= 0 || count_1 >= 480 ||
                         (owner->current_action >= FighterSpellActionFirst && owner->current_action <= FighterStoryIdle - 1 &&
                          (owner->current_action != PatchouliSpellPhotosynthesis || owner->sequence_index == 0))) {
-                        work_short_0 = 2;
+                        state_0 = 2;
                         return;
                     }
                     if (absolute_scalar_float(owner->position_x-position_x) <= 100.0f) owner->spirit += 10;
                 }
-                if (work_short_0 == 2) {
+                if (state_0 == 2) {
                     scale_x *= static_cast<double>(0.97f);
                     if (color_alpha >= 5) {
                         color_alpha -= 5;
@@ -3978,11 +3978,11 @@ void PatchouliObject::update_action()
                     retire();
                     return;
                 }
-                if (work_short_0 == 0) {
+                if (state_0 == 0) {
                     int lower = static_cast<int>(scale_x*-20.0);
                     publish_bounds_descriptor(lower, static_cast<int>(scale_x*20.0), static_cast<int>(scale_x*20.0), lower, 0, 0, 0);
                     if (owner_character->attack_state.health <= 0) {
-                        work_short_0 = 2;
+                        state_0 = 2;
                         return;
                     }
                     velocity_1 += static_cast<double>(0.2f);
@@ -3996,7 +3996,7 @@ void PatchouliObject::update_action()
                     count_projectile_graze(0);
                     count_recoverable_clash(3);
                     if (sequence_time >= delay_3 || attack_state.remaining_hits <= 0) {
-                        work_short_0 = 2;
+                        state_0 = 2;
                         return;
                     }
                     scale_x += static_cast<double>(0.05f);
@@ -4018,7 +4018,7 @@ void PatchouliObject::update_action()
                         }
                     }
                 }
-                if (work_short_0 == 2) {
+                if (state_0 == 2) {
                     velocity_x *= static_cast<double>(0.9f);
                     velocity_y = static_cast<float>(static_cast<double>(0.9f)*velocity_y);
                     rotation_z = angle_0+rotation_z;
@@ -4063,11 +4063,11 @@ void PatchouliObject::update_action()
                     retire();
                     return;
                 }
-                if (work_short_0 == 0) {
+                if (state_0 == 0) {
                     int lower = static_cast<int>(scale_x*-20.0);
                     publish_bounds_descriptor(lower, static_cast<int>(scale_x*20.0), static_cast<int>(scale_x*20.0), lower, 0, 0, 0);
                     if (owner_character->attack_state.health <= 0) {
-                        work_short_0 = 2;
+                        state_0 = 2;
                         return;
                     }
                     velocity_1 += static_cast<double>(0.2f);
@@ -4081,7 +4081,7 @@ void PatchouliObject::update_action()
                     count_projectile_graze(0);
                     count_recoverable_clash(3);
                     if (sequence_time >= 75 || attack_state.remaining_hits <= 0) {
-                        work_short_0 = 2;
+                        state_0 = 2;
                         return;
                     }
                     scale_x += static_cast<double>(0.05f);
@@ -4103,7 +4103,7 @@ void PatchouliObject::update_action()
                         }
                     }
                 }
-                if (work_short_0 == 2) {
+                if (state_0 == 2) {
                     velocity_x *= static_cast<double>(0.9f);
                     velocity_y = static_cast<float>(static_cast<double>(0.9f)*velocity_y);
                     rotation_z = angle_0+rotation_z;

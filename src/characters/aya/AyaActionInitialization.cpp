@@ -20,7 +20,7 @@ void Aya::finalize_action()
     case FighterFlight:
         reset_transform();
         velocity_x = 0;
-        work_short_3 = 0;
+        count_3 = 0;
         velocity_y = 0;
         acceleration_y = 0.6f;
         center_x = 0;
@@ -82,7 +82,7 @@ void Aya::finalize_action()
         attack_state.collision_result = 0;
         acceleration_y = 0;
         attack_state.remaining_hits = 1;
-        work_float_0 = 25.0f;
+        speed_0 = 25.0f;
         return;
 
     case FighterAirAttack2A:
@@ -99,7 +99,7 @@ void Aya::finalize_action()
 
     case FighterAirDiveAttack:
         velocity_x = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         velocity_y = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 99;
@@ -215,7 +215,7 @@ void Aya::finalize_action()
     case FighterDashShotC:
         velocity_y = 0;
         acceleration_y = 0;
-        work_float_0 = 25.0f;
+        speed_0 = 25.0f;
         attack_state.remaining_hits = 1;
         carry_dash_momentum = 0;
         attack_state.collision_result = 0;
@@ -409,10 +409,10 @@ void Aya::finalize_action()
     case AyaSpellGensouFuubi:
         work_short_0 = 0;
         work_float_0 = 0;
-        work_short_1 = 0;
+        count_1 = 0;
         work_short_2 = 0;
-        work_short_3 = 0;
-        work_short_4 = 0;
+        count_3 = 0;
+        count_4 = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         zero_velocity_acceleration();
@@ -438,10 +438,10 @@ void Aya::finalize_action()
         return;
 
     case AyaGensouFuubiPattern:
-        work_float_0 = 0;
+        angle_0 = 0;
         work_short_0 = 0;
         work_float_1 = 0;
-        work_short_1 = 0;
+        count_1 = 0;
         work_float_2 = 0;
         work_short_2 = 0;
         work_float_3 = 0;

@@ -29,7 +29,7 @@ void Youmu::finalize_action()
 
     case FighterFlight:
         velocity_x = 0;
-        work_short_3 = 0;
+        count_3 = 0;
         velocity_y = 0;
         acceleration_y = 0.6f;
         center_x = 0;
@@ -91,7 +91,7 @@ void Youmu::finalize_action()
     case FighterAirAttack6A:
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
-        work_float_0 = 0;
+        speed_0 = 0;
         work_short_0 = 0;
         attack_state.remaining_hits = 1;
         pending_pose.mimic_hit_reload = 1;
@@ -101,7 +101,7 @@ void Youmu::finalize_action()
         velocity_x = 0;
         attack_state.collision_result = 0;
         velocity_y = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         attack_state.remaining_hits = 99;
         acceleration_y = 0.5f;
         return;
@@ -246,7 +246,7 @@ void Youmu::finalize_action()
         attack_state.remaining_hits = 3;
         pending_pose.mimic_hit_reload = 3;
         zero_velocity_acceleration();
-        work_short_0 = 0;
+        count_0 = 0;
         work_flag_0 = 1;
         return;
 
@@ -265,7 +265,7 @@ void Youmu::finalize_action()
         attack_state.remaining_hits = hit_reload;
         pending_pose.mimic_hit_reload = hit_reload;
         zero_velocity_acceleration();
-        work_short_0 = 0;
+        count_0 = 0;
         return;
 
     case YoumuSpellMeishinJikouZan:
@@ -274,7 +274,7 @@ void Youmu::finalize_action()
         attack_state.remaining_hits = hit_reload;
         pending_pose.mimic_hit_reload = hit_reload;
         zero_velocity_acceleration();
-        work_short_0 = 0;
+        count_0 = 0;
         return;
 
     // Keep the reset-only cases after both hit reloads for VC8 tail merging.

@@ -200,7 +200,7 @@ void Udonge::finalize_action()
         case FighterStoryCardCrush:
             velocity_x=-10.0f; velocity_y=14.0f; acceleration_y=0.5f; reset_action_visual_state(); return;
         case FighterFlight:
-            velocity_x=0.0f; work_short_3=0; velocity_y=0.0f; acceleration_y=0.6f;
+            velocity_x=0.0f; count_3=0; velocity_y=0.0f; acceleration_y=0.6f;
             center_x=0.0f; center_y=95.0f; work_float_0=9.0f; work_float_4=0.0f; return;
         case FighterAttackA: case FighterAttackFarA:
             if (!static_cast<unsigned char>(carry_dash_momentum))
@@ -247,13 +247,13 @@ void Udonge::finalize_action()
             spawn_owned_object_via_manager(UdongeObjectMeleeA, position_x, position_y,
                                            static_cast<unsigned char>(facing), 1,
                                            payload, 3);
-            work_short_0=0; velocity_y=5.5f; return;
+            count_0=0; velocity_y=5.5f; return;
         }
         case FighterAirAttack8A: work_flag_0=1; attack_state.remaining_hits=1; attack_state.collision_result=0; return;
         case FighterAirDiveAttack:
             velocity_x = 0.0f;
             velocity_y = 0.0f;
-            work_short_0 = 0;
+            count_0 = 0;
             attack_state.collision_result = 0;
             acceleration_y = 0.5f;
             attack_state.remaining_hits = 99;
@@ -420,7 +420,7 @@ void Udonge::finalize_action()
         case UdongeSpellLunaticRedEyes + SpellAirborne:
             work_short_0=0; work_short_1=0; attack_state.collision_result=th105::CollisionHitConfirm; zero_velocity_acceleration(); return;
         case UdongeSpellCrownVision:
-            zero_velocity_acceleration(); work_short_0=0; attack_state.collision_result=0; carry_dash_momentum=0; return;
+            zero_velocity_acceleration(); count_0=0; attack_state.collision_result=0; carry_dash_momentum=0; return;
         case UdongeSpellKokushiMusouPill:
             zero_velocity_acceleration(); attack_state.collision_result=0; carry_dash_momentum=0; work_short_0=0; return;
         case UdongeSpellCorollaVision + SpellAirborne:
@@ -440,8 +440,8 @@ void Udonge::finalize_action()
         case FighterStoryLand: work_short_0=0; return;
         case UdongeObsessionerPattern:
             work_float_0 = 0.0f;
-            work_short_0 = 0;
-            work_short_1 = 0;
+            count_0 = 0;
+            count_1 = 0;
             zero_velocity_acceleration();
             attack_state.collision_result = 0;
             carry_dash_momentum = 0;
@@ -451,8 +451,8 @@ void Udonge::finalize_action()
             attack_state.collision_result=0; zero_velocity_acceleration(); work_short_0=0; work_short_1=0; work_short_2=0; return;
         case UdongeBluffBarragePatternB:
             work_float_0 = 0.0f;
-            work_short_0 = 0;
-            work_short_1 = 0;
+            flag_0 = 0;
+            count_1 = 0;
             attack_state.skill_index = 5;
             zero_velocity_acceleration();
             attack_state.collision_result = 0;
@@ -460,7 +460,7 @@ void Udonge::finalize_action()
             work_flag_0 = 1;
             return;
         case UdongeParallelCrossPattern:
-            zero_velocity_acceleration(); work_float_0=0.0f; work_short_0=0; work_short_1=0; work_short_2=0; work_short_3=0; return;
+            zero_velocity_acceleration(); work_float_0=0.0f; count_0=0; work_short_1=0; work_short_2=0; work_short_3=0; return;
         case FighterStoryEntrance: case FighterStoryAltEntrance:
             zero_velocity_acceleration(); velocity_y=0.0f; opacity=0; work_short_0=0; dispatch_character_wave_handle(9); return;
         default: initialize_common_action_entry(); return;

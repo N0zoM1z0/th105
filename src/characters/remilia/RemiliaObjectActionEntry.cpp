@@ -82,10 +82,10 @@ void RemiliaObject::finalize_action() {
         select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
         if (sequence_index == 0) {
             rotation_y = 70.0f;
-            work_float_0 = 1.0f;
-            work_float_1 = random_float(360) - 180.0f;
-            work_float_3 = (work_float_1 < 0.0f) * 2;
-            work_float_4 = 10.0f;
+            scale_0 = 1.0f;
+            spin_1 = random_float(360) - 180.0f;
+            work_float_3 = (spin_1 < 0.0f) * 2;
+            velocity_4 = 10.0f;
         }
         if (sequence_index == 1) {
             replace_secondary_animation(991, 10.0f, 20, 1, 2);
@@ -95,12 +95,12 @@ void RemiliaObject::finalize_action() {
         }
         if (sequence_index == 2) {
             rotation_y = 70.0f;
-            work_float_0 = 0.15f;
+            scale_0 = 0.15f;
         }
         if (sequence_index == 3) {
             rotation_y = 70.0f;
-            work_float_0 = 0.2f;
-            work_float_1 = 12.0f;
+            scale_0 = 0.2f;
+            spin_1 = 12.0f;
         }
         return;
     case RemiliaObjectChainGang:
@@ -150,7 +150,7 @@ void RemiliaObject::finalize_action() {
             return;
         case 1:
             rotation_z = random_float(360);
-            work_float_1 = random_float(20) * 0.1f - 1.0f;
+            angle_1 = random_float(20) * 0.1f - 1.0f;
             return;
         case 3:
             rotation_z = random_float(360);
@@ -194,7 +194,7 @@ void RemiliaObject::finalize_action() {
             rotation_z = static_cast<float>(angle);
         }
         if (sequence_index == 4)
-            work_float_0 = 0.25f;
+            scale_0 = 0.25f;
         return;
     case RemiliaObjectDemonKingCradle:
         ignores_time_stop = 1;
@@ -204,8 +204,8 @@ void RemiliaObject::finalize_action() {
             rotation_z = random_float(360);
             rotation_y = 45.0f;
             rotation_x = -45 * facing;
-            work_float_0 = 0.3f;
-            work_float_1 = 12.0f;
+            scale_0 = 0.3f;
+            spin_1 = 12.0f;
         }
         return;
     case RemiliaObjectScarletDevil:
@@ -248,7 +248,7 @@ void RemiliaObject::finalize_action() {
         if (sequence_index == 5) {
             rotation_y = 70.0f;
             work_float_0 = 0.4f;
-            work_float_1 = 12.0f;
+            spin_1 = 12.0f;
         }
         if (sequence_index == 6)
             rotation_z = spawn_params[SpawnParamHeading];
@@ -262,12 +262,12 @@ void RemiliaObject::finalize_action() {
             rotation_z = random_float(360);
             rotation_y = 60.0f;
             rotation_x = -50 * facing;
-            work_float_0 = 0.6f;
-            work_float_1 = 12.0f;
+            scale_0 = 0.6f;
+            spin_1 = 12.0f;
         }
         if (sequence_index == 2) {
             rotation_z = -120.0f;
-            work_float_0 = 1.0f;
+            scale_0 = 1.0f;
         }
         return;
     case RemiliaObjectBadLadyScramble:
@@ -277,12 +277,12 @@ void RemiliaObject::finalize_action() {
             rotation_z = random_float(360);
             rotation_y = 60.0f;
             rotation_x = 50 * facing;
-            work_float_0 = 0.6f;
-            work_float_1 = 12.0f;
+            scale_0 = 0.6f;
+            spin_1 = 12.0f;
         }
         if (sequence_index == 2) {
             rotation_z = -60.0f;
-            work_float_0 = 1.0f;
+            scale_0 = 1.0f;
         }
         return;
     case RemiliaObjectMiserableFate:
@@ -304,7 +304,7 @@ void RemiliaObject::finalize_action() {
             return;
         case 1:
             rotation_z = random_float(360);
-            work_float_1 = random_float(20) * 0.1f - 1.0f;
+            angle_1 = random_float(20) * 0.1f - 1.0f;
             return;
         case 2:
             rotation_z = spawn_params[SpawnParamHeading];

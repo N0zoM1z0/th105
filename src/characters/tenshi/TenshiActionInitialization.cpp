@@ -20,7 +20,7 @@ void Tenshi::finalize_action()
         return;
 
     case FighterFlight:
-        work_short_3 = 0;
+        count_3 = 0;
         velocity_x = 0;
         velocity_y = 0;
         acceleration_y = 0.6f;
@@ -75,7 +75,7 @@ void Tenshi::finalize_action()
 
     case FighterAirAttack6A:
         attack_state.collision_result = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         attack_state.remaining_hits = 1;
         work_flag_0 = 1;
         return;
@@ -117,7 +117,7 @@ void Tenshi::finalize_action()
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_float_0 = 0;
-        work_short_0 = 0;
+        flag_0 = 0;
         work_short_1 = 0;
         work_float_2 = 0;
         work_flag_0 = 1;
@@ -173,7 +173,7 @@ void Tenshi::finalize_action()
     case FighterDashShotB:
         velocity_x = 13.5f;
         carry_dash_momentum = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         attack_state.collision_result = 0;
         velocity_y = 0;
         attack_state.remaining_hits = 4;
@@ -350,7 +350,7 @@ void Tenshi::finalize_action()
     case FighterSkillActionLast:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
-        work_short_0 = 0;
+        count_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
@@ -386,7 +386,7 @@ void Tenshi::finalize_action()
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         return;
 
     case FighterStoryIdle:
@@ -398,9 +398,9 @@ void Tenshi::finalize_action()
         zero_velocity_acceleration();
         policy_y = 25.0f;
         work_short_0 = 0;
-        work_short_1 = 0;
+        count_1 = 0;
         work_short_2 = 0;
-        work_short_3 = 0;
+        count_3 = 0;
         Character *peer = attack_state.opponent;
         float distance = static_cast<float>((position_x-peer->position_x) / 45.0);
         distance = static_cast<float>(std::fabs(distance));
@@ -413,7 +413,7 @@ void Tenshi::finalize_action()
         face_opponent_and_flip_horizontal_velocity();
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_short_0 = 0;
+        count_0 = 0;
         work_float_0 = 0;
         return;
 
@@ -440,11 +440,11 @@ void Tenshi::finalize_action()
         payload[0] = 0;
         payload[1] = 0;
         payload[2] = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         work_short_1 = 0;
         work_short_2 = 0;
-        work_short_3 = 0;
-        work_short_4 = 0;
+        flag_3 = 0;
+        state_4 = 0;
         spawn_owned_object_via_manager(TenshiStoryObjectScarletWeatherRhapsody, static_cast<float>(position_x + facing * 30),
                                        static_cast<float>(position_y + 120.0),
                                        static_cast<unsigned char>(facing), 1,

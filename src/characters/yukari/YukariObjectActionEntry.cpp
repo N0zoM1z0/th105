@@ -171,7 +171,7 @@ void YukariObject::finalize_action() {
             scale_y = scale_x = static_cast<float>(selector_random_range(5, 15) * static_cast<double>(0.1f));
         }
         if (sequence_index == 6) {
-            work_float_0 = 0.25f;
+            speed_0 = 0.25f;
             rotation_z = spawn_params[SpawnParamHeading];
             scale_x = 0.5f;
             scale_y = 0.5f;
@@ -182,11 +182,11 @@ void YukariObject::finalize_action() {
         SELECT();
         if (sequence_index == 0) {
             scale_x = 0;
-            work_float_0 = 0.2f;
+            growth_0 = 0.2f;
         }
         if (sequence_index == 1) {
             scale_x = 0;
-            work_float_0 = 0.1f;
+            growth_0 = 0.1f;
             owner_character->replace_auxiliary_sprite(993);
             owner_character->aux_sprite->position_x = position_x;
             owner_character->aux_sprite->position_y = position_y;
@@ -290,7 +290,7 @@ void YukariObject::finalize_action() {
     case YukariObjectRanYakumo:
         MAYSELECT();
         if (sequence_index == 0) {
-            work_float_0 = 1;
+            scale_0 = 1;
             ignores_time_stop = 1;
             scale_x = 0;
             scale_y = 3;
@@ -324,7 +324,7 @@ void YukariObject::finalize_action() {
     case YukariObjectChen:
         MAYSELECT();
         if (sequence_index == 0) {
-            work_float_0 = 1;
+            scale_0 = 1;
             attack_state.remaining_hits = 1;
             scale_x = 0;
             ignores_time_stop = 1;
@@ -352,7 +352,7 @@ void YukariObject::finalize_action() {
             scale_x = 0;
             ignores_time_stop = 1;
             scale_y = 0;
-            work_float_0 = random_float(75) * static_cast<double>(0.01f) + 0.75;
+            scale_0 = random_float(75) * static_cast<double>(0.01f) + 0.75;
             work_float_1 = 1;
             work_float_2 = 1;
         }
@@ -367,7 +367,7 @@ void YukariObject::finalize_action() {
             scale_y = random_float(5) * static_cast<double>(0.1f) + 0.5;
         }
         if (sequence_index == 2)
-            work_float_0 = 0.4f;
+            scale_0 = 0.4f;
         return;
     case YukariObjectAddictiveBait: {
         float payload[3];
@@ -536,7 +536,7 @@ void YukariObject::finalize_action() {
         if (sequence_index == 0) {
             scale_x = 0;
             scale_y = 0;
-            work_float_0 = random_float(75) * static_cast<double>(0.01f) + 0.75;
+            scale_0 = random_float(75) * static_cast<double>(0.01f) + 0.75;
             work_float_1 = 1;
             work_float_2 = 1;
         }
@@ -551,7 +551,7 @@ void YukariObject::finalize_action() {
             scale_y = random_float(5) * static_cast<double>(0.1f) + 0.5;
         }
         if (sequence_index == 2)
-            work_float_0 = 0.4f;
+            scale_0 = 0.4f;
         return;
     case Yukari::STORY_CROSSFIRE: {
         float payload[3];
@@ -605,7 +605,7 @@ void YukariObject::finalize_action() {
         if (sequence_index == 6) {
             rotation_x = 85;
             rotation_z = random_float(360);
-            work_float_0 = random_float(20) - 10.0;
+            spin_0 = random_float(20) - 10.0;
         }
         return;
     case FighterObjectGuardBarrier:

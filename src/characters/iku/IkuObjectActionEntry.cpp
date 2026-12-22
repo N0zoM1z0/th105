@@ -84,9 +84,9 @@ void IkuObject::finalize_action()
         if (sequence_index == 2) {
             rotation_z = spawn_params[SpawnParamHeading];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
         }
         if (sequence_index == 3) {
             rotation_x = static_cast<signed char>(facing)*spawn_params[SpawnParamHeading];
@@ -100,9 +100,9 @@ void IkuObject::finalize_action()
         if (sequence_index == 5) {
             rotation_z = spawn_params[SpawnParamHeading];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
         }
         return;
     }
@@ -155,9 +155,9 @@ void IkuObject::finalize_action()
         if (sequence_index == 2) {
             rotation_z = spawn_params[SpawnParamHeading];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
         }
         return;
 
@@ -175,9 +175,9 @@ void IkuObject::finalize_action()
         if (sequence_index == 2) {
             rotation_z = spawn_params[SpawnParamHeading];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
         }
         if (sequence_index == 3)
             rotation_y = 70;
@@ -189,9 +189,9 @@ void IkuObject::finalize_action()
         if (sequence_index == 5) {
             rotation_z = spawn_params[SpawnParamHeading];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
         }
         return;
     }

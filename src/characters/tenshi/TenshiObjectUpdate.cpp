@@ -213,18 +213,18 @@ void TenshiObject::update_action()
             }
             break;
         case 4:
-            if (work_short_0 == 0) {
+            if (state_0 == 0) {
                 short owner_action = owner_character->current_action;
                 if (owner_action != FighterShotC && owner_action != FighterShot6C &&
                     owner_action != FighterAirShotC && owner_action != FighterAirShot6C) {
-                    work_short_0 = 2;
+                    state_0 = 2;
                     return;
                 }
                 MOVE();
                 spawn_params[SpawnParamSpeed] -= 3.0;
                 if (spawn_params[SpawnParamSpeed] < 0.0) {
                     spawn_params[SpawnParamSpeed] = 0;
-                    work_short_0 = 1;
+                    state_0 = 1;
                     for (float n = 0; n < 10.0f; n += 1.0) {
                         shot_c_params_2[3] = n*36.0+18.0;
                         shot_c_params_2[0] = lookup_orientation_sine_quantized_abs(shot_c_params_2[3])*10.0;
@@ -283,11 +283,11 @@ void TenshiObject::update_action()
                 position_x = owner_character->position_x+offset_0;
                 position_y = owner_character->position_y+offset_1;
             }
-            if (work_short_0 == 1) {
+            if (state_0 == 1) {
                 short owner_action = owner_character->current_action;
                 if (owner_action != FighterShotC && owner_action != FighterShot6C &&
                     owner_action != FighterAirShotC && owner_action != FighterAirShot6C) {
-                    work_short_0 = 2;
+                    state_0 = 2;
                     return;
                 }
                 position_x = owner_character->position_x+offset_0;
@@ -298,9 +298,9 @@ void TenshiObject::update_action()
                      owner_character->current_action == FighterAirShotC ||
                      owner_character->current_action == FighterAirShot6C) &&
                     owner_character->sequence_index == 3)
-                    work_short_0 = 2;
+                    state_0 = 2;
             }
-            if (work_short_0 == 2) {
+            if (state_0 == 2) {
                 velocity_y = velocity_x = 0;
                 FADE(10, 10);
             }
@@ -802,18 +802,18 @@ void TenshiObject::update_action()
             }
             break;
         case 3:
-            if (work_short_0 == 0) {
+            if (state_0 == 0) {
                 if (owner_character->current_action != TenshiSkillHisouNoIkou &&
                     owner_character->current_action != TenshiSkillHisouNoIkou + SkillStrong) {
                     emit_repeated_effects_for_owner_state(0, 3, 5);
-                    work_short_0 = 2;
+                    state_0 = 2;
                     return;
                 }
                 MOVE();
                 spawn_params[SpawnParamSpeed] -= 3.0;
                 if (spawn_params[SpawnParamSpeed] < 0.0) {
                     spawn_params[SpawnParamSpeed] = 0;
-                    work_short_0 = 1;
+                    state_0 = 1;
                     return;
                 }
                 offset_0 += facing*velocity_x;
@@ -821,11 +821,11 @@ void TenshiObject::update_action()
                 position_x = owner_character->position_x+offset_0;
                 position_y = owner_character->position_y+offset_1;
             }
-            if (work_short_0 == 1) {
+            if (state_0 == 1) {
                 if (owner_character->current_action != TenshiSkillHisouNoIkou &&
                     owner_character->current_action != TenshiSkillHisouNoIkou + SkillStrong) {
                     emit_repeated_effects_for_owner_state(0, 3, 5);
-                    work_short_0 = 2;
+                    state_0 = 2;
                     return;
                 }
                 position_x = owner_character->position_x+offset_0;
@@ -883,7 +883,7 @@ void TenshiObject::update_action()
                     owner_character->dispatch_character_wave_handle(13);
                 }
             }
-            if (work_short_0 == 2) FADE(10, 10);
+            if (state_0 == 2) FADE(10, 10);
             break;
         }
         if (advance_frame_and_dispatch()) {
@@ -1827,8 +1827,8 @@ void TenshiObject::update_action()
     case TenshiStoryObjectSkyStone:
         switch (sequence_index) {
         case 0:
-            if (count_2 < 3 && owner_character->attack_state.health <= 0) work_short_0 = 3;
-            if (work_short_0 == 0) {
+            if (count_2 < 3 && owner_character->attack_state.health <= 0) state_0 = 3;
+            if (state_0 == 0) {
                 if (color_alpha > 215) color_alpha = 255;
                 else color_alpha += 40;
                 if (scale_x < 1.0) {
@@ -1847,10 +1847,10 @@ void TenshiObject::update_action()
                     owner_character->dispatch_character_wave_handle(11);
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
-                    work_short_0 = 1;
+                    state_0 = 1;
                 }
             }
-            if (work_short_0 == 1) {
+            if (state_0 == 1) {
                 if (velocity_x > 0.0 && (position_x > 1220.0f || position_x < 60.0)) {
                     velocity_y = velocity_x;
                     velocity_x = 0;
@@ -1873,12 +1873,12 @@ void TenshiObject::update_action()
                     }
                 } else attack_state.remaining_hits = 0;
                 if (velocity_x <= 0.0 && velocity_y <= 0.0 && ++count_1 >= 45) {
-                    work_short_0 = 2;
+                    state_0 = 2;
                     count_1 = 0;
                 }
                 STEP();
             }
-            if (work_short_0 == 2) {
+            if (state_0 == 2) {
                 // Native selector-zero/default paths leave the burst controls uninitialized.
                 // 653294..6532A7 reloads interval/limit from a scratch home without a source initialization.
                 float burst_count;
@@ -1920,22 +1920,22 @@ void TenshiObject::update_action()
                     owner_character->dispatch_character_wave_handle(1);
                     ++count_2;
                 }
-                if (sequence_time >= lifetime) work_short_0 = 3;
+                if (sequence_time >= lifetime) state_0 = 3;
             }
-            if (work_short_0 == 3) {
+            if (state_0 == 3) {
                 scale_x *= AS_DOUBLE(0.95f);
                 scale_y += AS_DOUBLE(0.1f);
                 FADE(10, 10);
             }
             break;
         case 1:
-            if (work_short_0 == 0) {
+            if (state_0 == 0) {
                 if (OUTSIDE(1380.0f, -100.0, 1000.0, -200.0)) {
                     retire();
                     return;
                 }
                 if (attack_state.collision_result != 0 || owner_character->attack_state.health <= 0) {
-                    work_short_0 = 1;
+                    state_0 = 1;
                     SCALE(2);
                 }
                 STEP();

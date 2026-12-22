@@ -107,13 +107,13 @@ void TenshiObject::finalize_action() {
             float scale = random_float(20) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.75);
             MOVE();
-            work_float_1 = random_float(20) - 10.0;
+            spin_1 = random_float(20) - 10.0;
         }
         if (sequence_index == 5) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
         }
         if (sequence_index == 6)
             attack_state.remaining_hits = 1;
@@ -126,13 +126,13 @@ void TenshiObject::finalize_action() {
             float scale = random_float(20) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.75);
             MOVE();
-            work_float_1 = random_float(20) - 10.0;
+            spin_1 = random_float(20) - 10.0;
         }
         if (sequence_index == 5) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
         }
         if (sequence_index == 6)
             attack_state.remaining_hits = 1;
@@ -155,13 +155,13 @@ void TenshiObject::finalize_action() {
             float scale = random_float(20) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.75);
             MOVE();
-            work_float_1 = random_float(20) - 10.0;
+            spin_1 = random_float(20) - 10.0;
         }
         if (sequence_index == 4) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
         }
         return;
     case Tenshi::SKILL_ORBITER:
@@ -171,13 +171,13 @@ void TenshiObject::finalize_action() {
             color_alpha = 0;
             work_float_0 = 0.25f;
             attack_state.remaining_hits = 1;
-            work_float_1 = 100;
+            spin_1 = 100;
         }
         if (sequence_index == 3 || sequence_index == 4) {
             float scale = random_float(20) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.75);
             MOVE();
-            work_float_1 = random_float(20) - 10.0;
+            spin_1 = random_float(20) - 10.0;
         }
         return;
     case TenshiObjectHisouNoIkou: {
@@ -185,7 +185,7 @@ void TenshiObject::finalize_action() {
         attack_state.skill_index = 2;
         SELECT();
         if (sequence_index == 1) {
-            work_float_3 = 1;
+            scale_3 = 1;
             scale_x = 32;
             payload[0] = 0;
             payload[1] = 0;
@@ -215,7 +215,7 @@ void TenshiObject::finalize_action() {
         }
         if (sequence_index == 5) {
             scale_x = 32;
-            work_float_3 = 2;
+            scale_3 = 2;
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 4;
@@ -235,14 +235,14 @@ void TenshiObject::finalize_action() {
         SELECT();
         if (sequence_index == 1) {
             attack_state.remaining_hits = 1;
-            work_float_1 = 15;
+            spin_1 = 15;
             color_alpha = 0;
         }
         if (sequence_index == 4 || sequence_index == 5 || sequence_index == 6) {
             float scale = random_float(20) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.75);
             MOVE();
-            work_float_1 = random_float(20) - 10.0;
+            spin_1 = random_float(20) - 10.0;
         }
         if (sequence_index == 7)
             attack_state.remaining_hits = 1;
@@ -260,23 +260,23 @@ void TenshiObject::finalize_action() {
     case TenshiObjectHisouNoKenB:
         SELECT();
         if (sequence_index == 0)
-            work_float_0 = spawn_params[0];
+            angle_0 = spawn_params[0];
         if (sequence_index == 1) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
         }
         if (sequence_index == 2) {
             scale_x = 0;
             scale_y = 0;
-            work_float_0 = 1;
+            angle_0 = 1;
         }
         if (sequence_index == 3) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
         }
         return;
     case TenshiObjectFujouDojouNoKen:
@@ -297,13 +297,13 @@ void TenshiObject::finalize_action() {
             float scale = random_float(20) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.75);
             MOVE();
-            work_float_1 = random_float(20) - 10.0;
+            spin_1 = random_float(20) - 10.0;
         }
         if (sequence_index == 5) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
         }
         if (sequence_index == 6)
             attack_state.remaining_hits = 1;
@@ -320,14 +320,14 @@ void TenshiObject::finalize_action() {
         SELECT();
         if (sequence_index == 1) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
         }
         if (sequence_index == 2) {
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 1.0);
             rotation_z = random_float(360);
-            work_float_0 = random_float(10) - 5.0;
+            spin_0 = random_float(10) - 5.0;
         }
         return;
     case TenshiObjectSenyuuKourakuNoKen:
@@ -337,13 +337,13 @@ void TenshiObject::finalize_action() {
             float scale = random_float(20) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.75);
             MOVE();
-            work_float_1 = random_float(20) - 10.0;
+            spin_1 = random_float(20) - 10.0;
         }
         if (sequence_index == 5) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
         }
         if (sequence_index == 6 || sequence_index == 7)
             attack_state.remaining_hits = 1;
@@ -355,18 +355,18 @@ void TenshiObject::finalize_action() {
             rotation_z = spawn_params[SpawnParamHeading];
         }
         if (sequence_index == 1)
-            work_float_0 = 0.4f;
+            growth_0 = 0.4f;
         if (sequence_index == 2) {
             float scale = random_float(40) * static_cast<double>(0.01f);
-            work_float_0 = scale + static_cast<double>(0.2f);
+            growth_0 = scale + static_cast<double>(0.2f);
         }
         if (sequence_index == 3) {
             ignores_time_stop = 1;
             color_alpha = 0;
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
             position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[1] * facing + owner_character->position_x;
             position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[1] + (owner_character->position_y + 100.0);
         }
@@ -374,9 +374,9 @@ void TenshiObject::finalize_action() {
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);
         if (sequence_index == 5) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
         }
         if (sequence_index == 6) {
             attack_state.remaining_hits = 10;
@@ -388,9 +388,9 @@ void TenshiObject::finalize_action() {
         }
         if (sequence_index == 8) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
         }
         return;
     case TenshiObjectKanameishiPress:
@@ -401,7 +401,7 @@ void TenshiObject::finalize_action() {
             float scale = random_float(20) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.75);
             MOVE();
-            work_float_1 = random_float(20) - 10.0;
+            spin_1 = random_float(20) - 10.0;
         }
         return;
     case TenshiObjectMunenMusou:
@@ -411,7 +411,7 @@ void TenshiObject::finalize_action() {
             float scale = random_float(20) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.75);
             MOVE();
-            work_float_1 = random_float(20) - 10.0;
+            spin_1 = random_float(20) - 10.0;
         }
         return;
     case TenshiObjectScarletWeatherRhapsody: {
@@ -422,9 +422,9 @@ void TenshiObject::finalize_action() {
             scale_y = scale_x = static_cast<float>(scale + 0.5);
             rotation_z = random_float(360);
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
         }
         if (sequence_index == 3) {
             rotation_z = spawn_params[SpawnParamHeading];
@@ -664,9 +664,9 @@ void TenshiObject::finalize_action() {
             scale_y = scale_x = static_cast<float>(scale + 0.5);
             rotation_z = random_float(360);
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
         }
         if (sequence_index == 4)
             rotation_z = -90;

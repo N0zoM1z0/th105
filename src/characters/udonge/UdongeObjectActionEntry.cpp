@@ -101,7 +101,7 @@ void UdongeObject::finalize_action()
             rotation_y = 30.0-random_float(60);
             work_float_0 = random_float(8) + 4.0;
             float const product = random_float(8)*static_cast<double>(0.01f);
-            work_float_1 = product + static_cast<double>(0.04f);
+            growth_1 = product + static_cast<double>(0.04f);
             ROUND_SCALE(100, 0.01f, 1.0);
         }
         return;
@@ -140,7 +140,7 @@ void UdongeObject::finalize_action()
             rotation_y = 30.0-random_float(60);
             work_float_0 = random_float(8) + 4.0;
             float const product = random_float(15)*static_cast<double>(0.01f);
-            work_float_1 = product + static_cast<double>(0.1f);
+            growth_1 = product + static_cast<double>(0.1f);
             ROUND_SCALE(100, 0.01f, 1.0);
         }
         return;
@@ -317,7 +317,7 @@ void UdongeObject::finalize_action()
             center_y = 80;
         }
         if (sequence_index == 5)
-            work_float_0 = 0.71f;
+            growth_0 = 0.71f;
         rotation_z = -spawn_params[SpawnParamHeading]*static_cast<signed char>(facing);
         return;
 
@@ -433,9 +433,9 @@ void UdongeObject::finalize_action()
             ROUND_SCALE(4, 0.1f, 0.8f);
             rotation_z = random_float(360);
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                angle_1 = 1;
             else
-                work_float_1 = -1;
+                angle_1 = -1;
         }
         return;
     }
@@ -471,9 +471,9 @@ void UdongeObject::finalize_action()
             ROUND_SCALE(4, 0.1f, 0.8f);
             rotation_z = random_float(360);
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                angle_1 = 1;
             else
-                work_float_1 = -1;
+                angle_1 = -1;
         }
         if (sequence_index == 9)
             attack_state.remaining_hits = 1;
@@ -506,7 +506,7 @@ void UdongeObject::finalize_action()
         case 2:
             rotation_z = random_float(360);
             SCALE(50, 0.01f, 1.0);
-            work_float_0 = random_float(20)*static_cast<double>(0.1f) - 1.0;
+            angle_0 = random_float(20)*static_cast<double>(0.1f) - 1.0;
             return;
 
         case 3:
@@ -577,7 +577,7 @@ void UdongeObject::finalize_action()
         case 10:
             SCALE(10, 0.1f, 1.0);
             rotation_z = random_float(360);
-            work_float_0 = 20.0-random_float(10);
+            angle_0 = 20.0-random_float(10);
             return;
         }
         return;
@@ -617,7 +617,7 @@ void UdongeObject::finalize_action()
             rotation_y = 30.0-random_float(60);
             work_float_0 = random_float(8) + 4.0;
             float const product = random_float(15)*static_cast<double>(0.01f);
-            work_float_1 = product + static_cast<double>(0.1f);
+            growth_1 = product + static_cast<double>(0.1f);
             ROUND_SCALE(100, 0.01f, 1.0);
         }
         if (sequence_index == 8) {

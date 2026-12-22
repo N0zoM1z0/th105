@@ -20,7 +20,7 @@ void Iku::finalize_action()
     case FighterFlight:
         reset_transform();
         velocity_x = 0;
-        work_short_3 = 0;
+        count_3 = 0;
         velocity_y = 0;
         acceleration_y = 0.6f;
         center_x = 0;
@@ -91,7 +91,7 @@ void Iku::finalize_action()
         velocity_x = 0;
         attack_state.collision_result = 0;
         velocity_y = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         attack_state.remaining_hits = 99;
         acceleration_y = 0.5f;
         return;
@@ -210,7 +210,7 @@ void Iku::finalize_action()
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         attack_state.remaining_hits = 4;
         return;
 
@@ -219,7 +219,7 @@ void Iku::finalize_action()
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         attack_state.remaining_hits = 6;
         return;
 
@@ -326,7 +326,7 @@ void Iku::finalize_action()
         work_short_3 = 0;
         work_short_4 = 0;
         work_short_1 = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         return;
 
     case IkuSpellRaikoDan:
@@ -343,7 +343,7 @@ void Iku::finalize_action()
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         attack_state.remaining_hits = 99;
         return;
 
@@ -405,7 +405,7 @@ void Iku::finalize_action()
         work_short_3 = 0;
         work_short_4 = 0;
         work_short_1 = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         return;
 
     case IkuStorySpiralDescent:
@@ -414,7 +414,7 @@ void Iku::finalize_action()
 
     case STORY_REVEAL:
         work_float_0 = 13.0f;
-        work_short_1 = 0;
+        flag_1 = 0;
         work_float_1 = 200.0f;
         work_short_0 = 0;
         return;

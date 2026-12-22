@@ -37,7 +37,7 @@ void Yukari::finalize_action()
         velocity_x = -attack_state.hit_velocity_x;
         velocity_y = attack_state.hit_velocity_y;
         acceleration_y = 0.5f;
-        work_short_0 = 7;
+        count_0 = 7;
         rotation_z = 0;
         return;
 
@@ -134,7 +134,7 @@ void Yukari::finalize_action()
         velocity_x = -10.0f;
         velocity_y = 14.0f;
         acceleration_y = 0.5f;
-        work_short_0 = 7;
+        count_0 = 7;
         rotation_z = 0;
         return;
 
@@ -142,7 +142,7 @@ void Yukari::finalize_action()
         reset_transform();
         velocity_x = 0;
         velocity_y = 0;
-        work_short_3 = 0;
+        count_3 = 0;
         acceleration_y = 0.6f;
         center_x = 0;
         center_y = 115.0f;
@@ -227,7 +227,7 @@ void Yukari::finalize_action()
 
     case FighterAirDiveAttack:
         velocity_x = 15.0f;
-        work_short_0 = 0;
+        count_0 = 0;
         acceleration_y = 0.5f;
         attack_state.collision_result = 0;
         center_x = 0;
@@ -273,8 +273,8 @@ void Yukari::finalize_action()
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_float_1 = 0;
-        work_short_0 = 0;
-        work_short_1 = 0;
+        flag_0 = 0;
+        count_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
         return;
@@ -287,7 +287,7 @@ void Yukari::finalize_action()
         work_short_3 = 0;
         work_short_2 = 0;
         work_short_1 = 0;
-        work_short_0 = 0;
+        flag_0 = 0;
         attack_state.collision_result = 0;
         work_flag_0 = 1;
         return;
@@ -300,8 +300,8 @@ void Yukari::finalize_action()
         work_short_4 = 0;
         work_short_3 = 0;
         work_short_2 = 0;
-        work_short_1 = 0;
-        work_short_0 = 0;
+        count_1 = 0;
+        flag_0 = 0;
         attack_state.collision_result = 0;
         work_flag_0 = 1;
         return;
@@ -518,8 +518,8 @@ void Yukari::finalize_action()
         return;
 
     case YukariDopplerEffectPattern:
-        work_short_0 = 0;
-        work_short_1 = 0;
+        flag_0 = 0;
+        count_1 = 0;
         work_short_2 = 0;
         zero_velocity_acceleration();
         return;

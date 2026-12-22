@@ -17,7 +17,7 @@ void Sakuya::finalize_action()
         return;
 
     case FighterFlight:
-        work_short_3 = 0;
+        count_3 = 0;
         velocity_x = 0;
         velocity_y = 0;
         acceleration_y = 0.6f;
@@ -90,7 +90,7 @@ void Sakuya::finalize_action()
 
     case FighterAirDiveAttack:
         velocity_x = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         velocity_y = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 99;
@@ -130,7 +130,7 @@ void Sakuya::finalize_action()
     case FighterDashShotB:
         velocity_x = 12.5f;
         carry_dash_momentum = 0;
-        work_short_0 = 0;
+        flag_0 = 0;
         attack_state.collision_result = 0;
         velocity_y = 0;
         attack_state.remaining_hits = 3;
@@ -147,7 +147,7 @@ void Sakuya::finalize_action()
     case FighterShotC:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_short_0 = 0;
+        count_0 = 0;
         work_float_0 = 0;
         work_short_1 = 0;
         work_short_2 = 0;
@@ -169,7 +169,7 @@ void Sakuya::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
-        work_short_4 = 0;
+        flag_4 = 0;
         return;
 
     case FighterAirShotC:
@@ -177,7 +177,7 @@ void Sakuya::finalize_action()
         attack_state.collision_result = 0;
         acceleration_y = 0;
         velocity_x *= 0.2f;
-        work_short_0 = 0;
+        count_0 = 0;
         work_short_1 = 0;
         work_short_2 = 0;
         work_flag_0 = 1;
@@ -213,7 +213,7 @@ void Sakuya::finalize_action()
         attack_state.remaining_hits = 4;
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         return;
 
     case SakuyaSkillCloseUpMagic + SkillStrong:
@@ -222,7 +222,7 @@ void Sakuya::finalize_action()
         attack_state.remaining_hits = 5;
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         return;
 
     case SakuyaSkillCloseUpMagic + SkillAirborne:
@@ -232,7 +232,7 @@ void Sakuya::finalize_action()
         attack_state.remaining_hits = 4;
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         return;
 
     case SakuyaSkillCloseUpMagic + SkillAirborneStrong:
@@ -242,7 +242,7 @@ void Sakuya::finalize_action()
         attack_state.remaining_hits = 5;
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         return;
 
     case SakuyaSkillCloseUpMagic + 4:
@@ -358,7 +358,7 @@ void Sakuya::finalize_action()
         work_short_3 = 0;
         work_short_1 = 0;
         acceleration_y = 0;
-        work_short_0 = 0;
+        count_0 = 0;
         attack_state.collision_result = 0;
         work_flag_0 = 1;
         velocity_x *= 0.2f;
@@ -379,7 +379,7 @@ void Sakuya::finalize_action()
     case FighterSkillActionLast:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
-        work_short_0 = 0;
+        count_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
@@ -448,7 +448,7 @@ void Sakuya::finalize_action()
 
     case SakuyaStopwatchPatternB:
         work_float_1 = 0;
-        work_short_0 = 0;
+        flag_0 = 0;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
         return;

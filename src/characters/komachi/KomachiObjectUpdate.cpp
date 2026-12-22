@@ -849,7 +849,7 @@ void KomachiObject::update_action() {
         switch (sequence_index) {
         case 0:
             if (owner_character->current_action != KomachiSpellFushakuShinmyou) RETIRE();
-            if (work_short_0 == 0) {
+            if (state_0 == 0) {
                 spawn_params[SpawnParamHeading] += 2.0;
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
                                  spawn_params[SpawnParamSpeed] * facing +
@@ -871,11 +871,11 @@ void KomachiObject::update_action() {
                     velocity_y -= 0.5;
                     if (velocity_y < 0.0) {
                         velocity_x = 0;
-                        work_short_0 = 1;
+                        state_0 = 1;
                     }
                 }
             }
-            if (work_short_0 == 1) {
+            if (state_0 == 1) {
                 spawn_params[SpawnParamHeading] += 2.0;
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
                                  spawn_params[SpawnParamSpeed] * facing +
@@ -889,11 +889,11 @@ void KomachiObject::update_action() {
                 else draw_layer = 1;
                 ++count_1;
                 if (count_1 >= 45) {
-                    work_short_0 = 2;
+                    state_0 = 2;
                     count_1 = 0;
                 }
             }
-            if (work_short_0 == 2) {
+            if (state_0 == 2) {
                 spawn_params[SpawnParamSpeed] -= 10.0;
                 if (spawn_params[SpawnParamSpeed] < 0.0) spawn_params[SpawnParamSpeed] = 0;
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
@@ -905,9 +905,9 @@ void KomachiObject::update_action() {
                         AS_DOUBLE(0.2f) +
                     100.0 + work_float_0;
                 draw_layer = 1;
-                if (spawn_params[SpawnParamSpeed] == 0.0) work_short_0 = 3;
+                if (spawn_params[SpawnParamSpeed] == 0.0) state_0 = 3;
             }
-            if (work_short_0 == 3) {
+            if (state_0 == 3) {
                 float dy = attack_state.opponent->position_y + 100.0 - position_y;
                 float dx = attack_state.opponent->position_x - position_x;
                 spawn_params[SpawnParamHeading] = -atan2_degrees(dy, dx * AS_DOUBLE(facing));
@@ -923,7 +923,7 @@ void KomachiObject::update_action() {
             break;
         case 1:
             if (owner_character->current_action != KomachiSpellFushakuShinmyou) RETIRE();
-            if (work_short_0 == 0) {
+            if (state_0 == 0) {
                 spawn_params[SpawnParamHeading] -= 2.0;
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
                                  spawn_params[SpawnParamSpeed] * facing +
@@ -945,11 +945,11 @@ void KomachiObject::update_action() {
                     velocity_y -= 0.5;
                     if (velocity_y < 0.0) {
                         velocity_x = 0;
-                        work_short_0 = 1;
+                        state_0 = 1;
                     }
                 }
             }
-            if (work_short_0 == 1) {
+            if (state_0 == 1) {
                 spawn_params[SpawnParamHeading] -= 2.0;
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
                                  spawn_params[SpawnParamSpeed] * facing +
@@ -963,11 +963,11 @@ void KomachiObject::update_action() {
                 else draw_layer = 1;
                 ++count_1;
                 if (count_1 >= 45) {
-                    work_short_0 = 2;
+                    state_0 = 2;
                     count_1 = 0;
                 }
             }
-            if (work_short_0 == 2) {
+            if (state_0 == 2) {
                 spawn_params[SpawnParamSpeed] -= 10.0;
                 if (spawn_params[SpawnParamSpeed] < 0.0) spawn_params[SpawnParamSpeed] = 0;
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
@@ -980,9 +980,9 @@ void KomachiObject::update_action() {
                     100.0 + work_float_0;
                 if (lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
-                if (spawn_params[SpawnParamSpeed] == 0.0) work_short_0 = 3;
+                if (spawn_params[SpawnParamSpeed] == 0.0) state_0 = 3;
             }
-            if (work_short_0 == 3) {
+            if (state_0 == 3) {
                 float dy = owner_character->position_y + 100.0 - position_y;
                 float dx = owner_character->position_x - position_x;
                 spawn_params[SpawnParamHeading] = -atan2_degrees(dy, dx * AS_DOUBLE(facing));

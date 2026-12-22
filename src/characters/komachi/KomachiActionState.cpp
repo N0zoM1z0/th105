@@ -2397,7 +2397,7 @@ case KomachiSpellFushakuShinmyou:
             }
             dispatch_character_wave_handle(55);
         }
-        if(work_short_0==1){
+        if(state_0==1){
             Character *other = peer();
             work_float_0 = static_cast<float>(other->attack_state.health);
             work_float_1 = static_cast<float>(attack_state.health);
@@ -2432,9 +2432,9 @@ case KomachiSpellFushakuShinmyou:
                 spawn_owned_object_via_manager(KomachiObjectFushakuShinmyou, position_x, position_y, ufacing(), 1,
                                                p, 3);
             }
-            dispatch_character_wave_handle(56);work_short_0=2;count_1=0;
+            dispatch_character_wave_handle(56);state_0=2;count_1=0;
         }
-        if (work_short_0 == 2 && ++count_1 >= 30) {
+        if (state_0 == 2 && ++count_1 >= 30) {
             peer()->attack_state.hit_velocity_x = 5.0f;
             peer()->attack_state.hit_velocity_y = 10.0f;
             peer()->set_action(FighterAirHitLaunched);
