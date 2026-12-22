@@ -124,11 +124,11 @@ void EffectObject::update_action()
         if (sequence_time == 0) { BURST(4,103); }
         FINISH;
     case CommonEffectGraze:
-        if (sequence_time == 0) { dispatch_indexed_event_member(37); BURST(3,101); }
+        if (sequence_time == 0) { dispatch_indexed_event_member(th105::SystemSoundGraze); BURST(3,101); }
         FINISH;
     case CommonEffectBorderCrash: {
         if (sequence_time == 0) {
-            dispatch_indexed_event_member(38); EMIT(104,1);
+            dispatch_indexed_event_member(th105::SystemSoundBorderCrash); EMIT(104,1);
             BURST(16,101); PAIRS(8); BURST(3,200); BURST(6,201);
         }
         unsigned char alpha=color_alpha;
@@ -138,7 +138,7 @@ void EffectObject::update_action()
         FINISH;
     }
     case CommonEffectCounterBanner: {
-        if (sequence_time == 0) { dispatch_indexed_event_member(25); EMIT(104,1); BURST(8,101); PAIRS(4); }
+        if (sequence_time == 0) { dispatch_indexed_event_member(th105::SystemSoundCounter); EMIT(104,1); BURST(8,101); PAIRS(4); }
         scale_x+=0.3f; scale_y+=0.3f;
         if (color_alpha<=10) KILL;
         color_alpha-=10;
@@ -151,13 +151,13 @@ void EffectObject::update_action()
         FINISH;
     }
     case CommonEffectRecover:
-        if (sequence_time==0) dispatch_indexed_event_member(43);
+        if (sequence_time==0) dispatch_indexed_event_member(th105::SystemSoundRecover);
         scale_x+=0.3f; scale_y+=0.3f;
         if (color_alpha<=20) KILL;
         color_alpha-=20; color_red-=20; color_green-=20;
         FINISH;
     case CommonEffectShockwave: {
-        if (sequence_time==0) { dispatch_indexed_event_member(45); EMIT(113,1); }
+        if (sequence_time==0) { dispatch_indexed_event_member(th105::SystemSoundShockwave); EMIT(113,1); }
         unsigned char alpha=color_alpha;
         scale_x+=0.2f; scale_y+=0.2f;
         if (alpha<=25) KILL;
@@ -165,11 +165,11 @@ void EffectObject::update_action()
         FINISH;
     }
     case CommonEffectSuperJump:
-        if (sequence_time==0) { dispatch_indexed_event_member(43); EMIT(60,-1); }
+        if (sequence_time==0) { dispatch_indexed_event_member(th105::SystemSoundRecover); EMIT(60,-1); }
         scale_x+=0.1f; scale_y+=0.15f;
         FINISH;
     case CommonEffectStoryCardDefeatBanner: {
-        if (sequence_time==0) { dispatch_indexed_event_member(50); EMIT(104,1); BURST(16,101); PAIRS(8); }
+        if (sequence_time==0) { dispatch_indexed_event_member(th105::SystemSoundStoryCardDefeat); EMIT(104,1); BURST(16,101); PAIRS(8); }
         scale_x+=0.3f; scale_y+=0.3f;
         if (color_alpha<=10) KILL;
         color_alpha-=10;
@@ -204,7 +204,7 @@ void EffectObject::update_action()
         FINISH;
     }
     case CommonEffectGuardCancel: {
-        if (sequence_time==0) dispatch_indexed_event_member(35);
+        if (sequence_time==0) dispatch_indexed_event_member(th105::SystemSoundGuardCancel);
         unsigned char alpha=color_alpha;
         scale_x+=0.3f; scale_y+=0.3f;
         if (alpha<=15) KILL;
@@ -220,7 +220,7 @@ void EffectObject::update_action()
         break;
     }
     case CommonEffectCardUse:
-        if (sequence_time==0) dispatch_indexed_event_member(54);
+        if (sequence_time==0) dispatch_indexed_event_member(th105::SystemSoundCardUse);
         if (frame_index==0) { scale_x*=0.8f; scale_y=scale_x; }
         if (frame_index==1) {
             unsigned char alpha=color_alpha;
@@ -501,7 +501,7 @@ void EffectObject::update_action()
                     if (g_weather_timer>999) g_weather_timer=999;
                 } else if (g_weather_timer>=41) g_weather_timer-=40;
                 else g_weather_timer=1;
-                dispatch_indexed_event_member(26);
+                dispatch_indexed_event_member(th105::SystemSoundWeatherOrbAbsorbed);
                 KILL;
             }
         }
@@ -526,7 +526,7 @@ void EffectObject::update_action()
                     if (g_weather_timer>999) g_weather_timer=999;
                 } else if (g_weather_timer>=6) g_weather_timer-=5;
                 else g_weather_timer=1;
-                dispatch_indexed_event_member(26);
+                dispatch_indexed_event_member(th105::SystemSoundWeatherOrbAbsorbed);
                 KILL;
             }
         }

@@ -1,6 +1,7 @@
 #include "battle/effects/EffectIds.hpp"
 #include "characters/Character.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
+#include "audio/IndexedSoundEvents.hpp"
 
 using namespace th105;
 
@@ -89,7 +90,7 @@ void EffectObject::initialize_effect_action()
         emit_effect(CommonEffectCardCrash5,position_x,position_y,static_cast<unsigned char>(facing),1);
         emit_effect(CommonEffectCardCrash5,position_x,position_y,static_cast<unsigned char>(facing),1);
         emit_effect(CommonEffectCardLevelUp,position_x,position_y,static_cast<unsigned char>(facing),1);
-        dispatch_indexed_event_member(58);
+        dispatch_indexed_event_member(th105::SystemSoundCardCrash);
         break;
     case CommonEffectCardCrash2: rotation_z = static_cast<float>(RANDOM_FLOAT(360)); velocity_y = 0.0f; break;
     case CommonEffectCardCrash3: case CommonEffectCardCrash4: case CommonEffectCardCrash5:

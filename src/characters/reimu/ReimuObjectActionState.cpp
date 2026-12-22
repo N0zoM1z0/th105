@@ -9,6 +9,7 @@
 // ReimuObject update root at 0x00496540 in the original Japanese v1.06a.
 #include <math.h>
 #include "characters/reimu/ReimuActions.hpp"
+#include "audio/IndexedSoundEvents.hpp"
 
 typedef char ReimuTimedObjectSkillOffset[offsetof(Reimu, skill_levels) + 9 == 0x60d ? 1 : -1];
 
@@ -3316,7 +3317,7 @@ advance_and_retire_on_completion:
                 spawn_unparented_related_object(
                     ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 3);
-                owner_character->dispatch_indexed_event_member(38);
+                owner_character->dispatch_indexed_event_member(th105::SystemSoundBorderCrash);
             }
             if (work_short_0 == 0) {
                 this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
@@ -3497,7 +3498,7 @@ advance_and_retire_on_completion:
                 spawn_unparented_related_object(
                     ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 3);
-                owner_character->dispatch_indexed_event_member(38);
+                owner_character->dispatch_indexed_event_member(th105::SystemSoundBorderCrash);
             }
             if (work_short_0 == 0) {
                 this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
@@ -3702,7 +3703,7 @@ advance_and_retire_on_completion:
                 spawn_unparented_related_object(
                     ReimuStoryObjectKyoukaiMikoC, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 3);
-                owner_character->dispatch_indexed_event_member(38);
+                owner_character->dispatch_indexed_event_member(th105::SystemSoundBorderCrash);
             }
             if (work_short_0 == 0) {
                 this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
@@ -3937,7 +3938,7 @@ advance_and_retire_on_completion:
                 spawn_unparented_related_object(
                     ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 3);
-                owner_character->dispatch_indexed_event_member(38);
+                owner_character->dispatch_indexed_event_member(th105::SystemSoundBorderCrash);
             }
             if (work_short_0 == 0) {
                 this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(

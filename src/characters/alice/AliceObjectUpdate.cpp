@@ -1371,7 +1371,7 @@ case AliceObjectOoedoKarakuriDoll: {
             if (dx <= 200.0 && dx >= 0.0 && target->position_y <= position_y) {
                 select_sequence(8);
                 emit_effect(CommonEffectHitA, position_x, position_y, facing, 1);
-                owner_character->dispatch_indexed_event_member(1);
+                owner_character->dispatch_indexed_event_member(th105::SystemSoundHitA);
                 velocity_x += 3.0;
                 velocity_y = 4.0f;
                 return;
