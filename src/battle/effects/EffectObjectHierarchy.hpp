@@ -57,6 +57,12 @@ public:
 
 class InfoEffectObject : public EffectObjectBase {
 public:
+    enum BannerAction {
+        RoundNumberBanner = 20,
+        FightBanner = 21,
+        CardAuraLarge = 30,
+        CardAuraSmall = 31
+    };
     enum SpiritOrbAction {
         SpiritOrbCrushed = 1,
         SpiritOrbRestored = 2

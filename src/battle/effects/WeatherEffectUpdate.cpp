@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
 #include "battle/WeatherIds.hpp"
 
@@ -16,25 +17,25 @@ float __cdecl lookup_orientation_sine_quantized_abs(float);
 
 void WeatherEffectObject::update_action()
 {
-    short category = 0;
+    short stage_weather = StageWeatherOpen;
     switch (static_cast<signed char>(g_battle_stage)) {
-    case 4: case 6: case 14: case 16: category = 1; break;
-    case 5: category = 2; break;
-    case 0: category = 0; break;
-    case 1: category = 0; break;
-    case 2: category = 0; break;
-    case 3: category = 0; break;
-    case 10: category = 0; break;
-    case 11: category = 0; break;
-    case 12: category = 0; break;
-    case 13: category = 0; break;
-    case 15: category = 0; break;
-    case 17: category = 0; break;
-    case 18: category = 0; break;
+    case 4: case 6: case 14: case 16: stage_weather = StageWeatherSheltered; break;
+    case 5: stage_weather = StageWeatherStage05; break;
+    case 0: stage_weather = StageWeatherOpen; break;
+    case 1: stage_weather = StageWeatherOpen; break;
+    case 2: stage_weather = StageWeatherOpen; break;
+    case 3: stage_weather = StageWeatherOpen; break;
+    case 10: stage_weather = StageWeatherOpen; break;
+    case 11: stage_weather = StageWeatherOpen; break;
+    case 12: stage_weather = StageWeatherOpen; break;
+    case 13: stage_weather = StageWeatherOpen; break;
+    case 15: stage_weather = StageWeatherOpen; break;
+    case 17: stage_weather = StageWeatherOpen; break;
+    case 18: stage_weather = StageWeatherOpen; break;
     }
     switch (current_action) {
-    case 1: {
-        if (g_event_runtime_state != WEATHER_SUNNY || category) retiring = 1;
+    case WeatherEffectSunny: {
+        if (g_event_runtime_state != WEATHER_SUNNY || stage_weather) retiring = 1;
         if (retiring == 1) {
         if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
@@ -44,8 +45,8 @@ void WeatherEffectObject::update_action()
         if (sequence_time >= 180) --active;
         return;
     }
-    case 2: {
-        if (g_event_runtime_state != WEATHER_SUNNY || category) retiring = 1;
+    case WeatherEffectSunny + 1: {
+        if (g_event_runtime_state != WEATHER_SUNNY || stage_weather) retiring = 1;
         if (retiring == 1) {
         if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
@@ -55,8 +56,8 @@ void WeatherEffectObject::update_action()
         if (sequence_time >= 180) --active;
         return;
     }
-    case 3: {
-        if (g_event_runtime_state != WEATHER_SUNNY || category) retiring = 1;
+    case WeatherEffectSunny + 2: {
+        if (g_event_runtime_state != WEATHER_SUNNY || stage_weather) retiring = 1;
         if (retiring == 1) {
         if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
@@ -66,8 +67,8 @@ void WeatherEffectObject::update_action()
         if (sequence_time >= 180) --active;
         return;
     }
-    case 4: {
-        if (g_event_runtime_state != WEATHER_SUNNY || category) retiring = 1;
+    case WeatherEffectSunny + 3: {
+        if (g_event_runtime_state != WEATHER_SUNNY || stage_weather) retiring = 1;
         if (retiring == 1) {
         if (color_alpha >= 20) color_alpha -= 20; else { --active; return; }
         } else color_alpha = static_cast<unsigned char>(lookup_orientation_sine(sequence_time) * 255.0);
@@ -76,8 +77,8 @@ void WeatherEffectObject::update_action()
         if (sequence_time >= 180) --active;
         return;
     }
-    case 5: {
-        if (g_event_runtime_state != WEATHER_SUNNY || category) retiring = 1;
+    case WeatherEffectSunny + 4: {
+        if (g_event_runtime_state != WEATHER_SUNNY || stage_weather) retiring = 1;
         if (retiring == 1) {
         if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
@@ -85,8 +86,8 @@ void WeatherEffectObject::update_action()
         else color_alpha = 255;
         return;
     }
-    case 11: {
-        if (g_event_runtime_state != WEATHER_DRIZZLE || category) retiring = 1;
+    case WeatherEffectDrizzle: {
+        if (g_event_runtime_state != WEATHER_DRIZZLE || stage_weather) retiring = 1;
         if (retiring == 1) {
         if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
@@ -107,8 +108,8 @@ void WeatherEffectObject::update_action()
         }
         return;
     }
-    case 41: {
-        if (g_event_runtime_state != WEATHER_HAIL || category) retiring = 1;
+    case WeatherEffectHail: {
+        if (g_event_runtime_state != WEATHER_HAIL || stage_weather) retiring = 1;
         if (retiring == 1) {
         if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
@@ -137,8 +138,8 @@ void WeatherEffectObject::update_action()
         if (advance_frame_and_dispatch()) --active;
         return;
     }
-    case 42: {
-        if (g_event_runtime_state != WEATHER_HAIL || category) retiring = 1;
+    case WeatherEffectHail + 1: {
+        if (g_event_runtime_state != WEATHER_HAIL || stage_weather) retiring = 1;
         if (retiring == 1) {
         if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
@@ -167,8 +168,8 @@ void WeatherEffectObject::update_action()
         if (advance_frame_and_dispatch()) --active;
         return;
     }
-    case 61: {
-        if (g_event_runtime_state != WEATHER_HEAVY_FOG || category) retiring = 1;
+    case WeatherEffectHeavyFog: {
+        if (g_event_runtime_state != WEATHER_HEAVY_FOG || stage_weather) retiring = 1;
         if (retiring == 1) {
         if (color_alpha < 10) { --active; return; }
         color_alpha -= 10;
@@ -179,8 +180,8 @@ void WeatherEffectObject::update_action()
         if (advance_frame_and_dispatch()) --active;
         return;
     }
-    case 62: case 63: {
-        if (g_event_runtime_state != WEATHER_HEAVY_FOG || category) retiring = 1;
+    case WeatherEffectHeavyFog + 1: case WeatherEffectHeavyFog + 2: {
+        if (g_event_runtime_state != WEATHER_HEAVY_FOG || stage_weather) retiring = 1;
         if (retiring == 1 || sequence_time > 180) {
         if (color_alpha >= 3) color_alpha -= 3; else { --active; return; }
         } else if (color_alpha <= 125) color_alpha += 3;
@@ -189,8 +190,8 @@ void WeatherEffectObject::update_action()
         if (advance_frame_and_dispatch()) --active;
         return;
     }
-    case 71: {
-        if (g_event_runtime_state != WEATHER_SNOW || category) retiring = 1;
+    case WeatherEffectSnow: {
+        if (g_event_runtime_state != WEATHER_SNOW || stage_weather) retiring = 1;
         if (retiring == 1 || sequence_time > 240) {
         if (color_alpha >= 3) color_alpha -= 3; else { --active; return; }
         } else if (color_alpha <= 252) color_alpha += 3;
@@ -202,9 +203,9 @@ void WeatherEffectObject::update_action()
         if (advance_frame_and_dispatch()) --active;
         return;
     }
-    case 72: {
+    case WeatherEffectSnow + 1: {
         rotation_z = static_cast<float>(rotation_z + 1.0);
-        if (g_event_runtime_state != WEATHER_SNOW || category) retiring = 1;
+        if (g_event_runtime_state != WEATHER_SNOW || stage_weather) retiring = 1;
         if (retiring == 1 || sequence_time > 240) {
         if (color_alpha >= 3) color_alpha -= 3; else { --active; return; }
         } else if (color_alpha <= 252) color_alpha += 3;
@@ -216,8 +217,8 @@ void WeatherEffectObject::update_action()
         if (advance_frame_and_dispatch()) --active;
         return;
     }
-    case 81: {
-        if (g_event_runtime_state != WEATHER_SUNSHOWER || category) retiring = 1;
+    case WeatherEffectSunshower: {
+        if (g_event_runtime_state != WEATHER_SUNSHOWER || stage_weather) retiring = 1;
         if (retiring == 1) {
         if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
@@ -226,8 +227,8 @@ void WeatherEffectObject::update_action()
         if (advance_frame_and_dispatch()) --active;
         return;
     }
-    case 82: {
-        if (g_event_runtime_state != WEATHER_SUNSHOWER || category) retiring = 1;
+    case WeatherEffectSunshower + 1: {
+        if (g_event_runtime_state != WEATHER_SUNSHOWER || stage_weather) retiring = 1;
         if (retiring == 1) {
         if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
@@ -237,8 +238,8 @@ void WeatherEffectObject::update_action()
         if (sequence_time >= 180) --active;
         return;
     }
-    case 83: {
-        if (g_event_runtime_state != WEATHER_SUNSHOWER || category) retiring = 1;
+    case WeatherEffectSunshower + 2: {
+        if (g_event_runtime_state != WEATHER_SUNSHOWER || stage_weather) retiring = 1;
         if (retiring == 1) {
         if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
@@ -248,8 +249,8 @@ void WeatherEffectObject::update_action()
         if (sequence_time >= 180) --active;
         return;
     }
-    case 84: {
-        if (g_event_runtime_state != WEATHER_SUNSHOWER || category) retiring = 1;
+    case WeatherEffectSunshower + 3: {
+        if (g_event_runtime_state != WEATHER_SUNSHOWER || stage_weather) retiring = 1;
         if (retiring == 1) {
         if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
@@ -259,8 +260,8 @@ void WeatherEffectObject::update_action()
         if (sequence_time >= 180) --active;
         return;
     }
-    case 85: {
-        if (g_event_runtime_state != WEATHER_SUNSHOWER || category) retiring = 1;
+    case WeatherEffectSunshower + 4: {
+        if (g_event_runtime_state != WEATHER_SUNSHOWER || stage_weather) retiring = 1;
         if (retiring == 1) {
         if (color_alpha >= 20) color_alpha -= 20; else { --active; return; }
         } else color_alpha = static_cast<unsigned char>(lookup_orientation_sine(sequence_time) * 255.0);
@@ -269,8 +270,8 @@ void WeatherEffectObject::update_action()
         if (sequence_time >= 180) --active;
         return;
     }
-    case 86: {
-        if (g_event_runtime_state != WEATHER_SUNSHOWER || category) retiring = 1;
+    case WeatherEffectSunshower + 5: {
+        if (g_event_runtime_state != WEATHER_SUNSHOWER || stage_weather) retiring = 1;
         if (retiring == 1) {
         if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
@@ -278,8 +279,8 @@ void WeatherEffectObject::update_action()
         else color_alpha = 255;
         return;
     }
-    case 91: {
-        if (g_event_runtime_state != WEATHER_SPRINKLE || category) retiring = 1;
+    case WeatherEffectSprinkle: {
+        if (g_event_runtime_state != WEATHER_SPRINKLE || stage_weather) retiring = 1;
         if (retiring == 1) {
         if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
@@ -297,8 +298,8 @@ void WeatherEffectObject::update_action()
         }
         return;
     }
-    case 101: {
-        if (g_event_runtime_state != WEATHER_FIRST_HIT_BOOST || category) retiring = 1;
+    case WeatherEffectFirstHitBoost: {
+        if (g_event_runtime_state != WEATHER_FIRST_HIT_BOOST || stage_weather) retiring = 1;
         if (retiring == 1) {
         if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
@@ -308,8 +309,8 @@ void WeatherEffectObject::update_action()
         set_sprite_uv_size(drift, 0.0f);
         return;
     }
-    case 111: {
-        if (g_event_runtime_state != WEATHER_WIND_AND_RAIN || category) retiring = 1;
+    case WeatherEffectWindAndRain: {
+        if (g_event_runtime_state != WEATHER_WIND_AND_RAIN || stage_weather) retiring = 1;
         if (retiring == 1) {
         if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
@@ -329,15 +330,15 @@ void WeatherEffectObject::update_action()
         }
         return;
     }
-    case 121: {
+    case WeatherEffectMountainVapor: {
         set_velocity_polar(-10.0f,100.0f);
         if (position_x > 1880.0) { --active; return; }
         position_x = velocity_x + position_x;
         position_y = velocity_y + position_y;
         return;
     }
-    case 131: {
-        if (g_event_runtime_state != WEATHER_RIVER_MIST || category) retiring = 1;
+    case WeatherEffectRiverMist: {
+        if (g_event_runtime_state != WEATHER_RIVER_MIST || stage_weather) retiring = 1;
         if (retiring == 1) {
         if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
@@ -347,8 +348,8 @@ void WeatherEffectObject::update_action()
         set_sprite_uv_size(drift, 0.0f);
         return;
     }
-    case 132: {
-        if (g_event_runtime_state != WEATHER_RIVER_MIST || category) retiring = 1;
+    case WeatherEffectRiverMist + 1: {
+        if (g_event_runtime_state != WEATHER_RIVER_MIST || stage_weather) retiring = 1;
         if (retiring == 1 || sequence_time > 180) {
         if (color_alpha >= 3) color_alpha -= 3; else { --active; return; }
         } else if (color_alpha <= 252) color_alpha += 3;
@@ -357,8 +358,8 @@ void WeatherEffectObject::update_action()
         if (advance_frame_and_dispatch()) --active;
         return;
     }
-    case 141: {
-        if (g_event_runtime_state != WEATHER_TYPHOON || category) retiring = 1;
+    case WeatherEffectTyphoon: {
+        if (g_event_runtime_state != WEATHER_TYPHOON || stage_weather) retiring = 1;
         if (retiring == 1) {
         if (color_alpha < 20) { --active; return; }
         color_alpha -= 20;
@@ -378,7 +379,7 @@ void WeatherEffectObject::update_action()
         }
         return;
     }
-    case 151: {
+    case WeatherEffectStage05: {
         if (spawn_weather != g_event_runtime_state ||
             (g_event_runtime_state != WEATHER_RANDOM && g_battle_stage != 5) ||
             (g_event_runtime_state == WEATHER_NONE && g_battle_stage == 5) ||
@@ -392,7 +393,7 @@ void WeatherEffectObject::update_action()
         if (advance_frame_and_dispatch()) --active;
         return;
     }
-    case 152: {
+    case WeatherEffectStage05 + 1: {
         if ((g_event_runtime_state != WEATHER_RANDOM && g_battle_stage != 5) ||
             (g_event_runtime_state == WEATHER_NONE && g_battle_stage == 5) ||
             g_event_runtime_state == WEATHER_TENSHI_FINALE)
@@ -407,7 +408,7 @@ void WeatherEffectObject::update_action()
         if (sequence_time >= 180) --active;
         return;
     }
-    case 153: {
+    case WeatherEffectStage05 + 2: {
         if ((g_event_runtime_state != WEATHER_RANDOM && g_battle_stage != 5) ||
             (g_event_runtime_state == WEATHER_NONE && g_battle_stage == 5) ||
             g_event_runtime_state == WEATHER_TENSHI_FINALE)
@@ -422,7 +423,7 @@ void WeatherEffectObject::update_action()
         if (sequence_time >= 180) --active;
         return;
     }
-    case 154: {
+    case WeatherEffectStage05 + 3: {
         if ((g_event_runtime_state != WEATHER_RANDOM && g_battle_stage != 5) ||
             (g_event_runtime_state == WEATHER_NONE && g_battle_stage == 5) ||
             g_event_runtime_state == WEATHER_TENSHI_FINALE)
@@ -437,7 +438,7 @@ void WeatherEffectObject::update_action()
         if (sequence_time >= 180) --active;
         return;
     }
-    case 155: {
+    case WeatherEffectStage05 + 4: {
         if ((g_event_runtime_state != WEATHER_RANDOM && g_battle_stage != 5) ||
             (g_event_runtime_state == WEATHER_NONE && g_battle_stage == 5) ||
             g_event_runtime_state == WEATHER_TENSHI_FINALE)

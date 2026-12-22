@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
@@ -389,7 +390,7 @@ void Youmu::update_action()
         if ( !(sequence_time % 5) )
         {
             emit_effect(
-                124,
+                CommonEffectDashLineAlternate,
                 (position_x + 50.0) - (float)(mt19937_next_u32() % 0x64),
                 (float)(mt19937_next_u32() % 0xC8) + position_y,
                 facing,
@@ -413,8 +414,8 @@ void Youmu::update_action()
         if ( sequence_entry(1) )
         {
             velocity_x = 15.0;
-            emit_effect(125, position_x + 30 * facing, position_y + 80.0, facing, 1);
-            emit_effect(126, position_x, position_y + 80.0, facing, 1);
+            emit_effect(CommonEffectDashRing, position_x + 30 * facing, position_y + 80.0, facing, 1);
+            emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, facing, 1);
             dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
@@ -425,7 +426,7 @@ void Youmu::update_action()
             velocity_x = 0.0;
         if ( !(sequence_time % 5) )
         {
-            emit_effect(124,
+            emit_effect(CommonEffectDashLineAlternate,
                 (position_x + 50.0) - (float)(mt19937_next_u32() % 100U),
                 (float)(mt19937_next_u32() % 200U) + position_y,
                 (unsigned char)-facing, 1);
@@ -439,8 +440,8 @@ void Youmu::update_action()
         if ( !frame_timer && frame_index == 1 )
         {
             velocity_x = -25.0;
-            emit_effect(125, position_x, (position_y + 80.0), (unsigned char)-facing, 1);
-            emit_effect(126, position_x, (position_y + 80.0), (unsigned char)-facing, 1);
+            emit_effect(CommonEffectDashRing, position_x, (position_y + 80.0), (unsigned char)-facing, 1);
+            emit_effect(CommonEffectDashBurst, position_x, (position_y + 80.0), (unsigned char)-facing, 1);
             dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
@@ -456,7 +457,7 @@ void Youmu::update_action()
         if ( (sequence_index == 1 || sequence_index == 2) && !(sequence_time % 5) )
         {
             emit_effect(
-                124,
+                CommonEffectDashLineAlternate,
                 (position_x + 50.0) - (float)(mt19937_next_u32() % 0x64),
                 (float)(mt19937_next_u32() % 0xC8) + position_y,
                 facing,
@@ -468,8 +469,8 @@ void Youmu::update_action()
             velocity_x = 10.0;
             velocity_y = 5.0;
             acceleration_y = 0.5;
-            emit_effect(125, position_x + 80 * facing, position_y + 110.0, facing, 1);
-            emit_effect(126, position_x, position_y + 110.0, facing, 1);
+            emit_effect(CommonEffectDashRing, position_x + 80 * facing, position_y + 110.0, facing, 1);
+            emit_effect(CommonEffectDashBurst, position_x, position_y + 110.0, facing, 1);
             dispatch_indexed_event_member(SystemSoundDash);
         }
         if ( sequence_entry(2) )
@@ -489,7 +490,7 @@ void Youmu::update_action()
         if ( sequence_index < 3 && !(sequence_time % 5) )
         {
             emit_effect(
-                124,
+                CommonEffectDashLineAlternate,
                 (position_x + 50.0) - (float)(mt19937_next_u32() % 0x64),
                 (float)(mt19937_next_u32() % 0xC8) + position_y,
                 (unsigned char)-facing,
@@ -503,8 +504,8 @@ void Youmu::update_action()
                 velocity_x = -10.0;
                 velocity_y = 5.0;
                 acceleration_y = 0.5;
-                emit_effect(125, position_x, (position_y + 120.0), (unsigned char)-facing, 1);
-                emit_effect(126, position_x, (position_y + 120.0), (unsigned char)-facing, 1);
+                emit_effect(CommonEffectDashRing, position_x, (position_y + 120.0), (unsigned char)-facing, 1);
+                emit_effect(CommonEffectDashBurst, position_x, (position_y + 120.0), (unsigned char)-facing, 1);
                 dispatch_indexed_event_member(SystemSoundDash);
             }
             if ( sequence_entry(2) )
@@ -559,7 +560,7 @@ void Youmu::update_action()
         velocity_y = 23.0f;
         acceleration_y = 0.75f;
         carry_dash_momentum = 0;
-        emit_effect(63, position_x, position_y, facing, 1);
+        emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
         return;
     case FighterHighJumpForward:
         if ( !sequence_index )
@@ -593,7 +594,7 @@ void Youmu::update_action()
         velocity_y = 17.5f;
         acceleration_y = 0.8f;
         carry_dash_momentum = 0;
-        emit_effect(63, position_x, position_y, facing, 1);
+        emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
         return;
     case FighterHighJumpBack:
         if ( !sequence_index )
@@ -629,7 +630,7 @@ void Youmu::update_action()
             acceleration_y = 0.8f;
             {
                 carry_dash_momentum = 0;
-                emit_effect(63, position_x, position_y, facing, 1);
+                emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
                 return;
             }
         }
@@ -667,7 +668,7 @@ void Youmu::update_action()
             acceleration_y = 0.75f;
             {
                 carry_dash_momentum = 0;
-                emit_effect(63, position_x, position_y, facing, 1);
+                emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
                 return;
             }
         }
@@ -705,7 +706,7 @@ void Youmu::update_action()
         acceleration_y = 0.8f;
         {
             carry_dash_momentum = 0;
-            emit_effect(63, position_x, position_y, facing, 1);
+            emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
             return;
         }
     case FighterFlight: {
@@ -756,7 +757,7 @@ void Youmu::update_action()
                 if (velocity_x < 0.0 && sequence_index == 2) select_sequence(4);
                 if (velocity_x >= 0.0 && sequence_index == 4) select_sequence(2);
                 if (sequence_time % 5 == 1) {
-                    emit_effect(125,
+                    emit_effect(CommonEffectDashRing,
                         lookup_orientation_cosine_quantized_abs(work_float_1) * 100.0 * facing + position_x,
                         lookup_orientation_sine_quantized_abs(work_float_1) * 100.0 + position_y + 100.0,
                         facing, 1);
@@ -858,7 +859,7 @@ void Youmu::update_action()
             velocity_y = 23.0;
             acceleration_y = 0.75;
             carry_dash_momentum = 0;
-            emit_effect(63, position_x, position_y, facing, 1);
+            emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
         }
         return;
     case FighterBorderEscapeJumpBack:
@@ -895,7 +896,7 @@ void Youmu::update_action()
             acceleration_y = 0.8f;
             {
                 carry_dash_momentum = 0;
-                emit_effect(63, position_x, position_y, facing, 1);
+                emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
                 return;
             }
         }
@@ -908,7 +909,7 @@ void Youmu::update_action()
             if ( !(sequence_time % 5) )
             {
                 emit_effect(
-                    124,
+                    CommonEffectDashLineAlternate,
                     (position_x + 50.0) - (float)(mt19937_next_u32() % 0x64),
                     (float)(mt19937_next_u32() % 0xC8) + position_y,
                     facing,
@@ -926,8 +927,8 @@ void Youmu::update_action()
         if ( sequence_entry(1) )
         {
             velocity_x = 7.5;
-            emit_effect(125, position_x + 30 * facing, position_y + 80.0, facing, 1);
-            emit_effect(126, position_x, position_y + 80.0, facing, 1);
+            emit_effect(CommonEffectDashRing, position_x + 30 * facing, position_y + 80.0, facing, 1);
+            emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, facing, 1);
             dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
@@ -945,7 +946,7 @@ void Youmu::update_action()
         if ( !(unsigned char)is_y_at_or_below_stage_surface(this) && !(sequence_time % 5) )
         {
             emit_effect(
-                124,
+                CommonEffectDashLineAlternate,
                 (position_x + 50.0) - (float)(mt19937_next_u32() % 0x64),
                 (float)(mt19937_next_u32() % 0xC8) + position_y,
                 (unsigned char)-facing,
@@ -969,8 +970,8 @@ void Youmu::update_action()
             velocity_x = -15.0;
             velocity_y = 5.0;
             acceleration_y = 0.75;
-            emit_effect(125, position_x, (position_y + 80.0), (unsigned char)-facing, 1);
-            emit_effect(126, position_x, (position_y + 80.0), (unsigned char)-facing, 1);
+            emit_effect(CommonEffectDashRing, position_x, (position_y + 80.0), (unsigned char)-facing, 1);
+            emit_effect(CommonEffectDashBurst, position_x, (position_y + 80.0), (unsigned char)-facing, 1);
             dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
@@ -988,7 +989,7 @@ void Youmu::update_action()
             if ( (sequence_index == 1 || sequence_index == 2) && !(sequence_time % 5) )
             {
                 emit_effect(
-                    124,
+                    CommonEffectDashLineAlternate,
                     (position_x + 50.0) - (float)(mt19937_next_u32() % 0x64),
                     (float)(mt19937_next_u32() % 0xC8) + position_y,
                     facing,
@@ -1002,8 +1003,8 @@ void Youmu::update_action()
                 velocity_x = 10.0;
                 velocity_y = 5.0;
                 acceleration_y = 0.5;
-                emit_effect(125, position_x + 80 * facing, position_y + 110.0, facing, 1);
-                emit_effect(126, position_x, position_y + 110.0, facing, 1);
+                emit_effect(CommonEffectDashRing, position_x + 80 * facing, position_y + 110.0, facing, 1);
+                emit_effect(CommonEffectDashBurst, position_x, position_y + 110.0, facing, 1);
                 dispatch_indexed_event_member(SystemSoundDash);
             }
             if ( sequence_entry(2) )
@@ -1019,7 +1020,7 @@ void Youmu::update_action()
             if ( sequence_index < 3 && !(sequence_time % 5) )
             {
                 emit_effect(
-                    124,
+                    CommonEffectDashLineAlternate,
                     (position_x + 50.0) - (float)(mt19937_next_u32() % 0x64),
                     (float)(mt19937_next_u32() % 0xC8) + position_y,
                     (unsigned char)-facing,
@@ -1034,8 +1035,8 @@ void Youmu::update_action()
                     velocity_x = -10.0;
                     velocity_y = 5.0;
                     acceleration_y = 0.5;
-                    emit_effect(125, position_x, (position_y + 120.0), (unsigned char)-facing, 1);
-                    emit_effect(126, position_x, (position_y + 120.0), (unsigned char)-facing, 1);
+                    emit_effect(CommonEffectDashRing, position_x, (position_y + 120.0), (unsigned char)-facing, 1);
+                    emit_effect(CommonEffectDashBurst, position_x, (position_y + 120.0), (unsigned char)-facing, 1);
                     dispatch_indexed_event_member(SystemSoundDash);
                 }
                 if ( sequence_entry(2) )
@@ -1137,7 +1138,7 @@ void Youmu::update_action()
                 if ( work_flag_0 == 1 )
                 {
                     next_sequence_block();
-                    emit_effect(62, position_x + 70 * facing, position_y + 106.0, facing, 1);
+                    emit_effect(CommonEffectShockwave, position_x + 70 * facing, position_y + 106.0, facing, 1);
                 }
                 else
                 {
@@ -1242,7 +1243,7 @@ void Youmu::update_action()
                 if ( work_flag_0 == 1 )
                 {
                     next_sequence_block();
-                    emit_effect(62, (position_x - 95 * facing), position_y + 118.0, facing, 1);
+                    emit_effect(CommonEffectShockwave, (position_x - 95 * facing), position_y + 118.0, facing, 1);
                 }
                 else
                 {
@@ -2018,7 +2019,7 @@ void Youmu::update_action()
                                        position_y + 150.0, facing, 1, &single_param, 1);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(3);
-        emit_effect(127,
+        emit_effect(CommonEffectSmokeB,
             position_x,
             position_y,
             facing,
@@ -2038,7 +2039,7 @@ void Youmu::update_action()
                                        (position_y + 150.0), facing, 1, &second_single_param, 1);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(3);
-        emit_effect(127,
+        emit_effect(CommonEffectSmokeB,
             position_x,
             position_y,
             facing,
@@ -2061,7 +2062,7 @@ void Youmu::update_action()
         spawn_owned_object_via_manager(YoumuObjectKekkaFuzaZan, position_x + 80 * facing, position_y, facing, 1, object815_params, 3);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(7);
-        emit_effect(127,
+        emit_effect(CommonEffectSmokeB,
             position_x,
             position_y,
             facing,
@@ -2085,7 +2086,7 @@ void Youmu::update_action()
                                        position_y, facing, 1, second_object815_params, 3);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(7);
-        emit_effect(127,
+        emit_effect(CommonEffectSmokeB,
             position_x,
             position_y,
             facing,
@@ -2167,7 +2168,7 @@ void Youmu::update_action()
             velocity_x = 15.0;
             velocity_y = 15.0;
             acceleration_y = 0.75;
-            emit_effect(127,
+            emit_effect(CommonEffectSmokeB,
                 position_x,
                 position_y,
                 facing,
@@ -2189,7 +2190,7 @@ void Youmu::update_action()
             consume_spirit(200, 120);
             charge_card_gauge(50);
             velocity_x = 15.0;
-            emit_effect(128, position_x + 200 * facing, position_y, facing, -1);
+            emit_effect(CommonEffectSmokeA, position_x + 200 * facing, position_y, facing, -1);
         action521_slow_down:
             if ( !sequence_index )
             {
@@ -2254,7 +2255,7 @@ void Youmu::update_action()
                 velocity_x = 15.0;
                 velocity_y = 17.5;
                 acceleration_y = 0.75;
-                emit_effect(127,
+                emit_effect(CommonEffectSmokeB,
                     position_x,
                     position_y,
                     facing,
@@ -2595,7 +2596,7 @@ void Youmu::update_action()
                     params[0] = 0.0f; params[1] = 0.0f; params[2] = 0.0f;
                     spawn_owned_object_via_manager(YoumuObjectShoujiRutenZan, position_x, position_y, facing, 1, params, 3);
                     velocity_x = 12.5f;
-                    emit_effect(128,
+                    emit_effect(CommonEffectSmokeA,
                         (100 * facing) + position_x, position_y, facing, -1);
                     dispatch_character_wave_handle(5);
                 }
@@ -2607,7 +2608,7 @@ void Youmu::update_action()
                     object812_params[0] = 0.0f; object812_params[1] = 0.0f; object812_params[2] = 1.0f;
                     spawn_owned_object_via_manager(YoumuObjectShoujiRutenZan, position_x, position_y, facing, 1, object812_params, 3);
                     velocity_x = 12.5f;
-                    emit_effect(127, position_x, position_y, facing, -1);
+                    emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
                     charge_card_gauge(25);
                     dispatch_character_wave_handle(5);
                 }
@@ -2623,7 +2624,7 @@ void Youmu::update_action()
                 if (sequence_index == 2 && !frame_timer) {
                     if (frame_index == 3) {
                         velocity_x = 12.5f; velocity_y = 10.0f; acceleration_y = 0.75f;
-                        emit_effect(127, position_x, position_y, facing, -1);
+                        emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
                     }
                     if (!frame_timer && frame_index == 7) {
                         dispatch_character_wave_handle(6);
@@ -2647,7 +2648,7 @@ void Youmu::update_action()
                 if (sequence_index == 6 && !frame_timer) {
                     if (frame_index == 3) {
                         velocity_x = 5.0f; velocity_y = 21.0f; acceleration_y = 1.5f;
-                        emit_effect(127, position_x, position_y, facing, -1);
+                        emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
                     }
                     if (!frame_timer && frame_index == 7) {
                         dispatch_character_wave_handle(6);
@@ -2676,7 +2677,7 @@ void Youmu::update_action()
         if ( !sequence_index )
         {
             if ( frame_index <= 7 && !(sequence_time % 5) && velocity_x > 0.0 )
-                emit_effect(127,
+                emit_effect(CommonEffectSmokeB,
                 position_x,
                 position_y,
                 facing,
@@ -2734,7 +2735,7 @@ void Youmu::update_action()
         if ( !sequence_index )
         {
             if ( frame_index <= 7 && !(sequence_time % 5) && velocity_x > 0.0 )
-                emit_effect(127,
+                emit_effect(CommonEffectSmokeB,
                 position_x,
                 position_y,
                 facing,
@@ -2854,14 +2855,14 @@ void Youmu::update_action()
                 {
                     pending_time_stop = 40;
                     dispatch_indexed_event_member(SystemSoundSpellDeclare);
-                    emit_effect(115, position_x + 20 * facing, position_y + 107.0, facing, 1);
+                    emit_effect(CommonEffectSpellCall, position_x + 20 * facing, position_y + 107.0, facing, 1);
                     dispatch_indexed_sequence_window(0, 2, 0x3C);
                     advance_secondary_event_effect_cycle();
                 }
                 if ( !frame_timer && frame_index == 7 )
                 {
                     velocity_x = 30.0;
-                    emit_effect(128, position_x + 200 * facing, position_y, facing, -1);
+                    emit_effect(CommonEffectSmokeA, position_x + 200 * facing, position_y, facing, -1);
                     center_x = 35.0;
                     center_y = 70.0;
                     dispatch_character_wave_handle(0x32u);
@@ -2929,7 +2930,7 @@ void Youmu::update_action()
             {
                 pending_time_stop = 40;
                 dispatch_indexed_event_member(SystemSoundSpellDeclare);
-                emit_effect(115, position_x + 63 * facing, position_y + 87.0, facing, 1);
+                emit_effect(CommonEffectSpellCall, position_x + 63 * facing, position_y + 87.0, facing, 1);
                 dispatch_indexed_sequence_window(0, 3, 0x3C);
                 advance_secondary_event_effect_cycle();
             }
@@ -3002,7 +3003,7 @@ void Youmu::update_action()
                 sequence_time = 0;
                 pending_time_stop = 40;
                 dispatch_indexed_event_member(SystemSoundSpellDeclare);
-                emit_effect(115, position_x, position_y + 100.0, facing, 1);
+                emit_effect(CommonEffectSpellCall, position_x, position_y + 100.0, facing, 1);
                 dispatch_indexed_sequence_window(0, 2, 0x3C);
                 advance_secondary_event_effect_cycle();
                 dispatch_character_wave_handle(0x36u);
@@ -3112,7 +3113,7 @@ void Youmu::update_action()
                     {
                         pending_time_stop = 40;
                         dispatch_indexed_event_member(SystemSoundSpellDeclare);
-                        emit_effect(115, position_x + 20 * facing, position_y + 107.0, facing, 1);
+                        emit_effect(CommonEffectSpellCall, position_x + 20 * facing, position_y + 107.0, facing, 1);
                         dispatch_indexed_sequence_window(0, 5, 0x3C);
                         advance_secondary_event_effect_cycle();
                     }
@@ -3121,7 +3122,7 @@ void Youmu::update_action()
                         if ( frame_index == 7 )
                         {
                             velocity_x = 40.0;
-                            emit_effect(128, (position_x + 200 * facing), position_y, facing, -1);
+                            emit_effect(CommonEffectSmokeA, (position_x + 200 * facing), position_y, facing, -1);
                             center_x = 35.0;
                             center_y = 70.0;
                         }
@@ -3283,7 +3284,7 @@ void Youmu::update_action()
             {
                 pending_time_stop = 40;
                 dispatch_indexed_event_member(SystemSoundSpellDeclare);
-                emit_effect(115, position_x + 63 * facing, position_y + 87.0, facing, 1);
+                emit_effect(CommonEffectSpellCall, position_x + 63 * facing, position_y + 87.0, facing, 1);
                 dispatch_indexed_sequence_window(0, 4, 0x3C);
                 advance_secondary_event_effect_cycle();
             }
@@ -3363,7 +3364,7 @@ void Youmu::update_action()
                         sequence_time = 0;
                         pending_time_stop = 40;
                         dispatch_indexed_event_member(SystemSoundSpellDeclare);
-                        emit_effect(115, position_x, position_y + 100.0, facing, 1);
+                        emit_effect(CommonEffectSpellCall, position_x, position_y + 100.0, facing, 1);
                         dispatch_indexed_sequence_window(0, 2, 0x3C);
                         advance_secondary_event_effect_cycle();
                         dispatch_character_wave_handle(0x36u);
@@ -3458,7 +3459,7 @@ void Youmu::update_action()
             {
                 pending_time_stop = 40;
                 dispatch_indexed_event_member(SystemSoundSpellDeclare);
-                emit_effect(115, position_x + 20 * facing, position_y + 107.0, facing, 1);
+                emit_effect(CommonEffectSpellCall, position_x + 20 * facing, position_y + 107.0, facing, 1);
                 dispatch_indexed_sequence_window(0, 3, 0x3C);
                 advance_secondary_event_effect_cycle();
             }
@@ -3468,7 +3469,7 @@ void Youmu::update_action()
                 {
                     dispatch_character_wave_handle(9u);
                     velocity_x = 30.0;
-                    emit_effect(128, position_x + 200 * facing, position_y, facing, -1);
+                    emit_effect(CommonEffectSmokeA, position_x + 200 * facing, position_y, facing, -1);
                     center_x = 35.0;
                     center_y = 70.0;
                 }
@@ -3521,7 +3522,7 @@ void Youmu::update_action()
             {
                 pending_time_stop = 40;
                 dispatch_indexed_event_member(SystemSoundSpellDeclare);
-                emit_effect(115, position_x, position_y + 90.0, facing, 1);
+                emit_effect(CommonEffectSpellCall, position_x, position_y + 90.0, facing, 1);
                 dispatch_indexed_sequence_window(0, 4, 0x3C);
                 advance_secondary_event_effect_cycle();
             }
@@ -3545,11 +3546,11 @@ void Youmu::update_action()
         if ( !sequence_index && !frame_timer && frame_index == 5 )
         {
             dispatch_indexed_event_member(SystemSoundSpiritualStrike);
-            emit_effect(140, position_x, position_y + 100.0, facing, 1);
-            emit_effect(140, position_x, position_y + 100.0, facing, 1);
-            emit_effect(140, position_x, position_y + 100.0, facing, 1);
-            emit_effect(141, position_x, position_y + 100.0, facing, -1);
-            emit_effect(142,
+            emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
+            emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
+            emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
+            emit_effect(CommonEffectSpiritualStrikeAura, position_x, position_y + 100.0, facing, -1);
+            emit_effect(CommonEffectSpiritualStrikeBanner,
                 position_x,
                 position_y,
                 facing,
@@ -3750,7 +3751,7 @@ void Youmu::update_action()
         if ( frame_index != 7 )
             goto action720_recovery;
         velocity_x = 30.0;
-        emit_effect(128, (position_x + 200 * facing), position_y, facing, -1);
+        emit_effect(CommonEffectSmokeA, (position_x + 200 * facing), position_y, facing, -1);
         center_x = 35.0;
         center_y = 70.0;
         dispatch_character_wave_handle(0x32u);
@@ -3841,7 +3842,7 @@ void Youmu::update_action()
         if ( frame_index == 7 )
         {
             velocity_x = 30.0;
-            emit_effect(128, position_x + 200 * facing, position_y, facing, -1);
+            emit_effect(CommonEffectSmokeA, position_x + 200 * facing, position_y, facing, -1);
             center_x = 35.0;
             center_y = 70.0;
             dispatch_character_wave_handle(0x32u);

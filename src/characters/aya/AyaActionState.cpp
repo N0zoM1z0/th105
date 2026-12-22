@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "Aya.hpp"
@@ -368,8 +369,8 @@ case FighterGroundDashForward:{
     }
     if (ENTRY(1)) {
         velocity_x = 18.5;
-        emit_effect(125, 80 * facing + position_x, position_y + 80.0, facing, 1);
-        emit_effect(126, position_x, position_y + 80.0, facing, 1);
+        emit_effect(CommonEffectDashRing, 80 * facing + position_x, position_y + 80.0, facing, 1);
+        emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, facing, 1);
         dispatch_indexed_event_member(SystemSoundDash);
     }
     return;
@@ -394,8 +395,8 @@ case FighterGroundDashBack:{
      velocity_x = -17.0;
      velocity_y = 3.5;
      acceleration_y = 0.75f;
-     emit_effect(125, position_x, position_y + 80.0, static_cast<unsigned char>(-facing), 1);
-     emit_effect(126, position_x, position_y + 80.0, static_cast<unsigned char>(-facing), 1);
+     emit_effect(CommonEffectDashRing, position_x, position_y + 80.0, static_cast<unsigned char>(-facing), 1);
+     emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, static_cast<unsigned char>(-facing), 1);
      dispatch_indexed_event_member(SystemSoundDash);
  }
  return;
@@ -415,8 +416,8 @@ case FighterAirDashForward:{
      velocity_x = 12.0;
      velocity_y = 4.0;
      acceleration_y = 0.45f;
-     emit_effect(125, 80 * facing + position_x, position_y + 110.0, facing, 1);
-     emit_effect(126, position_x, position_y + 110.0, facing, 1);
+     emit_effect(CommonEffectDashRing, 80 * facing + position_x, position_y + 110.0, facing, 1);
+     emit_effect(CommonEffectDashBurst, position_x, position_y + 110.0, facing, 1);
      dispatch_indexed_event_member(SystemSoundDash);
  }
  if(ENTRY(2))face_opponent_and_flip_horizontal_velocity();return;
@@ -435,8 +436,8 @@ case FighterAirDashBack:{
      velocity_x = -12.0;
      velocity_y = 4.0;
      acceleration_y = 0.45f;
-     emit_effect(125, position_x, position_y + 120.0, static_cast<unsigned char>(-facing), 1);
-     emit_effect(126, position_x, position_y + 120.0, static_cast<unsigned char>(-facing), 1);
+     emit_effect(CommonEffectDashRing, position_x, position_y + 120.0, static_cast<unsigned char>(-facing), 1);
+     emit_effect(CommonEffectDashBurst, position_x, position_y + 120.0, static_cast<unsigned char>(-facing), 1);
      dispatch_indexed_event_member(SystemSoundDash);
  }
  if (ENTRY(2))
@@ -477,7 +478,7 @@ case FighterHighJumpNeutral:{
  velocity_y = 22.5;
  acceleration_y = 0.85f;
  carry_dash_momentum = 0;
- emit_effect(63, position_x, position_y, facing, 1);
+ emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
  return;
 }
 
@@ -500,7 +501,7 @@ case FighterHighJumpForward:{
  velocity_y = 18.0;
  acceleration_y = 0.85f;
  carry_dash_momentum = 0;
- emit_effect(63, position_x, position_y, facing, 1);
+ emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
  return;
 }
 
@@ -523,7 +524,7 @@ case FighterHighJumpBack:{
  velocity_y = 18.0;
  acceleration_y = 0.85f;
  carry_dash_momentum = 0;
- emit_effect(63, position_x, position_y, facing, 1);
+ emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
  return;
 }
 
@@ -546,7 +547,7 @@ case FighterDashHighJump:{
  velocity_y = 18.0;
  acceleration_y = 0.85f;
  carry_dash_momentum = 0;
- emit_effect(63, position_x, position_y, facing, 1);
+ emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
  return;
 }
 
@@ -569,7 +570,7 @@ case FighterDashHighJumpForward:{
  velocity_y = 18.0;
  acceleration_y = 0.85f;
  carry_dash_momentum = 0;
- emit_effect(63, position_x, position_y, facing, 1);
+ emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
  return;
 }
 
@@ -608,7 +609,7 @@ case FighterFlight:{
   if(velocity_x>=0.0f&&sequence_index==4)select_sequence(2);
   if (sequence_time % 5 == 1) {
       emit_effect(
-          125,
+          CommonEffectDashRing,
           static_cast<float>(
               lookup_orientation_cosine_quantized_abs(work_float_1) * 100.0 * facing + position_x),
           static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1) * 100.0 +
@@ -693,7 +694,7 @@ case FighterBorderEscapeJump:{
  velocity_y = 22.5;
  acceleration_y = 0.85f;
  carry_dash_momentum = 0;
- emit_effect(63, position_x, position_y, facing, 1);
+ emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
  return;
 }
 
@@ -716,7 +717,7 @@ case FighterBorderEscapeJumpForward:{
  velocity_y = 18.0;
  acceleration_y = 0.85f;
  carry_dash_momentum = 0;
- emit_effect(63, position_x, position_y, facing, 1);
+ emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
  return;
 }
 
@@ -739,7 +740,7 @@ case FighterBorderEscapeJumpBack:{
  velocity_y = 18.0;
  acceleration_y = 0.85f;
  carry_dash_momentum = 0;
- emit_effect(63, position_x, position_y, facing, 1);
+ emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
  return;
 }
 
@@ -757,8 +758,8 @@ case FighterGroundBorderEscapeForward:{
  }
  if (ENTRY(1)) {
      velocity_x = 7.0;
-     emit_effect(125, 80 * facing + position_x, position_y + 80.0, facing, 1);
-     emit_effect(126, position_x, position_y + 80.0, facing, 1);
+     emit_effect(CommonEffectDashRing, 80 * facing + position_x, position_y + 80.0, facing, 1);
+     emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, facing, 1);
      dispatch_indexed_event_member(SystemSoundDash);
  }
  return;
@@ -783,8 +784,8 @@ case FighterGroundBorderEscapeBack:{
      velocity_x = -17.0;
      velocity_y = 4.0;
      acceleration_y = 0.75f;
-     emit_effect(125, position_x, position_y + 80.0, static_cast<unsigned char>(-facing), 1);
-     emit_effect(126, position_x, position_y + 80.0, static_cast<unsigned char>(-facing), 1);
+     emit_effect(CommonEffectDashRing, position_x, position_y + 80.0, static_cast<unsigned char>(-facing), 1);
+     emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, static_cast<unsigned char>(-facing), 1);
      dispatch_indexed_event_member(SystemSoundDash);
  }
  return;
@@ -803,8 +804,8 @@ case FighterAirBorderEscapeBack:{
      velocity_x = -12.0;
      velocity_y = 4.0;
      acceleration_y = 0.45f;
-     emit_effect(125, position_x, position_y + 120.0, static_cast<unsigned char>(-facing), 1);
-     emit_effect(126, position_x, position_y + 120.0, static_cast<unsigned char>(-facing), 1);
+     emit_effect(CommonEffectDashRing, position_x, position_y + 120.0, static_cast<unsigned char>(-facing), 1);
+     emit_effect(CommonEffectDashBurst, position_x, position_y + 120.0, static_cast<unsigned char>(-facing), 1);
      dispatch_indexed_event_member(SystemSoundDash);
  }
  return;
@@ -824,8 +825,8 @@ case FighterAirBorderEscapeForward:{
      velocity_x = 12.0;
      velocity_y = 4.0;
      acceleration_y = 0.45f;
-     emit_effect(125, 80 * facing + position_x, position_y + 110.0, facing, 1);
-     emit_effect(126, position_x, position_y + 110.0, facing, 1);
+     emit_effect(CommonEffectDashRing, 80 * facing + position_x, position_y + 110.0, facing, 1);
+     emit_effect(CommonEffectDashBurst, position_x, position_y + 110.0, facing, 1);
      dispatch_indexed_event_member(SystemSoundDash);
  }
  if(ENTRY(2))face_opponent_and_flip_horizontal_velocity();return;
@@ -902,7 +903,11 @@ case FighterAttack6A:{
      }
  }
  ADVANCE_TO(0);if(ENTRY(1))set_action(FighterStand);
- if(FRAME(0,4)&&work_flag_0==1){emit_effect(62,7*facing+position_x,position_y+180.0,facing,1);next_sequence_block();}return;
+ if (FRAME(0, 4) && work_flag_0 == 1) {
+     emit_effect(CommonEffectShockwave, 7 * facing + position_x, position_y + 180.0, facing, 1);
+     next_sequence_block();
+ }
+ return;
 }
 
 case FighterAttack2A: {
@@ -929,7 +934,7 @@ case FighterAttack3A:{
      if (!frame_timer && frame_index == 3) {
          if (work_flag_0 == 1) {
              next_sequence_block();
-             emit_effect(62, 64 * facing + position_x, position_y + 108.0, facing, 1);
+             emit_effect(CommonEffectShockwave, 64 * facing + position_x, position_y + 108.0, facing, 1);
              return;
          }
          velocity_x = 10.0;
@@ -1155,7 +1160,11 @@ case FighterShotB:{
     }
 
  if(!sequence_index){
-  if(!frame_timer&&frame_index==3&&work_flag_0==1){next_sequence_block();emit_effect(62,position_x+0.0,position_y+216.0,facing,1);return;}
+     if (!frame_timer && frame_index == 3 && work_flag_0 == 1) {
+         next_sequence_block();
+         emit_effect(CommonEffectShockwave, position_x + 0.0, position_y + 216.0, facing, 1);
+         return;
+     }
   if (!frame_timer && frame_index == 4) {
       charge_card_gauge(10);
       AIM_SHORT();
@@ -1209,7 +1218,11 @@ case FighterShot6B:{
     }
 
  if(!sequence_index){
-  if(!frame_timer&&frame_index==3&&work_flag_0==1){next_sequence_block();emit_effect(62,position_x+0.0,position_y+216.0,facing,1);return;}
+     if (!frame_timer && frame_index == 3 && work_flag_0 == 1) {
+         next_sequence_block();
+         emit_effect(CommonEffectShockwave, position_x + 0.0, position_y + 216.0, facing, 1);
+         return;
+     }
   if (!frame_timer && frame_index == 4) {
       AIM_SHORT();
       if (work_short_2 < -60)
@@ -1282,7 +1295,7 @@ case FighterAirShotB:{
  if(!sequence_index){
      if (!frame_timer && frame_index == 3 && work_flag_0 == 1) {
          next_sequence_block();
-         emit_effect(62, position_x - 14 * facing, position_y + 226.0, facing, 1);
+         emit_effect(CommonEffectShockwave, position_x - 14 * facing, position_y + 226.0, facing, 1);
          return;
      }
      if (!frame_timer && frame_index == 4) {
@@ -1342,7 +1355,7 @@ case FighterAirShot2B:{
  if(!sequence_index){
      if (!frame_timer && frame_index == 3 && work_flag_0 == 1) {
          next_sequence_block();
-         emit_effect(62, position_x - 14 * facing, position_y + 226.0, facing, 1);
+         emit_effect(CommonEffectShockwave, position_x - 14 * facing, position_y + 226.0, facing, 1);
          return;
      }
      if (!frame_timer && frame_index == 4) {
@@ -1421,7 +1434,10 @@ case FighterShotC:{
     }
 
  if(!sequence_index&&!frame_timer){
-  if(frame_index==4&&work_flag_0==1){next_sequence_block();emit_effect(62,7*facing+position_x,position_y+180.0,facing,1);}
+     if (frame_index == 4 && work_flag_0 == 1) {
+         next_sequence_block();
+         emit_effect(CommonEffectShockwave, 7 * facing + position_x, position_y + 180.0, facing, 1);
+     }
   if (!frame_timer && frame_index == 6) {
       consume_spirit(200, 60);
       attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1495,7 +1511,10 @@ case FighterShot2C:{
     }
 
  if(!sequence_index&&!frame_timer){
-  if(frame_index==4&&work_flag_0==1){next_sequence_block();emit_effect(62,7*facing+position_x,position_y+180.0,facing,1);}
+     if (frame_index == 4 && work_flag_0 == 1) {
+         next_sequence_block();
+         emit_effect(CommonEffectShockwave, 7 * facing + position_x, position_y + 180.0, facing, 1);
+     }
   if (!frame_timer && frame_index == 6) {
       consume_spirit(200, 60);
       attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1545,7 +1564,10 @@ case FighterAirShotC:{
  ADVANCE_TO(0);if(ENTRY(1)){set_action(FighterFall);return;}if(ENTRY(2)){set_action(FighterFall);return;}
 
  if(!sequence_index&&!frame_timer){
-  if(frame_index==4&&work_flag_0==1){next_sequence_block();emit_effect(62,7*facing+position_x,position_y+187.0,facing,1);}
+     if (frame_index == 4 && work_flag_0 == 1) {
+         next_sequence_block();
+         emit_effect(CommonEffectShockwave, 7 * facing + position_x, position_y + 187.0, facing, 1);
+     }
   if (!frame_timer && frame_index == 6) {
       consume_spirit(200, 60);
       attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1623,7 +1645,10 @@ case FighterAirShot2C:{
  ADVANCE_TO(0);if(ENTRY(1)){set_action(FighterFall);return;}if(ENTRY(2)){set_action(FighterFall);return;}
 
  if(!sequence_index&&!frame_timer){
-  if(frame_index==4&&work_flag_0==1){next_sequence_block();emit_effect(62,7*facing+position_x,position_y+187.0,facing,1);}
+     if (frame_index == 4 && work_flag_0 == 1) {
+         next_sequence_block();
+         emit_effect(CommonEffectShockwave, 7 * facing + position_x, position_y + 187.0, facing, 1);
+     }
   if (!frame_timer && frame_index == 6) {
       consume_spirit(200, 60);
       attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1961,7 +1986,7 @@ case AyaSkillShissoufuubi:{
      float packet = 0.0f;
      spawn_owned_object_via_manager(AyaObjectShissoufuubi, position_x, position_y + 45.0, facing, 1,
                                     &packet, 1);
-     emit_effect(127, position_x, position_y, facing, -1);
+     emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
      set_velocity_polar(0.0f, 25.0f);
      consume_spirit(200, 120);
      charge_card_gauge(50);
@@ -1999,7 +2024,7 @@ case AyaSkillShissoufuubi + SkillStrong:{
      float packet = -45.0f;
      spawn_owned_object_via_manager(AyaObjectShissoufuubi, position_x, position_y + 45.0, facing, 1,
                                     &packet, 1);
-     emit_effect(127, position_x, position_y, facing, -1);
+     emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
      set_velocity_polar(-45.0f, 25.0f);
      consume_spirit(200, 120);
      charge_card_gauge(50);
@@ -2135,7 +2160,7 @@ case AyaSkillShissouYuubi:{
      float packet[3] = {0.0f, 0.0f, 0.0f};
      spawn_owned_object_via_manager(AyaObjectShissouYuubi, position_x, position_y + 45.0, facing, 1,
                                     packet, 3);
-     emit_effect(127, position_x, position_y, facing, -1);
+     emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
      set_velocity_polar(0.0f, 20.0f);
      consume_spirit(200, 120);
      charge_card_gauge(50);
@@ -2191,7 +2216,7 @@ case AyaSkillShissouYuubi + SkillStrong:{
      float packet[3] = {-45.0f, 0.0f, 0.0f};
      spawn_owned_object_via_manager(AyaObjectShissouYuubi, position_x, position_y + 45.0, facing, 1,
                                     packet, 3);
-     emit_effect(127, position_x, position_y, facing, -1);
+     emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
      set_velocity_polar(-45.0f, 20.0f);
      consume_spirit(200, 120);
      charge_card_gauge(50);
@@ -2247,7 +2272,7 @@ case AyaSkillShissouYuubi + SkillAirborne:{
      float packet[3] = {0.0f, 0.0f, 0.0f};
      spawn_owned_object_via_manager(AyaObjectShissouYuubi, position_x, position_y + 45.0, facing, 1,
                                     packet, 3);
-     emit_effect(127, position_x, position_y, facing, -1);
+     emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
      set_velocity_polar(0.0f, 20.0f);
      consume_spirit(200, 120);
      charge_card_gauge(50);
@@ -2320,7 +2345,7 @@ case AyaSkillShissouYuubi + SkillAirborneStrong:{
      float packet[3] = {45.0f, 0.0f, 0.0f};
      spawn_owned_object_via_manager(AyaObjectShissouYuubi, position_x, position_y + 45.0, facing, 1,
                                     packet, 3);
-     emit_effect(127, position_x, position_y, facing, -1);
+     emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
      set_velocity_polar(45.0f, 20.0f);
      consume_spirit(200, 120);
      charge_card_gauge(50);
@@ -2387,7 +2412,7 @@ case AyaSkillShissouYuubi + 4:{
    if(work_short_0==-1){packet[0]=45.0f;packet[1]=100.0f;packet[2]=0.0f;select_sequence(7);set_velocity_polar(45.0f,20.0f);}
    if(work_short_0==-2){packet[0]=90.0f;packet[1]=100.0f;packet[2]=0.0f;select_sequence(13);set_velocity_polar(90.0f,20.0f);}
    spawn_owned_object_via_manager(AyaObjectShissouYuubi,position_x,packet[2]+position_y,facing,1,packet,3);
-   if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))emit_effect(127,position_x,position_y,facing,-1);
+   if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))emit_effect(CommonEffectSmokeB,position_x,position_y,facing,-1);
    dispatch_character_wave_handle(5);
   }
   if(ENTRY(17)){set_action(FighterStand);zero_velocity_acceleration();}
@@ -2416,7 +2441,7 @@ case AyaSkillTenguNameshi:{
  if (FRAME(0, 5)) {
      velocity_x = 40.0;
      velocity_y = 10.0;
-     emit_effect(127, position_x, position_y, facing, -1);
+     emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
  }
  if (FRAME(2, 5)) {
      float packet[2] = {15.0f, 30.0f};
@@ -2454,7 +2479,7 @@ case AyaSkillTenguNameshi + SkillAirborne:{
  if (FRAME(0, 5)) {
      velocity_x = 40.0;
      velocity_y = 10.0;
-     emit_effect(127, position_x, position_y, facing, -1);
+     emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
  }
  if (FRAME(2, 5)) {
      float packet[2] = {15.0f, 30.0f};
@@ -2689,7 +2714,7 @@ case AyaSkillTenguDrum:{
      velocity_y = 25.0;
      acceleration_y = 1.25f;
      spawn_owned_object_via_manager(AyaObjectTenguDrumEffect, position_x, position_y, facing, 1, 0, 0);
-     emit_effect(128, 200 * facing + position_x, position_y, facing, -1);
+     emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
  }
  if(ENTRY(5)){velocity_x=-6.0;velocity_y=12.0;acceleration_y=0.5f;}
  return;
@@ -2742,7 +2767,7 @@ case AyaSkillTenguDrum + SkillStrong:{
      velocity_y = 25.0;
      acceleration_y = 1.0f;
      spawn_owned_object_via_manager(AyaObjectTenguDrumEffect, position_x, position_y, facing, 1, 0, 0);
-     emit_effect(128, 200 * facing + position_x, position_y, facing, -1);
+     emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
  }
  if(ENTRY(5)){velocity_x=-6.0;velocity_y=12.0;acceleration_y=0.5f;}
  return;
@@ -3014,7 +3039,7 @@ case AyaSpellMomijiSenpuu:{
         if (frame_index == 3) {
             pending_time_stop = 40;
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
-            emit_effect(115, 44 * facing + position_x, position_y + 138.0, facing, 1);
+            emit_effect(CommonEffectSpellCall, 44 * facing + position_x, position_y + 138.0, facing, 1);
             dispatch_indexed_sequence_window(0, 3, 60);
             advance_secondary_event_effect_cycle();
         }
@@ -3045,7 +3070,7 @@ case AyaSpellTensonKourin:{
         if (frame_index == 3) {
             pending_time_stop = 40;
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
-            emit_effect(115, 44 * facing + position_x, position_y + 138.0, facing, 1);
+            emit_effect(CommonEffectSpellCall, 44 * facing + position_x, position_y + 138.0, facing, 1);
             dispatch_indexed_sequence_window(0, 5, 60);
             advance_secondary_event_effect_cycle();
         }
@@ -3074,7 +3099,7 @@ case AyaSpellNingenKinsei:{
      if (frame_index == 3) {
          pending_time_stop = 40;
          dispatch_indexed_event_member(SystemSoundSpellDeclare);
-         emit_effect(115, 44 * facing + position_x, position_y + 138.0, facing, 1);
+         emit_effect(CommonEffectSpellCall, 44 * facing + position_x, position_y + 138.0, facing, 1);
          dispatch_indexed_sequence_window(0, 4, 60);
          advance_secondary_event_effect_cycle();
      }
@@ -3110,7 +3135,7 @@ case AyaSpellTenguMacroburst:{
  if (ENTRY(1)) {
      pending_time_stop = 40;
      dispatch_indexed_event_member(SystemSoundSpellDeclare);
-     emit_effect(115, position_x, position_y + 120.0, facing, 1);
+     emit_effect(CommonEffectSpellCall, position_x, position_y + 120.0, facing, 1);
      dispatch_indexed_sequence_window(0, 3, 60);
      advance_secondary_event_effect_cycle();
  }
@@ -3199,7 +3224,7 @@ case FighterSpellActionFirst + 4: {
         if (frame_index == 2) {
             pending_time_stop = 40;
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
-            emit_effect(115, 8 * facing + position_x, position_y + 176.0, facing, 1);
+            emit_effect(CommonEffectSpellCall, 8 * facing + position_x, position_y + 176.0, facing, 1);
             dispatch_indexed_sequence_window(0, 2, 60);
             advance_secondary_event_effect_cycle();
         }
@@ -3220,7 +3245,7 @@ case AyaSpellTenguDouKaifuu:{
      if (frame_index == 3) {
          pending_time_stop = 40;
          dispatch_indexed_event_member(SystemSoundSpellDeclare);
-         emit_effect(115, 44 * facing + position_x, position_y + 138.0, facing, 1);
+         emit_effect(CommonEffectSpellCall, 44 * facing + position_x, position_y + 138.0, facing, 1);
          dispatch_indexed_sequence_window(0, 2, 60);
          advance_secondary_event_effect_cycle();
      }
@@ -3415,7 +3440,7 @@ case AyaSpellGensouFuubi:{
  if (FRAME(0, 3)) {
      pending_time_stop = 40;
      dispatch_indexed_event_member(SystemSoundSpellDeclare);
-     emit_effect(115, position_x - 80 * facing, position_y + 130.0, facing, 1);
+     emit_effect(CommonEffectSpellCall, position_x - 80 * facing, position_y + 130.0, facing, 1);
      dispatch_indexed_sequence_window(0, 5, 60);
      advance_secondary_event_effect_cycle();
  }
@@ -3433,7 +3458,7 @@ case AyaSpellKamaitachiBailing: {
         if (frame_index == 2) {
             pending_time_stop = 40;
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
-            emit_effect(115, 32 * facing + position_x, position_y + 144.0, facing, 1);
+            emit_effect(CommonEffectSpellCall, 32 * facing + position_x, position_y + 144.0, facing, 1);
             dispatch_indexed_sequence_window(0, 1, 60);
             advance_secondary_event_effect_cycle();
         }
@@ -3454,7 +3479,7 @@ case AyaSpellSarutahikoGuidance:{
         publish_texture_state(2, 2);
     if (sequence_index == 1) {
         if (!(sequence_time % 5))
-            emit_effect(127, position_x, 0.0f, facing, -1);
+            emit_effect(CommonEffectSmokeB, position_x, 0.0f, facing, -1);
         if (attack_state.collision_result == th105::CollisionGuardContact ||
             attack_state.collision_result == th105::CollisionHitBelowReactionThreshold ||
             classify_fighter_x_boundary()) {
@@ -3485,7 +3510,7 @@ case AyaSpellSarutahikoGuidance:{
     if (FRAME(0, 3)) {
         pending_time_stop = 40;
         dispatch_indexed_event_member(SystemSoundSpellDeclare);
-        emit_effect(115, position_x - 77 * facing, position_y + 144.0, facing, 1);
+        emit_effect(CommonEffectSpellCall, position_x - 77 * facing, position_y + 144.0, facing, 1);
         dispatch_indexed_sequence_window(0, 3, 60);
         advance_secondary_event_effect_cycle();
     }
@@ -3493,7 +3518,7 @@ case AyaSpellSarutahikoGuidance:{
         float packet[2] = {0.0f, 0.0f};
         spawn_owned_object_via_manager(AyaObjectSarutahikoGuidance, position_x, position_y + 45.0, facing, 1,
                                        packet, 1);
-        emit_effect(127, position_x, position_y, facing, -1);
+        emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
         set_velocity_polar(0.0f, 40.0f);
         dispatch_character_wave_handle(5);
     }
@@ -3511,7 +3536,7 @@ case AyaSpellKamaitachiBailing + SpellAirborne: {
         if (frame_index == 2) {
             pending_time_stop = 40;
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
-            emit_effect(115, 32 * facing + position_x, position_y + 144.0, facing, 1);
+            emit_effect(CommonEffectSpellCall, 32 * facing + position_x, position_y + 144.0, facing, 1);
             dispatch_indexed_sequence_window(0, 1, 60);
             advance_secondary_event_effect_cycle();
         }
@@ -3529,7 +3554,7 @@ case AyaSpellSarutahikoGuidance + SpellAirborne:{
  if(sequence_index==6)resolve_stage_surface_landing_transition();if(sequence_index<2)publish_texture_state(2,2);
  if (sequence_index == 1) {
      if (!(sequence_time % 5))
-         emit_effect(127, position_x, 0.0f, facing, -1);
+         emit_effect(CommonEffectSmokeB, position_x, 0.0f, facing, -1);
      if (attack_state.collision_result == th105::CollisionGuardContact ||
          attack_state.collision_result == th105::CollisionHitBelowReactionThreshold ||
          classify_fighter_x_boundary()) {
@@ -3557,7 +3582,7 @@ case AyaSpellSarutahikoGuidance + SpellAirborne:{
  if (FRAME(0, 3)) {
      pending_time_stop = 40;
      dispatch_indexed_event_member(SystemSoundSpellDeclare);
-     emit_effect(115, position_x - 77 * facing, position_y + 144.0, facing, 1);
+     emit_effect(CommonEffectSpellCall, position_x - 77 * facing, position_y + 144.0, facing, 1);
      dispatch_indexed_sequence_window(0, 3, 60);
      advance_secondary_event_effect_cycle();
  }
@@ -3566,7 +3591,7 @@ case AyaSpellSarutahikoGuidance + SpellAirborne:{
      spawn_owned_object_via_manager(AyaObjectSarutahikoGuidance, position_x, position_y + 45.0, facing, 1,
                                     packet, 2);
      if (position_y - stage_surface_height_at_x(this) <= 150.0)
-         emit_effect(127, position_x, stage_surface_height_at_x(this), facing, -1);
+         emit_effect(CommonEffectSmokeB, position_x, stage_surface_height_at_x(this), facing, -1);
      set_velocity_polar(0.0f, 40.0f);
      dispatch_character_wave_handle(5);
  }
@@ -3578,11 +3603,11 @@ case FIGHTER_USE_SPIRITUAL_STRIKE_CARD: {
     ADVANCE_TO(0);
     if (FRAME(0, 7)) {
         dispatch_indexed_event_member(SystemSoundSpiritualStrike);
-        emit_effect(140, position_x, position_y + 100.0, facing, 1);
-        emit_effect(140, position_x, position_y + 100.0, facing, 1);
-        emit_effect(140, position_x, position_y + 100.0, facing, 1);
-        emit_effect(141, position_x, position_y + 100.0, facing, -1);
-        emit_effect(142, position_x, position_y, facing, -1);
+        emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
+        emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
+        emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
+        emit_effect(CommonEffectSpiritualStrikeAura, position_x, position_y + 100.0, facing, -1);
+        emit_effect(CommonEffectSpiritualStrikeBanner, position_x, position_y, facing, -1);
     }
     return;
 }

@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/CharacterObject.hpp"
 #include "characters/RosterFighters.hpp"
@@ -275,7 +276,7 @@ unsigned char CharacterObjectEx<FighterType, ObjectType>::emit_repeated_effects_
         int count = effect_200_count;
         do {
             emit_effect(
-                200,
+                CommonEffectBigOrb,
                 position_x,
                 position_y,
                 static_cast<unsigned char>(facing),
@@ -286,7 +287,7 @@ unsigned char CharacterObjectEx<FighterType, ObjectType>::emit_repeated_effects_
         int count = effect_201_count;
         do {
             emit_effect(
-                201,
+                CommonEffectSmallOrb,
                 position_x,
                 position_y,
                 static_cast<unsigned char>(facing),

@@ -1,4 +1,5 @@
 // JP1.06a 0x004BBE00; see exact-first-marisa-object-update.
+#include "battle/effects/EffectIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/marisa/MarisaObjectUpdate.hpp"
@@ -358,7 +359,7 @@ case MarisaObjectShot6C: {
 
         if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
             for (count = 0; count < 40; ++count)
-                emit_effect(201,
+                emit_effect(CommonEffectSmallOrb,
                             static_cast<float>(
                                 RF(15) + (static_cast<double>(30 * count * facing) + position_x)),
                             position_y, static_cast<unsigned char>(facing), 1);
@@ -552,9 +553,9 @@ case MarisaObjectStellarMissile: {
     case 0: {
         if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
             for (count = 0; count < 7; ++count)
-                emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1);
+                emit_effect(CommonEffectSmallOrb,position_x,position_y,static_cast<unsigned char>(facing),1);
             for (count = 0; count < 3; ++count)
-                emit_effect(200,position_x,position_y,static_cast<unsigned char>(facing),1);
+                emit_effect(CommonEffectBigOrb,position_x,position_y,static_cast<unsigned char>(facing),1);
             RETIRE();
         }
         if(attack_state.collision_result==th105::CollisionGrazed) {attack_state.collision_result=0;++attack_state.remaining_hits;}
@@ -640,8 +641,10 @@ case MarisaObjectGroundStardust: {
     case 0: case 1: {
         if (owner_character->current_action > FighterLastBeforeHitReaction &&
             owner_character->current_action < FighterStandingGuardFirst && sequence_index == 0) {
-            for (count = 0; count < 10; ++count) emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1);
-            for (count = 0; count < 5; ++count) emit_effect(200,position_x,position_y,static_cast<unsigned char>(facing),1);
+            for (count = 0; count < 10; ++count)
+                emit_effect(CommonEffectSmallOrb, position_x, position_y,
+                            static_cast<unsigned char>(facing), 1);
+            for (count = 0; count < 5; ++count) emit_effect(CommonEffectBigOrb,position_x,position_y,static_cast<unsigned char>(facing),1);
             RETIRE();
         }
         rotation_z+=8.0;
@@ -660,8 +663,8 @@ case MarisaObjectGroundStardust: {
         if(stage_surface_height_at_x(this)>=y_before_height) {
             velocity_x=0.0f;velocity_y=0.0f;
             float packet[3]={0.0f,0.0f,4.0f};
-            emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
-            emit_effect(127,position_x,position_y,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),-1);
+            emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
+            emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),-1);
             packet[2]=8.0f;
             if(owner_character->skill_levels[2]>=2) packet[2]=9.0f;
             if(owner_character->skill_levels[2]>=4) packet[2]=10.0f;
@@ -1016,8 +1019,10 @@ case MarisaObjectUnlistedSkillSlot3: {
     }
     case 6: {
         if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
-            for (count = 0; count < 10; ++count) emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1);
-            for (count = 0; count < 5; ++count) emit_effect(200,position_x,position_y,static_cast<unsigned char>(facing),1);
+            for (count = 0; count < 10; ++count)
+                emit_effect(CommonEffectSmallOrb, position_x, position_y,
+                            static_cast<unsigned char>(facing), 1);
+            for (count = 0; count < 5; ++count) emit_effect(CommonEffectBigOrb,position_x,position_y,static_cast<unsigned char>(facing),1);
             RETIRE();
         }
         if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count <= 5) {
@@ -1099,7 +1104,9 @@ case MarisaObjectMeteonicDebris: {
     case 0:case 1:case 2:case 3: {
         if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
         if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
-            for (count = 0; count < 4; ++count) emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1);
+            for (count = 0; count < 4; ++count)
+                emit_effect(CommonEffectSmallOrb, position_x, position_y,
+                            static_cast<unsigned char>(facing), 1);
             RETIRE();
         }
 
@@ -1220,7 +1227,7 @@ case MarisaObjectNarrowSpark: {
 
         if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
             for (count = 0; count < 40; ++count)
-                emit_effect(201,
+                emit_effect(CommonEffectSmallOrb,
                             static_cast<float>(
                                 RF(15) + (static_cast<double>(30 * count * facing) + position_x)),
                             position_y, static_cast<unsigned char>(facing), 1);
@@ -1352,7 +1359,9 @@ case MarisaObjectGreenSpread: {
         } else {
             if (owner_character->current_action > FighterLastBeforeHitReaction &&
                 owner_character->current_action < FighterStandingGuardFirst) {
-                for (count = 0; count < 4; ++count) emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1);
+                for (count = 0; count < 4; ++count)
+                    emit_effect(CommonEffectSmallOrb, position_x, position_y,
+                                static_cast<unsigned char>(facing), 1);
                 RETIRE();
             }
         }
@@ -1434,7 +1443,9 @@ case MarisaObjectGreenSpread: {
         } else {
             if (owner_character->current_action > FighterLastBeforeHitReaction &&
                 owner_character->current_action < FighterStandingGuardFirst) {
-                for (count = 0; count < 4; ++count) emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1);
+                for (count = 0; count < 4; ++count)
+                    emit_effect(CommonEffectSmallOrb, position_x, position_y,
+                                static_cast<unsigned char>(facing), 1);
                 RETIRE();
             }
         }
@@ -1868,7 +1879,7 @@ case MarisaObjectBlazingStar: {
     if(sequence_index==1 || sequence_index==2) {velocity_x=-30.0f;velocity_y=9.99f;}
     if(sequence_index==3) {
         velocity_x=80.0f;velocity_y=0.0f;
-        if(position_y<=150.0f) owner_character->emit_effect(127,position_x,0.0f,static_cast<unsigned char>(facing),1);
+        if(position_y<=150.0f) owner_character->emit_effect(CommonEffectSmokeB,position_x,0.0f,static_cast<unsigned char>(facing),1);
         if(sequence_time%2==0) {
             float packet[3];
             packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%80u)-40.0);
@@ -2059,8 +2070,8 @@ case MarisaObjectUnlistedSpell212: {
         double previousY=position_y;
         if(stage_surface_height_at_x(this)>=previousY) {
             select_sequence(2);velocity_x=0.0f;velocity_y=0.0f;position_y=0.0f;
-            emit_effect(127,position_x,0.0f,static_cast<unsigned char>(facing),-1);
-            emit_effect(127,position_x,position_y,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),-1);
+            emit_effect(CommonEffectSmokeB,position_x,0.0f,static_cast<unsigned char>(facing),-1);
+            emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),-1);
             float packet[4]={0.0f,0.0f,4.0f,0.0f};
             spawn_unparented_related_object(MarisaObjectUnlistedSpell212, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,

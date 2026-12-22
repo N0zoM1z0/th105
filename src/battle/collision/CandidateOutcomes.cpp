@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "Collision.hpp"
 #include "CollisionResults.hpp"
 
@@ -27,7 +28,7 @@ bool CBattleManagerBase::try_graze_attack(
     candidate->attack_state.collision_result = CollisionGrazed;
     candidate->attack_state.remaining_hits = candidate->attack_state.prepared_remaining_hits - 1;
     ++fighter->graze_count;
-    emit_effect_at_collision_center(0x34, fighter->facing);
+    emit_effect_at_collision_center(CommonEffectGraze, fighter->facing);
     reset_collision_extents();
     return true;
 }

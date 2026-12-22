@@ -1,5 +1,6 @@
 // JP1.06a 0x0056F700; see exact-first-yuyuko-object-update.
 // Evidence: docs/YUYUKO_OBJECT_UPDATE_2026_10_25.md.
+#include "battle/effects/EffectIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/yuyuko/YuyukoObjectUpdate.hpp"
@@ -391,7 +392,7 @@ void YuyukoObject::update_action()
             if (owner_character->current_action > FighterLastBeforeHitReaction &&
                 owner_character->current_action < FighterStandingGuardFirst) {
                 for (int count = 0; count < 4; ++count) {
-                    emit_effect(201, position_x, position_y, static_cast<unsigned char>(facing), 1);
+                    emit_effect(CommonEffectSmallOrb, position_x, position_y, static_cast<unsigned char>(facing), 1);
                 }
                 {
                     retire();
@@ -570,7 +571,7 @@ void YuyukoObject::update_action()
                     owner_character->current_action < FighterStandingGuardFirst) {
                     float n = 0;
                     do {
-                        emit_effect(201,
+                        emit_effect(CommonEffectSmallOrb,
                                     facing * (n * 130.0 *
                                               lookup_orientation_cosine_quantized_abs(rotation_z)) +
                                         position_x,
@@ -825,7 +826,7 @@ void YuyukoObject::update_action()
             if (owner_character->current_action > FighterLastBeforeHitReaction &&
                 owner_character->current_action < FighterStandingGuardFirst) {
                 for (int count = 0; count < 4; ++count) {
-                    emit_effect(201, position_x, position_y, static_cast<unsigned char>(facing), 1);
+                    emit_effect(CommonEffectSmallOrb, position_x, position_y, static_cast<unsigned char>(facing), 1);
                 }
                 {
                     retire();
@@ -900,7 +901,7 @@ void YuyukoObject::update_action()
             if (owner_character->current_action > FighterLastBeforeHitReaction &&
                 owner_character->current_action < FighterStandingGuardFirst) {
                 for (int count = 0; count < 4; ++count) {
-                    emit_effect(201, position_x, position_y, static_cast<unsigned char>(facing), 1);
+                    emit_effect(CommonEffectSmallOrb, position_x, position_y, static_cast<unsigned char>(facing), 1);
                 }
                 {
                     retire();

@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/Character.hpp"
 #include "battle/WeatherIds.hpp"
@@ -26,20 +27,20 @@ void EffectObject::update_action()
 {
     short action = current_action;
     switch (action) {
-    case 1:
+    case CommonEffectHitA:
         if (sequence_time == 0) {
             rotation_z = static_cast<float>(MT(360));
             BURST(4,101);
         }
         FINISH;
-    case 2:
+    case CommonEffectHitA + 1:
         if (sequence_time == 0) {
             rotation_z = static_cast<float>(MT(360));
             BURST(6,101);
             PAIRS(3);
         }
         FINISH;
-    case 3:
+    case CommonEffectHitA + 2:
         if (sequence_time == 0) {
             rotation_z = static_cast<float>(MT(360));
             EMIT(100,1);
@@ -47,7 +48,7 @@ void EffectObject::update_action()
             PAIRS(6);
         }
         FINISH;
-    case 4:
+    case CommonEffectHitA + 3:
         if (sequence_time == 0) {
             rotation_z = static_cast<float>(MT(360));
             EMIT(104,1);
@@ -55,20 +56,20 @@ void EffectObject::update_action()
             PAIRS(6);
         }
         FINISH;
-    case 5:
+    case CommonEffectHitB:
         if (sequence_time == 0) {
             rotation_z = static_cast<float>(MT(360));
             BURST(4,101);
         }
         FINISH;
-    case 6:
+    case CommonEffectHitB + 1:
         if (sequence_time == 0) {
             rotation_z = static_cast<float>(MT(360));
             BURST(6,101);
             PAIRS(3);
         }
         FINISH;
-    case 7:
+    case CommonEffectHitB + 2:
         if (sequence_time == 0) {
             rotation_z = static_cast<float>(MT(360));
             EMIT(100,1);
@@ -77,7 +78,7 @@ void EffectObject::update_action()
         }
         scale_x += 0.1f; scale_y = scale_x;
         FINISH;
-    case 8:
+    case CommonEffectHitB + 3:
         if (sequence_time == 0) {
             rotation_z = static_cast<float>(MT(360));
             EMIT(100,1);
@@ -86,46 +87,46 @@ void EffectObject::update_action()
         }
         scale_x += 0.1f; scale_y = scale_x;
         FINISH;
-    case 9:
+    case CommonEffectHitB + 4:
         if (sequence_time == 0) {
             const double angle = static_cast<float>(MT(40)) - 20.0;
             rotation_z = static_cast<float>(angle);
         }
         FINISH;
-    case 10:
+    case CommonEffectHitB + 5:
         if (sequence_time == 0) rotation_z = static_cast<float>(static_cast<float>(MT(40)) - 20.0);
         FINISH;
-    case 11:
+    case CommonEffectHitB + 6:
         if (sequence_time == 0) rotation_z = static_cast<float>(static_cast<float>(MT(40)) - 20.0);
         FINISH;
-    case 12:
+    case CommonEffectHitB + 7:
         if (sequence_time == 0) rotation_z = static_cast<float>(static_cast<float>(MT(40)) - 20.0);
         FINISH;
-    case 13:
+    case CommonEffectHitC:
         if (sequence_time == 0) { EMIT(105,1); rotation_z=static_cast<float>(MT(360)); BURST(4,102); }
         FINISH;
-    case 14:
+    case CommonEffectHitC + 1:
         if (sequence_time == 0) { rotation_z=static_cast<float>(MT(360)); EMIT(106,1); BURST(6,102); }
         FINISH;
-    case 15:
+    case CommonEffectHitD:
         if (sequence_time == 0) rotation_z=static_cast<float>(MT(360));
         break;
-    case 16:
+    case CommonEffectHitD + 1:
         if (sequence_time == 0) rotation_z=static_cast<float>(MT(360));
         break;
-    case 38:
+    case CommonEffectWallImpact:
         if (sequence_time == 0) rotation_z=static_cast<float>(MT(360));
         break;
-    case 50:
+    case CommonEffectGuard:
         if (sequence_time == 0) { BURST(4,101); }
         FINISH;
-    case 51:
+    case CommonEffectWrongStanceGuard:
         if (sequence_time == 0) { BURST(4,103); }
         FINISH;
-    case 52:
+    case CommonEffectGraze:
         if (sequence_time == 0) { dispatch_indexed_event_member(37); BURST(3,101); }
         FINISH;
-    case 53: {
+    case CommonEffectBorderCrash: {
         if (sequence_time == 0) {
             dispatch_indexed_event_member(38); EMIT(104,1);
             BURST(16,101); PAIRS(8); BURST(3,200); BURST(6,201);
@@ -136,26 +137,26 @@ void EffectObject::update_action()
         color_alpha=alpha-10; color_red-=10; color_green-=10;
         FINISH;
     }
-    case 54: {
+    case CommonEffectCounterBanner: {
         if (sequence_time == 0) { dispatch_indexed_event_member(25); EMIT(104,1); BURST(8,101); PAIRS(4); }
         scale_x+=0.3f; scale_y+=0.3f;
         if (color_alpha<=10) KILL;
         color_alpha-=10;
         FINISH;
     }
-    case 58: case 59: {
+    case CommonEffectGroundBound: case CommonEffectWallBound: {
         unsigned char alpha=color_alpha;
         scale_x+=0.4f; scale_y=scale_x;
         if (alpha>20) color_alpha=alpha-20; else --active;
         FINISH;
     }
-    case 61:
+    case CommonEffectRecover:
         if (sequence_time==0) dispatch_indexed_event_member(43);
         scale_x+=0.3f; scale_y+=0.3f;
         if (color_alpha<=20) KILL;
         color_alpha-=20; color_red-=20; color_green-=20;
         FINISH;
-    case 62: {
+    case CommonEffectShockwave: {
         if (sequence_time==0) { dispatch_indexed_event_member(45); EMIT(113,1); }
         unsigned char alpha=color_alpha;
         scale_x+=0.2f; scale_y+=0.2f;
@@ -163,46 +164,46 @@ void EffectObject::update_action()
         color_alpha=alpha-25; color_red-=25; color_green-=25;
         FINISH;
     }
-    case 63:
+    case CommonEffectSuperJump:
         if (sequence_time==0) { dispatch_indexed_event_member(43); EMIT(60,-1); }
         scale_x+=0.1f; scale_y+=0.15f;
         FINISH;
-    case 64: {
+    case CommonEffectStoryCardDefeatBanner: {
         if (sequence_time==0) { dispatch_indexed_event_member(50); EMIT(104,1); BURST(16,101); PAIRS(8); }
         scale_x+=0.3f; scale_y+=0.3f;
         if (color_alpha<=10) KILL;
         color_alpha-=10;
         FINISH;
     }
-    case 65: {
+    case CommonEffectUnusedBanner: {
         if (sequence_time==0) { EMIT(104,1); BURST(16,101); PAIRS(8); }
         scale_x+=0.3f; scale_y+=0.3f;
         if (color_alpha<=10) KILL;
         color_alpha-=10;
         FINISH;
     }
-    case 66: {
+    case CommonEffectStoryDefeatBanner: {
         if (sequence_time==0) { EMIT(104,1); BURST(16,101); PAIRS(8); }
         scale_x+=0.3f; scale_y+=0.3f;
         if (color_alpha<=10) KILL;
         color_alpha-=10;
         FINISH;
     }
-    case 67: {
+    case CommonEffectDefeatBanner: {
         if (sequence_time==0) { EMIT(104,1); BURST(16,101); PAIRS(8); }
         scale_x+=0.3f; scale_y+=0.3f;
         if (color_alpha<=10) KILL;
         color_alpha-=10;
         FINISH;
     }
-    case 68: {
+    case CommonEffectStoryCardCrushBanner: {
         if (sequence_time==0) { EMIT(104,1); BURST(16,101); PAIRS(8); }
         scale_x+=0.3f; scale_y+=0.3f;
         if (color_alpha<=10) KILL;
         color_alpha-=10;
         FINISH;
     }
-    case 69: {
+    case CommonEffectGuardCancel: {
         if (sequence_time==0) dispatch_indexed_event_member(35);
         unsigned char alpha=color_alpha;
         scale_x+=0.3f; scale_y+=0.3f;
@@ -210,7 +211,7 @@ void EffectObject::update_action()
         rotation_z-=25.0; color_alpha=alpha-15; color_green-=15; color_blue-=15;
         break;
     }
-    case 70: {
+    case CommonEffectWeatherCardCancel: {
         if (sequence_time==0) dispatch_indexed_event_member(SystemSoundWeatherChange);
         unsigned char alpha=color_alpha;
         scale_x+=0.3f; scale_y+=0.3f;
@@ -218,7 +219,7 @@ void EffectObject::update_action()
         rotation_z-=25.0; color_alpha=alpha-15; color_green-=15; color_blue-=15;
         break;
     }
-    case 71:
+    case CommonEffectCardUse:
         if (sequence_time==0) dispatch_indexed_event_member(54);
         if (frame_index==0) { scale_x*=0.8f; scale_y=scale_x; }
         if (frame_index==1) {
@@ -228,12 +229,12 @@ void EffectObject::update_action()
             color_alpha=alpha-15; color_blue-=15;
         }
         FINISH;
-    case 100:
+    case CommonEffectRingA:
         scale_x+=0.5; scale_y=scale_x;
         if (color_alpha>20) { color_alpha-=20; color_red-=20; color_green-=20; }
         else --active;
         FINISH;
-    case 101:
+    case CommonEffectParticleA:
         velocity_y-=1.0;
         position_x=velocity_x+position_x;
         position_y=position_y+velocity_y;
@@ -244,7 +245,7 @@ void EffectObject::update_action()
         scale_x*=0.8f; scale_y=scale_x;
         if (scale_x<=0.0) KILL;
         FINISH;
-    case 102: case 103: {
+    case CommonEffectParticleB: case CommonEffectParticleC: {
         unsigned char alpha=color_alpha;
         position_x=static_cast<float>(facing*velocity_x+position_x);
         position_y=velocity_y+position_y;
@@ -252,24 +253,24 @@ void EffectObject::update_action()
         scale_y*=0.98f; scale_x+=0.05f;
         FINISH;
     }
-    case 104:
+    case CommonEffectRingAAlternate:
         scale_x+=1.25; scale_y=scale_x;
         if (color_alpha>20) { color_alpha-=20; color_red-=20; color_green-=20; }
         else --active;
         FINISH;
-    case 105: {
+    case CommonEffectRingB: {
         unsigned char alpha=color_alpha;
         scale_x+=0.15f; scale_y=scale_x;
         if (alpha>15) { color_alpha=alpha-15; color_red-=15; color_green-=15; }
         else --active;
         FINISH;
     }
-    case 60: case 106:
+    case CommonEffectShockwaveAlternate: case CommonEffectRingC:
         scale_x+=0.4f; scale_y=scale_x;
         if (color_alpha>20) { color_alpha-=20; color_red-=20; color_green-=20; }
         else --active;
         FINISH;
-    case 112: case 137: {
+    case CommonEffectComboLimit: case CommonEffectComboLimitB: {
         th105::Character *context=emitter_fighter();
         if (!context) KILL;
         position_x=context->position_x;
@@ -286,14 +287,14 @@ void EffectObject::update_action()
         }
         FINISH;
     }
-    case 113: {
+    case CommonEffectRecoverAlternate: {
         unsigned char alpha=color_alpha;
         scale_x+=0.4f; scale_y+=0.4f;
         if (alpha<=15) KILL;
         color_alpha=alpha-15; color_red-=15; color_green-=15;
         FINISH;
     }
-    case 115:
+    case CommonEffectSpellCall:
         if (sequence_time==0) { rotation_z=static_cast<float>(MT(360)); scale_x=2.0f; scale_y=2.0f; }
         rotation_z+=2.0;
         if (frame_index==41) {
@@ -301,30 +302,30 @@ void EffectObject::update_action()
             color_alpha-=5;
         }
         FINISH;
-    case 123:
+    case CommonEffectDashLine:
         if (sequence_time==0) velocity_y=-10.0f;
         if (color_alpha<15) KILL;
         color_alpha-=15; color_red-=15; color_green-=15;
         position_y=velocity_y+position_y;
         FINISH;
-    case 124:
+    case CommonEffectDashLineAlternate:
         if (sequence_time==0) velocity_x=-10.0f;
         if (color_alpha<15) KILL;
         color_alpha-=15; color_red-=15; color_green-=15;
         position_x=facing*velocity_x+position_x;
         FINISH;
-    case 125: {
+    case CommonEffectDashRing: {
         unsigned char alpha=color_alpha;
         scale_x+=0.2f; scale_y=scale_x;
         if (alpha<25) KILL;
         color_alpha=alpha-25; color_red-=25; color_green-=25;
         FINISH;
     }
-    case 126: FINISH;
-    case 127: FINISH;
-    case 128: FINISH;
-    case 129: FINISH;
-    case 131: {
+    case CommonEffectDashBurst: FINISH;
+    case CommonEffectSmokeB: FINISH;
+    case CommonEffectSmokeA: FINISH;
+    case CommonEffectSmokeD: FINISH;
+    case CommonEffectLevel1: {
         int time=sequence_time;
         if (time==0) velocity_y=20.0f;
         velocity_y-=1.0;
@@ -339,7 +340,7 @@ void EffectObject::update_action()
         position_y=velocity_y+position_y;
         FINISH;
     }
-    case 132: {
+    case CommonEffectLevel2: {
         int time=sequence_time;
         if (time==0) velocity_y=20.0f;
         velocity_y-=1.0;
@@ -354,7 +355,7 @@ void EffectObject::update_action()
         position_y=velocity_y+position_y;
         FINISH;
     }
-    case 133: {
+    case CommonEffectLevel3: {
         int time=sequence_time;
         if (time==0) velocity_y=20.0f;
         velocity_y-=1.0;
@@ -369,7 +370,7 @@ void EffectObject::update_action()
         position_y=velocity_y+position_y;
         FINISH;
     }
-    case 134: {
+    case CommonEffectLevelMax: {
         int time=sequence_time;
         if (time==0) velocity_y=20.0f;
         velocity_y-=1.0;
@@ -384,12 +385,12 @@ void EffectObject::update_action()
         position_y=velocity_y+position_y;
         FINISH;
     }
-    case 136:
+    case CommonEffectWeatherCallAlternate:
         scale_x-=0.005f; scale_y+=0.02f; position_y+=15.0;
         color_alpha=static_cast<unsigned char>(lookup_orientation_sine(6*sequence_time)*255.0);
         if (6*sequence_time>=180) KILL;
         FINISH;
-    case 140: {
+    case CommonEffectSpiritualStrikeRing: {
         unsigned char alpha=color_alpha;
         scale_x=static_cast<float>(work_float_0*0.5+scale_x);
         work_float_0*=0.94f; scale_y=scale_x;
@@ -397,49 +398,49 @@ void EffectObject::update_action()
         color_alpha=alpha-5; color_red-=5; color_green-=5;
         FINISH;
     }
-    case 141: {
+    case CommonEffectSpiritualStrikeAura: {
         unsigned char alpha=color_alpha;
         scale_x*=0.85f; scale_y=scale_x;
         if (alpha<15) KILL;
         color_alpha=alpha-15; color_red-=15; color_green-=15;
         FINISH;
     }
-    case 135: {
+    case CommonEffectWeatherCall: {
         unsigned char alpha=color_alpha;
         scale_x+=0.3f; scale_y=scale_x;
         if (alpha<15) KILL;
         color_alpha=alpha-15;
         FINISH;
     }
-    case 142: {
+    case CommonEffectSpiritualStrikeBanner: {
         unsigned char alpha=color_alpha;
         scale_x+=0.3f; scale_y=scale_x;
         if (alpha<15) KILL;
         color_alpha=alpha-15;
         FINISH;
     }
-    case 150: {
+    case CommonEffectFlashAuraGreen: {
         unsigned char alpha=color_alpha;
         scale_x+=0.15f; scale_y=scale_x;
         if (alpha<15) KILL;
         color_alpha=alpha-15;
         FINISH;
     }
-    case 152: {
+    case CommonEffectGaugeCardFlash: {
         unsigned char alpha=color_alpha;
         scale_x+=0.15f; scale_y=scale_x;
         if (alpha<15) KILL;
         color_alpha=alpha-15;
         FINISH;
     }
-    case 154: {
+    case CommonEffectRepairCardFlash: {
         unsigned char alpha=color_alpha;
         scale_x+=0.15f; scale_y=scale_x;
         if (alpha<15) KILL;
         color_alpha=alpha-15;
         FINISH;
     }
-    case 151: case 153: case 155:
+    case CommonEffectPowerAuraGreen: case CommonEffectGaugeCardAura: case CommonEffectRepairCardAura:
         if (work_float_0==0.0) {
             if (color_alpha<240) color_alpha+=15;
             else { color_alpha=255; work_float_0=1.0f; }
@@ -449,7 +450,7 @@ void EffectObject::update_action()
         }
         position_y+=10.0;
         FINISH;
-    case 160: {
+    case CommonEffectCardCrash1: {
         if (sequence_time>=25) {
             if (color_alpha<15) KILL;
             color_alpha-=15;
@@ -461,11 +462,11 @@ void EffectObject::update_action()
         position_y=velocity_y+position_y;
         FINISH;
     }
-    case 161:
+    case CommonEffectCardCrash2:
         if (color_alpha<15) KILL;
         color_alpha-=15; velocity_y-=0.005f; position_y=velocity_y+position_y;
         FINISH;
-    case 162: case 163: case 164: {
+    case CommonEffectCardCrash3: case CommonEffectCardCrash4: case CommonEffectCardCrash5: {
         signed char decay=static_cast<signed char>(static_cast<int>(work_float_0));
         unsigned char alpha=color_alpha;
         if (alpha<decay) KILL;
@@ -476,12 +477,12 @@ void EffectObject::update_action()
         position_x=velocity_x*facing+position_x; position_y=velocity_y+position_y;
         FINISH;
     }
-    case 165:
+    case CommonEffectCardLevelUp:
         if (color_alpha<15) KILL;
         rotation_z-=15.0; color_alpha-=15;
         scale_x+=0.3f; scale_y=scale_x;
         FINISH;
-    case 200:
+    case CommonEffectBigOrb:
         if (sequence_time==0) {
             float speed=static_cast<float>(RF(10)+5.0);
             set_velocity_polar(-RF(180),speed);
@@ -506,7 +507,7 @@ void EffectObject::update_action()
         }
         position_x=facing*velocity_x+position_x; position_y=velocity_y+position_y;
         FINISH;
-    case 201:
+    case CommonEffectSmallOrb:
         if (sequence_time==0) {
             float speed=static_cast<float>(RF(8)+4.0);
             set_velocity_polar(-RF(180),speed);
@@ -531,7 +532,7 @@ void EffectObject::update_action()
         }
         position_x=facing*velocity_x+position_x; position_y=velocity_y+position_y;
         FINISH;
-    case 202:
+    case CommonEffectLight:
         if (sequence_time==0) set_velocity_polar(-RF(360),1.0f);
         velocity_y-=0.05f;
         if (scale_x>0.0) { scale_x-=0.01f; scale_y-=0.01f; }
@@ -542,7 +543,7 @@ void EffectObject::update_action()
             FINISH;
         }
         KILL;
-    case 300: advance_frame_and_dispatch(); return;
+    case CommonEffectBigOrbAlternate: advance_frame_and_dispatch(); return;
     default: return;
     }
     if (advance_frame_and_dispatch()) --active;

@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "characters/Character.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
 
@@ -16,25 +17,25 @@ float __cdecl lookup_orientation_sine_quantized_abs(float angle);
 void EffectObject::initialize_effect_action()
 {
     switch (current_action) {
-    case 51:
+    case CommonEffectWrongStanceGuard:
         scale_x = 2.0f; scale_y = 2.0f; break;
-    case 53: rotation_z = static_cast<float>(MT(360)); break;
-    case 54: rotation_z = static_cast<float>(MT(360)); break;
-    case 59: rotation_z = 90.0f; break;
-    case 62: scale_x = 0.1f; scale_y = 0.1f; break;
-    case 64: rotation_z = static_cast<float>(MT(360)); break;
-    case 65: rotation_z = static_cast<float>(MT(360)); break;
-    case 66: rotation_z = static_cast<float>(MT(360)); break;
-    case 67: rotation_z = static_cast<float>(MT(360)); break;
-    case 68: rotation_z = static_cast<float>(MT(360)); break;
-    case 69: rotation_z = static_cast<float>(MT(360)); break;
-    case 101:
+    case CommonEffectBorderCrash: rotation_z = static_cast<float>(MT(360)); break;
+    case CommonEffectCounterBanner: rotation_z = static_cast<float>(MT(360)); break;
+    case CommonEffectWallBound: rotation_z = 90.0f; break;
+    case CommonEffectShockwave: scale_x = 0.1f; scale_y = 0.1f; break;
+    case CommonEffectStoryCardDefeatBanner: rotation_z = static_cast<float>(MT(360)); break;
+    case CommonEffectUnusedBanner: rotation_z = static_cast<float>(MT(360)); break;
+    case CommonEffectStoryDefeatBanner: rotation_z = static_cast<float>(MT(360)); break;
+    case CommonEffectDefeatBanner: rotation_z = static_cast<float>(MT(360)); break;
+    case CommonEffectStoryCardCrushBanner: rotation_z = static_cast<float>(MT(360)); break;
+    case CommonEffectGuardCancel: rotation_z = static_cast<float>(MT(360)); break;
+    case CommonEffectParticleA:
         scale_x = static_cast<float>(MT(200) * 0.01f + 0.1f);
         scale_y = scale_x;
         velocity_x = static_cast<float>(MT(60) - 30.0);
         velocity_y = static_cast<float>(MT(60) - 30.0);
         break;
-    case 102: case 103: {
+    case CommonEffectParticleB: case CommonEffectParticleC: {
         scale_x = static_cast<float>(MT(1400) * 0.01f + 2.0);
         scale_y = static_cast<float>(MT(300) * 0.01f + 1.0);
         float angle = static_cast<float>(MT(360));
@@ -44,10 +45,10 @@ void EffectObject::initialize_effect_action()
         rotation_z = -angle;
         break;
     }
-    case 112:
+    case CommonEffectComboLimit:
         scale_x = 3.0f; scale_y = 3.0f;
         rotation_z = static_cast<float>(R(360)); break;
-    case 125:
+    case CommonEffectDashRing:
         if (emitter_fighter()->current_action == 214) {
             if (emitter_fighter()->sequence_index == 1 || emitter_fighter()->sequence_index == 2)
                 rotation_z = emitter_fighter()->rotation_z;
@@ -57,36 +58,41 @@ void EffectObject::initialize_effect_action()
             }
         }
         break;
-    case 135: rotation_x = 80.0f; break;
-    case 136:
+    case CommonEffectWeatherCall: rotation_x = 80.0f; break;
+    case CommonEffectWeatherCallAlternate:
         scale_x = static_cast<float>(static_cast<float>(R(15) * 0.1f) + 0.5);
         scale_y = static_cast<float>(static_cast<float>(R(10) * 0.1f) + 1.0);
         color_alpha = 0;
         break;
-    case 140:
+    case CommonEffectSpiritualStrikeRing:
         work_float_0 = 1.0f;
         rotation_z = static_cast<float>(R(360));
         rotation_x = static_cast<float>(R(140) - 70.0);
         rotation_y = static_cast<float>(R(140) - 70.0);
         break;
-    case 142: work_float_0 = 1.0f; break;
-    case 150: case 152: case 154: work_float_0 = 0.0f; break;
-    case 151: case 153: case 155: work_float_0 = 0.0f; color_alpha = 0; break;
-    case 160:
+    case CommonEffectSpiritualStrikeBanner: work_float_0 = 1.0f; break;
+    case CommonEffectFlashAuraGreen: case CommonEffectGaugeCardFlash: case CommonEffectRepairCardFlash: work_float_0 = 0.0f; break;
+    case CommonEffectPowerAuraGreen:
+    case CommonEffectGaugeCardAura:
+    case CommonEffectRepairCardAura:
+        work_float_0 = 0.0f;
+        color_alpha = 0;
+        break;
+    case CommonEffectCardCrash1:
         rotation_z = static_cast<float>(R(360));
         velocity_y = static_cast<float>(R(30) * 0.1f + 6.0);
         velocity_x = static_cast<float>(R(50) * 0.1f + 10.0);
-        emit_effect(162,position_x,position_y,static_cast<unsigned char>(facing),1);
-        emit_effect(162,position_x,position_y,static_cast<unsigned char>(facing),1);
-        emit_effect(163,position_x,position_y,static_cast<unsigned char>(facing),1);
-        emit_effect(163,position_x,position_y,static_cast<unsigned char>(facing),1);
-        emit_effect(164,position_x,position_y,static_cast<unsigned char>(facing),1);
-        emit_effect(164,position_x,position_y,static_cast<unsigned char>(facing),1);
-        emit_effect(165,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectCardCrash3,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectCardCrash3,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectCardCrash4,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectCardCrash4,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectCardCrash5,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectCardCrash5,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectCardLevelUp,position_x,position_y,static_cast<unsigned char>(facing),1);
         dispatch_indexed_event_member(58);
         break;
-    case 161: rotation_z = static_cast<float>(R(360)); velocity_y = 0.0f; break;
-    case 162: case 163: case 164:
+    case CommonEffectCardCrash2: rotation_z = static_cast<float>(R(360)); velocity_y = 0.0f; break;
+    case CommonEffectCardCrash3: case CommonEffectCardCrash4: case CommonEffectCardCrash5:
         rotation_z = static_cast<float>(R(360));
         scale_x = static_cast<float>(R(60) * 0.01f + 0.7f);
         work_float_0 = static_cast<float>(R(6) + 4.0);
@@ -95,10 +101,10 @@ void EffectObject::initialize_effect_action()
         velocity_y = static_cast<float>(R(120) * 0.1f + 2.0);
         velocity_x = static_cast<float>(R(300) * 0.1f + 20.0);
         break;
-    case 165: rotation_z = static_cast<float>(R(360)); break;
-    case 200: rotation_z = static_cast<float>(R(360)); break;
-    case 201: rotation_z = static_cast<float>(R(360)); break;
-    case 202:
+    case CommonEffectCardLevelUp: rotation_z = static_cast<float>(R(360)); break;
+    case CommonEffectBigOrb: rotation_z = static_cast<float>(R(360)); break;
+    case CommonEffectSmallOrb: rotation_z = static_cast<float>(R(360)); break;
+    case CommonEffectLight:
         scale_x = static_cast<float>(R(100) * 0.01f + 0.5);
         scale_y = scale_x;
         rotation_z = static_cast<float>(R(360));
@@ -117,7 +123,7 @@ void EffectObject::initialize_effect_action()
         rotation_z = static_cast<float>(R(15) + 30.0);
         color_alpha = 0;
         break;
-    case 300:
+    case CommonEffectBigOrbAlternate:
         rotation_z = 10.0f; color_alpha = 0; break;
     case 301: case 306: case 307: case 308: case 309:
         rotation_z = 10.0f; color_alpha = 0; break;

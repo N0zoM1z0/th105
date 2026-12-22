@@ -1,4 +1,5 @@
 // JP1.06a58A4F0: complete target-reviewed action initialization.
+#include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
@@ -67,15 +68,15 @@ void Yukari::finalize_action()
     case FighterWallSlam:
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i) {
-            emit_effect(201, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+            emit_effect(CommonEffectSmallOrb, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         }
         ++work_short_0;
         attack_state.hit_stop = 5;
         default_center_x = 0;
         default_center_y = 85;
-        emit_effect(38, static_cast<float>(position_x - facing * 50),
+        emit_effect(CommonEffectWallImpact, static_cast<float>(position_x - facing * 50),
                     static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
-        emit_effect(59, static_cast<float>(position_x - facing * 50),
+        emit_effect(CommonEffectWallBound, static_cast<float>(position_x - facing * 50),
                     static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         center_x = default_center_x;
         center_y = default_center_y;
@@ -101,7 +102,7 @@ void Yukari::finalize_action()
     case FighterWallBounce:
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i) {
-            emit_effect(201, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+            emit_effect(CommonEffectSmallOrb, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         }
         ++work_short_0;
         velocity_x = 0;
@@ -109,9 +110,9 @@ void Yukari::finalize_action()
         acceleration_y = 0;
         publish_battle_layout_scalar(4.0f);
         dispatch_indexed_event_member(SystemSoundImpact);
-        emit_effect(38, static_cast<float>(position_x - facing * 50),
+        emit_effect(CommonEffectWallImpact, static_cast<float>(position_x - facing * 50),
                     static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
-        emit_effect(59, static_cast<float>(position_x - facing * 50),
+        emit_effect(CommonEffectWallBound, static_cast<float>(position_x - facing * 50),
                     static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         rotation_z = 0;
         return;
@@ -119,13 +120,13 @@ void Yukari::finalize_action()
     case FighterGroundBounce:
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i) {
-            emit_effect(201, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+            emit_effect(CommonEffectSmallOrb, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         }
         if (recovery_effect_spawned == 0) {
             recovery_effect_spawned = 1;
             spawn_owned_object_via_manager(RECOVERY_EFFECT, position_x, position_y, static_cast<unsigned char>(facing), 1, 0, 0);
         }
-        emit_effect(58, position_x, 0, static_cast<unsigned char>(facing), -1);
+        emit_effect(CommonEffectGroundBound, position_x, 0, static_cast<unsigned char>(facing), -1);
         rotation_z = 0;
         return;
 

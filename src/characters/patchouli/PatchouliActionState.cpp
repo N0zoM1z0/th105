@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/patchouli/PatchouliActionState.hpp"
@@ -36,7 +37,7 @@ __forceinline void Patchouli::dash_dust(bool reverse)
 {
         double base=position_x+50.0;
         emit_effect(
-            124, static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 100u)),
+            CommonEffectDashLineAlternate, static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 100u)),
             static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y),
             reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing), 1);
     }
@@ -44,14 +45,14 @@ __forceinline void Patchouli::dash_dust(bool reverse)
 __forceinline void Patchouli::dash_effects(bool reverse,double height,bool ahead)
 {
     emit_effect(
-        125,
+        CommonEffectDashRing,
         ahead ? 80 * static_cast<signed char>(reverse ? static_cast<unsigned char>(-facing)
                                                       : static_cast<unsigned char>(facing)) +
                     position_x
               : position_x,
         position_y + height,
         reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing), 1);
-    emit_effect(126, position_x, position_y + height,
+    emit_effect(CommonEffectDashBurst, position_x, position_y + height,
                 reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
                 1);
     dispatch_indexed_event_member(SystemSoundDash);
@@ -112,7 +113,7 @@ __forceinline void Patchouli::charge_effect(int xoff,double height)
         float y=static_cast<float>(position_y+height);
         float x=xoff<0?static_cast<float>(position_x-static_cast<float>(-xoff*static_cast<signed char>(direction))):
             static_cast<float>(xoff*static_cast<signed char>(direction)+static_cast<double>(position_x));
-        emit_effect(62,x,y,direction,1);next_sequence_block();
+        emit_effect(CommonEffectShockwave,x,y,direction,1);next_sequence_block();
     }
 
 __forceinline void Patchouli::fan800_emit(int xoff,double height,double spread)
@@ -202,7 +203,7 @@ __forceinline void Patchouli::ground810_emit(float speed,float mode)
 {
         float p[3]={0.0f,speed,mode};spawn_offset(PatchouliObjectSummerRed,60,114.0,p,3);
         int direction=static_cast<unsigned char>(facing);
-        emit_effect(128,static_cast<float>(200*static_cast<signed char>(direction)+static_cast<double>(position_x)),
+        emit_effect(CommonEffectSmokeA,static_cast<float>(200*static_cast<signed char>(direction)+static_cast<double>(position_x)),
                position_y,direction,-1);
     }
 
@@ -234,7 +235,9 @@ __forceinline void Patchouli::spell_flash(int xoff,double height,int outcome)
         int direction=static_cast<unsigned char>(facing);float y=static_cast<float>(position_y+height);
         float x=xoff<0?static_cast<float>(position_x-static_cast<float>(-xoff*static_cast<signed char>(direction))):
             static_cast<float>(xoff*static_cast<signed char>(direction)+static_cast<double>(position_x));
-        emit_effect(115,x,y,direction,1);dispatch_indexed_sequence_window(0,outcome,60);advance_secondary_event_effect_cycle();
+        emit_effect(CommonEffectSpellCall, x, y, direction, 1);
+        dispatch_indexed_sequence_window(0, outcome, 60);
+        advance_secondary_event_effect_cycle();
     }
 
 __forceinline void Patchouli::orbit852(float *p,double radius)
@@ -551,7 +554,7 @@ case FighterHighJumpNeutral:{
         advance_frame_and_dispatch();
         if(!entry(1))return;
         velocity_x=0.0f;velocity_y=19.0f;acceleration_y=0.6f;carry_dash_momentum=0;
-        emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
     return;}
 case FighterHighJumpForward:{
         if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -567,7 +570,7 @@ case FighterHighJumpForward:{
         advance_frame_and_dispatch();
         if(!entry(1))return;
         velocity_x=8.5f;velocity_y=15.0f;acceleration_y=0.6f;carry_dash_momentum=0;
-        emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
     return;}
 case FighterHighJumpBack:{
         if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -583,7 +586,7 @@ case FighterHighJumpBack:{
         advance_frame_and_dispatch();
         if(!entry(1))return;
         velocity_x=-8.5f;velocity_y=15.0f;acceleration_y=0.6f;carry_dash_momentum=0;
-        emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
     return;}
 case FighterDashHighJump:{
         if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -599,7 +602,7 @@ case FighterDashHighJump:{
         advance_frame_and_dispatch();
         if(!entry(1))return;
         velocity_x=2.0f;velocity_y=19.0f;acceleration_y=0.6f;carry_dash_momentum=0;
-        emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
     return;}
 case FighterDashHighJumpForward:{
         if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -615,7 +618,7 @@ case FighterDashHighJumpForward:{
         advance_frame_and_dispatch();
         if(!entry(1))return;
         velocity_x=8.5f;velocity_y=15.0f;acceleration_y=0.6f;carry_dash_momentum=0;
-        emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
     return;}
 case FighterFlight: {
     if(advance_frame_and_dispatch()){set_action(FighterFall);return;}
@@ -744,7 +747,7 @@ case FighterBorderEscapeJump:{
         advance_frame_and_dispatch();
         if(!entry(1))return;
         velocity_x=0.0f;velocity_y=19.0f;acceleration_y=0.6f;carry_dash_momentum=0;
-        emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
     return;}
 case FighterBorderEscapeJumpForward:{
         if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -760,7 +763,7 @@ case FighterBorderEscapeJumpForward:{
         advance_frame_and_dispatch();
         if(!entry(1))return;
         velocity_x=8.5f;velocity_y=15.0f;acceleration_y=0.6f;carry_dash_momentum=0;
-        emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
     return;}
 case FighterBorderEscapeJumpBack:{
         if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -776,7 +779,7 @@ case FighterBorderEscapeJumpBack:{
         advance_frame_and_dispatch();
         if(!entry(1))return;
         velocity_x=-8.5f;velocity_y=15.0f;acceleration_y=0.6f;carry_dash_momentum=0;
-        emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
     return;}
 case FighterGroundBorderEscapeForward:
     resolve_stage_surface_landing_transition();carry_dash_momentum=1;advance_frame_and_dispatch();
@@ -857,7 +860,7 @@ case FighterAttackFarA:
         if(frame_index==3) {
             if(work_flag_0==1) {
                 next_sequence_block();int direction=static_cast<unsigned char>(facing);
-                emit_effect(62,static_cast<float>(position_x-static_cast<float>(15*static_cast<signed char>(direction))),
+                emit_effect(CommonEffectShockwave,static_cast<float>(position_x-static_cast<float>(15*static_cast<signed char>(direction))),
                        static_cast<float>(position_y+130.0),direction,1);return;
             }
             float p[3]={0.0f,0.0f,0.0f};spawn_offset(PatchouliObjectMelee,0,0.0,p,3);
@@ -879,7 +882,7 @@ case FighterAttack6A:
         if(frame_index==4) {
             if(work_flag_0==1) {
                 next_sequence_block();int direction=static_cast<unsigned char>(facing);
-                emit_effect(62,static_cast<float>(position_x-static_cast<float>(65*static_cast<signed char>(direction))),
+                emit_effect(CommonEffectShockwave,static_cast<float>(position_x-static_cast<float>(65*static_cast<signed char>(direction))),
                        static_cast<float>(position_y+165.0),direction,1);return;
             }
             velocity_x=10.0f;
@@ -912,7 +915,7 @@ case FighterAttack3A:
         if(!frame_timer && frame_index==3) {
             if(work_flag_0==1) {
                 next_sequence_block();
-                emit_effect(62, position_x, static_cast<float>(position_y + 50.0),
+                emit_effect(CommonEffectShockwave, position_x, static_cast<float>(position_y + 50.0),
                             static_cast<unsigned char>(facing), 1);
                 return;
             }
@@ -987,7 +990,7 @@ case FighterAirAttack2A:
     if(!sequence_index) {
         if(!frame_timer && frame_index==3 && work_flag_0==1) {
             next_sequence_block();int direction=static_cast<unsigned char>(facing);
-            emit_effect(62,static_cast<float>(20*static_cast<signed char>(direction)+static_cast<double>(position_x)),
+            emit_effect(CommonEffectShockwave,static_cast<float>(20*static_cast<signed char>(direction)+static_cast<double>(position_x)),
                    static_cast<float>(position_y+105.0),direction,1);return;
         }
         if(!frame_timer && frame_index==3) {
@@ -1318,7 +1321,7 @@ case PatchouliSkillSummerRed:{
         if(sequence_index==1 && !frame_timer && frame_index==2) {
             float p[3]={0.0f,15.0f,1.0f};spawn_offset(PatchouliObjectSummerRed,60,114.0,p,3);
             int direction=static_cast<unsigned char>(facing);
-            emit_effect(128,static_cast<float>(200*static_cast<signed char>(direction)+static_cast<double>(position_x)),
+            emit_effect(CommonEffectSmokeA,static_cast<float>(200*static_cast<signed char>(direction)+static_cast<double>(position_x)),
                    position_y,direction,-1);
             consume_spirit(200,60);charge_card_gauge(50);velocity_x=-10.0f;dispatch_character_wave_handle(3);
         }
@@ -1337,7 +1340,7 @@ case PatchouliSkillSummerRed + SkillStrong:{
         if(sequence_index==1 && !frame_timer && frame_index==2) {
             float p[3]={0.0f,25.0f,1.0f};spawn_offset(PatchouliObjectSummerRed,60,114.0,p,3);
             int direction=static_cast<unsigned char>(facing);
-            emit_effect(128,static_cast<float>(200*static_cast<signed char>(direction)+static_cast<double>(position_x)),
+            emit_effect(CommonEffectSmokeA,static_cast<float>(200*static_cast<signed char>(direction)+static_cast<double>(position_x)),
                    position_y,direction,-1);
             consume_spirit(200,60);charge_card_gauge(50);velocity_x=-10.0f;dispatch_character_wave_handle(3);
         }
@@ -1966,7 +1969,7 @@ case PatchouliSpellRoyalFlare:
     if(!sequence_index && frame_index==6 && !frame_timer) {
         pending_time_stop=40;dispatch_indexed_event_member(SystemSoundSpellDeclare);
         int direction=static_cast<unsigned char>(facing);
-        emit_effect(115,static_cast<float>(20*static_cast<signed char>(direction)+static_cast<double>(position_x)),
+        emit_effect(CommonEffectSpellCall,static_cast<float>(20*static_cast<signed char>(direction)+static_cast<double>(position_x)),
                static_cast<float>(position_y+240.0),direction,1);
         float p[3]={0.0f,0.0f,0.0f};
         // Native request adds20 in world X, not20*facing.
@@ -2088,11 +2091,11 @@ case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
     resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!sequence_index && !frame_timer && frame_index==7) {
         dispatch_indexed_event_member(SystemSoundSpiritualStrike);
-        emit_effect(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-        emit_effect(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-        emit_effect(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-        emit_effect(141,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),-1);
-        emit_effect(142,position_x,position_y,static_cast<unsigned char>(facing),-1);
+        emit_effect(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectSpiritualStrikeAura,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),-1);
+        emit_effect(CommonEffectSpiritualStrikeBanner,position_x,position_y,static_cast<unsigned char>(facing),-1);
     }
     return;
 case FIGHTER_USE_GUARD_REVERSAL_CARD:

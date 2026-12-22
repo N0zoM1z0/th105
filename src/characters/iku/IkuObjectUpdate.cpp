@@ -1,5 +1,6 @@
 // Canonical exact JP1.06a 0x00632C30 IkuObject slot +0x28 action-state update root.
 // Evidence: docs/IKU_OBJECT_UPDATE_2026_10_25.md.
+#include "battle/effects/EffectIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/iku/IkuObjectUpdate.hpp"
@@ -391,7 +392,7 @@ void IkuObject::update_action()
             if (owner_character->current_action > FighterLastBeforeHitReaction &&
                 owner_character->current_action < FighterStandingGuardFirst) {
                 for (int n = 0; n < 30; ++n) {
-                    emit_effect(201,
+                    emit_effect(CommonEffectSmallOrb,
                                 static_cast<float>(static_cast<float>(static_cast<unsigned>(
                                                        selector_random_roll(30) - 15)) +
                                                    position_x),

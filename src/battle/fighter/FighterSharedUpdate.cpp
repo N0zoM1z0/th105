@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/Collision.hpp"
 #include "battle/WeatherIds.hpp"
@@ -53,13 +54,13 @@ void CharacterEx::update_shared_state()
 
         if (healing_card_frames % 15 == 0) {
             emit_effect(
-                151, position_x, position_y, static_cast<unsigned char>(facing), 1);
+                CommonEffectPowerAuraGreen, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         if (healing_card_frames % 10 == 0) {
             const double y = position_y;
             if (stage_surface_height_at_x(this) >= y) {
                 emit_effect(
-                    150, position_x, position_y, static_cast<unsigned char>(facing), -1);
+                    CommonEffectFlashAuraGreen, position_x, position_y, static_cast<unsigned char>(facing), -1);
             }
         }
         --healing_card_frames;
@@ -81,10 +82,10 @@ void CharacterEx::update_shared_state()
     if (limit >= 100 && limit_effect_shown == 0) {
         const float burst_y = static_cast<float>(position_y + 100.0);
         emit_effect(
-            112, position_x, burst_y, static_cast<unsigned char>(facing), -1);
+            CommonEffectComboLimit, position_x, burst_y, static_cast<unsigned char>(facing), -1);
         const float ring_y = static_cast<float>(position_y + 100.0);
         emit_effect(
-            137, position_x, ring_y, static_cast<unsigned char>(facing), -1);
+            CommonEffectComboLimitB, position_x, ring_y, static_cast<unsigned char>(facing), -1);
         limit_effect_shown = 1;
     }
 

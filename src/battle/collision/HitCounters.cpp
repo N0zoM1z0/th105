@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "Collision.hpp"
 #include <stdlib.h>
 
@@ -25,7 +26,7 @@ void Character::reduce_card_gauge(short drain)
                 // Pay the shortfall with one front card, not a loop over the hand.
                 card_gauge = static_cast<short>(before - drain + CardChargePerDraw);
                 emit_effect(
-                    0xa0, position_x, position_y + 100.0, facing, 1);
+                    CommonEffectCardCrash1, position_x, position_y + 100.0, facing, 1);
                 discard_front_hand_entry();
                 return;
             }

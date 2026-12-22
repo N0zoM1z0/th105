@@ -1,4 +1,5 @@
 // Complete JP1.06a SuikaObject update candidate, 005b0460.
+#include "battle/effects/EffectIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/suika/SuikaObjectUpdate.hpp"
@@ -503,7 +504,7 @@ void SuikaObject::update_action()
                     if (owner_character->current_action > FighterLastBeforeHitReaction &&
                         owner_character->current_action < FighterStandingGuardFirst) {
                         for (int count = 2; count != 0; --count)
-                            emit_effect(201, position_x, position_y,
+                            emit_effect(CommonEffectSmallOrb, position_x, position_y,
                                         static_cast<unsigned char>(facing), 1);
                         retire();
                         return;

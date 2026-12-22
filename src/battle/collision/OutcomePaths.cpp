@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "Collision.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -76,7 +77,7 @@ bool CBattleManagerBase::apply_matched_guard(
     }
     update_fighter_facing_from_other_x(fighter);
     dispatch_indexed_event(SystemSoundGuard);
-    emit_effect_at_collision_center(0x32, fighter->facing);
+    emit_effect_at_collision_center(CommonEffectGuard, fighter->facing);
     reset_collision_extents();
     return false;
 }
@@ -140,7 +141,7 @@ bool CBattleManagerBase::apply_wrong_stance_guard(
     }
     update_fighter_facing_from_other_x(fighter);
     dispatch_indexed_event(SystemSoundWrongStanceGuard);
-    emit_effect_at_collision_center(0x33, fighter->facing);
+    emit_effect_at_collision_center(CommonEffectWrongStanceGuard, fighter->facing);
     reset_collision_extents();
     return false;
 }

@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/suika/SuikaActionState.hpp"
@@ -19,7 +20,7 @@ __forceinline bool Suika::entry(short seq)
 
 __forceinline void Suika::dash_dust(bool reverse)
 {
-        emit_effect(124,
+        emit_effect(CommonEffectDashLineAlternate,
             static_cast<float>(position_x + 50.0 - static_cast<float>(mt19937_next_u32() % 100u)),
             static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y),
             reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing), 1);
@@ -27,11 +28,11 @@ __forceinline void Suika::dash_dust(bool reverse)
 
 __forceinline void Suika::dash_effects(bool reverse, double height, bool ahead)
 {
-        emit_effect(125,
+        emit_effect(CommonEffectDashRing,
             ahead ? static_cast<float>(80 * facing + position_x) : position_x,
             static_cast<float>(position_y + height),
             reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing), 1);
-        emit_effect(126, position_x, static_cast<float>(position_y + height),
+        emit_effect(CommonEffectDashBurst, position_x, static_cast<float>(position_y + height),
             reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing), 1);
         dispatch_indexed_event_member(SystemSoundDash);
     }
@@ -151,7 +152,7 @@ __forceinline void Suika::shot808_burst(bool air, bool phase)
             if (work_short_0 % 4 == 1) {
                 if (phase) charge_card_gauge(10);
                 attack_state.collision_result = th105::CollisionHitConfirm; aim_short(-10, 10); dispatch_character_wave_handle(9);
-                if (!air) emit_effect(129, position_x, position_y, facing, -1);
+                if (!air) emit_effect(CommonEffectSmokeD, position_x, position_y, facing, -1);
                 if (air ? work_short_4 == 1 : work_flag_0 == 1) {
                     double base = work_short_2 + 30.0;
                     float p[3];
@@ -175,7 +176,7 @@ __forceinline void Suika::shot808_burst(bool air, bool phase)
 __forceinline void Suika::spell_flash(int xoff, double height, int window)
 {
         request_time_stop(40); dispatch_indexed_event_member(SystemSoundSpellDeclare);
-        emit_effect(115,
+        emit_effect(CommonEffectSpellCall,
             xoff < 0 ? static_cast<float>(position_x - (-xoff * facing))
                 : xoff ? static_cast<float>(xoff * facing + position_x) : position_x,
             static_cast<float>(position_y + height), facing, 1);
@@ -540,7 +541,7 @@ if (entry(1)) {
     velocity_y = 21.0f;
     acceleration_y = 0.75f;
     carry_dash_momentum = 0;
-    emit_effect(63, position_x, position_y, facing, 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
 }
 return;
 case FighterHighJumpForward:if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -559,7 +560,7 @@ if (entry(1)) {
     velocity_y = 16.0f;
     acceleration_y = 0.7f;
     carry_dash_momentum = 0;
-    emit_effect(63, position_x, position_y, facing, 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
 }
 return;
 case FighterHighJumpBack:
@@ -579,7 +580,7 @@ if (entry(1)) {
     velocity_y = 16.0f;
     acceleration_y = 0.7f;
     carry_dash_momentum = 0;
-    emit_effect(63, position_x, position_y, facing, 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
 }
 return;
 case FighterDashHighJump:
@@ -599,7 +600,7 @@ if (entry(1)) {
     velocity_y = 19.0f;
     acceleration_y = 0.75f;
     carry_dash_momentum = 0;
-    emit_effect(63, position_x, position_y, facing, 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
 }
 return;
 case FighterDashHighJumpForward:
@@ -619,7 +620,7 @@ if (entry(1)) {
     velocity_y = 16.0f;
     acceleration_y = 0.7f;
     carry_dash_momentum = 0;
-    emit_effect(63, position_x, position_y, facing, 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
 }
 return;
 case FighterFlight: {
@@ -672,7 +673,7 @@ case FighterFlight: {
         if(velocity_x<0.0f && sequence_index==2)select_sequence(4);
         if(velocity_x>=0.0f && sequence_index==4)select_sequence(2);
         if(sequence_time%5==1){
-            emit_effect(125,
+            emit_effect(CommonEffectDashRing,
                 static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1)*100.0*facing+position_x),
                 static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1)*100.0+position_y+100.0),
                 facing,1);
@@ -730,7 +731,7 @@ if (entry(1)) {
     velocity_y = 21.0f;
     acceleration_y = 0.75f;
     carry_dash_momentum = 0;
-    emit_effect(63, position_x, position_y, facing, 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
 }
 return;
 case FighterBorderEscapeJumpForward:
@@ -750,7 +751,7 @@ if (entry(1)) {
     velocity_y = 16.0f;
     acceleration_y = 0.7f;
     carry_dash_momentum = 0;
-    emit_effect(63, position_x, position_y, facing, 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
 }
 return;
 case FighterBorderEscapeJumpBack:
@@ -770,7 +771,7 @@ if (entry(1)) {
     velocity_y = 16.0f;
     acceleration_y = 0.7f;
     carry_dash_momentum = 0;
-    emit_effect(63, position_x, position_y, facing, 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
 }
 return;
 case FighterGroundBorderEscapeForward:
@@ -843,7 +844,7 @@ case FighterAttackFarA:
     if(!sequence_index){
         if (!frame_timer && frame_index == 3 && work_flag_0) {
             next_sequence_block();
-            emit_effect(62, static_cast<float>(position_x - 43 * facing),
+            emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 43 * facing),
                         static_cast<float>(position_y + 150.0), facing, 1);
             return;
         }
@@ -859,7 +860,7 @@ case FighterAttack6A:
     if(!sequence_index){
         if (!frame_timer && frame_index == 3 && work_flag_0) {
             next_sequence_block();
-            emit_effect(62, static_cast<float>(position_x - 16 * facing),
+            emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 16 * facing),
                         static_cast<float>(position_y + 135.0), facing, 1);
             return;
         }
@@ -912,7 +913,7 @@ case FighterAttack3A:
         if(!frame_timer && frame_index==4){
             if (work_flag_0) {
                 next_sequence_block();
-                emit_effect(62, static_cast<float>(34 * facing + position_x),
+                emit_effect(CommonEffectShockwave, static_cast<float>(34 * facing + position_x),
                             static_cast<float>(position_y + 40.0), facing, 1);
                 return;
             }
@@ -1120,7 +1121,7 @@ case FighterShotB:
     if(!sequence_index){
         if (!frame_timer && frame_index == 4 && work_flag_0) {
             next_sequence_block();
-            emit_effect(62, static_cast<float>(position_x - 40 * facing),
+            emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 40 * facing),
                         static_cast<float>(position_y + 70.0), facing, 1);
             return;
         }
@@ -1186,7 +1187,7 @@ case FighterShot2B:
     if(!sequence_index){
         if (!frame_timer && frame_index == 2 && work_flag_0) {
             next_sequence_block();
-            emit_effect(62, static_cast<float>(28 * facing + position_x),
+            emit_effect(CommonEffectShockwave, static_cast<float>(28 * facing + position_x),
                         static_cast<float>(position_y + 57.0), facing, 1);
             return;
         }
@@ -1195,7 +1196,7 @@ case FighterShot2B:
             consume_spirit(200, 45);
             charge_card_gauge(30);
             dispatch_character_wave_handle(1);
-            emit_effect(58, static_cast<float>(198 * facing + position_x), 0.0f, facing, -1);
+            emit_effect(CommonEffectGroundBound, static_cast<float>(198 * facing + position_x), 0.0f, facing, -1);
             publish_battle_layout_scalar(4.0f);
         }
     }
@@ -1207,7 +1208,7 @@ case FighterShot2B:
             dispatch_character_wave_handle(1);
             consume_spirit(200, 45);
             charge_card_gauge(30);
-            emit_effect(58, static_cast<float>(198 * facing + position_x), 0.0f, facing, -1);
+            emit_effect(CommonEffectGroundBound, static_cast<float>(198 * facing + position_x), 0.0f, facing, -1);
             publish_battle_layout_scalar(7.0f);
             float p[3]={0.0f,0.0f,7.0f};spawn_offset(SuikaObjectShotB,210,0.0,p,3);float n=0.0f;
             do {
@@ -1251,7 +1252,7 @@ case FighterAirShotB:
     if(!sequence_index){
         if (!frame_timer && frame_index == 4 && work_flag_0) {
             next_sequence_block();
-            emit_effect(62, static_cast<float>(position_x - 35 * facing),
+            emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 35 * facing),
                         static_cast<float>(position_y + 80.0), facing, 1);
             return;
         }
@@ -1333,7 +1334,7 @@ case FighterAirShot2B:
     if(!sequence_index){
         if (!frame_timer && frame_index == 4 && work_flag_0) {
             next_sequence_block();
-            emit_effect(62, static_cast<float>(position_x - 40 * facing),
+            emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 40 * facing),
                         static_cast<float>(position_y + 70.0), facing, 1);
             return;
         }
@@ -1603,7 +1604,7 @@ case SuikaSkillYoukiMitsu:
             if(skill_levels[0]>=4){select_sequence(4);return;}
         }
         if (work_short_0 == 30) {
-            emit_effect(62, static_cast<float>(position_x - 5 * facing),
+            emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 5 * facing),
                         static_cast<float>(position_y + 90.0), facing, 1);
             work_short_1 = 1;
         }
@@ -1611,7 +1612,7 @@ case SuikaSkillYoukiMitsu:
     }
     if((sequence_index==2 || sequence_index==3 || sequence_index==4) && !frame_timer && frame_index==2){
         if(work_short_1==1){float p[4]={0.0f,25.0f,0.0f,120.0f};spawn_offset(SuikaObjectYoukiMitsu,140,70.0,p,4);
-            emit_effect(128, static_cast<float>(200 * facing + position_x), position_y, facing, -1);
+            emit_effect(CommonEffectSmokeA, static_cast<float>(200 * facing + position_x), position_y, facing, -1);
             consume_spirit(200, 120);
             charge_card_gauge(50);
             dispatch_character_wave_handle(10);
@@ -1619,7 +1620,7 @@ case SuikaSkillYoukiMitsu:
         } else {
             float p[4] = {0.0f, 8.0f, 0.0f, static_cast<float>(skill_levels[0] * 5.0 + 15.0)};
             spawn_offset(SuikaObjectYoukiMitsu, 140, 70.0, p, 4);
-            emit_effect(128, static_cast<float>(200 * facing + position_x), position_y, facing, -1);
+            emit_effect(CommonEffectSmokeA, static_cast<float>(200 * facing + position_x), position_y, facing, -1);
             consume_spirit(200, 120);
             charge_card_gauge(50);
             dispatch_character_wave_handle(10);
@@ -1642,7 +1643,7 @@ case SuikaSkillYoukiMitsu + SkillStrong:
             if(skill_levels[0]>=4){select_sequence(4);return;}
         }
         if (work_short_0 == 30) {
-            emit_effect(62, static_cast<float>(13 * facing + position_x),
+            emit_effect(CommonEffectShockwave, static_cast<float>(13 * facing + position_x),
                         static_cast<float>(position_y + 142.0), facing, 1);
             work_short_1 = 1;
         }
@@ -1650,7 +1651,7 @@ case SuikaSkillYoukiMitsu + SkillStrong:
     }
     if((sequence_index==2 || sequence_index==3 || sequence_index==4) && !frame_timer && frame_index==4){
         if(work_short_1==1){float p[4]={-60.0f,25.0f,4.0f,120.0f};spawn_offset(SuikaObjectYoukiMitsu,80,166.0,p,4);
-            emit_effect(128, static_cast<float>(200 * facing + position_x), position_y, facing, -1);
+            emit_effect(CommonEffectSmokeA, static_cast<float>(200 * facing + position_x), position_y, facing, -1);
             consume_spirit(200, 120);
             charge_card_gauge(50);
             dispatch_character_wave_handle(10);
@@ -1658,7 +1659,7 @@ case SuikaSkillYoukiMitsu + SkillStrong:
         } else {
             float p[4] = {-60.0f, 8.0f, 4.0f, static_cast<float>(skill_levels[0] * 5.0 + 15.0)};
             spawn_offset(SuikaObjectYoukiMitsu, 80, 166.0, p, 4);
-            emit_effect(128, static_cast<float>(200 * facing + position_x), position_y, facing, -1);
+            emit_effect(CommonEffectSmokeA, static_cast<float>(200 * facing + position_x), position_y, facing, -1);
             consume_spirit(200, 120);
             charge_card_gauge(50);
             dispatch_character_wave_handle(10);
@@ -1893,7 +1894,10 @@ case SuikaSkillJireiSo:
                 m = static_cast<float>(m + 1.0);
             } while (m < count);
         }
-        emit_effect(127,position_x,position_y,facing,-1);dispatch_character_wave_handle(18);consume_spirit(200,120);charge_card_gauge(50);
+        emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
+        dispatch_character_wave_handle(18);
+        consume_spirit(200, 120);
+        charge_card_gauge(50);
     }return;
 case SuikaSkillJireiSo + SkillStrong:
     resolve_stage_surface_landing_transition();attack_state.skill_index=5;if(advance_frame_and_dispatch())set_action(FighterStand);
@@ -1927,7 +1931,10 @@ case SuikaSkillJireiSo + SkillStrong:
                 m = static_cast<float>(m + 1.0);
             } while (m < count);
         }
-        emit_effect(127,position_x,position_y,facing,-1);dispatch_character_wave_handle(18);consume_spirit(200,120);charge_card_gauge(50);
+        emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
+        dispatch_character_wave_handle(18);
+        consume_spirit(200, 120);
+        charge_card_gauge(50);
     }return;
 case SuikaSkillHiOni:
     resolve_stage_surface_landing_transition();
@@ -1945,7 +1952,7 @@ case SuikaSkillHiOni:
         publish_battle_layout_scalar(8.0f);
         float p[3] = {-80.0f, 25.0f, 0.0f};
         spawn_offset(SuikaObjectHiOni, 100, 0.0, p, 3);
-        emit_effect(127, position_x, position_y, facing, -1);
+        emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
         dispatch_character_wave_handle(23);
         consume_spirit(200, 120);
         charge_card_gauge(50);
@@ -1967,7 +1974,7 @@ case SuikaSkillHiOni + SkillStrong:
         publish_battle_layout_scalar(8.0f);
         float p[3] = {-70.0f, 35.0f, 0.0f};
         spawn_offset(SuikaObjectHiOni, 100, 0.0, p, 3);
-        emit_effect(127, position_x, position_y, facing, -1);
+        emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
         dispatch_character_wave_handle(23);
         consume_spirit(200, 120);
         charge_card_gauge(50);
@@ -2247,7 +2254,7 @@ case SuikaSkillSuiki + SkillAirborne:
     if(sequence_index==1 && sequence_time>4 && (!work_flag_0 || sequence_time>25))next_sequence_block();
     if (entry(1)) {
         if (work_flag_0 == 1)
-            emit_effect(62, static_cast<float>(position_x - 23 * facing),
+            emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 23 * facing),
                         static_cast<float>(position_y + 107.0), facing, 1);
         float p[3] = {0.0f, 0.0f, 4.0f};
         spawn_offset(SuikaObjectSuikiA, -23, 107.0, p, 3);
@@ -2580,7 +2587,7 @@ case GIANT_FORM:
         if (entry(0)) {
             request_time_stop(40);
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
-            emit_effect(115, static_cast<float>(20 * facing + static_cast<double>(position_x)),
+            emit_effect(CommonEffectSpellCall, static_cast<float>(20 * facing + static_cast<double>(position_x)),
                         static_cast<float>(position_y + 50.0), facing, 1);
             advance_secondary_event_effect_cycle();
             dispatch_indexed_sequence_window(0, 4, 60);
@@ -2929,7 +2936,7 @@ case SuikaSpellRinkaJutsu:
             publish_battle_layout_scalar(8.0f);
             float p[3] = {-82.0f, 30.0f, 0.0f};
             spawn_offset(SuikaObjectRinkaJutsu, 100, 0.0, p, 3);
-            emit_effect(127, position_x, position_y, facing, -1);
+            emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             dispatch_character_wave_handle(59);
             p[2]=1.0f;float n=0.0f;
             do {
@@ -3217,10 +3224,12 @@ case SuikaSpellTogakushiyamaNage + SpellAirborne:
 case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
     resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!sequence_index && !frame_timer && frame_index==4){dispatch_indexed_event_member(SystemSoundSpiritualStrike);
-        emit_effect(140,position_x,static_cast<float>(position_y+100.0),facing,1);
-        emit_effect(140,position_x,static_cast<float>(position_y+100.0),facing,1);
-        emit_effect(140,position_x,static_cast<float>(position_y+100.0),facing,1);
-        emit_effect(141,position_x,static_cast<float>(position_y+100.0),facing,-1);emit_effect(142,position_x,position_y,facing,-1);
+        emit_effect(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),facing,1);
+        emit_effect(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),facing,1);
+        emit_effect(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),facing,1);
+        emit_effect(CommonEffectSpiritualStrikeAura, position_x,
+                    static_cast<float>(position_y + 100.0), facing, -1);
+        emit_effect(CommonEffectSpiritualStrikeBanner, position_x, position_y, facing, -1);
     }return;
 case FIGHTER_USE_GUARD_REVERSAL_CARD:
     resolve_stage_surface_landing_transition();decelerate(0.5,true);if(advance_frame_and_dispatch())set_action(FighterStand);
@@ -3293,7 +3302,7 @@ case SuikaActiveJireiPattern:
             spawn_owned_object_via_manager(SuikaStoryObjectActiveJirei, static_cast<float>(100 * facing + position_x),
                                            position_y, static_cast<signed char>(-facing), 1,
                                            p, 3);
-            emit_effect(127, position_x, position_y, facing, -1);
+            emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             break;
         case DifficultyHard:
             p[0] = 121.0f;
@@ -3303,21 +3312,21 @@ case SuikaActiveJireiPattern:
             spawn_owned_object_via_manager(SuikaStoryObjectActiveJirei, static_cast<float>(100 * facing + position_x),
                                            position_y, static_cast<signed char>(-facing), 1,
                                            p, 3);
-            emit_effect(127, position_x, position_y, facing, -1);
+            emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             break;
         case DifficultyNormal:
             p[0] = 81.0f;
             p[1] = 8.0f;
             p[2] = 9.0f;
             spawn_offset(SuikaStoryObjectActiveJirei, 100, 0.0, p, 3);
-            emit_effect(127, position_x, position_y, facing, -1);
+            emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             break;
         case DifficultyEasy:
             p[0] = 41.0f;
             p[1] = 8.0f;
             p[2] = 9.0f;
             spawn_offset(SuikaStoryObjectActiveJirei, 100, 0.0, p, 3);
-            emit_effect(127, position_x, position_y, facing, -1);
+            emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             break;
         }dispatch_character_wave_handle(59);
     }return;

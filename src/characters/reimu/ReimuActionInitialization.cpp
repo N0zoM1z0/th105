@@ -1,4 +1,5 @@
 // JP 1.06a Reimu action initializer at 0x491C40.
+#include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
@@ -29,10 +30,14 @@ void Reimu::finalize_action()
   velocity_x=-attack_state.hit_velocity_x;velocity_y=attack_state.hit_velocity_y;acceleration_y=0.8f;rotation_z=0;return;
  case FighterWallSlam:
   advance_secondary_event_effect_cycle();
-  for(int i=0;i<5;++i)emit_effect(201,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+  for (int i = 0; i < 5; ++i)
+      emit_effect(CommonEffectSmallOrb, position_x, static_cast<float>(position_y + 100.0),
+                  static_cast<unsigned char>(facing), 1);
   ++work_short_0;attack_state.hit_stop=5;default_center_x=0;default_center_y=85;
-  emit_effect(38,static_cast<float>(position_x-facing*50),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-  emit_effect(59,static_cast<float>(position_x-facing*50),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+  emit_effect(CommonEffectWallImpact, static_cast<float>(position_x - facing * 50),
+              static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+  emit_effect(CommonEffectWallBound, static_cast<float>(position_x - facing * 50),
+              static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
   center_x=default_center_x;center_y=default_center_y;
   acceleration_y=velocity_y=velocity_x=0;
   publish_battle_layout_scalar(6.0f);dispatch_indexed_event_member(SystemSoundImpact);rotation_z=0;return;
@@ -41,21 +46,27 @@ void Reimu::finalize_action()
   velocity_y=attack_state.hit_velocity_y;acceleration_y=0.8f;center_x=0;center_y=85.0f;rotation_z=0;return;
  case FighterWallBounce:
   advance_secondary_event_effect_cycle();
-  for(int i=0;i<5;++i)emit_effect(201,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+  for (int i = 0; i < 5; ++i)
+      emit_effect(CommonEffectSmallOrb, position_x, static_cast<float>(position_y + 100.0),
+                  static_cast<unsigned char>(facing), 1);
   ++work_short_0;acceleration_y=velocity_y=velocity_x=0;
   publish_battle_layout_scalar(4.0f);dispatch_indexed_event_member(SystemSoundImpact);
-  emit_effect(38,static_cast<float>(position_x-facing*50),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-  emit_effect(59,static_cast<float>(position_x-facing*50),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+  emit_effect(CommonEffectWallImpact, static_cast<float>(position_x - facing * 50),
+              static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+  emit_effect(CommonEffectWallBound, static_cast<float>(position_x - facing * 50),
+              static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
   rotation_z=0;return;
  case FighterGroundBounce:
   advance_secondary_event_effect_cycle();
-  for(int i=0;i<5;++i)emit_effect(201,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+  for (int i = 0; i < 5; ++i)
+      emit_effect(CommonEffectSmallOrb, position_x, static_cast<float>(position_y + 100.0),
+                  static_cast<unsigned char>(facing), 1);
   if (knockdown_effect_spawned == 0) {
    knockdown_effect_spawned = 1;
    spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
        static_cast<unsigned char>(facing), 1, 0, 0);
   }
-  emit_effect(58,position_x,0,static_cast<unsigned char>(facing),-1);rotation_z=0;return;
+  emit_effect(CommonEffectGroundBound,position_x,0,static_cast<unsigned char>(facing),-1);rotation_z=0;return;
  case FighterAirGuardCrush:
   velocity_x=-10.0f;velocity_y=14.0f;acceleration_y=0.5f;work_short_0=7;rotation_z=0;return;
  case FighterFlight:
@@ -270,7 +281,8 @@ void Reimu::finalize_action()
   advance_secondary_event_effect_cycle();
   pending_time_stop = 40;
   dispatch_indexed_event_member(SystemSoundSpellDeclare);
-  emit_effect(115,static_cast<float>(facing*24+position_x),static_cast<float>(position_y+144.0),static_cast<unsigned char>(facing),1);
+  emit_effect(CommonEffectSpellCall, static_cast<float>(facing * 24 + position_x),
+              static_cast<float>(position_y + 144.0), static_cast<unsigned char>(facing), 1);
   orb_charge_locked=1;return;
  case ReimuSpellOnmyouKishinGyoku:
   work_short_1=work_short_0=0;attack_state.collision_result=th105::CollisionHitConfirm;zero_velocity_acceleration();
@@ -278,7 +290,8 @@ void Reimu::finalize_action()
   advance_secondary_event_effect_cycle();
   pending_time_stop = 40;
   dispatch_indexed_event_member(SystemSoundSpellDeclare);
-  emit_effect(115,static_cast<float>(facing*24+position_x),static_cast<float>(position_y+144.0),static_cast<unsigned char>(facing),1);
+  emit_effect(CommonEffectSpellCall, static_cast<float>(facing * 24 + position_x),
+              static_cast<float>(position_y + 144.0), static_cast<unsigned char>(facing), 1);
   orb_charge_locked=1;return;
  case FighterSpellActionFirst + 12:
      zero_velocity_acceleration();
@@ -329,7 +342,7 @@ void Reimu::finalize_action()
      return;
  case FIGHTER_USE_GUARD_REVERSAL_CARD:
   attack_state.remaining_hits=1;attack_state.collision_result=0;carry_dash_momentum=0;zero_velocity_acceleration();
-  emit_effect(69,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+  emit_effect(CommonEffectGuardCancel,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
   pending_time_stop=15;dispatch_indexed_sequence_window(0,1,60);orb_charge_locked=0;return;
  case ReimuYakuyokeKiganPatternA:
  case ReimuYakuyokeKiganPatternB:

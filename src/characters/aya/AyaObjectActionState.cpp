@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "AyaObject.hpp"
@@ -1015,12 +1016,12 @@ void AyaObject::update_action()
                 velocity_x = 1.0f;
             if (!(sequence_time % 10)) {
                 emit_effect(
-                    129, position_x, position_y,
+                    CommonEffectSmokeD, position_x, position_y,
                     static_cast<unsigned char>(facing), 1);
             }
             if (sequence_time % 10 == 5) {
                 emit_effect(
-                    129, position_x, position_y,
+                    CommonEffectSmokeD, position_x, position_y,
                     static_cast<unsigned char>(-facing), 1);
             }
         } else {
@@ -1058,7 +1059,7 @@ void AyaObject::update_action()
             position_y = owner->position_y;
             if (!(sequence_time % 10)) {
                 emit_effect(
-                    129,
+                    CommonEffectSmokeD,
                     position_x
                         - 100 * static_cast<signed char>(facing),
                     position_y,
@@ -1066,7 +1067,7 @@ void AyaObject::update_action()
             }
             if (sequence_time % 10 == 5) {
                 emit_effect(
-                    129,
+                    CommonEffectSmokeD,
                     position_x
                         + 100 * static_cast<signed char>(facing),
                     position_y,
@@ -1346,7 +1347,7 @@ void AyaObject::update_action()
         if (sequence_index == 1) {
             if (!(sequence_time % 5)) {
                 emit_effect(
-                    127, position_x, 0.0f,
+                    CommonEffectSmokeB, position_x, 0.0f,
                     static_cast<unsigned char>(facing), -1);
             }
             if (attack_state.collision_result == th105::CollisionGrazed) {

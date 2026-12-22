@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include <stddef.h>
 #include "battle/WeatherIds.hpp"
@@ -922,7 +923,7 @@ finish_common_action:
           set_action(FighterStand);
         if ( sequence_time == 20 )
         {
-          emit_effect(70, position_x, position_y, facing, 1);
+          emit_effect(CommonEffectWeatherCardCancel, position_x, position_y, facing, 1);
           if ( g_weather == WEATHER_NONE )
           {
             g_weather_timer = 999;
@@ -936,10 +937,10 @@ finish_common_action:
           dispatch_indexed_sequence_window(0, 1, 60);
         }
         if ( sequence_time >= 20 && !(sequence_time % 7) )
-          emit_effect(135, position_x, position_y, facing, -1);
+          emit_effect(CommonEffectWeatherCall, position_x, position_y, facing, -1);
         if ( sequence_time >= 20 && !(sequence_time % 5) )
           emit_effect(
-              136,
+              CommonEffectWeatherCallAlternate,
               (static_cast<unsigned int>(selector_random_roll(200)))
                   + position_x - 100.0,
               position_y,
@@ -952,9 +953,9 @@ finish_common_action:
         {
           card_gauge += 15;
           if ( !(sequence_time % 15) )
-            emit_effect(153, position_x, position_y, facing, 1);
+            emit_effect(CommonEffectGaugeCardAura, position_x, position_y, facing, 1);
           if ( !(sequence_time % 10) )
-            emit_effect(152, position_x, position_y, facing, -1);
+            emit_effect(CommonEffectGaugeCardFlash, position_x, position_y, facing, -1);
           if (sequence_time >= 67) {
             next_sequence_block();
             return;
@@ -993,9 +994,9 @@ finish_common_action:
           }
         }
         if ( !(sequence_time % 15) )
-          emit_effect(155, position_x, position_y, facing, 1);
+          emit_effect(CommonEffectRepairCardAura, position_x, position_y, facing, 1);
         if ( !(sequence_time % 10) )
-          emit_effect(154, position_x, position_y, facing, -1);
+          emit_effect(CommonEffectRepairCardFlash, position_x, position_y, facing, -1);
         if ( sequence_time >= 20 )
         {
           next_sequence_block();
@@ -1141,7 +1142,7 @@ advance_spirit_repair:
           {
             velocity_y = 25.0;
             work_short_4 = 0;
-            emit_effect(63, position_x, position_y, facing, 1);
+            emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
           }
         }
         break;

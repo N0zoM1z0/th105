@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/yuyuko/YuyukoActionState.hpp"
@@ -36,7 +37,7 @@ __forceinline void Yuyuko::dash_dust(bool reverse)
 {
         double base=position_x+50.0;
         emit_effect(
-            124, static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 100u)),
+            CommonEffectDashLineAlternate, static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 100u)),
             static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y),
             reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing), 1);
     }
@@ -44,14 +45,14 @@ __forceinline void Yuyuko::dash_dust(bool reverse)
 __forceinline void Yuyuko::dash_effects(bool reverse,double height,bool ahead)
 {
     emit_effect(
-        125,
+        CommonEffectDashRing,
         ahead ? 80 * static_cast<signed char>(reverse ? static_cast<unsigned char>(-facing)
                                                       : static_cast<unsigned char>(facing)) +
                     position_x
               : position_x,
         position_y + height,
         reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing), 1);
-    emit_effect(126, position_x, position_y + height,
+    emit_effect(CommonEffectDashBurst, position_x, position_y + height,
                 reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
                 1);
     dispatch_indexed_event_member(SystemSoundDash);
@@ -109,7 +110,7 @@ __forceinline void Yuyuko::charge_flash(int xoff,double height)
         int direction=static_cast<unsigned char>(facing);
         float y=static_cast<float>(position_y+height);
         float x=static_cast<float>(position_x-static_cast<float>(-xoff*static_cast<signed char>(direction)));
-        emit_effect(62,x,y,direction,1);
+        emit_effect(CommonEffectShockwave,x,y,direction,1);
     }
 
 __forceinline void Yuyuko::aim_fan()
@@ -123,7 +124,7 @@ __forceinline void Yuyuko::aim_fan()
 
 __forceinline void Yuyuko::fan_charge()
 {
-        emit_effect(62,position_x,static_cast<float>(position_y+150.0),static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectShockwave,position_x,static_cast<float>(position_y+150.0),static_cast<unsigned char>(facing),1);
         next_sequence_block();
     }
 
@@ -234,7 +235,7 @@ __forceinline void Yuyuko::petal826(int xoff,double height)
 __forceinline void Yuyuko::spell_flash(int xoff,double height,int outcome)
 {
         pending_time_stop=40;dispatch_indexed_event_member(SystemSoundSpellDeclare);
-        emit_effect(115,xoff==0?position_x:xoff<0?static_cast<float>(position_x-static_cast<float>(-xoff*facing)):
+        emit_effect(CommonEffectSpellCall,xoff==0?position_x:xoff<0?static_cast<float>(position_x-static_cast<float>(-xoff*facing)):
                static_cast<float>(xoff*facing+static_cast<double>(position_x)),
                static_cast<float>(position_y+height),static_cast<unsigned char>(facing),1);
         dispatch_indexed_sequence_window(0,outcome,60);advance_secondary_event_effect_cycle();
@@ -624,7 +625,7 @@ case FighterHighJumpNeutral:{
         advance_frame_and_dispatch();
         if(!(!sequence_time && !frame_timer && !frame_index && sequence_index==1))return;
             velocity_x=0.0f;velocity_y=18.5f;acceleration_y=0.55f;carry_dash_momentum=0;
-            emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+            emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
 
     return;
 }
@@ -642,7 +643,7 @@ case FighterHighJumpForward:{
         advance_frame_and_dispatch();
         if(!(!sequence_time && !frame_timer && !frame_index && sequence_index==1))return;
             velocity_x=10.0f;velocity_y=13.5f;acceleration_y=0.5f;carry_dash_momentum=0;
-            emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+            emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
 
     return;
 }
@@ -660,7 +661,7 @@ case FighterHighJumpBack:{
         advance_frame_and_dispatch();
         if(!(!sequence_time && !frame_timer && !frame_index && sequence_index==1))return;
             velocity_x=-10.0f;velocity_y=13.5f;acceleration_y=0.5f;carry_dash_momentum=0;
-            emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+            emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
 
     return;
 }
@@ -678,7 +679,7 @@ case FighterDashHighJump:{
         advance_frame_and_dispatch();
         if(!(!sequence_time && !frame_timer && !frame_index && sequence_index==1))return;
             velocity_x=2.0f;velocity_y=18.5f;acceleration_y=0.55f;carry_dash_momentum=0;
-            emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+            emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
 
     return;
 }
@@ -696,7 +697,7 @@ case FighterDashHighJumpForward:{
         advance_frame_and_dispatch();
         if(!(!sequence_time && !frame_timer && !frame_index && sequence_index==1))return;
             velocity_x=10.0f;velocity_y=13.5f;acceleration_y=0.5f;carry_dash_momentum=0;
-            emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+            emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
 
     return;
 }
@@ -826,7 +827,7 @@ case FighterBorderEscapeJump:{
         advance_frame_and_dispatch();
         if(!(!sequence_time && !frame_timer && !frame_index && sequence_index==1))return;
             velocity_x=0.0f;velocity_y=18.5f;acceleration_y=0.55f;carry_dash_momentum=0;
-            emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+            emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
 
     return;
 }
@@ -844,7 +845,7 @@ case FighterBorderEscapeJumpForward:{
         advance_frame_and_dispatch();
         if(!(!sequence_time && !frame_timer && !frame_index && sequence_index==1))return;
             velocity_x=10.0f;velocity_y=13.5f;acceleration_y=0.5f;carry_dash_momentum=0;
-            emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+            emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
 
     return;
 }
@@ -862,7 +863,7 @@ case FighterBorderEscapeJumpBack:{
         advance_frame_and_dispatch();
         if(!(!sequence_time && !frame_timer && !frame_index && sequence_index==1))return;
             velocity_x=-10.0f;velocity_y=13.5f;acceleration_y=0.5f;carry_dash_momentum=0;
-            emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+            emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
 
     return;
 }
@@ -1405,7 +1406,7 @@ case FighterShotC:
     if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){set_action(FighterStand);return;}
     if (!sequence_index) {
         if (!frame_timer && frame_index == 5 && work_flag_0) {
-            emit_effect(62, position_x, static_cast<float>(position_y + 155.0),
+            emit_effect(CommonEffectShockwave, position_x, static_cast<float>(position_y + 155.0),
                         static_cast<unsigned char>(facing), 1);
             next_sequence_block();
         }
@@ -1516,7 +1517,7 @@ case FighterAirShotC:{
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==2)){set_action(FighterFall);return;}
         if(!sequence_index) {
             if (!frame_timer && frame_index == 5 && work_flag_0) {
-                emit_effect(62, position_x, static_cast<float>(position_y + 155.0),
+                emit_effect(CommonEffectShockwave, position_x, static_cast<float>(position_y + 155.0),
                             static_cast<unsigned char>(facing), 1);
                 next_sequence_block();
             }
@@ -1606,7 +1607,7 @@ case FighterAirShot2C:{
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==2)){set_action(FighterFall);return;}
         if(!sequence_index) {
             if (!frame_timer && frame_index == 5 && work_flag_0) {
-                emit_effect(62, position_x, static_cast<float>(position_y + 155.0),
+                emit_effect(CommonEffectShockwave, position_x, static_cast<float>(position_y + 155.0),
                             static_cast<unsigned char>(facing), 1);
                 next_sequence_block();
             }
@@ -2038,7 +2039,7 @@ case YuyukoSkillKochouYumeNoMai:{
         if(advance_frame_and_dispatch())set_action(FighterStand);
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)) {
             velocity_x=15.0f;consume_spirit(200,120);charge_card_gauge(50);dispatch_character_wave_handle(14);
-            emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
+            emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
         }
         if(sequence_index==2 && !frame_timer && frame_index==2)dispatch_character_wave_handle(11);
 
@@ -2082,7 +2083,7 @@ case YuyukoSkillKochouYumeNoMai + SkillStrong:{
         if(advance_frame_and_dispatch())set_action(FighterStand);
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)) {
             velocity_x=15.0f;dispatch_character_wave_handle(14);consume_spirit(200,120);charge_card_gauge(50);
-            emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
+            emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
         }
         if(sequence_index==2 && !frame_timer && frame_index==2)dispatch_character_wave_handle(11);
 
@@ -2131,7 +2132,7 @@ case YuyukoSkillKochouYumeNoMai + SkillAirborne: {
     if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)) {
         if (work_flag_0 == 1)
             emit_effect(
-                62, static_cast<float>(position_x - static_cast<float>(23 * signed_facing())),
+                CommonEffectShockwave, static_cast<float>(position_x - static_cast<float>(23 * signed_facing())),
                 static_cast<float>(position_y + 107.0), static_cast<unsigned char>(facing), 1);
         float p[3]={0.0f,0.0f,4.0f};spawn_offset(YuyukoObjectKochouYumeNoMaiA,-23,107.0,p,3);
     }
@@ -2451,15 +2452,15 @@ case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
     resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(FighterStand);
     if (!sequence_index && !frame_timer && frame_index == 6) {
         dispatch_indexed_event_member(SystemSoundSpiritualStrike);
-        emit_effect(140, position_x, static_cast<float>(position_y + 100.0),
+        emit_effect(CommonEffectSpiritualStrikeRing, position_x, static_cast<float>(position_y + 100.0),
                     static_cast<unsigned char>(facing), 1);
-        emit_effect(140, position_x, static_cast<float>(position_y + 100.0),
+        emit_effect(CommonEffectSpiritualStrikeRing, position_x, static_cast<float>(position_y + 100.0),
                     static_cast<unsigned char>(facing), 1);
-        emit_effect(140, position_x, static_cast<float>(position_y + 100.0),
+        emit_effect(CommonEffectSpiritualStrikeRing, position_x, static_cast<float>(position_y + 100.0),
                     static_cast<unsigned char>(facing), 1);
-        emit_effect(141, position_x, static_cast<float>(position_y + 100.0),
+        emit_effect(CommonEffectSpiritualStrikeAura, position_x, static_cast<float>(position_y + 100.0),
                     static_cast<unsigned char>(facing), -1);
-        emit_effect(142, position_x, position_y, static_cast<unsigned char>(facing), -1);
+        emit_effect(CommonEffectSpiritualStrikeBanner, position_x, position_y, static_cast<unsigned char>(facing), -1);
     }
     return;
 case FIGHTER_USE_GUARD_REVERSAL_CARD:

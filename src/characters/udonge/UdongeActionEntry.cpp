@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
@@ -121,13 +122,21 @@ void Udonge::finalize_action()
         case FighterWallSlam: {
             advance_secondary_event_effect_cycle();
             int n=5;
-            do { emit_effect(201,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1); } while (--n);
+            do {
+                emit_effect(CommonEffectSmallOrb, position_x,
+                            static_cast<float>(position_y + 100.0),
+                            static_cast<unsigned char>(facing), 1);
+            } while (--n);
             ++work_short_0;
             center_x = static_cast<float>(default_center_x);
             center_y = static_cast<float>(default_center_y);
             attack_state.hit_stop = 5;
-            emit_effect(38,position_x-facing*50,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-            emit_effect(59,position_x-facing*50,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+            emit_effect(CommonEffectWallImpact, position_x - facing * 50,
+                        static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing),
+                        1);
+            emit_effect(CommonEffectWallBound, position_x - facing * 50,
+                        static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing),
+                        1);
             velocity_x=0.0f; velocity_y=0.0f; acceleration_y=0.0f;
             publish_battle_layout_scalar(2.0f);
             dispatch_indexed_event_member(SystemSoundImpact);
@@ -145,23 +154,35 @@ void Udonge::finalize_action()
         case FighterWallBounce: {
             advance_secondary_event_effect_cycle();
             int n=5;
-            do { emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1); } while (--n);
+            do { emit_effect(CommonEffectSmallOrb,position_x,position_y,static_cast<unsigned char>(facing),1); } while (--n);
             ++work_short_0; velocity_x=0.0f; velocity_y=0.0f; acceleration_y=0.0f;
             publish_battle_layout_scalar(4.0f); dispatch_indexed_event_member(SystemSoundImpact);
-            emit_effect(38,position_x-facing*50,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-            emit_effect(59,position_x-facing*50,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+            emit_effect(CommonEffectWallImpact, position_x - facing * 50,
+                        static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing),
+                        1);
+            emit_effect(CommonEffectWallBound, position_x - facing * 50,
+                        static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing),
+                        1);
             rotation_z=0.0f; reset_action_visual_state(); return;
         }
         case FighterGroundBounce: {
-            advance_secondary_event_effect_cycle(); emit_effect(58,position_x,0.0f,static_cast<unsigned char>(facing),-1);
+            advance_secondary_event_effect_cycle();
+            emit_effect(CommonEffectGroundBound, position_x, 0.0f,
+                        static_cast<unsigned char>(facing), -1);
             int n=5;
-            do { emit_effect(201,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1); } while (--n);
+            do {
+                emit_effect(CommonEffectSmallOrb, position_x,
+                            static_cast<float>(position_y + 100.0),
+                            static_cast<unsigned char>(facing), 1);
+            } while (--n);
             rotation_z=0.0f; reset_action_visual_state(); return;
         }
         case FighterGroundImpact: {
-            advance_secondary_event_effect_cycle(); emit_effect(58,position_x,0.0f,static_cast<unsigned char>(facing),-1);
+            advance_secondary_event_effect_cycle();
+            emit_effect(CommonEffectGroundBound, position_x, 0.0f,
+                        static_cast<unsigned char>(facing), -1);
             int n=5;
-            do { emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1); } while (--n);
+            do { emit_effect(CommonEffectSmallOrb,position_x,position_y,static_cast<unsigned char>(facing),1); } while (--n);
             rotation_z=0.0f; reset_action_visual_state(); return;
         }
         case FighterKnockedDown:

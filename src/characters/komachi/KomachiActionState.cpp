@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/komachi/KomachiActionState.hpp"
@@ -31,7 +32,7 @@ __forceinline bool Komachi::entry(short seq)
 
 __forceinline void Komachi::dash_dust(bool reverse)
 {
-        emit_effect(124,
+        emit_effect(CommonEffectDashLineAlternate,
                static_cast<float>(position_x + 50.0 - static_cast<float>(mt19937_next_u32()%100u)),
                static_cast<float>(static_cast<float>(mt19937_next_u32()%200u)+position_y),
                reverse?static_cast<unsigned char>(-facing):ufacing(),1);
@@ -39,7 +40,7 @@ __forceinline void Komachi::dash_dust(bool reverse)
 
 __forceinline void Komachi::dash_effects(bool reverse,double height,bool ahead)
 {
-    emit_effect(125,
+    emit_effect(CommonEffectDashRing,
                 ahead ? static_cast<float>(80 * static_cast<signed char>(
                                                     reverse ? static_cast<unsigned char>(-facing)
                                                             : static_cast<unsigned char>(facing)) +
@@ -48,7 +49,7 @@ __forceinline void Komachi::dash_effects(bool reverse,double height,bool ahead)
                 static_cast<float>(position_y + height),
                 reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
                 1);
-    emit_effect(126, position_x, static_cast<float>(position_y + height),
+    emit_effect(CommonEffectDashBurst, position_x, static_cast<float>(position_y + height),
                 reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
                 1);
     dispatch_indexed_event_member(SystemSoundDash);
@@ -110,7 +111,7 @@ __forceinline void Komachi::check_story_card_damage_expiry()
         set_action(FighterStoryCardCrush);
         work_flag_2 = 0;
         unread_story_flag = 0;
-        emit_effect(68, position_x, static_cast<float>(position_y + 100.0), ufacing(), 1);
+        emit_effect(CommonEffectStoryCardCrushBanner, position_x, static_cast<float>(position_y + 100.0), ufacing(), 1);
     }
 }
 
@@ -173,7 +174,7 @@ __forceinline void Komachi::high_jump(
             velocity_y = vy;
             acceleration_y = gravity;
             carry_dash_momentum = 0;
-            emit_effect(63, position_x, position_y, ufacing(), 1);
+            emit_effect(CommonEffectSuperJump, position_x, position_y, ufacing(), 1);
         }
     }
 
@@ -206,7 +207,7 @@ __forceinline void Komachi::charge(int xoff,double height)
                 ? static_cast<float>(position_x - (-xoff) * static_cast<signed char>(direction))
                 : static_cast<float>(xoff * static_cast<signed char>(direction) +
                                      static_cast<double>(position_x));
-        emit_effect(62,x,y,static_cast<unsigned char>(direction),1);
+        emit_effect(CommonEffectShockwave,x,y,static_cast<unsigned char>(direction),1);
     }
 
 __forceinline void Komachi::ring817()
@@ -411,7 +412,12 @@ __forceinline bool Komachi::sweep817(float mode,double speed,int timeout)
     }
 
 __forceinline void Komachi::sweep_entry()
-{emit_effect(127,position_x,position_y,ufacing(),-1);dispatch_character_wave_handle(18);consume_spirit(200,120);charge_card_gauge(50);}
+{
+    emit_effect(CommonEffectSmokeB, position_x, position_y, ufacing(), -1);
+    dispatch_character_wave_handle(18);
+    consume_spirit(200, 120);
+    charge_card_gauge(50);
+}
 
 __forceinline void Komachi::pair821(float mode)
 {
@@ -624,7 +630,7 @@ __forceinline void Komachi::spell_flash(int xoff,double height,int outcome)
                    ? static_cast<float>(position_x - (-xoff) * static_cast<signed char>(direction))
                    : static_cast<float>(xoff * static_cast<signed char>(direction) +
                                         static_cast<double>(position_x)));
-    emit_effect(115, x, y, static_cast<unsigned char>(direction), 1);
+    emit_effect(CommonEffectSpellCall, x, y, static_cast<unsigned char>(direction), 1);
     dispatch_indexed_sequence_window(0, outcome, 60);
     advance_secondary_event_effect_cycle();
     }
@@ -893,7 +899,13 @@ case FighterHighJumpNeutral:{
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance_frame_and_dispatch();
     if(!entry(1))return;
-    velocity_x=0.0f;velocity_y=20.0f;acceleration_y=0.65f;carry_dash_momentum=0;emit_effect(63,position_x,position_y,ufacing(),1);return;}
+    velocity_x = 0.0f;
+    velocity_y = 20.0f;
+    acceleration_y = 0.65f;
+    carry_dash_momentum = 0;
+    emit_effect(CommonEffectSuperJump, position_x, position_y, ufacing(), 1);
+    return;
+}
 case FighterHighJumpForward:{
     if(!sequence_index)resolve_stage_surface_landing_transition();
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -907,7 +919,13 @@ case FighterHighJumpForward:{
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance_frame_and_dispatch();
     if(!entry(1))return;
-    velocity_x=8.0f;velocity_y=16.0f;acceleration_y=0.6f;carry_dash_momentum=0;emit_effect(63,position_x,position_y,ufacing(),1);return;}
+    velocity_x = 8.0f;
+    velocity_y = 16.0f;
+    acceleration_y = 0.6f;
+    carry_dash_momentum = 0;
+    emit_effect(CommonEffectSuperJump, position_x, position_y, ufacing(), 1);
+    return;
+}
 case FighterHighJumpBack:{
     if(!sequence_index)resolve_stage_surface_landing_transition();
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -921,7 +939,13 @@ case FighterHighJumpBack:{
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance_frame_and_dispatch();
     if(!entry(1))return;
-    velocity_x=-8.0f;velocity_y=16.0f;acceleration_y=0.6f;carry_dash_momentum=0;emit_effect(63,position_x,position_y,ufacing(),1);return;}
+    velocity_x = -8.0f;
+    velocity_y = 16.0f;
+    acceleration_y = 0.6f;
+    carry_dash_momentum = 0;
+    emit_effect(CommonEffectSuperJump, position_x, position_y, ufacing(), 1);
+    return;
+}
 case FighterDashHighJump:{
     if(!sequence_index)resolve_stage_surface_landing_transition();
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -935,7 +959,13 @@ case FighterDashHighJump:{
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance_frame_and_dispatch();
     if(!entry(1))return;
-    velocity_x=2.0f;velocity_y=20.0f;acceleration_y=0.65f;carry_dash_momentum=0;emit_effect(63,position_x,position_y,ufacing(),1);return;}
+    velocity_x = 2.0f;
+    velocity_y = 20.0f;
+    acceleration_y = 0.65f;
+    carry_dash_momentum = 0;
+    emit_effect(CommonEffectSuperJump, position_x, position_y, ufacing(), 1);
+    return;
+}
 case FighterDashHighJumpForward:{
     if(!sequence_index)resolve_stage_surface_landing_transition();
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -949,7 +979,13 @@ case FighterDashHighJumpForward:{
     if(sequence_index==1 && velocity_y<4.0f)select_sequence(2);
     advance_frame_and_dispatch();
     if(!entry(1))return;
-    velocity_x=8.0f;velocity_y=16.0f;acceleration_y=0.6f;carry_dash_momentum=0;emit_effect(63,position_x,position_y,ufacing(),1);return;}
+    velocity_x = 8.0f;
+    velocity_y = 16.0f;
+    acceleration_y = 0.6f;
+    carry_dash_momentum = 0;
+    emit_effect(CommonEffectSuperJump, position_x, position_y, ufacing(), 1);
+    return;
+}
 
 case FighterFlight:
     if (advance_frame_and_dispatch()) {
@@ -1001,7 +1037,7 @@ case FighterFlight:
         if(velocity_x<0.0f && sequence_index==2)select_sequence(4);
         if(velocity_x>=0.0f && sequence_index==4)select_sequence(2);
         if(sequence_time%5==1){
-            emit_effect(125,
+            emit_effect(CommonEffectDashRing,
                    static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1)*100.0*facing+position_x),
                    static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1)*100.0+position_y+100.0),
                    static_cast<unsigned char>(facing),1);
@@ -2127,7 +2163,7 @@ case KomachiSkillLazyFuyuurei + SkillAirborne:{
         if (work_flag_0 == 1) {
             int direction = ufacing();
             emit_effect(
-                62, static_cast<float>(position_x - 23 * static_cast<signed char>(direction)),
+                CommonEffectShockwave, static_cast<float>(position_x - 23 * static_cast<signed char>(direction)),
                 static_cast<float>(position_y + 107.0), static_cast<unsigned char>(direction), 1);
         }
         float p[3]={0.0f,0.0f,4.0f};spawn_offset(KomachiObjectLazyFuyuureiA,-23,107.0,p,3);
@@ -2461,11 +2497,11 @@ case KomachiSpellMugenNoHazama:
 case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
     resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!sequence_index && !frame_timer && frame_index==5){dispatch_indexed_event_member(SystemSoundSpiritualStrike);
-        emit_effect(140,position_x,static_cast<float>(position_y+100.0),ufacing(),1);
-        emit_effect(140,position_x,static_cast<float>(position_y+100.0),ufacing(),1);
-        emit_effect(140,position_x,static_cast<float>(position_y+100.0),ufacing(),1);
-        emit_effect(141, position_x, static_cast<float>(position_y + 100.0), ufacing(), -1);
-        emit_effect(142, position_x, position_y, ufacing(), -1);
+        emit_effect(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),ufacing(),1);
+        emit_effect(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),ufacing(),1);
+        emit_effect(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),ufacing(),1);
+        emit_effect(CommonEffectSpiritualStrikeAura, position_x, static_cast<float>(position_y + 100.0), ufacing(), -1);
+        emit_effect(CommonEffectSpiritualStrikeBanner, position_x, position_y, ufacing(), -1);
     }
     return;
 case FIGHTER_USE_GUARD_REVERSAL_CARD:resolve_stage_surface_landing_transition();normal301();return;

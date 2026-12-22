@@ -1,4 +1,5 @@
 // YoumuObject::update_action (0x0053CEA0). See docs/YOUMU_OBJECT_UPDATE_2026_10_25.md.
+#include "battle/effects/EffectIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/youmu/YoumuObjectActionState.hpp"
@@ -381,7 +382,7 @@ void YoumuObject::update_action()
   if(sequence_index==0) {
    if(attack_state.collision_result==0) {
     if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
-     for(int n=0;n<3;++n) emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1);
+     for(int n=0;n<3;++n) emit_effect(CommonEffectSmallOrb,position_x,position_y,static_cast<unsigned char>(facing),1);
      RETIRE();
     }
     if(OUTSIDE(1380.0f,-100.0,800.0,-120.0)) RETIRE();

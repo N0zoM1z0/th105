@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
@@ -25,7 +26,7 @@ __forceinline void Alice::idle_motion()
 __forceinline void Alice::dash_dust(bool reverse)
 {
   double base=position_x+50.0;
-  emit_effect(124,
+  emit_effect(CommonEffectDashLineAlternate,
    static_cast<float>(base-static_cast<float>(mt19937_next_u32()%100u)),
    static_cast<float>(static_cast<float>(mt19937_next_u32()%200u)+position_y),
    reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
@@ -307,13 +308,13 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             && !static_cast<unsigned short>(frame_timer)) {
             velocity_x = 10.0f;
             emit_effect(
-                125,
+                CommonEffectDashRing,
                 position_x + static_cast<float>(80 * facing),
                 static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(facing),
                 1);
             emit_effect(
-                126,
+                CommonEffectDashBurst,
                 position_x,
                 static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(facing),
@@ -359,13 +360,13 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             velocity_y = 4.5f;
             acceleration_y = 0.6000000238418579f;
             emit_effect(
-                125,
+                CommonEffectDashRing,
                 position_x,
                 static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(-facing),
                 1);
             emit_effect(
-                126,
+                CommonEffectDashBurst,
                 position_x,
                 static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(-facing),
@@ -398,13 +399,13 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             velocity_y = 5.0f;
             acceleration_y = 0.6000000238418579f;
             emit_effect(
-                125,
+                CommonEffectDashRing,
                 position_x + static_cast<float>(80 * facing),
                 static_cast<float>(position_y + 110.0),
                 static_cast<unsigned char>(facing),
                 1);
             emit_effect(
-                126,
+                CommonEffectDashBurst,
                 position_x,
                 static_cast<float>(position_y + 110.0),
                 static_cast<unsigned char>(facing),
@@ -442,13 +443,13 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             velocity_y = 5.0f;
             acceleration_y = 0.6000000238418579f;
             emit_effect(
-                125,
+                CommonEffectDashRing,
                 position_x,
                 static_cast<float>(position_y + 120.0),
                 static_cast<unsigned char>(-facing),
                 1);
             emit_effect(
-                126,
+                CommonEffectDashBurst,
                 position_x,
                 static_cast<float>(position_y + 120.0),
                 static_cast<unsigned char>(-facing),
@@ -502,7 +503,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             acceleration_y = 0.65f;
             carry_dash_momentum = 0;
             emit_effect(
-                63,
+                CommonEffectSuperJump,
                 position_x,
                 position_y,
                 static_cast<unsigned char>(facing),
@@ -536,7 +537,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             acceleration_y = 0.65f;
             carry_dash_momentum = 0;
             emit_effect(
-                63,
+                CommonEffectSuperJump,
                 position_x,
                 position_y,
                 static_cast<unsigned char>(facing),
@@ -592,7 +593,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                     if (velocity_x < 0.0 && sequence_index == 2) select_sequence(4);
                     if (velocity_x >= 0.0 && sequence_index == 4) select_sequence(2);
                     if (sequence_time % 5 == 1) {
-                        emit_effect(125,
+                        emit_effect(CommonEffectDashRing,
                                     lookup_orientation_cosine_quantized_abs(work_float_1) * 100.0 *
                                             facing +
                                         position_x,
@@ -699,7 +700,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             acceleration_y = 0.65f;
             carry_dash_momentum = 0;
             emit_effect(
-                63,
+                CommonEffectSuperJump,
                 position_x,
                 position_y,
                 static_cast<unsigned char>(facing),
@@ -735,7 +736,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             acceleration_y = 0.65f;
             carry_dash_momentum = 0;
             emit_effect(
-                63,
+                CommonEffectSuperJump,
                 position_x,
                 position_y,
                 static_cast<unsigned char>(facing),
@@ -770,7 +771,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             acceleration_y = 0.65f;
             carry_dash_momentum = 0;
             emit_effect(
-                63,
+                CommonEffectSuperJump,
                 position_x,
                 position_y,
                 static_cast<unsigned char>(facing),
@@ -798,13 +799,13 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             && !static_cast<unsigned short>(frame_timer)) {
             velocity_x = 5.0f;
             emit_effect(
-                125,
+                CommonEffectDashRing,
                 position_x + static_cast<float>(80 * facing),
                 static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(facing),
                 1);
             emit_effect(
-                126,
+                CommonEffectDashBurst,
                 position_x,
                 static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(facing),
@@ -849,13 +850,13 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             velocity_y = 4.5f;
             acceleration_y = 0.6000000238418579f;
             emit_effect(
-                125,
+                CommonEffectDashRing,
                 position_x,
                 static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(-facing),
                 1);
             emit_effect(
-                126,
+                CommonEffectDashBurst,
                 position_x,
                 static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(-facing),
@@ -889,13 +890,13 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             velocity_y = 5.0f;
             acceleration_y = 0.6000000238418579f;
             emit_effect(
-                125,
+                CommonEffectDashRing,
                 position_x,
                 static_cast<float>(position_y + 120.0),
                 static_cast<unsigned char>(-facing),
                 1);
             emit_effect(
-                126,
+                CommonEffectDashBurst,
                 position_x,
                 static_cast<float>(position_y + 120.0),
                 static_cast<unsigned char>(-facing),
@@ -930,13 +931,13 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             velocity_y = 5.0f;
             acceleration_y = 0.6000000238418579f;
             emit_effect(
-                125,
+                CommonEffectDashRing,
                 position_x + static_cast<float>(80 * facing),
                 static_cast<float>(position_y + 110.0),
                 static_cast<unsigned char>(facing),
                 1);
             emit_effect(
-                126,
+                CommonEffectDashBurst,
                 position_x,
                 static_cast<float>(position_y + 110.0),
                 static_cast<unsigned char>(facing),
@@ -1361,7 +1362,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                     next_sequence_block();
                     facing_value = static_cast<unsigned char>(facing);
                     emit_effect(
-                        62,
+                        CommonEffectShockwave,
                         position_x - static_cast<float>(33 * static_cast<signed char>(facing_value)),
                         static_cast<float>(position_y + 112.0),
                         facing_value,
@@ -1618,7 +1619,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 return;
             }
             facing_value = static_cast<unsigned char>(facing);
-            emit_effect(62,
+            emit_effect(CommonEffectShockwave,
                 position_x - static_cast<float>(66 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 148.0), facing_value, 1);
             return;
@@ -1666,7 +1667,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             }
             facing_value = static_cast<unsigned char>(facing);
             emit_effect(
-                62,
+                CommonEffectShockwave,
                 position_x - static_cast<float>(66 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 148.0),
                 facing_value,
@@ -1722,7 +1723,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             }
             facing_value = static_cast<unsigned char>(facing);
             emit_effect(
-                62,
+                CommonEffectShockwave,
                 position_x - static_cast<float>(66 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 148.0),
                 facing_value,

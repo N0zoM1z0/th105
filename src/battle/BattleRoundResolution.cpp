@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "BattleController.hpp"
 #include "battle/CardRewards.hpp"
 #include "BattleManagerStory.hpp"
@@ -16,16 +17,16 @@ void CBattleManagerStory::on_fighter_defeated(Character *fighter)
     fighter->defeat_state = FighterDefeatStory;
     if (fighter->fighter_category == FighterCategoryStoryOpponent) {
         if (fighter->hand_count > one) {
-            emit_effect_at_collision_center(64, fighter->facing);
+            emit_effect_at_collision_center(CommonEffectStoryCardDefeatBanner, fighter->facing);
             return;
         }
 
         g_card_reward_rolls += one;
-        emit_effect_at_collision_center(66, fighter->facing);
+        emit_effect_at_collision_center(CommonEffectStoryDefeatBanner, fighter->facing);
         return;
     }
 
-    emit_effect_at_collision_center(67, fighter->facing);
+    emit_effect_at_collision_center(CommonEffectDefeatBanner, fighter->facing);
 }
 
 void CBattleManagerStory::advance_round_resolution()

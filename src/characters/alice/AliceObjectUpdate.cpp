@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -717,7 +718,7 @@ case 807: {
     if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst &&
         frame_index <= 1) {
         for (float index = 0.0f; index < 12.0f; index += 1.0)
-            emit_effect(201,
+            emit_effect(CommonEffectSmallOrb,
                         static_cast<float>(lookup_orientation_cosine_quantized_abs(rotation_z) *
                                                (index * 130.0) * static_cast<double>(facing) +
                                            position_x),
@@ -1369,7 +1370,7 @@ case AliceObjectOoedoKarakuriDoll: {
             double dx = (target->position_x - static_cast<double>(position_x)) * facing;
             if (dx <= 200.0 && dx >= 0.0 && target->position_y <= position_y) {
                 select_sequence(8);
-                emit_effect(1, position_x, position_y, facing, 1);
+                emit_effect(CommonEffectHitA, position_x, position_y, facing, 1);
                 owner_character->dispatch_indexed_event_member(1);
                 velocity_x += 3.0;
                 velocity_y = 4.0f;
@@ -1978,7 +1979,7 @@ case AliceObjectOrbitDollActivation: {
             for (int index = 0; index < 30; ++index) {
                 double centerY = position_y + 10.0;
                 emit_effect(
-                    201,
+                    CommonEffectSmallOrb,
                     static_cast<float>(static_cast<double>(RF(20)) +
                                        (static_cast<double>(40 * index * facing) + position_x)),
                     static_cast<float>(centerY - static_cast<double>(RF(20))), facing, 1);
@@ -2152,7 +2153,7 @@ case AliceObjectOrbitDollAllActivation: {
             for (int index = 0; index < 20; ++index) {
                 double centerY = position_y + 10.0;
                 emit_effect(
-                    201,
+                    CommonEffectSmallOrb,
                     static_cast<float>(static_cast<double>(RF(30)) +
                                        (static_cast<double>(60 * index * facing) + position_x)),
                     static_cast<float>(centerY - static_cast<double>(RF(20))), facing, 1);

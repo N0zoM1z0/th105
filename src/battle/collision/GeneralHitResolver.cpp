@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/Collision.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -121,10 +122,10 @@ action_decided:
     if (static_cast<signed char>(
             is_in_hit_reaction(fighter)) == 0) {
         for (int i = 0; i <= action_bias && i < 3; ++i) {
-            emit_effect_at_collision_center(0xc9, fighter->facing);
+            emit_effect_at_collision_center(CommonEffectSmallOrb, fighter->facing);
         }
         if (action_bias >= 2) {
-            emit_effect_at_collision_center(0xc9, fighter->facing);
+            emit_effect_at_collision_center(CommonEffectSmallOrb, fighter->facing);
         }
     }
 
@@ -142,7 +143,7 @@ action_decided:
             candidate->attack_state.credited_fighter->combo_rate);
         hit_damage = static_cast<short>(
             (static_cast<short>(candidate->calculate_scaled_hit_damage()) * 4) / 3);
-        emit_effect_at_collision_center(0x36, candidate->facing);
+        emit_effect_at_collision_center(CommonEffectCounterBanner, candidate->facing);
     } else {
         fighter->attack_state.hit_velocity_x = frame->target_hit_velocity_x;
         fighter->attack_state.hit_velocity_y = frame->target_hit_velocity_y;

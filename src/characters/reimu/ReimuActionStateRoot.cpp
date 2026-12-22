@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "ReimuActionStateStaging.hpp"
@@ -752,7 +753,7 @@ void Reimu::update_action()
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0) {
                 const double x_base = static_cast<double>(position_x) + 50.0;
-                emit_effect(124,
+                emit_effect(CommonEffectDashLineAlternate,
                     static_cast<float>(x_base - static_cast<float>(mt19937_next_u32() % 100)),
                     static_cast<float>(static_cast<float>(mt19937_next_u32() % 200) + position_y),
                     static_cast<unsigned char>(facing), 1);
@@ -778,8 +779,8 @@ void Reimu::update_action()
             velocity_x = 15.5f;
             const float effect_y = static_cast<float>(position_y + 80.0);
             const float effect_x = static_cast<float>(facing * 80 + position_x);
-            emit_effect(125, effect_x, effect_y, static_cast<unsigned char>(facing), 1);
-            emit_effect(126, position_x, static_cast<float>(position_y + 80.0),
+            emit_effect(CommonEffectDashRing, effect_x, effect_y, static_cast<unsigned char>(facing), 1);
+            emit_effect(CommonEffectDashBurst, position_x, static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(facing), 1);
             dispatch_indexed_event_member(SystemSoundDash);
         }
@@ -797,7 +798,7 @@ void Reimu::update_action()
         }
         if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) && sequence_time % 5 == 0) {
             const double x_base = static_cast<double>(position_x) + 50.0;
-            emit_effect(124,
+            emit_effect(CommonEffectDashLineAlternate,
                 static_cast<float>(x_base - static_cast<float>(mt19937_next_u32() % 100)),
                 static_cast<float>(static_cast<float>(mt19937_next_u32() % 200) + position_y),
                 static_cast<unsigned char>(-facing), 1);
@@ -839,7 +840,7 @@ void Reimu::update_action()
         }
         if (sequence_index == 1 && sequence_time % 5 == 0) {
             const double x_base = static_cast<double>(position_x) + 50.0;
-            emit_effect(124,
+            emit_effect(CommonEffectDashLineAlternate,
                 static_cast<float>(x_base - static_cast<float>(mt19937_next_u32() % 100)),
                 static_cast<float>(static_cast<float>(mt19937_next_u32() % 200) + position_y),
                 static_cast<unsigned char>(facing), 1);
@@ -883,7 +884,7 @@ void Reimu::update_action()
         }
         if (sequence_index == 1 && sequence_time % 5 == 0) {
             const double x_base = static_cast<double>(position_x) + 50.0;
-            emit_effect(124,
+            emit_effect(CommonEffectDashLineAlternate,
                 static_cast<float>(x_base - static_cast<float>(mt19937_next_u32() % 100)),
                 static_cast<float>(static_cast<float>(mt19937_next_u32() % 200) + position_y),
                 static_cast<unsigned char>(-facing), 1);
@@ -925,7 +926,7 @@ void Reimu::update_action()
         }
         if (sequence_index == 1 && sequence_time % 5 == 0) {
             const double x_base = static_cast<double>(position_x) + 50.0;
-            emit_effect(123,
+            emit_effect(CommonEffectDashLine,
                 static_cast<float>(x_base - static_cast<float>(mt19937_next_u32() % 100)),
                 static_cast<float>(static_cast<float>(mt19937_next_u32() % 200) + position_y),
                 static_cast<unsigned char>(facing), 1);
@@ -939,7 +940,7 @@ void Reimu::update_action()
             velocity_y = 20.0f;
             acceleration_y = 0.65f;
             carry_dash_momentum = 0;
-            emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
+            emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
         case FighterHighJumpForward:
@@ -967,7 +968,7 @@ void Reimu::update_action()
             velocity_y = 17.5f;
             acceleration_y = 0.65f;
             carry_dash_momentum = 0;
-            emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
+            emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
         case FighterHighJumpBack:
@@ -995,7 +996,7 @@ void Reimu::update_action()
             velocity_y = 17.5f;
             acceleration_y = 0.65f;
             carry_dash_momentum = 0;
-            emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
+            emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
         case FighterDashHighJump:
@@ -1016,7 +1017,7 @@ void Reimu::update_action()
         }
         if (sequence_index == 1 && sequence_time % 5 == 0) {
             const double x_base = static_cast<double>(position_x) + 50.0;
-            emit_effect(123,
+            emit_effect(CommonEffectDashLine,
                 static_cast<float>(x_base - static_cast<float>(mt19937_next_u32() % 100)),
                 static_cast<float>(static_cast<float>(mt19937_next_u32() % 200) + position_y),
                 static_cast<unsigned char>(facing), 1);
@@ -1028,7 +1029,7 @@ void Reimu::update_action()
             velocity_y = 15.0f;
             acceleration_y = 0.65f;
             carry_dash_momentum = 0;
-            emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
+            emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
         case FighterDashHighJumpForward:
@@ -1055,7 +1056,7 @@ void Reimu::update_action()
             velocity_y = 15.0f;
             acceleration_y = 0.65f;
             carry_dash_momentum = 0;
-            emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
+            emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
         case FighterFlight: {
@@ -1136,7 +1137,7 @@ void Reimu::update_action()
             if (velocity_x >= 0.0f && sequence_index == 4)
                 select_sequence(2);
             if (sequence_time % 5 == 1) {
-                emit_effect(125,
+                emit_effect(CommonEffectDashRing,
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1) * 100.0 * facing + position_x),
                     static_cast<float>((lookup_orientation_sine_quantized_abs(work_float_1) * 100.0 + position_y) + 100.0),
                     static_cast<unsigned char>(facing), 1);
@@ -1232,7 +1233,7 @@ void Reimu::update_action()
         }
         if (sequence_index == 1 && sequence_time % 5 == 0) {
             const double x_base = static_cast<double>(position_x) + 50.0;
-            emit_effect(123,
+            emit_effect(CommonEffectDashLine,
                 static_cast<float>(x_base - static_cast<float>(mt19937_next_u32() % 100)),
                 static_cast<float>(static_cast<float>(mt19937_next_u32() % 200) + position_y),
                 static_cast<unsigned char>(facing), 1);
@@ -1246,7 +1247,7 @@ void Reimu::update_action()
             velocity_y = 20.0f;
             acceleration_y = 0.65f;
             carry_dash_momentum = 0;
-            emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
+            emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
         case FighterBorderEscapeJumpForward:
@@ -1267,7 +1268,7 @@ void Reimu::update_action()
         }
         if (sequence_index == 1 && sequence_time % 5 == 0) {
             const double x_base = static_cast<double>(position_x) + 50.0;
-            emit_effect(123,
+            emit_effect(CommonEffectDashLine,
                 static_cast<float>(x_base - static_cast<float>(mt19937_next_u32() % 100)),
                 static_cast<float>(static_cast<float>(mt19937_next_u32() % 200) + position_y),
                 static_cast<unsigned char>(facing), 1);
@@ -1281,7 +1282,7 @@ void Reimu::update_action()
             velocity_y = 17.5f;
             acceleration_y = 0.65f;
             carry_dash_momentum = 0;
-            emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
+            emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
         case FighterBorderEscapeJumpBack:
@@ -1302,7 +1303,7 @@ void Reimu::update_action()
         }
         if (sequence_index == 1 && sequence_time % 5 == 0) {
             const double x_base = static_cast<double>(position_x) + 50.0;
-            emit_effect(123,
+            emit_effect(CommonEffectDashLine,
                 static_cast<float>(x_base - static_cast<float>(mt19937_next_u32() % 100)),
                 static_cast<float>(static_cast<float>(mt19937_next_u32() % 200) + position_y),
                 static_cast<unsigned char>(facing), 1);
@@ -1316,7 +1317,7 @@ void Reimu::update_action()
             velocity_y = 17.5f;
             acceleration_y = 0.65f;
             carry_dash_momentum = 0;
-            emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
+            emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
         case FighterGroundBorderEscapeForward:
@@ -1326,7 +1327,7 @@ void Reimu::update_action()
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0) {
                 const double x_base = static_cast<double>(position_x) + 50.0;
-                emit_effect(124,
+                emit_effect(CommonEffectDashLineAlternate,
                     static_cast<float>(x_base - static_cast<float>(mt19937_next_u32() % 100)),
                     static_cast<float>(static_cast<float>(mt19937_next_u32() % 200) + position_y),
                     static_cast<unsigned char>(facing), 1);
@@ -1344,8 +1345,8 @@ void Reimu::update_action()
             work_short_0 = static_cast<short>(work_short_0 + 1);
             const float effect_y = static_cast<float>(position_y + 80.0);
             const float effect_x = static_cast<float>(facing * 80 + position_x);
-            emit_effect(125, effect_x, effect_y, static_cast<unsigned char>(facing), 1);
-            emit_effect(126, position_x, static_cast<float>(position_y + 80.0),
+            emit_effect(CommonEffectDashRing, effect_x, effect_y, static_cast<unsigned char>(facing), 1);
+            emit_effect(CommonEffectDashBurst, position_x, static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(facing), 1);
             dispatch_indexed_event_member(SystemSoundDash);
         }
@@ -1363,7 +1364,7 @@ void Reimu::update_action()
         }
         if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) && sequence_time % 5 == 0) {
             const double x_base = static_cast<double>(position_x) + 50.0;
-            emit_effect(124,
+            emit_effect(CommonEffectDashLineAlternate,
                 static_cast<float>(x_base - static_cast<float>(mt19937_next_u32() % 100)),
                 static_cast<float>(static_cast<float>(mt19937_next_u32() % 200) + position_y),
                 static_cast<unsigned char>(-facing), 1);
@@ -1403,7 +1404,7 @@ void Reimu::update_action()
         }
         if (sequence_index == 2 && sequence_time % 5 == 0) {
             const double x_base = static_cast<double>(position_x) + 50.0;
-            emit_effect(124,
+            emit_effect(CommonEffectDashLineAlternate,
                 static_cast<float>(x_base - static_cast<float>(mt19937_next_u32() % 100)),
                 static_cast<float>(static_cast<float>(mt19937_next_u32() % 200) + position_y),
                 static_cast<unsigned char>(-facing), 1);
@@ -1430,7 +1431,7 @@ void Reimu::update_action()
         if (!static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             if (sequence_index == 2 && sequence_time % 5 == 0) {
                 const double x_base = static_cast<double>(position_x) + 50.0;
-                emit_effect(124,
+                emit_effect(CommonEffectDashLineAlternate,
                     static_cast<float>(x_base - static_cast<float>(mt19937_next_u32() % 100)),
                     static_cast<float>(static_cast<float>(mt19937_next_u32() % 200) + position_y),
                     static_cast<unsigned char>(facing), 1);
@@ -1534,7 +1535,7 @@ reimu_action_300_320_event_gate:
             if (frame_index == 3) {
                 if (work_flag_0 == 1) {
                     next_sequence_block();
-                    emit_effect(62,
+                    emit_effect(CommonEffectShockwave,
                         static_cast<float>(static_cast<float>(facing * 40) + position_x),
                         static_cast<float>(position_y + 70.0),
                         static_cast<unsigned char>(facing), 1);
@@ -1636,7 +1637,7 @@ reimu_action_300_320_event_gate:
                 && frame_index == 0 && sequence_index == 1) {
             if (work_flag_0 == 1) {
                 select_sequence(3);
-                emit_effect(62, static_cast<float>(position_x + 0.0),
+                emit_effect(CommonEffectShockwave, static_cast<float>(position_x + 0.0),
                     static_cast<float>(position_y + 50.0),
                     static_cast<unsigned char>(facing), 1);
                 return;
@@ -1900,7 +1901,7 @@ reimu_action_320_advance:
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 1 && work_flag_0 == 1) {
             select_sequence(4);
-            emit_effect(62,
+            emit_effect(CommonEffectShockwave,
                 static_cast<float>(static_cast<float>(facing * 65) + position_x),
                 static_cast<float>(position_y + (55.0)),
                 static_cast<unsigned char>(facing), 1);
@@ -2002,7 +2003,7 @@ reimu_action_320_advance:
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 1 && work_flag_0 == 1) {
             select_sequence(4);
-            emit_effect(62,
+            emit_effect(CommonEffectShockwave,
                 static_cast<float>(static_cast<float>(facing * 65) + position_x),
                 static_cast<float>(position_y + (55.0)),
                 static_cast<unsigned char>(facing), 1);
@@ -2149,7 +2150,7 @@ reimu_action_320_advance:
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 1 && work_flag_0 == 1) {
             select_sequence(4);
-            emit_effect(62,
+            emit_effect(CommonEffectShockwave,
                 static_cast<float>(position_x - static_cast<float>(facing * 35)),
                 static_cast<float>(position_y + (135.0)),
                 static_cast<unsigned char>(facing), 1);
@@ -2268,7 +2269,7 @@ reimu_action_320_advance:
             set_action(FighterStand);
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 1 && work_flag_0 == 1) {
-            emit_effect(62,
+            emit_effect(CommonEffectShockwave,
                 static_cast<float>(position_x - static_cast<float>(facing * 35)),
                 static_cast<float>(position_y + (135.0)),
                 static_cast<unsigned char>(facing), 1);
@@ -2380,7 +2381,7 @@ reimu_action_320_advance:
         if (work_flag_0 != static_cast<unsigned char>(frame_timer_value)) {
             register int frame3_direction =
                 static_cast<unsigned char>(facing);
-            emit_effect(62,
+            emit_effect(CommonEffectShockwave,
                 static_cast<float>(static_cast<float>(
                     static_cast<signed char>(frame3_direction) * 67) + position_x),
                 static_cast<float>(position_y + 57.0), frame3_direction, 1);
@@ -2499,7 +2500,7 @@ reimu_action414_set_action9_exit:
             if (frame_timer == 0 && frame_index == (frame_threshold) && work_flag_0 != 0) {
                 register int frame3_direction =
                     static_cast<unsigned char>(facing);
-                emit_effect(62,
+                emit_effect(CommonEffectShockwave,
                     static_cast<float>(static_cast<float>(
                         static_cast<signed char>(frame3_direction) * 62) + position_x),
                     static_cast<float>(position_y + 108.0), frame3_direction, 1);
@@ -2578,7 +2579,7 @@ reimu_action416_common:
             if (frame_timer == 0 && frame_index == 3 && work_flag_0 != 0) {
                 register int frame3_direction =
                     static_cast<unsigned char>(facing);
-                emit_effect(62,
+                emit_effect(CommonEffectShockwave,
                     static_cast<float>(static_cast<float>(
                         static_cast<signed char>(frame3_direction) * 14) + position_x),
                     static_cast<float>(position_y + 197.0), frame3_direction, 1);
@@ -2730,7 +2731,7 @@ reimu_action416_gravity:
         if (sequence_index == 1) {
             if (sequence_time > 20 && work_short_3 == 0) {
                 work_short_3 = 1;
-                emit_effect(62,
+                emit_effect(CommonEffectShockwave,
                     static_cast<float>(static_cast<float>(facing * 65) + position_x),
                     static_cast<float>(position_y + (55.0)),
                     static_cast<unsigned char>(facing), 1);
@@ -2815,7 +2816,7 @@ reimu_action416_gravity:
         if (sequence_index == 1) {
             if (sequence_time > 20 && work_short_3 == 0) {
                 work_short_3 = 1;
-                emit_effect(62,
+                emit_effect(CommonEffectShockwave,
                     static_cast<float>(static_cast<float>(facing * 65) + position_x),
                     static_cast<float>(position_y + (55.0)),
                     static_cast<unsigned char>(facing), 1);
@@ -2918,7 +2919,7 @@ reimu_action416_gravity:
         if (sequence_index == 1) {
             if (sequence_time > 20 && work_short_3 == 0) {
                 work_short_3 = 1;
-                emit_effect(62,
+                emit_effect(CommonEffectShockwave,
                     static_cast<float>(position_x - static_cast<float>(facing * 35)),
                     static_cast<float>(position_y + (135.0)),
                     static_cast<unsigned char>(facing), 1);
@@ -3021,7 +3022,7 @@ reimu_action416_gravity:
         if (sequence_index == 1) {
             if (sequence_time > 20 && work_short_3 == 0) {
                 work_short_3 = 1;
-                emit_effect(62,
+                emit_effect(CommonEffectShockwave,
                     static_cast<float>(position_x - static_cast<float>(facing * 35)),
                     static_cast<float>(position_y + (135.0)),
                     static_cast<unsigned char>(facing), 1);
@@ -3126,7 +3127,7 @@ reimu_action416_gravity:
         if (sequence_index == 1) {
             if (sequence_time > 20 && work_short_3 == 0) {
                 work_short_3 = 1;
-                emit_effect(62,
+                emit_effect(CommonEffectShockwave,
                     static_cast<float>(static_cast<float>(facing * 65) + position_x),
                     static_cast<float>(position_y + (55.0)),
                     static_cast<unsigned char>(facing), 1);
@@ -3231,7 +3232,7 @@ reimu_action416_gravity:
         if (sequence_index == 1) {
             if (sequence_time > 20 && work_short_3 == 0) {
                 work_short_3 = 1;
-                emit_effect(62,
+                emit_effect(CommonEffectShockwave,
                     static_cast<float>(static_cast<float>(facing * 65) + position_x),
                     static_cast<float>(position_y + (55.0)),
                     static_cast<unsigned char>(facing), 1);
@@ -3356,7 +3357,7 @@ reimu_action416_gravity:
         if (sequence_index == 1) {
             if (sequence_time > 20 && work_short_3 == 0) {
                 work_short_3 = 1;
-                emit_effect(62,
+                emit_effect(CommonEffectShockwave,
                     static_cast<float>(position_x - static_cast<float>(facing * 35)),
                     static_cast<float>(position_y + (135.0)),
                     static_cast<unsigned char>(facing), 1);
@@ -3481,7 +3482,7 @@ reimu_action416_gravity:
         if (sequence_index == 1) {
             if (sequence_time > 20 && work_short_3 == 0) {
                 work_short_3 = 1;
-                emit_effect(62,
+                emit_effect(CommonEffectShockwave,
                     static_cast<float>(position_x - static_cast<float>(facing * 35)),
                     static_cast<float>(position_y + (135.0)),
                     static_cast<unsigned char>(facing), 1);
@@ -3604,7 +3605,7 @@ reimu_action416_gravity:
         if (sequence_index == 1) {
             if (sequence_time > 20 && work_short_3 == 0) {
                 work_short_3 = 1;
-                emit_effect(62,
+                emit_effect(CommonEffectShockwave,
                     static_cast<float>(static_cast<float>(facing * 65) + position_x),
                     static_cast<float>(position_y + (55.0)),
                     static_cast<unsigned char>(facing), 1);
@@ -3727,7 +3728,7 @@ reimu_action416_gravity:
         if (sequence_index == 1) {
             if (sequence_time > 20 && work_short_3 == 0) {
                 work_short_3 = 1;
-                emit_effect(62,
+                emit_effect(CommonEffectShockwave,
                     static_cast<float>(static_cast<float>(facing * 65) + position_x),
                     static_cast<float>(position_y + (55.0)),
                     static_cast<unsigned char>(facing), 1);
@@ -3870,7 +3871,7 @@ reimu_action416_gravity:
         if (sequence_index == 1) {
             if (sequence_time > 20 && work_short_3 == 0) {
                 work_short_3 = 1;
-                emit_effect(62,
+                emit_effect(CommonEffectShockwave,
                     static_cast<float>(position_x - static_cast<float>(facing * 35)),
                     static_cast<float>(position_y + (135.0)),
                     static_cast<unsigned char>(facing), 1);
@@ -4013,7 +4014,7 @@ reimu_action416_gravity:
         if (sequence_index == 1) {
             if (sequence_time > 20 && work_short_3 == 0) {
                 work_short_3 = 1;
-                emit_effect(62,
+                emit_effect(CommonEffectShockwave,
                     static_cast<float>(position_x - static_cast<float>(facing * 35)),
                     static_cast<float>(position_y + (135.0)),
                     static_cast<unsigned char>(facing), 1);
@@ -5155,7 +5156,7 @@ reimu_action416_gravity:
             request_time_stop(40);
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
-            emit_effect(115,
+            emit_effect(CommonEffectSpellCall,
                 static_cast<float>(position_x - static_cast<signed char>(direction_bits) * 2),
                 static_cast<float>(position_y + 120.0), direction_bits, 1);
             dispatch_indexed_sequence_window(0, 2, 60);
@@ -5199,7 +5200,7 @@ reimu_action416_gravity:
             request_time_stop(40);
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
-            emit_effect(115,
+            emit_effect(CommonEffectSpellCall,
                 static_cast<float>(position_x - static_cast<signed char>(direction_bits) * 2),
                 static_cast<float>(position_y + 120.0), direction_bits, 1);
             dispatch_indexed_sequence_window(0, 5, 60);
@@ -5235,7 +5236,7 @@ reimu_action416_gravity:
             request_time_stop(40);
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
-            emit_effect(115,
+            emit_effect(CommonEffectSpellCall,
                 static_cast<float>(position_x - static_cast<signed char>(direction_bits) * 2),
                 static_cast<float>(position_y + 120.0), direction_bits, 1);
             dispatch_indexed_sequence_window(0, 2, 60);
@@ -5255,7 +5256,10 @@ reimu_action416_gravity:
             request_time_stop(40);
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
-            emit_effect(115, static_cast<float>(static_cast<float>(static_cast<signed char>(direction_bits) * 7) + position_x),
+            emit_effect(
+                CommonEffectSpellCall,
+                static_cast<float>(
+                    static_cast<float>(static_cast<signed char>(direction_bits) * 7) + position_x),
                 static_cast<float>(position_y + 226.0), direction_bits, 1);
             dispatch_indexed_sequence_window(0, 2, 60);
             advance_secondary_event_effect_cycle();
@@ -5284,7 +5288,10 @@ reimu_action416_gravity:
             request_time_stop(40);
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
-            emit_effect(115, static_cast<float>(static_cast<float>(static_cast<signed char>(direction_bits) * 7) + position_x),
+            emit_effect(
+                CommonEffectSpellCall,
+                static_cast<float>(
+                    static_cast<float>(static_cast<signed char>(direction_bits) * 7) + position_x),
                 static_cast<float>(position_y + 226.0), direction_bits, 1);
             dispatch_indexed_sequence_window(0, 3, 60);
             advance_secondary_event_effect_cycle();
@@ -5318,7 +5325,10 @@ reimu_action416_gravity:
             request_time_stop(40);
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
-            emit_effect(115, static_cast<float>(static_cast<float>(static_cast<signed char>(direction_bits) * 7) + position_x),
+            emit_effect(
+                CommonEffectSpellCall,
+                static_cast<float>(
+                    static_cast<float>(static_cast<signed char>(direction_bits) * 7) + position_x),
                 static_cast<float>(position_y + 226.0), direction_bits, 1);
             dispatch_indexed_sequence_window(0, 4, 60);
             advance_secondary_event_effect_cycle();
@@ -5365,8 +5375,11 @@ reimu_action416_gravity:
                 request_time_stop(40);
                 dispatch_indexed_event_member(SystemSoundSpellDeclare);
                 const int direction_bits = static_cast<unsigned char>(facing);
-                emit_effect(115, static_cast<float>(static_cast<float>(static_cast<signed char>(direction_bits) * 24) + position_x),
-                    static_cast<float>(position_y + 144.0), direction_bits, 1);
+                emit_effect(CommonEffectSpellCall,
+                            static_cast<float>(
+                                static_cast<float>(static_cast<signed char>(direction_bits) * 24) +
+                                position_x),
+                            static_cast<float>(position_y + 144.0), direction_bits, 1);
             }
             if (frame_timer == 0 && frame_index == 5) {
                 velocity_x = -2.0f;
@@ -5535,7 +5548,7 @@ reimu_action416_gravity:
                 advance_secondary_event_effect_cycle();
                 request_time_stop(40);
                 dispatch_indexed_event_member(SystemSoundSpellDeclare);
-                emit_effect(115, static_cast<float>(static_cast<float>(facing * 24) + position_x),
+                emit_effect(CommonEffectSpellCall, static_cast<float>(static_cast<float>(facing * 24) + position_x),
                     static_cast<float>(position_y + 144.0), static_cast<unsigned char>(facing), 1);
             }
             if (frame_timer == 0 && frame_index == 3) {
@@ -5680,7 +5693,7 @@ reimu_action416_gravity:
             request_time_stop(120);
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const unsigned int direction_bits = static_cast<unsigned char>(facing);
-            emit_effect(115,
+            emit_effect(CommonEffectSpellCall,
                 static_cast<float>(static_cast<float>(static_cast<signed char>(direction_bits) * 24) + position_x),
                 static_cast<float>(position_y + 144.0), direction_bits, 1);
         }
@@ -5707,7 +5720,7 @@ reimu_finish_grounded:
                 advance_secondary_event_effect_cycle();
                 request_time_stop(40);
                 dispatch_indexed_event_member(SystemSoundSpellDeclare);
-                emit_effect(115, position_x, static_cast<float>(position_y + 120.0),
+                emit_effect(CommonEffectSpellCall, position_x, static_cast<float>(position_y + 120.0),
                     static_cast<unsigned char>(facing), 1);
             }
             if (frame_timer == 0 && frame_index == 5) {
@@ -5768,7 +5781,7 @@ reimu_finish_grounded:
             request_time_stop(40);
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
-            emit_effect(115, static_cast<float>(position_x - static_cast<signed char>(direction_bits) * 2),
+            emit_effect(CommonEffectSpellCall, static_cast<float>(position_x - static_cast<signed char>(direction_bits) * 2),
                 static_cast<float>(position_y + 120.0), direction_bits, 1);
             dispatch_indexed_sequence_window(0, 2, 60);
             advance_secondary_event_effect_cycle();
@@ -5818,7 +5831,7 @@ reimu_finish_grounded:
             request_time_stop(40);
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
-            emit_effect(115, static_cast<float>(position_x - static_cast<signed char>(direction_bits) * 2),
+            emit_effect(CommonEffectSpellCall, static_cast<float>(position_x - static_cast<signed char>(direction_bits) * 2),
                 static_cast<float>(position_y + 120.0), direction_bits, 1);
             dispatch_indexed_sequence_window(0, 5, 60);
             advance_secondary_event_effect_cycle();
@@ -5852,8 +5865,11 @@ reimu_finish_grounded:
                 request_time_stop(40);
                 dispatch_indexed_event_member(SystemSoundSpellDeclare);
                 const int direction_bits = static_cast<unsigned char>(facing);
-                emit_effect(115, static_cast<float>(static_cast<float>(static_cast<signed char>(direction_bits) * 24) + position_x),
-                    static_cast<float>(position_y + 144.0), direction_bits, 1);
+                emit_effect(CommonEffectSpellCall,
+                            static_cast<float>(
+                                static_cast<float>(static_cast<signed char>(direction_bits) * 24) +
+                                position_x),
+                            static_cast<float>(position_y + 144.0), direction_bits, 1);
             }
             if (frame_timer == 0 && frame_index == 5) {
                 velocity_x = -2.0f;
@@ -5955,7 +5971,7 @@ reimu_finish_grounded:
             advance_secondary_event_effect_cycle();
             request_time_stop(40);
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
-            emit_effect(115, position_x, static_cast<float>(position_y + 120.0),
+            emit_effect(CommonEffectSpellCall, position_x, static_cast<float>(position_y + 120.0),
                 static_cast<unsigned char>(facing), 1);
             orb_charge_ticks = 0;
             orb_charges = 0;
@@ -5968,15 +5984,15 @@ reimu_finish_grounded:
             set_action(FighterStand);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 6) {
             dispatch_indexed_event_member(SystemSoundSpiritualStrike);
-            emit_effect(140, position_x, static_cast<float>(position_y + 100.0),
+            emit_effect(CommonEffectSpiritualStrikeRing, position_x, static_cast<float>(position_y + 100.0),
                 static_cast<unsigned char>(facing), 1);
-            emit_effect(140, position_x, static_cast<float>(position_y + 100.0),
+            emit_effect(CommonEffectSpiritualStrikeRing, position_x, static_cast<float>(position_y + 100.0),
                 static_cast<unsigned char>(facing), 1);
-            emit_effect(140, position_x, static_cast<float>(position_y + 100.0),
+            emit_effect(CommonEffectSpiritualStrikeRing, position_x, static_cast<float>(position_y + 100.0),
                 static_cast<unsigned char>(facing), 1);
-            emit_effect(141, position_x, static_cast<float>(position_y + 100.0),
+            emit_effect(CommonEffectSpiritualStrikeAura, position_x, static_cast<float>(position_y + 100.0),
                 static_cast<unsigned char>(facing), -1);
-            emit_effect(142, position_x, position_y, static_cast<unsigned char>(facing), -1);
+            emit_effect(CommonEffectSpiritualStrikeBanner, position_x, position_y, static_cast<unsigned char>(facing), -1);
         }
         return;
         case FIGHTER_USE_GUARD_REVERSAL_CARD:

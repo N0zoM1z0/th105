@@ -1,3 +1,5 @@
+#include "battle/WeatherIds.hpp"
+#include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "battle/animation/AnimationSpriteState.hpp"
 #include "battle/info/InfoManager.hpp"
@@ -28,118 +30,123 @@ void InfoEffectObject::initialize_effect_action()
         scale_y=scale_x=2.0f; break;
     case RoundStartCue: case RoundKnockoutBanner: case MatchKnockoutBanner: case StoryKnockoutBanner:
         scale_y=scale_x=0.5f; break;
-    case 20: color_alpha=128; break;
+    case RoundNumberBanner: color_alpha=128; break;
     case KnockoutBurst: dispatch_indexed_event_member(SystemSoundKnockoutBurst); break;
     case FirstCardReadyGlow: center_x=20.0f; center_y=-33.0f; break;
-    case 100:
-    case 110:
-    case 120:
-    case 130:
-    case 140:
-    case 150:
-    case 160:
-    case 170:
-    case 180:
-    case 190:
-    case 200:
-    case 210:
-    case 220:
-    case 230:
-    case 240:
-    case 250:
-    case 260:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SUNNY:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_DRIZZLE:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_CLOUDY:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_BLUE_SKY:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_HAIL:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SPRING_HAZE:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_HEAVY_FOG:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SNOW:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SUNSHOWER:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SPRINKLE:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_WIND_AND_RAIN:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_MOUNTAIN_VAPOR:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_RIVER_MIST:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_TYPHOON:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_RANDOM:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_TENSHI_FINALE:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_NONE:
         color_alpha=0; fade_timer=0.0f; break;
-    case 101:
-    case 111:
-    case 121:
-    case 131:
-    case 141:
-    case 151:
-    case 161:
-    case 171:
-    case 181:
-    case 191:
-    case 201:
-    case 211:
-    case 221:
-    case 231:
-    case 241:
-    case 251:
-    case 261:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SUNNY + 1:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_DRIZZLE + 1:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_CLOUDY + 1:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_BLUE_SKY + 1:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_HAIL + 1:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SPRING_HAZE + 1:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_HEAVY_FOG + 1:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SNOW + 1:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SUNSHOWER + 1:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SPRINKLE + 1:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_WIND_AND_RAIN + 1:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_MOUNTAIN_VAPOR + 1:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_RIVER_MIST + 1:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_TYPHOON + 1:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_RANDOM + 1:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_TENSHI_FINALE + 1:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_NONE + 1:
         color_alpha=0; fade_timer=0.0f; break;
-    case 102:
-    case 112:
-    case 122:
-    case 132:
-    case 142:
-    case 152:
-    case 162:
-    case 172:
-    case 182:
-    case 192:
-    case 202:
-    case 212:
-    case 222:
-    case 232:
-    case 242:
-    case 252:
-    case 262:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SUNNY + 2:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_DRIZZLE + 2:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_CLOUDY + 2:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_BLUE_SKY + 2:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_HAIL + 2:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SPRING_HAZE + 2:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_HEAVY_FOG + 2:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SNOW + 2:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SUNSHOWER + 2:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SPRINKLE + 2:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_WIND_AND_RAIN + 2:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_MOUNTAIN_VAPOR + 2:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_RIVER_MIST + 2:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_TYPHOON + 2:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_RANDOM + 2:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_TENSHI_FINALE + 2:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_NONE + 2:
         fade_timer=0.0f; break;
-    case 103:
-    case 113:
-    case 123:
-    case 133:
-    case 143:
-    case 153:
-    case 163:
-    case 173:
-    case 183:
-    case 193:
-    case 203:
-    case 213:
-    case 223:
-    case 233:
-    case 243:
-    case 253:
-    case 263:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SUNNY + 3:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_DRIZZLE + 3:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_CLOUDY + 3:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_BLUE_SKY + 3:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_HAIL + 3:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SPRING_HAZE + 3:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_HEAVY_FOG + 3:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SNOW + 3:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SUNSHOWER + 3:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SPRINKLE + 3:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_WIND_AND_RAIN + 3:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_MOUNTAIN_VAPOR + 3:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_RIVER_MIST + 3:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_TYPHOON + 3:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_RANDOM + 3:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_TENSHI_FINALE + 3:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_NONE + 3:
         scale_y=scale_x=4.0f; color_alpha=0; fade_timer=0.0f; break;
-    case 104:
-    case 114:
-    case 124:
-    case 134:
-    case 144:
-    case 154:
-    case 164:
-    case 174:
-    case 184:
-    case 194:
-    case 204:
-    case 214:
-    case 224:
-    case 234:
-    case 244:
-    case 254:
-    case 264:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SUNNY + 4:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_DRIZZLE + 4:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_CLOUDY + 4:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_BLUE_SKY + 4:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_HAIL + 4:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SPRING_HAZE + 4:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_HEAVY_FOG + 4:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SNOW + 4:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SUNSHOWER + 4:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SPRINKLE + 4:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_WIND_AND_RAIN + 4:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_MOUNTAIN_VAPOR + 4:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_RIVER_MIST + 4:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_TYPHOON + 4:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_RANDOM + 4:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_TENSHI_FINALE + 4:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_NONE + 4:
         scale_y=scale_x=4.0f; color_alpha=0; fade_timer=0.0f; break;
-    case 105:
-    case 115:
-    case 125:
-    case 135:
-    case 145:
-    case 155:
-    case 165:
-    case 175:
-    case 185:
-    case 195:
-    case 205:
-    case 215:
-    case 225:
-    case 235:
-    case 245:
-    case 255:
-    case 265:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SUNNY + 5:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_DRIZZLE + 5:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_CLOUDY + 5:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_BLUE_SKY + 5:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_HAIL + 5:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SPRING_HAZE + 5:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_HEAVY_FOG + 5:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SNOW + 5:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SUNSHOWER + 5:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_SPRINKLE + 5:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_WIND_AND_RAIN + 5:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_MOUNTAIN_VAPOR + 5:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_RIVER_MIST + 5:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_TYPHOON + 5:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_RANDOM + 5:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_TENSHI_FINALE + 5:
+    case WeatherDisplayFirst + WeatherDisplayStride * WEATHER_NONE + 5:
         fade_timer=0.0f; color_alpha=0; scale_y=scale_x=5.0f; break;
-    case 30: case 31: case 270: case 273: color_alpha=0; break;
+    case CardAuraLarge:
+    case CardAuraSmall:
+    case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_FIRST_HIT_BOOST:
+    case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_FIRST_HIT_BOOST + 3:
+        color_alpha = 0;
+        break;
     default: break;
     }
 }

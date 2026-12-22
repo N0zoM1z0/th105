@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
@@ -35,7 +36,7 @@ __forceinline void Marisa::dash_dust(bool reverse)
 {
             double base=position_x+50.0;
             emit_effect(
-                124, static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 100u)),
+                CommonEffectDashLineAlternate, static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 100u)),
                 static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y),
                 reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
                 1);
@@ -44,10 +45,10 @@ __forceinline void Marisa::dash_dust(bool reverse)
 __forceinline void Marisa::dash_effects(bool reverse,double height,bool ahead)
 {
     emit_effect(
-        125, ahead ? static_cast<float>(80 * facing + static_cast<double>(position_x)) : position_x,
+        CommonEffectDashRing, ahead ? static_cast<float>(80 * facing + static_cast<double>(position_x)) : position_x,
         static_cast<float>(position_y + height),
         reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing), 1);
-    emit_effect(126, position_x, static_cast<float>(position_y + height),
+    emit_effect(CommonEffectDashBurst, position_x, static_cast<float>(position_y + height),
                 reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
                 1);
     dispatch_indexed_event_member(SystemSoundDash);
@@ -94,7 +95,7 @@ __forceinline void Marisa::spell_flash(int xoff,double height,int window)
 {
             pending_time_stop=40;
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
-            emit_effect(115,
+            emit_effect(CommonEffectSpellCall,
                         static_cast<float>(
                             xoff < 0 ? position_x - static_cast<float>(-xoff * signed_facing())
                                      : xoff * signed_facing() + static_cast<double>(position_x)),
@@ -112,7 +113,7 @@ __forceinline void Marisa::shot825_burst(bool air,bool phase)
                     attack_state.collision_result=th105::CollisionHitConfirm;
                     aim_short(-10,10);
                     dispatch_character_wave_handle(9);
-                    if(!air)emit_effect(129,position_x,position_y,static_cast<unsigned char>(facing),-1);
+                    if(!air)emit_effect(CommonEffectSmokeD,position_x,position_y,static_cast<unsigned char>(facing),-1);
                     if(air?work_short_4==1:work_flag_0==1){
                         double base=work_short_2+30.0;
                         float p[3];
@@ -658,7 +659,7 @@ namespace th105 {
                     velocity_y=(22.5f);
                     acceleration_y=(0.85f);
                     carry_dash_momentum=0;
-                    emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+                    emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
                 }
             }
             return;
@@ -684,7 +685,7 @@ namespace th105 {
                     velocity_y=(22.5f);
                     acceleration_y=(0.85f);
                     carry_dash_momentum=0;
-                    emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+                    emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
                 }
             }
             return;
@@ -710,7 +711,7 @@ namespace th105 {
                     velocity_y=(16.0f);
                     acceleration_y=(0.7f);
                     carry_dash_momentum=0;
-                    emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+                    emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
                 }
             }
             return;
@@ -768,7 +769,7 @@ namespace th105 {
                     if (velocity_x < 0.0 && sequence_index == 2) select_sequence(4);
                     if (velocity_x >= 0.0 && sequence_index == 4) select_sequence(2);
                     if (sequence_time % 5 == 1) {
-                        emit_effect(125,
+                        emit_effect(CommonEffectDashRing,
                                     lookup_orientation_cosine_quantized_abs(work_float_1) * 100.0 *
                                             facing +
                                         position_x,
@@ -866,7 +867,7 @@ namespace th105 {
                     velocity_y=(22.5f);
                     acceleration_y=(0.85f);
                     carry_dash_momentum=0;
-                    emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+                    emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
                 }
             }
             return;
@@ -891,7 +892,7 @@ namespace th105 {
                     velocity_y=(18.0f);
                     acceleration_y=(0.85f);
                     carry_dash_momentum=0;
-                    emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+                    emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
                 }
             }
             return;
@@ -916,7 +917,7 @@ namespace th105 {
                     velocity_y=(18.0f);
                     acceleration_y=(0.85f);
                     carry_dash_momentum=0;
-                    emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+                    emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
                 }
             }
             return;
@@ -1062,7 +1063,10 @@ namespace th105 {
                     select_sequence(3);
                     return;
                 }
-                if(sequence_time==2)emit_effect(62,position_x,static_cast<float>(position_y+68.0),static_cast<unsigned char>(facing),1);
+                if (sequence_time == 2)
+                    emit_effect(CommonEffectShockwave, position_x,
+                                static_cast<float>(position_y + 68.0),
+                                static_cast<unsigned char>(facing), 1);
             }
             if(sequence_index==3 || sequence_index==2){
                 velocity_y-=acceleration_y;
@@ -1098,7 +1102,7 @@ namespace th105 {
                 if(work_flag_0==1){
                     next_sequence_block();
                     emit_effect(
-                        62,
+                        CommonEffectShockwave,
                         static_cast<float>(75 * signed_facing() + static_cast<double>(position_x)),
                         static_cast<float>(position_y + 98.0), static_cast<unsigned char>(facing),
                         1);
@@ -1172,7 +1176,7 @@ namespace th105 {
                         return;
                     }
                     if (sequence_time == 5)
-                        emit_effect(62,
+                        emit_effect(CommonEffectShockwave,
                                     static_cast<float>(position_x -
                                                        static_cast<float>(70 * signed_facing())),
                                     static_cast<float>(position_y + 180.0),
@@ -1229,7 +1233,7 @@ namespace th105 {
                         return;
                     }
                     if (sequence_time == 5)
-                        emit_effect(62,
+                        emit_effect(CommonEffectShockwave,
                                     static_cast<float>(position_x -
                                                        static_cast<float>(70 * signed_facing())),
                                     static_cast<float>(position_y + 180.0),
@@ -1345,7 +1349,7 @@ namespace th105 {
                     return;
                 }
                 if (sequence_time == 5)
-                    emit_effect(62, static_cast<float>(position_x - 12 * signed_facing()),
+                    emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 12 * signed_facing()),
                                 static_cast<float>(position_y + 100.0),
                                 static_cast<unsigned char>(facing), 1);
             }
@@ -1366,7 +1370,7 @@ namespace th105 {
                     return;
                 }
                 if (sequence_time == 5)
-                    emit_effect(62, static_cast<float>(position_x - 12 * signed_facing()),
+                    emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 12 * signed_facing()),
                                 static_cast<float>(position_y + 100.0),
                                 static_cast<unsigned char>(facing), 1);
             }
@@ -1403,7 +1407,7 @@ namespace th105 {
                 work_short_0=1;
                 consume_spirit(200,45);
                 emit_effect(
-                    62, static_cast<float>(90 * signed_facing() + static_cast<double>(position_x)),
+                    CommonEffectShockwave, static_cast<float>(90 * signed_facing() + static_cast<double>(position_x)),
                     static_cast<float>(position_y + 70.0), static_cast<unsigned char>(facing), 1);
             }
             return;
@@ -1426,7 +1430,7 @@ namespace th105 {
                     return;
                 }
                 if (sequence_time == 5)
-                    emit_effect(62, static_cast<float>(position_x - 25 * signed_facing()),
+                    emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 25 * signed_facing()),
                                 static_cast<float>(position_y + 125.0),
                                 static_cast<unsigned char>(facing), 1);
             }
@@ -1459,7 +1463,7 @@ namespace th105 {
                     return;
                 }
                 if (sequence_time == 5 && work_flag_0 == 1)
-                    emit_effect(62, static_cast<float>(position_x - 25 * signed_facing()),
+                    emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 25 * signed_facing()),
                                 static_cast<float>(position_y + 125.0),
                                 static_cast<unsigned char>(facing), 1);
             }
@@ -1525,7 +1529,7 @@ namespace th105 {
                 }
                 if(sequence_time==10){
                     emit_effect(
-                        62,
+                        CommonEffectShockwave,
                         static_cast<float>(position_x - static_cast<float>(23 * signed_facing())),
                         static_cast<float>(position_y + 93.0), static_cast<unsigned char>(facing),
                         1);
@@ -1613,7 +1617,7 @@ namespace th105 {
                 if(sequence_time==10){
                     work_short_4=1;
                     emit_effect(
-                        62,
+                        CommonEffectShockwave,
                         static_cast<float>(position_x - static_cast<float>(23 * signed_facing())),
                         static_cast<float>(position_y + 107.0), static_cast<unsigned char>(facing),
                         1);
@@ -1870,7 +1874,7 @@ namespace th105 {
                 double y=position_y;
                 if (stage_surface_height_at_x(this) == y)
                     emit_effect(
-                        128,
+                        CommonEffectSmokeA,
                         static_cast<float>(200 * signed_facing() + static_cast<double>(position_x)),
                         position_y, static_cast<unsigned char>(facing), -1);
                 velocity_x=20.0f;
@@ -1912,7 +1916,7 @@ namespace th105 {
                 };
                 spawn_offset(MarisaObjectRadialStrike,109,84.0,p,3);
                 emit_effect(
-                    127,
+                    CommonEffectSmokeB,
                     static_cast<float>(200 * signed_facing() + static_cast<double>(position_x)),
                     position_y, static_cast<unsigned char>(facing), -1);
                 velocity_x=-7.5f;
@@ -1941,7 +1945,7 @@ namespace th105 {
                 };
                 spawn_offset(MarisaObjectRadialStrike,109,84.0,p,3);
                 emit_effect(
-                    127,
+                    CommonEffectSmokeB,
                     static_cast<float>(200 * signed_facing() + static_cast<double>(position_x)),
                     position_y, static_cast<unsigned char>(facing), -1);
                 velocity_x=-7.5f;
@@ -2019,7 +2023,7 @@ namespace th105 {
                     -85.0f,0.0f,1.0f
                 };
                 spawn_offset(MarisaObjectWitchLeyLineB,61,232.0,p,3);
-                emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
+                emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
                 dispatch_character_wave_handle(5);
                 consume_spirit(200,120);
                 charge_card_gauge(50);
@@ -2050,7 +2054,7 @@ namespace th105 {
                     -85.0f,0.0f,1.0f
                 };
                 spawn_offset(MarisaObjectWitchLeyLineB,61,232.0,p,3);
-                emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
+                emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
                 dispatch_character_wave_handle(5);
                 consume_spirit(200,120);
                 charge_card_gauge(50);
@@ -2087,7 +2091,7 @@ namespace th105 {
                 if(skill_levels[5]<=3)p[2]=4.0f;
                 if(skill_levels[5]<=1)p[2]=3.0f;
                 spawn_offset(MarisaObjectWitchLeyLineB,61,232.0,p,3);
-                emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
+                emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
                 dispatch_character_wave_handle(28);
                 consume_spirit(200,120);
                 charge_card_gauge(50);
@@ -2120,7 +2124,7 @@ namespace th105 {
                     -85.0f,0.0f,3.0f
                 };
                 spawn_offset(MarisaObjectWitchLeyLineB,61,232.0,p,3);
-                emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
+                emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
                 dispatch_character_wave_handle(28);
                 consume_spirit(200,120);
                 charge_card_gauge(50);
@@ -2140,7 +2144,7 @@ namespace th105 {
                     -70.0f,30.0f,0.0f
                 };
                 spawn_offset(MarisaObjectStellarMissile,18,164.0,p,3);
-                emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
+                emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
                 dispatch_character_wave_handle(30);
                 consume_spirit(200,120);
                 charge_card_gauge(50);
@@ -2156,7 +2160,7 @@ namespace th105 {
                     -70.0f,50.0f,0.0f
                 };
                 spawn_offset(MarisaObjectStellarMissile,18,164.0,p,3);
-                emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
+                emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
                 dispatch_character_wave_handle(30);
                 consume_spirit(200,120);
                 charge_card_gauge(50);
@@ -2338,7 +2342,7 @@ namespace th105 {
                             return;
                         }
                         if (sequence_time == 10)
-                            emit_effect(62,
+                            emit_effect(CommonEffectShockwave,
                                         static_cast<float>(
                                             position_x - static_cast<float>(23 * signed_facing())),
                                         static_cast<float>(position_y + (95.0)),
@@ -2380,7 +2384,7 @@ namespace th105 {
                             return;
                         }
                         if (sequence_time == 10)
-                            emit_effect(62,
+                            emit_effect(CommonEffectShockwave,
                                         static_cast<float>(
                                             position_x - static_cast<float>(23 * signed_facing())),
                                         static_cast<float>(position_y + (95.0)),
@@ -2435,7 +2439,7 @@ namespace th105 {
                             return;
                         }
                         if (sequence_time == 10)
-                            emit_effect(62,
+                            emit_effect(CommonEffectShockwave,
                                         static_cast<float>(
                                             position_x - static_cast<float>(23 * signed_facing())),
                                         static_cast<float>(position_y + (107.0)),
@@ -2490,7 +2494,7 @@ namespace th105 {
                             return;
                         }
                         if (sequence_time == 10)
-                            emit_effect(62,
+                            emit_effect(CommonEffectShockwave,
                                         static_cast<float>(
                                             position_x - static_cast<float>(23 * signed_facing())),
                                         static_cast<float>(position_y + (107.0)),
@@ -3076,7 +3080,7 @@ namespace th105 {
                 }
                 if (sequence_time % 10 == 0)
                     emit_effect(
-                        127,
+                        CommonEffectSmokeB,
                         static_cast<float>(position_x - static_cast<float>(100 * signed_facing())),
                         position_y, static_cast<unsigned char>(facing), -1);
             }
@@ -3105,7 +3109,7 @@ namespace th105 {
                 }
                 if (sequence_time % 10 == 0)
                     emit_effect(
-                        127,
+                        CommonEffectSmokeB,
                         static_cast<float>(position_x - static_cast<float>(100 * signed_facing())),
                         position_y, static_cast<unsigned char>(facing), -1);
             }
@@ -3135,7 +3139,7 @@ namespace th105 {
                     };
                     spawn_offset(MarisaObjectFinalSpark,25,150.0,p,3);
                     emit_effect(
-                        127,
+                        CommonEffectSmokeB,
                         static_cast<float>(position_x - static_cast<float>(100 * signed_facing())),
                         position_y, static_cast<unsigned char>(facing), -1);
                 }
@@ -3284,7 +3288,7 @@ namespace th105 {
                 dispatch_indexed_event_member(SystemSoundSpellDeclare);
                 dispatch_indexed_sequence_window(0,2,60);
                 advance_secondary_event_effect_cycle();
-                emit_effect(115, static_cast<float>(position_x - 0.0),
+                emit_effect(CommonEffectSpellCall, static_cast<float>(position_x - 0.0),
                             static_cast<float>(position_y + 70.0),
                             static_cast<unsigned char>(facing), 1);
             }
@@ -3297,7 +3301,7 @@ namespace th105 {
                 };
                 spawn_offset(MarisaObjectStardustReverie,0,0.0,p,3);
                 if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))
-                    emit_effect(127, position_x, 0.0f, static_cast<unsigned char>(facing), 1);
+                    emit_effect(CommonEffectSmokeB, position_x, 0.0f, static_cast<unsigned char>(facing), 1);
             }
             if(sequence_index==1 && !frame_timer){
                 if(attack_state.collision_result!=0){
@@ -3346,7 +3350,7 @@ namespace th105 {
                 dispatch_indexed_sequence_window(0,3,60);
                 advance_secondary_event_effect_cycle();
                 emit_effect(
-                    115, static_cast<float>(66 * signed_facing() + static_cast<double>(position_x)),
+                    CommonEffectSpellCall, static_cast<float>(66 * signed_facing() + static_cast<double>(position_x)),
                     static_cast<float>(position_y + 81.0), static_cast<unsigned char>(facing), 1);
             }
             if(entry(1)){
@@ -3354,7 +3358,7 @@ namespace th105 {
                     -80.0f,0.0f,2.0f
                 };
                 spawn_offset(MarisaObjectWitchLeyLineB,61,232.0,p,3);
-                emit_effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
+                emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
                 dispatch_character_wave_handle(15);
                 velocity_x=15.0f;
                 velocity_y=32.5f;
@@ -3399,7 +3403,7 @@ namespace th105 {
                 dispatch_indexed_sequence_window(0,5,60);
                 advance_secondary_event_effect_cycle();
                 emit_effect(
-                    115, static_cast<float>(66 * signed_facing() + static_cast<double>(position_x)),
+                    CommonEffectSpellCall, static_cast<float>(66 * signed_facing() + static_cast<double>(position_x)),
                     static_cast<float>(position_y + 81.0), static_cast<unsigned char>(facing), 1);
                 velocity_x=-30.0f;
             }
@@ -3504,7 +3508,7 @@ namespace th105 {
                 acceleration_y=0.5f;
                 spawn_offset(MarisaObjectLuminousStrike,73,95.0,p,4);
                 emit_effect(
-                    127,
+                    CommonEffectSmokeB,
                     static_cast<float>(200 * signed_facing() + static_cast<double>(position_x)),
                     position_y, static_cast<unsigned char>(facing), -1);
             }
@@ -3531,7 +3535,7 @@ namespace th105 {
             if(!sequence_index && frame_index==2 && !frame_timer){
                 pending_time_stop=40;
                 dispatch_indexed_event_member(SystemSoundSpellDeclare);
-                emit_effect(115, static_cast<float>(position_x - 20 * signed_facing()),
+                emit_effect(CommonEffectSpellCall, static_cast<float>(position_x - 20 * signed_facing()),
                             static_cast<float>(position_y + 80.0),
                             static_cast<unsigned char>(facing), 1);
                 dispatch_indexed_sequence_window(0,1,60);
@@ -3563,7 +3567,7 @@ namespace th105 {
                 if(!sequence_index && frame_index==3 && !frame_timer){
                     pending_time_stop=40;
                     dispatch_indexed_event_member(SystemSoundSpellDeclare);
-                    emit_effect(115, static_cast<float>(position_x - 22 * signed_facing()),
+                    emit_effect(CommonEffectSpellCall, static_cast<float>(position_x - 22 * signed_facing()),
                                 static_cast<float>(position_y + 104.0),
                                 static_cast<unsigned char>(facing), 1);
                     dispatch_indexed_sequence_window(0,1,60);
@@ -3672,11 +3676,19 @@ namespace th105 {
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(!sequence_index && !frame_timer && frame_index==4){
                 dispatch_indexed_event_member(SystemSoundSpiritualStrike);
-                emit_effect(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-                emit_effect(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-                emit_effect(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-                emit_effect(141,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),-1);
-                emit_effect(142,position_x,position_y,static_cast<unsigned char>(facing),-1);
+                emit_effect(CommonEffectSpiritualStrikeRing, position_x,
+                            static_cast<float>(position_y + 100.0),
+                            static_cast<unsigned char>(facing), 1);
+                emit_effect(CommonEffectSpiritualStrikeRing, position_x,
+                            static_cast<float>(position_y + 100.0),
+                            static_cast<unsigned char>(facing), 1);
+                emit_effect(CommonEffectSpiritualStrikeRing, position_x,
+                            static_cast<float>(position_y + 100.0),
+                            static_cast<unsigned char>(facing), 1);
+                emit_effect(CommonEffectSpiritualStrikeAura, position_x,
+                            static_cast<float>(position_y + 100.0),
+                            static_cast<unsigned char>(facing), -1);
+                emit_effect(CommonEffectSpiritualStrikeBanner,position_x,position_y,static_cast<unsigned char>(facing),-1);
             }
             return;
         case FIGHTER_USE_GUARD_REVERSAL_CARD:

@@ -8414,3 +8414,16 @@ declaration, light, medium and heavy swings, landing, dash, the knockout burst,
 orb restoration, the card effects and four weather loops. The remaining indices
 have one or two unrelated callers and stay numeric.
 
+### Common, weather and HUD effect ids
+
+`battle/effects/EffectIds.hpp` names the actions of the three shared effect
+sets. The texture names inside each PAT (`superJump`, `guardCancel`,
+`spellCall`, `smokeBa`, `cardCrash`) and the emitting event agree, so the names
+follow them. Weather particles are grouped by the weather that emits them, not
+by the file's numbering: the first-hit boost, wind and rain, vapor and typhoon
+ids are offset from their weather numbers. The HUD weather display does follow
+the numbering (`100 + 10 * weather + part`). The former `category` local is the
+stage's weather style: stages 4, 6, 14 and 16 show none and stage 05 shows its
+own sky. Effect ids 301-309 and weather ids 133 and 170 have handlers but no
+emitter in the reconstructed code and stay numeric.
+

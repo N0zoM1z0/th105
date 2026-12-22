@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
 
 using namespace th105;
@@ -18,69 +19,73 @@ void WeatherEffectObject::initialize_effect_action()
     retiring = 0;
     spawn_weather = 0;
     switch (current_action) {
-    case 1: case 2: case 3: case 4: case 11:
-    case 82: case 83: case 84: case 85:
+    case WeatherEffectSunny:
+    case WeatherEffectSunny + 1:
+    case WeatherEffectSunny + 2:
+    case WeatherEffectSunny + 3:
+    case WeatherEffectDrizzle:
+    case WeatherEffectSunshower + 1: case WeatherEffectSunshower + 2: case WeatherEffectSunshower + 3: case WeatherEffectSunshower + 4:
         color_alpha = 0; rotation_z = 10.0f; break;
-    case 41:
+    case WeatherEffectHail:
         rotation_z = static_cast<float>(80.0 - R(25));
         velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(rotation_z) * 60.0);
         velocity_y = static_cast<float>(lookup_orientation_sine_quantized_abs(rotation_z) * -60.0);
         break;
-    case 42:
+    case WeatherEffectHail + 1:
         rotation_z = static_cast<float>(80.0 - R(25));
         velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(rotation_z) * 50.0);
         velocity_y = static_cast<float>(lookup_orientation_sine_quantized_abs(rotation_z) * -50.0);
         break;
-    case 61:
+    case WeatherEffectHeavyFog:
         color_alpha = 0; retiring = 0;
         if (position_y >= 480.0) rotation_z = 180.0f;
         break;
-    case 62: case 63:
+    case WeatherEffectHeavyFog + 1: case WeatherEffectHeavyFog + 2:
         color_alpha = 0;
         scale_x = static_cast<float>(R(100) * 0.01f + 1.0);
         scale_y = static_cast<float>(R(100) * 0.01f + 1.0);
         retiring = 0; break;
-    case 71:
+    case WeatherEffectSnow:
         color_alpha = 0; retiring = 0;
         velocity_x = static_cast<float>(static_cast<float>(R(40) * 0.1f) - 2.0);
         velocity_y = static_cast<float>(-2.0 - static_cast<float>(R(150) * 0.01f));
         scale_x = static_cast<float>(R(75) * 0.01f + 0.25);
         scale_y = scale_x; break;
-    case 72:
+    case WeatherEffectSnow + 1:
         color_alpha = 0; retiring = 0;
         velocity_x = static_cast<float>(static_cast<float>(R(40) * 0.1f) - 2.0);
         velocity_y = static_cast<float>(-3.0 - static_cast<float>(R(200) * 0.01f));
         scale_x = static_cast<float>(R(100) * 0.01f + 0.5);
         scale_y = scale_x; break;
-    case 81: case 131:
+    case WeatherEffectSunshower: case WeatherEffectRiverMist:
         color_alpha = 0; retiring = 0; break;
-    case 86: retiring = 0; break;
-    case 91:
+    case WeatherEffectSunshower + 5: retiring = 0; break;
+    case WeatherEffectSprinkle:
         retiring = 0;
         rotation_z = static_cast<float>(95.0 - R(10));
         color_alpha = 0;
         scale_x = static_cast<float>(R(100) * 0.01f + 1.0);
         scale_y = scale_x; break;
-    case 101:
+    case WeatherEffectFirstHitBoost:
         scale_x = 1.5f; color_alpha = 0; retiring = 0; break;
-    case 111:
+    case WeatherEffectWindAndRain:
         rotation_z = static_cast<float>(R(15) + 30.0);
         color_alpha = 0; break;
-    case 121:
+    case WeatherEffectMountainVapor:
         scale_x = static_cast<float>(R(100) * 0.01f + 1.0);
         scale_y = scale_x; rotation_z = -10.0f; break;
-    case 132: case 133:
+    case WeatherEffectRiverMist + 1: case 133:
         color_alpha = 0;
         scale_x = static_cast<float>(R(100) * 0.01f + 1.0);
         scale_y = static_cast<float>(R(100) * 0.01f + 1.0);
         retiring = 0; break;
-    case 141:
+    case WeatherEffectTyphoon:
         rotation_z = static_cast<float>(R(15) + 30.0);
         color_alpha = 0; break;
-    case 151:
+    case WeatherEffectStage05:
         color_alpha = 0; scale_y = 2.0f;
         spawn_weather = g_event_runtime_state; break;
-    case 152: case 153: case 154: case 155:
+    case WeatherEffectStage05 + 1: case WeatherEffectStage05 + 2: case WeatherEffectStage05 + 3: case WeatherEffectStage05 + 4:
         rotation_z = static_cast<float>(R(50) - 25.0);
         color_alpha = 0;
         drift = static_cast<float>(R(10) * 0.01f); break;

@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "Collision.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -33,7 +34,7 @@ void CBattleManagerBase::apply_guard_crush(
 
     update_fighter_facing_from_other_x(fighter);
     dispatch_indexed_event(SystemSoundGuard);
-    emit_effect_at_collision_center(0x35, fighter->facing);
+    emit_effect_at_collision_center(CommonEffectBorderCrash, fighter->facing);
     reset_collision_extents();
 }
 

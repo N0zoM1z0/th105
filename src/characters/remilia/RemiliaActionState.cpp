@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/remilia/RemiliaActionState.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -20,11 +21,11 @@ __forceinline void Remilia::dash_dust(bool reverse)
 {
         double base = position_x + 50.0;
         if (reverse) {
-            emit_effect(124, static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 100u)),
+            emit_effect(CommonEffectDashLineAlternate, static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 100u)),
                    static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y),
                    static_cast<unsigned char>(-facing), 1);
         } else {
-            emit_effect(124, static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 100u)),
+            emit_effect(CommonEffectDashLineAlternate, static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 100u)),
                    static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y),
                    static_cast<unsigned char>(facing), 1);
         }
@@ -33,17 +34,17 @@ __forceinline void Remilia::dash_dust(bool reverse)
 __forceinline void Remilia::dash_effects(bool reverse, double height, bool ahead)
 {
         if (reverse) {
-            emit_effect(125,
+            emit_effect(CommonEffectDashRing,
                         ahead ? static_cast<float>(80 * static_cast<signed char>(-facing) +
                                                    static_cast<double>(position_x))
                               : position_x,
                         static_cast<float>(position_y + height),
                         static_cast<unsigned char>(-facing), 1);
-            emit_effect(126, position_x, static_cast<float>(position_y + height), static_cast<unsigned char>(-facing), 1);
+            emit_effect(CommonEffectDashBurst, position_x, static_cast<float>(position_y + height), static_cast<unsigned char>(-facing), 1);
         } else {
-            emit_effect(125, ahead ? static_cast<float>(80 * facing + static_cast<double>(position_x)) : position_x,
+            emit_effect(CommonEffectDashRing, ahead ? static_cast<float>(80 * facing + static_cast<double>(position_x)) : position_x,
                    static_cast<float>(position_y + height), static_cast<unsigned char>(facing), 1);
-            emit_effect(126, position_x, static_cast<float>(position_y + height), static_cast<unsigned char>(facing), 1);
+            emit_effect(CommonEffectDashBurst, position_x, static_cast<float>(position_y + height), static_cast<unsigned char>(facing), 1);
         }
         dispatch_indexed_event_member(SystemSoundDash);
     }
@@ -150,7 +151,7 @@ __forceinline void Remilia::aim800(float low, float high)
 
 __forceinline void Remilia::charge(int xoff, double y)
 {
-    emit_effect(62,
+    emit_effect(CommonEffectShockwave,
                 xoff == 0  ? position_x
                 : xoff < 0 ? static_cast<float>(position_x - (-xoff) * facing)
                            : static_cast<float>(xoff * facing + static_cast<double>(position_x)),
@@ -457,7 +458,7 @@ __forceinline void Remilia::diving826(float vx)
 __forceinline void Remilia::spell_flash(int xoff, double height, int outcome)
 {
         pending_time_stop = 40; dispatch_indexed_event_member(SystemSoundSpellDeclare);
-        emit_effect(115,
+        emit_effect(CommonEffectSpellCall,
             xoff < 0 ? static_cast<float>(position_x - (-xoff * facing))
                 : xoff ? static_cast<float>(xoff * facing + static_cast<double>(position_x)) : position_x,
             static_cast<float>(position_y + height), static_cast<unsigned char>(facing), 1);
@@ -800,7 +801,7 @@ case FighterHighJumpNeutral:
     velocity_y = 23.0f;
     acceleration_y = 1.0f;
     carry_dash_momentum = 0;
-    emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
     return;
 case FighterHighJumpForward:
     if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -819,7 +820,7 @@ case FighterHighJumpForward:
     velocity_y = 17.5f;
     acceleration_y = 0.9f;
     carry_dash_momentum = 0;
-    emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
     return;
 case FighterHighJumpBack:
     if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -838,7 +839,7 @@ case FighterHighJumpBack:
     velocity_y = 17.5f;
     acceleration_y = 0.9f;
     carry_dash_momentum = 0;
-    emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
     return;
 case FighterDashHighJump:
     if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -857,7 +858,7 @@ case FighterDashHighJump:
     velocity_y = 23.0f;
     acceleration_y = 1.0f;
     carry_dash_momentum = 0;
-    emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
     return;
 case FighterDashHighJumpForward:
     if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -876,7 +877,7 @@ case FighterDashHighJumpForward:
     velocity_y = 17.5f;
     acceleration_y = 0.9f;
     carry_dash_momentum = 0;
-    emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
     return;
 case FighterFlight:
     if (sequence_index == 1 || sequence_index == 2) {
@@ -952,7 +953,7 @@ case FighterBorderEscapeJump:
     velocity_y = 22.5f;
     acceleration_y = 0.85f;
     carry_dash_momentum = 0;
-    emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
     return;
 case FighterBorderEscapeJumpForward:
     if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -971,7 +972,7 @@ case FighterBorderEscapeJumpForward:
     velocity_y = 17.5f;
     acceleration_y = 0.9f;
     carry_dash_momentum = 0;
-    emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
     return;
 case FighterBorderEscapeJumpBack:
     if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -990,7 +991,7 @@ case FighterBorderEscapeJumpBack:
     velocity_y = 17.5f;
     acceleration_y = 0.9f;
     carry_dash_momentum = 0;
-    emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
     return;
 case FighterGroundBorderEscapeForward:
     resolve_stage_surface_landing_transition();carry_dash_momentum=1;if(advance_frame_and_dispatch())set_action(FighterStand);
@@ -1122,7 +1123,7 @@ case FighterAttack6A:
         if (!frame_timer && frame_index == 5) {
             if (work_flag_0 == 1) {
                 next_sequence_block();
-                emit_effect(62, static_cast<float>(position_x - 28 * facing),
+                emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 28 * facing),
                             static_cast<float>(position_y + 160.0),
                             static_cast<unsigned char>(facing), 1);
                 return;
@@ -1567,7 +1568,7 @@ case FighterAirShot2C:
     if (!sequence_index) {
         if (!frame_timer && frame_index == 2 && work_flag_0) {
             next_sequence_block();
-            emit_effect(62, static_cast<float>(position_x - 50 * facing),
+            emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 50 * facing),
                         static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing),
                         1);
             return;
@@ -1704,7 +1705,7 @@ case RemiliaSkillVampireClaw + SkillStrong:
         if (!frame_timer) {
             if (frame_index == 4) {
                 velocity_x = 30.0f;
-                emit_effect(127, position_x, position_y, static_cast<unsigned char>(facing), -1);
+                emit_effect(CommonEffectSmokeB, position_x, position_y, static_cast<unsigned char>(facing), -1);
             }
             if (!frame_timer && frame_index == 5) {
                 dispatch_character_wave_handle(21);
@@ -1733,7 +1734,7 @@ case RemiliaSkillVampireClaw + SkillStrong:
         if (!frame_timer) {
             if (frame_index == 5) {
                 velocity_x = 30.0f;
-                emit_effect(127, position_x, position_y, static_cast<unsigned char>(facing), -1);
+                emit_effect(CommonEffectSmokeB, position_x, position_y, static_cast<unsigned char>(facing), -1);
                 packet811(1.0f);
             }
             if (!frame_timer && frame_index == 6) {
@@ -1746,7 +1747,7 @@ case RemiliaSkillVampireClaw + SkillStrong:
     if (sequence_index == 2 && !frame_timer) {
         if (frame_index == 6) {
             velocity_x = 20.0f;
-            emit_effect(127, position_x, position_y, static_cast<unsigned char>(facing), -1);
+            emit_effect(CommonEffectSmokeB, position_x, position_y, static_cast<unsigned char>(facing), -1);
             packet811(2.0f);
         }
         if (!frame_timer && frame_index == 8) {
@@ -2206,12 +2207,12 @@ case RemiliaSpellMiserableFate:
 case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
     resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!sequence_index && !frame_timer && frame_index==7){dispatch_indexed_event_member(SystemSoundSpiritualStrike);
-        emit_effect(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-        emit_effect(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-        emit_effect(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-        emit_effect(141, position_x, static_cast<float>(position_y + 100.0),
+        emit_effect(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+        emit_effect(CommonEffectSpiritualStrikeAura, position_x, static_cast<float>(position_y + 100.0),
                     static_cast<unsigned char>(facing), -1);
-        emit_effect(142, position_x, position_y, static_cast<unsigned char>(facing), -1);
+        emit_effect(CommonEffectSpiritualStrikeBanner, position_x, position_y, static_cast<unsigned char>(facing), -1);
     }
     return;
 case FIGHTER_USE_GUARD_REVERSAL_CARD:

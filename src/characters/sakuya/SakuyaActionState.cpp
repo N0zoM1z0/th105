@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
@@ -112,7 +113,7 @@ namespace th105 {
     continuous_time_stop_ticks = 0; \
     alternating_time_stop_ticks = 0; \
     dispatch_indexed_event_member(SystemSoundSpellDeclare); \
-    emit_effect(115,x,y,static_cast<unsigned char>(facing),1); \
+    emit_effect(CommonEffectSpellCall,x,y,static_cast<unsigned char>(facing),1); \
     dispatch_indexed_sequence_window(0,cost,60); \
     advance_secondary_event_effect_cycle(); \
 } while (0)
@@ -121,7 +122,7 @@ namespace th105 {
 #define ADVANCE_TO(n) do {if(advance_frame_and_dispatch())set_action(n);}while(0)
 #define SMOKE(dir)                                                                          \
     do {                                                                                    \
-        emit_effect(124, position_x + 50.0 - static_cast<float>(mt19937_next_u32() % 100u), \
+        emit_effect(CommonEffectDashLineAlternate, position_x + 50.0 - static_cast<float>(mt19937_next_u32() % 100u), \
                     static_cast<float>(mt19937_next_u32() % 200u) + position_y, dir, 1);    \
     } while (0)
 #define FALL_LAND()                                                                     \
@@ -402,8 +403,8 @@ namespace th105 {
                 }
                 if((sequence_index==0&&frame_index==3&&frame_timer==0)) {
                     velocity_x=15.0;
-                    emit_effect(125,80*facing+position_x,position_y+80.0,static_cast<unsigned char>(facing),1);
-                    emit_effect(126,position_x,position_y+80.0,static_cast<unsigned char>(facing),1);
+                    emit_effect(CommonEffectDashRing,80*facing+position_x,position_y+80.0,static_cast<unsigned char>(facing),1);
+                    emit_effect(CommonEffectDashBurst,position_x,position_y+80.0,static_cast<unsigned char>(facing),1);
                     dispatch_indexed_event_member(SystemSoundDash);
                 }
                 return;
@@ -443,8 +444,10 @@ namespace th105 {
                     velocity_y=4.0;
                     acceleration_y=0.6f;
                     velocity_x=-30.0;
-                    emit_effect(125,position_x,position_y+80.0,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1);
-                    emit_effect(126,position_x,position_y+80.0,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1);
+                    emit_effect(CommonEffectDashRing, position_x, position_y + 80.0,
+                                static_cast<unsigned char>(-static_cast<unsigned char>(facing)), 1);
+                    emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0,
+                                static_cast<unsigned char>(-static_cast<unsigned char>(facing)), 1);
                     dispatch_indexed_event_member(SystemSoundDash);
                 }
                 return;
@@ -467,8 +470,8 @@ namespace th105 {
                     velocity_x=11.0;
                     velocity_y=5.0;
                     acceleration_y=0.6f;
-                    emit_effect(125,80*facing+position_x,position_y+110.0,static_cast<unsigned char>(facing),1);
-                    emit_effect(126,position_x,position_y+110.0,static_cast<unsigned char>(facing),1);
+                    emit_effect(CommonEffectDashRing,80*facing+position_x,position_y+110.0,static_cast<unsigned char>(facing),1);
+                    emit_effect(CommonEffectDashBurst,position_x,position_y+110.0,static_cast<unsigned char>(facing),1);
                     dispatch_indexed_event_member(SystemSoundDash);
                 }
                 if(ENTRY(2))face_opponent_and_flip_horizontal_velocity();
@@ -492,8 +495,12 @@ namespace th105 {
                         velocity_x=-11.0;
                         velocity_y=5.0;
                         acceleration_y=0.6f;
-                        emit_effect(125,position_x,position_y+120.0,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1);
-                        emit_effect(126,position_x,position_y+120.0,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1);
+                        emit_effect(CommonEffectDashRing, position_x, position_y + 120.0,
+                                    static_cast<unsigned char>(-static_cast<unsigned char>(facing)),
+                                    1);
+                        emit_effect(CommonEffectDashBurst, position_x, position_y + 120.0,
+                                    static_cast<unsigned char>(-static_cast<unsigned char>(facing)),
+                                    1);
                         dispatch_indexed_event_member(SystemSoundDash);
                     }
                     if(ENTRY(2))face_opponent_and_flip_horizontal_velocity();
@@ -535,7 +542,7 @@ namespace th105 {
                 velocity_y=20.0;
                 acceleration_y=0.7f;
                 carry_dash_momentum=0;
-                emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+                emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
                 return;
             }
             case FighterHighJumpForward:
@@ -559,7 +566,7 @@ namespace th105 {
                 velocity_y=15.0;
                 acceleration_y=0.7f;
                 carry_dash_momentum=0;
-                emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+                emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
                 return;
             }
             case FighterDashHighJump:
@@ -583,7 +590,7 @@ namespace th105 {
                 velocity_y=20.0;
                 acceleration_y=0.7f;
                 carry_dash_momentum=0;
-                emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+                emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
                 return;
             }
             case FighterDashHighJumpForward:
@@ -607,7 +614,7 @@ namespace th105 {
                 velocity_y=15.0;
                 acceleration_y=0.7f;
                 carry_dash_momentum=0;
-                emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+                emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
                 return;
             }
             case FighterFlight:
@@ -663,7 +670,7 @@ namespace th105 {
                     if (velocity_x < 0.0 && sequence_index == 2) select_sequence(4);
                     if (velocity_x >= 0.0 && sequence_index == 4) select_sequence(2);
                     if (sequence_time % 5 == 1) {
-                        emit_effect(125,
+                        emit_effect(CommonEffectDashRing,
                                     lookup_orientation_cosine_quantized_abs(work_float_1) * 100.0 *
                                             facing +
                                         position_x,
@@ -763,7 +770,7 @@ namespace th105 {
                     velocity_y=20.0;
                     acceleration_y=0.7f;
                     carry_dash_momentum=0;
-                    emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+                    emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
                 }
                 return;
             }
@@ -788,7 +795,7 @@ namespace th105 {
                 velocity_y=15.0;
                 acceleration_y=0.7f;
                 carry_dash_momentum=0;
-                emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+                emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
                 return;
             }
             case FighterHighJumpBack:
@@ -813,7 +820,7 @@ namespace th105 {
                     velocity_y=15.0;
                     acceleration_y=0.7f;
                     carry_dash_momentum=0;
-                    emit_effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
+                    emit_effect(CommonEffectSuperJump,position_x,position_y,static_cast<unsigned char>(facing),1);
                 }
                 return;
             }
@@ -834,8 +841,8 @@ namespace th105 {
                 }
                 if((sequence_index==0&&frame_index==3&&frame_timer==0)) {
                     velocity_x=7.5;
-                    emit_effect(125,80*facing+position_x,position_y+80.0,static_cast<unsigned char>(facing),1);
-                    emit_effect(126,position_x,position_y+80.0,static_cast<unsigned char>(facing),1);
+                    emit_effect(CommonEffectDashRing,80*facing+position_x,position_y+80.0,static_cast<unsigned char>(facing),1);
+                    emit_effect(CommonEffectDashBurst,position_x,position_y+80.0,static_cast<unsigned char>(facing),1);
                     dispatch_indexed_event_member(SystemSoundDash);
                 }
                 return;
@@ -875,8 +882,10 @@ namespace th105 {
                     velocity_y=4.0;
                     acceleration_y=0.6f;
                     velocity_x=-30.0;
-                    emit_effect(125,position_x,position_y+80.0,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1);
-                    emit_effect(126,position_x,position_y+80.0,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1);
+                    emit_effect(CommonEffectDashRing, position_x, position_y + 80.0,
+                                static_cast<unsigned char>(-static_cast<unsigned char>(facing)), 1);
+                    emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0,
+                                static_cast<unsigned char>(-static_cast<unsigned char>(facing)), 1);
                     dispatch_indexed_event_member(SystemSoundDash);
                 }
                 return;
@@ -899,8 +908,12 @@ namespace th105 {
                         velocity_x=-11.0;
                         velocity_y=5.0;
                         acceleration_y=0.6f;
-                        emit_effect(125,position_x,position_y+120.0,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1);
-                        emit_effect(126,position_x,position_y+120.0,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1);
+                        emit_effect(CommonEffectDashRing, position_x, position_y + 120.0,
+                                    static_cast<unsigned char>(-static_cast<unsigned char>(facing)),
+                                    1);
+                        emit_effect(CommonEffectDashBurst, position_x, position_y + 120.0,
+                                    static_cast<unsigned char>(-static_cast<unsigned char>(facing)),
+                                    1);
                         dispatch_indexed_event_member(SystemSoundDash);
                     }
                     if(ENTRY(2))face_opponent_and_flip_horizontal_velocity();
@@ -925,8 +938,8 @@ namespace th105 {
                     velocity_x=11.0;
                     velocity_y=5.0;
                     acceleration_y=0.6f;
-                    emit_effect(125,80*facing+position_x,position_y+110.0,static_cast<unsigned char>(facing),1);
-                    emit_effect(126,position_x,position_y+110.0,static_cast<unsigned char>(facing),1);
+                    emit_effect(CommonEffectDashRing,80*facing+position_x,position_y+110.0,static_cast<unsigned char>(facing),1);
+                    emit_effect(CommonEffectDashBurst,position_x,position_y+110.0,static_cast<unsigned char>(facing),1);
                     dispatch_indexed_event_member(SystemSoundDash);
                 }
                 if(ENTRY(2))face_opponent_and_flip_horizontal_velocity();
@@ -983,7 +996,7 @@ namespace th105 {
                     select_sequence(4);
                     dispatch_indexed_event_member(SystemSoundImpact);
                     publish_battle_layout_scalar(2.0f);
-                    emit_effect(58,135*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
+                    emit_effect(CommonEffectGroundBound,135*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
                     return;
                 }
                 if(!input_a)work_flag_0=0;
@@ -1057,7 +1070,7 @@ namespace th105 {
                 }
                 if((sequence_index==0&&frame_timer==0&&frame_index==4)&&work_flag_0) {
                     select_sequence(4);
-                    emit_effect(62,position_x-17*facing,position_y+72.0,static_cast<unsigned char>(facing),1);
+                    emit_effect(CommonEffectShockwave,position_x-17*facing,position_y+72.0,static_cast<unsigned char>(facing),1);
                     return;
                 }
                 if(sequence_index==1&&!frame_timer) {
@@ -1296,7 +1309,7 @@ namespace th105 {
                 if(!sequence_index&&!frame_timer) {
                     if(frame_index==4&&work_flag_0) {
                         next_sequence_block();
-                        emit_effect(62,position_x-40*facing,position_y+136.0,static_cast<unsigned char>(facing),1);
+                        emit_effect(CommonEffectShockwave,position_x-40*facing,position_y+136.0,static_cast<unsigned char>(facing),1);
                     }
                     if(!frame_timer&&frame_index==6) {
                         AIM_KNIVES();
@@ -1319,7 +1332,7 @@ namespace th105 {
                 if(!sequence_index&&!frame_timer) {
                     if(frame_index==5&&work_flag_0) {
                         next_sequence_block();
-                        emit_effect(62,position_x-6*facing,position_y+203.0,static_cast<unsigned char>(facing),1);
+                        emit_effect(CommonEffectShockwave,position_x-6*facing,position_y+203.0,static_cast<unsigned char>(facing),1);
                     }
                     if(!frame_timer&&frame_index==7) {
                         dispatch_character_wave_handle(0);
@@ -1457,7 +1470,7 @@ namespace th105 {
                 if(!sequence_index&&!frame_timer) {
                     if(frame_index==4&&work_flag_0) {
                         next_sequence_block();
-                        emit_effect(62,30*facing+position_x,position_y+130.0,static_cast<unsigned char>(facing),1);
+                        emit_effect(CommonEffectShockwave,30*facing+position_x,position_y+130.0,static_cast<unsigned char>(facing),1);
                     }
                     if(!frame_timer&&frame_index==5) {
                         velocity_x=-6.0;
@@ -1529,7 +1542,7 @@ namespace th105 {
                 if(!sequence_index&&!frame_timer) {
                     if(frame_index==4&&work_flag_0) {
                         next_sequence_block();
-                        emit_effect(62,30*facing+position_x,position_y+130.0,static_cast<unsigned char>(facing),1);
+                        emit_effect(CommonEffectShockwave,30*facing+position_x,position_y+130.0,static_cast<unsigned char>(facing),1);
                     }
                     if(!frame_timer&&frame_index==5) {
                         velocity_x=-6.0;
@@ -1601,7 +1614,7 @@ namespace th105 {
                 if(!sequence_index&&!frame_timer) {
                     if(frame_index==4&&work_flag_0) {
                         next_sequence_block();
-                        emit_effect(62,30*facing+position_x,position_y+130.0,static_cast<unsigned char>(facing),1);
+                        emit_effect(CommonEffectShockwave,30*facing+position_x,position_y+130.0,static_cast<unsigned char>(facing),1);
                     }
                     if(!frame_timer&&frame_index==5) {
                         velocity_x=-6.0;
@@ -1712,7 +1725,7 @@ namespace th105 {
                 if(!sequence_index&&!frame_timer) {
                     if(frame_index==5&&work_flag_0) {
                         next_sequence_block();
-                        emit_effect(62,position_x-6*facing,position_y+203.0,static_cast<unsigned char>(facing),1);
+                        emit_effect(CommonEffectShockwave,position_x-6*facing,position_y+203.0,static_cast<unsigned char>(facing),1);
                     }
                     if(!frame_timer&&frame_index==7) {
                         dispatch_character_wave_handle(2);
@@ -1857,7 +1870,7 @@ namespace th105 {
                 if(!sequence_index&&!frame_timer) {
                     if(frame_index==4&&work_flag_0) {
                         next_sequence_block();
-                        emit_effect(62,position_x-6*facing,position_y+203.0,static_cast<unsigned char>(facing),1);
+                        emit_effect(CommonEffectShockwave,position_x-6*facing,position_y+203.0,static_cast<unsigned char>(facing),1);
                     }
                     if(!frame_timer) {
                         if(frame_index==5) {
@@ -1924,7 +1937,7 @@ namespace th105 {
                 if(!sequence_index&&!frame_timer) {
                     if(frame_index==4&&work_flag_0) {
                         next_sequence_block();
-                        emit_effect(62,position_x-6*facing,position_y+203.0,static_cast<unsigned char>(facing),1);
+                        emit_effect(CommonEffectShockwave,position_x-6*facing,position_y+203.0,static_cast<unsigned char>(facing),1);
                     }
                     if(!frame_timer&&frame_index==6) {
                         dispatch_character_wave_handle(2);
@@ -2022,7 +2035,7 @@ namespace th105 {
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                 }
-                emit_effect(128,200*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
+                emit_effect(CommonEffectSmokeA,200*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
                 consume_spirit(200,120);
                 dispatch_character_wave_handle(10);
                 charge_card_gauge(50);
@@ -2072,7 +2085,7 @@ namespace th105 {
                                                    static_cast<unsigned char>(facing), 1,
                                                    request, 3);
                 }
-                emit_effect(128,200*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
+                emit_effect(CommonEffectSmokeA,200*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
                 consume_spirit(200,120);
                 charge_card_gauge(50);
                 dispatch_character_wave_handle(10);
@@ -2124,7 +2137,7 @@ namespace th105 {
                                                    request, 3);
                 }
                 if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()))
-                    emit_effect(128, 200 * facing + position_x, position_y,
+                    emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y,
                                 static_cast<unsigned char>(facing), -1);
                 consume_spirit(200,120);
                 charge_card_gauge(50);
@@ -2175,7 +2188,7 @@ namespace th105 {
                                                    request, 3);
                 }
                 if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()))
-                    emit_effect(128, 200 * facing + position_x, position_y,
+                    emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y,
                                 static_cast<unsigned char>(facing), -1);
                 consume_spirit(200,120);
                 charge_card_gauge(50);
@@ -2223,7 +2236,7 @@ namespace th105 {
                 spawn_owned_object_via_manager(SakuyaObjectPropellingSilver, position_x, position_y + 118.0,
                                                static_cast<unsigned char>(facing), 1,
                                                request, 3);
-                emit_effect(128,200*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
+                emit_effect(CommonEffectSmokeA,200*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
                 consume_spirit(200,120);
                 charge_card_gauge(50);
                 dispatch_character_wave_handle(14);
@@ -2269,7 +2282,7 @@ namespace th105 {
                 spawn_owned_object_via_manager(SakuyaObjectPropellingSilver, position_x, position_y + 118.0,
                                                static_cast<unsigned char>(facing), 1,
                                                request, 3);
-                emit_effect(128,200*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
+                emit_effect(CommonEffectSmokeA,200*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
                 consume_spirit(200,120);
                 charge_card_gauge(50);
                 dispatch_character_wave_handle(14);
@@ -2338,7 +2351,7 @@ namespace th105 {
                 if(!sequence_index) {
                     if(!frame_timer&&frame_index==4&&work_flag_0) {
                         next_sequence_block();
-                        emit_effect(62,15*facing+position_x,position_y+90.0,static_cast<unsigned char>(facing),1);
+                        emit_effect(CommonEffectShockwave,15*facing+position_x,position_y+90.0,static_cast<unsigned char>(facing),1);
                         return;
                     }
                     if(!frame_timer&&frame_index==5) {
@@ -2419,7 +2432,7 @@ namespace th105 {
                 if(!sequence_index) {
                     if(!frame_timer&&frame_index==4&&work_flag_0) {
                         next_sequence_block();
-                        emit_effect(62,15*facing+position_x,position_y+90.0,static_cast<unsigned char>(facing),1);
+                        emit_effect(CommonEffectShockwave,15*facing+position_x,position_y+90.0,static_cast<unsigned char>(facing),1);
                         return;
                     }
                     if(!frame_timer&&frame_index==5) {
@@ -2450,7 +2463,7 @@ namespace th105 {
                 if(!sequence_index) {
                     if(!frame_timer&&frame_index==4&&work_flag_0) {
                         next_sequence_block();
-                        emit_effect(62,15*facing+position_x,position_y+90.0,static_cast<unsigned char>(facing),1);
+                        emit_effect(CommonEffectShockwave,15*facing+position_x,position_y+90.0,static_cast<unsigned char>(facing),1);
                         return;
                     }
                     if(!frame_timer&&frame_index==5) {
@@ -2502,7 +2515,7 @@ namespace th105 {
                 if(!sequence_index) {
                     if(!frame_timer&&frame_index==4&&work_flag_0) {
                         next_sequence_block();
-                        emit_effect(62,15*facing+position_x,position_y+90.0,static_cast<unsigned char>(facing),1);
+                        emit_effect(CommonEffectShockwave,15*facing+position_x,position_y+90.0,static_cast<unsigned char>(facing),1);
                         return;
                     }
                     if(!frame_timer&&frame_index==5) {
@@ -3723,7 +3736,9 @@ namespace th105 {
                 }
                 if(sequence_index==1&&sequence_time>4&&(!work_flag_0||sequence_time>25))next_sequence_block();
                 if(ENTRY(1)) {
-                    if(work_flag_0==1)emit_effect(62,position_x-23*facing,position_y+107.0,static_cast<unsigned char>(facing),1);
+                    if (work_flag_0 == 1)
+                        emit_effect(CommonEffectShockwave, position_x - 23 * facing,
+                                    position_y + 107.0, static_cast<unsigned char>(facing), 1);
                     float request[3]= {
                         0.0f,0.0f,4.0f
                     };
@@ -4274,7 +4289,7 @@ namespace th105 {
                 if(!frame_timer&&!frame_index&&sequence_index==2) {
                     pending_time_stop=40;
                     dispatch_indexed_event_member(SystemSoundSpellDeclare);
-                    emit_effect(115,26*facing+position_x,position_y+88.0,static_cast<unsigned char>(facing),1);
+                    emit_effect(CommonEffectSpellCall,26*facing+position_x,position_y+88.0,static_cast<unsigned char>(facing),1);
                     dispatch_indexed_sequence_window(0,4,60);
                     continuous_time_stop_ticks = 0;
                     alternating_time_stop_ticks = 0;
@@ -4325,7 +4340,7 @@ namespace th105 {
                 spawn_owned_object_via_manager(SakuyaObjectStopwatch, position_x, position_y + 130.0,
                                                static_cast<unsigned char>(facing), 1,
                                                request, 3);
-                emit_effect(128,200*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
+                emit_effect(CommonEffectSmokeA,200*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
                 dispatch_character_wave_handle(53);
                 return;
             }
@@ -4381,11 +4396,11 @@ namespace th105 {
                 ADVANCE_TO(0);
                 if(!(sequence_index==0&&frame_timer==0&&frame_index==8))return;
                 dispatch_indexed_event_member(SystemSoundSpiritualStrike);
-                emit_effect(140,position_x,position_y+100.0,static_cast<unsigned char>(facing),1);
-                emit_effect(140,position_x,position_y+100.0,static_cast<unsigned char>(facing),1);
-                emit_effect(140,position_x,position_y+100.0,static_cast<unsigned char>(facing),1);
-                emit_effect(141,position_x,position_y+100.0,static_cast<unsigned char>(facing),-1);
-                emit_effect(142,position_x,position_y,static_cast<unsigned char>(facing),-1);
+                emit_effect(CommonEffectSpiritualStrikeRing,position_x,position_y+100.0,static_cast<unsigned char>(facing),1);
+                emit_effect(CommonEffectSpiritualStrikeRing,position_x,position_y+100.0,static_cast<unsigned char>(facing),1);
+                emit_effect(CommonEffectSpiritualStrikeRing,position_x,position_y+100.0,static_cast<unsigned char>(facing),1);
+                emit_effect(CommonEffectSpiritualStrikeAura,position_x,position_y+100.0,static_cast<unsigned char>(facing),-1);
+                emit_effect(CommonEffectSpiritualStrikeBanner,position_x,position_y,static_cast<unsigned char>(facing),-1);
                 return;
             }
             case FIGHTER_USE_GUARD_REVERSAL_CARD:
@@ -4412,8 +4427,8 @@ namespace th105 {
                 }
                 if(FRAME(0,3)) {
                     velocity_x=15.0;
-                    emit_effect(125,80*facing+position_x,position_y+80.0,static_cast<unsigned char>(facing),1);
-                    emit_effect(126,position_x,position_y+80.0,static_cast<unsigned char>(facing),1);
+                    emit_effect(CommonEffectDashRing,80*facing+position_x,position_y+80.0,static_cast<unsigned char>(facing),1);
+                    emit_effect(CommonEffectDashBurst,position_x,position_y+80.0,static_cast<unsigned char>(facing),1);
                     dispatch_indexed_event_member(SystemSoundDash);
                 }
                 if(sequence_index==1) {
@@ -4458,8 +4473,10 @@ namespace th105 {
                 if(ENTRY(1)) {
                     velocity_x=-14.0;
                     velocity_y=4.0;
-                    emit_effect(125,position_x,position_y+80.0,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1);
-                    emit_effect(126,position_x,position_y+80.0,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),1);
+                    emit_effect(CommonEffectDashRing, position_x, position_y + 80.0,
+                                static_cast<unsigned char>(-static_cast<unsigned char>(facing)), 1);
+                    emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0,
+                                static_cast<unsigned char>(-static_cast<unsigned char>(facing)), 1);
                     dispatch_indexed_event_member(SystemSoundDash);
                 }
                 return;

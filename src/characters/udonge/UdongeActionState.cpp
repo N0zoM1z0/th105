@@ -1,3 +1,4 @@
+#include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/udonge/UdongeActionState.hpp"
@@ -64,7 +65,7 @@ __forceinline void Udonge::face_without_velocity()
 __forceinline void Udonge::dash_dust(bool reverse)
 {
         emit_effect(
-            124,
+            CommonEffectDashLineAlternate,
             static_cast<float>(position_x + 50.0 - static_cast<float>(mt19937_next_u32() % 100u)),
             static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y),
             reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
@@ -74,13 +75,13 @@ __forceinline void Udonge::dash_dust(bool reverse)
 __forceinline void Udonge::dash_effects(bool reverse, double height, bool ahead)
 {
         emit_effect(
-            125,
+            CommonEffectDashRing,
             ahead ? static_cast<float>(80 * facing + position_x) : position_x,
             static_cast<float>(position_y + height),
             reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
             1);
         emit_effect(
-            126,
+            CommonEffectDashBurst,
             position_x,
             static_cast<float>(position_y + height),
             reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
@@ -217,7 +218,7 @@ __forceinline void Udonge::spell_flash(int xoff, double height, int window)
 {
         pending_time_stop = 40; dispatch_indexed_event_member(SystemSoundSpellDeclare);
         emit_effect(
-            115,
+            CommonEffectSpellCall,
             xoff < 0 ? static_cast<float>(position_x - (-xoff * static_cast<signed char>(facing)))
                 : xoff ? static_cast<float>(xoff * static_cast<signed char>(facing) + position_x) : position_x,
             static_cast<float>(position_y + height),
@@ -562,7 +563,7 @@ void Udonge::update_action() {
             velocity_y = 20.0f;
             acceleration_y = 0.75f;
             carry_dash_momentum = 0;
-            emit_effect(63, position_x, position_y, facing, 1);
+            emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
         }
         return;
     case FighterDashHighJump:
@@ -582,7 +583,7 @@ void Udonge::update_action() {
             velocity_y = 20.0f;
             acceleration_y = 0.75f;
             carry_dash_momentum = 0;
-            emit_effect(63, position_x, position_y, facing, 1);
+            emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
         }
         return;
     case FighterDashHighJumpForward:
@@ -602,7 +603,7 @@ void Udonge::update_action() {
             velocity_y = 15.5f;
             acceleration_y = 0.65f;
             carry_dash_momentum = 0;
-            emit_effect(63, position_x, position_y, facing, 1);
+            emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
         }
         return;
     case FighterFlight: {
@@ -658,7 +659,7 @@ void Udonge::update_action() {
             if (velocity_x >= 0.0f && sequence_index == 4) select_sequence(2);
             if (sequence_time % 5 == 1) {
                 emit_effect(
-                    125,
+                    CommonEffectDashRing,
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1) *
                                            100.0 * static_cast<signed char>(facing) +
                                        position_x),
@@ -732,7 +733,7 @@ void Udonge::update_action() {
             velocity_y = 20.0f;
             acceleration_y = 0.75f;
             carry_dash_momentum = 0;
-            emit_effect(63, position_x, position_y, facing, 1);
+            emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
         }
         return;
     case FighterHighJumpForward:
@@ -753,7 +754,7 @@ void Udonge::update_action() {
             velocity_y = 17.5f;
             acceleration_y = 0.75f;
             carry_dash_momentum = 0;
-            emit_effect(63, position_x, position_y, facing, 1);
+            emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
         }
         return;
     case FighterHighJumpBack:
@@ -774,7 +775,7 @@ void Udonge::update_action() {
             velocity_y = 17.5f;
             acceleration_y = 0.75f;
             carry_dash_momentum = 0;
-            emit_effect(63, position_x, position_y, facing, 1);
+            emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
         }
         return;
     case FighterGroundBorderEscapeForward:
@@ -874,7 +875,7 @@ void Udonge::update_action() {
         if (entry(1)) {
             if (work_flag_0 == 1) {
                 select_sequence(3);
-                emit_effect(62, static_cast<float>(position_x - 86 * facing),
+                emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 86 * facing),
                             static_cast<float>(position_y + 108.0), facing, 1);
                 attack_state.remaining_hits = 1;
                 return;
@@ -951,7 +952,8 @@ void Udonge::update_action() {
             work_float_0 = velocity_x;
             velocity_x = -280.0f;
             select_sequence(3);
-            emit_effect(62, static_cast<float>(position_x - 15 * facing), static_cast<float>(position_y + 60.0), facing, 1);
+            emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 15 * facing),
+                        static_cast<float>(position_y + 60.0), facing, 1);
             return;
         }
         if (sequence_index == 3 && sequence_time > 32) { next_sequence_block(); return; }
@@ -1122,7 +1124,7 @@ void Udonge::update_action() {
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3 && work_flag_0) {
                 next_sequence_block();
-                emit_effect(62, static_cast<float>(80 * facing + position_x),
+                emit_effect(CommonEffectShockwave, static_cast<float>(80 * facing + position_x),
                             static_cast<float>(position_y + 108.0), facing, 1);
                 return;
             }
@@ -1152,7 +1154,7 @@ void Udonge::update_action() {
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3 && work_flag_0) {
                 next_sequence_block();
-                emit_effect(62, static_cast<float>(72 * facing + position_x),
+                emit_effect(CommonEffectShockwave, static_cast<float>(72 * facing + position_x),
                             static_cast<float>(position_y + 136.0), facing, 1);
                 return;
             }
@@ -1180,7 +1182,7 @@ void Udonge::update_action() {
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3 && work_flag_0) {
                 next_sequence_block();
-                emit_effect(62, static_cast<float>(70 * facing + position_x),
+                emit_effect(CommonEffectShockwave, static_cast<float>(70 * facing + position_x),
                             static_cast<float>(position_y + 64.0), facing, 1);
                 return;
             }
@@ -1214,7 +1216,7 @@ void Udonge::update_action() {
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3 && work_flag_0) {
                 next_sequence_block();
-                emit_effect(62, static_cast<float>(66 * facing + position_x),
+                emit_effect(CommonEffectShockwave, static_cast<float>(66 * facing + position_x),
                             static_cast<float>(position_y + 129.0), facing, 1);
                 return;
             }
@@ -1260,7 +1262,7 @@ void Udonge::update_action() {
         if (!sequence_index) {
             if (!frame_timer && frame_index == 4 && work_flag_0) {
                 next_sequence_block();
-                emit_effect(62, static_cast<float>(56 * facing + position_x),
+                emit_effect(CommonEffectShockwave, static_cast<float>(56 * facing + position_x),
                             static_cast<float>(position_y + 100.0), facing, 1);
                 return;
             }
@@ -1351,7 +1353,7 @@ void Udonge::update_action() {
         if (advance_frame_and_dispatch() || entry(1)) { set_action(FighterStand); return; }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3 && work_flag_0 == 1) {
-                emit_effect(62, static_cast<float>(position_x - 46 * facing),
+                emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 46 * facing),
                             static_cast<float>(position_y + 128.0), facing, 1);
                 next_sequence_block();
                 return;
@@ -1377,7 +1379,7 @@ void Udonge::update_action() {
         if (advance_frame_and_dispatch() || entry(1)) { set_action(FighterStand); return; }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3 && work_flag_0 == 1) {
-                emit_effect(62, static_cast<float>(position_x - 46 * facing),
+                emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 46 * facing),
                             static_cast<float>(position_y + 128.0), facing, 1);
                 next_sequence_block();
                 return;
@@ -1416,7 +1418,7 @@ void Udonge::update_action() {
         if (entry(2)) { set_action(FighterFall); return; }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3 && work_flag_0 == 1) {
-                emit_effect(62, static_cast<float>(position_x - 47 * facing),
+                emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 47 * facing),
                             static_cast<float>(position_y + 142.0), facing, 1);
                 next_sequence_block();
                 return;
@@ -1445,7 +1447,7 @@ void Udonge::update_action() {
         if (entry(2)) { set_action(FighterFall); return; }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3 && work_flag_0 == 1) {
-                emit_effect(62, static_cast<float>(position_x - 47 * facing),
+                emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 47 * facing),
                             static_cast<float>(position_y + 142.0), facing, 1);
                 next_sequence_block();
                 return;
@@ -1475,7 +1477,7 @@ void Udonge::update_action() {
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3 && work_flag_0 == 1) {
                 next_sequence_block();
-                emit_effect(62, static_cast<float>(position_x - 47 * facing),
+                emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 47 * facing),
                             static_cast<float>(position_y + 142.0), facing, 1);
                 return;
             }
@@ -1837,7 +1839,7 @@ void Udonge::update_action() {
         if (!sequence_index && !frame_timer) {
             if (frame_index == 4 && work_flag_0 == 1) {
                 next_sequence_block();
-                emit_effect(62, static_cast<float>(position_x - 45 * facing),
+                emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 45 * facing),
                             static_cast<float>(position_y + 132.0), facing, 1);
             }
             if (!frame_timer && frame_index == 6) {
@@ -1871,7 +1873,7 @@ void Udonge::update_action() {
         if (!sequence_index && !frame_timer) {
             if (frame_index == 3 && work_flag_0 == 1) {
                 next_sequence_block();
-                emit_effect(62, static_cast<float>(32 * facing + position_x),
+                emit_effect(CommonEffectShockwave, static_cast<float>(32 * facing + position_x),
                             static_cast<float>(position_y + 57.0), facing, 1);
             }
             if (!frame_timer && frame_index == 5) {
@@ -2481,11 +2483,11 @@ void Udonge::update_action() {
         resolve_stage_surface_landing_transition(); if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 5) {
             dispatch_indexed_event_member(SystemSoundSpiritualStrike);
-            emit_effect(140, position_x, static_cast<float>(position_y + 100.0), facing, 1);
-            emit_effect(140, position_x, static_cast<float>(position_y + 100.0), facing, 1);
-            emit_effect(140, position_x, static_cast<float>(position_y + 100.0), facing, 1);
-            emit_effect(141, position_x, static_cast<float>(position_y + 100.0), facing, -1);
-            emit_effect(142, position_x, position_y, facing, -1);
+            emit_effect(CommonEffectSpiritualStrikeRing, position_x, static_cast<float>(position_y + 100.0), facing, 1);
+            emit_effect(CommonEffectSpiritualStrikeRing, position_x, static_cast<float>(position_y + 100.0), facing, 1);
+            emit_effect(CommonEffectSpiritualStrikeRing, position_x, static_cast<float>(position_y + 100.0), facing, 1);
+            emit_effect(CommonEffectSpiritualStrikeAura, position_x, static_cast<float>(position_y + 100.0), facing, -1);
+            emit_effect(CommonEffectSpiritualStrikeBanner, position_x, position_y, facing, -1);
         }
         return;
     case FIGHTER_USE_GUARD_REVERSAL_CARD:

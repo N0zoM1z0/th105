@@ -1,4 +1,5 @@
 // JP1.06a UdongeObject primary-vtable +0x28 action-state update (0x005D46C0).
+#include "battle/effects/EffectIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include <intrin.h>
@@ -574,7 +575,7 @@ void UdongeObject::update_action()
                 if (owner_character->current_action > FighterLastBeforeHitReaction &&
                     owner_character->current_action < FighterStandingGuardFirst) {
                     for (int offset = 80; offset < 305; offset += 15)
-                        emit_effect(201,
+                        emit_effect(CommonEffectSmallOrb,
                                     static_cast<float>(RF(15) + (offset * facing +
                                                                  static_cast<double>(position_x))),
                                     static_cast<float>(RF(60) + position_y), facing, 1);
@@ -1310,7 +1311,7 @@ void UdongeObject::update_action()
                     owner_character->current_action < FighterStandingGuardFirst) {
                     for (count = 0; count < 40; ++count)
                         emit_effect(
-                            201,
+                            CommonEffectSmallOrb,
                             static_cast<float>(
                                 RF(15) + (static_cast<double>(30 * count * facing) + position_x)),
                             position_y, facing, 1);
