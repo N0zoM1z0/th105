@@ -2275,14 +2275,14 @@ void UdongeObject::update_action()
                     position_x = static_cast<float>(
                         owner_character->position_x +
                         lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) *
-                            (owner_character->work_float_0 * static_cast<double>(facing)));
+                            (owner_character->distance_0 * static_cast<double>(facing)));
                     position_y = static_cast<float>(
                         owner_character->position_y +
                         lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) *
-                            (owner_character->work_float_0 * static_cast<double>(facing)));
-                    if (sequence_index == 1 && owner_character->work_short_0 == 1) next_sequence_block();
-                    if (sequence_index == 2 && owner_character->work_short_0 >= 20) next_sequence_block();
-                                        if (sequence_index == 3 && owner_character->work_float_0 == 0.0f) {
+                            (owner_character->distance_0 * static_cast<double>(facing)));
+                    if (sequence_index == 1 && owner_character->count_0 == 1) next_sequence_block();
+                    if (sequence_index == 2 && owner_character->count_0 >= 20) next_sequence_block();
+                                        if (sequence_index == 3 && owner_character->distance_0 == 0.0f) {
                         retire();
                         return;
                     }

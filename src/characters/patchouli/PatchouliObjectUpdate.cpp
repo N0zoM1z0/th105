@@ -1471,7 +1471,7 @@ void PatchouliObject::update_action()
                     short action = owner_character->current_action;
                     if ((action != PatchouliSkillAutumnEdge &&
                          action != PatchouliSkillAutumnEdge + SkillStrong) ||
-                        owner_character->work_short_0 == 2)
+                        owner_character->state_0 == 2)
                         state_0 = 2;
                     if (state_0 <= 1) {
                         position_x = owner_character->position_x+offset_0;
@@ -1520,7 +1520,7 @@ void PatchouliObject::update_action()
                     }
                     short action = owner_character->current_action;
                     if (action == PatchouliSkillAutumnEdge || action == PatchouliSkillAutumnEdge + SkillStrong) {
-                        if (owner_character->work_short_0 == 2) {
+                        if (owner_character->state_0 == 2) {
                             float packet[3] = {
                                 spawn_params[SpawnParamHeading], 0.0f, 1.0f
                             }
@@ -2769,7 +2769,7 @@ void PatchouliObject::update_action()
                     else {
                         position_x = parent_object->position_x;
                         position_y = parent_object->position_y;
-                        if (parent_object->work_short_0 == 1) flag_0 = 1;
+                        if (parent_object->flag_0 == 1) flag_0 = 1;
                     }
                 }
                 if (flag_0 == 1) {
@@ -2861,9 +2861,9 @@ void PatchouliObject::update_action()
             switch (sequence_index) {
             case 0:
                 rotation_z -= 1.0;
-                if (count_0 == 0) {
+                if (state_0 == 0) {
                     if (owner_character->current_action != PatchouliSpellSilentSelene || owner_character->sequence_index >= 3) {
-                        count_0 = 2;
+                        state_0 = 2;
                         return;
                     }
                     scale_x = static_cast<float>((1.0-angle_0)*2.0);
@@ -2918,7 +2918,7 @@ void PatchouliObject::update_action()
                         }
                     }
                 }
-                if (count_0 == 2) {
+                if (state_0 == 2) {
                     if (color_alpha >= 10) {
                         color_alpha -= 10;
                         color_green -= 10;
@@ -2936,7 +2936,7 @@ void PatchouliObject::update_action()
                         return;
                     }
                     rotation_z = parent_object->rotation_z;
-                    if (parent_object->work_short_0 == 0) {
+                    if (parent_object->state_0 == 0) {
                         scale_x = parent_object->scale_x;
                         scale_y = scale_x;
                         position_relative_to_owner_offsets(0, 0);
@@ -2945,7 +2945,7 @@ void PatchouliObject::update_action()
                                                          static_cast<float>(4 * sequence_time)) *
                                                          127.0));
                     }
-                    if (parent_object->work_short_0 == 2) {
+                    if (parent_object->state_0 == 2) {
                         if (color_alpha >= 10) {
                             color_alpha -= 10;
                             color_green -= 10;
@@ -2964,12 +2964,12 @@ void PatchouliObject::update_action()
                         return;
                     }
                     rotation_z = -parent_object->rotation_z;
-                    if (parent_object->work_short_0 == 0) {
+                    if (parent_object->state_0 == 0) {
                         scale_x = parent_object->scale_x;
                         scale_y = scale_x;
                         position_relative_to_owner_offsets(0, 0);
                     }
-                    if (parent_object->work_short_0 == 2) {
+                    if (parent_object->state_0 == 2) {
                         if (color_alpha >= 10) {
                             color_alpha -= 10;
                             color_green -= 10;
@@ -2986,7 +2986,7 @@ void PatchouliObject::update_action()
                     scale_x = parent_object->scale_x;
                     scale_y = scale_x;
                     rotation_z = angle_0+rotation_z;
-                    if (count_0 == 0) {
+                    if (state_0 == 0) {
                         if (color_alpha <= 235) {
                             color_alpha += 20;
                             color_green += 20;
@@ -2996,12 +2996,12 @@ void PatchouliObject::update_action()
                             color_green = 255;
                             color_red = 255;
                             sequence_time = 0;
-                            count_0 = 1;
+                            state_0 = 1;
                             return;
                         }
                     }
-                    if (count_0 == 1 && sequence_time >= 40) count_0 = 2;
-                    if (count_0 == 2) {
+                    if (state_0 == 1 && sequence_time >= 40) state_0 = 2;
+                    if (state_0 == 2) {
                         if (color_alpha >= 10) {
                             color_alpha -= 10;
                             color_green -= 10;

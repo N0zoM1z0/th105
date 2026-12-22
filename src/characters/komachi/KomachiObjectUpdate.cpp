@@ -1220,7 +1220,7 @@ void KomachiObject::update_action() {
                 position_x = static_cast<float>(position_x + facing_value * velocity_x);
                 position_y = velocity_y + position_y;
             }
-            if (owner_character->current_action == KomachiAwakenedJibakureiPatternB && owner_character->work_short_0 == 1) flag_0 = 1;
+            if (owner_character->current_action == KomachiAwakenedJibakureiPatternB && owner_character->flag_0 == 1) flag_0 = 1;
             if (flag_0 == 1) {
                 ++count_1;
                 if (count_1 >= spawn_params[SpawnParamSpeed] * 2.0f) {

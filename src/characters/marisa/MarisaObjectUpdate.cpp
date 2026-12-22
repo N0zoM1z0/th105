@@ -1085,7 +1085,7 @@ case MarisaObjectUnlistedSkillSlot3: {
             lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 6.0)) * 127.0 +
             127.0);
         color_red=static_cast<unsigned char>(color);color_green=static_cast<unsigned char>(color);
-        if(parent_object->work_short_0==5) {
+        if(parent_object->state_0==5) {
             if(color_alpha<20) RETIRE();
             color_alpha-=20;
         }
@@ -2536,7 +2536,7 @@ case MarisaStoryObjectOrrerysUniverse: {
 
             if(owner_character->sequence_index==6 && owner_character->flag_4==1 && sequence_time%5==0) {
                 ++count_0;WAVE(0);
-                float packet[3]={spawn_params[SpawnParamHeading]+owner_character->work_float_0,4.0f,static_cast<float>((count_0%4)+11.0)};
+                float packet[3]={spawn_params[SpawnParamHeading]+owner_character->heading_0,4.0f,static_cast<float>((count_0%4)+11.0)};
                 spawn_parented_related_object(MarisaStoryObjectOrrerysUniverse, position_x, position_y,
                                               static_cast<unsigned char>(facing), 1,
                                               packet, 3);
@@ -2548,7 +2548,7 @@ case MarisaStoryObjectOrrerysUniverse: {
 
             if(owner_character->sequence_index==7 && owner_character->flag_4==1 && count_0==0) {
                 count_0=1;if(sequence_index==0) WAVE(10);
-                float packet[3]={spawn_params[SpawnParamHeading]+owner_character->work_float_0,0.0f,19.0f};
+                float packet[3]={spawn_params[SpawnParamHeading]+owner_character->heading_0,0.0f,19.0f};
                 spawn_parented_related_object(MarisaStoryObjectOrrerysUniverse, position_x, position_y,
                                               static_cast<unsigned char>(facing), 1,
                                               packet, 3);
@@ -2559,12 +2559,12 @@ case MarisaStoryObjectOrrerysUniverse: {
             }
         }
         position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(
-                                            -spawn_params[SpawnParamHeading] - owner_character->work_float_0) *
-                                            owner_character->work_float_1 * facing +
+                                            -spawn_params[SpawnParamHeading] - owner_character->heading_0) *
+                                            owner_character->offset_1 * facing +
                                         owner_character->position_x);
         position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(
-                                            -spawn_params[SpawnParamHeading] - owner_character->work_float_0) *
-                                            owner_character->work_float_1 +
+                                            -spawn_params[SpawnParamHeading] - owner_character->heading_0) *
+                                            owner_character->offset_1 +
                                         (owner_character->position_y + 100.0));
         break;
     }
@@ -2608,15 +2608,15 @@ case MarisaStoryObjectOrrerysUniverse: {
 
             position_x = static_cast<float>(
                 lookup_orientation_cosine_quantized_abs(-parent_object->spawn_params[0] -
-                                                        owner_character->work_float_0) *
+                                                        owner_character->heading_0) *
                     50.0 * facing +
                 parent_object->position_x);
             position_y = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(-parent_object->spawn_params[0] -
-                                                      owner_character->work_float_0) *
+                                                      owner_character->heading_0) *
                     50.0 +
                 parent_object->position_y);
-            rotation_z=parent_object->spawn_params[0]+owner_character->work_float_0;
+            rotation_z=parent_object->spawn_params[0]+owner_character->heading_0;
         }else {count_0=1;attack_state.remaining_hits=0;}
         if(count_0==0) {
 

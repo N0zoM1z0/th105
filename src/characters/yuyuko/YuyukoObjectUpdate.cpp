@@ -346,7 +346,7 @@ void YuyukoObject::update_action()
             } else {
             if (flag_1 == 0) {
                 flag_1 = 1;
-                ++parent_object->work_short_1;
+                ++parent_object->count_1;
                 for (int count = 0; count < 8; ++count) {
                     PACKET(koushi_no_rei_params_4, RANDOM_FLOAT(360), RANDOM_FLOAT(50)*AS_DOUBLE(0.1f)+5.0, static_cast<float>(sequence_index+4));
                     SPAWN(YuyukoObjectKoushiNoRei, 1, koushi_no_rei_params_4);
@@ -382,8 +382,8 @@ void YuyukoObject::update_action()
             scale_x = sqrt_float_value(square_float_value(position_y-saved_y_1)+square_float_value(position_x-spin_0))*0.03125;
             rotation_z = -atan2_degrees(position_y-saved_y_1, facing*(position_x-spin_0));
             scale_y = 1;
-            if (attack_state.remaining_hits <= 0) parent_object->work_short_0 = 1;
-            if (parent_object->work_short_0 == 1) {
+            if (attack_state.remaining_hits <= 0) parent_object->flag_0 = 1;
+            if (parent_object->flag_0 == 1) {
                 attack_state.remaining_hits = 0;
                 FADE(10, 10);
             }
@@ -1732,7 +1732,7 @@ void YuyukoObject::update_action()
                     int angle = static_cast<int>(spawn_params[SpawnParamHeading])%360;
                     draw_layer = angle < -180 ? 1 : -1;
                 }
-                if (sequence_time >= spawn_params[SpawnParamSpeed] || parent_object->work_short_0 == 1) {
+                if (sequence_time >= spawn_params[SpawnParamSpeed] || parent_object->flag_0 == 1) {
                     for (int count = 0; count < 6; ++count) {
                         PACKET(muju_promissory_note_params_4, RANDOM_FLOAT(360), RANDOM_FLOAT(50)*AS_DOUBLE(0.1f)+5.0, 5);
                         SPAWN(YuyukoObjectMujuPromissoryNote, 1, muju_promissory_note_params_4);

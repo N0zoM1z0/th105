@@ -1794,7 +1794,7 @@ void TenshiObject::update_action()
         case 5:
             if (parent_object != 0) {
                 spawn_params[SpawnParamHeading] = parent_object->spawn_params[0];
-                if (parent_object->work_short_0 == 0) {
+                if (parent_object->flag_0 == 0) {
                     if (sequence_time%10 == 0) {
                         PACKET(scarlet_weather_rhapsody_params_2, spawn_params[SpawnParamHeading], 0, 6);
                         SPAWN(TenshiObjectScarletWeatherRhapsody, 1, scarlet_weather_rhapsody_params_2);
@@ -1802,7 +1802,7 @@ void TenshiObject::update_action()
                 } else flag_0 = 1;
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
-                if (flag_0 == 0 && parent_object->work_short_0 == 1) {
+                if (flag_0 == 0 && parent_object->flag_0 == 1) {
                     flag_0 = 1;
                     return;
                 }
@@ -2253,8 +2253,8 @@ void TenshiObject::update_action()
                     TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     story_scarlet_weather_rhapsody_params, 3);
             }
-            if (owner_character->state_4 == 2 && owner_character->work_short_1 == 0) {
-                owner_character->work_short_1 = 1;
+            if (owner_character->state_4 == 2 && owner_character->flag_1 == 0) {
+                owner_character->flag_1 = 1;
                 sequence_time = 0;
                 flag_0 = 0;
                 counter_0 = 0;
@@ -2278,8 +2278,8 @@ void TenshiObject::update_action()
                     story_scarlet_weather_rhapsody_params_7,
                     4);
             }
-            if (owner_character->state_4 == 3 && owner_character->work_short_1 == 0) {
-                owner_character->work_short_1 = 1;
+            if (owner_character->state_4 == 3 && owner_character->flag_1 == 0) {
+                owner_character->flag_1 = 1;
                 sequence_time = 0;
                 flag_0 = 0;
                 counter_0 = 0;
@@ -2321,8 +2321,8 @@ void TenshiObject::update_action()
                     turn_heading_toward_related(0, 1, 100);
                     break;
                 }
-                if (owner_character->work_short_1 == 0) {
-                    owner_character->work_short_1 = 1;
+                if (owner_character->flag_1 == 0) {
+                    owner_character->flag_1 = 1;
                     sequence_time = 0;
                     flag_0 = 0;
                     spin_1 = counter_0 = 0;
@@ -2340,8 +2340,8 @@ void TenshiObject::update_action()
             }
             if (owner_character->state_4 == 5) {
                 turn_heading_toward_related(0, 0.2f, 100);
-                if (owner_character->work_short_1 == 0) {
-                    owner_character->work_short_1 = 1;
+                if (owner_character->flag_1 == 0) {
+                    owner_character->flag_1 = 1;
                     sequence_time = 0;
                     PACKET(story_scarlet_weather_rhapsody_params_6, spawn_params[SpawnParamHeading], 0, 13);
                     spawn_parented_related_object(TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y,
@@ -2352,8 +2352,8 @@ void TenshiObject::update_action()
             }
             if (owner_character->state_4 == 6) {
                 turn_heading_toward_related(0, 0.2f, 100);
-                if (owner_character->work_short_1 == 0) {
-                    owner_character->work_short_1 = 1;
+                if (owner_character->flag_1 == 0) {
+                    owner_character->flag_1 = 1;
                     sequence_time = 0;
                     PACKET(story_scarlet_weather_rhapsody_params_orbit_end, spawn_params[SpawnParamHeading], 0, 13);
                     spawn_parented_related_object(TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y,
@@ -2545,13 +2545,13 @@ void TenshiObject::update_action()
         case 11:
             if (parent_object != 0) {
                 spawn_params[SpawnParamHeading] = parent_object->spawn_params[0];
-                if (parent_object->work_short_0 == 0 && sequence_time%10 == 0) {
+                if (parent_object->flag_0 == 0 && sequence_time%10 == 0) {
                     PACKET(story_scarlet_weather_rhapsody_params_4, spawn_params[SpawnParamHeading], 0, 12);
                     SPAWN(TenshiStoryObjectScarletWeatherRhapsody, 1, story_scarlet_weather_rhapsody_params_4);
                 }
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
-                if (flag_0 == 0 && parent_object->work_short_0 == 1) {
+                if (flag_0 == 0 && parent_object->flag_0 == 1) {
                     flag_0 = 1;
                     return;
                 }
@@ -2972,7 +2972,7 @@ void TenshiObject::update_action()
                 fill_stage_surface_range(fill_x, 159.0+fill_x, position_y);
             }
             if (flag_1 == 0) {
-                if (owner_character->current_action == FighterDefeated && owner_character->work_short_0 == 0 && sequence_time%8 == 0) {
+                if (owner_character->current_action == FighterDefeated && owner_character->count_0 == 0 && sequence_time%8 == 0) {
                     punishment_pillar_params_6[1] = 20;
                     punishment_pillar_params_6[2] = 4;
                     punishment_pillar_params_6[0] = RANDOM_FLOAT(360);
@@ -3022,12 +3022,12 @@ void TenshiObject::update_action()
                 retire();
                 return;
             }
-            if (owner_character->work_short_1 == 3 && flag_0 == 0) {
+            if (owner_character->state_1 == 3 && flag_0 == 0) {
                 PACKET(finale_intro_effect_params_2, -90, 0, 4);
                 spawn_parented_related_object(Tenshi::FINALE_INTRO_EFFECT, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, finale_intro_effect_params_2, 3);
             }
-            if (owner_character->work_short_1 == 2 && sequence_time%2 == 0) {
+            if (owner_character->state_1 == 2 && sequence_time%2 == 0) {
                 PACKET(finale_intro_effect_params, -75.0-RANDOM_FLOAT(30), RANDOM_FLOAT(30)+20.0, 3);
                 SPAWN(Tenshi::FINALE_INTRO_EFFECT, 1, finale_intro_effect_params);
             }

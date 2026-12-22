@@ -2003,7 +2003,7 @@ case AliceObjectOrbitDollActivation: {
             if (parent_object) {
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
-                if (parent_object->work_short_0 == 1)
+                if (parent_object->state_0 == 1)
                     state_0 = 2;
             }
             count_projectile_graze(0);
@@ -2177,7 +2177,7 @@ case AliceObjectOrbitDollAllActivation: {
             if (parent_object) {
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
-                if (parent_object->work_short_0 == 1)
+                if (parent_object->state_0 == 1)
                     state_0 = 2;
             }
             count_projectile_graze(0);
@@ -3118,7 +3118,7 @@ case AliceObjectShanghaiDoll: {
             if (parent_object) {
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
-                if (parent_object->work_short_0 == 1)
+                if (parent_object->state_0 == 1)
                     state_0 = 2;
             }
             count_projectile_graze(0);
@@ -3511,7 +3511,7 @@ case AliceObjectHouraiDoll: {
             if (parent_object) {
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
-                if (parent_object->work_short_0 == 1)
+                if (parent_object->state_0 == 1)
                     state_0 = 2;
             }
             count_projectile_graze(0);
@@ -4446,7 +4446,7 @@ case AliceObjectFutureBunraku: {
         if(count_0==1) {scale_x*=static_cast<double>(0.85f);scale_y=scale_x;if(scale_x<0.02f) RETIRE();}break;
     case 34:
         if(parent_object) {
-            if(count_0<=1 && parent_object->work_short_0==1) count_0=2;
+            if(count_0<=1 && parent_object->count_0==1) count_0=2;
             if (count_0 == 0) {
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
@@ -4461,7 +4461,7 @@ case AliceObjectFutureBunraku: {
             if (count_0 == 1) {
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
-                if (parent_object->work_short_0 == 1)
+                if (parent_object->count_0 == 1)
                     count_0 = 2;
                 count_projectile_graze(0);
                 if (attack_state.collision_result != 0 && ++count_1 >= 3) {

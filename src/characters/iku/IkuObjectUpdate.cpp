@@ -1578,7 +1578,7 @@ void IkuObject::update_action()
             else {
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
-                if (parent_object->work_short_0 == 2) state_0 = 1;
+                if (parent_object->state_0 == 2) state_0 = 1;
             }
             if (state_0 == 0) {
                 if (sequence_time%7 == 0) {
@@ -1591,7 +1591,7 @@ void IkuObject::update_action()
                     static_cast<int>(scale_x * -80.0), static_cast<int>(scale_x * 80.0),
                     static_cast<int>(scale_x * 80.0), static_cast<int>(scale_x * -80.0), 0, 0, 0);
                 if (parent_object) {
-                    if (parent_object->work_short_0 == 1) {
+                    if (parent_object->state_0 == 1) {
                         count_projectile_graze(0);
                         if (attack_state.collision_result != 0 && ++count_1 >= 5) {
                             count_1 = 0;
@@ -1891,7 +1891,7 @@ void IkuObject::update_action()
             break;
         case 3:
             if (state_0 <= 1 && parent_object) {
-                if (parent_object->work_short_0 == 2) {
+                if (parent_object->state_0 == 2) {
                     state_0 = 2;
                     return;
                 }
@@ -1937,7 +1937,7 @@ void IkuObject::update_action()
             STEP();
             break;
         case 5:
-            if (parent_object == 0 || parent_object->work_short_0 != 0) {
+            if (parent_object == 0 || parent_object->state_0 != 0) {
                 retire();
                 return;
             }
@@ -1979,7 +1979,7 @@ void IkuObject::update_action()
             if (parent_object != 0) {
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
-                if (parent_object->work_short_0 != 0) state_0 = 1;
+                if (parent_object->state_0 != 0) state_0 = 1;
             } else state_0 = 1;
             if (state_0 == 0) {
                 if (color_alpha <= 250) color_alpha += 5;
@@ -2770,7 +2770,7 @@ void IkuObject::update_action()
                     return;
                 }
             } else if (parent_object) {
-                if (parent_object->work_short_0 == 1) {
+                if (parent_object->state_0 == 1) {
                     state_0 = 1;
                     return;
                 }
@@ -2806,7 +2806,7 @@ void IkuObject::update_action()
             STEP();
             break;
         case 5:
-            if (parent_object == 0 || parent_object->work_short_0 != 0) {
+            if (parent_object == 0 || parent_object->state_0 != 0) {
                 retire();
                 return;
             }
@@ -2848,7 +2848,7 @@ void IkuObject::update_action()
             if (parent_object != 0) {
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
-                state_0 = parent_object->work_short_0;
+                state_0 = parent_object->state_0;
             } else state_0 = 1;
             if (state_0 == 0) {
                 if (color_alpha <= 250) color_alpha += 5;

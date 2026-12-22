@@ -1121,7 +1121,7 @@ advance_and_retire_on_completion:
                     attack_state.collision_result = 0;
                 }
             }
-            if (static_cast<signed char>(attack_state.remaining_hits) > 0 && parent_object->work_short_0 != 1) {
+            if (static_cast<signed char>(attack_state.remaining_hits) > 0 && parent_object->phase_0 != 1) {
                 const float jitter = static_cast<float>(
                     static_cast<float>(static_cast<unsigned int>(selector_random_roll(10))) * static_cast<double>(0.01f));
                 scale_x = static_cast<float>(jitter + 1.0);

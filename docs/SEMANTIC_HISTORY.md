@@ -8478,12 +8478,44 @@ and `camera_y` for the story event bridges that scroll the camera. Where an
 object reads `owner_character->work_*` or `parent_object->work_*`, it takes the
 name used by the handlers that spawn it.
 
-Unresolved: the slots still spelled `work_*` are used in more than one role
-inside one handler, are written for another object or action to read with no
-local reading, or are only cleared on entry. Naming them needs the other side
-read; do not propagate a neighbouring action's role. Two source forms
-were rejected because they change the object code: a local reference alias moves
-the stack frame, and an array instead of separate members reorders x87 operands.
+Sequences of one action can reuse a slot, so agreement inside an action is not
+enough. A child object that reads `parent_object->work_short_0` often runs the
+same action as its parent in another sequence, and takes the name the parent's
+sequence writes. Three earlier aliases were wrong for this reason and are
+corrected:
+
+- the falling stone of `TenshiStoryObjectEarthCalmingStone` (sequences 9 and 10)
+  keeps a state in the slot that sequences 0 and 1 use as a pillar index;
+- the petals of `YuyukoObjectMujuNoYume` wait `duration_0` frames and watch the
+  parent's `flag_0`, which had been spelled the other way round;
+- `AyaGensouFuubiPattern` counts volleys in sequence 1 and counts down a delay
+  in sequence 2 in the same short.
+
+Unresolved slots keep `work_*`. Besides entry clearing, these are all of them:
+
+| Owner | Slot | What the target shows |
+|---|---|---|
+| `CommonEffectSpiritualStrikeBanner` | float 0 | set to 1.0 on entry, not read by the effect |
+| `FighterWallSlam`, `FighterWallBounce` | short 0 | incremented on entry, not read |
+| `FighterAirAttack6A`, `FighterDashShotC` | float 4 | set to 6.0, not read |
+| `AyaObjectShotB` | short 0 | set to 3, not read |
+| Iku story patrol commands | floats 1 and 2, short 4 | set to 100, 800 and 700, no reader found |
+| `IkuObjectRyuuguuMessengerSwarm` | float 2 | set to 45, not read |
+| `MarisaSkillUpSweep` | float 0 | advanced by 2.0, not read |
+| `MarisaOrrerysUniversePattern` | float 2 | set to 3.0, not read |
+| `SuikaMissingPurplePowerPattern` | float 0 | set to 2, not read |
+| `SuikaObjectJireiMitsu`, `SuikaObjectJireiSo` | float 0 | set to -0.15 or 0.15, not read |
+| `TenshiStoryObjectEarthCalmingStone` | float 2 | advanced by 4.0, not read |
+| `YuyukoObjectYuugaYuugatou`, `YuyukoStoryObjectMeikaiMysterySpot` | float 2 | set to 1, not read |
+| `PatchouliSkillDoyouSpear` | short 1 | tested with `% 5`, only ever cleared |
+| `SuikaObjectGanKiDama` | owner's short 1 | compared with 1, the skill only clears it |
+| `KomachiStoryObjectSenbetsuScythe` | short 0 | sequence 7 compares the time with it, no writer for that sequence |
+
+"Not read" means the action's handlers and their helpers have no read of the
+slot. Names are read from the code's arithmetic and branches; the exact build
+checks the layout, not the meaning. Two source forms were rejected because they
+change the object code: a local reference alias moves the stack frame, and an
+array instead of separate members reorders x87 operands.
 
 ### Skill levels
 
