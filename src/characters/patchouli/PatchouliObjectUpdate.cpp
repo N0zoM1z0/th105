@@ -8,8 +8,6 @@ using namespace th105;
 
 namespace th105 {
 
-#define D(x) static_cast<double>(x)
-#define F(x) static_cast<float>(x)
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define RF(n) static_cast<float>(R(n))
 #define MOVE() do { position_x = facing * velocity_x + position_x; position_y = velocity_y + position_y; } while (0)

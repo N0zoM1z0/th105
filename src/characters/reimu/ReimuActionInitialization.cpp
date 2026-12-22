@@ -4,15 +4,6 @@
 
 using namespace th105;
 
-namespace th105 {
-#define FIELD(type,offset) (*reinterpret_cast<type *>(reinterpret_cast<unsigned char *>(this)+(offset)))
-#define F(o) FIELD(float,o)
-#define S(o) FIELD(short,o)
-#define B(o) FIELD(unsigned char,o)
-#define C(o) FIELD(signed char,o)
-#define I(o) FIELD(int,o)
-} // namespace th105
-
 void Reimu::finalize_action()
 {
  switch (current_action) {
@@ -335,10 +326,4 @@ void Reimu::finalize_action()
 }
 
 namespace th105 {
-#undef F
-#undef S
-#undef B
-#undef C
-#undef I
-#undef FIELD
 }

@@ -6,12 +6,6 @@
 
 using namespace th105;
 namespace th105 {
-#define FIELD(t,o) (*reinterpret_cast<t *>(reinterpret_cast<unsigned char *>(this)+(o)))
-#define I(o) FIELD(int,o)
-#define S(o) FIELD(short,o)
-#define C(o) FIELD(signed char,o)
-#define B(o) FIELD(unsigned char,o)
-#define F(o) FIELD(float,o)
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (current_action==700 || current_action==0)
 } // namespace th105
@@ -170,10 +164,4 @@ void Iku::update_control_mode()
 namespace th105 {
 #undef READY
 #undef R
-#undef F
-#undef B
-#undef C
-#undef S
-#undef I
-#undef FIELD
 }

@@ -5,12 +5,6 @@
 
 using namespace th105;
 namespace th105 {
-#define FIELD(t,o) (*reinterpret_cast<t *>(reinterpret_cast<unsigned char *>(this)+(o)))
-#define I(o) FIELD(int,o)
-#define S(o) FIELD(short,o)
-#define C(o) FIELD(signed char,o)
-#define F(o) FIELD(float,o)
-#define PEER(t,o) (*reinterpret_cast<t *>(FIELD(unsigned char *,0x170)+(o)))
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (current_action==700 || current_action==0)
 } // namespace th105
@@ -29,14 +23,14 @@ void Reimu::update_control_mode()
     switch (hand[0].record_id) {
     case 0: case 1: case 2: case 3:
         if (control_phase==0 && READY) { set_action(770); control_phase=1; return; }
-        if (control_phase==1 && PEER(short,0x174)>0 && READY) {
+        if (control_phase==1 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
             policy_x=static_cast<float>(R(6))+3.0;
             policy_y=static_cast<float>(R(3))+10.0;
             policy_scale=0.2f; set_action(701); control_phase=2; return;
         }
         if (control_phase==2) {
-            if (PEER(short,0x174)>0) {
+            if (attack_state.opponent->attack_state.health>0) {
                 if (READY) {
                     face_opponent_and_flip_horizontal_velocity();
                     policy_x=5.0-static_cast<float>(R(10));
@@ -46,7 +40,7 @@ void Reimu::update_control_mode()
             } else control_phase=1;
         }
         if (control_phase==3) {
-            if (PEER(short,0x174)>0) {
+            if (attack_state.opponent->attack_state.health>0) {
                 if (READY) {
                     face_opponent_and_flip_horizontal_velocity();
                     policy_x=10.0-static_cast<float>(R(20));
@@ -56,7 +50,7 @@ void Reimu::update_control_mode()
             } else control_phase=1;
         }
         if (control_phase==4) {
-            if (PEER(short,0x174)>0) {
+            if (attack_state.opponent->attack_state.health>0) {
                 if (READY) {
                     face_opponent_and_flip_horizontal_velocity();
                     policy_x=2.0-static_cast<float>(R(4));
@@ -82,9 +76,9 @@ void Reimu::update_control_mode()
     case 12: case 13: case 14: case 15:
         if (control_phase==0 && READY) { set_action(770); control_phase=1; return; }
         if (control_phase==1 && READY) { control_phase=2; set_action(740); return; }
-        if (control_phase==2 && PEER(short,0x174)>0 && READY) {
+        if (control_phase==2 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
-            policy_x=((PEER(float,0xEC)-position_x)/56.0)*static_cast<float>(facing);
+            policy_x=((attack_state.opponent->position_x-position_x)/56.0)*static_cast<float>(facing);
             policy_y=14.0f; policy_scale=0.5f; set_action(701); control_phase=1;
         }
         return;
@@ -102,10 +96,4 @@ void Reimu::update_control_mode()
 namespace th105 {
 #undef READY
 #undef R
-#undef PEER
-#undef F
-#undef C
-#undef S
-#undef I
-#undef FIELD
 }

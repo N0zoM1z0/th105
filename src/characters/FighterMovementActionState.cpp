@@ -6,7 +6,7 @@ namespace th105 {
 
 void Character::update_movement_action_state()
 {
-    Character *fighter = reinterpret_cast<Character *>(this);
+    Character *fighter = this;
     if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter))) {
         air_action_count = 0;
         unread_airborne_latch = 0;

@@ -8,12 +8,6 @@
 
 using namespace th105;
 namespace th105 {
-#define FIELD(type, offset) (*reinterpret_cast<type *>(reinterpret_cast<unsigned char *>(this) + offset))
-#define I(offset) FIELD(int, offset)
-#define U(offset) FIELD(unsigned, offset)
-#define S(offset) FIELD(short, offset)
-#define C(offset) FIELD(signed char, offset)
-#define F(offset) FIELD(float, offset)
 #define SURFACE (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) != 0)
 #define PERMITTED                                                                            \
     ((current_action > 299 && static_cast<int>(attack_state.collision_result) != 0 &&        \
@@ -21,7 +15,7 @@ namespace th105 {
      current_action < 300)
 #define SKILL_CANCEL_AVAILABLE(cancel_blocked) (current_action >= 500 && current_action <= 599 && (cancel_blocked) == 0)
 #define SKILL_ALLOWED(key, cancel_blocked) (window <= lookup_command_gate_value(key) || SKILL_CANCEL_AVAILABLE(cancel_blocked))
-#define INPUT_SNAPSHOT (reinterpret_cast<Character *>(this)->previous_input)
+#define INPUT_SNAPSHOT (previous_input)
 #define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
 #define FORWARD (input_horizontal * facing > 0 || INPUT_SNAPSHOT.horizontal * facing > 0)
 #define START_SKILL(key, cancel_blocked)          \
@@ -33,7 +27,7 @@ namespace th105 {
         set_action(key);                          \
         return;                                   \
     }
-#define ACTION(key) { set_action(key); reinterpret_cast<Character *>(this)->reset_input_snapshot(); return; }
+#define ACTION(key) { set_action(key); reset_input_snapshot(); return; }
 } // namespace th105
 
 void Alice::dispatch_input()
@@ -200,7 +194,7 @@ void Alice::dispatch_input()
                 if (current_action == 320) ACTION(321);
                 if (current_action == 300) ACTION(320);
             }
-            float const delta = position_x - *reinterpret_cast<float *>(FIELD(unsigned char *, 0x170) + 0xEC);
+            float const delta = position_x - attack_state.opponent->position_x;
             float const distance = static_cast<float>(std::fabs(delta));
             if (distance > 140.0f && window <= lookup_command_gate_value(301) && PERMITTED) ACTION(301);
             if (window <= lookup_command_gate_value(300) && PERMITTED) ACTION(300);
@@ -269,10 +263,4 @@ namespace th105 {
 #undef SKILL_CANCEL_AVAILABLE
 #undef PERMITTED
 #undef SURFACE
-#undef F
-#undef C
-#undef S
-#undef U
-#undef I
-#undef FIELD
 }

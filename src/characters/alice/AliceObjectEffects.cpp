@@ -20,9 +20,7 @@ unsigned char AliceObject::update_owner_tracking_and_proximity()
     if (speed > 20.0f)
         work_float_0 = 20.0f;
 
-    reinterpret_cast<AnimationObjectBase *>(
-        reinterpret_cast<unsigned char *>(this) + 4)
-        ->set_velocity_polar(heading, work_float_0);
+    set_velocity_polar(heading, work_float_0);
 
     if (position_x - owner_character->position_x > 0.0f)
         facing = -1;

@@ -61,6 +61,8 @@ PATTERNS = {
                              r"\s*\*\s*>[^;]*?\+\s*0x[0-9a-f]+"
                              # a byte view of a member plus a decimal offset, or a fixed-size record view
                              r"|reinterpret_cast\s*<\s*(?:const\s+)?(?:std::)?u?int8_t\s*\*\s*>\s*\(\s*&[^;]*?\)\s*\+\s*\d+"
+                             # an offset-taking accessor macro
+                             r"|#[ \t]*define[ \t]+\w+\([^)]*\)[^\n]*reinterpret_cast\s*<[^>]*char\s*\*\s*>[^\n]*\+"
                              r"|reinterpret_cast\s*<[^>;]*\(\s*\*\s*\)\s*\[",
                              re.IGNORECASE),
     "placeholder-bits": re.compile(r"\b(?:lower|upper|low|middle|high|rest|remaining\w*|reserved\w*|other|spare|padding"

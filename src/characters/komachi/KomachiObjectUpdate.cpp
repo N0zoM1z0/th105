@@ -94,28 +94,6 @@ namespace th105 {
                          work_float_2 +                                                      \
                      work_float_1;                                                           \
     }
-#define ORBIT_WAVE_CAPTURED()                                                                \
-    {                                                                                        \
-        SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3)) * \
-                  D(0.2f) +                                                                  \
-              1.0);                                                                          \
-        MOVE();                                                                              \
-        work_float_0 += facing * velocity_x;                                                 \
-        work_float_1 = velocity_y + work_float_1;                                            \
-        double radius_wave =                                                                 \
-            lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 4));    \
-        float radius_scale = sequence_time * 0.75;                                           \
-        work_float_2 = radius_wave * radius_scale;                                           \
-        double facing_value = facing;                                                        \
-        position_x = lookup_orientation_cosine_quantized_abs(                                \
-                         static_cast<float>(facing * (-spawn_params[0] - 90.0))) *           \
-                         work_float_2 * facing_value +                                       \
-                     work_float_0;                                                           \
-        position_y = lookup_orientation_sine_quantized_abs(                                  \
-                         static_cast<float>(facing_value * (-spawn_params[0] - 90.0))) *     \
-                         work_float_2 +                                                      \
-                     work_float_1;                                                           \
-    }
 #define ORBIT_WAVE_UNCAPTURED()                                                              \
     {                                                                                        \
         SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3)) * \

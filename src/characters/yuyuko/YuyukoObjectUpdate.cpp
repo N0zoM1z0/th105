@@ -15,7 +15,6 @@ namespace th105 {
 #define STEP() do {position_x+=facing*velocity_x;position_y+=velocity_y;}while(0)
 #define SCALE(v) scale_y=scale_x=static_cast<float>(v)
 #define FADE(t,d) do {if(color_alpha>=t)color_alpha-=d;else{retire();return;}}while(0)
-#define COLORFADE(t,d) do {if(color_alpha>=t){color_alpha-=d;color_red-=d;color_green-=d;}else{retire();return;}}while(0)
 #define ENTRY(n) (sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==n)
 #define OUTSIDE(xh,xl,yh,yl) (position_x>xh || position_x<xl || position_y>yh || position_y<yl)
 #define PACKET(p,a,b,c) do{p[0]=a;p[1]=b;p[2]=c;}while(0)
@@ -2456,7 +2455,6 @@ namespace th105 {
 #undef STEP
 #undef SCALE
 #undef FADE
-#undef COLORFADE
 #undef ENTRY
 #undef OUTSIDE
 #undef PACKET

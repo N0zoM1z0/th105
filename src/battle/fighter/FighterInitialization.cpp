@@ -35,18 +35,6 @@ __forceinline FighterSequenceSlot *checked_front_sequence_slot(
     return &controller->begin()[0];
 }
 
-__forceinline void store_word(Character *fighter, unsigned offset, short value)
-{
-    *reinterpret_cast<short *>(
-        reinterpret_cast<unsigned char *>(fighter) + offset) = value;
-}
-
-__forceinline void store_int(Character *fighter, unsigned offset, int value)
-{
-    *reinterpret_cast<int *>(
-        reinterpret_cast<unsigned char *>(fighter) + offset) = value;
-}
-
 } // namespace
 
 // The native deque assign is semantically void.  Linked callers in the target

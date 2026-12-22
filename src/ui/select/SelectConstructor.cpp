@@ -19,7 +19,6 @@ void CSpriteEx::set_texture(th105::DesignTextureHandle handle,int x,int y,int wi
 #endif
 
 namespace th105 {
-#define AT(p,t,o) (*reinterpret_cast<t *>(reinterpret_cast<unsigned char *>(p)+(o)))
 CSelect::CSelect()
  : character_backdrop_texture(0),character_name_texture(0),random_name_texture(0),auxiliary_title_handle(0),
    stage_preview_textures(),stage_name_textures(),bgm_label_texture(0)
@@ -118,5 +117,4 @@ CSelect::CSelect()
       static_cast<float>(player_info_anchors[1]->position_y + 8.0), 1, 1, 0);
  }
 }
-#undef AT
 }

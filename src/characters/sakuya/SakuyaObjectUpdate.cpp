@@ -27,9 +27,6 @@ namespace th105 {
      attack_state.collision_result == th105::CollisionGrazed ||                    \
      attack_state.collision_result == th105::CollisionClashResisted)
 #define WORDS(a) a
-#define SPAWN(a, l, c)                                                                             \
-    spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
-                                    l, WORDS(payload), c)
 #define PARENTED(a, l, c)                                                                        \
     spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
                                   l, WORDS(payload), c)
@@ -1920,6 +1917,5 @@ namespace th105 {
 #undef CONTACT2468
 #undef CONTACT24768
 #undef WORDS
-#undef SPAWN
 #undef PARENTED
 }

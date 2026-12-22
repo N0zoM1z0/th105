@@ -5,15 +5,6 @@ using namespace th105;
 
 // JP1.06a 0x005D0E60 Udonge action entry: one switch; the 404 and 650 epilogue scheduling remains nonexact.
 // Evidence and finite controls: docs/UDONGE_ACTION_ENTRY_2026_10_24.md.
-namespace th105 {
-#define FIELD(type,o) (*reinterpret_cast<type *>(reinterpret_cast<unsigned char *>(this)+(o)))
-#define F(o) FIELD(float,o)
-#define S(o) FIELD(short,o)
-#define B(o) FIELD(unsigned char,o)
-#define C(o) FIELD(signed char,o)
-#define I(o) FIELD(int,o)
-} // namespace th105
-
 void Udonge::finalize_action()
 {
     float payload[3];
@@ -443,10 +434,4 @@ void Udonge::finalize_action()
 }
 
 namespace th105 {
-#undef I
-#undef C
-#undef B
-#undef S
-#undef F
-#undef FIELD
 }

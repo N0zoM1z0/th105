@@ -8262,3 +8262,12 @@ not an `int`. `AnimationObject::emit_effect` passes `this`; battle setup calls
 clears matching pointers. The byte that `spawn_effect` calls `layer` is the
 effect's render layer (`render_layer`), so callers' trailing `1` and `-1`
 draw in front of or behind the fighters.
+
+### Raw offsets behind accessor macros — 2026-12-22
+
+The scanner missed offsets passed to accessor macros. Sixteen input policies
+read `position_x` of the opponent through `FIELD(unsigned char *, 0x170) +
+0xEC`, and the Aya and Reimu CPU policies read its health and position through
+`PEER(t, o)`. All now use `attack_state.opponent`. The other copies of these
+macros, and every other macro nothing expands, were removed. The scanner now
+reports macros that add an offset to a byte pointer.
