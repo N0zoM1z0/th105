@@ -18,7 +18,7 @@ void CNetworkClient::on_primary_data(const void *payload, int)
         if (scene_packets[0].scene == scene_packets[1].scene) {
             CDPP_SCENE_ACK request;
             request.scene = scene_packets[1].scene;
-            send_packet(&request, 0x50);
+            send_packet(&request, 80);
         }
         critical->leave();
         break;

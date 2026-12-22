@@ -33,7 +33,7 @@ unsigned char CNetworkClient::finish_session()
     IPacket *packet = &input_packet;
     unsigned char *buffer = packet_buffer;
     transport.send_client(
-        buffer, packet->serialize(buffer), 0x50, &packet->result.value);
+        buffer, packet->serialize(buffer), 80, &packet->result.value);
     critical->leave();
     return false;
 }

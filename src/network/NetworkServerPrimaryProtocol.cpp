@@ -38,7 +38,7 @@ unsigned char CNetworkServer::finish_session()
             0,
             buffer,
             packet->serialize(buffer),
-            0x50,
+            80,
             &packet->result.value);
         critical->leave();
         return 0;
@@ -50,7 +50,7 @@ unsigned char CNetworkServer::finish_session()
         0,
         buffer,
         request->serialize(buffer),
-        0x50,
+        80,
         &request->result.value);
     const unsigned char pending = terminated;
     critical->leave();

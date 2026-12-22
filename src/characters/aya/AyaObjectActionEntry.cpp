@@ -215,7 +215,7 @@ void AyaObject::finalize_action()
             rotation_x = 80.0f;
         if (sequence_index == 6) {
             rotation_x = 80.0f;
-            reinterpret_cast<unsigned char *>(this)[0x113] = 0x80;
+            color_alpha = 128;
         }
         return;
     }
@@ -465,7 +465,7 @@ void AyaObject::finalize_action()
             rotation_z = spawn_params[SpawnParamHeading];
         }
         if (sequence == 4 || sequence == 5)
-            reinterpret_cast<unsigned char *>(this)[0x113] = 0;
+            color_alpha = 0;
         if (sequence == 6) {
             rotation_z = spawn_params[SpawnParamHeading];
             shared_scalar = unsigned_random_as_float(50) * 0.01f;

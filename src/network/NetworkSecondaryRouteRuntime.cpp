@@ -18,7 +18,7 @@ int CNetworkClient::route_payload(unsigned, int *code, const unsigned char *pack
     }
     *code = 17;
     *data = &profile;
-    *length = 0x44;
+    *length = sizeof(profile);
     return 0;
 }
 
@@ -68,7 +68,7 @@ int CNetworkServer::route_payload(unsigned slot, int *code, const unsigned char 
 
     profile.score_flags = score_flags;
     *data = &profile;
-    *length = 0x44;
+    *length = sizeof(profile);
     return 0;
 }
 

@@ -51,7 +51,7 @@ void SpellCardCsvLoader::parse_spell_csv_and_build_card_resources(
                 TextureHandleResult atlas_texture =
                     g_title_resource_manager.create_text_texture(
                         atlas_text.c_str(), &g_spell_name_atlas_font,
-                        0x200, 0x100, 0, 0);
+                        512, 256, 0, 0);
                 handles->push_back(atlas_texture.value);
 
                 SpellRecordMap::reverse_iterator current = records->rbegin();

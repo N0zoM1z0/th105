@@ -13,7 +13,7 @@ namespace th105 {
 
 void AttackObject::dispatch_character_wave_handle(unsigned index)
 {
-    if (index <= 0x3f)
+    if (index <= 63)
         th105::g_wave_service_lifetime.dispatch_wave_handle(attack_state.wave_handles[index].value);
 }
 

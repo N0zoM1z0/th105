@@ -40,6 +40,9 @@ static long __stdcall create_file_texture(unsigned width,unsigned height,unsigne
 
 static const long D3DERR_INVALIDCALL = 0x8876086c;
 enum {
+    DdsFlagPitch = 0x8,
+    DdsFlagLinearSize = 0x80000,
+    DdsCaps2Cubemap = 0x200,
     DdsSignature = 0x20534444,  // "DDS "
     DdsFourccDxt1 = 0x31545844,
     DdsFourccDxt2 = 0x32545844,
@@ -58,7 +61,7 @@ long __stdcall load_dds_texture(DdsTexture9 **output,const char *path,unsigned *
     if (signature!=DdsSignature) return D3DERR_INVALIDCALL;
     DdsHeader header;
     reader->read(&header,sizeof(header));
-    if (header.caps2&0x200) return D3DERR_INVALIDCALL;
+    if (header.caps2&DdsCaps2Cubemap) return D3DERR_INVALIDCALL;
     unsigned format;
     switch(header.pixel_format.fourcc) {
     case DdsFourccDxt1: format=DdsFourccDxt1; break;
@@ -75,10 +78,10 @@ long __stdcall load_dds_texture(DdsTexture9 **output,const char *path,unsigned *
     long status=create_file_texture(width,height,levels,format,&texture);
     if(status<0) { printf("failed\n"); return status; }
     unsigned bytes;
-    if(header.flags&8) {
+    if(header.flags&DdsFlagPitch) {
         if(format==DdsFourccDxt1) bytes=8*(width/4<1?1:width/4)*(height/4<1?1:height/4);
         else bytes=16*(width/4<1?1:width/4)*(height/4<1?1:height/4);
-    } else bytes=(header.flags&0x80000)?header.pitch_or_linear_size:0;
+    } else bytes=(header.flags&DdsFlagLinearSize)?header.pitch_or_linear_size:0;
     for(unsigned level=0;level<levels;++level) {
         DdsLockedRect locked;
         if(texture->LockRect(level,&locked,0,0)!=0) return D3DERR_INVALIDCALL;

@@ -391,8 +391,8 @@ void Youmu::update_action()
         {
             emit_effect(
                 CommonEffectDashLineAlternate,
-                (position_x + 50.0) - (float)(mt19937_next_u32() % 0x64),
-                (float)(mt19937_next_u32() % 0xC8) + position_y,
+                (position_x + 50.0) - (float)(mt19937_next_u32() % 100),
+                (float)(mt19937_next_u32() % 200) + position_y,
                 facing,
                 1);
         }
@@ -458,8 +458,8 @@ void Youmu::update_action()
         {
             emit_effect(
                 CommonEffectDashLineAlternate,
-                (position_x + 50.0) - (float)(mt19937_next_u32() % 0x64),
-                (float)(mt19937_next_u32() % 0xC8) + position_y,
+                (position_x + 50.0) - (float)(mt19937_next_u32() % 100),
+                (float)(mt19937_next_u32() % 200) + position_y,
                 facing,
                 1);
         }
@@ -491,8 +491,8 @@ void Youmu::update_action()
         {
             emit_effect(
                 CommonEffectDashLineAlternate,
-                (position_x + 50.0) - (float)(mt19937_next_u32() % 0x64),
-                (float)(mt19937_next_u32() % 0xC8) + position_y,
+                (position_x + 50.0) - (float)(mt19937_next_u32() % 100),
+                (float)(mt19937_next_u32() % 200) + position_y,
                 (unsigned char)-facing,
                 1);
         }
@@ -910,8 +910,8 @@ void Youmu::update_action()
             {
                 emit_effect(
                     CommonEffectDashLineAlternate,
-                    (position_x + 50.0) - (float)(mt19937_next_u32() % 0x64),
-                    (float)(mt19937_next_u32() % 0xC8) + position_y,
+                    (position_x + 50.0) - (float)(mt19937_next_u32() % 100),
+                    (float)(mt19937_next_u32() % 200) + position_y,
                     facing,
                     1);
             }
@@ -947,8 +947,8 @@ void Youmu::update_action()
         {
             emit_effect(
                 CommonEffectDashLineAlternate,
-                (position_x + 50.0) - (float)(mt19937_next_u32() % 0x64),
-                (float)(mt19937_next_u32() % 0xC8) + position_y,
+                (position_x + 50.0) - (float)(mt19937_next_u32() % 100),
+                (float)(mt19937_next_u32() % 200) + position_y,
                 (unsigned char)-facing,
                 1);
         }
@@ -990,8 +990,8 @@ void Youmu::update_action()
             {
                 emit_effect(
                     CommonEffectDashLineAlternate,
-                    (position_x + 50.0) - (float)(mt19937_next_u32() % 0x64),
-                    (float)(mt19937_next_u32() % 0xC8) + position_y,
+                    (position_x + 50.0) - (float)(mt19937_next_u32() % 100),
+                    (float)(mt19937_next_u32() % 200) + position_y,
                     facing,
                     1);
             }
@@ -1021,8 +1021,8 @@ void Youmu::update_action()
             {
                 emit_effect(
                     CommonEffectDashLineAlternate,
-                    (position_x + 50.0) - (float)(mt19937_next_u32() % 0x64),
-                    (float)(mt19937_next_u32() % 0xC8) + position_y,
+                    (position_x + 50.0) - (float)(mt19937_next_u32() % 100),
+                    (float)(mt19937_next_u32() % 200) + position_y,
                     (unsigned char)-facing,
                     1);
             }
@@ -2104,7 +2104,7 @@ void Youmu::update_action()
                 consume_spirit(200, 120);
             if ( count_0 % 4 == 0 )
             {
-                dispatch_character_wave_handle(0xDu);
+                dispatch_character_wave_handle(13);
                 unlisted_skill_params[0] = 0.0;
                 unlisted_skill_params[1] = count_0 + 30.0;
                 unlisted_skill_params[2] = 0.0;
@@ -2525,14 +2525,14 @@ void Youmu::update_action()
             {
                 consume_spirit(200, 120);
                 charge_card_gauge(30);
-                dispatch_character_wave_handle(0xAu);
+                dispatch_character_wave_handle(10);
             }
             if ( attack_state.collision_result == th105::CollisionReversalContact )
             {
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
                 next_sequence_block();
-                dispatch_character_wave_handle(0xBu);
+                dispatch_character_wave_handle(11);
                 return;
             }
         }
@@ -2549,7 +2549,7 @@ void Youmu::update_action()
                     if ( frame_index == 11 )
                     {
                         velocity_x = 0.0;
-                        dispatch_character_wave_handle(0xCu);
+                        dispatch_character_wave_handle(12);
                         attack_state.collision_result = 0;
                         attack_state.remaining_hits = 1;
                         pending_pose.mimic_hit_reload = 1;
@@ -2842,7 +2842,7 @@ void Youmu::update_action()
                 1,
                 gensei_zan_params,
                 3);
-            dispatch_character_wave_handle(0x33u);
+            dispatch_character_wave_handle(51);
         }
         if ( flag_0 || !attack_state.collision_result )
         {
@@ -2856,7 +2856,7 @@ void Youmu::update_action()
                     pending_time_stop = 40;
                     dispatch_indexed_event_member(SystemSoundSpellDeclare);
                     emit_effect(CommonEffectSpellCall, position_x + 20 * facing, position_y + 107.0, facing, 1);
-                    dispatch_indexed_sequence_window(0, 2, 0x3C);
+                    dispatch_indexed_sequence_window(0, 2, 60);
                     advance_secondary_event_effect_cycle();
                 }
                 if ( !frame_timer && frame_index == 7 )
@@ -2865,7 +2865,7 @@ void Youmu::update_action()
                     emit_effect(CommonEffectSmokeA, position_x + 200 * facing, position_y, facing, -1);
                     center_x = 35.0;
                     center_y = 70.0;
-                    dispatch_character_wave_handle(0x32u);
+                    dispatch_character_wave_handle(50);
                 }
                 if ( !frame_timer && frame_index == 9 )
                     velocity_x = 25.0;
@@ -2931,7 +2931,7 @@ void Youmu::update_action()
                 pending_time_stop = 40;
                 dispatch_indexed_event_member(SystemSoundSpellDeclare);
                 emit_effect(CommonEffectSpellCall, position_x + 63 * facing, position_y + 87.0, facing, 1);
-                dispatch_indexed_sequence_window(0, 3, 0x3C);
+                dispatch_indexed_sequence_window(0, 3, 60);
                 advance_secondary_event_effect_cycle();
             }
             if ( !frame_timer )
@@ -2952,14 +2952,14 @@ void Youmu::update_action()
                 if ( !frame_timer )
                 {
                     if ( frame_index == 10 )
-                        dispatch_character_wave_handle(0x34u);
+                        dispatch_character_wave_handle(52);
                     if ( !frame_timer && frame_index == 11 )
                     {
                         ray = 0.0;
                         do
                         {
                             // Target adds 22.5 to index*45 before adding the unsigned random roll.
-                            keigan_ken_params[0] = (float)(unsigned int)selector_random_roll(0x12u) + (ray * 45.0 + 22.5);
+                            keigan_ken_params[0] = (float)(unsigned int)selector_random_roll(18) + (ray * 45.0 + 22.5);
                             keigan_ken_params[1] = 20.0;
                             keigan_ken_params[2] = 2.0;
                             // The target sends unordered angles to the outside path as well.
@@ -3004,9 +3004,9 @@ void Youmu::update_action()
                 pending_time_stop = 40;
                 dispatch_indexed_event_member(SystemSoundSpellDeclare);
                 emit_effect(CommonEffectSpellCall, position_x, position_y + 100.0, facing, 1);
-                dispatch_indexed_sequence_window(0, 2, 0x3C);
+                dispatch_indexed_sequence_window(0, 2, 60);
                 advance_secondary_event_effect_cycle();
-                dispatch_character_wave_handle(0x36u);
+                dispatch_character_wave_handle(54);
             }
             if ( sequence_entry(3) )
             {
@@ -3023,7 +3023,7 @@ void Youmu::update_action()
                     params,
                     3);
                 // Target converts each roll as unsigned before the float payload store.
-                params[0] = (float)(unsigned int)selector_random_roll(0x168u);
+                params[0] = (float)(unsigned int)selector_random_roll(360);
                 params[2] = 1.0;
                 spawn_owned_object_via_manager(YoumuObjectYuumeiNoKurin,
                     position_x,
@@ -3032,7 +3032,7 @@ void Youmu::update_action()
                     1,
                     params,
                     3);
-                params[0] = (float)(unsigned int)selector_random_roll(0x168u);
+                params[0] = (float)(unsigned int)selector_random_roll(360);
                 spawn_owned_object_via_manager(YoumuObjectYuumeiNoKurin,
                     position_x,
                     (position_y + 100.0),
@@ -3114,7 +3114,7 @@ void Youmu::update_action()
                         pending_time_stop = 40;
                         dispatch_indexed_event_member(SystemSoundSpellDeclare);
                         emit_effect(CommonEffectSpellCall, position_x + 20 * facing, position_y + 107.0, facing, 1);
-                        dispatch_indexed_sequence_window(0, 5, 0x3C);
+                        dispatch_indexed_sequence_window(0, 5, 60);
                         advance_secondary_event_effect_cycle();
                     }
                     if ( !frame_timer )
@@ -3285,7 +3285,7 @@ void Youmu::update_action()
                 pending_time_stop = 40;
                 dispatch_indexed_event_member(SystemSoundSpellDeclare);
                 emit_effect(CommonEffectSpellCall, position_x + 63 * facing, position_y + 87.0, facing, 1);
-                dispatch_indexed_sequence_window(0, 4, 0x3C);
+                dispatch_indexed_sequence_window(0, 4, 60);
                 advance_secondary_event_effect_cycle();
             }
             if ( !frame_timer )
@@ -3306,14 +3306,14 @@ void Youmu::update_action()
                 if ( !frame_timer )
                 {
                     if ( frame_index == 10 )
-                        dispatch_character_wave_handle(0x35u);
+                        dispatch_character_wave_handle(53);
                     if ( !frame_timer && frame_index == 11 )
                     {
                         second_ray = 0.0;
                         do
                         {
                             // Target adds 22.5 to index*45 before adding the unsigned random roll.
-                            second_keigan_ken_params[0] = (float)(unsigned int)selector_random_roll(0x12u) + (second_ray * 45.0 + 22.5);
+                            second_keigan_ken_params[0] = (float)(unsigned int)selector_random_roll(18) + (second_ray * 45.0 + 22.5);
                             second_keigan_ken_params[1] = 20.0;
                             second_keigan_ken_params[2] = 2.0;
                             // The target sends unordered angles to the outside path as well.
@@ -3365,9 +3365,9 @@ void Youmu::update_action()
                         pending_time_stop = 40;
                         dispatch_indexed_event_member(SystemSoundSpellDeclare);
                         emit_effect(CommonEffectSpellCall, position_x, position_y + 100.0, facing, 1);
-                        dispatch_indexed_sequence_window(0, 2, 0x3C);
+                        dispatch_indexed_sequence_window(0, 2, 60);
                         advance_secondary_event_effect_cycle();
-                        dispatch_character_wave_handle(0x36u);
+                        dispatch_character_wave_handle(54);
                     }
                     if ( sequence_entry(3) )
                     {
@@ -3382,7 +3382,7 @@ void Youmu::update_action()
                             1,
                             yuumei_gumonji_params,
                             3);
-                        yuumei_gumonji_params[0] = (float)(unsigned int)selector_random_roll(0x258u);
+                        yuumei_gumonji_params[0] = (float)(unsigned int)selector_random_roll(600);
                         yuumei_gumonji_params[2] = 1.0;
                         spawn_owned_object_via_manager(YoumuObjectYuumeiGumonji,
                             position_x,
@@ -3391,7 +3391,7 @@ void Youmu::update_action()
                             1,
                             yuumei_gumonji_params,
                             3);
-                        yuumei_gumonji_params[0] = (float)(unsigned int)selector_random_roll(0x168u);
+                        yuumei_gumonji_params[0] = (float)(unsigned int)selector_random_roll(360);
                         spawn_owned_object_via_manager(YoumuObjectYuumeiGumonji,
                             position_x,
                             (position_y + 100.0),
@@ -3402,7 +3402,7 @@ void Youmu::update_action()
                         second_sweep = 0.0;
                         do
                         {
-                            yuumei_gumonji_params[0] = (float)(unsigned int)selector_random_roll(0x168u);
+                            yuumei_gumonji_params[0] = (float)(unsigned int)selector_random_roll(360);
                             yuumei_gumonji_params[1] = 0.0;
                             yuumei_gumonji_params[2] = 2.0;
                             spawn_owned_object_via_manager(YoumuObjectYuumeiGumonji,
@@ -3428,10 +3428,10 @@ void Youmu::update_action()
         {
             if ( count_0 % 2 == 0 )
             {
-                ouka_sen_sen_params[0] = 10.0 - (float)(unsigned int)selector_random_roll(0x2Du);
+                ouka_sen_sen_params[0] = 10.0 - (float)(unsigned int)selector_random_roll(45);
                 ouka_sen_sen_params[1] = 0.0;
                 ouka_sen_sen_params[2] = 2.0;
-                work_float_0 = (position_y + 20.0) - (float)(unsigned int)selector_random_roll(0x28u);
+                work_float_0 = (position_y + 20.0) - (float)(unsigned int)selector_random_roll(40);
                 spawn_owned_object_via_manager(YoumuObjectOukaSenSen,
                     (float)(unsigned int)selector_random_roll(100) + position_x - 50.0,
                     work_float_0,
@@ -3460,7 +3460,7 @@ void Youmu::update_action()
                 pending_time_stop = 40;
                 dispatch_indexed_event_member(SystemSoundSpellDeclare);
                 emit_effect(CommonEffectSpellCall, position_x + 20 * facing, position_y + 107.0, facing, 1);
-                dispatch_indexed_sequence_window(0, 3, 0x3C);
+                dispatch_indexed_sequence_window(0, 3, 60);
                 advance_secondary_event_effect_cycle();
             }
             if ( !frame_timer )
@@ -3523,7 +3523,7 @@ void Youmu::update_action()
                 pending_time_stop = 40;
                 dispatch_indexed_event_member(SystemSoundSpellDeclare);
                 emit_effect(CommonEffectSpellCall, position_x, position_y + 90.0, facing, 1);
-                dispatch_indexed_sequence_window(0, 4, 0x3C);
+                dispatch_indexed_sequence_window(0, 4, 60);
                 advance_secondary_event_effect_cycle();
             }
             if ( !frame_timer && frame_index == 6 )
@@ -3534,7 +3534,7 @@ void Youmu::update_action()
                 spawn_owned_object_via_manager(YoumuObjectJoubutsuTokudatsuZan,
                                                position_x + 50 * facing, (position_y - 20.0),
                                                facing, 1, joubutsu_tokudatsu_zan_params, 3);
-                dispatch_character_wave_handle(0x37u);
+                dispatch_character_wave_handle(55);
                 publish_battle_layout_scalar(10.0);
             }
         }
@@ -3676,13 +3676,13 @@ void Youmu::update_action()
                 && !(charge_time % work_short_1)
                 && count_0 < work_short_2 )
             {
-                second_hansha_gekai_zan_b_params[0] = (float)(unsigned int)selector_random_roll(0x168u);
+                second_hansha_gekai_zan_b_params[0] = (float)(unsigned int)selector_random_roll(360);
                 second_hansha_gekai_zan_b_params[1] = 20.0;
                 second_hansha_gekai_zan_b_params[2] = 8.0;
                 spawn_owned_object_via_manager(
                     YoumuObjectHanshaGekaiZanB,
-                    (float)(unsigned int)selector_random_roll(0x4B0u) + 40.0,
-                    (float)(unsigned int)selector_random_roll(0x280u) + 100.0,
+                    (float)(unsigned int)selector_random_roll(1200) + 40.0,
+                    (float)(unsigned int)selector_random_roll(640) + 100.0,
                     facing,
                     1,
                     second_hansha_gekai_zan_b_params,
@@ -3706,7 +3706,7 @@ void Youmu::update_action()
         if ( !frame_timer
             && !frame_index
             && sequence_index == 1
-            && (unsigned int)selector_random_roll(0x64u) <= 0x32u )
+            && (unsigned int)selector_random_roll(100) <= 0x32u )
         {
             // Target physical branch order is 3, 2, 1, 0.
             switch ( g_battle_difficulty )
@@ -3754,7 +3754,7 @@ void Youmu::update_action()
         emit_effect(CommonEffectSmokeA, (position_x + 200 * facing), position_y, facing, -1);
         center_x = 35.0;
         center_y = 70.0;
-        dispatch_character_wave_handle(0x32u);
+        dispatch_character_wave_handle(50);
         ;
     sen_sen_sanka_pattern_stretch:
         if ( frame_index == 7 )
@@ -3811,7 +3811,7 @@ void Youmu::update_action()
                 1,
                 story_soumoku_joubutsu_zan_params,
                 3);
-            dispatch_character_wave_handle(0x34u);
+            dispatch_character_wave_handle(52);
             goto soumoku_joubutsu_zan_pattern_a_publish_layout;
         }
         return;
@@ -3827,7 +3827,7 @@ void Youmu::update_action()
             spawn_owned_object_via_manager(YoumuStoryObjectSoumokuJoubutsuZan,
                                            position_x + 100 * facing, (position_y - 20.0), facing,
                                            1, second_story_soumoku_joubutsu_zan_params, 3);
-            dispatch_character_wave_handle(0x37u);
+            dispatch_character_wave_handle(55);
         soumoku_joubutsu_zan_pattern_a_publish_layout:
             publish_battle_layout_scalar(10.0);
         }
@@ -3845,7 +3845,7 @@ void Youmu::update_action()
             emit_effect(CommonEffectSmokeA, position_x + 200 * facing, position_y, facing, -1);
             center_x = 35.0;
             center_y = 70.0;
-            dispatch_character_wave_handle(0x32u);
+            dispatch_character_wave_handle(50);
             phantom_command = PHANTOM_STORY_CENTER;
         roukan_minds_eye_pattern_stretch:
             if ( frame_index == 7 )

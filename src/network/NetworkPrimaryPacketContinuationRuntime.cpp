@@ -73,7 +73,7 @@ void CNetworkServer::publish_input()
             0,
             buffer,
             packet->serialize(buffer),
-            0x50,
+            80,
             &packet->result.value);
     } else {
         const unsigned short current = (server_input = input->resolved_mask & BATTLE_PLAYER_INPUT_MASK);
@@ -93,7 +93,7 @@ void CNetworkServer::publish_input()
             0,
             buffer,
             packet->serialize(buffer),
-            0x50,
+            80,
             &packet->result.value);
         update_delay(0);
 

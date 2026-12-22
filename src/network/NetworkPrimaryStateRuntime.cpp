@@ -15,7 +15,7 @@ unsigned char CNetworkClient::enter_scene(signed char scene)
         transport.send_client(
             buffer,
             packet->serialize(buffer),
-            0x50,
+            80,
             &packet->result.value);
         lock->leave();
         return 0;
@@ -54,7 +54,7 @@ void CNetworkClient::publish_input()
     transport.send_client(
         buffer,
         packet->serialize(buffer),
-        0x50,
+        80,
         &packet->result.value);
     lock->leave();
 }
@@ -72,7 +72,7 @@ unsigned char CNetworkServer::enter_scene(signed char scene)
             0,
             buffer,
             packet->serialize(buffer),
-            0x50,
+            80,
             &packet->result.value);
         lock->leave();
         return 0;

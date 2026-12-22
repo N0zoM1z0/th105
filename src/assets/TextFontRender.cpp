@@ -23,6 +23,16 @@ struct HWND__;
 
 namespace th105 {
 
+// Shift-JIS first bytes: 0x81..0x9F and 0xE0..0xFE start a two-byte character;
+// 0xA0..0xDF are the single-byte half-width kana.
+enum ShiftJisByte {
+    ShiftJisFirstLead = 0x81,
+    ShiftJisFirstKana = 0xa0,
+    ShiftJisSecondLead = 0xe0,
+    ShiftJisLeadEnd = 0xff
+};
+
+
 extern HWND__ *g_main_window;
 extern "C" __declspec(dllimport) void *__stdcall SelectObject(HDC__ *, void *);
 extern "C" __declspec(dllimport) int __stdcall DeleteObject(void *);
@@ -376,10 +386,10 @@ static int __stdcall parse_text_markup(
                         int characters = 0;
                         while (offset < length) {
                             const unsigned char lead = static_cast<unsigned char>(text[offset]);
-                            if (lead < 0x81 || (lead >= 0xa0 && lead < 0xe0)) {
+                            if (lead < ShiftJisFirstLead || (lead >= ShiftJisFirstKana && lead < ShiftJisSecondLead)) {
                             single_byte:
                                 ++offset;
-                            } else if (lead < 0xa0 || (lead >= 0xe0 && lead < 0xff)) {
+                            } else if (lead < ShiftJisFirstKana || (lead >= ShiftJisSecondLead && lead < ShiftJisLeadEnd)) {
                                 offset += 2;
                             } else {
                                 goto single_byte;
@@ -453,11 +463,11 @@ void TextFontOwner::render_text(const char *text, unsigned *width_out, unsigned 
         const unsigned char lead = static_cast<unsigned char>(text[offset]);
         unsigned character;
         unsigned char consumed;
-        if (lead < 0x81 || (lead >= 0xa0 && lead < 0xe0)) {
+        if (lead < ShiftJisFirstLead || (lead >= ShiftJisFirstKana && lead < ShiftJisSecondLead)) {
         single_byte:
             character = static_cast<unsigned>(static_cast<int>(static_cast<signed char>(lead)));
             consumed = 1;
-        } else if (lead < 0xa0 || (lead >= 0xe0 && lead < 0xff)) {
+        } else if (lead < ShiftJisFirstKana || (lead >= ShiftJisSecondLead && lead < ShiftJisLeadEnd)) {
             // JP1.06a reads a DWORD before exchanging its low two bytes.
             unsigned packed;
             memcpy(&packed, text + offset, sizeof(packed));
