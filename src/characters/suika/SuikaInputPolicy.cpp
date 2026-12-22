@@ -238,12 +238,12 @@ void Suika::dispatch_input()
             if (PERMITTED) {
                 if (input_vertical <= 0) {
                     if (FORWARD && spirit >= 200 && window <= lookup_command_gate_value(FighterAirShot6C)) ACTION(FighterAirShot6C);
-                    if (input_vertical <= 0) goto fallback414;
+                    if (input_vertical <= 0) goto fallback_air_shot_c;
                 }
                 if (spirit < 200) return;
                 if (window <= lookup_command_gate_value(FighterAirShotC)) ACTION(FighterAirShotC);
             }
-            fallback414:
+            fallback_air_shot_c:
             if (spirit >= 200 && window <= lookup_command_gate_value(FighterAirShotC) && PERMITTED) ACTION(FighterAirShotC);
         }
     }

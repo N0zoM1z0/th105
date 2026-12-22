@@ -28,11 +28,11 @@ namespace th105 {
 
 void YuyukoObject::update_action()
 {
-    float p12[3], p24[3], p36[3], p48[3], p60[3], p72[3], p84[3], p96[3], p108[3], p120[3], p132[3],
-        p144[3], p156[3], p168[3], p180[3], p192[3], p204[3], p216[3], p228[3], p240[3], p252[3],
-        p264[3], p276[3], p288[3], p300[3], p312[3], p324[3], p336[3], p348[3], p360[3], p372[3],
-        p384[3], p396[3], p408[3], p420[3], p432[3], p444[3], p456[3], p468[3], p480[3], p492[3],
-        p504[3], p516[3], p528[3], p540[3], p552[3];
+    float story_hover_aura_params[3], koushi_no_rei_params[3], shot_b_params[3], yuurei_no_kanmitsu_params[3], story_chou_no_hane_child_params[3], yomotsu_hirasaka_params[3], story_chou_no_hane_child_params_2[3], ageha_yari_params[3], story_chou_no_hane_params[3], shot_c_params[3], story_chou_no_hane_params_2[3],
+        ghastly_dream_params[3], story_meikai_mystery_spot_params[3], shikkai_houkou_params[3], story_meikai_mystery_spot_params_2[3], koushi_no_rei_params_2[3], yuuga_yuugatou_params[3], yuukochou_params[3], ageha_shisou_params[3], muju_no_yume_params[3], chou_no_hane_params[3],
+        yomotsu_hirasaka_params_2[3], chou_no_hane_params_2[3], shot_b_params_2[3], chou_no_hane_params_3[3], yuurei_no_kanmitsu_params_2[3], chou_no_hane_params_4[3], shikkai_houkou_params_2[3], muju_promissory_note_params[3], koushi_no_rei_params_3[3], muju_promissory_note_params_2[3],
+        koushi_no_rei_params_4[3], muju_promissory_note_params_3[3], yuukochou_params_2[3], kasho_no_eimin_params[3], yuukochou_params_3[3], muju_no_yume_params_2[3], shot_b_params_3[3], muju_no_yume_params_3[3], melee_params[3], story_chou_no_hane_child_params_3[3],
+        muju_promissory_note_params_4[3], gensoukyou_yomigaeri_params[3], muju_promissory_note_params_5[3], sphere_bloom_params[3], ageha_yari_params_2[3];
     switch (current_action) {
     case YuyukoObjectShotB:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
@@ -51,8 +51,8 @@ void YuyukoObject::update_action()
             if (attack_state.collision_result != 0 || sequence_time >= 120) {
                 retire();
                 for (int count = 0; count < 4; ++count) {
-                    PACKET(p288, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
-                    SPAWN(YuyukoObjectShotB, 1, p288);
+                    PACKET(shot_b_params_2, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
+                    SPAWN(YuyukoObjectShotB, 1, shot_b_params_2);
                 }
                 return;
             }
@@ -99,8 +99,8 @@ void YuyukoObject::update_action()
             if (attack_state.collision_result != 0 || sequence_time >= 60) {
                 retire();
                 for (int count = 0; count < 3; ++count) {
-                    PACKET(p456, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index-8));
-                    SPAWN(YuyukoObjectShotB, 1, p456);
+                    PACKET(shot_b_params_3, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index-8));
+                    SPAWN(YuyukoObjectShotB, 1, shot_b_params_3);
                 }
                 return;
             }
@@ -175,11 +175,11 @@ void YuyukoObject::update_action()
                 attack_state.collision_result = 0;
             }
             if (sequence_time%5 == 0) {
-                PACKET(p120, 0, 0, 4);
+                PACKET(shot_c_params, 0, 0, 4);
                 spawn_unparented_related_object(
                     YuyukoObjectShotC, (RND(70) - 35.0) + position_x, (RND(70) - 35.0) + position_y,
                     static_cast<unsigned char>(facing), -1,
-                    p120,
+                    shot_c_params,
                     3);
             }
             if (work_short_0 == 0) {
@@ -245,8 +245,8 @@ void YuyukoObject::update_action()
             if (attack_state.collision_result != 0 || sequence_time >= 180) {
                 retire();
                 for (int count = 0; count < 3; ++count) {
-                    PACKET(p432, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
-                    SPAWN(YuyukoObjectYuukochou, 1, p432);
+                    PACKET(yuukochou_params_3, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
+                    SPAWN(YuyukoObjectYuukochou, 1, yuukochou_params_3);
                 }
                 return;
             }
@@ -277,11 +277,11 @@ void YuyukoObject::update_action()
                 return;
             }
             if (sequence_time%3 == 0) {
-                PACKET(p216, 0, 0, 13);
+                PACKET(yuukochou_params, 0, 0, 13);
                 spawn_unparented_related_object(
                     YuyukoObjectYuukochou, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y,
                     static_cast<unsigned char>(facing), -1,
-                    p216,
+                    yuukochou_params,
                     3);
             }
             if (position_x >= g_battle_camera.viewport_right ||
@@ -295,8 +295,8 @@ void YuyukoObject::update_action()
                 float pattern = RND(4);
                 int offset = 0;
                 do {
-                    PACKET(p408, (static_cast<float>(offset)+work_float_1)-15.0, 0, pattern);
-                    SPAWN(YuyukoObjectYuukochou, 1, p408);
+                    PACKET(yuukochou_params_2, (static_cast<float>(offset)+work_float_1)-15.0, 0, pattern);
+                    SPAWN(YuyukoObjectYuukochou, 1, yuukochou_params_2);
                     offset += 15;
                 } while (offset < 45);
                 return;
@@ -335,8 +335,8 @@ void YuyukoObject::update_action()
                     spawn_params[1] = 0;
                 }
                 if (sequence_time%5 == 0) {
-                    PACKET(p24, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
-                    SPAWN(YuyukoObjectKoushiNoRei, 1, p24);
+                    PACKET(koushi_no_rei_params, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
+                    SPAWN(YuyukoObjectKoushiNoRei, 1, koushi_no_rei_params);
                 }
                 if (OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0)) {
                     work_short_0 = 1;
@@ -348,8 +348,8 @@ void YuyukoObject::update_action()
                 work_short_1 = 1;
                 ++parent_object->work_short_1;
                 for (int count = 0; count < 8; ++count) {
-                    PACKET(p384, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
-                    SPAWN(YuyukoObjectKoushiNoRei, 1, p384);
+                    PACKET(koushi_no_rei_params_4, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
+                    SPAWN(YuyukoObjectKoushiNoRei, 1, koushi_no_rei_params_4);
                 }
             }
             velocity_y = velocity_x = 0;
@@ -400,11 +400,11 @@ void YuyukoObject::update_action()
                 }
             }
             if (sequence_time%3 == 0) {
-                PACKET(p192, 0, 0, 13);
+                PACKET(koushi_no_rei_params_2, 0, 0, 13);
                 spawn_unparented_related_object(
                     YuyukoObjectKoushiNoRei, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y,
                     static_cast<unsigned char>(facing), -1,
-                    p192,
+                    koushi_no_rei_params_2,
                     3);
             }
             if (!(position_x >= g_battle_camera.viewport_right ||
@@ -415,8 +415,8 @@ void YuyukoObject::update_action()
             }
             retire();
             owner_character->dispatch_character_wave_handle(15);
-            PACKET(p360, spawn_params[0], 0, 14);
-            SPAWN(YuyukoObjectKoushiNoRei, 1, p360);
+            PACKET(koushi_no_rei_params_3, spawn_params[0], 0, 14);
+            SPAWN(YuyukoObjectKoushiNoRei, 1, koushi_no_rei_params_3);
             return;
         case 13:
             FADE(13, 13);
@@ -453,17 +453,17 @@ void YuyukoObject::update_action()
             MOVE();
             velocity_y *= 0.25;
             if (sequence_time >= 90) {
-                p540[0] = 0;
-                p540[1] = 0;
-                p540[2] = owner_character->skill_levels[8] >= 4 ? 5.0f : owner_character->skill_levels[8] >= 3 ? 4.0f : 1.0f;
-                SPAWN(YuyukoObjectSphereBloom, 1, p540);
+                sphere_bloom_params[0] = 0;
+                sphere_bloom_params[1] = 0;
+                sphere_bloom_params[2] = owner_character->skill_levels[8] >= 4 ? 5.0f : owner_character->skill_levels[8] >= 3 ? 4.0f : 1.0f;
+                SPAWN(YuyukoObjectSphereBloom, 1, sphere_bloom_params);
                 for (int count = 0; count < 2; ++count) {
-                    PACKET(p540, RND(360), RND(50)*D(0.1f)+5.0, 2);
-                    SPAWN(YuyukoObjectSphereBloom, 1, p540);
+                    PACKET(sphere_bloom_params, RND(360), RND(50)*D(0.1f)+5.0, 2);
+                    SPAWN(YuyukoObjectSphereBloom, 1, sphere_bloom_params);
                 }
                 for (int count = 0; count < 2; ++count) {
-                    PACKET(p540, RND(360), RND(150)*D(0.1f)+5.0, 3);
-                    SPAWN(YuyukoObjectSphereBloom, 1, p540);
+                    PACKET(sphere_bloom_params, RND(360), RND(150)*D(0.1f)+5.0, 3);
+                    SPAWN(YuyukoObjectSphereBloom, 1, sphere_bloom_params);
                 }
                 {
                     retire();
@@ -643,8 +643,8 @@ void YuyukoObject::update_action()
             if (attack_state.collision_result != 0 || sequence_time >= 180) {
                 retire();
                 for (int count = 0; count < 3; ++count) {
-                    PACKET(p96, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
-                    SPAWN(YuyukoObjectAgehaYari, 1, p96);
+                    PACKET(ageha_yari_params, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
+                    SPAWN(YuyukoObjectAgehaYari, 1, ageha_yari_params);
                 }
                 return;
             }
@@ -697,51 +697,51 @@ void YuyukoObject::update_action()
                 FADE(10, 10);
             } else {
                 if (sequence_time%2 == 0) {
-                    PACKET(p552, 0, scale_x, 15);
-                    SPAWN(YuyukoObjectAgehaYari, 1, p552);
+                    PACKET(ageha_yari_params_2, 0, scale_x, 15);
+                    SPAWN(YuyukoObjectAgehaYari, 1, ageha_yari_params_2);
                 }
                 if (owner_character->skill_levels[5] <= 2) {
                     if (sequence_time%3 == 0) {
-                        PACKET(p552, lookup_orientation_sine_quantized_abs(sequence_time*27.0)*45.0+180.0, 4, 16);
+                        PACKET(ageha_yari_params_2, lookup_orientation_sine_quantized_abs(sequence_time*27.0)*45.0+180.0, 4, 16);
                         spawn_unparented_related_object(
                             YuyukoObjectAgehaYari, facing * (scale_x * 100.0) + position_x, position_y,
                             static_cast<unsigned char>(facing), 1,
-                            p552,
+                            ageha_yari_params_2,
                             3);
-                        PACKET(p552, lookup_orientation_sine_quantized_abs(sequence_time*27.0+180.0)*45.0+180.0, 4, 16);
+                        PACKET(ageha_yari_params_2, lookup_orientation_sine_quantized_abs(sequence_time*27.0+180.0)*45.0+180.0, 4, 16);
                         spawn_unparented_related_object(
                             YuyukoObjectAgehaYari, facing * (scale_x * 100.0) + position_x, position_y,
                             static_cast<unsigned char>(facing), 1,
-                            p552,
+                            ageha_yari_params_2,
                             3);
                     }
                 } else if (owner_character->skill_levels[5] <= 3) {
                     if (sequence_time%2 == 0) {
-                        PACKET(p552, lookup_orientation_sine_quantized_abs(sequence_time*27.0)*45.0+180.0, 7, 16);
+                        PACKET(ageha_yari_params_2, lookup_orientation_sine_quantized_abs(sequence_time*27.0)*45.0+180.0, 7, 16);
                         spawn_unparented_related_object(
                             YuyukoObjectAgehaYari, facing * (scale_x * 100.0) + position_x, position_y,
                             static_cast<unsigned char>(facing), 1,
-                            p552,
+                            ageha_yari_params_2,
                             3);
-                        PACKET(p552, lookup_orientation_sine_quantized_abs(sequence_time*27.0+180.0)*45.0+180.0, 7, 16);
+                        PACKET(ageha_yari_params_2, lookup_orientation_sine_quantized_abs(sequence_time*27.0+180.0)*45.0+180.0, 7, 16);
                         spawn_unparented_related_object(
                             YuyukoObjectAgehaYari, facing * (scale_x * 100.0) + position_x, position_y,
                             static_cast<unsigned char>(facing), 1,
-                            p552,
+                            ageha_yari_params_2,
                             3);
                     }
                 } else {
-                    PACKET(p552, lookup_orientation_sine_quantized_abs(sequence_time*27.0)*45.0+180.0, 10, 16);
+                    PACKET(ageha_yari_params_2, lookup_orientation_sine_quantized_abs(sequence_time*27.0)*45.0+180.0, 10, 16);
                     spawn_unparented_related_object(YuyukoObjectAgehaYari, facing * (scale_x * 100.0) + position_x,
                                                     position_y, static_cast<unsigned char>(facing),
                                                     1,
-                                                    p552,
+                                                    ageha_yari_params_2,
                                                     3);
-                    PACKET(p552, lookup_orientation_sine_quantized_abs(sequence_time*27.0+180.0)*45.0+180.0, 10, 16);
+                    PACKET(ageha_yari_params_2, lookup_orientation_sine_quantized_abs(sequence_time*27.0+180.0)*45.0+180.0, 10, 16);
                     spawn_unparented_related_object(YuyukoObjectAgehaYari, facing * (scale_x * 100.0) + position_x,
                                                     position_y, static_cast<unsigned char>(facing),
                                                     1,
-                                                    p552,
+                                                    ageha_yari_params_2,
                                                     3);
                 }
             }
@@ -846,11 +846,11 @@ void YuyukoObject::update_action()
                              spawn_params[1] +
                          work_float_1;
             if (sequence_time%3 == 0) {
-                PACKET(p336, 0, 0, 3);
+                PACKET(shikkai_houkou_params_2, 0, 0, 3);
                 spawn_unparented_related_object(
                     YuyukoObjectShikkaiHoukou, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y,
                     static_cast<unsigned char>(facing), -1,
-                    p336,
+                    shikkai_houkou_params_2,
                     3);
             }
             count_projectile_graze(0);
@@ -918,11 +918,11 @@ void YuyukoObject::update_action()
                              spawn_params[1] +
                          work_float_1;
             if (sequence_time%3 == 0) {
-                PACKET(p168, 0, 0, 3);
+                PACKET(shikkai_houkou_params, 0, 0, 3);
                 spawn_unparented_related_object(
                     YuyukoObjectShikkaiHoukou, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y,
                     static_cast<unsigned char>(facing), -1,
-                    p168,
+                    shikkai_houkou_params,
                     3);
             }
             count_projectile_graze(0);
@@ -959,18 +959,18 @@ void YuyukoObject::update_action()
                      YuyukoSkillYuureiNoKanmitsu + SkillAirborneStrong) &&
                 owner_character->sequence_index < 3) {
                 if (sequence_time % 4 == 0) {
-                    PACKET(p312, RND(360), RND(125) + 50.0, 3);
+                    PACKET(yuurei_no_kanmitsu_params_2, RND(360), RND(125) + 50.0, 3);
                     spawn_parented_related_object(YuyukoObjectYuureiNoKanmitsu, position_x, position_y,
                                                   static_cast<unsigned char>(facing), 1,
-                                                  p312,
+                                                  yuurei_no_kanmitsu_params_2,
                                                   3);
                 }
                 if (sequence_time % 6 == 0 && work_float_0 < 5.0f) {
-                    PACKET(p48, (spawn_params[0] + 144.0) - work_float_0 * 72.0, 6, 1);
+                    PACKET(yuurei_no_kanmitsu_params, (spawn_params[0] + 144.0) - work_float_0 * 72.0, 6, 1);
                     spawn_parented_related_object(
                         YuyukoObjectYuureiNoKanmitsu, owner_character->facing * 55 + owner_character->position_x,
                         owner_character->position_y + 180.0, static_cast<unsigned char>(facing), 1,
-                        p48,
+                        yuurei_no_kanmitsu_params,
                         3);
                     work_float_0 += 1.0;
                 }
@@ -1243,11 +1243,11 @@ void YuyukoObject::update_action()
         case 10:
             if (work_short_0 == 0) {
                 if (sequence_time%2 == 0) {
-                    PACKET(p480, 0, 0, 11);
+                    PACKET(melee_params, 0, 0, 11);
                     spawn_unparented_related_object(YuyukoObjectMelee, (RND(60) + position_x) - 30.0,
                                                     (RND(60) + position_y) - 30.0,
                                                     static_cast<unsigned char>(facing), 1,
-                                                    p480,
+                                                    melee_params,
                                                     3);
                 }
                 facing = static_cast<unsigned char>(owner_character->facing);
@@ -1306,8 +1306,8 @@ void YuyukoObject::update_action()
             if (sequence_time >= 90) {
                 retire();
                 for (int count = 0; count < 3; ++count) {
-                    PACKET(p144, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
-                    SPAWN(YuyukoObjectGhastlyDream, 1, p144);
+                    PACKET(ghastly_dream_params, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
+                    SPAWN(YuyukoObjectGhastlyDream, 1, ghastly_dream_params);
                 }
                 return;
             }
@@ -1365,8 +1365,8 @@ void YuyukoObject::update_action()
                 }
                 count_projectile_graze(10);
                 if (attack_state.remaining_hits <= 0) {
-                    PACKET(p72, 360, RND(7)+7.0, 2);
-                    SPAWN(YuyukoObjectYomotsuHirasaka, 1, p72);
+                    PACKET(yomotsu_hirasaka_params, 360, RND(7)+7.0, 2);
+                    SPAWN(YuyukoObjectYomotsuHirasaka, 1, yomotsu_hirasaka_params);
                     {
                         retire();
                         return;
@@ -1400,8 +1400,8 @@ void YuyukoObject::update_action()
                         position_relative_to_owner_offsets(105, 146);
                     else work_short_0 = 2;
                     if (sequence_time%5 == 0) {
-                        PACKET(p264, 30.0-RND(60), static_cast<float>(RND(40)*D(0.1f))+2.0, 1);
-                        SPAWN(YuyukoObjectYomotsuHirasaka, 1, p264);
+                        PACKET(yomotsu_hirasaka_params_2, 30.0-RND(60), static_cast<float>(RND(40)*D(0.1f))+2.0, 1);
+                        SPAWN(YuyukoObjectYomotsuHirasaka, 1, yomotsu_hirasaka_params_2);
                     }
                 }
             }
@@ -1422,8 +1422,8 @@ void YuyukoObject::update_action()
                 return;
             }
             if (sequence_time%2 == 0) {
-                PACKET(p240, RND(360), RND(10), 1);
-                SPAWN(YuyukoObjectMujuNoYume, 1, p240);
+                PACKET(muju_no_yume_params, RND(360), RND(10), 1);
+                SPAWN(YuyukoObjectMujuNoYume, 1, muju_no_yume_params);
             }
             count_projectile_graze(0);
             if (attack_state.collision_result == th105::CollisionHitConfirm ||
@@ -1437,8 +1437,8 @@ void YuyukoObject::update_action()
                 return;
             }
             if (attack_state.remaining_hits <= 0) {
-                PACKET(p468, 360, RND(7)+7.0, 2);
-                SPAWN(YuyukoObjectMujuNoYume, 1, p468);
+                PACKET(muju_no_yume_params_3, 360, RND(7)+7.0, 2);
+                SPAWN(YuyukoObjectMujuNoYume, 1, muju_no_yume_params_3);
                 {
                     retire();
                     return;
@@ -1500,10 +1500,10 @@ void YuyukoObject::update_action()
                      owner_character->sequence_index == 0 && owner_character->frame_index == 0))
                     work_short_0 = 1;
                 if (sequence_time%15 == 0) {
-                    PACKET(p444, RND(175)+100.0, RND(150)+50.0, 3);
+                    PACKET(muju_no_yume_params_2, RND(175)+100.0, RND(150)+50.0, 3);
                     spawn_parented_related_object(YuyukoObjectMujuNoYume, position_x, position_y,
                                                   static_cast<unsigned char>(facing), 1,
-                                                  p444,
+                                                  muju_no_yume_params_2,
                                                   3);
                 }
             }
@@ -1532,8 +1532,8 @@ void YuyukoObject::update_action()
                 if (attack_state.remaining_hits <= 0) {
                     retire();
                     for (int count = 0; count < 3; ++count) {
-                        PACKET(p420, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
-                        SPAWN(YuyukoObjectKashoNoEimin, 1, p420);
+                        PACKET(kasho_no_eimin_params, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
+                        SPAWN(YuyukoObjectKashoNoEimin, 1, kasho_no_eimin_params);
                     }
                     return;
                 }
@@ -1635,15 +1635,15 @@ void YuyukoObject::update_action()
                 }
                 if (owner_character->attack_state.health <= 0 || attack_state.opponent->attack_state.health <= 0) work_short_0 = 2;
                 if (sequence_time%4 == 0 && sequence_time >= 20) {
-                    PACKET(p516, -60.0-RND(60), static_cast<float>(RND(120)*D(0.1f))+10.0, 1);
+                    PACKET(gensoukyou_yomigaeri_params, -60.0-RND(60), static_cast<float>(RND(120)*D(0.1f))+10.0, 1);
                     spawn_unparented_related_object(YuyukoObjectGensoukyouYomigaeri, (position_x + 100.0) - RND(200),
                                                     position_y, static_cast<unsigned char>(facing),
                                                     1,
-                                                    p516,
+                                                    gensoukyou_yomigaeri_params,
                                                     3);
-                    PACKET(p516, static_cast<float>(static_cast<unsigned>(selector_random_roll(6)+sequence_time*5)), 25, 3);
-                    if (p516[0] >= 0.0 && p516[0] <= 180.0f) SPAWN(YuyukoObjectGensoukyouYomigaeri, 1, p516);
-                    else SPAWN(YuyukoObjectGensoukyouYomigaeri, -1, p516);
+                    PACKET(gensoukyou_yomigaeri_params, static_cast<float>(static_cast<unsigned>(selector_random_roll(6)+sequence_time*5)), 25, 3);
+                    if (gensoukyou_yomigaeri_params[0] >= 0.0 && gensoukyou_yomigaeri_params[0] <= 180.0f) SPAWN(YuyukoObjectGensoukyouYomigaeri, 1, gensoukyou_yomigaeri_params);
+                    else SPAWN(YuyukoObjectGensoukyouYomigaeri, -1, gensoukyou_yomigaeri_params);
                 }
             }
             if (position_x > attack_state.opponent->position_x) velocity_x -= facing*D(0.1f);
@@ -1667,8 +1667,8 @@ void YuyukoObject::update_action()
                 return;
             }
             if (sequence_time%2 == 0) {
-                PACKET(p396, RND(360), RND(10), 1);
-                SPAWN(YuyukoObjectMujuPromissoryNote, 1, p396);
+                PACKET(muju_promissory_note_params_3, RND(360), RND(10), 1);
+                SPAWN(YuyukoObjectMujuPromissoryNote, 1, muju_promissory_note_params_3);
             }
             count_projectile_graze(0);
             if (attack_state.collision_result == th105::CollisionHitConfirm ||
@@ -1681,18 +1681,18 @@ void YuyukoObject::update_action()
                 owner_character->dispatch_character_wave_handle(53);
                 float n = 0;
                 do {
-                    PACKET(p348, n*45.0, n*40.0+40.0, 3);
+                    PACKET(muju_promissory_note_params, n*45.0, n*40.0+40.0, 3);
                     spawn_parented_related_object(YuyukoObjectMujuPromissoryNote, position_x, position_y,
                                                   static_cast<unsigned char>(facing), 1,
-                                                  p348,
+                                                  muju_promissory_note_params,
                                                   3);
                     n += 1.0;
                 } while (n < 8.0f);
                 return;
             }
             if (attack_state.remaining_hits <= 0) {
-                PACKET(p372, 360, RND(7)+7.0, 2);
-                SPAWN(YuyukoObjectMujuPromissoryNote, 1, p372);
+                PACKET(muju_promissory_note_params_2, 360, RND(7)+7.0, 2);
+                SPAWN(YuyukoObjectMujuPromissoryNote, 1, muju_promissory_note_params_2);
                 {
                     retire();
                     return;
@@ -1734,12 +1734,12 @@ void YuyukoObject::update_action()
                 }
                 if (sequence_time >= spawn_params[1] || parent_object->work_short_0 == 1) {
                     for (int count = 0; count < 6; ++count) {
-                        PACKET(p504, RND(360), RND(50)*D(0.1f)+5.0, 5);
-                        SPAWN(YuyukoObjectMujuPromissoryNote, 1, p504);
+                        PACKET(muju_promissory_note_params_4, RND(360), RND(50)*D(0.1f)+5.0, 5);
+                        SPAWN(YuyukoObjectMujuPromissoryNote, 1, muju_promissory_note_params_4);
                     }
                     for (int count = 0; count < 8; ++count) {
-                        PACKET(p504, RND(360), RND(125)*D(0.1f)+5.0, 6);
-                        SPAWN(YuyukoObjectMujuPromissoryNote, 1, p504);
+                        PACKET(muju_promissory_note_params_4, RND(360), RND(125)*D(0.1f)+5.0, 6);
+                        SPAWN(YuyukoObjectMujuPromissoryNote, 1, muju_promissory_note_params_4);
                     }
                     {
                         retire();
@@ -1760,13 +1760,13 @@ void YuyukoObject::update_action()
                 else color_alpha = 255;
                 if (sequence_time >= 360) {
                     owner_character->dispatch_character_wave_handle(54);
-                    PACKET(p528, 0, 0, 7);
-                    SPAWN(YuyukoObjectMujuPromissoryNote, 1, p528);
-                    p528[2] = 8;
-                    SPAWN(YuyukoObjectMujuPromissoryNote, 1, p528);
+                    PACKET(muju_promissory_note_params_5, 0, 0, 7);
+                    SPAWN(YuyukoObjectMujuPromissoryNote, 1, muju_promissory_note_params_5);
+                    muju_promissory_note_params_5[2] = 8;
+                    SPAWN(YuyukoObjectMujuPromissoryNote, 1, muju_promissory_note_params_5);
                     for (int count = 0; count < 16; ++count) {
-                        PACKET(p528, RND(360), RND(25)+7.0, 9);
-                        SPAWN(YuyukoObjectMujuPromissoryNote, 1, p528);
+                        PACKET(muju_promissory_note_params_5, RND(360), RND(25)+7.0, 9);
+                        SPAWN(YuyukoObjectMujuPromissoryNote, 1, muju_promissory_note_params_5);
                     }
                     {
                         retire();
@@ -1828,16 +1828,16 @@ void YuyukoObject::update_action()
             if (owner_character->attack_state.health <= 0) {
                 retire();
                 for (int count = 0; count < 3; ++count) {
-                    PACKET(p324, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
-                    SPAWN(YuyukoObjectChouNoHane, 1, p324);
+                    PACKET(chou_no_hane_params_4, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
+                    SPAWN(YuyukoObjectChouNoHane, 1, chou_no_hane_params_4);
                 }
                 return;
             }
             if (attack_state.collision_result != 0 || sequence_time >= 180) {
                 retire();
                 for (int count = 0; count < 3; ++count) {
-                    PACKET(p300, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
-                    SPAWN(YuyukoObjectChouNoHane, 1, p300);
+                    PACKET(chou_no_hane_params_3, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
+                    SPAWN(YuyukoObjectChouNoHane, 1, chou_no_hane_params_3);
                 }
                 return;
             }
@@ -1868,11 +1868,11 @@ void YuyukoObject::update_action()
                 return;
             }
             if (sequence_time%3 == 0) {
-                PACKET(p276, 0, 0, 13);
+                PACKET(chou_no_hane_params_2, 0, 0, 13);
                 spawn_unparented_related_object(
                     YuyukoObjectChouNoHane, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y,
                     static_cast<unsigned char>(facing), -1,
-                    p276,
+                    chou_no_hane_params_2,
                     3);
             }
             if (position_x >= g_battle_camera.viewport_right ||
@@ -1886,8 +1886,8 @@ void YuyukoObject::update_action()
                 float pattern = RND(4);
                 int n = 0;
                 do {
-                    PACKET(p252, (static_cast<float>(n)+work_float_1)-15.0, 0, pattern);
-                    SPAWN(YuyukoObjectChouNoHane, 1, p252);
+                    PACKET(chou_no_hane_params, (static_cast<float>(n)+work_float_1)-15.0, 0, pattern);
+                    SPAWN(YuyukoObjectChouNoHane, 1, chou_no_hane_params);
                     n += 15;
                 } while (n < 45);
                 return;
@@ -1923,8 +1923,8 @@ void YuyukoObject::update_action()
             if (attack_state.collision_result != 0 || sequence_time >= 180) {
                 retire();
                 for (int count = 0; count < 3; ++count) {
-                    PACKET(p228, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
-                    SPAWN(YuyukoObjectAgehaShisou, 1, p228);
+                    PACKET(ageha_shisou_params, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
+                    SPAWN(YuyukoObjectAgehaShisou, 1, ageha_shisou_params);
                 }
                 return;
             }
@@ -2031,11 +2031,11 @@ void YuyukoObject::update_action()
             } else {
                 count_projectile_graze(0);
                 if (sequence_time%3 == 0) {
-                    PACKET(p204, 0, 0, 3);
+                    PACKET(yuuga_yuugatou_params, 0, 0, 3);
                     spawn_unparented_related_object(YuyukoObjectYuugaYuugatou, (RND(50) - 25.0) + position_x,
                                                     (RND(50) - 25.0) + position_y,
                                                     static_cast<unsigned char>(facing), -1,
-                                                    p204,
+                                                    yuuga_yuugatou_params,
                                                     3);
                 }
                 if (attack_state.collision_result != 0 && ++work_short_1 >= 10) {
@@ -2113,11 +2113,11 @@ void YuyukoObject::update_action()
                     position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]+work_float_1;
                 }
                 if (sequence_time%6 == 0) {
-                    PACKET(p180, 0, 0, 3);
+                    PACKET(story_meikai_mystery_spot_params_2, 0, 0, 3);
                     spawn_unparented_related_object(YuyukoStoryObjectMeikaiMysterySpot, (RND(50) - 25.0) + position_x,
                                                     (RND(50) - 25.0) + position_y,
                                                     static_cast<unsigned char>(facing), -1,
-                                                    p180,
+                                                    story_meikai_mystery_spot_params_2,
                                                     3);
                 }
                 break;
@@ -2148,11 +2148,11 @@ void YuyukoObject::update_action()
                     return;
                 }
                 if (sequence_time%6 == 0) {
-                    PACKET(p156, 0, 0, 3);
+                    PACKET(story_meikai_mystery_spot_params, 0, 0, 3);
                     spawn_unparented_related_object(YuyukoStoryObjectMeikaiMysterySpot, (RND(50) - 25.0) + position_x,
                                                     (RND(50) - 25.0) + position_y,
                                                     static_cast<unsigned char>(facing), -1,
-                                                    p156,
+                                                    story_meikai_mystery_spot_params,
                                                     3);
                 }
                 break;
@@ -2200,17 +2200,17 @@ void YuyukoObject::update_action()
         switch (sequence_index) {
         case 0:
             if (owner_character->attack_state.health <= 0 || attack_state.health <= -700) {
-                PACKET(p108, 0, 0, 5);
-                SPAWN(YuyukoStoryObjectChouNoHane, 1, p108);
+                PACKET(story_chou_no_hane_params, 0, 0, 5);
+                SPAWN(YuyukoStoryObjectChouNoHane, 1, story_chou_no_hane_params);
                 retire();
                 return;
             }
             if (sequence_time%7 == 0) {
-                PACKET(p132, 0, 0, 3);
+                PACKET(story_chou_no_hane_params_2, 0, 0, 3);
                 spawn_unparented_related_object(
                     YuyukoStoryObjectChouNoHane, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y,
                     static_cast<unsigned char>(facing), -1,
-                    p132,
+                    story_chou_no_hane_params_2,
                     3);
             }
             if (position_x >= g_battle_camera.viewport_right ||
@@ -2222,14 +2222,14 @@ void YuyukoObject::update_action()
                 owner_character->dispatch_character_wave_handle(11);
                 int n = 0;
                 do {
-                    PACKET(p492, (static_cast<float>(n)+spawn_params[0])-15.0, RND(50)*D(0.1f), 0);
-                    SPAWN(YuyukoStoryObjectChouNoHaneChild, 1, p492);
+                    PACKET(story_chou_no_hane_child_params_3, (static_cast<float>(n)+spawn_params[0])-15.0, RND(50)*D(0.1f), 0);
+                    SPAWN(YuyukoStoryObjectChouNoHaneChild, 1, story_chou_no_hane_child_params_3);
                     n += 15;
                 } while (n < 45);
-                p492[2] = 5;
-                SPAWN(YuyukoStoryObjectChouNoHane, 1, p492);
-                p492[2] = 4;
-                SPAWN(YuyukoStoryObjectChouNoHane, 1, p492);
+                story_chou_no_hane_child_params_3[2] = 5;
+                SPAWN(YuyukoStoryObjectChouNoHane, 1, story_chou_no_hane_child_params_3);
+                story_chou_no_hane_child_params_3[2] = 4;
+                SPAWN(YuyukoStoryObjectChouNoHane, 1, story_chou_no_hane_child_params_3);
                 retire();
                 return;
             }
@@ -2270,8 +2270,8 @@ void YuyukoObject::update_action()
         if (sequence_index <= 3) {
             if (owner_character->attack_state.health <= 0) {
                 for (int count = 0; count < 3; ++count) {
-                    PACKET(p84, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
-                    SPAWN(YuyukoStoryObjectChouNoHaneChild, 1, p84);
+                    PACKET(story_chou_no_hane_child_params_2, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
+                    SPAWN(YuyukoStoryObjectChouNoHaneChild, 1, story_chou_no_hane_child_params_2);
                 }
                 {
                     retire();
@@ -2281,8 +2281,8 @@ void YuyukoObject::update_action()
             if (attack_state.collision_result != 0) {
                 retire();
                 for (int count = 0; count < 3; ++count) {
-                    PACKET(p60, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
-                    SPAWN(YuyukoStoryObjectChouNoHaneChild, 1, p60);
+                    PACKET(story_chou_no_hane_child_params, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
+                    SPAWN(YuyukoStoryObjectChouNoHaneChild, 1, story_chou_no_hane_child_params);
                 }
                 return;
             }
@@ -2345,8 +2345,8 @@ void YuyukoObject::update_action()
                     return;
                 }
                 if (sequence_time%10 == 0) {
-                    PACKET(p36, RND(360), RND(50)*D(0.1f)+5.0, 4);
-                    SPAWN(YuyukoObjectShotB, 1, p36);
+                    PACKET(shot_b_params, RND(360), RND(50)*D(0.1f)+5.0, 4);
+                    SPAWN(YuyukoObjectShotB, 1, shot_b_params);
                 }
                 count_projectile_graze(0);
                 count_recoverable_clash(0);
@@ -2392,8 +2392,8 @@ void YuyukoObject::update_action()
             }
             if (sequence_time%120 == 60) {
                 work_float_1 = 0;
-                PACKET(p12, 0, 0, 1);
-                SPAWN(Yuyuko::STORY_HOVER_AURA, -1, p12);
+                PACKET(story_hover_aura_params, 0, 0, 1);
+                SPAWN(Yuyuko::STORY_HOVER_AURA, -1, story_hover_aura_params);
             }
             break;
         case 1:
