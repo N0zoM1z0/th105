@@ -1,0 +1,69 @@
+#pragma once
+
+#include "characters/FighterCommandBits.hpp"
+
+namespace th105 {
+
+// Names follow data/csv/suika/spellcard.csv and storyspell.csv; docs/ACTION_IDS.md
+// lists the Japanese originals.
+
+// Skill action = 500 + 20 * slot + 5 * variant, plus a FighterSkillForm.
+// Skill card 100 + 4 * variant + slot selects the variant.
+enum SuikaSkillAction {
+    SuikaSkillYoukiMitsu = 500, // 236
+    SuikaSkillGanKiDama = 505, // 236
+    SuikaSkillJireiMitsu = 520, // 623
+    SuikaSkillJireiSo = 525, // 623
+    SuikaSkillHiOni = 530, // 623
+    SuikaSkillYoukiSo = 540, // 214
+    SuikaSkillEnmu = 545, // 214
+    SuikaSkillSuiki = 560, // 2N2
+    SuikaSkillSoki = 565 // 2N2
+};
+
+// Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
+enum SuikaSpellAction {
+    SuikaSpellTogakushiyamaNage = 600,
+    SuikaSpellKibakuNoJutsu = 601,
+    SuikaSpellMissingPower = 602,
+    SuikaSpellTajikaraNage = 603,
+    SuikaSpellSegakiShibari = 604,
+    SuikaSpellMissingPurplePower = 605,
+    SuikaSpellUnshuuMusan = 606,
+    SuikaSpellRinkaJutsu = 607,
+    SuikaSpellOoeyamaMinagoroshi = 608
+};
+
+// Hand record ids of the spell cards.
+enum SuikaSpellCard {
+    SuikaCardTogakushiyamaNage = 200,
+    SuikaCardKibakuNoJutsu = 201,
+    SuikaCardMissingPower = 202,
+    SuikaCardTajikaraNage = 203,
+    SuikaCardSegakiShibari = 204,
+    SuikaCardMissingPurplePower = 205,
+    SuikaCardUnshuuMusan = 206,
+    SuikaCardRinkaJutsu = 207,
+    SuikaCardOoeyamaMinagoroshi = 208
+};
+
+// Story records are the spell id plus a BattleDifficulty.
+enum SuikaStorySpell {
+    SuikaStoryOniDeepBreath = 0,
+    SuikaStoryActiveJirei = 4,
+    SuikaStoryMissingPurplePower = 8,
+    SuikaStoryMouMouMeiMu = 12,
+    SuikaStoryMillionOni = 16
+};
+
+// Actions the story controller selects for each story spell.
+enum SuikaStoryAction {
+    SuikaOniDeepBreathPatternA = 710,
+    SuikaOniDeepBreathPatternB = 711,
+    SuikaActiveJireiPattern = 720,
+    SuikaMissingPurplePowerPattern = 730,
+    SuikaMouMouMeiMuPattern = 740,
+    SuikaMillionOniPattern = 750
+};
+
+} // namespace th105

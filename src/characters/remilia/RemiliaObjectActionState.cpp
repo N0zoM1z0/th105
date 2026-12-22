@@ -5,6 +5,7 @@
 #include <math.h>
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/remilia/RemiliaActions.hpp"
 
 using namespace th105;
 
@@ -171,7 +172,11 @@ void RemiliaObject::update_action() {
         return;
 
     case 811:
-        if (owner_character->current_action != 505 && owner_character->current_action != 506) { retire(); return; }
+        if (owner_character->current_action != RemiliaSkillVampireClaw &&
+            owner_character->current_action != RemiliaSkillVampireClaw + SkillStrong) {
+            retire();
+            return;
+        }
         switch (sequence_index) {
         case 0: if (owner_character->sequence_index == 0) position_relative_to_owner_offsets(0, 0); break;
         case 1: if (owner_character->sequence_index == 1) position_relative_to_owner_offsets(0, 0); break;
@@ -268,8 +273,8 @@ void RemiliaObject::update_action() {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         switch (sequence_index) {
         case 0:
-            if ((owner_character->current_action != 525 &&
-                 owner_character->current_action != 526) ||
+            if ((owner_character->current_action != RemiliaSkillChainGang &&
+                 owner_character->current_action != RemiliaSkillChainGang + SkillStrong) ||
                 owner_character->sequence_index >= 3) {
                 scale_y = scale_x = static_cast<float>(scale_x * D(0.9f));
                 if (color_alpha >= 30) color_alpha -= 30;
@@ -281,7 +286,9 @@ void RemiliaObject::update_action() {
         case 1:
         case 2: {
             if (emit_repeated_effects_for_owner_state(0, 0, 2)) { retire(); return; }
-            if (sequence_time == 1 && (owner_character->current_action == 525 || owner_character->current_action == 526) &&
+            if (sequence_time == 1 &&
+                (owner_character->current_action == RemiliaSkillChainGang ||
+                 owner_character->current_action == RemiliaSkillChainGang + SkillStrong) &&
                 (owner_character->sequence_index == 1 || owner_character->sequence_index == 2)) {
                 work_float_2 = spawn_params[0];
                 float const wanted = -atan2_degrees(
@@ -393,12 +400,12 @@ void RemiliaObject::update_action() {
     case 820:
         switch (sequence_index) {
         case 0:
-            if (owner_character->current_action != 540) { retire(); return; }
+            if (owner_character->current_action != RemiliaSkillDemonLordCradle) { retire(); return; }
             if (owner_character->sequence_index <= 3) position_relative_to_owner_offsets(0, 0);
             else { if (color_alpha <= 20) { retire(); return; } goto fade; }
             break;
         case 1:
-            if (owner_character->current_action != 541) { retire(); return; }
+            if (owner_character->current_action != RemiliaSkillDemonLordCradle + SkillStrong) { retire(); return; }
             if (owner_character->sequence_index <= 3) position_relative_to_owner_offsets(0, 0);
             else { if (color_alpha <= 20) { retire(); return; } goto fade; }
             break;
@@ -442,8 +449,8 @@ void RemiliaObject::update_action() {
 
     case 825:
         if (sequence_index == 0) {
-            if ((owner_character->current_action != 560 &&
-                 owner_character->current_action != 561) ||
+            if ((owner_character->current_action != RemiliaSkillDemonLordArrow &&
+                 owner_character->current_action != RemiliaSkillDemonLordArrow + SkillStrong) ||
                 owner_character->sequence_index != 4) {
                 retire();
                 return;
@@ -481,8 +488,8 @@ void RemiliaObject::update_action() {
             }
             break;
         case 2:
-            if ((owner_character->current_action != 565 &&
-                 owner_character->current_action != 566) ||
+            if ((owner_character->current_action != RemiliaSkillSealingFear &&
+                 owner_character->current_action != RemiliaSkillSealingFear + SkillStrong) ||
                 owner_character->sequence_index != 3) {
                 retire();
                 return;
@@ -576,23 +583,27 @@ void RemiliaObject::update_action() {
         switch (sequence_index) {
         case 0:
             position_relative_to_owner_offsets(0, 0);
-            if (owner_character->current_action != 302 && owner_character->current_action != 322) { retire(); return; }
+            if (owner_character->current_action != FighterAttack6A &&
+                owner_character->current_action != FighterAttackAAAA) {
+                retire();
+                return;
+            }
             if (owner_character->frame_index == 0) { retire(); return; }
             break;
         case 1:
         case 2:
             position_relative_to_owner_offsets(0, 0);
-            if (owner_character->current_action != 321) { retire(); return; }
+            if (owner_character->current_action != FighterAttackAAA) { retire(); return; }
             if (owner_character->frame_index == 0) { retire(); return; }
             break;
         case 3:
             position_relative_to_owner_offsets(0, 0);
-            if (owner_character->current_action != 303) { retire(); return; }
+            if (owner_character->current_action != FighterAttack2A) { retire(); return; }
             if (owner_character->frame_index == 0) { retire(); return; }
             break;
         case 4:
             position_relative_to_owner_offsets(0, 0);
-            if (owner_character->current_action != 308 || owner_character->frame_index == 0) { retire(); return; }
+            if (owner_character->current_action != FighterAirAttack2A || owner_character->frame_index == 0) { retire(); return; }
             break;
         }
         if (owner_character->attack_state.hit_stop != 0) return;
@@ -613,7 +624,7 @@ void RemiliaObject::update_action() {
             work_short_0 = 0;
         }
         if (sequence_index <= 1) {
-            if (owner_character->current_action != 600 || owner_character->sequence_index >= 4) {
+            if (owner_character->current_action != RemiliaSpellRedNightlessCastle || owner_character->sequence_index >= 4) {
                 select_sequence(2);
                 attack_state.remaining_hits = 0;
                 return;
@@ -628,7 +639,7 @@ void RemiliaObject::update_action() {
         switch (sequence_index) {
         case 0:
         case 1:
-            if (owner_character->current_action != 601) { retire(); return; }
+            if (owner_character->current_action != RemiliaSpellHeartBreak) { retire(); return; }
             position_relative_to_owner_offsets(0, 0);
             break;
         case 2: {
@@ -717,7 +728,7 @@ void RemiliaObject::update_action() {
             work_short_0 = 0;
         }
         if (sequence_index <= 1) {
-            if (owner_character->current_action != 603 || owner_character->sequence_index >= 3) {
+            if (owner_character->current_action != RemiliaSpellScarletDevil || owner_character->sequence_index >= 3) {
                 select_sequence(2);
                 attack_state.remaining_hits = 0;
                 return;
@@ -729,7 +740,9 @@ void RemiliaObject::update_action() {
             scale_y = scale_x = static_cast<float>(1.0f - work_float_0);
             work_float_0 *= D(0.85f);
             if (work_short_0 == 0) {
-                if (owner_character->current_action == 603 && owner_character->sequence_index < 3) position_x = owner_character->position_x;
+                if (owner_character->current_action == RemiliaSpellScarletDevil &&
+                    owner_character->sequence_index < 3)
+                    position_x = owner_character->position_x;
                 else work_short_0 = 1;
             }
             if (work_short_0 == 1) {
@@ -761,7 +774,7 @@ void RemiliaObject::update_action() {
         switch (sequence_index) {
         case 0:
         case 1:
-            if (owner_character->current_action != 604) { retire(); return; }
+            if (owner_character->current_action != RemiliaSpellSpearTheGungnir) { retire(); return; }
             position_relative_to_owner_offsets(0, 0);
             break;
         case 2: {
@@ -885,7 +898,7 @@ void RemiliaObject::update_action() {
         case 2:
             scale_y = scale_x = static_cast<float>(1.0f - work_float_0);
             work_float_0 *= D(0.9f);
-            if (owner_character->current_action != 605 || owner_character->sequence_index > 2) { retire(); return; }
+            if (owner_character->current_action != RemiliaSpellDraculaCradle || owner_character->sequence_index > 2) { retire(); return; }
             position_relative_to_owner_offsets(90, 125);
             break;
         }
@@ -921,7 +934,11 @@ void RemiliaObject::update_action() {
         case 2:
             scale_y = scale_x = static_cast<float>(1.0f - work_float_0);
             work_float_0 *= D(0.9f);
-            if (owner_character->current_action != 606 || owner_character->sequence_index != 4) { retire(); return; }
+            if (owner_character->current_action != RemiliaSpellBadLadyScramble ||
+                owner_character->sequence_index != 4) {
+                retire();
+                return;
+            }
             position_relative_to_owner_offsets(90, 25);
             break;
         }
@@ -931,7 +948,7 @@ void RemiliaObject::update_action() {
     case 857: {
         switch (sequence_index) {
         case 0:
-            if (owner_character->current_action != 607 || owner_character->sequence_index >= 2) {
+            if (owner_character->current_action != RemiliaSpellMiserableFate || owner_character->sequence_index >= 2) {
                 scale_y = scale_x = static_cast<float>(scale_x * D(0.9f));
                 if (color_alpha >= 30) color_alpha -= 30;
                 else { retire(); return; }
@@ -942,7 +959,7 @@ void RemiliaObject::update_action() {
         case 1:
         case 2: {
             if (owner_character->attack_state.health <= 0) { retire(); return; }
-            if (sequence_time == 1 && owner_character->current_action == 607 &&
+            if (sequence_time == 1 && owner_character->current_action == RemiliaSpellMiserableFate &&
                 owner_character->sequence_index <= 1 && spawn_params[3] <= 45.0f) {
                 work_float_2 = spawn_params[0];
                 float const wanted = -atan2_degrees(
@@ -1016,14 +1033,14 @@ void RemiliaObject::update_action() {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         switch (sequence_index) {
         case 0:
-            if ((owner_character->current_action != 710 && owner_character->current_action != 711) ||
-                (owner_character->current_action == 710 && owner_character->sequence_index >= 2) ||
+            if ((owner_character->current_action != RemiliaMiserableFatePattern && owner_character->current_action != 711) ||
+                (owner_character->current_action == RemiliaMiserableFatePattern && owner_character->sequence_index >= 2) ||
                 (owner_character->current_action == 711 && owner_character->sequence_index >= 3)) {
                 scale_y = scale_x = static_cast<float>(scale_x * D(0.9f));
                 if (color_alpha >= 30) color_alpha -= 30;
                 else { retire(); return; }
             } else {
-                if (owner_character->current_action == 710) position_relative_to_owner_offsets(20, 100);
+                if (owner_character->current_action == RemiliaMiserableFatePattern) position_relative_to_owner_offsets(20, 100);
                 if (owner_character->current_action == 711) position_relative_to_owner_offsets(0, 200);
             }
             break;
@@ -1031,7 +1048,7 @@ void RemiliaObject::update_action() {
         case 2: {
             if (owner_character->attack_state.health <= 0) { retire(); return; }
             if (sequence_time == 1 &&
-                ((owner_character->current_action == 710 && owner_character->sequence_index <= 1) ||
+                ((owner_character->current_action == RemiliaMiserableFatePattern && owner_character->sequence_index <= 1) ||
                  (owner_character->current_action == 711 && owner_character->sequence_index <= 2))) {
                 work_float_2 = spawn_params[0];
                 float const wanted = -atan2_degrees(
@@ -1133,7 +1150,11 @@ void RemiliaObject::update_action() {
             }
             break;
         case 2:
-            if (owner_character->current_action != 720 || owner_character->sequence_index != 3) { retire(); return; }
+            if (owner_character->current_action != RemiliaBombardNightPatternA ||
+                owner_character->sequence_index != 3) {
+                retire();
+                return;
+            }
             position_x = owner_character->velocity_x * facing + owner_character->position_x;
             position_y = owner_character->velocity_y + owner_character->position_y;
             break;
@@ -1192,7 +1213,7 @@ void RemiliaObject::update_action() {
             break;
         case 6:
             rotation_z += 3.0;
-            if (owner_character->current_action != 720 || owner_character->sequence_index >= 4) work_short_0 = 1;
+            if (owner_character->current_action != RemiliaBombardNightPatternA || owner_character->sequence_index >= 4) work_short_0 = 1;
             if (work_short_0 == 0) {
                 if (color_alpha < 250) color_alpha += 5;
                 else color_alpha = 255;
@@ -1236,7 +1257,11 @@ void RemiliaObject::update_action() {
             }
             break;
         case 9:
-            if (owner_character->current_action != 721 || owner_character->sequence_index != 4) { retire(); return; }
+            if (owner_character->current_action != RemiliaBombardNightPatternB ||
+                owner_character->sequence_index != 4) {
+                retire();
+                return;
+            }
             position_x = owner_character->velocity_x * facing + owner_character->position_x;
             position_y = owner_character->velocity_y + owner_character->position_y;
             break;
@@ -1479,15 +1504,19 @@ void RemiliaObject::update_action() {
     case 990:
         position_x = owner_character->position_x - facing * 82;
         position_y = owner_character->position_y + 132.0;
-        if (owner_character->current_action != 600 || owner_character->sequence_index != 1) { retire(); return; }
+        if (owner_character->current_action != RemiliaSpellRedNightlessCastle || owner_character->sequence_index != 1) { retire(); return; }
         if (advance_frame_and_dispatch()) retire();
         return;
 
     case 998:
         if (sequence_index == 0) {
-            if (owner_character->current_action > FighterCrouchingGuardFirst - 1 && owner_character->current_action < FighterAirGuard) position_relative_to_owner_offsets(55, 55);
-            if (owner_character->current_action > FighterHitReactionLast && owner_character->current_action < FighterCrouchingGuardFirst) position_relative_to_owner_offsets(35, 95);
-            if (owner_character->current_action == 158) position_relative_to_owner_offsets(85, 90);
+            if (owner_character->current_action > FighterCrouchingGuardFirst - 1 &&
+                owner_character->current_action < FighterAirGuard)
+                position_relative_to_owner_offsets(55, 55);
+            if (owner_character->current_action > FighterHitReactionLast &&
+                owner_character->current_action < FighterCrouchingGuardFirst)
+                position_relative_to_owner_offsets(35, 95);
+            if (owner_character->current_action == FighterAirGuard) position_relative_to_owner_offsets(85, 90);
         }
         if (advance_frame_and_dispatch()) {
             retire();

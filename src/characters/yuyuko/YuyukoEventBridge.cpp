@@ -3,6 +3,7 @@
 #include "battle/BattleCamera.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/yuyuko/YuyukoActions.hpp"
 
 using namespace th105;
 
@@ -45,7 +46,7 @@ unsigned char Yuyuko::handle_character_event(int event_code)
         result = 0;
         break;
     case 6:
-        set_action(790); select_sequence(2);
+        set_action(FighterStoryHighLeap); select_sequence(2);
         position_x = 480.0f; position_y = 800.0f;
         velocity_x = 0.0f; velocity_y = 0.0f;
         acceleration_y = 0.25f;
@@ -64,7 +65,7 @@ unsigned char Yuyuko::handle_character_event(int event_code)
         break;
     }
     case 9:
-        set_action(795);
+        set_action(FighterStoryEntranceLeap);
         position_x = 70.0f; position_y = 240.0f;
         zero_velocity_acceleration();
         velocity_x = 15.0f; velocity_y = 0.0f;
@@ -87,7 +88,7 @@ unsigned char Yuyuko::handle_character_event(int event_code)
     case 106:
     case 111:
     case 121:
-        result = current_action != 700;
+        result = current_action != FighterStoryIdle;
         break;
     case 103:
         announce_weather(WEATHER_SNOW);
@@ -101,12 +102,12 @@ unsigned char Yuyuko::handle_character_event(int event_code)
         position_y = 960.0f;
         position_x = other->position_x + 250 * static_cast<signed char>(other->facing);
         facing = static_cast<signed char>(-other->facing);
-        set_action(795);
+        set_action(FighterStoryEntranceLeap);
         result = 0;
         break;
     }
     case 110:
-        set_action(796);
+        set_action(FighterStoryReturnRight);
         result = 0;
         break;
     case 113:
@@ -114,7 +115,7 @@ unsigned char Yuyuko::handle_character_event(int event_code)
         result = 0;
         break;
     case 120:
-        set_action(796);
+        set_action(FighterStoryReturnRight);
         position_x = 100.0f;
         facing = 1;
         position_y = 0.0f;

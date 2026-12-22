@@ -2,6 +2,7 @@
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/youmu/YoumuActions.hpp"
 
 using namespace th105;
 
@@ -111,7 +112,7 @@ void Youmu::update_action()
         {
             if (current_action <= 699)
             {
-                if (current_action == 602 || current_action == 605)
+                if (current_action == YoumuSpellYuumeiNoKurin || current_action == YoumuSpellYuumeiGumonji)
                 {
                     if (!sequence_index)
                         phantom_mimic_ticks = 0;
@@ -130,38 +131,38 @@ void Youmu::update_action()
     if (attack_state.hit_stop || attack_state.opponent->time_stop) return;
     switch (current_action)
     {
-    case 0:
+    case FighterStand:
         resolve_stage_surface_landing_transition();
         if (velocity_x == 0.0f) carry_dash_momentum = 0;
         if (!carry_dash_momentum) zero_velocity_acceleration();
         else opening_brake(0.5, true);
         break;
-    case 1:
+    case FighterCrouchDown:
         resolve_stage_surface_landing_transition();
         if (!carry_dash_momentum) zero_velocity_acceleration();
         else opening_brake(0.5, true);
-        if (advance_frame_and_dispatch() && frame_index == 0) set_action(2);
+        if (advance_frame_and_dispatch() && frame_index == 0) set_action(FighterCrouch);
         return;
-    case 2:
+    case FighterCrouch:
         resolve_stage_surface_landing_transition();
         if (!carry_dash_momentum) zero_velocity_acceleration();
         else opening_brake(0.5, true);
         break;
-    case 3:
+    case FighterStandUp:
         resolve_stage_surface_landing_transition();
         if (!carry_dash_momentum) zero_velocity_acceleration();
         else opening_brake(0.5, true);
-        if (advance_frame_and_dispatch() && frame_index == 0) set_action(0);
+        if (advance_frame_and_dispatch() && frame_index == 0) set_action(FighterStand);
         return;
-    case 4:
+    case FighterWalkForward:
         resolve_stage_surface_landing_transition();
         velocity_x = 4.0;
         break;
-    case 5:
+    case FighterWalkBackward:
         resolve_stage_surface_landing_transition();
         velocity_x = -4.0;
         break;
-    case 6:
+    case FighterNeutralJump:
         if ( !sequence_index )
         {
             resolve_stage_surface_landing_transition();
@@ -173,7 +174,7 @@ void Youmu::update_action()
             velocity_y = velocity_y - acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
-                set_action(10);
+                set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 return;
@@ -187,7 +188,7 @@ void Youmu::update_action()
         acceleration_y = 0.8f;
         carry_dash_momentum = 0;
         return;
-    case 7:
+    case FighterForwardJump:
         if ( !sequence_index )
         {
             resolve_stage_surface_landing_transition();
@@ -199,7 +200,7 @@ void Youmu::update_action()
             velocity_y = velocity_y - acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
-                set_action(10);
+                set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 return;
@@ -213,7 +214,7 @@ void Youmu::update_action()
         acceleration_y = 0.8f;
         carry_dash_momentum = 0;
         return;
-    case 8:
+    case FighterBackwardJump:
         if ( !sequence_index )
         {
             resolve_stage_surface_landing_transition();
@@ -225,7 +226,7 @@ void Youmu::update_action()
             velocity_y = velocity_y - acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
-                set_action(10);
+                set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 return;
@@ -239,30 +240,30 @@ void Youmu::update_action()
         acceleration_y = 0.8f;
         carry_dash_momentum = 0;
         return;
-    case 9:
+    case FighterFall:
         if ( !acceleration_y )
             acceleration_y = 0.60000002;
         velocity_y = velocity_y - acceleration_y;
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-            set_action(10);
+            set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
         break;
-    case 10:
+    case FighterLand:
         resolve_stage_surface_landing_transition();
         zero_velocity_acceleration();
         if ( advance_frame_and_dispatch() )
         {
             if ( !input_vertical )
-                set_action(0);
+                set_action(FighterStand);
             else
-                set_action(2);
+                set_action(FighterCrouch);
         }
         return;
-    case 197:
+    case FighterGetUpForward:
         if ( !sequence_index || sequence_index == 3 )
             resolve_stage_surface_landing_transition();
         if ( sequence_index < 3 )
@@ -280,14 +281,14 @@ void Youmu::update_action()
             goto action197_frame_events;
         if ( fighter_category == FighterCategoryStoryOpponent )
         {
-            set_action(700);
+            set_action(FighterStoryIdle);
             melee_invulnerable_time = 3;
             bullet_invulnerable_time = 3;
             return;
         }
-        set_action(0);
+        set_action(FighterStand);
         if ( input_vertical > 0 )
-            set_action(1);
+            set_action(FighterCrouchDown);
     action197_frame_events:
         if ( sequence_index == 3 && frame_index == 2 && !frame_timer )
         {
@@ -307,7 +308,7 @@ void Youmu::update_action()
         velocity_x = 13.5f;
         acceleration_y = 0.5;
         return;
-    case 198:
+    case FighterGetUpBack:
         if ( !sequence_index || sequence_index == 3 )
             resolve_stage_surface_landing_transition();
         if ( sequence_index < 3 )
@@ -325,16 +326,16 @@ void Youmu::update_action()
             goto action198_frame_events;
         if ( fighter_category == FighterCategoryStoryOpponent )
         {
-            set_action(700);
+            set_action(FighterStoryIdle);
             melee_invulnerable_time = 3;
             bullet_invulnerable_time = 3;
             return;
         }
         else
         {
-            set_action(0);
+            set_action(FighterStand);
             if ( input_vertical > 0 )
-                set_action(1);
+                set_action(FighterCrouchDown);
         action198_frame_events:
             if ( sequence_index == 3 && frame_index == 2 && !frame_timer )
             {
@@ -351,21 +352,21 @@ void Youmu::update_action()
             }
         }
         return;
-    case 199:
+    case FighterGetUp:
         resolve_stage_surface_landing_transition();
         if ( !advance_frame_and_dispatch() )
             goto action199_frame_events;
         if ( fighter_category == FighterCategoryStoryOpponent )
         {
-            set_action(700);
+            set_action(FighterStoryIdle);
             melee_invulnerable_time = 3;
             bullet_invulnerable_time = 3;
         }
         else
         {
-            set_action(0);
+            set_action(FighterStand);
             if ( input_vertical > 0 )
-                set_action(1);
+                set_action(FighterCrouchDown);
         action199_frame_events:
             if ( !sequence_index && frame_index == 6 && !frame_timer )
             {
@@ -376,7 +377,7 @@ void Youmu::update_action()
             }
         }
         return;
-    case 200:
+    case FighterGroundDashForward:
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
         configure_render_history(3, 4, 16776960);
@@ -395,15 +396,15 @@ void Youmu::update_action()
         if ( input_vertical < 0 )
         {
             if ( input_horizontal * facing > 0 )
-                set_action(212);
+                set_action(FighterDashHighJumpForward);
             else
-                set_action(211);
+                set_action(FighterDashHighJump);
             return;
         }
         ++work_short_0;
         if ((input_horizontal * facing <= 0 && work_short_0 > 5) || work_short_0 > 60)
         {
-            set_action(204);
+            set_action(FighterGroundDashForwardBrake);
             return;
         }
     action200_dash_events:
@@ -415,7 +416,7 @@ void Youmu::update_action()
             dispatch_indexed_event_member(0x1Fu);
         }
         return;
-    case 201:
+    case FighterGroundDashBack:
         resolve_stage_surface_landing_transition();
         velocity_x = velocity_x + 1.75;
         if ( velocity_x > 0.0 )
@@ -429,7 +430,7 @@ void Youmu::update_action()
         }
         if ( advance_frame_and_dispatch() )
         {
-            set_action(0);
+            set_action(FighterStand);
             velocity_x = 0.0;
             return;
         }
@@ -441,13 +442,13 @@ void Youmu::update_action()
             dispatch_indexed_event_member(0x1Fu);
         }
         return;
-    case 202:
+    case FighterAirDashForward:
         velocity_y = velocity_y - acceleration_y;
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
-            set_action(10);
+            set_action(FighterLand);
             return;
         }
         if ( (sequence_index == 1 || sequence_index == 2) && !(sequence_time % 5) )
@@ -474,13 +475,13 @@ void Youmu::update_action()
             face_opponent_and_flip_horizontal_velocity();
         }
         return;
-    case 203:
+    case FighterAirDashBack:
         velocity_y = velocity_y - acceleration_y;
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
-            set_action(10);
+            set_action(FighterLand);
             return;
         }
         if ( sequence_index < 3 && !(sequence_time % 5) )
@@ -510,7 +511,7 @@ void Youmu::update_action()
             }
         }
         return;
-    case 204:
+    case FighterGroundDashForwardBrake:
         resolve_stage_surface_landing_transition();
         velocity_x = velocity_x - 0.75;
         if ( velocity_x < 0.0 )
@@ -520,16 +521,16 @@ void Youmu::update_action()
         }
         if ( advance_frame_and_dispatch() )
         {
-            set_action(0);
+            set_action(FighterStand);
             carry_dash_momentum = 0;
         }
         return;
-    case 208:
+    case FighterHighJumpNeutral:
         if ( !sequence_index )
             resolve_stage_surface_landing_transition();
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-            set_action(10);
+            set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
@@ -558,12 +559,12 @@ void Youmu::update_action()
         carry_dash_momentum = 0;
         emit_effect(63, position_x, position_y, facing, 1);
         return;
-    case 209:
+    case FighterHighJumpForward:
         if ( !sequence_index )
             resolve_stage_surface_landing_transition();
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-            set_action(10);
+            set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
@@ -592,12 +593,12 @@ void Youmu::update_action()
         carry_dash_momentum = 0;
         emit_effect(63, position_x, position_y, facing, 1);
         return;
-    case 210:
+    case FighterHighJumpBack:
         if ( !sequence_index )
             resolve_stage_surface_landing_transition();
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-            set_action(10);
+            set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
@@ -630,12 +631,12 @@ void Youmu::update_action()
                 return;
             }
         }
-    case 211:
+    case FighterDashHighJump:
         if ( !sequence_index )
             resolve_stage_surface_landing_transition();
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-            set_action(10);
+            set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
@@ -668,13 +669,13 @@ void Youmu::update_action()
                 return;
             }
         }
-    case 212:
-    case 221:
+    case FighterDashHighJumpForward:
+    case FighterBorderEscapeJumpForward:
         if ( !sequence_index )
             resolve_stage_surface_landing_transition();
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-            set_action(10);
+            set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
@@ -705,13 +706,13 @@ void Youmu::update_action()
             emit_effect(63, position_x, position_y, facing, 1);
             return;
         }
-    case 214: {
-            if (advance_frame_and_dispatch()) { set_action(9); return; }
+    case FighterFlight: {
+            if (advance_frame_and_dispatch()) { set_action(FighterFall); return; }
             if (!sequence_time) {
                 if (!frame_timer && !frame_index && sequence_index == 1)
                     dispatch_indexed_event_member(31);
                 if (sequence_entry(6)) {
-                    set_action(9); return;
+                    set_action(FighterFall); return;
                 }
             }
             if (input_vertical > 0) {
@@ -801,15 +802,15 @@ void Youmu::update_action()
                 velocity_y = 0.0f;
                 if (sequence_index < 5) {
                     reset_transform();
-                    set_action(215);
+                    set_action(FighterFlightLanding);
                 } else {
-                    set_action(10);
+                    set_action(FighterLand);
                     zero_velocity_acceleration();
                 }
             }
             return;
         }
-    case 215:
+    case FighterFlightLanding:
         resolve_stage_surface_landing_transition();
         if ( velocity_x > 0.0 )
         {
@@ -824,14 +825,14 @@ void Youmu::update_action()
                 velocity_x = 0.0;
         }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         return;
-    case 220:
+    case FighterBorderEscapeJump:
         if ( !sequence_index )
             resolve_stage_surface_landing_transition();
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-            set_action(10);
+            set_action(FighterLand);
             {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -858,12 +859,12 @@ void Youmu::update_action()
             emit_effect(63, position_x, position_y, facing, 1);
         }
         return;
-    case 222:
+    case FighterBorderEscapeJumpBack:
         if ( !sequence_index )
             resolve_stage_surface_landing_transition();
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-            set_action(10);
+            set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
@@ -896,7 +897,7 @@ void Youmu::update_action()
                 return;
             }
         }
-    case 223:
+    case FighterGroundBorderEscapeForward:
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
         advance_frame_and_dispatch();
@@ -916,7 +917,7 @@ void Youmu::update_action()
                 && work_short_0 > 15)
                 || work_short_0 > 60 )
             {
-                set_action(204);
+                set_action(FighterGroundDashForwardBrake);
                 return;
             }
         }
@@ -928,7 +929,7 @@ void Youmu::update_action()
             dispatch_indexed_event_member(0x1Fu);
         }
         return;
-    case 224:
+    case FighterGroundBorderEscapeBack:
         if ( !sequence_index || sequence_index == 3 )
         {
             resolve_stage_surface_landing_transition();
@@ -958,7 +959,7 @@ void Youmu::update_action()
         }
         else if ( advance_frame_and_dispatch() )
         {
-            set_action(0);
+            set_action(FighterStand);
             velocity_x = 0.0;
         }
         else if ( sequence_entry(1) )
@@ -971,13 +972,13 @@ void Youmu::update_action()
             dispatch_indexed_event_member(0x1Fu);
         }
         return;
-    case 226:
+    case FighterAirBorderEscapeForward:
         velocity_y = velocity_y - acceleration_y;
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
-            set_action(10);
+            set_action(FighterLand);
             return;
         }
         else
@@ -992,7 +993,7 @@ void Youmu::update_action()
                     1);
             }
             if ( advance_frame_and_dispatch() )
-                set_action(9);
+                set_action(FighterFall);
             if ( !sequence_index && !frame_timer && frame_index == 1 )
             {
                 work_short_0 = 0;
@@ -1009,7 +1010,7 @@ void Youmu::update_action()
             }
         }
         return;
-    case 225:
+    case FighterAirBorderEscapeBack:
         velocity_y = velocity_y - acceleration_y;
         if ( !(unsigned char)has_crossed_stage_surface_while_descending() )
         {
@@ -1023,7 +1024,7 @@ void Youmu::update_action()
                     1);
             }
             if ( advance_frame_and_dispatch() )
-                set_action(9);
+                set_action(FighterFall);
             if ( !sequence_time )
             {
                 if ( !frame_timer && !frame_index && sequence_index == 1 )
@@ -1046,10 +1047,10 @@ void Youmu::update_action()
         {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
-            set_action(10);
+            set_action(FighterLand);
             return;
         }
-    case 300:
+    case FighterAttackA:
         resolve_stage_surface_landing_transition();
         if ( !(unsigned char)try_directional_high_jump(0) )
         {
@@ -1063,7 +1064,7 @@ void Youmu::update_action()
                 }
             }
             if ( advance_frame_and_dispatch() )
-                set_action(0);
+                set_action(FighterStand);
             if ( !frame_timer && frame_index == 2 )
             {
                 dispatch_indexed_event_member(0x1Cu);
@@ -1072,7 +1073,7 @@ void Youmu::update_action()
         }
         return;
 
-    case 301:
+    case FighterAttackFarA:
         resolve_stage_surface_landing_transition();
         if ( (unsigned char)try_directional_high_jump(0) )
             return;
@@ -1095,7 +1096,7 @@ void Youmu::update_action()
                 velocity_x = 0.0;
         }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( !frame_timer && frame_index == 4 )
             velocity_x = 5.0;
         if ( !frame_timer && frame_index == 3 )
@@ -1110,7 +1111,7 @@ void Youmu::update_action()
         if ( velocity_x < 0.0 )
             velocity_x = 0.0;
         return;
-    case 302:
+    case FighterAttack6A:
         resolve_stage_surface_landing_transition();
         if ( (unsigned char)try_directional_high_jump(1) )
             return;
@@ -1125,8 +1126,8 @@ void Youmu::update_action()
                 carry_dash_momentum = 0;
             }
         }
-        if (advance_frame_and_dispatch()) { set_action(0); return; }
-        if (sequence_entry(1)) { set_action(0); return; }
+        if (advance_frame_and_dispatch()) { set_action(FighterStand); return; }
+        if (sequence_entry(1)) { set_action(FighterStand); return; }
         if ( !sequence_index )
         {
             if ( !frame_timer && frame_index == 4 )
@@ -1188,7 +1189,7 @@ void Youmu::update_action()
                 velocity_x = 0.0;
         }
         return;
-    case 303:
+    case FighterAttack2A:
         resolve_stage_surface_landing_transition();
         if ( !(unsigned char)try_directional_high_jump(0) )
         {
@@ -1202,12 +1203,12 @@ void Youmu::update_action()
                 }
             }
             if ( advance_frame_and_dispatch() )
-                set_action(2);
+                set_action(FighterCrouch);
             if ( !frame_timer && frame_index == 1 )
                 dispatch_indexed_event_member(0x1Cu);
         }
         return;
-    case 304:
+    case FighterAttack3A:
         resolve_stage_surface_landing_transition();
         if ( (unsigned char)try_directional_high_jump(1) )
             return;
@@ -1224,12 +1225,12 @@ void Youmu::update_action()
         }
         if ( advance_frame_and_dispatch() )
         {
-            set_action(0);
+            set_action(FighterStand);
             return;
         }
         if ( sequence_entry(1) )
         {
-            set_action(0);
+            set_action(FighterStand);
             return;
         }
         if ( !sequence_index )
@@ -1296,7 +1297,7 @@ void Youmu::update_action()
                 velocity_x = 0.0;
         }
         return;
-    case 305:
+    case FighterDashAttackA:
         resolve_stage_surface_landing_transition();
         if ( (unsigned char)try_directional_high_jump(1) )
             return;
@@ -1311,11 +1312,11 @@ void Youmu::update_action()
             carry_dash_momentum = 0;
         }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( sequence_entry(1) )
         {
             {
-                set_action(0);
+                set_action(FighterStand);
                 return;
             }
         }
@@ -1346,21 +1347,21 @@ void Youmu::update_action()
             }
         }
         return;
-    case 306:
+    case FighterAirAttackA:
         velocity_y = velocity_y - acceleration_y;
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-            set_action(10);
+            set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
         if ( advance_frame_and_dispatch() )
-            set_action(9);
+            set_action(FighterFall);
         if ( !frame_timer && frame_index == 3 )
             dispatch_indexed_event_member(0x1Bu);
         return;
-    case 307:
+    case FighterAirAttack6A:
         if ( sequence_index == 1 )
         {
             resolve_stage_surface_landing_transition();
@@ -1372,10 +1373,10 @@ void Youmu::update_action()
             || (velocity_y = velocity_y - acceleration_y, !(unsigned char)has_crossed_stage_surface_while_descending()) )
         {
             if ( advance_frame_and_dispatch() )
-                set_action(0);
+                set_action(FighterStand);
             if ( sequence_entry(1) )
             {
-                set_action(9);
+                set_action(FighterFall);
             }
             if ( !sequence_index )
             {
@@ -1407,13 +1408,13 @@ void Youmu::update_action()
             velocity_x = velocity_x * 0.5;
         }
         return;
-    case 308:
+    case FighterAirAttack2A:
         if ( !sequence_index )
         {
             velocity_y = velocity_y - acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
-                set_action(10);
+                set_action(FighterLand);
                 {
                     position_y = stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
@@ -1431,7 +1432,7 @@ void Youmu::update_action()
             }
         }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( !sequence_index && !frame_timer && frame_index == 4 )
         {
             dispatch_indexed_event_member(0x1Du);
@@ -1439,17 +1440,17 @@ void Youmu::update_action()
             velocity_x = 0.0;
         }
         return;
-    case 309:
+    case FighterAirAttack8A:
         velocity_y = velocity_y - acceleration_y;
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-            set_action(10);
+            set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
         if ( advance_frame_and_dispatch() )
-            set_action(9);
+            set_action(FighterFall);
         if ( !frame_timer && frame_index == 3 )
         {
             dispatch_indexed_event_member(0x1Du);
@@ -1459,7 +1460,7 @@ void Youmu::update_action()
         }
         if ( sequence_index == 1 && sequence_time >= 15 )
         {
-            set_action(9);
+            set_action(FighterFall);
             return;
         }
         return;
@@ -1513,13 +1514,13 @@ void Youmu::update_action()
             {
                 velocity_y = 0.0;
                 position_y = stage_surface_height_at_x(this);
-                set_action(9);
+                set_action(FighterFall);
                 return;
             }
         }
         if ( advance_frame_and_dispatch() )
         {
-            set_action(9);
+            set_action(FighterFall);
             return;
         }
         return;
@@ -1537,7 +1538,7 @@ void Youmu::update_action()
             }
         }
         if ( advance_frame_and_dispatch() )
-            set_action(2);
+            set_action(FighterCrouch);
         if ( !frame_timer && frame_index == 2 )
         {
             dispatch_indexed_event_member(0x1Du);
@@ -1550,7 +1551,7 @@ void Youmu::update_action()
                 velocity_x = 0.0;
         }
         return;
-    case 320:
+    case FighterAttackAA:
         resolve_stage_surface_landing_transition();
         if ( (unsigned char)try_directional_high_jump(0) )
             return;
@@ -1561,14 +1562,14 @@ void Youmu::update_action()
                 velocity_x = 0.0;
         }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( !frame_timer && frame_index == 2 )
         {
             dispatch_indexed_event_member(0x1Cu);
             carry_dash_momentum = 0;
         }
         return;
-    case 321:
+    case FighterAttackAAA:
         resolve_stage_surface_landing_transition();
         if ( !(unsigned char)try_directional_high_jump(1) )
         {
@@ -1579,7 +1580,7 @@ void Youmu::update_action()
                     velocity_x = 0.0;
             }
             if ( advance_frame_and_dispatch() )
-                set_action(0);
+                set_action(FighterStand);
             if ( !frame_timer && frame_index == 3 )
             {
                 dispatch_indexed_event_member(0x1Cu);
@@ -1588,7 +1589,7 @@ void Youmu::update_action()
             }
         }
         return;
-    case 322:
+    case FighterAttackAAAA:
         resolve_stage_surface_landing_transition();
         if ( !(unsigned char)try_directional_high_jump(1) )
         {
@@ -1599,7 +1600,7 @@ void Youmu::update_action()
                     velocity_x = 0.0;
             }
             if ( advance_frame_and_dispatch() )
-                set_action(0);
+                set_action(FighterStand);
             if ( !frame_timer )
             {
                 if ( frame_index == 5 )
@@ -1623,7 +1624,7 @@ void Youmu::update_action()
                 velocity_x = 0.0;
         }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( frame_timer )
             return;
         if ( frame_index == 3 )
@@ -1633,19 +1634,19 @@ void Youmu::update_action()
         dispatch_indexed_event_member(0x1Du);
         carry_dash_momentum = 0;
         return;
-    case 400:
+    case FighterShotB:
         resolve_stage_surface_landing_transition();
         if ( sequence_index < 2 && !input_b )
             work_flag_0 = 0;
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( sequence_time )
             goto action400_fire;
         if ( frame_timer )
             return;
         if ( !frame_index && sequence_index == 1 )
         {
-            set_action(0);
+            set_action(FighterStand);
             return;
         }
     action400_fire:
@@ -1661,19 +1662,19 @@ void Youmu::update_action()
             spawn_owned_object_via_manager(800, (position_x - 80 * facing), position_y + 210.0, facing, 1, fourth_object800_params, 5);
         }
         return;
-    case 401:
+    case FighterShot6B:
         resolve_stage_surface_landing_transition();
         if ( sequence_index < 2 && !input_b )
             work_flag_0 = 0;
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( sequence_time )
             goto action401_fire;
         if ( frame_timer )
             return;
         if ( !frame_index && sequence_index == 1 )
         {
-            set_action(0);
+            set_action(FighterStand);
             return;
         }
     action401_fire:
@@ -1689,19 +1690,19 @@ void Youmu::update_action()
             spawn_owned_object_via_manager(800, (position_x - 150 * facing), position_y + 25.0, facing, 1, object800_params, 5);
         }
         return;
-    case 402:
+    case FighterShot2B:
         resolve_stage_surface_landing_transition();
         if ( sequence_index < 2 && !input_b )
             work_flag_0 = 0;
         if ( advance_frame_and_dispatch() )
-            set_action(2);
+            set_action(FighterCrouch);
         if ( sequence_time )
             goto action402_fire;
         if ( frame_timer )
             return;
         if ( !frame_index && sequence_index == 1 )
         {
-            set_action(0);
+            set_action(FighterStand);
             return;
         }
     action402_fire:
@@ -1717,7 +1718,7 @@ void Youmu::update_action()
             spawn_owned_object_via_manager(800, position_x + 170 * facing, position_y + 25.0, facing, 1, second_object800_params, 5);
         }
         return;
-    case 404:
+    case FighterAirShotB:
         if ( sequence_index == 1 )
             resolve_stage_surface_landing_transition();
         if ( !sequence_index )
@@ -1733,11 +1734,11 @@ void Youmu::update_action()
             }
         }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( sequence_entry(1) )
         {
             {
-                set_action(9);
+                set_action(FighterFall);
                 return;
             }
         }
@@ -1753,7 +1754,7 @@ void Youmu::update_action()
             spawn_owned_object_via_manager(800, (position_x - 45 * facing), position_y + 225.0, facing, 1, third_object800_params, 5);
         }
         return;
-    case 406:
+    case FighterAirShot2B:
         if ( sequence_index == 1 )
             resolve_stage_surface_landing_transition();
         if ( !sequence_index )
@@ -1771,11 +1772,11 @@ void Youmu::update_action()
             }
         }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( sequence_entry(1) )
         {
             {
-                set_action(9);
+                set_action(FighterFall);
                 return;
             }
         }
@@ -1791,13 +1792,13 @@ void Youmu::update_action()
             spawn_owned_object_via_manager(800, (position_x - 45 * facing), position_y + 225.0, facing, 1, fifth_object800_params, 5);
         }
         return;
-    case 408:
+    case FighterDashShotB:
         resolve_stage_surface_landing_transition();
         velocity_x = velocity_x - 0.75;
         if ( velocity_x < 0.0 )
             velocity_x = 0.0;
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( !frame_timer )
         {
             if ( frame_index == 4 )
@@ -1806,25 +1807,25 @@ void Youmu::update_action()
                 dispatch_indexed_event_member(0x1Du);
         }
         return;
-    case 409:
+    case FighterAirShot4B:
         velocity_y = velocity_y - acceleration_y;
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-            set_action(10);
+            set_action(FighterLand);
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             return;
         }
         if ( !advance_frame_and_dispatch() )
             return;
-        set_action(9);
+        set_action(FighterFall);
         return;
-    case 410:
+    case FighterShotC:
         resolve_stage_surface_landing_transition();
         if ( sequence_index == 2 && sequence_time >= 24 )
         { next_sequence_block(); return; }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( sequence_entry(1) )
         {
             charge_card_gauge(50);
@@ -1833,12 +1834,12 @@ void Youmu::update_action()
             consume_spirit(200, 60);
         }
         return;
-    case 411:
+    case FighterShot6C:
         resolve_stage_surface_landing_transition();
         if ( sequence_index == 1 && sequence_time >= 15 )
         { next_sequence_block(); return; }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( !sequence_index && !frame_timer && frame_index == 5 )
         {
             charge_card_gauge(50);
@@ -1847,10 +1848,10 @@ void Youmu::update_action()
             consume_spirit(200, 60);
         }
         return;
-    case 412:
+    case FighterShot2C:
         resolve_stage_surface_landing_transition();
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( !sequence_index && !frame_timer && frame_index == 5 )
         {
             charge_card_gauge(50);
@@ -1859,7 +1860,7 @@ void Youmu::update_action()
             consume_spirit(200, 60);
         }
         return;
-    case 414:
+    case FighterAirShotC:
         if ( sequence_index == 4 )
             resolve_stage_surface_landing_transition();
         if ( sequence_index < 4 )
@@ -1877,7 +1878,7 @@ void Youmu::update_action()
         if ( sequence_index < 2 && !input_c )
             work_flag_0 = 0;
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( sequence_entry(1) )
         {
             charge_card_gauge(50);
@@ -1896,10 +1897,10 @@ void Youmu::update_action()
             return;
         }
         {
-            set_action(9);
+            set_action(FighterFall);
             return;
         }
-    case 415:
+    case FighterAirShot6C:
         if ( sequence_index == 3 )
             resolve_stage_surface_landing_transition();
         if ( sequence_index == 1 && sequence_time >= 15 )
@@ -1924,7 +1925,7 @@ void Youmu::update_action()
         if ( sequence_index < 2 && !input_c )
             work_flag_0 = 0;
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( !sequence_index && !frame_timer && frame_index == 4 )
         {
             charge_card_gauge(50);
@@ -1940,10 +1941,10 @@ void Youmu::update_action()
             return;
         }
         {
-            set_action(9);
+            set_action(FighterFall);
             return;
         }
-    case 416:
+    case FighterAirShot2C:
         if ( sequence_index == 4 )
             resolve_stage_surface_landing_transition();
         if ( sequence_index < 4 )
@@ -1961,7 +1962,7 @@ void Youmu::update_action()
         if ( sequence_index < 2 && !input_c )
             work_flag_0 = 0;
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( sequence_entry(1) )
         {
             charge_card_gauge(50);
@@ -1972,7 +1973,7 @@ void Youmu::update_action()
         elapsed_time = sequence_time;
         if ( !elapsed_time && !frame_timer && !frame_index && sequence_index == 4 )
         {
-            set_action(9);
+            set_action(FighterFall);
             return;
         }
         if ( sequence_index == 2 && elapsed_time >= 24 )
@@ -1981,7 +1982,7 @@ void Youmu::update_action()
             acceleration_y = 0.60000002;
         }
         return;
-    case 418:
+    case FighterDashShotC:
         resolve_stage_surface_landing_transition();
         if ( frame_index >= 8 )
         {
@@ -1990,15 +1991,15 @@ void Youmu::update_action()
                 velocity_x = 0.0;
         }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( !frame_timer && frame_index == 6 )
         dispatch_indexed_event_member(0x1Du);
         return;
-    case 500:
+    case YoumuSkillHanshaGekaiZan:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( frame_timer || frame_index != 3 )
             return;
         single_param = 0.0;
@@ -2013,11 +2014,11 @@ void Youmu::update_action()
         consume_spirit(200, 120);
         charge_card_gauge(50);
         return;
-    case 501:
+    case YoumuSkillHanshaGekaiZan + SkillStrong:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( frame_timer || frame_index != 3 )
             return;
         second_single_param = 0.0;
@@ -2032,11 +2033,11 @@ void Youmu::update_action()
         consume_spirit(200, 120);
         charge_card_gauge(50);
         return;
-    case 505:
+    case YoumuSkillKekkaFuzaZan:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 4;
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( frame_timer || frame_index != 6 )
             return;
         object815_params[0] = 15.0;
@@ -2055,11 +2056,11 @@ void Youmu::update_action()
         consume_spirit(200, 120);
         charge_card_gauge(50);
         return;
-    case 506:
+    case YoumuSkillKekkaFuzaZan + SkillStrong:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 4;
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( frame_timer || frame_index != 6 )
             return;
         second_object815_params[0] = 25.0;
@@ -2099,14 +2100,14 @@ void Youmu::update_action()
         if ( sequence_index == 1 && sequence_time >= 16 || sequence_index == 2 && sequence_time >= 16 )
         { next_sequence_block(); return; }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( sequence_entry(4) )
         {
-            set_action(0);
+            set_action(FighterStand);
             return;
         }
         return;
-    case 520:
+    case YoumuSkillGengetsuZan:
         if ( !sequence_index || sequence_index == 3 )
         {
             resolve_stage_surface_landing_transition();
@@ -2129,7 +2130,7 @@ void Youmu::update_action()
             }
         }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( !sequence_index && !frame_timer && frame_index == 3 )
         {
             second_object811_params[0] = 0.0;
@@ -2158,7 +2159,7 @@ void Youmu::update_action()
                 -1);
         }
         return;
-    case 521:
+    case YoumuSkillGengetsuZan + SkillStrong:
         if ( !sequence_index || sequence_index == 3 )
         {
             resolve_stage_surface_landing_transition();
@@ -2198,7 +2199,7 @@ void Youmu::update_action()
         {
         action521_frame_events:
             if ( advance_frame_and_dispatch() )
-                set_action(0);
+                set_action(FighterStand);
             if ( !sequence_index && !frame_timer )
             {
                 if ( frame_index == 3 )
@@ -2246,7 +2247,7 @@ void Youmu::update_action()
             }
         }
         return;
-    case 525:
+    case YoumuSkillFushiOriMuken:
         if (!sequence_index || sequence_index == 2 || sequence_index == 3 || sequence_index == 4 ||
             sequence_index == 1 && frame_index >= 6)
             resolve_stage_surface_landing_transition();
@@ -2255,27 +2256,27 @@ void Youmu::update_action()
             work_flag_0 = 0;
         if ( advance_frame_and_dispatch() )
         {
-            set_action(0);
+            set_action(FighterStand);
             return;
         }
         if ( sequence_entry(1) )
         {
-            set_action(0);
+            set_action(FighterStand);
             return;
         }
         if ( sequence_entry(2) )
         {
-            set_action(0);
+            set_action(FighterStand);
             return;
         }
         if ( sequence_entry(3) )
         {
-            set_action(0);
+            set_action(FighterStand);
             return;
         }
         if ( sequence_entry(4) )
         {
-            set_action(0);
+            set_action(FighterStand);
             return;
         }
         if ( !sequence_index || sequence_index == 2 || sequence_index == 3 || sequence_index == 4 )
@@ -2344,7 +2345,7 @@ void Youmu::update_action()
                             if ( !frame_timer && frame_index == 7 && work_flag_0 )
                             {
                                 face_opponent_and_flip_horizontal_velocity();
-                                set_action(529);
+                                set_action(YoumuSkillFushiOriMuken + 4);
                             }
                         }
                     }
@@ -2352,7 +2353,7 @@ void Youmu::update_action()
             }
         }
         return;
-    case 526:
+    case YoumuSkillFushiOriMuken + SkillStrong:
         if ( !sequence_index || sequence_index == 1 && frame_index >= 6 )
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 5;
@@ -2360,22 +2361,22 @@ void Youmu::update_action()
             work_flag_0 = 0;
         if ( advance_frame_and_dispatch() )
         {
-            set_action(0);
+            set_action(FighterStand);
             return;
         }
 
         if ( sequence_entry(1) )
         {
-            set_action(0);
+            set_action(FighterStand);
             return;
         }
         if ( sequence_entry(2) )
         {
-            set_action(0);
+            set_action(FighterStand);
             return;
         }
-        if (sequence_entry(3)) { set_action(0); return; }
-        if (sequence_entry(4)) { set_action(0); return; }
+        if (sequence_entry(3)) { set_action(FighterStand); return; }
+        if (sequence_entry(4)) { set_action(FighterStand); return; }
         if ( !sequence_index || sequence_index == 2 || sequence_index == 3 || sequence_index == 4 )
         {
             if ( !frame_timer && frame_index == 2 )
@@ -2443,7 +2444,7 @@ void Youmu::update_action()
                             if ( !frame_timer && frame_index == 7 && work_flag_0 )
                             {
                                 face_opponent_and_flip_horizontal_velocity();
-                                set_action(529);
+                                set_action(YoumuSkillFushiOriMuken + 4);
                             }
                         }
                     }
@@ -2451,7 +2452,7 @@ void Youmu::update_action()
             }
         }
         return;
-    case 529:
+    case YoumuSkillFushiOriMuken + 4:
         if ( !sequence_index || sequence_index == 2 )
         {
             resolve_stage_surface_landing_transition();
@@ -2474,7 +2475,7 @@ void Youmu::update_action()
             }
         }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( sequence_time )
             goto action529_frame_events;
         if ( !frame_timer && !frame_index && sequence_index == 1 )
@@ -2490,7 +2491,7 @@ void Youmu::update_action()
         {
             if ( !frame_index && sequence_index == 2 )
             {
-                set_action(9);
+                set_action(FighterFall);
                 return;
             }
         action529_frame_events:
@@ -2498,8 +2499,8 @@ void Youmu::update_action()
                 dispatch_indexed_event_member(0x1Cu);
         }
         return;
-    case 530:
-    case 531:
+    case YoumuSkillKeiganKen:
+    case YoumuSkillKeiganKen + SkillStrong:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 9;
         if ( !sequence_index )
@@ -2520,7 +2521,7 @@ void Youmu::update_action()
             }
         }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( sequence_time || frame_timer || frame_index )
         {
             if ( sequence_index == 1 && !frame_timer )
@@ -2553,10 +2554,10 @@ void Youmu::update_action()
         if ( sequence_index != 1 )
             return;
         {
-            set_action(0);
+            set_action(FighterStand);
             return;
         }
-    case 540: {
+    case YoumuSkillShoujiRutenZan: {
             float params[3];
             float second_object812_params[3];
             float object812_params[3];
@@ -2566,9 +2567,9 @@ void Youmu::update_action()
             resolve_stage_surface_landing_transition();
             attack_state.skill_index = 2;
             if (!input_b) work_flag_0 = 0;
-            if (advance_frame_and_dispatch()) set_action(0);
+            if (advance_frame_and_dispatch()) set_action(FighterStand);
             if (sequence_entry(1) || sequence_entry(2) || sequence_entry(5)) {
-                set_action(0); return;
+                set_action(FighterStand); return;
             }
             if (sequence_index == 0) {
                 if (frame_index >= 6) velocity_x -= 0.5;
@@ -2641,16 +2642,16 @@ void Youmu::update_action()
             }
             return;
         }
-    case 545:
+    case YoumuSkillShinshouZan:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 6;
         if ( !input_b )
             work_flag_0 = 0;
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )
         {
-            set_action(0);
+            set_action(FighterStand);
             return;
         }
         if ( !sequence_index )
@@ -2690,7 +2691,7 @@ void Youmu::update_action()
             }
         }
         return;
-    case 546:
+    case YoumuSkillShinshouZan + SkillStrong:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 6;
         if ( frame_index == 6 )
@@ -2705,10 +2706,10 @@ void Youmu::update_action()
             }
         }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )
         {
-            set_action(0);
+            set_action(FighterStand);
             return;
         }
         if ( !sequence_index )
@@ -2748,8 +2749,8 @@ void Youmu::update_action()
             }
         }
         return;
-    case 560:
-    case 561:
+    case YoumuSkillYorimashiNoBaku:
+    case YoumuSkillYorimashiNoBaku + SkillStrong:
         resolve_stage_surface_landing_transition();
         if ( sequence_index == 1 && sequence_time >= 15 )
         {
@@ -2758,7 +2759,7 @@ void Youmu::update_action()
         else
         {
             if ( advance_frame_and_dispatch() )
-                set_action(0);
+                set_action(FighterStand);
             if ( !sequence_index && !frame_timer && frame_index == 5 )
             {
                 phantom_command_status = 1;
@@ -2770,13 +2771,13 @@ void Youmu::update_action()
         }
         return;
 
-    case 565:
-    case 566:
+    case YoumuSkillAshikiTama:
+    case YoumuSkillAshikiTama + SkillStrong:
         resolve_stage_surface_landing_transition();
         if ( sequence_index == 2 && sequence_time >= 24 )
         { next_sequence_block(); return; }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( sequence_entry(1) )
         {
             phantom_command_status = 1;
@@ -2786,13 +2787,13 @@ void Youmu::update_action()
             charge_card_gauge(50);
         }
         return;
-    case 570:
-    case 571:
+    case YoumuSkillKushibiHanshin:
+    case YoumuSkillKushibiHanshin + SkillStrong:
         resolve_stage_surface_landing_transition();
         if ( sequence_index == 2 && sequence_time >= 24 )
         { next_sequence_block(); return; }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( sequence_entry(1) )
         {
             phantom_command_status = 1;
@@ -2802,7 +2803,7 @@ void Youmu::update_action()
             charge_card_gauge(50);
         }
         return;
-    case 600:
+    case YoumuSpellGenseiZan:
         if ( frame_index <= 6 || frame_index >= 11 )
             resolve_stage_surface_landing_transition();
         publish_texture_state(3, 2);
@@ -2827,7 +2828,7 @@ void Youmu::update_action()
         {
         action600_frame_events:
             if ( advance_frame_and_dispatch() )
-                set_action(0);
+                set_action(FighterStand);
             if ( !sequence_index )
             {
                 if ( !frame_timer && frame_index == 5 )
@@ -2890,7 +2891,7 @@ void Youmu::update_action()
             velocity_x = 25.0;
         }
         return;
-    case 601:
+    case YoumuSpellMeisouZan:
         resolve_stage_surface_landing_transition();
         publish_texture_state(3, 2);
         if ( attack_state.collision_result )
@@ -2902,7 +2903,7 @@ void Youmu::update_action()
             }
         }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( !sequence_index && !frame_timer )
         {
             if ( frame_index == 2 )
@@ -2964,7 +2965,7 @@ void Youmu::update_action()
             }
         }
         return;
-    case 602:
+    case YoumuSpellYuumeiNoKurin:
         float params[3];
         // Target action602 shares the sequence-advance return with action415.
         resolve_stage_surface_landing_transition();
@@ -2974,7 +2975,7 @@ void Youmu::update_action()
             { next_sequence_block(); return; }
         }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( !sequence_time )
         {
             if ( !frame_timer && !frame_index && sequence_index == 1 )
@@ -3049,15 +3050,15 @@ void Youmu::update_action()
             }
         }
         return;
-    case 603: {
+    case YoumuSpellMiraiEigouZan: {
             float params[3];
             float second_object812_params[3];
             float object812_params[3];
             publish_texture_state(3, 2);
             if ( sequence_index == 5 || !sequence_index && ((current_frame = frame_index, current_frame <= 6) || current_frame >= 10) )
                 resolve_stage_surface_landing_transition();
-            if (advance_frame_and_dispatch()) { set_action(0); return; }
-            if (sequence_entry(1)) { set_action(0); return; }
+            if (advance_frame_and_dispatch()) { set_action(FighterStand); return; }
+            if (sequence_entry(1)) { set_action(FighterStand); return; }
             if (sequence_index == 0) {
 
                 if ( attack_state.collision_result == th105::CollisionHitConfirm )
@@ -3243,7 +3244,7 @@ void Youmu::update_action()
             }
             return;
         }
-    case 604:
+    case YoumuSpellMeishinJikouZan:
         float second_object812_params[3];
         resolve_stage_surface_landing_transition();
         publish_texture_state(3, 2);
@@ -3256,7 +3257,7 @@ void Youmu::update_action()
             }
         }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( !sequence_index && !frame_timer )
         {
             if ( frame_index == 2 )
@@ -3324,7 +3325,7 @@ void Youmu::update_action()
             }
         }
         return;
-    case 605: {
+    case YoumuSpellYuumeiGumonji: {
             float object855_params[3];
             resolve_stage_surface_landing_transition();
             publish_texture_state(3, 2);
@@ -3335,7 +3336,7 @@ void Youmu::update_action()
             else
             {
                 if ( advance_frame_and_dispatch() )
-                    set_action(0);
+                    set_action(FighterStand);
                 if ( !sequence_time )
                 {
                     if ( !frame_timer && !frame_index && sequence_index == 1 )
@@ -3399,7 +3400,7 @@ void Youmu::update_action()
             }
             return;
         }
-    case 606:
+    case YoumuSpellOukaSenSen:
         if ( frame_index <= 6 || frame_index >= 11 )
             resolve_stage_surface_landing_transition();
         publish_texture_state(3, 2);
@@ -3431,7 +3432,7 @@ void Youmu::update_action()
             ++work_short_0;
         }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( !sequence_index )
         {
             if ( !frame_timer && frame_index == 5 )
@@ -3490,11 +3491,11 @@ void Youmu::update_action()
                 reset_transform();
         }
         return;
-    case 607:
+    case YoumuSpellJoubutsuTokudatsuZan:
         resolve_stage_surface_landing_transition();
         publish_texture_state(3, 2);
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( !sequence_index && !frame_timer )
         {
             if ( frame_index == 3 )
@@ -3519,7 +3520,7 @@ void Youmu::update_action()
     case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
         resolve_stage_surface_landing_transition();
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( !sequence_index && !frame_timer && frame_index == 5 )
         {
             dispatch_indexed_event_member(0x37u);
@@ -3540,7 +3541,7 @@ void Youmu::update_action()
             || sequence_entry(1) )
         {
 
-            set_action(0);
+            set_action(FighterStand);
             return;
         }
         if ( sequence_index )
@@ -3557,11 +3558,11 @@ void Youmu::update_action()
                 velocity_x = 0.0;
         }
         return;
-    case 710: {
+    case YoumuTennyoGaeshiPattern: {
             float second_object812_params[3];
             float object900_params[3];
             resolve_stage_surface_landing_transition();
-            if (advance_frame_and_dispatch()) set_action(700);
+            if (advance_frame_and_dispatch()) set_action(FighterStoryIdle);
             if (!sequence_index && !frame_timer && frame_index == 7) {
                 object900_params[0] = -120.0f;
                 object900_params[1] = 0.0f;
@@ -3611,7 +3612,7 @@ void Youmu::update_action()
             }
             return;
         }
-    case 720:
+    case YoumuSenSenSankaPattern:
         if ( !sequence_index && frame_index <= 6 || sequence_index == 3 && frame_index >= 1 )
         {
             resolve_stage_surface_landing_transition();
@@ -3673,7 +3674,7 @@ void Youmu::update_action()
             }
         }
         if ( advance_frame_and_dispatch() )
-            set_action(700);
+            set_action(FighterStoryIdle);
         if ( sequence_time )
             goto action720_rush_events;
         if ( !frame_timer
@@ -3684,19 +3685,19 @@ void Youmu::update_action()
             // Target physical branch order is 3, 2, 1, 0.
             switch ( g_battle_difficulty )
             {
-            case 3:
+            case DifficultyLunatic:
                 work_short_1 = 10;
                 work_short_2 = 20;
                 break;
-            case 2:
+            case DifficultyHard:
                 work_short_1 = 13;
                 work_short_2 = 15;
                 break;
-            case 1:
+            case DifficultyNormal:
                 work_short_1 = 16;
                 work_short_2 = 12;
                 break;
-            case 0:
+            case DifficultyEasy:
                 work_short_1 = 20;
                 work_short_2 = 10;
                 break;
@@ -3711,7 +3712,7 @@ void Youmu::update_action()
         if ( sequence_entry(4) )
         {
             {
-                set_action(700);
+                set_action(FighterStoryIdle);
                 return;
             }
         }
@@ -3768,10 +3769,10 @@ void Youmu::update_action()
                 reset_transform();
         }
         return;
-    case 730:
+    case YoumuSoumokuJoubutsuZanPatternA:
         resolve_stage_surface_landing_transition();
         if ( advance_frame_and_dispatch() )
-            set_action(700);
+            set_action(FighterStoryIdle);
         if ( !sequence_index && !frame_timer && frame_index == 11 )
         {
             object902_params[0] = 0.0;
@@ -3788,10 +3789,10 @@ void Youmu::update_action()
             goto action730_publish_layout;
         }
         return;
-    case 731:
+    case YoumuSoumokuJoubutsuZanPatternB:
         resolve_stage_surface_landing_transition();
         if ( advance_frame_and_dispatch() )
-            set_action(700);
+            set_action(FighterStoryIdle);
         if ( !sequence_index && !frame_timer && frame_index == 6 )
         {
             second_object902_params[0] = 0.0;
@@ -3803,9 +3804,9 @@ void Youmu::update_action()
             publish_battle_layout_scalar(10.0);
         }
         return;
-    case 740:
+    case YoumuRoukanMindsEyePattern:
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         if ( sequence_index )
             goto action740_return_to_center;
         if ( frame_timer )
@@ -3853,9 +3854,9 @@ void Youmu::update_action()
             position_y = 350.0;
         }
         return;
-    case 770:
+    case FighterStorySpellDeclare:
         if ( advance_frame_and_dispatch() )
-            set_action(700);
+            set_action(FighterStoryIdle);
         if ( !sequence_index && !frame_timer && frame_index == 7 )
         {
             story_spell_result_eligible = 1;
@@ -3870,7 +3871,7 @@ void Youmu::update_action()
             dispatch_indexed_event_member(0x17u);
         }
         return;
-    case 795:
+    case FighterStoryEntranceLeap:
         if (sequence_index == 0) {
             velocity_y -= 0.3f;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -3881,7 +3882,7 @@ void Youmu::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) set_action(700);
+        if (advance_frame_and_dispatch()) set_action(FighterStoryIdle);
         return;
     case 797:
         if ( !sequence_index )
@@ -3908,7 +3909,7 @@ void Youmu::update_action()
             }
         }
         if ( advance_frame_and_dispatch() )
-            set_action(0);
+            set_action(FighterStand);
         return;
     case 798:
         if ( !sequence_index )
@@ -3935,7 +3936,7 @@ void Youmu::update_action()
             }
         }
         if ( advance_frame_and_dispatch() )
-            set_action(700);
+            set_action(FighterStoryIdle);
         return;
     default:
         update_common_action_state();

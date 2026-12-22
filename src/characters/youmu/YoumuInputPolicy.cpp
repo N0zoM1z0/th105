@@ -5,6 +5,7 @@
 #include "battle/collision/Collision.hpp"
 #include <cmath>
 #include "characters/RosterFighters.hpp"
+#include "characters/youmu/YoumuActions.hpp"
 
 using namespace th105;
 namespace th105 {
@@ -13,7 +14,9 @@ namespace th105 {
     ((current_action > FighterHitCancelOnlyFirst - 1 && static_cast<int>(attack_state.collision_result) != 0 &&        \
       static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact) || \
      current_action < FighterHitCancelOnlyFirst)
-#define SKILL_CANCEL_AVAILABLE(cancel_blocked) (current_action >= FighterSkillActionFirst && current_action <= FighterSkillActionLast && (cancel_blocked) == 0)
+#define SKILL_CANCEL_AVAILABLE(cancel_blocked)                                                \
+    (current_action >= FighterSkillActionFirst && current_action <= FighterSkillActionLast && \
+     (cancel_blocked) == 0)
 #define SKILL_ALLOWED(key, cancel_blocked) (window <= lookup_command_gate_value(key) || SKILL_CANCEL_AVAILABLE(cancel_blocked))
 #define INPUT_SNAPSHOT (previous_input)
 #define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
@@ -69,67 +72,87 @@ void Youmu::dispatch_input()
                 if (try_use_skill_or_system_card(window)) return;
                 if (window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
                     switch (hand[0].record_id) {
-                    case 200: dispatch_spell_card_action(600, window); return;
-                    case 201: dispatch_spell_card_action(601, window); return;
-                    case 202: dispatch_spell_card_action(602, window); return;
-                    case 203: dispatch_spell_card_action(603, window); return;
-                    case 204: dispatch_spell_card_action(604, window); return;
-                    case 205: dispatch_spell_card_action(605, window); return;
-                    case 206: dispatch_spell_card_action(606, window); return;
-                    case 207: dispatch_spell_card_action(607, window); return;
+                    case YoumuCardGenseiZan: dispatch_spell_card_action(YoumuSpellGenseiZan, window); return;
+                    case YoumuCardMeisouZan: dispatch_spell_card_action(YoumuSpellMeisouZan, window); return;
+                    case YoumuCardYuumeiNoKurin: dispatch_spell_card_action(YoumuSpellYuumeiNoKurin, window); return;
+                    case YoumuCardMiraiEigouZan: dispatch_spell_card_action(YoumuSpellMiraiEigouZan, window); return;
+                    case YoumuCardMeishinJikouZan: dispatch_spell_card_action(YoumuSpellMeishinJikouZan, window); return;
+                    case YoumuCardYuumeiGumonji: dispatch_spell_card_action(YoumuSpellYuumeiGumonji, window); return;
+                    case YoumuCardOukaSenSen: dispatch_spell_card_action(YoumuSpellOukaSenSen, window); return;
+                    case YoumuCardJoubutsuTokudatsuZan: dispatch_spell_card_action(YoumuSpellJoubutsuTokudatsuZan, window); return;
                     }
                 }
             }
-            if (spirit >= 0 && (secondary_command_flags & (COMMAND_214_B | COMMAND_214_C)) && current_action == 540) {
+            if (spirit >= 0 && (secondary_command_flags & (COMMAND_214_B | COMMAND_214_C)) && current_action == YoumuSkillShoujiRutenZan) {
                 if (sequence_index == 1 && frame_index >= 6) {
-                    reset_input_history(this); set_action(540); select_sequence(2);
+                    reset_input_history(this); set_action(YoumuSkillShoujiRutenZan); select_sequence(2);
                 }
                 if (sequence_index == 0 && frame_index >= 7) {
                     if ((secondary_command_flags & COMMAND_214_C) && skill_levels[2] >= 2) {
-                        reset_input_history(this); set_action(540); select_sequence(6);
+                        reset_input_history(this); set_action(YoumuSkillShoujiRutenZan); select_sequence(6);
                     } else {
-                        reset_input_history(this); set_action(540); select_sequence(1);
+                        reset_input_history(this); set_action(YoumuSkillShoujiRutenZan); select_sequence(1);
                     }
                 }
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_623_C) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(531, skill_cancel_blocked_1)) START_SKILL(531, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(526, skill_cancel_blocked_1)) START_SKILL(526, skill_cancel_blocked_1);
-                    if (SKILL_ALLOWED(521, skill_cancel_blocked_1)) START_SKILL(521, skill_cancel_blocked_1);
+                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(YoumuSkillKeiganKen + SkillStrong, skill_cancel_blocked_1))
+                        START_SKILL(YoumuSkillKeiganKen + SkillStrong, skill_cancel_blocked_1);
+                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(YoumuSkillFushiOriMuken + SkillStrong, skill_cancel_blocked_1))
+                        START_SKILL(YoumuSkillFushiOriMuken + SkillStrong, skill_cancel_blocked_1);
+                    if (SKILL_ALLOWED(YoumuSkillGengetsuZan + SkillStrong, skill_cancel_blocked_1))
+                        START_SKILL(YoumuSkillGengetsuZan + SkillStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(530, skill_cancel_blocked_1)) START_SKILL(530, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(525, skill_cancel_blocked_1)) START_SKILL(525, skill_cancel_blocked_1);
-                    if (SKILL_ALLOWED(520, skill_cancel_blocked_1)) START_SKILL(520, skill_cancel_blocked_1);
+                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(YoumuSkillKeiganKen, skill_cancel_blocked_1))
+                        START_SKILL(YoumuSkillKeiganKen, skill_cancel_blocked_1);
+                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(YoumuSkillFushiOriMuken, skill_cancel_blocked_1))
+                        START_SKILL(YoumuSkillFushiOriMuken, skill_cancel_blocked_1);
+                    if (SKILL_ALLOWED(YoumuSkillGengetsuZan, skill_cancel_blocked_1))
+                        START_SKILL(YoumuSkillGengetsuZan, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
                     if (skill_levels[10] >= 1 && SKILL_ALLOWED(550, skill_cancel_blocked_2)) START_SKILL(550, skill_cancel_blocked_2);
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(546, skill_cancel_blocked_2)) START_SKILL(546, skill_cancel_blocked_2);
-                    if (SKILL_ALLOWED(540, skill_cancel_blocked_2)) START_SKILL(540, skill_cancel_blocked_2);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(YoumuSkillShinshouZan + SkillStrong, skill_cancel_blocked_2))
+                        START_SKILL(YoumuSkillShinshouZan + SkillStrong, skill_cancel_blocked_2);
+                    if (SKILL_ALLOWED(YoumuSkillShoujiRutenZan, skill_cancel_blocked_2))
+                        START_SKILL(YoumuSkillShoujiRutenZan, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
                     if (skill_levels[10] >= 1 && SKILL_ALLOWED(550, skill_cancel_blocked_2)) START_SKILL(550, skill_cancel_blocked_2);
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(545, skill_cancel_blocked_2)) START_SKILL(545, skill_cancel_blocked_2);
-                    if (SKILL_ALLOWED(540, skill_cancel_blocked_2)) START_SKILL(540, skill_cancel_blocked_2);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(YoumuSkillShinshouZan, skill_cancel_blocked_2))
+                        START_SKILL(YoumuSkillShinshouZan, skill_cancel_blocked_2);
+                    if (SKILL_ALLOWED(YoumuSkillShoujiRutenZan, skill_cancel_blocked_2))
+                        START_SKILL(YoumuSkillShoujiRutenZan, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(506, skill_cancel_blocked_0)) START_SKILL(506, skill_cancel_blocked_0);
-                    if (SKILL_ALLOWED(500, skill_cancel_blocked_0)) START_SKILL(500, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(YoumuSkillKekkaFuzaZan + SkillStrong, skill_cancel_blocked_0))
+                        START_SKILL(YoumuSkillKekkaFuzaZan + SkillStrong, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(YoumuSkillHanshaGekaiZan, skill_cancel_blocked_0))
+                        START_SKILL(YoumuSkillHanshaGekaiZan, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(505, skill_cancel_blocked_0)) START_SKILL(505, skill_cancel_blocked_0);
-                    if (SKILL_ALLOWED(500, skill_cancel_blocked_0)) START_SKILL(500, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(YoumuSkillKekkaFuzaZan, skill_cancel_blocked_0))
+                        START_SKILL(YoumuSkillKekkaFuzaZan, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(YoumuSkillHanshaGekaiZan, skill_cancel_blocked_0))
+                        START_SKILL(YoumuSkillHanshaGekaiZan, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_2N2_C) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(571, skill_cancel_blocked_3)) START_SKILL(571, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(566, skill_cancel_blocked_3)) START_SKILL(566, skill_cancel_blocked_3);
-                    if (SKILL_ALLOWED(561, skill_cancel_blocked_3)) START_SKILL(561, skill_cancel_blocked_3);
+                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(YoumuSkillKushibiHanshin + SkillStrong, skill_cancel_blocked_3))
+                        START_SKILL(YoumuSkillKushibiHanshin + SkillStrong, skill_cancel_blocked_3);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(YoumuSkillAshikiTama + SkillStrong, skill_cancel_blocked_3))
+                        START_SKILL(YoumuSkillAshikiTama + SkillStrong, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(YoumuSkillYorimashiNoBaku + SkillStrong, skill_cancel_blocked_3))
+                        START_SKILL(YoumuSkillYorimashiNoBaku + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(570, skill_cancel_blocked_3)) START_SKILL(570, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(565, skill_cancel_blocked_3)) START_SKILL(565, skill_cancel_blocked_3);
-                    if (SKILL_ALLOWED(560, skill_cancel_blocked_3)) START_SKILL(560, skill_cancel_blocked_3);
+                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(YoumuSkillKushibiHanshin, skill_cancel_blocked_3))
+                        START_SKILL(YoumuSkillKushibiHanshin, skill_cancel_blocked_3);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(YoumuSkillAshikiTama, skill_cancel_blocked_3))
+                        START_SKILL(YoumuSkillAshikiTama, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(YoumuSkillYorimashiNoBaku, skill_cancel_blocked_3))
+                        START_SKILL(YoumuSkillYorimashiNoBaku, skill_cancel_blocked_3);
                 }
             }
         } else {
@@ -145,80 +168,84 @@ void Youmu::dispatch_input()
         ((released_a > 0 && released_a < 3) || static_cast<int>(input_a) == 2 ||
          static_cast<unsigned>(INPUT_SNAPSHOT.buttons[0]) > 0)) {
         if (SURFACE) {
-            if (current_action == 200 && input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(305)) ACTION(305);
+            if (current_action == FighterGroundDashForward && input_vertical == 0 && FORWARD &&
+                window <= lookup_command_gate_value(FighterDashAttackA))
+                ACTION(FighterDashAttackA);
             if (PERMITTED) {
-                if (UP && FORWARD && window <= lookup_command_gate_value(304)) ACTION(304);
+                if (UP && FORWARD && window <= lookup_command_gate_value(FighterAttack3A)) ACTION(FighterAttack3A);
                 if (UP) {
                     float const delta = position_x - attack_state.opponent->position_x;
                     float const distance = static_cast<float>(std::fabs(delta));
                     if (distance > 100.0 && window <= lookup_command_gate_value(311) && PERMITTED) ACTION(311);
-                    if (window <= lookup_command_gate_value(303) || current_action == 303) ACTION(303);
+                    if (window <= lookup_command_gate_value(FighterAttack2A) || current_action == FighterAttack2A) ACTION(FighterAttack2A);
                 }
                 if (input_vertical == 0 && FORWARD) {
-                    if (current_action == 305 && sequence_index == 0) {
-                        set_action(305); select_sequence(1); reset_input_snapshot(); return;
+                    if (current_action == FighterDashAttackA && sequence_index == 0) {
+                        set_action(FighterDashAttackA); select_sequence(1); reset_input_snapshot(); return;
                     }
-                    if (window <= lookup_command_gate_value(302)) ACTION(302);
+                    if (window <= lookup_command_gate_value(FighterAttack6A)) ACTION(FighterAttack6A);
                 }
             }
             if (current_action > FighterHitCancelOnlyFirst - 1 && static_cast<int>(attack_state.collision_result) != 0 &&
                 static_cast<int>(attack_state.collision_result) !=
                     th105::CollisionReversalContact) {
-                if (current_action == 322) ACTION(323);
-                if (current_action == 321) ACTION(322);
-                if (current_action == 320) ACTION(321);
-                if (current_action == 300) ACTION(320);
+                if (current_action == FighterAttackAAAA) ACTION(323);
+                if (current_action == FighterAttackAAA) ACTION(FighterAttackAAAA);
+                if (current_action == FighterAttackAA) ACTION(FighterAttackAAA);
+                if (current_action == FighterAttackA) ACTION(FighterAttackAA);
             }
             float const delta = position_x - attack_state.opponent->position_x;
             float const distance = static_cast<float>(std::fabs(delta));
-            if (distance > 90.0f && window <= lookup_command_gate_value(301) && PERMITTED) ACTION(301);
-            if (window <= lookup_command_gate_value(300) && PERMITTED) ACTION(300);
+            if (distance > 90.0f && window <= lookup_command_gate_value(FighterAttackFarA) && PERMITTED) ACTION(FighterAttackFarA);
+            if (window <= lookup_command_gate_value(FighterAttackA) && PERMITTED) ACTION(FighterAttackA);
         } else {
             if (PERMITTED) {
                 if ((input_vertical < 0 || INPUT_SNAPSHOT.vertical < 0) && input_horizontal == 0
-                    && window <= lookup_command_gate_value(309)) ACTION(309);
-                if (UP && FORWARD && window <= lookup_command_gate_value(308)) ACTION(308);
-                if (UP && window <= lookup_command_gate_value(308)) ACTION(308);
-                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(307)) ACTION(307);
-                if (window <= lookup_command_gate_value(306) && PERMITTED) ACTION(306);
+                    && window <= lookup_command_gate_value(FighterAirAttack8A)) ACTION(FighterAirAttack8A);
+                if (UP && FORWARD && window <= lookup_command_gate_value(FighterAirAttack2A)) ACTION(FighterAirAttack2A);
+                if (UP && window <= lookup_command_gate_value(FighterAirAttack2A)) ACTION(FighterAirAttack2A);
+                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAirAttack6A)) ACTION(FighterAirAttack6A);
+                if (window <= lookup_command_gate_value(FighterAirAttackA) && PERMITTED) ACTION(FighterAirAttackA);
             }
         }
     }
     if ((released_b > 0 && released_b < 3) || static_cast<int>(input_b) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[1]) > 0) {
         if (SURFACE) {
-            if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 &&
-                FORWARD && window <= lookup_command_gate_value(408))
-                ACTION(408);
+            if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE && input_vertical == 0 &&
+                FORWARD && window <= lookup_command_gate_value(FighterDashShotB))
+                ACTION(FighterDashShotB);
             if (PERMITTED) {
-                if (UP && FORWARD && window <= lookup_command_gate_value(402) && spirit >= 200) ACTION(402);
-                if (UP && window <= lookup_command_gate_value(402) && spirit >= 200) ACTION(402);
-                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(401) && spirit >= 200) ACTION(401);
-                if (window <= lookup_command_gate_value(400) && spirit >= 200 && PERMITTED) ACTION(400);
+                if (UP && FORWARD && window <= lookup_command_gate_value(FighterShot2B) && spirit >= 200) ACTION(FighterShot2B);
+                if (UP && window <= lookup_command_gate_value(FighterShot2B) && spirit >= 200) ACTION(FighterShot2B);
+                if (input_vertical == 0 && FORWARD &&
+                    window <= lookup_command_gate_value(FighterShot6B) && spirit >= 200)
+                    ACTION(FighterShot6B);
+                if (window <= lookup_command_gate_value(FighterShotB) && spirit >= 200 && PERMITTED) ACTION(FighterShotB);
             }
         } else {
             if (PERMITTED) {
-                if (UP && window <= lookup_command_gate_value(406) && spirit >= 200) ACTION(406);
-                if (window <= lookup_command_gate_value(404) && spirit >= 200 && PERMITTED) ACTION(404);
+                if (UP && window <= lookup_command_gate_value(FighterAirShot2B) && spirit >= 200) ACTION(FighterAirShot2B);
+                if (window <= lookup_command_gate_value(FighterAirShotB) && spirit >= 200 && PERMITTED) ACTION(FighterAirShotB);
             }
         }
     }
     if ((released_c > 0 && released_c < 3) || static_cast<int>(input_c) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[2]) > 0) {
         if (SURFACE) {
-            if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 &&
-                FORWARD && window <= lookup_command_gate_value(418))
-                ACTION(418);
+            if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE && input_vertical == 0 &&
+                FORWARD && window <= lookup_command_gate_value(FighterDashShotC))
+                ACTION(FighterDashShotC);
             if (spirit < 200) return;
             if (!PERMITTED) return;
-            if (UP && FORWARD && window <= lookup_command_gate_value(412)) ACTION(412);
-            if (UP && window <= lookup_command_gate_value(412)) ACTION(412);
-            if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(411)) ACTION(411);
-            if (window <= lookup_command_gate_value(410) && PERMITTED) ACTION(410);
+            if (UP && FORWARD && window <= lookup_command_gate_value(FighterShot2C)) ACTION(FighterShot2C);
+            if (UP && window <= lookup_command_gate_value(FighterShot2C)) ACTION(FighterShot2C);
+            if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterShot6C)) ACTION(FighterShot6C);
+            if (window <= lookup_command_gate_value(FighterShotC) && PERMITTED) ACTION(FighterShotC);
         } else {
             if (spirit < 200) return;
             if (!PERMITTED) return;
-            if (UP && window <= lookup_command_gate_value(416)) ACTION(416);
-            if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(415)) ACTION(415);
-            if (window <= lookup_command_gate_value(414) && PERMITTED) ACTION(414);
+            if (UP && window <= lookup_command_gate_value(FighterAirShot2C)) ACTION(FighterAirShot2C);
+            if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAirShot6C)) ACTION(FighterAirShot6C);
+            if (window <= lookup_command_gate_value(FighterAirShotC) && PERMITTED) ACTION(FighterAirShotC);
         }
     }
 }

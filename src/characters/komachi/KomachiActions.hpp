@@ -1,0 +1,65 @@
+#pragma once
+
+#include "characters/FighterCommandBits.hpp"
+
+namespace th105 {
+
+// Names follow data/csv/komachi/spellcard.csv and storyspell.csv; docs/ACTION_IDS.md
+// lists the Japanese originals.
+
+// Skill action = 500 + 20 * slot + 5 * variant, plus a FighterSkillForm.
+// Skill card 100 + 4 * variant + slot selects the variant.
+enum KomachiSkillAction {
+    KomachiSkillMayowazuIkitaHitodama = 500, // 236
+    KomachiSkillReaperScythe = 505, // 236
+    KomachiSkillPassingHitodama = 510, // 236
+    KomachiSkillJibakurei = 520, // 623
+    KomachiSkillShideNoKaze = 525, // 623
+    KomachiSkillDakkonNoGi = 540, // 2N2
+    KomachiSkillMugenNoMichi = 545, // 2N2
+    KomachiSkillTrialWelcome = 550, // 2N2
+    KomachiSkillLazyFuyuurei = 560, // 214
+    KomachiSkillLonelyJibakurei = 565 // 214
+};
+
+// Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
+enum KomachiSpellAction {
+    KomachiSpellRiverFlow = 600,
+    KomachiSpellShortLife = 601,
+    KomachiSpellWanderingFuyuurei = 602,
+    KomachiSpellYaegiriFerry = 603,
+    KomachiSpellFushakuShinmyou = 604,
+    KomachiSpellGrudgeJibakurei = 605,
+    KomachiSpellSenbetsuScythe = 606,
+    KomachiSpellMugenNoHazama = 611
+};
+
+// Hand record ids of the spell cards.
+enum KomachiSpellCard {
+    KomachiCardRiverFlow = 200,
+    KomachiCardShortLife = 201,
+    KomachiCardWanderingFuyuurei = 202,
+    KomachiCardYaegiriFerry = 203,
+    KomachiCardFushakuShinmyou = 204,
+    KomachiCardGrudgeJibakurei = 205,
+    KomachiCardSenbetsuScythe = 206,
+    KomachiCardMugenNoHazama = 211
+};
+
+// Story records are the spell id plus a BattleDifficulty.
+enum KomachiStorySpell {
+    KomachiStoryAwakenedJibakurei = 0,
+    KomachiStorySenbetsuScythe = 4,
+    KomachiStorySoulGame = 8
+};
+
+// Actions the story controller selects for each story spell.
+enum KomachiStoryAction {
+    KomachiAwakenedJibakureiPatternA = 710,
+    KomachiAwakenedJibakureiPatternB = 711,
+    KomachiSenbetsuScythePattern = 720,
+    KomachiSoulGamePatternA = 730,
+    KomachiSoulGamePatternB = 732
+};
+
+} // namespace th105

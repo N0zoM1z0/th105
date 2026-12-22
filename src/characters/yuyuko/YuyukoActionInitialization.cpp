@@ -1,6 +1,7 @@
 // JP1.06a56C840: complete target-reviewed action initializer.
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
+#include "characters/yuyuko/YuyukoActions.hpp"
 
 using namespace th105;
 
@@ -15,7 +16,7 @@ void Yuyuko::finalize_action()
         velocity_x = -4.0f;
         return;
 
-    case 214:
+    case FighterFlight:
         work_short_3 = 0;
         velocity_x = 0;
         velocity_y = 0;
@@ -26,10 +27,10 @@ void Yuyuko::finalize_action()
         work_float_4 = 0;
         return;
 
-    case 300:
-    case 301:
-    case 303:
-    case 322:
+    case FighterAttackA:
+    case FighterAttackFarA:
+    case FighterAttack2A:
+    case FighterAttackAAAA:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
@@ -37,7 +38,7 @@ void Yuyuko::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 302:
+    case FighterAttack6A:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
@@ -46,7 +47,7 @@ void Yuyuko::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 304:
+    case FighterAttack3A:
         carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
@@ -54,7 +55,7 @@ void Yuyuko::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 305:
+    case FighterDashAttackA:
         velocity_y = 0;
         carry_dash_momentum = 0;
         attack_state.collision_result = 0;
@@ -63,20 +64,20 @@ void Yuyuko::finalize_action()
         acceleration_y = 0;
         return;
 
-    case 306:
+    case FighterAirAttackA:
         work_short_0 = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         return;
 
-    case 307:
-    case 309:
+    case FighterAirAttack6A:
+    case FighterAirAttack8A:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         work_flag_0 = 1;
         return;
 
-    case 308:
+    case FighterAirAttack2A:
         attack_state.remaining_hits = 4;
         attack_state.collision_result = 0;
         work_flag_0 = 1;
@@ -91,22 +92,22 @@ void Yuyuko::finalize_action()
         acceleration_y = 0.5f;
         return;
 
-    case 320:
+    case FighterAttackAA:
         carry_dash_momentum = 0;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         return;
 
-    case 321:
+    case FighterAttackAAA:
         zero_velocity_acceleration();
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         return;
 
-    case 400:
-    case 401:
-    case 411:
+    case FighterShotB:
+    case FighterShot6B:
+    case FighterShot6C:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -115,9 +116,9 @@ void Yuyuko::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 402:
-    case 410:
-    case 412:
+    case FighterShot2B:
+    case FighterShotC:
+    case FighterShot2C:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -126,8 +127,8 @@ void Yuyuko::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 404:
-    case 406:
+    case FighterAirShotB:
+    case FighterAirShot2B:
         work_short_3 = 0;
         work_short_1 = 0;
         acceleration_y = 0;
@@ -138,7 +139,7 @@ void Yuyuko::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case 408:
+    case FighterDashShotB:
         velocity_x = 14.5f;
         carry_dash_momentum = 0;
         work_short_0 = 0;
@@ -147,7 +148,7 @@ void Yuyuko::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 409:
+    case FighterAirShot4B:
         carry_dash_momentum = 0;
         acceleration_y = 0.35f;
         work_short_0 = 0;
@@ -155,8 +156,8 @@ void Yuyuko::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 414:
-    case 416:
+    case FighterAirShotC:
+    case FighterAirShot2C:
         acceleration_y = 0;
         attack_state.collision_result = 0;
         velocity_x *= 0.2f;
@@ -167,7 +168,7 @@ void Yuyuko::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case 415:
+    case FighterAirShot6C:
         work_short_2 = 0;
         work_short_1 = 0;
         acceleration_y = 0;
@@ -178,14 +179,14 @@ void Yuyuko::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case 418:
+    case FighterDashShotC:
         velocity_x = 15.0f;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         return;
 
-    case 500:
-    case 501:
+    case YuyukoSkillYuukochou:
+    case YuyukoSkillYuukochou + SkillStrong:
         attack_state.skill_index = 0;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
@@ -193,8 +194,8 @@ void Yuyuko::finalize_action()
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
-    case 502:
-    case 503:
+    case YuyukoSkillYuukochou + SkillAirborne:
+    case YuyukoSkillYuukochou + SkillAirborneStrong:
         attack_state.skill_index = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
@@ -204,8 +205,8 @@ void Yuyuko::finalize_action()
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
-    case 505:
-    case 506:
+    case YuyukoSkillKoushiNoRei:
+    case YuyukoSkillKoushiNoRei + SkillStrong:
         attack_state.skill_index = 4;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
@@ -213,8 +214,8 @@ void Yuyuko::finalize_action()
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
-    case 507:
-    case 508:
+    case YuyukoSkillKoushiNoRei + SkillAirborne:
+    case YuyukoSkillKoushiNoRei + SkillAirborneStrong:
         attack_state.skill_index = 4;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
@@ -224,8 +225,8 @@ void Yuyuko::finalize_action()
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
-    case 510:
-    case 511:
+    case YuyukoSkillSphereBloom:
+    case YuyukoSkillSphereBloom + SkillStrong:
         attack_state.skill_index = 8;
         zero_velocity_acceleration();
         attack_state.collision_result = th105::CollisionHitConfirm;
@@ -234,8 +235,8 @@ void Yuyuko::finalize_action()
         work_float_1 = 0;
         return;
 
-    case 512:
-    case 513:
+    case YuyukoSkillSphereBloom + SkillAirborne:
+    case YuyukoSkillSphereBloom + SkillAirborneStrong:
         velocity_x *= 0.2f;
         carry_dash_momentum = 0;
         work_short_0 = 0;
@@ -246,16 +247,16 @@ void Yuyuko::finalize_action()
         work_float_1 = 0;
         return;
 
-    case 520:
-    case 521:
+    case YuyukoSkillMishouNoHikari:
+    case YuyukoSkillMishouNoHikari + SkillStrong:
         attack_state.skill_index = 1;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
         return;
 
-    case 522:
-    case 523:
+    case YuyukoSkillMishouNoHikari + SkillAirborne:
+    case YuyukoSkillMishouNoHikari + SkillAirborneStrong:
         velocity_x *= 0.2f;
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -264,16 +265,16 @@ void Yuyuko::finalize_action()
         acceleration_y = 0;
         return;
 
-    case 525:
-    case 526:
+    case YuyukoSkillAgehaYari:
+    case YuyukoSkillAgehaYari + SkillStrong:
         attack_state.skill_index = 5;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
         return;
 
-    case 540:
-    case 541:
+    case YuyukoSkillShikkaiHoukou:
+    case YuyukoSkillShikkaiHoukou + SkillStrong:
         attack_state.skill_index = 2;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -284,8 +285,8 @@ void Yuyuko::finalize_action()
         work_flag_0 = 0;
         return;
 
-    case 545:
-    case 546:
+    case YuyukoSkillYuureiNoKanmitsu:
+    case YuyukoSkillYuureiNoKanmitsu + SkillStrong:
         attack_state.skill_index = 6;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -296,15 +297,15 @@ void Yuyuko::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 547:
+    case YuyukoSkillYuureiNoKanmitsu + SkillAirborne:
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         work_flag_0 = 0;
         return;
 
-    case 560:
-    case 561:
+    case YuyukoSkillKochouYumeNoMai:
+    case YuyukoSkillKochouYumeNoMai + SkillStrong:
         attack_state.skill_index = 3;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
@@ -312,7 +313,7 @@ void Yuyuko::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 562:
+    case YuyukoSkillKochouYumeNoMai + SkillAirborne:
         attack_state.skill_index = 3;
         work_short_3 = 0;
         work_short_1 = 0;
@@ -324,9 +325,9 @@ void Yuyuko::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case 565:
-    case 566:
-    case 567:
+    case YuyukoSkillSakasaByoubu:
+    case YuyukoSkillSakasaByoubu + SkillStrong:
+    case YuyukoSkillSakasaByoubu + SkillAirborne:
         attack_state.skill_index = 7;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
@@ -343,17 +344,17 @@ void Yuyuko::finalize_action()
         work_short_4 = 0;
         return;
 
-    case 600:
-    case 602:
-    case 605:
-    case 606:
+    case YuyukoSpellGhastlyDream:
+    case YuyukoSpellMujuNoYume:
+    case YuyukoSpellMujuPromissoryNote:
+    case YuyukoSpellChouNoHane:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
-    case 601:
-    case 604:
-    case 608:
+    case YuyukoSpellYomotsuHirasaka:
+    case YuyukoSpellGensoukyouYomigaeri:
+    case YuyukoSpellYuugaYuugatou:
     case 610:
     case 611:
         work_short_0 = 0;
@@ -362,7 +363,7 @@ void Yuyuko::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case 651:
+    case YuyukoSpellYomotsuHirasaka + SpellAirborne:
         acceleration_y = 0;
         work_short_0 = 0;
         velocity_y *= 0.2f;
@@ -371,7 +372,7 @@ void Yuyuko::finalize_action()
         velocity_x *= 0.2f;
         return;
 
-    case 603:
+    case YuyukoSpellKashoNoEimin:
         work_short_0 = 0;
         work_float_1 = 0;
         work_short_1 = 0;
@@ -379,8 +380,8 @@ void Yuyuko::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case 607:
-    case 657:
+    case YuyukoSpellAgehaShisou:
+    case YuyukoSpellAgehaShisou + SpellAirborne:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -403,40 +404,40 @@ void Yuyuko::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 700:
+    case FighterStoryIdle:
         return;
 
-    case 701:
-    case 702:
-    case 703:
+    case FighterStoryJump:
+    case FighterStoryJump + 1:
+    case FighterStoryJump + 2:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         return;
 
-    case 704:
-    case 707:
+    case FighterStoryFall:
+    case FighterStoryDashForward:
         zero_velocity_acceleration();
         return;
 
-    case 705:
+    case FighterStoryWalkForward:
         velocity_x = 6.0f;
         return;
 
-    case 706:
+    case FighterStoryWalkBackward:
         velocity_x = -6.0f;
         return;
 
-    case 708:
+    case FighterStoryDashBack:
         velocity_x = 0;
         work_short_0 = 0;
         return;
 
-    case 709:
+    case FighterStoryLand:
         work_short_0 = 0;
         return;
 
-    case 710:
+    case YuyukoMeikaiMysterySpotPattern:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -445,7 +446,7 @@ void Yuyuko::finalize_action()
         work_short_4 = 0;
         return;
 
-    case 720:
+    case YuyukoChouNoHanePatternA:
     case ENTER_STORY_HOVER:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -453,12 +454,12 @@ void Yuyuko::finalize_action()
         work_float_0 = 0;
         return;
 
-    case 725:
+    case YuyukoChouNoHanePatternB:
         velocity_x = 4.0f;
         work_short_0 = 0;
         return;
 
-    case 726:
+    case YuyukoChouNoHanePatternC:
         work_short_0 = 0;
         velocity_x = -4.0f;
         return;

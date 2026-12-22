@@ -1,0 +1,66 @@
+#pragma once
+
+#include "characters/FighterCommandBits.hpp"
+
+namespace th105 {
+
+// Names follow data/csv/youmu/spellcard.csv and storyspell.csv; docs/ACTION_IDS.md
+// lists the Japanese originals.
+
+// Skill action = 500 + 20 * slot + 5 * variant, plus a FighterSkillForm.
+// Skill card 100 + 4 * variant + slot selects the variant.
+enum YoumuSkillAction {
+    YoumuSkillHanshaGekaiZan = 500, // 236
+    YoumuSkillKekkaFuzaZan = 505, // 236
+    YoumuSkillGengetsuZan = 520, // 623
+    YoumuSkillFushiOriMuken = 525, // 623
+    YoumuSkillKeiganKen = 530, // 623
+    YoumuSkillShoujiRutenZan = 540, // 214
+    YoumuSkillShinshouZan = 545, // 214
+    YoumuSkillYorimashiNoBaku = 560, // 2N2
+    YoumuSkillAshikiTama = 565, // 2N2
+    YoumuSkillKushibiHanshin = 570 // 2N2
+};
+
+// Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
+enum YoumuSpellAction {
+    YoumuSpellGenseiZan = 600,
+    YoumuSpellMeisouZan = 601,
+    YoumuSpellYuumeiNoKurin = 602,
+    YoumuSpellMiraiEigouZan = 603,
+    YoumuSpellMeishinJikouZan = 604,
+    YoumuSpellYuumeiGumonji = 605,
+    YoumuSpellOukaSenSen = 606,
+    YoumuSpellJoubutsuTokudatsuZan = 607
+};
+
+// Hand record ids of the spell cards.
+enum YoumuSpellCard {
+    YoumuCardGenseiZan = 200,
+    YoumuCardMeisouZan = 201,
+    YoumuCardYuumeiNoKurin = 202,
+    YoumuCardMiraiEigouZan = 203,
+    YoumuCardMeishinJikouZan = 204,
+    YoumuCardYuumeiGumonji = 205,
+    YoumuCardOukaSenSen = 206,
+    YoumuCardJoubutsuTokudatsuZan = 207
+};
+
+// Story records are the spell id plus a BattleDifficulty.
+enum YoumuStorySpell {
+    YoumuStoryTennyoGaeshi = 0,
+    YoumuStorySenSenSanka = 4,
+    YoumuStorySoumokuJoubutsuZan = 8,
+    YoumuStoryRoukanMindsEye = 12
+};
+
+// Actions the story controller selects for each story spell.
+enum YoumuStoryAction {
+    YoumuTennyoGaeshiPattern = 710,
+    YoumuSenSenSankaPattern = 720,
+    YoumuSoumokuJoubutsuZanPatternA = 730,
+    YoumuSoumokuJoubutsuZanPatternB = 731,
+    YoumuRoukanMindsEyePattern = 740
+};
+
+} // namespace th105

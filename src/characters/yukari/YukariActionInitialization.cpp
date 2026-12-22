@@ -1,6 +1,7 @@
 // JP1.06a58A4F0: complete target-reviewed action initialization.
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
+#include "characters/yukari/YukariActions.hpp"
 
 using namespace th105;
 
@@ -15,7 +16,7 @@ void Yukari::finalize_action()
         velocity_x = -4.5f;
         return;
 
-    case 70:
+    case FighterAirHit:
         work_short_0 = 0;
         velocity_x = -attack_state.hit_velocity_x;
         velocity_y = attack_state.hit_velocity_y;
@@ -29,7 +30,7 @@ void Yukari::finalize_action()
         rotation_z = 0;
         return;
 
-    case 71:
+    case FighterAirHitLaunched:
         velocity_x = -attack_state.hit_velocity_x;
         velocity_y = attack_state.hit_velocity_y;
         acceleration_y = 0.5f;
@@ -126,7 +127,7 @@ void Yukari::finalize_action()
         rotation_z = 0;
         return;
 
-    case 145:
+    case FighterAirGuardCrush:
         velocity_x = -10.0f;
         velocity_y = 14.0f;
         acceleration_y = 0.5f;
@@ -134,7 +135,7 @@ void Yukari::finalize_action()
         rotation_z = 0;
         return;
 
-    case 214:
+    case FighterFlight:
         reset_transform();
         velocity_x = 0;
         velocity_y = 0;
@@ -146,7 +147,7 @@ void Yukari::finalize_action()
         work_float_4 = 0;
         return;
 
-    case 300:
+    case FighterAttackA:
         if (frame_timer == 0 && frame_index == 0) {
             if (carry_dash_momentum == 0) {
                 zero_velocity_acceleration();
@@ -170,9 +171,9 @@ void Yukari::finalize_action()
         }
         return;
 
-    case 301:
-    case 303:
-    case 320:
+    case FighterAttackFarA:
+    case FighterAttack2A:
+    case FighterAttackAA:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
@@ -180,7 +181,7 @@ void Yukari::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 302:
+    case FighterAttack6A:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
@@ -189,7 +190,7 @@ void Yukari::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 304:
+    case FighterAttack3A:
         velocity_y = 0;
         acceleration_y = 0;
         attack_state.remaining_hits = 1;
@@ -199,7 +200,7 @@ void Yukari::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 305:
+    case FighterDashAttackA:
         velocity_x = 10.0f;
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -207,15 +208,15 @@ void Yukari::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 306:
-    case 307:
-    case 309:
+    case FighterAirAttackA:
+    case FighterAirAttack6A:
+    case FighterAirAttack8A:
         work_short_0 = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         return;
 
-    case 308:
+    case FighterAirAttack2A:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -231,19 +232,19 @@ void Yukari::finalize_action()
         center_y = 105.0f;
         return;
 
-    case 321:
+    case FighterAttackAAA:
         carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         return;
 
-    case 322:
+    case FighterAttackAAAA:
         zero_velocity_acceleration();
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         return;
 
-    case 400:
+    case FighterShotB:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -252,10 +253,10 @@ void Yukari::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 401:
-    case 410:
-    case 411:
-    case 412:
+    case FighterShot6B:
+    case FighterShotC:
+    case FighterShot6C:
+    case FighterShot2C:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_4 = 0;
@@ -265,7 +266,7 @@ void Yukari::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 402:
+    case FighterShot2B:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_float_1 = 0;
@@ -275,7 +276,7 @@ void Yukari::finalize_action()
         work_short_4 = 0;
         return;
 
-    case 404:
+    case FighterAirShotB:
         acceleration_y = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
@@ -288,7 +289,7 @@ void Yukari::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 406:
+    case FighterAirShot2B:
         work_float_1 = 0;
         acceleration_y = 0;
         velocity_x *= 0.1f;
@@ -302,8 +303,8 @@ void Yukari::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 408:
-    case 418:
+    case FighterDashShotB:
+    case FighterDashShotC:
         velocity_x = 12.5f;
         velocity_y = 0;
         acceleration_y = 0;
@@ -312,9 +313,9 @@ void Yukari::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 414:
-    case 415:
-    case 416:
+    case FighterAirShotC:
+    case FighterAirShot6C:
+    case FighterAirShot2C:
         attack_state.collision_result = 0;
         velocity_x *= 0.25;
         velocity_y *= 0.25;
@@ -325,18 +326,18 @@ void Yukari::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 500:
-    case 501:
-    case 502:
-    case 503:
+    case YukariSkillTamatebako:
+    case YukariSkillTamatebako + SkillStrong:
+    case YukariSkillTamatebako + SkillAirborne:
+    case YukariSkillTamatebako + SkillAirborneStrong:
         attack_state.skill_index = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_flag_0 = 1;
         return;
 
-    case 505:
-    case 506:
+    case YukariSkillItarutokoroSeizan:
+    case YukariSkillItarutokoroSeizan + SkillStrong:
         attack_state.skill_index = 4;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
@@ -346,8 +347,8 @@ void Yukari::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 510:
-    case 511:
+    case YukariSkillMiwakuNoEsa:
+    case YukariSkillMiwakuNoEsa + SkillStrong:
         attack_state.skill_index = 8;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
@@ -357,28 +358,28 @@ void Yukari::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 520:
-    case 521:
+    case YukariSkillZenjiYouchou:
+    case YukariSkillZenjiYouchou + SkillStrong:
         attack_state.skill_index = 1;
         work_short_0 = 0;
         attack_state.remaining_hits = 4;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        if (current_action == 520 && skill_levels[1] >= 4) {
+        if (current_action == YukariSkillZenjiYouchou && skill_levels[1] >= 4) {
             melee_invulnerable_time = 2;
         }
         return;
 
-    case 522:
-    case 523:
+    case YukariSkillZenjiYouchou + SkillAirborne:
+    case YukariSkillZenjiYouchou + SkillAirborneStrong:
         attack_state.skill_index = 1;
         attack_state.collision_result = 0;
         velocity_x *= 0.25;
         velocity_y *= 0.25;
         return;
 
-    case 525:
-    case 526:
+    case YukariSkillGensouManjiGasa:
+    case YukariSkillGensouManjiGasa + SkillStrong:
         attack_state.skill_index = 5;
         work_short_0 = 0;
         attack_state.remaining_hits = 0;
@@ -414,8 +415,8 @@ void Yukari::finalize_action()
         carry_dash_momentum = 0;
         return;
 
-    case 560:
-    case 561:
+    case YukariSkillGensouKyousouAna:
+    case YukariSkillGensouKyousouAna + SkillStrong:
         attack_state.skill_index = 3;
         zero_velocity_acceleration();
         work_float_1 = 0;
@@ -424,8 +425,8 @@ void Yukari::finalize_action()
         work_short_0 = 0;
         return;
 
-    case 562:
-    case 563:
+    case YukariSkillGensouKyousouAna + SkillAirborne:
+    case YukariSkillGensouKyousouAna + SkillAirborneStrong:
         attack_state.skill_index = 3;
         zero_velocity_acceleration();
         work_float_1 = 0;
@@ -434,7 +435,7 @@ void Yukari::finalize_action()
         work_short_0 = 0;
         return;
 
-    case 565:
+    case YukariSkillNikutaiBunkaiKi:
         attack_state.skill_index = 7;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
@@ -444,7 +445,7 @@ void Yukari::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 566:
+    case YukariSkillNikutaiBunkaiKi + SkillStrong:
         attack_state.skill_index = 7;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
@@ -454,24 +455,24 @@ void Yukari::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 600:
-    case 601:
-    case 602:
-    case 603:
+    case YukariSpellShijuuKekkai:
+    case YukariSpellRanYakumo:
+    case YukariSpellDimensionBoundary:
+    case YukariSpellCharmingShijuuKekkai:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
-    case 604:
-    case 605:
+    case YukariSpellChen:
+    case YukariSpellKyakkanKekkai:
         work_short_0 = 0;
         work_short_1 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
-    case 606:
-    case 656:
+    case YukariSpellHikouchuuNest:
+    case YukariSpellHikouchuuNest + SpellAirborne:
         work_float_0 = 0;
         work_short_0 = 0;
         work_short_4 = 0;
@@ -479,8 +480,8 @@ void Yukari::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case 607:
-    case 740:
+    case YukariSpellAddictiveBait:
+    case YukariFrenziedFlyerPattern:
     case CAST_STORY_EDGE_BARRAGE:
     case STORY_FINALE:
         attack_state.collision_result = 0;
@@ -491,13 +492,13 @@ void Yukari::finalize_action()
         work_short_3 = 0;
         return;
 
-    case 615:
+    case YukariSpellAbandonedStation:
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         return;
 
-    case 700:
-    case 701:
+    case FighterStoryIdle:
+    case FighterStoryJump:
         work_short_0 = 0;
         work_short_1 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
@@ -505,7 +506,7 @@ void Yukari::finalize_action()
         acceleration_y = 0.25f;
         return;
 
-    case 708:
+    case FighterStoryDashBack:
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_2 = 0;
@@ -513,14 +514,14 @@ void Yukari::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case 710:
+    case YukariDopplerEffectPattern:
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_2 = 0;
         zero_velocity_acceleration();
         return;
 
-    case 720:
+    case YukariSplitEverythingPatternA:
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_4 = 0;
@@ -528,7 +529,7 @@ void Yukari::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 721:
+    case YukariSplitEverythingPatternB:
         zero_velocity_acceleration();
         work_short_0 = 0;
         carry_dash_momentum = 0;

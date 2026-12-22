@@ -1,6 +1,7 @@
 // JP 1.06a Reimu action initializer at 0x491C40.
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
+#include "characters/reimu/ReimuActions.hpp"
 
 using namespace th105;
 
@@ -9,12 +10,12 @@ void Reimu::finalize_action()
  switch (current_action) {
  case FighterWalkForward:velocity_x=4.5f;return;
  case FighterWalkBackward:velocity_x=-4.5f;return;
- case 70:
+ case FighterAirHit:
   work_short_0=0;velocity_x=-attack_state.hit_velocity_x;velocity_y=attack_state.hit_velocity_y;acceleration_y=0.8f;
   if(velocity_x>0.0f)work_short_0=1;
   if(velocity_x<0.0f)work_short_0=-1;
   rotation_z=0;return;
- case 71:
+ case FighterAirHitLaunched:
   velocity_x=-attack_state.hit_velocity_x;velocity_y=attack_state.hit_velocity_y;acceleration_y=0.5f;
   work_short_0=7;rotation_z=0;return;
  case 72:
@@ -53,24 +54,24 @@ void Reimu::finalize_action()
        static_cast<unsigned char>(facing), 1, 0, 0);
   }
   emit_effect(58,position_x,0,static_cast<unsigned char>(facing),-1);rotation_z=0;return;
- case 145:
+ case FighterAirGuardCrush:
   velocity_x=-10.0f;velocity_y=14.0f;acceleration_y=0.5f;work_short_0=7;rotation_z=0;return;
- case 214:
+ case FighterFlight:
   velocity_x=0;work_short_3=0;velocity_y=0;acceleration_y=0.6f;center_x=0;
   center_y=95.0f;work_float_0=10.0f;work_float_4=0;return;
- case 300:
+ case FighterAttackA:
   if(static_cast<unsigned char>(carry_dash_momentum)==0)zero_velocity_acceleration();
   attack_state.collision_result=0;orb_charge_locked=0;attack_state.remaining_hits=1;return;
- case 301:case 320:
+ case FighterAttackFarA:case FighterAttackAA:
   if(static_cast<unsigned char>(carry_dash_momentum)==0)zero_velocity_acceleration();
   attack_state.collision_result=0;orb_charge_locked=0;attack_state.remaining_hits=1;return;
- case 302:
+ case FighterAttack6A:
   if(static_cast<unsigned char>(carry_dash_momentum)==0)zero_velocity_acceleration();
   work_flag_0=1;attack_state.remaining_hits=1;carry_dash_momentum=0;attack_state.collision_result=0;orb_charge_locked=0;return;
- case 303:
+ case FighterAttack2A:
   if(static_cast<unsigned char>(carry_dash_momentum)==0)zero_velocity_acceleration();
   attack_state.collision_result=0;orb_charge_locked=0;attack_state.remaining_hits=6;return;
- case 304:
+ case FighterAttack3A:
      zero_velocity_acceleration();
      work_flag_0 = 1;
      attack_state.remaining_hits = 1;
@@ -78,7 +79,7 @@ void Reimu::finalize_action()
      attack_state.collision_result = 0;
      orb_charge_locked = 0;
      return;
- case 305:
+ case FighterDashAttackA:
      velocity_x = 15.0f;
      work_short_4 = 0;
      attack_state.remaining_hits = 1;
@@ -86,16 +87,16 @@ void Reimu::finalize_action()
      attack_state.collision_result = 0;
      orb_charge_locked = 0;
      return;
- case 307:
+ case FighterAirAttack6A:
   zero_velocity_acceleration();
- case 306:
+ case FighterAirAttackA:
   work_short_0=0;attack_state.collision_result=0;orb_charge_locked=0;attack_state.remaining_hits=1;return;
- case 308:case 309:
+ case FighterAirAttack2A:case FighterAirAttack8A:
   attack_state.collision_result=0;orb_charge_locked=0;attack_state.remaining_hits=1;return;
  case 310:
   velocity_x=15.0f;work_short_0=0;acceleration_y=0.5f;attack_state.collision_result=0;
   orb_charge_locked=0;center_x=0;attack_state.remaining_hits=3;center_y=105.0f;return;
- case 322:
+ case FighterAttackAAAA:
   if (static_cast<unsigned char>(carry_dash_momentum) == 0) {
    zero_velocity_acceleration();
    work_short_4 = 0;
@@ -111,40 +112,40 @@ void Reimu::finalize_action()
   attack_state.collision_result = 0;
   orb_charge_locked = 0;
   return;
- case 400:case 401:case 410:case 412:
+ case FighterShotB:case FighterShot6B:case FighterShotC:case FighterShot2C:
   attack_state.collision_result=0;zero_velocity_acceleration();work_short_3=work_short_1=work_short_0=work_short_4=0;
   work_flag_0=1;orb_charge_locked=1;return;
- case 402:
+ case FighterShot2B:
      attack_state.collision_result = 0;
      zero_velocity_acceleration();
      work_short_4 = work_short_3 = work_short_1 = work_short_0 = 0;
      orb_charge_locked = 1;
      return;
- case 404:
- case 406:
+ case FighterAirShotB:
+ case FighterAirShot2B:
   acceleration_y = 0;
   work_short_2 = 0;
   attack_state.collision_result = 0;
   velocity_x *= 0.2f;
   velocity_y *= 0.2f;
   break;
- case 408:
+ case FighterDashShotB:
   velocity_x = 14.0f;
   acceleration_y = velocity_y = 0;
   // Fall through to the shared flag reset.
- case 321:
+ case FighterAttackAAA:
   attack_state.remaining_hits = 1;
   carry_dash_momentum = 0;
   attack_state.collision_result = 0;
   orb_charge_locked = 0;
   return;
- case 414:
- case 416:
+ case FighterAirShotC:
+ case FighterAirShot2C:
   attack_state.collision_result = 0;
   velocity_x *= 0.25;
   velocity_y *= 0.25;
   break;
- case 418:
+ case FighterDashShotC:
      velocity_x = 8.5f;
      acceleration_y = velocity_y = 0;
      attack_state.remaining_hits = 1;
@@ -152,7 +153,7 @@ void Reimu::finalize_action()
      attack_state.collision_result = 0;
      orb_charge_locked = 0;
      return;
- case 500:case 501:
+ case ReimuSkillHakureiAmulet:case ReimuSkillHakureiAmulet + SkillStrong:
      attack_state.skill_index = 0;
      attack_state.collision_result = 0;
      zero_velocity_acceleration();
@@ -160,10 +161,19 @@ void Reimu::finalize_action()
      work_flag_0 = 1;
      orb_charge_locked = 1;
      return;
- case 502:case 503:case 512:case 513:
-  attack_state.skill_index=0;attack_state.collision_result=0;velocity_x*=0.25;velocity_y*=0.25;
-  work_short_3=work_short_1=work_short_0=0;work_flag_0=1;orb_charge_locked=1;return;
- case 505:case 506:
+ case ReimuSkillHakureiAmulet + SkillAirborne:
+ case ReimuSkillHakureiAmulet + SkillAirborneStrong:
+ case ReimuSkillSpreadAmulet + SkillAirborne:
+ case ReimuSkillSpreadAmulet + SkillAirborneStrong:
+     attack_state.skill_index = 0;
+     attack_state.collision_result = 0;
+     velocity_x *= 0.25;
+     velocity_y *= 0.25;
+     work_short_3 = work_short_1 = work_short_0 = 0;
+     work_flag_0 = 1;
+     orb_charge_locked = 1;
+     return;
+ case ReimuSkillYoukaiBuster:case ReimuSkillYoukaiBuster + SkillStrong:
      attack_state.skill_index = 4;
      attack_state.collision_result = 0;
      zero_velocity_acceleration();
@@ -171,10 +181,10 @@ void Reimu::finalize_action()
      work_flag_0 = 1;
      orb_charge_locked = 1;
      return;
- case 507:case 508:
+ case ReimuSkillYoukaiBuster + SkillAirborne:case ReimuSkillYoukaiBuster + SkillAirborneStrong:
   attack_state.skill_index=4;attack_state.collision_result=0;velocity_x*=0.25;velocity_y*=0.25;
   work_short_3=work_short_1=work_short_0=0;work_flag_0=1;orb_charge_locked=1;return;
- case 510:case 511:
+ case ReimuSkillSpreadAmulet:case ReimuSkillSpreadAmulet + SkillStrong:
      attack_state.skill_index = 8;
      attack_state.collision_result = 0;
      zero_velocity_acceleration();
@@ -182,20 +192,20 @@ void Reimu::finalize_action()
      work_flag_0 = 1;
      orb_charge_locked = 1;
      return;
- case 520:case 521:
+ case ReimuSkillKeiseijin:case ReimuSkillKeiseijin + SkillStrong:
   attack_state.skill_index=1;attack_state.collision_result=0;zero_velocity_acceleration();orb_charge_locked=1;return;
- case 522:case 523:
+ case ReimuSkillKeiseijin + SkillAirborne:case ReimuSkillKeiseijin + SkillAirborneStrong:
   attack_state.skill_index=1;attack_state.collision_result=0;orb_charge_locked=1;velocity_x*=0.25;velocity_y*=0.25;return;
- case 525:case 526:
+ case ReimuSkillKeibakujin:case ReimuSkillKeibakujin + SkillStrong:
      attack_state.skill_index = 5;
      work_short_4 = work_short_1 = work_short_0 = 0;
      attack_state.collision_result = 0;
      zero_velocity_acceleration();
      orb_charge_locked = 1;
      return;
- case 530:case 531:
+ case ReimuSkillJoochijin:case ReimuSkillJoochijin + SkillStrong:
   attack_state.skill_index=9;attack_state.collision_result=0;zero_velocity_acceleration();orb_charge_locked=1;return;
- case 540:
+ case ReimuSkillAkuuketsu:
      attack_state.skill_index = 2;
      zero_velocity_acceleration();
      attack_state.remaining_hits = 1;
@@ -203,10 +213,10 @@ void Reimu::finalize_action()
      attack_state.collision_result = 0;
      orb_charge_locked = 0;
      return;
- case 541:
+ case ReimuSkillAkuuketsu + SkillStrong:
   attack_state.skill_index=2;zero_velocity_acceleration();attack_state.remaining_hits=99;work_short_2=work_short_0=0;
   carry_dash_momentum=0;attack_state.collision_result=0;orb_charge_locked=0;return;
- case 545:case 546:
+ case ReimuSkillFuumaAkuuketsu:case ReimuSkillFuumaAkuuketsu + SkillStrong:
      attack_state.skill_index = 6;
      zero_velocity_acceleration();
      attack_state.remaining_hits = 1;
@@ -214,7 +224,7 @@ void Reimu::finalize_action()
      carry_dash_momentum = 0;
      orb_charge_locked = 1;
      return;
- case 550:case 551:
+ case ReimuSkillSetsunaAkuuketsu:case ReimuSkillSetsunaAkuuketsu + SkillStrong:
      attack_state.skill_index = 10;
      zero_velocity_acceleration();
      attack_state.remaining_hits = 0;
@@ -222,7 +232,7 @@ void Reimu::finalize_action()
      carry_dash_momentum = 0;
      orb_charge_locked = 1;
      return;
- case 560:case 561:
+ case ReimuSkillShoutenkyaku:case ReimuSkillShoutenkyaku + SkillStrong:
      velocity_y = velocity_x = 0;
      attack_state.skill_index = 3;
      acceleration_y = 0;
@@ -232,27 +242,27 @@ void Reimu::finalize_action()
      if (skill_levels[3] >= 4)
          bullet_invulnerable_time = melee_invulnerable_time = 15;
      return;
- case 565:case 566:
+ case ReimuSkillShouchiShoutenkyaku:case ReimuSkillShouchiShoutenkyaku + SkillStrong:
   velocity_y=velocity_x=0;work_short_1=work_short_0=0;acceleration_y=0;carry_dash_momentum=0;attack_state.collision_result=0;
   orb_charge_locked=0;attack_state.skill_index=7;attack_state.remaining_hits=1;work_flag_0=1;return;
- case 600:case 601:case 602:case 604:case 605:case 606:
+ case ReimuSpellMusouMyouju:case ReimuSpellMusouFuuin:case 602:case 604:case 605:case ReimuSpellHappouKibakujin:
      work_short_1 = work_short_0 = 0;
      attack_state.collision_result = th105::CollisionHitConfirm;
      zero_velocity_acceleration();
      orb_charge_locked = 1;
      return;
- case 608:case 658:
+ case ReimuSpellMeijuAntou:case ReimuSpellMeijuAntou + SpellAirborne:
      work_short_1 = work_short_0 = work_short_2 = 0;
      attack_state.collision_result = th105::CollisionHitConfirm;
      zero_velocity_acceleration();
      orb_charge_locked = 1;
      return;
- case 609:
+ case ReimuSpellOnmyouHougyoku:
   work_short_4=work_short_1=work_short_0=0;attack_state.collision_result=th105::CollisionHitConfirm;zero_velocity_acceleration();
   dispatch_indexed_sequence_window(0,2,60);advance_secondary_event_effect_cycle();pending_time_stop=40;dispatch_indexed_event_member(23);
   emit_effect(115,static_cast<float>(facing*24+position_x),static_cast<float>(position_y+144.0),static_cast<unsigned char>(facing),1);
   orb_charge_locked=1;return;
- case 610:
+ case ReimuSpellOnmyouKishinGyoku:
   work_short_1=work_short_0=0;attack_state.collision_result=th105::CollisionHitConfirm;zero_velocity_acceleration();
   dispatch_indexed_sequence_window(0,4,60);advance_secondary_event_effect_cycle();pending_time_stop=40;dispatch_indexed_event_member(23);
   emit_effect(115,static_cast<float>(facing*24+position_x),static_cast<float>(position_y+144.0),static_cast<unsigned char>(facing),1);
@@ -264,7 +274,7 @@ void Reimu::finalize_action()
      attack_state.remaining_hits = 5;
      orb_charge_locked = 1;
      return;
- case 614:
+ case ReimuSpellTenhaFuujinkyaku:
   velocity_y=velocity_x=0;work_short_0=0;attack_state.collision_result=0;acceleration_y=0;orb_charge_locked=0;return;
  case 616:
      zero_velocity_acceleration();
@@ -282,7 +292,7 @@ void Reimu::finalize_action()
      attack_state.collision_result = 0;
      orb_charge_locked = 0;
      return;
- case 650:case 651:
+ case ReimuSpellMusouMyouju + SpellAirborne:case ReimuSpellMusouFuuin + SpellAirborne:
      work_short_1 = work_short_0 = 0;
      attack_state.collision_result = th105::CollisionHitConfirm;
      zero_velocity_acceleration();
@@ -308,10 +318,16 @@ void Reimu::finalize_action()
   attack_state.remaining_hits=1;attack_state.collision_result=0;carry_dash_momentum=0;zero_velocity_acceleration();
   emit_effect(69,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
   pending_time_stop=15;dispatch_indexed_sequence_window(0,1,60);orb_charge_locked=0;return;
- case 710:case 711:case 720:case 721:case CAST_STORY_BOUNDARY_PATTERN:case 731:case 740:
-  zero_velocity_acceleration();
+ case ReimuYakuyokeKiganPatternA:
+ case ReimuYakuyokeKiganPatternB:
+ case ReimuOdoruOnmyouDamaPattern:
+ case 721:
+ case CAST_STORY_BOUNDARY_PATTERN:
+ case 731:
+ case ReimuShinreiHoujuPattern:
+     zero_velocity_acceleration();
  case 797:work_short_0=0;return;
- case 760:
+ case ReimuKyoukaiMikoPattern:
   zero_velocity_acceleration();work_short_0=0;set_story_card_banner(-1);story_spell_result_eligible=1;
   publish_texture_state(6,-1);restore_health_to_max();dispatch_indexed_event_member(23);return;
  case 798:

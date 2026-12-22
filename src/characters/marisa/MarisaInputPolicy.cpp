@@ -5,6 +5,7 @@
 #include "battle/collision/Collision.hpp"
 #include <cmath>
 #include "characters/RosterFighters.hpp"
+#include "characters/marisa/MarisaActions.hpp"
 
 using namespace th105;
 namespace th105 {
@@ -13,7 +14,9 @@ namespace th105 {
     ((current_action > FighterHitCancelOnlyFirst - 1 && static_cast<int>(attack_state.collision_result) != 0 &&        \
       static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact) || \
      current_action < FighterHitCancelOnlyFirst)
-#define SKILL_CANCEL_AVAILABLE(cancel_blocked) (current_action >= FighterSkillActionFirst && current_action <= FighterSkillActionLast && (cancel_blocked) == 0)
+#define SKILL_CANCEL_AVAILABLE(cancel_blocked)                                                \
+    (current_action >= FighterSkillActionFirst && current_action <= FighterSkillActionLast && \
+     (cancel_blocked) == 0)
 #define SKILL_ALLOWED(key, cancel_blocked) (window <= lookup_command_gate_value(key) || SKILL_CANCEL_AVAILABLE(cancel_blocked))
 #define INPUT_SNAPSHOT (previous_input)
 #define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
@@ -78,108 +81,142 @@ void Marisa::dispatch_input()
                 if (try_use_skill_or_system_card(window)) return;
                 if (window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
                     switch (hand[0].record_id) {
-                    case 200: dispatch_spell_card_action(600, window); return;
+                    case MarisaCardMasterSpark: dispatch_spell_card_action(MarisaSpellMasterSpark, window); return;
                     case 201: dispatch_spell_card_action(601, window); return;
-                    case 202: dispatch_spell_card_action(602, window); return;
-                    case 203: dispatch_spell_card_action(603, window); return;
+                    case MarisaCardFinalSpark: dispatch_spell_card_action(MarisaSpellFinalSpark, window); return;
+                    case MarisaCardDragonMeteor: dispatch_spell_card_action(MarisaSpellDragonMeteor, window); return;
                     case 204: dispatch_spell_card_action(604, window); return;
-                    case 205: dispatch_spell_card_action(605, window); return;
-                    case 206: dispatch_spell_card_action(606, window); return;
-                    case 207: dispatch_spell_card_action(607, window); return;
-                    case 208: dispatch_spell_card_action(608, window); return;
+                    case MarisaCardStardustReverie: dispatch_spell_card_action(MarisaSpellStardustReverie, window); return;
+                    case MarisaCardEscapeVelocity: dispatch_spell_card_action(MarisaSpellEscapeVelocity, window); return;
+                    case MarisaCardBlazingStar: dispatch_spell_card_action(MarisaSpellBlazingStar, window); return;
+                    case MarisaCardMeteonicShower: dispatch_spell_card_action(MarisaSpellMeteonicShower, window); return;
                     case 209: dispatch_spell_card_action(609, window); return;
                     case 210: dispatch_spell_card_action(610, window); return;
-                    case 211: dispatch_spell_card_action(611, window); return;
+                    case MarisaCardLuminousStrike: dispatch_spell_card_action(MarisaSpellLuminousStrike, window); return;
                     case 212: dispatch_spell_card_action(612, window); return;
                     case 213: dispatch_spell_card_action(613, window); return;
                     case 214: dispatch_spell_card_action(614, window); return;
-                    case 215: dispatch_spell_card_action(SUMMON_ORBITERS, window); return;
+                    case MarisaCardOrrerysSun: dispatch_spell_card_action(SUMMON_ORBITERS, window); return;
                     case 216: dispatch_spell_card_action(616, window); return;
                     case 217: dispatch_spell_card_action(617, window); return;
                     case 218: dispatch_spell_card_action(618, window); return;
-                    case 219: dispatch_spell_card_action(619, window); return;
+                    case MarisaCardFruitfulMasterSpark: dispatch_spell_card_action(MarisaSpellFruitfulMasterSpark, window); return;
                     }
                 }
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_623_C) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(531, skill_cancel_blocked_1)) START_SKILL(531, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(526, skill_cancel_blocked_1)) START_SKILL(526, skill_cancel_blocked_1);
-                    if (SKILL_ALLOWED(521, skill_cancel_blocked_1)) START_SKILL(521, skill_cancel_blocked_1);
+                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(MarisaSkillStellarMissile + SkillStrong, skill_cancel_blocked_1))
+                        START_SKILL(MarisaSkillStellarMissile + SkillStrong, skill_cancel_blocked_1);
+                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(MarisaSkillBaskySweeper + SkillStrong, skill_cancel_blocked_1))
+                        START_SKILL(MarisaSkillBaskySweeper + SkillStrong, skill_cancel_blocked_1);
+                    if (SKILL_ALLOWED(MarisaSkillMiasmaSweep + SkillStrong, skill_cancel_blocked_1))
+                        START_SKILL(MarisaSkillMiasmaSweep + SkillStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(530, skill_cancel_blocked_1)) START_SKILL(530, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(525, skill_cancel_blocked_1)) START_SKILL(525, skill_cancel_blocked_1);
-                    if (SKILL_ALLOWED(520, skill_cancel_blocked_1)) START_SKILL(520, skill_cancel_blocked_1);
+                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(MarisaSkillStellarMissile, skill_cancel_blocked_1))
+                        START_SKILL(MarisaSkillStellarMissile, skill_cancel_blocked_1);
+                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(MarisaSkillBaskySweeper, skill_cancel_blocked_1))
+                        START_SKILL(MarisaSkillBaskySweeper, skill_cancel_blocked_1);
+                    if (SKILL_ALLOWED(MarisaSkillMiasmaSweep, skill_cancel_blocked_1))
+                        START_SKILL(MarisaSkillMiasmaSweep, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(571, skill_cancel_blocked_3)) START_SKILL(571, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(566, skill_cancel_blocked_3)) START_SKILL(566, skill_cancel_blocked_3);
-                    if (SKILL_ALLOWED(561, skill_cancel_blocked_3)) START_SKILL(561, skill_cancel_blocked_3);
+                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(MarisaSkillGreenSpread + SkillStrong, skill_cancel_blocked_3))
+                        START_SKILL(MarisaSkillGreenSpread + SkillStrong, skill_cancel_blocked_3);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(MarisaSkillNarrowSpark + SkillStrong, skill_cancel_blocked_3))
+                        START_SKILL(MarisaSkillNarrowSpark + SkillStrong, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(MarisaSkillMeteonicDebris + SkillStrong, skill_cancel_blocked_3))
+                        START_SKILL(MarisaSkillMeteonicDebris + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(570, skill_cancel_blocked_3)) START_SKILL(570, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(565, skill_cancel_blocked_3)) START_SKILL(565, skill_cancel_blocked_3);
-                    if (SKILL_ALLOWED(560, skill_cancel_blocked_3)) START_SKILL(560, skill_cancel_blocked_3);
+                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(MarisaSkillGreenSpread, skill_cancel_blocked_3))
+                        START_SKILL(MarisaSkillGreenSpread, skill_cancel_blocked_3);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(MarisaSkillNarrowSpark, skill_cancel_blocked_3))
+                        START_SKILL(MarisaSkillNarrowSpark, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(MarisaSkillMeteonicDebris, skill_cancel_blocked_3))
+                        START_SKILL(MarisaSkillMeteonicDebris, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(510, skill_cancel_blocked_0)) START_SKILL(510, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(506, skill_cancel_blocked_0)) START_SKILL(506, skill_cancel_blocked_0);
-                    if (SKILL_ALLOWED(500, skill_cancel_blocked_0)) START_SKILL(500, skill_cancel_blocked_0);
+                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(MarisaSkillUpSweep, skill_cancel_blocked_0))
+                        START_SKILL(MarisaSkillUpSweep, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(MarisaSkillRadialStrike + SkillStrong, skill_cancel_blocked_0))
+                        START_SKILL(MarisaSkillRadialStrike + SkillStrong, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(MarisaSkillWitchLeyLine, skill_cancel_blocked_0))
+                        START_SKILL(MarisaSkillWitchLeyLine, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(510, skill_cancel_blocked_0)) START_SKILL(510, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(505, skill_cancel_blocked_0)) START_SKILL(505, skill_cancel_blocked_0);
-                    if (SKILL_ALLOWED(500, skill_cancel_blocked_0)) START_SKILL(500, skill_cancel_blocked_0);
+                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(MarisaSkillUpSweep, skill_cancel_blocked_0))
+                        START_SKILL(MarisaSkillUpSweep, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(MarisaSkillRadialStrike, skill_cancel_blocked_0))
+                        START_SKILL(MarisaSkillRadialStrike, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(MarisaSkillWitchLeyLine, skill_cancel_blocked_0))
+                        START_SKILL(MarisaSkillWitchLeyLine, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_2N2_C) {
                     if (skill_levels[10] >= 1 && SKILL_ALLOWED(551, skill_cancel_blocked_2)) START_SKILL(551, skill_cancel_blocked_2);
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(545, skill_cancel_blocked_2)) START_SKILL(545, skill_cancel_blocked_2);
-                    if (SKILL_ALLOWED(541, skill_cancel_blocked_2)) START_SKILL(541, skill_cancel_blocked_2);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(MarisaSkillDevildomTorch, skill_cancel_blocked_2))
+                        START_SKILL(MarisaSkillDevildomTorch, skill_cancel_blocked_2);
+                    if (SKILL_ALLOWED(MarisaSkillGroundStardust + SkillStrong, skill_cancel_blocked_2))
+                        START_SKILL(MarisaSkillGroundStardust + SkillStrong, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
                     if (skill_levels[10] >= 1 && SKILL_ALLOWED(550, skill_cancel_blocked_2)) START_SKILL(550, skill_cancel_blocked_2);
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(545, skill_cancel_blocked_2)) START_SKILL(545, skill_cancel_blocked_2);
-                    if (SKILL_ALLOWED(540, skill_cancel_blocked_2)) START_SKILL(540, skill_cancel_blocked_2);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(MarisaSkillDevildomTorch, skill_cancel_blocked_2))
+                        START_SKILL(MarisaSkillDevildomTorch, skill_cancel_blocked_2);
+                    if (SKILL_ALLOWED(MarisaSkillGroundStardust, skill_cancel_blocked_2))
+                        START_SKILL(MarisaSkillGroundStardust, skill_cancel_blocked_2);
                 }
             }
         } else {
             if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && can_afford_hand_entry(0)
                 && window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
                 switch (hand[0].record_id) {
-                case 203: dispatch_spell_card_action(603, window); return;
-                case 205: dispatch_spell_card_action(605, window); return;
-                case 207: dispatch_spell_card_action(607, window); return;
-                case 208: dispatch_spell_card_action(658, window); return;
+                case MarisaCardDragonMeteor: dispatch_spell_card_action(MarisaSpellDragonMeteor, window); return;
+                case MarisaCardStardustReverie: dispatch_spell_card_action(MarisaSpellStardustReverie, window); return;
+                case MarisaCardBlazingStar: dispatch_spell_card_action(MarisaSpellBlazingStar, window); return;
+                case MarisaCardMeteonicShower: dispatch_spell_card_action(MarisaSpellMeteonicShower + SpellAirborne, window); return;
                 }
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(573, skill_cancel_blocked_3)) START_SKILL(573, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(568, skill_cancel_blocked_3)) START_SKILL(568, skill_cancel_blocked_3);
-                    if (SKILL_ALLOWED(563, skill_cancel_blocked_3)) START_SKILL(563, skill_cancel_blocked_3);
+                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(MarisaSkillGreenSpread + SkillAirborneStrong, skill_cancel_blocked_3))
+                        START_SKILL(MarisaSkillGreenSpread + SkillAirborneStrong, skill_cancel_blocked_3);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(MarisaSkillNarrowSpark + SkillAirborneStrong, skill_cancel_blocked_3))
+                        START_SKILL(MarisaSkillNarrowSpark + SkillAirborneStrong, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(MarisaSkillMeteonicDebris + SkillAirborneStrong, skill_cancel_blocked_3))
+                        START_SKILL(MarisaSkillMeteonicDebris + SkillAirborneStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(572, skill_cancel_blocked_3)) START_SKILL(572, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(567, skill_cancel_blocked_3)) START_SKILL(567, skill_cancel_blocked_3);
-                    if (SKILL_ALLOWED(562, skill_cancel_blocked_3)) START_SKILL(562, skill_cancel_blocked_3);
+                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(MarisaSkillGreenSpread + SkillAirborne, skill_cancel_blocked_3))
+                        START_SKILL(MarisaSkillGreenSpread + SkillAirborne, skill_cancel_blocked_3);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(MarisaSkillNarrowSpark + SkillAirborne, skill_cancel_blocked_3))
+                        START_SKILL(MarisaSkillNarrowSpark + SkillAirborne, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(MarisaSkillMeteonicDebris + SkillAirborne, skill_cancel_blocked_3))
+                        START_SKILL(MarisaSkillMeteonicDebris + SkillAirborne, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(512, skill_cancel_blocked_0)) START_SKILL(512, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(506, skill_cancel_blocked_0)) START_SKILL(506, skill_cancel_blocked_0);
-                    if (SKILL_ALLOWED(500, skill_cancel_blocked_0)) START_SKILL(500, skill_cancel_blocked_0);
+                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(MarisaSkillUpSweep + SkillAirborne, skill_cancel_blocked_0))
+                        START_SKILL(MarisaSkillUpSweep + SkillAirborne, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(MarisaSkillRadialStrike + SkillStrong, skill_cancel_blocked_0))
+                        START_SKILL(MarisaSkillRadialStrike + SkillStrong, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(MarisaSkillWitchLeyLine, skill_cancel_blocked_0))
+                        START_SKILL(MarisaSkillWitchLeyLine, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(512, skill_cancel_blocked_0)) START_SKILL(512, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(505, skill_cancel_blocked_0)) START_SKILL(505, skill_cancel_blocked_0);
-                    if (SKILL_ALLOWED(500, skill_cancel_blocked_0)) START_SKILL(500, skill_cancel_blocked_0);
+                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(MarisaSkillUpSweep + SkillAirborne, skill_cancel_blocked_0))
+                        START_SKILL(MarisaSkillUpSweep + SkillAirborne, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(MarisaSkillRadialStrike, skill_cancel_blocked_0))
+                        START_SKILL(MarisaSkillRadialStrike, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(MarisaSkillWitchLeyLine, skill_cancel_blocked_0))
+                        START_SKILL(MarisaSkillWitchLeyLine, skill_cancel_blocked_0);
                 }
                 if ((secondary_command_flags & COMMAND_2N2_C) && skill_levels[6] == 0 &&
-                    skill_levels[10] == 0 && SKILL_ALLOWED(542, skill_cancel_blocked_2))
-                    START_SKILL(542, skill_cancel_blocked_2);
+                    skill_levels[10] == 0 && SKILL_ALLOWED(MarisaSkillGroundStardust + SkillAirborne, skill_cancel_blocked_2))
+                    START_SKILL(MarisaSkillGroundStardust + SkillAirborne, skill_cancel_blocked_2);
                 if ((secondary_command_flags & COMMAND_2N2_B) && skill_levels[6] == 0 &&
-                    skill_levels[10] == 0 && SKILL_ALLOWED(542, skill_cancel_blocked_2))
-                    START_SKILL(542, skill_cancel_blocked_2);
+                    skill_levels[10] == 0 && SKILL_ALLOWED(MarisaSkillGroundStardust + SkillAirborne, skill_cancel_blocked_2))
+                    START_SKILL(MarisaSkillGroundStardust + SkillAirborne, skill_cancel_blocked_2);
             }
         }
     }
@@ -188,103 +225,109 @@ void Marisa::dispatch_input()
         ((released_a > 0 && released_a < 3) || static_cast<int>(input_a) == 2 ||
          static_cast<unsigned>(INPUT_SNAPSHOT.buttons[0]) > 0)) {
         if (SURFACE) {
-            if (current_action == 200 && input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(305)) ACTION(305);
+            if (current_action == FighterGroundDashForward && input_vertical == 0 && FORWARD &&
+                window <= lookup_command_gate_value(FighterDashAttackA))
+                ACTION(FighterDashAttackA);
             if (PERMITTED) {
-                if (UP && FORWARD && window <= lookup_command_gate_value(304)) ACTION(304);
-                if (UP && window <= lookup_command_gate_value(303)) ACTION(303);
-                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(302)) ACTION(302);
+                if (UP && FORWARD && window <= lookup_command_gate_value(FighterAttack3A)) ACTION(FighterAttack3A);
+                if (UP && window <= lookup_command_gate_value(FighterAttack2A)) ACTION(FighterAttack2A);
+                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAttack6A)) ACTION(FighterAttack6A);
             }
             if (static_cast<int>(attack_state.collision_result) != 0 &&
                 static_cast<int>(attack_state.collision_result) !=
                     th105::CollisionReversalContact) {
-                if (current_action == 321) ACTION(322);
-                if (current_action == 320) ACTION(321);
-                if (current_action == 300) ACTION(320);
+                if (current_action == FighterAttackAAA) ACTION(FighterAttackAAAA);
+                if (current_action == FighterAttackAA) ACTION(FighterAttackAAA);
+                if (current_action == FighterAttackA) ACTION(FighterAttackAA);
             }
             float const delta = position_x - attack_state.opponent->position_x;
             float const distance = static_cast<float>(std::fabs(delta));
-            if (distance > 90.0f && window <= lookup_command_gate_value(301) && PERMITTED) ACTION(301);
-            if (window <= lookup_command_gate_value(300) && PERMITTED) ACTION(300);
+            if (distance > 90.0f && window <= lookup_command_gate_value(FighterAttackFarA) && PERMITTED) ACTION(FighterAttackFarA);
+            if (window <= lookup_command_gate_value(FighterAttackA) && PERMITTED) ACTION(FighterAttackA);
         } else {
             if (PERMITTED) {
                 if ((input_vertical < 0 || INPUT_SNAPSHOT.vertical < 0) && input_horizontal == 0
-                    && window <= lookup_command_gate_value(309)) ACTION(309);
-                if (UP && FORWARD && window <= lookup_command_gate_value(308)) ACTION(308);
-                if (UP && window <= lookup_command_gate_value(308)) ACTION(308);
-                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(307)) ACTION(307);
-                if (window <= lookup_command_gate_value(306) && PERMITTED) ACTION(306);
+                    && window <= lookup_command_gate_value(FighterAirAttack8A)) ACTION(FighterAirAttack8A);
+                if (UP && FORWARD && window <= lookup_command_gate_value(FighterAirAttack2A)) ACTION(FighterAirAttack2A);
+                if (UP && window <= lookup_command_gate_value(FighterAirAttack2A)) ACTION(FighterAirAttack2A);
+                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAirAttack6A)) ACTION(FighterAirAttack6A);
+                if (window <= lookup_command_gate_value(FighterAirAttackA) && PERMITTED) ACTION(FighterAirAttackA);
             }
         }
     }
     if ((released_b > 0 && released_b < 3) || static_cast<int>(input_b) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[1]) > 0) {
         if (SURFACE) {
-            if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 && FORWARD) ACTION(408);
+            if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE &&
+                input_vertical == 0 && FORWARD)
+                ACTION(FighterDashShotB);
             if (PERMITTED) {
-                if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(402)) ACTION_MODE(402, 421);
-                if (UP && spirit >= 200 && window <= lookup_command_gate_value(402)) ACTION_MODE(402, 421);
+                if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2B)) ACTION_MODE(402, 421);
+                if (UP && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2B)) ACTION_MODE(402, 421);
                 if (input_vertical == 0 && FORWARD) {
                     if (spirit < 200) goto group6fc;
-                    if (window <= lookup_command_gate_value(401)) ACTION_MODE(401, 420);
+                    if (window <= lookup_command_gate_value(FighterShot6B)) ACTION_MODE(401, 420);
                 }
-                if (spirit >= 200 && window <= lookup_command_gate_value(400) && PERMITTED) ACTION_MODE(400, 420);
+                if (spirit >= 200 && window <= lookup_command_gate_value(FighterShotB) && PERMITTED) ACTION_MODE(400, 420);
             }
         } else {
             if (PERMITTED) {
                 if (UP) {
                     if (spirit < 200) goto group6fc;
-                    if (window <= lookup_command_gate_value(406)) ACTION_MODE(406, 422);
+                    if (window <= lookup_command_gate_value(FighterAirShot2B)) ACTION_MODE(406, 422);
                 }
-                if (spirit >= 200 && window <= lookup_command_gate_value(404) && PERMITTED) ACTION_MODE(404, 422);
+                if (spirit >= 200 && window <= lookup_command_gate_value(FighterAirShotB) && PERMITTED) ACTION_MODE(404, 422);
             }
         }
     }
     group6fc:
     if ((released_c > 0 && released_c < 3) || static_cast<int>(input_c) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[2]) > 0) {
         if (SURFACE) {
-            if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 && FORWARD) ACTION(418);
+            if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE &&
+                input_vertical == 0 && FORWARD)
+                ACTION(FighterDashShotC);
             if (!PERMITTED) return;
-            if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(412)) {
+            if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2C)) {
                 if (orbit_lifetime_ticks > 0) set_action(431);
-                else set_action(412);
+                else set_action(FighterShot2C);
                 reset_input_snapshot();
                 return;
             }
-            if (UP && spirit >= 200 && window <= lookup_command_gate_value(412)) {
+            if (UP && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2C)) {
                 if (orbit_lifetime_ticks > 0) set_action(431);
-                else set_action(412);
+                else set_action(FighterShot2C);
                 reset_input_snapshot();
                 return;
             }
             if (input_vertical == 0 && FORWARD) {
                 if (spirit < 200) return;
-                if (window <= lookup_command_gate_value(411)) {
+                if (window <= lookup_command_gate_value(FighterShot6C)) {
                     if (orbit_lifetime_ticks > 0) ACTION(430);
-                    ACTION(411);
+                    ACTION(FighterShot6C);
                 }
             }
-            if (spirit >= 200 && window <= lookup_command_gate_value(410) && PERMITTED) {
+            if (spirit >= 200 && window <= lookup_command_gate_value(FighterShotC) && PERMITTED) {
                 if (orbit_lifetime_ticks > 0) ACTION(430);
-                ACTION(410);
+                ACTION(FighterShotC);
             }
         } else {
             if (PERMITTED) {
                 if (input_vertical <= 0) {
-                    if (FORWARD && spirit >= 200 && window <= lookup_command_gate_value(415)) {
+                    if (FORWARD && spirit >= 200 && window <= lookup_command_gate_value(FighterAirShot6C)) {
                         if (orbit_lifetime_ticks > 0) ACTION(432);
-                        ACTION(415);
+                        ACTION(FighterAirShot6C);
                     }
                     if (input_vertical <= 0) goto fallback414;
                 }
                 if (spirit < 200) return;
-                if (window <= lookup_command_gate_value(416)) {
+                if (window <= lookup_command_gate_value(FighterAirShot2C)) {
                     if (orbit_lifetime_ticks > 0) ACTION(432);
-                    ACTION(416);
+                    ACTION(FighterAirShot2C);
                 }
             }
             fallback414:
-            if (spirit >= 200 && window <= lookup_command_gate_value(414) && PERMITTED) {
+            if (spirit >= 200 && window <= lookup_command_gate_value(FighterAirShotC) && PERMITTED) {
                 if (orbit_lifetime_ticks > 0) ACTION(432);
-                ACTION(414);
+                ACTION(FighterAirShotC);
             }
         }
     }

@@ -1,6 +1,7 @@
 // JP1.06a62FFF0: complete action initializer, independently reviewed.
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
+#include "characters/iku/IkuActions.hpp"
 
 using namespace th105;
 
@@ -15,7 +16,7 @@ void Iku::finalize_action()
         velocity_x = -5.0f;
         return;
 
-    case 214:
+    case FighterFlight:
         reset_transform();
         velocity_x = 0;
         work_short_3 = 0;
@@ -27,11 +28,11 @@ void Iku::finalize_action()
         work_float_4 = 0;
         return;
 
-    case 300:
-    case 301:
-    case 303:
-    case 321:
-    case 322:
+    case FighterAttackA:
+    case FighterAttackFarA:
+    case FighterAttack2A:
+    case FighterAttackAAA:
+    case FighterAttackAAAA:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
@@ -39,7 +40,7 @@ void Iku::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 302:
+    case FighterAttack6A:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
@@ -49,7 +50,7 @@ void Iku::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 304:
+    case FighterAttack3A:
         carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
@@ -57,7 +58,7 @@ void Iku::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 305:
+    case FighterDashAttackA:
         velocity_y = 0;
         velocity_x = 8.5f;
         acceleration_y = 0;
@@ -66,20 +67,20 @@ void Iku::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 306:
+    case FighterAirAttackA:
         attack_state.collision_result = 0;
         work_short_0 = 0;
         attack_state.remaining_hits = 1;
         return;
 
-    case 307:
-    case 308:
+    case FighterAirAttack6A:
+    case FighterAirAttack2A:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         work_flag_0 = 1;
         return;
 
-    case 309:
+    case FighterAirAttack8A:
         attack_state.remaining_hits = 4;
         attack_state.collision_result = 0;
         work_flag_0 = 1;
@@ -94,22 +95,22 @@ void Iku::finalize_action()
         acceleration_y = 0.5f;
         return;
 
-    case 320:
+    case FighterAttackAA:
         carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         return;
 
-    case 400:
-    case 401:
-    case 402:
+    case FighterShotB:
+    case FighterShot6B:
+    case FighterShot2B:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_flag_0 = 1;
         return;
 
-    case 404:
-    case 406:
+    case FighterAirShotB:
+    case FighterAirShot2B:
         attack_state.collision_result = 0;
         acceleration_y = 0;
         work_flag_0 = 1;
@@ -117,7 +118,7 @@ void Iku::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case 408:
+    case FighterDashShotB:
         velocity_x = 12.5f;
         velocity_y = 0;
         attack_state.remaining_hits = 1;
@@ -126,7 +127,7 @@ void Iku::finalize_action()
         work_short_0 = 0;
         return;
 
-    case 409:
+    case FighterAirShot4B:
         acceleration_y = 0.35f;
         attack_state.remaining_hits = 1;
         carry_dash_momentum = 0;
@@ -134,7 +135,7 @@ void Iku::finalize_action()
         work_short_0 = 0;
         return;
 
-    case 410:
+    case FighterShotC:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_3 = 0;
@@ -144,7 +145,7 @@ void Iku::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 411:
+    case FighterShot6C:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_3 = 0;
@@ -153,7 +154,7 @@ void Iku::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 412:
+    case FighterShot2C:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_3 = 0;
@@ -162,7 +163,7 @@ void Iku::finalize_action()
         work_short_0 = 0;
         return;
 
-    case 414:
+    case FighterAirShotC:
         acceleration_y = 0;
         attack_state.collision_result = 0;
         velocity_x *= 0.2f;
@@ -174,7 +175,7 @@ void Iku::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case 415:
+    case FighterAirShot6C:
         work_short_3 = 0;
         acceleration_y = 0;
         work_flag_0 = 1;
@@ -185,7 +186,7 @@ void Iku::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case 416:
+    case FighterAirShot2C:
     case 417:
         acceleration_y = 0;
         work_short_3 = 0;
@@ -197,13 +198,13 @@ void Iku::finalize_action()
         velocity_y *= 0.15f;
         return;
 
-    case 418:
+    case FighterDashShotC:
         velocity_x = 10.5f;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         return;
 
-    case 500:
+    case IkuSkillRyuugyoStrike:
         attack_state.skill_index = 0;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
@@ -212,7 +213,7 @@ void Iku::finalize_action()
         attack_state.remaining_hits = 4;
         return;
 
-    case 501:
+    case IkuSkillRyuugyoStrike + SkillStrong:
         attack_state.skill_index = 0;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
@@ -221,8 +222,8 @@ void Iku::finalize_action()
         attack_state.remaining_hits = 6;
         return;
 
-    case 505:
-    case 506:
+    case IkuSkillRyuujinStrike:
+    case IkuSkillRyuujinStrike + SkillStrong:
         attack_state.skill_index = 4;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
@@ -232,8 +233,8 @@ void Iku::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 520:
-    case 521:
+    case IkuSkillHagoromoWater:
+    case IkuSkillHagoromoWater + SkillStrong:
         attack_state.skill_index = 1;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
@@ -242,8 +243,8 @@ void Iku::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 525:
-    case 526:
+    case IkuSkillHagoromoWind:
+    case IkuSkillHagoromoWind + SkillStrong:
         attack_state.skill_index = 5;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
@@ -252,40 +253,40 @@ void Iku::finalize_action()
         work_short_0 = 0;
         return;
 
-    case 540:
-    case 541:
+    case IkuSkillRyuugyoWrath:
+    case IkuSkillRyuugyoWrath + SkillStrong:
         attack_state.skill_index = 2;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_flag_0 = 0;
         return;
 
-    case 545:
-    case 546:
+    case IkuSkillRyuujinWrath:
+    case IkuSkillRyuujinWrath + SkillStrong:
         attack_state.skill_index = 6;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         return;
 
-    case 547:
+    case IkuSkillRyuujinWrath + SkillAirborne:
         attack_state.collision_result = 0;
         work_flag_0 = 0;
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
         return;
 
-    case 560:
-    case 561:
-    case 562:
-    case 563:
+    case IkuSkillStaticHomingBullet:
+    case IkuSkillStaticHomingBullet + SkillStrong:
+    case IkuSkillStaticHomingBullet + SkillAirborne:
+    case IkuSkillStaticHomingBullet + SkillAirborneStrong:
         attack_state.skill_index = 3;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_flag_0 = 1;
         return;
 
-    case 565:
-    case 566:
+    case IkuSkillRyuujinLightning:
+    case IkuSkillRyuujinLightning + SkillStrong:
         attack_state.skill_index = 7;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -295,8 +296,8 @@ void Iku::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 567:
-    case 568:
+    case IkuSkillRyuujinLightning + SkillAirborne:
+    case IkuSkillRyuujinLightning + SkillAirborneStrong:
         attack_state.skill_index = 7;
         work_short_2 = 0;
         acceleration_y = 0;
@@ -308,10 +309,10 @@ void Iku::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case 570:
-    case 571:
-    case 572:
-    case 573:
+    case IkuSkillDragonEye:
+    case IkuSkillDragonEye + SkillStrong:
+    case IkuSkillDragonEye + SkillAirborne:
+    case IkuSkillDragonEye + SkillAirborneStrong:
         attack_state.skill_index = 11;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -327,17 +328,17 @@ void Iku::finalize_action()
         work_short_0 = 0;
         return;
 
-    case 600:
-    case 602:
-    case 606:
-    case 650:
-    case 710:
-    case 720:
+    case IkuSpellRaikoDan:
+    case IkuSpellElekiRyuuguu:
+    case IkuSpellThunderFishSwarm:
+    case IkuSpellRaikoDan + SpellAirborne:
+    case IkuDragonEyesPattern:
+    case IkuKaminariHomePattern:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         return;
 
-    case 601:
+    case IkuSpellRyuugyoDrill:
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -345,7 +346,7 @@ void Iku::finalize_action()
         attack_state.remaining_hits = 99;
         return;
 
-    case 603:
+    case IkuSpellKouryuuBreath:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
@@ -366,10 +367,10 @@ void Iku::finalize_action()
         return;
 
     case 608:
-    case 609:
-    case 610:
+    case IkuSpellThunderThornfish:
+    case IkuSpellRyuuguuMessengerSwarm:
     case 611:
-    case 660:
+    case IkuSpellRyuuguuMessengerSwarm + SpellAirborne:
         work_short_0 = 0;
         work_short_1 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
@@ -392,13 +393,13 @@ void Iku::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 730:
+    case IkuThunderThornfishPattern:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_2 = 0;
         return;
 
-    case 740:
+    case IkuThunderGardenPattern:
         zero_velocity_acceleration();
         work_short_3 = 0;
         work_short_4 = 0;

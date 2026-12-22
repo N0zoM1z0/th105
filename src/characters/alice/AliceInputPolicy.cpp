@@ -5,6 +5,7 @@
 #include "battle/collision/Collision.hpp"
 #include <cmath>
 #include "characters/RosterFighters.hpp"
+#include "characters/alice/AliceActions.hpp"
 
 using namespace th105;
 namespace th105 {
@@ -13,7 +14,9 @@ namespace th105 {
     ((current_action > FighterHitCancelOnlyFirst - 1 && static_cast<int>(attack_state.collision_result) != 0 &&        \
       static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact) || \
      current_action < FighterHitCancelOnlyFirst)
-#define SKILL_CANCEL_AVAILABLE(cancel_blocked) (current_action >= FighterSkillActionFirst && current_action <= FighterSkillActionLast && (cancel_blocked) == 0)
+#define SKILL_CANCEL_AVAILABLE(cancel_blocked)                                                \
+    (current_action >= FighterSkillActionFirst && current_action <= FighterSkillActionLast && \
+     (cancel_blocked) == 0)
 #define SKILL_ALLOWED(key, cancel_blocked) (window <= lookup_command_gate_value(key) || SKILL_CANCEL_AVAILABLE(cancel_blocked))
 #define INPUT_SNAPSHOT (previous_input)
 #define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
@@ -69,45 +72,59 @@ void Alice::dispatch_input()
                 if (try_use_skill_or_system_card(window)) return;
                 if (window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
                     switch (hand[0].record_id) {
-                    case 200: dispatch_spell_card_action(600, window); return;
-                    case 201: dispatch_spell_card_action(601, window); return;
-                    case 202: dispatch_spell_card_action(602, window); return;
-                    case 203: dispatch_spell_card_action(603, window); return;
-                    case 204: dispatch_spell_card_action(604, window); return;
-                    case 205: dispatch_spell_card_action(605, window); return;
-                    case 206: dispatch_spell_card_action(606, window); return;
-                    case 207: dispatch_spell_card_action(607, window); return;
-                    case 208: dispatch_spell_card_action(608, window); return;
-                    case 209: dispatch_spell_card_action(SPELL_COMMAND_PLACED_DOLLS, window); return;
+                    case AliceCardArtfulSacrifice: dispatch_spell_card_action(AliceSpellArtfulSacrifice, window); return;
+                    case AliceCardLittleLegion: dispatch_spell_card_action(AliceSpellLittleLegion, window); return;
+                    case AliceCardShanghaiDoll: dispatch_spell_card_action(AliceSpellShanghaiDoll, window); return;
+                    case AliceCardReturnInanimateness: dispatch_spell_card_action(AliceSpellReturnInanimateness, window); return;
+                    case AliceCardDollsWar: dispatch_spell_card_action(AliceSpellDollsWar, window); return;
+                    case AliceCardHouraiDoll: dispatch_spell_card_action(AliceSpellHouraiDoll, window); return;
+                    case AliceCardSeekerDolls: dispatch_spell_card_action(AliceSpellSeekerDolls, window); return;
+                    case AliceCardHollandDoll: dispatch_spell_card_action(AliceSpellHollandDoll, window); return;
+                    case AliceCardFutureBunraku: dispatch_spell_card_action(AliceSpellFutureBunraku, window); return;
+                    case AliceCardTripWire: dispatch_spell_card_action(SPELL_COMMAND_PLACED_DOLLS, window); return;
                     }
                 }
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_623_C) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(531, skill_cancel_blocked_1)) START_SKILL(531, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(526, skill_cancel_blocked_1)) START_SKILL(526, skill_cancel_blocked_1);
-                    if (SKILL_ALLOWED(521, skill_cancel_blocked_1)) START_SKILL(521, skill_cancel_blocked_1);
+                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(AliceSkillOoedoKarakuriDoll + SkillStrong, skill_cancel_blocked_1))
+                        START_SKILL(AliceSkillOoedoKarakuriDoll + SkillStrong, skill_cancel_blocked_1);
+                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(AliceSkillNingyouKasou + SkillStrong, skill_cancel_blocked_1))
+                        START_SKILL(AliceSkillNingyouKasou + SkillStrong, skill_cancel_blocked_1);
+                    if (SKILL_ALLOWED(AliceSkillNingyouMusou + SkillStrong, skill_cancel_blocked_1))
+                        START_SKILL(AliceSkillNingyouMusou + SkillStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(530, skill_cancel_blocked_1)) START_SKILL(530, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(525, skill_cancel_blocked_1)) START_SKILL(525, skill_cancel_blocked_1);
-                    if (SKILL_ALLOWED(520, skill_cancel_blocked_1)) START_SKILL(520, skill_cancel_blocked_1);
+                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(AliceSkillOoedoKarakuriDoll, skill_cancel_blocked_1))
+                        START_SKILL(AliceSkillOoedoKarakuriDoll, skill_cancel_blocked_1);
+                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(AliceSkillNingyouKasou, skill_cancel_blocked_1))
+                        START_SKILL(AliceSkillNingyouKasou, skill_cancel_blocked_1);
+                    if (SKILL_ALLOWED(AliceSkillNingyouMusou, skill_cancel_blocked_1))
+                        START_SKILL(AliceSkillNingyouMusou, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(506, skill_cancel_blocked_0)) START_SKILL(506, skill_cancel_blocked_0);
-                    if (SKILL_ALLOWED(501, skill_cancel_blocked_0)) START_SKILL(501, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(AliceSkillNingyouKisou + SkillStrong, skill_cancel_blocked_0))
+                        START_SKILL(AliceSkillNingyouKisou + SkillStrong, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(AliceSkillNingyouSousou + SkillStrong, skill_cancel_blocked_0))
+                        START_SKILL(AliceSkillNingyouSousou + SkillStrong, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(505, skill_cancel_blocked_0)) START_SKILL(505, skill_cancel_blocked_0);
-                    if (SKILL_ALLOWED(500, skill_cancel_blocked_0)) START_SKILL(500, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(AliceSkillNingyouKisou, skill_cancel_blocked_0))
+                        START_SKILL(AliceSkillNingyouKisou, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(AliceSkillNingyouSousou, skill_cancel_blocked_0))
+                        START_SKILL(AliceSkillNingyouSousou, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(546, skill_cancel_blocked_2)) START_SKILL(546, skill_cancel_blocked_2);
-                    if (SKILL_ALLOWED(541, skill_cancel_blocked_2)) START_SKILL(541, skill_cancel_blocked_2);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(AliceSkillNingyouSensou + SkillStrong, skill_cancel_blocked_2))
+                        START_SKILL(AliceSkillNingyouSensou + SkillStrong, skill_cancel_blocked_2);
+                    if (SKILL_ALLOWED(AliceSkillNingyouOkisou + SkillStrong, skill_cancel_blocked_2))
+                        START_SKILL(AliceSkillNingyouOkisou + SkillStrong, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(545, skill_cancel_blocked_2)) START_SKILL(545, skill_cancel_blocked_2);
-                    if (SKILL_ALLOWED(540, skill_cancel_blocked_2)) START_SKILL(540, skill_cancel_blocked_2);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(AliceSkillNingyouSensou, skill_cancel_blocked_2))
+                        START_SKILL(AliceSkillNingyouSensou, skill_cancel_blocked_2);
+                    if (SKILL_ALLOWED(AliceSkillNingyouOkisou, skill_cancel_blocked_2))
+                        START_SKILL(AliceSkillNingyouOkisou, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
                     if (doll_counters[PLACED_DOLL_COUNT] >= 1 && skill_levels[11] >= 1 &&
@@ -149,30 +166,32 @@ void Alice::dispatch_input()
             if (spirit >= 200 && PERMITTED) {
                 if ((secondary_command_flags & COMMAND_623_C) && skill_levels[1] >= 2 &&
                     skill_levels[5] == 0 && skill_levels[9] == 0 &&
-                    SKILL_ALLOWED(523, skill_cancel_blocked_1))
-                    START_SKILL(523, skill_cancel_blocked_1);
+                    SKILL_ALLOWED(AliceSkillNingyouMusou + SkillAirborneStrong, skill_cancel_blocked_1))
+                    START_SKILL(AliceSkillNingyouMusou + SkillAirborneStrong, skill_cancel_blocked_1);
                 if ((secondary_command_flags & COMMAND_623_B) && skill_levels[1] >= 2 &&
                     skill_levels[5] == 0 && skill_levels[9] == 0 &&
-                    SKILL_ALLOWED(522, skill_cancel_blocked_1))
-                    START_SKILL(522, skill_cancel_blocked_1);
+                    SKILL_ALLOWED(AliceSkillNingyouMusou + SkillAirborne, skill_cancel_blocked_1))
+                    START_SKILL(AliceSkillNingyouMusou + SkillAirborne, skill_cancel_blocked_1);
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(548, skill_cancel_blocked_2)) START_SKILL(548, skill_cancel_blocked_2);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(AliceSkillNingyouSensou + SkillAirborneStrong, skill_cancel_blocked_2))
+                        START_SKILL(AliceSkillNingyouSensou + SkillAirborneStrong, skill_cancel_blocked_2);
                     if (skill_levels[6] == 0 && skill_levels[10] == 0 &&
-                        SKILL_ALLOWED(546, skill_cancel_blocked_2))
-                        START_SKILL(543, skill_cancel_blocked_2);
+                        SKILL_ALLOWED(AliceSkillNingyouSensou + SkillStrong, skill_cancel_blocked_2))
+                        START_SKILL(AliceSkillNingyouOkisou + SkillAirborneStrong, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(547, skill_cancel_blocked_2)) START_SKILL(547, skill_cancel_blocked_2);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(AliceSkillNingyouSensou + SkillAirborne, skill_cancel_blocked_2))
+                        START_SKILL(AliceSkillNingyouSensou + SkillAirborne, skill_cancel_blocked_2);
                     if (skill_levels[6] == 0 && skill_levels[10] == 0 &&
-                        SKILL_ALLOWED(545, skill_cancel_blocked_2))
-                        START_SKILL(542, skill_cancel_blocked_2);
+                        SKILL_ALLOWED(AliceSkillNingyouSensou, skill_cancel_blocked_2))
+                        START_SKILL(AliceSkillNingyouOkisou + SkillAirborne, skill_cancel_blocked_2);
                 }
                 if ((secondary_command_flags & COMMAND_236_C) && skill_levels[4] >= 1 &&
-                    SKILL_ALLOWED(508, skill_cancel_blocked_0))
-                    START_SKILL(508, skill_cancel_blocked_0);
+                    SKILL_ALLOWED(AliceSkillNingyouKisou + SkillAirborneStrong, skill_cancel_blocked_0))
+                    START_SKILL(AliceSkillNingyouKisou + SkillAirborneStrong, skill_cancel_blocked_0);
                 if ((secondary_command_flags & COMMAND_236_B) && skill_levels[4] >= 1 &&
-                    SKILL_ALLOWED(507, skill_cancel_blocked_0))
-                    START_SKILL(507, skill_cancel_blocked_0);
+                    SKILL_ALLOWED(AliceSkillNingyouKisou + SkillAirborne, skill_cancel_blocked_0))
+                    START_SKILL(AliceSkillNingyouKisou + SkillAirborne, skill_cancel_blocked_0);
             }
         }
     }
@@ -181,75 +200,81 @@ void Alice::dispatch_input()
         ((released_a > 0 && released_a < 3) || static_cast<int>(input_a) == 2 ||
          static_cast<unsigned>(INPUT_SNAPSHOT.buttons[0]) > 0)) {
         if (SURFACE) {
-            if (current_action == 200 && input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(305)) ACTION(305);
+            if (current_action == FighterGroundDashForward && input_vertical == 0 && FORWARD &&
+                window <= lookup_command_gate_value(FighterDashAttackA))
+                ACTION(FighterDashAttackA);
             if (PERMITTED) {
-                if (UP && FORWARD && window <= lookup_command_gate_value(304)) ACTION(304);
-                if (UP && window <= lookup_command_gate_value(303)) ACTION(303);
-                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(302)) ACTION(302);
+                if (UP && FORWARD && window <= lookup_command_gate_value(FighterAttack3A)) ACTION(FighterAttack3A);
+                if (UP && window <= lookup_command_gate_value(FighterAttack2A)) ACTION(FighterAttack2A);
+                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAttack6A)) ACTION(FighterAttack6A);
             }
             if (static_cast<int>(attack_state.collision_result) != 0 &&
                 static_cast<int>(attack_state.collision_result) !=
                     th105::CollisionReversalContact) {
-                if (current_action == 321) ACTION(322);
-                if (current_action == 320) ACTION(321);
-                if (current_action == 300) ACTION(320);
+                if (current_action == FighterAttackAAA) ACTION(FighterAttackAAAA);
+                if (current_action == FighterAttackAA) ACTION(FighterAttackAAA);
+                if (current_action == FighterAttackA) ACTION(FighterAttackAA);
             }
             float const delta = position_x - attack_state.opponent->position_x;
             float const distance = static_cast<float>(std::fabs(delta));
-            if (distance > 140.0f && window <= lookup_command_gate_value(301) && PERMITTED) ACTION(301);
-            if (window <= lookup_command_gate_value(300) && PERMITTED) ACTION(300);
+            if (distance > 140.0f && window <= lookup_command_gate_value(FighterAttackFarA) && PERMITTED) ACTION(FighterAttackFarA);
+            if (window <= lookup_command_gate_value(FighterAttackA) && PERMITTED) ACTION(FighterAttackA);
         } else {
             if (PERMITTED) {
                 if ((input_vertical < 0 || INPUT_SNAPSHOT.vertical < 0) && input_horizontal == 0
-                    && window <= lookup_command_gate_value(309)) ACTION(309);
-                if (UP && window <= lookup_command_gate_value(308)) ACTION(308);
-                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(307)) ACTION(307);
-                if (window <= lookup_command_gate_value(306) && PERMITTED) ACTION(306);
+                    && window <= lookup_command_gate_value(FighterAirAttack8A)) ACTION(FighterAirAttack8A);
+                if (UP && window <= lookup_command_gate_value(FighterAirAttack2A)) ACTION(FighterAirAttack2A);
+                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAirAttack6A)) ACTION(FighterAirAttack6A);
+                if (window <= lookup_command_gate_value(FighterAirAttackA) && PERMITTED) ACTION(FighterAirAttackA);
             }
         }
     }
     if ((released_b > 0 && released_b < 3) || static_cast<int>(input_b) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[1]) > 0) {
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) == 1) {
-            if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 && FORWARD) ACTION(408);
+            if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE &&
+                input_vertical == 0 && FORWARD)
+                ACTION(FighterDashShotB);
             if (PERMITTED) {
-                if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(402)) ACTION(402);
-                if (UP && spirit >= 200 && window <= lookup_command_gate_value(402)) ACTION(402);
+                if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2B)) ACTION(FighterShot2B);
+                if (UP && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2B)) ACTION(FighterShot2B);
                 if (input_vertical == 0 && FORWARD) {
                     if (spirit < 200) goto group6fc;
-                    if (window <= lookup_command_gate_value(401)) ACTION(401);
+                    if (window <= lookup_command_gate_value(FighterShot6B)) ACTION(FighterShot6B);
                 }
-                if (spirit >= 200 && window <= lookup_command_gate_value(400) && PERMITTED) ACTION(400);
+                if (spirit >= 200 && window <= lookup_command_gate_value(FighterShotB) && PERMITTED) ACTION(FighterShotB);
             }
         } else {
             if (PERMITTED) {
                 if (UP) {
                     if (spirit < 200) goto group6fc;
-                    if (window <= lookup_command_gate_value(406)) ACTION(406);
+                    if (window <= lookup_command_gate_value(FighterAirShot2B)) ACTION(FighterAirShot2B);
                 }
-                if (spirit >= 200 && window <= lookup_command_gate_value(404) && PERMITTED) ACTION(404);
+                if (spirit >= 200 && window <= lookup_command_gate_value(FighterAirShotB) && PERMITTED) ACTION(FighterAirShotB);
             }
         }
     }
     group6fc:
     if ((released_c > 0 && released_c < 3) || static_cast<int>(input_c) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[2]) > 0) {
         if (SURFACE) {
-            if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 && FORWARD) ACTION(418);
+            if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE &&
+                input_vertical == 0 && FORWARD)
+                ACTION(FighterDashShotC);
             if (!PERMITTED) return;
-            if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(412)) ACTION(412);
-            if (UP && spirit >= 200 && window <= lookup_command_gate_value(412)) ACTION(412);
+            if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2C)) ACTION(FighterShot2C);
+            if (UP && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2C)) ACTION(FighterShot2C);
             if (input_vertical == 0 && FORWARD) {
                 if (spirit < 200) return;
-                if (window <= lookup_command_gate_value(411)) ACTION(411);
+                if (window <= lookup_command_gate_value(FighterShot6C)) ACTION(FighterShot6C);
             }
-            if (spirit >= 200 && window <= lookup_command_gate_value(410) && PERMITTED) ACTION(410);
+            if (spirit >= 200 && window <= lookup_command_gate_value(FighterShotC) && PERMITTED) ACTION(FighterShotC);
         } else {
             if (!PERMITTED) return;
-            if (UP && spirit >= 200 && window <= lookup_command_gate_value(416)) ACTION(416);
+            if (UP && spirit >= 200 && window <= lookup_command_gate_value(FighterAirShot2C)) ACTION(FighterAirShot2C);
             if (input_vertical == 0 && FORWARD) {
                 if (spirit < 200) return;
-                if (window <= lookup_command_gate_value(415)) ACTION(415);
+                if (window <= lookup_command_gate_value(FighterAirShot6C)) ACTION(FighterAirShot6C);
             }
-            if (spirit >= 200 && window <= lookup_command_gate_value(414) && PERMITTED) ACTION(414);
+            if (spirit >= 200 && window <= lookup_command_gate_value(FighterAirShotC) && PERMITTED) ACTION(FighterAirShotC);
         }
     }
 }

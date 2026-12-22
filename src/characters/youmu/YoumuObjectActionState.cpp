@@ -3,6 +3,7 @@
 #include "characters/youmu/YoumuObjectActionState.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/youmu/YoumuActions.hpp"
 
 using namespace th105;
 
@@ -99,13 +100,23 @@ void YoumuObject::update_action()
  case 800:
   if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
   if(sequence_index==0) {
-   if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) RETIRE();
-   MOVE(); STEP();
-   if(sequence_time%2==0) {
-    owner_character->dispatch_character_wave_handle(0);
-    payload[0]=0; payload[1]=0; payload[2]=2; payload[3]=0; payload[4]=spawn_params[4];
-    SPAWN(800,1,5); payload[2]=3; SPAWN(800,1,5); ++work_short_0;
-   }
+      if (owner_character->current_action > FighterLastBeforeHitReaction &&
+          owner_character->current_action < FighterStandingGuardFirst)
+          RETIRE();
+      MOVE();
+      STEP();
+      if (sequence_time % 2 == 0) {
+          owner_character->dispatch_character_wave_handle(0);
+          payload[0] = 0;
+          payload[1] = 0;
+          payload[2] = 2;
+          payload[3] = 0;
+          payload[4] = spawn_params[4];
+          SPAWN(800, 1, 5);
+          payload[2] = 3;
+          SPAWN(800, 1, 5);
+          ++work_short_0;
+      }
    if(work_short_0>=spawn_params[3]) RETIRE();
   }
   if(sequence_index==1) {
@@ -167,7 +178,8 @@ void YoumuObject::update_action()
    if(frame_index==5) {
     --work_short_0;
     if (attack_state.remaining_hits == 0 || work_short_0 <= 0 ||
-        ((owner_character->current_action == 500 || owner_character->current_action == 501) &&
+        ((owner_character->current_action == YoumuSkillHanshaGekaiZan ||
+          owner_character->current_action == YoumuSkillHanshaGekaiZan + SkillStrong) &&
          owner_character->frame_index == 0)) {
         next_sequence_frame();
         return;
@@ -185,7 +197,8 @@ void YoumuObject::update_action()
     --work_short_0;
     if(attack_state.collision_result!=0 && ++work_short_1>=6) { work_short_1=0; attack_state.collision_result=0; }
     if (attack_state.remaining_hits == 0 || work_short_0 <= 0 ||
-        ((owner_character->current_action == 500 || owner_character->current_action == 501) &&
+        ((owner_character->current_action == YoumuSkillHanshaGekaiZan ||
+          owner_character->current_action == YoumuSkillHanshaGekaiZan + SkillStrong) &&
          owner_character->frame_index == 0)) {
         set_sequence_frame(7);
         return;
@@ -196,7 +209,8 @@ void YoumuObject::update_action()
     --work_short_0;
     if(attack_state.collision_result!=0 && ++work_short_1>=6) { work_short_1=0; attack_state.collision_result=0; }
     if (attack_state.remaining_hits == 0 || work_short_0 <= 0 ||
-        ((owner_character->current_action == 500 || owner_character->current_action == 501) &&
+        ((owner_character->current_action == YoumuSkillHanshaGekaiZan ||
+          owner_character->current_action == YoumuSkillHanshaGekaiZan + SkillStrong) &&
          owner_character->frame_index == 0)) {
         next_sequence_frame();
         return;
@@ -212,14 +226,18 @@ void YoumuObject::update_action()
  case 811:
   attack_state.skill_index=1; if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
   if(sequence_index==0) {
-   if(owner_character->current_action!=520 && owner_character->current_action!=521) RETIRE();
-   position_x = facing * owner_character->velocity_x + owner_character->position_x;
-   position_y = owner_character->velocity_y + owner_character->position_y;
+      if (owner_character->current_action != YoumuSkillGengetsuZan &&
+          owner_character->current_action != YoumuSkillGengetsuZan + SkillStrong)
+          RETIRE();
+      position_x = facing * owner_character->velocity_x + owner_character->position_x;
+      position_y = owner_character->velocity_y + owner_character->position_y;
   }
   if(sequence_index==1) {
-   if(owner_character->current_action!=520 && owner_character->current_action!=521) RETIRE();
-   position_x = facing * owner_character->velocity_x + owner_character->position_x;
-   position_y = owner_character->velocity_y + owner_character->position_y;
+      if (owner_character->current_action != YoumuSkillGengetsuZan &&
+          owner_character->current_action != YoumuSkillGengetsuZan + SkillStrong)
+          RETIRE();
+      position_x = facing * owner_character->velocity_x + owner_character->position_x;
+      position_y = owner_character->velocity_y + owner_character->position_y;
   }
   if(advance_frame_and_dispatch()) retire();
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) retire();
@@ -227,21 +245,21 @@ void YoumuObject::update_action()
  case 812:
   attack_state.skill_index=2; if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
   if(sequence_index==0) {
-   if(owner_character->current_action!=540) RETIRE();
+   if(owner_character->current_action!=YoumuSkillShoujiRutenZan) RETIRE();
    if (owner_character->sequence_index == 0) {
        position_x = facing * owner_character->velocity_x + owner_character->position_x;
        position_y = owner_character->velocity_y + owner_character->position_y;
    }
   }
   if(sequence_index==1) {
-   if(owner_character->current_action!=540) RETIRE();
+   if(owner_character->current_action!=YoumuSkillShoujiRutenZan) RETIRE();
    if (owner_character->sequence_index == 1) {
        position_x = facing * owner_character->velocity_x + owner_character->position_x;
        position_y = owner_character->velocity_y + owner_character->position_y;
    }
   }
   if(sequence_index==0) {
-   if(owner_character->current_action!=540) RETIRE();
+   if(owner_character->current_action!=YoumuSkillShoujiRutenZan) RETIRE();
    if (owner_character->sequence_index == 2 || owner_character->sequence_index == 7) {
        position_x = facing * owner_character->velocity_x + owner_character->position_x;
        position_y = owner_character->velocity_y + owner_character->position_y;
@@ -299,7 +317,8 @@ void YoumuObject::update_action()
   return;
  case 817:
   if(work_short_0==0) {
-      if ((owner_character->current_action != 545 && owner_character->current_action != 546) ||
+      if ((owner_character->current_action != YoumuSkillShinshouZan &&
+           owner_character->current_action != YoumuSkillShinshouZan + SkillStrong) ||
           owner_character->frame_index >= 7) {
           work_short_0 = 1;
           velocity_x = owner_character->velocity_x;
@@ -369,7 +388,7 @@ void YoumuObject::update_action()
   return;
  case 821:
      if (attack_state.collision_result == th105::CollisionClashOverpowered ||
-         (owner_character->current_action != 565 && owner_character->current_action != 566))
+         (owner_character->current_action != YoumuSkillAshikiTama && owner_character->current_action != YoumuSkillAshikiTama + SkillStrong))
          RETIRE();
      position_relative_to_owner_offsets(150, 115);
      if (advance_frame_and_dispatch())
@@ -413,7 +432,7 @@ void YoumuObject::update_action()
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) retire();
   return;
  case 851:
-  if(attack_state.collision_result==th105::CollisionClashOverpowered || owner_character->current_action!=601) RETIRE();
+  if(attack_state.collision_result==th105::CollisionClashOverpowered || owner_character->current_action!=YoumuSpellMeisouZan) RETIRE();
   position_x = facing * owner_character->velocity_x + owner_character->position_x;
   position_y = owner_character->velocity_y + owner_character->position_y;
   if(owner_character->attack_state.hit_stop==0) { if(advance_frame_and_dispatch()) retire(); }
@@ -445,10 +464,15 @@ void YoumuObject::update_action()
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==3) retire();
   return;
  case 854:
-  if(attack_state.collision_result==th105::CollisionClashOverpowered || owner_character->current_action!=604) RETIRE();
-  position_x = facing * owner_character->velocity_x + owner_character->position_x;
-  position_y = owner_character->velocity_y + owner_character->position_y;
-  if(owner_character->attack_state.hit_stop==0) { if(advance_frame_and_dispatch()) retire(); }
+     if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+         owner_character->current_action != YoumuSpellMeishinJikouZan)
+         RETIRE();
+     position_x = facing * owner_character->velocity_x + owner_character->position_x;
+     position_y = owner_character->velocity_y + owner_character->position_y;
+     if (owner_character->attack_state.hit_stop == 0) {
+         if (advance_frame_and_dispatch())
+             retire();
+     }
   return;
  case 855:
   switch(sequence_index) {
@@ -520,7 +544,7 @@ void YoumuObject::update_action()
     SPAWN_AT(857,static_cast<float>(facing*(random_float(150)+25.0)+position_x),static_cast<float>(position_y+50.0),1,3);
     position_relative_to_owner_offsets(50,0);
     if(sequence_index==1) {
-        if (owner_character->current_action != 607 || owner_character->frame_index >= 10) {
+        if (owner_character->current_action != YoumuSpellJoubutsuTokudatsuZan || owner_character->frame_index >= 10) {
             attack_state.remaining_hits = 0;
             next_sequence_block();
             return;
@@ -542,7 +566,7 @@ void YoumuObject::update_action()
  case Youmu::PHANTOM_OBJECT:
   attack_state.opponent=owner_character->attack_state.opponent;
   if (sequence_index != 1 && sequence_index != 4 && sequence_index != 6 && sequence_index != 7 &&
-      (owner_character->current_action == 602 || owner_character->current_action == 605)) {
+      (owner_character->current_action == YoumuSpellYuumeiNoKurin || owner_character->current_action == YoumuSpellYuumeiGumonji)) {
       attack_state.health = 0;
       owner_character->phantom_command = Youmu::PHANTOM_NO_COMMAND;
       select_sequence(6);
@@ -556,7 +580,7 @@ void YoumuObject::update_action()
       attack_state.skill_index = -1;
       owner_character->phantom_command_status = 0;
       facing = owner_character->facing;
-      if (owner_character->current_action == 720 &&
+      if (owner_character->current_action == YoumuSenSenSankaPattern &&
           (owner_character->sequence_index == 1 || owner_character->sequence_index == 2)) {
           velocity_x += 1.5;
           velocity_y = 0;
@@ -736,7 +760,7 @@ void YoumuObject::update_action()
    break;
   case 6:
    owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; owner_character->phantom_command_status=1; draw_layer=1;
-   if (owner_character->current_action != 602 && owner_character->current_action != 605) {
+   if (owner_character->current_action != YoumuSpellYuumeiNoKurin && owner_character->current_action != YoumuSpellYuumeiGumonji) {
        owner_character->phantom_command_status = 0;
        color_mode = 0;
        select_sequence(0);
@@ -832,7 +856,11 @@ void YoumuObject::update_action()
     SPAWN_AT(Youmu::PHANTOM_OBJECT, static_cast<float>(random_float(50) - 25.0 + position_x),
              static_cast<float>(random_float(50) - 25.0 + position_y), -1, 3);
    }
-   if(owner_character->current_action!=740) { owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; select_sequence(0); return; }
+   if (owner_character->current_action != YoumuRoukanMindsEyePattern) {
+       owner_character->phantom_command = Youmu::PHANTOM_NO_COMMAND;
+       select_sequence(0);
+       return;
+   }
    if(owner_character->sequence_index==2) { next_sequence_block(); return; }
    break;
   case 12: {
@@ -843,7 +871,11 @@ void YoumuObject::update_action()
     SPAWN_AT(Youmu::PHANTOM_OBJECT, static_cast<float>(random_float(50) - 25.0 + position_x),
              static_cast<float>(random_float(50) - 25.0 + position_y), -1, 3);
    }
-   if(owner_character->current_action!=740) { owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; select_sequence(0); return; }
+   if (owner_character->current_action != YoumuRoukanMindsEyePattern) {
+       owner_character->phantom_command = Youmu::PHANTOM_NO_COMMAND;
+       select_sequence(0);
+       return;
+   }
    velocity_x=facing*((owner_character->position_x-position_x)/30.0); velocity_y=(owner_character->position_y-position_y)/30.0;
    if(velocity_x>30.0) velocity_x=30; if(velocity_x<-30.0) velocity_x=-30;
    if(velocity_y>30.0) velocity_y=30; if(velocity_y<-30.0) velocity_y=-30;
@@ -851,19 +883,19 @@ void YoumuObject::update_action()
    // The source shape and out-of-range behavior remain under review.
    int ring_period; float ring_shot_count;
    switch (g_battle_difficulty) {
-   case 3:
+   case DifficultyLunatic:
        ring_period = 90;
        ring_shot_count = 20;
        break;
-   case 2:
+   case DifficultyHard:
        ring_period = 90;
        ring_shot_count = 16;
        break;
-   case 1:
+   case DifficultyNormal:
        ring_period = 120;
        ring_shot_count = 12;
        break;
-   case 0:
+   case DifficultyEasy:
        ring_period = 150;
        ring_shot_count = 8;
        break;
@@ -883,16 +915,16 @@ void YoumuObject::update_action()
    }
    int slash_period;
    switch (g_battle_difficulty) {
-   case 3:
+   case DifficultyLunatic:
        slash_period = 120;
        break;
-   case 2:
+   case DifficultyHard:
        slash_period = 120;
        break;
-   case 1:
+   case DifficultyNormal:
        slash_period = 120;
        break;
-   case 0:
+   case DifficultyEasy:
        slash_period = 180;
        break;
    }
@@ -908,8 +940,8 @@ void YoumuObject::update_action()
   STEP(); FRAME_EXIT();
  case 848:
   switch(sequence_index) {
-  case 0: if(owner_character->current_action!=302) RETIRE(); position_relative_to_owner_offsets(0,0); break;
-  case 1: if(owner_character->current_action!=304) RETIRE(); position_relative_to_owner_offsets(0,0); break;
+  case 0: if(owner_character->current_action!=FighterAttack6A) RETIRE(); position_relative_to_owner_offsets(0,0); break;
+  case 1: if(owner_character->current_action!=FighterAttack3A) RETIRE(); position_relative_to_owner_offsets(0,0); break;
   }
   if(owner_character->attack_state.hit_stop==0 && advance_frame_and_dispatch()) RETIRE();
   if(frame_timer==0 && frame_index==0) retire();
@@ -931,7 +963,7 @@ void YoumuObject::update_action()
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
     }
-    if(work_short_2==0 && owner_character->current_action==710 && owner_character->work_short_0==1) {
+    if(work_short_2==0 && owner_character->current_action==YoumuTennyoGaeshiPattern && owner_character->work_short_0==1) {
      work_short_2=1;
      float x=static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0])*(scale_x*300.0)*facing+position_x);
      float y=static_cast<float>(scale_x*300.0*lookup_orientation_sine_quantized_abs(-spawn_params[0])+position_y);
@@ -1171,7 +1203,17 @@ void YoumuObject::update_action()
      // Squared perpendicular distance to the active slash's line.
      if (distance - square_float_value(projected) <= 2500.0) {
       float fragment_count;
-      switch(g_battle_difficulty) { case 1: fragment_count=3; break; case 2: fragment_count=5; break; case 3: fragment_count=7; break; }
+      switch (g_battle_difficulty) {
+      case DifficultyNormal:
+          fragment_count = 3;
+          break;
+      case DifficultyHard:
+          fragment_count = 5;
+          break;
+      case DifficultyLunatic:
+          fragment_count = 7;
+          break;
+      }
       payload[0]=0; payload[1]=0; payload[2]=SHOT_BURST; SPAWN(STORY_SLASH_PATTERN,1,3);
       int n=0;
       if(0.0<fragment_count) {

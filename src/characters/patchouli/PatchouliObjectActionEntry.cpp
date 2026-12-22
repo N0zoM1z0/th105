@@ -3,6 +3,7 @@
 #include "characters/patchouli/PatchouliObjectActionEntry.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/patchouli/PatchouliActions.hpp"
 
 using namespace th105;
 
@@ -642,10 +643,10 @@ void PatchouliObject::finalize_action() {
             MOVE();
             work_float_0 = random_float(10) - 5.0;
             switch (g_battle_difficulty) {
-            case 3: work_short_3 = 90; break;
-            case 2: work_short_3 = 85; break;
-            case 1: work_short_3 = 75; break;
-            case 0: work_short_3 = 60; break;
+            case DifficultyLunatic: work_short_3 = 90; break;
+            case DifficultyHard: work_short_3 = 85; break;
+            case DifficultyNormal: work_short_3 = 75; break;
+            case DifficultyEasy: work_short_3 = 60; break;
             }
         }
         if (sequence_index == 1 || sequence_index == 3) {

@@ -3,11 +3,12 @@
 #include <deque>
 #include <stdlib.h>
 #include "characters/RosterFighters.hpp"
+#include "characters/suika/SuikaActions.hpp"
 
 using namespace th105;
 namespace th105 {
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
-#define READY (current_action==700 || current_action==0)
+#define READY (current_action==FighterStoryIdle || current_action==FighterStand)
 
 static __forceinline void publish_launch_motion(Suika &fighter, short phase)
 {
@@ -31,10 +32,11 @@ void Suika::update_control_mode()
     if (current_action >= FighterHitReactionFirst && current_action <= FighterHitReactionLast && color_alpha!=255) color_alpha=255;
     if (hand_count<1) return;
     switch (hand[0].record_id) {
-    case 0: case 1: case 2: case 3:
-        if (control_phase==0 && READY) { set_action(770); control_phase=1; return; }
+    case SuikaStoryOniDeepBreath + DifficultyEasy: case SuikaStoryOniDeepBreath + DifficultyNormal:
+    case SuikaStoryOniDeepBreath + DifficultyHard: case SuikaStoryOniDeepBreath + DifficultyLunatic:
+        if (control_phase==0 && READY) { set_action(FighterStorySpellDeclare); control_phase=1; return; }
         if (control_phase==1 && attack_state.opponent->attack_state.health>0 && READY) {
-            face_opponent_and_flip_horizontal_velocity(); set_action(710); control_phase=2; return;
+            face_opponent_and_flip_horizontal_velocity(); set_action(SuikaOniDeepBreathPatternA); control_phase=2; return;
         }
         if (control_phase==2 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
@@ -66,7 +68,7 @@ void Suika::update_control_mode()
             }
         }
         if (control_phase==3 && attack_state.opponent->attack_state.health>0 && READY) {
-            face_opponent_and_flip_horizontal_velocity(); set_action(711); control_phase=4; return;
+            face_opponent_and_flip_horizontal_velocity(); set_action(SuikaOniDeepBreathPatternB); control_phase=4; return;
         }
         if (control_phase==4 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
@@ -102,10 +104,11 @@ void Suika::update_control_mode()
             }
         }
         return;
-    case 4: case 5: case 6: case 7:
-        if (control_phase==0 && READY) { set_action(770); control_phase=1; return; }
+    case SuikaStoryActiveJirei + DifficultyEasy: case SuikaStoryActiveJirei + DifficultyNormal:
+    case SuikaStoryActiveJirei + DifficultyHard: case SuikaStoryActiveJirei + DifficultyLunatic:
+        if (control_phase==0 && READY) { set_action(FighterStorySpellDeclare); control_phase=1; return; }
         if (control_phase==1 && attack_state.opponent->attack_state.health>0 && READY) {
-            face_opponent_and_flip_horizontal_velocity(); set_action(720); control_phase=2; return;
+            face_opponent_and_flip_horizontal_velocity(); set_action(SuikaActiveJireiPattern); control_phase=2; return;
         }
         if (control_phase==2 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
@@ -141,13 +144,14 @@ void Suika::update_control_mode()
             }
         }
         return;
-    case 8: case 9: case 10: case 11:
-        if (control_phase==0 && READY) { set_action(770); control_phase=1; return; }
+    case SuikaStoryMissingPurplePower + DifficultyEasy: case SuikaStoryMissingPurplePower + DifficultyNormal:
+    case SuikaStoryMissingPurplePower + DifficultyHard: case SuikaStoryMissingPurplePower + DifficultyLunatic:
+        if (control_phase==0 && READY) { set_action(FighterStorySpellDeclare); control_phase=1; return; }
         if (control_phase==1 && READY) {
-            face_opponent_and_flip_horizontal_velocity(); set_action(730); control_phase=2; return;
+            face_opponent_and_flip_horizontal_velocity(); set_action(SuikaMissingPurplePowerPattern); control_phase=2; return;
         }
         if (control_phase == 2 && attack_state.opponent->attack_state.health > 0 &&
-            current_action == 730 && sequence_index == 1 && control_delay <= 0) {
+            current_action == SuikaMissingPurplePowerPattern && sequence_index == 1 && control_delay <= 0) {
             face_opponent_and_flip_horizontal_velocity();
             if (R(100)<50) {
                 select_sequence(2); control_phase=3; control_delay=static_cast<short>(selector_random_roll(60)+60); return;
@@ -162,7 +166,7 @@ void Suika::update_control_mode()
             }
             return;
         }
-        if (control_phase==4 && current_action==730 && sequence_index==1) {
+        if (control_phase==4 && current_action==SuikaMissingPurplePowerPattern && sequence_index==1) {
             control_phase=5;
             if (R(100)<20) {
                 select_sequence(2); control_phase=3; control_delay=static_cast<short>(selector_random_roll(60)+60); return;
@@ -184,17 +188,21 @@ void Suika::update_control_mode()
             return;
         }
         return;
-    case 12: case 13: case 14: case 15:
-        if (control_phase==0 && READY) { set_action(770); control_phase=1; return; }
-        if (control_phase==1 && READY) { control_phase=1; set_action(740); return; }
+    case SuikaStoryMouMouMeiMu + DifficultyEasy: case SuikaStoryMouMouMeiMu + DifficultyNormal:
+    case SuikaStoryMouMouMeiMu + DifficultyHard: case SuikaStoryMouMouMeiMu + DifficultyLunatic:
+        if (control_phase==0 && READY) { set_action(FighterStorySpellDeclare); control_phase=1; return; }
+        if (control_phase==1 && READY) { control_phase=1; set_action(SuikaMouMouMeiMuPattern); return; }
         return;
-    case 248: case 249: case 250: case 251:
-    case 252: case 253: case 254: case 255:
-        if (current_action==700) set_action(FighterStand);
+    case StoryNoSpellFirst + DifficultyEasy: case StoryNoSpellFirst + DifficultyNormal:
+    case StoryNoSpellFirst + DifficultyHard: case StoryNoSpellFirst + DifficultyLunatic:
+    case StoryNoSpellSecond + DifficultyEasy: case StoryNoSpellSecond + DifficultyNormal:
+    case StoryNoSpellSecond + DifficultyHard: case StoryNoSpellSecond + DifficultyLunatic:
+        if (current_action==FighterStoryIdle) set_action(FighterStand);
         update_cpu_action_policy(); return;
-    case 16: case 17: case 18: case 19:
-        if (control_phase==0 && READY) { set_action(770); break; }
-        if (control_phase==1 && READY) { control_phase=2; set_action(750); return; }
+    case SuikaStoryMillionOni + DifficultyEasy: case SuikaStoryMillionOni + DifficultyNormal:
+    case SuikaStoryMillionOni + DifficultyHard: case SuikaStoryMillionOni + DifficultyLunatic:
+        if (control_phase==0 && READY) { set_action(FighterStorySpellDeclare); break; }
+        if (control_phase==1 && READY) { control_phase=2; set_action(SuikaMillionOniPattern); return; }
         if (control_phase==2 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
             if (position_x<320.0f) {

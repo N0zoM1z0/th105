@@ -2,11 +2,12 @@
 #include "battle/spell/SpellRuntime.hpp"
 #include <deque>
 #include "characters/RosterFighters.hpp"
+#include "characters/aya/AyaActions.hpp"
 
 using namespace th105;
 namespace th105 {
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
-#define READY (current_action==700 || current_action==0)
+#define READY (current_action==FighterStoryIdle || current_action==FighterStand)
 } // namespace th105
 
 void Aya::update_control_mode()
@@ -21,37 +22,40 @@ void Aya::update_control_mode()
     if (current_action<=FighterGuardOrRecoveryEnd - 1) { control_step=0; cpu_combo_roll=0; }
     if (hand_count<1) return;
     switch (hand[0].record_id) {
-    case 0: case 1: case 2: case 3:
-        if (control_phase==0 && READY) { set_action(770); control_phase=1; return; }
+    case AyaStorySarutahikoGuidance + DifficultyEasy: case AyaStorySarutahikoGuidance + DifficultyNormal:
+    case AyaStorySarutahikoGuidance + DifficultyHard: case AyaStorySarutahikoGuidance + DifficultyLunatic:
+        if (control_phase==0 && READY) { set_action(FighterStorySpellDeclare); control_phase=1; return; }
         if (control_phase==1 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
             policy_x=-static_cast<float>(R(20));
             policy_y=static_cast<float>(R(4))+10.0;
-            policy_scale=0.5f; set_action(701); control_phase=2; return;
+            policy_scale=0.5f; set_action(FighterStoryJump); control_phase=2; return;
         }
         if (control_phase==2) {
             if (attack_state.opponent->attack_state.health>0) {
-                if (READY) { set_action(710); control_phase=1; return; }
+                if (READY) { set_action(AyaSarutahikoGuidancePattern); control_phase=1; return; }
             } else control_phase=1;
         }
         return;
-    case 4: case 5: case 6: case 7:
-        if (control_phase==0 && READY) { set_action(770); control_phase=1; return; }
+    case AyaStoryHyouyouSen + DifficultyEasy: case AyaStoryHyouyouSen + DifficultyNormal:
+    case AyaStoryHyouyouSen + DifficultyHard: case AyaStoryHyouyouSen + DifficultyLunatic:
+        if (control_phase==0 && READY) { set_action(FighterStorySpellDeclare); control_phase=1; return; }
         if ((control_phase==1 || control_phase==3) && READY) {
             face_opponent_and_flip_horizontal_velocity();
             if (R(100)<=50 && control_phase==1) {
-                set_action(721); control_phase=3; return;
+                set_action(AyaHyouyouSenPatternB); control_phase=3; return;
             } else {
                 policy_x=((attack_state.opponent->position_x-position_x)/80.0)*static_cast<float>(facing);
                 policy_y=16.0f; policy_scale=0.4f;
-                set_action(701); control_phase=2; return;
+                set_action(FighterStoryJump); control_phase=2; return;
             }
-        } else if (control_phase==2 && READY) { set_action(720); control_phase=1; return; }
+        } else if (control_phase==2 && READY) { set_action(AyaHyouyouSenPatternA); control_phase=1; return; }
         return;
-    case 8: case 9: case 10: case 11:
-        if (control_phase==0 && READY) { set_action(770); control_phase=1; return; }
+    case AyaStoryToriiTsumuji + DifficultyEasy: case AyaStoryToriiTsumuji + DifficultyNormal:
+    case AyaStoryToriiTsumuji + DifficultyHard: case AyaStoryToriiTsumuji + DifficultyLunatic:
+        if (control_phase==0 && READY) { set_action(FighterStorySpellDeclare); control_phase=1; return; }
         if (control_phase==1 && READY) {
-            face_opponent_and_flip_horizontal_velocity(); control_phase=2; set_action(730); return;
+            face_opponent_and_flip_horizontal_velocity(); control_phase=2; set_action(AyaToriiTsumujiPattern); return;
         }
         if (control_phase==2 && READY) {
             face_opponent_and_flip_horizontal_velocity();
@@ -60,42 +64,45 @@ void Aya::update_control_mode()
                 if ((position_x>=640.0f && facing==1) || (position_x<=640.0f && facing==-1)) {
                     policy_x=-static_cast<float>(R(8))-10.0;
                     policy_y=static_cast<float>(R(4))+8.0;
-                    policy_scale=0.5f; set_action(703); control_phase=1; return;
+                    policy_scale=0.5f; set_action(FighterStoryJump + 2); control_phase=1; return;
                 }
                 policy_y=static_cast<float>(R(4))+8.0;
                 policy_scale=0.5f;
                 policy_x=static_cast<float>(R(8))+10.0;
-                set_action(702); control_phase=1; return;
+                set_action(FighterStoryJump + 1); control_phase=1; return;
             }
             if (control_step==1) {
                 policy_y=static_cast<float>(R(4))+8.0;
                 policy_scale=0.5f;
                 policy_x=static_cast<float>(R(8))+10.0;
-                set_action(702); control_phase=1; return;
+                set_action(FighterStoryJump + 1); control_phase=1; return;
             }
             if (control_step==2) {
                 if (position_x<=640.0f) {
                     facing=1;
                     policy_x=static_cast<float>(R(12))+8.0;
                     policy_y=static_cast<float>(R(4))+8.0;
-                    policy_scale=0.5f; set_action(702);
+                    policy_scale=0.5f; set_action(FighterStoryJump + 1);
                 } else {
                     facing=-1;
                     policy_x=static_cast<float>(R(12))+8.0;
                     policy_y=static_cast<float>(R(4))+8.0;
-                    policy_scale=0.5f; set_action(702);
+                    policy_scale=0.5f; set_action(FighterStoryJump + 1);
                 }
                 control_phase=1; return;
             }
         }
         return;
-    case 12: case 13: case 14: case 15:
-        if (control_phase==0 && READY) { set_action(770); control_phase=1; return; }
-        if (control_phase==1 && READY) { control_phase=2; set_action(740); return; }
+    case AyaStoryGensouFuubi + DifficultyEasy: case AyaStoryGensouFuubi + DifficultyNormal:
+    case AyaStoryGensouFuubi + DifficultyHard: case AyaStoryGensouFuubi + DifficultyLunatic:
+        if (control_phase==0 && READY) { set_action(FighterStorySpellDeclare); control_phase=1; return; }
+        if (control_phase==1 && READY) { control_phase=2; set_action(AyaGensouFuubiPattern); return; }
         return;
-    case 248: case 249: case 250: case 251:
-    case 252: case 253: case 254: case 255:
-        if (current_action==700) set_action(FighterStand);
+    case StoryNoSpellFirst + DifficultyEasy: case StoryNoSpellFirst + DifficultyNormal:
+    case StoryNoSpellFirst + DifficultyHard: case StoryNoSpellFirst + DifficultyLunatic:
+    case StoryNoSpellSecond + DifficultyEasy: case StoryNoSpellSecond + DifficultyNormal:
+    case StoryNoSpellSecond + DifficultyHard: case StoryNoSpellSecond + DifficultyLunatic:
+        if (current_action==FighterStoryIdle) set_action(FighterStand);
         update_cpu_action_policy(); return;
     case 16: case 17: case 18: case 19:
         if (current_action!=750) secondary_command_flags=750;

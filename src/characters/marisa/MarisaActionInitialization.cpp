@@ -1,6 +1,7 @@
 // JP1.06a4B89C0: complete target-reviewed action initializer.
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
+#include "characters/marisa/MarisaActions.hpp"
 
 using namespace th105;
 
@@ -15,7 +16,7 @@ void Marisa::finalize_action()
         velocity_x = -5.0f;
         return;
 
-    case 214:
+    case FighterFlight:
         reset_transform();
         velocity_x = 0;
         work_short_3 = 0;
@@ -27,11 +28,11 @@ void Marisa::finalize_action()
         work_float_4 = 0;
         return;
 
-    case 300:
-    case 301:
-    case 303:
-    case 321:
-    case 322:
+    case FighterAttackA:
+    case FighterAttackFarA:
+    case FighterAttack2A:
+    case FighterAttackAAA:
+    case FighterAttackAAAA:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
@@ -39,7 +40,7 @@ void Marisa::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 302:
+    case FighterAttack6A:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
@@ -49,7 +50,7 @@ void Marisa::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 304:
+    case FighterAttack3A:
         carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
@@ -57,7 +58,7 @@ void Marisa::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 305:
+    case FighterDashAttackA:
         velocity_y = 0;
         carry_dash_momentum = 0;
         attack_state.collision_result = 0;
@@ -66,20 +67,20 @@ void Marisa::finalize_action()
         acceleration_y = 0;
         return;
 
-    case 306:
+    case FighterAirAttackA:
         work_short_0 = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         return;
 
-    case 307:
-    case 308:
+    case FighterAirAttack6A:
+    case FighterAirAttack2A:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         work_flag_0 = 1;
         return;
 
-    case 309:
+    case FighterAirAttack8A:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         work_flag_0 = 1;
@@ -93,16 +94,16 @@ void Marisa::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 320:
+    case FighterAttackAA:
         carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         return;
 
-    case 400:
-    case 401:
-    case 402:
-    case 411:
+    case FighterShotB:
+    case FighterShot6B:
+    case FighterShot2B:
+    case FighterShot6C:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_3 = 0;
@@ -111,9 +112,9 @@ void Marisa::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 404:
-    case 406:
-    case 415:
+    case FighterAirShotB:
+    case FighterAirShot2B:
+    case FighterAirShot6C:
         attack_state.collision_result = 0;
         work_short_0 = 0;
         work_short_1 = 0;
@@ -124,7 +125,7 @@ void Marisa::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case 408:
+    case FighterDashShotB:
         velocity_x = 17.5f;
         carry_dash_momentum = 0;
         work_short_0 = 0;
@@ -133,7 +134,7 @@ void Marisa::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 409:
+    case FighterAirShot4B:
         carry_dash_momentum = 0;
         acceleration_y = 0.35f;
         work_short_0 = 0;
@@ -141,7 +142,7 @@ void Marisa::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 410:
+    case FighterShotC:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -151,7 +152,7 @@ void Marisa::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 412:
+    case FighterShot2C:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -160,7 +161,7 @@ void Marisa::finalize_action()
         work_short_4 = 0;
         return;
 
-    case 414:
+    case FighterAirShotC:
         acceleration_y = 0;
         attack_state.collision_result = 0;
         velocity_x *= 0.2f;
@@ -172,13 +173,13 @@ void Marisa::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case 416:
+    case FighterAirShot2C:
         attack_state.collision_result = 0;
         work_short_4 = 0;
         attack_state.remaining_hits = 1;
         return;
 
-    case 418:
+    case FighterDashShotC:
         velocity_x = 17.5f;
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
@@ -235,7 +236,7 @@ void Marisa::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case 500:
+    case MarisaSkillWitchLeyLine:
         attack_state.skill_index = 0;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
@@ -245,7 +246,7 @@ void Marisa::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 504:
+    case MarisaSkillWitchLeyLine + 4:
         attack_state.skill_index = 0;
         zero_velocity_acceleration();
         velocity_x = 10.0f;
@@ -257,8 +258,8 @@ void Marisa::finalize_action()
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
-    case 505:
-    case 506:
+    case MarisaSkillRadialStrike:
+    case MarisaSkillRadialStrike + SkillStrong:
         attack_state.skill_index = 4;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
@@ -267,8 +268,8 @@ void Marisa::finalize_action()
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
-    case 510:
-    case 512:
+    case MarisaSkillUpSweep:
+    case MarisaSkillUpSweep + SkillAirborne:
         attack_state.skill_index = 8;
         zero_velocity_acceleration();
         work_float_0 = 0;
@@ -277,8 +278,8 @@ void Marisa::finalize_action()
         carry_dash_momentum = 0;
         return;
 
-    case 520:
-    case 521:
+    case MarisaSkillMiasmaSweep:
+    case MarisaSkillMiasmaSweep + SkillStrong:
         attack_state.skill_index = 1;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 99;
@@ -287,8 +288,8 @@ void Marisa::finalize_action()
         work_short_0 = 0;
         return;
 
-    case 525:
-    case 526:
+    case MarisaSkillBaskySweeper:
+    case MarisaSkillBaskySweeper + SkillStrong:
         attack_state.skill_index = 5;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
@@ -297,8 +298,8 @@ void Marisa::finalize_action()
         work_short_0 = 0;
         return;
 
-    case 530:
-    case 531:
+    case MarisaSkillStellarMissile:
+    case MarisaSkillStellarMissile + SkillStrong:
         attack_state.skill_index = 9;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
@@ -307,8 +308,8 @@ void Marisa::finalize_action()
         work_short_0 = 0;
         return;
 
-    case 540:
-    case 541:
+    case MarisaSkillGroundStardust:
+    case MarisaSkillGroundStardust + SkillStrong:
         attack_state.skill_index = 2;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -319,14 +320,14 @@ void Marisa::finalize_action()
         work_flag_0 = 0;
         return;
 
-    case 542:
+    case MarisaSkillGroundStardust + SkillAirborne:
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         work_flag_0 = 0;
         return;
 
-    case 545:
+    case MarisaSkillDevildomTorch:
         attack_state.skill_index = 6;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -337,7 +338,7 @@ void Marisa::finalize_action()
         work_flag_0 = 0;
         return;
 
-    case 547:
+    case MarisaSkillDevildomTorch + SkillAirborne:
         attack_state.skill_index = 6;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
@@ -356,8 +357,8 @@ void Marisa::finalize_action()
         work_flag_0 = 0;
         return;
 
-    case 560:
-    case 561:
+    case MarisaSkillMeteonicDebris:
+    case MarisaSkillMeteonicDebris + SkillStrong:
         attack_state.skill_index = 3;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -367,8 +368,8 @@ void Marisa::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 562:
-    case 563:
+    case MarisaSkillMeteonicDebris + SkillAirborne:
+    case MarisaSkillMeteonicDebris + SkillAirborneStrong:
         attack_state.skill_index = 3;
         attack_state.collision_result = 0;
         work_short_0 = 0;
@@ -380,8 +381,8 @@ void Marisa::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case 565:
-    case 566:
+    case MarisaSkillNarrowSpark:
+    case MarisaSkillNarrowSpark + SkillStrong:
         attack_state.skill_index = 7;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -391,8 +392,8 @@ void Marisa::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 567:
-    case 568:
+    case MarisaSkillNarrowSpark + SkillAirborne:
+    case MarisaSkillNarrowSpark + SkillAirborneStrong:
         attack_state.skill_index = 7;
         attack_state.collision_result = 0;
         work_short_0 = 0;
@@ -404,8 +405,8 @@ void Marisa::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case 570:
-    case 571:
+    case MarisaSkillGreenSpread:
+    case MarisaSkillGreenSpread + SkillStrong:
         attack_state.skill_index = 11;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -415,8 +416,8 @@ void Marisa::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 572:
-    case 573:
+    case MarisaSkillGreenSpread + SkillAirborne:
+    case MarisaSkillGreenSpread + SkillAirborneStrong:
         attack_state.skill_index = 11;
         attack_state.collision_result = 0;
         work_short_0 = 0;
@@ -437,20 +438,20 @@ void Marisa::finalize_action()
         work_short_4 = 0;
         return;
 
-    case 600:
+    case MarisaSpellMasterSpark:
     case 601:
-    case 602:
-    case 608:
+    case MarisaSpellFinalSpark:
+    case MarisaSpellMeteonicShower:
     case 610:
-    case 611:
-    case 658:
+    case MarisaSpellLuminousStrike:
+    case MarisaSpellMeteonicShower + SpellAirborne:
         work_short_0 = 0;
         work_short_1 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
-    case 603: {
+    case MarisaSpellDragonMeteor: {
         float payload[3];
         work_short_0 = 0;
         work_short_1 = 0;
@@ -465,7 +466,7 @@ void Marisa::finalize_action()
         return;
     }
 
-    case 605:
+    case MarisaSpellStardustReverie:
         work_short_0 = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 6;
@@ -474,7 +475,7 @@ void Marisa::finalize_action()
         work_short_2 = 0;
         return;
 
-    case 606:
+    case MarisaSpellEscapeVelocity:
         zero_velocity_acceleration();
         attack_state.remaining_hits = 99;
         attack_state.collision_result = 0;
@@ -482,7 +483,7 @@ void Marisa::finalize_action()
         work_short_0 = 0;
         return;
 
-    case 607:
+    case MarisaSpellBlazingStar:
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
         work_short_0 = 0;
@@ -504,27 +505,27 @@ void Marisa::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 619:
-    case 730:
-    case 732:
+    case MarisaSpellFruitfulMasterSpark:
+    case MarisaFruitfulMasterSparkPatternA:
+    case MarisaFruitfulMasterSparkPatternB:
         work_short_0 = 0;
         work_short_1 = 0;
         zero_velocity_acceleration();
         return;
 
-    case 707:
-    case 720:
+    case FighterStoryDashForward:
+    case MarisaOrrerysUniversePattern:
     case 722:
         zero_velocity_acceleration();
         return;
 
-    case 708:
+    case FighterStoryDashBack:
         zero_velocity_acceleration();
         work_short_0 = 0;
         return;
 
-    case 710:
-    case 711:
+    case MarisaPolarisUniquePatternA:
+    case MarisaPolarisUniquePatternB:
         zero_velocity_acceleration();
         face_opponent_and_flip_horizontal_velocity();
         return;

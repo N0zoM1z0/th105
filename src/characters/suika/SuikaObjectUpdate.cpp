@@ -4,6 +4,7 @@
 #include "battle/WeatherIds.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/suika/SuikaActions.hpp"
 
 using namespace th105;
 
@@ -498,7 +499,8 @@ void SuikaObject::update_action()
                 }
                 unsigned short phase = static_cast<unsigned short>(sequence_index);
                 if (phase == 2 || phase == 3) {
-                    if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
+                    if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                        owner_character->current_action < FighterStandingGuardFirst) {
                         for (int count = 2; count != 0; --count)
                             emit_effect(201, position_x, position_y,
                                         static_cast<unsigned char>(facing), 1);
@@ -584,7 +586,8 @@ void SuikaObject::update_action()
                     return;
                 }
                 short action = owner_character->current_action;
-                if ((action == 560 || action == 561) && owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
+                if ((action == SuikaSkillSuiki || action == SuikaSkillSuiki + SkillStrong) &&
+                    owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
                     retire();
                     return;
                 }
@@ -604,7 +607,8 @@ void SuikaObject::update_action()
             }
             if (sequence_index == 1) {
                 short action = owner_character->current_action;
-                if ((action == 560 || action == 561) && owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
+                if ((action == SuikaSkillSuiki || action == SuikaSkillSuiki + SkillStrong) &&
+                    owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
                     sequence_time = work_short_1+1;
                     return;
                 }
@@ -949,7 +953,10 @@ void SuikaObject::update_action()
                         return;
                     }
                     short action = owner_character->current_action;
-                    if (action != 505 && action != 506 && action != 507 && action != 508) {
+                    if (action != SuikaSkillGanKiDama &&
+                        action != SuikaSkillGanKiDama + SkillStrong &&
+                        action != SuikaSkillGanKiDama + SkillAirborne &&
+                        action != SuikaSkillGanKiDama + SkillAirborneStrong) {
                         retire();
                         return;
                     }
@@ -1012,7 +1019,10 @@ void SuikaObject::update_action()
                         return;
                     }
                     short action = owner_character->current_action;
-                    if (action != 505 && action != 506 && action != 507 && action != 508) {
+                    if (action != SuikaSkillGanKiDama &&
+                        action != SuikaSkillGanKiDama + SkillStrong &&
+                        action != SuikaSkillGanKiDama + SkillAirborne &&
+                        action != SuikaSkillGanKiDama + SkillAirborneStrong) {
                         retire();
                         return;
                     }
@@ -1075,7 +1085,10 @@ void SuikaObject::update_action()
                         return;
                     }
                     short action = owner_character->current_action;
-                    if (action != 505 && action != 506 && action != 507 && action != 508) {
+                    if (action != SuikaSkillGanKiDama &&
+                        action != SuikaSkillGanKiDama + SkillStrong &&
+                        action != SuikaSkillGanKiDama + SkillAirborne &&
+                        action != SuikaSkillGanKiDama + SkillAirborneStrong) {
                         retire();
                         return;
                     }
@@ -1452,7 +1465,8 @@ void SuikaObject::update_action()
                     return;
                 }
                 short action = owner_character->current_action;
-                if ((action == 565 || action == 566) && owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
+                if ((action == SuikaSkillSoki || action == SuikaSkillSoki + SkillStrong) &&
+                    owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
                     retire();
                     return;
                 }
@@ -1475,7 +1489,8 @@ void SuikaObject::update_action()
                 int duration = work_short_1;
                 if (sequence_time <= duration) {
                     short action = owner_character->current_action;
-                    if ((action == 565 || action == 566) && owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
+                    if ((action == SuikaSkillSoki || action == SuikaSkillSoki + SkillStrong) &&
+                        owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
                         sequence_time = duration+1;
                         return;
                     }
@@ -1927,7 +1942,7 @@ void SuikaObject::update_action()
             case 0:
                 {
                     if (frame_index <= 15) position_relative_to_owner_offsets(0, 0);
-                    if ((owner_character->current_action == 302 &&
+                    if ((owner_character->current_action == FighterAttack6A &&
                          owner_character->sequence_index == 0 &&
                          owner_character->frame_index < 8) ||
                         frame_index >= 16)
@@ -1966,7 +1981,10 @@ void SuikaObject::update_action()
             case 3:
                 {
                     if (frame_index <= 15) position_relative_to_owner_offsets(0, 0);
-                    if ((owner_character->current_action == 302 && owner_character->sequence_index == 1) || frame_index >= 16) break;
+                    if ((owner_character->current_action == FighterAttack6A &&
+                         owner_character->sequence_index == 1) ||
+                        frame_index >= 16)
+                        break;
                     set_sequence_frame(16);
                     return;
                 }
@@ -1988,7 +2006,7 @@ void SuikaObject::update_action()
                 position_relative_to_owner_offsets(0, 0);
                 {
                     short action = owner_character->current_action;
-                    if (action != 321 && action != 322) {
+                    if (action != FighterAttackAAA && action != FighterAttackAAAA) {
                         retire();
                         return;
                     }
@@ -1998,7 +2016,7 @@ void SuikaObject::update_action()
                 position_relative_to_owner_offsets(0, 0);
                 {
                     short action = owner_character->current_action;
-                    if (action != 304 && action != 418) {
+                    if (action != FighterAttack3A && action != FighterDashShotC) {
                         retire();
                         return;
                     }
@@ -2022,7 +2040,7 @@ void SuikaObject::update_action()
             case 0:
                 {
                     if (work_short_0 == 0) {
-                        if (owner_character->current_action == 600) {
+                        if (owner_character->current_action == SuikaSpellTogakushiyamaNage) {
                             if (owner_character->sequence_index == 2) {
                                 if (owner_character->frame_index == 0) {
                                     position_x = static_cast<float>(static_cast<double>(44*facing)+owner_character->position_x);
@@ -2183,7 +2201,8 @@ void SuikaObject::update_action()
                 return;
             }
             if (sequence_index == 0) {
-                if (owner_character->current_action != 601 || owner_character->sequence_index != 3 || owner_character->frame_index != 2) {
+                if (owner_character->current_action != SuikaSpellKibakuNoJutsu ||
+                    owner_character->sequence_index != 3 || owner_character->frame_index != 2) {
                     retire();
                     return;
                 }
@@ -2238,7 +2257,7 @@ void SuikaObject::update_action()
                     if (work_short_0 == 0) {
                         attack_state.opponent->melee_invulnerable_time = 2;
                         attack_state.opponent->bullet_invulnerable_time = 2;
-                        if (owner_character->current_action == 603) {
+                        if (owner_character->current_action == SuikaSpellTajikaraNage) {
                             if (owner_character->sequence_index == 4) {
                                 if (owner_character->frame_index == 0) {
                                     position_x = static_cast<float>(static_cast<double>(95*facing)+owner_character->position_x);
@@ -3128,7 +3147,7 @@ void SuikaObject::update_action()
                 case 0:
                     rotation_z += 40.0;
                     if (owner_character->attack_state.health <= 0 ||
-                        owner_character->current_action != 710 ||
+                        owner_character->current_action != SuikaOniDeepBreathPatternA ||
                         owner_character->sequence_index >= 2)
                         work_short_0 = 1;
                     if (work_short_0 == 0) {
@@ -3144,7 +3163,7 @@ void SuikaObject::update_action()
                             }
                         } else {
                             switch (g_battle_difficulty) {
-                            case 3:
+                            case DifficultyLunatic:
                                 if (sequence_time%2 == 0) {
                                     float packet[3];
                                     packet[0] = RF(360);
@@ -3166,7 +3185,7 @@ void SuikaObject::update_action()
                                         packet, 3);
                                 }
                                 break;
-                            case 2:
+                            case DifficultyHard:
                                 if (sequence_time%4 == 0) {
                                     float packet[3];
                                     packet[0] = RF(360);
@@ -3188,7 +3207,7 @@ void SuikaObject::update_action()
                                         packet, 3);
                                 }
                                 break;
-                            case 1:
+                            case DifficultyNormal:
                                 if (sequence_time%10 == 0) {
                                     float packet[3];
                                     packet[0] = RF(360);
@@ -3210,7 +3229,7 @@ void SuikaObject::update_action()
                                         packet, 3);
                                 }
                                 break;
-                            case 0:
+                            case DifficultyEasy:
                                 if (sequence_time%20 == 0) {
                                     float packet[3];
                                     packet[0] = RF(360);
@@ -3291,7 +3310,9 @@ void SuikaObject::update_action()
                         return;
                     }
                     {
-                        if (owner_character->current_action == 710 && owner_character->sequence_index >= 2) work_short_0 = 1;
+                        if (owner_character->current_action == SuikaOniDeepBreathPatternA &&
+                            owner_character->sequence_index >= 2)
+                            work_short_0 = 1;
                     }
                     if (work_short_0 == 1) {
                         spawn_params[1] *= static_cast<double>(0.98f);
@@ -3330,7 +3351,7 @@ void SuikaObject::update_action()
                 case 0:
                     rotation_z -= 40.0;
                     if (owner_character->attack_state.health <= 0 ||
-                        owner_character->current_action != 711 ||
+                        owner_character->current_action != SuikaOniDeepBreathPatternB ||
                         owner_character->sequence_index >= 2)
                         work_short_0 = 1;
                     if (work_short_0 == 0) {
@@ -3346,7 +3367,7 @@ void SuikaObject::update_action()
                             }
                         } else {
                             switch (g_battle_difficulty) {
-                            case 3:
+                            case DifficultyLunatic:
                                 {
                                     float packet[3];
                                     packet[0] = RF(360);
@@ -3358,7 +3379,7 @@ void SuikaObject::update_action()
                                         packet, 3);
                                 }
                                 break;
-                            case 2:
+                            case DifficultyHard:
                                 if (sequence_time%3 == 0) {
                                     float packet[3];
                                     packet[0] = RF(360);
@@ -3370,7 +3391,7 @@ void SuikaObject::update_action()
                                         packet, 3);
                                 }
                                 break;
-                            case 1:
+                            case DifficultyNormal:
                                 if (sequence_time%7 == 0) {
                                     float packet[3];
                                     packet[0] = RF(360);
@@ -3382,7 +3403,7 @@ void SuikaObject::update_action()
                                         packet, 3);
                                 }
                                 break;
-                            case 0:
+                            case DifficultyEasy:
                                 if (sequence_time%12 == 0) {
                                     float packet[3];
                                     packet[0] = RF(360);
@@ -3769,7 +3790,7 @@ void SuikaObject::update_action()
                 if (sequence_time%20 == 0) {
                     float packet[3];
                     switch (g_battle_difficulty) {
-                    case 3:
+                    case DifficultyLunatic:
                         packet[0] = static_cast<float>(static_cast<double>(RF(10))-95.0);
                         packet[1] = static_cast<float>(RF(50)*static_cast<double>(0.1f)+25.0);
                         packet[2] = 0.0f;
@@ -3777,7 +3798,7 @@ void SuikaObject::update_action()
                             910, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                         break;
-                    case 2:
+                    case DifficultyHard:
                         packet[0] = static_cast<float>(static_cast<double>(RF(10))-95.0);
                         packet[1] = static_cast<float>(RF(50)*static_cast<double>(0.1f)+20.0);
                         packet[2] = 0.0f;
@@ -3785,7 +3806,7 @@ void SuikaObject::update_action()
                             910, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                         break;
-                    case 1:
+                    case DifficultyNormal:
                         packet[0] = static_cast<float>(static_cast<double>(RF(6))-93.0);
                         packet[1] = static_cast<float>(RF(50)*static_cast<double>(0.1f)+15.0);
                         packet[2] = 0.0f;
@@ -3793,7 +3814,7 @@ void SuikaObject::update_action()
                             910, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                         break;
-                    case 0:
+                    case DifficultyEasy:
                         packet[0] = -90.0f;
                         packet[1] = static_cast<float>(RF(50)*static_cast<double>(0.1f)+10.0);
                         packet[2] = 0.0f;
@@ -3865,13 +3886,13 @@ void SuikaObject::update_action()
             }
             if (sequence_index == 0) {
                 switch (g_battle_difficulty) {
-                case 1:
+                case DifficultyNormal:
                     turn_heading_toward_related(0.0f, 0.3f, 100.0f);
                     break;
-                case 2:
+                case DifficultyHard:
                     turn_heading_toward_related(0.0f, 0.6f, 100.0f);
                     break;
-                case 3:
+                case DifficultyLunatic:
                     turn_heading_toward_related(0.0f, 1.0f, 100.0f);
                     break;
                 }
@@ -4091,7 +4112,7 @@ void SuikaObject::update_action()
                     }
                     ++work_short_1;
                     switch (g_battle_difficulty) {
-                    case 3:
+                    case DifficultyLunatic:
                         if (work_short_1 >= 300) {
                             work_short_0 = 2;
                             scale_x *= 2.0;
@@ -4099,7 +4120,7 @@ void SuikaObject::update_action()
                             attack_state.remaining_hits = 0;
                         }
                         break;
-                    case 2:
+                    case DifficultyHard:
                         if (work_short_1 >= 240) {
                             work_short_0 = 2;
                             scale_x *= 2.0;
@@ -4107,7 +4128,7 @@ void SuikaObject::update_action()
                             attack_state.remaining_hits = 0;
                         }
                         break;
-                    case 1:
+                    case DifficultyNormal:
                         if (work_short_1 >= 180) {
                             work_short_0 = 2;
                             scale_x *= 2.0;
@@ -4115,7 +4136,7 @@ void SuikaObject::update_action()
                             attack_state.remaining_hits = 0;
                         }
                         break;
-                    case 0:
+                    case DifficultyEasy:
                         if (work_short_1 >= 120) {
                             work_short_0 = 2;
                             scale_x *= 2.0;
@@ -4478,7 +4499,7 @@ void SuikaObject::update_action()
                                 packet, 3);
                         }
                         switch (g_battle_difficulty) {
-                        case 0:
+                        case DifficultyEasy:
                             if (sequence_time%4 == 0) {
                                 float packet[3];
                                 for (float index = 0.0f;index < 3.0f;index += 1.0) {
@@ -4503,7 +4524,7 @@ void SuikaObject::update_action()
                                 work_float_0 += 3.0;
                             }
                             break;
-                        case 1:
+                        case DifficultyNormal:
                             if (sequence_time%4 == 0) {
                                 float packet[3];
                                 for (float index = 0.0f;index < 4.0f;index += 1.0) {
@@ -4912,11 +4933,12 @@ void SuikaObject::update_action()
                     position_x = static_cast<float>(static_cast<double>(57*facing)+owner_character->position_x);
                     position_y = static_cast<float>(owner_character->position_y+60.0);
                 }
-                if (owner_character->current_action > FighterHitReactionLast && owner_character->current_action < FighterCrouchingGuardFirst) {
+                if (owner_character->current_action > FighterHitReactionLast &&
+                    owner_character->current_action < FighterCrouchingGuardFirst) {
                     position_x = static_cast<float>(static_cast<double>(57*facing)+owner_character->position_x);
                     position_y = static_cast<float>(owner_character->position_y+94.0);
                 }
-                if (owner_character->current_action == 158) {
+                if (owner_character->current_action == FighterAirGuard) {
                     position_x = static_cast<float>(static_cast<double>(57*facing)+owner_character->position_x);
                     position_y = static_cast<float>(owner_character->position_y+100.0);
                 }

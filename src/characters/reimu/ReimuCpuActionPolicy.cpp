@@ -7,6 +7,7 @@
 
 #include <stdlib.h>
 #include "characters/RosterFighters.hpp"
+#include "characters/reimu/ReimuActions.hpp"
 
 using namespace th105;
 
@@ -49,7 +50,7 @@ void Reimu::update_cpu_action_policy()
     if (attack_state.opponent->attack_state.health<=0) return;
 
     switch (current_action) {
-    case 200:
+    case FighterGroundDashForward:
         if (cpu_combo_roll==0) { cpu_combo_roll=100; if (h>=700.0f) cpu_combo_roll=static_cast<short>(selector_random_roll(100)+1); }
         if ((position_x>attack_state.opponent->position_x && facing==-1) || (position_x<attack_state.opponent->position_x && facing==1)) {
             if (cpu_combo_roll<50) break;
@@ -58,18 +59,18 @@ void Reimu::update_cpu_action_policy()
             else if (h>=200.0 && h<=350.0f && v<150.0f && RNG(1000)<50) { input_horizontal=facing; input_c=2; }
         }
         break;
-    case 300:
+    case FighterAttackA:
         PREPARE();
         if (RANGE(10,90)) PRESS_AND_BREAK(input_a,0,0)
         if (cpu_combo_roll>=90) PRESS_AND_BREAK(input_a,facing,0)
         break;
-    case 301:
+    case FighterAttackFarA:
         PREPARE();
         if (RANGE(30,65)) PRESS_AND_BREAK(input_a,facing,0)
         if (RANGE(65,80) && spirit>=400) PRESS_AND_BREAK(input_b,0,0)
         if (RANGE(80,95) && spirit>=400 && attack_state.opponent->position_y==0.0f) PRESS_AND_BREAK(input_b,0,1)
         break;
-    case 302:
+    case FighterAttack6A:
         PREPARE();
         if (RANGE(0,30) && spirit>=300) PRESS_AND_BREAK(input_b,0,0)
         if (RANGE(30,50) && spirit>=400) PRESS_AND_BREAK(input_c,0,0)
@@ -96,8 +97,8 @@ void Reimu::update_cpu_action_policy()
         }
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) {
-            case 200: input_bc=2; break;
-            case 201: input_bc=2; break;
+            case ReimuCardMusouMyouju: input_bc=2; break;
+            case ReimuCardMusouFuuin: input_bc=2; break;
             case 202: input_bc=2; break;
             case 204:
                 if (static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm &&
@@ -107,23 +108,23 @@ void Reimu::update_cpu_action_policy()
                     break;
                 }
             case 205: input_bc=2; break;
-            case 206:
+            case ReimuCardHappouKibakujin:
                 if (static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm &&
                     ((facing == 1 && position_x > 880.0) ||
                      (facing == -1 && position_x < 300.0f))) {
                     input_bc = 2;
                     break;
                 }
-            case 209:
+            case ReimuCardOnmyouHougyoku:
                 if (static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm &&
                     ((facing == 1 && position_x > 880.0) ||
                      (facing == -1 && position_x < 300.0f))) {
                     input_bc = 2;
                     break;
                 }
-            case 210: input_bc=2; break;
+            case ReimuCardOnmyouKishinGyoku: input_bc=2; break;
             case 212: input_bc=2; break;
-            case 214:
+            case ReimuCardTenhaFuujinkyaku:
                 if (static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm &&
                     ((facing == 1 && position_x > 980.0) || (facing == -1 && position_x < 200.0)))
                     input_bc = 2;
@@ -131,22 +132,22 @@ void Reimu::update_cpu_action_policy()
             }
         }
         break;
-    case 303:
+    case FighterAttack2A:
         PREPARE();
         if (RANGE(30,65)) PRESS_AND_BREAK(input_a,facing,0)
         if (RANGE(65,80) && spirit>=400) PRESS_AND_BREAK(input_b,0,0)
         if (RANGE(80,95) && spirit>=400 && attack_state.opponent->position_y==0.0f) PRESS_AND_BREAK(input_b,0,1)
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) {
-            case 200: case 201: input_bc=2; break;
-            case 209:
+            case ReimuCardMusouMyouju: case ReimuCardMusouFuuin: input_bc=2; break;
+            case ReimuCardOnmyouHougyoku:
                 if (static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm &&
                     ((facing == 1 && position_x > 880.0) ||
                      (facing == -1 && position_x < 300.0f))) {
                     input_bc = 2;
                     break;
                 }
-            case 214:
+            case ReimuCardTenhaFuujinkyaku:
                 if (static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm &&
                     ((facing == 1 && position_x > 980.0) || (facing == -1 && position_x < 200.0)))
                     input_bc = 2;
@@ -154,60 +155,70 @@ void Reimu::update_cpu_action_policy()
             }
         }
         break;
-    case 304:
+    case FighterAttack3A:
         PREPARE();
         if (RANGE(65,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(75,80) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(80,85) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id) { case 200: input_bc=2; break; case 201: input_bc=2; break; case 208: input_bc=2; break; }
+            switch (hand[0].record_id) {
+            case ReimuCardMusouMyouju:
+                input_bc = 2;
+                break;
+            case ReimuCardMusouFuuin:
+                input_bc = 2;
+                break;
+            case ReimuCardMeijuAntou:
+                input_bc = 2;
+                break;
+            }
         }
         break;
-    case 305:
+    case FighterDashAttackA:
         PREPARE();
         if (RANGE(65,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(75,80) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(80,85) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
-        if (RANGE(85, 100) && hand_count > 0 && hand[0].record_id == 214 &&
+        if (RANGE(85, 100) && hand_count > 0 && hand[0].record_id == ReimuCardTenhaFuujinkyaku &&
             static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm)
             input_bc = 2;
         break;
-    case 306:
+    case FighterAirAttackA:
         PREPARE();
         if (RANGE(0,15) && attack_state.opponent->position_y>position_y) { input_a=1; input_horizontal=facing; input_vertical=0; break; }
         if (RANGE(15,25) && spirit>=300) PRESS_AND_BREAK(input_b,0,AIM(30))
         if (RANGE(25,30) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(30,40) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(40,45) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
-        if (RANGE(95,100) && hand_count>0 && hand[0].record_id==208) input_bc=2;
+        if (RANGE(95,100) && hand_count>0 && hand[0].record_id==ReimuCardMeijuAntou) input_bc=2;
         break;
-    case 307:
+    case FighterAirAttack6A:
         PREPARE();
         if (RANGE(0,30) && spirit>=300) PRESS_AND_BREAK(input_b,0,AIM(30))
         if (RANGE(35,40) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(40,42) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(42,44) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
-        if (RANGE(95,100) && hand_count>0 && hand[0].record_id==208) input_bc=2;
+        if (RANGE(95,100) && hand_count>0 && hand[0].record_id==ReimuCardMeijuAntou) input_bc=2;
         break;
-    case 308:
+    case FighterAirAttack2A:
         PREPARE();
         if (RANGE(0,25) && spirit>=300) PRESS_AND_BREAK(input_b,0,AIM(20))
         if (RANGE(25,35) && spirit>=300) PRESS_AND_BREAK(input_c,0,1)
         if (RANGE(40,45) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(45,50) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
         break;
-    case 320:
+    case FighterAttackAA:
         PREPARE();
         if (RANGE(0,90)) PRESS_AND_BREAK(input_a,0,0)
         break;
-    case 321:
+    case FighterAttackAAA:
         PREPARE();
         if (RANGE(0,50)) PRESS_AND_BREAK(input_a,0,0)
         if (RANGE(50,75)) PRESS_AND_BREAK(input_a,facing,0)
         if (RANGE(75,80) && spirit>=400) PRESS_AND_BREAK(input_a,0,0)
         if (RANGE(80,85) && spirit>=400 && attack_state.opponent->position_y==0.0f) PRESS_AND_BREAK(input_a,0,1)
         break;
-    case 400: case 401:
+    case FighterShotB: case FighterShot6B:
         PREPARE();
         if (RANGE(0,10) && spirit>=400) PRESS_AND_BREAK(input_c,0,1)
         if (RANGE(10,20) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
@@ -215,20 +226,24 @@ void Reimu::update_cpu_action_policy()
         if (RANGE(25,30) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) {
-            case 200: input_bc=2; break;
-            case 201: input_bc=2; break;
-            case 209: if (static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm && h<300.0f) input_bc=2; break;
+            case ReimuCardMusouMyouju: input_bc=2; break;
+            case ReimuCardMusouFuuin: input_bc=2; break;
+            case ReimuCardOnmyouHougyoku:
+                if (static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm &&
+                    h < 300.0f)
+                    input_bc = 2;
+                break;
             }
         }
         break;
-    case 402:
+    case FighterShot2B:
         PREPARE();
         if (RANGE(0,10) && spirit>=400) PRESS_AND_BREAK(input_c,0,1)
         if (RANGE(10,20) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(20,25) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(25,30) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
         break;
-    case 404: case 405: case 406:
+    case FighterAirShotB: case FighterAirShot6B: case FighterAirShot2B:
         PREPARE();
         if (RANGE(0,5) && spirit>=400) PRESS_AND_BREAK(input_c,0,1)
         if (RANGE(5,20) && spirit>=400 && v<150.0f) { secondary_command_flags=COMMAND_236_B; break; }
@@ -237,28 +252,28 @@ void Reimu::update_cpu_action_policy()
         if (RANGE(30,32) && spirit>=400 && v<100.0) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(32,34) && spirit>=400 && v<100.0) { secondary_command_flags=COMMAND_214_C; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id) { case 200: input_bc=2; break; case 201: input_bc=2; break; }
+            switch (hand[0].record_id) { case ReimuCardMusouMyouju: input_bc=2; break; case ReimuCardMusouFuuin: input_bc=2; break; }
         }
         break;
-    case 410: case 411:
+    case FighterShotC: case FighterShot6C:
         PREPARE();
         if (RANGE(0,10) && spirit>=400 && v<150.0f) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(10,15) && spirit>=400) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(15,20) && spirit>=400) { secondary_command_flags=COMMAND_421_C; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id) { case 200: input_bc=2; break; case 208: input_bc=2; break; }
+            switch (hand[0].record_id) { case ReimuCardMusouMyouju: input_bc=2; break; case ReimuCardMeijuAntou: input_bc=2; break; }
         }
         break;
-    case 414:
+    case FighterAirShotC:
         PREPARE();
         if (RANGE(0,15) && spirit>=600 && v<150.0f) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(20,25) && spirit>=600) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(25,30) && spirit>=600) { secondary_command_flags=COMMAND_421_C; break; }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id) { case 200: input_bc=2; break; case 208: input_bc=2; break; }
+            switch (hand[0].record_id) { case ReimuCardMusouMyouju: input_bc=2; break; case ReimuCardMeijuAntou: input_bc=2; break; }
         }
         break;
-    case 416:
+    case FighterAirShot2C:
         PREPARE();
         if (RANGE(20,25) && spirit>=600) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(25,30) && spirit>=600) { secondary_command_flags=COMMAND_421_C; break; }
@@ -280,7 +295,7 @@ void Reimu::update_cpu_action_policy()
                     if (h<=90.0f) {
                         if (RNG(1000)<75) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,0)
                         if (RNG(1000)<10 && skill_levels[7]==0 && spirit<=800) { secondary_command_flags=COMMAND_421_B; break; }
-                        if (hand_count>0 && RNG(1000)<10 && hand[0].record_id==214) INPUT_DONE
+                        if (hand_count>0 && RNG(1000)<10 && hand[0].record_id==ReimuCardTenhaFuujinkyaku) INPUT_DONE
                     }
                     if (RNG(1000) < 75 && h < 350.0f && h > 120.0) {
                         cpu_input_plan = CPU_PLAN_DASH_ATTACK_A;
@@ -319,7 +334,7 @@ void Reimu::update_cpu_action_policy()
                     TRY(h<280.0f,10,206)
                     TRY(h>240.0,10,210)
                     TRY(h>240.0,10,201)
-                    if (h>180.0f && hand_count>0 && RNG(1000)<20 && hand[0].record_id==200 && v<150.0f) INPUT_DONE
+                    if (h>180.0f && hand_count>0 && RNG(1000)<20 && hand[0].record_id==ReimuCardMusouMyouju && v<150.0f) INPUT_DONE
                     TRY(h>320.0f,10,208)
                     if (h<=90.0f && v<80.0f && RNG(1000)<5 && skill_levels[7]==0) { secondary_command_flags=COMMAND_421_B; break; }
                     if (h<=150.0f && v>250.0 && RNG(1000)<5 && skill_levels[7]==0) { secondary_command_flags=COMMAND_421_C; break; }
@@ -345,7 +360,7 @@ void Reimu::update_cpu_action_policy()
                 }
             } else if (attack_state.opponent->position_y==0.0f) {
                 TRY(h>240.0 && v<100.0,10,201)
-                if (h>180.0f && hand_count>0 && RNG(1000)<20 && hand[0].record_id==200 && v<150.0f) INPUT_DONE
+                if (h>180.0f && hand_count>0 && RNG(1000)<20 && hand[0].record_id==ReimuCardMusouMyouju && v<150.0f) INPUT_DONE
                 TRY(h>320.0f,10,208)
                 if (h<520.0f && h>180.0f) {
                     if (RNG(1000)<=5 && spirit>=600) { secondary_command_flags=COMMAND_214_B; break; }
@@ -378,7 +393,7 @@ void Reimu::update_cpu_action_policy()
                 }
             } else {
                 TRY(h>240.0 && v<100.0,10,201)
-                if (h>120.0 && hand_count>0 && RNG(1000)<20 && hand[0].record_id==200 && v<150.0f) INPUT_DONE
+                if (h>120.0 && hand_count>0 && RNG(1000)<20 && hand[0].record_id==ReimuCardMusouMyouju && v<150.0f) INPUT_DONE
                 TRY(h>320.0f,10,208)
                 if (RNG(1000)<10 && spirit>=600) { secondary_command_flags=COMMAND_421_B; break; }
                 if (RNG(1000)<10 && spirit>=600) { secondary_command_flags=COMMAND_421_C; break; }
@@ -684,7 +699,7 @@ void Reimu::update_cpu_action_policy()
         break;
     case CPU_PLAN_DASH_FORWARD:
         input_horizontal=facing; input_vertical=0; primary_command_flags = facing == 1 ? COMMAND_DOUBLE_TAP_RIGHT : COMMAND_DOUBLE_TAP_LEFT;
-        if (current_action==200 || current_action==202) {
+        if (current_action==FighterGroundDashForward || current_action==FighterAirDashForward) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RNG(100) <= 100)
@@ -697,7 +712,7 @@ void Reimu::update_cpu_action_policy()
         input_horizontal = -facing;
         input_vertical = 0;
         primary_command_flags = facing == -1 ? COMMAND_DOUBLE_TAP_RIGHT : COMMAND_DOUBLE_TAP_LEFT;
-        if (current_action==201 || current_action==203) {
+        if (current_action==FighterGroundDashBack || current_action==FighterAirDashBack) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RNG(100) <= 100)
@@ -710,7 +725,7 @@ void Reimu::update_cpu_action_policy()
         input_horizontal = facing;
         input_vertical = -1;
         input_d = 1;
-        if (current_action == 214) {
+        if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RNG(100) <= 100)
@@ -723,7 +738,7 @@ void Reimu::update_cpu_action_policy()
         input_horizontal = 0;
         input_vertical = -1;
         input_d = 1;
-        if (current_action == 214) {
+        if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RNG(100) <= 100)
@@ -736,7 +751,7 @@ void Reimu::update_cpu_action_policy()
         input_horizontal = -facing;
         input_vertical = -1;
         input_d = 1;
-        if (current_action == 214) {
+        if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RNG(100) <= 100)
@@ -749,7 +764,7 @@ void Reimu::update_cpu_action_policy()
         input_horizontal = facing;
         input_vertical = 0;
         input_d = 1;
-        if (current_action == 214) {
+        if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RNG(100) <= 100)
@@ -762,7 +777,7 @@ void Reimu::update_cpu_action_policy()
         input_horizontal = -facing;
         input_vertical = 0;
         input_d = 1;
-        if (current_action == 214) {
+        if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RNG(100) <= 100)
@@ -775,7 +790,7 @@ void Reimu::update_cpu_action_policy()
         input_horizontal = facing;
         input_vertical = 1;
         input_d = 1;
-        if (current_action == 214) {
+        if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RNG(100) <= 100)
@@ -788,7 +803,7 @@ void Reimu::update_cpu_action_policy()
         input_horizontal = 0;
         input_vertical = 1;
         input_d = 1;
-        if (current_action == 214) {
+        if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RNG(100) <= 100)
@@ -801,7 +816,7 @@ void Reimu::update_cpu_action_policy()
         input_horizontal = -facing;
         input_vertical = 1;
         input_d = 1;
-        if (current_action == 214) {
+        if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RNG(100) <= 100)
@@ -822,7 +837,7 @@ void Reimu::update_cpu_action_policy()
                 control_delay = static_cast<short>(selector_random_roll(60));
             break;
         }
-        if (current_action==200 && h<220.0) input_a=2;
+        if (current_action==FighterGroundDashForward && h<220.0) input_a=2;
         break;
     default: break;
     }

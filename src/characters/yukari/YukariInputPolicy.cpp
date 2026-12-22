@@ -5,6 +5,7 @@
 #include "battle/collision/Collision.hpp"
 #include <cmath>
 #include "characters/RosterFighters.hpp"
+#include "characters/yukari/YukariActions.hpp"
 
 using namespace th105;
 namespace th105 {
@@ -13,7 +14,9 @@ namespace th105 {
     ((current_action > FighterHitCancelOnlyFirst - 1 && static_cast<int>(attack_state.collision_result) != 0 &&        \
       static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact) || \
      current_action < FighterHitCancelOnlyFirst)
-#define SKILL_CANCEL_AVAILABLE(cancel_blocked) (current_action >= FighterSkillActionFirst && current_action <= FighterSkillActionLast && (cancel_blocked) == 0)
+#define SKILL_CANCEL_AVAILABLE(cancel_blocked)                                                \
+    (current_action >= FighterSkillActionFirst && current_action <= FighterSkillActionLast && \
+     (cancel_blocked) == 0)
 #define SKILL_ALLOWED(key, cancel_blocked) (window <= lookup_command_gate_value(key) || SKILL_CANCEL_AVAILABLE(cancel_blocked))
 #define INPUT_SNAPSHOT (previous_input)
 #define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
@@ -71,34 +74,42 @@ void Yukari::dispatch_input()
                 if (try_use_skill_or_system_card(window)) return;
                 if (window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
                     switch (hand[0].record_id) {
-                    case 200: dispatch_spell_card_action(600, window); return;
-                    case 201: dispatch_spell_card_action(601, window); return;
-                    case 202: dispatch_spell_card_action(602, window); return;
-                    case 203: dispatch_spell_card_action(603, window); return;
-                    case 204: dispatch_spell_card_action(604, window); return;
-                    case 205: dispatch_spell_card_action(605, window); return;
-                    case 206: dispatch_spell_card_action(606, window); return;
-                    case 207: dispatch_spell_card_action(607, window); return;
-                    case 215: dispatch_spell_card_action(615, window); return;
+                    case YukariCardShijuuKekkai: dispatch_spell_card_action(YukariSpellShijuuKekkai, window); return;
+                    case YukariCardRanYakumo: dispatch_spell_card_action(YukariSpellRanYakumo, window); return;
+                    case YukariCardDimensionBoundary: dispatch_spell_card_action(YukariSpellDimensionBoundary, window); return;
+                    case YukariCardCharmingShijuuKekkai: dispatch_spell_card_action(YukariSpellCharmingShijuuKekkai, window); return;
+                    case YukariCardChen: dispatch_spell_card_action(YukariSpellChen, window); return;
+                    case YukariCardKyakkanKekkai: dispatch_spell_card_action(YukariSpellKyakkanKekkai, window); return;
+                    case YukariCardHikouchuuNest: dispatch_spell_card_action(YukariSpellHikouchuuNest, window); return;
+                    case YukariCardAddictiveBait: dispatch_spell_card_action(YukariSpellAddictiveBait, window); return;
+                    case YukariCardAbandonedStation: dispatch_spell_card_action(YukariSpellAbandonedStation, window); return;
                     }
                 }
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_421_C) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(566, skill_cancel_blocked_3)) START_SKILL(566, skill_cancel_blocked_3);
-                    if (SKILL_ALLOWED(561, skill_cancel_blocked_3)) START_SKILL(561, skill_cancel_blocked_3);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(YukariSkillNikutaiBunkaiKi + SkillStrong, skill_cancel_blocked_3))
+                        START_SKILL(YukariSkillNikutaiBunkaiKi + SkillStrong, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(YukariSkillGensouKyousouAna + SkillStrong, skill_cancel_blocked_3))
+                        START_SKILL(YukariSkillGensouKyousouAna + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_421_B) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(565, skill_cancel_blocked_3)) START_SKILL(565, skill_cancel_blocked_3);
-                    if (SKILL_ALLOWED(560, skill_cancel_blocked_3)) START_SKILL(560, skill_cancel_blocked_3);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(YukariSkillNikutaiBunkaiKi, skill_cancel_blocked_3))
+                        START_SKILL(YukariSkillNikutaiBunkaiKi, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(YukariSkillGensouKyousouAna, skill_cancel_blocked_3))
+                        START_SKILL(YukariSkillGensouKyousouAna, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_623_C) {
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(526, skill_cancel_blocked_1)) START_SKILL(526, skill_cancel_blocked_1);
-                    if (SKILL_ALLOWED(521, skill_cancel_blocked_1)) START_SKILL(521, skill_cancel_blocked_1);
+                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(YukariSkillGensouManjiGasa + SkillStrong, skill_cancel_blocked_1))
+                        START_SKILL(YukariSkillGensouManjiGasa + SkillStrong, skill_cancel_blocked_1);
+                    if (SKILL_ALLOWED(YukariSkillZenjiYouchou + SkillStrong, skill_cancel_blocked_1))
+                        START_SKILL(YukariSkillZenjiYouchou + SkillStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(525, skill_cancel_blocked_1)) START_SKILL(525, skill_cancel_blocked_1);
-                    if (SKILL_ALLOWED(520, skill_cancel_blocked_1)) START_SKILL(520, skill_cancel_blocked_1);
+                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(YukariSkillGensouManjiGasa, skill_cancel_blocked_1))
+                        START_SKILL(YukariSkillGensouManjiGasa, skill_cancel_blocked_1);
+                    if (SKILL_ALLOWED(YukariSkillZenjiYouchou, skill_cancel_blocked_1))
+                        START_SKILL(YukariSkillZenjiYouchou, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
                     if (skill_levels[6] >= 1 &&
@@ -113,29 +124,38 @@ void Yukari::dispatch_input()
                     if (SKILL_ALLOWED(OPEN_CAPTURE_GAP, skill_cancel_blocked_2)) START_SKILL(OPEN_CAPTURE_GAP, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(511, skill_cancel_blocked_0)) START_SKILL(511, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(505, skill_cancel_blocked_0)) START_SKILL(505, skill_cancel_blocked_0);
-                    if (SKILL_ALLOWED(500, skill_cancel_blocked_0)) START_SKILL(501, skill_cancel_blocked_0);
+                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(YukariSkillMiwakuNoEsa + SkillStrong, skill_cancel_blocked_0))
+                        START_SKILL(YukariSkillMiwakuNoEsa + SkillStrong, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(YukariSkillItarutokoroSeizan, skill_cancel_blocked_0))
+                        START_SKILL(YukariSkillItarutokoroSeizan, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(YukariSkillTamatebako, skill_cancel_blocked_0))
+                        START_SKILL(YukariSkillTamatebako + SkillStrong, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(510, skill_cancel_blocked_0)) START_SKILL(510, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(505, skill_cancel_blocked_0)) START_SKILL(505, skill_cancel_blocked_0);
-                    if (SKILL_ALLOWED(500, skill_cancel_blocked_0)) START_SKILL(500, skill_cancel_blocked_0);
+                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(YukariSkillMiwakuNoEsa, skill_cancel_blocked_0))
+                        START_SKILL(YukariSkillMiwakuNoEsa, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(YukariSkillItarutokoroSeizan, skill_cancel_blocked_0))
+                        START_SKILL(YukariSkillItarutokoroSeizan, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(YukariSkillTamatebako, skill_cancel_blocked_0))
+                        START_SKILL(YukariSkillTamatebako, skill_cancel_blocked_0);
                 }
             }
         } else {
-            if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && can_afford_hand_entry(0)
-                && window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED && hand[0].record_id == 206) {
-                dispatch_spell_card_action(656, window);
+            if (((input_bc > 0 && input_bc < 3) ||
+                 static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) &&
+                can_afford_hand_entry(0) && window <= 100 && hand[0].record_id >= 200 &&
+                hand[0].record_id <= 299 && PERMITTED &&
+                hand[0].record_id == YukariCardHikouchuuNest) {
+                dispatch_spell_card_action(YukariSpellHikouchuuNest + SpellAirborne, window);
                 return;
             }
             if (spirit >= 200 && PERMITTED) {
                 if ((secondary_command_flags & COMMAND_421_C) && skill_levels[7] == 0 &&
-                    skill_levels[11] == 0 && SKILL_ALLOWED(563, skill_cancel_blocked_3))
-                    START_SKILL(563, skill_cancel_blocked_3);
+                    skill_levels[11] == 0 && SKILL_ALLOWED(YukariSkillGensouKyousouAna + SkillAirborneStrong, skill_cancel_blocked_3))
+                    START_SKILL(YukariSkillGensouKyousouAna + SkillAirborneStrong, skill_cancel_blocked_3);
                 if ((secondary_command_flags & COMMAND_421_B) && skill_levels[7] == 0 &&
-                    skill_levels[11] == 0 && SKILL_ALLOWED(562, skill_cancel_blocked_3))
-                    START_SKILL(562, skill_cancel_blocked_3);
+                    skill_levels[11] == 0 && SKILL_ALLOWED(YukariSkillGensouKyousouAna + SkillAirborne, skill_cancel_blocked_3))
+                    START_SKILL(YukariSkillGensouKyousouAna + SkillAirborne, skill_cancel_blocked_3);
                 if ((secondary_command_flags & COMMAND_214_C) && skill_levels[6] >= 1 &&
                     SKILL_ALLOWED(CAST_PAIRED_ORB_C, skill_cancel_blocked_2))
                     START_SKILL(CAST_AIR_PAIRED_ORB_C, skill_cancel_blocked_2);
@@ -143,11 +163,11 @@ void Yukari::dispatch_input()
                     SKILL_ALLOWED(CAST_PAIRED_ORB_B, skill_cancel_blocked_2))
                     START_SKILL(CAST_AIR_PAIRED_ORB_B, skill_cancel_blocked_2);
                 if ((secondary_command_flags & COMMAND_236_C) && skill_levels[4] == 0 &&
-                    skill_levels[8] == 0 && SKILL_ALLOWED(500, skill_cancel_blocked_0))
-                    START_SKILL(503, skill_cancel_blocked_0);
+                    skill_levels[8] == 0 && SKILL_ALLOWED(YukariSkillTamatebako, skill_cancel_blocked_0))
+                    START_SKILL(YukariSkillTamatebako + SkillAirborneStrong, skill_cancel_blocked_0);
                 if ((secondary_command_flags & COMMAND_236_B) && skill_levels[4] == 0 &&
-                    skill_levels[8] == 0 && SKILL_ALLOWED(500, skill_cancel_blocked_0))
-                    START_SKILL(502, skill_cancel_blocked_0);
+                    skill_levels[8] == 0 && SKILL_ALLOWED(YukariSkillTamatebako, skill_cancel_blocked_0))
+                    START_SKILL(YukariSkillTamatebako + SkillAirborne, skill_cancel_blocked_0);
             }
         }
     }
@@ -155,68 +175,74 @@ void Yukari::dispatch_input()
         ((released_a > 0 && released_a < 3) || static_cast<int>(input_a) == 2 ||
          static_cast<unsigned>(INPUT_SNAPSHOT.buttons[0]) > 0)) {
         if (SURFACE) {
-            if (current_action == 200 && input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(305)) ACTION_KEEP(305);
+            if (current_action == FighterGroundDashForward && input_vertical == 0 && FORWARD &&
+                window <= lookup_command_gate_value(FighterDashAttackA))
+                ACTION_KEEP(305);
             if (PERMITTED) {
-                if (UP && FORWARD && window <= lookup_command_gate_value(304)) ACTION(304);
-                if (UP && (window <= lookup_command_gate_value(303) || current_action == 303)) ACTION(303);
-                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(302)) ACTION(302);
+                if (UP && FORWARD && window <= lookup_command_gate_value(FighterAttack3A)) ACTION(FighterAttack3A);
+                if (UP && (window <= lookup_command_gate_value(FighterAttack2A) ||
+                           current_action == FighterAttack2A))
+                    ACTION(FighterAttack2A);
+                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAttack6A)) ACTION(FighterAttack6A);
             }
             if (current_action > FighterHitCancelOnlyFirst - 1 && static_cast<int>(attack_state.collision_result) != 0 &&
                 static_cast<int>(attack_state.collision_result) !=
                     th105::CollisionReversalContact) {
-                if (current_action == 321) ACTION(322);
-                if (current_action == 320) ACTION(321);
-                if (current_action == 300) ACTION(320);
+                if (current_action == FighterAttackAAA) ACTION(FighterAttackAAAA);
+                if (current_action == FighterAttackAA) ACTION(FighterAttackAAA);
+                if (current_action == FighterAttackA) ACTION(FighterAttackAA);
             }
             float const delta = position_x - attack_state.opponent->position_x;
             float const distance = static_cast<float>(std::fabs(delta));
-            if (distance > 120.0 && window <= lookup_command_gate_value(301) && PERMITTED) ACTION(301);
-            if (window <= lookup_command_gate_value(300) && PERMITTED) ACTION(300);
+            if (distance > 120.0 && window <= lookup_command_gate_value(FighterAttackFarA) && PERMITTED) ACTION(FighterAttackFarA);
+            if (window <= lookup_command_gate_value(FighterAttackA) && PERMITTED) ACTION(FighterAttackA);
         } else {
             if (PERMITTED) {
                 if ((input_vertical < 0 || INPUT_SNAPSHOT.vertical < 0) && facing * input_horizontal == 0
-                    && window <= lookup_command_gate_value(309)) ACTION(309);
-                if (UP && window <= lookup_command_gate_value(308)) ACTION(308);
-                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(307)) ACTION(307);
-                if (window <= lookup_command_gate_value(306) && PERMITTED) ACTION(306);
+                    && window <= lookup_command_gate_value(FighterAirAttack8A)) ACTION(FighterAirAttack8A);
+                if (UP && window <= lookup_command_gate_value(FighterAirAttack2A)) ACTION(FighterAirAttack2A);
+                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAirAttack6A)) ACTION(FighterAirAttack6A);
+                if (window <= lookup_command_gate_value(FighterAirAttackA) && PERMITTED) ACTION(FighterAirAttackA);
             }
         }
     }
     if ((released_b > 0 && released_b < 3) || static_cast<int>(input_b) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[1]) > 0) {
         if (SURFACE) {
-            if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 &&
-                FORWARD && window <= lookup_command_gate_value(408))
-                ACTION(408);
+            if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE && input_vertical == 0 &&
+                FORWARD && window <= lookup_command_gate_value(FighterDashShotB))
+                ACTION(FighterDashShotB);
             if (PERMITTED) {
-                if (UP && FORWARD && window <= lookup_command_gate_value(402) && spirit >= 200) ACTION(402);
-                if (UP && window <= lookup_command_gate_value(402) && spirit >= 200) ACTION(402);
-                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(400) && spirit >= 200) ACTION(400);
-                if (window <= lookup_command_gate_value(400) && spirit >= 200 && PERMITTED) ACTION(400);
+                if (UP && FORWARD && window <= lookup_command_gate_value(FighterShot2B) && spirit >= 200) ACTION(FighterShot2B);
+                if (UP && window <= lookup_command_gate_value(FighterShot2B) && spirit >= 200) ACTION(FighterShot2B);
+                if (input_vertical == 0 && FORWARD &&
+                    window <= lookup_command_gate_value(FighterShotB) && spirit >= 200)
+                    ACTION(FighterShotB);
+                if (window <= lookup_command_gate_value(FighterShotB) && spirit >= 200 && PERMITTED) ACTION(FighterShotB);
             }
         } else {
             if (PERMITTED) {
-                if (UP && window <= lookup_command_gate_value(406) && spirit >= 200) ACTION(406);
-                if (window <= lookup_command_gate_value(404) && spirit >= 200 && PERMITTED) ACTION(404);
+                if (UP && window <= lookup_command_gate_value(FighterAirShot2B) && spirit >= 200) ACTION(FighterAirShot2B);
+                if (window <= lookup_command_gate_value(FighterAirShotB) && spirit >= 200 && PERMITTED) ACTION(FighterAirShotB);
             }
         }
     }
     if ((released_c > 0 && released_c < 3) || static_cast<int>(input_c) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[2]) > 0) {
         if (SURFACE) {
-            if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 &&
-                FORWARD && window <= lookup_command_gate_value(418))
-                ACTION(418);
+            if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE && input_vertical == 0 &&
+                FORWARD && window <= lookup_command_gate_value(FighterDashShotC))
+                ACTION(FighterDashShotC);
             if (spirit < 200) return;
             if (!PERMITTED) return;
-            if (UP && FORWARD && window <= lookup_command_gate_value(412)) ACTION(412);
-            if (UP && window <= lookup_command_gate_value(412)) ACTION(412);
-            if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(411)) ACTION(411);
-            if (window <= lookup_command_gate_value(410) && PERMITTED) ACTION(410);
+            if (UP && FORWARD && window <= lookup_command_gate_value(FighterShot2C)) ACTION(FighterShot2C);
+            if (UP && window <= lookup_command_gate_value(FighterShot2C)) ACTION(FighterShot2C);
+            if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterShot6C)) ACTION(FighterShot6C);
+            if (window <= lookup_command_gate_value(FighterShotC) && PERMITTED) ACTION(FighterShotC);
         } else {
             if (spirit < 200) return;
             if (!PERMITTED) return;
-            if (UP && window <= lookup_command_gate_value(416)) ACTION(416);
-            if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(415)) ACTION(415);
-            if (window <= lookup_command_gate_value(414) && PERMITTED) ACTION(414);
+            if (UP && window <= lookup_command_gate_value(FighterAirShot2C)) ACTION(FighterAirShot2C);
+            if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAirShot6C)) ACTION(FighterAirShot6C);
+            if (window <= lookup_command_gate_value(FighterAirShotC) && PERMITTED) ACTION(FighterAirShotC);
         }
     }
 }

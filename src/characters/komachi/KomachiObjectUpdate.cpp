@@ -3,6 +3,7 @@
 #include <math.h>
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/komachi/KomachiActions.hpp"
 
 using namespace th105;
 
@@ -475,8 +476,8 @@ void KomachiObject::update_action() {
             }
             if (work_short_0 <= 1) {
                 SCALE(scale_x + D(0.005f));
-                if ((owner_character->current_action <= 539 ||
-                     (owner_character->current_action >= 545 &&
+                if ((owner_character->current_action <= FighterSkillSlot3First - 1 ||
+                     (owner_character->current_action >= KomachiSkillMugenNoMichi &&
                       owner_character->current_action != 731)) ||
                     owner_character->work_short_4 == 1) {
                     work_short_0 = 2;
@@ -595,8 +596,8 @@ void KomachiObject::update_action() {
             if (work_short_0 == 0 &&
                 (sequence_time >= (owner_character->skill_levels[6] + 6) * 30 ||
                  (owner_character->sequence_index == 0 && owner_character->frame_index == 0 &&
-                  (owner_character->current_action == 545 ||
-                   owner_character->current_action == 546))))
+                  (owner_character->current_action == KomachiSkillMugenNoMichi ||
+                   owner_character->current_action == KomachiSkillMugenNoMichi + SkillStrong))))
                 work_short_0 = 1;
             if (work_short_0 == 1) {
                 FADE_GE(5);
@@ -612,8 +613,8 @@ void KomachiObject::update_action() {
             if (work_short_0 == 0 &&
                 (sequence_time >= (owner_character->skill_levels[6] + 6) * 30 ||
                  (owner_character->sequence_index == 0 && owner_character->frame_index == 0 &&
-                  (owner_character->current_action == 545 ||
-                   owner_character->current_action == 546))))
+                  (owner_character->current_action == KomachiSkillMugenNoMichi ||
+                   owner_character->current_action == KomachiSkillMugenNoMichi + SkillStrong))))
                 work_short_0 = 1;
             if (work_short_0 == 1) {
                 FADE_GE(5);
@@ -748,8 +749,8 @@ void KomachiObject::update_action() {
                 if (velocity_y > 6.0f) velocity_y = 6.0f;
             }
             if (sequence_time >= (owner_character->skill_levels[7] + 3) * 60 ||
-                ((owner_character->current_action == 565 ||
-                  owner_character->current_action == 566) &&
+                ((owner_character->current_action == KomachiSkillLonelyJibakurei ||
+                  owner_character->current_action == KomachiSkillLonelyJibakurei + SkillStrong) &&
                  owner_character->sequence_index == 0 && owner_character->frame_index == 0)) {
                 BURST_AND_VEL(827, 50, 5.0, 1);
                 RETIRE();
@@ -846,7 +847,7 @@ void KomachiObject::update_action() {
     case 854:
         switch (sequence_index) {
         case 0:
-            if (owner_character->current_action != 604) RETIRE();
+            if (owner_character->current_action != KomachiSpellFushakuShinmyou) RETIRE();
             if (work_short_0 == 0) {
                 spawn_params[0] += 2.0;
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) *
@@ -920,7 +921,7 @@ void KomachiObject::update_action() {
             }
             break;
         case 1:
-            if (owner_character->current_action != 604) RETIRE();
+            if (owner_character->current_action != KomachiSpellFushakuShinmyou) RETIRE();
             if (work_short_0 == 0) {
                 spawn_params[0] -= 2.0;
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) *
@@ -1218,7 +1219,7 @@ void KomachiObject::update_action() {
                 position_x = static_cast<float>(position_x + facing_value * velocity_x);
                 position_y = velocity_y + position_y;
             }
-            if (owner_character->current_action == 711 && owner_character->work_short_0 == 1) work_short_0 = 1;
+            if (owner_character->current_action == KomachiAwakenedJibakureiPatternB && owner_character->work_short_0 == 1) work_short_0 = 1;
             if (work_short_0 == 1) {
                 ++work_short_1;
                 if (work_short_1 >= spawn_params[1] * 2.0f) {
@@ -1335,7 +1336,7 @@ void KomachiObject::update_action() {
             work_float_0 += 2.0;
             work_float_0 += (2.0 - scale_x) * 10.0;
             set_sprite_uv_size(0, work_float_0);
-            if (owner_character->current_action != 720) work_short_0 = 1;
+            if (owner_character->current_action != KomachiSenbetsuScythePattern) work_short_0 = 1;
             if (work_short_0 == 1) {
                 FADE_GE(5);
                 scale_x *= D(0.98f);
@@ -1348,7 +1349,7 @@ void KomachiObject::update_action() {
             work_float_0 += 8.0;
             work_float_0 += (2.0 - scale_x) * 30.0;
             set_sprite_uv_size(0, work_float_0);
-            if (owner_character->current_action != 720) work_short_0 = 1;
+            if (owner_character->current_action != KomachiSenbetsuScythePattern) work_short_0 = 1;
             if (work_short_0 == 1) {
                 FADE_GE(5);
                 scale_x *= D(0.98f);
@@ -1551,7 +1552,7 @@ void KomachiObject::update_action() {
             }
             if (work_short_0 <= 1) {
                 SCALE(scale_x + D(0.005f));
-                if (owner_character->current_action != 732 || owner_character->work_short_4 == 1) {
+                if (owner_character->current_action != KomachiSoulGamePatternB || owner_character->work_short_4 == 1) {
                     work_short_0 = 2;
                     return;
                 }
@@ -1599,7 +1600,7 @@ void KomachiObject::update_action() {
     case 990:
         position_x = owner_character->position_x - facing * 82;
         position_y = owner_character->position_y + 132.0;
-        if (owner_character->current_action != 600 || owner_character->sequence_index != 1) RETIRE();
+        if (owner_character->current_action != KomachiSpellRiverFlow || owner_character->sequence_index != 1) RETIRE();
         FRAME_EXIT();
 
     case 999:

@@ -4,6 +4,7 @@
 #include "engine/BattleMath.hpp"
 #include "battle/BattleCamera.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/komachi/KomachiActions.hpp"
 
 using namespace th105;
 
@@ -100,7 +101,7 @@ __forceinline void Komachi::face_peer()
 __forceinline void Komachi::check_story_card_damage_expiry()
 {
     story_card_damage_remaining = story_card_damage_threshold - attack_state.round_damage;
-    if (story_card_damage_remaining <= 0 && current_action >= 700 && work_flag_2 == 1) {
+    if (story_card_damage_remaining <= 0 && current_action >= FighterStoryIdle && work_flag_2 == 1) {
         if ((facing == 1 && position_x > peer()->position_x) ||
             (facing == -1 && position_x < peer()->position_x))
             facing = static_cast<signed char>(-facing);
@@ -125,7 +126,7 @@ __forceinline void Komachi::recovery_jump(float vx)
         }
         if (advance_frame_and_dispatch()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
-                set_action(700);
+                set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
                 bullet_invulnerable_time = 3;
                 return;
@@ -773,13 +774,13 @@ case FighterLand:
     }
     return;
 
-case 197:recovery_jump(14.5f);return;
-case 198:recovery_jump(-14.5f);return;
-case 199:
+case FighterGetUpForward:recovery_jump(14.5f);return;
+case FighterGetUpBack:recovery_jump(-14.5f);return;
+case FighterGetUp:
     resolve_stage_surface_landing_transition();
     if (advance_frame_and_dispatch()) {
         if (fighter_category == FighterCategoryStoryOpponent) {
-            set_action(700);
+            set_action(FighterStoryIdle);
             melee_invulnerable_time = 3;
             bullet_invulnerable_time = 3;
             return;
@@ -790,7 +791,7 @@ case 199:
     }
     if(!sequence_index && frame_index==12 && !frame_timer)face_peer();return;
 
-case 200:
+case FighterGroundDashForward:
     resolve_stage_surface_landing_transition();
     carry_dash_momentum = 1;
     if (velocity_x > 10.0f) {
@@ -801,11 +802,21 @@ case 200:
     advance_frame_and_dispatch();
     if(sequence_index==1){
         if(!(sequence_time%5))dash_dust(false);
-        if(input_vertical<0){if(input_horizontal*signed_facing()>0)set_action(212);else set_action(211);return;}
-        ++work_short_0;if((input_horizontal*signed_facing()<=0 && work_short_0>5) || work_short_0>45){set_action(204);return;}
+        if (input_vertical < 0) {
+            if (input_horizontal * signed_facing() > 0)
+                set_action(FighterDashHighJumpForward);
+            else
+                set_action(FighterDashHighJump);
+            return;
+        }
+        ++work_short_0;
+        if ((input_horizontal * signed_facing() <= 0 && work_short_0 > 5) || work_short_0 > 45) {
+            set_action(FighterGroundDashForwardBrake);
+            return;
+        }
     }
     if(entry(1)){velocity_x=10.0f;dash_effects(false,80.0,true);}return;
-case 201:
+case FighterGroundDashBack:
     if(!sequence_index || sequence_index==3)resolve_stage_surface_landing_transition();
     if(sequence_index==3){velocity_x=static_cast<float>(velocity_x+2.0);if(velocity_x>0.0f)velocity_x=0.0f;}
     if(!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) && !(sequence_time%5))dash_dust(true);
@@ -820,7 +831,7 @@ case 201:
     }
     if(advance_frame_and_dispatch()){set_action(FighterStand);velocity_x=0.0f;return;}
     if(entry(1)){velocity_x=-12.0f;velocity_y=4.0f;acceleration_y=0.4f;dash_effects(true,80.0,false);}return;
-case 202:
+case FighterAirDashForward:
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         zero_velocity_acceleration();
@@ -838,7 +849,7 @@ case 202:
     if (entry(2))
         face_opponent_and_flip_horizontal_velocity();
     return;
-case 203:
+case FighterAirDashBack:
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         zero_velocity_acceleration();
@@ -850,7 +861,7 @@ case 203:
     if(sequence_index<3 && !(sequence_time%5))dash_dust(true);advance_frame_and_dispatch();
     if(entry(1)){velocity_x=-11.0f;velocity_y=4.0f;acceleration_y=0.5f;dash_effects(true,120.0,false);}
     if(sequence_index==2 && !frame_timer && frame_index==3)face_opponent_and_flip_horizontal_velocity();return;
-case 204:
+case FighterGroundDashForwardBrake:
     resolve_stage_surface_landing_transition();
     velocity_x = static_cast<float>(velocity_x - 0.5);
     if (velocity_x < 0.0f) {
@@ -863,7 +874,7 @@ case 204:
         carry_dash_momentum = 0;
     }
     return;
-case 208:{
+case FighterHighJumpNeutral:{
     if(!sequence_index)resolve_stage_surface_landing_transition();
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         set_action(FighterLand);
@@ -877,7 +888,7 @@ case 208:{
     advance_frame_and_dispatch();
     if(!entry(1))return;
     velocity_x=0.0f;velocity_y=20.0f;acceleration_y=0.65f;carry_dash_momentum=0;emit_effect(63,position_x,position_y,ufacing(),1);return;}
-case 209:{
+case FighterHighJumpForward:{
     if(!sequence_index)resolve_stage_surface_landing_transition();
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         set_action(FighterLand);
@@ -891,7 +902,7 @@ case 209:{
     advance_frame_and_dispatch();
     if(!entry(1))return;
     velocity_x=8.0f;velocity_y=16.0f;acceleration_y=0.6f;carry_dash_momentum=0;emit_effect(63,position_x,position_y,ufacing(),1);return;}
-case 210:{
+case FighterHighJumpBack:{
     if(!sequence_index)resolve_stage_surface_landing_transition();
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         set_action(FighterLand);
@@ -905,7 +916,7 @@ case 210:{
     advance_frame_and_dispatch();
     if(!entry(1))return;
     velocity_x=-8.0f;velocity_y=16.0f;acceleration_y=0.6f;carry_dash_momentum=0;emit_effect(63,position_x,position_y,ufacing(),1);return;}
-case 211:{
+case FighterDashHighJump:{
     if(!sequence_index)resolve_stage_surface_landing_transition();
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         set_action(FighterLand);
@@ -919,7 +930,7 @@ case 211:{
     advance_frame_and_dispatch();
     if(!entry(1))return;
     velocity_x=2.0f;velocity_y=20.0f;acceleration_y=0.65f;carry_dash_momentum=0;emit_effect(63,position_x,position_y,ufacing(),1);return;}
-case 212:{
+case FighterDashHighJumpForward:{
     if(!sequence_index)resolve_stage_surface_landing_transition();
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         set_action(FighterLand);
@@ -934,7 +945,7 @@ case 212:{
     if(!entry(1))return;
     velocity_x=8.0f;velocity_y=16.0f;acceleration_y=0.6f;carry_dash_momentum=0;emit_effect(63,position_x,position_y,ufacing(),1);return;}
 
-case 214:
+case FighterFlight:
     if (advance_frame_and_dispatch()) {
         set_action(FighterFall);
         return;
@@ -1012,12 +1023,12 @@ case 214:
         position_y = stage_surface_height_at_x(this);
         acceleration_y = 0.0f;
         velocity_y = 0.0f;
-        if(sequence_index<5){reset_transform();set_action(215);}
+        if(sequence_index<5){reset_transform();set_action(FighterFlightLanding);}
         else{set_action(FighterLand);zero_velocity_acceleration();}
     }
     return;
 
-case 215:
+case FighterFlightLanding:
     resolve_stage_surface_landing_transition();
     if (velocity_x > 0.0f) {
         velocity_x = static_cast<float>(velocity_x - 0.75);
@@ -1026,22 +1037,22 @@ case 215:
     }
     if(velocity_x<0.0f){velocity_x=static_cast<float>(velocity_x+0.75);if(velocity_x>0.0f)velocity_x=0.0f;}
     if(advance_frame_and_dispatch())set_action(FighterStand);return;
-case 220:high_jump(0.0f,20.0f,0.65f,true,true);return;
-case 221:high_jump(8.0f,16.0f,0.6f,true,true);return;
-case 222:high_jump(-8.0f,16.0f,0.6f,true,true);return;
-case 223:
+case FighterBorderEscapeJump:high_jump(0.0f,20.0f,0.65f,true,true);return;
+case FighterBorderEscapeJumpForward:high_jump(8.0f,16.0f,0.6f,true,true);return;
+case FighterBorderEscapeJumpBack:high_jump(-8.0f,16.0f,0.6f,true,true);return;
+case FighterGroundBorderEscapeForward:
     resolve_stage_surface_landing_transition();carry_dash_momentum=1;advance_frame_and_dispatch();
     if (sequence_index == 1) {
         if (!(sequence_time % 5))
             dash_dust(false);
         ++work_short_0;
         if ((input_horizontal * signed_facing() <= 0 && work_short_0 > 15) || work_short_0 > 45) {
-            set_action(204);
+            set_action(FighterGroundDashForwardBrake);
             return;
         }
     }
     if(entry(1)){velocity_x=5.0f;dash_effects(false,80.0,true);}return;
-case 224:
+case FighterGroundBorderEscapeBack:
     if(!sequence_index || sequence_index==3)resolve_stage_surface_landing_transition();
     if(sequence_index==3){velocity_x=static_cast<float>(velocity_x+2.0);if(velocity_x>0.0f)velocity_x=0.0f;}
     if(!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) && !(sequence_time%5))dash_dust(true);
@@ -1063,7 +1074,7 @@ case 224:
         dash_effects(true, 80.0, false);
     }
     return;
-case 225:
+case FighterAirBorderEscapeBack:
     if (sequence_index > 0) {
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1083,7 +1094,7 @@ case 225:
     if (entry(3))
         face_opponent_and_flip_horizontal_velocity();
     return;
-case 226:
+case FighterAirBorderEscapeForward:
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         zero_velocity_acceleration();
@@ -1102,7 +1113,7 @@ case 226:
         face_opponent_and_flip_horizontal_velocity();
     return;
 
-case 300:
+case FighterAttackA:
     resolve_stage_surface_landing_transition();
     if (try_directional_high_jump(0))
         return;
@@ -1117,8 +1128,8 @@ case 300:
         carry_dash_momentum = 0;
     }
     return;
-case 301:resolve_stage_surface_landing_transition();if(!try_directional_high_jump(0))normal301();return;
-case 302:
+case FighterAttackFarA:resolve_stage_surface_landing_transition();if(!try_directional_high_jump(0))normal301();return;
+case FighterAttack6A:
     resolve_stage_surface_landing_transition();if(try_directional_high_jump(1))return;if(!input_a)work_flag_0=0;
     if(advance_frame_and_dispatch()){set_action(FighterStand);return;}if(entry(1)){set_action(FighterStand);return;}
     if (!sequence_index) {
@@ -1134,7 +1145,7 @@ case 302:
             decelerate(5.0, false);
     }
     if(sequence_index==1){if(!frame_timer && frame_index==1)ring817();decelerate(5.0,false);}return;
-case 303:
+case FighterAttack2A:
     resolve_stage_surface_landing_transition();
     if (try_directional_high_jump(0))
         return;
@@ -1143,7 +1154,7 @@ case 303:
     if (advance_frame_and_dispatch())
         set_action(FighterCrouch);
     if(!frame_timer && frame_index==2)dispatch_indexed_event_member(27);return;
-case 304:
+case FighterAttack3A:
     resolve_stage_surface_landing_transition();
     if (try_directional_high_jump(1))
         return;
@@ -1154,7 +1165,7 @@ case 304:
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1)){set_action(FighterStand);return;}
     if(!sequence_index && !frame_timer && frame_index==3){if(work_flag_0){charge(-45,40.0);return;}dispatch_indexed_event_member(29);}
     if(sequence_index==1 && !frame_timer && frame_index==1)ring817();return;
-case 305:
+case FighterDashAttackA:
     resolve_stage_surface_landing_transition();
     if (try_directional_high_jump(1))
         return;
@@ -1165,7 +1176,7 @@ case 305:
     if (!frame_timer && frame_index == 2)
         dispatch_indexed_event_member(28);
     return;
-case 306:
+case FighterAirAttackA:
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         set_action(FighterLand);
@@ -1179,7 +1190,7 @@ case 306:
     if (!sequence_index && !frame_timer && frame_index == 4)
         dispatch_indexed_event_member(28);
     return;
-case 307:
+case FighterAirAttack6A:
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         set_action(FighterLand);
@@ -1193,7 +1204,7 @@ case 307:
     if (!sequence_index && !frame_timer && frame_index == 4)
         dispatch_indexed_event_member(29);
     return;
-case 308:
+case FighterAirAttack2A:
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         set_action(FighterLand);
@@ -1207,7 +1218,7 @@ case 308:
     if (!sequence_index && !frame_timer && frame_index == 5)
         dispatch_indexed_event_member(29);
     return;
-case 309:
+case FighterAirAttack8A:
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         set_action(FighterLand);
@@ -1248,7 +1259,7 @@ case 310:
         return;
     }
     if(!sequence_index && !frame_timer && frame_index==4)dispatch_indexed_event_member(29);return;
-case 320:
+case FighterAttackAA:
     resolve_stage_surface_landing_transition();
     if (try_directional_high_jump(0))
         return;
@@ -1270,7 +1281,7 @@ case 320:
         }
     }
     return;
-case 321:
+case FighterAttackAAA:
     resolve_stage_surface_landing_transition();
     if (try_directional_high_jump(1))
         return;
@@ -1281,7 +1292,7 @@ case 321:
         return;
     }
     if(!sequence_index && !frame_timer && frame_index==4)dispatch_indexed_event_member(29);return;
-case 322:
+case FighterAttackAAAA:
     resolve_stage_surface_landing_transition();
     if (try_directional_high_jump(1))
         return;
@@ -1303,14 +1314,14 @@ case 322:
     }
     return;
 
-case 400:ground800(false,-20.0f,10.0f);return;
-case 401:ground800(true,-40.0f,-20.0f);return;
-case 402:
+case FighterShotB:ground800(false,-20.0f,10.0f);return;
+case FighterShot6B:ground800(true,-40.0f,-20.0f);return;
+case FighterShot2B:
     resolve_stage_surface_landing_transition();if(!input_b)work_flag_0=0;
     if(work_short_0==1 && !sequence_index)stream800(8,20.0,-5,160.0,false,false);
     if(advance_frame_and_dispatch())set_action(FighterCrouch);if(entry(1)){set_action(FighterCrouch);return;}
     if(!sequence_index && !frame_timer && frame_index==4)start800(-80.0f,-45.0f,false);return;
-case 404:
+case FighterAirShotB:
     if(sequence_index==2)resolve_stage_surface_landing_transition();if(!input_b)work_flag_0=0;velocity_y-=acceleration_y;
     if (sequence_index < 2 &&
         static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1348,7 +1359,7 @@ case 404:
             acceleration_y = 0.5f;
     }
     return;
-case 405:
+case FighterAirShot6B:
     if(sequence_index==2)resolve_stage_surface_landing_transition();if(!input_b)work_flag_0=0;velocity_y-=acceleration_y;
     if (sequence_index < 2) {
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1381,7 +1392,7 @@ case 405:
             acceleration_y = 0.5f;
     }
     return;
-case 406:
+case FighterAirShot2B:
     if(sequence_index==2)resolve_stage_surface_landing_transition();if(!input_b)work_flag_0=0;velocity_y-=acceleration_y;
     if (sequence_index < 2 &&
         static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1425,7 +1436,7 @@ case 406:
             acceleration_y = 0.5f;
     }
     return;
-case 408:
+case FighterDashShotB:
     resolve_stage_surface_landing_transition();
     decelerate(0.5, false);
     if (advance_frame_and_dispatch())
@@ -1433,7 +1444,7 @@ case 408:
     if (!frame_timer && frame_index == 5)
         dispatch_indexed_event_member(29);
     return;
-case 409:
+case FighterAirShot4B:
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         set_action(FighterLand);
@@ -1442,7 +1453,7 @@ case 409:
         return;
     }
     if(advance_frame_and_dispatch())set_action(FighterFall);return;
-case 410:
+case FighterShotC:
     resolve_stage_surface_landing_transition();
     if (!input_c)
         work_flag_0 = 0;
@@ -1460,7 +1471,7 @@ case 410:
     }
     return;
 
-case 411:
+case FighterShot6C:
     resolve_stage_surface_landing_transition();
     if (!input_c)
         work_flag_0 = 0;
@@ -1510,7 +1521,7 @@ case REQUEST_ORB_BURSTS:
             801, static_cast<float>(84 * signed_facing() + static_cast<double>(position_x)),
             position_y, ufacing(), 1, p, 3);
     }return;
-case 414:
+case FighterAirShotC:
     if(sequence_index==2)resolve_stage_surface_landing_transition();velocity_y-=acceleration_y;
     if (sequence_index < 2 &&
         static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1543,7 +1554,7 @@ case 414:
         }
         if(!frame_timer && frame_index==10)acceleration_y=0.5f;
     }return;
-case 415:
+case FighterAirShot6C:
     if(sequence_index==2)resolve_stage_surface_landing_transition();velocity_y-=acceleration_y;
     if (sequence_index < 2 &&
         static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1578,7 +1589,7 @@ case 415:
             acceleration_y = 0.5f;
     }
     return;
-case 416:
+case FighterAirShot2C:
     if(sequence_index==2)resolve_stage_surface_landing_transition();velocity_y-=acceleration_y;
     if (sequence_index < 2 &&
         static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1615,7 +1626,7 @@ case 416:
         fan801(10.0, 5.0, 16.0f, 0.0, 100.0, true, 40.0f, 70.0f);
     }
     return;
-case 418:
+case FighterDashShotC:
     resolve_stage_surface_landing_transition();
     decelerate(0.5, false);
     if (advance_frame_and_dispatch())
@@ -1626,7 +1637,7 @@ case 418:
     }
     return;
 
-case 500:
+case KomachiSkillMayowazuIkitaHitodama:
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 0;
     if (advance_frame_and_dispatch())
@@ -1641,7 +1652,7 @@ case 500:
         skill_cost(10);
     }
     return;
-case 501:
+case KomachiSkillMayowazuIkitaHitodama + SkillStrong:
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 0;
     if (advance_frame_and_dispatch())
@@ -1656,9 +1667,9 @@ case 501:
         skill_cost(10);
     }
     return;
-case 505:ground811(0.0f,3.0f);return;
-case 506:ground811(2.0f,5.0f);return;
-case 507:
+case KomachiSkillReaperScythe:ground811(0.0f,3.0f);return;
+case KomachiSkillReaperScythe + SkillStrong:ground811(2.0f,5.0f);return;
+case KomachiSkillReaperScythe + SkillAirborne:
     if(sequence_index==2)resolve_stage_surface_landing_transition();
     if (sequence_index <= 1) {
         velocity_y -= acceleration_y;
@@ -1683,7 +1694,7 @@ case 507:
             acceleration_y = 0.25f;
     }
     return;
-case 508:
+case KomachiSkillReaperScythe + SkillAirborneStrong:
     if(sequence_index==2)resolve_stage_surface_landing_transition();
     if (sequence_index <= 1) {
         velocity_y -= acceleration_y;
@@ -1708,7 +1719,7 @@ case 508:
             acceleration_y = 0.25f;
     }
     return;
-case 510:
+case KomachiSkillPassingHitodama:
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 8;
     if (advance_frame_and_dispatch())
@@ -1727,7 +1738,7 @@ case 510:
                 static_cast<signed char>(-facing), 1, p, 3);
         skill_cost(10);
     }return;
-case 511:
+case KomachiSkillPassingHitodama + SkillStrong:
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 8;
     if (advance_frame_and_dispatch())
@@ -1746,22 +1757,22 @@ case 511:
                 1, p, 3);
         skill_cost(10);
     }return;
-case 520:stream815(20.0);return;
-case 521:stream815(25.0);return;
-case 525:
+case KomachiSkillJibakurei:stream815(20.0);return;
+case KomachiSkillJibakurei + SkillStrong:stream815(25.0);return;
+case KomachiSkillShideNoKaze:
     resolve_stage_surface_landing_transition();attack_state.skill_index=5;
     if(sequence_index==1 && sweep817(1.0f,10.0,40))return;
     if(sequence_index==3 && sweep817(1.5f,20.0,40))return;
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(3)){set_action(FighterStand);return;}
     if(entry(1)){sweep_entry();if(skill_levels[5]>=4)select_sequence(3);}return;
-case 526:
+case KomachiSkillShideNoKaze + SkillStrong:
     resolve_stage_surface_landing_transition();attack_state.skill_index=5;decelerate(0.25,false);
     if(sequence_index==1 && sweep817(1.0f,10.0,65))return;
     if(sequence_index==3 && sweep817(1.5f,20.0,65))return;
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(3)){set_action(FighterStand);return;}
     if(entry(1)){sweep_entry();if(skill_levels[5]>=4){select_sequence(3);return;}}
     if(!sequence_index && !frame_timer && frame_index==5)velocity_x=10.0f;return;
-case 540:{
+case KomachiSkillDakkonNoGi:{
     attack_state.skill_index = 2;
     if (sequence_index == 3)
         resolve_stage_surface_landing_transition();
@@ -1832,7 +1843,7 @@ case 540:{
                                        ufacing(), -1, p, 3);
     }
     if(sequence_index==4 && !frame_timer && frame_index==1)acceleration_y=0.5f;return;}
-case 541:{
+case KomachiSkillDakkonNoGi + SkillStrong:{
     attack_state.skill_index = 2;
     if (sequence_index == 3)
         resolve_stage_surface_landing_transition();
@@ -1912,7 +1923,7 @@ case 541:{
                                        ufacing(), -1, p, 3);
     }
     if(sequence_index==4 && !frame_timer && frame_index==1)acceleration_y=0.5f;return;}
-case 542:{
+case KomachiSkillDakkonNoGi + SkillAirborne:{
     attack_state.skill_index = 2;
     if (sequence_index == 3)
         resolve_stage_surface_landing_transition();
@@ -1983,7 +1994,7 @@ case 542:{
                                        ufacing(), -1, p, 3);
     }
     if(sequence_index==4 && !frame_timer && frame_index==1)acceleration_y=0.5f;return;}
-case 543:{
+case KomachiSkillDakkonNoGi + SkillAirborneStrong:{
     attack_state.skill_index = 2;
     if (sequence_index == 3)
         resolve_stage_surface_landing_transition();
@@ -2063,14 +2074,14 @@ case 543:{
                                        ufacing(), -1, p, 3);
     }
     if(sequence_index==4 && !frame_timer && frame_index==1)acceleration_y=0.5f;return;}
-case 545:ground821(input_b);return;
-case 546:ground821(input_c);return;
-case 550:movement822(input_b,input_c,false);return;
-case 551:movement822(input_c,input_b,true);return;
+case KomachiSkillMugenNoMichi:ground821(input_b);return;
+case KomachiSkillMugenNoMichi + SkillStrong:ground821(input_c);return;
+case KomachiSkillTrialWelcome:movement822(input_b,input_c,false);return;
+case KomachiSkillTrialWelcome + SkillStrong:movement822(input_c,input_b,true);return;
 
-case 560:ground825(input_b);return;
-case 561:ground825(input_c);return;
-case 562:{
+case KomachiSkillLazyFuyuurei:ground825(input_b);return;
+case KomachiSkillLazyFuyuurei + SkillStrong:ground825(input_c);return;
+case KomachiSkillLazyFuyuurei + SkillAirborne:{
     if (sequence_index == 5)
         resolve_stage_surface_landing_transition();
     attack_state.skill_index = 3;
@@ -2112,9 +2123,9 @@ case 562:{
     if(sequence_index==2 && frame_index==2 && !frame_timer){work_short_0=1;consume_spirit(200,120);}
     if(sequence_index==3 && ((sequence_time>10 && !work_flag_0)||sequence_time>25))next_sequence_block();
     if(sequence_index==4 && !frame_timer && frame_index==5)acceleration_y=0.6f;return;}
-case 565:ground827(input_b);return;
-case 566:ground827(input_c);return;
-case 567:{
+case KomachiSkillLonelyJibakurei:ground827(input_b);return;
+case KomachiSkillLonelyJibakurei + SkillStrong:ground827(input_c);return;
+case KomachiSkillLonelyJibakurei + SkillAirborne:{
     if (sequence_index == 5)
         resolve_stage_surface_landing_transition();
     attack_state.skill_index = 7;
@@ -2166,7 +2177,7 @@ case 599:
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);if(!frame_timer && frame_index==5)work_short_0=1;return;
 
-case 600:
+case KomachiSpellRiverFlow:
     if ((!sequence_index && frame_index >= 10) || sequence_index == 1 || sequence_index == 4)
         resolve_stage_surface_landing_transition();
     publish_texture_state(4, 2);
@@ -2201,7 +2212,7 @@ case 600:
         }
     }
     if(entry(3)){velocity_x=-10.0f;velocity_y=8.0f;acceleration_y=0.75f;}return;
-case 601:
+case KomachiSpellShortLife:
     publish_texture_state(4, 2);
     resolve_stage_surface_landing_transition();
     if (!sequence_index && attack_state.collision_result == th105::CollisionHitConfirm) {
@@ -2230,7 +2241,7 @@ case 601:
             dispatch_character_wave_handle(52);publish_battle_layout_scalar(10.0f);float p[3];ring817_at(p,120);
         }
     }return;
-case 602:
+case KomachiSpellWanderingFuyuurei:
     publish_texture_state(4,2);resolve_stage_surface_landing_transition();
     if (work_short_0 == 1 && !sequence_index) {
         if (!(work_short_1 % 5)) {
@@ -2249,7 +2260,7 @@ case 602:
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!sequence_index && !frame_timer){if(frame_index==2)spell_flash(0,140.0,1);if(!frame_timer && frame_index==4)work_short_0=1;}return;
-case 603:
+case KomachiSpellYaegiriFerry:
     if ((!sequence_index && frame_index >= 10) || sequence_index == 1 || sequence_index == 4)
         resolve_stage_surface_landing_transition();
     publish_texture_state(4, 2);
@@ -2294,7 +2305,7 @@ case 603:
     if(advance_frame_and_dispatch()){set_action(FighterStand);zero_velocity_acceleration();}
     if(!sequence_index && !frame_timer && frame_index==2)spell_flash(0,100.0,3);
     if(entry(3)){velocity_x=-3.0f;velocity_y=8.0f;acceleration_y=0.75f;}return;
-case 604:
+case KomachiSpellFushakuShinmyou:
     publish_texture_state(4, 2);
     resolve_stage_surface_landing_transition();
     if (!sequence_index && attack_state.collision_result == th105::CollisionHitConfirm) {
@@ -2374,7 +2385,7 @@ case 604:
             next_sequence_block();
         }
     }return;
-case 605:
+case KomachiSpellGrudgeJibakurei:
     publish_texture_state(4,2);resolve_stage_surface_landing_transition();
     if (work_short_0 == 1 && !sequence_index) {
         if (!(work_short_1 % 5)) {
@@ -2390,7 +2401,7 @@ case 605:
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!sequence_index && !frame_timer){if(frame_index==2)spell_flash(0,140.0,3);if(!frame_timer && frame_index==4)work_short_0=1;}return;
-case 606:
+case KomachiSpellSenbetsuScythe:
     publish_texture_state(4,2);resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(FighterStand);
     if (!sequence_index && !frame_timer) {
         if (frame_index == 7)
@@ -2403,7 +2414,7 @@ case 606:
         }
     }
     return;
-case 611:
+case KomachiSpellMugenNoHazama:
     publish_texture_state(4, 2);
     resolve_stage_surface_landing_transition();
     if (advance_frame_and_dispatch())
@@ -2438,7 +2449,7 @@ case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
     }
     return;
 case FIGHTER_USE_GUARD_REVERSAL_CARD:resolve_stage_surface_landing_transition();normal301();return;
-case 710:
+case KomachiAwakenedJibakureiPatternA:
     if(sequence_index==1){
         if(sequence_time>=120)next_sequence_block();
         if(!(sequence_time%work_short_3)){
@@ -2459,24 +2470,24 @@ case 710:
             ++work_short_0;
         }
     }
-    if(advance_frame_and_dispatch())set_action(700);
+    if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
     if (entry(1)) {
         switch (g_battle_difficulty) {
-        case 3:
-        case 2:
+        case DifficultyLunatic:
+        case DifficultyHard:
             work_short_3 = 10;
             break;
-        case 1:
+        case DifficultyNormal:
             work_short_3 = 15;
             break;
-        case 0:
+        case DifficultyEasy:
             work_short_3 = 20;
             break;
         }
     }
     return;
-case 711:
-    if(work_short_0>0)++work_short_1;if(advance_frame_and_dispatch())set_action(700);
+case KomachiAwakenedJibakureiPatternB:
+    if(work_short_0>0)++work_short_1;if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
     if(!frame_timer && frame_index==10){dispatch_character_wave_handle(18);work_short_0=1;float p[3];ring817_at(p,112);
         p[2] = 6.0f;
         spawn_owned_object_via_manager(
@@ -2484,8 +2495,8 @@ case 711:
             position_y, ufacing(), 1, p, 3);
     }
     return;
-case 720:
-    if(sequence_index==1 && sequence_time>=120)next_sequence_block();if(advance_frame_and_dispatch())set_action(700);
+case KomachiSenbetsuScythePattern:
+    if(sequence_index==1 && sequence_time>=120)next_sequence_block();if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
     if(entry(1)){
         dispatch_character_wave_handle(19);float p[3];
         for (int angle = 0; angle < 360; angle += 45) {
@@ -2511,28 +2522,28 @@ case 720:
     if(sequence_index==2 && !frame_timer && frame_index==3){
         float p[3];
         switch(g_battle_difficulty){
-        case 3:
+        case DifficultyLunatic:
             p[0] = 0.0f;
             p[1] = -80.0f;
             p[2] = 13.0f;
             spawn_owned_object_via_manager(901, peer()->position_x, 1000.0f, facing, 1,
                                            p, 3);
             break;
-        case 2:
+        case DifficultyHard:
             p[0] = 0.0f;
             p[1] = -70.0f;
             p[2] = 12.0f;
             spawn_owned_object_via_manager(901, peer()->position_x, 1000.0f, facing, 1,
                                            p, 3);
             break;
-        case 1:
+        case DifficultyNormal:
             p[0] = 0.0f;
             p[1] = -60.0f;
             p[2] = 11.0f;
             spawn_owned_object_via_manager(901, peer()->position_x, 1000.0f, facing, 1,
                                            p, 3);
             break;
-        case 0:
+        case DifficultyEasy:
             p[0] = 0.0f;
             p[1] = -50.0f;
             p[2] = 10.0f;
@@ -2542,11 +2553,11 @@ case 720:
         }
         dispatch_character_wave_handle(53);
     }return;
-case 730:
+case KomachiSoulGamePatternA:
     if (sequence_index == 1 && sequence_time >= 120)
         next_sequence_block();
     if (advance_frame_and_dispatch())
-        set_action(700);
+        set_action(FighterStoryIdle);
     if (entry(1)) {
         dispatch_character_wave_handle(12);
         float base_angle = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
@@ -2555,7 +2566,7 @@ case 730:
         float coord;
         float packet[3];
         switch (g_battle_difficulty) {
-        case 3:
+        case DifficultyLunatic:
             for (float n = 0.0f; n < 8.0f; n = static_cast<float>(n + 1.0)) {
                 coord = static_cast<float>(n * 45.0 + base_angle);
                 packet[0] = static_cast<float>(n * 45.0 + base_angle + jitter + 180.0);
@@ -2578,7 +2589,7 @@ case 730:
                       static_cast<unsigned char>(facing), 1, packet, 3);
             }
             break;
-        case 2:
+        case DifficultyHard:
             for (float n = 0.0f; n < 12.0f; n = static_cast<float>(n + 1.0)) {
                 double angle = n * 30.0 + base_angle;
                 coord = static_cast<float>(angle + 180.0);
@@ -2591,7 +2602,7 @@ case 730:
                       static_cast<unsigned char>(facing), 1, packet, 3);
             }
             break;
-        case 1:
+        case DifficultyNormal:
             for (float n = 0.0f; n < 8.0f; n = static_cast<float>(n + 1.0)) {
                 double angle = n * 45.0 + base_angle;
                 coord = static_cast<float>(angle + 180.0);
@@ -2604,7 +2615,7 @@ case 730:
                       static_cast<unsigned char>(facing), 1, packet, 3);
             }
             break;
-        case 0:
+        case DifficultyEasy:
             for (float n = 0.0f; n < 6.0f; n = static_cast<float>(n + 1.0)) {
                 double angle = n * 60.0 + base_angle;
                 coord = static_cast<float>(angle + 180.0);
@@ -2620,8 +2631,8 @@ case 730:
         }
     }
     return;
-case 732:
-    if(sequence_index==3)resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(704);
+case KomachiSoulGamePatternB:
+    if(sequence_index==3)resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(FighterStoryFall);
     if (!sequence_index && !frame_timer && frame_index == 2) {
         float p[3] = {0.0f, 0.0f, 0.0f};
         spawn_owned_object_via_manager(930, position_x, static_cast<float>(position_y + 100.0),
@@ -2683,11 +2694,16 @@ case 732:
         }
         dispatch_character_wave_handle(13);work_short_4=1;
     }
-    if(entry(3)){if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))set_action(700);else set_action(704);}
-    if(entry(4)){set_action(700);return;}
+    if (entry(3)) {
+        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))
+            set_action(FighterStoryIdle);
+        else
+            set_action(FighterStoryFall);
+    }
+    if(entry(4)){set_action(FighterStoryIdle);return;}
     if(sequence_index==4 && !frame_timer && frame_index==1)acceleration_y=0.5f;return;
-case 770:
-    if(advance_frame_and_dispatch())set_action(700);
+case FighterStorySpellDeclare:
+    if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
     if (!sequence_index && !frame_timer && frame_index == 8) {
         story_spell_result_eligible = 1;
         set_story_card_banner(-1);
@@ -2701,7 +2717,7 @@ case 770:
         dispatch_indexed_event_member(23);
     }
     return;
-case 795:
+case FighterStoryEntranceLeap:
     if (!sequence_index) {
         velocity_y = static_cast<float>(velocity_y - static_cast<double>(0.3f));
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -2712,7 +2728,7 @@ case 795:
             return;
         }
     }
-    if(advance_frame_and_dispatch())set_action(700);return;
+    if(advance_frame_and_dispatch())set_action(FighterStoryIdle);return;
 case 797:
     if (sequence_index <= 2) {
         velocity_y -= acceleration_y;
@@ -2754,7 +2770,7 @@ case 798:
         if (position_x < 800.0f)
             position_x = 800.0f;
     }
-    if(advance_frame_and_dispatch())set_action(700);return;
+    if(advance_frame_and_dispatch())set_action(FighterStoryIdle);return;
 
 default:update_common_action_state();return;
 }

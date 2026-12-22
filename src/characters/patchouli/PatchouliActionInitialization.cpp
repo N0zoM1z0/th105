@@ -4,6 +4,7 @@
 #include "battle/spell/SpellRuntime.hpp"
 #include <deque>
 #include "characters/RosterFighters.hpp"
+#include "characters/patchouli/PatchouliActions.hpp"
 
 using namespace th105;
 
@@ -18,15 +19,15 @@ void Patchouli::finalize_action()
         velocity_x = -4.0f;
         return;
 
-    case 197:
+    case FighterGetUpForward:
         velocity_x = 11.0f;
         return;
 
-    case 198:
+    case FighterGetUpBack:
         velocity_x = -11.0f;
         return;
 
-    case 214:
+    case FighterFlight:
         reset_transform();
         velocity_x = 0;
         work_short_3 = 0;
@@ -36,8 +37,8 @@ void Patchouli::finalize_action()
         work_float_4 = 0;
         return;
 
-    case 300:
-    case 301:
+    case FighterAttackA:
+    case FighterAttackFarA:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
@@ -46,7 +47,7 @@ void Patchouli::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 302:
+    case FighterAttack6A:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
@@ -56,9 +57,9 @@ void Patchouli::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 303:
-    case 321:
-    case 322:
+    case FighterAttack2A:
+    case FighterAttackAAA:
+    case FighterAttackAAAA:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
@@ -66,7 +67,7 @@ void Patchouli::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 304:
+    case FighterAttack3A:
         carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
@@ -74,20 +75,20 @@ void Patchouli::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 305:
+    case FighterDashAttackA:
         carry_dash_momentum = 0;
         velocity_x = 10.0f;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         return;
 
-    case 306:
+    case FighterAirAttackA:
         work_short_0 = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 3;
         return;
 
-    case 307:
+    case FighterAirAttack6A:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         velocity_x *= 0.2f;
@@ -96,13 +97,13 @@ void Patchouli::finalize_action()
         acceleration_y = 0;
         return;
 
-    case 308:
+    case FighterAirAttack2A:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         work_flag_0 = 1;
         return;
 
-    case 309:
+    case FighterAirAttack8A:
         attack_state.remaining_hits = 0;
         attack_state.collision_result = 0;
         work_flag_0 = 1;
@@ -117,7 +118,7 @@ void Patchouli::finalize_action()
         acceleration_y = 0.5f;
         return;
 
-    case 320:
+    case FighterAttackAA:
         work_short_0 = 0;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
@@ -125,10 +126,10 @@ void Patchouli::finalize_action()
         attack_state.remaining_hits = 3;
         return;
 
-    case 400:
-    case 401:
-    case 402:
-    case 407:
+    case FighterShotB:
+    case FighterShot6B:
+    case FighterShot2B:
+    case FighterShot4B:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -137,10 +138,10 @@ void Patchouli::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 404:
-    case 406:
-    case 409:
-    case 415:
+    case FighterAirShotB:
+    case FighterAirShot2B:
+    case FighterAirShot4B:
+    case FighterAirShot6C:
         attack_state.collision_result = 0;
         work_short_0 = 0;
         work_short_1 = 0;
@@ -151,7 +152,7 @@ void Patchouli::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case 408:
+    case FighterDashShotB:
         velocity_y = 0;
         work_short_0 = 0;
         carry_dash_momentum = 0;
@@ -161,7 +162,7 @@ void Patchouli::finalize_action()
         acceleration_y = 0;
         return;
 
-    case 410:
+    case FighterShotC:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -171,7 +172,7 @@ void Patchouli::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 411:
+    case FighterShot6C:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -179,7 +180,7 @@ void Patchouli::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 412:
+    case FighterShot2C:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -188,7 +189,7 @@ void Patchouli::finalize_action()
         work_short_4 = 0;
         return;
 
-    case 414:
+    case FighterAirShotC:
         acceleration_y = 0;
         attack_state.collision_result = 0;
         velocity_x *= 0.2f;
@@ -200,13 +201,13 @@ void Patchouli::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case 416:
+    case FighterAirShot2C:
         attack_state.collision_result = 0;
         work_short_4 = 0;
         attack_state.remaining_hits = 1;
         return;
 
-    case 418:
+    case FighterDashShotC:
         velocity_x = 8.5f;
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
@@ -215,10 +216,10 @@ void Patchouli::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 500:
-    case 501:
-    case 502:
-    case 503:
+    case PatchouliSkillSummerRed:
+    case PatchouliSkillSummerRed + SkillStrong:
+    case PatchouliSkillSummerRed + SkillAirborne:
+    case PatchouliSkillSummerRed + SkillAirborneStrong:
         work_flag_0 = 1;
         attack_state.skill_index = 0;
         zero_velocity_acceleration();
@@ -226,8 +227,8 @@ void Patchouli::finalize_action()
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
-    case 505:
-    case 506:
+    case PatchouliSkillSummerFlame:
+    case PatchouliSkillSummerFlame + SkillStrong:
         attack_state.skill_index = 5;
         work_flag_0 = 1;
         zero_velocity_acceleration();
@@ -236,8 +237,8 @@ void Patchouli::finalize_action()
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
-    case 520:
-    case 521:
+    case PatchouliSkillWinterElement:
+    case PatchouliSkillWinterElement + SkillStrong:
         attack_state.skill_index = 1;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
@@ -245,8 +246,8 @@ void Patchouli::finalize_action()
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
-    case 525:
-    case 526:
+    case PatchouliSkillCondensedBubble:
+    case PatchouliSkillCondensedBubble + SkillStrong:
         attack_state.skill_index = 6;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
@@ -255,8 +256,8 @@ void Patchouli::finalize_action()
         work_short_0 = 0;
         return;
 
-    case 540:
-    case 541:
+    case PatchouliSkillSpringWind:
+    case PatchouliSkillSpringWind + SkillStrong:
         attack_state.skill_index = 2;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -267,23 +268,23 @@ void Patchouli::finalize_action()
         work_flag_0 = 0;
         return;
 
-    case 542:
+    case PatchouliSkillSpringWind + SkillAirborne:
         attack_state.collision_result = 0;
         work_flag_0 = 0;
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
         return;
 
-    case 545:
-    case 546:
+    case PatchouliSkillFlashOfSpring:
+    case PatchouliSkillFlashOfSpring + SkillStrong:
         attack_state.skill_index = 6;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_flag_0 = 1;
         return;
 
-    case 560:
-    case 561:
+    case PatchouliSkillAutumnEdge:
+    case PatchouliSkillAutumnEdge + SkillStrong:
         attack_state.skill_index = 3;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -293,16 +294,16 @@ void Patchouli::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 565:
-    case 566:
+    case PatchouliSkillAutumnBlade:
+    case PatchouliSkillAutumnBlade + SkillStrong:
         attack_state.skill_index = 8;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_flag_0 = 1;
         return;
 
-    case 567:
-    case 568:
+    case PatchouliSkillAutumnBlade + SkillAirborne:
+    case PatchouliSkillAutumnBlade + SkillAirborneStrong:
         attack_state.skill_index = 8;
         attack_state.collision_result = 0;
         work_flag_0 = 1;
@@ -311,8 +312,8 @@ void Patchouli::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case 580:
-    case 581:
+    case PatchouliSkillDoyouSpear:
+    case PatchouliSkillDoyouSpear + SkillStrong:
         attack_state.skill_index = 4;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
@@ -322,22 +323,22 @@ void Patchouli::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 585:
-    case 586:
+    case PatchouliSkillEmeraldCity:
+    case PatchouliSkillEmeraldCity + SkillStrong:
         attack_state.skill_index = 10;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_flag_0 = 1;
         return;
 
-    case 600:
-    case 604:
+    case PatchouliSpellStElmoPillar:
+    case PatchouliSpellSilentSelene:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         return;
 
-    case 601:
-    case 651:
+    case PatchouliSpellNoachianDeluge:
+    case PatchouliSpellNoachianDeluge + SpellAirborne:
         work_short_0 = 0;
         work_float_0 = 10.0f;
         work_short_1 = 0;
@@ -345,14 +346,14 @@ void Patchouli::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case 602:
+    case PatchouliSpellElementalHarvester:
         work_short_0 = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 99;
         zero_velocity_acceleration();
         return;
 
-    case 603:
+    case PatchouliSpellRoyalFlare:
         work_short_0 = 0;
         work_short_1 = 0;
         attack_state.collision_result = 0;
@@ -360,18 +361,18 @@ void Patchouli::finalize_action()
         return;
 
     case CAST_ELEMENT_ORBS:
-    case 606:
+    case PatchouliSpellJellyfishPrincess:
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
         return;
 
-    case 607:
+    case PatchouliSpellSatelliteHimawari:
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
         return;
 
-    case 610:
+    case PatchouliSpellPhotosynthesis:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
@@ -571,45 +572,45 @@ void Patchouli::finalize_action()
         return;
     }
 
-    case 700:
+    case FighterStoryIdle:
         return;
 
-    case 701:
-    case 702:
-    case 703:
+    case FighterStoryJump:
+    case FighterStoryJump + 1:
+    case FighterStoryJump + 2:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
         return;
 
-    case 704:
-    case 707:
+    case FighterStoryFall:
+    case FighterStoryDashForward:
         zero_velocity_acceleration();
         return;
 
-    case 705:
+    case FighterStoryWalkForward:
         velocity_x = 6.0f;
         return;
 
-    case 706:
+    case FighterStoryWalkBackward:
         velocity_x = -6.0f;
         return;
 
-    case 708:
+    case FighterStoryDashBack:
         velocity_x = 0;
         work_short_0 = 0;
         return;
 
-    case 709:
+    case FighterStoryLand:
         work_short_0 = 0;
         return;
 
-    case 710:
+    case PatchouliAkibaSummerPattern:
         zero_velocity_acceleration();
         work_float_1 = 0;
         return;
 
-    case 720: {
+    case PatchouliJellyfishPrincessPatternA: {
         const double y = position_y;
         if (stage_surface_height_at_x(this) >= y) {
             zero_velocity_acceleration();
@@ -617,7 +618,7 @@ void Patchouli::finalize_action()
         return;
     }
 
-    case 721: {
+    case PatchouliJellyfishPrincessPatternB: {
         const double y = position_y;
         if (stage_surface_height_at_x(this) >= y) {
             zero_velocity_acceleration();
@@ -625,7 +626,7 @@ void Patchouli::finalize_action()
         return;
     }
 
-    case 730:
+    case PatchouliSunshineReflectorPattern:
         zero_velocity_acceleration();
         story_spell_result_eligible = 1;
         set_story_card_banner(-1);

@@ -1,0 +1,65 @@
+#pragma once
+
+#include "characters/FighterCommandBits.hpp"
+
+namespace th105 {
+
+// Names follow data/csv/tenshi/spellcard.csv and storyspell.csv; docs/ACTION_IDS.md
+// lists the Japanese originals.
+
+// Skill action = 500 + 20 * slot + 5 * variant, plus a FighterSkillForm.
+// Skill card 100 + 4 * variant + slot selects the variant.
+enum TenshiSkillAction {
+    TenshiSkillKongiNoKen = 500, // 214
+    TenshiSkillSixQuakes = 505, // 214
+    TenshiSkillPunishmentPillar = 520, // 2N2
+    TenshiSkillGuardianKeystone = 525, // 2N2
+    TenshiSkillHisouNoIkou = 540, // 236
+    TenshiSkillHeavenEarthPress = 545, // 236
+    TenshiSkillHisouNoKen = 560, // 623
+    TenshiSkillScarletThoughtSword = 565 // 623
+};
+
+// Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
+enum TenshiSpellAction {
+    TenshiSpellFujouDojouNoKen = 600,
+    TenshiSpellHisouHiHisouNoKen = 601,
+    TenshiSpellTendouZehiNoKen = 602,
+    TenshiSpellSenyuuKourakuNoKen = 603,
+    TenshiSpellTenkeiKishouNoKen = 604,
+    TenshiSpellKanameishiPress = 605,
+    TenshiSpellMunenMusou = 606,
+    TenshiSpellScarletWeatherRhapsody = 607
+};
+
+// Hand record ids of the spell cards.
+enum TenshiSpellCard {
+    TenshiCardFujouDojouNoKen = 200,
+    TenshiCardHisouHiHisouNoKen = 201,
+    TenshiCardTendouZehiNoKen = 202,
+    TenshiCardSenyuuKourakuNoKen = 203,
+    TenshiCardTenkeiKishouNoKen = 204,
+    TenshiCardKanameishiPress = 205,
+    TenshiCardMunenMusou = 206,
+    TenshiCardScarletWeatherRhapsody = 207
+};
+
+// Story records are the spell id plus a BattleDifficulty.
+enum TenshiStorySpell {
+    TenshiStorySkyStone = 0,
+    TenshiStoryMotherEarth = 4,
+    TenshiStoryEarthCalmingStone = 8,
+    TenshiStoryWorldOverlook = 12,
+    TenshiStoryScarletWeatherRhapsody = 16
+};
+
+// Actions the story controller selects for each story spell.
+enum TenshiStoryAction {
+    TenshiSkyStonePattern = 710,
+    TenshiMotherEarthPattern = 720,
+    TenshiEarthCalmingStonePattern = 731,
+    TenshiWorldOverlookPattern = 740,
+    TenshiScarletWeatherRhapsodyPattern = 771
+};
+
+} // namespace th105

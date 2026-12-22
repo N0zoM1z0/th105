@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "characters/CharacterEx.hpp"
 #include "battle/BattleCamera.hpp"
+#include "characters/FighterCommandBits.hpp"
 
 namespace th105 {
 extern unsigned char g_battle_stage;
@@ -14,18 +15,18 @@ unsigned char CharacterEx::handle_system_command(int command)
     switch (command) {
     case 100:
         position_x = 1280.0f;
-        set_action(700);
+        set_action(FighterStoryIdle);
         return 0;
     case 150: {
         g_battle_camera.force_center_x(1, 640.0f);
         float value = static_cast<float>(work_short_0);
         force_camera_center_y(1, value);
         g_battle_camera.force_scale(1, 1.0f);
-        set_action(799);
+        set_action(FighterStoryReturnLeft);
         return 0;
     }
     case 151:
-        set_action(790);
+        set_action(FighterStoryHighLeap);
         return 0;
     case 152:
         story_pose_exit_requested = 1;
@@ -75,11 +76,11 @@ unsigned char CharacterEx::handle_system_command(int command)
         }
         return 0;
     case 200:
-        if (current_action == 99 && sequence_index == 2)
+        if (current_action == FighterDefeated && sequence_index == 2)
             return 0;
         return 1;
     case 201:
-        set_action(99);
+        set_action(FighterDefeated);
         select_sequence(3);
         return 0;
     case 202:

@@ -2,6 +2,7 @@
 #include "characters/alice/AliceObjectUpdate.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/alice/AliceActions.hpp"
 
 using namespace th105;
 
@@ -73,18 +74,20 @@ case 800: {
 case 801: {
  {
     if(sequence_index<=6) {
-        if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst && sequence_index<=5) select_sequence(6);
+        if (owner_character->current_action > FighterLastBeforeHitReaction &&
+            owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 5)
+            select_sequence(6);
 
-        if (owner_character->current_action <= 399 || owner_character->current_action >= 410) {
+        if (owner_character->current_action <= 399 || owner_character->current_action >= FighterShotC) {
             if (sequence_index <= 4) {
                 select_sequence(5);
                 TURN_TO_OWNER();
             }
-        } else if (((owner_character->current_action == 404 &&
+        } else if (((owner_character->current_action == FighterAirShotB &&
                      owner_character->sequence_index == 8) ||
-                    (owner_character->current_action == 405 &&
+                    (owner_character->current_action == FighterAirShot6B &&
                      owner_character->sequence_index == 8) ||
-                    (owner_character->current_action == 406 &&
+                    (owner_character->current_action == FighterAirShot2B &&
                      owner_character->sequence_index == 8)) &&
                    sequence_index <= 4) {
             select_sequence(5);
@@ -174,13 +177,14 @@ case 801: {
         }
     }
     if(sequence_index>=7 && sequence_index<=12) {
-        if (((owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) ||
+        if (((owner_character->current_action > FighterLastBeforeHitReaction &&
+              owner_character->current_action < FighterStandingGuardFirst) ||
              attack_state.health <= -500) &&
             sequence_index <= 9) {
             select_sequence(6);
             return;
         }
-        if(owner_character->current_action!=402 && sequence_index<=9) {select_sequence(5);TURN_TO_OWNER();}
+        if(owner_character->current_action!=FighterShot2B && sequence_index<=9) {select_sequence(5);TURN_TO_OWNER();}
         switch(sequence_index) {
         case 7:
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 7) {
@@ -268,14 +272,17 @@ case 801: {
 }
 case 802: {
  {
-    if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst && sequence_index<=5) select_sequence(6);
-    if ((owner_character->current_action <= 399 || owner_character->current_action >= 410) &&
-        sequence_index <= 4) {
-        select_sequence(5);
-        TURN_TO_OWNER();
-    }
-    if (((owner_character->current_action == 404 && owner_character->sequence_index == 8) ||
-         (owner_character->current_action == 406 && owner_character->sequence_index == 8)) &&
+     if (owner_character->current_action > FighterLastBeforeHitReaction &&
+         owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 5)
+         select_sequence(6);
+     if ((owner_character->current_action <= 399 ||
+          owner_character->current_action >= FighterShotC) &&
+         sequence_index <= 4) {
+         select_sequence(5);
+         TURN_TO_OWNER();
+     }
+    if (((owner_character->current_action == FighterAirShotB && owner_character->sequence_index == 8) ||
+         (owner_character->current_action == FighterAirShot2B && owner_character->sequence_index == 8)) &&
         sequence_index <= 4) {
         select_sequence(5);
         TURN_TO_OWNER();
@@ -374,12 +381,15 @@ case 802: {
 }
 case 803: {
  {
-    if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst && sequence_index<=4) select_sequence(5);
-    if ((owner_character->current_action <= 399 || owner_character->current_action >= 410) &&
-        sequence_index <= 3) {
-        select_sequence(4);
-        TURN_TO_OWNER();
-    }
+     if (owner_character->current_action > FighterLastBeforeHitReaction &&
+         owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 4)
+         select_sequence(5);
+     if ((owner_character->current_action <= 399 ||
+          owner_character->current_action >= FighterShotC) &&
+         sequence_index <= 3) {
+         select_sequence(4);
+         TURN_TO_OWNER();
+     }
     switch(sequence_index) {
     case 0:
         if(sequence_time>60 || absolute_scalar_float(attack_state.opponent->position_x-position_x)<300.0f) ++work_short_1;
@@ -498,33 +508,35 @@ case 804: {
 }
 case Alice::DEPLOYABLE_DOLL: {
  {
-    if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst && sequence_index<=5) select_sequence(6);
-    short phase = sequence_index;
-    if (phase != 6 && phase != 7 &&
-        (attack_state.health < -500 || owner_character->attack_state.health <= 0))
-        select_sequence(6);
-    switch(sequence_index) {
-    case 0: {
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
-        spawn_params[1] -= 2.0;
-        if (spawn_params[1] < 0.0f) {
-            spawn_params[1] = 0.0f;
-            next_sequence_block();
-            return;
-        }
-        MOVE();
-        if (position_y < stage_surface_height_at_x(this))
-            position_y = stage_surface_height_at_x(this);
-        break;
-    }
+     if (owner_character->current_action > FighterLastBeforeHitReaction &&
+         owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 5)
+         select_sequence(6);
+     short phase = sequence_index;
+     if (phase != 6 && phase != 7 &&
+         (attack_state.health < -500 || owner_character->attack_state.health <= 0))
+         select_sequence(6);
+     switch (sequence_index) {
+     case 0: {
+         set_velocity_polar(spawn_params[0], spawn_params[1]);
+         spawn_params[1] -= 2.0;
+         if (spawn_params[1] < 0.0f) {
+             spawn_params[1] = 0.0f;
+             next_sequence_block();
+             return;
+         }
+         MOVE();
+         if (position_y < stage_surface_height_at_x(this))
+             position_y = stage_surface_height_at_x(this);
+         break;
+     }
     case 1: {
         if (sequence_time >= 60) {
             next_sequence_block();
             return;
         }
-        if ((owner_character->current_action == 410 || owner_character->current_action == 411 ||
-             owner_character->current_action == 412 || owner_character->current_action == 414 ||
-             owner_character->current_action == 415 || owner_character->current_action == 416) &&
+        if ((owner_character->current_action == FighterShotC || owner_character->current_action == FighterShot6C ||
+             owner_character->current_action == FighterShot2C || owner_character->current_action == FighterAirShotC ||
+             owner_character->current_action == FighterAirShot6C || owner_character->current_action == FighterAirShot2C) &&
             owner_character->sequence_index == 1) {
             next_sequence_block();
             work_short_1 = 1;
@@ -1105,7 +1117,8 @@ case 817: {
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     switch(sequence_index) {
     case 0: {
-        if ((owner_character->current_action == 530 || owner_character->current_action == 531) &&
+        if ((owner_character->current_action == AliceSkillOoedoKarakuriDoll ||
+             owner_character->current_action == AliceSkillOoedoKarakuriDoll + SkillStrong) &&
             owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
             select_sequence(6);
             velocity_x = 0.0f;
@@ -1130,7 +1143,8 @@ case 817: {
         break;
     }
     case 1: {
-        if ((owner_character->current_action == 530 || owner_character->current_action == 531) &&
+        if ((owner_character->current_action == AliceSkillOoedoKarakuriDoll ||
+             owner_character->current_action == AliceSkillOoedoKarakuriDoll + SkillStrong) &&
             owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
             select_sequence(6);
             velocity_x = 0.0f;
@@ -1241,7 +1255,8 @@ case 817: {
         position_y += velocity_y;
         break;
     case 7: {
-        if ((owner_character->current_action == 530 || owner_character->current_action == 531) &&
+        if ((owner_character->current_action == AliceSkillOoedoKarakuriDoll ||
+             owner_character->current_action == AliceSkillOoedoKarakuriDoll + SkillStrong) &&
             owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
             select_sequence(6);
             velocity_x = 0.0f;
@@ -1305,7 +1320,8 @@ case 817: {
         break;
     }
     case 9: {
-        if ((owner_character->current_action == 530 || owner_character->current_action == 531) &&
+        if ((owner_character->current_action == AliceSkillOoedoKarakuriDoll ||
+             owner_character->current_action == AliceSkillOoedoKarakuriDoll + SkillStrong) &&
             owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
             select_sequence(6);
             velocity_x = 0.0f;
@@ -1330,7 +1346,8 @@ case 817: {
         break;
     }
     case 10: {
-        if ((owner_character->current_action == 530 || owner_character->current_action == 531) &&
+        if ((owner_character->current_action == AliceSkillOoedoKarakuriDoll ||
+             owner_character->current_action == AliceSkillOoedoKarakuriDoll + SkillStrong) &&
             owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
             select_sequence(6);
             velocity_x = 0.0f;
@@ -1472,7 +1489,8 @@ case 821: {
          velocity_x -= 2.0;
          int collision = attack_state.collision_result;
          if (collision != 0) {
-             if (owner_character->current_action >= 545 && owner_character->current_action <= 549)
+             if (owner_character->current_action >= AliceSkillNingyouSensou &&
+                 owner_character->current_action <= AliceSkillNingyouSensou + 4)
                  owner_character->attack_state.collision_result = collision;
          }
          if (velocity_x < -0.5f)
@@ -1939,7 +1957,8 @@ case 831: {
                 scale_y = scale_x;
             } else
                 work_short_0 = 1;
-            if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst)
+            if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                owner_character->current_action < FighterStandingGuardFirst)
                 RETIRE();
             if (owner_character->current_action != Alice::COMMAND_ONE_ORBIT_DOLL ||
                 sequence_index == 3)
@@ -1948,7 +1967,8 @@ case 831: {
         if(work_short_0==1) {scale_x*=static_cast<double>(0.85f);scale_y=scale_x;if(scale_x<0.02f) RETIRE();}
     }
     if(sequence_index==6) {
-        if (owner_character->current_action <= FighterLastBeforeHitReaction || owner_character->current_action >= FighterStandingGuardFirst) {
+        if (owner_character->current_action <= FighterLastBeforeHitReaction ||
+            owner_character->current_action >= FighterStandingGuardFirst) {
             if (work_short_0 <= 1 &&
                 owner_character->current_action != Alice::COMMAND_ONE_ORBIT_DOLL)
                 work_short_0 = 2;
@@ -2111,7 +2131,8 @@ case 834: {
                 scale_y = scale_x;
             } else
                 work_short_0 = 1;
-            if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst)
+            if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                owner_character->current_action < FighterStandingGuardFirst)
                 RETIRE();
             if (owner_character->current_action != Alice::COMMAND_ALL_ORBIT_DOLLS ||
                 sequence_index == 3)
@@ -2120,7 +2141,8 @@ case 834: {
         if(work_short_0==1) {scale_x*=static_cast<double>(0.85f);scale_y=scale_x;if(scale_x<0.02f) RETIRE();}
     }
     if(sequence_index==6) {
-        if (owner_character->current_action <= FighterLastBeforeHitReaction || owner_character->current_action >= FighterStandingGuardFirst) {
+        if (owner_character->current_action <= FighterLastBeforeHitReaction ||
+            owner_character->current_action >= FighterStandingGuardFirst) {
             if (work_short_0 <= 1 &&
                 owner_character->current_action != Alice::COMMAND_ALL_ORBIT_DOLLS)
                 work_short_0 = 2;
@@ -2170,8 +2192,12 @@ case 849: {
  {
     switch(sequence_index) {
     case 1:case 2:case 3: {
-        if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst && sequence_index<=3) {select_sequence(4);return;}
-        if(owner_character->current_action!=301 && sequence_index<=2) {select_sequence(3);work_float_0=0.0f;return;}
+        if (owner_character->current_action > FighterLastBeforeHitReaction &&
+            owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 3) {
+            select_sequence(4);
+            return;
+        }
+        if(owner_character->current_action!=FighterAttackFarA && sequence_index<=2) {select_sequence(3);work_float_0=0.0f;return;}
         if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {velocity_x=30.0f;velocity_y=5.0f;}
         if(sequence_index<=2) {
             velocity_x -= 3.0;
@@ -2239,7 +2265,7 @@ case 849: {
             work_float_0 = 0.0f;
             return;
         }
-        if (owner_character->current_action != 302 && sequence_index <= 7) {
+        if (owner_character->current_action != FighterAttack6A && sequence_index <= 7) {
             select_sequence(3);
             work_float_0 = 0.0f;
             work_float_1 = 0.0f;
@@ -2295,8 +2321,9 @@ case 849: {
             }
         }
         if(sequence_index==8) {
-            if (((owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) ||
-                 owner_character->current_action != 302) &&
+            if (((owner_character->current_action > FighterLastBeforeHitReaction &&
+                  owner_character->current_action < FighterStandingGuardFirst) ||
+                 owner_character->current_action != FighterAttack6A) &&
                 frame_index <= 1) {
                 set_sequence_frame(2);
                 return;
@@ -2337,7 +2364,13 @@ case 849: {
             work_float_0 = 0.0f;
             return;
         }
-        if(owner_character->current_action!=304) {select_sequence(3);rotation_z=0.0f;work_float_0=0.0f;work_float_1=0.0f;return;}
+        if (owner_character->current_action != FighterAttack3A) {
+            select_sequence(3);
+            rotation_z = 0.0f;
+            work_float_0 = 0.0f;
+            work_float_1 = 0.0f;
+            return;
+        }
         set_velocity_polar(spawn_params[0], spawn_params[1]);
         spawn_params[1] -= 4.0;
         if (spawn_params[1] <= 1.0f)
@@ -2379,7 +2412,7 @@ case 849: {
             work_float_0 = 0.0f;
             return;
         }
-        if (owner_character->current_action != 307 && sequence_index <= 15) {
+        if (owner_character->current_action != FighterAirAttack6A && sequence_index <= 15) {
             select_sequence(3);
             work_float_0 = 0.0f;
             work_float_1 = 0.0f;
@@ -2435,8 +2468,9 @@ case 849: {
             }
         }
         if(sequence_index==16) {
-            if (((owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) ||
-                 owner_character->current_action != 307) &&
+            if (((owner_character->current_action > FighterLastBeforeHitReaction &&
+                  owner_character->current_action < FighterStandingGuardFirst) ||
+                 owner_character->current_action != FighterAirAttack6A) &&
                 frame_index <= 1) {
                 set_sequence_frame(2);
                 return;
@@ -2467,7 +2501,7 @@ case 849: {
             work_float_0 = 0.0f;
             return;
         }
-        if (owner_character->current_action != 308 && sequence_index <= 18) {
+        if (owner_character->current_action != FighterAirAttack2A && sequence_index <= 18) {
             select_sequence(3);
             work_float_0 = 0.0f;
             work_float_1 = 0.0f;
@@ -2514,8 +2548,12 @@ case 849: {
         break;
     }
     case 19:case 20: {
-        if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {select_sequence(4);return;}
-        if (owner_character->current_action != 408 && sequence_index <= 20) {
+        if (owner_character->current_action > FighterLastBeforeHitReaction &&
+            owner_character->current_action < FighterStandingGuardFirst) {
+            select_sequence(4);
+            return;
+        }
+        if (owner_character->current_action != FighterDashShotB && sequence_index <= 20) {
             select_sequence(3);
             work_float_0 = 0.0f;
             if (position_x - owner_character->position_x > 0.0f)
@@ -2560,11 +2598,12 @@ case 849: {
                                           packet, 3);
         }
         {
-            if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
+            if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                owner_character->current_action < FighterStandingGuardFirst) {
                 select_sequence(4);
                 return;
             }
-            if (owner_character->current_action != 418) {
+            if (owner_character->current_action != FighterDashShotC) {
                 select_sequence(3);
                 if (position_x - owner_character->position_x > 0.0f)
                     facing = -1;
@@ -2623,11 +2662,12 @@ case 849: {
                                           packet, 3);
         }
         {
-            if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
+            if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                owner_character->current_action < FighterStandingGuardFirst) {
                 select_sequence(4);
                 return;
             }
-            if (owner_character->current_action != 418) {
+            if (owner_character->current_action != FighterDashShotC) {
                 select_sequence(3);
                 if (position_x - owner_character->position_x > 0.0f)
                     facing = -1;
@@ -2663,7 +2703,7 @@ case 849: {
             work_float_0 = 0.0f;
             return;
         }
-        if (owner_character->current_action != 309 && sequence_index <= 24) {
+        if (owner_character->current_action != FighterAirAttack8A && sequence_index <= 24) {
             select_sequence(3);
             work_float_0 = 0.0f;
             work_float_1 = 0.0f;
@@ -2993,7 +3033,7 @@ case 852: {
         position_y = static_cast<float>(owner_character->position_y + 115.0);
     }
     if (sequence_index == 1) {
-        if (owner_character->current_action != 602 || owner_character->sequence_index >= 3) {
+        if (owner_character->current_action != AliceSpellShanghaiDoll || owner_character->sequence_index >= 3) {
             work_float_0 = 0.0f;
             work_float_1 = 0.0f;
             work_float_2 = 0.0f;
@@ -3037,16 +3077,18 @@ case 852: {
                 scale_y = scale_x;
             } else
                 work_short_0 = 1;
-            if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst)
+            if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                owner_character->current_action < FighterStandingGuardFirst)
                 RETIRE();
-            if (owner_character->current_action != 602 || sequence_index == 3)
+            if (owner_character->current_action != AliceSpellShanghaiDoll || sequence_index == 3)
                 work_short_0 = 1;
         }
         if(work_short_0==1) {scale_x*=static_cast<double>(0.85f);scale_y=scale_x;if(scale_x<0.02f) RETIRE();}
     }
     if(sequence_index==6) {
-        if (owner_character->current_action <= FighterLastBeforeHitReaction || owner_character->current_action >= FighterStandingGuardFirst) {
-            if (work_short_0 <= 1 && owner_character->current_action != 602)
+        if (owner_character->current_action <= FighterLastBeforeHitReaction ||
+            owner_character->current_action >= FighterStandingGuardFirst) {
+            if (work_short_0 <= 1 && owner_character->current_action != AliceSpellShanghaiDoll)
                 work_short_0 = 2;
         } else if (work_short_0 <= 1)
             RETIRE();
@@ -3390,7 +3432,7 @@ case 855: {
         position_y = desiredY;
     }
     if (sequence_index == 1) {
-        if (owner_character->current_action != 605 || owner_character->sequence_index >= 3) {
+        if (owner_character->current_action != AliceSpellHouraiDoll || owner_character->sequence_index >= 3) {
             work_float_0 = 0.0f;
             work_float_1 = 0.0f;
             work_float_2 = 0.0f;
@@ -3434,16 +3476,18 @@ case 855: {
                 scale_y = scale_x;
             } else
                 work_short_0 = 1;
-            if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst)
+            if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                owner_character->current_action < FighterStandingGuardFirst)
                 RETIRE();
-            if (owner_character->current_action != 605 || sequence_index == 3)
+            if (owner_character->current_action != AliceSpellHouraiDoll || sequence_index == 3)
                 work_short_0 = 1;
         }
         if(work_short_0==1) {scale_x*=static_cast<double>(0.85f);scale_y=scale_x;if(scale_x<0.02f) RETIRE();}
     }
     if(sequence_index==6) {
-        if (owner_character->current_action <= FighterLastBeforeHitReaction || owner_character->current_action >= FighterStandingGuardFirst) {
-            if (work_short_0 <= 1 && owner_character->current_action != 605)
+        if (owner_character->current_action <= FighterLastBeforeHitReaction ||
+            owner_character->current_action >= FighterStandingGuardFirst) {
+            if (work_short_0 <= 1 && owner_character->current_action != AliceSpellHouraiDoll)
                 work_short_0 = 2;
         } else if (work_short_0 <= 1)
             RETIRE();
@@ -3480,17 +3524,19 @@ case 855: {
 }
 case 856: {
  {
-    if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst && sequence_index<=5) select_sequence(6);
-    if (sequence_index == 0) {
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
-        spawn_params[1] -= 1.0;
-        if (spawn_params[1] <= 0.0f) {
-            spawn_params[1] = 0.0f;
-            next_sequence_block();
-            return;
-        }
-        MOVE();
-    }
+     if (owner_character->current_action > FighterLastBeforeHitReaction &&
+         owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 5)
+         select_sequence(6);
+     if (sequence_index == 0) {
+         set_velocity_polar(spawn_params[0], spawn_params[1]);
+         spawn_params[1] -= 1.0;
+         if (spawn_params[1] <= 0.0f) {
+             spawn_params[1] = 0.0f;
+             next_sequence_block();
+             return;
+         }
+         MOVE();
+     }
     if(sequence_index==1 && sequence_time>=10) {next_sequence_block();return;}
     if (sequence_index == 3) {
         if (sequence_time == 0) {
@@ -3788,7 +3834,7 @@ case 858: {
          }
      }
      if (sequence_index != 15 && sequence_index != 16 && sequence_index <= 19) {
-         if (owner_character->current_action != 608 || owner_character->sequence_index > 1) {
+         if (owner_character->current_action != AliceSpellFutureBunraku || owner_character->sequence_index > 1) {
              rotation_z = 0.0f;
              select_sequence(16);
              velocity_x = 0.0f;
@@ -4388,7 +4434,8 @@ case 858: {
                     scale_y = scale_x;
                 } else
                     work_short_0 = 1;
-                if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst)
+                if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                    owner_character->current_action < FighterStandingGuardFirst)
                     RETIRE();
             }
         } else
@@ -4613,7 +4660,7 @@ case 900: {
         }
         if((position_x>1580.0f || position_x<-300.0f || position_y>1000.0f)) RETIRE();
         switch(g_battle_difficulty) {
-        case 3: {
+        case DifficultyLunatic: {
             turn_heading_toward_related(0.0f, 1.5f, 100.0f);
             spawn_params[1] += 0.5;
             if (spawn_params[0] > 90.0f)
@@ -4624,7 +4671,7 @@ case 900: {
                 spawn_params[1] = 30.0f;
             break;
         }
-        case 2: {
+        case DifficultyHard: {
             turn_heading_toward_related(0.0f, 1.0f, 100.0f);
             spawn_params[1] += static_cast<double>(0.4f);
             if (spawn_params[0] > 90.0f)
@@ -4635,7 +4682,7 @@ case 900: {
                 spawn_params[1] = 25.0f;
             break;
         }
-        case 1: {
+        case DifficultyNormal: {
             turn_heading_toward_related(0.0f, 0.5f, 100.0f);
             spawn_params[1] += static_cast<double>(0.3f);
             if (spawn_params[0] > 90.0f)
@@ -4646,7 +4693,7 @@ case 900: {
                 spawn_params[1] = 20.0f;
             break;
         }
-        case 0: {
+        case DifficultyEasy: {
             turn_heading_toward_related(0.0f, 0.25f, 100.0f);
             spawn_params[1] += static_cast<double>(0.3f);
             if (spawn_params[0] > 90.0f)
@@ -4853,7 +4900,7 @@ case 902: {
                 facing, 1, packet, 3);
         }
         switch(g_battle_difficulty) {
-        case 3:
+        case DifficultyLunatic:
             if (sequence_time % 6 == 0) {
                 work_float_2 =
                     static_cast<float>(static_cast<double>(RF(20)) + spawn_params[0] - 10.0);
@@ -4873,7 +4920,7 @@ case 902: {
                 owner_character->dispatch_character_wave_handle(0);
             }
             break;
-        case 2:
+        case DifficultyHard:
             if (sequence_time % 6 == 0) {
                 work_float_2 =
                     static_cast<float>(static_cast<double>(RF(20)) + spawn_params[0] - 10.0);
@@ -4893,7 +4940,7 @@ case 902: {
                 owner_character->dispatch_character_wave_handle(0);
             }
             break;
-        case 1:
+        case DifficultyNormal:
             if (sequence_time % 6 == 0) {
                 work_float_2 =
                     static_cast<float>(static_cast<double>(RF(20)) + spawn_params[0] - 10.0);
@@ -4913,7 +4960,7 @@ case 902: {
                 owner_character->dispatch_character_wave_handle(0);
             }
             break;
-        case 0:
+        case DifficultyEasy:
             if (sequence_time % 6 == 0) {
                 work_float_2 =
                     static_cast<float>(static_cast<double>(RF(20)) + spawn_params[0] - 10.0);
@@ -5038,7 +5085,7 @@ case 998: {
                 static_cast<float>(static_cast<double>(60 * facing) + owner_character->position_x);
             position_y = static_cast<float>(owner_character->position_y + 110.0);
         }
-        if (owner_character->current_action == 158) {
+        if (owner_character->current_action == FighterAirGuard) {
             position_x =
                 static_cast<float>(static_cast<double>(60 * facing) + owner_character->position_x);
             position_y = static_cast<float>(owner_character->position_y + 100.0);

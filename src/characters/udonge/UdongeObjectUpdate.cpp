@@ -5,6 +5,7 @@
 #include "characters/udonge/UdongeObjectUpdate.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/udonge/UdongeActions.hpp"
 
 using namespace th105;
 
@@ -569,23 +570,19 @@ void UdongeObject::update_action()
                 return;
             }
             if (sequence_index <= 1) {
-                                                if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
-                                                    for (int offset = 80; offset < 305;
-                                                         offset += 15)
-                                                        emit_effect(
-                                                            201,
-                                                            static_cast<float>(
-                                                                RF(15) +
-                                                                (offset * facing +
+                if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                    owner_character->current_action < FighterStandingGuardFirst) {
+                    for (int offset = 80; offset < 305; offset += 15)
+                        emit_effect(201,
+                                    static_cast<float>(RF(15) + (offset * facing +
                                                                  static_cast<double>(position_x))),
-                                                            static_cast<float>(RF(60) + position_y),
-                                                            facing, 1);
-                                                    {
-                                                        retire();
-                                                        return;
-                                                    }
+                                    static_cast<float>(RF(60) + position_y), facing, 1);
+                    {
+                        retire();
+                        return;
+                    }
                 }
-                if (owner_character->current_action == 412) {
+                if (owner_character->current_action == FighterShot2C) {
                     position_x = owner_character->position_x;
                     position_y = owner_character->position_y;
                     count_projectile_graze(0);
@@ -1298,32 +1295,32 @@ void UdongeObject::update_action()
                 return;
             }
             if (sequence_index <= 3) {
-                                if (owner_character->current_action == 520) {
+                                if (owner_character->current_action == UdongeSkillIllusionaryBlast) {
                     position_x = static_cast<float>(60*facing+owner_character->position_x);
                     position_y = static_cast<float>(owner_character->position_y+108.0);
                 }
-                if (owner_character->current_action == 521) {
+                if (owner_character->current_action == UdongeSkillIllusionaryBlast + SkillStrong) {
                     position_x = static_cast<float>(20*facing+owner_character->position_x);
                     position_y = static_cast<float>(owner_character->position_y+145.0);
                 }
             }
             if (sequence_index <= 1) {
-                                                if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
-                                                    for (count = 0; count < 40; ++count)
-                                                        emit_effect(
-                                                            201,
-                                                            static_cast<float>(
-                                                                RF(15) + (static_cast<double>(
-                                                                              30 * count * facing) +
-                                                                          position_x)),
-                                                            position_y, facing, 1);
-                                                    {
-                                                        retire();
-                                                        return;
-                                                    }
+                if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                    owner_character->current_action < FighterStandingGuardFirst) {
+                    for (count = 0; count < 40; ++count)
+                        emit_effect(
+                            201,
+                            static_cast<float>(
+                                RF(15) + (static_cast<double>(30 * count * facing) + position_x)),
+                            position_y, facing, 1);
+                    {
+                        retire();
+                        return;
+                    }
                 }
                 rotation_z = spawn_params[1]+rotation_z;
-                                if (owner_character->current_action != 520 && owner_character->current_action != 521) {
+                if (owner_character->current_action != UdongeSkillIllusionaryBlast &&
+                    owner_character->current_action != UdongeSkillIllusionaryBlast + SkillStrong) {
                     select_sequence(2);
                     return;
                 }
@@ -1365,13 +1362,13 @@ void UdongeObject::update_action()
             case 0:
                 {
                     if (frame_index == 0) {
-                        if ((owner_character->current_action == 525 ||
-                             owner_character->current_action == 526) &&
+                        if ((owner_character->current_action == UdongeSkillEyesightCleaning ||
+                             owner_character->current_action == UdongeSkillEyesightCleaning + SkillStrong) &&
                             owner_character->sequence_index <= 1) {
                             position_x = static_cast<float>(50*facing+owner_character->position_x);
                             position_y = static_cast<float>(owner_character->position_y+110.0);
-                        } else if ((owner_character->current_action == 527 ||
-                                    owner_character->current_action == 528) &&
+                        } else if ((owner_character->current_action == UdongeSkillEyesightCleaning + SkillAirborne ||
+                                    owner_character->current_action == UdongeSkillEyesightCleaning + SkillAirborneStrong) &&
                                    owner_character->sequence_index <= 1) {
                             position_x = static_cast<float>(50*facing+owner_character->position_x);
                             position_y = static_cast<float>(owner_character->position_y+140.0);
@@ -1381,11 +1378,16 @@ void UdongeObject::update_action()
                         }
                         if (spawn_params[1] == 0.0f) rotation_z = owner_character->cone_half_angle;
                         else rotation_z = -owner_character->cone_half_angle;
-                        if (owner_character->current_action == 525 || owner_character->current_action == 526) {
+                        if (owner_character->current_action == UdongeSkillEyesightCleaning ||
+                            owner_character->current_action ==
+                                UdongeSkillEyesightCleaning + SkillStrong) {
                             position_x = static_cast<float>(50*facing+owner_character->position_x);
                             position_y = static_cast<float>(owner_character->position_y+110.0);
                         }
-                        if (owner_character->current_action == 527 || owner_character->current_action == 528) {
+                        if (owner_character->current_action ==
+                                UdongeSkillEyesightCleaning + SkillAirborne ||
+                            owner_character->current_action ==
+                                UdongeSkillEyesightCleaning + SkillAirborneStrong) {
                             position_x = static_cast<float>(50*facing+owner_character->position_x);
                             position_y = static_cast<float>(owner_character->position_y+140.0);
                         }
@@ -1420,8 +1422,8 @@ void UdongeObject::update_action()
                                                         3);
                     }
                     if (attack_state.remaining_hits <= 0 || sequence_time >= 30 ||
-                        owner_character->current_action < 525 ||
-                        owner_character->current_action > 528) {
+                        owner_character->current_action < UdongeSkillEyesightCleaning ||
+                        owner_character->current_action > UdongeSkillEyesightCleaning + SkillAirborneStrong) {
                         retire();
                         return;
                     }
@@ -1441,15 +1443,15 @@ void UdongeObject::update_action()
                 return;
             case 3:
                 {
-                if ((owner_character->current_action == 525 ||
-                     owner_character->current_action == 526) &&
+                if ((owner_character->current_action == UdongeSkillEyesightCleaning ||
+                     owner_character->current_action == UdongeSkillEyesightCleaning + SkillStrong) &&
                     owner_character->sequence_index == 2) {
                     position_x = static_cast<float>(50 * facing + owner_character->position_x);
                     position_y = static_cast<float>(owner_character->position_y + 110.0);
                     break;
                 }
-                if ((owner_character->current_action != 527 &&
-                     owner_character->current_action != 528) ||
+                if ((owner_character->current_action != UdongeSkillEyesightCleaning + SkillAirborne &&
+                     owner_character->current_action != UdongeSkillEyesightCleaning + SkillAirborneStrong) ||
                     owner_character->sequence_index != 2) {
                     retire();
                     return;
@@ -1460,14 +1462,14 @@ void UdongeObject::update_action()
                 }
             case 4:
                 {
-                if ((owner_character->current_action == 525 ||
-                     owner_character->current_action == 526) &&
+                if ((owner_character->current_action == UdongeSkillEyesightCleaning ||
+                     owner_character->current_action == UdongeSkillEyesightCleaning + SkillStrong) &&
                     owner_character->sequence_index <= 1) {
                     position_x = static_cast<float>(50 * facing + owner_character->position_x);
                     position_y = static_cast<float>(owner_character->position_y + 110.0);
                 }
-                if ((owner_character->current_action == 527 ||
-                     owner_character->current_action == 528) &&
+                if ((owner_character->current_action == UdongeSkillEyesightCleaning + SkillAirborne ||
+                     owner_character->current_action == UdongeSkillEyesightCleaning + SkillAirborneStrong) &&
                     owner_character->sequence_index <= 1) {
                     position_x = static_cast<float>(50 * facing + owner_character->position_x);
                     position_y = static_cast<float>(owner_character->position_y + 140.0);
@@ -1658,7 +1660,9 @@ void UdongeObject::update_action()
                     retire();
                     return;
                 }
-                                if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 1) {
+                if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                    owner_character->current_action < FighterStandingGuardFirst &&
+                    sequence_index <= 1) {
                     select_sequence(2);
                     return;
                 }
@@ -1727,7 +1731,9 @@ void UdongeObject::update_action()
                     retire();
                     return;
                 }
-                                if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 1) {
+                if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                    owner_character->current_action < FighterStandingGuardFirst &&
+                    sequence_index <= 1) {
                     select_sequence(2);
                     return;
                 }
@@ -1795,8 +1801,8 @@ void UdongeObject::update_action()
                 return;
             }
             if (sequence_index == 0) {
-                if ((owner_character->current_action != 550 &&
-                     owner_character->current_action != 551) ||
+                if ((owner_character->current_action != UdongeSkillUnderSenseBreak &&
+                     owner_character->current_action != UdongeSkillUnderSenseBreak + SkillStrong) ||
                     owner_character->sequence_index > 1) {
                     retire();
                     return;
@@ -1883,8 +1889,8 @@ void UdongeObject::update_action()
             case 1:
                 {
                                         if (owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
-                                            if (owner_character->current_action == 560 ||
-                                                owner_character->current_action == 561)
+                                            if (owner_character->current_action == UdongeSkillDisbeliefAspect ||
+                                                owner_character->current_action == UdongeSkillDisbeliefAspect + SkillStrong)
                                                 work_short_0 = 1;
                     }
                     if (work_short_0 == 0) {
@@ -1916,8 +1922,8 @@ void UdongeObject::update_action()
             case 3:
                 {
                                         if (owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
-                                            if (owner_character->current_action == 560 ||
-                                                owner_character->current_action == 561)
+                                            if (owner_character->current_action == UdongeSkillDisbeliefAspect ||
+                                                owner_character->current_action == UdongeSkillDisbeliefAspect + SkillStrong)
                                                 work_short_0 = 1;
                     }
                     if (work_short_0 == 0) {
@@ -1950,8 +1956,8 @@ void UdongeObject::update_action()
             case 5:
                 {
                                         if (owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
-                                            if (owner_character->current_action == 560 ||
-                                                owner_character->current_action == 561)
+                                            if (owner_character->current_action == UdongeSkillDisbeliefAspect ||
+                                                owner_character->current_action == UdongeSkillDisbeliefAspect + SkillStrong)
                                                 work_short_0 = 1;
                     }
                     if (work_short_0 == 0) {
@@ -1978,8 +1984,8 @@ void UdongeObject::update_action()
             case 7:
                 {
                                         if (owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
-                                            if (owner_character->current_action == 560 ||
-                                                owner_character->current_action == 561)
+                                            if (owner_character->current_action == UdongeSkillDisbeliefAspect ||
+                                                owner_character->current_action == UdongeSkillDisbeliefAspect + SkillStrong)
                                                 work_short_0 = 1;
                     }
                     if (work_short_0 == 0) {
@@ -2278,7 +2284,9 @@ void UdongeObject::update_action()
                         retire();
                         return;
                     }
-                                        if (owner_character->current_action < 565 || owner_character->current_action > 568) {
+                    if (owner_character->current_action < UdongeSkillDisorderEye ||
+                        owner_character->current_action >
+                            UdongeSkillDisorderEye + SkillAirborneStrong) {
                         retire();
                         return;
                     }
@@ -2356,7 +2364,7 @@ void UdongeObject::update_action()
             switch (sequence_index) {
             case 1:
             case 2:
-                if (owner_character->current_action != 301 && owner_character->current_action != 321) {
+                if (owner_character->current_action != FighterAttackFarA && owner_character->current_action != FighterAttackAAA) {
                     retire();
                     return;
                 }
@@ -2370,7 +2378,7 @@ void UdongeObject::update_action()
                 return;
             case 3:
             case 4:
-                if (owner_character->current_action != 307) {
+                if (owner_character->current_action != FighterAirAttack6A) {
                     retire();
                     return;
                 }
@@ -2384,7 +2392,7 @@ void UdongeObject::update_action()
                 return;
             case 5:
             case 6:
-                if (owner_character->current_action != 305 && owner_character->current_action != 322) {
+                if (owner_character->current_action != FighterDashAttackA && owner_character->current_action != FighterAttackAAAA) {
                     retire();
                     return;
                 }
@@ -2401,7 +2409,7 @@ void UdongeObject::update_action()
                 if (advance_frame_and_dispatch()) retire();
                 return;
             case 7:
-                if (owner_character->current_action != 309) {
+                if (owner_character->current_action != FighterAirAttack8A) {
                     retire();
                     return;
                 }
@@ -2800,7 +2808,7 @@ void UdongeObject::update_action()
                         return;
                     }
                 }
-                                if (owner_character->current_action == 605 && sequence_index <= 1) {
+                                if (owner_character->current_action == UdongeSpellLunaticRedEyes && sequence_index <= 1) {
                     position_x = owner_character->position_x;
                     position_y = static_cast<float>(owner_character->position_y+130.0);
                 }
@@ -3791,7 +3799,7 @@ void UdongeObject::update_action()
             case 0:
                 {
                     if (frame_index == 0) {
-                        if (owner_character->current_action == 726 && owner_character->sequence_index <= 1) {
+                        if (owner_character->current_action == UdongeBluffBarragePatternB && owner_character->sequence_index <= 1) {
                             position_x = static_cast<float>(50*facing+owner_character->position_x);
                             position_y = static_cast<float>(owner_character->position_y+110.0);
                             if (spawn_params[1] == 0.0f) rotation_z = owner_character->cone_half_angle;
@@ -3832,8 +3840,8 @@ void UdongeObject::update_action()
                                                         3);
                     }
                     if (attack_state.remaining_hits <= 0 || sequence_time >= 30 ||
-                        owner_character->current_action < 525 ||
-                        owner_character->current_action > 528) {
+                        owner_character->current_action < UdongeSkillEyesightCleaning ||
+                        owner_character->current_action > UdongeSkillEyesightCleaning + SkillAirborneStrong) {
                         retire();
                         return;
                     }
@@ -3853,15 +3861,15 @@ void UdongeObject::update_action()
                 return;
             case 3:
                 {
-                if ((owner_character->current_action == 525 ||
-                     owner_character->current_action == 526) &&
+                if ((owner_character->current_action == UdongeSkillEyesightCleaning ||
+                     owner_character->current_action == UdongeSkillEyesightCleaning + SkillStrong) &&
                     owner_character->sequence_index == 2) {
                     position_x = static_cast<float>(50 * facing + owner_character->position_x);
                     position_y = static_cast<float>(owner_character->position_y + 110.0);
                     break;
                 }
-                if ((owner_character->current_action != 527 &&
-                     owner_character->current_action != 528) ||
+                if ((owner_character->current_action != UdongeSkillEyesightCleaning + SkillAirborne &&
+                     owner_character->current_action != UdongeSkillEyesightCleaning + SkillAirborneStrong) ||
                     owner_character->sequence_index != 2) {
                     retire();
                     return;
@@ -3872,7 +3880,7 @@ void UdongeObject::update_action()
                 }
             case 4:
                 {
-                    if (owner_character->current_action == 726 && owner_character->sequence_index <= 1) {
+                    if (owner_character->current_action == UdongeBluffBarragePatternB && owner_character->sequence_index <= 1) {
                         position_x = static_cast<float>(50*facing+owner_character->position_x);
                         position_y = static_cast<float>(owner_character->position_y+110.0);
                     }
@@ -4083,7 +4091,7 @@ void UdongeObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 11 && spawn_params[3] == 1.0f) {
                 owner_character->position_x = position_x;
                 owner_character->position_y = position_y;
-                owner_character->set_action(700);
+                owner_character->set_action(FighterStoryIdle);
                 owner_character->control_delay = 60;
                 retire();
                 return;
@@ -4104,15 +4112,17 @@ void UdongeObject::update_action()
     case 998:
         {
             {
-                                if (owner_character->current_action > FighterCrouchingGuardFirst - 1 && owner_character->current_action < FighterAirGuard) {
+                if (owner_character->current_action > FighterCrouchingGuardFirst - 1 &&
+                    owner_character->current_action < FighterAirGuard) {
                     if (spawn_params[1] == 0.0f) position_relative_to_owner_offsets(30, 80);
                     else position_relative_to_owner_offsets(70, 80);
                 }
-                                if (owner_character->current_action > FighterHitReactionLast && owner_character->current_action < FighterCrouchingGuardFirst) {
+                if (owner_character->current_action > FighterHitReactionLast &&
+                    owner_character->current_action < FighterCrouchingGuardFirst) {
                     if (spawn_params[1] == 0.0f) position_relative_to_owner_offsets(20, 130);
                     else position_relative_to_owner_offsets(60, 130);
                 }
-                if (owner_character->current_action == 158) {
+                if (owner_character->current_action == FighterAirGuard) {
                     if (spawn_params[1] == 0.0f) position_relative_to_owner_offsets(30, 150);
                     else position_relative_to_owner_offsets(70, 150);
                 }
@@ -4120,7 +4130,8 @@ void UdongeObject::update_action()
                 if (scale_x > 4.0f) scale_x = 1.0f;
                 scale_y = scale_x;
                 if (work_short_0 == 0) {
-                                        if (owner_character->current_action < FighterStandingGuardFirst || owner_character->current_action > FighterAirGuard) {
+                    if (owner_character->current_action < FighterStandingGuardFirst ||
+                        owner_character->current_action > FighterAirGuard) {
                         work_short_0 = 1;
                         if (spawn_params[1] == 0.0f) owner_character->work_flag_1 = 0;
                     }

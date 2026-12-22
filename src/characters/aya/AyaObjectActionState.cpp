@@ -2,6 +2,7 @@
 #include "AyaObject.hpp"
 #include "Aya.hpp"
 #include "engine/BattleMath.hpp"
+#include "characters/aya/AyaActions.hpp"
 
 using namespace th105;
 
@@ -469,8 +470,8 @@ void AyaObject::update_action()
             return;
         }
         ::Aya *const owner = owner_character;
-        if (owner->current_action < 520
-            || owner->current_action > 524) {
+        if (owner->current_action < AyaSkillShissoufuubi
+            || owner->current_action > AyaSkillShissoufuubi + 4) {
             if (sequence_index <= 1) {
                 select_sequence(2);
                 return;
@@ -481,20 +482,20 @@ void AyaObject::update_action()
             return;
         }
         if (sequence_index < 2) {
-            if (owner->current_action == 520) {
+            if (owner->current_action == AyaSkillShissoufuubi) {
                 position_x = owner->position_x;
                 position_y = static_cast<float>(
                     static_cast<double>(owner->position_y) + 90.0);
             }
-            if (owner->current_action == 521) {
+            if (owner->current_action == AyaSkillShissoufuubi + SkillStrong) {
                 position_x = owner->position_x;
                 position_y = static_cast<float>(static_cast<double>(owner->position_y) + 90.0);
             }
-            if (owner->current_action == 522) {
+            if (owner->current_action == AyaSkillShissoufuubi + SkillAirborne) {
                 position_x = owner->position_x;
                 position_y = static_cast<float>(static_cast<double>(owner->position_y) + 90.0);
             }
-            if (owner->current_action == 523) {
+            if (owner->current_action == AyaSkillShissoufuubi + SkillAirborneStrong) {
                 position_x = owner->position_x;
                 position_y = static_cast<float>(static_cast<double>(owner->position_y) + 90.0);
             }
@@ -510,10 +511,10 @@ void AyaObject::update_action()
             return;
         }
         ::Aya *const owner = owner_character;
-        if (owner->current_action >= 525
-            && owner->current_action <= 529) {
+        if (owner->current_action >= AyaSkillShissouYuubi
+            && owner->current_action <= AyaSkillShissouYuubi + 4) {
             if (sequence_index < 2) {
-                if (owner->current_action == 529) {
+                if (owner->current_action == AyaSkillShissouYuubi + 4) {
                     short const owner_sequence = owner->sequence_index;
                     if (owner_sequence >= 16 || owner_sequence == 0) {
                         select_sequence(2);
@@ -529,13 +530,13 @@ void AyaObject::update_action()
             return;
         }
         if (sequence_index < 2) {
-            if (owner->current_action >= 525
-                && owner->current_action <= 528) {
+            if (owner->current_action >= AyaSkillShissouYuubi
+                && owner->current_action <= AyaSkillShissouYuubi + SkillAirborneStrong) {
                 position_x = owner->position_x;
                 position_y = static_cast<float>(
                     static_cast<double>(owner->position_y) + 90.0);
             }
-            if (owner->current_action == 529) {
+            if (owner->current_action == AyaSkillShissouYuubi + 4) {
                 position_x = owner->position_x;
                 position_y = owner->position_y + spawn_params[1];
             }
@@ -643,7 +644,7 @@ void AyaObject::update_action()
                     payload, 3);
             }
             ::Aya *const current_owner = owner_character;
-            if (current_owner->current_action != 540
+            if (current_owner->current_action != AyaSkillTenguTachiTsumuji
                 || current_owner->sequence_index > 1)
                 next_sequence_block();
         }
@@ -752,7 +753,7 @@ void AyaObject::update_action()
             ::Aya *const owner = owner_character;
             short const owner_action = owner->current_action;
             short const owner_sequence = owner->sequence_index;
-            if (owner_action != 545 || owner_sequence == 2) { retire(); return; }
+            if (owner_action != AyaSkillTenguDownburst || owner_sequence == 2) { retire(); return; }
             position_x = static_cast<float>(static_cast<double>(owner->position_x) + 20 * static_cast<signed char>(facing));
             position_y = owner->position_y;
         }
@@ -950,12 +951,12 @@ void AyaObject::update_action()
         short const sequence = sequence_index;
         if (sequence == 0) {
             ::Aya *const owner = owner_character;
-            if (owner->current_action != 565
-                && owner->current_action != 567) {
+            if (owner->current_action != AyaSkillKamaitachiVeiling
+                && owner->current_action != AyaSkillKamaitachiVeiling + SkillAirborne) {
                 if (owner->current_action >= FighterHitReactionFirst
                     && owner->current_action <= FighterHitReactionLast) { retire(); return; }
                 if (owner->current_action >= FighterSkillActionFirst
-                    && owner->current_action <= 700) { retire(); return; }
+                    && owner->current_action <= FighterStoryIdle) { retire(); return; }
             } else {
                 short const owner_frame = owner->frame_index;
                 short const owner_sequence = owner->sequence_index;
@@ -1082,7 +1083,7 @@ void AyaObject::update_action()
                 attack_state.collision_result = 0;
             }
             ::Aya *const owner = owner_character;
-            if (owner->current_action != 601) {
+            if (owner->current_action != AyaSpellTensonKourin) {
                 next_sequence_block();
                 return;
             }
@@ -1201,7 +1202,7 @@ void AyaObject::update_action()
                 spawn_unparented_related_object(853, position_x, position_y, facing, 1, payload, 3);
             }
             ::Aya *const current_owner = owner_character;
-            if (current_owner->current_action != 603
+            if (current_owner->current_action != AyaSpellTenguMacroburst
                 || current_owner->sequence_index > 1)
                 next_sequence_block();
         }
@@ -1536,7 +1537,7 @@ void AyaObject::update_action()
     case 862: {
         ::Aya *const owner = owner_character;
         short const owner_action = owner->current_action;
-        if (owner_action != 612 && owner_action != 662) {
+        if (owner_action != AyaSpellSarutahikoGuidance && owner_action != AyaSpellSarutahikoGuidance + SpellAirborne) {
             if (sequence_index <= 1) {
                 select_sequence(2);
                 return;
@@ -1547,12 +1548,12 @@ void AyaObject::update_action()
             return;
         }
         if (sequence_index < 2) {
-            if (owner_action == 612) {
+            if (owner_action == AyaSpellSarutahikoGuidance) {
                 position_x = owner->position_x;
                 position_y = static_cast<float>(
                     static_cast<double>(owner->position_y) + 90.0);
             }
-            if (owner->current_action == 662) {
+            if (owner->current_action == AyaSpellSarutahikoGuidance + SpellAirborne) {
                 position_x = owner->position_x;
                 position_y = static_cast<float>(
                     static_cast<double>(owner->position_y) + 90.0);
@@ -1572,7 +1573,7 @@ void AyaObject::update_action()
         case 0: {
             ::Aya *const owner = owner_character;
             short const owner_action = owner->current_action;
-            if (owner_action != 710) { retire(); return; }
+            if (owner_action != AyaSarutahikoGuidancePattern) { retire(); return; }
             short const owner_sequence = owner->sequence_index;
             if (owner_sequence != 1 && owner_sequence != 2) { retire(); return; }
             if (!owner->attack_state.hit_stop)
@@ -1583,7 +1584,7 @@ void AyaObject::update_action()
                 reinterpret_cast<::AyaObject *>(owner_character)->select_sequence(1);
             if (((position_x >= 1280.0f && facing == 1) || (position_x <= 0.0f && facing == -1)) && !work_short_0) {
             switch (g_battle_difficulty) {
-            case 3: {
+            case DifficultyLunatic: {
                 float i = 0.0f;
                 do {
                     payload[0] = static_cast<float>(i * 20.0f + 120.0f);
@@ -1596,7 +1597,7 @@ void AyaObject::update_action()
                 } while (i < 6.0f);
                 break;
             }
-            case 2: {
+            case DifficultyHard: {
                 float i = 0.0f;
                 do {
                     payload[0] = static_cast<float>(i * 20.0f + 140.0f);
@@ -1609,7 +1610,7 @@ void AyaObject::update_action()
                 } while (i < 5.0f);
                 break;
             }
-            case 1: {
+            case DifficultyNormal: {
                 float i = 0.0f;
                 do {
                     payload[0] = static_cast<float>(i * 20.0f + 150.0f);
@@ -1622,7 +1623,7 @@ void AyaObject::update_action()
                 } while (i < 4.0f);
                 break;
             }
-            case 0: {
+            case DifficultyEasy: {
                 float i = 0.0f;
                 do {
                     payload[0] = static_cast<float>(i * 20.0f + 170.0f);
@@ -1798,23 +1799,23 @@ aya900_advance:
                 work_short_0 = 0;
             }
             switch (g_battle_difficulty) {
-            case 3:
+            case DifficultyLunatic:
                 if (sequence_time > 600 || owner_character->attack_state.health <= 0) {
                     attack_state.remaining_hits = 0;
                     next_sequence_block();
                 }
                 break;
-            case 2:
+            case DifficultyHard:
                 if (sequence_time <= 500 && owner_character->attack_state.health > 0) break;
                 attack_state.remaining_hits = 0; next_sequence_block();
                 break;
-            case 1:
+            case DifficultyNormal:
                 if (sequence_time > 320 || owner_character->attack_state.health <= 0) {
                     attack_state.remaining_hits = 0;
                     next_sequence_block();
                 }
                 break;
-            case 0:
+            case DifficultyEasy:
                 if (sequence_time <= 180 && owner_character->attack_state.health > 0) break;
                 attack_state.remaining_hits = 0; next_sequence_block();
                 break;
@@ -1907,7 +1908,7 @@ aya900_advance:
         case 4: {
             ::Aya *const owner = owner_character;
             short const owner_action = owner->current_action;
-            if (owner_action != 740) { retire(); return; }
+            if (owner_action != AyaGensouFuubiPattern) { retire(); return; }
             short const owner_sequence = owner->sequence_index;
             if (owner_sequence != 1 && owner_sequence != 2) { retire(); return; }
             position_x = owner->position_x;
@@ -1921,7 +1922,7 @@ aya900_advance:
         case 5: {
             ::Aya *const owner = owner_character;
             short const owner_action = owner->current_action;
-            if (owner_action != 740) { retire(); return; }
+            if (owner_action != AyaGensouFuubiPattern) { retire(); return; }
             short const owner_sequence = owner->sequence_index;
             if (owner_sequence != 1 && owner_sequence != 2) { retire(); return; }
             position_x = owner->position_x;
@@ -2024,7 +2025,7 @@ aya900_advance:
                 position_y = static_cast<float>(
                     static_cast<double>(owner->position_y) + 94.0);
             }
-            if (owner->current_action == 158) {
+            if (owner->current_action == FighterAirGuard) {
                 position_x = static_cast<float>(
                     static_cast<double>(57 * static_cast<signed char>(facing))
                     + owner->position_x);

@@ -16,17 +16,17 @@ unsigned char Character::try_high_jump_from_direction()
             input_horizontal * facing;
         if (product > 0) {
             reset_input_history(this);
-            set_action(209);
+            set_action(FighterHighJumpForward);
             return 1;
         }
         if (product < 0) {
             reset_input_history(this);
-            set_action(210);
+            set_action(FighterHighJumpBack);
             return 1;
         }
         if (input_horizontal == 0) {
             reset_input_history(this);
-            set_action(208);
+            set_action(FighterHighJumpNeutral);
             return 1;
         }
     }
@@ -137,13 +137,13 @@ unsigned char Character::try_high_jump_cancel(
          (input_d > 0 &&
           input_vertical < 0 && input_horizontal == 0) ||
          (input_vertical < 0 && input_horizontal == 0 && window_value >= 40)) &&
-        (window_value <= lookup_command_gate_value(208) ||
+        (window_value <= lookup_command_gate_value(FighterHighJumpNeutral) ||
          bypass_window_gate != 0)) {
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != th105::CollisionReversalContact) ||
             state < 300) {
             reset_input_history(this);
-            set_action(208);
+            set_action(FighterHighJumpNeutral);
             return 1;
         }
     }
@@ -154,13 +154,13 @@ unsigned char Character::try_high_jump_cancel(
          (input_vertical < 0 &&
           input_horizontal * facing > 0 &&
           window_value >= 40)) &&
-        (window_value <= lookup_command_gate_value(209) ||
+        (window_value <= lookup_command_gate_value(FighterHighJumpForward) ||
          bypass_window_gate != 0)) {
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != th105::CollisionReversalContact) ||
             state < 300) {
             reset_input_history(this);
-            set_action(209);
+            set_action(FighterHighJumpForward);
             return 1;
         }
     }
@@ -171,13 +171,13 @@ unsigned char Character::try_high_jump_cancel(
          (input_vertical < 0 &&
           input_horizontal * facing < 0 &&
           window_value >= 40)) &&
-        (window_value <= lookup_command_gate_value(210) ||
+        (window_value <= lookup_command_gate_value(FighterHighJumpBack) ||
          bypass_window_gate != 0)) {
         short const state = current_action;
         if ((state > 299 && attack_state.collision_result != 0 && attack_state.collision_result != th105::CollisionReversalContact) ||
             state < 300) {
             reset_input_history(this);
-            set_action(210);
+            set_action(FighterHighJumpBack);
             return 1;
         }
     }

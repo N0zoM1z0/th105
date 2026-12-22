@@ -5,6 +5,7 @@
 #include <math.h>
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/iku/IkuActions.hpp"
 
 using namespace th105;
 
@@ -336,7 +337,8 @@ void IkuObject::update_action()
         return;
     case 810:
         if (attack_state.collision_result == th105::CollisionClashOverpowered ||
-            (owner_character->current_action != 500 && owner_character->current_action != 501)) {
+            (owner_character->current_action != IkuSkillRyuugyoStrike &&
+             owner_character->current_action != IkuSkillRyuugyoStrike + SkillStrong)) {
             retire();
             return;
         }
@@ -365,10 +367,11 @@ void IkuObject::update_action()
             break;
         case 1:
             {
-                if (owner_character->current_action != 520 && owner_character->current_action != 521) {
-                    retire();
-                    return;
-                }
+            if (owner_character->current_action != IkuSkillHagoromoWater &&
+                owner_character->current_action != IkuSkillHagoromoWater + SkillStrong) {
+                retire();
+                return;
+            }
                 position_relative_to_owner_offsets(0, 0);
             }
             break;
@@ -384,20 +387,21 @@ void IkuObject::update_action()
         switch (sequence_index) {
         case 0:
             {
-                if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
-                    for (int n = 0; n < 30; ++n) {
-                        emit_effect(201,
-                                    static_cast<float>(static_cast<float>(static_cast<unsigned>(
-                                                           selector_random_roll(30) - 15)) +
-                                                       position_x),
-                                    static_cast<float>(facing * n * 30 + position_y + RND(15)),
-                                    static_cast<unsigned char>(facing), 1);
-                    }
-                    {
-                        retire();
-                        return;
-                    }
+            if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                owner_character->current_action < FighterStandingGuardFirst) {
+                for (int n = 0; n < 30; ++n) {
+                    emit_effect(201,
+                                static_cast<float>(static_cast<float>(static_cast<unsigned>(
+                                                       selector_random_roll(30) - 15)) +
+                                                   position_x),
+                                static_cast<float>(facing * n * 30 + position_y + RND(15)),
+                                static_cast<unsigned char>(facing), 1);
                 }
+                {
+                    retire();
+                    return;
+                }
+            }
                 position_y -= 160.0;
                 if (position_y < stage_surface_height_at_x(this)) position_y = stage_surface_height_at_x(this);
                 count_projectile_graze(0);
@@ -412,7 +416,7 @@ void IkuObject::update_action()
                 break;
             }
         case 1:
-            if (owner_character->current_action != 540) {
+            if (owner_character->current_action != IkuSkillRyuugyoWrath) {
                 retire();
                 return;
             }
@@ -431,7 +435,7 @@ void IkuObject::update_action()
             }
             break;
         case 2:
-            if (owner_character->current_action != 540) {
+            if (owner_character->current_action != IkuSkillRyuugyoWrath) {
                 retire();
                 return;
             }
@@ -442,7 +446,7 @@ void IkuObject::update_action()
             if (sequence_time >= 20) COLORFADE(15);
             break;
         case 3:
-            if (owner_character->current_action != 540) {
+            if (owner_character->current_action != IkuSkillRyuugyoWrath) {
                 retire();
                 return;
             }
@@ -474,10 +478,10 @@ void IkuObject::update_action()
                     retire();
                     return;
                 }
-                if (owner_character->current_action != 560 &&
-                    owner_character->current_action != 561 &&
-                    owner_character->current_action != 562 &&
-                    owner_character->current_action != 563)
+                if (owner_character->current_action != IkuSkillStaticHomingBullet &&
+                    owner_character->current_action != IkuSkillStaticHomingBullet + SkillStrong &&
+                    owner_character->current_action != IkuSkillStaticHomingBullet + SkillAirborne &&
+                    owner_character->current_action != IkuSkillStaticHomingBullet + SkillAirborneStrong)
                     work_short_0 = 1;
                 count_projectile_graze(0);
                 count_recoverable_clash(3);
@@ -601,7 +605,7 @@ void IkuObject::update_action()
                 retire();
                 return;
             }
-            if (owner_character->current_action != 505) {
+            if (owner_character->current_action != IkuSkillRyuujinStrike) {
                 retire();
                 return;
             }
@@ -634,7 +638,7 @@ void IkuObject::update_action()
                 retire();
                 return;
             }
-            if (owner_character->current_action != 505) {
+            if (owner_character->current_action != IkuSkillRyuujinStrike) {
                 retire();
                 return;
             }
@@ -677,7 +681,7 @@ void IkuObject::update_action()
                 retire();
                 return;
             }
-            if (owner_character->current_action != 506) {
+            if (owner_character->current_action != IkuSkillRyuujinStrike + SkillStrong) {
                 retire();
                 return;
             }
@@ -710,7 +714,7 @@ void IkuObject::update_action()
                 retire();
                 return;
             }
-            if (owner_character->current_action != 506) {
+            if (owner_character->current_action != IkuSkillRyuujinStrike + SkillStrong) {
                 retire();
                 return;
             }
@@ -1218,10 +1222,10 @@ void IkuObject::update_action()
             {
                 if (emit_repeated_effects_for_owner_state(0, 0, 0)) attack_state.remaining_hits = 0;
                 if (count_projectile_graze(10) || sequence_time >= 360 ||
-                    ((owner_character->current_action == 570 ||
-                      owner_character->current_action == 571 ||
-                      owner_character->current_action == 572 ||
-                      owner_character->current_action == 573) &&
+                    ((owner_character->current_action == IkuSkillDragonEye ||
+                      owner_character->current_action == IkuSkillDragonEye + SkillStrong ||
+                      owner_character->current_action == IkuSkillDragonEye + SkillAirborne ||
+                      owner_character->current_action == IkuSkillDragonEye + SkillAirborneStrong) &&
                      owner_character->frame_index == 0 && owner_character->sequence_index == 0))
                     attack_state.remaining_hits = 0;
                 if (attack_state.collision_result != 0) {
@@ -1395,7 +1399,7 @@ void IkuObject::update_action()
         if (ENTRY(3)) retire();
         return;
     case 851:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered || owner_character->current_action != 601) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered || owner_character->current_action != IkuSpellRyuugyoDrill) {
             retire();
             return;
         }
@@ -1425,7 +1429,7 @@ void IkuObject::update_action()
                 break;
             }
         case 1:
-            if (owner_character->current_action != 602) {
+            if (owner_character->current_action != IkuSpellElekiRyuuguu) {
                 retire();
                 return;
             }
@@ -1440,7 +1444,7 @@ void IkuObject::update_action()
             }
             break;
         case 2:
-            if (owner_character->current_action != 602) {
+            if (owner_character->current_action != IkuSpellElekiRyuuguu) {
                 retire();
                 return;
             }
@@ -1457,7 +1461,7 @@ void IkuObject::update_action()
             } else COLORFADE(15);
             break;
         case 3:
-            if (owner_character->current_action != 602) {
+            if (owner_character->current_action != IkuSpellElekiRyuuguu) {
                 retire();
                 return;
             }
@@ -1548,7 +1552,7 @@ void IkuObject::update_action()
             break;
         case 1:
             scale_x *= D(0.99f);
-            if (owner_character->current_action != 603) {
+            if (owner_character->current_action != IkuSpellKouryuuBreath) {
                 retire();
                 return;
             }
@@ -1790,7 +1794,7 @@ void IkuObject::update_action()
         if (owner_character->attack_state.health <= 0 && work_short_0 == 0) work_short_0 = 1;
         switch (sequence_index) {
         case 1:
-            if (owner_character->current_action != 609 && work_short_0 == 0) work_short_0 = 1;
+            if (owner_character->current_action != IkuSpellThunderThornfish && work_short_0 == 0) work_short_0 = 1;
             if (work_short_0 == 1) {
                 SCALE(scale_x*D(0.9f));
                 if (color_alpha >= 10) {
@@ -1814,7 +1818,7 @@ void IkuObject::update_action()
                  attack_state.opponent->attack_state.health <= 0 ||
                  (owner_character->current_action >= FighterSpellActionFirst &&
                   owner_character->current_action <= FighterSpellActionLast &&
-                  (owner_character->current_action != 609 ||
+                  (owner_character->current_action != IkuSpellThunderThornfish ||
                    owner_character->sequence_index < 1)))) {
                 work_short_0 = 2;
                 attack_state.remaining_hits = 0;
@@ -2073,8 +2077,8 @@ void IkuObject::update_action()
                 SCALE(static_cast<float>(RND(10)*D(0.1f))+2.0);
             }
             if (work_short_0 <= 1) {
-                if ((owner_character->current_action == 610 ||
-                     owner_character->current_action == 660) &&
+                if ((owner_character->current_action == IkuSpellRyuuguuMessengerSwarm ||
+                     owner_character->current_action == IkuSpellRyuuguuMessengerSwarm + SpellAirborne) &&
                     owner_character->sequence_index <= 1) {
                     position_x = owner_character->position_x;
                     position_y = owner_character->position_y+275.0;
@@ -2155,7 +2159,7 @@ void IkuObject::update_action()
                 if (work_short_0 == 0) {
                     position_x = facing*166+owner_character->position_x;
                     position_y = owner_character->position_y+137.0;
-                    if (owner_character->current_action != 408) {
+                    if (owner_character->current_action != FighterDashShotB) {
                         retire();
                         return;
                     }
@@ -2185,7 +2189,7 @@ void IkuObject::update_action()
                         return;
                     }
                 }
-                if (owner_character->current_action != 408 && owner_character->current_action != 322) {
+                if (owner_character->current_action != FighterDashShotB && owner_character->current_action != FighterAttackAAAA) {
                     retire();
                     return;
                 }
@@ -2196,7 +2200,7 @@ void IkuObject::update_action()
                 if (work_short_0 == 1) {
                     position_x = facing*96+owner_character->position_x;
                     position_y = owner_character->position_y+129.0;
-                    if (owner_character->current_action != 300 || owner_character->frame_index >= 6) work_short_0 = 1;
+                    if (owner_character->current_action != FighterAttackA || owner_character->frame_index >= 6) work_short_0 = 1;
                 } else {
                     SCALE(scale_x*D(0.95f));
                     if (color_alpha >= 15) {
@@ -2293,19 +2297,19 @@ void IkuObject::update_action()
         case 2:
             rotation_z += spawn_params[0];
             switch (g_battle_difficulty) {
-            case 3:
+            case DifficultyLunatic:
                 scale_x += D(0.05f);
                 if (scale_x >= 7.0) scale_x = 7;
                 break;
-            case 2:
+            case DifficultyHard:
                 scale_x += D(0.06f);
                 if (scale_x >= 6.0f) scale_x = 6;
                 break;
-            case 1:
+            case DifficultyNormal:
                 scale_x += D(0.04f);
                 if (scale_x >= 4.0f) scale_x = 4;
                 break;
-            case 0:
+            case DifficultyEasy:
                 scale_x += D(0.025f);
                 if (scale_x >= 2.5f) scale_x = 2.5f;
                 break;
@@ -2363,7 +2367,7 @@ void IkuObject::update_action()
             scale_x *= D(0.95f);
             break;
         case 5:
-            if (owner_character->current_action != 710 && work_short_0 == 0) work_short_0 = 1;
+            if (owner_character->current_action != IkuDragonEyesPattern && work_short_0 == 0) work_short_0 = 1;
             if (work_short_0 == 1) {
                 SCALE(scale_x*D(0.9f));
                 if (color_alpha >= 10) {
@@ -2431,19 +2435,19 @@ void IkuObject::update_action()
             if (spawn_params[1] == 0.0) {
                 int limit, period;
                 switch (g_battle_difficulty) {
-                case 3:
+                case DifficultyLunatic:
                     limit = 5;
                     period = 30;
                     break;
-                case 2:
+                case DifficultyHard:
                     limit = 4;
                     period = 30;
                     break;
-                case 1:
+                case DifficultyNormal:
                     limit = 3;
                     period = 30;
                     break;
-                case 0:
+                case DifficultyEasy:
                     limit = 2;
                     period = 45;
                     break;
@@ -2468,19 +2472,19 @@ void IkuObject::update_action()
             if (spawn_params[1] == 1.0) {
                 int limit, period;
                 switch (g_battle_difficulty) {
-                case 3:
+                case DifficultyLunatic:
                     limit = 10;
                     period = 13;
                     break;
-                case 2:
+                case DifficultyHard:
                     limit = 8;
                     period = 15;
                     break;
-                case 1:
+                case DifficultyNormal:
                     limit = 6;
                     period = 20;
                     break;
-                case 0:
+                case DifficultyEasy:
                     limit = 4;
                     period = 25;
                     break;
@@ -2504,19 +2508,19 @@ void IkuObject::update_action()
             if (spawn_params[1] == 2.0f) {
                 int limit, period;
                 switch (g_battle_difficulty) {
-                case 3:
+                case DifficultyLunatic:
                     limit = 8;
                     period = 40;
                     break;
-                case 2:
+                case DifficultyHard:
                     limit = 6;
                     period = 40;
                     break;
-                case 1:
+                case DifficultyNormal:
                     limit = 4;
                     period = 40;
                     break;
-                case 0:
+                case DifficultyEasy:
                     limit = 3;
                     period = 40;
                     break;
@@ -2676,7 +2680,7 @@ void IkuObject::update_action()
         if (owner_character->attack_state.health <= 0 && work_short_0 == 0) work_short_0 = 1;
         switch (sequence_index) {
         case 1:
-            if (owner_character->current_action != 730 && work_short_0 == 0) work_short_0 = 1;
+            if (owner_character->current_action != IkuThunderThornfishPattern && work_short_0 == 0) work_short_0 = 1;
             if (work_short_0 == 1) {
                 SCALE(scale_x*D(0.9f));
                 if (color_alpha >= 10) {
@@ -2693,7 +2697,7 @@ void IkuObject::update_action()
             }
             break;
         case 2:
-            if (owner_character->current_action == 730) position_relative_to_owner_offsets(0, 100);
+            if (owner_character->current_action == IkuThunderThornfishPattern) position_relative_to_owner_offsets(0, 100);
             else work_short_0 = 1;
             if (work_short_0 == 0) {
                 if (sequence_time%4 == 0) {
@@ -2724,20 +2728,22 @@ void IkuObject::update_action()
                 }
                 float lifetime;
                 switch (g_battle_difficulty) {
-                case 3:
+                case DifficultyLunatic:
                     lifetime = 600;
                     break;
-                case 2:
+                case DifficultyHard:
                     lifetime = 540;
                     break;
-                case 1:
+                case DifficultyNormal:
                     lifetime = 480;
                     break;
-                case 0:
+                case DifficultyEasy:
                     lifetime = 360;
                     break;
                 }
-                if (static_cast<float>(work_short_1+sequence_time) >= lifetime || owner_character->current_action != 730) work_short_0 = 1;
+                if (static_cast<float>(work_short_1 + sequence_time) >= lifetime ||
+                    owner_character->current_action != IkuThunderThornfishPattern)
+                    work_short_0 = 1;
             } else {
                 attack_state.remaining_hits = 0;
                 SCALE(scale_x*D(0.95f));
@@ -2983,7 +2989,7 @@ void IkuObject::update_action()
             position_x = facing*71+owner_character->position_x;
             position_y = owner_character->position_y+137.0;
         }
-        if (owner_character->current_action == 158) {
+        if (owner_character->current_action == FighterAirGuard) {
             position_x = facing*43+owner_character->position_x;
             position_y = owner_character->position_y+136.0;
         }

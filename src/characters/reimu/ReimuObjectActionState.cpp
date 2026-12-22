@@ -7,6 +7,7 @@
 #include "Reimu.hpp"
 // ReimuObject update root at 0x00496540 in the original Japanese v1.06a.
 #include <math.h>
+#include "characters/reimu/ReimuActions.hpp"
 
 typedef char ReimuTimedObjectSkillOffset[offsetof(Reimu, skill_levels) + 9 == 0x60d ? 1 : -1];
 
@@ -865,10 +866,10 @@ advance_and_retire_on_completion:
                     velocity_x = -0.5f;
                 count_projectile_graze(0);
                 if (attack_state.collision_result == th105::CollisionHitConfirm ||
-                        (owner_character->current_action != 525 &&
-                         owner_character->current_action != 526) ||
-                        ((owner_character->current_action == 525 ||
-                          owner_character->current_action == 526) &&
+                        (owner_character->current_action != ReimuSkillKeibakujin &&
+                         owner_character->current_action != ReimuSkillKeibakujin + SkillStrong) ||
+                        ((owner_character->current_action == ReimuSkillKeibakujin ||
+                          owner_character->current_action == ReimuSkillKeibakujin + SkillStrong) &&
                          owner_character->sequence_index >= 3))
                     attack_state.remaining_hits = 0;
                 count_recoverable_clash(0);
@@ -933,10 +934,10 @@ advance_and_retire_on_completion:
                 }
                 count_projectile_graze(0);
                 if (attack_state.collision_result == th105::CollisionHitConfirm ||
-                        (owner_character->current_action != 525 &&
-                         owner_character->current_action != 526) ||
-                        ((owner_character->current_action == 525 ||
-                          owner_character->current_action == 526) &&
+                        (owner_character->current_action != ReimuSkillKeibakujin &&
+                         owner_character->current_action != ReimuSkillKeibakujin + SkillStrong) ||
+                        ((owner_character->current_action == ReimuSkillKeibakujin ||
+                          owner_character->current_action == ReimuSkillKeibakujin + SkillStrong) &&
                          owner_character->sequence_index >= 3))
                     attack_state.remaining_hits = 0;
                 count_recoverable_clash(0);
@@ -1043,7 +1044,7 @@ advance_and_retire_on_completion:
                 const short owner_action =
                     owner_character
                         ->current_action; // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): keeps optimizer-local numbering for 869/901/908
-                if ((owner_action == 530 || owner_action == 531) &&
+                if ((owner_action == ReimuSkillJoochijin || owner_action == ReimuSkillJoochijin + SkillStrong) &&
                     owner_character->sequence_index == 0) {
                 reimu_817_case0_retire:
                     --active;
@@ -1226,8 +1227,8 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-            if ((owner_character->current_action == 530 ||
-                    owner_character->current_action == 531) &&
+            if ((owner_character->current_action == ReimuSkillJoochijin ||
+                    owner_character->current_action == ReimuSkillJoochijin + SkillStrong) &&
                     owner_character->sequence_index == 0)
                 {
             --active;
@@ -1335,8 +1336,8 @@ advance_and_retire_on_completion:
             position_y = static_cast<float>(owner_character->position_y + 100.0);
             // Target821 keeps these owner exits separate. The first two
             // retire through the shared812/821/822 tail; the last is private.
-            if (owner_character->current_action != 530 &&
-                    owner_character->current_action != 531) {
+            if (owner_character->current_action != ReimuSkillJoochijin &&
+                    owner_character->current_action != ReimuSkillJoochijin + SkillStrong) {
                 --active;
                 return;
             }
@@ -1556,11 +1557,11 @@ advance_and_retire_on_completion:
 
     case 825: {
         if (sequence_index == 0) {
-            if (owner_character->current_action != 560 &&
-                    owner_character->current_action != 561 &&
-                    owner_character->current_action != 565 &&
-                    owner_character->current_action != 566 &&
-                    owner_character->current_action != 614) {
+            if (owner_character->current_action != ReimuSkillShoutenkyaku &&
+                    owner_character->current_action != ReimuSkillShoutenkyaku + SkillStrong &&
+                    owner_character->current_action != ReimuSkillShouchiShoutenkyaku &&
+                    owner_character->current_action != ReimuSkillShouchiShoutenkyaku + SkillStrong &&
+                    owner_character->current_action != ReimuSpellTenhaFuujinkyaku) {
                 --active;
                 return;
             }
@@ -1568,17 +1569,17 @@ advance_and_retire_on_completion:
             position_y = owner_character->position_y;
         }
         if (sequence_index == 1 &&
-                owner_character->current_action != 614 &&
-                owner_character->current_action != 565 &&
-                owner_character->current_action != 566) {
+                owner_character->current_action != ReimuSpellTenhaFuujinkyaku &&
+                owner_character->current_action != ReimuSkillShouchiShoutenkyaku &&
+                owner_character->current_action != ReimuSkillShouchiShoutenkyaku + SkillStrong) {
             --active;
             return;
         }
-        if (owner_character->current_action != 560 &&
-                owner_character->current_action != 561 &&
-                owner_character->current_action != 565 &&
-                owner_character->current_action != 566 &&
-                owner_character->current_action != 614)
+        if (owner_character->current_action != ReimuSkillShoutenkyaku &&
+                owner_character->current_action != ReimuSkillShoutenkyaku + SkillStrong &&
+                owner_character->current_action != ReimuSkillShouchiShoutenkyaku &&
+                owner_character->current_action != ReimuSkillShouchiShoutenkyaku + SkillStrong &&
+                owner_character->current_action != ReimuSpellTenhaFuujinkyaku)
             return;
         if (owner_character->attack_state.hit_stop != 0)
             return;
@@ -1603,7 +1604,7 @@ advance_and_retire_on_completion:
             scale_x = static_cast<float>(scale_x + static_cast<double>(0.025f));
             scale_y = scale_x;
             if (owner_character->current_action !=
-                302) // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): separate test gives 848 the target tail-merge host
+                FighterAttack6A) // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): separate test gives 848 the target tail-merge host
             {
                 --active;
                 return;
@@ -1624,7 +1625,7 @@ advance_and_retire_on_completion:
                         848, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         copied, 3);
                 }
-                if (owner_character->current_action != 306) {
+                if (owner_character->current_action != FighterAirAttackA) {
                     work_short_0 = 1;
                     return;
                 }
@@ -1658,7 +1659,7 @@ advance_and_retire_on_completion:
             }
             break;
         case 5:
-            if (owner_character->current_action != 308)
+            if (owner_character->current_action != FighterAirAttack2A)
                 {
             --active;
             return;
@@ -1812,14 +1813,14 @@ advance_and_retire_on_completion:
         }
 
     case 852:
-        if (owner_character->current_action == 609) {
+        if (owner_character->current_action == ReimuSpellOnmyouHougyoku) {
             position_x = static_cast<float>(facing * 228 + owner_character->position_x);
             position_y = static_cast<float>(owner_character->position_y + 93.0);
         }
         if (sequence_index < 2) {
-            if ((owner_character->current_action == 609 &&
+            if ((owner_character->current_action == ReimuSpellOnmyouHougyoku &&
                     owner_character->sequence_index > 1) ||
-                    owner_character->current_action != 609 ||
+                    owner_character->current_action != ReimuSpellOnmyouHougyoku ||
                     attack_state.remaining_hits == 0) {
                 owner_character->work_short_4 = 1;
                 scale_x = 3.0f;
@@ -2087,7 +2088,7 @@ advance_and_retire_on_completion:
         }
 
     case 856:
-        if (owner_character->current_action == 606) {
+        if (owner_character->current_action == ReimuSpellHappouKibakujin) {
             position_x = owner_character->position_x;
             position_y = owner_character->position_y;
         }
@@ -2099,7 +2100,7 @@ advance_and_retire_on_completion:
             }
         }
         if (sequence_index == 1) {
-            if (sequence_time == 120 || (owner_character->current_action != 606 && sequence_time <= 119)) {
+            if (sequence_time == 120 || (owner_character->current_action != ReimuSpellHappouKibakujin && sequence_time <= 119)) {
                 sequence_time = 121;
                 float copied = 2.0f;
                 reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)->spawn_owned_object_via_manager(
@@ -3138,14 +3139,14 @@ advance_and_retire_on_completion:
                         copied, 3);
                 }
             }
-            if (work_short_0 == 1 && owner_character->current_action == 740 &&
+            if (work_short_0 == 1 && owner_character->current_action == ReimuShinreiHoujuPattern &&
                     owner_character->sequence_index == 6) {
                 const int axis = selector_random_roll(2);
                 const float width = static_cast<float>(
                     static_cast<float>(static_cast<unsigned int>(selector_random_roll(120))) *
                     static_cast<double>(0.1f));
                 switch (g_battle_difficulty) {
-                case 1:
+                case DifficultyNormal:
                     for (float sector = 0.0f; sector < 2.0f; sector += 1.0f) {
                         if (axis == 0)
                             packet_903_burst[0] = static_cast<float>(sector * 180.0 + 90.0);
@@ -3158,7 +3159,7 @@ advance_and_retire_on_completion:
                             packet_903_burst, 3);
                     }
                     break;
-                case 2:
+                case DifficultyHard:
                     for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
                         packet_903_burst[0] = static_cast<float>(sector * 90.0);
                         packet_903_burst[1] = width;
@@ -3168,7 +3169,7 @@ advance_and_retire_on_completion:
                             packet_903_burst, 3);
                     }
                     break;
-                case 3:
+                case DifficultyLunatic:
                     for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
                         packet_903_burst[0] = static_cast<float>(sector * 90.0);
                         packet_903_burst[1] = width;
@@ -3329,7 +3330,7 @@ advance_and_retire_on_completion:
                 float mode0_packet[3], mode1_packet[3];
                 float mode2_packet[3], mode3_packet[3];
                 switch (g_battle_difficulty) {
-                case 3:
+                case DifficultyLunatic:
                     if (sequence_time % 150 == 0) {
                         mode3_packet[0] = rotation_z;
                         mode3_packet[1] = 2.0f;
@@ -3344,7 +3345,7 @@ advance_and_retire_on_completion:
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     break;
-                case 2:
+                case DifficultyHard:
                     if (sequence_time % 210 == 0) {
                         mode2_packet[0] = rotation_z;
                         mode2_packet[1] = 2.0f;
@@ -3359,7 +3360,7 @@ advance_and_retire_on_completion:
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     break;
-                case 1:
+                case DifficultyNormal:
                     if (sequence_time % 240 == 0) {
                         mode1_packet[0] = rotation_z;
                         mode1_packet[1] = 2.0f;
@@ -3374,7 +3375,7 @@ advance_and_retire_on_completion:
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     break;
-                case 0:
+                case DifficultyEasy:
                     if (sequence_time % 270 == 0) {
                         mode0_packet[0] = rotation_z;
                         mode0_packet[1] = 2.0f;
@@ -3507,7 +3508,7 @@ advance_and_retire_on_completion:
             }
             if (work_short_0 == 1 && owner_character->work_short_4 == 1) {
                 switch (g_battle_difficulty) {
-                case 3:
+                case DifficultyLunatic:
                     if (sequence_time % 135 == 0) {
                         float copied[3];
                         for (float sector = 0.0f; sector < 8.0f; sector += 1.0f) {
@@ -3526,7 +3527,7 @@ advance_and_retire_on_completion:
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     break;
-                case 2:
+                case DifficultyHard:
                     if (sequence_time % 165 == 0) {
                         float copied[3];
                         for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
@@ -3545,7 +3546,7 @@ advance_and_retire_on_completion:
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     break;
-                case 1:
+                case DifficultyNormal:
                     if (sequence_time % 195 == 0) {
                         float copied[3];
                         for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
@@ -3564,7 +3565,7 @@ advance_and_retire_on_completion:
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     break;
-                case 0:
+                case DifficultyEasy:
                     if (sequence_time % 225 == 0) {
                         float copied[3];
                         for (float sector = 0.0f; sector < 2.0f; sector += 1.0f) {
@@ -3712,7 +3713,7 @@ advance_and_retire_on_completion:
             }
             if (work_short_0 == 1 && owner_character->work_short_4 == 2) {
                 switch (g_battle_difficulty) {
-                case 3:
+                case DifficultyLunatic:
                     if (sequence_time % 170 == 0) {
                         const Character *const followed = attack_state.opponent;
                         const float base_angle = -atan2_degrees(
@@ -3730,7 +3731,7 @@ advance_and_retire_on_completion:
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     break;
-                case 2:
+                case DifficultyHard:
                     if (sequence_time % 200 == 0) {
                         const Character *const followed = attack_state.opponent;
                         const float base_angle = -atan2_degrees(
@@ -3748,7 +3749,7 @@ advance_and_retire_on_completion:
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     break;
-                case 1:
+                case DifficultyNormal:
                     if (sequence_time % 210 == 0) {
                         const Character *const followed = attack_state.opponent;
                         atan2_degrees(
@@ -3766,7 +3767,7 @@ advance_and_retire_on_completion:
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     break;
-                case 0:
+                case DifficultyEasy:
                     if (sequence_time % 225 == 0) {
                         const Character *const followed = attack_state.opponent;
                         const float base_angle = -atan2_degrees(
@@ -3968,7 +3969,7 @@ advance_and_retire_on_completion:
                     work_short_2 = static_cast<short>(work_short_2 - 1);
                 }
                 switch (g_battle_difficulty) {
-                case 3:
+                case DifficultyLunatic:
                     if (sequence_time % 240 == 60 || sequence_time % 240 == 80 ||
                         sequence_time % 240 == 100 || sequence_time % 240 == 120) {
                         float copied[3];
@@ -3998,7 +3999,7 @@ advance_and_retire_on_completion:
                         this->work_float_2 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                     }
                     break;
-                case 2:
+                case DifficultyHard:
                     if (sequence_time % 240 == 60 || sequence_time % 240 == 80 || sequence_time % 240 == 100) {
                         float copied[3];
                         copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
@@ -4024,7 +4025,7 @@ advance_and_retire_on_completion:
                         this->work_float_1 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                     }
                     break;
-                case 1:
+                case DifficultyNormal:
                     if (sequence_time % 240 == 60 || sequence_time % 240 == 80 || sequence_time % 240 == 100) {
                         float copied[3];
                         copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
@@ -4050,7 +4051,7 @@ advance_and_retire_on_completion:
                         this->work_float_1 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                     }
                     break;
-                case 0:
+                case DifficultyEasy:
                     if (sequence_time % 240 == 60 || sequence_time % 240 == 80) {
                         float copied[3];
                         copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
@@ -4252,7 +4253,7 @@ advance_and_retire_on_completion:
                 ((owner->current_action >= 70 && owner->current_action <= 88) ||
                 owner->current_action == FighterAirRecoverBackward ||
                 owner->current_action == FighterAirRecoverForward ||
-                owner->current_action == 145)) {
+                owner->current_action == FighterAirGuardCrush)) {
             --active;
             owner_character->knockdown_effect_spawned = 0;
             return;
@@ -4270,15 +4271,18 @@ advance_and_retire_on_completion:
             return;
         }
         if (sequence_index == Reimu::EFFECT_WAIT_ON_STAGE &&
-                (owner->current_action == 199 || owner->current_action == 198 || owner->current_action == 197 ||
-                owner->current_action == 796 || owner->current_action == 771) &&
-                owner->sequence_index == 0 && owner->frame_index == 3) {
+            (owner->current_action == FighterGetUp || owner->current_action == FighterGetUpBack ||
+             owner->current_action == FighterGetUpForward ||
+             owner->current_action == FighterStoryReturnRight || owner->current_action == 771) &&
+            owner->sequence_index == 0 && owner->frame_index == 3) {
             next_sequence_block();
             return;
         }
         if (sequence_index == Reimu::EFFECT_FOLLOW_GETUP &&
-                (owner->current_action == 199 || owner->current_action == 198 || owner->current_action == 197 ||
-                owner->current_action == 796) && owner->sequence_index == 2) {
+            (owner->current_action == FighterGetUp || owner->current_action == FighterGetUpBack ||
+             owner->current_action == FighterGetUpForward ||
+             owner->current_action == FighterStoryReturnRight) &&
+            owner->sequence_index == 2) {
             --active;
             owner_character->knockdown_effect_spawned = 0;
             return;
@@ -4318,7 +4322,7 @@ advance_and_retire_on_completion:
                     owner->position_x);
                 position_y = static_cast<float>(owner->position_y + 94.0);
             }
-            if (owner->current_action == 158) {
+            if (owner->current_action == FighterAirGuard) {
                 position_x = static_cast<float>(facing * 57 +
                     owner->position_x);
                 position_y = static_cast<float>(owner->position_y + 100.0);

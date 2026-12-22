@@ -1,6 +1,7 @@
 // JP1.06a617000: complete action initializer, independently reviewed.
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
+#include "characters/aya/AyaActions.hpp"
 
 using namespace th105;
 
@@ -15,7 +16,7 @@ void Aya::finalize_action()
         velocity_x = -5.5f;
         return;
 
-    case 214:
+    case FighterFlight:
         reset_transform();
         velocity_x = 0;
         work_short_3 = 0;
@@ -27,11 +28,11 @@ void Aya::finalize_action()
         work_float_4 = 0;
         return;
 
-    case 300:
-    case 301:
-    case 303:
-    case 320:
-    case 321:
+    case FighterAttackA:
+    case FighterAttackFarA:
+    case FighterAttack2A:
+    case FighterAttackAA:
+    case FighterAttackAAA:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
@@ -39,7 +40,7 @@ void Aya::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 302:
+    case FighterAttack6A:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
@@ -50,7 +51,7 @@ void Aya::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 304:
+    case FighterAttack3A:
         carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
@@ -58,7 +59,7 @@ void Aya::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 305:
+    case FighterDashAttackA:
         velocity_y = 0;
         velocity_x = 17.5f;
         acceleration_y = 0;
@@ -67,13 +68,13 @@ void Aya::finalize_action()
         attack_state.collision_result = 0;
         return;
 
-    case 306:
+    case FighterAirAttackA:
         work_short_0 = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         return;
 
-    case 307:
+    case FighterAirAttack6A:
         velocity_x = 0;
         work_short_0 = 0;
         velocity_y = 0;
@@ -83,14 +84,14 @@ void Aya::finalize_action()
         work_float_0 = 25.0f;
         return;
 
-    case 308:
+    case FighterAirAttack2A:
         attack_state.remaining_hits = 1;
         velocity_x = 0;
         attack_state.collision_result = 0;
         velocity_y = 0;
         return;
 
-    case 309:
+    case FighterAirAttack8A:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         return;
@@ -104,7 +105,7 @@ void Aya::finalize_action()
         acceleration_y = 0.5f;
         return;
 
-    case 322:
+    case FighterAttackAAAA:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
@@ -114,10 +115,10 @@ void Aya::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 400:
-    case 401:
-    case 410:
-    case 412:
+    case FighterShotB:
+    case FighterShot6B:
+    case FighterShotC:
+    case FighterShot2C:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -126,7 +127,7 @@ void Aya::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 402:
+    case FighterShot2B:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_1 = 0;
@@ -135,8 +136,8 @@ void Aya::finalize_action()
         work_short_4 = 0;
         return;
 
-    case 404:
-    case 406:
+    case FighterAirShotB:
+    case FighterAirShot2B:
         attack_state.collision_result = 0;
         velocity_x *= 0.25;
         velocity_y *= 0.25;
@@ -147,7 +148,7 @@ void Aya::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 408: {
+    case FighterDashShotB: {
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
             velocity_x = 17.5f;
             carry_dash_momentum = 0;
@@ -170,7 +171,7 @@ void Aya::finalize_action()
         return;
     }
 
-    case 409:
+    case FighterAirShot4B:
         carry_dash_momentum = 0;
         acceleration_y = 0.35f;
         work_short_0 = 0;
@@ -178,7 +179,7 @@ void Aya::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 411:
+    case FighterShot6C:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -187,8 +188,8 @@ void Aya::finalize_action()
         work_flag_0 = 0;
         return;
 
-    case 414:
-    case 416:
+    case FighterAirShotC:
+    case FighterAirShot2C:
         acceleration_y = 0.5f;
         attack_state.collision_result = 0;
         velocity_x *= 0.25;
@@ -199,7 +200,7 @@ void Aya::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 415:
+    case FighterAirShot6C:
         acceleration_y = 0.5f;
         attack_state.collision_result = 0;
         velocity_x *= 0.25;
@@ -210,7 +211,7 @@ void Aya::finalize_action()
         work_flag_0 = 0;
         return;
 
-    case 418:
+    case FighterDashShotC:
         velocity_y = 0;
         acceleration_y = 0;
         work_float_0 = 25.0f;
@@ -219,7 +220,7 @@ void Aya::finalize_action()
         attack_state.collision_result = 0;
         return;
 
-    case 500:
+    case AyaSkillShippuusen:
         attack_state.skill_index = 0;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -229,7 +230,7 @@ void Aya::finalize_action()
         work_short_4 = 0;
         return;
 
-    case 502:
+    case AyaSkillShippuusen + SkillAirborne:
         attack_state.skill_index = 0;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -239,8 +240,8 @@ void Aya::finalize_action()
         work_short_4 = 0;
         return;
 
-    case 505:
-    case 506:
+    case AyaSkillReppuusen:
+    case AyaSkillReppuusen + SkillStrong:
         attack_state.skill_index = 4;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -250,8 +251,8 @@ void Aya::finalize_action()
         work_short_4 = 0;
         return;
 
-    case 507:
-    case 508:
+    case AyaSkillReppuusen + SkillAirborne:
+    case AyaSkillReppuusen + SkillAirborneStrong:
         attack_state.skill_index = 4;
         attack_state.collision_result = 0;
         velocity_x *= 0.25;
@@ -272,10 +273,10 @@ void Aya::finalize_action()
         work_short_4 = 0;
         return;
 
-    case 520:
-    case 521:
-    case 522:
-    case 523:
+    case AyaSkillShissoufuubi:
+    case AyaSkillShissoufuubi + SkillStrong:
+    case AyaSkillShissoufuubi + SkillAirborne:
+    case AyaSkillShissoufuubi + SkillAirborneStrong:
         attack_state.skill_index = 1;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
@@ -284,10 +285,10 @@ void Aya::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 525:
-    case 526:
-    case 527:
-    case 528:
+    case AyaSkillShissouYuubi:
+    case AyaSkillShissouYuubi + SkillStrong:
+    case AyaSkillShissouYuubi + SkillAirborne:
+    case AyaSkillShissouYuubi + SkillAirborneStrong:
         attack_state.skill_index = 255;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
@@ -297,7 +298,7 @@ void Aya::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 529:
+    case AyaSkillShissouYuubi + 4:
         attack_state.skill_index = 255;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
@@ -305,17 +306,17 @@ void Aya::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 530:
-    case 531:
-    case 532:
-    case 533:
+    case AyaSkillTenguNameshi:
+    case AyaSkillTenguNameshi + SkillStrong:
+    case AyaSkillTenguNameshi + SkillAirborne:
+    case AyaSkillTenguNameshi + SkillAirborneStrong:
         attack_state.skill_index = 9;
         zero_velocity_acceleration();
         attack_state.collision_result = th105::CollisionHitConfirm;
         carry_dash_momentum = 0;
         return;
 
-    case 540:
+    case AyaSkillTenguTachiTsumuji:
         attack_state.skill_index = 2;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -328,7 +329,7 @@ void Aya::finalize_action()
         velocity_y *= 0.25;
         return;
 
-    case 545:
+    case AyaSkillTenguDownburst:
         attack_state.skill_index = 6;
         attack_state.remaining_hits = 1;
         velocity_x = 0;
@@ -336,7 +337,7 @@ void Aya::finalize_action()
         velocity_y = 0;
         return;
 
-    case 546:
+    case AyaSkillTenguDownburst + SkillStrong:
         velocity_x = 0;
         attack_state.remaining_hits = 0;
         attack_state.collision_result = 0;
@@ -344,10 +345,10 @@ void Aya::finalize_action()
         attack_state.skill_index = 6;
         return;
 
-    case 550:
-    case 551:
-    case 552:
-    case 553:
+    case AyaSkillTenguDrum:
+    case AyaSkillTenguDrum + SkillStrong:
+    case AyaSkillTenguDrum + SkillAirborne:
+    case AyaSkillTenguDrum + SkillAirborneStrong:
         attack_state.skill_index = 10;
         work_short_0 = 0;
         attack_state.remaining_hits = 1;
@@ -355,14 +356,14 @@ void Aya::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case 554:
+    case AyaSkillTenguDrum + 4:
         attack_state.skill_index = 10;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         return;
 
-    case 560:
-    case 561:
+    case AyaSkillAnyaNoTsubute:
+    case AyaSkillAnyaNoTsubute + SkillStrong:
         attack_state.skill_index = 3;
         work_short_0 = 0;
         work_short_1 = 0;
@@ -370,8 +371,8 @@ void Aya::finalize_action()
         attack_state.collision_result = 0;
         return;
 
-    case 565:
-    case 567:
+    case AyaSkillKamaitachiVeiling:
+    case AyaSkillKamaitachiVeiling + SkillAirborne:
         attack_state.skill_index = 7;
         work_short_0 = 0;
         work_short_1 = 0;
@@ -379,20 +380,20 @@ void Aya::finalize_action()
         attack_state.collision_result = 0;
         return;
 
-    case 600:
-    case 601:
-    case 602:
+    case AyaSpellMomijiSenpuu:
+    case AyaSpellTensonKourin:
+    case AyaSpellNingenKinsei:
     case 604:
-    case 605:
-    case 611:
-    case 661:
+    case AyaSpellTenguDouKaifuu:
+    case AyaSpellKamaitachiBailing:
+    case AyaSpellKamaitachiBailing + SpellAirborne:
         work_short_0 = 0;
         work_short_1 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
-    case 603:
+    case AyaSpellTenguMacroburst:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         acceleration_y = 0;
@@ -404,7 +405,7 @@ void Aya::finalize_action()
         velocity_y *= 0.25;
         return;
 
-    case 606:
+    case AyaSpellGensouFuubi:
         work_short_0 = 0;
         work_float_0 = 0;
         work_short_1 = 0;
@@ -416,8 +417,8 @@ void Aya::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case 612:
-    case 662:
+    case AyaSpellSarutahikoGuidance:
+    case AyaSpellSarutahikoGuidance + SpellAirborne:
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -425,17 +426,17 @@ void Aya::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 710:
-    case 720:
-    case 721:
-    case 730:
+    case AyaSarutahikoGuidancePattern:
+    case AyaHyouyouSenPatternA:
+    case AyaHyouyouSenPatternB:
+    case AyaToriiTsumujiPattern:
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_2 = 0;
         zero_velocity_acceleration();
         return;
 
-    case 740:
+    case AyaGensouFuubiPattern:
         work_float_0 = 0;
         work_short_0 = 0;
         work_float_1 = 0;

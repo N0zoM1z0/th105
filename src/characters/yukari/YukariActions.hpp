@@ -1,0 +1,69 @@
+#pragma once
+
+#include "characters/FighterCommandBits.hpp"
+
+namespace th105 {
+
+// Names follow data/csv/yukari/spellcard.csv and storyspell.csv; docs/ACTION_IDS.md
+// lists the Japanese originals.
+
+// Skill action = 500 + 20 * slot + 5 * variant, plus a FighterSkillForm.
+// Skill card 100 + 4 * variant + slot selects the variant.
+enum YukariSkillAction {
+    YukariSkillTamatebako = 500, // 236
+    YukariSkillItarutokoroSeizan = 505, // 236
+    YukariSkillMiwakuNoEsa = 510, // 236
+    YukariSkillZenjiYouchou = 520, // 623
+    YukariSkillGensouManjiGasa = 525, // 623
+    YukariSkillChinsekiSouryuu = 540, // ?
+    YukariSkillMatterAntimatterUniverse = 545, // ?
+    YukariSkillGensouKyousouAna = 560, // 421
+    YukariSkillNikutaiBunkaiKi = 565 // 421
+};
+
+// Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
+enum YukariSpellAction {
+    YukariSpellShijuuKekkai = 600,
+    YukariSpellRanYakumo = 601,
+    YukariSpellDimensionBoundary = 602,
+    YukariSpellCharmingShijuuKekkai = 603,
+    YukariSpellChen = 604,
+    YukariSpellKyakkanKekkai = 605,
+    YukariSpellHikouchuuNest = 606,
+    YukariSpellAddictiveBait = 607,
+    YukariSpellAbandonedStation = 615
+};
+
+// Hand record ids of the spell cards.
+enum YukariSpellCard {
+    YukariCardShijuuKekkai = 200,
+    YukariCardRanYakumo = 201,
+    YukariCardDimensionBoundary = 202,
+    YukariCardCharmingShijuuKekkai = 203,
+    YukariCardChen = 204,
+    YukariCardKyakkanKekkai = 205,
+    YukariCardHikouchuuNest = 206,
+    YukariCardAddictiveBait = 207,
+    YukariCardAbandonedStation = 215
+};
+
+// Story records are the spell id plus a BattleDifficulty.
+enum YukariStorySpell {
+    YukariStoryDopplerEffect = 0,
+    YukariStorySplitEverything = 4,
+    YukariStoryHikouchuuNest = 8,
+    YukariStoryFrenziedFlyer = 12,
+    YukariStoryYakumoNest = 16
+};
+
+// Actions the story controller selects for each story spell.
+enum YukariStoryAction {
+    YukariDopplerEffectPattern = 710,
+    YukariSplitEverythingPatternA = 720,
+    YukariSplitEverythingPatternB = 721,
+    YukariHikouchuuNestPattern = 730,
+    YukariFrenziedFlyerPattern = 740,
+    YukariYakumoNestPattern = 771
+};
+
+} // namespace th105

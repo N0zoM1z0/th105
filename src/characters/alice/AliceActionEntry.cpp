@@ -2,6 +2,7 @@
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/collision/Collision.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/alice/AliceActions.hpp"
 
 using namespace th105;
 
@@ -20,17 +21,17 @@ void Alice::finalize_action()
                 velocity_x = -6.0f;
                 return;
 
-            case 197:
+            case FighterGetUpForward:
                 zero_velocity_acceleration();
                 velocity_x = 15.0f;
                 return;
 
-            case 198:
+            case FighterGetUpBack:
             zero_velocity_acceleration();
             velocity_x = -15.0f;
             return;
 
-            case 214:
+            case FighterFlight:
             reset_transform();
             velocity_x = 0.0f;
             work_short_3 = 0;
@@ -42,23 +43,23 @@ void Alice::finalize_action()
             work_float_4 = 0.0f;
             return;
 
-            case 300:
-            case 303:
-            case 321:
+            case FighterAttackA:
+            case FighterAttack2A:
+            case FighterAttackAAA:
             if (!carry_dash_momentum)
             zero_velocity_acceleration();
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
             return;
 
-            case 301:
-            case 302:
+            case FighterAttackFarA:
+            case FighterAttack6A:
             if (!carry_dash_momentum)
             zero_velocity_acceleration();
             attack_state.collision_result = 0;
             return;
 
-            case 304:
+            case FighterAttack3A:
             carry_dash_momentum = 0;
             attack_state.remaining_hits = 0;
             attack_state.collision_result = 0;
@@ -67,37 +68,37 @@ void Alice::finalize_action()
             work_short_1 = 0;
             return;
 
-            case 305:
+            case FighterDashAttackA:
             velocity_y = 0.0f;
             velocity_x = 15.0f;
             acceleration_y = 0.0f;
             // fall through
-            case 320:
+            case FighterAttackAA:
             carry_dash_momentum = 0;
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
             return;
 
-            case 306:
+            case FighterAirAttackA:
             work_short_0 = 0;
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
             return;
 
-            case 307:
+            case FighterAirAttack6A:
             attack_state.collision_result = 0;
             velocity_x = static_cast<float>(velocity_x * 0.25f);
             velocity_y = static_cast<float>(0.25f * velocity_y);
             return;
 
-            case 308:
+            case FighterAirAttack2A:
             attack_state.collision_result = 0;
             work_short_0 = 0;
             work_short_1 = 0;
             attack_state.remaining_hits = 4;
             return;
 
-            case 309:
+            case FighterAirAttack8A:
             attack_state.collision_result = 0;
             work_short_0 = 0;
             work_short_1 = 0;
@@ -116,7 +117,7 @@ void Alice::finalize_action()
             acceleration_y = 0.5f;
             return;
 
-            case 322:
+            case FighterAttackAAAA:
             zero_velocity_acceleration();
             carry_dash_momentum = 0;
             attack_state.collision_result = 0;
@@ -124,11 +125,11 @@ void Alice::finalize_action()
             work_flag_0 = 1;
             return;
 
-            case 400:
-            case 401:
-            case 410:
-            case 411:
-            case 412:
+            case FighterShotB:
+            case FighterShot6B:
+            case FighterShotC:
+            case FighterShot6C:
+            case FighterShot2C:
             attack_state.collision_result = 0;
             zero_velocity_acceleration();
             work_short_0 = 0;
@@ -138,7 +139,7 @@ void Alice::finalize_action()
             work_flag_0 = 1;
             return;
 
-            case 402:
+            case FighterShot2B:
             attack_state.collision_result = 0;
             zero_velocity_acceleration();
             work_short_0 = 0;
@@ -147,8 +148,8 @@ void Alice::finalize_action()
             work_short_4 = 0;
             return;
 
-            case 404:
-            case 406:
+            case FighterAirShotB:
+            case FighterAirShot2B:
             attack_state.collision_result = 0;
             work_short_0 = 0;
             work_short_1 = 0;
@@ -160,14 +161,14 @@ void Alice::finalize_action()
             acceleration_y = 0.6000000238418579f;
             return;
 
-            case 408:
+            case FighterDashShotB:
             attack_state.collision_result = 0;
             carry_dash_momentum = 0;
             if (velocity_x < 7.5)
             velocity_x = 7.5f;
             return;
 
-            case 409:
+            case FighterAirShot4B:
             carry_dash_momentum = 0;
             acceleration_y = 0.3499999940395355f;
             work_short_0 = 0;
@@ -175,9 +176,9 @@ void Alice::finalize_action()
             attack_state.remaining_hits = 1;
             return;
 
-            case 414:
-            case 415:
-            case 416:
+            case FighterAirShotC:
+            case FighterAirShot6C:
+            case FighterAirShot2C:
             attack_state.collision_result = 0;
             velocity_x = static_cast<float>(velocity_x * 0.2f);
             velocity_y = static_cast<float>(0.2f * velocity_y);
@@ -189,7 +190,7 @@ void Alice::finalize_action()
             work_flag_0 = 1;
             return;
 
-            case 418:
+            case FighterDashShotC:
             attack_state.collision_result = 0;
             carry_dash_momentum = 0;
             if (velocity_x < 10.0f)
@@ -211,11 +212,11 @@ void Alice::finalize_action()
     } else {
         if (action <= 797) {
             switch (current_action) {
-                case 501:
-                case 505:
-                case 506:
-                case 540:
-                case 541:
+                case AliceSkillNingyouSousou + SkillStrong:
+                case AliceSkillNingyouKisou:
+                case AliceSkillNingyouKisou + SkillStrong:
+                case AliceSkillNingyouOkisou:
+                case AliceSkillNingyouOkisou + SkillStrong:
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 zero_velocity_acceleration();
                 work_short_0 = 0;
@@ -224,8 +225,8 @@ void Alice::finalize_action()
                 work_short_4 = 0;
                 return;
 
-                case 507:
-                case 508:
+                case AliceSkillNingyouKisou + SkillAirborne:
+                case AliceSkillNingyouKisou + SkillAirborneStrong:
                 acceleration_y = 0.0f;
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 velocity_x = static_cast<float>(velocity_x * 0.25f);
@@ -236,12 +237,12 @@ void Alice::finalize_action()
                 work_short_4 = 0;
                 return;
 
-                case 520:
-                case 521:
-                case 522:
-                case 523:
-                case 525:
-                case 526:
+                case AliceSkillNingyouMusou:
+                case AliceSkillNingyouMusou + SkillStrong:
+                case AliceSkillNingyouMusou + SkillAirborne:
+                case AliceSkillNingyouMusou + SkillAirborneStrong:
+                case AliceSkillNingyouKasou:
+                case AliceSkillNingyouKasou + SkillStrong:
                 attack_state.collision_result = 0;
                 zero_velocity_acceleration();
                 work_short_0 = 0;
@@ -251,15 +252,15 @@ void Alice::finalize_action()
                 work_flag_0 = 1;
                 return;
 
-                case 530:
-                case 531:
+                case AliceSkillOoedoKarakuriDoll:
+                case AliceSkillOoedoKarakuriDoll + SkillStrong:
                 attack_state.collision_result = 0;
                 zero_velocity_acceleration();
                 work_flag_0 = 1;
                 return;
 
-                case 542:
-                case 543:
+                case AliceSkillNingyouOkisou + SkillAirborne:
+                case AliceSkillNingyouOkisou + SkillAirborneStrong:
                 acceleration_y = 0.0f;
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 velocity_x = static_cast<float>(velocity_x * 0.2f);
@@ -270,8 +271,8 @@ void Alice::finalize_action()
                 work_short_4 = 0;
                 return;
 
-                case 545:
-                case 546:
+                case AliceSkillNingyouSensou:
+                case AliceSkillNingyouSensou + SkillStrong:
                 case SUMMON_ORBIT_DOLL:
                 attack_state.collision_result = 0;
                 zero_velocity_acceleration();
@@ -281,8 +282,8 @@ void Alice::finalize_action()
                 work_short_4 = 0;
                 return;
 
-                case 547:
-                case 548:
+                case AliceSkillNingyouSensou + SkillAirborne:
+                case AliceSkillNingyouSensou + SkillAirborneStrong:
                 attack_state.collision_result = 0;
                 velocity_x = static_cast<float>(velocity_x * 0.25f);
                 velocity_y = static_cast<float>(0.25f * velocity_y);
@@ -310,12 +311,12 @@ void Alice::finalize_action()
                 orbit_doll_command_pending = 1;
                 return;
 
-                case 600:
-                case 601:
-                case 603:
-                case 604:
-                case 607:
-                case 608:
+                case AliceSpellArtfulSacrifice:
+                case AliceSpellLittleLegion:
+                case AliceSpellReturnInanimateness:
+                case AliceSpellDollsWar:
+                case AliceSpellHollandDoll:
+                case AliceSpellFutureBunraku:
                 case SPELL_COMMAND_PLACED_DOLLS:
                 work_short_0 = 0;
                 work_short_1 = 0;
@@ -323,9 +324,9 @@ void Alice::finalize_action()
                 zero_velocity_acceleration();
                 return;
 
-                case 602:
-                case 605:
-                case 606:
+                case AliceSpellShanghaiDoll:
+                case AliceSpellHouraiDoll:
+                case AliceSpellSeekerDolls:
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 zero_velocity_acceleration();
                 work_short_0 = 0;
@@ -335,19 +336,19 @@ void Alice::finalize_action()
                 orbit_doll_command_pending = 1;
                 return;
 
-                case 710:
+                case AliceSuicideSquadPatternA:
                 zero_velocity_acceleration();
                 work_short_0 = 0;
                 return;
 
-                case 711:
+                case AliceSuicideSquadPatternB:
                 zero_velocity_acceleration();
                 work_short_0 = 1;
                 return;
 
-                case 720:
-                case 721:
-                case 730:
+                case AliceSoldierOfCrossPatternA:
+                case AliceSoldierOfCrossPatternB:
+                case AliceSoullessFolkDancePattern:
                 zero_velocity_acceleration();
                 return;
 

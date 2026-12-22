@@ -6,6 +6,7 @@
 
 #include <stddef.h>
 #include "characters/RosterFighters.hpp"
+#include "characters/youmu/YoumuActions.hpp"
 
 using namespace th105;
 
@@ -386,19 +387,19 @@ void YoumuObject::finalize_action()
         }
         if (sequence_index == 6) {
             switch (g_battle_difficulty) {
-            case 3:
+            case DifficultyLunatic:
                 work_short_1 = 15;
                 work_short_2 = 12;
                 break;
-            case 2:
+            case DifficultyHard:
                 work_short_1 = 20;
                 work_short_2 = 10;
                 break;
-            case 1:
+            case DifficultyNormal:
                 work_short_1 = 25;
                 work_short_2 = 7;
                 break;
-            case 0:
+            case DifficultyEasy:
                 work_short_1 = 30;
                 work_short_2 = 4;
                 break;

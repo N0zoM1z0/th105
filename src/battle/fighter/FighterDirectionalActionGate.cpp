@@ -1,6 +1,7 @@
 #include <stddef.h>
 #include "battle/WeatherIds.hpp"
 #include "characters/CharacterEx.hpp"
+#include "characters/FighterCommandBits.hpp"
 
 namespace th105 {
 
@@ -17,16 +18,16 @@ unsigned char Character::try_directional_high_jump(
 
     if (input_vertical < 0 &&
         static_cast<int>(facing) * input_horizontal > 0) {
-        set_action(209);
+        set_action(FighterHighJumpForward);
         return 1;
     }
     if (input_vertical < 0 &&
         static_cast<int>(facing) * input_horizontal < 0) {
-        set_action(210);
+        set_action(FighterHighJumpBack);
         return 1;
     }
     if (input_vertical < 0 && input_horizontal == 0) {
-        set_action(208);
+        set_action(FighterHighJumpNeutral);
         return 1;
     }
     return 0;

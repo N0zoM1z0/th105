@@ -1,0 +1,70 @@
+#pragma once
+
+#include "characters/FighterCommandBits.hpp"
+
+namespace th105 {
+
+// Names follow data/csv/marisa/spellcard.csv and storyspell.csv; docs/ACTION_IDS.md
+// lists the Japanese originals.
+
+// Skill action = 500 + 20 * slot + 5 * variant, plus a FighterSkillForm.
+// Skill card 100 + 4 * variant + slot selects the variant.
+enum MarisaSkillAction {
+    MarisaSkillWitchLeyLine = 500, // 214
+    MarisaSkillRadialStrike = 505, // 214
+    MarisaSkillUpSweep = 510, // 214
+    MarisaSkillMiasmaSweep = 520, // 623
+    MarisaSkillBaskySweeper = 525, // 623
+    MarisaSkillStellarMissile = 530, // 623
+    MarisaSkillGroundStardust = 540, // 2N2
+    MarisaSkillDevildomTorch = 545, // 2N2
+    MarisaSkillMeteonicDebris = 560, // 236
+    MarisaSkillNarrowSpark = 565, // 236
+    MarisaSkillGreenSpread = 570 // 236
+};
+
+// Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
+enum MarisaSpellAction {
+    MarisaSpellMasterSpark = 600,
+    MarisaSpellFinalSpark = 602,
+    MarisaSpellDragonMeteor = 603,
+    MarisaSpellStardustReverie = 605,
+    MarisaSpellEscapeVelocity = 606,
+    MarisaSpellBlazingStar = 607,
+    MarisaSpellMeteonicShower = 608,
+    MarisaSpellLuminousStrike = 611,
+    MarisaSpellOrrerysSun = 615,
+    MarisaSpellFruitfulMasterSpark = 619
+};
+
+// Hand record ids of the spell cards.
+enum MarisaSpellCard {
+    MarisaCardMasterSpark = 200,
+    MarisaCardFinalSpark = 202,
+    MarisaCardDragonMeteor = 203,
+    MarisaCardStardustReverie = 205,
+    MarisaCardEscapeVelocity = 206,
+    MarisaCardBlazingStar = 207,
+    MarisaCardMeteonicShower = 208,
+    MarisaCardLuminousStrike = 211,
+    MarisaCardOrrerysSun = 215,
+    MarisaCardFruitfulMasterSpark = 219
+};
+
+// Story records are the spell id plus a BattleDifficulty.
+enum MarisaStorySpell {
+    MarisaStoryPolarisUnique = 0,
+    MarisaStoryOrrerysUniverse = 4,
+    MarisaStoryFruitfulMasterSpark = 8
+};
+
+// Actions the story controller selects for each story spell.
+enum MarisaStoryAction {
+    MarisaPolarisUniquePatternA = 710,
+    MarisaPolarisUniquePatternB = 711,
+    MarisaOrrerysUniversePattern = 720,
+    MarisaFruitfulMasterSparkPatternA = 730,
+    MarisaFruitfulMasterSparkPatternB = 732
+};
+
+} // namespace th105

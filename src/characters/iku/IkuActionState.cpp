@@ -2,6 +2,7 @@
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/iku/IkuActions.hpp"
 
 using namespace th105;
 
@@ -487,7 +488,7 @@ void Iku::update_action()
             spawn_owned_object_via_manager(998, static_cast<float>(signed_facing() * 58) + position_x,
                 static_cast<float>(position_y + 87.0), facing, 1, 0, 0);
         }
-        if (current_action == 158) {
+        if (current_action == FighterAirGuard) {
             spawn_owned_object_via_manager(998, static_cast<float>(signed_facing() * 43) + position_x,
                 static_cast<float>(position_y + 136.0), facing, 1, 0, 0);
         }
@@ -624,7 +625,7 @@ void Iku::update_action()
         return;
     }
 
-    case 197: {
+    case FighterGetUpForward: {
         if ((sequence_index == 0) || sequence_index == 2)
             resolve_stage_surface_landing_transition();
         if ((sequence_index == 1) && sequence_time >= 40) {
@@ -632,7 +633,7 @@ void Iku::update_action()
         }
         if (advance_frame_and_dispatch()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
-                set_action(700); melee_invulnerable_time = 3; bullet_invulnerable_time = 3;
+                set_action(FighterStoryIdle); melee_invulnerable_time = 3; bullet_invulnerable_time = 3;
                 return;
             }
             set_action(FighterStand);
@@ -646,7 +647,7 @@ void Iku::update_action()
         return;
     }
 
-    case 198: {
+    case FighterGetUpBack: {
         if ((sequence_index == 0) || sequence_index == 2)
             resolve_stage_surface_landing_transition();
         if ((sequence_index == 1) && sequence_time >= 40) {
@@ -654,7 +655,7 @@ void Iku::update_action()
         }
         if (advance_frame_and_dispatch()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
-                set_action(700); melee_invulnerable_time = 3; bullet_invulnerable_time = 3;
+                set_action(FighterStoryIdle); melee_invulnerable_time = 3; bullet_invulnerable_time = 3;
                 return;
             }
             set_action(FighterStand);
@@ -668,12 +669,12 @@ void Iku::update_action()
         return;
     }
 
-    case 199: {
+    case FighterGetUp: {
         resolve_stage_surface_landing_transition();
 
         if (advance_frame_and_dispatch()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
-                set_action(700); melee_invulnerable_time = 3; bullet_invulnerable_time = 3;
+                set_action(FighterStoryIdle); melee_invulnerable_time = 3; bullet_invulnerable_time = 3;
                 return;
             }
             set_action(FighterStand);
@@ -687,7 +688,7 @@ void Iku::update_action()
         return;
     }
 
-    case 200: {
+    case FighterGroundDashForward: {
         if (melee_ward_ticks > 0) melee_invulnerable_time = 2;
         resolve_stage_surface_landing_transition(); carry_dash_momentum = 1;
 
@@ -695,12 +696,12 @@ void Iku::update_action()
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0) opening_periodic_effect(false);
             if (input_vertical < 0) {
-                if (signed_facing() * input_horizontal > 0) { set_action(212); return; }
-                set_action(211); return;
+                if (signed_facing() * input_horizontal > 0) { set_action(FighterDashHighJumpForward); return; }
+                set_action(FighterDashHighJump); return;
             }
             ++work_short_0;
             if ((signed_facing() * input_horizontal <= 0 && work_short_0 > (1)) || work_short_0 > 45) {
-                set_action(204); return;
+                set_action(FighterGroundDashForwardBrake); return;
             }
         }
         if (sequence_index == 0 && frame_index == 2 && frame_timer == 0) {
@@ -710,7 +711,7 @@ void Iku::update_action()
         return;
     }
 
-    case 201: {
+    case FighterGroundDashBack: {
         if (melee_ward_ticks > 0 && sequence_index < 3) melee_invulnerable_time = 2;
         if (sequence_index == 0 || sequence_index == 3) resolve_stage_surface_landing_transition();
         if (sequence_index == 3) {
@@ -733,7 +734,7 @@ void Iku::update_action()
         return;
     }
 
-    case 202: {
+    case FighterAirDashForward: {
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             zero_velocity_acceleration(); position_y = stage_surface_height_at_x(this); set_action(FighterLand); return;
@@ -754,7 +755,7 @@ void Iku::update_action()
         return;
     }
 
-    case 203: {
+    case FighterAirDashBack: {
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             zero_velocity_acceleration(); position_y = stage_surface_height_at_x(this); set_action(FighterLand); return;
@@ -774,7 +775,7 @@ void Iku::update_action()
         return;
     }
 
-    case 204: {
+    case FighterGroundDashForwardBrake: {
         resolve_stage_surface_landing_transition();
         velocity_x = static_cast<float>(velocity_x - static_cast<double>(0.35f));
         if (velocity_x < 0.0f) { velocity_x = 0.0f; carry_dash_momentum = 0; }
@@ -782,7 +783,7 @@ void Iku::update_action()
         return;
     }
 
-    case 208: {
+    case FighterHighJumpNeutral: {
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             set_action(FighterLand);
@@ -808,7 +809,7 @@ void Iku::update_action()
         return;
     }
 
-    case 209: {
+    case FighterHighJumpForward: {
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             set_action(FighterLand);
@@ -834,7 +835,7 @@ void Iku::update_action()
         return;
     }
 
-    case 210: {
+    case FighterHighJumpBack: {
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             set_action(FighterLand);
@@ -860,7 +861,7 @@ void Iku::update_action()
         return;
     }
 
-    case 211: {
+    case FighterDashHighJump: {
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             set_action(FighterLand);
@@ -886,7 +887,7 @@ void Iku::update_action()
         return;
     }
 
-    case 212: {
+    case FighterDashHighJumpForward: {
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             set_action(FighterLand);
@@ -912,7 +913,7 @@ void Iku::update_action()
         return;
     }
 
-    case 214: {
+    case FighterFlight: {
         if (advance_frame_and_dispatch()) { set_action(FighterFall); return; }
         if (sequence_entry(1)) {
             dispatch_indexed_event_member(31);
@@ -1008,7 +1009,7 @@ void Iku::update_action()
             position_y = stage_surface_height_at_x(this); velocity_y = 0.0f; acceleration_y = 0.0f;
             if (sequence_index < 9) {
                 reset_transform();
-                set_action(215);
+                set_action(FighterFlightLanding);
             } else {
                 set_action(FighterLand); zero_velocity_acceleration();
             }
@@ -1016,11 +1017,11 @@ void Iku::update_action()
         return;
     }
 
-    case 215: {
+    case FighterFlightLanding: {
         resolve_stage_surface_landing_transition(); opening_brake(0.75, false); advance_or_action(0); return;
     }
 
-    case 220: {
+    case FighterBorderEscapeJump: {
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             set_action(FighterLand);
@@ -1048,7 +1049,7 @@ void Iku::update_action()
         return;
     }
 
-    case 221: {
+    case FighterBorderEscapeJumpForward: {
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             set_action(FighterLand);
@@ -1074,7 +1075,7 @@ void Iku::update_action()
         return;
     }
 
-    case 222: {
+    case FighterBorderEscapeJumpBack: {
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             set_action(FighterLand);
@@ -1100,7 +1101,7 @@ void Iku::update_action()
         return;
     }
 
-    case 223: {
+    case FighterGroundBorderEscapeForward: {
         resolve_stage_surface_landing_transition(); carry_dash_momentum = 1;
         if (melee_ward_ticks > 0) melee_invulnerable_time = 2;
         advance_frame_and_dispatch();
@@ -1109,7 +1110,7 @@ void Iku::update_action()
 
             ++work_short_0;
             if ((signed_facing() * input_horizontal <= 0 && work_short_0 > (11)) || work_short_0 > 45) {
-                set_action(204); return;
+                set_action(FighterGroundDashForwardBrake); return;
             }
         }
         if (sequence_index == 0 && frame_index == 2 && frame_timer == 0) {
@@ -1119,7 +1120,7 @@ void Iku::update_action()
         return;
     }
 
-    case 224: {
+    case FighterGroundBorderEscapeBack: {
         if (melee_ward_ticks > 0 && sequence_index < 3) melee_invulnerable_time = 2;
         if (sequence_index == 0 || sequence_index == 3) resolve_stage_surface_landing_transition();
         if (sequence_index == 3) {
@@ -1142,7 +1143,7 @@ void Iku::update_action()
         return;
     }
 
-    case 225: {
+    case FighterAirBorderEscapeBack: {
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             zero_velocity_acceleration(); position_y = stage_surface_height_at_x(this); set_action(FighterLand); return;
@@ -1162,7 +1163,7 @@ void Iku::update_action()
         return;
     }
 
-    case 226: {
+    case FighterAirBorderEscapeForward: {
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             zero_velocity_acceleration(); position_y = stage_surface_height_at_x(this); set_action(FighterLand); return;
@@ -1183,7 +1184,7 @@ void Iku::update_action()
         return;
     }
 
-    case 300: {
+    case FighterAttackA: {
         {
             resolve_stage_surface_landing_transition();
 
@@ -1212,7 +1213,7 @@ void Iku::update_action()
         }
     }
 
-    case 301: {
+    case FighterAttackFarA: {
         {
             resolve_stage_surface_landing_transition();
 
@@ -1241,7 +1242,7 @@ void Iku::update_action()
         }
     }
 
-    case 302: {
+    case FighterAttack6A: {
         {
             resolve_stage_surface_landing_transition();
 
@@ -1284,7 +1285,7 @@ void Iku::update_action()
         }
     }
 
-    case 303: {
+    case FighterAttack2A: {
         {
             resolve_stage_surface_landing_transition();
 
@@ -1309,7 +1310,7 @@ void Iku::update_action()
         }
     }
 
-    case 304: {
+    case FighterAttack3A: {
         {
             resolve_stage_surface_landing_transition();
 
@@ -1341,7 +1342,7 @@ void Iku::update_action()
         }
     }
 
-    case 305: {
+    case FighterDashAttackA: {
         {
             resolve_stage_surface_landing_transition();
 
@@ -1357,7 +1358,7 @@ void Iku::update_action()
         }
     }
 
-    case 306: {
+    case FighterAirAttackA: {
         {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1377,7 +1378,7 @@ void Iku::update_action()
         }
     }
 
-    case 307: {
+    case FighterAirAttack6A: {
         {
             if (input_a == 0) work_flag_0 = 0;
             velocity_y -= acceleration_y;
@@ -1401,7 +1402,7 @@ void Iku::update_action()
         }
     }
 
-    case 308: {
+    case FighterAirAttack2A: {
         {
             if (input_a == 0) work_flag_0 = 0;
             velocity_y -= acceleration_y;
@@ -1424,7 +1425,7 @@ void Iku::update_action()
         }
     }
 
-    case 309: {
+    case FighterAirAttack8A: {
         {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1471,7 +1472,7 @@ void Iku::update_action()
         return;
     }
 
-    case 320: {
+    case FighterAttackAA: {
         {
             resolve_stage_surface_landing_transition();
 
@@ -1487,7 +1488,7 @@ void Iku::update_action()
         }
     }
 
-    case 321: {
+    case FighterAttackAAA: {
         {
             resolve_stage_surface_landing_transition();
 
@@ -1504,7 +1505,7 @@ void Iku::update_action()
         }
     }
 
-    case 322: {
+    case FighterAttackAAAA: {
         {
             resolve_stage_surface_landing_transition();
 
@@ -1522,7 +1523,7 @@ void Iku::update_action()
         }
     }
 
-    case 400: {
+    case FighterShotB: {
         resolve_stage_surface_landing_transition();
         if (input_b == 0) work_flag_0 = 0;
         advance_or_action(0);
@@ -1550,7 +1551,7 @@ void Iku::update_action()
         return;
     }
 
-    case 401: {
+    case FighterShot6B: {
         resolve_stage_surface_landing_transition();
         if (input_b == 0) work_flag_0 = 0;
         advance_or_action(0);
@@ -1578,7 +1579,7 @@ void Iku::update_action()
         return;
     }
 
-    case 402: {
+    case FighterShot2B: {
         resolve_stage_surface_landing_transition();
         if (input_b == 0) work_flag_0 = 0;
         advance_or_action(2);
@@ -1606,7 +1607,7 @@ void Iku::update_action()
         return;
     }
 
-    case 404: {
+    case FighterAirShotB: {
         if (sequence_index == 2) resolve_stage_surface_landing_transition();
         if (input_b == 0) work_flag_0 = 0;
         velocity_y -= acceleration_y;
@@ -1643,7 +1644,7 @@ void Iku::update_action()
         return;
     }
 
-    case 406: {
+    case FighterAirShot2B: {
         if (sequence_index == 2) resolve_stage_surface_landing_transition();
         if (input_b == 0) work_flag_0 = 0;
         velocity_y -= acceleration_y;
@@ -1680,7 +1681,7 @@ void Iku::update_action()
         return;
     }
 
-    case 408: {
+    case FighterDashShotB: {
         resolve_stage_surface_landing_transition();
         if (frame_index >= 7) velocity_x = static_cast<float>(velocity_x - 0.75);
         if (velocity_x < 0.0f) velocity_x = 0.0f;
@@ -1692,7 +1693,7 @@ void Iku::update_action()
         return;
     }
 
-    case 409: {
+    case FighterAirShot4B: {
         {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1710,7 +1711,7 @@ void Iku::update_action()
         }
     }
 
-    case 410: {
+    case FighterShotC: {
         {
             resolve_stage_surface_landing_transition();
             if (input_c == 0) work_flag_0 = 0;
@@ -1754,7 +1755,7 @@ void Iku::update_action()
         }
     }
 
-    case 411: {
+    case FighterShot6C: {
         {
             resolve_stage_surface_landing_transition();
             if (input_c == 0) work_flag_0 = 0;
@@ -1790,7 +1791,7 @@ void Iku::update_action()
         }
     }
 
-    case 412: {
+    case FighterShot2C: {
         if ((sequence_index == 0 && frame_index >= 2) || sequence_index == 1) {
             velocity_y -= acceleration_y;
             velocity_x = static_cast<float>(velocity_x - static_cast<double>(0.1f));
@@ -1811,7 +1812,7 @@ void Iku::update_action()
         return;
     }
 
-    case 414: {
+    case FighterAirShotC: {
         {
             if (sequence_index == 2) resolve_stage_surface_landing_transition();
             if (input_c == 0) work_flag_0 = 0;
@@ -1860,7 +1861,7 @@ void Iku::update_action()
         }
     }
 
-    case 415: {
+    case FighterAirShot6C: {
         {
             if (sequence_index == 2) resolve_stage_surface_landing_transition();
             if (input_c == 0) work_flag_0 = 0;
@@ -1903,7 +1904,7 @@ void Iku::update_action()
         }
     }
 
-    case 416: {
+    case FighterAirShot2C: {
         {
             if (sequence_index == 2) resolve_stage_surface_landing_transition();
             if (input_c == 0) work_flag_0 = 0;
@@ -2005,7 +2006,7 @@ void Iku::update_action()
         }
     }
 
-    case 418: {
+    case FighterDashShotC: {
         if (sequence_index == 2) resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) velocity_x = static_cast<float>(velocity_x - 0.5);
         if (velocity_x < 0.0f) velocity_x = 0.0f;
@@ -2021,7 +2022,7 @@ void Iku::update_action()
         return;
     }
 
-    case 500: {
+    case IkuSkillRyuugyoStrike: {
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 0;
         if (sequence_index == 0 && frame_index >= 7) {
             velocity_x = static_cast<float>(velocity_x - 0.75);
@@ -2049,7 +2050,7 @@ void Iku::update_action()
         return;
     }
 
-    case 501: {
+    case IkuSkillRyuugyoStrike + SkillStrong: {
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 0;
         if (sequence_index == 0 && frame_index >= 7) {
             velocity_x = static_cast<float>(velocity_x - 0.75);
@@ -2077,7 +2078,7 @@ void Iku::update_action()
         return;
     }
 
-    case 505: {
+    case IkuSkillRyuujinStrike: {
         {
             resolve_stage_surface_landing_transition(); attack_state.skill_index = 4;
             if (input_b == 0) work_flag_0 = 0;
@@ -2106,7 +2107,7 @@ void Iku::update_action()
         }
     }
 
-    case 506: {
+    case IkuSkillRyuujinStrike + SkillStrong: {
         {
             resolve_stage_surface_landing_transition(); attack_state.skill_index = 4;
             if (input_c == 0) work_flag_0 = 0;
@@ -2135,7 +2136,7 @@ void Iku::update_action()
         }
     }
 
-    case 520: {
+    case IkuSkillHagoromoWater: {
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 1;
         if (sequence_index == 0) {
             if (middle_frame(3)) consume_spirit(200, 120);
@@ -2152,7 +2153,7 @@ void Iku::update_action()
         return;
     }
 
-    case 521: {
+    case IkuSkillHagoromoWater + SkillStrong: {
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 1;
         if (sequence_index == 0) {
             if (middle_frame(3)) consume_spirit(200, 120);
@@ -2168,7 +2169,7 @@ void Iku::update_action()
         return;
     }
 
-    case 525: {
+    case IkuSkillHagoromoWind: {
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 5; advance_or_action(0);
         if (sequence_index == 0 && middle_frame(9)) {
             float payload[3] = {0.0f, 10.0f, 0.0f}; spawn_middle(816, 90, 105.0, payload);
@@ -2180,7 +2181,7 @@ void Iku::update_action()
         return;
     }
 
-    case 526: {
+    case IkuSkillHagoromoWind + SkillStrong: {
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 5; advance_or_action(0);
         if (sequence_index == 0 && middle_frame(9)) {
             float payload[3] = {0.0f, 10.0f, 6.0f}; spawn_middle(816, 90, 105.0, payload);
@@ -2192,7 +2193,7 @@ void Iku::update_action()
         return;
     }
 
-    case 540: {
+    case IkuSkillRyuugyoWrath: {
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 2;
         if (input_b == 0) work_flag_0 = 0; advance_or_action(0);
         if (sequence_entry(1)) { set_action(FighterStand); return; }
@@ -2232,7 +2233,7 @@ void Iku::update_action()
         return;
     }
 
-    case 541: {
+    case IkuSkillRyuugyoWrath + SkillStrong: {
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 2;
         if (input_c == 0) work_flag_0 = 0; advance_or_action(0);
         if (sequence_entry(1)) { set_action(FighterStand); return; }
@@ -2272,7 +2273,7 @@ void Iku::update_action()
         return;
     }
 
-    case 545: {
+    case IkuSkillRyuujinWrath: {
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 6; advance_or_action(0);
         if (sequence_entry(1)) { set_action(FighterStand); return; }
         if (sequence_index == 0 && middle_frame(12)) {
@@ -2283,7 +2284,7 @@ void Iku::update_action()
         return;
     }
 
-    case 546: {
+    case IkuSkillRyuujinWrath + SkillStrong: {
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 6; advance_or_action(0);
         if (sequence_entry(1)) { set_action(FighterStand); return; }
         if (sequence_index == 0 && middle_frame(12)) {
@@ -2294,7 +2295,7 @@ void Iku::update_action()
         return;
     }
 
-    case 547: {
+    case IkuSkillRyuujinWrath + SkillAirborne: {
         if (sequence_index == 2) resolve_stage_surface_landing_transition();
         attack_state.skill_index = 2;
         if (sequence_index < 2) {
@@ -2324,7 +2325,7 @@ void Iku::update_action()
         return;
     }
 
-    case 560: {
+    case IkuSkillStaticHomingBullet: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 3;
         if (input_b == 0)
@@ -2347,7 +2348,7 @@ void Iku::update_action()
         return;
     }
 
-    case 561: {
+    case IkuSkillStaticHomingBullet + SkillStrong: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 3;
         if (input_c == 0)
@@ -2370,7 +2371,7 @@ void Iku::update_action()
         return;
     }
 
-    case 562: {
+    case IkuSkillStaticHomingBullet + SkillAirborne: {
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 3;
@@ -2409,7 +2410,7 @@ void Iku::update_action()
         return;
     }
 
-    case 563: {
+    case IkuSkillStaticHomingBullet + SkillAirborneStrong: {
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 3;
@@ -2448,7 +2449,7 @@ void Iku::update_action()
         return;
     }
 
-    case 565: {
+    case IkuSkillRyuujinLightning: {
         {
             resolve_stage_surface_landing_transition();
         }
@@ -2490,7 +2491,7 @@ void Iku::update_action()
         return;
     }
 
-    case 566: {
+    case IkuSkillRyuujinLightning + SkillStrong: {
         {
             resolve_stage_surface_landing_transition();
         }
@@ -2532,7 +2533,7 @@ void Iku::update_action()
         return;
     }
 
-    case 567: {
+    case IkuSkillRyuujinLightning + SkillAirborne: {
         if (sequence_index == 2) {
             resolve_stage_surface_landing_transition();
         } else {
@@ -2588,7 +2589,7 @@ void Iku::update_action()
         return;
     }
 
-    case 568: {
+    case IkuSkillRyuujinLightning + SkillAirborneStrong: {
         if (sequence_index == 2) {
             resolve_stage_surface_landing_transition();
         } else {
@@ -2644,7 +2645,7 @@ void Iku::update_action()
         return;
     }
 
-    case 570: {
+    case IkuSkillDragonEye: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 11;
 
@@ -2657,7 +2658,7 @@ void Iku::update_action()
         return;
     }
 
-    case 571: {
+    case IkuSkillDragonEye + SkillStrong: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 11;
 
@@ -2670,7 +2671,7 @@ void Iku::update_action()
         return;
     }
 
-    case 572: {
+    case IkuSkillDragonEye + SkillAirborne: {
         if (sequence_index == 1)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 11;
@@ -2697,7 +2698,7 @@ void Iku::update_action()
         return;
     }
 
-    case 573: {
+    case IkuSkillDragonEye + SkillAirborneStrong: {
         if (sequence_index == 1)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 11;
@@ -2752,7 +2753,7 @@ void Iku::update_action()
         return;
     }
 
-    case 600: {
+    case IkuSpellRaikoDan: {
         // This 600 reverses the landing/texture call order of its peers.
         resolve_stage_surface_landing_transition();
         publish_texture_state(2, 2);
@@ -2775,7 +2776,7 @@ void Iku::update_action()
         return;
     }
 
-    case 601: {
+    case IkuSpellRyuugyoDrill: {
         publish_texture_state(2, 2);
         resolve_stage_surface_landing_transition();
         if (sequence_index == 0 && frame_index >= 7) {
@@ -2827,7 +2828,7 @@ void Iku::update_action()
         return;
     }
 
-    case 602: {
+    case IkuSpellElekiRyuuguu: {
         publish_texture_state(2, 2);
         resolve_stage_surface_landing_transition();
         advance_spell_frame();
@@ -2885,7 +2886,7 @@ void Iku::update_action()
         return;
     }
 
-    case 603: {
+    case IkuSpellKouryuuBreath: {
         publish_texture_state(2, 2);
         resolve_stage_surface_landing_transition();
         if (sequence_index == 1 && sequence_time >= 32) {
@@ -2912,7 +2913,7 @@ void Iku::update_action()
         return;
     }
 
-    case 606: {
+    case IkuSpellThunderFishSwarm: {
         publish_texture_state(2, 2);
         resolve_stage_surface_landing_transition();
         advance_spell_frame();
@@ -2961,7 +2962,7 @@ void Iku::update_action()
         return;
     }
 
-    case 609: {
+    case IkuSpellThunderThornfish: {
         publish_texture_state(2, 2);
         resolve_stage_surface_landing_transition();
         if (sequence_index == 1 && sequence_time >= 20) {
@@ -2987,7 +2988,7 @@ void Iku::update_action()
         return;
     }
 
-    case 610: {
+    case IkuSpellRyuuguuMessengerSwarm: {
         publish_texture_state(2, 2);
         resolve_stage_surface_landing_transition();
         if (sequence_index == 1) {
@@ -3020,7 +3021,7 @@ void Iku::update_action()
         return;
     }
 
-    case 650: {
+    case IkuSpellRaikoDan + SpellAirborne: {
         if (sequence_index == 1) {
             resolve_stage_surface_landing_transition();
         } else {
@@ -3053,7 +3054,7 @@ void Iku::update_action()
         return;
     }
 
-    case 660: {
+    case IkuSpellRyuuguuMessengerSwarm + SpellAirborne: {
         publish_texture_state(2, 2);
         if (sequence_index == 1) {
             if (sequence_time % 20 == 0) emit_860_triplet(false);
@@ -3109,9 +3110,9 @@ void Iku::update_action()
         return;
     }
 
-    case 710: {
+    case IkuDragonEyesPattern: {
         if (advance_frame_and_dispatch()) {
-            set_action(700);
+            set_action(FighterStoryIdle);
             face_opponent_and_flip_horizontal_velocity();
         }
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 7) {
@@ -3123,9 +3124,9 @@ void Iku::update_action()
         return;
     }
 
-    case 720: {
+    case IkuKaminariHomePattern: {
         if (advance_frame_and_dispatch()) {
-            set_action(700);
+            set_action(FighterStoryIdle);
             face_opponent_and_flip_horizontal_velocity();
         }
         if (sequence_index == 1 && sequence_time >= 120) { next_sequence_block(); return; }
@@ -3138,7 +3139,7 @@ void Iku::update_action()
         return;
     }
 
-    case 730: {
+    case IkuThunderThornfishPattern: {
         if (sequence_index == 2 || sequence_index == 3) velocity_y -= acceleration_y;
         if (sequence_index == 5 && sequence_time >= 60) { next_sequence_block(); return; }
         if (sequence_index == 7 || sequence_index == 8) steer(false);
@@ -3149,12 +3150,12 @@ void Iku::update_action()
             if (velocity_x > 0.0f) { select_sequence(7); return; }
         }
         if (work_short_2 >= 360 && sequence_index <= 10) {
-            set_action(704);
+            set_action(FighterStoryFall);
             acceleration_y = 0.2f;
             return;
         }
         if (advance_frame_and_dispatch()) {
-            set_action(700);
+            set_action(FighterStoryIdle);
             face_opponent_and_flip_horizontal_velocity();
         }
         if (sequence_time != 0) return;
@@ -3177,14 +3178,14 @@ void Iku::update_action()
                                            facing, -1, payload,
                                            3);
             switch (g_battle_difficulty) {
-            case 1:
+            case DifficultyNormal:
                 emit_920_ring(6.0f, 0.0, payload);
                 break;
-            case 2:
+            case DifficultyHard:
                 emit_920_ring(6.0f, 0.0, payload);
                 emit_920_ring(4.0f, 10.0, payload);
                 break;
-            case 3:
+            case DifficultyLunatic:
                 emit_920_ring(6.0f, 0.0, payload);
                 emit_920_ring(4.0f, 10.0, payload);
                 emit_920_ring(2.0f, 20.0, payload);
@@ -3196,7 +3197,7 @@ void Iku::update_action()
         return;
     }
 
-    case 740: {
+    case IkuThunderGardenPattern: {
         switch (sequence_index) { case 1: case 2: case 3: {
             ++work_short_0;
             if (work_short_0 >= 60) {
@@ -3235,7 +3236,7 @@ void Iku::update_action()
         break;
     }
 
-    case 770: {
+    case FighterStorySpellDeclare: {
         advance_or_action(700);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 10) {
             story_spell_result_eligible = 1;
@@ -3273,7 +3274,7 @@ void Iku::update_action()
                 if (adjusted <= stage_surface_height_at_x(this)) {
                     zero_velocity_acceleration();
                     position_y = stage_surface_height_at_x(this);
-                    set_action(700);
+                    set_action(FighterStoryIdle);
                     position_x = 800.0f;
                 }
             }
@@ -3357,7 +3358,7 @@ void Iku::update_action()
             }
             set_background_offset(0.0f, story_backdrop_y);
             if (work_short_1 == 1) {
-                set_action(700);
+                set_action(FighterStoryIdle);
                 return;
             }
             break;
@@ -3365,7 +3366,7 @@ void Iku::update_action()
         break;
     }
 
-    case 795: {
+    case FighterStoryEntranceLeap: {
         if (sequence_index == 0) {
             velocity_y = static_cast<float>(velocity_y - static_cast<double>(0.3f));
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -3433,7 +3434,7 @@ void Iku::update_action()
                 velocity_y = static_cast<float>(velocity_y - static_cast<double>(0.15f));
                 velocity_x = static_cast<float>(velocity_x - static_cast<double>(0.1f));
                 if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                    set_action(709);
+                    set_action(FighterStoryLand);
                     position_x = 800.0f;
                     { restore_surface_motion(); return; }
                 }

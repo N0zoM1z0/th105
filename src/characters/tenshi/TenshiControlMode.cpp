@@ -2,11 +2,12 @@
 #include "battle/spell/SpellRuntime.hpp"
 #include <deque>
 #include "characters/RosterFighters.hpp"
+#include "characters/tenshi/TenshiActions.hpp"
 
 using namespace th105;
 namespace th105 {
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
-#define READY (current_action==700 || current_action==0)
+#define READY (current_action==FighterStoryIdle || current_action==FighterStand)
 } // namespace th105
 
 void Tenshi::update_control_mode()
@@ -23,14 +24,15 @@ void Tenshi::update_control_mode()
     if (current_action >= FighterHitReactionFirst && current_action <= FighterGuardOrRecoveryEnd - 1) { control_phase=0; control_step=0; }
     if (hand_count<1) return;
     switch (hand[0].record_id) {
-    case 0: case 1: case 2: case 3:
-        if (control_phase==0 && current_action==700) {
-            set_action(770); control_phase=1; return;
+    case TenshiStorySkyStone + DifficultyEasy: case TenshiStorySkyStone + DifficultyNormal:
+    case TenshiStorySkyStone + DifficultyHard: case TenshiStorySkyStone + DifficultyLunatic:
+        if (control_phase==0 && current_action==FighterStoryIdle) {
+            set_action(FighterStorySpellDeclare); control_phase=1; return;
         }
         if (attack_state.opponent->attack_state.health<=0) return;
         if (control_phase==1 && READY) {
             face_opponent_and_flip_horizontal_velocity();
-            control_phase=2; set_action(710); return;
+            control_phase=2; set_action(TenshiSkyStonePattern); return;
         }
         if (control_phase==2 && READY) {
             face_opponent_and_flip_horizontal_velocity();
@@ -41,29 +43,32 @@ void Tenshi::update_control_mode()
                 policy_x=-static_cast<float>(R(12))*static_cast<float>(facing);
                 policy_y=static_cast<float>(R(4))+12.0;
             }
-            policy_scale=0.35f; set_action(701); control_phase=1; return;
+            policy_scale=0.35f; set_action(FighterStoryJump); control_phase=1; return;
         }
         return;
-    case 4: case 5: case 6: case 7:
-        if (control_phase==0 && current_action==700) {
-            set_action(770); control_phase=1; return;
+    case TenshiStoryMotherEarth + DifficultyEasy: case TenshiStoryMotherEarth + DifficultyNormal:
+    case TenshiStoryMotherEarth + DifficultyHard: case TenshiStoryMotherEarth + DifficultyLunatic:
+        if (control_phase==0 && current_action==FighterStoryIdle) {
+            set_action(FighterStorySpellDeclare); control_phase=1; return;
         }
         if (attack_state.opponent->attack_state.health<=0) return;
-        if (control_phase==1 && (current_action==FighterStand || current_action==700)) set_action(720);
+        if (control_phase==1 && (current_action==FighterStand || current_action==FighterStoryIdle)) set_action(TenshiMotherEarthPattern);
         return;
-    case 8: case 9: case 10: case 11: {
-        if (control_phase==0 && current_action==700) {
-            set_action(770); control_phase=1; return;
+    case TenshiStoryEarthCalmingStone + DifficultyEasy: case TenshiStoryEarthCalmingStone + DifficultyNormal:
+    case TenshiStoryEarthCalmingStone + DifficultyHard: case TenshiStoryEarthCalmingStone + DifficultyLunatic:
+        {
+        if (control_phase==0 && current_action==FighterStoryIdle) {
+            set_action(FighterStorySpellDeclare); control_phase=1; return;
         }
         if (attack_state.opponent->attack_state.health<=0) return;
         if (control_phase!=1) return;
         // The native switch leaves the period uninitialized outside 0..3.
         int period;
         switch (g_battle_difficulty) {
-        case 3: period=50; break;
-        case 2: period=60; break;
-        case 1: period=80; break;
-        case 0: period=120; break;
+        case DifficultyLunatic: period=50; break;
+        case DifficultyHard: period=60; break;
+        case DifficultyNormal: period=80; break;
+        case DifficultyEasy: period=120; break;
         }
         float params[3];
         if (pillar_rain_tick % period == 0) {
@@ -73,32 +78,37 @@ void Tenshi::update_control_mode()
                 static_cast<float>(static_cast<float>(R(1000))+120.0),900.0f,
                 static_cast<unsigned char>(facing),1,params,3);
         }
-        if (current_action == FighterStand || current_action == 700) {
-            set_action(731);
+        if (current_action == FighterStand || current_action == FighterStoryIdle) {
+            set_action(TenshiEarthCalmingStonePattern);
             return;
         }
         ++pillar_rain_tick;
         return;
     }
-    case 12: case 13: case 14: case 15:
-        if (control_phase==0 && current_action==700) {
-            set_action(770); control_phase=1; return;
+    case TenshiStoryWorldOverlook + DifficultyEasy: case TenshiStoryWorldOverlook + DifficultyNormal:
+    case TenshiStoryWorldOverlook + DifficultyHard: case TenshiStoryWorldOverlook + DifficultyLunatic:
+        if (control_phase==0 && current_action==FighterStoryIdle) {
+            set_action(FighterStorySpellDeclare); control_phase=1; return;
         }
         if (attack_state.opponent->attack_state.health<=0) return;
-        if (control_phase==1 && READY) { control_phase=2; set_action(740); return; }
+        if (control_phase==1 && READY) { control_phase=2; set_action(TenshiWorldOverlookPattern); return; }
         if (control_phase==2 && READY) {
             face_opponent_and_flip_horizontal_velocity();
             policy_x=static_cast<float>(R(8))+5.0;
             policy_y=static_cast<float>(R(4))+12.0;
-            policy_scale=0.5f; set_action(701); control_phase=1; return;
+            policy_scale=0.5f; set_action(FighterStoryJump); control_phase=1; return;
         }
         return;
-    case 248: case 249: case 250: case 251:
-    case 252: case 253: case 254: case 255:
-        if (current_action==700) set_action(FighterStand);
+    case StoryNoSpellFirst + DifficultyEasy: case StoryNoSpellFirst + DifficultyNormal:
+    case StoryNoSpellFirst + DifficultyHard: case StoryNoSpellFirst + DifficultyLunatic:
+    case StoryNoSpellSecond + DifficultyEasy: case StoryNoSpellSecond + DifficultyNormal:
+    case StoryNoSpellSecond + DifficultyHard: case StoryNoSpellSecond + DifficultyLunatic:
+        if (current_action==FighterStoryIdle) set_action(FighterStand);
         update_cpu_action_policy(); return;
-    case 16: case 17: case 18: case 19: {
-        if (READY) { set_action(771); return; }
+    case TenshiStoryScarletWeatherRhapsody + DifficultyEasy: case TenshiStoryScarletWeatherRhapsody + DifficultyNormal:
+    case TenshiStoryScarletWeatherRhapsody + DifficultyHard: case TenshiStoryScarletWeatherRhapsody + DifficultyLunatic:
+        {
+        if (READY) { set_action(TenshiScarletWeatherRhapsodyPattern); return; }
         float params[3];
         if (current_action==750 && sequence_index==1) {
             if (work_short_3==1 && attack_state.health<=7500) {

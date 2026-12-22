@@ -20,7 +20,7 @@ void CharacterEx::initialize_common_action_entry()
 
     case FighterNeutralJump:
         if ((primary_command_flags&COMMAND_HIGH_JUMP_NEUTRAL) || (input_d>0 && input_vertical < 0 && input_horizontal == 0)) {
-            set_action(208);
+            set_action(FighterHighJumpNeutral);
             return;
         }
         if (carry_dash_momentum == 0)
@@ -30,7 +30,7 @@ void CharacterEx::initialize_common_action_entry()
 
     case FighterForwardJump:
         if ((primary_command_flags&COMMAND_HIGH_JUMP_FORWARD) || (input_d>0 && input_vertical < 0 && facing*input_horizontal>0))
-            set_action(209);
+            set_action(FighterHighJumpForward);
         else {
             if (carry_dash_momentum == 0)
                 zero_velocity_acceleration();
@@ -40,7 +40,7 @@ void CharacterEx::initialize_common_action_entry()
 
     case FighterBackwardJump:
         if ((primary_command_flags&COMMAND_HIGH_JUMP_BACK) || (input_d>0 && input_vertical < 0 && facing*input_horizontal < 0))
-            set_action(210);
+            set_action(FighterHighJumpBack);
         else {
             if (carry_dash_momentum == 0)
                 zero_velocity_acceleration();
@@ -84,9 +84,9 @@ void CharacterEx::initialize_common_action_entry()
         rotation_z = 0;
         return;
 
-    case 54:
-    case 60:
-    case 66:
+    case FighterStandingHitFirst + 4:
+    case FighterAlternateStandingHitFirst + 4:
+    case FighterCrouchingHitFirst + 4:
         velocity_x = 0;
         velocity_y = 0;
         attack_state.hit_velocity_x = 0;
@@ -94,11 +94,11 @@ void CharacterEx::initialize_common_action_entry()
         rotation_z = 0;
         return;
 
-    case 55:
+    case FighterStandingHitFirst + 5:
     case FighterAlternateStandingHitFirst + 2:
-    case 61:
+    case FighterAlternateStandingHitFirst + 5:
     case FighterCrouchingHitFirst + 2:
-    case 67:
+    case FighterCrouchingHitFirst + 5:
         velocity_x = -20.0f;
         velocity_y = 0;
         attack_state.hit_velocity_x = 0;
@@ -228,13 +228,13 @@ void CharacterEx::initialize_common_action_entry()
         rotation_z = 0;
         return;
 
-    case 98:
+    case FighterKnockedDown:
         zero_velocity_acceleration();
         air_action_count = 0;
         work_short_0 = 0;
         return;
 
-    case 99:
+    case FighterDefeated:
         zero_velocity_acceleration();
         work_float_0 = 0;
         work_float_1 = 0;
@@ -356,7 +356,7 @@ void CharacterEx::initialize_common_action_entry()
         acceleration_y = 0.75f;
         return;
 
-    case 180:
+    case FighterAirRecoverForward:
         zero_velocity_acceleration();
         velocity_x = 8.0f;
         velocity_y = 12.5f;
@@ -365,7 +365,7 @@ void CharacterEx::initialize_common_action_entry()
         rotation_z = 0;
         return;
 
-    case 181:
+    case FighterAirRecoverBackward:
         zero_velocity_acceleration();
         velocity_x = -8.0f;
         velocity_y = 12.5f;
@@ -374,30 +374,30 @@ void CharacterEx::initialize_common_action_entry()
         rotation_z = 0;
         return;
 
-    case 197:
-    case 198:
-    case 199:
+    case FighterGetUpForward:
+    case FighterGetUpBack:
+    case FighterGetUp:
         zero_velocity_acceleration();
         return;
 
-    case 200:
+    case FighterGroundDashForward:
         carry_dash_momentum = 1;
         // The target case200 prefix joins the201..203 actual clear/reset tail.
 
-    case 201:
-    case 202:
-    case 203:
+    case FighterGroundDashBack:
+    case FighterAirDashForward:
+    case FighterAirDashBack:
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_2 = 0;
         return;
 
-    case 208:
-    case 209:
-    case 210:
-    case 211:
-    case 212:
+    case FighterHighJumpNeutral:
+    case FighterHighJumpForward:
+    case FighterHighJumpBack:
+    case FighterDashHighJump:
+    case FighterDashHighJumpForward:
         if (carry_dash_momentum == 0)
             zero_velocity_acceleration();
         acceleration_y = 0;
@@ -662,55 +662,55 @@ void CharacterEx::initialize_common_action_entry()
         dispatch_indexed_sequence_window(0, 1, 60);
         return;
 
-    case 700:
+    case FighterStoryIdle:
         zero_velocity_acceleration();
         acceleration_y = 0;
         attack_state.collision_result = CollisionHitConfirm;
         return;
 
-    case 701:
-    case 702:
-    case 703:
+    case FighterStoryJump:
+    case FighterStoryJump + 1:
+    case FighterStoryJump + 2:
         zero_velocity_acceleration();
         acceleration_y = 0;
         return;
 
-    case 704:
+    case FighterStoryFall:
         if (acceleration_y == 0.0f)
             acceleration_y = 0.5f;
         return;
 
-    case 705:
+    case FighterStoryWalkForward:
         zero_velocity_acceleration();
         velocity_x = motion_x;
         return;
 
-    case 706:
+    case FighterStoryWalkBackward:
         zero_velocity_acceleration();
         velocity_x = motion_y;
         return;
 
-    case 709:
+    case FighterStoryLand:
         dispatch_indexed_event_member(30);
         zero_velocity_acceleration();
         return;
 
-    case 789:
+    case FighterStoryExitPose:
         work_short_4 = 0;
         zero_velocity_acceleration();
         return;
 
-    case 790:
+    case FighterStoryHighLeap:
         work_short_0 = 0;
         zero_velocity_acceleration();
         return;
 
-    case 795:
+    case FighterStoryEntranceLeap:
         work_short_0 = 0;
         return;
 
-    case 796:
-    case 799:
+    case FighterStoryReturnRight:
+    case FighterStoryReturnLeft:
         work_float_0 = 0;
         zero_velocity_acceleration();
         return;

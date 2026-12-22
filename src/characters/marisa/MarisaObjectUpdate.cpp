@@ -3,6 +3,7 @@
 #include "characters/marisa/MarisaObjectUpdate.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/marisa/MarisaActions.hpp"
 
 using namespace th105;
 
@@ -362,10 +363,10 @@ case 803: {
                             position_y, static_cast<unsigned char>(facing), 1);
             RETIRE();
         }
-        if(owner_character->current_action==411 && owner_character->sequence_index<5) {
+        if(owner_character->current_action==FighterShot6C && owner_character->sequence_index<5) {
             position_x=static_cast<float>(44*facing+owner_character->position_x);
             position_y=static_cast<float>(owner_character->position_y+85.0);
-        } else if(owner_character->current_action==415 && owner_character->sequence_index<5) {
+        } else if(owner_character->current_action==FighterAirShot6C && owner_character->sequence_index<5) {
             position_x=static_cast<float>(48*facing+owner_character->position_x);
             position_y=static_cast<float>(owner_character->position_y+104.0);
         } else select_sequence(2);
@@ -497,7 +498,11 @@ case 812: {
     switch(sequence_index) {
     case 1: {
         short owner_action=owner_character->current_action;
-        if(owner_action!=510 && owner_action!=511 && owner_action!=512 && owner_action!=513) RETIRE();
+        if (owner_action != MarisaSkillUpSweep &&
+            owner_action != MarisaSkillUpSweep + SkillStrong &&
+            owner_action != MarisaSkillUpSweep + SkillAirborne &&
+            owner_action != MarisaSkillUpSweep + SkillAirborneStrong)
+            RETIRE();
         double cosine=lookup_orientation_cosine_quantized_abs(static_cast<float>(-owner_character->rotation_z-30.0));
         position_x=static_cast<float>(cosine*static_cast<float>(58*facing)+owner_character->position_x);
         double y_offset=lookup_orientation_sine_quantized_abs(static_cast<float>(-owner_character->rotation_z-30.0))*58.0;
@@ -508,7 +513,11 @@ case 812: {
     }
     case 0: {
         short owner_action=owner_character->current_action;
-        if(owner_action!=510 && owner_action!=511 && owner_action!=512 && owner_action!=513) RETIRE();
+        if (owner_action != MarisaSkillUpSweep &&
+            owner_action != MarisaSkillUpSweep + SkillStrong &&
+            owner_action != MarisaSkillUpSweep + SkillAirborne &&
+            owner_action != MarisaSkillUpSweep + SkillAirborneStrong)
+            RETIRE();
         double cosine=lookup_orientation_cosine_quantized_abs(static_cast<float>(-owner_character->rotation_z-30.0));
         position_x=static_cast<float>(cosine*static_cast<float>(58*facing)+owner_character->position_x);
         double y_offset=lookup_orientation_sine_quantized_abs(static_cast<float>(-owner_character->rotation_z-30.0))*58.0;
@@ -626,7 +635,8 @@ case 820: {
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     switch(sequence_index) {
     case 0: case 1: {
-        if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst && sequence_index==0) {
+        if (owner_character->current_action > FighterLastBeforeHitReaction &&
+            owner_character->current_action < FighterStandingGuardFirst && sequence_index == 0) {
             for (count = 0; count < 10; ++count) emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1);
             for (count = 0; count < 5; ++count) emit_effect(200,position_x,position_y,static_cast<unsigned char>(facing),1);
             RETIRE();
@@ -920,10 +930,14 @@ case 822: {
     switch(sequence_index) {
     case 0:case 1:case 2:case 3:case 4:case 5: {
         if(work_short_0<=4) {
-            if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) work_short_0=5;
+            if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                owner_character->current_action < FighterStandingGuardFirst)
+                work_short_0 = 5;
             if(owner_character->current_action==550 || owner_character->current_action==551) {
                 if(owner_character->frame_index==0) work_short_0=5;
-            } else if(owner_character->current_action>=FighterSkillActionFirst && owner_character->current_action<=799) work_short_0=5;
+            } else if (owner_character->current_action >= FighterSkillActionFirst &&
+                       owner_character->current_action <= FighterStoryReturnLeft)
+                work_short_0 = 5;
         }
         short state=work_short_0;
         if(state==0) {
@@ -1096,8 +1110,11 @@ case 825: {
                                           packet, 3);
         }
 
-        if(owner_character->current_action<=559 || owner_character->current_action>=564) RETIRE();
-        if(owner_character->current_action==560 || owner_character->current_action==561) {
+        if (owner_character->current_action <= FighterSkillSlot4First - 1 ||
+            owner_character->current_action >= MarisaSkillMeteonicDebris + 4)
+            RETIRE();
+        if (owner_character->current_action == MarisaSkillMeteonicDebris ||
+            owner_character->current_action == MarisaSkillMeteonicDebris + SkillStrong) {
             if(owner_character->sequence_index>=4) RETIRE();
             if(owner_character->sequence_index==1) {
                 position_x=static_cast<float>(owner_character->position_x-24*facing);
@@ -1126,7 +1143,8 @@ case 825: {
                 position_y=static_cast<float>(owner_character->position_y+85.0);
             }
         }
-        if(owner_character->current_action==562 || owner_character->current_action==563) {
+        if (owner_character->current_action == MarisaSkillMeteonicDebris + SkillAirborne ||
+            owner_character->current_action == MarisaSkillMeteonicDebris + SkillAirborneStrong) {
             if(owner_character->sequence_index>=4) RETIRE();
             if(owner_character->sequence_index==1) {
                 position_x=static_cast<float>(owner_character->position_x-23*facing);
@@ -1195,10 +1213,15 @@ case 826: {
                             position_y, static_cast<unsigned char>(facing), 1);
             RETIRE();
         }
-        if((owner_character->current_action==565 || owner_character->current_action==566) && owner_character->sequence_index<4) {
+        if ((owner_character->current_action == MarisaSkillNarrowSpark ||
+             owner_character->current_action == MarisaSkillNarrowSpark + SkillStrong) &&
+            owner_character->sequence_index < 4) {
             position_x=static_cast<float>(44*facing+owner_character->position_x);
             position_y=static_cast<float>(owner_character->position_y+85.0);
-        } else if((owner_character->current_action==567 || owner_character->current_action==568) && owner_character->sequence_index<4) {
+        } else if ((owner_character->current_action == MarisaSkillNarrowSpark + SkillAirborne ||
+                    owner_character->current_action ==
+                        MarisaSkillNarrowSpark + SkillAirborneStrong) &&
+                   owner_character->sequence_index < 4) {
             position_x=static_cast<float>(48*facing+owner_character->position_x);
             position_y=static_cast<float>(owner_character->position_y+104.0);
         } else {
@@ -1224,8 +1247,11 @@ case 826: {
                                           packet, 3);
         }
 
-        if(owner_character->current_action<=564 || owner_character->current_action>=569) RETIRE();
-        if(owner_character->current_action==565 || owner_character->current_action==566) {
+        if (owner_character->current_action <= MarisaSkillMeteonicDebris + 4 ||
+            owner_character->current_action >= MarisaSkillNarrowSpark + 4)
+            RETIRE();
+        if (owner_character->current_action == MarisaSkillNarrowSpark ||
+            owner_character->current_action == MarisaSkillNarrowSpark + SkillStrong) {
             if(owner_character->sequence_index>=4) RETIRE();
             if(owner_character->sequence_index==1) {
                 position_x=static_cast<float>(owner_character->position_x-24*facing);
@@ -1254,7 +1280,8 @@ case 826: {
                 position_y=static_cast<float>(owner_character->position_y+85.0);
             }
         }
-        if(owner_character->current_action==567 || owner_character->current_action==568) {
+        if (owner_character->current_action == MarisaSkillNarrowSpark + SkillAirborne ||
+            owner_character->current_action == MarisaSkillNarrowSpark + SkillAirborneStrong) {
             if(owner_character->sequence_index>=4) RETIRE();
             if(owner_character->sequence_index==1) {
                 position_x=static_cast<float>(owner_character->position_x-23*facing);
@@ -1310,7 +1337,8 @@ case 827: {
             set_secondary_animation_alpha(static_cast<unsigned char>(work_float_1));
             work_float_1-=20.0;
         } else {
-            if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
+            if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                owner_character->current_action < FighterStandingGuardFirst) {
                 for (count = 0; count < 4; ++count) emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1);
                 RETIRE();
             }
@@ -1366,7 +1394,9 @@ case 827: {
                                             packet, 3);
             RETIRE();
         }
-        if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) RETIRE();
+        if (owner_character->current_action > FighterLastBeforeHitReaction &&
+            owner_character->current_action < FighterStandingGuardFirst)
+            RETIRE();
         spawn_params[0]-=1.5;velocity_x=spawn_params[0];
         MOVE();break;
     }
@@ -1389,7 +1419,8 @@ case 827: {
             set_secondary_animation_alpha(static_cast<unsigned char>(work_float_1));
             work_float_1-=20.0;
         } else {
-            if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
+            if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                owner_character->current_action < FighterStandingGuardFirst) {
                 for (count = 0; count < 4; ++count) emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1);
                 RETIRE();
             }
@@ -1407,26 +1438,26 @@ case 848: {
 
         position_x=owner_character->position_x;position_y=owner_character->position_y;
         short action=owner_character->current_action;
-        if(action!=322 && action!=418 && action!=FIGHTER_USE_GUARD_REVERSAL_CARD) RETIRE();
+        if(action!=FighterAttackAAAA && action!=FighterDashShotC && action!=FIGHTER_USE_GUARD_REVERSAL_CARD) RETIRE();
     } break; case 1: {
 
         if(spawn_params[1]==0.0) {
 
-            if(owner_character->current_action==307 && owner_character->frame_index>4) {
+            if(owner_character->current_action==FighterAirAttack6A && owner_character->frame_index>4) {
                 position_x=static_cast<float>(67*facing+owner_character->position_x);
                 position_y=static_cast<float>(owner_character->position_y+110.0);
             }
         }
         if(spawn_params[1]==1.0) {
 
-            if(owner_character->current_action==308 && owner_character->frame_index>4) {
+            if(owner_character->current_action==FighterAirAttack2A && owner_character->frame_index>4) {
                 position_x=static_cast<float>(30*facing+owner_character->position_x);
                 position_y=static_cast<float>(owner_character->position_y+30.0);
             }
         }
         if(spawn_params[1]==2.0) {
 
-            if(owner_character->current_action==408 && owner_character->sequence_index>0) {
+            if(owner_character->current_action==FighterDashShotB && owner_character->sequence_index>0) {
                 position_x=static_cast<float>(106*facing+owner_character->position_x);
                 position_y=static_cast<float>(owner_character->position_y+103.0);
             }
@@ -1471,20 +1502,20 @@ case 849: {
 
         position_x=static_cast<float>(109*facing+owner_character->position_x);
         position_y=static_cast<float>(owner_character->position_y+84.0);
-        if(owner_character->current_action!=500 || owner_character->sequence_index!=1) RETIRE();
+        if(owner_character->current_action!=MarisaSkillWitchLeyLine || owner_character->sequence_index!=1) RETIRE();
     }
     if(sequence_index==1) {
 
         position_x=static_cast<float>(61*facing+owner_character->position_x);
         position_y=static_cast<float>(owner_character->position_y+232.0);
         short action=owner_character->current_action;
-        if((action!=520 && action!=521) || owner_character->sequence_index!=1) RETIRE();
+        if((action!=MarisaSkillMiasmaSweep && action!=MarisaSkillMiasmaSweep + SkillStrong) || owner_character->sequence_index!=1) RETIRE();
     }
     if(sequence_index==2) {
 
         position_x=static_cast<float>(61*facing+owner_character->position_x);
         position_y=static_cast<float>(owner_character->position_y+232.0);
-        if(owner_character->current_action!=606 || owner_character->sequence_index!=1) RETIRE();
+        if(owner_character->current_action!=MarisaSpellEscapeVelocity || owner_character->sequence_index!=1) RETIRE();
     }
     if(sequence_index==3 || sequence_index==4 || sequence_index==5) {
         attack_state.skill_index=5;
@@ -1494,8 +1525,8 @@ case 849: {
         }
         position_relative_to_owner_offsets(38,54);
 
-        if ((owner_character->current_action == 525 && owner_character->sequence_index == 1) ||
-            (owner_character->current_action == 526 && owner_character->sequence_index == 1)) {
+        if ((owner_character->current_action == MarisaSkillBaskySweeper && owner_character->sequence_index == 1) ||
+            (owner_character->current_action == MarisaSkillBaskySweeper + SkillStrong && owner_character->sequence_index == 1)) {
         } else
             RETIRE();
     }
@@ -1512,7 +1543,7 @@ case 850: {
 
         position_x=static_cast<float>(25*facing+owner_character->position_x);
         position_y=static_cast<float>(owner_character->position_y+87.0);
-        if(owner_character->current_action!=600 || owner_character->sequence_index!=1) next_sequence_block();
+        if(owner_character->current_action!=MarisaSpellMasterSpark || owner_character->sequence_index!=1) next_sequence_block();
         if(sequence_time>60) next_sequence_block();
         scale_y-=0.01f;
         break;
@@ -1526,7 +1557,7 @@ case 850: {
 
         position_x=static_cast<float>(25*facing+owner_character->position_x);
         position_y=static_cast<float>(owner_character->position_y+87.0);
-        if(owner_character->current_action!=600 || owner_character->sequence_index!=1) next_sequence_block();
+        if(owner_character->current_action!=MarisaSpellMasterSpark || owner_character->sequence_index!=1) next_sequence_block();
         if(sequence_time>40) next_sequence_block();
         break;
     }
@@ -1605,7 +1636,7 @@ case 852: {
 
         position_x=static_cast<float>(25*facing+owner_character->position_x);
         position_y=static_cast<float>(owner_character->position_y+150.0);
-        if(owner_character->current_action!=602 || owner_character->sequence_index!=1) next_sequence_block();
+        if(owner_character->current_action!=MarisaSpellFinalSpark || owner_character->sequence_index!=1) next_sequence_block();
         if(sequence_time>90) next_sequence_block();
         scale_y+=0.001f;
     }
@@ -1619,7 +1650,7 @@ case 852: {
 
         position_x=static_cast<float>(25*facing+owner_character->position_x);
         position_y=static_cast<float>(owner_character->position_y+150.0);
-        if(owner_character->current_action!=602 || owner_character->sequence_index!=1) next_sequence_block();
+        if(owner_character->current_action!=MarisaSpellFinalSpark || owner_character->sequence_index!=1) next_sequence_block();
         if(sequence_time>70) next_sequence_block();
     }
     if(sequence_index==3) {
@@ -1650,7 +1681,7 @@ case 853: {
 
         position_x=static_cast<float>((owner_character->velocity_x+30.0)*facing+owner_character->position_x);
         position_y=static_cast<float>((owner_character->position_y+54.0)+owner_character->velocity_y);
-        if (owner_character->current_action != 603 ||
+        if (owner_character->current_action != MarisaSpellDragonMeteor ||
             (owner_character->sequence_index != 3 && owner_character->sequence_index != 2))
             next_sequence_block();
         if(sequence_time>90) next_sequence_block();
@@ -1666,7 +1697,7 @@ case 853: {
 
         position_x=static_cast<float>((owner_character->velocity_x+30.0)*facing+owner_character->position_x);
         position_y=static_cast<float>((owner_character->position_y+54.0)+owner_character->velocity_y);
-        if (owner_character->current_action != 603 ||
+        if (owner_character->current_action != MarisaSpellDragonMeteor ||
             (owner_character->sequence_index != 3 && owner_character->sequence_index != 2))
             next_sequence_block();
         if(sequence_time>70) next_sequence_block();
@@ -1690,7 +1721,7 @@ case 853: {
     if(sequence_index==10) {
 
         rotation_z+=2.0;
-        if(owner_character->current_action!=603) RETIRE();
+        if(owner_character->current_action!=MarisaSpellDragonMeteor) RETIRE();
         if(owner_character->sequence_index==0) {
             scale_x=static_cast<float>(1.0-work_float_0);scale_y=scale_x;
             work_float_0*=0.8f;
@@ -1716,7 +1747,7 @@ case 854: {
 
         position_x=static_cast<float>(owner_character->position_x-25*facing);
         position_y=static_cast<float>(owner_character->position_y+170.0);
-        if(owner_character->current_action!=603 || owner_character->sequence_index!=1) next_sequence_block();
+        if(owner_character->current_action!=MarisaSpellDragonMeteor || owner_character->sequence_index!=1) next_sequence_block();
     }
     if(sequence_index==1) {
         attack_state.remaining_hits=0;scale_y*=0.9f;scale_x+=0.2f;
@@ -1733,7 +1764,7 @@ case 855: {
 
         position_x=static_cast<float>(25*facing+owner_character->position_x);
         position_y=static_cast<float>(owner_character->position_y+87.0);
-        if(owner_character->current_action!=600 || owner_character->sequence_index!=1) next_sequence_block();
+        if(owner_character->current_action!=MarisaSpellMasterSpark || owner_character->sequence_index!=1) next_sequence_block();
     }
     if(sequence_index==1) {
         scale_y*=0.9f;scale_x+=0.2f;
@@ -1808,12 +1839,12 @@ case 857: {
 
     if(sequence_index==0) {
          position_x=owner_character->position_x;position_y=owner_character->position_y;
-        if(owner_character->current_action!=605 || owner_character->sequence_index!=1) RETIRE();
+        if(owner_character->current_action!=MarisaSpellStardustReverie || owner_character->sequence_index!=1) RETIRE();
     }
     if(sequence_index==1) {
         position_x=static_cast<float>(61*facing+owner_character->position_x);
         position_y=static_cast<float>(owner_character->position_y+232.0);
-        if(owner_character->current_action!=605 || owner_character->sequence_index!=1) RETIRE();
+        if(owner_character->current_action!=MarisaSpellStardustReverie || owner_character->sequence_index!=1) RETIRE();
     }
     if(owner_character->attack_state.hit_stop==0) {FINISH();}
     return;
@@ -1838,13 +1869,13 @@ case 858: {
         if(facing>0) {
 
             if (owner_character->position_x < position_x && owner_character->sequence_index == 2 &&
-                owner_character->current_action == 607)
+                owner_character->current_action == MarisaSpellBlazingStar)
                 owner_character->velocity_x = 80.0f;
         }
         if(facing<0) {
 
             if (owner_character->position_x > position_x && owner_character->sequence_index == 2 &&
-                owner_character->current_action == 607)
+                owner_character->current_action == MarisaSpellBlazingStar)
                 owner_character->velocity_x = 80.0f;
         }
         if(position_x>2000.0 || position_x<-720.0f) {retire();owner_character->work_short_0=1;return;}
@@ -2216,7 +2247,7 @@ case 869: {
         if(parent_object) {position_x=parent_object->position_x;position_y=parent_object->position_y;}else work_short_0=2;
         if(work_short_0==0) {
 
-            if(owner_character->current_action!=619) {work_short_0=2;return;}
+            if(owner_character->current_action!=MarisaSpellFruitfulMasterSpark) {work_short_0=2;return;}
             if(owner_character->sequence_index>=5) {work_short_0=2;return;}
             count_projectile_graze(0);count_recoverable_clash(0);
             if (attack_state.collision_result != 0 && ++work_short_1 >= 5) {
@@ -2241,10 +2272,10 @@ case 869: {
                                             packet, 3);
         }
 
-        if(owner_character->current_action==619) {
+        if(owner_character->current_action==MarisaSpellFruitfulMasterSpark) {
             position_x = static_cast<float>(100 * facing + owner_character->position_x);
             position_y = static_cast<float>(owner_character->position_y + 105.0);
-            if(owner_character->current_action==619 && owner_character->sequence_index>=5) work_short_0=1;
+            if(owner_character->current_action==MarisaSpellFruitfulMasterSpark && owner_character->sequence_index>=5) work_short_0=1;
         } else work_short_0=1;
         break;
     }
@@ -2252,12 +2283,12 @@ case 869: {
         if(work_short_0==0) {
             work_float_0+=spawn_params[1];spawn_params[1]*=0.95f;
             scale_x+=spawn_params[3];scale_y=scale_x;spawn_params[3]*=0.8f;
-            if (owner_character->current_action == 619 && owner_character->sequence_index == 4) {
+            if (owner_character->current_action == MarisaSpellFruitfulMasterSpark && owner_character->sequence_index == 4) {
                 spawn_params[3] = 0.75f;
                 spawn_params[1] = 7.0f;
                 work_short_0 = 1;
             }
-            if(owner_character->current_action!=619) {work_short_0=2;return;}
+            if(owner_character->current_action!=MarisaSpellFruitfulMasterSpark) {work_short_0=2;return;}
         }
         if(work_short_0==1) {
             work_float_0+=spawn_params[1];spawn_params[1]*=0.9f;
@@ -2274,12 +2305,12 @@ case 869: {
     case 10:
         if(parent_object) {position_x=parent_object->position_x;position_y=parent_object->position_y;}
         if(work_short_0==0) {
-            if(owner_character->current_action!=619) {work_short_0=2;return;}
+            if(owner_character->current_action!=MarisaSpellFruitfulMasterSpark) {work_short_0=2;return;}
             if(scale_y<static_cast<double>(0.1f)) scale_y+=0.005f;
             else {scale_y=0.1f;attack_state.remaining_hits=1;work_short_0=1;}
         }
         if(work_short_0==1) {
-            if(owner_character->current_action!=619) {work_short_0=2;return;}
+            if(owner_character->current_action!=MarisaSpellFruitfulMasterSpark) {work_short_0=2;return;}
             if(owner_character->sequence_index==4) {
                 float packet[3];packet[0]=rotation_z;select_sequence(5);packet[2]=6.0f;
                 scale_x=4.0f;scale_y=2.0f;work_short_0=0;work_short_1=0;packet[1]=0.0f;
@@ -2312,12 +2343,16 @@ case 869: {
                                             packet, 3);
         }
 
-        if(owner_character->current_action==619) {
+        if(owner_character->current_action==MarisaSpellFruitfulMasterSpark) {
             position_x = static_cast<float>(100 * facing + owner_character->position_x);
             position_y = static_cast<float>(owner_character->position_y + 105.0);
-            if(owner_character->current_action==619 && owner_character->sequence_index==4) {select_sequence(7);return;}
+            if (owner_character->current_action == MarisaSpellFruitfulMasterSpark &&
+                owner_character->sequence_index == 4) {
+                select_sequence(7);
+                return;
+            }
         }
-        if(owner_character->current_action!=619) {work_short_0=1;return;}
+        if(owner_character->current_action!=MarisaSpellFruitfulMasterSpark) {work_short_0=1;return;}
         break;
     }
     case 12:
@@ -2357,7 +2392,7 @@ case 900: {
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
             switch(g_battle_difficulty) {
-            case 1: {float index=0.0f;do {packet[0]=static_cast<float>(index*60.0);packet[1]=6.0f;packet[2]=18.0f;
+            case DifficultyNormal: {float index=0.0f;do {packet[0]=static_cast<float>(index*60.0);packet[1]=6.0f;packet[2]=18.0f;
                     spawn_unparented_related_object(900, position_x, position_y,
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
@@ -2365,7 +2400,7 @@ case 900: {
                 } while (index < 6.0f);
                 break;
             }
-            case 2: {float index=0.0f;do {packet[0]=static_cast<float>(index*36.0);packet[1]=6.0f;packet[2]=18.0f;
+            case DifficultyHard: {float index=0.0f;do {packet[0]=static_cast<float>(index*36.0);packet[1]=6.0f;packet[2]=18.0f;
                     spawn_unparented_related_object(900, position_x, position_y,
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
@@ -2373,7 +2408,7 @@ case 900: {
                 } while (index < 10.0f);
                 break;
             }
-            case 3: {float index=0.0f;do {packet[0]=static_cast<float>(index*22.5);packet[1]=6.0f;packet[2]=18.0f;
+            case DifficultyLunatic: {float index=0.0f;do {packet[0]=static_cast<float>(index*22.5);packet[1]=6.0f;packet[2]=18.0f;
                     spawn_unparented_related_object(900, position_x, position_y,
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
@@ -2448,7 +2483,7 @@ case 901: {
                                             packet, 3);
             RETIRE();
         }
-        if(owner_character->current_action==720) {
+        if(owner_character->current_action==MarisaOrrerysUniversePattern) {
             if(owner_character->sequence_index>=2 && owner_character->sequence_index<=4) work_short_0=0;
 
             if(owner_character->sequence_index==5 && owner_character->work_short_4==1 && owner_character->work_short_3==sequence_index+1) {
@@ -2561,7 +2596,7 @@ case 901: {
         if(work_short_0==0) {
 
             if(owner_character->attack_state.health<=0) {work_short_0=1;attack_state.remaining_hits=0;return;}
-            if (owner_character->work_short_4 == 0 || owner_character->current_action != 720 ||
+            if (owner_character->work_short_4 == 0 || owner_character->current_action != MarisaOrrerysUniversePattern ||
                 owner_character->sequence_index != 7) {
                 work_short_0 = 1;
                 attack_state.remaining_hits = 0;
@@ -2593,7 +2628,7 @@ case 901: {
             if(color_alpha<=245) color_alpha+=10;else color_alpha=255;
 
             if (owner_character->attack_state.health <= 0 || owner_character->work_short_4 == 0 ||
-                owner_character->current_action != 720 || owner_character->sequence_index != 7) {
+                owner_character->current_action != MarisaOrrerysUniversePattern || owner_character->sequence_index != 7) {
                 work_short_0 = 1;
                 return;
             }
@@ -2653,11 +2688,11 @@ case 920: {
                                             packet, 4);
         }
         short action=owner_character->current_action;
-        if(action==730 || action==731) {
+        if(action==MarisaFruitfulMasterSparkPatternA || action==731) {
             position_x = static_cast<float>(100 * facing + owner_character->position_x);
             position_y = static_cast<float>(owner_character->position_y + 105.0);
             if(owner_character->current_action==731 && owner_character->sequence_index>1) work_short_0=1;
-        }else if(action==732 || action==733) {
+        }else if(action==MarisaFruitfulMasterSparkPatternB || action==733) {
             position_x = static_cast<float>(90 * facing + owner_character->position_x);
             position_y = static_cast<float>(owner_character->position_y + 130.0);
             if(owner_character->current_action==733 && owner_character->sequence_index>1) work_short_0=1;
@@ -2702,10 +2737,10 @@ case 920: {
             if((owner_character->current_action==731 || owner_character->current_action==733) && owner_character->sequence_index==1) {
                 float packet[3];packet[0]=rotation_z;
                 switch(g_battle_difficulty) {
-                case 3:select_sequence(5);packet[2]=6.0f;scale_x=4.0f;scale_y=2.0f;break;
-                case 2:select_sequence(3);packet[2]=4.0f;scale_x=6.0f;scale_y=1.5f;break;
-                case 1:select_sequence(3);packet[2]=2.0f;scale_x=10.0f;scale_y=1.0f;break;
-                case 0:select_sequence(1);packet[2]=2.0f;scale_x=10.0f;scale_y=1.0f;break;
+                case DifficultyLunatic:select_sequence(5);packet[2]=6.0f;scale_x=4.0f;scale_y=2.0f;break;
+                case DifficultyHard:select_sequence(3);packet[2]=4.0f;scale_x=6.0f;scale_y=1.5f;break;
+                case DifficultyNormal:select_sequence(3);packet[2]=2.0f;scale_x=10.0f;scale_y=1.0f;break;
+                case DifficultyEasy:select_sequence(1);packet[2]=2.0f;scale_x=10.0f;scale_y=1.0f;break;
                 }
                 work_short_0=0;work_short_1=0;packet[1]=0.0f;
                 spawn_unparented_related_object(920, position_x, position_y,
@@ -2741,12 +2776,12 @@ case 920: {
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
         }
-        if(owner_character->current_action==730 || owner_character->current_action==731) {
+        if(owner_character->current_action==MarisaFruitfulMasterSparkPatternA || owner_character->current_action==731) {
             position_x = static_cast<float>(100 * facing + owner_character->position_x);
             position_y = static_cast<float>(owner_character->position_y + 105.0);
             if(owner_character->current_action==731 && owner_character->sequence_index==1) {select_sequence(7);return;}
         }
-        if(owner_character->current_action==732 || owner_character->current_action==733) {
+        if(owner_character->current_action==MarisaFruitfulMasterSparkPatternB || owner_character->current_action==733) {
             position_x = static_cast<float>(90 * facing + owner_character->position_x);
             position_y = static_cast<float>(owner_character->position_y + 130.0);
             if(owner_character->current_action==733 && owner_character->sequence_index==1) {select_sequence(7);return;}
@@ -2819,11 +2854,11 @@ case 989: {
 case 990: {
  {
     position_x=static_cast<float>(owner_character->position_x-82*facing);position_y=static_cast<float>(owner_character->position_y+132.0);
-    if((owner_character->current_action==600 && owner_character->sequence_index==1)
+    if((owner_character->current_action==MarisaSpellMasterSpark && owner_character->sequence_index==1)
        || (owner_character->current_action==601 && owner_character->sequence_index==1)
-       || (owner_character->current_action==602 && owner_character->sequence_index==1)
-       || (owner_character->current_action==619 && owner_character->sequence_index==4)
-       || (owner_character->current_action==619 && owner_character->sequence_index==5)
+       || (owner_character->current_action==MarisaSpellFinalSpark && owner_character->sequence_index==1)
+       || (owner_character->current_action==MarisaSpellFruitfulMasterSpark && owner_character->sequence_index==4)
+       || (owner_character->current_action==MarisaSpellFruitfulMasterSpark && owner_character->sequence_index==5)
        || (owner_character->current_action==731 && owner_character->sequence_index==1)
        || (owner_character->current_action==731 && owner_character->sequence_index==2)
        || (owner_character->current_action==733 && owner_character->sequence_index==1)
@@ -2845,7 +2880,7 @@ case 998: {
             position_x = static_cast<float>(57 * facing + owner_character->position_x);
             position_y = static_cast<float>(owner_character->position_y + 94.0);
         }
-        if (owner_character->current_action == 158) {
+        if (owner_character->current_action == FighterAirGuard) {
             position_x = static_cast<float>(57 * facing + owner_character->position_x);
             position_y = static_cast<float>(owner_character->position_y + 100.0);
         }

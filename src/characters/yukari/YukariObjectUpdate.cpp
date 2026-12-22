@@ -6,6 +6,7 @@
 #include <math.h>
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/yukari/YukariActions.hpp"
 
 using namespace th105;
 
@@ -116,8 +117,12 @@ void YukariObject::update_action()
             }
             break;
         case 3:
-            if (owner_character->current_action == 402 && owner_character->frame_index <= 10) position_relative_to_owner_offsets(0, 0);
-            else if (owner_character->current_action == 406 && owner_character->frame_index <= 11)position_relative_to_owner_offsets(0, 30);
+            if (owner_character->current_action == FighterShot2B &&
+                owner_character->frame_index <= 10)
+                position_relative_to_owner_offsets(0, 0);
+            else if (owner_character->current_action == FighterAirShot2B &&
+                     owner_character->frame_index <= 11)
+                position_relative_to_owner_offsets(0, 30);
             else if (frame_index <= 20) {
                 set_sequence_frame(21);
                 return;
@@ -309,7 +314,8 @@ void YukariObject::update_action()
         }
         switch (sequence_index) {
         case 0:
-            if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst && frame_index <= 20) {
+            if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                owner_character->current_action < FighterStandingGuardFirst && frame_index <= 20) {
                 set_sequence_frame(21);
                 return;
             }
@@ -394,7 +400,7 @@ void YukariObject::update_action()
                         return;
                     }
                 }
-                if (owner_character->current_action != 505 ||
+                if (owner_character->current_action != YukariSkillItarutokoroSeizan ||
                     (owner_character->sequence_index == 0 && owner_character->frame_index >= 8) ||
                     (owner_character->sequence_index == 1 && owner_character->frame_index >= 6))
                     work_short_0 = 1;
@@ -414,13 +420,13 @@ void YukariObject::update_action()
                         work_short_0 = 1;
                         sequence_time = 0;
                     }
-                    if (owner_character->current_action != 505) {
+                    if (owner_character->current_action != YukariSkillItarutokoroSeizan) {
                         work_short_0 = 1;
                         attack_state.remaining_hits = 0;
                         sequence_time = 0;
                     }
                 }
-                if (work_short_0 == 1 && (sequence_time >= 20 || owner_character->current_action != 505)) {
+                if (work_short_0 == 1 && (sequence_time >= 20 || owner_character->current_action != YukariSkillItarutokoroSeizan)) {
                     work_short_0 = 2;
                     if (sequence_time >= 20 && owner_character->skill_levels[4] >= 4 && work_short_4 == 2) {
                         work_short_0 = 3;
@@ -578,31 +584,35 @@ void YukariObject::update_action()
         if (sequence_index == 0) {
             rotation_z += 20.0;
             if (work_short_0 == 0) {
-                if (owner_character->current_action == 520 || owner_character->current_action == 521) {
+                if (owner_character->current_action == YukariSkillZenjiYouchou ||
+                    owner_character->current_action == YukariSkillZenjiYouchou + SkillStrong) {
                     position_relative_to_owner_offsets(0, 135);
-                    if ((owner_character->current_action == 520 &&
+                    if ((owner_character->current_action == YukariSkillZenjiYouchou &&
                          owner_character->sequence_index >= 2) ||
-                        (owner_character->current_action == 521 &&
+                        (owner_character->current_action == YukariSkillZenjiYouchou + SkillStrong &&
                          owner_character->sequence_index >= 2)) {
                         work_short_0 = 1;
                         return;
                     }
-                } else work_short_0 = 1;
+                } else
+                    work_short_0 = 1;
             } else FADE(20, 20);
         }
         if (sequence_index == 1) {
             rotation_z -= 20.0;
             if (work_short_0 == 0) {
-                if (owner_character->current_action == 520 || owner_character->current_action == 521) {
+                if (owner_character->current_action == YukariSkillZenjiYouchou ||
+                    owner_character->current_action == YukariSkillZenjiYouchou + SkillStrong) {
                     position_relative_to_owner_offsets(0, 135);
-                    if ((owner_character->current_action == 520 &&
+                    if ((owner_character->current_action == YukariSkillZenjiYouchou &&
                          owner_character->sequence_index >= 2) ||
-                        (owner_character->current_action == 521 &&
+                        (owner_character->current_action == YukariSkillZenjiYouchou + SkillStrong &&
                          owner_character->sequence_index >= 2)) {
                         work_short_0 = 1;
                         return;
                     }
-                } else work_short_0 = 1;
+                } else
+                    work_short_0 = 1;
             } else FADE(20, 20);
         }
         if (advance_frame_and_dispatch()) retire();
@@ -610,7 +620,8 @@ void YukariObject::update_action()
     case 816:
         rotation_z += 20.0;
         if (sequence_index == 0 || sequence_index == 2) {
-            if (owner_character->current_action != 525 && owner_character->current_action != 526) {
+            if (owner_character->current_action != YukariSkillGensouManjiGasa &&
+                owner_character->current_action != YukariSkillGensouManjiGasa + SkillStrong) {
                 next_sequence_block();
                 return;
             }
@@ -821,7 +832,7 @@ void YukariObject::update_action()
                 work_short_4 = 1;
                 if (owner_character->sequence_index == 0 && owner_character->frame_index == 0 &&
                     owner_character->current_action >= Yukari::CAST_PAIRED_ORB_B &&
-                    owner_character->current_action <= 549) {
+                    owner_character->current_action <= YukariSkillMatterAntimatterUniverse + 4) {
                     owner_character->paired_orb_count = 0;
                     next_sequence_block();
                     return;
@@ -950,7 +961,10 @@ void YukariObject::update_action()
             {
                 if (work_short_0 == 0) {
                     short owner_action = owner_character->current_action;
-                    if (owner_action == 560 || owner_action == 561 || owner_action == 562 || owner_action == 563) {
+                    if (owner_action == YukariSkillGensouKyousouAna ||
+                        owner_action == YukariSkillGensouKyousouAna + SkillStrong ||
+                        owner_action == YukariSkillGensouKyousouAna + SkillAirborne ||
+                        owner_action == YukariSkillGensouKyousouAna + SkillAirborneStrong) {
                         position_relative_to_owner_offsets(0, 100);
                         if (owner_character->frame_index <= 4 && owner_character->sequence_index == 0) {
                             scale_x += work_float_0;
@@ -961,7 +975,8 @@ void YukariObject::update_action()
                             retire();
                             return;
                         }
-                    } else work_short_0 = 1;
+                    } else
+                        work_short_0 = 1;
                 }
                 if (work_short_0 == 1) {
                     scale_x *= D(0.8f);
@@ -976,7 +991,10 @@ void YukariObject::update_action()
             {
                 scale_x += work_float_0;
                 work_float_0 *= D(0.9f);
-                if (work_float_0 <= 0.01f || (owner_character->current_action != 560 && owner_character->current_action != 562)) {
+                if (work_float_0 <= 0.01f ||
+                    (owner_character->current_action != YukariSkillGensouKyousouAna &&
+                     owner_character->current_action !=
+                         YukariSkillGensouKyousouAna + SkillAirborne)) {
                     owner_character->release_auxiliary_renderer();
                     FADE(5, 5);
                 }
@@ -985,7 +1003,9 @@ void YukariObject::update_action()
         case 2:
             {
                 if (sequence_time >= 10) owner_character->release_auxiliary_renderer();
-                if (owner_character->current_action != 561 && owner_character->current_action != 563) {
+                if (owner_character->current_action != YukariSkillGensouKyousouAna + SkillStrong &&
+                    owner_character->current_action !=
+                        YukariSkillGensouKyousouAna + SkillAirborneStrong) {
                     owner_character->release_auxiliary_renderer();
                     if (frame_index <= 20) {
                         set_sequence_frame(21);
@@ -1009,7 +1029,8 @@ void YukariObject::update_action()
                 release_auxiliary_renderer();
                 position_x = facing*owner_character->velocity_x+owner_character->position_x;
                 position_y = owner_character->position_y+130.0f+owner_character->velocity_y;
-                if (owner_character->current_action != 565 && owner_character->current_action != 566) {
+                if (owner_character->current_action != YukariSkillNikutaiBunkaiKi &&
+                    owner_character->current_action != YukariSkillNikutaiBunkaiKi + SkillStrong) {
                     retire();
                     return;
                 }
@@ -1018,7 +1039,8 @@ void YukariObject::update_action()
             break;
         case 1:
         case 6:
-            if (owner_character->current_action == 565 || owner_character->current_action == 566) {
+            if (owner_character->current_action == YukariSkillNikutaiBunkaiKi ||
+                owner_character->current_action == YukariSkillNikutaiBunkaiKi + SkillStrong) {
                 position_x = owner_character->position_x;
                 position_y = owner_character->position_y;
             }
@@ -1026,10 +1048,10 @@ void YukariObject::update_action()
         case 2:
             position_x = owner_character->position_x;
             position_y = owner_character->position_y;
-            if ((owner_character->current_action != 565 &&
-                 owner_character->current_action != 566) ||
-                (owner_character->current_action == 565 && owner_character->sequence_index != 0) ||
-                (owner_character->current_action == 566 && owner_character->sequence_index != 0)) {
+            if ((owner_character->current_action != YukariSkillNikutaiBunkaiKi &&
+                 owner_character->current_action != YukariSkillNikutaiBunkaiKi + SkillStrong) ||
+                (owner_character->current_action == YukariSkillNikutaiBunkaiKi && owner_character->sequence_index != 0) ||
+                (owner_character->current_action == YukariSkillNikutaiBunkaiKi + SkillStrong && owner_character->sequence_index != 0)) {
                 next_sequence_block();
                 return;
             }
@@ -1051,14 +1073,15 @@ void YukariObject::update_action()
             position_y += velocity_y;
             break;
         case 7:
-            if (owner_character->current_action == 565 || owner_character->current_action == 566) {
+            if (owner_character->current_action == YukariSkillNikutaiBunkaiKi ||
+                owner_character->current_action == YukariSkillNikutaiBunkaiKi + SkillStrong) {
                 position_x = owner_character->position_x;
                 position_y = stage_surface_height_at_x(owner_character);
             }
-            if ((owner_character->current_action != 565 &&
-                 owner_character->current_action != 566) ||
-                (owner_character->current_action == 565 && owner_character->sequence_index >= 2) ||
-                (owner_character->current_action == 566 && owner_character->sequence_index >= 2)) {
+            if ((owner_character->current_action != YukariSkillNikutaiBunkaiKi &&
+                 owner_character->current_action != YukariSkillNikutaiBunkaiKi + SkillStrong) ||
+                (owner_character->current_action == YukariSkillNikutaiBunkaiKi && owner_character->sequence_index >= 2) ||
+                (owner_character->current_action == YukariSkillNikutaiBunkaiKi + SkillStrong && owner_character->sequence_index >= 2)) {
                 next_sequence_block();
                 return;
             }
@@ -1089,7 +1112,7 @@ void YukariObject::update_action()
             work_float_0 += 20.0;
             if (work_float_0 > -115.0) work_float_0 = -115;
             if (owner_character->attack_state.hit_stop == 0) rotation_z -= 40.0;
-            if (owner_character->current_action != 566) {
+            if (owner_character->current_action != YukariSkillNikutaiBunkaiKi + SkillStrong) {
                 retire();
                 return;
             }
@@ -1129,42 +1152,42 @@ void YukariObject::update_action()
         switch (sequence_index) {
         case 0:
             position_relative_to_owner_offsets(0, 0);
-            if (owner_character->current_action != 301) {
+            if (owner_character->current_action != FighterAttackFarA) {
                 retire();
                 return;
             }
             break;
         case 1:
             position_relative_to_owner_offsets(0, 0);
-            if (owner_character->current_action != 306 && owner_character->current_action != 408) {
+            if (owner_character->current_action != FighterAirAttackA && owner_character->current_action != FighterDashShotB) {
                 retire();
                 return;
             }
             break;
         case 2:
             position_relative_to_owner_offsets(0, 0);
-            if (owner_character->current_action != 305 && owner_character->current_action != 309) {
+            if (owner_character->current_action != FighterDashAttackA && owner_character->current_action != FighterAirAttack8A) {
                 retire();
                 return;
             }
             break;
         case 3:
             position_relative_to_owner_offsets(0, 0);
-            if (owner_character->current_action != 307) {
+            if (owner_character->current_action != FighterAirAttack6A) {
                 retire();
                 return;
             }
             break;
         case 5:
             position_relative_to_owner_offsets(0, 0);
-            if (owner_character->current_action != 321 && owner_character->current_action != 322) {
+            if (owner_character->current_action != FighterAttackAAA && owner_character->current_action != FighterAttackAAAA) {
                 retire();
                 return;
             }
             break;
         case 6:
             position_relative_to_owner_offsets(0, 0);
-            if (owner_character->current_action != 304 && owner_character->current_action != 418) {
+            if (owner_character->current_action != FighterAttack3A && owner_character->current_action != FighterDashShotC) {
                 retire();
                 return;
             }
@@ -1186,7 +1209,7 @@ void YukariObject::update_action()
             break;
         case 1:
             {
-                if (owner_character->current_action != 201) {
+                if (owner_character->current_action != FighterGroundDashBack) {
                     retire();
                     return;
                 }
@@ -1208,7 +1231,7 @@ void YukariObject::update_action()
         case 0:
             {
                 rotation_z -= 10.0;
-                if (owner_character->current_action == 600) {
+                if (owner_character->current_action == YukariSpellShijuuKekkai) {
                     if (scale_x != 1.0) {
                         SCALE(lookup_orientation_sine(sequence_time*18));
                         if (scale_x == 1.0) {
@@ -1282,12 +1305,12 @@ void YukariObject::update_action()
                 work_float_0 = 0;
                 ignores_time_stop = 0;
             }
-            if (owner_character->current_action == 601 && owner_character->frame_index == 6) {
+            if (owner_character->current_action == YukariSpellRanYakumo && owner_character->frame_index == 6) {
                 SCALE(1.0);
                 next_sequence_block();
                 return;
             }
-            if (owner_character->current_action != 601) {
+            if (owner_character->current_action != YukariSpellRanYakumo) {
                 SCALE(1.0);
                 select_sequence(3);
                 return;
@@ -1444,7 +1467,7 @@ void YukariObject::update_action()
         switch (sequence_index) {
         case 0:
             rotation_z -= 10.0;
-            if (owner_character->current_action == 603) {
+            if (owner_character->current_action == YukariSpellCharmingShijuuKekkai) {
                 if (scale_x != 1.0) {
                     SCALE(lookup_orientation_sine(sequence_time*18));
                     if (scale_x == 1.0) {
@@ -1519,7 +1542,9 @@ void YukariObject::update_action()
                     color_alpha = 255;
                     work_short_0 = 1;
                 }
-                if (owner_character->current_action != 603 || owner_character->frame_index > 7) work_short_0 = 2;
+                if (owner_character->current_action != YukariSpellCharmingShijuuKekkai ||
+                    owner_character->frame_index > 7)
+                    work_short_0 = 2;
             }
             if (work_short_0 == 1 && scale_x < 0.25f) FADE(10, 10);
             if (work_short_0 == 2) FADE(10, 10);
@@ -1553,7 +1578,7 @@ void YukariObject::update_action()
                 work_float_0 = 0;
                 ignores_time_stop = 0;
             }
-            if (owner_character->current_action == 604 && owner_character->frame_index == 6) {
+            if (owner_character->current_action == YukariSpellChen && owner_character->frame_index == 6) {
                 SCALE(1.0);
                 next_sequence_block();
                 velocity_x = 8;
@@ -1561,7 +1586,7 @@ void YukariObject::update_action()
                 acceleration_y = 0.75f;
                 return;
             }
-            if (owner_character->current_action != 604) {
+            if (owner_character->current_action != YukariSpellChen) {
                 SCALE(1.0);
                 select_sequence(3);
                 return;
@@ -1813,28 +1838,33 @@ void YukariObject::update_action()
         switch (sequence_index) {
         case 0:
             {
-                if (owner_character->current_action == 606 || owner_character->current_action == 656) {
-                    if (attack_state.opponent->position_x-position_x > 0.0) facing = 1;
-                    else facing = -1;
-                    if (owner_character->sequence_index == 2 && work_short_0 == 0 && ++work_short_1 >= spawn_params[1]*2) {
-                        PACKET(p520, RND(14)-7.0, RND(15)+60.0, 1);
-                        SPAWN(856, 1, p520);
-                        p520[2] = 2;
-                        SPAWN(856, 1, p520);
-                        owner_character->dispatch_character_wave_handle(2);
-                        work_short_0 = 1;
-                    }
-                } else work_short_0 = 1;
-                if (work_short_0 == 1) {
-                    SCALE(scale_x*D(0.95f));
-                    FADE(6, 6);
-                } else {
-                    scale_y = work_float_0*(1.0-work_float_1);
-                    work_float_1 *= D(0.95f);
-                    if (sequence_time >= 15) {
-                        scale_x = work_float_0*(1.0-work_float_2);
-                        work_float_2 *= D(0.95f);
-                    }
+            if (owner_character->current_action == YukariSpellHikouchuuNest ||
+                owner_character->current_action == YukariSpellHikouchuuNest + SpellAirborne) {
+                if (attack_state.opponent->position_x - position_x > 0.0)
+                    facing = 1;
+                else
+                    facing = -1;
+                if (owner_character->sequence_index == 2 && work_short_0 == 0 &&
+                    ++work_short_1 >= spawn_params[1] * 2) {
+                    PACKET(p520, RND(14) - 7.0, RND(15) + 60.0, 1);
+                    SPAWN(856, 1, p520);
+                    p520[2] = 2;
+                    SPAWN(856, 1, p520);
+                    owner_character->dispatch_character_wave_handle(2);
+                    work_short_0 = 1;
+                }
+            } else
+                work_short_0 = 1;
+            if (work_short_0 == 1) {
+                SCALE(scale_x * D(0.95f));
+                FADE(6, 6);
+            } else {
+                scale_y = work_float_0 * (1.0 - work_float_1);
+                work_float_1 *= D(0.95f);
+                if (sequence_time >= 15) {
+                    scale_x = work_float_0 * (1.0 - work_float_2);
+                    work_float_2 *= D(0.95f);
+                }
                 }
             }
             break;
@@ -2001,7 +2031,7 @@ void YukariObject::update_action()
                         return;
                     }
                 }
-                if (owner_character->current_action != 615 || owner_character->frame_index >= 8) work_short_0 = 1;
+                if (owner_character->current_action != YukariSpellAbandonedStation || owner_character->frame_index >= 8) work_short_0 = 1;
             }
             break;
         case 1:
@@ -2134,7 +2164,8 @@ void YukariObject::update_action()
                 release_auxiliary_renderer();
                 position_x = facing*owner_character->velocity_x+owner_character->position_x;
                 position_y = owner_character->position_y+130.0f+owner_character->velocity_y;
-                if (owner_character->current_action != 720 && owner_character->current_action != 721) {
+                if (owner_character->current_action != YukariSplitEverythingPatternA &&
+                    owner_character->current_action != YukariSplitEverythingPatternB) {
                     retire();
                     return;
                 }
@@ -2143,7 +2174,8 @@ void YukariObject::update_action()
             break;
         case 1:
         case 6:
-            if (owner_character->current_action == 720 || owner_character->current_action == 721) {
+            if (owner_character->current_action == YukariSplitEverythingPatternA ||
+                owner_character->current_action == YukariSplitEverythingPatternB) {
                 position_x = owner_character->position_x;
                 position_y = owner_character->position_y;
             }
@@ -2151,10 +2183,10 @@ void YukariObject::update_action()
         case 2:
             position_x = owner_character->position_x;
             position_y = owner_character->position_y;
-            if ((owner_character->current_action != 720 &&
-                 owner_character->current_action != 721) ||
-                (owner_character->current_action == 720 && owner_character->sequence_index != 0) ||
-                (owner_character->current_action == 721 && owner_character->sequence_index != 0)) {
+            if ((owner_character->current_action != YukariSplitEverythingPatternA &&
+                 owner_character->current_action != YukariSplitEverythingPatternB) ||
+                (owner_character->current_action == YukariSplitEverythingPatternA && owner_character->sequence_index != 0) ||
+                (owner_character->current_action == YukariSplitEverythingPatternB && owner_character->sequence_index != 0)) {
                 next_sequence_block();
                 return;
             }
@@ -2176,14 +2208,15 @@ void YukariObject::update_action()
             position_y += velocity_y;
             break;
         case 7:
-            if (owner_character->current_action == 720 || owner_character->current_action == 721) {
+            if (owner_character->current_action == YukariSplitEverythingPatternA ||
+                owner_character->current_action == YukariSplitEverythingPatternB) {
                 position_x = owner_character->position_x;
                 position_y = owner_character->position_y;
             }
-            if ((owner_character->current_action != 720 &&
-                 owner_character->current_action != 721) ||
-                (owner_character->current_action == 720 && owner_character->sequence_index >= 2) ||
-                (owner_character->current_action == 721 && owner_character->sequence_index >= 2)) {
+            if ((owner_character->current_action != YukariSplitEverythingPatternA &&
+                 owner_character->current_action != YukariSplitEverythingPatternB) ||
+                (owner_character->current_action == YukariSplitEverythingPatternA && owner_character->sequence_index >= 2) ||
+                (owner_character->current_action == YukariSplitEverythingPatternB && owner_character->sequence_index >= 2)) {
                 next_sequence_block();
                 return;
             }
@@ -2216,7 +2249,7 @@ void YukariObject::update_action()
             work_float_0 += 20.0;
             if (work_float_0 > -115.0) work_float_0 = -115;
             if (owner_character->attack_state.hit_stop == 0) rotation_z -= 40.0;
-            if (owner_character->current_action != 721) {
+            if (owner_character->current_action != YukariSplitEverythingPatternB) {
                 retire();
                 return;
             }
@@ -2226,7 +2259,7 @@ void YukariObject::update_action()
             }
             if (owner_character->sequence_index == 1 && owner_character->frame_index == 1) {
                 switch (g_battle_difficulty) {
-                case 1:
+                case DifficultyNormal:
                     if (sequence_time%6 == 0) {
                         PACKET(p592, -50.0-RND(50), RND(50)*D(0.1f)+5.0, 12);
                         spawn_unparented_related_object(
@@ -2236,7 +2269,7 @@ void YukariObject::update_action()
                             3);
                     }
                     break;
-                case 2:
+                case DifficultyHard:
                     if (sequence_time%4 == 0) {
                         PACKET(p592, -50.0-RND(50), RND(80)*D(0.1f)+8.0, 12);
                         spawn_unparented_related_object(
@@ -2246,7 +2279,7 @@ void YukariObject::update_action()
                             3);
                     }
                     break;
-                case 3:
+                case DifficultyLunatic:
                     if (sequence_time%2 == 0) {
                         PACKET(p592, -50.0-RND(50), RND(100)*D(0.1f)+10.0, 12);
                         spawn_unparented_related_object(
@@ -2260,7 +2293,7 @@ void YukariObject::update_action()
             }
             break;
         case 11:
-            if (owner_character->current_action != 721) {
+            if (owner_character->current_action != YukariSplitEverythingPatternB) {
                 retire();
                 return;
             }
@@ -2387,7 +2420,7 @@ void YukariObject::update_action()
                     SPAWN(Yukari::STORY_CROSSFIRE, 1, p156);
                 }
                 switch (g_battle_difficulty) {
-                case 3:
+                case DifficultyLunatic:
                     if (sequence_time == 40 || sequence_time == 45 || sequence_time == 50) {
                         PACKET(p424, RND(360), 80.0-static_cast<float>(sequence_time), 1);
                         spawn_unparented_related_object(
@@ -2403,7 +2436,7 @@ void YukariObject::update_action()
                         owner_character->dispatch_character_wave_handle(22);
                     }
                     break;
-                case 2:
+                case DifficultyHard:
                     if (sequence_time == 40 || sequence_time == 45 || sequence_time == 50) {
                         PACKET(p508, RND(360), 80.0-static_cast<float>(sequence_time), 1);
                         spawn_unparented_related_object(
@@ -2419,7 +2452,7 @@ void YukariObject::update_action()
                         owner_character->dispatch_character_wave_handle(22);
                     }
                     break;
-                case 1:
+                case DifficultyNormal:
                     if (sequence_time == 45 || sequence_time == 50) {
                         PACKET(p496, RND(360), 80.0-static_cast<float>(sequence_time), 1);
                         spawn_unparented_related_object(
@@ -2435,7 +2468,7 @@ void YukariObject::update_action()
                         owner_character->dispatch_character_wave_handle(22);
                     }
                     break;
-                case 0:
+                case DifficultyEasy:
                     if (sequence_time == 50) {
                         PACKET(p472, RND(360), 80.0-static_cast<float>(sequence_time), 1);
                         spawn_unparented_related_object(
@@ -2596,16 +2629,16 @@ void YukariObject::update_action()
                 if (counter >= 30) {
                     int interval;
                     switch (g_battle_difficulty) {
-                    case 3:
+                    case DifficultyLunatic:
                         interval = 6;
                         break;
-                    case 2:
+                    case DifficultyHard:
                         interval = 8;
                         break;
-                    case 1:
+                    case DifficultyNormal:
                         interval = 10;
                         break;
-                    case 0:
+                    case DifficultyEasy:
                         interval = 20;
                         break;
                     }
@@ -2692,13 +2725,15 @@ void YukariObject::update_action()
     case 981:
         if (sequence_index == 0 || sequence_index == 1) {
             short owner_action = owner_character->current_action;
-            if ((owner_action == 199 || owner_action == 198 || owner_action == 197) && owner_character->frame_index <= 8) {
+            if ((owner_action == FighterGetUp || owner_action == FighterGetUpBack ||
+                 owner_action == FighterGetUpForward) &&
+                owner_character->frame_index <= 8) {
                 position_x = owner_character->position_x;
                 position_y = owner_character->position_y;
             }
             if (sequence_index == 1 &&
-                (owner_character->current_action == 199 || owner_character->current_action == 198 ||
-                 owner_character->current_action == 197) &&
+                (owner_character->current_action == FighterGetUp || owner_character->current_action == FighterGetUpBack ||
+                 owner_character->current_action == FighterGetUpForward) &&
                 owner_character->frame_index >= 9) {
                 next_sequence_block();
                 return;
@@ -2706,14 +2741,14 @@ void YukariObject::update_action()
         }
         if (sequence_index == 3 || sequence_index == 4) {
             short owner_action = owner_character->current_action;
-            if ((owner_action == 199 || owner_action == 198 || owner_action == 197) &&
+            if ((owner_action == FighterGetUp || owner_action == FighterGetUpBack || owner_action == FighterGetUpForward) &&
                 owner_character->frame_index >= 10 && owner_character->frame_index <= 22) {
                 position_x = owner_character->position_x;
                 position_y = owner_character->position_y+228.0;
             }
             if (sequence_index == 4 &&
-                (owner_character->current_action == 199 || owner_character->current_action == 198 ||
-                 owner_character->current_action == 197) &&
+                (owner_character->current_action == FighterGetUp || owner_character->current_action == FighterGetUpBack ||
+                 owner_character->current_action == FighterGetUpForward) &&
                 owner_character->frame_index >= 22) {
                 next_sequence_block();
                 return;
@@ -2744,7 +2779,7 @@ void YukariObject::update_action()
                 position_x = facing*80+owner_character->position_x;
                 position_y = owner_character->position_y+130.0;
             }
-            if (owner_character->current_action == 158) {
+            if (owner_character->current_action == FighterAirGuard) {
                 position_x = facing*75+owner_character->position_x;
                 position_y = owner_character->position_y+140.0;
             }
@@ -2763,8 +2798,8 @@ void YukariObject::update_action()
         owner_character->recovery_effect_spawned = 1;
         if (owner_character->sequence_index == 0 && owner_character->frame_index == 0 &&
             ((owner_character->current_action >= 70 && owner_character->current_action <= 88) ||
-             owner_character->current_action == 181 || owner_character->current_action == 180 ||
-             owner_character->current_action == 145)) {
+             owner_character->current_action == FighterAirRecoverBackward || owner_character->current_action == FighterAirRecoverForward ||
+             owner_character->current_action == FighterAirGuardCrush)) {
             retire();
             owner_character->recovery_effect_spawned = 0;
             return;
@@ -2783,9 +2818,9 @@ void YukariObject::update_action()
             return;
         }
         if ((sequence_index == 1 || sequence_index == 2) &&
-            (owner_character->current_action == 199 || owner_character->current_action == 198 ||
-             owner_character->current_action == 197 || owner_character->current_action == 796 ||
-             owner_character->current_action == 771) &&
+            (owner_character->current_action == FighterGetUp || owner_character->current_action == FighterGetUpBack ||
+             owner_character->current_action == FighterGetUpForward || owner_character->current_action == FighterStoryReturnRight ||
+             owner_character->current_action == YukariYakumoNestPattern) &&
             owner_character->sequence_index == 0 && owner_character->frame_index == 1) {
             select_sequence(3);
             return;

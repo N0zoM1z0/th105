@@ -1,6 +1,7 @@
 #include "characters/marisa/MarisaObjectActionEntry.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/marisa/MarisaActions.hpp"
 
 using namespace th105;
 
@@ -593,9 +594,9 @@ void MarisaObject::finalize_action() {
         }
         if (sequence_index == 12) {
             switch (g_battle_difficulty) {
-            case 3: work_short_1 = 240; break;
-            case 2: work_short_1 = 180; break;
-            case 0: case 1: work_short_1 = 120; break;
+            case DifficultyLunatic: work_short_1 = 240; break;
+            case DifficultyHard: work_short_1 = 180; break;
+            case DifficultyEasy: case DifficultyNormal: work_short_1 = 120; break;
             }
         }
         if (sequence_index == 13) {

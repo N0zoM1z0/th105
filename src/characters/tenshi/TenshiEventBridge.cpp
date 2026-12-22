@@ -3,6 +3,7 @@
 #include "battle/BattleCamera.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/tenshi/TenshiActions.hpp"
 
 using namespace th105;
 
@@ -50,7 +51,7 @@ unsigned char Tenshi::handle_character_event(int event_code)
         set_action(FighterStand);
         return false;
     case 6:
-        set_action(790);
+        set_action(FighterStoryHighLeap);
         select_sequence(2);
         position_x = 480.0f;
         position_y = 800.0f;
@@ -98,7 +99,7 @@ unsigned char Tenshi::handle_character_event(int event_code)
     case 111:
     case 136:
     case 138:
-        return current_action != 700;
+        return current_action != FighterStoryIdle;
     case 103:
         announce_weather(WEATHER_RANDOM);
         seal_aura_active = 1;
@@ -110,11 +111,11 @@ unsigned char Tenshi::handle_character_event(int event_code)
         position_y = 960.0f;
         position_x = other->position_x + 250 * static_cast<signed char>(other->facing);
         facing = static_cast<signed char>(-other->facing);
-        set_action(795);
+        set_action(FighterStoryEntranceLeap);
         return false;
     }
     case 110:
-        set_action(796);
+        set_action(FighterStoryReturnRight);
         return false;
     case 113:
         announce_weather(WEATHER_RANDOM);

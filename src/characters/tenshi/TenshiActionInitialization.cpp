@@ -2,6 +2,7 @@
 #include <cmath>
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/tenshi/TenshiActions.hpp"
 
 using namespace th105;
 
@@ -17,7 +18,7 @@ void Tenshi::finalize_action()
         velocity_x = -4.5f;
         return;
 
-    case 214:
+    case FighterFlight:
         work_short_3 = 0;
         velocity_x = 0;
         velocity_y = 0;
@@ -28,10 +29,10 @@ void Tenshi::finalize_action()
         work_float_4 = 0;
         return;
 
-    case 300:
-    case 301:
-    case 303:
-    case 322:
+    case FighterAttackA:
+    case FighterAttackFarA:
+    case FighterAttack2A:
+    case FighterAttackAAAA:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
@@ -39,7 +40,7 @@ void Tenshi::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 302:
+    case FighterAttack6A:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
@@ -48,7 +49,7 @@ void Tenshi::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 304:
+    case FighterAttack3A:
         carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
@@ -56,7 +57,7 @@ void Tenshi::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 305:
+    case FighterDashAttackA:
         velocity_y = 0;
         carry_dash_momentum = 0;
         attack_state.collision_result = 0;
@@ -65,27 +66,27 @@ void Tenshi::finalize_action()
         acceleration_y = 0;
         return;
 
-    case 306:
+    case FighterAirAttackA:
         work_short_0 = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         return;
 
-    case 307:
+    case FighterAirAttack6A:
         attack_state.collision_result = 0;
         work_short_0 = 0;
         attack_state.remaining_hits = 1;
         work_flag_0 = 1;
         return;
 
-    case 308:
+    case FighterAirAttack2A:
         zero_velocity_acceleration();
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         work_flag_0 = 1;
         return;
 
-    case 309:
+    case FighterAirAttack8A:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         work_flag_0 = 1;
@@ -98,20 +99,20 @@ void Tenshi::finalize_action()
         attack_state.remaining_hits = 4;
         return;
 
-    case 320:
+    case FighterAttackAA:
         carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         return;
 
-    case 321:
+    case FighterAttackAAA:
         zero_velocity_acceleration();
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         return;
 
-    case 400:
+    case FighterShotB:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_float_0 = 0;
@@ -121,8 +122,8 @@ void Tenshi::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 401:
-    case 402:
+    case FighterShot6B:
+    case FighterShot2B:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -131,7 +132,7 @@ void Tenshi::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 404: {
+    case FighterAirShotB: {
         acceleration_y = 0;
         attack_state.collision_result = 0;
         velocity_x *= 0.2f;
@@ -149,7 +150,7 @@ void Tenshi::finalize_action()
         return;
     }
 
-    case 406: {
+    case FighterAirShot2B: {
         float payload[3];
         acceleration_y = 0;
         attack_state.collision_result = 0;
@@ -168,7 +169,7 @@ void Tenshi::finalize_action()
         return;
     }
 
-    case 408:
+    case FighterDashShotB:
         velocity_x = 13.5f;
         carry_dash_momentum = 0;
         work_short_0 = 0;
@@ -177,7 +178,7 @@ void Tenshi::finalize_action()
         attack_state.remaining_hits = 4;
         return;
 
-    case 409:
+    case FighterAirShot4B:
         carry_dash_momentum = 0;
         acceleration_y = 0.35f;
         work_short_0 = 0;
@@ -185,19 +186,19 @@ void Tenshi::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 410:
-    case 411:
+    case FighterShotC:
+    case FighterShot6C:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_flag_0 = 1;
         return;
 
-    case 412:
+    case FighterShot2C:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         return;
 
-    case 414: {
+    case FighterAirShotC: {
         float payload[3];
         acceleration_y = 0;
         attack_state.collision_result = 0;
@@ -213,7 +214,7 @@ void Tenshi::finalize_action()
         return;
     }
 
-    case 415: {
+    case FighterAirShot6C: {
         float payload[3];
         attack_state.collision_result = 0;
         acceleration_y = 0;
@@ -229,14 +230,14 @@ void Tenshi::finalize_action()
         return;
     }
 
-    case 416:
+    case FighterAirShot2C:
         attack_state.collision_result = 0;
         acceleration_y = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
         return;
 
-    case 418:
+    case FighterDashShotC:
         velocity_x = 11.0f;
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
@@ -245,8 +246,8 @@ void Tenshi::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 500:
-    case 501:
+    case TenshiSkillKongiNoKen:
+    case TenshiSkillKongiNoKen + SkillStrong:
         attack_state.skill_index = 0;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
@@ -256,7 +257,7 @@ void Tenshi::finalize_action()
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
-    case 505:
+    case TenshiSkillSixQuakes:
         attack_state.skill_index = 4;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
@@ -265,8 +266,8 @@ void Tenshi::finalize_action()
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
-    case 520:
-    case 521:
+    case TenshiSkillPunishmentPillar:
+    case TenshiSkillPunishmentPillar + SkillStrong:
         attack_state.skill_index = 1;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
@@ -286,7 +287,7 @@ void Tenshi::finalize_action()
         attack_state.collision_result = th105::CollisionHitConfirm;
         return;
 
-    case 540:
+    case TenshiSkillHisouNoIkou:
         attack_state.skill_index = 2;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
@@ -297,22 +298,23 @@ void Tenshi::finalize_action()
         work_flag_0 = 0;
         return;
 
-    case 542:
+    case TenshiSkillHisouNoIkou + SkillAirborne:
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = th105::CollisionHitConfirm;
         work_flag_0 = 0;
         return;
 
-    case 545:
-    case 546:
-    case 547:
-    case 548: {
+    case TenshiSkillHeavenEarthPress:
+    case TenshiSkillHeavenEarthPress + SkillStrong:
+    case TenshiSkillHeavenEarthPress + SkillAirborne:
+    case TenshiSkillHeavenEarthPress + SkillAirborneStrong: {
         attack_state.skill_index = 6;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_flag_0 = 1;
-        if (current_action == 547 || current_action == 548) {
+        if (current_action == TenshiSkillHeavenEarthPress + SkillAirborne ||
+            current_action == TenshiSkillHeavenEarthPress + SkillAirborneStrong) {
             float payload[3];
             payload[0] = 0;
             payload[1] = 0;
@@ -324,8 +326,8 @@ void Tenshi::finalize_action()
         return;
     }
 
-    case 560:
-    case 561:
+    case TenshiSkillHisouNoKen:
+    case TenshiSkillHisouNoKen + SkillStrong:
         attack_state.skill_index = 3;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
@@ -336,8 +338,8 @@ void Tenshi::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 565:
-    case 566:
+    case TenshiSkillScarletThoughtSword:
+    case TenshiSkillScarletThoughtSword + SkillStrong:
         attack_state.skill_index = 7;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 0;
@@ -353,32 +355,32 @@ void Tenshi::finalize_action()
         work_short_4 = 0;
         return;
 
-    case 600:
-    case 603:
-    case 606:
-    case 607:
-    case 657:
+    case TenshiSpellFujouDojouNoKen:
+    case TenshiSpellSenyuuKourakuNoKen:
+    case TenshiSpellMunenMusou:
+    case TenshiSpellScarletWeatherRhapsody:
+    case TenshiSpellScarletWeatherRhapsody + SpellAirborne:
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
         return;
 
-    case 601:
-    case 604:
+    case TenshiSpellHisouHiHisouNoKen:
+    case TenshiSpellTenkeiKishouNoKen:
         zero_velocity_acceleration();
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
         return;
 
-    case 602:
+    case TenshiSpellTendouZehiNoKen:
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         carry_dash_momentum = 0;
         return;
 
-    case 605:
+    case TenshiSpellKanameishiPress:
         zero_velocity_acceleration();
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
@@ -386,10 +388,10 @@ void Tenshi::finalize_action()
         work_short_0 = 0;
         return;
 
-    case 700:
+    case FighterStoryIdle:
         return;
 
-    case 720: {
+    case TenshiMotherEarthPattern: {
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         zero_velocity_acceleration();
@@ -414,7 +416,7 @@ void Tenshi::finalize_action()
         work_float_0 = 0;
         return;
 
-    case 731:
+    case TenshiEarthCalmingStonePattern:
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
@@ -422,7 +424,7 @@ void Tenshi::finalize_action()
         work_short_4 = 0;
         return;
 
-    case 740:
+    case TenshiWorldOverlookPattern:
     case 741:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
@@ -457,7 +459,7 @@ void Tenshi::finalize_action()
         work_short_0 = 0;
         return;
 
-    case 795:
+    case FighterStoryEntranceLeap:
     case 797:
     case 798:
         work_short_0 = 0;

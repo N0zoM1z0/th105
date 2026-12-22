@@ -3,6 +3,7 @@
 
 #include "battle/BattleCamera.hpp"
 #include "characters/Character.hpp"
+#include "characters/FighterCommandBits.hpp"
 
 namespace th105 {
 
@@ -17,7 +18,7 @@ unsigned char Character::resolve_stage_surface_landing_transition()
         return 0;
 
     if (static_cast<double>(position_y) - stage_surface_height_at_x(fighter) <= 5.0
-        || current_action == 98 || current_action == 99) {
+        || current_action == FighterKnockedDown || current_action == FighterDefeated) {
         position_y = stage_surface_height_at_x(fighter);
         return 0;
     }
@@ -32,10 +33,10 @@ unsigned char Character::resolve_stage_surface_landing_transition()
         return 1;
     }
 
-    if (current_action >= 700 && current_action <= 799) {
+    if (current_action >= FighterStoryIdle && current_action <= FighterStoryReturnLeft) {
         rotation_z = 0.0f;
         acceleration_y = 0.5f;
-        set_action(704);
+        set_action(FighterStoryFall);
         rotation_z = 0.0f;
         velocity_y = 0.0f;
         acceleration_y = 0.5f;

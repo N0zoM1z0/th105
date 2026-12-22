@@ -1,6 +1,7 @@
 #include "battle/collision/Collision.hpp"
 #include "characters/Character.hpp"
 #include <deque>
+#include "characters/FighterCommandBits.hpp"
 
 namespace th105 {
 
@@ -64,9 +65,9 @@ void Character::update_scripted_input_state()
         break;
     }
     switch(g_battle_difficulty) {
-    case 0: if (static_cast<unsigned>(selector_random_roll(100)) >= 90) return; break;
-    case 1: if (static_cast<unsigned>(selector_random_roll(100)) >= 50) return; break;
-    case 2: if (static_cast<unsigned>(selector_random_roll(100)) >= 25) return; break;
+    case DifficultyEasy: if (static_cast<unsigned>(selector_random_roll(100)) >= 90) return; break;
+    case DifficultyNormal: if (static_cast<unsigned>(selector_random_roll(100)) >= 50) return; break;
+    case DifficultyHard: if (static_cast<unsigned>(selector_random_roll(100)) >= 25) return; break;
     default: return;
     }
     released_a=0;input_a=0;

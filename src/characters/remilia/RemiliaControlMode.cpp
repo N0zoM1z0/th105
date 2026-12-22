@@ -2,6 +2,7 @@
 #include "battle/collision/Collision.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/remilia/RemiliaActions.hpp"
 
 using namespace th105;
 
@@ -40,19 +41,17 @@ void Remilia::update_control_mode()
     if (hand_count >= 1) {
         const short record_id = (&hand[0])->record_id;
         switch (record_id) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
+        case RemiliaStoryMiserableFate + DifficultyEasy: case RemiliaStoryMiserableFate + DifficultyNormal:
+        case RemiliaStoryMiserableFate + DifficultyHard: case RemiliaStoryMiserableFate + DifficultyLunatic:
             if (control_phase == 0) {
-                if (current_action == 700 || current_action == FighterStand) {
-                    set_action(770);
+                if (current_action == FighterStoryIdle || current_action == FighterStand) {
+                    set_action(FighterStorySpellDeclare);
                     control_phase = 1;
                     break;
                 }
             }
             if (control_phase == 1 && attack_state.opponent->attack_state.health > 0) {
-                if (current_action == 700 || current_action == FighterStand) {
+                if (current_action == FighterStoryIdle || current_action == FighterStand) {
                     face_opponent_and_flip_horizontal_velocity();
                     policy_x = static_cast<float>(
                         15.0 - static_cast<float>(
@@ -61,7 +60,7 @@ void Remilia::update_control_mode()
                         static_cast<float>(
                             static_cast<unsigned int>(selector_random_roll(4))) + 15.0);
                     policy_scale = 0.75f;
-                    set_action(701);
+                    set_action(FighterStoryJump);
                     control_phase = 2;
                     break;
                 }
@@ -71,35 +70,33 @@ void Remilia::update_control_mode()
                     control_phase = 1;
                     break;
                 }
-                if (current_action == 700 || current_action == FighterStand) {
+                if (current_action == FighterStoryIdle || current_action == FighterStand) {
                     face_opponent_and_flip_horizontal_velocity();
-                    set_action(710);
+                    set_action(RemiliaMiserableFatePattern);
                     control_phase = 1;
                 }
             }
             break;
 
-        case 4:
-        case 5:
-        case 6:
-        case 7:
+        case RemiliaStoryBombardNight + DifficultyEasy: case RemiliaStoryBombardNight + DifficultyNormal:
+        case RemiliaStoryBombardNight + DifficultyHard: case RemiliaStoryBombardNight + DifficultyLunatic:
             if (control_phase == 0) {
-                if (current_action == 700 || current_action == FighterStand) {
-                    set_action(770);
+                if (current_action == FighterStoryIdle || current_action == FighterStand) {
+                    set_action(FighterStorySpellDeclare);
                     control_phase = 1;
                     break;
                 }
             }
             if (control_phase == 1) {
-                if (current_action == 700 || current_action == FighterStand) {
+                if (current_action == FighterStoryIdle || current_action == FighterStand) {
                     face_opponent_and_flip_horizontal_velocity();
-                    set_action(720);
+                    set_action(RemiliaBombardNightPatternA);
                     control_phase = 3;
                     break;
                 }
             }
             if (control_phase == 2 && attack_state.opponent->attack_state.health > 0) {
-                if (current_action == 700 || current_action == FighterStand) {
+                if (current_action == FighterStoryIdle || current_action == FighterStand) {
                     face_opponent_and_flip_horizontal_velocity();
                     policy_x = static_cast<float>(
                         15.0 - static_cast<float>(
@@ -108,63 +105,59 @@ void Remilia::update_control_mode()
                         static_cast<float>(
                             static_cast<unsigned int>(selector_random_roll(4))) + 15.0);
                     policy_scale = 0.75f;
-                    set_action(701);
+                    set_action(FighterStoryJump);
                     control_phase = 3;
                     break;
                 }
             }
             if (control_phase == 3) {
-                if (current_action == 700 || current_action == FighterStand) {
+                if (current_action == FighterStoryIdle || current_action == FighterStand) {
                     face_opponent_and_flip_horizontal_velocity();
-                    set_action(721);
+                    set_action(RemiliaBombardNightPatternB);
                     control_phase = 1;
                 }
             }
             break;
 
-        case 8:
-        case 9:
-        case 10:
-        case 11:
+        case RemiliaStoryVampireSwoop + DifficultyEasy: case RemiliaStoryVampireSwoop + DifficultyNormal:
+        case RemiliaStoryVampireSwoop + DifficultyHard: case RemiliaStoryVampireSwoop + DifficultyLunatic:
             if (control_phase == 0) {
-                if (current_action == 700 || current_action == FighterStand) {
-                    set_action(770);
+                if (current_action == FighterStoryIdle || current_action == FighterStand) {
+                    set_action(FighterStorySpellDeclare);
                     control_phase = 1;
                     break;
                 }
             }
             if (control_phase == 1) {
                 face_opponent_and_flip_horizontal_velocity();
-                if (current_action == 700 || current_action == FighterStand) {
+                if (current_action == FighterStoryIdle || current_action == FighterStand) {
                     control_phase = 1;
                     if (static_cast<unsigned int>(selector_random_roll(100)) <= 50)
-                        set_action(731);
+                        set_action(RemiliaVampireSwoopPatternB);
                     else
-                        set_action(730);
+                        set_action(RemiliaVampireSwoopPatternA);
                 }
             }
             break;
 
-        case 248:
-        case 249:
-        case 250:
-        case 251:
-        case 252:
-        case 253:
-        case 254:
-        case 255:
-            if (current_action == 700)
+        case StoryNoSpellFirst + DifficultyEasy:
+        case StoryNoSpellFirst + DifficultyNormal:
+        case StoryNoSpellFirst + DifficultyHard:
+        case StoryNoSpellFirst + DifficultyLunatic:
+        case StoryNoSpellSecond + DifficultyEasy:
+        case StoryNoSpellSecond + DifficultyNormal:
+        case StoryNoSpellSecond + DifficultyHard:
+        case StoryNoSpellSecond + DifficultyLunatic:
+            if (current_action == FighterStoryIdle)
                 set_action(FighterStand);
             update_cpu_action_policy();
             break;
 
-        case 12:
-        case 13:
-        case 14:
-        case 15:
+        case RemiliaStoryRemiliaStalker + DifficultyEasy: case RemiliaStoryRemiliaStalker + DifficultyNormal:
+        case RemiliaStoryRemiliaStalker + DifficultyHard: case RemiliaStoryRemiliaStalker + DifficultyLunatic:
             if (control_phase == 0 &&
-                (current_action == 700 || current_action == FighterStand)) {
-                set_action(740);
+                (current_action == FighterStoryIdle || current_action == FighterStand)) {
+                set_action(RemiliaRemiliaStalkerPattern);
                 control_phase = 1;
             }
             break;

@@ -34,6 +34,24 @@ enum FighterGroundDashAction {
     FighterGroundDashForwardBrake = 204
 };
 
+// Lying down after a knockdown, then getting up with or without a roll.
+enum FighterDownAction {
+    FighterKnockedDown = 98,
+    FighterDefeated = 99,
+    FighterGetUpForward = 197,
+    FighterGetUpBack = 198,
+    FighterGetUp = 199
+};
+
+enum FighterHighJumpAction {
+    FighterHighJumpNeutral = 208,
+    FighterHighJumpForward = 209,
+    FighterHighJumpBack = 210,
+    FighterDashHighJump = 211,
+    FighterDashHighJumpForward = 212,
+    FighterFlightLanding = 215
+};
+
 enum FighterAirMovementAction {
     FighterAirDashForward = 202,
     FighterAirDashBack = 203,
@@ -50,6 +68,88 @@ enum FighterBorderEscapeAction {
     FighterGroundBorderEscapeBack = 224,
     FighterAirBorderEscapeBack = 225,
     FighterAirBorderEscapeForward = 226
+};
+
+// Normal attacks in numpad notation: A is melee, B and C are the shots.
+enum FighterNormalAttack {
+    FighterAttackA = 300,
+    FighterAttackFarA = 301,
+    FighterAttack6A = 302,
+    FighterAttack2A = 303,
+    FighterAttack3A = 304,
+    FighterDashAttackA = 305,
+    FighterAirAttackA = 306,
+    FighterAirAttack6A = 307,
+    FighterAirAttack2A = 308,
+    FighterAirAttack8A = 309,
+    FighterAttackAA = 320,
+    FighterAttackAAA = 321,
+    FighterAttackAAAA = 322,
+    FighterShotB = 400,
+    FighterShot6B = 401,
+    FighterShot2B = 402,
+    FighterAirShotB = 404,
+    FighterAirShot6B = 405,
+    FighterAirShot2B = 406,
+    FighterShot4B = 407,
+    FighterDashShotB = 408,
+    FighterAirShot4B = 409,
+    FighterShotC = 410,
+    FighterShot6C = 411,
+    FighterShot2C = 412,
+    FighterAirShotC = 414,
+    FighterAirShot6C = 415,
+    FighterAirShot2C = 416,
+    FighterDashShotC = 418
+};
+
+// A skill action adds one of these to its variant's base number.
+enum FighterSkillForm {
+    SkillStrong = 1,
+    SkillAirborne = 2,
+    SkillAirborneStrong = 3
+};
+
+// Each command slot spans 20 skill actions.
+enum FighterSkillSlotRange {
+    FighterSkillSlot2First = 520,
+    FighterSkillSlot3First = 540,
+    FighterSkillSlot4First = 560,
+    FighterSkillSlot5First = 580,
+    FighterSkillSlot6First = 600
+};
+
+enum { SpellAirborne = 50 };
+
+// Story-mode opponents move with these actions.
+enum FighterStoryCommonAction {
+    FighterStoryIdle = 700,
+    FighterStoryJump = 701,
+    FighterStoryFall = 704,
+    FighterStoryWalkForward = 705,
+    FighterStoryWalkBackward = 706,
+    FighterStoryDashForward = 707,
+    FighterStoryDashBack = 708,
+    FighterStoryLand = 709,
+    FighterStorySpellDeclare = 770,
+    FighterStoryExitPose = 789,
+    FighterStoryHighLeap = 790,
+    FighterStoryEntranceLeap = 795,
+    FighterStoryReturnRight = 796,
+    FighterStoryReturnLeft = 799
+};
+
+enum BattleDifficulty {
+    DifficultyEasy,
+    DifficultyNormal,
+    DifficultyHard,
+    DifficultyLunatic
+};
+
+// Story records that run no spell pattern, one per difficulty.
+enum StoryNoSpellRecord {
+    StoryNoSpellFirst = 248,
+    StoryNoSpellSecond = 252
 };
 
 // Character::secondary_command_flags. Each motion has four consecutive

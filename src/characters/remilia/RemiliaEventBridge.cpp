@@ -3,6 +3,7 @@
 #include "battle/BattleCamera.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/remilia/RemiliaActions.hpp"
 
 using namespace th105;
 
@@ -55,7 +56,7 @@ unsigned char Remilia::handle_character_event(int event_code)
         return false;
 
     case 6:
-        set_action(790);
+        set_action(FighterStoryHighLeap);
         select_sequence(2);
         position_x = 480.0f;
         position_y = 800.0f;
@@ -109,7 +110,7 @@ unsigned char Remilia::handle_character_event(int event_code)
     case 102:
     case 106:
     case 111:
-        return current_action != 700;
+        return current_action != FighterStoryIdle;
 
     case 103:
         announce_weather(WEATHER_HEAVY_FOG);
@@ -124,12 +125,12 @@ unsigned char Remilia::handle_character_event(int event_code)
         position_x = other->position_x +
             250 * static_cast<signed char>(other->facing);
         facing = static_cast<signed char>(-other->facing);
-        set_action(795);
+        set_action(FighterStoryEntranceLeap);
         return false;
     }
 
     case 110:
-        set_action(796);
+        set_action(FighterStoryReturnRight);
         return false;
 
     case 113:

@@ -1,6 +1,7 @@
 #include "characters/komachi/KomachiObjectActionEntry.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/komachi/KomachiActions.hpp"
 
 using namespace th105;
 
@@ -401,9 +402,9 @@ void KomachiObject::finalize_action() {
             payload[2] = 3;
             SPAWN(902);
             switch (g_battle_difficulty) {
-            case 2: case 3: work_short_0 = 480; break;
-            case 1: work_short_0 = 300; break;
-            case 0: work_short_0 = 240; break;
+            case DifficultyHard: case DifficultyLunatic: work_short_0 = 480; break;
+            case DifficultyNormal: work_short_0 = 300; break;
+            case DifficultyEasy: work_short_0 = 240; break;
             }
         }
         if (sequence_index == 1) {

@@ -3,6 +3,7 @@
 #include "characters/patchouli/PatchouliObjectUpdate.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/patchouli/PatchouliActions.hpp"
 
 using namespace th105;
 
@@ -657,8 +658,8 @@ void PatchouliObject::update_action()
                     attack_state.collision_result = 0;
                 }
                 if (sequence_time > 10 * (owner_character->skill_levels[1] + 5) ||
-                    ((owner_character->current_action == 520 ||
-                      owner_character->current_action == 521) &&
+                    ((owner_character->current_action == PatchouliSkillWinterElement ||
+                      owner_character->current_action == PatchouliSkillWinterElement + SkillStrong) &&
                      owner_character->sequence_index == 0 && owner_character->frame_index == 0)) {
                     next_sequence_block();
                     attack_state.remaining_hits = 0;
@@ -1146,7 +1147,7 @@ void PatchouliObject::update_action()
                             packet, 3);
                     }
                     short action = owner_character->current_action;
-                    if (action == 545 || action == 546) {
+                    if (action == PatchouliSkillFlashOfSpring || action == PatchouliSkillFlashOfSpring + SkillStrong) {
                         if (owner_character->sequence_index == 3) {
                             float packet[3] = {
                                 0.2f, 0.0f, 4.0f
@@ -1467,7 +1468,10 @@ void PatchouliObject::update_action()
                 {
                     if (emit_repeated_effects_for_owner_state(0, 0, 0)) work_short_0 = 2;
                     short action = owner_character->current_action;
-                    if ((action != 560 && action != 561) || owner_character->work_short_0 == 2) work_short_0 = 2;
+                    if ((action != PatchouliSkillAutumnEdge &&
+                         action != PatchouliSkillAutumnEdge + SkillStrong) ||
+                        owner_character->work_short_0 == 2)
+                        work_short_0 = 2;
                     if (work_short_0 <= 1) {
                         position_x = owner_character->position_x+work_float_0;
                         position_y = owner_character->position_y+work_float_1;
@@ -1514,7 +1518,7 @@ void PatchouliObject::update_action()
                         return;
                     }
                     short action = owner_character->current_action;
-                    if (action == 560 || action == 561) {
+                    if (action == PatchouliSkillAutumnEdge || action == PatchouliSkillAutumnEdge + SkillStrong) {
                         if (owner_character->work_short_0 == 2) {
                             float packet[3] = {
                                 spawn_params[0], 0.0f, 1.0f
@@ -2061,8 +2065,8 @@ void PatchouliObject::update_action()
                 case 0:
                     {
                         short action = owner_character->current_action;
-                        if ((action != 301 && action != FIGHTER_USE_GUARD_REVERSAL_CARD &&
-                             action != 418) ||
+                        if ((action != FighterAttackFarA && action != FIGHTER_USE_GUARD_REVERSAL_CARD &&
+                             action != FighterDashShotC) ||
                             owner_character->sequence_index != 0 ||
                             owner_character->frame_index < 1) {
                             retire();
@@ -2074,7 +2078,7 @@ void PatchouliObject::update_action()
                     }
                 case 1:
                     {
-                    if (owner_character->current_action != 301 ||
+                    if (owner_character->current_action != FighterAttackFarA ||
                         owner_character->sequence_index != 1 || owner_character->frame_index < 1) {
                         retire();
                         return;
@@ -2085,7 +2089,7 @@ void PatchouliObject::update_action()
                     }
                 case 5:
                     {
-                    if (owner_character->current_action != 307 ||
+                    if (owner_character->current_action != FighterAirAttack6A ||
                         owner_character->frame_index < 5 || owner_character->frame_index > 12) {
                         retire();
                         return;
@@ -2111,11 +2115,11 @@ void PatchouliObject::update_action()
                     {
                         work_short_0 = 1;
                         short action = owner_character->current_action;
-                        if (action == 305 && owner_character->frame_index >= 5 && owner_character->frame_index <= 12) {
+                        if (action == FighterDashAttackA && owner_character->frame_index >= 5 && owner_character->frame_index <= 12) {
                             facing = owner_character->facing;
                             position_x = static_cast<float>(static_cast<double>(110*facing)+owner_character->position_x);
                             position_y = static_cast<float>(owner_character->position_y+86.0);
-                        } else if (action == 306 && owner_character->frame_index >= 2 && owner_character->frame_index <= 8) {
+                        } else if (action == FighterAirAttackA && owner_character->frame_index >= 2 && owner_character->frame_index <= 8) {
                             facing = owner_character->facing;
                             position_x = static_cast<float>(static_cast<double>(63*facing)+owner_character->position_x);
                             position_y = static_cast<float>(owner_character->position_y+53.0);
@@ -2127,7 +2131,7 @@ void PatchouliObject::update_action()
                     }
                 case 7:
                     {
-                        if (owner_character->current_action != 308) {
+                        if (owner_character->current_action != FighterAirAttack2A) {
                             retire();
                             return;
                         }
@@ -2151,7 +2155,7 @@ void PatchouliObject::update_action()
                     }
                 case 8:
                     {
-                    if (owner_character->current_action != 408 ||
+                    if (owner_character->current_action != FighterDashShotB ||
                         owner_character->frame_index < 4 || owner_character->frame_index > 12) {
                         retire();
                         return;
@@ -2171,7 +2175,7 @@ void PatchouliObject::update_action()
                     }
                 case 9:
                     {
-                    if (owner_character->current_action != 320 ||
+                    if (owner_character->current_action != FighterAttackAA ||
                         owner_character->frame_index > 11 || owner_character->frame_index < 1) {
                         retire();
                         return;
@@ -2206,7 +2210,7 @@ void PatchouliObject::update_action()
                     break;
                 case 12:
                     {
-                        if (owner_character->current_action != 309) {
+                        if (owner_character->current_action != FighterAirAttack8A) {
                             retire();
                             return;
                         }
@@ -2272,7 +2276,7 @@ void PatchouliObject::update_action()
                 scale_y += static_cast<double>(0.1f);
                 if (scale_x > 2.0f) scale_x = 2.0f;
                 if (scale_y > 2.0f) scale_y = 2.0f;
-                if (owner_character->current_action != 600) {
+                if (owner_character->current_action != PatchouliSpellStElmoPillar) {
                     retire();
                     return;
                 }
@@ -2513,7 +2517,7 @@ void PatchouliObject::update_action()
                     scale_x += static_cast<double>(0.1f);
                     if (scale_x >= 1.0f) scale_x = 1.0f;
                     scale_y = scale_x;
-                    if (owner_character->current_action == 602 && owner_character->sequence_index == 1) {
+                    if (owner_character->current_action == PatchouliSpellElementalHarvester && owner_character->sequence_index == 1) {
                         position_x = owner_character->position_x;
                         position_y = static_cast<float>(owner_character->position_y+100.0);
                     } else work_short_0 = 1;
@@ -2533,7 +2537,7 @@ void PatchouliObject::update_action()
                     scale_x += static_cast<double>(0.1f);
                     if (scale_x >= 1.0f) scale_x = 1.0f;
                     scale_y = scale_x;
-                    if (owner_character->current_action == 602 && owner_character->sequence_index == 1) {
+                    if (owner_character->current_action == PatchouliSpellElementalHarvester && owner_character->sequence_index == 1) {
                         position_x = static_cast<float>(
                             lookup_orientation_cosine_quantized_abs(
                                 static_cast<float>(sequence_time * 6.0 - spawn_params[0])) *
@@ -2561,7 +2565,7 @@ void PatchouliObject::update_action()
                     scale_x += static_cast<double>(0.1f);
                     if (scale_x >= 1.0f) scale_x = 1.0f;
                     scale_y = scale_x;
-                    if (owner_character->current_action == 602 && owner_character->sequence_index == 1) {
+                    if (owner_character->current_action == PatchouliSpellElementalHarvester && owner_character->sequence_index == 1) {
                         position_x = static_cast<float>(
                             lookup_orientation_cosine_quantized_abs(
                                 static_cast<float>(-spawn_params[0] - sequence_time * 9.0)) *
@@ -2631,7 +2635,7 @@ void PatchouliObject::update_action()
                             packet, 3);
                     }
                     position_y += 0.5;
-                    if (owner_character->current_action != 603) {
+                    if (owner_character->current_action != PatchouliSpellRoyalFlare) {
                         retire();
                         return;
                     }
@@ -2708,7 +2712,7 @@ void PatchouliObject::update_action()
                         color_green = 196;
                         color_blue = 196;
                     }
-                    if (owner_character->current_action == 603 &&
+                    if (owner_character->current_action == PatchouliSpellRoyalFlare &&
                         owner_character->sequence_index == 1)
                         position_x =
                             static_cast<float>(static_cast<double>(20 * owner_character->facing) +
@@ -2857,7 +2861,7 @@ void PatchouliObject::update_action()
             case 0:
                 rotation_z -= 1.0;
                 if (work_short_0 == 0) {
-                    if (owner_character->current_action != 604 || owner_character->sequence_index >= 3) {
+                    if (owner_character->current_action != PatchouliSpellSilentSelene || owner_character->sequence_index >= 3) {
                         work_short_0 = 2;
                         return;
                     }
@@ -3217,11 +3221,21 @@ void PatchouliObject::update_action()
                             lookup_orientation_sine_quantized_abs(-spawn_params[0]) *
                                 spawn_params[1] * static_cast<double>(0.2f) +
                             (owner_character->position_y + 100.0));
-                        if ((sequence_index == 0 && owner_character->current_action >= FighterSkillActionFirst && owner_character->current_action <= 519)
-                            || (sequence_index == 1 && owner_character->current_action >= 520 && owner_character->current_action <= 539)
-                            || (sequence_index == 2 && owner_character->current_action >= 540 && owner_character->current_action <= 559)
-                            || (sequence_index == 3 && owner_character->current_action >= 560 && owner_character->current_action <= 579)
-                            || (sequence_index == 4 && owner_character->current_action >= 580 && owner_character->current_action <= FighterSkillActionLast)) {
+                        if ((sequence_index == 0 &&
+                             owner_character->current_action >= FighterSkillActionFirst &&
+                             owner_character->current_action <= FighterSkillSlot2First - 1) ||
+                            (sequence_index == 1 &&
+                             owner_character->current_action >= PatchouliSkillWinterElement &&
+                             owner_character->current_action <= FighterSkillSlot3First - 1) ||
+                            (sequence_index == 2 &&
+                             owner_character->current_action >= PatchouliSkillSpringWind &&
+                             owner_character->current_action <= FighterSkillSlot4First - 1) ||
+                            (sequence_index == 3 &&
+                             owner_character->current_action >= PatchouliSkillAutumnEdge &&
+                             owner_character->current_action <= FighterSkillSlot5First - 1) ||
+                            (sequence_index == 4 &&
+                             owner_character->current_action >= PatchouliSkillDoyouSpear &&
+                             owner_character->current_action <= FighterSkillActionLast)) {
                             float packet[3];
                             for (int count = 0;count < 8;++count) {
                                 packet[0] = RF(360);
@@ -3441,8 +3455,8 @@ void PatchouliObject::update_action()
                         return;
                     }
                     short action = owner_character->current_action;
-                    if (action < 600 || attack_state.opponent->current_action > FighterSpellActionLast ||
-                        (action == 606 && owner_character->sequence_index >= 1)) {
+                    if (action < PatchouliSpellStElmoPillar || attack_state.opponent->current_action > FighterSpellActionLast ||
+                        (action == PatchouliSpellJellyfishPrincess && owner_character->sequence_index >= 1)) {
                         if (frame_index == 0) {
                             scale_x += static_cast<double>(0.1f);
                             if (scale_x > 1.0f) scale_x = 1.0f;
@@ -3600,7 +3614,7 @@ void PatchouliObject::update_action()
                                 packet, 3);
                         }
                         switch (g_battle_difficulty) {
-                        case 3:
+                        case DifficultyLunatic:
                             for (float index = 0.0f;index < 4.0f;index += 1.0) {
                                 packet[0] = static_cast<float>(RF(360));
                                 packet[1] = static_cast<float>(static_cast<double>(RF(10))+5.0);
@@ -3618,7 +3632,7 @@ void PatchouliObject::update_action()
                                     packet, 3);
                             }
                             break;
-                        case 2:
+                        case DifficultyHard:
                             for (float index = 0.0f;index < 2.0f;index += 1.0) {
                                 packet[0] = static_cast<float>(RF(360));
                                 packet[1] = static_cast<float>(static_cast<double>(RF(5))+4.0);
@@ -3883,7 +3897,7 @@ void PatchouliObject::update_action()
                     ::Patchouli *owner = owner_character;
                     if (owner->attack_state.health <= 0 || work_short_1 >= 480 ||
                         (owner->current_action >= FighterSpellActionFirst && owner->current_action <= 699 &&
-                         (owner->current_action != 610 || owner->sequence_index == 0))) {
+                         (owner->current_action != PatchouliSpellPhotosynthesis || owner->sequence_index == 0))) {
                         work_short_0 = 2;
                         return;
                     }
@@ -3939,7 +3953,7 @@ void PatchouliObject::update_action()
         }
     case 890:
         {
-            if (owner_character->current_action != 600) {
+            if (owner_character->current_action != PatchouliSpellStElmoPillar) {
                 retire();
                 return;
             }
@@ -4209,19 +4223,19 @@ void PatchouliObject::update_action()
                         int count;
                         float threshold;
                         switch (g_battle_difficulty) {
-                        case 3:
+                        case DifficultyLunatic:
                             count = 6;
                             threshold = -4000.0f;
                             break;
-                        case 2:
+                        case DifficultyHard:
                             count = 4;
                             threshold = -2750.0f;
                             break;
-                        case 1:
+                        case DifficultyNormal:
                             count = 2;
                             threshold = -1200.0f;
                             break;
-                        case 0:
+                        case DifficultyEasy:
                             count = 1;
                             threshold = -600.0f;
                             break;
@@ -4342,7 +4356,7 @@ void PatchouliObject::update_action()
                                 packet, 3);
                         }
                         switch (g_battle_difficulty) {
-                        case 3:
+                        case DifficultyLunatic:
                             for (float index = 0.0f;index < 4.0f;index += 1.0) {
                                 packet[0] = static_cast<float>(RF(360));
                                 packet[1] = static_cast<float>(static_cast<double>(RF(10))+5.0);
@@ -4360,7 +4374,7 @@ void PatchouliObject::update_action()
                                     packet, 3);
                             }
                             break;
-                        case 2:
+                        case DifficultyHard:
                             for (float index = 0.0f;index < 2.0f;index += 1.0) {
                                 packet[0] = static_cast<float>(RF(360));
                                 packet[1] = static_cast<float>(static_cast<double>(RF(5))+4.0);
@@ -4524,19 +4538,19 @@ void PatchouliObject::update_action()
                             packet, 3);
                         float count, speed;
                         switch (g_battle_difficulty) {
-                        case 3:
+                        case DifficultyLunatic:
                             count = 4.0f;
                             speed = 15.0f;
                             break;
-                        case 2:
+                        case DifficultyHard:
                             count = 4.0f;
                             speed = 12.0f;
                             break;
-                        case 1:
+                        case DifficultyNormal:
                             count = 4.0f;
                             speed = 9.0f;
                             break;
-                        case 0:
+                        case DifficultyEasy:
                             count = 4.0f;
                             speed = 6.0f;
                             break;
@@ -4575,19 +4589,19 @@ void PatchouliObject::update_action()
                             packet, 3);
                         float count, speed;
                         switch (g_battle_difficulty) {
-                        case 3:
+                        case DifficultyLunatic:
                             count = 4.0f;
                             speed = 15.0f;
                             break;
-                        case 2:
+                        case DifficultyHard:
                             count = 4.0f;
                             speed = 12.0f;
                             break;
-                        case 1:
+                        case DifficultyNormal:
                             count = 4.0f;
                             speed = 9.0f;
                             break;
-                        case 0:
+                        case DifficultyEasy:
                             count = 4.0f;
                             speed = 6.0f;
                             break;
@@ -4763,7 +4777,7 @@ void PatchouliObject::update_action()
                         position_y = static_cast<float>(owner_character->position_y+94.0);
                     }
                 }
-                if (owner_character->current_action == 158) {
+                if (owner_character->current_action == FighterAirGuard) {
                     position_x = static_cast<float>(static_cast<double>(57*facing)+owner_character->position_x);
                     position_y = static_cast<float>(owner_character->position_y+100.0);
                 }

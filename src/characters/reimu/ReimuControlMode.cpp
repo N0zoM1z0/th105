@@ -2,11 +2,12 @@
 #include "battle/spell/SpellRuntime.hpp"
 #include <deque>
 #include "characters/RosterFighters.hpp"
+#include "characters/reimu/ReimuActions.hpp"
 
 using namespace th105;
 namespace th105 {
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
-#define READY (current_action==700 || current_action==0)
+#define READY (current_action==FighterStoryIdle || current_action==FighterStand)
 } // namespace th105
 
 void Reimu::update_control_mode()
@@ -21,13 +22,14 @@ void Reimu::update_control_mode()
     if (current_action<=FighterGuardOrRecoveryEnd - 1) { control_step=0; cpu_combo_roll=0; }
     if (hand_count<1) return;
     switch (hand[0].record_id) {
-    case 0: case 1: case 2: case 3:
-        if (control_phase==0 && READY) { set_action(770); control_phase=1; return; }
+    case ReimuStoryYakuyokeKigan + DifficultyEasy: case ReimuStoryYakuyokeKigan + DifficultyNormal:
+    case ReimuStoryYakuyokeKigan + DifficultyHard: case ReimuStoryYakuyokeKigan + DifficultyLunatic:
+        if (control_phase==0 && READY) { set_action(FighterStorySpellDeclare); control_phase=1; return; }
         if (control_phase==1 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
             policy_x=static_cast<float>(R(6))+3.0;
             policy_y=static_cast<float>(R(3))+10.0;
-            policy_scale=0.2f; set_action(701); control_phase=2; return;
+            policy_scale=0.2f; set_action(FighterStoryJump); control_phase=2; return;
         }
         if (control_phase==2) {
             if (attack_state.opponent->attack_state.health>0) {
@@ -35,7 +37,7 @@ void Reimu::update_control_mode()
                     face_opponent_and_flip_horizontal_velocity();
                     policy_x=5.0-static_cast<float>(R(10));
                     policy_y=static_cast<float>(R(4))+13.0;
-                    policy_scale=0.5f; set_action(710); control_phase=3; return;
+                    policy_scale=0.5f; set_action(ReimuYakuyokeKiganPatternA); control_phase=3; return;
                 }
             } else control_phase=1;
         }
@@ -45,7 +47,7 @@ void Reimu::update_control_mode()
                     face_opponent_and_flip_horizontal_velocity();
                     policy_x=10.0-static_cast<float>(R(20));
                     policy_y=static_cast<float>(R(4))+13.0;
-                    policy_scale=0.5f; set_action(710); control_phase=4; return;
+                    policy_scale=0.5f; set_action(ReimuYakuyokeKiganPatternA); control_phase=4; return;
                 }
             } else control_phase=1;
         }
@@ -55,40 +57,46 @@ void Reimu::update_control_mode()
                     face_opponent_and_flip_horizontal_velocity();
                     policy_x=2.0-static_cast<float>(R(4));
                     policy_y=static_cast<float>(R(4))+22.0;
-                    policy_scale=0.5f; set_action(711); control_phase=1;
+                    policy_scale=0.5f; set_action(ReimuYakuyokeKiganPatternB); control_phase=1;
                 }
             } else control_phase=1;
         }
         return;
-    case 4: case 5: case 6: case 7:
-        if (control_phase==0 && READY) { set_action(770); control_phase=1; return; }
+    case ReimuStoryOdoruOnmyouDama + DifficultyEasy: case ReimuStoryOdoruOnmyouDama + DifficultyNormal:
+    case ReimuStoryOdoruOnmyouDama + DifficultyHard: case ReimuStoryOdoruOnmyouDama + DifficultyLunatic:
+        if (control_phase==0 && READY) { set_action(FighterStorySpellDeclare); control_phase=1; return; }
         if (control_phase==1 && READY) {
-            face_opponent_and_flip_horizontal_velocity(); set_action(720); control_phase=1;
+            face_opponent_and_flip_horizontal_velocity(); set_action(ReimuOdoruOnmyouDamaPattern); control_phase=1;
         }
         return;
-    case 8: case 9: case 10: case 11:
-        if (control_phase==0 && READY) { set_action(770); control_phase=1; return; }
+    case ReimuStoryNijuuDaiKekkai + DifficultyEasy: case ReimuStoryNijuuDaiKekkai + DifficultyNormal:
+    case ReimuStoryNijuuDaiKekkai + DifficultyHard: case ReimuStoryNijuuDaiKekkai + DifficultyLunatic:
+        if (control_phase==0 && READY) { set_action(FighterStorySpellDeclare); control_phase=1; return; }
         if (control_phase==1) {
             facing=-1;
             if (READY) { control_phase=1; set_action(CAST_STORY_BOUNDARY_PATTERN); }
         }
         return;
-    case 12: case 13: case 14: case 15:
-        if (control_phase==0 && READY) { set_action(770); control_phase=1; return; }
-        if (control_phase==1 && READY) { control_phase=2; set_action(740); return; }
+    case ReimuStoryShinreiHouju + DifficultyEasy: case ReimuStoryShinreiHouju + DifficultyNormal:
+    case ReimuStoryShinreiHouju + DifficultyHard: case ReimuStoryShinreiHouju + DifficultyLunatic:
+        if (control_phase==0 && READY) { set_action(FighterStorySpellDeclare); control_phase=1; return; }
+        if (control_phase==1 && READY) { control_phase=2; set_action(ReimuShinreiHoujuPattern); return; }
         if (control_phase==2 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
             policy_x=((attack_state.opponent->position_x-position_x)/56.0)*static_cast<float>(facing);
-            policy_y=14.0f; policy_scale=0.5f; set_action(701); control_phase=1;
+            policy_y=14.0f; policy_scale=0.5f; set_action(FighterStoryJump); control_phase=1;
         }
         return;
-    case 248: case 249: case 250: case 251:
-    case 252: case 253: case 254: case 255:
-        if (current_action==700) set_action(FighterStand);
+    case StoryNoSpellFirst + DifficultyEasy: case StoryNoSpellFirst + DifficultyNormal:
+    case StoryNoSpellFirst + DifficultyHard: case StoryNoSpellFirst + DifficultyLunatic:
+    case StoryNoSpellSecond + DifficultyEasy: case StoryNoSpellSecond + DifficultyNormal:
+    case StoryNoSpellSecond + DifficultyHard: case StoryNoSpellSecond + DifficultyLunatic:
+        if (current_action==FighterStoryIdle) set_action(FighterStand);
         update_cpu_action_policy(); return;
-    case 16: case 17: case 18: case 19:
-        if (control_phase==0 && READY) { set_action(760); control_phase=1; return; }
-        if (control_phase==1 && READY) { set_action(760); return; }
+    case ReimuStoryKyoukaiMiko + DifficultyEasy: case ReimuStoryKyoukaiMiko + DifficultyNormal:
+    case ReimuStoryKyoukaiMiko + DifficultyHard: case ReimuStoryKyoukaiMiko + DifficultyLunatic:
+        if (control_phase==0 && READY) { set_action(ReimuKyoukaiMikoPattern); control_phase=1; return; }
+        if (control_phase==1 && READY) { set_action(ReimuKyoukaiMikoPattern); return; }
         return;
     }
 }

@@ -1,0 +1,66 @@
+#pragma once
+
+#include "characters/FighterCommandBits.hpp"
+
+namespace th105 {
+
+// Names follow data/csv/remilia/spellcard.csv and storyspell.csv; docs/ACTION_IDS.md
+// lists the Japanese originals.
+
+// Skill action = 500 + 20 * slot + 5 * variant, plus a FighterSkillForm.
+// Skill card 100 + 4 * variant + slot selects the variant.
+enum RemiliaSkillAction {
+    RemiliaSkillDemonLordWalk = 500, // 236
+    RemiliaSkillVampireClaw = 505, // 236
+    RemiliaSkillServantFlier = 520, // 214
+    RemiliaSkillChainGang = 525, // 214
+    RemiliaSkillDemonsDinnerFork = 530, // 214
+    RemiliaSkillDemonLordCradle = 540, // 623
+    RemiliaSkillRocketKickUp = 545, // 623
+    RemiliaSkillDemonLordArrow = 560, // 2N2
+    RemiliaSkillSealingFear = 565 // 2N2
+};
+
+// Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
+enum RemiliaSpellAction {
+    RemiliaSpellRedNightlessCastle = 600,
+    RemiliaSpellHeartBreak = 601,
+    RemiliaSpellDemonKingCradle = 602,
+    RemiliaSpellScarletDevil = 603,
+    RemiliaSpellSpearTheGungnir = 604,
+    RemiliaSpellDraculaCradle = 605,
+    RemiliaSpellBadLadyScramble = 606,
+    RemiliaSpellMiserableFate = 607
+};
+
+// Hand record ids of the spell cards.
+enum RemiliaSpellCard {
+    RemiliaCardRedNightlessCastle = 200,
+    RemiliaCardHeartBreak = 201,
+    RemiliaCardDemonKingCradle = 202,
+    RemiliaCardScarletDevil = 203,
+    RemiliaCardSpearTheGungnir = 204,
+    RemiliaCardDraculaCradle = 205,
+    RemiliaCardBadLadyScramble = 206,
+    RemiliaCardMiserableFate = 207
+};
+
+// Story records are the spell id plus a BattleDifficulty.
+enum RemiliaStorySpell {
+    RemiliaStoryMiserableFate = 0,
+    RemiliaStoryBombardNight = 4,
+    RemiliaStoryVampireSwoop = 8,
+    RemiliaStoryRemiliaStalker = 12
+};
+
+// Actions the story controller selects for each story spell.
+enum RemiliaStoryAction {
+    RemiliaMiserableFatePattern = 710,
+    RemiliaBombardNightPatternA = 720,
+    RemiliaBombardNightPatternB = 721,
+    RemiliaVampireSwoopPatternA = 730,
+    RemiliaVampireSwoopPatternB = 731,
+    RemiliaRemiliaStalkerPattern = 740
+};
+
+} // namespace th105

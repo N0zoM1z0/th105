@@ -5,6 +5,7 @@
 #include "battle/collision/Collision.hpp"
 #include <cmath>
 #include "characters/RosterFighters.hpp"
+#include "characters/reimu/ReimuActions.hpp"
 
 using namespace th105;
 namespace th105 {
@@ -13,7 +14,9 @@ namespace th105 {
     ((current_action > FighterHitCancelOnlyFirst - 1 && static_cast<int>(attack_state.collision_result) != 0 &&        \
       static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact) || \
      current_action < FighterHitCancelOnlyFirst)
-#define SKILL_CANCEL_AVAILABLE(cancel_blocked) (current_action >= FighterSkillActionFirst && current_action <= FighterSkillActionLast && (cancel_blocked) == 0)
+#define SKILL_CANCEL_AVAILABLE(cancel_blocked)                                                \
+    (current_action >= FighterSkillActionFirst && current_action <= FighterSkillActionLast && \
+     (cancel_blocked) == 0)
 #define SKILL_ALLOWED(key, cancel_blocked) (window <= lookup_command_gate_value(key) || SKILL_CANCEL_AVAILABLE(cancel_blocked))
 #define INPUT_SNAPSHOT (previous_input)
 #define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
@@ -70,98 +73,126 @@ void Reimu::dispatch_input()
                 if (window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
                     reset_input_history(this);
                     switch (hand[0].record_id) {
-                    case 200: dispatch_spell_card_action(600, window); return;
-                    case 201: dispatch_spell_card_action(601, window); return;
-                    case 206: dispatch_spell_card_action(606, window); return;
-                    case 208: dispatch_spell_card_action(608, window); return;
-                    case 209: dispatch_spell_card_action(609, window); return;
-                    case 210: dispatch_spell_card_action(610, window); return;
-                    case 214: dispatch_spell_card_action(614, window); return;
-                    case 219: dispatch_spell_card_action(BEGIN_SEVEN_ORB_SPELL, window); return;
+                    case ReimuCardMusouMyouju: dispatch_spell_card_action(ReimuSpellMusouMyouju, window); return;
+                    case ReimuCardMusouFuuin: dispatch_spell_card_action(ReimuSpellMusouFuuin, window); return;
+                    case ReimuCardHappouKibakujin: dispatch_spell_card_action(ReimuSpellHappouKibakujin, window); return;
+                    case ReimuCardMeijuAntou: dispatch_spell_card_action(ReimuSpellMeijuAntou, window); return;
+                    case ReimuCardOnmyouHougyoku: dispatch_spell_card_action(ReimuSpellOnmyouHougyoku, window); return;
+                    case ReimuCardOnmyouKishinGyoku: dispatch_spell_card_action(ReimuSpellOnmyouKishinGyoku, window); return;
+                    case ReimuCardTenhaFuujinkyaku: dispatch_spell_card_action(ReimuSpellTenhaFuujinkyaku, window); return;
+                    case ReimuCardMusouTensei: dispatch_spell_card_action(BEGIN_SEVEN_ORB_SPELL, window); return;
                     }
                 }
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_421_C) {
-                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(550, skill_cancel_blocked_2)) START_SKILL(550, skill_cancel_blocked_2);
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(546, skill_cancel_blocked_2)) START_SKILL(546, skill_cancel_blocked_2);
-                    if (SKILL_ALLOWED(541, skill_cancel_blocked_2)) START_SKILL(541, skill_cancel_blocked_2);
+                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(ReimuSkillSetsunaAkuuketsu, skill_cancel_blocked_2))
+                        START_SKILL(ReimuSkillSetsunaAkuuketsu, skill_cancel_blocked_2);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(ReimuSkillFuumaAkuuketsu + SkillStrong, skill_cancel_blocked_2))
+                        START_SKILL(ReimuSkillFuumaAkuuketsu + SkillStrong, skill_cancel_blocked_2);
+                    if (SKILL_ALLOWED(ReimuSkillAkuuketsu + SkillStrong, skill_cancel_blocked_2))
+                        START_SKILL(ReimuSkillAkuuketsu + SkillStrong, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_421_B) {
-                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(550, skill_cancel_blocked_2)) START_SKILL(550, skill_cancel_blocked_2);
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(545, skill_cancel_blocked_2)) START_SKILL(545, skill_cancel_blocked_2);
-                    if (SKILL_ALLOWED(540, skill_cancel_blocked_2)) START_SKILL(540, skill_cancel_blocked_2);
+                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(ReimuSkillSetsunaAkuuketsu, skill_cancel_blocked_2))
+                        START_SKILL(ReimuSkillSetsunaAkuuketsu, skill_cancel_blocked_2);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(ReimuSkillFuumaAkuuketsu, skill_cancel_blocked_2))
+                        START_SKILL(ReimuSkillFuumaAkuuketsu, skill_cancel_blocked_2);
+                    if (SKILL_ALLOWED(ReimuSkillAkuuketsu, skill_cancel_blocked_2))
+                        START_SKILL(ReimuSkillAkuuketsu, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_623_C) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(566, skill_cancel_blocked_3)) START_SKILL(566, skill_cancel_blocked_3);
-                    if (SKILL_ALLOWED(561, skill_cancel_blocked_3)) START_SKILL(561, skill_cancel_blocked_3);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(ReimuSkillShouchiShoutenkyaku + SkillStrong, skill_cancel_blocked_3))
+                        START_SKILL(ReimuSkillShouchiShoutenkyaku + SkillStrong, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(ReimuSkillShoutenkyaku + SkillStrong, skill_cancel_blocked_3))
+                        START_SKILL(ReimuSkillShoutenkyaku + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(565, skill_cancel_blocked_3)) START_SKILL(565, skill_cancel_blocked_3);
-                    if (SKILL_ALLOWED(560, skill_cancel_blocked_3)) START_SKILL(560, skill_cancel_blocked_3);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(ReimuSkillShouchiShoutenkyaku, skill_cancel_blocked_3))
+                        START_SKILL(ReimuSkillShouchiShoutenkyaku, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(ReimuSkillShoutenkyaku, skill_cancel_blocked_3))
+                        START_SKILL(ReimuSkillShoutenkyaku, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(531, skill_cancel_blocked_1)) START_SKILL(531, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(526, skill_cancel_blocked_1)) START_SKILL(526, skill_cancel_blocked_1);
-                    if (SKILL_ALLOWED(521, skill_cancel_blocked_1)) START_SKILL(521, skill_cancel_blocked_1);
+                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(ReimuSkillJoochijin + SkillStrong, skill_cancel_blocked_1))
+                        START_SKILL(ReimuSkillJoochijin + SkillStrong, skill_cancel_blocked_1);
+                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(ReimuSkillKeibakujin + SkillStrong, skill_cancel_blocked_1))
+                        START_SKILL(ReimuSkillKeibakujin + SkillStrong, skill_cancel_blocked_1);
+                    if (SKILL_ALLOWED(ReimuSkillKeiseijin + SkillStrong, skill_cancel_blocked_1))
+                        START_SKILL(ReimuSkillKeiseijin + SkillStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(530, skill_cancel_blocked_1)) START_SKILL(530, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(525, skill_cancel_blocked_1)) START_SKILL(525, skill_cancel_blocked_1);
-                    if (SKILL_ALLOWED(520, skill_cancel_blocked_1)) START_SKILL(520, skill_cancel_blocked_1);
+                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(ReimuSkillJoochijin, skill_cancel_blocked_1))
+                        START_SKILL(ReimuSkillJoochijin, skill_cancel_blocked_1);
+                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(ReimuSkillKeibakujin, skill_cancel_blocked_1))
+                        START_SKILL(ReimuSkillKeibakujin, skill_cancel_blocked_1);
+                    if (SKILL_ALLOWED(ReimuSkillKeiseijin, skill_cancel_blocked_1))
+                        START_SKILL(ReimuSkillKeiseijin, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(511, skill_cancel_blocked_0)) START_SKILL(511, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(506, skill_cancel_blocked_0)) START_SKILL(506, skill_cancel_blocked_0);
-                    if (SKILL_ALLOWED(500, skill_cancel_blocked_0)) START_SKILL(501, skill_cancel_blocked_0);
+                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(ReimuSkillSpreadAmulet + SkillStrong, skill_cancel_blocked_0))
+                        START_SKILL(ReimuSkillSpreadAmulet + SkillStrong, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(ReimuSkillYoukaiBuster + SkillStrong, skill_cancel_blocked_0))
+                        START_SKILL(ReimuSkillYoukaiBuster + SkillStrong, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(ReimuSkillHakureiAmulet, skill_cancel_blocked_0))
+                        START_SKILL(ReimuSkillHakureiAmulet + SkillStrong, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(510, skill_cancel_blocked_0)) START_SKILL(510, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(505, skill_cancel_blocked_0)) START_SKILL(505, skill_cancel_blocked_0);
-                    if (SKILL_ALLOWED(500, skill_cancel_blocked_0)) START_SKILL(500, skill_cancel_blocked_0);
+                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(ReimuSkillSpreadAmulet, skill_cancel_blocked_0))
+                        START_SKILL(ReimuSkillSpreadAmulet, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(ReimuSkillYoukaiBuster, skill_cancel_blocked_0))
+                        START_SKILL(ReimuSkillYoukaiBuster, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(ReimuSkillHakureiAmulet, skill_cancel_blocked_0))
+                        START_SKILL(ReimuSkillHakureiAmulet, skill_cancel_blocked_0);
                 }
             }
         } else {
             if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && can_afford_hand_entry(0)
                 && window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
                 switch (hand[0].record_id) {
-                case 200: dispatch_spell_card_action(650, window); return;
-                case 201: dispatch_spell_card_action(651, window); return;
-                case 208: dispatch_spell_card_action(658, window); return;
+                case ReimuCardMusouMyouju: dispatch_spell_card_action(ReimuSpellMusouMyouju + SpellAirborne, window); return;
+                case ReimuCardMusouFuuin: dispatch_spell_card_action(ReimuSpellMusouFuuin + SpellAirborne, window); return;
+                case ReimuCardMeijuAntou: dispatch_spell_card_action(ReimuSpellMeijuAntou + SpellAirborne, window); return;
                 }
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_421_C) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(546, skill_cancel_blocked_2)) START_SKILL(546, skill_cancel_blocked_2);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(ReimuSkillFuumaAkuuketsu + SkillStrong, skill_cancel_blocked_2))
+                        START_SKILL(ReimuSkillFuumaAkuuketsu + SkillStrong, skill_cancel_blocked_2);
                     if (skill_levels[6] == 0 && skill_levels[10] == 0 &&
-                        SKILL_ALLOWED(541, skill_cancel_blocked_2))
-                        START_SKILL(541, skill_cancel_blocked_2);
+                        SKILL_ALLOWED(ReimuSkillAkuuketsu + SkillStrong, skill_cancel_blocked_2))
+                        START_SKILL(ReimuSkillAkuuketsu + SkillStrong, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_421_B) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(545, skill_cancel_blocked_2)) START_SKILL(545, skill_cancel_blocked_2);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(ReimuSkillFuumaAkuuketsu, skill_cancel_blocked_2))
+                        START_SKILL(ReimuSkillFuumaAkuuketsu, skill_cancel_blocked_2);
                     if (skill_levels[6] == 0 && skill_levels[10] == 0 &&
-                        SKILL_ALLOWED(540, skill_cancel_blocked_2))
-                        START_SKILL(540, skill_cancel_blocked_2);
+                        SKILL_ALLOWED(ReimuSkillAkuuketsu, skill_cancel_blocked_2))
+                        START_SKILL(ReimuSkillAkuuketsu, skill_cancel_blocked_2);
                 }
                 if ((secondary_command_flags & COMMAND_214_C) && skill_levels[5] == 0 &&
-                    skill_levels[9] == 0 && SKILL_ALLOWED(523, skill_cancel_blocked_1))
-                    START_SKILL(523, skill_cancel_blocked_1);
+                    skill_levels[9] == 0 && SKILL_ALLOWED(ReimuSkillKeiseijin + SkillAirborneStrong, skill_cancel_blocked_1))
+                    START_SKILL(ReimuSkillKeiseijin + SkillAirborneStrong, skill_cancel_blocked_1);
                 if ((secondary_command_flags & COMMAND_214_B) && skill_levels[5] == 0 &&
-                    skill_levels[9] == 0 && SKILL_ALLOWED(522, skill_cancel_blocked_1))
-                    START_SKILL(522, skill_cancel_blocked_1);
+                    skill_levels[9] == 0 && SKILL_ALLOWED(ReimuSkillKeiseijin + SkillAirborne, skill_cancel_blocked_1))
+                    START_SKILL(ReimuSkillKeiseijin + SkillAirborne, skill_cancel_blocked_1);
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(513, skill_cancel_blocked_0)) START_SKILL(513, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(508, skill_cancel_blocked_0)) START_SKILL(508, skill_cancel_blocked_0);
+                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(ReimuSkillSpreadAmulet + SkillAirborneStrong, skill_cancel_blocked_0))
+                        START_SKILL(ReimuSkillSpreadAmulet + SkillAirborneStrong, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(ReimuSkillYoukaiBuster + SkillAirborneStrong, skill_cancel_blocked_0))
+                        START_SKILL(ReimuSkillYoukaiBuster + SkillAirborneStrong, skill_cancel_blocked_0);
                     if (skill_levels[4] == 0 && skill_levels[8] == 0 &&
-                        SKILL_ALLOWED(502, skill_cancel_blocked_0))
-                        START_SKILL(503, skill_cancel_blocked_0);
+                        SKILL_ALLOWED(ReimuSkillHakureiAmulet + SkillAirborne, skill_cancel_blocked_0))
+                        START_SKILL(ReimuSkillHakureiAmulet + SkillAirborneStrong, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(512, skill_cancel_blocked_0)) START_SKILL(512, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(507, skill_cancel_blocked_0)) START_SKILL(507, skill_cancel_blocked_0);
+                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(ReimuSkillSpreadAmulet + SkillAirborne, skill_cancel_blocked_0))
+                        START_SKILL(ReimuSkillSpreadAmulet + SkillAirborne, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(ReimuSkillYoukaiBuster + SkillAirborne, skill_cancel_blocked_0))
+                        START_SKILL(ReimuSkillYoukaiBuster + SkillAirborne, skill_cancel_blocked_0);
                     if (skill_levels[4] == 0 && skill_levels[8] == 0 &&
-                        SKILL_ALLOWED(502, skill_cancel_blocked_0))
-                        START_SKILL(502, skill_cancel_blocked_0);
+                        SKILL_ALLOWED(ReimuSkillHakureiAmulet + SkillAirborne, skill_cancel_blocked_0))
+                        START_SKILL(ReimuSkillHakureiAmulet + SkillAirborne, skill_cancel_blocked_0);
                 }
             }
         }
@@ -171,67 +202,71 @@ void Reimu::dispatch_input()
         ((released_a > 0 && released_a < 3) || static_cast<int>(input_a) == 2 ||
          static_cast<unsigned>(INPUT_SNAPSHOT.buttons[0]) > 0)) {
         if (SURFACE) {
-            if (current_action == 200 && input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(305)) ACTION(305);
+            if (current_action == FighterGroundDashForward && input_vertical == 0 && FORWARD &&
+                window <= lookup_command_gate_value(FighterDashAttackA))
+                ACTION(FighterDashAttackA);
             if (PERMITTED) {
-                if (UP && FORWARD && window <= lookup_command_gate_value(304)) ACTION(304);
-                if (UP && window <= lookup_command_gate_value(303)) ACTION(303);
-                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(302)) ACTION(302);
+                if (UP && FORWARD && window <= lookup_command_gate_value(FighterAttack3A)) ACTION(FighterAttack3A);
+                if (UP && window <= lookup_command_gate_value(FighterAttack2A)) ACTION(FighterAttack2A);
+                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAttack6A)) ACTION(FighterAttack6A);
             }
             if (current_action > FighterHitCancelOnlyFirst - 1 && static_cast<int>(attack_state.collision_result) != 0 &&
                 static_cast<int>(attack_state.collision_result) !=
                     th105::CollisionReversalContact) {
-                if (current_action == 321) ACTION(322);
-                if (current_action == 320) ACTION(321);
-                if (current_action == 300) ACTION(320);
+                if (current_action == FighterAttackAAA) ACTION(FighterAttackAAAA);
+                if (current_action == FighterAttackAA) ACTION(FighterAttackAAA);
+                if (current_action == FighterAttackA) ACTION(FighterAttackAA);
             }
             float const delta = position_x - attack_state.opponent->position_x;
             float const distance = static_cast<float>(std::fabs(delta));
-            if (distance > 120.0 && window <= lookup_command_gate_value(301) && PERMITTED) ACTION(301);
-            if (window <= lookup_command_gate_value(300) && PERMITTED) ACTION(300);
+            if (distance > 120.0 && window <= lookup_command_gate_value(FighterAttackFarA) && PERMITTED) ACTION(FighterAttackFarA);
+            if (window <= lookup_command_gate_value(FighterAttackA) && PERMITTED) ACTION(FighterAttackA);
         } else {
             if (PERMITTED) {
                 if ((input_vertical < 0 || INPUT_SNAPSHOT.vertical < 0) && input_horizontal == 0
-                    && window <= lookup_command_gate_value(309)) ACTION(309);
-                if (UP && window <= lookup_command_gate_value(308)) ACTION(308);
-                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(307)) ACTION(307);
-                if (window <= lookup_command_gate_value(306) && PERMITTED) ACTION(306);
+                    && window <= lookup_command_gate_value(FighterAirAttack8A)) ACTION(FighterAirAttack8A);
+                if (UP && window <= lookup_command_gate_value(FighterAirAttack2A)) ACTION(FighterAirAttack2A);
+                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAirAttack6A)) ACTION(FighterAirAttack6A);
+                if (window <= lookup_command_gate_value(FighterAirAttackA) && PERMITTED) ACTION(FighterAirAttackA);
             }
         }
     }
 
     if ((released_b > 0 && released_b < 3) || static_cast<int>(input_b) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[1]) > 0) {
         if (SURFACE) {
-            if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 &&
-                FORWARD && window <= lookup_command_gate_value(408))
-                ACTION(408);
+            if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE && input_vertical == 0 &&
+                FORWARD && window <= lookup_command_gate_value(FighterDashShotB))
+                ACTION(FighterDashShotB);
             if (PERMITTED) {
-                if (UP && FORWARD && window <= lookup_command_gate_value(402) && spirit >= 200) ACTION(402);
-                if (UP && window <= lookup_command_gate_value(402) && spirit >= 200) ACTION(402);
-                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(401) && spirit >= 200) ACTION(401);
-                if (window <= lookup_command_gate_value(400) && spirit >= 200 && PERMITTED) ACTION(400);
+                if (UP && FORWARD && window <= lookup_command_gate_value(FighterShot2B) && spirit >= 200) ACTION(FighterShot2B);
+                if (UP && window <= lookup_command_gate_value(FighterShot2B) && spirit >= 200) ACTION(FighterShot2B);
+                if (input_vertical == 0 && FORWARD &&
+                    window <= lookup_command_gate_value(FighterShot6B) && spirit >= 200)
+                    ACTION(FighterShot6B);
+                if (window <= lookup_command_gate_value(FighterShotB) && spirit >= 200 && PERMITTED) ACTION(FighterShotB);
             }
         } else {
             if (PERMITTED) {
-                if (UP && window <= lookup_command_gate_value(406) && spirit >= 200) ACTION(406);
-                if (window <= lookup_command_gate_value(404) && spirit >= 200 && PERMITTED) ACTION(404);
+                if (UP && window <= lookup_command_gate_value(FighterAirShot2B) && spirit >= 200) ACTION(FighterAirShot2B);
+                if (window <= lookup_command_gate_value(FighterAirShotB) && spirit >= 200 && PERMITTED) ACTION(FighterAirShotB);
             }
         }
     }
     if ((released_c > 0 && released_c < 3) || static_cast<int>(input_c) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[2]) > 0) {
         if (SURFACE) {
-            if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 &&
-                FORWARD && window <= lookup_command_gate_value(418))
-                ACTION(418);
+            if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE && input_vertical == 0 &&
+                FORWARD && window <= lookup_command_gate_value(FighterDashShotC))
+                ACTION(FighterDashShotC);
             if (spirit >= 200 && PERMITTED) {
-                if (UP && FORWARD && window <= lookup_command_gate_value(412)) ACTION(412);
-                if (UP && window <= lookup_command_gate_value(412)) ACTION(412);
-                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(410)) ACTION(410);
-                if (window <= lookup_command_gate_value(410) && PERMITTED) ACTION(410);
+                if (UP && FORWARD && window <= lookup_command_gate_value(FighterShot2C)) ACTION(FighterShot2C);
+                if (UP && window <= lookup_command_gate_value(FighterShot2C)) ACTION(FighterShot2C);
+                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterShotC)) ACTION(FighterShotC);
+                if (window <= lookup_command_gate_value(FighterShotC) && PERMITTED) ACTION(FighterShotC);
             }
         } else {
             if (spirit >= 200 && PERMITTED) {
-                if (UP && window <= lookup_command_gate_value(416)) ACTION(416);
-                if (window <= lookup_command_gate_value(414) && PERMITTED) ACTION(414);
+                if (UP && window <= lookup_command_gate_value(FighterAirShot2C)) ACTION(FighterAirShot2C);
+                if (window <= lookup_command_gate_value(FighterAirShotC) && PERMITTED) ACTION(FighterAirShotC);
             }
         }
     }

@@ -5,6 +5,7 @@
 #include "battle/collision/Collision.hpp"
 #include <cmath>
 #include "characters/RosterFighters.hpp"
+#include "characters/udonge/UdongeActions.hpp"
 
 using namespace th105;
 namespace th105 {
@@ -13,7 +14,9 @@ namespace th105 {
     ((current_action > FighterHitCancelOnlyFirst - 1 && static_cast<int>(attack_state.collision_result) != 0 &&        \
       static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact) || \
      current_action < FighterHitCancelOnlyFirst)
-#define SKILL_CANCEL_AVAILABLE(cancel_blocked) (current_action >= FighterSkillActionFirst && current_action <= FighterSkillActionLast && (cancel_blocked) == 0)
+#define SKILL_CANCEL_AVAILABLE(cancel_blocked)                                                \
+    (current_action >= FighterSkillActionFirst && current_action <= FighterSkillActionLast && \
+     (cancel_blocked) == 0)
 #define SKILL_ALLOWED(key, cancel_blocked) (window <= lookup_command_gate_value(key) || SKILL_CANCEL_AVAILABLE(cancel_blocked))
 #define INPUT_SNAPSHOT (previous_input)
 #define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
@@ -69,81 +72,103 @@ void Udonge::dispatch_input()
                 if (try_use_skill_or_system_card(window)) return;
                 if (window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
                     switch (hand[0].record_id) {
-                    case 200: dispatch_spell_card_action(600, window); return;
-                    case 202: dispatch_spell_card_action(602, window); return;
-                    case 203: dispatch_spell_card_action(603, window); return;
-                    case 205: dispatch_spell_card_action(605, window); return;
-                    case 206: dispatch_spell_card_action(606, window); return;
-                    case 207: dispatch_spell_card_action(607, window); return;
-                    case 208: dispatch_spell_card_action(608, window); return;
-                    case 209: dispatch_spell_card_action(609, window); return;
+                    case UdongeCardCorollaVision: dispatch_spell_card_action(UdongeSpellCorollaVision, window); return;
+                    case UdongeCardMindStarmine: dispatch_spell_card_action(UdongeSpellMindStarmine, window); return;
+                    case UdongeCardCrownVision: dispatch_spell_card_action(UdongeSpellCrownVision, window); return;
+                    case UdongeCardLunaticRedEyes: dispatch_spell_card_action(UdongeSpellLunaticRedEyes, window); return;
+                    case UdongeCardDemotivation: dispatch_spell_card_action(UdongeSpellDemotivation, window); return;
+                    case UdongeCardDiscarder: dispatch_spell_card_action(UdongeSpellDiscarder, window); return;
+                    case UdongeCardGasWeaveBall: dispatch_spell_card_action(UdongeSpellGasWeaveBall, window); return;
+                    case UdongeCardKokushiMusouPill: dispatch_spell_card_action(UdongeSpellKokushiMusouPill, window); return;
                     }
                 }
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_623_C) {
-                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(551, skill_cancel_blocked_2)) START_SKILL(551, skill_cancel_blocked_2);
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(546, skill_cancel_blocked_2)) START_SKILL(546, skill_cancel_blocked_2);
-                    if (SKILL_ALLOWED(541, skill_cancel_blocked_2)) START_SKILL(541, skill_cancel_blocked_2);
+                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(UdongeSkillUnderSenseBreak + SkillStrong, skill_cancel_blocked_2))
+                        START_SKILL(UdongeSkillUnderSenseBreak + SkillStrong, skill_cancel_blocked_2);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(UdongeSkillFieldUltraViolet + SkillStrong, skill_cancel_blocked_2))
+                        START_SKILL(UdongeSkillFieldUltraViolet + SkillStrong, skill_cancel_blocked_2);
+                    if (SKILL_ALLOWED(UdongeSkillFieldUltraRed + SkillStrong, skill_cancel_blocked_2))
+                        START_SKILL(UdongeSkillFieldUltraRed + SkillStrong, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
-                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(550, skill_cancel_blocked_2)) START_SKILL(550, skill_cancel_blocked_2);
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(545, skill_cancel_blocked_2)) START_SKILL(545, skill_cancel_blocked_2);
-                    if (SKILL_ALLOWED(540, skill_cancel_blocked_2)) START_SKILL(540, skill_cancel_blocked_2);
+                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(UdongeSkillUnderSenseBreak, skill_cancel_blocked_2))
+                        START_SKILL(UdongeSkillUnderSenseBreak, skill_cancel_blocked_2);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(UdongeSkillFieldUltraViolet, skill_cancel_blocked_2))
+                        START_SKILL(UdongeSkillFieldUltraViolet, skill_cancel_blocked_2);
+                    if (SKILL_ALLOWED(UdongeSkillFieldUltraRed, skill_cancel_blocked_2))
+                        START_SKILL(UdongeSkillFieldUltraRed, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(511, skill_cancel_blocked_0)) START_SKILL(511, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(506, skill_cancel_blocked_0)) START_SKILL(506, skill_cancel_blocked_0);
-                    if (SKILL_ALLOWED(501, skill_cancel_blocked_0)) START_SKILL(501, skill_cancel_blocked_0);
+                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(UdongeSkillMindDropping + SkillStrong, skill_cancel_blocked_0))
+                        START_SKILL(UdongeSkillMindDropping + SkillStrong, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(UdongeSkillMindBending + SkillStrong, skill_cancel_blocked_0))
+                        START_SKILL(UdongeSkillMindBending + SkillStrong, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(UdongeSkillMindExplosion + SkillStrong, skill_cancel_blocked_0))
+                        START_SKILL(UdongeSkillMindExplosion + SkillStrong, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(510, skill_cancel_blocked_0)) START_SKILL(510, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(505, skill_cancel_blocked_0)) START_SKILL(505, skill_cancel_blocked_0);
-                    if (SKILL_ALLOWED(500, skill_cancel_blocked_0)) START_SKILL(500, skill_cancel_blocked_0);
+                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(UdongeSkillMindDropping, skill_cancel_blocked_0))
+                        START_SKILL(UdongeSkillMindDropping, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(UdongeSkillMindBending, skill_cancel_blocked_0))
+                        START_SKILL(UdongeSkillMindBending, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(UdongeSkillMindExplosion, skill_cancel_blocked_0))
+                        START_SKILL(UdongeSkillMindExplosion, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(531, skill_cancel_blocked_1)) START_SKILL(531, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(526, skill_cancel_blocked_1)) START_SKILL(526, skill_cancel_blocked_1);
-                    if (SKILL_ALLOWED(521, skill_cancel_blocked_1)) START_SKILL(521, skill_cancel_blocked_1);
+                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(UdongeSkillRippleVision + SkillStrong, skill_cancel_blocked_1))
+                        START_SKILL(UdongeSkillRippleVision + SkillStrong, skill_cancel_blocked_1);
+                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(UdongeSkillEyesightCleaning + SkillStrong, skill_cancel_blocked_1))
+                        START_SKILL(UdongeSkillEyesightCleaning + SkillStrong, skill_cancel_blocked_1);
+                    if (SKILL_ALLOWED(UdongeSkillIllusionaryBlast + SkillStrong, skill_cancel_blocked_1))
+                        START_SKILL(UdongeSkillIllusionaryBlast + SkillStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(530, skill_cancel_blocked_1)) START_SKILL(530, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(525, skill_cancel_blocked_1)) START_SKILL(525, skill_cancel_blocked_1);
-                    if (SKILL_ALLOWED(520, skill_cancel_blocked_1)) START_SKILL(520, skill_cancel_blocked_1);
+                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(UdongeSkillRippleVision, skill_cancel_blocked_1))
+                        START_SKILL(UdongeSkillRippleVision, skill_cancel_blocked_1);
+                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(UdongeSkillEyesightCleaning, skill_cancel_blocked_1))
+                        START_SKILL(UdongeSkillEyesightCleaning, skill_cancel_blocked_1);
+                    if (SKILL_ALLOWED(UdongeSkillIllusionaryBlast, skill_cancel_blocked_1))
+                        START_SKILL(UdongeSkillIllusionaryBlast, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_2N2_C) {
                     if (skill_levels[11] >= 1 && SKILL_ALLOWED(571, skill_cancel_blocked_3)) START_SKILL(571, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(566, skill_cancel_blocked_3)) START_SKILL(566, skill_cancel_blocked_3);
-                    if (SKILL_ALLOWED(561, skill_cancel_blocked_3)) START_SKILL(561, skill_cancel_blocked_3);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(UdongeSkillDisorderEye + SkillStrong, skill_cancel_blocked_3))
+                        START_SKILL(UdongeSkillDisorderEye + SkillStrong, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(UdongeSkillDisbeliefAspect + SkillStrong, skill_cancel_blocked_3))
+                        START_SKILL(UdongeSkillDisbeliefAspect + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
                     if (skill_levels[11] >= 1 && SKILL_ALLOWED(570, skill_cancel_blocked_3)) START_SKILL(570, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(565, skill_cancel_blocked_3)) START_SKILL(565, skill_cancel_blocked_3);
-                    if (SKILL_ALLOWED(560, skill_cancel_blocked_3)) START_SKILL(560, skill_cancel_blocked_3);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(UdongeSkillDisorderEye, skill_cancel_blocked_3))
+                        START_SKILL(UdongeSkillDisorderEye, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(UdongeSkillDisbeliefAspect, skill_cancel_blocked_3))
+                        START_SKILL(UdongeSkillDisbeliefAspect, skill_cancel_blocked_3);
                 }
             }
         } else {
             if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && can_afford_hand_entry(0)
                 && window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
                 switch (hand[0].record_id) {
-                case 200: dispatch_spell_card_action(650, window); return;
-                case 202: dispatch_spell_card_action(652, window); return;
-                case 205: dispatch_spell_card_action(655, window); return;
+                case UdongeCardCorollaVision: dispatch_spell_card_action(UdongeSpellCorollaVision + SpellAirborne, window); return;
+                case UdongeCardMindStarmine: dispatch_spell_card_action(UdongeSpellMindStarmine + SpellAirborne, window); return;
+                case UdongeCardLunaticRedEyes: dispatch_spell_card_action(UdongeSpellLunaticRedEyes + SpellAirborne, window); return;
                 }
             }
             if (spirit >= 200 && PERMITTED) {
                 if ((secondary_command_flags & COMMAND_214_C) && skill_levels[5] >= 1 &&
-                    SKILL_ALLOWED(528, skill_cancel_blocked_1))
-                    START_SKILL(528, skill_cancel_blocked_1);
+                    SKILL_ALLOWED(UdongeSkillEyesightCleaning + SkillAirborneStrong, skill_cancel_blocked_1))
+                    START_SKILL(UdongeSkillEyesightCleaning + SkillAirborneStrong, skill_cancel_blocked_1);
                 if ((secondary_command_flags & COMMAND_214_B) && skill_levels[5] >= 1 &&
-                    SKILL_ALLOWED(527, skill_cancel_blocked_1))
-                    START_SKILL(527, skill_cancel_blocked_1);
+                    SKILL_ALLOWED(UdongeSkillEyesightCleaning + SkillAirborne, skill_cancel_blocked_1))
+                    START_SKILL(UdongeSkillEyesightCleaning + SkillAirborne, skill_cancel_blocked_1);
                 if ((secondary_command_flags & COMMAND_2N2_C) && skill_levels[7] >= 1 &&
-                    SKILL_ALLOWED(568, skill_cancel_blocked_3))
-                    START_SKILL(568, skill_cancel_blocked_3);
+                    SKILL_ALLOWED(UdongeSkillDisorderEye + SkillAirborneStrong, skill_cancel_blocked_3))
+                    START_SKILL(UdongeSkillDisorderEye + SkillAirborneStrong, skill_cancel_blocked_3);
                 if ((secondary_command_flags & COMMAND_2N2_B) && skill_levels[7] >= 1 &&
-                    SKILL_ALLOWED(567, skill_cancel_blocked_3))
-                    START_SKILL(567, skill_cancel_blocked_3);
+                    SKILL_ALLOWED(UdongeSkillDisorderEye + SkillAirborne, skill_cancel_blocked_3))
+                    START_SKILL(UdongeSkillDisorderEye + SkillAirborne, skill_cancel_blocked_3);
             }
         }
     }
@@ -152,97 +177,105 @@ void Udonge::dispatch_input()
         ((released_a > 0 && released_a < 3) || static_cast<int>(input_a) == 2 ||
          static_cast<unsigned>(INPUT_SNAPSHOT.buttons[0]) > 0)) {
         if (SURFACE) {
-            if (current_action == 200 && input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(305)) ACTION(305);
+            if (current_action == FighterGroundDashForward && input_vertical == 0 && FORWARD &&
+                window <= lookup_command_gate_value(FighterDashAttackA))
+                ACTION(FighterDashAttackA);
             if (PERMITTED) {
-                if (UP && FORWARD && window <= lookup_command_gate_value(304)) ACTION(304);
-                if (UP && (window <= lookup_command_gate_value(303) || current_action == 303)) ACTION(303);
-                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(302)) ACTION(302);
+                if (UP && FORWARD && window <= lookup_command_gate_value(FighterAttack3A)) ACTION(FighterAttack3A);
+                if (UP && (window <= lookup_command_gate_value(FighterAttack2A) ||
+                           current_action == FighterAttack2A))
+                    ACTION(FighterAttack2A);
+                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAttack6A)) ACTION(FighterAttack6A);
             }
             if (static_cast<int>(attack_state.collision_result) != 0 &&
                 static_cast<int>(attack_state.collision_result) !=
                     th105::CollisionReversalContact) {
-                if (current_action == 321) {
+                if (current_action == FighterAttackAAA) {
                     float parameters[3] = {0.0f, static_cast<float>(frame_index), 2.0f};
                     spawn_owned_object_via_manager(
                         848, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         parameters, 3);
-                    set_action(322);
+                    set_action(FighterAttackAAAA);
                     reset_input_snapshot();
                     opacity = 0;
                     return;
                 }
-                if (current_action == 320) {
+                if (current_action == FighterAttackAA) {
                     float parameters[3] = {0.0f, static_cast<float>(frame_index), 1.0f};
                     spawn_owned_object_via_manager(
                         848, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         parameters, 3);
-                    set_action(321);
+                    set_action(FighterAttackAAA);
                     reset_input_snapshot();
                     opacity = 0;
                     return;
                 }
-                if (current_action == 300) ACTION(320);
+                if (current_action == FighterAttackA) ACTION(FighterAttackAA);
             }
             float const delta = position_x - attack_state.opponent->position_x;
             float const distance = static_cast<float>(std::fabs(delta));
-            if (distance > 90.0f && window <= lookup_command_gate_value(301) && PERMITTED) ACTION(301);
-            if (window <= lookup_command_gate_value(300) && PERMITTED) ACTION(300);
+            if (distance > 90.0f && window <= lookup_command_gate_value(FighterAttackFarA) && PERMITTED) ACTION(FighterAttackFarA);
+            if (window <= lookup_command_gate_value(FighterAttackA) && PERMITTED) ACTION(FighterAttackA);
         } else {
             if (PERMITTED) {
                 if ((input_vertical < 0 || INPUT_SNAPSHOT.vertical < 0) && input_horizontal == 0
-                    && window <= lookup_command_gate_value(309)) ACTION(309);
-                if (UP && FORWARD && window <= lookup_command_gate_value(308)) ACTION(308);
-                if (UP && window <= lookup_command_gate_value(308)) ACTION(308);
-                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(307)) ACTION(307);
-                if (window <= lookup_command_gate_value(306) && PERMITTED) ACTION(306);
+                    && window <= lookup_command_gate_value(FighterAirAttack8A)) ACTION(FighterAirAttack8A);
+                if (UP && FORWARD && window <= lookup_command_gate_value(FighterAirAttack2A)) ACTION(FighterAirAttack2A);
+                if (UP && window <= lookup_command_gate_value(FighterAirAttack2A)) ACTION(FighterAirAttack2A);
+                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAirAttack6A)) ACTION(FighterAirAttack6A);
+                if (window <= lookup_command_gate_value(FighterAirAttackA) && PERMITTED) ACTION(FighterAirAttackA);
             }
         }
     }
     if ((released_b > 0 && released_b < 3) || static_cast<int>(input_b) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[1]) > 0) {
         if (SURFACE) {
-            if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 && FORWARD) ACTION(408);
+            if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE &&
+                input_vertical == 0 && FORWARD)
+                ACTION(FighterDashShotB);
             if (PERMITTED) {
-                if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(402)) ACTION(402);
-                if (UP && spirit >= 200 && window <= lookup_command_gate_value(402)) ACTION(402);
+                if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2B)) ACTION(FighterShot2B);
+                if (UP && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2B)) ACTION(FighterShot2B);
                 if (input_vertical == 0 && FORWARD) {
                     if (spirit < 200) goto group6fc;
-                    if (window <= lookup_command_gate_value(401)) ACTION(401);
+                    if (window <= lookup_command_gate_value(FighterShot6B)) ACTION(FighterShot6B);
                 }
-                if (spirit >= 200 && window <= lookup_command_gate_value(400) && PERMITTED) ACTION(400);
+                if (spirit >= 200 && window <= lookup_command_gate_value(FighterShotB) && PERMITTED) ACTION(FighterShotB);
             }
         } else {
             if (PERMITTED) {
                 if (UP) {
                     if (spirit < 200) goto group6fc;
-                    if (window <= lookup_command_gate_value(406)) ACTION(406);
+                    if (window <= lookup_command_gate_value(FighterAirShot2B)) ACTION(FighterAirShot2B);
                 }
-                if (spirit >= 200 && window <= lookup_command_gate_value(404) && PERMITTED) ACTION(404);
+                if (spirit >= 200 && window <= lookup_command_gate_value(FighterAirShotB) && PERMITTED) ACTION(FighterAirShotB);
             }
         }
     }
     group6fc:
     if ((released_c > 0 && released_c < 3) || static_cast<int>(input_c) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[2]) > 0) {
         if (SURFACE) {
-            if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 && FORWARD) ACTION(418);
+            if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE &&
+                input_vertical == 0 && FORWARD)
+                ACTION(FighterDashShotC);
             if (!PERMITTED) return;
-            if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(412)) ACTION(412);
-            if (UP && spirit >= 200 && window <= lookup_command_gate_value(412)) ACTION(412);
+            if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2C)) ACTION(FighterShot2C);
+            if (UP && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2C)) ACTION(FighterShot2C);
             if (input_vertical == 0 && FORWARD) {
                 if (spirit < 200) return;
-                if (window <= lookup_command_gate_value(411)) ACTION(411);
+                if (window <= lookup_command_gate_value(FighterShot6C)) ACTION(FighterShot6C);
             }
-            if (spirit >= 200 && window <= lookup_command_gate_value(410) && PERMITTED) ACTION(410);
+            if (spirit >= 200 && window <= lookup_command_gate_value(FighterShotC) && PERMITTED) ACTION(FighterShotC);
         } else {
             if (PERMITTED) {
                 if (input_vertical <= 0) {
-                    if (FORWARD && spirit >= 200 && window <= lookup_command_gate_value(415)) ACTION(415);
+                    if (FORWARD && spirit >= 200 && window <= lookup_command_gate_value(FighterAirShot6C)) ACTION(FighterAirShot6C);
                     if (input_vertical <= 0) goto fallback414;
                 }
                 if (spirit < 200) return;
-                if (window <= lookup_command_gate_value(416)) ACTION(416);
+                if (window <= lookup_command_gate_value(FighterAirShot2C)) ACTION(FighterAirShot2C);
             }
             fallback414:
-            if (spirit >= 200 && window <= lookup_command_gate_value(414) && PERMITTED) ACTION(414);
+            if (spirit >= 200 && window <= lookup_command_gate_value(FighterAirShotC) && PERMITTED) ACTION(FighterAirShotC);
         }
     }
 }

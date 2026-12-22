@@ -5,6 +5,7 @@
 #include "battle/BattleCamera.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/yuyuko/YuyukoActions.hpp"
 
 using namespace th105;
 
@@ -161,8 +162,8 @@ void YuyukoObject::update_action()
             if (work_short_0 <= 1) {
                 SCALE(lookup_orientation_sine_quantized_abs(sequence_time*10.0)*D(0.1f)+D(0.9f));
                 if (attack_state.remaining_hits == 0 || sequence_time >= 150 ||
-                    ((owner_character->current_action == 411 ||
-                      owner_character->current_action == 415) &&
+                    ((owner_character->current_action == FighterShot6C ||
+                      owner_character->current_action == FighterAirShot6C) &&
                      owner_character->sequence_index == 0 && owner_character->frame_index == 0))
                     work_short_0 = 2;
             }
@@ -386,7 +387,8 @@ void YuyukoObject::update_action()
             }
             break;
         case 12:
-            if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
+            if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                owner_character->current_action < FighterStandingGuardFirst) {
                 for (int count = 0; count < 4; ++count) {
                     emit_effect(201, position_x, position_y, static_cast<unsigned char>(facing), 1);
                 }
@@ -513,12 +515,16 @@ void YuyukoObject::update_action()
     case 815:
         attack_state.skill_index = 1;
         if (sequence_index == 0) {
-            if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
+            if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                owner_character->current_action < FighterStandingGuardFirst) {
                 retire();
                 return;
             }
-            if (owner_character->current_action == 520 || owner_character->current_action == 521 ||
-                owner_character->current_action == 522 || owner_character->current_action == 523) {
+            if (owner_character->current_action == YuyukoSkillMishouNoHikari ||
+                owner_character->current_action == YuyukoSkillMishouNoHikari + SkillStrong ||
+                owner_character->current_action == YuyukoSkillMishouNoHikari + SkillAirborne ||
+                owner_character->current_action ==
+                    YuyukoSkillMishouNoHikari + SkillAirborneStrong) {
                 if (owner_character->frame_index >= 1 && owner_character->frame_index <= 16 && work_short_0 == 0) {
                     position_x = facing*95+owner_character->position_x;
                     position_y = owner_character->position_y+145.0;
@@ -559,7 +565,8 @@ void YuyukoObject::update_action()
         }
         if (sequence_index == 1) {
             if (frame_index <= 1) {
-                    if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
+                if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                    owner_character->current_action < FighterStandingGuardFirst) {
                     float n = 0;
                     do {
                         emit_effect(201,
@@ -576,10 +583,10 @@ void YuyukoObject::update_action()
                         return;
                     }
                 }
-                if (owner_character->current_action != 520 &&
-                    owner_character->current_action != 521 &&
-                    owner_character->current_action != 522 &&
-                    owner_character->current_action != 523) {
+                if (owner_character->current_action != YuyukoSkillMishouNoHikari &&
+                    owner_character->current_action != YuyukoSkillMishouNoHikari + SkillStrong &&
+                    owner_character->current_action != YuyukoSkillMishouNoHikari + SkillAirborne &&
+                    owner_character->current_action != YuyukoSkillMishouNoHikari + SkillAirborneStrong) {
                     sequence_time = 0;
                     set_sequence_frame(2);
                     return;
@@ -814,7 +821,8 @@ void YuyukoObject::update_action()
             }
         }
         if (sequence_index == 1) {
-            if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
+            if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                owner_character->current_action < FighterStandingGuardFirst) {
                 for (int count = 0; count < 4; ++count) {
                     emit_effect(201, position_x, position_y, static_cast<unsigned char>(facing), 1);
                 }
@@ -888,7 +896,8 @@ void YuyukoObject::update_action()
             }
         }
         if (sequence_index == 5) {
-            if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
+            if (owner_character->current_action > FighterLastBeforeHitReaction &&
+                owner_character->current_action < FighterStandingGuardFirst) {
                 for (int count = 0; count < 4; ++count) {
                     emit_effect(201, position_x, position_y, static_cast<unsigned char>(facing), 1);
                 }
@@ -919,7 +928,8 @@ void YuyukoObject::update_action()
                 work_short_0 = 0;
                 attack_state.collision_result = 0;
             }
-            if (owner_character->current_action != 540 || owner_character->sequence_index == 0 || owner_character->sequence_index == 3) {
+            if (owner_character->current_action != YuyukoSkillShikkaiHoukou ||
+                owner_character->sequence_index == 0 || owner_character->sequence_index == 3) {
                 select_sequence(2);
                 return;
             }
@@ -940,9 +950,11 @@ void YuyukoObject::update_action()
         switch (sequence_index) {
         case 0:
             {
-            if ((owner_character->current_action == 545 || owner_character->current_action == 546 ||
-                 owner_character->current_action == 547 ||
-                 owner_character->current_action == 548) &&
+            if ((owner_character->current_action == YuyukoSkillYuureiNoKanmitsu ||
+                 owner_character->current_action == YuyukoSkillYuureiNoKanmitsu + SkillStrong ||
+                 owner_character->current_action == YuyukoSkillYuureiNoKanmitsu + SkillAirborne ||
+                 owner_character->current_action ==
+                     YuyukoSkillYuureiNoKanmitsu + SkillAirborneStrong) &&
                 owner_character->sequence_index < 3) {
                 if (sequence_time % 4 == 0) {
                     PACKET(p312, RND(360), RND(125) + 50.0, 3);
@@ -1139,7 +1151,7 @@ void YuyukoObject::update_action()
         switch (sequence_index) {
         case 1:
             position_relative_to_owner_offsets(0, 0);
-            if (owner_character->current_action != 300) {
+            if (owner_character->current_action != FighterAttackA) {
                 retire();
                 return;
             }
@@ -1150,7 +1162,7 @@ void YuyukoObject::update_action()
             break;
         case 2:
             position_relative_to_owner_offsets(0, 0);
-            if (owner_character->current_action != 303) {
+            if (owner_character->current_action != FighterAttack2A) {
                 retire();
                 return;
             }
@@ -1161,7 +1173,7 @@ void YuyukoObject::update_action()
             break;
         case 3:
             position_relative_to_owner_offsets(30, 120);
-            if (owner_character->current_action != 301 && owner_character->current_action != 320) {
+            if (owner_character->current_action != FighterAttackFarA && owner_character->current_action != FighterAttackAA) {
                 retire();
                 return;
             }
@@ -1172,7 +1184,7 @@ void YuyukoObject::update_action()
             break;
         case 4:
             position_relative_to_owner_offsets(20, 100);
-            if (owner_character->current_action != 302 && owner_character->current_action != 408 &&
+            if (owner_character->current_action != FighterAttack6A && owner_character->current_action != FighterDashShotB &&
                 owner_character->current_action != FIGHTER_USE_GUARD_REVERSAL_CARD) {
                 retire();
                 return;
@@ -1184,7 +1196,7 @@ void YuyukoObject::update_action()
             break;
         case 5:
             position_relative_to_owner_offsets(0, 0);
-            if (owner_character->current_action != 304) {
+            if (owner_character->current_action != FighterAttack3A) {
                 retire();
                 return;
             }
@@ -1195,7 +1207,7 @@ void YuyukoObject::update_action()
             break;
         case 6:
             position_relative_to_owner_offsets(0, 0);
-            if (owner_character->current_action != 306) {
+            if (owner_character->current_action != FighterAirAttackA) {
                 retire();
                 return;
             }
@@ -1206,7 +1218,7 @@ void YuyukoObject::update_action()
             break;
         case 7:
             position_relative_to_owner_offsets(0, 0);
-            if (owner_character->current_action != 307 && owner_character->current_action != 418) {
+            if (owner_character->current_action != FighterAirAttack6A && owner_character->current_action != FighterDashShotC) {
                 retire();
                 return;
             }
@@ -1217,7 +1229,7 @@ void YuyukoObject::update_action()
             break;
         case 8:
             position_relative_to_owner_offsets(0, 0);
-            if (owner_character->current_action != 308) {
+            if (owner_character->current_action != FighterAirAttack2A) {
                 retire();
                 return;
             }
@@ -1245,7 +1257,7 @@ void YuyukoObject::update_action()
                 work_float_1 += velocity_y;
                 position_x = owner_character->position_x+work_float_0;
                 position_y = owner_character->position_y+work_float_1;
-                if (owner_character->current_action != 305) work_short_0 = 1;
+                if (owner_character->current_action != FighterDashAttackA) work_short_0 = 1;
             } else {
                 SCALE(scale_x*D(0.9f));
                 if (++work_short_0 > 15) {
@@ -1262,7 +1274,7 @@ void YuyukoObject::update_action()
             break;
         case 12:
             position_relative_to_owner_offsets(30, 120);
-            if (owner_character->current_action != 321) {
+            if (owner_character->current_action != FighterAttackAAA) {
                 retire();
                 return;
             }
@@ -1380,8 +1392,8 @@ void YuyukoObject::update_action()
                 }
                 if (work_short_0 == 2) SCALE(scale_x*D(0.8f));
                 if (work_short_0 <= 1) {
-                    if ((owner_character->current_action == 601 ||
-                         owner_character->current_action == 651) &&
+                    if ((owner_character->current_action == YuyukoSpellYomotsuHirasaka ||
+                         owner_character->current_action == YuyukoSpellYomotsuHirasaka + SpellAirborne) &&
                         owner_character->sequence_index == 1)
                         position_relative_to_owner_offsets(105, 146);
                     else work_short_0 = 2;
@@ -1969,8 +1981,8 @@ void YuyukoObject::update_action()
             if (scale_x <= 0.55f) FADE(10, 10);
             break;
         case 14:
-            if ((owner_character->current_action == 607 ||
-                 owner_character->current_action == 657) &&
+            if ((owner_character->current_action == YuyukoSpellAgehaShisou ||
+                 owner_character->current_action == YuyukoSpellAgehaShisou + SpellAirborne) &&
                 owner_character->sequence_index <= 1) {
                 if (work_short_0 == 0) {
                     scale_y += D(0.1f);
@@ -2160,7 +2172,10 @@ void YuyukoObject::update_action()
                         work_short_0 = 1;
                     }
                 }
-                if (work_short_0 == 1 && (owner_character->current_action != 710 || owner_character->sequence_index >= 2)) work_short_0 = 2;
+                if (work_short_0 == 1 &&
+                    (owner_character->current_action != YuyukoMeikaiMysterySpotPattern ||
+                     owner_character->sequence_index >= 2))
+                    work_short_0 = 2;
                 if (work_short_0 == 2) {
                     SCALE(scale_x*D(0.95f));
                     FADE(13, 13);
@@ -2430,7 +2445,7 @@ void YuyukoObject::update_action()
                 position_x = facing*57+owner_character->position_x;
                 position_y = owner_character->position_y+94.0;
             }
-            if (owner_character->current_action == 158) {
+            if (owner_character->current_action == FighterAirGuard) {
                 position_x = facing*57+owner_character->position_x;
                 position_y = owner_character->position_y+100.0;
             }

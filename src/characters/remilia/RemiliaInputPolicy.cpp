@@ -5,6 +5,7 @@
 #include "battle/collision/Collision.hpp"
 #include <cmath>
 #include "characters/RosterFighters.hpp"
+#include "characters/remilia/RemiliaActions.hpp"
 
 using namespace th105;
 namespace th105 {
@@ -13,7 +14,9 @@ namespace th105 {
     ((current_action > FighterHitCancelOnlyFirst - 1 && static_cast<int>(attack_state.collision_result) != 0 &&        \
       static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact) || \
      current_action < FighterHitCancelOnlyFirst)
-#define SKILL_CANCEL_AVAILABLE(cancel_blocked) (current_action >= FighterSkillActionFirst && current_action <= FighterSkillActionLast && (cancel_blocked) == 0)
+#define SKILL_CANCEL_AVAILABLE(cancel_blocked)                                                \
+    (current_action >= FighterSkillActionFirst && current_action <= FighterSkillActionLast && \
+     (cancel_blocked) == 0)
 #define SKILL_ALLOWED(key, cancel_blocked) (window <= lookup_command_gate_value(key) || SKILL_CANCEL_AVAILABLE(cancel_blocked))
 #define INPUT_SNAPSHOT (previous_input)
 #define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
@@ -81,71 +84,100 @@ void Remilia::dispatch_input()
                 if (try_use_skill_or_system_card(window)) return;
                 if (window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
                     switch (hand[0].record_id) {
-                    case 200: dispatch_spell_card_action(600, window); return;
-                    case 201: dispatch_spell_card_action(601, window); return;
-                    case 202: dispatch_spell_card_action(602, window); return;
-                    case 203: dispatch_spell_card_action(603, window); return;
-                    case 204: dispatch_spell_card_action(604, window); return;
-                    case 205: dispatch_spell_card_action(605, window); return;
-                    case 206: dispatch_spell_card_action(606, window); return;
-                    case 207: dispatch_spell_card_action(607, window); return;
+                    case RemiliaCardRedNightlessCastle: dispatch_spell_card_action(RemiliaSpellRedNightlessCastle, window); return;
+                    case RemiliaCardHeartBreak: dispatch_spell_card_action(RemiliaSpellHeartBreak, window); return;
+                    case RemiliaCardDemonKingCradle: dispatch_spell_card_action(RemiliaSpellDemonKingCradle, window); return;
+                    case RemiliaCardScarletDevil: dispatch_spell_card_action(RemiliaSpellScarletDevil, window); return;
+                    case RemiliaCardSpearTheGungnir: dispatch_spell_card_action(RemiliaSpellSpearTheGungnir, window); return;
+                    case RemiliaCardDraculaCradle: dispatch_spell_card_action(RemiliaSpellDraculaCradle, window); return;
+                    case RemiliaCardBadLadyScramble: dispatch_spell_card_action(RemiliaSpellBadLadyScramble, window); return;
+                    case RemiliaCardMiserableFate: dispatch_spell_card_action(RemiliaSpellMiserableFate, window); return;
                     }
                 }
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_623_C) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(546, skill_cancel_blocked_2)) START_SKILL(546, skill_cancel_blocked_2);
-                    if (SKILL_ALLOWED(541, skill_cancel_blocked_2)) START_SKILL(541, skill_cancel_blocked_2);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(RemiliaSkillRocketKickUp + SkillStrong, skill_cancel_blocked_2))
+                        START_SKILL(RemiliaSkillRocketKickUp + SkillStrong, skill_cancel_blocked_2);
+                    if (SKILL_ALLOWED(RemiliaSkillDemonLordCradle + SkillStrong, skill_cancel_blocked_2))
+                        START_SKILL(RemiliaSkillDemonLordCradle + SkillStrong, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(545, skill_cancel_blocked_2)) START_SKILL(545, skill_cancel_blocked_2);
-                    if (SKILL_ALLOWED(540, skill_cancel_blocked_2)) START_SKILL(540, skill_cancel_blocked_2);
+                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(RemiliaSkillRocketKickUp, skill_cancel_blocked_2))
+                        START_SKILL(RemiliaSkillRocketKickUp, skill_cancel_blocked_2);
+                    if (SKILL_ALLOWED(RemiliaSkillDemonLordCradle, skill_cancel_blocked_2))
+                        START_SKILL(RemiliaSkillDemonLordCradle, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
                     if (skill_levels[8] >= 1 && SKILL_ALLOWED(511, skill_cancel_blocked_0)) START_SKILL_RESET(511, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(505, skill_cancel_blocked_0)) START_SKILL_RESET(505, skill_cancel_blocked_0);
-                    if (SKILL_ALLOWED(501, skill_cancel_blocked_0)) START_SKILL(501, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 &&
+                        SKILL_ALLOWED(RemiliaSkillVampireClaw, skill_cancel_blocked_0))
+                        START_SKILL_RESET(505, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(RemiliaSkillDemonLordWalk + SkillStrong, skill_cancel_blocked_0))
+                        START_SKILL(RemiliaSkillDemonLordWalk + SkillStrong, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
                     if (skill_levels[8] >= 1 && SKILL_ALLOWED(510, skill_cancel_blocked_0)) START_SKILL_RESET(510, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(505, skill_cancel_blocked_0)) START_SKILL_RESET(505, skill_cancel_blocked_0);
-                    if (SKILL_ALLOWED(500, skill_cancel_blocked_0)) START_SKILL(500, skill_cancel_blocked_0);
+                    if (skill_levels[4] >= 1 &&
+                        SKILL_ALLOWED(RemiliaSkillVampireClaw, skill_cancel_blocked_0))
+                        START_SKILL_RESET(505, skill_cancel_blocked_0);
+                    if (SKILL_ALLOWED(RemiliaSkillDemonLordWalk, skill_cancel_blocked_0))
+                        START_SKILL(RemiliaSkillDemonLordWalk, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(531, skill_cancel_blocked_1)) START_SKILL(531, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(525, skill_cancel_blocked_1)) START_SKILL(526, skill_cancel_blocked_1);
-                    if (SKILL_ALLOWED(520, skill_cancel_blocked_1)) START_SKILL(521, skill_cancel_blocked_1);
+                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(RemiliaSkillDemonsDinnerFork + SkillStrong, skill_cancel_blocked_1))
+                        START_SKILL(RemiliaSkillDemonsDinnerFork + SkillStrong, skill_cancel_blocked_1);
+                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(RemiliaSkillChainGang, skill_cancel_blocked_1))
+                        START_SKILL(RemiliaSkillChainGang + SkillStrong, skill_cancel_blocked_1);
+                    if (SKILL_ALLOWED(RemiliaSkillServantFlier, skill_cancel_blocked_1))
+                        START_SKILL(RemiliaSkillServantFlier + SkillStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(530, skill_cancel_blocked_1)) START_SKILL(530, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(525, skill_cancel_blocked_1)) START_SKILL(525, skill_cancel_blocked_1);
-                    if (SKILL_ALLOWED(520, skill_cancel_blocked_1)) START_SKILL(520, skill_cancel_blocked_1);
+                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(RemiliaSkillDemonsDinnerFork, skill_cancel_blocked_1))
+                        START_SKILL(RemiliaSkillDemonsDinnerFork, skill_cancel_blocked_1);
+                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(RemiliaSkillChainGang, skill_cancel_blocked_1))
+                        START_SKILL(RemiliaSkillChainGang, skill_cancel_blocked_1);
+                    if (SKILL_ALLOWED(RemiliaSkillServantFlier, skill_cancel_blocked_1))
+                        START_SKILL(RemiliaSkillServantFlier, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_2N2_C) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(566, skill_cancel_blocked_3)) START_SKILL(566, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(566, skill_cancel_blocked_3)) START_SKILL(566, skill_cancel_blocked_3);
-                    if (SKILL_ALLOWED(561, skill_cancel_blocked_3)) START_SKILL(561, skill_cancel_blocked_3);
+                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(RemiliaSkillSealingFear + SkillStrong, skill_cancel_blocked_3))
+                        START_SKILL(RemiliaSkillSealingFear + SkillStrong, skill_cancel_blocked_3);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(RemiliaSkillSealingFear + SkillStrong, skill_cancel_blocked_3))
+                        START_SKILL(RemiliaSkillSealingFear + SkillStrong, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(RemiliaSkillDemonLordArrow + SkillStrong, skill_cancel_blocked_3))
+                        START_SKILL(RemiliaSkillDemonLordArrow + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(565, skill_cancel_blocked_3)) START_SKILL(565, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(565, skill_cancel_blocked_3)) START_SKILL(565, skill_cancel_blocked_3);
-                    if (SKILL_ALLOWED(560, skill_cancel_blocked_3)) START_SKILL(560, skill_cancel_blocked_3);
+                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(RemiliaSkillSealingFear, skill_cancel_blocked_3))
+                        START_SKILL(RemiliaSkillSealingFear, skill_cancel_blocked_3);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(RemiliaSkillSealingFear, skill_cancel_blocked_3))
+                        START_SKILL(RemiliaSkillSealingFear, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(RemiliaSkillDemonLordArrow, skill_cancel_blocked_3))
+                        START_SKILL(RemiliaSkillDemonLordArrow, skill_cancel_blocked_3);
                 }
             }
         } else {
-            if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && can_afford_hand_entry(0)
-                && window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED && hand[0].record_id == 206) {
-                dispatch_spell_card_action(606, window);
+            if (((input_bc > 0 && input_bc < 3) ||
+                 static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) &&
+                can_afford_hand_entry(0) && window <= 100 && hand[0].record_id >= 200 &&
+                hand[0].record_id <= 299 && PERMITTED &&
+                hand[0].record_id == RemiliaCardBadLadyScramble) {
+                dispatch_spell_card_action(RemiliaSpellBadLadyScramble, window);
                 return;
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_2N2_C) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(566, skill_cancel_blocked_3)) START_SKILL(566, skill_cancel_blocked_3);
-                    if (SKILL_ALLOWED(561, skill_cancel_blocked_3)) START_SKILL(561, skill_cancel_blocked_3);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(RemiliaSkillSealingFear + SkillStrong, skill_cancel_blocked_3))
+                        START_SKILL(RemiliaSkillSealingFear + SkillStrong, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(RemiliaSkillDemonLordArrow + SkillStrong, skill_cancel_blocked_3))
+                        START_SKILL(RemiliaSkillDemonLordArrow + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(566, skill_cancel_blocked_3)) START_SKILL(565, skill_cancel_blocked_3);
-                    if (SKILL_ALLOWED(560, skill_cancel_blocked_3)) START_SKILL(560, skill_cancel_blocked_3);
+                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(RemiliaSkillSealingFear + SkillStrong, skill_cancel_blocked_3))
+                        START_SKILL(RemiliaSkillSealingFear, skill_cancel_blocked_3);
+                    if (SKILL_ALLOWED(RemiliaSkillDemonLordArrow, skill_cancel_blocked_3))
+                        START_SKILL(RemiliaSkillDemonLordArrow, skill_cancel_blocked_3);
                 }
             }
         }
@@ -155,47 +187,49 @@ void Remilia::dispatch_input()
          static_cast<unsigned>(INPUT_SNAPSHOT.buttons[0]) > 0)) {
         if (SURFACE) {
             if (PERMITTED) {
-                if (UP && FORWARD && window <= lookup_command_gate_value(304)) ACTION(304);
-                if (UP && window <= lookup_command_gate_value(303)) ACTION(303);
-                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(302)) ACTION(302);
+                if (UP && FORWARD && window <= lookup_command_gate_value(FighterAttack3A)) ACTION(FighterAttack3A);
+                if (UP && window <= lookup_command_gate_value(FighterAttack2A)) ACTION(FighterAttack2A);
+                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAttack6A)) ACTION(FighterAttack6A);
             }
             if (static_cast<int>(attack_state.collision_result) != 0 &&
                 static_cast<int>(attack_state.collision_result) !=
                     th105::CollisionReversalContact) {
-                if (current_action == 321 && frame_index >= 8) ACTION(322);
-                if (current_action == 320) ACTION(321);
-                if (current_action == 300) ACTION(320);
+                if (current_action == FighterAttackAAA && frame_index >= 8) ACTION(FighterAttackAAAA);
+                if (current_action == FighterAttackAA) ACTION(FighterAttackAAA);
+                if (current_action == FighterAttackA) ACTION(FighterAttackAA);
             }
             float const delta = position_x - attack_state.opponent->position_x;
             float const distance = static_cast<float>(std::fabs(delta));
-            if (distance > 90.0f && window <= lookup_command_gate_value(301) && PERMITTED) ACTION(301);
-            if (window <= lookup_command_gate_value(300) && PERMITTED) ACTION(300);
+            if (distance > 90.0f && window <= lookup_command_gate_value(FighterAttackFarA) && PERMITTED) ACTION(FighterAttackFarA);
+            if (window <= lookup_command_gate_value(FighterAttackA) && PERMITTED) ACTION(FighterAttackA);
         } else {
             if (PERMITTED) {
                 if ((input_vertical < 0 || INPUT_SNAPSHOT.vertical < 0) && facing * input_horizontal == 0
-                    && window <= lookup_command_gate_value(309)) ACTION(309);
-                if (UP && window <= lookup_command_gate_value(308)) ACTION(308);
-                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(307)) ACTION(307);
-                if (current_action == 306) ACTION(325);
-                if (window <= lookup_command_gate_value(306) && PERMITTED) ACTION(306);
+                    && window <= lookup_command_gate_value(FighterAirAttack8A)) ACTION(FighterAirAttack8A);
+                if (UP && window <= lookup_command_gate_value(FighterAirAttack2A)) ACTION(FighterAirAttack2A);
+                if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAirAttack6A)) ACTION(FighterAirAttack6A);
+                if (current_action == FighterAirAttackA) ACTION(325);
+                if (window <= lookup_command_gate_value(FighterAirAttackA) && PERMITTED) ACTION(FighterAirAttackA);
             }
         }
     }
     if ((released_b > 0 && released_b < 3) || static_cast<int>(input_b) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[1]) > 0) {
         if (SURFACE) {
             if (PERMITTED) {
-                if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(402)) ACTION(402);
-                if (UP && spirit >= 200 && window <= lookup_command_gate_value(402)) ACTION(402);
-                if (input_vertical == 0 && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(401)) ACTION(401);
-                if (spirit >= 200 && window <= lookup_command_gate_value(400) && PERMITTED) ACTION(400);
+                if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2B)) ACTION(FighterShot2B);
+                if (UP && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2B)) ACTION(FighterShot2B);
+                if (input_vertical == 0 && FORWARD && spirit >= 200 &&
+                    window <= lookup_command_gate_value(FighterShot6B))
+                    ACTION(FighterShot6B);
+                if (spirit >= 200 && window <= lookup_command_gate_value(FighterShotB) && PERMITTED) ACTION(FighterShotB);
             }
         } else {
             if (PERMITTED) {
                 if (UP) {
                     if (spirit < 200) goto group6fc;
-                    if (window <= lookup_command_gate_value(406)) ACTION(406);
+                    if (window <= lookup_command_gate_value(FighterAirShot2B)) ACTION(FighterAirShot2B);
                 }
-                if (spirit >= 200 && window <= lookup_command_gate_value(404) && PERMITTED) ACTION(404);
+                if (spirit >= 200 && window <= lookup_command_gate_value(FighterAirShotB) && PERMITTED) ACTION(FighterAirShotB);
             }
         }
     }
@@ -203,20 +237,20 @@ void Remilia::dispatch_input()
     if ((released_c > 0 && released_c < 3) || static_cast<int>(input_c) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[2]) > 0) {
         if (SURFACE) {
             if (!PERMITTED) return;
-            if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(412)) ACTION(412);
-            if (UP && spirit >= 200 && window <= lookup_command_gate_value(412)) ACTION(412);
-            if (spirit >= 200 && window <= lookup_command_gate_value(410) && PERMITTED) ACTION(410);
+            if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2C)) ACTION(FighterShot2C);
+            if (UP && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2C)) ACTION(FighterShot2C);
+            if (spirit >= 200 && window <= lookup_command_gate_value(FighterShotC) && PERMITTED) ACTION(FighterShotC);
         } else {
             if (PERMITTED) {
                 if (input_vertical <= 0) {
-                    if (FORWARD && spirit >= 200 && window <= lookup_command_gate_value(415)) ACTION(415);
+                    if (FORWARD && spirit >= 200 && window <= lookup_command_gate_value(FighterAirShot6C)) ACTION(FighterAirShot6C);
                     if (input_vertical <= 0) goto fallback414;
                 }
                 if (spirit < 200) return;
-                if (window <= lookup_command_gate_value(416)) ACTION(416);
+                if (window <= lookup_command_gate_value(FighterAirShot2C)) ACTION(FighterAirShot2C);
             }
             fallback414:
-            if (spirit >= 200 && window <= lookup_command_gate_value(414) && PERMITTED) ACTION(414);
+            if (spirit >= 200 && window <= lookup_command_gate_value(FighterAirShotC) && PERMITTED) ACTION(FighterAirShotC);
         }
     }
 }

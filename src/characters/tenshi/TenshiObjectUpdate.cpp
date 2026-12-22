@@ -10,6 +10,7 @@
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/CharacterObjectManager.hpp"
+#include "characters/tenshi/TenshiActions.hpp"
 
 using namespace th105;
 
@@ -213,7 +214,8 @@ void TenshiObject::update_action()
         case 4:
             if (work_short_0 == 0) {
                 short owner_action = owner_character->current_action;
-                if (owner_action != 410 && owner_action != 411 && owner_action != 414 && owner_action != 415) {
+                if (owner_action != FighterShotC && owner_action != FighterShot6C &&
+                    owner_action != FighterAirShotC && owner_action != FighterAirShot6C) {
                     work_short_0 = 2;
                     return;
                 }
@@ -282,17 +284,18 @@ void TenshiObject::update_action()
             }
             if (work_short_0 == 1) {
                 short owner_action = owner_character->current_action;
-                if (owner_action != 410 && owner_action != 411 && owner_action != 414 && owner_action != 415) {
+                if (owner_action != FighterShotC && owner_action != FighterShot6C &&
+                    owner_action != FighterAirShotC && owner_action != FighterAirShot6C) {
                     work_short_0 = 2;
                     return;
                 }
                 position_x = owner_character->position_x+work_float_0;
                 position_y = owner_character->position_y+work_float_1;
                 velocity_y = velocity_x = 0;
-                if ((owner_character->current_action == 410 ||
-                     owner_character->current_action == 411 ||
-                     owner_character->current_action == 414 ||
-                     owner_character->current_action == 415) &&
+                if ((owner_character->current_action == FighterShotC ||
+                     owner_character->current_action == FighterShot6C ||
+                     owner_character->current_action == FighterAirShotC ||
+                     owner_character->current_action == FighterAirShot6C) &&
                     owner_character->sequence_index == 3)
                     work_short_0 = 2;
             }
@@ -514,8 +517,8 @@ void TenshiObject::update_action()
         case 6:
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = stage_surface_height_at_x(this);
-            if (((owner_character->current_action == 520 ||
-                  owner_character->current_action == 521) &&
+            if (((owner_character->current_action == TenshiSkillPunishmentPillar ||
+                  owner_character->current_action == TenshiSkillPunishmentPillar + SkillStrong) &&
                  owner_character->sequence_index == 0 && owner_character->frame_index == 0) ||
                 sequence_time >= owner_character->skill_levels[1] * 20 + 90) {
                 select_sequence(7);
@@ -799,7 +802,8 @@ void TenshiObject::update_action()
             break;
         case 3:
             if (work_short_0 == 0) {
-                if (owner_character->current_action != 540 && owner_character->current_action != 541) {
+                if (owner_character->current_action != TenshiSkillHisouNoIkou &&
+                    owner_character->current_action != TenshiSkillHisouNoIkou + SkillStrong) {
                     emit_repeated_effects_for_owner_state(0, 3, 5);
                     work_short_0 = 2;
                     return;
@@ -817,7 +821,8 @@ void TenshiObject::update_action()
                 position_y = owner_character->position_y+work_float_1;
             }
             if (work_short_0 == 1) {
-                if (owner_character->current_action != 540 && owner_character->current_action != 541) {
+                if (owner_character->current_action != TenshiSkillHisouNoIkou &&
+                    owner_character->current_action != TenshiSkillHisouNoIkou + SkillStrong) {
                     emit_repeated_effects_for_owner_state(0, 3, 5);
                     work_short_0 = 2;
                     return;
@@ -893,25 +898,26 @@ void TenshiObject::update_action()
         switch (sequence_index) {
         case 1:
             {
-                if (owner_character->current_action < 545 || owner_character->current_action > 549) {
-                    emit_repeated_effects_for_owner_state(0, 2, 5);
-                    for (int count = 0; count < 4; ++count) {
-                        PACKET(p556, RND(360), RND(10)+4.0, 4);
-                        SPAWN(821, 1, p556);
-                    }
-                    for (int count = 0; count < 5; ++count) {
-                        PACKET(p556, RND(360), RND(10)+4.0, 5);
-                        SPAWN(821, 1, p556);
-                    }
-                    for (int count = 0; count < 6; ++count) {
-                        PACKET(p556, RND(360), RND(10)+4.0, 6);
-                        SPAWN(821, 1, p556);
-                    }
-                    {
-                        retire();
-                        return;
-                    }
+            if (owner_character->current_action < TenshiSkillHeavenEarthPress ||
+                owner_character->current_action > TenshiSkillHeavenEarthPress + 4) {
+                emit_repeated_effects_for_owner_state(0, 2, 5);
+                for (int count = 0; count < 4; ++count) {
+                    PACKET(p556, RND(360), RND(10) + 4.0, 4);
+                    SPAWN(821, 1, p556);
                 }
+                for (int count = 0; count < 5; ++count) {
+                    PACKET(p556, RND(360), RND(10) + 4.0, 5);
+                    SPAWN(821, 1, p556);
+                }
+                for (int count = 0; count < 6; ++count) {
+                    PACKET(p556, RND(360), RND(10) + 4.0, 6);
+                    SPAWN(821, 1, p556);
+                }
+                {
+                    retire();
+                    return;
+                }
+            }
                 if (color_alpha <= 235) color_alpha += 20;
                 else color_alpha = 255;
                 if (owner_character->sequence_index <= 1) {
@@ -1044,7 +1050,7 @@ void TenshiObject::update_action()
     case 848:
         switch (sequence_index) {
         case 0:
-            if (owner_character->current_action != 307) {
+            if (owner_character->current_action != FighterAirAttack6A) {
                 retire();
                 return;
             }
@@ -1085,16 +1091,22 @@ void TenshiObject::update_action()
                     if (work_float_0 <= 0.01f) work_float_0 = 0;
                 }
                 SCALE(1.0-work_float_0);
-                if (owner_character->current_action == 547 || owner_character->current_action == 548) {
+                if (owner_character->current_action ==
+                        TenshiSkillHeavenEarthPress + SkillAirborne ||
+                    owner_character->current_action ==
+                        TenshiSkillHeavenEarthPress + SkillAirborneStrong) {
                     position_relative_to_owner_offsets(0, 0);
                     if (owner_character->sequence_index == 3 && owner_character->frame_index >= 2) work_short_0 = 1;
-                } else if (owner_character->current_action == 414 || owner_character->current_action == 415) {
+                } else if (owner_character->current_action == FighterAirShotC ||
+                           owner_character->current_action == FighterAirShot6C) {
                     position_relative_to_owner_offsets(0, 0);
                     if (owner_character->sequence_index == 3 && owner_character->frame_index >= 2) work_short_0 = 1;
-                } else if (owner_character->current_action == 404 || owner_character->current_action == 406) {
+                } else if (owner_character->current_action == FighterAirShotB ||
+                           owner_character->current_action == FighterAirShot2B) {
                     position_relative_to_owner_offsets(0, 0);
                     if (owner_character->sequence_index == 0 && owner_character->frame_index >= 15) work_short_0 = 1;
-                } else work_short_0 = 1;
+                } else
+                    work_short_0 = 1;
             } else {
                 scale_x += D(0.1f);
                 scale_y *= D(0.95f);
@@ -1327,7 +1339,7 @@ void TenshiObject::update_action()
             FADEGT(6, 6);
             break;
         case 4:
-            if (owner_character->current_action != 602 || owner_character->sequence_index > 1) {
+            if (owner_character->current_action != TenshiSpellTendouZehiNoKen || owner_character->sequence_index > 1) {
                 retire();
                 return;
             }
@@ -1646,7 +1658,7 @@ void TenshiObject::update_action()
         }
         switch (sequence_index) {
         case 0:
-            if (owner_character->current_action != 605) {
+            if (owner_character->current_action != TenshiSpellKanameishiPress) {
                 retire();
                 return;
             }
@@ -1657,7 +1669,7 @@ void TenshiObject::update_action()
             }
             break;
         case 1:
-            if (owner_character->current_action != 605) {
+            if (owner_character->current_action != TenshiSpellKanameishiPress) {
                 retire();
                 return;
             }
@@ -1751,8 +1763,8 @@ void TenshiObject::update_action()
                 rotation_z = spawn_params[0];
                 position_x = static_cast<float>(facing*90)+owner_character->position_x;
                 position_y = owner_character->position_y+130.0;
-                if ((owner_character->current_action != 607 &&
-                     owner_character->current_action != 657) ||
+                if ((owner_character->current_action != TenshiSpellScarletWeatherRhapsody &&
+                     owner_character->current_action != TenshiSpellScarletWeatherRhapsody + SpellAirborne) ||
                     owner_character->sequence_index >= 2) {
                     work_short_0 = 1;
                     return;
@@ -1871,25 +1883,25 @@ void TenshiObject::update_action()
                 float burst_count;
                 int interval, max_bursts, lifetime;
                 switch (g_battle_difficulty) {
-                case 3:
+                case DifficultyLunatic:
                     burst_count = 16;
                     interval = 60;
                     lifetime = 300;
                     max_bursts = 5;
                     break;
-                case 2:
+                case DifficultyHard:
                     burst_count = 12;
                     interval = 60;
                     lifetime = 240;
                     max_bursts = 4;
                     break;
-                case 1:
+                case DifficultyNormal:
                     burst_count = 10;
                     lifetime = 180;
                     interval = 60;
                     max_bursts = 2;
                     break;
-                case 0:
+                case DifficultyEasy:
                     lifetime = 60;
                     break;
                 }
@@ -2061,7 +2073,7 @@ void TenshiObject::update_action()
         case 8:
             if (frame_index == 0) {
                 if (owner_character->attack_state.health <= 0 ||
-                    owner_character->current_action != 731 ||
+                    owner_character->current_action != TenshiEarthCalmingStonePattern ||
                     owner_character->sequence_index >= 2) {
                     set_sequence_frame(2);
                     return;
@@ -2080,7 +2092,7 @@ void TenshiObject::update_action()
             }
             if (frame_index == 1) {
                 if (owner_character->attack_state.health <= 0 ||
-                    owner_character->current_action != 731 ||
+                    owner_character->current_action != TenshiEarthCalmingStonePattern ||
                     owner_character->sequence_index >= 2) {
                     set_sequence_frame(2);
                     return;
@@ -2089,16 +2101,16 @@ void TenshiObject::update_action()
                 position_y = owner_character->position_y+work_float_1;
                 int interval;
                 switch (g_battle_difficulty) {
-                case 3:
+                case DifficultyLunatic:
                     interval = 1;
                     break;
-                case 2:
+                case DifficultyHard:
                     interval = 2;
                     break;
-                case 1:
+                case DifficultyNormal:
                     interval = 4;
                     break;
-                case 0:
+                case DifficultyEasy:
                     interval = 10;
                     break;
                 }
@@ -2247,16 +2259,16 @@ void TenshiObject::update_action()
                 work_float_0 = 0;
                 PACKET(p244, 0, 0, 14);
                 switch (g_battle_difficulty) {
-                case 3:
+                case DifficultyLunatic:
                     p244[3] = 5;
                     break;
-                case 2:
+                case DifficultyHard:
                     p244[3] = 4;
                     break;
-                case 1:
+                case DifficultyNormal:
                     p244[3] = 3;
                     break;
-                case 0:
+                case DifficultyEasy:
                     p244[3] = 1;
                     break;
                 }
@@ -2277,16 +2289,16 @@ void TenshiObject::update_action()
                 p384[2] = 15;
                 p384[3] = 100;
                 switch (g_battle_difficulty) {
-                case 3:
+                case DifficultyLunatic:
                     p384[4] = 360;
                     break;
-                case 2:
+                case DifficultyHard:
                     p384[4] = 360;
                     break;
-                case 1:
+                case DifficultyNormal:
                     p384[4] = 300;
                     break;
-                case 0:
+                case DifficultyEasy:
                     p384[4] = 180;
                     break;
                 }
@@ -2298,13 +2310,13 @@ void TenshiObject::update_action()
             }
             if (owner_character->work_short_4 == 4) {
                 switch (g_battle_difficulty) {
-                case 1:
+                case DifficultyNormal:
                     turn_heading_toward_related(0, 0.5f, 100);
                     break;
-                case 2:
+                case DifficultyHard:
                     turn_heading_toward_related(0, 0.75f, 100);
                     break;
-                case 3:
+                case DifficultyLunatic:
                     turn_heading_toward_related(0, 1, 100);
                     break;
                 }
@@ -2348,7 +2360,7 @@ void TenshiObject::update_action()
                                                   p520,
                                                   3);
                     switch (g_battle_difficulty) {
-                    case 2:
+                    case DifficultyHard:
                         PACKET(p520, 0, 0, 14);
                         p520[3] = 1;
                         spawn_parented_related_object(940, position_x, position_y,
@@ -2356,7 +2368,7 @@ void TenshiObject::update_action()
                                                       p520,
                                                       4);
                         break;
-                    case 3:
+                    case DifficultyLunatic:
                         PACKET(p520, 0, 0, 14);
                         p520[3] = 2;
                         spawn_parented_related_object(940, position_x, position_y,
@@ -2604,16 +2616,16 @@ void TenshiObject::update_action()
                 position_y = parent_object->position_y;
                 int interval;
                 switch (g_battle_difficulty) {
-                case 3:
+                case DifficultyLunatic:
                     interval = 4;
                     break;
-                case 2:
+                case DifficultyHard:
                     interval = 6;
                     break;
-                case 1:
+                case DifficultyNormal:
                     interval = 10;
                     break;
-                case 0:
+                case DifficultyEasy:
                     interval = 20;
                     break;
                 }
@@ -2781,7 +2793,7 @@ void TenshiObject::update_action()
             }
             if (work_short_4 == 1) {
                 velocity_x = 0;
-                if (owner_character->current_action == 99 && owner_character->sequence_index >= 5) {
+                if (owner_character->current_action == FighterDefeated && owner_character->sequence_index >= 5) {
                     retire();
                     return;
                 }
@@ -2959,7 +2971,7 @@ void TenshiObject::update_action()
                 fill_stage_surface_range(fill_x, 159.0+fill_x, position_y);
             }
             if (work_short_1 == 0) {
-                if (owner_character->current_action == 99 && owner_character->work_short_0 == 0 && sequence_time%8 == 0) {
+                if (owner_character->current_action == FighterDefeated && owner_character->work_short_0 == 0 && sequence_time%8 == 0) {
                     p340[1] = 20;
                     p340[2] = 4;
                     p340[0] = RND(360);
@@ -2974,7 +2986,7 @@ void TenshiObject::update_action()
                             p340,
                             3);
                 }
-                if (owner_character->current_action != 99) {
+                if (owner_character->current_action != FighterDefeated) {
                     work_short_1 = 1;
                     release_auxiliary_renderer();
                 }
@@ -3057,7 +3069,7 @@ void TenshiObject::update_action()
                 position_x = static_cast<float>(facing*57)+owner_character->position_x;
                 position_y = owner_character->position_y+94.0;
             }
-            if (owner_character->current_action == 158) {
+            if (owner_character->current_action == FighterAirGuard) {
                 position_x = static_cast<float>(facing*57)+owner_character->position_x;
                 position_y = owner_character->position_y+100.0;
             }

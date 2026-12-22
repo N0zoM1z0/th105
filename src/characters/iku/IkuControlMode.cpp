@@ -3,11 +3,12 @@
 #include <deque>
 #include <math.h>
 #include "characters/RosterFighters.hpp"
+#include "characters/iku/IkuActions.hpp"
 
 using namespace th105;
 namespace th105 {
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
-#define READY (current_action==700 || current_action==0)
+#define READY (current_action==FighterStoryIdle || current_action==FighterStand)
 } // namespace th105
 
 void Iku::update_control_mode()
@@ -22,13 +23,14 @@ void Iku::update_control_mode()
     if (current_action<=FighterGuardOrRecoveryEnd - 1) { control_step=0; cpu_combo_roll=0; }
     if (hand_count<1) return;
     switch (hand[0].record_id) {
-    case 0: case 1: case 2: case 3:
+    case IkuStoryDragonEyes + DifficultyEasy: case IkuStoryDragonEyes + DifficultyNormal:
+    case IkuStoryDragonEyes + DifficultyHard: case IkuStoryDragonEyes + DifficultyLunatic:
         if (control_phase==0 && READY) {
-            set_action(770); control_phase=1; return;
+            set_action(FighterStorySpellDeclare); control_phase=1; return;
         }
         if (control_phase==1 && READY) {
             face_opponent_and_flip_horizontal_velocity();
-            set_action(710); control_phase=2; return;
+            set_action(IkuDragonEyesPattern); control_phase=2; return;
         }
         if (control_phase==2 && READY) {
             if (position_x<=640.0f) {
@@ -38,12 +40,13 @@ void Iku::update_control_mode()
                 policy_x=-static_cast<float>(R(8))*static_cast<float>(facing);
                 policy_y=static_cast<float>(R(4))+8.0;
             }
-            policy_scale=0.25f; set_action(701); control_phase=1; return;
+            policy_scale=0.25f; set_action(FighterStoryJump); control_phase=1; return;
         }
         return;
-    case 4: case 5: case 6: case 7:
+    case IkuStoryKaminariHome + DifficultyEasy: case IkuStoryKaminariHome + DifficultyNormal:
+    case IkuStoryKaminariHome + DifficultyHard: case IkuStoryKaminariHome + DifficultyLunatic:
         if (control_phase==0 && READY) {
-            set_action(770); control_phase=1; return;
+            set_action(FighterStorySpellDeclare); control_phase=1; return;
         }
         if (control_phase==1 && READY) {
             face_opponent_and_flip_horizontal_velocity();
@@ -52,7 +55,7 @@ void Iku::update_control_mode()
             if (control_step==0) {
                 policy_x=2.0-static_cast<float>(R(8));
                 policy_y=static_cast<float>(R(4))+8.0;
-                policy_scale=0.25f; set_action(701); control_phase=2; return;
+                policy_scale=0.25f; set_action(FighterStoryJump); control_phase=2; return;
             }
             if (control_step==1) {
                 float const vy=static_cast<float>(static_cast<float>(R(4))+8.0);
@@ -64,7 +67,7 @@ void Iku::update_control_mode()
                 policy_x=static_cast<float>(static_cast<unsigned>(selector_random_roll(6)-3))+policy_x;
                 if (policy_x>=10.0f) policy_x=10.0f;
                 if (policy_x<=-10.0f) policy_x=-10.0f;
-                set_action(701); control_phase=2; return;
+                set_action(FighterStoryJump); control_phase=2; return;
             }
             if (control_step==2) {
                 if (position_x<=640.0f) {
@@ -74,23 +77,28 @@ void Iku::update_control_mode()
                     policy_x=-static_cast<float>(R(8))*static_cast<float>(facing);
                     policy_y=static_cast<float>(R(4))+8.0;
                 }
-                policy_scale=0.25f; set_action(701); control_phase=2; return;
+                policy_scale=0.25f; set_action(FighterStoryJump); control_phase=2; return;
             }
         }
-        if (control_phase==2 && READY) { set_action(720); control_phase=1; }
+        if (control_phase==2 && READY) { set_action(IkuKaminariHomePattern); control_phase=1; }
         return;
-    case 8: case 9: case 10: case 11:
-        if (control_phase==0 && READY) { set_action(770); control_phase=1; return; }
-        if (control_phase==1 && READY) set_action(730);
+    case IkuStoryThunderThornfish + DifficultyEasy: case IkuStoryThunderThornfish + DifficultyNormal:
+    case IkuStoryThunderThornfish + DifficultyHard: case IkuStoryThunderThornfish + DifficultyLunatic:
+        if (control_phase==0 && READY) { set_action(FighterStorySpellDeclare); control_phase=1; return; }
+        if (control_phase==1 && READY) set_action(IkuThunderThornfishPattern);
         return;
-    case 248: case 249: case 250: case 251:
-    case 252: case 253: case 254: case 255:
-        if (current_action==700) set_action(FighterStand);
+    case StoryNoSpellFirst + DifficultyEasy: case StoryNoSpellFirst + DifficultyNormal:
+    case StoryNoSpellFirst + DifficultyHard: case StoryNoSpellFirst + DifficultyLunatic:
+    case StoryNoSpellSecond + DifficultyEasy: case StoryNoSpellSecond + DifficultyNormal:
+    case StoryNoSpellSecond + DifficultyHard: case StoryNoSpellSecond + DifficultyLunatic:
+        if (current_action==FighterStoryIdle) set_action(FighterStand);
         update_cpu_action_policy();
         return;
-    case 12: case 13: case 14: case 15: {
+    case IkuStoryThunderGarden + DifficultyEasy: case IkuStoryThunderGarden + DifficultyNormal:
+    case IkuStoryThunderGarden + DifficultyHard: case IkuStoryThunderGarden + DifficultyLunatic:
+        {
         if (control_phase==0) {
-            if (READY) { control_phase=1; set_action(740); return; }
+            if (READY) { control_phase=1; set_action(IkuThunderGardenPattern); return; }
             melee_invulnerable_time=2; bullet_invulnerable_time=2;
         }
         if (control_phase!=1) return;
@@ -98,10 +106,10 @@ void Iku::update_control_mode()
         int period, burst_period;
         float count;
         switch (g_battle_difficulty) {
-        case 3: count=12.0f; burst_period=120; period=240; break;
-        case 2: count=12.0f; burst_period=130; period=300; break;
-        case 1: count=10.0f; burst_period=140; period=300; break;
-        case 0: count=10.0f; burst_period=150; period=300; break;
+        case DifficultyLunatic: count=12.0f; burst_period=120; period=240; break;
+        case DifficultyHard: count=12.0f; burst_period=130; period=300; break;
+        case DifficultyNormal: count=10.0f; burst_period=140; period=300; break;
+        case DifficultyEasy: count=10.0f; burst_period=150; period=300; break;
         }
         ++story_storm_tick;
         float params[3];
@@ -137,10 +145,10 @@ void Iku::update_control_mode()
         if (storm_burst_next_shot>0) {
             float limit;
             switch (g_battle_difficulty) {
-            case 3: limit=8.0f; break;
-            case 2: limit=7.0f; break;
-            case 1: limit=6.0f; break;
-            case 0: limit=4.0f; break;
+            case DifficultyLunatic: limit=8.0f; break;
+            case DifficultyHard: limit=7.0f; break;
+            case DifficultyNormal: limit=6.0f; break;
+            case DifficultyEasy: limit=4.0f; break;
             }
             if (storm_burst_tick % 4 == 0) {
                 params[0]=static_cast<float>(R(360));

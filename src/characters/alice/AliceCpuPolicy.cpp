@@ -8,6 +8,7 @@
 // See docs/ALICE_CPU_TARGET_2026_10_24.md for boundary and compiler-shape evidence.
 #include <stdlib.h>
 #include "characters/RosterFighters.hpp"
+#include "characters/alice/AliceActions.hpp"
 
 using namespace th105;
 
@@ -65,32 +66,32 @@ void Alice::update_cpu_action_policy()
     break
 #define ALICE_SEQUENCE_SWITCH()  \
     switch (hand[0].record_id) { \
-    case 200:                    \
+    case AliceCardArtfulSacrifice:                    \
         input_bc = 2;            \
         break;                   \
-    case 201:                    \
+    case AliceCardLittleLegion:                    \
         input_bc = 2;            \
         break;                   \
-    case 202:                    \
+    case AliceCardShanghaiDoll:                    \
         input_bc = 2;            \
         break;                   \
-    case 203:                    \
+    case AliceCardReturnInanimateness:                    \
         input_bc = 2;            \
         break;                   \
-    case 204:                    \
+    case AliceCardDollsWar:                    \
         if (h < 540.0f)          \
             input_bc = 2;        \
         break;                   \
-    case 205:                    \
+    case AliceCardHouraiDoll:                    \
         input_bc = 2;            \
         break;                   \
-    case 206:                    \
+    case AliceCardSeekerDolls:                    \
         if (h > 320.0f)          \
             input_bc = 2;        \
         break;                   \
     }
     switch (current_action) {
-    case 200:
+    case FighterGroundDashForward:
         if (cpu_combo_roll==0) { cpu_combo_roll=100; if (h>=700.0f) cpu_combo_roll=static_cast<short>(selector_random_roll(100)+1); }
         if ((position_x>attack_state.opponent->position_x && facing==-1) || (position_x<attack_state.opponent->position_x && facing==1)) {
             if (cpu_combo_roll<50) break;
@@ -99,11 +100,11 @@ void Alice::update_cpu_action_policy()
             else if (h>=500.0 && h<=650.0f && v==0.0f && RNG(1000)<30) { input_horizontal=facing; input_c=2; }
         }
         break;
-    case 300:
+    case FighterAttackA:
         PREPARE();
         if (RANGE(10,90)) PRESS_AND_BREAK(input_a,0,0)
         break;
-    case 301:
+    case FighterAttackFarA:
         PREPARE200();
         if (RANGE(30,45)) PRESS_AND_BREAK(input_a,facing,0)
         if (RANGE(45,55) && spirit>=400) PRESS_AND_BREAK(input_b,0,0)
@@ -113,7 +114,7 @@ void Alice::update_cpu_action_policy()
         if (RANGE(80,85) && spirit>=600) PRESS_AND_BREAK(input_b,facing,0)
         if (RANGE(85,90) && spirit>=600) PRESS_AND_BREAK(input_b,0,1)
         break;
-    case 302:
+    case FighterAttack6A:
         PREPARE();
         if (RANGE(45,55) && spirit>=400) PRESS_AND_BREAK(input_b,0,0)
         if (RANGE(55,65) && spirit>=400) PRESS_AND_BREAK(input_b,facing,0)
@@ -136,36 +137,36 @@ void Alice::update_cpu_action_policy()
         }
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) {
-            case 200:
+            case AliceCardArtfulSacrifice:
                 if (static_cast<int>(attack_state.collision_result) != th105::CollisionHitConfirm)
                     input_bc = 2;
                 break;
-            case 201:
+            case AliceCardLittleLegion:
                 input_bc = 2;
                 break;
-            case 202:
+            case AliceCardShanghaiDoll:
                 input_bc = 2;
                 break;
-            case 203:
+            case AliceCardReturnInanimateness:
                 input_bc = 2;
                 break;
-            case 204:
+            case AliceCardDollsWar:
                 input_bc = 2;
                 break;
-            case 205:
+            case AliceCardHouraiDoll:
                 input_bc = 2;
                 break;
             }
         }
         break;
-    case 303:
+    case FighterAttack2A:
         PREPARE();
         if (RANGE(40,50) && h>250.0) PRESS_AND_BREAK(input_a,facing,0)
         if (RANGE(50,55) && h>100.0) { input_a=2; input_horizontal=facing; input_vertical=1; break; }
         if (RANGE(55,65) && spirit>=400) PRESS_AND_BREAK(input_b,0,0)
         if (RANGE(65,75) && spirit>=400) PRESS_AND_BREAK(input_a,0,1)
         break;
-    case 304:
+    case FighterAttack3A:
         PREPARE200();
         if (RANGE(45,65) && spirit>=400) PRESS_AND_BREAK(input_b,0,0)
         if (RANGE(65,70) && spirit>=400 && attack_state.opponent->position_y==0.0f) PRESS_AND_BREAK(input_b,0,1)
@@ -187,24 +188,24 @@ void Alice::update_cpu_action_policy()
         }
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) {
-            case 200:
+            case AliceCardArtfulSacrifice:
                 if (static_cast<int>(attack_state.collision_result) != th105::CollisionHitConfirm)
                     input_bc = 2;
                 break;
-            case 203:
+            case AliceCardReturnInanimateness:
                 if (static_cast<int>(attack_state.collision_result) != th105::CollisionHitConfirm)
                     input_bc = 2;
                 break;
-            case 201:
+            case AliceCardLittleLegion:
                 input_bc = 2;
                 break;
-            case 204:
+            case AliceCardDollsWar:
                 input_bc = 2;
                 break;
             }
         }
         break;
-    case 305:
+    case FighterDashAttackA:
         PREPARE();
         if (RANGE(65,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(75,80) && spirit>=400) { secondary_command_flags=COMMAND_623_B; break; }
@@ -212,24 +213,24 @@ void Alice::update_cpu_action_policy()
         if (RANGE(85,90) && spirit>=400) { secondary_command_flags=COMMAND_214_C; break; }
         if (RANGE(90,100) && hand_count>0) {
             switch (hand[0].record_id) {
-            case 201:
+            case AliceCardLittleLegion:
                 input_bc = 2;
                 break;
-            case 204:
+            case AliceCardDollsWar:
                 input_bc = 2;
                 break;
-            case 202:
+            case AliceCardShanghaiDoll:
                 if (static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm)
                     input_bc = 2;
                 break;
-            case 205:
+            case AliceCardHouraiDoll:
                 if (static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm)
                     input_bc = 2;
                 break;
             }
         }
         break;
-    case 306:
+    case FighterAirAttackA:
         PREPARE();
         if (RANGE(0,5) && v<50.0) { input_a=1; input_horizontal=facing; input_vertical=0; break; }
         if (RANGE(5,10)) { input_a=1; input_horizontal=0; input_vertical=1; break; }
@@ -241,7 +242,7 @@ void Alice::update_cpu_action_policy()
         if (RANGE(35,40) && spirit>=800) PRESS_AND_BREAK(input_c,0,1)
         if (RANGE(40,60) && spirit>=700) { secondary_command_flags=COMMAND_214_B; break; }
         break;
-    case 307:
+    case FighterAirAttack6A:
         PREPARE();
         if (RANGE(0,40) && spirit>=300) PRESS_AND_BREAK(input_b,0,AIM(30))
         if (RANGE(40,45) && spirit>=800) PRESS_AND_BREAK(input_c,0,0)
@@ -251,7 +252,7 @@ void Alice::update_cpu_action_policy()
         if (RANGE(60,65) && spirit>=400) { secondary_command_flags=COMMAND_236_C; break; }
         if (RANGE(65,80) && spirit>=700) { secondary_command_flags=COMMAND_214_B; break; }
         break;
-    case 308:
+    case FighterAirAttack2A:
         PREPARE200();
         if (RANGE(50,70) && spirit>=300) PRESS_AND_BREAK(input_b,0,AIM(30))
         if (RANGE(70,75) && spirit>=800) PRESS_AND_BREAK(input_c,0,0)
@@ -260,18 +261,18 @@ void Alice::update_cpu_action_policy()
         if (RANGE(85,90) && spirit>=400) { primary_command_flags=COMMAND_DOUBLE_TAP_LEFT; break; }
         if (RANGE(90,95) && spirit>=400) { primary_command_flags=COMMAND_HIGH_JUMP_NEUTRAL; break; }
         break;
-    case 320:
+    case FighterAttackAA:
         PREPARE();
         if (RANGE(0,90)) PRESS_AND_BREAK(input_a,0,0)
         break;
-    case 321:
+    case FighterAttackAAA:
         PREPARE();
         if (RANGE(0,50)) PRESS_AND_BREAK(input_a,0,0)
         if (RANGE(50,60)) { input_a=2; input_horizontal=facing; input_vertical=1; break; }
         if (RANGE(60,70) && spirit>=400) PRESS_AND_BREAK(input_a,0,0)
         if (RANGE(70,80) && spirit>=400 && attack_state.opponent->position_y==0.0f) PRESS_AND_BREAK(input_a,0,1)
         break;
-    case 400: case 401:
+    case FighterShotB: case FighterShot6B:
         PREPARE_TIMER();
         if (RANGE(0,10) && spirit>=400) PRESS_AND_BREAK(input_c,0,1)
         if (RANGE(10,20) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
@@ -281,7 +282,7 @@ void Alice::update_cpu_action_policy()
         if (RANGE(35,40) && spirit>=400 && h<280.0f) { secondary_command_flags=COMMAND_214_C; break; }
         if (RANGE(95,100) && hand_count>0) { ALICE_SEQUENCE_SWITCH(); }
         break;
-    case 402:
+    case FighterShot2B:
         PREPARE();
         if (RANGE(0,10) && spirit>=400) PRESS_AND_BREAK(input_c,0,1)
         if (RANGE(10,20) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
@@ -291,7 +292,7 @@ void Alice::update_cpu_action_policy()
         if (RANGE(35,40) && spirit>=400 && h<280.0f) { secondary_command_flags=COMMAND_214_C; break; }
         if (RANGE(95,100) && hand_count>0) { ALICE_SEQUENCE_SWITCH(); }
         break;
-    case 404: case 405: case 406:
+    case FighterAirShotB: case FighterAirShot6B: case FighterAirShot2B:
         PREPARE_TIMER();
         if (RANGE(0,10) && spirit>=600) { input_c=2; input_horizontal=facing; input_vertical=1; break; }
         if (RANGE(10,20) && spirit>=600) PRESS_AND_BREAK(input_c,0,1)
@@ -302,14 +303,14 @@ void Alice::update_cpu_action_policy()
         if (RANGE(35,40) && spirit>=400 && h<280.0f) { secondary_command_flags=COMMAND_214_C; break; }
         if (RANGE(95,100) && hand_count>0) { ALICE_SEQUENCE_SWITCH(); }
         break;
-    case 410: case 411:
+    case FighterShotC: case FighterShot6C:
         PREPARE();
         if (RANGE(0,10) && spirit>=400 && v<150.0f) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(10,15) && spirit>=600) { secondary_command_flags=COMMAND_421_B; break; }
         if (RANGE(15,20) && spirit>=600) { secondary_command_flags=COMMAND_421_C; break; }
         if (RANGE(98,100) && hand_count>0) { ALICE_SEQUENCE_SWITCH(); }
         break;
-    case 414: case 415: case 416:
+    case FighterAirShotC: case FighterAirShot6C: case FighterAirShot2C:
         PREPARE();
         if (RANGE(0,5) && spirit>=600 && v<150.0f) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(5,10) && spirit>=600 && v<150.0f) { secondary_command_flags=COMMAND_236_C; break; }
@@ -399,10 +400,10 @@ void Alice::update_cpu_action_policy()
                         TRY(h>240.0 && h<720.0f && v<250.0,10,201)
                         TRY(h>200.0 && h<520.0f && v<300.0f,10,204)
                         if (h>600.0f) {
-                            if (RNG(1000)<2 && hand[0].record_id==202 && v<50.0) INPUT_DONE
-                            if (RNG(1000)<2 && hand[0].record_id==205 && v<150.0f) INPUT_DONE
+                            if (RNG(1000)<2 && hand[0].record_id==AliceCardShanghaiDoll && v<50.0) INPUT_DONE
+                            if (RNG(1000)<2 && hand[0].record_id==AliceCardHouraiDoll && v<150.0f) INPUT_DONE
                         }
-                        if (h>300.0f && RNG(1000)<3 && hand[0].record_id==206 && v<400.0) INPUT_DONE
+                        if (h>300.0f && RNG(1000)<3 && hand[0].record_id==AliceCardSeekerDolls && v<400.0) INPUT_DONE
                     }
                     if (h <= 300.0f && h >= 100.0 && v > 50.0 && v < 150.0f && RNG(1000) < 10) {
                         input_a = 2;
@@ -769,7 +770,7 @@ policy_dispatch:
         break;
     case CPU_PLAN_DASH_FORWARD:
         input_horizontal=facing; input_vertical=0; primary_command_flags = facing == 1 ? COMMAND_DOUBLE_TAP_RIGHT : COMMAND_DOUBLE_TAP_LEFT;
-        if (current_action==200 || current_action==202) {
+        if (current_action==FighterGroundDashForward || current_action==FighterAirDashForward) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RNG(100) <= 100)
@@ -782,7 +783,7 @@ policy_dispatch:
         input_horizontal = -facing;
         input_vertical = 0;
         primary_command_flags = facing == -1 ? COMMAND_DOUBLE_TAP_RIGHT : COMMAND_DOUBLE_TAP_LEFT;
-        if (current_action==201 || current_action==203) {
+        if (current_action==FighterGroundDashBack || current_action==FighterAirDashBack) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RNG(100) <= 100)
@@ -795,7 +796,7 @@ policy_dispatch:
         input_horizontal = facing;
         input_vertical = -1;
         input_d = 1;
-        if (current_action == 214) {
+        if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RNG(100) <= 100)
@@ -808,7 +809,7 @@ policy_dispatch:
         input_horizontal = 0;
         input_vertical = -1;
         input_d = 1;
-        if (current_action == 214) {
+        if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RNG(100) <= 100)
@@ -821,7 +822,7 @@ policy_dispatch:
         input_horizontal = -facing;
         input_vertical = -1;
         input_d = 1;
-        if (current_action == 214) {
+        if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RNG(100) <= 100)
@@ -834,7 +835,7 @@ policy_dispatch:
         input_horizontal = facing;
         input_vertical = 0;
         input_d = 1;
-        if (current_action == 214) {
+        if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RNG(100) <= 100)
@@ -847,7 +848,7 @@ policy_dispatch:
         input_horizontal = -facing;
         input_vertical = 0;
         input_d = 1;
-        if (current_action == 214) {
+        if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RNG(100) <= 100)
@@ -860,7 +861,7 @@ policy_dispatch:
         input_horizontal = facing;
         input_vertical = 1;
         input_d = 1;
-        if (current_action == 214) {
+        if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RNG(100) <= 100)
@@ -873,7 +874,7 @@ policy_dispatch:
         input_horizontal = 0;
         input_vertical = 1;
         input_d = 1;
-        if (current_action == 214) {
+        if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RNG(100) <= 100)
@@ -886,7 +887,7 @@ policy_dispatch:
         input_horizontal = -facing;
         input_vertical = 1;
         input_d = 1;
-        if (current_action == 214) {
+        if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RNG(100) <= 100)
@@ -906,7 +907,7 @@ policy_dispatch:
             if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60));
             break;
         }
-        if (current_action==200 && h<220.0) input_a=2;
+        if (current_action==FighterGroundDashForward && h<220.0) input_a=2;
         break;
     default: break;
     }

@@ -1,5 +1,6 @@
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
+#include "characters/udonge/UdongeActions.hpp"
 
 using namespace th105;
 
@@ -11,9 +12,9 @@ void Udonge::finalize_action()
         switch (current_action) {
         case FighterWalkForward: velocity_x=4.0f; return;
         case FighterWalkBackward: velocity_x=-4.0f; return;
-        case 50:
-        case 57:
-        case 63:
+        case FighterStandingHitFirst:
+        case FighterAlternateStandingHitFirst + 1:
+        case FighterCrouchingHitFirst + 1:
             velocity_x = -15.0f;
             velocity_y = 0.0f;
             attack_state.hit_velocity_x = 0.0f;
@@ -21,7 +22,7 @@ void Udonge::finalize_action()
             rotation_z = 0.0f;
             reset_action_visual_state();
             return;
-        case 51:
+        case FighterStandingHitFirst + 1:
             velocity_x = -20.0f;
             velocity_y = 0.0f;
             attack_state.hit_velocity_x = 0.0f;
@@ -29,8 +30,8 @@ void Udonge::finalize_action()
             rotation_z = 0.0f;
             reset_action_visual_state();
             return;
-        case 53: work_short_0=0; work_short_1=0;
-        case 52:
+        case FighterStandingHitFirst + 3: work_short_0=0; work_short_1=0;
+        case FighterStandingHitFirst + 2:
             velocity_x = -25.0f;
             velocity_y = 0.0f;
             attack_state.hit_velocity_x = 0.0f;
@@ -38,9 +39,9 @@ void Udonge::finalize_action()
             rotation_z = 0.0f;
             reset_action_visual_state();
             return;
-        case 54:
-        case 60:
-        case 66:
+        case FighterStandingHitFirst + 4:
+        case FighterAlternateStandingHitFirst + 4:
+        case FighterCrouchingHitFirst + 4:
             velocity_x = 0.0f;
             velocity_y = 0.0f;
             attack_state.hit_velocity_x = 0.0f;
@@ -48,11 +49,11 @@ void Udonge::finalize_action()
             rotation_z = 0.0f;
             reset_action_visual_state();
             return;
-        case 55:
-        case 58:
-        case 61:
-        case 64:
-        case 67:
+        case FighterStandingHitFirst + 5:
+        case FighterAlternateStandingHitFirst + 2:
+        case FighterAlternateStandingHitFirst + 5:
+        case FighterCrouchingHitFirst + 2:
+        case FighterCrouchingHitFirst + 5:
             velocity_x = -20.0f;
             velocity_y = 0.0f;
             attack_state.hit_velocity_x = 0.0f;
@@ -60,8 +61,8 @@ void Udonge::finalize_action()
             rotation_z = 0.0f;
             reset_action_visual_state();
             return;
-        case 56:
-        case 62:
+        case FighterAlternateStandingHitFirst:
+        case FighterCrouchingHitFirst:
             velocity_x = -10.0f;
             velocity_y = 0.0f;
             attack_state.hit_velocity_x = 0.0f;
@@ -69,8 +70,8 @@ void Udonge::finalize_action()
             rotation_z = 0.0f;
             reset_action_visual_state();
             return;
-        case 59:
-        case 65:
+        case FighterAlternateStandingHitFirst + 3:
+        case FighterCrouchingHitFirst + 3:
             work_short_0 = 0;
             work_short_1 = 0;
             velocity_x = -25.0f;
@@ -80,12 +81,12 @@ void Udonge::finalize_action()
             rotation_z = 0.0f;
             reset_action_visual_state();
             return;
-        case 70:
+        case FighterAirHit:
             work_short_0=0; velocity_x=-attack_state.hit_velocity_x; velocity_y=attack_state.hit_velocity_y; acceleration_y=0.8f;
             if (velocity_x>0.0f) work_short_0=1;
             if (velocity_x<0.0f) work_short_0=-1;
             rotation_z=0.0f; reset_action_visual_state(); return;
-        case 71:
+        case FighterAirHitLaunched:
             velocity_x = -attack_state.hit_velocity_x;
             velocity_y = attack_state.hit_velocity_y;
             acceleration_y = 0.5f;
@@ -157,30 +158,30 @@ void Udonge::finalize_action()
             do { emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1); } while (--n);
             rotation_z=0.0f; reset_action_visual_state(); return;
         }
-        case 98:
+        case FighterKnockedDown:
             zero_velocity_acceleration(); air_action_count=0; work_short_0=0; reset_action_visual_state(); return;
-        case 99:
+        case FighterDefeated:
             zero_velocity_acceleration(); work_float_0=0.0f; work_float_1=0.0f; work_float_2=0.0f;
             air_action_count=0; work_float_3=0.0f; work_short_0=0; work_short_1=0; work_float_4=0.0f;
             work_short_2=0; work_short_3=0; work_short_4=0; return;
         case 140:
             velocity_x=-11.0f; work_short_0=0; velocity_y=0.0f; rotation_z=0.0f; reset_action_visual_state(); return;
-        case 143: case 144:
+        case FighterGroundGuardCrush: case 144:
             velocity_x=-12.0f; work_short_0=0; velocity_y=0.0f; rotation_z=0.0f; reset_action_visual_state(); return;
-        case 145:
+        case FighterAirGuardCrush:
             velocity_x=-10.0f; velocity_y=14.0f; acceleration_y=0.5f; rotation_z=0.0f; reset_action_visual_state(); return;
         case 149:
             velocity_x=-10.0f; velocity_y=14.0f; acceleration_y=0.5f; reset_action_visual_state(); return;
-        case 214:
+        case FighterFlight:
             velocity_x=0.0f; work_short_3=0; velocity_y=0.0f; acceleration_y=0.6f;
             center_x=0.0f; center_y=95.0f; work_float_0=9.0f; work_float_4=0.0f; return;
-        case 300: case 301:
+        case FighterAttackA: case FighterAttackFarA:
             if (!static_cast<unsigned char>(carry_dash_momentum))
                 zero_velocity_acceleration();
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
             return;
-        case 302:
+        case FighterAttack6A:
             if (!static_cast<unsigned char>(carry_dash_momentum))
                 zero_velocity_acceleration();
             attack_state.remaining_hits = 1;
@@ -188,23 +189,23 @@ void Udonge::finalize_action()
             carry_dash_momentum = 0;
             work_flag_0 = 1;
             return;
-        case 303: case 321: case 322:
+        case FighterAttack2A: case FighterAttackAAA: case FighterAttackAAAA:
             if (!static_cast<unsigned char>(carry_dash_momentum))
                 zero_velocity_acceleration();
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
             return;
-        case 304:
+        case FighterAttack3A:
             carry_dash_momentum = 0;
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
             zero_velocity_acceleration();
             work_flag_0 = 1;
             return;
-        case 305: velocity_y=0.0f; velocity_x=12.5f; acceleration_y=0.0f;
-        case 320: carry_dash_momentum=0; attack_state.collision_result=0; attack_state.remaining_hits=1; return;
-        case 306: work_short_0=0; attack_state.collision_result=0; attack_state.remaining_hits=1; return;
-        case 307:
+        case FighterDashAttackA: velocity_y=0.0f; velocity_x=12.5f; acceleration_y=0.0f;
+        case FighterAttackAA: carry_dash_momentum=0; attack_state.collision_result=0; attack_state.remaining_hits=1; return;
+        case FighterAirAttackA: work_short_0=0; attack_state.collision_result=0; attack_state.remaining_hits=1; return;
+        case FighterAirAttack6A:
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
             work_flag_0 = 1;
@@ -212,7 +213,7 @@ void Udonge::finalize_action()
             velocity_y = 0.2f * velocity_y;
             acceleration_y = 0.0f;
             return;
-        case 308: {
+        case FighterAirAttack2A: {
             acceleration_y=0.5f;
             payload[0]=velocity_x; payload[1]=velocity_y; payload[2]=5.0f;
             work_flag_0=1; attack_state.remaining_hits=1; attack_state.collision_result=0; opacity=0;
@@ -221,7 +222,7 @@ void Udonge::finalize_action()
                                            payload, 3);
             work_short_0=0; velocity_y=5.5f; return;
         }
-        case 309: work_flag_0=1; attack_state.remaining_hits=1; attack_state.collision_result=0; return;
+        case FighterAirAttack8A: work_flag_0=1; attack_state.remaining_hits=1; attack_state.collision_result=0; return;
         case 310:
             velocity_x = 0.0f;
             velocity_y = 0.0f;
@@ -230,7 +231,7 @@ void Udonge::finalize_action()
             acceleration_y = 0.5f;
             attack_state.remaining_hits = 99;
             return;
-        case 400:
+        case FighterShotB:
             attack_state.collision_result = 0;
             zero_velocity_acceleration();
             work_short_0 = 0;
@@ -238,7 +239,7 @@ void Udonge::finalize_action()
             work_short_2 = 0;
             work_flag_0 = 1;
             return;
-        case 401: case 402: case 411:
+        case FighterShot6B: case FighterShot2B: case FighterShot6C:
             attack_state.collision_result = 0;
             zero_velocity_acceleration();
             work_short_0 = 0;
@@ -246,8 +247,8 @@ void Udonge::finalize_action()
             work_short_3 = 0;
             work_flag_0 = 1;
             return;
-        case 404:
-        case 406:
+        case FighterAirShotB:
+        case FighterAirShot2B:
             acceleration_y = 0.0f;
             attack_state.collision_result = 0;
             work_short_0 = 0;
@@ -257,7 +258,7 @@ void Udonge::finalize_action()
             work_flag_0 = 1;
             velocity_y = 0.2f * velocity_y;
             return;
-        case 408:
+        case FighterDashShotB:
             velocity_x = 17.5f;
             velocity_y = 0.0f;
             carry_dash_momentum = 0;
@@ -265,14 +266,14 @@ void Udonge::finalize_action()
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
             return;
-        case 409:
+        case FighterAirShot4B:
             acceleration_y = 0.35f;
             carry_dash_momentum = 0;
             work_short_0 = 0;
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
             return;
-        case 410:
+        case FighterShotC:
             attack_state.collision_result = 0;
             zero_velocity_acceleration();
             work_short_0 = 0;
@@ -281,46 +282,46 @@ void Udonge::finalize_action()
             work_short_4 = 0;
             work_flag_0 = 1;
             return;
-        case 412:
+        case FighterShot2C:
             attack_state.collision_result=0; zero_velocity_acceleration(); return;
-        case 414: case 415: case 416:
+        case FighterAirShotC: case FighterAirShot6C: case FighterAirShot2C:
             work_short_0=0; work_short_1=0; work_short_3=0; velocity_x*=0.25f; attack_state.collision_result=th105::CollisionHitConfirm;
             work_flag_0=1; velocity_y=0.25f*velocity_y; acceleration_y=0.0f; return;
-        case 418:
+        case FighterDashShotC:
             velocity_x=12.0f; attack_state.collision_result=0; carry_dash_momentum=0; attack_state.remaining_hits=1; return;
-        case 500:
-        case 501:
+        case UdongeSkillMindExplosion:
+        case UdongeSkillMindExplosion + SkillStrong:
             attack_state.skill_index = 0;
             zero_velocity_acceleration();
             attack_state.collision_result = 0;
             carry_dash_momentum = 0;
             work_flag_0 = 1;
             return;
-        case 505:
-        case 506:
+        case UdongeSkillMindBending:
+        case UdongeSkillMindBending + SkillStrong:
             attack_state.skill_index = 4;
             zero_velocity_acceleration();
             attack_state.collision_result = 0;
             carry_dash_momentum = 0;
             work_flag_0 = 1;
             return;
-        case 510:
-        case 511:
+        case UdongeSkillMindDropping:
+        case UdongeSkillMindDropping + SkillStrong:
             attack_state.skill_index = 8;
             zero_velocity_acceleration();
             attack_state.collision_result = 0;
             carry_dash_momentum = 0;
             work_flag_0 = 1;
             return;
-        case 520:
-        case 521:
+        case UdongeSkillIllusionaryBlast:
+        case UdongeSkillIllusionaryBlast + SkillStrong:
             attack_state.skill_index = 1;
             zero_velocity_acceleration();
             attack_state.collision_result = 0;
             carry_dash_momentum = 0;
             work_flag_0 = 1;
             return;
-        case 525: case 526:
+        case UdongeSkillEyesightCleaning: case UdongeSkillEyesightCleaning + SkillStrong:
             work_float_0 = 0.0f;
             work_short_0 = 0;
             work_short_1 = 0;
@@ -330,19 +331,19 @@ void Udonge::finalize_action()
             carry_dash_momentum = 0;
             work_flag_0 = 1;
             return;
-        case 527: case 528:
+        case UdongeSkillEyesightCleaning + SkillAirborne: case UdongeSkillEyesightCleaning + SkillAirborneStrong:
             work_float_0=0.0f; work_short_0=0; acceleration_y=0.0f; work_short_1=0; attack_state.skill_index=5;
             velocity_x*=0.1f; velocity_y=0.1f*velocity_y; attack_state.collision_result=0; carry_dash_momentum=0; work_flag_0=1; return;
-        case 529: zero_velocity_acceleration(); carry_dash_momentum=0; return;
-        case 530:
-        case 531:
+        case UdongeSkillEyesightCleaning + 4: zero_velocity_acceleration(); carry_dash_momentum=0; return;
+        case UdongeSkillRippleVision:
+        case UdongeSkillRippleVision + SkillStrong:
             attack_state.skill_index = 9;
             zero_velocity_acceleration();
             attack_state.collision_result = 0;
             carry_dash_momentum = 0;
             work_flag_0 = 1;
             return;
-        case 540: case 541:
+        case UdongeSkillFieldUltraRed: case UdongeSkillFieldUltraRed + SkillStrong:
             attack_state.skill_index = 2;
             attack_state.collision_result = 0;
             zero_velocity_acceleration();
@@ -351,7 +352,7 @@ void Udonge::finalize_action()
             work_short_2 = 0;
             work_flag_0 = 1;
             return;
-        case 545: case 546:
+        case UdongeSkillFieldUltraViolet: case UdongeSkillFieldUltraViolet + SkillStrong:
             attack_state.skill_index = 6;
             attack_state.collision_result = 0;
             zero_velocity_acceleration();
@@ -360,7 +361,7 @@ void Udonge::finalize_action()
             work_short_2 = 0;
             work_flag_0 = 1;
             return;
-        case 550: case 551:
+        case UdongeSkillUnderSenseBreak: case UdongeSkillUnderSenseBreak + SkillStrong:
             attack_state.skill_index = 10;
             attack_state.collision_result = 0;
             zero_velocity_acceleration();
@@ -370,7 +371,7 @@ void Udonge::finalize_action()
             work_short_3 = 0;
             work_flag_0 = 1;
             if (skill_levels[10]>=4) { graze_time=2; work_short_3=1; } return;
-        case 560: case 561:
+        case UdongeSkillDisbeliefAspect: case UdongeSkillDisbeliefAspect + SkillStrong:
             attack_state.skill_index = 3;
             attack_state.collision_result = 0;
             zero_velocity_acceleration();
@@ -378,33 +379,39 @@ void Udonge::finalize_action()
             work_short_1 = 0;
             work_flag_0 = 1;
             return;
-        case 565: case 566: case 567: case 568:
+        case UdongeSkillDisorderEye:
+        case UdongeSkillDisorderEye + SkillStrong:
+        case UdongeSkillDisorderEye + SkillAirborne:
+        case UdongeSkillDisorderEye + SkillAirborneStrong:
             attack_state.skill_index=7; attack_state.collision_result=0; zero_velocity_acceleration(); work_float_0=0.0f;
             work_short_0=0; work_float_1=0.0f; work_flag_0=1; return;
-        case 600: case 606: case 607: case 608:
+        case UdongeSpellCorollaVision: case UdongeSpellDemotivation: case UdongeSpellDiscarder: case UdongeSpellGasWeaveBall:
             zero_velocity_acceleration(); attack_state.collision_result=0; carry_dash_momentum=0; return;
-        case 602: case 605: case 652: case 655:
+        case UdongeSpellMindStarmine:
+        case UdongeSpellLunaticRedEyes:
+        case UdongeSpellMindStarmine + SpellAirborne:
+        case UdongeSpellLunaticRedEyes + SpellAirborne:
             work_short_0=0; work_short_1=0; attack_state.collision_result=th105::CollisionHitConfirm; zero_velocity_acceleration(); return;
-        case 603:
+        case UdongeSpellCrownVision:
             zero_velocity_acceleration(); work_short_0=0; attack_state.collision_result=0; carry_dash_momentum=0; return;
-        case 609:
+        case UdongeSpellKokushiMusouPill:
             zero_velocity_acceleration(); attack_state.collision_result=0; carry_dash_momentum=0; work_short_0=0; return;
-        case 650:
+        case UdongeSpellCorollaVision + SpellAirborne:
             acceleration_y = 0.0f;
             attack_state.collision_result = 0;
             carry_dash_momentum = 0;
             velocity_x *= 0.1f;
             velocity_y = 0.1f * velocity_y;
             return;
-        case 700: return;
-        case 701: case 702: case 703:
+        case FighterStoryIdle: return;
+        case FighterStoryJump: case FighterStoryJump + 1: case FighterStoryJump + 2:
             if (static_cast<unsigned char>(carry_dash_momentum)) return; zero_velocity_acceleration(); return;
-        case 704: case 707: zero_velocity_acceleration(); return;
-        case 705: velocity_x=6.0f; return;
-        case 706: velocity_x=-6.0f; return;
-        case 708: velocity_x=0.0f;
-        case 709: work_short_0=0; return;
-        case 710:
+        case FighterStoryFall: case FighterStoryDashForward: zero_velocity_acceleration(); return;
+        case FighterStoryWalkForward: velocity_x=6.0f; return;
+        case FighterStoryWalkBackward: velocity_x=-6.0f; return;
+        case FighterStoryDashBack: velocity_x=0.0f;
+        case FighterStoryLand: work_short_0=0; return;
+        case UdongeObsessionerPattern:
             work_float_0 = 0.0f;
             work_short_0 = 0;
             work_short_1 = 0;
@@ -413,9 +420,9 @@ void Udonge::finalize_action()
             carry_dash_momentum = 0;
             work_flag_0 = 1;
             return;
-        case 725:
+        case UdongeBluffBarragePatternA:
             attack_state.collision_result=0; zero_velocity_acceleration(); work_short_0=0; work_short_1=0; work_short_2=0; return;
-        case 726:
+        case UdongeBluffBarragePatternB:
             work_float_0 = 0.0f;
             work_short_0 = 0;
             work_short_1 = 0;
@@ -425,7 +432,7 @@ void Udonge::finalize_action()
             carry_dash_momentum = 0;
             work_flag_0 = 1;
             return;
-        case 730:
+        case UdongeParallelCrossPattern:
             zero_velocity_acceleration(); work_float_0=0.0f; work_short_0=0; work_short_1=0; work_short_2=0; work_short_3=0; return;
         case 797: case 798:
             zero_velocity_acceleration(); velocity_y=0.0f; opacity=0; work_short_0=0; dispatch_character_wave_handle(9); return;

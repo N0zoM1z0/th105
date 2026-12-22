@@ -5,6 +5,7 @@
 #include "battle/BattleCamera.hpp"
 #include "battle/collision/Collision.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/sakuya/SakuyaActions.hpp"
 
 using namespace th105;
 
@@ -425,11 +426,11 @@ void SakuyaObject::update_action()
    double owner_y = owner->position_y;
    position_y = owner_y - lookup_orientation_sine_quantized_abs(spawn_params[0]) * work_short_1 + 130.0;
 
-   if (owner_character->current_action == 540 && owner_character->sequence_index == 2) {
+   if (owner_character->current_action == SakuyaSkillMagicStarSword && owner_character->sequence_index == 2) {
     next_sequence_block();
     replace_secondary_animation(994, 6.0f, 10, 1, 2);
    }
-   if (owner_character->current_action != 540) select_sequence(2);
+   if (owner_character->current_action != SakuyaSkillMagicStarSword) select_sequence(2);
 
    float payload[3] = {spawn_params[0], 0, 3};
    spawn_805_child(*this, payload);
@@ -477,7 +478,8 @@ void SakuyaObject::update_action()
  }
  case 810:
   if(sequence_index<=1) {
-      if (owner_character->current_action < FighterSkillActionFirst || owner_character->current_action > 503 ||
+      if (owner_character->current_action < FighterSkillActionFirst ||
+          owner_character->current_action > SakuyaSkillCloseUpMagic + SkillAirborneStrong ||
           sequence_index > 2) {
           if (color_alpha > 20)
               color_alpha -= 20;
@@ -490,7 +492,8 @@ void SakuyaObject::update_action()
    rotation_z+=10.0;
   }
   if(sequence_index==2){rotation_z-=40.0;work_float_0+=15.0;if(work_float_0>spawn_params[1])work_float_0=spawn_params[1];
-      if (owner_character->current_action < FighterSkillActionFirst || owner_character->current_action > 503 ||
+      if (owner_character->current_action < FighterSkillActionFirst ||
+          owner_character->current_action > SakuyaSkillCloseUpMagic + SkillAirborneStrong ||
           owner_character->sequence_index > 2) {
           advance_orbit();
           if (color_alpha <= 20)
@@ -501,7 +504,8 @@ void SakuyaObject::update_action()
       }
   }
   if(sequence_index==3){rotation_z-=20.0;work_float_0+=15.0;if(work_float_0>spawn_params[1])work_float_0=spawn_params[1];
-      if (owner_character->current_action < FighterSkillActionFirst || owner_character->current_action > 503 ||
+      if (owner_character->current_action < FighterSkillActionFirst ||
+          owner_character->current_action > SakuyaSkillCloseUpMagic + SkillAirborneStrong ||
           owner_character->sequence_index > 2) {
           advance_orbit();
           if (color_alpha <= 20)
@@ -877,13 +881,13 @@ void SakuyaObject::update_action()
        }
     if(frame_index==0 || frame_index==2)MOVE();
     if(frame_index==1){velocity_x=0;velocity_y=0;
-        if ((owner_character->current_action == 545 && owner_character->sequence_index == 0 &&
+        if ((owner_character->current_action == SakuyaSkillRikenNoKen && owner_character->sequence_index == 0 &&
              owner_character->frame_index == 8) ||
-            (owner_character->current_action == 546 && owner_character->sequence_index == 0 &&
+            (owner_character->current_action == SakuyaSkillRikenNoKen + SkillStrong && owner_character->sequence_index == 0 &&
              owner_character->frame_index == 8) ||
-            (owner_character->current_action == 547 && owner_character->sequence_index == 0 &&
+            (owner_character->current_action == SakuyaSkillRikenNoKen + SkillAirborne && owner_character->sequence_index == 0 &&
              owner_character->frame_index == 8) ||
-            (owner_character->current_action == 548 && owner_character->sequence_index == 0 &&
+            (owner_character->current_action == SakuyaSkillRikenNoKen + SkillAirborneStrong && owner_character->sequence_index == 0 &&
              owner_character->frame_index == 8)) {
             next_sequence_frame();
             return;
@@ -978,13 +982,13 @@ void SakuyaObject::update_action()
      case 0: {
          position_x = owner_character->position_x;
          position_y = owner_character->position_y;
-         if (owner_character->current_action != 308)
+         if (owner_character->current_action != FighterAirAttack2A)
              RETIRE();
      } break;
      case 1: {
          position_x = owner_character->position_x;
          position_y = owner_character->position_y;
-         if (owner_character->current_action != 304 && owner_character->current_action != 309)
+         if (owner_character->current_action != FighterAttack3A && owner_character->current_action != FighterAirAttack8A)
              RETIRE();
      } break;
      case 2: {
@@ -1074,7 +1078,7 @@ void SakuyaObject::update_action()
   if(sequence_index==0){scale_x+=D(0.1f);scale_y+=D(0.02f);}
   if (sequence_index == 1 &&
       ((owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) ||
-       owner_character->current_action != 602 || sequence_time >= 15))
+       owner_character->current_action != SakuyaSpellInscribeRedSoul || sequence_time >= 15))
       RETIRE();
   STEP();FRAME_EXIT();
  case 853:
@@ -1182,7 +1186,7 @@ void SakuyaObject::update_action()
   if(sequence_index==1){scale_x+=0.5;scale_y*=D(0.98f);spawn_params[1]+=1.0;MOVE();if(sequence_time>=120 || scale_y<=D(0.1f))RETIRE();}
   if (sequence_index == 2 &&
       ((owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) ||
-       owner_character->current_action != 605 || sequence_time >= 40))
+       owner_character->current_action != SakuyaSpellSoulSculpture || sequence_time >= 40))
       RETIRE();
   STEP();
   if (advance_frame_and_dispatch())
@@ -1681,14 +1685,14 @@ void SakuyaObject::update_action()
   switch(sequence_index){case 0:case 1:case 2:{
    if (frame_index < 2) {
     switch (g_battle_difficulty) {
-    case 2:
-    case 3:
+    case DifficultyHard:
+    case DifficultyLunatic:
      count_projectile_graze(0);
      break;
-    case 1:
+    case DifficultyNormal:
      count_projectile_graze(10);
      break;
-    case 0:
+    case DifficultyEasy:
      count_projectile_graze(1);
      break;
     }
@@ -1833,7 +1837,7 @@ void SakuyaObject::update_action()
              position_x = facing * 57 + owner_character->position_x;
              position_y = owner_character->position_y + 94.0;
          }
-         if (owner_character->current_action == 158) {
+         if (owner_character->current_action == FighterAirGuard) {
              position_x = facing * 57 + owner_character->position_x;
              position_y = owner_character->position_y + 100.0;
          }

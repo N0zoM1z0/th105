@@ -1,6 +1,7 @@
 // JP1.06a554D50: complete action initializer, independently reviewed.
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
+#include "characters/remilia/RemiliaActions.hpp"
 
 using namespace th105;
 
@@ -15,7 +16,7 @@ void Remilia::finalize_action()
         velocity_x = -6.5f;
         return;
 
-    case 214:
+    case FighterFlight:
         work_short_3 = 0;
         velocity_x = 0;
         velocity_y = 0;
@@ -26,10 +27,10 @@ void Remilia::finalize_action()
         work_float_4 = 0;
         return;
 
-    case 300:
-    case 301:
-    case 303:
-    case 322:
+    case FighterAttackA:
+    case FighterAttackFarA:
+    case FighterAttack2A:
+    case FighterAttackAAAA:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
@@ -37,7 +38,7 @@ void Remilia::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 302:
+    case FighterAttack6A:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
@@ -47,7 +48,7 @@ void Remilia::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 304:
+    case FighterAttack3A:
         carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
@@ -55,7 +56,7 @@ void Remilia::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 305:
+    case FighterDashAttackA:
         velocity_y = 0;
         carry_dash_momentum = 0;
         attack_state.collision_result = 0;
@@ -64,22 +65,22 @@ void Remilia::finalize_action()
         acceleration_y = 0;
         return;
 
-    case 306:
+    case FighterAirAttackA:
     case 325:
         work_short_0 = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         return;
 
-    case 307:
+    case FighterAirAttack6A:
         zero_velocity_acceleration();
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         work_flag_0 = 1;
         return;
 
-    case 308:
-    case 309:
+    case FighterAirAttack2A:
+    case FighterAirAttack8A:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         work_flag_0 = 1;
@@ -94,13 +95,13 @@ void Remilia::finalize_action()
         acceleration_y = 0.5f;
         return;
 
-    case 320:
+    case FighterAttackAA:
         carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         return;
 
-    case 321:
+    case FighterAttackAAA:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
@@ -108,18 +109,18 @@ void Remilia::finalize_action()
         attack_state.remaining_hits = 2;
         return;
 
-    case 400:
-    case 401:
-    case 402:
-    case 410:
-    case 411:
+    case FighterShotB:
+    case FighterShot6B:
+    case FighterShot2B:
+    case FighterShotC:
+    case FighterShot6C:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_flag_0 = 1;
         return;
 
-    case 404:
-    case 406:
+    case FighterAirShotB:
+    case FighterAirShot2B:
         attack_state.collision_result = 0;
         acceleration_y = 0;
         work_flag_0 = 1;
@@ -127,7 +128,7 @@ void Remilia::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case 408:
+    case FighterDashShotB:
         velocity_x = 17.5f;
         carry_dash_momentum = 0;
         work_short_0 = 0;
@@ -136,7 +137,7 @@ void Remilia::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 409:
+    case FighterAirShot4B:
         carry_dash_momentum = 0;
         acceleration_y = 0.35f;
         work_short_0 = 0;
@@ -144,7 +145,7 @@ void Remilia::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 412:
+    case FighterShot2C:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -153,7 +154,7 @@ void Remilia::finalize_action()
         work_short_4 = 0;
         return;
 
-    case 414:
+    case FighterAirShotC:
         acceleration_y = 0;
         attack_state.collision_result = 0;
         velocity_x *= 0.2f;
@@ -165,7 +166,7 @@ void Remilia::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case 415:
+    case FighterAirShot6C:
         attack_state.collision_result = 0;
         work_short_0 = 0;
         work_short_1 = 0;
@@ -176,12 +177,12 @@ void Remilia::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case 416:
+    case FighterAirShot2C:
         work_flag_0 = 1;
         attack_state.collision_result = 0;
         return;
 
-    case 418:
+    case FighterDashShotC:
         velocity_x = 17.5f;
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
@@ -190,8 +191,8 @@ void Remilia::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 500:
-    case 501:
+    case RemiliaSkillDemonLordWalk:
+    case RemiliaSkillDemonLordWalk + SkillStrong:
         attack_state.skill_index = 0;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 1;
@@ -199,8 +200,8 @@ void Remilia::finalize_action()
         carry_dash_momentum = 0;
         return;
 
-    case 505:
-    case 506: {
+    case RemiliaSkillVampireClaw:
+    case RemiliaSkillVampireClaw + SkillStrong: {
         attack_state.skill_index = 4;
         zero_velocity_acceleration();
         short sequence = static_cast<unsigned short>(work_short_0);
@@ -211,8 +212,8 @@ void Remilia::finalize_action()
         return;
     }
 
-    case 520:
-    case 521:
+    case RemiliaSkillServantFlier:
+    case RemiliaSkillServantFlier + SkillStrong:
         attack_state.skill_index = 1;
         work_flag_0 = 1;
         zero_velocity_acceleration();
@@ -220,8 +221,8 @@ void Remilia::finalize_action()
         carry_dash_momentum = 0;
         return;
 
-    case 525:
-    case 526:
+    case RemiliaSkillChainGang:
+    case RemiliaSkillChainGang + SkillStrong:
         attack_state.skill_index = 5;
         work_flag_0 = 1;
         zero_velocity_acceleration();
@@ -229,8 +230,8 @@ void Remilia::finalize_action()
         carry_dash_momentum = 0;
         return;
 
-    case 530:
-    case 531:
+    case RemiliaSkillDemonsDinnerFork:
+    case RemiliaSkillDemonsDinnerFork + SkillStrong:
         attack_state.skill_index = 9;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
@@ -239,8 +240,8 @@ void Remilia::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 540:
-    case 541:
+    case RemiliaSkillDemonLordCradle:
+    case RemiliaSkillDemonLordCradle + SkillStrong:
         work_short_0 = 0;
         attack_state.remaining_hits = 4;
         attack_state.skill_index = 2;
@@ -249,16 +250,16 @@ void Remilia::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 542:
-    case 547:
+    case RemiliaSkillDemonLordCradle + SkillAirborne:
+    case RemiliaSkillRocketKickUp + SkillAirborne:
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         work_flag_0 = 0;
         return;
 
-    case 545:
-    case 546:
+    case RemiliaSkillRocketKickUp:
+    case RemiliaSkillRocketKickUp + SkillStrong:
         attack_state.skill_index = 6;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -269,8 +270,8 @@ void Remilia::finalize_action()
         work_flag_0 = 0;
         return;
 
-    case 560:
-    case 561:
+    case RemiliaSkillDemonLordArrow:
+    case RemiliaSkillDemonLordArrow + SkillStrong:
         attack_state.skill_index = 3;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
@@ -281,8 +282,8 @@ void Remilia::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 565:
-    case 566:
+    case RemiliaSkillSealingFear:
+    case RemiliaSkillSealingFear + SkillStrong:
         attack_state.skill_index = 7;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -290,7 +291,7 @@ void Remilia::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 567:
+    case RemiliaSkillSealingFear + SkillAirborne:
         attack_state.skill_index = 7;
         attack_state.collision_result = 0;
         work_short_0 = 0;
@@ -311,20 +312,20 @@ void Remilia::finalize_action()
         work_short_4 = 0;
         return;
 
-    case 600:
+    case RemiliaSpellRedNightlessCastle:
         work_float_0 = 240.0f;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
-    case 601:
-    case 604:
+    case RemiliaSpellHeartBreak:
+    case RemiliaSpellSpearTheGungnir:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
-    case 602:
-    case 605:
+    case RemiliaSpellDemonKingCradle:
+    case RemiliaSpellDraculaCradle:
         work_short_0 = 0;
         work_short_1 = 0;
         attack_state.collision_result = 0;
@@ -332,13 +333,13 @@ void Remilia::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case 603:
+    case RemiliaSpellScarletDevil:
         attack_state.collision_result = th105::CollisionHitConfirm;
         work_float_0 = 320.0f;
         zero_velocity_acceleration();
         return;
 
-    case 606:
+    case RemiliaSpellBadLadyScramble:
         work_short_0 = 0;
         work_short_1 = 0;
         attack_state.collision_result = 0;
@@ -346,8 +347,8 @@ void Remilia::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case 607:
-    case 710:
+    case RemiliaSpellMiserableFate:
+    case RemiliaMiserableFatePattern:
     case 711:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
@@ -380,30 +381,30 @@ void Remilia::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 707:
+    case FighterStoryDashForward:
         zero_velocity_acceleration();
         return;
 
-    case 708:
+    case FighterStoryDashBack:
         velocity_x = 0;
         work_short_0 = 0;
         return;
 
-    case 709:
+    case FighterStoryLand:
         work_short_0 = 0;
         return;
 
-    case 720:
-    case 721:
+    case RemiliaBombardNightPatternA:
+    case RemiliaBombardNightPatternB:
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         zero_velocity_acceleration();
         work_short_0 = 0;
         return;
 
-    case 730:
-    case 731:
-    case 740:
+    case RemiliaVampireSwoopPatternA:
+    case RemiliaVampireSwoopPatternB:
+    case RemiliaRemiliaStalkerPattern:
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 0;
         zero_velocity_acceleration();

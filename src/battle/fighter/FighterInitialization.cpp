@@ -9,6 +9,7 @@
 
 #include <cstring>
 #include <deque>
+#include "characters/FighterCommandBits.hpp"
 
 // The target outlines these two checked deque operations.
 extern template th105::FighterSequenceSlot &
@@ -203,11 +204,11 @@ void Character::initialize_battle_state()
             const int selected_id = selected.record_id;
             record = lookup->find_local_then_common_spell_record(selected_id);
             story_time_limit_frames = record->story_time_limit_frames;
-            set_action(700);
+            set_action(FighterStoryIdle);
             return;
         }
         story_time_limit_frames = -1;
-        set_action(700);
+        set_action(FighterStoryIdle);
         return;
     }
 

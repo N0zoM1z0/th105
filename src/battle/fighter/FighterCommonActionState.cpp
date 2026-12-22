@@ -5,6 +5,7 @@
 #include "battle/spell/SpellRuntime.hpp"
 #include "battle/PairEmbeddedMode.hpp"
 #include "characters/CharacterEx.hpp"
+#include "characters/FighterCommandBits.hpp"
 
 namespace th105 {
 
@@ -512,9 +513,9 @@ finish_common_action:
         {
           if (advance_frame_and_dispatch())
           {
-            set_action(98);
+            set_action(FighterKnockedDown);
             if ( defeat_state )
-              set_action(99);
+              set_action(FighterDefeated);
           }
           if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )
           {
@@ -544,11 +545,11 @@ finish_common_action:
         }
         if (advance_frame_and_dispatch())
         {
-          set_action(199);
+          set_action(FighterGetUp);
           if ( work_short_0 == 1 )
-            set_action(197);
+            set_action(FighterGetUpForward);
           if ( work_short_0 == 2 )
-            set_action(198);
+            set_action(FighterGetUpBack);
         }
         return;
       case 99:
@@ -574,7 +575,7 @@ finish_common_action:
           {
             restore_health_to_max();
           }
-          set_action(199);
+          set_action(FighterGetUp);
           defeat_state = FighterDefeatNone;
           phase_ready = 1;
         }
@@ -1057,7 +1058,7 @@ advance_spirit_repair:
         }
         velocity_y = velocity_y - acceleration_y;
         if ((unsigned char)has_crossed_stage_surface_while_descending()) {
-          set_action(700);
+          set_action(FighterStoryIdle);
           position_y = stage_surface_height_at_x(this);
           zero_velocity_acceleration();
           return;
@@ -1075,7 +1076,7 @@ advance_spirit_repair:
         velocity_y = velocity_y - acceleration_y;
         if ( static_cast<char>(has_crossed_stage_surface_while_descending()) )
         {
-          set_action(709);
+          set_action(FighterStoryLand);
           zero_velocity_acceleration();
           position_y = stage_surface_height_at_x(this);
         }
@@ -1097,7 +1098,7 @@ advance_spirit_repair:
       case 709:
         resolve_stage_surface_landing_transition();
         if (advance_frame_and_dispatch())
-          set_action(700);
+          set_action(FighterStoryIdle);
         return;
       case 789:
         zero_velocity_acceleration();
@@ -1156,7 +1157,7 @@ advance_spirit_repair:
         }
         else if (advance_frame_and_dispatch())
         {
-          set_action(700);
+          set_action(FighterStoryIdle);
         }
         else if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )
         {
@@ -1180,7 +1181,7 @@ advance_spirit_repair:
         }
         else if (advance_frame_and_dispatch())
         {
-          set_action(789);
+          set_action(FighterStoryExitPose);
         }
         else if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )
         {

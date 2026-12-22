@@ -2,6 +2,7 @@
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/reimu/ReimuActions.hpp"
 
 using namespace th105;
 
@@ -39,7 +40,7 @@ void Reimu::update_action()
                 static_cast<float>(static_cast<signed char>(direction) * 57) + position_x,
                 static_cast<float>(position_y + 60.0), direction, 1, 0, 0);
         }
-        if (current_action == 158) {
+        if (current_action == FighterAirGuard) {
             const int direction = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(998,
                 static_cast<float>(static_cast<signed char>(direction) * 57) + position_x,
@@ -72,7 +73,7 @@ void Reimu::update_action()
     unsigned char reimu_directional_result;
     const int selected_action = current_action;
     switch (selected_action) {
-    case 0: {
+    case FighterStand: {
         resolve_stage_surface_landing_transition();
         if (!velocity_x)
             carry_dash_momentum = 0;
@@ -96,7 +97,7 @@ void Reimu::update_action()
         }
         break;
     }
-        case 1: {
+        case FighterCrouchDown: {
         resolve_stage_surface_landing_transition();
         if (!carry_dash_momentum) {
             zero_velocity_acceleration();
@@ -121,7 +122,7 @@ void Reimu::update_action()
             set_action(FighterCrouch);
         return;
     }
-    case 2: {
+    case FighterCrouch: {
         resolve_stage_surface_landing_transition();
         if (!carry_dash_momentum) {
             zero_velocity_acceleration();
@@ -143,7 +144,7 @@ void Reimu::update_action()
         }
         break;
     }
-        case 3: {
+        case FighterStandUp: {
         resolve_stage_surface_landing_transition();
         if (!carry_dash_momentum) {
             zero_velocity_acceleration();
@@ -168,15 +169,15 @@ void Reimu::update_action()
             set_action(FighterStand);
         return;
     }
-        case 4:
+        case FighterWalkForward:
         resolve_stage_surface_landing_transition();
         velocity_x = 4.5f;
         break;
-        case 5:
+        case FighterWalkBackward:
         resolve_stage_surface_landing_transition();
         velocity_x = -4.5f;
         break;
-        case 6:
+        case FighterNeutralJump:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 0 && !carry_dash_momentum)
@@ -199,7 +200,7 @@ void Reimu::update_action()
             carry_dash_momentum = 0;
         }
         return;
-        case 7:
+        case FighterForwardJump:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 0 && !carry_dash_momentum)
@@ -222,7 +223,7 @@ void Reimu::update_action()
             carry_dash_momentum = 0;
         }
         return;
-        case 8:
+        case FighterBackwardJump:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 0 && !carry_dash_momentum)
@@ -245,7 +246,7 @@ void Reimu::update_action()
             carry_dash_momentum = 0;
         }
         return;
-        case 9:
+        case FighterFall:
         if (!acceleration_y)
             acceleration_y = 0.6f;
         velocity_y = static_cast<float>(velocity_y - acceleration_y);
@@ -256,7 +257,7 @@ void Reimu::update_action()
             return;
         }
         break;
-        case 10:
+        case FighterLand:
         resolve_stage_surface_landing_transition();
         zero_velocity_acceleration();
         if (advance_frame_and_dispatch()) {
@@ -269,7 +270,7 @@ void Reimu::update_action()
 
         // Tumble and wall-bounce reactions save the truncated incoming
         // velocities, scaled by 100 in the fighter's two work shorts.
-        case 71: {
+        case FighterAirHitLaunched: {
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
                 knockdown_effect_spawned = 1;
@@ -605,7 +606,7 @@ void Reimu::update_action()
             center_y = static_cast<float>(default_center_y);
         }
         return;
-        case 145:
+        case FighterAirGuardCrush:
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
             knockdown_effect_spawned = 1;
@@ -640,7 +641,7 @@ void Reimu::update_action()
         }
         advance_frame_and_dispatch();
         return;
-        case 197:
+        case FighterGetUpForward:
         landing_sequence = 2;
         if ((sequence_index == 0 && frame_index <= 2)
                 || sequence_index == 2)
@@ -655,7 +656,7 @@ void Reimu::update_action()
         }
         if (advance_frame_and_dispatch()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
-                set_action(700);
+                set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
                 bullet_invulnerable_time = 3;
                 return;
@@ -678,7 +679,7 @@ void Reimu::update_action()
             acceleration_y = 0.35f;
         }
         return;
-        case 198:
+        case FighterGetUpBack:
         landing_sequence = 2;
         if ((sequence_index == 0 && frame_index <= 2)
                 || sequence_index == 2)
@@ -693,7 +694,7 @@ void Reimu::update_action()
         }
         if (advance_frame_and_dispatch()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
-                set_action(700);
+                set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
                 bullet_invulnerable_time = 3;
                 return;
@@ -716,11 +717,11 @@ void Reimu::update_action()
             acceleration_y = 0.35f;
         }
         return;
-        case 199:
+        case FighterGetUp:
         resolve_stage_surface_landing_transition();
         if (advance_frame_and_dispatch()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
-                set_action(700);
+                set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
                 bullet_invulnerable_time = 3;
                 return;
@@ -737,7 +738,7 @@ void Reimu::update_action()
                 facing = 1;
         }
         return;
-        case 200:
+        case FighterGroundDashForward:
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
         if (velocity_x > 8.0f) {
@@ -757,17 +758,17 @@ void Reimu::update_action()
             if (input_vertical < 0) {
                 if (static_cast<int>(static_cast<unsigned int>(facing)
                         * static_cast<unsigned int>(input_horizontal)) > 0) {
-                    set_action(212);
+                    set_action(FighterDashHighJumpForward);
                     return;
                 }
-                set_action(211);
+                set_action(FighterDashHighJump);
                 return;
             }
             work_short_0 = static_cast<short>(work_short_0 + 1);
             if ((static_cast<int>(static_cast<unsigned int>(facing)
                     * static_cast<unsigned int>(input_horizontal)) <= 0 && work_short_0 > 5)
                     || work_short_0 > 45) {
-                set_action(204);
+                set_action(FighterGroundDashForwardBrake);
                 return;
             }
         }
@@ -781,7 +782,7 @@ void Reimu::update_action()
             dispatch_indexed_event_member(31);
         }
         return;
-        case 201:
+        case FighterGroundDashBack:
         landing_sequence = 3;
         if (sequence_index == 0 || sequence_index == landing_sequence)
             resolve_stage_surface_landing_transition();
@@ -826,7 +827,7 @@ void Reimu::update_action()
             }
             return;
         }
-        case 202:
+        case FighterAirDashForward:
         velocity_y = static_cast<float>(velocity_y - acceleration_y);
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             zero_velocity_acceleration();
@@ -859,7 +860,7 @@ void Reimu::update_action()
                 && frame_index == 0 && sequence_index == 2)
             face_opponent_and_flip_horizontal_velocity();
         return;
-        case 203:
+        case FighterAirDashBack:
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 0) {
             velocity_x = -10.0f;
@@ -890,7 +891,7 @@ void Reimu::update_action()
                 && frame_index == 0 && sequence_index == 2)
             face_opponent_and_flip_horizontal_velocity();
         return;
-        case 204:
+        case FighterGroundDashForwardBrake:
         resolve_stage_surface_landing_transition();
         velocity_x = static_cast<float>(velocity_x - 0.75);
         if (velocity_x < 0.0f) {
@@ -904,7 +905,7 @@ void Reimu::update_action()
         return;
 
 // Shared source fragment; include only within the matching staging context.
-        case 208:
+        case FighterHighJumpNeutral:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -939,7 +940,7 @@ void Reimu::update_action()
             emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
-        case 209:
+        case FighterHighJumpForward:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -967,7 +968,7 @@ void Reimu::update_action()
             emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
-        case 210:
+        case FighterHighJumpBack:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -995,7 +996,7 @@ void Reimu::update_action()
             emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
-        case 211:
+        case FighterDashHighJump:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1028,7 +1029,7 @@ void Reimu::update_action()
             emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
-        case 212:
+        case FighterDashHighJumpForward:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1055,7 +1056,7 @@ void Reimu::update_action()
             emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
-        case 214: {
+        case FighterFlight: {
         if (advance_frame_and_dispatch()) {
             set_action(FighterFall);
             return;
@@ -1188,7 +1189,7 @@ void Reimu::update_action()
             velocity_y = 0.0f;
             if (sequence_index < 5) {
                 reset_transform();
-                set_action(215);
+                set_action(FighterFlightLanding);
             } else {
                 set_action(FighterLand);
                 zero_velocity_acceleration();
@@ -1196,7 +1197,7 @@ void Reimu::update_action()
         }
         return;
     }
-        case 215:
+        case FighterFlightLanding:
         resolve_stage_surface_landing_transition();
         if (velocity_x > 0.0f) {
             velocity_x = static_cast<float>(velocity_x - 0.75);
@@ -1211,7 +1212,7 @@ void Reimu::update_action()
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         return;
-        case 220:
+        case FighterBorderEscapeJump:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1246,7 +1247,7 @@ void Reimu::update_action()
             emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
-        case 221:
+        case FighterBorderEscapeJumpForward:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1281,7 +1282,7 @@ void Reimu::update_action()
             emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
-        case 222:
+        case FighterBorderEscapeJumpBack:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1316,7 +1317,7 @@ void Reimu::update_action()
             emit_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
-        case 223:
+        case FighterGroundBorderEscapeForward:
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
         advance_frame_and_dispatch();
@@ -1332,7 +1333,7 @@ void Reimu::update_action()
             const int directed_input = static_cast<int>(static_cast<unsigned int>(facing)
                 * static_cast<unsigned int>(input_horizontal));
             if ((directed_input <= 0 && work_short_0 > 12) || work_short_0 > 45) {
-                set_action(204);
+                set_action(FighterGroundDashForwardBrake);
                 return;
             }
         }
@@ -1347,7 +1348,7 @@ void Reimu::update_action()
             dispatch_indexed_event_member(31);
         }
         return;
-        case 224:
+        case FighterGroundBorderEscapeBack:
         landing_sequence = 3;
         if (sequence_index == 0 || sequence_index == landing_sequence)
             resolve_stage_surface_landing_transition();
@@ -1389,7 +1390,7 @@ void Reimu::update_action()
             dispatch_indexed_event_member(31);
         }
         return;
-        case 225:
+        case FighterAirBorderEscapeBack:
         if (sequence_index >= 1)
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1422,7 +1423,7 @@ void Reimu::update_action()
             dispatch_indexed_event_member(31);
         }
         return;
-        case 226:
+        case FighterAirBorderEscapeForward:
         velocity_y = static_cast<float>(velocity_y - acceleration_y);
         if (!static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             if (sequence_index == 2 && sequence_time % 5 == 0) {
@@ -1459,7 +1460,7 @@ void Reimu::update_action()
         position_y = stage_surface_height_at_x(this);
         set_action(FighterLand);
         return;
-        case 300: {
+        case FighterAttackA: {
         resolve_stage_surface_landing_transition();
         reimu_directional_result = try_directional_high_jump(0);
         if (reimu_directional_result)
@@ -1488,7 +1489,7 @@ reimu_action_300_320_event_gate:
     return;
 
 // Shared source fragment for the first middle-table group; no function boundary.
-        case 301:
+        case FighterAttackFarA:
         resolve_stage_surface_landing_transition();
         if (try_directional_high_jump(0))
             return;
@@ -1512,7 +1513,7 @@ reimu_action_300_320_event_gate:
             carry_dash_momentum = 0;
         }
         return;
-        case 302:
+        case FighterAttack6A:
         resolve_stage_surface_landing_transition();
         if (try_directional_high_jump(1))
             return;
@@ -1561,7 +1562,7 @@ reimu_action_300_320_event_gate:
             }
         }
         return;
-        case 303:
+        case FighterAttack2A:
         resolve_stage_surface_landing_transition();
         if (try_directional_high_jump(0))
             return;
@@ -1585,7 +1586,7 @@ reimu_action_300_320_event_gate:
         if (frame_timer == 0 && frame_index == 9)
             dispatch_indexed_event_member(27);
         return;
-        case 304:
+        case FighterAttack3A:
         if (sequence_index == 0 || sequence_index == 2
                 || sequence_index == 5 || sequence_index == 6)
             resolve_stage_surface_landing_transition();
@@ -1656,7 +1657,7 @@ reimu_action_300_320_event_gate:
             acceleration_y = 1.0f;
         }
         return;
-        case 305:
+        case FighterDashAttackA:
         resolve_stage_surface_landing_transition();
         if (try_directional_high_jump(1))
             return;
@@ -1671,7 +1672,7 @@ reimu_action_300_320_event_gate:
         if (frame_timer == 0 && frame_index == 4)
             dispatch_indexed_event_member(27);
         return;
-        case 306:
+        case FighterAirAttackA:
         velocity_y = static_cast<float>(velocity_y - acceleration_y);
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             set_action(FighterLand);
@@ -1694,7 +1695,7 @@ reimu_action_300_320_event_gate:
         }
 
         return;
-        case 307:
+        case FighterAirAttack6A:
         velocity_y = static_cast<float>(velocity_y - acceleration_y);
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             set_action(FighterLand);
@@ -1717,7 +1718,7 @@ reimu_action_300_320_event_gate:
         }
 
         return;
-        case 308:
+        case FighterAirAttack2A:
         velocity_y = static_cast<float>(velocity_y - acceleration_y);
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             set_action(FighterLand);
@@ -1740,7 +1741,7 @@ reimu_action_300_320_event_gate:
                 next_sequence_block();
         }
         return;
-        case 309:
+        case FighterAirAttack8A:
         velocity_y = static_cast<float>(velocity_y - acceleration_y);
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             set_action(FighterLand);
@@ -1788,7 +1789,7 @@ reimu_action_300_320_event_gate:
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         return;
-        case 320: {
+        case FighterAttackAA: {
         resolve_stage_surface_landing_transition();
         reimu_directional_result = try_directional_high_jump(0);
         if (reimu_directional_result)
@@ -1806,7 +1807,7 @@ reimu_action_320_advance:
 
         goto reimu_action_300_320_event_gate;
     }
-        case 321:
+        case FighterAttackAAA:
         resolve_stage_surface_landing_transition();
         if (try_directional_high_jump(0))
             return;
@@ -1822,7 +1823,7 @@ reimu_action_320_advance:
             carry_dash_momentum = 0;
         }
         return;
-        case 322:
+        case FighterAttackAAAA:
         resolve_stage_surface_landing_transition();
         if (try_directional_high_jump(1))
             return;
@@ -1844,7 +1845,7 @@ reimu_action_320_advance:
         return;
 
 // Shared middle-table statements; not an original callable boundary.
-        case 400: {
+        case FighterShotB: {
         resolve_stage_surface_landing_transition();
         if (sequence_index == 0 && input_b == 0)
             work_flag_0 = 0;
@@ -1923,7 +1924,7 @@ reimu_action_320_advance:
         }
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 4)
-            set_action(0);
+            set_action(FighterStand);
         if (sequence_index == 4 && sequence_time > 15)
             next_sequence_block();
         if (sequence_time == 0 && frame_timer == 0
@@ -1946,7 +1947,7 @@ reimu_action_320_advance:
         }
         return;
     }
-        case 401: {
+        case FighterShot6B: {
         resolve_stage_surface_landing_transition();
         if (sequence_index == 0 && input_b == 0)
             work_flag_0 = 0;
@@ -2025,7 +2026,7 @@ reimu_action_320_advance:
         }
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 4)
-            set_action(0);
+            set_action(FighterStand);
         if (sequence_index == 4 && sequence_time > 15)
             next_sequence_block();
         if (sequence_time == 0 && frame_timer == 0
@@ -2048,7 +2049,7 @@ reimu_action_320_advance:
         }
         return;
     }
-        case 402:
+        case FighterShot2B:
         resolve_stage_surface_landing_transition();
         if (work_short_0 > 0) {
             work_short_0 = static_cast<short>(work_short_0 + 1);
@@ -2080,7 +2081,7 @@ reimu_action_320_advance:
                 && frame_index == 0 && sequence_index == 4)
             set_action(FighterCrouch);
         return;
-        case 404: {
+        case FighterAirShotB: {
         if (sequence_index == 8)
             resolve_stage_surface_landing_transition();
         {
@@ -2173,7 +2174,7 @@ reimu_action_320_advance:
         }
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 4)
-            set_action(9);
+            set_action(FighterFall);
         if (sequence_index == 4 && sequence_time > 15)
             next_sequence_block();
         if (sequence_time == 0 && frame_timer == 0
@@ -2200,7 +2201,7 @@ reimu_action_320_advance:
             set_action(FighterFall);
         return;
     }
-        case 406: {
+        case FighterAirShot2B: {
         if (sequence_index == 8)
             resolve_stage_surface_landing_transition();
         {
@@ -2293,7 +2294,7 @@ reimu_action_320_advance:
         }
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 4)
-            set_action(9);
+            set_action(FighterFall);
         if (sequence_index == 4 && sequence_time > 15)
             next_sequence_block();
         if (sequence_time == 0 && frame_timer == 0
@@ -2320,7 +2321,7 @@ reimu_action_320_advance:
             set_action(FighterFall);
         return;
     }
-        case 408:
+        case FighterDashShotB:
         if (sequence_index == 1 || sequence_index == 2)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 0 && frame_index == 2) {
@@ -2352,7 +2353,7 @@ reimu_action_320_advance:
         return;
 
 // Middle shot/movement source, included directly in the staged root method.
-        case 410: {
+        case FighterShotC: {
         resolve_stage_surface_landing_transition();
         if (input_c == 0)
             work_flag_0 = 0;
@@ -2360,7 +2361,7 @@ reimu_action_320_advance:
             set_action(FighterStand);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0
                 && sequence_index == 1) {
-            set_action(0);
+            set_action(FighterStand);
             return;
         }
         if (sequence_index != 0)
@@ -2437,7 +2438,7 @@ reimu_action410_after_frame_gates:
         }
         return;
     }
-        case 412:
+        case FighterShot2C:
         resolve_stage_surface_landing_transition();
         if (input_c == 0)
             work_flag_0 = 0;
@@ -2463,7 +2464,7 @@ reimu_action410_after_frame_gates:
         if (sequence_index == 1 && sequence_time > 20)
             next_sequence_block();
         return;
-        case 414: {
+        case FighterAirShotC: {
         frame_threshold = 4;
         landing_sequence = 3;
         if (sequence_index == landing_sequence)
@@ -2551,7 +2552,7 @@ reimu_action414_set_action9_exit:
         }
         return;
     }
-        case 416: {
+        case FighterAirShot2C: {
         frame_threshold = 4;
         landing_sequence = 3;
         if (sequence_index == landing_sequence)
@@ -2634,7 +2635,7 @@ reimu_action416_gravity:
         }
         goto reimu_action416_common;
     }
-        case 418:
+        case FighterDashShotC:
         if ((sequence_index == 0 && frame_index <= 2) || sequence_index == 2)
             resolve_stage_surface_landing_transition();
         velocity_y = static_cast<float>(velocity_y - acceleration_y);
@@ -2660,7 +2661,7 @@ reimu_action416_gravity:
         return;
 
 // Twelve physical500-family bodies and their shared charge/landing exits.
-        case 500: {
+        case ReimuSkillHakureiAmulet: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
         if (sequence_index <= 1 && (input_b) == 0)
@@ -2745,7 +2746,7 @@ reimu_action416_gravity:
     }
 
 // Mid-table trajectories and attack_state.opponent-relative objects; no callable boundary.
-        case 501: {
+        case ReimuSkillHakureiAmulet + SkillStrong: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
         if (sequence_index <= 1 && (input_c) == 0)
@@ -2830,7 +2831,7 @@ reimu_action416_gravity:
     }
 
 // Mid-table trajectories and attack_state.opponent-relative objects; no callable boundary.
-        case 502: {
+        case ReimuSkillHakureiAmulet + SkillAirborne: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
@@ -2933,7 +2934,7 @@ reimu_action416_gravity:
     }
 
 // Mid-table trajectories and attack_state.opponent-relative objects; no callable boundary.
-        case 503: {
+        case ReimuSkillHakureiAmulet + SkillAirborneStrong: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
@@ -3036,7 +3037,7 @@ reimu_action416_gravity:
     }
 
 // Mid-table trajectories and attack_state.opponent-relative objects; no callable boundary.
-        case 505: {
+        case ReimuSkillYoukaiBuster: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 4;
         if (sequence_index <= 1 && (input_b) == 0)
@@ -3141,7 +3142,7 @@ reimu_action416_gravity:
     }
 
 // Mid-table trajectories and attack_state.opponent-relative objects; no callable boundary.
-        case 506: {
+        case ReimuSkillYoukaiBuster + SkillStrong: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 4;
         if (sequence_index <= 1 && (input_c) == 0)
@@ -3246,7 +3247,7 @@ reimu_action416_gravity:
     }
 
 // Mid-table trajectories and attack_state.opponent-relative objects; no callable boundary.
-        case 507: {
+        case ReimuSkillYoukaiBuster + SkillAirborne: {
         frame_threshold = 5;
         if (sequence_index == frame_threshold)
             resolve_stage_surface_landing_transition();
@@ -3371,7 +3372,7 @@ reimu_action416_gravity:
     }
 
 // Mid-table trajectories and attack_state.opponent-relative objects; no callable boundary.
-        case 508: {
+        case ReimuSkillYoukaiBuster + SkillAirborneStrong: {
         frame_threshold = 5;
         if (sequence_index == frame_threshold)
             resolve_stage_surface_landing_transition();
@@ -3496,7 +3497,7 @@ reimu_action416_gravity:
     }
 
 // Mid-table trajectories and attack_state.opponent-relative objects; no callable boundary.
-        case 510: {
+        case ReimuSkillSpreadAmulet: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 8;
         if (sequence_index <= 1 && (input_b) == 0)
@@ -3619,7 +3620,7 @@ reimu_action416_gravity:
     }
 
 // Mid-table trajectories and attack_state.opponent-relative objects; no callable boundary.
-        case 511: {
+        case ReimuSkillSpreadAmulet + SkillStrong: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 8;
         if (sequence_index <= 1 && (input_c) == 0)
@@ -3742,7 +3743,7 @@ reimu_action416_gravity:
     }
 
 // Mid-table trajectories and attack_state.opponent-relative objects; no callable boundary.
-        case 512: {
+        case ReimuSkillSpreadAmulet + SkillAirborne: {
         frame_threshold = 5;
         if (sequence_index == frame_threshold)
             resolve_stage_surface_landing_transition();
@@ -3885,7 +3886,7 @@ reimu_action416_gravity:
     }
 
 // Mid-table trajectories and attack_state.opponent-relative objects; no callable boundary.
-        case 513: {
+        case ReimuSkillSpreadAmulet + SkillAirborneStrong: {
         frame_threshold = 5;
         if (sequence_index == frame_threshold)
             resolve_stage_surface_landing_transition();
@@ -4028,7 +4029,7 @@ reimu_action416_gravity:
     }
 
 // Mid-table trajectories and attack_state.opponent-relative objects; no callable boundary.
-        case 520: {
+        case ReimuSkillKeiseijin: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 1;
         if (sequence_index == 3 && sequence_time == 0) {
@@ -4077,7 +4078,7 @@ reimu_action416_gravity:
             next_sequence_block();
         return;
     }
-        case 521: {
+        case ReimuSkillKeiseijin + SkillStrong: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 1;
         if (sequence_index == 3 && sequence_time == 0) {
@@ -4126,7 +4127,7 @@ reimu_action416_gravity:
             next_sequence_block();
         return;
     }
-        case 522: {
+        case ReimuSkillKeiseijin + SkillAirborne: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 1;
@@ -4193,7 +4194,7 @@ reimu_action416_gravity:
             next_sequence_block();
         return;
     }
-        case 523: {
+        case ReimuSkillKeiseijin + SkillAirborneStrong: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 1;
@@ -4260,7 +4261,7 @@ reimu_action416_gravity:
             next_sequence_block();
         return;
     }
-        case 525:
+        case ReimuSkillKeibakujin:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 5;
         if ((sequence_index == 1 && sequence_time > 10)
@@ -4303,7 +4304,7 @@ reimu_action416_gravity:
             dispatch_character_wave_handle(5);
         }
         return;
-        case 526:
+        case ReimuSkillKeibakujin + SkillStrong:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 5;
         if ((sequence_index == 1 && sequence_time > 10)
@@ -4346,7 +4347,7 @@ reimu_action416_gravity:
             dispatch_character_wave_handle(5);
         }
         return;
-        case 530:
+        case ReimuSkillJoochijin:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 9;
         if (sequence_index == 1 && sequence_time >= 18) {
@@ -4354,7 +4355,7 @@ reimu_action416_gravity:
             return;
         }
         if (advance_frame_and_dispatch())
-            set_action(0);
+            set_action(FighterStand);
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 1) {
             consume_spirit(200, 120);
@@ -4371,7 +4372,7 @@ reimu_action416_gravity:
         return;
 
 // Mid-table disappearance, movement and fan trajectories; no callable boundary.
-        case 531:
+        case ReimuSkillJoochijin + SkillStrong:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 9;
         if (sequence_index == 1 && sequence_time >= 18) {
@@ -4379,7 +4380,7 @@ reimu_action416_gravity:
             return;
         }
         if (advance_frame_and_dispatch())
-            set_action(2);
+            set_action(FighterCrouch);
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 1) {
             consume_spirit(200, 120);
@@ -4396,7 +4397,7 @@ reimu_action416_gravity:
         return;
 
 // Mid-table disappearance, movement and fan trajectories; no callable boundary.
-        case 540: {
+        case ReimuSkillAkuuketsu: {
         if ((sequence_index == 4))
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 2;
@@ -4466,7 +4467,7 @@ reimu_action416_gravity:
     }
 
 // Shared550/551 body and direct560, ending before the high-table selector.
-        case 541: {
+        case ReimuSkillAkuuketsu + SkillStrong: {
         if (((sequence_index == 3 || sequence_index == 4 || sequence_index == 5)))
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 2;
@@ -4558,7 +4559,7 @@ reimu_action416_gravity:
     }
 
 // Shared550/551 body and direct560, ending before the high-table selector.
-        case 545: {
+        case ReimuSkillFuumaAkuuketsu: {
         if ((sequence_index == 6))
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 6;
@@ -4673,7 +4674,7 @@ reimu_action416_gravity:
     }
 
 // Shared550/551 body and direct560, ending before the high-table selector.
-        case 546: {
+        case ReimuSkillFuumaAkuuketsu + SkillStrong: {
         if ((sequence_index == 6))
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 6;
@@ -4793,7 +4794,7 @@ reimu_action416_gravity:
     reimu_shot_action9_exit:
     set_action(FighterFall);
     return;
-    case 550: case 551:
+    case ReimuSkillSetsunaAkuuketsu: case ReimuSkillSetsunaAkuuketsu + SkillStrong:
         attack_state.skill_index = 10;
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 2)
@@ -4880,7 +4881,7 @@ reimu_action416_gravity:
             charge_card_gauge(50);
         }
         return;
-        case 560:
+        case ReimuSkillShoutenkyaku:
         if (sequence_index == 0 || sequence_index == 3)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 3;
@@ -4912,7 +4913,7 @@ reimu_action416_gravity:
         return;
 
 // First high-table families; continuation of the same action dispatcher.
-        case 561:
+        case ReimuSkillShoutenkyaku + SkillStrong:
         if (sequence_index == 0 || sequence_index == 3)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 3;
@@ -4942,7 +4943,7 @@ reimu_action416_gravity:
             acceleration_y = 0.75f;
         }
         return;
-        case 565: {
+        case ReimuSkillShouchiShoutenkyaku: {
         if ((sequence_index == 0 && frame_index <= 1) || sequence_index == 1
                 || sequence_index == 2 || sequence_index == 3 || sequence_index == 6 || sequence_index == 8)
             resolve_stage_surface_landing_transition();
@@ -5033,7 +5034,7 @@ reimu_action416_gravity:
             set_action(FighterStand);
         return;
     }
-        case 566: {
+        case ReimuSkillShouchiShoutenkyaku + SkillStrong: {
         if ((sequence_index == 0 && frame_index <= 1) || sequence_index == 1
                 || sequence_index == 2 || sequence_index == 3 || sequence_index == 6 || sequence_index == 8)
             resolve_stage_surface_landing_transition();
@@ -5124,7 +5125,7 @@ reimu_action416_gravity:
             set_action(FighterStand);
         return;
     }
-        case 600: {
+        case ReimuSpellMusouMyouju: {
         resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
         const int limit = 30;
@@ -5160,7 +5161,7 @@ reimu_action416_gravity:
         }
         return;
     }
-        case 601: {
+        case ReimuSpellMusouFuuin: {
         resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
         const int limit = 60;
@@ -5303,7 +5304,7 @@ reimu_action416_gravity:
         return;
 
 // Middle high-table families; no separate callable boundary.
-        case 606:
+        case ReimuSpellHappouKibakujin:
         resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
         if ((sequence_index == 1 && sequence_time > (90))
@@ -5333,7 +5334,7 @@ reimu_action416_gravity:
         return;
 
 // Middle high-table families; no separate callable boundary.
-        case 608:
+        case ReimuSpellMeijuAntou:
         landing_sequence = 3;
         if ((sequence_index == 0 && frame_index <= 3) || sequence_index == 3)
             resolve_stage_surface_landing_transition();
@@ -5396,7 +5397,7 @@ reimu_action416_gravity:
             }
         }
         return;
-        case 609:
+        case ReimuSpellOnmyouHougyoku:
         resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
         if ((sequence_index == 1 && (sequence_time > 40 || work_short_4 == 1))
@@ -5415,7 +5416,7 @@ reimu_action416_gravity:
             dispatch_character_wave_handle(12);
         }
         return;
-        case 610:
+        case ReimuSpellOnmyouKishinGyoku:
         resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
         if (sequence_index == 1 && sequence_time > 60) {
@@ -5505,7 +5506,7 @@ reimu_action416_gravity:
         }
         return;
     }
-        case 614:
+        case ReimuSpellTenhaFuujinkyaku:
         if (sequence_index == 0 || sequence_index == 3 || sequence_index == 4 || sequence_index == 7)
             resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
@@ -5730,7 +5731,7 @@ reimu_finish_grounded:
         return;
 
 // Late high-table actions; continuation of the same dispatcher.
-        case 650: {
+        case ReimuSpellMusouMyouju + SpellAirborne: {
         if (sequence_index == 4)
             resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
@@ -5772,7 +5773,7 @@ reimu_finish_grounded:
         }
         return;
     }
-        case 651: {
+        case ReimuSpellMusouFuuin + SpellAirborne: {
         if (sequence_index == 4)
             resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
@@ -5822,7 +5823,7 @@ reimu_finish_grounded:
         }
         return;
     }
-        case 658:
+        case ReimuSpellMeijuAntou + SpellAirborne:
         landing_sequence = 3;
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
@@ -5991,7 +5992,7 @@ reimu_finish_grounded:
                 dispatch_indexed_event_member(28);
         }
         return;
-        case 710:
+        case ReimuYakuyokeKiganPatternA:
         if (sequence_index == 6)
             resolve_stage_surface_landing_transition();
         if (sequence_index >= 1 && sequence_index <= 5) {
@@ -6005,7 +6006,7 @@ reimu_finish_grounded:
             }
         }
         if (advance_frame_and_dispatch())
-            set_action(700);
+            set_action(FighterStoryIdle);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             velocity_x = policy_x;
             velocity_y = policy_y;
@@ -6100,7 +6101,7 @@ reimu_finish_grounded:
         return;
 
 // Final high-table families; continuation of the same staged dispatcher.
-        case 711:
+        case ReimuYakuyokeKiganPatternB:
         if (sequence_index == 6)
             resolve_stage_surface_landing_transition();
         if (sequence_index >= 1 && sequence_index <= 5) {
@@ -6114,7 +6115,7 @@ reimu_finish_grounded:
             }
         }
         if (advance_frame_and_dispatch())
-            set_action(700);
+            set_action(FighterStoryIdle);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             velocity_x = policy_x;
             velocity_y = policy_y;
@@ -6237,7 +6238,7 @@ reimu_finish_grounded:
         return;
 
 // Final high-table families; continuation of the same staged dispatcher.
-        case 720:
+        case ReimuOdoruOnmyouDamaPattern:
         if ((sequence_index == 0 && frame_index <= 3) || sequence_index == 6)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 0 && frame_index > 3) {
@@ -6280,7 +6281,7 @@ reimu_finish_grounded:
             }
         }
         if (advance_frame_and_dispatch())
-            set_action(700);
+            set_action(FighterStoryIdle);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
             position_x = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(800))) + 240.0);
             position_y = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(250))) + 100.0);
@@ -6346,7 +6347,7 @@ reimu_finish_grounded:
         return;
         case CAST_STORY_BOUNDARY_PATTERN:
         if (advance_frame_and_dispatch())
-            set_action(700);
+            set_action(FighterStoryIdle);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             velocity_x = static_cast<float>((640.0 - position_x) / 60.0 * facing);
             velocity_y = 17.5f;
@@ -6442,28 +6443,28 @@ reimu_finish_grounded:
             }
         }
         return;
-        case 740: {
+        case ReimuShinreiHoujuPattern: {
         if (sequence_index == 1) {
             int cadence;
             int limit;
             int duration;
             switch (g_battle_difficulty) {
-            case 3:
+            case DifficultyLunatic:
                 cadence = 5;
                 limit = 14;
                 duration = 80;
                 break;
-            case 2:
+            case DifficultyHard:
                 cadence = 6;
                 limit = 11;
                 duration = 80;
                 break;
-            case 1:
+            case DifficultyNormal:
                 cadence = 8;
                 limit = 8;
                 duration = 80;
                 break;
-            case 0:
+            case DifficultyEasy:
                 cadence = 10;
                 limit = 6;
                 duration = 80;
@@ -6489,9 +6490,9 @@ reimu_finish_grounded:
         if (sequence_index == 6) {
             int cutoff;
             switch (g_battle_difficulty) {
-            case 3: cutoff = 30; break;
-            case 2: cutoff = 50; break;
-            case 1: case 0: cutoff = 60; break;
+            case DifficultyLunatic: cutoff = 30; break;
+            case DifficultyHard: cutoff = 50; break;
+            case DifficultyNormal: case DifficultyEasy: cutoff = 60; break;
             }
             if (sequence_time >= cutoff) {
                 next_sequence_block();
@@ -6499,14 +6500,14 @@ reimu_finish_grounded:
             }
         }
         if (advance_frame_and_dispatch())
-            set_action(700);
+            set_action(FighterStoryIdle);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 6)
             dispatch_character_wave_handle(2);
         return;
     }
-        case 760:
+        case ReimuKyoukaiMikoPattern:
         if (advance_frame_and_dispatch())
-            set_action(700);
+            set_action(FighterStoryIdle);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             velocity_x = static_cast<float>((640.0 - position_x) / 60.0 * facing);
             velocity_y = 17.5f;
@@ -6560,9 +6561,9 @@ reimu_finish_grounded:
             work_short_3 = 3;
         }
         return;
-        case 770:
+        case FighterStorySpellDeclare:
         if (advance_frame_and_dispatch())
-            set_action(700);
+            set_action(FighterStoryIdle);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 7) {
             story_spell_result_eligible = 1;
             set_story_card_banner(-1);
@@ -6576,7 +6577,7 @@ reimu_finish_grounded:
             dispatch_indexed_event_member(23);
         }
         return;
-        case 795:
+        case FighterStoryEntranceLeap:
         if (sequence_index == 0) {
             velocity_y = static_cast<float>(velocity_y - static_cast<double>(0.3f));
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -6587,7 +6588,7 @@ reimu_finish_grounded:
             }
         }
         if (advance_frame_and_dispatch())
-            set_action(700);
+            set_action(FighterStoryIdle);
         return;
 
         case 797:
@@ -6605,7 +6606,7 @@ reimu_finish_grounded:
             }
         }
         if (advance_frame_and_dispatch())
-            set_action(0);
+            set_action(FighterStand);
         return;
 
         case 798:
@@ -6623,7 +6624,7 @@ reimu_finish_grounded:
             }
         }
         if (advance_frame_and_dispatch())
-            set_action(700);
+            set_action(FighterStoryIdle);
         return;
 
         default:
