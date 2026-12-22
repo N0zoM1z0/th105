@@ -99,36 +99,36 @@ __forceinline void Udonge::fan_shot_b(int xoff, double height, bool aimed)
 {
         float p[3];
         if (aimed)
-            work_float_2 = static_cast<float>(
+            aim_2 = static_cast<float>(
                 (static_cast<float>(static_cast<unsigned>(selector_random_roll(9))) - 4.0) +
-                work_float_2);
-        else work_float_2 = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(9))) - 4.0);
-        p[0] = work_float_2; p[1] = 25.0f; p[2] = 0.0f; spawn_offset(UdongeObjectShotB, xoff, height, p, 3);
+                aim_2);
+        else aim_2 = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(9))) - 4.0);
+        p[0] = aim_2; p[1] = 25.0f; p[2] = 0.0f; spawn_offset(UdongeObjectShotB, xoff, height, p, 3);
         p[2] = 1.0f; spawn_offset(UdongeObjectShotB, xoff, height, p, 3);
-        p[0] = static_cast<float>(work_float_2 + 5.0); p[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, p, 3);
-        p[0] = static_cast<float>(work_float_2 - 5.0); p[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, p, 3);
-        p[0] = static_cast<float>(work_float_2 + 10.0); p[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, p, 3);
-        p[0] = static_cast<float>(work_float_2 - 10.0); p[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, p, 3);
+        p[0] = static_cast<float>(aim_2 + 5.0); p[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, p, 3);
+        p[0] = static_cast<float>(aim_2 - 5.0); p[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, p, 3);
+        p[0] = static_cast<float>(aim_2 + 10.0); p[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, p, 3);
+        p[0] = static_cast<float>(aim_2 - 10.0); p[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, p, 3);
         charge_card_gauge(10);
     }
 
 __forceinline void Udonge::aim_short(short lo, short hi)
 {
         float dx = static_cast<float>((attack_state.opponent->position_x - position_x) * static_cast<signed char>(facing));
-        work_short_2 = static_cast<short>(-static_cast<short>(
+        tilt_2 = static_cast<short>(-static_cast<short>(
             static_cast<int>(atan2_degrees(attack_state.opponent->position_y - position_y, dx))));
-        if (work_short_2 < lo) work_short_2 = lo;
-        if (work_short_2 > hi) work_short_2 = hi;
+        if (tilt_2 < lo) tilt_2 = lo;
+        if (tilt_2 > hi) tilt_2 = hi;
     }
 
 __forceinline void Udonge::fan_shot_c(int xoff, double height, bool charged, bool air)
 {
-        float p[3]; p[0] = static_cast<float>(work_short_2); p[1] = 5.0f; p[2] = charged ? 7.0f : 0.0f;
+        float p[3]; p[0] = static_cast<float>(tilt_2); p[1] = 5.0f; p[2] = charged ? 7.0f : 0.0f;
         spawn_offset(UdongeObjectShotC, xoff, height, p, 3); p[2] = 4.0f; spawn_offset(UdongeObjectShotC, xoff, height, p, 3);
-        p[0] = static_cast<float>(work_short_2 + (charged ? 45.0 : 15.0));
+        p[0] = static_cast<float>(tilt_2 + (charged ? 45.0 : 15.0));
         p[2] = charged ? 9.0f : 8.0f;
         spawn_offset(UdongeObjectShotC, xoff, height, p, 3);
-        p[0] = static_cast<float>(work_short_2 - (charged ? 45.0 : 15.0));
+        p[0] = static_cast<float>(tilt_2 - (charged ? 45.0 : 15.0));
         p[2] = charged ? 9.0f : 8.0f;
         spawn_offset(UdongeObjectShotC, xoff, height, p, 3);
         if (air) { dispatch_character_wave_handle(3); velocity_x = -6.0f; velocity_y = 5.0f; acceleration_y = 0.6f; charge_card_gauge(50); }
@@ -137,10 +137,10 @@ __forceinline void Udonge::fan_shot_c(int xoff, double height, bool charged, boo
 
 __forceinline void Udonge::expand_cone()
 {
-        if (work_float_0 > 0.0f) {
-            cone_half_angle += work_float_0;
-            work_float_0 = static_cast<float>(work_float_0 - static_cast<double>(0.2f));
-            if (work_float_0 < 0.25f) work_float_0 = 0.25f;
+        if (growth_0 > 0.0f) {
+            cone_half_angle += growth_0;
+            growth_0 = static_cast<float>(growth_0 - static_cast<double>(0.2f));
+            if (growth_0 < 0.25f) growth_0 = 0.25f;
         }
     }
 
@@ -187,7 +187,7 @@ __forceinline void Udonge::beam_pair_disorder_eye(float *p)
 
 __forceinline void Udonge::begin_beams_disorder_eye(bool diagonal)
 {
-        work_short_0 = 0; work_float_0 = 0.0f; work_float_1 = 40.0f;
+        work_short_0 = 0; work_float_0 = 0.0f; speed_1 = 40.0f;
         dispatch_character_wave_handle(19);
         consume_spirit(200, 120);
         charge_card_gauge(50);

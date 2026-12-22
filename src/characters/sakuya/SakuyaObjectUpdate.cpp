@@ -47,11 +47,11 @@ __forceinline void SakuyaObject::advance_orbit()
 
  double facing_value = facing;
  position_x = static_cast<float>(
-     lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) * work_float_0 * facing_value +
+     lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) * radius_0 * facing_value +
      (facing_value * owner_character->velocity_x + owner_character->position_x));
 
  position_y = static_cast<float>(
-     lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) * work_float_0 * 0.25 +
+     lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) * radius_0 * 0.25 +
      (owner_character->position_y + 125.0 + owner_character->velocity_y));
 
  if (spawn_params[SpawnParamHeading] >= 0.0f && spawn_params[SpawnParamHeading] <= 180.0f) {

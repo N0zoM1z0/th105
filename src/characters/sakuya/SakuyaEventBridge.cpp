@@ -16,7 +16,7 @@ unsigned char Sakuya::handle_character_event(int event_code)
 {
     switch (event_code) {
     case StoryCommandOpeningCameraStart:
-        work_short_0 = 640;
+        camera_y_0 = 640;
         position_x = 100.0f;
         work_short_1 = 0;
         g_battle_camera.force_center_x(1, 640.0f);

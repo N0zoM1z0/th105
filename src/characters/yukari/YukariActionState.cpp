@@ -101,8 +101,8 @@ __forceinline void Yukari::ensure_recovery_object()
 
 __forceinline void Yukari::recovery_land(short action)
 {
-        work_short_0 = static_cast<short>(100 * static_cast<int>(velocity_x));
-        work_short_1 = static_cast<short>(100 * static_cast<int>(velocity_y));
+        momentum_x_0 = static_cast<short>(100 * static_cast<int>(velocity_x));
+        momentum_y_1 = static_cast<short>(100 * static_cast<int>(velocity_y));
         zero_velocity_acceleration(); position_y = stage_surface_height_at_x(this); set_action(action);
     }
 
@@ -111,7 +111,7 @@ __forceinline void Yukari::recovery_slide(double step, bool counter_velocity)
         if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
             velocity_x = static_cast<float>(velocity_x + step);
             if (velocity_x > 0.0f) velocity_x = 0.0f;
-            if (contact_was_nonprojectile) outgoing_push_x = counter_velocity ? static_cast<float>(work_short_0 * -2.0) : velocity_x;
+            if (contact_was_nonprojectile) outgoing_push_x = counter_velocity ? static_cast<float>(count_0 * -2.0) : velocity_x;
         }
     }
 
@@ -199,7 +199,7 @@ __forceinline void Yukari::fan_shot_b(double height, bool air)
                 attack_state.collision_result = th105::CollisionHitConfirm; if (air && !count_2) consume_spirit(200, 45);
                 float p[3];
                 for (int n = 0; n < 45; n += 15) {
-                    p[0] = static_cast<float>((work_float_2 - 20.0) + 10 * count_2 + n - 15.0);
+                    p[0] = static_cast<float>((aim_2 - 20.0) + 10 * count_2 + n - 15.0);
                     p[1] = 10.0f;
                     p[2] = 0.0f;
                     spawn_offset(YukariObjectShotB, 82, height, p, 3);
@@ -211,7 +211,7 @@ __forceinline void Yukari::fan_shot_b(double height, bool air)
                 attack_state.collision_result = th105::CollisionHitConfirm; if (air && !count_2) consume_spirit(200, 45);
                 float p[3];
                 for (int n = 0; n < 75; n += 15) {
-                    p[0] = static_cast<float>((work_float_2 - 20.0) + 10 * count_2 + n - 30.0);
+                    p[0] = static_cast<float>((aim_2 - 20.0) + 10 * count_2 + n - 30.0);
                     p[1] = 10.0f;
                     p[2] = 0.0f;
                     spawn_offset(YukariObjectShotB, 82, height, p, 3);
@@ -703,7 +703,7 @@ __forceinline void Yukari::shower_hikouchuu_nest()
 {
         short tick = count_0; if (tick <= 0) return;
         if (tick % 2 == 0 && tick <= 60) {
-            dispatch_character_wave_handle(21); float p[3] = {0.0f, work_float_0, 0.0f};
+            dispatch_character_wave_handle(21); float p[3] = {0.0f, speed_0, 0.0f};
             double base_y = position_y + 350.0;
             spawn_owned_object_via_manager(
                 YukariObjectHikouchuuNest,
@@ -715,14 +715,14 @@ __forceinline void Yukari::shower_hikouchuu_nest()
                 static_cast<float>(base_y - static_cast<double>(static_cast<float>(
                                                 static_cast<unsigned>(selector_random_roll(400))))),
                 facing, -1, p, 3);
-            work_float_0 = static_cast<float>(work_float_0 + 1.0);
+            speed_0 = static_cast<float>(speed_0 + 1.0);
         }
         ++count_0;
     }
 
 __forceinline void Yukari::difficulty_story_doppler_effect(int period, int extra_modulus)
 {
-        if (work_short_1 % period) return; dispatch_character_wave_handle(2); float p[3]; p[1] = 0.0f; p[2] = 0.0f;
+        if (count_1 % period) return; dispatch_character_wave_handle(2); float p[3]; p[1] = 0.0f; p[2] = 0.0f;
         for (float n = 0.0f; n < 12.0f; n = static_cast<float>(n + 1.0)) {
             p[0] = static_cast<float>(n * 30.0);
             if (count_2 % 2 == 0)

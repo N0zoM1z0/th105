@@ -18,22 +18,22 @@ unsigned char Komachi::handle_character_event(int event_code)
     switch (event_code) {
     case StoryCommandOpeningCameraStart:
         position_x = 100.0f;
-        work_short_0 = 640;
+        camera_y_0 = 640;
         count_1 = 0;
         g_battle_camera.force_center_x(1, 640.0f);
-        force_camera_center_y(1, static_cast<float>(work_short_0));
+        force_camera_center_y(1, static_cast<float>(camera_y_0));
         g_battle_camera.force_scale(1, 1.0f);
         g_battle_camera.snap_to_target();
         return false;
 
     case StoryCommandOpeningCameraDescend:
         g_battle_camera.force_center_x(1, 640.0f);
-        force_camera_center_y(1, static_cast<float>(work_short_0));
+        force_camera_center_y(1, static_cast<float>(camera_y_0));
         g_battle_camera.force_scale(1, 1.0f);
-        work_short_0 -= 5;
-        if (work_short_0 <= 0) {
+        camera_y_0 -= 5;
+        if (camera_y_0 <= 0) {
             ++count_1;
-            work_short_0 = 0;
+            camera_y_0 = 0;
             if (count_1 >= 60)
                 return false;
         }

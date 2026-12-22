@@ -116,9 +116,9 @@ __forceinline void Yuyuko::charge_flash(int xoff,double height)
 __forceinline void Yuyuko::aim_fan()
 {
         float dx=static_cast<float>((peer()->position_x-position_x)*static_cast<double>(signed_facing()));
-        work_short_2=static_cast<short>(-static_cast<short>(static_cast<int>(atan2_degrees(peer()->position_y-position_y,dx))));
-        if(work_short_2<-20)work_short_2=-20;
-        if(work_short_2>20)work_short_2=20;
+        tilt_2=static_cast<short>(-static_cast<short>(static_cast<int>(atan2_degrees(peer()->position_y-position_y,dx))));
+        if(tilt_2<-20)tilt_2=-20;
+        if(tilt_2>20)tilt_2=20;
         flag_0=1;consume_spirit(200,45);
     }
 
@@ -267,13 +267,13 @@ __forceinline void Yuyuko::ring_spell(int object,bool growing)
         float p[3];
         for(float n=0.0f;n<12.0f;n=static_cast<float>(n+1.0)) {
             double angle=n*30.0;
-            p[0]=static_cast<float>(angle);p[1]=growing?static_cast<float>(work_float_1+4.0):4.0f;p[2]=0.0f;orbit_spell(object,p,false);
-            p[0]=static_cast<float>(angle);p[1]=growing?static_cast<float>(work_float_1+4.0):4.0f;p[2]=0.0f;orbit_spell(object,p,true);
+            p[0]=static_cast<float>(angle);p[1]=growing?static_cast<float>(speed_1+4.0):4.0f;p[2]=0.0f;orbit_spell(object,p,false);
+            p[0]=static_cast<float>(angle);p[1]=growing?static_cast<float>(speed_1+4.0):4.0f;p[2]=0.0f;orbit_spell(object,p,true);
             p[0] = static_cast<float>(angle + 15.0);
-            p[1] = growing ? static_cast<float>(work_float_1 + 7.0) : 7.0f;
+            p[1] = growing ? static_cast<float>(speed_1 + 7.0) : 7.0f;
             p[2] = 2.0f;
             orbit_spell(object, p, false);
-            p[0]=static_cast<float>(angle+15.0);p[1]=growing?static_cast<float>(work_float_1+7.0):7.0f;p[2]=2.0f;orbit_spell(object,p,true);
+            p[0]=static_cast<float>(angle+15.0);p[1]=growing?static_cast<float>(speed_1+7.0):7.0f;p[2]=2.0f;orbit_spell(object,p,true);
         }
         dispatch_character_wave_handle(50);
     }
@@ -319,13 +319,13 @@ __forceinline void Yuyuko::difficulty_story_meikai_mystery_spot(float *p,bool ev
 
 __forceinline void Yuyuko::difficulty_story_chou_no_hane(float *p,int period,double turn)
 {
-        if(!sequence_time)work_float_1=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
-        if(sequence_time%period==0 && work_float_0<=100.0f) {
-        dispatch_character_wave_handle(10);p[0]=static_cast<float>(work_float_0*turn+work_float_1);p[1]=6.0f;p[2]=0.0f;
+        if(!sequence_time)roll_1=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
+        if(sequence_time%period==0 && counter_0<=100.0f) {
+        dispatch_character_wave_handle(10);p[0]=static_cast<float>(counter_0*turn+roll_1);p[1]=6.0f;p[2]=0.0f;
         spawn_offset(YuyukoStoryObjectChouNoHane, 0, 120.0, p, 3);
         p[2] = 5.0f;
         spawn_offset(YuyukoStoryObjectChouNoHane, 0, 120.0, p, 3);
-        work_float_0 = static_cast<float>(work_float_0 + 1.0);
+        counter_0 = static_cast<float>(counter_0 + 1.0);
         }
     }
 

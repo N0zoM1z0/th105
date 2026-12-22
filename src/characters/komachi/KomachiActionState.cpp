@@ -251,14 +251,14 @@ __forceinline void Komachi::stream_shot_b(int limit,double bias,int x,double y,b
         if(count_1%2==0 && count_2<limit){
             dispatch_character_wave_handle(0);float p[3];
             if (narrow) {
-                p[0] = static_cast<float>(work_float_2 - static_cast<double>(count_2) + 6.0);
+                p[0] = static_cast<float>(aim_2 - static_cast<double>(count_2) + 6.0);
                 p[1] = static_cast<float>(count_2 * 1.5 + 9.0);
             } else if (reverse) {
-                p[0] = static_cast<float>(work_float_2 - count_2 * 5.0 + bias);
+                p[0] = static_cast<float>(aim_2 - count_2 * 5.0 + bias);
                 p[1] = static_cast<float>(static_cast<double>(count_2) + 10.0);
             } else {
                 double step = count_2 * 5.0;
-                p[0] = static_cast<float>(step + work_float_2 - bias);
+                p[0] = static_cast<float>(step + aim_2 - bias);
                 p[1] = static_cast<float>(static_cast<double>(count_2) + 10.0);
             }
             p[2]=static_cast<float>(count_2%3);spawn_offset(KomachiObjectShotB,x,y,p,3);++count_2;
@@ -305,16 +305,16 @@ __forceinline void Komachi::fan_shot_c(double spread,double second,float second_
     attack_state.collision_result = th105::CollisionHitConfirm;
     consume_spirit(200, 60);
     aim(low, high);
-    float p[3] = {static_cast<float>(work_float_2 + spread), 20.0f, 2.0f};
+    float p[3] = {static_cast<float>(aim_2 + spread), 20.0f, 2.0f};
     emit_shot_c(p, xoff, yoff);
-    p[0] = static_cast<float>(work_float_2 - spread);
+    p[0] = static_cast<float>(aim_2 - spread);
     emit_shot_c(p, xoff, yoff);
     if (charged) {
-        p[0] = static_cast<float>(work_float_2 + second);
+        p[0] = static_cast<float>(aim_2 + second);
         p[1] = second_speed;
         p[2] = 2.0f;
         emit_shot_c(p, xoff, yoff);
-        p[0] = static_cast<float>(work_float_2 - second);
+        p[0] = static_cast<float>(aim_2 - second);
         emit_shot_c(p, xoff, yoff);
     }
     }
@@ -455,15 +455,15 @@ __forceinline void Komachi::ground_mugen_no_michi(unsigned &control)
 
 __forceinline void Komachi::accelerate_trial_welcome()
 {
-        work_float_0=static_cast<float>(work_float_0+static_cast<double>(0.2f));double limit=skill_levels[KomachiLevelTrialWelcome]*1.5+4.0;
-        if(limit<work_float_0)work_float_0=static_cast<float>(limit);
+        push_0=static_cast<float>(push_0+static_cast<double>(0.2f));double limit=skill_levels[KomachiLevelTrialWelcome]*1.5+4.0;
+        if(limit<push_0)push_0=static_cast<float>(limit);
     }
 
 __forceinline void Komachi::publish_trial_welcome()
 {
-        Character *other=peer();outgoing_push_x=work_float_0;
+        Character *other=peer();outgoing_push_x=push_0;
         if((other->position_x>position_x && other->facing==1) ||
-           (other->position_x<position_x && other->facing==-1))outgoing_push_x=-work_float_0;
+           (other->position_x<position_x && other->facing==-1))outgoing_push_x=-push_0;
     }
 
 __forceinline void Komachi::movement_trial_welcome(unsigned &control,unsigned &alternate,bool clear_first)
@@ -498,12 +498,12 @@ __forceinline void Komachi::movement_trial_welcome(unsigned &control,unsigned &a
             }
         }
         if (sequence_index == 2) {
-            work_float_0 = static_cast<float>(work_float_0 - static_cast<double>(0.4f));
-            if (work_float_0 < 0.0f)
-                work_float_0 = 0.0f;
-            outgoing_push_x = work_float_0;
+            push_0 = static_cast<float>(push_0 - static_cast<double>(0.4f));
+            if (push_0 < 0.0f)
+                push_0 = 0.0f;
+            outgoing_push_x = push_0;
             if (facing == peer()->facing)
-                outgoing_push_x = -work_float_0;
+                outgoing_push_x = -push_0;
         }
         if(advance_frame_and_dispatch())set_action(FighterStand);
         if (entry(1)) {
@@ -528,7 +528,7 @@ __forceinline void Komachi::movement_trial_welcome(unsigned &control,unsigned &a
 __forceinline void Komachi::primary_lazy_fuyuurei_b()
 {
     dispatch_character_wave_handle(14);
-    float p[3] = {static_cast<float>(work_float_2 - count_2 * 25.0 + 25.0), 7.0f, 0.0f};
+    float p[3] = {static_cast<float>(aim_2 - count_2 * 25.0 + 25.0), 7.0f, 0.0f};
     spawn_offset(KomachiObjectLazyFuyuureiB, 90, 180.0, p, 3);
     ++count_2;
 }
@@ -540,15 +540,15 @@ __forceinline void Komachi::ground_lazy_fuyuurei_b(unsigned &control)
             if (!sequence_index) {
                 if (!(count_1 % 6)) {
                     attack_state.collision_result = th105::CollisionHitConfirm;
-                    if (work_short_2 < (skill_levels[KomachiLevelLazyFuyuurei] >= 4) + 3)
+                    if (shots_2 < (skill_levels[KomachiLevelLazyFuyuurei] >= 4) + 3)
                         primary_lazy_fuyuurei_b();
                 }
             } else if (!(count_1 % 6)) {
                 attack_state.collision_result=th105::CollisionHitConfirm;int high=skill_levels[KomachiLevelLazyFuyuurei]>=4;
-                if(work_short_2<high+3)primary_lazy_fuyuurei_b();
+                if(shots_2<high+3)primary_lazy_fuyuurei_b();
                 else if (count_3 < high + 2) {
                     dispatch_character_wave_handle(14);
-                    float p[3] = {static_cast<float>(work_float_2 - count_3 * 25.0 + 12.5),
+                    float p[3] = {static_cast<float>(aim_2 - count_3 * 25.0 + 12.5),
                                   7.0f, 0.0f};
                     spawn_offset(KomachiObjectLazyFuyuureiB, 90, 180.0, p, 3);
                     ++count_3;
@@ -572,14 +572,14 @@ __forceinline void Komachi::ground_lazy_fuyuurei_b(unsigned &control)
 __forceinline void Komachi::aim_short()
 {
         float dx=static_cast<float>((peer()->position_x-position_x)*static_cast<double>(facing));
-        work_short_2=static_cast<short>(-static_cast<short>(static_cast<int>(atan2_degrees(peer()->position_y-position_y,dx))));
-        if(work_short_2<-10)work_short_2=-10;if(work_short_2>10)work_short_2=10;
+        tilt_2=static_cast<short>(-static_cast<short>(static_cast<int>(atan2_degrees(peer()->position_y-position_y,dx))));
+        if(tilt_2<-10)tilt_2=-10;if(tilt_2>10)tilt_2=10;
     }
 
 __forceinline void Komachi::burst_lazy_fuyuurei_a()
 {
     float p[3];
-    p[0] = static_cast<float>(static_cast<double>(work_short_2) + 30.0 -
+    p[0] = static_cast<float>(static_cast<double>(tilt_2) + 30.0 -
                               static_cast<double>(static_cast<float>(mt19937_next_u32() % 60u)));
     p[1] = 15.0f;
     p[2] = static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));

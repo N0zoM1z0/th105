@@ -310,39 +310,39 @@ unsigned char CharacterEx::try_start_flight(
         int const horizontal =
             input_horizontal * facing;
         if (horizontal > 0) {
-            work_float_1 = -45.0f;
+            course_1 = -45.0f;
         }
         if (horizontal < 0) {
-            work_float_1 = -135.0f;
+            course_1 = -135.0f;
         }
         if (horizontal == 0) {
-            work_float_1 = -90.0f;
+            course_1 = -90.0f;
         }
     }
     if (vertical < 0) {
         int const horizontal =
             input_horizontal * facing;
         if (horizontal > 0) {
-            work_float_1 = 45.0f;
+            course_1 = 45.0f;
         }
         if (horizontal < 0) {
-            work_float_1 = 135.0f;
+            course_1 = 135.0f;
         }
         if (horizontal == 0) {
-            work_float_1 = 90.0f;
+            course_1 = 90.0f;
         }
     }
     if (vertical == 0) {
         int const horizontal =
             input_horizontal * facing;
         if (horizontal > 0) {
-            work_float_1 = 0.0f;
+            course_1 = 0.0f;
         }
         if (horizontal < 0) {
-            work_float_1 = 180.0f;
+            course_1 = 180.0f;
         }
         if (horizontal == 0) {
-            work_float_1 = 0.0f;
+            course_1 = 0.0f;
         }
     }
 

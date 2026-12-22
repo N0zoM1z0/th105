@@ -165,7 +165,7 @@ __forceinline void Remilia::fan_shot_b(int count, int random_range, double bias,
         for (int n = 0; n < count; ++n) {
             p[0] = static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(
                                           selector_random_roll(random_range)))) +
-                                      (work_float_2 - bias));
+                                      (aim_2 - bias));
             p[1] = static_cast<float>(n + speed);
             p[2] = 0.0f;
             spawn_offset(RemiliaObjectShotB, x, y, p, 3);
@@ -243,20 +243,20 @@ __forceinline void Remilia::ring_servant_flier(float speed, bool charged)
     charge_card_gauge(50);
     switch (skill_levels[RemiliaLevelServantFlier]) {
     case 0:
-        work_float_1 = charged ? 5.0f : 3.0f;
+        speed_1 = charged ? 5.0f : 3.0f;
         break;
     case 1:
     case 2:
     case 3:
-        work_float_1 = charged ? 6.0f : 4.0f;
+        speed_1 = charged ? 6.0f : 4.0f;
         break;
     case 4:
-        work_float_1 = charged ? 7.0f : 5.0f;
+        speed_1 = charged ? 7.0f : 5.0f;
         break;
     }
     float p[4];
-    for (float n = 0.0f; static_cast<double>(n) < work_float_1; n = static_cast<float>(n + 1.0)) {
-        p[0] = static_cast<float>(360.0 * n / work_float_1);
+    for (float n = 0.0f; static_cast<double>(n) < speed_1; n = static_cast<float>(n + 1.0)) {
+        p[0] = static_cast<float>(360.0 * n / speed_1);
         p[1] = speed;
         p[2] = 0.0f;
         p[3] = static_cast<float>(n * 5.0 + 60.0);
@@ -314,8 +314,8 @@ __forceinline void Remilia::fan_demons_dinner_fork(double offset, bool charged)
     float p[3];
     if (charged) {
         for (float n = 0.0f; n < 6.0f; n = static_cast<float>(n + 1.0)) {
-            p[0] = offset == 0.0 ? static_cast<float>(work_float_2 - n * 6.0)
-                                 : static_cast<float>(work_float_2 - n * 6.0 - offset);
+            p[0] = offset == 0.0 ? static_cast<float>(aim_2 - n * 6.0)
+                                 : static_cast<float>(aim_2 - n * 6.0 - offset);
             p[1] = 35.0f;
             p[2] = 0.0f;
             spawn_owned_object_via_manager(
@@ -329,8 +329,8 @@ __forceinline void Remilia::fan_demons_dinner_fork(double offset, bool charged)
         }
         } else {
             for (float n = 0.0f; n < skill_levels[RemiliaLevelDemonsDinnerFork] + 1; n = static_cast<float>(n + 1.0)) {
-                p[0] = offset == 0.0 ? static_cast<float>(work_float_2 - n * 6.0)
-                                     : static_cast<float>(work_float_2 - n * 6.0 - offset);
+                p[0] = offset == 0.0 ? static_cast<float>(aim_2 - n * 6.0)
+                                     : static_cast<float>(aim_2 - n * 6.0 - offset);
                 p[1] = 35.0f;
                 p[2] = 0.0f;
                 spawn_owned_object_via_manager(RemiliaObjectDemonsDinnerFork,
@@ -467,9 +467,9 @@ __forceinline void Remilia::spell_flash(int xoff, double height, int outcome)
 
 __forceinline void Remilia::hover(double height)
 {
-        position_y = static_cast<float>(stage_surface_height_at_x(this) + height - work_float_0);
-        if (work_float_0 != 0.0f) work_float_0 = static_cast<float>(work_float_0 * static_cast<double>(0.95f));
-        if (work_float_0 <= 1.0f) work_float_0 = 0.0f;
+        position_y = static_cast<float>(stage_surface_height_at_x(this) + height - offset_0);
+        if (offset_0 != 0.0f) offset_0 = static_cast<float>(offset_0 * static_cast<double>(0.95f));
+        if (offset_0 <= 1.0f) offset_0 = 0.0f;
     }
 
 __forceinline void Remilia::contact_interval()

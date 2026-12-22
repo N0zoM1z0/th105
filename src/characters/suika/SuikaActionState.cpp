@@ -80,10 +80,10 @@ __forceinline void Suika::ground_face()
 __forceinline void Suika::aim_short(short low, short high)
 {
         float dx = static_cast<float>((attack_state.opponent->position_x - position_x) * facing);
-        work_short_2 = static_cast<short>(-static_cast<short>(
+        tilt_2 = static_cast<short>(-static_cast<short>(
             static_cast<int>(atan2_degrees(attack_state.opponent->position_y - position_y, dx))));
-        if (work_short_2 < low) work_short_2 = low;
-        if (work_short_2 > high) work_short_2 = high;
+        if (tilt_2 < low) tilt_2 = low;
+        if (tilt_2 > high) tilt_2 = high;
     }
 
 __forceinline void Suika::aim_float(float minimum, float maximum)
@@ -100,8 +100,8 @@ __forceinline void Suika::release_fragments_jirei_mitsu()
         do {
             p[0] = static_cast<float>((n * 60.0 - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
             p[1] = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0);
-            if (p[0] < 0.0f || p[0] > 180.0f) work_short_0 = -1; else work_short_0 = 1;
-            spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
+            if (p[0] < 0.0f || p[0] > 180.0f) count_0 = -1; else count_0 = 1;
+            spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, p, 3, static_cast<unsigned char>(count_0));
             n = static_cast<float>(n + 1.0);
         } while (n < 6.0f);
     }
@@ -113,8 +113,8 @@ __forceinline void Suika::impact_fragments_jirei_mitsu()
         do {
             p[0] = static_cast<float>((n * 60.0 - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
             p[1] = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0);
-            if (p[0] < 0.0f || p[0] > 180.0f) work_short_0 = -1; else work_short_0 = 1;
-            spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
+            if (p[0] < 0.0f || p[0] > 180.0f) side_0 = -1; else side_0 = 1;
+            spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, p, 3, static_cast<unsigned char>(side_0));
             n = static_cast<float>(n + 1.0);
         } while (n < 6.0f);
     }
@@ -154,14 +154,14 @@ __forceinline void Suika::suiki_a_burst(bool air, bool phase)
                 attack_state.collision_result = th105::CollisionHitConfirm; aim_short(-10, 10); dispatch_character_wave_handle(9);
                 if (!air) emit_effect(CommonEffectSmokeD, position_x, position_y, facing, -1);
                 if (air ? flag_4 == 1 : work_flag_0 == 1) {
-                    double base = work_short_2 + 30.0;
+                    double base = tilt_2 + 30.0;
                     float p[3];
                     p[0] = static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 60u));
                     p[1] = 15.0f;
                     p[2] = static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
                     spawn_offset(SuikaObjectSuikiA, 44, 85.0, p, 3);
                 } else {
-                    double base = work_short_2 + 30.0;
+                    double base = tilt_2 + 30.0;
                     float p[3];
                     p[0] = static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 60u));
                     p[1] = 15.0f;
@@ -216,8 +216,8 @@ __forceinline void Suika::ending_fragments_jirei_mitsu()
             p[0] = static_cast<float>((n * 36.0 - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
             p[1] = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0);
             p[2] = 1.0f;
-            if (p[0] < 0.0f || p[0] > 180.0f) work_short_0 = -1; else work_short_0 = 1;
-            spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
+            if (p[0] < 0.0f || p[0] > 180.0f) side_0 = -1; else side_0 = 1;
+            spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, p, 3, static_cast<unsigned char>(side_0));
             n = static_cast<float>(n + 1.0);
         } while (n < 10.0f);
     }
@@ -284,8 +284,8 @@ __forceinline void Suika::giant_ring_story_missing_purple_power_a(float *p, floa
         do {
             p[0] = static_cast<float>((n * spacing - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
             p[1] = speed; p[2] = 2.0f;
-            if (p[0] < 0.0f || p[0] > 180.0f) work_short_0 = -1; else work_short_0 = 1;
-            spawn_offset(SuikaStoryObjectMissingPurplePowerA, xoff, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
+            if (p[0] < 0.0f || p[0] > 180.0f) side_0 = -1; else side_0 = 1;
+            spawn_offset(SuikaStoryObjectMissingPurplePowerA, xoff, 0.0, p, 3, static_cast<unsigned char>(side_0));
             n = static_cast<float>(n + 1.0);
         } while (n < count);
     }
@@ -296,8 +296,8 @@ __forceinline void Suika::giant_ring_story_missing_purple_power_b(int object, fl
         do {
             p[0] = static_cast<float>((n * spacing - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
             p[1] = speed; p[2] = 2.0f;
-            if (p[0] < 0.0f || p[0] > 180.0f) work_short_0 = -1; else work_short_0 = 1;
-            spawn_offset(object, xoff, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
+            if (p[0] < 0.0f || p[0] > 180.0f) side_0 = -1; else side_0 = 1;
+            spawn_offset(object, xoff, 0.0, p, 3, static_cast<unsigned char>(side_0));
             n = static_cast<float>(n + 1.0);
         } while (n < count);
     }

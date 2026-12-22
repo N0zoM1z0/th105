@@ -112,46 +112,46 @@ void Tenshi::update_control_mode()
         if (READY) { set_action(TenshiScarletWeatherRhapsodyPattern); return; }
         float params[3];
         if (current_action==TenshiScarletWeatherRhapsodyTerrainStage && sequence_index==1) {
-            if (work_short_3==1 && attack_state.health<=7500) {
+            if (state_3==1 && attack_state.health<=7500) {
                 work_float_4=2.0f;
                 params[0]=0.0f; params[1]=0.0f; params[2]=18.0f;
-                control_phase=1; work_short_3=2;
+                control_phase=1; state_3=2;
                 melee_invulnerable_time=180; bullet_invulnerable_time=180; control_delay=180;
                 spawn_owned_object_via_manager(TenshiStoryObjectScarletWeatherRhapsody,
                     position_x+static_cast<float>(facing*30),
                     static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,params,3);
             }
-            if (work_short_3==2 && attack_state.health<=5000) {
+            if (state_3==2 && attack_state.health<=5000) {
                 work_float_4=2.0f;
                 params[0]=0.0f; params[1]=0.0f; params[2]=18.0f;
-                control_phase=1; work_short_3=3;
+                control_phase=1; state_3=3;
                 melee_invulnerable_time=180; bullet_invulnerable_time=180; control_delay=180;
                 spawn_owned_object_via_manager(TenshiStoryObjectScarletWeatherRhapsody,
                     position_x+static_cast<float>(facing*30),
                     static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,params,3);
             }
-            if (work_short_3==3 && attack_state.health<=2500) {
+            if (state_3==3 && attack_state.health<=2500) {
                 work_float_4=2.0f;
                 params[0]=0.0f; params[1]=0.0f; params[2]=18.0f;
-                control_phase=1; work_short_3=4;
+                control_phase=1; state_3=4;
                 melee_invulnerable_time=180; bullet_invulnerable_time=180; control_delay=180;
                 spawn_owned_object_via_manager(TenshiStoryObjectScarletWeatherRhapsody,
                     position_x+static_cast<float>(facing*30),
                     static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,params,3);
             }
         }
-        if (control_phase==0) { work_short_4=0; control_delay=240; }
+        if (control_phase==0) { state_4=0; control_delay=240; }
         if (control_phase==1) {
-            work_short_4=1;
+            state_4=1;
             if (attack_state.health>=7500) {
-                if (control_delay<=0) { control_delay=120; control_phase=2; work_short_1=0; work_short_4=2; }
+                if (control_delay<=0) { control_delay=120; control_phase=2; work_short_1=0; state_4=2; }
             } else if (attack_state.health>=5000) {
                 if (control_delay<=0) {
                     if (control_step==0) {
-                        control_phase=2; work_short_4=2; control_delay=120; control_step=1; work_short_1=0; return;
+                        control_phase=2; state_4=2; control_delay=120; control_step=1; work_short_1=0; return;
                     }
                     if (control_step==1) {
-                        control_phase=3; control_step=0; work_short_4=3; work_short_1=0; control_delay=60; return;
+                        control_phase=3; control_step=0; state_4=3; work_short_1=0; control_delay=60; return;
                     }
                 }
             } else if (attack_state.health>=2500) {
@@ -163,44 +163,44 @@ void Tenshi::update_control_mode()
                         control_delay=180; control_phase=4; ++control_step; work_short_1=0; return;
                     }
                     if (RANDOM_BELOW(100)<50) {
-                        ++control_step; control_delay=240; work_short_1=0; control_phase=2; work_short_4=2; return;
+                        ++control_step; control_delay=240; work_short_1=0; control_phase=2; state_4=2; return;
                     } else {
-                        ++control_step; control_delay=240; work_short_1=0; control_phase=3; work_short_4=3; return;
+                        ++control_step; control_delay=240; work_short_1=0; control_phase=3; state_4=3; return;
                     }
                 }
             } else if (control_delay<=0) {
                 work_short_1=0; control_delay=60;
                 if (g_battle_difficulty==DifficultyEasy) control_delay=120;
-                control_phase=7; work_short_4=4; return;
+                control_phase=7; state_4=4; return;
             }
         }
         if (control_phase==2) {
-            work_short_4=2;
-            if (control_delay<=0) { work_short_1=0; work_short_4=0; control_phase=6; control_delay=60; return; }
+            state_4=2;
+            if (control_delay<=0) { work_short_1=0; state_4=0; control_phase=6; control_delay=60; return; }
         }
         if (control_phase==3) {
-            work_short_4=3;
-            if (control_delay<=0) { work_short_1=0; work_short_4=0; control_phase=6; control_delay=60; return; }
+            state_4=3;
+            if (control_delay<=0) { work_short_1=0; state_4=0; control_phase=6; control_delay=60; return; }
         }
         if (control_phase==4) {
-            work_short_4=4;
-            if (control_delay<=0) { work_short_1=0; work_short_4=5; control_phase=5; control_delay=180; return; }
+            state_4=4;
+            if (control_delay<=0) { work_short_1=0; state_4=5; control_phase=5; control_delay=180; return; }
         }
         if (control_phase==5) {
-            work_short_4=5;
-            if (control_delay<=0) { work_short_1=0; work_short_4=0; control_phase=6; control_delay=60; return; }
+            state_4=5;
+            if (control_delay<=0) { work_short_1=0; state_4=0; control_phase=6; control_delay=60; return; }
         }
         if (control_phase==6) {
-            work_short_4=0;
-            if (control_delay<=0) { work_short_1=0; work_short_4=1; control_phase=1; control_delay=120; return; }
+            state_4=0;
+            if (control_delay<=0) { work_short_1=0; state_4=1; control_phase=1; control_delay=120; return; }
         }
         if (control_phase==7) {
-            work_short_4=4;
-            if (control_delay<=0) { work_short_1=0; work_short_4=6; control_phase=8; control_delay=60; return; }
+            state_4=4;
+            if (control_delay<=0) { work_short_1=0; state_4=6; control_phase=8; control_delay=60; return; }
         }
         if (control_phase==8) {
-            work_short_4=5;
-            if (control_delay<=0) { work_short_1=0; work_short_4=0; control_phase=1; control_delay=30; return; }
+            state_4=5;
+            if (control_delay<=0) { work_short_1=0; state_4=0; control_phase=1; control_delay=30; return; }
         }
         return;
     }

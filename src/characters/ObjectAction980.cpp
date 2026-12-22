@@ -18,9 +18,9 @@ void CharacterObjectEx<FighterType, ObjectType>::start_common_particle()
         select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
 
     if (sequence_index == 0) {
-        work_float_0 = unsigned_random_as_float(360);
+        angle_0 = unsigned_random_as_float(360);
         float const scaled_random = unsigned_random_as_float(10) * 0.01f;
-        work_float_1 = scaled_random + 2.0f;
+        speed_1 = scaled_random + 2.0f;
 
         th105::Character *const owner = owner_character;
         work_short_0 = static_cast<short>(
@@ -37,7 +37,7 @@ void CharacterObjectEx<FighterType, ObjectType>::start_common_particle()
         color_alpha = 0;
         scale_x = scale;
         scale_y = scale;
-        work_float_0 = 0.0f;
+        angle_0 = 0.0f;
     }
 }
 

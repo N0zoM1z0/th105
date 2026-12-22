@@ -437,20 +437,20 @@ __forceinline void Iku::opening_face_and_select_exit_frame(int sequence)
                 facing = -1;
                 velocity_x = -velocity_x;
                 select_sequence(sequence);
-                set_sequence_frame(work_short_0);
+                set_sequence_frame(frame_0);
             } else {
                 select_sequence(sequence);
-                set_sequence_frame(work_short_0);
+                set_sequence_frame(frame_0);
             }
         } else {
             if (position_x < attack_state.opponent->position_x) {
                 facing = reverse_facing();
                 velocity_x = -velocity_x;
                 select_sequence(sequence);
-                set_sequence_frame(work_short_0);
+                set_sequence_frame(frame_0);
             } else {
                 select_sequence(sequence);
-                set_sequence_frame(work_short_0);
+                set_sequence_frame(frame_0);
             }
         }
     }

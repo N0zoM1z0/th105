@@ -8,8 +8,9 @@ and rejected trials. Every
 justifications. That report does not judge names, so it is not the completion
 test for readability: action, object, effect, sound, skill and platform values
 are named ([ACTION_IDS.md](ACTION_IDS.md), "What stays numeric" in
-[SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md)), while many work slots remain
-neutral because their role is not established
+[SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md)). Work slots carry per-action role
+aliases; the ones still spelled `work_*` are zeroing statements or slots whose
+role is not established
 ([details](SEMANTIC_HISTORY.md#work-slots-and-spawn-parameters)).
 
 ## Checking a readability change

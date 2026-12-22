@@ -18,7 +18,7 @@ unsigned char Udonge::handle_character_event(int event_code)
     switch (event_code) {
     case StoryCommandOpeningCameraStart:
         position_x = 100.0f;
-        work_short_0 = 640;
+        camera_y_0 = 640;
         work_short_1 = 0;
     case StoryCommandOpeningCameraDescend:
     case StoryCommandSnapCamera:

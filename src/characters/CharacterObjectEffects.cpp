@@ -210,7 +210,7 @@ void CharacterObjectEx<FighterType, ObjectType>::update_ping_pong_motion_and_per
             velocity_y = 2.0f;
         }
         *spawn_params += 3.0f;
-        work_float_0 += 0.05f;
+        offset_0 += 0.05f;
         position_x += static_cast<float>(facing) * velocity_x;
         position_y += velocity_y;
         return;
@@ -231,7 +231,7 @@ void CharacterObjectEx<FighterType, ObjectType>::update_ping_pong_motion_and_per
         return;
     }
     if (sequence_time % 2 == 0) {
-        copied_words[0] = time * work_float_1 + work_float_0;
+        copied_words[0] = time * rate_1 + offset_0;
         copied_words[1] = 1.0f;
         copied_words[2] = 1.0f;
         spawn_unparented_related_object(

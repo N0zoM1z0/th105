@@ -115,7 +115,7 @@ __forceinline void Marisa::meteonic_debris_burst(bool air,bool phase)
                     dispatch_character_wave_handle(9);
                     if(!air)emit_effect(CommonEffectSmokeD,position_x,position_y,static_cast<unsigned char>(facing),-1);
                     if(air?flag_4==1:work_flag_0==1){
-                        double base=work_short_2+30.0;
+                        double base=tilt_2+30.0;
                         float p[3];
                         p[0]=static_cast<float>(base-static_cast<float>(mt19937_next_u32()%60u));
                         p[1]=15.0f;
@@ -123,7 +123,7 @@ __forceinline void Marisa::meteonic_debris_burst(bool air,bool phase)
                         spawn_offset(MarisaObjectMeteonicDebris,44,85.0,p,3);
                     }
                     else{
-                        double base=work_short_2+30.0;
+                        double base=tilt_2+30.0;
                         float p[3];
                         p[0]=static_cast<float>(base-static_cast<float>(mt19937_next_u32()%60u));
                         p[1]=15.0f;
@@ -151,9 +151,9 @@ __forceinline void Marisa::rising_trail()
 __forceinline void Marisa::aim_short(short low,short high)
 {
             float dx=static_cast<float>((peer()->position_x-position_x)*signed_facing());
-            work_short_2=static_cast<short>(-static_cast<short>(static_cast<int>(atan2_degrees(peer()->position_y-position_y,dx))));
-            if(work_short_2<low)work_short_2=low;
-            if(work_short_2>high)work_short_2=high;
+            tilt_2=static_cast<short>(-static_cast<short>(static_cast<int>(atan2_degrees(peer()->position_y-position_y,dx))));
+            if(tilt_2<low)tilt_2=low;
+            if(tilt_2>high)tilt_2=high;
         }
 
 __forceinline void Marisa::shot_b_fan(int xoff,double height,int angle_step)
@@ -165,7 +165,7 @@ __forceinline void Marisa::shot_b_fan(int xoff,double height,int angle_step)
                         attack_state.collision_result=th105::CollisionHitConfirm;
                         charge_card_gauge(10);
                         float p[3]={
-                            static_cast<float>(work_short_2+angle_step*count_1),2.0f,0.0f
+                            static_cast<float>(tilt_2+angle_step*count_1),2.0f,0.0f
                         };
                         spawn_offset(MarisaObjectShotB,xoff,height,p,3);
                         dispatch_character_wave_handle(0);
@@ -177,7 +177,7 @@ __forceinline void Marisa::shot_b_fan(int xoff,double height,int angle_step)
                         attack_state.collision_result=th105::CollisionHitConfirm;
                         charge_card_gauge(10);
                         float p[3]={
-                            static_cast<float>(work_short_2+angle_step*count_1),2.0f,0.0f
+                            static_cast<float>(tilt_2+angle_step*count_1),2.0f,0.0f
                         };
                         spawn_offset(MarisaObjectShotB,xoff,height,p,3);
                         dispatch_character_wave_handle(0);
@@ -292,51 +292,51 @@ namespace th105 {
         }
         if(current_action==MarisaOrrerysUniversePattern){
             if(sequence_index==1){
-                work_float_1=static_cast<float>(work_float_1+4.0);
-                if(work_float_1>=120.0)work_float_1=120.0f;
-                if(work_float_2>3.0f){
-                    work_float_2=static_cast<float>(work_float_2-static_cast<double>(0.1f));
-                    if(work_float_2<=3.0f)work_float_2=3.0f;
+                angle_1=static_cast<float>(angle_1+4.0);
+                if(angle_1>=120.0)angle_1=120.0f;
+                if(speed_2>3.0f){
+                    speed_2=static_cast<float>(speed_2-static_cast<double>(0.1f));
+                    if(speed_2<=3.0f)speed_2=3.0f;
                 }
-                if(work_float_2<3.0f){
-                    work_float_2=static_cast<float>(work_float_2+static_cast<double>(0.1f));
-                    if(work_float_2>=3.0f)work_float_2=3.0f;
+                if(speed_2<3.0f){
+                    speed_2=static_cast<float>(speed_2+static_cast<double>(0.1f));
+                    if(speed_2>=3.0f)speed_2=3.0f;
                 }
-                work_float_0+=work_float_2;
+                distance_0+=speed_2;
             }
             if(sequence_index>=2 && sequence_index<=5){
-                if(work_float_2>3.0f){
-                    work_float_2=static_cast<float>(work_float_2-static_cast<double>(0.1f));
-                    if(work_float_2<=3.0f)work_float_2=3.0f;
+                if(speed_2>3.0f){
+                    speed_2=static_cast<float>(speed_2-static_cast<double>(0.1f));
+                    if(speed_2<=3.0f)speed_2=3.0f;
                 }
-                if(work_float_2<3.0f){
-                    work_float_2=static_cast<float>(work_float_2+static_cast<double>(0.1f));
-                    if(work_float_2>=3.0f)work_float_2=3.0f;
+                if(speed_2<3.0f){
+                    speed_2=static_cast<float>(speed_2+static_cast<double>(0.1f));
+                    if(speed_2>=3.0f)speed_2=3.0f;
                 }
-                work_float_0+=work_float_2;
+                distance_0+=speed_2;
             }
             if(sequence_index==6){
                 // Native compares against 12 before adjustment, then clamps to 11.
-                if(work_float_2>12.0f){
-                    work_float_2=static_cast<float>(work_float_2-static_cast<double>(0.1f));
-                    if(work_float_2<=11.0f)work_float_2=11.0f;
+                if(speed_2>12.0f){
+                    speed_2=static_cast<float>(speed_2-static_cast<double>(0.1f));
+                    if(speed_2<=11.0f)speed_2=11.0f;
                 }
-                if(work_float_2<12.0f){
-                    work_float_2=static_cast<float>(work_float_2+static_cast<double>(0.1f));
-                    if(work_float_2>=11.0f)work_float_2=11.0f;
+                if(speed_2<12.0f){
+                    speed_2=static_cast<float>(speed_2+static_cast<double>(0.1f));
+                    if(speed_2>=11.0f)speed_2=11.0f;
                 }
-                work_float_0+=work_float_2;
+                distance_0+=speed_2;
             }
             if(sequence_index==7){
-                if(work_float_2>0.5f){
-                    work_float_2=static_cast<float>(work_float_2-static_cast<double>(0.1f));
-                    if(work_float_2<=0.5f)work_float_2=0.5f;
+                if(speed_2>0.5f){
+                    speed_2=static_cast<float>(speed_2-static_cast<double>(0.1f));
+                    if(speed_2<=0.5f)speed_2=0.5f;
                 }
-                if(work_float_2<0.5f){
-                    work_float_2=static_cast<float>(work_float_2+static_cast<double>(0.1f));
-                    if(work_float_2>=0.5f)work_float_2=0.5f;
+                if(speed_2<0.5f){
+                    speed_2=static_cast<float>(speed_2+static_cast<double>(0.1f));
+                    if(speed_2>=0.5f)speed_2=0.5f;
                 }
-                work_float_0+=work_float_2;
+                distance_0+=speed_2;
             }
         }
         if(current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !work_flag_1){

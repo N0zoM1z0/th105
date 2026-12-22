@@ -8473,6 +8473,11 @@ hundredths across a bounce), `side` (a plus or minus one passed as facing),
 `delay` and `segment`. A float and a short slot need different alias names for
 the same index because they share one class scope.
 
+Helper functions outside the action switches use the alias their callers use,
+and `camera_y` for the story event bridges that scroll the camera. Where an
+object reads `owner_character->work_*` or `parent_object->work_*`, it takes the
+name used by the handlers that spawn it.
+
 Unresolved: the slots still spelled `work_*` are used in more than one role
 inside one handler, are written for another object or action to read with no
 local reading, or are only cleared on entry. Naming them needs the other side
