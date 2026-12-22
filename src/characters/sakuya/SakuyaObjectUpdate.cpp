@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/RosterObjectPools.hpp"
 // SakuyaObject::update_action (0x004E0D30).
@@ -1479,7 +1480,7 @@ void SakuyaObject::update_action()
      return;
     }
     if(attack_state.remaining_hits<=0){work_float_1-=20.0;color_alpha=static_cast<unsigned char>(work_float_1);if(work_float_1<0)RETIRE();}
-    else if(sequence_index==0 || (sequence_index==1 && (g_battle_difficulty==3 || g_battle_difficulty==2))){
+    else if(sequence_index==0 || (sequence_index==1 && (g_battle_difficulty==DifficultyLunatic || g_battle_difficulty==DifficultyHard))){
         if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
             velocity_x = -velocity_x;
             if (sequence_index == 0) {

@@ -1,5 +1,6 @@
 // Canonical exact JP1.06a 0x00632C30 IkuObject slot +0x28 action-state update root.
 // Evidence: docs/IKU_OBJECT_UPDATE_2026_10_25.md.
+#include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/iku/IkuObjectUpdate.hpp"
 #include <math.h>
@@ -2255,7 +2256,7 @@ void IkuObject::update_action()
                             PACKET(p132, RND(360), RND(7)+4.0, 3);
                             SPAWN(IkuStoryObjectDragonEyes, 1, p132);
                         }
-                        if (sequence_time%10 == 0 && g_battle_difficulty == 3) {
+                        if (sequence_time%10 == 0 && g_battle_difficulty == DifficultyLunatic) {
                             PACKET(p108, parent_object->rotation_z+90.0, 0, 7);
                             SPAWN(IkuStoryObjectDragonEyes, 1, p108);
                         }
@@ -2616,7 +2617,7 @@ void IkuObject::update_action()
                         SPAWN(IkuStoryObjectKaminariHome, -1, p580);
                     }
                 }
-                if (g_battle_difficulty == 3) {
+                if (g_battle_difficulty == DifficultyLunatic) {
                     for (int n = 0; n < 7; ++n) {
                         PACKET(p580, -10.0-RND(160), RND(25)+10.0, 7);
                         SPAWN(IkuStoryObjectKaminariHome, 1, p580);

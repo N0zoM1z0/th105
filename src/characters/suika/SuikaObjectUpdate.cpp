@@ -1,4 +1,5 @@
 // Complete JP1.06a SuikaObject update candidate, 005b0460.
+#include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/suika/SuikaObjectUpdate.hpp"
 #include "battle/WeatherIds.hpp"
@@ -3586,7 +3587,9 @@ void SuikaObject::update_action()
                     spawn_unparented_related_object(SuikaStoryObjectActiveJirei, position_x, position_y,
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
-                    if (g_battle_difficulty == 1 || g_battle_difficulty == 2 || g_battle_difficulty == 3) {
+                    if (g_battle_difficulty == DifficultyNormal ||
+                        g_battle_difficulty == DifficultyHard ||
+                        g_battle_difficulty == DifficultyLunatic) {
                         packet[0] = -50.0f;
                         packet[1] = 12.0f;
                         packet[2] = 6.0f;
@@ -4214,7 +4217,7 @@ void SuikaObject::update_action()
                                 0.0f, 0.0f, 14.0f, 90.0f
                             }
                             ;
-                            if (g_battle_difficulty == 1) packet[3] = 150.0f;
+                            if (g_battle_difficulty == DifficultyNormal) packet[3] = 150.0f;
                             spawn_unparented_related_object(
                                 940, position_x, position_y, static_cast<unsigned char>(facing), 1,
                                 packet, 4);

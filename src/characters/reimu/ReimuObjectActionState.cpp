@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include <intrin.h>
@@ -3012,7 +3013,7 @@ advance_and_retire_on_completion:
                         flash, 3);
                 }
             }
-            if ((g_battle_difficulty == 3 || g_battle_difficulty == 2) && work_short_0 == 1) {
+            if ((g_battle_difficulty == DifficultyLunatic || g_battle_difficulty == DifficultyHard) && work_short_0 == 1) {
                 if (velocity_y > 0.0 && position_y > owner_character->outer_boundary_max_y) {
                     velocity_y = -velocity_y;
                     float flash[3] = {0.0f, 0.0f, 3.0f};

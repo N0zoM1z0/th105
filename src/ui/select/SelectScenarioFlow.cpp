@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "engine/SceneIds.hpp"
 #include "SelectScenario.hpp"
 #include "ui/design/DesignObjects.hpp"
@@ -113,10 +114,10 @@ int CSelectScenario::update_selection()
     if (difficulty_cursor.update()) {
         dispatch_indexed_event(SystemSoundCursor);
         match_setup->difficulty = difficulty_cursor.selection;
-        difficulty_indicators[0]->enabled = match_setup->difficulty == 0;
+        difficulty_indicators[0]->enabled = match_setup->difficulty == DifficultyEasy;
         difficulty_indicators[1]->enabled = match_setup->difficulty == one;
-        difficulty_indicators[2]->enabled = match_setup->difficulty == 2;
-        difficulty_indicators[3]->enabled = match_setup->difficulty == 3;
+        difficulty_indicators[2]->enabled = match_setup->difficulty == DifficultyHard;
+        difficulty_indicators[3]->enabled = match_setup->difficulty == DifficultyLunatic;
     }
 
     if (scenario_cursor.update()) {

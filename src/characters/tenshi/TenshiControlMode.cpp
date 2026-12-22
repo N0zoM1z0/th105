@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "TenshiControlMode.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include <deque>
@@ -169,7 +170,7 @@ void Tenshi::update_control_mode()
                 }
             } else if (control_delay<=0) {
                 work_short_1=0; control_delay=60;
-                if (g_battle_difficulty==0) control_delay=120;
+                if (g_battle_difficulty==DifficultyEasy) control_delay=120;
                 control_phase=7; work_short_4=4; return;
             }
         }

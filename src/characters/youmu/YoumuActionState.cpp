@@ -3589,7 +3589,7 @@ void Youmu::update_action()
                 spawn_owned_object_via_manager(YoumuStoryObjectTennyoGaeshi,
                     (140 * facing) + position_x,
                     position_y + 20.0, facing, 1, object900_params, 3);
-                if (g_battle_difficulty == 3) {
+                if (g_battle_difficulty == DifficultyLunatic) {
                     object900_params[0] = -95.0f;
                     object900_params[1] = 0.0f;
                     object900_params[2] = 0.0f;

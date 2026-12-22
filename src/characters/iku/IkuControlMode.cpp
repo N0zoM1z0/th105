@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "IkuControlMode.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include <deque>
@@ -51,7 +52,7 @@ void Iku::update_control_mode()
         if (control_phase==1 && READY) {
             face_opponent_and_flip_horizontal_velocity();
             control_step=static_cast<short>(selector_random_roll(3));
-            if (g_battle_difficulty==0 || g_battle_difficulty==1) control_step=0;
+            if (g_battle_difficulty==DifficultyEasy || g_battle_difficulty==DifficultyNormal) control_step=0;
             if (control_step==0) {
                 policy_x=2.0-static_cast<float>(R(8));
                 policy_y=static_cast<float>(R(4))+8.0;
@@ -113,7 +114,7 @@ void Iku::update_control_mode()
         }
         ++story_storm_tick;
         float params[3];
-        if (story_storm_tick%period==0 && g_battle_difficulty!=0) {
+        if (story_storm_tick%period==0 && g_battle_difficulty!=DifficultyEasy) {
             dispatch_character_wave_handle(0);
             float const phase=static_cast<float>(R(30));
             for (float n=0.0f;n<count;n+=1.0) {
@@ -122,7 +123,7 @@ void Iku::update_control_mode()
                 spawn_owned_object_via_manager(930,position_x,
                     static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,params,3);
             }
-            if (g_battle_difficulty==3) {
+            if (g_battle_difficulty==DifficultyLunatic) {
                 for (float n=0.0f;n<count;n+=1.0) {
                     params[0]=static_cast<float>(n*(360.0/count)+phase+180.0/count);
                     params[1]=6.0f; params[2]=0.0f;

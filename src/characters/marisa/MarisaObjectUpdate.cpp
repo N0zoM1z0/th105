@@ -1,4 +1,5 @@
 // JP1.06a 0x004BBE00; see exact-first-marisa-object-update.
+#include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/marisa/MarisaObjectUpdate.hpp"
 #include "characters/RosterObjectPools.hpp"
@@ -2683,7 +2684,7 @@ case MarisaStoryObjectFruitfulMasterSpark: {
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
         }
-        if(g_battle_difficulty==3 && sequence_time%3==0) {
+        if(g_battle_difficulty==DifficultyLunatic && sequence_time%3==0) {
             double center=spawn_params[0]+180.0+60.0;float packet[4];
             packet[0]=static_cast<float>(center-static_cast<double>(RF(120)));packet[1]=static_cast<float>(RF(13)+12.0);packet[2]=RF(4);
             packet[3]=static_cast<float>(RF(60)*static_cast<double>(0.1f)-3.0);
@@ -2691,7 +2692,7 @@ case MarisaStoryObjectFruitfulMasterSpark: {
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 4);
         }
-        if(g_battle_difficulty==2 && sequence_time%5==0) {
+        if(g_battle_difficulty==DifficultyHard && sequence_time%5==0) {
             double center=spawn_params[0]+180.0+40.0;float packet[4];
             packet[0]=static_cast<float>(center-static_cast<double>(RF(80)));packet[1]=static_cast<float>(RF(13)+12.0);packet[2]=RF(4);
             packet[3]=static_cast<float>(RF(60)*static_cast<double>(0.1f)-3.0);

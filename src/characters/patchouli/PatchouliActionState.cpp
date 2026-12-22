@@ -327,7 +327,7 @@ void Patchouli::update_action()
                 p[2] = 4.0f;
                 orbit900(p,work_float_0);
             }
-            if(g_battle_difficulty==3 || g_battle_difficulty==2) {
+            if(g_battle_difficulty==DifficultyLunatic || g_battle_difficulty==DifficultyHard) {
                 float q[3] = {static_cast<float>(static_cast<float>(static_cast<unsigned>(
                                                      selector_random_roll(10))) +
                                                  work_float_2 - 5.0),

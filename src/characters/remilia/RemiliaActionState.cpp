@@ -2505,7 +2505,7 @@ case RemiliaBombardNightPatternA:
         }
     }
     if(sequence_index==4 || sequence_index==5){
-        if (g_battle_difficulty == 3 &&
+        if (g_battle_difficulty == DifficultyLunatic &&
             ((classify_fighter_x_boundary() == 1 && static_cast<unsigned char>(facing) == 1) ||
              (classify_fighter_x_boundary() == -1 && facing == -1))) {
             velocity_x = 0.0f;

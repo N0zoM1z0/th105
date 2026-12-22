@@ -1,4 +1,5 @@
 // JP1.06a UdongeObject primary-vtable +0x28 action-state update (0x005D46C0).
+#include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
@@ -3758,7 +3759,7 @@ void UdongeObject::update_action()
                         next_sequence_block();
                         return;
                     }
-                    if (g_battle_difficulty != 0) {
+                    if (g_battle_difficulty != DifficultyEasy) {
                         set_velocity_polar(work_float_1, 3.0f);
                         {
                             position_x = facing*velocity_x+position_x;
@@ -4008,7 +4009,7 @@ void UdongeObject::update_action()
                     retire();
                     return;
                 }
-                if (g_battle_difficulty == 3) count_projectile_graze(0);
+                if (g_battle_difficulty == DifficultyLunatic) count_projectile_graze(0);
                 if (attack_state.collision_result != 0) {
                     for (count = 0; count < 2; ++count) {
                         float packet[3] = {
@@ -4098,7 +4099,7 @@ void UdongeObject::update_action()
             }
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 13) {
                 work_float_0 = static_cast<float>(50.0-RF(50));
-                if (g_battle_difficulty == 2 || g_battle_difficulty == 3) work_float_1 = -30.0f;
+                if (g_battle_difficulty == DifficultyHard || g_battle_difficulty == DifficultyLunatic) work_float_1 = -30.0f;
                 else work_float_1 = 0.0f;
             }
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 16) retire();

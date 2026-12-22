@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "Collision.hpp"
 #include "battle/SharedBattleRuntime.hpp"
 
@@ -52,12 +53,12 @@ int Character::select_guard_outcome(unsigned incoming_attack_flags)
                 synthesize_guard_input = g_practice_settings->dummy_guard_start_allowed > 0;
             } else {
                 switch (g_battle_difficulty) {
-                case 0:
+                case DifficultyEasy:
                     if (static_cast<unsigned>(selector_random_roll(100)) < 70) {
                         synthesize_guard_input = true;
                     }
                     break;
-                case 1:
+                case DifficultyNormal:
                     if (static_cast<unsigned>(selector_random_roll(100)) < 95) {
                         synthesize_guard_input = true;
                     }

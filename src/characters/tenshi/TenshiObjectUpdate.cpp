@@ -1,6 +1,7 @@
 // Canonical exact JP1.06a 0x0064CD50 TenshiObject slot +0x28 action-state update root.
 // Evidence: docs/TENSHI_OBJECT_UPDATE_2026_10_25.md.
 
+#include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "TenshiObjectUpdate.hpp"
 #include "battle/WeatherIds.hpp"
@@ -1905,7 +1906,7 @@ void TenshiObject::update_action()
                     lifetime = 60;
                     break;
                 }
-                if (sequence_time%interval == 0 && g_battle_difficulty != 0 && work_short_2 < max_bursts) {
+                if (sequence_time%interval == 0 && g_battle_difficulty != DifficultyEasy && work_short_2 < max_bursts) {
                     float n = 0;
                     if (0.0 < burst_count) {
                         do {

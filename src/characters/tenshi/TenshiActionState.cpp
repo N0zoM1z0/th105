@@ -2201,7 +2201,7 @@ case TenshiEarthCalmingStonePattern:
 case TenshiWorldOverlookPattern:
     position_y=stage_surface_height_at_x(this);
     if(advance_frame_and_dispatch()) {
-        if(g_battle_difficulty!=0)set_action(741);else set_action(FighterStoryIdle);
+        if(g_battle_difficulty!=DifficultyEasy)set_action(741);else set_action(FighterStoryIdle);
     }
     if(!sequence_index && !frame_timer && frame_index==10) {
         dispatch_character_wave_handle(10);

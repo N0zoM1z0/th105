@@ -6364,7 +6364,7 @@ reimu_finish_grounded:
                 float parameters[3] = {0.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN, position_x, static_cast<float>(position_y + 100.0),
                     1, 1, parameters, 3);
-                if (g_battle_difficulty == 2 || g_battle_difficulty == 3) {
+                if (g_battle_difficulty == DifficultyHard || g_battle_difficulty == DifficultyLunatic) {
                     parameters[0] = 0.0f;
                     parameters[1] = 0.0f;
                     parameters[2] = 1.0f;

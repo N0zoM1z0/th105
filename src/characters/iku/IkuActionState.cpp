@@ -141,10 +141,10 @@ __forceinline void Iku::steer(bool fixed_limit)
         } else {
             // Each target mode tests the X upper bound before joining the
             // remaining clamp operations; do not select a pair of limits first.
-            if (g_battle_difficulty == 3) {
+            if (g_battle_difficulty == DifficultyLunatic) {
                 clamp_x(6.0f, -6.0f);
                 clamp_y(6.0f, -6.0f);
-            } else if (g_battle_difficulty == 0) {
+            } else if (g_battle_difficulty == DifficultyEasy) {
                 clamp_x(4.0f, -4.0f);
                 clamp_y(4.0f, -4.0f);
             } else {

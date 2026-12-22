@@ -1,5 +1,6 @@
 // JP1.06a 0x0056F700; see exact-first-yuyuko-object-update.
 // Evidence: docs/YUYUKO_OBJECT_UPDATE_2026_10_25.md.
+#include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/yuyuko/YuyukoObjectUpdate.hpp"
 #include "battle/BattleCamera.hpp"
@@ -2094,7 +2095,7 @@ void YuyukoObject::update_action()
                 spawn_params[0] -= 2.0;
                 spawn_params[1] -= 3.0;
                 if (spawn_params[1] <= 150.0f) {
-                    if (g_battle_difficulty == 0) {
+                    if (g_battle_difficulty == DifficultyEasy) {
                         select_sequence(2);
                         work_short_0 = 0;
                         return;

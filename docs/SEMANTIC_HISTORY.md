@@ -8337,3 +8337,8 @@ every caller agrees: cursor (39), confirm (40), cancel (41), weather change (53)
 and peer joined (57). The rest are attack and movement sounds whose identity
 would need listening, so their indices stay numeric.
 
+Story action policies that branch on `g_battle_difficulty` now compare it with
+`DifficultyEasy` through `DifficultyLunatic`. Scenario events 50 and 101 place
+each fighter off screen and start `FighterStoryEntrance` (797) or
+`FighterStoryAltEntrance` (798).
+

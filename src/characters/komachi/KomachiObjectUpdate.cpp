@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/komachi/KomachiObjectUpdate.hpp"
 #include <math.h>
@@ -1231,7 +1232,7 @@ void KomachiObject::update_action() {
                     pkt[2] = 3;
                     color_alpha = 255;
                     SPAWN(KomachiStoryObjectAwakenedJibakurei, 1, pkt);
-                    if (g_battle_difficulty == 3) {
+                    if (g_battle_difficulty == DifficultyLunatic) {
                         for (float n = 0; n < 4.0f; n += 1.0) {
                             pkt[0] = RND(360);
                             pkt[1] = RND(16) + 6.0;

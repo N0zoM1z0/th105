@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "AyaObject.hpp"
 #include "Aya.hpp"
@@ -1646,7 +1647,7 @@ void AyaObject::update_action()
             // 61DC18..61DC64 reloads owner after each state publication.
             if (!owner_character->work_short_0) {
                 owner_character->work_short_0 = 1;
-                if (g_battle_difficulty == 0 || g_battle_difficulty == 1)
+                if (g_battle_difficulty == DifficultyEasy || g_battle_difficulty == DifficultyNormal)
                     owner_character->work_short_0 = 3;
             }
             if (owner_character->work_short_0 == 2)

@@ -1,4 +1,5 @@
 // YoumuObject::update_action (0x0053CEA0). See docs/YOUMU_OBJECT_UPDATE_2026_10_25.md.
+#include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/youmu/YoumuObjectActionState.hpp"
 #include "characters/RosterObjectPools.hpp"
@@ -77,7 +78,7 @@ extern int g_battle_difficulty;
             SPAWN(YoumuObjectHanshaGekaiZanB, 1, 3);                                                                      \
             payload[2] = 1;                                                                        \
             SPAWN(YoumuObjectHanshaGekaiZanB, 1, 3);                                                                      \
-            if (!(hard_only) || g_battle_difficulty == 3) {                                        \
+            if (!(hard_only) || g_battle_difficulty == DifficultyLunatic) {                                        \
                 for (int n = 0; n < 4; ++n) {                                                      \
                     fragments[0] = random_float(360);                                              \
                     fragments[1] = static_cast<float>(random_float(50) * D(0.1f)) + 5.0;           \
@@ -983,8 +984,8 @@ void YoumuObject::update_action()
      payload[1]=2; payload[2]=1; SPAWN_AT(YoumuStoryObjectTennyoGaeshi,x,y,1,3);
      payload[1]=0.5f; payload[2]=4; SPAWN_AT(YoumuStoryObjectTennyoGaeshi,x,y,1,3);
      payload[1]=0.75f; payload[2]=4; SPAWN_AT(YoumuStoryObjectTennyoGaeshi,x,y,1,3);
-     if(g_battle_difficulty!=0) {
-      work_float_1=random_float(9); float count=(g_battle_difficulty==1)?10.0f:18.0f;
+     if(g_battle_difficulty!=DifficultyEasy) {
+      work_float_1=random_float(9); float count=(g_battle_difficulty==DifficultyNormal)?10.0f:18.0f;
       float n=0;
       if(0.0<count) {
           do {
@@ -1212,7 +1213,7 @@ void YoumuObject::update_action()
    if(position_x<-100.0 || position_x>1380.0f || position_y<-200.0 || position_y>1000.0) RETIRE(); STEP(); break;
   case RING_SHOT:
    if(work_short_0==0) {
-    if(g_battle_difficulty!=0 && owner_character->story_slash_line_active!=0) {
+    if(g_battle_difficulty!=DifficultyEasy && owner_character->story_slash_line_active!=0) {
      float const dx=position_x-owner_character->story_slash_origin_x,dy=position_y-owner_character->story_slash_origin_y;
      double const yy=square_float_value(dy);
      double const distance=square_float_value(dx)+yy;
