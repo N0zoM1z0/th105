@@ -8397,3 +8397,12 @@ for skill cards, the character's `<Name>Card...` enumerator for spell cards, and
 `FighterSpellCardFirst + n` for spell ids that have no card. Story record ranges
 use the story spell stem plus a difficulty.
 
+### Story command codes
+
+Scenario commands that the shared handler does not take go to
+`handle_character_event`. Twenty-three codes have the same role in all fifteen
+handlers, each with the fighter's own positions and weather
+(`ScenarioStoryCommand`): camera setup for the opening, the appearances and
+exits with the code that waits for each, and the weather changes. The codes only
+some fighters implement are `<Name>StoryCommand` in their action headers.
+

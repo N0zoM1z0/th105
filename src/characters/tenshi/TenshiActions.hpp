@@ -100,4 +100,18 @@ enum TenshiStoryStageAction {
     TenshiStoryCameraRise = 788
 };
 
+// Scenario commands only this fighter's handler implements.
+enum TenshiStoryCommand {
+    TenshiStoryCommandLowCameraStart = 130,
+    TenshiStoryCommandWaitLowCamera = 131,
+    TenshiStoryCommandCameraRise = 132,
+    TenshiStoryCommandQuake = 133,
+    TenshiStoryCommandCrashLanding = 134,
+    TenshiStoryCommandQuakeStrike = 135,
+    TenshiStoryCommandWaitQuakeStrike = 136,
+    TenshiStoryCommandHeldQuakeStrike = 137,
+    TenshiStoryCommandWaitHeldQuakeStrike = 138,
+    TenshiStoryCommandResumeEffect = 139
+};
+
 } // namespace th105

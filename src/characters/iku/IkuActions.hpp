@@ -101,4 +101,16 @@ enum IkuStoryStageAction {
     IkuStorySpiralDescent = 780
 };
 
+// Scenario commands only this fighter's handler implements.
+enum IkuStoryCommand {
+    IkuStoryCommandSpiralDescent = 130,
+    IkuStoryCommandDescentStage1 = 131,
+    IkuStoryCommandDescentStage3 = 132,
+    IkuStoryCommandClearWeather = 133,
+    IkuStoryCommandRevealBackdrop = 134,
+    IkuStoryCommandRestoreBackdrop = 135,
+    IkuStoryCommandPatrolFromLeft = 138,
+    IkuStoryCommandPatrolFromRight = 139
+};
+
 } // namespace th105

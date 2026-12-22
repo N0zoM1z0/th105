@@ -95,4 +95,9 @@ enum PatchouliObjectAction {
     PatchouliStoryObjectSunshineReflector = 920
 };
 
+// Scenario commands only this fighter's handler implements.
+enum PatchouliStoryCommand {
+    PatchouliStoryCommandDrizzle = 104
+};
+
 } // namespace th105

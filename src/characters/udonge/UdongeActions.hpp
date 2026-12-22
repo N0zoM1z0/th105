@@ -100,4 +100,9 @@ enum UdongeFollowUpAction {
     UdongeAirAttackLanding = 11
 };
 
+// Scenario commands only this fighter's handler implements.
+enum UdongeStoryCommand {
+    UdongeStoryCommandSunny = 104
+};
+
 } // namespace th105

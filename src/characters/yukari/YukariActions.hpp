@@ -99,4 +99,11 @@ enum YukariStoryStageAction {
     YukariStoryEventVolley = 794
 };
 
+// Scenario commands only this fighter's handler implements.
+enum YukariStoryCommand {
+    YukariStoryCommandSunny = 104,
+    YukariStoryCommandVolley = 155,
+    YukariStoryCommandWaitVolley = 156
+};
+
 } // namespace th105

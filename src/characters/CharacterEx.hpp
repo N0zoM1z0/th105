@@ -28,6 +28,33 @@ enum ScenarioFighterCommand {
     ScenarioWaitForStand = 202,
 };
 
+// Codes every fighter's handler implements with its own positions and weather.
+// A "Wait" code holds the script until the command before it has finished.
+enum ScenarioStoryCommand {
+    StoryCommandOpeningCameraStart = 1,
+    StoryCommandOpeningCameraDescend = 2,
+    StoryCommandReleaseCamera = 3,
+    StoryCommandCenterCamera = 4,
+    StoryCommandResetFighter = 5,
+    StoryCommandDropIn = 6,
+    StoryCommandWaitUntilStanding = 7,
+    StoryCommandCarriedAway = 8,
+    StoryCommandLeapIn = 9,
+    StoryCommandSnapCamera = 11,
+    StoryCommandAppear = 50,
+    StoryCommandWaitAppear = 51,
+    StoryCommandSecondAppear = 101,
+    StoryCommandWaitSecondAppear = 102,
+    StoryCommandStartSealWeather = 103,
+    StoryCommandAppearBehindOpponent = 105,
+    StoryCommandWaitAppearBehind = 106,
+    StoryCommandLeave = 110,
+    StoryCommandWaitLeave = 111,
+    StoryCommandSignatureWeather = 113,
+    StoryCommandRunOff = 120,
+    StoryCommandWaitRunOff = 121
+};
+
 class CharacterEx : public Character {
 public:
     explicit CharacterEx(const MatchSetup::Side *setup) : Character(setup) {}

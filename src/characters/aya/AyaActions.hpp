@@ -102,4 +102,10 @@ enum AyaStoryStageAction {
     AyaStoryDownburst = 791
 };
 
+// Scenario commands only this fighter's handler implements.
+enum AyaStoryCommand {
+    AyaStoryCommandDownburst = 52,
+    AyaStoryCommandWaitDownburst = 53
+};
+
 } // namespace th105

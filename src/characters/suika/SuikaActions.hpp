@@ -116,4 +116,9 @@ enum SuikaStoryStageAction {
     SuikaMillionOniFollowUp = 751
 };
 
+// Scenario commands only this fighter's handler implements.
+enum SuikaStoryCommand {
+    SuikaStoryCommandReleasePose = 107
+};
+
 } // namespace th105

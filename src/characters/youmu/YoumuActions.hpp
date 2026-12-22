@@ -97,4 +97,9 @@ enum YoumuFollowUpAction {
     YoumuAttackAAAAA = 323
 };
 
+// Scenario commands only this fighter's handler implements.
+enum YoumuStoryCommand {
+    YoumuStoryCommandSecondRunOff = 104
+};
+
 } // namespace th105

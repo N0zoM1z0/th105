@@ -123,4 +123,9 @@ enum MarisaStoryStageAction {
     MarisaFruitfulMasterSparkFollowUpB = 733
 };
 
+// Scenario commands only this fighter's handler implements.
+enum MarisaStoryCommand {
+    MarisaStoryCommandReleasePose = 107
+};
+
 } // namespace th105

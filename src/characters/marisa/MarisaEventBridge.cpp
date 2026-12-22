@@ -1,3 +1,4 @@
+#include "characters/CharacterEx.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/WeatherIds.hpp"
@@ -14,39 +15,39 @@ using namespace th105;
 unsigned char Marisa::handle_character_event(int event_code)
 {
     switch (event_code) {
-    case 1:
+    case StoryCommandOpeningCameraStart:
         work_short_0 = 640;
         position_x = 100.0f;
         work_short_1 = 0;
         // fall through
-    case 2:
-    case 11:
+    case StoryCommandOpeningCameraDescend:
+    case StoryCommandSnapCamera:
         g_battle_camera.force_center_x(1, 640.0f);
         g_battle_camera.force_center_y(1, 0.0f);
         g_battle_camera.force_scale(1, 1.0f);
         g_battle_camera.snap_to_target();
         return false;
 
-    case 3:
+    case StoryCommandReleaseCamera:
         g_battle_camera.force_center_x(0, 640.0f);
         g_battle_camera.force_center_y(0, 0.0f);
         g_battle_camera.force_scale(0, 1.0f);
         return false;
 
-    case 4:
+    case StoryCommandCenterCamera:
         g_battle_camera.force_center_x(1, 640.0f);
         g_battle_camera.force_center_y(1, 0.0f);
         g_battle_camera.force_scale(1, 1.0f);
         return false;
 
-    case 5:
+    case StoryCommandResetFighter:
         position_x = 0.0f;
         position_y = 0.0f;
         zero_velocity_acceleration();
         set_action(FighterStand);
         return false;
 
-    case 6:
+    case StoryCommandDropIn:
         set_action(FighterStoryHighLeap);
         select_sequence(2);
         position_x = 480.0f;
@@ -56,11 +57,11 @@ unsigned char Marisa::handle_character_event(int event_code)
         acceleration_y = 0.25f;
         return false;
 
-    case 7:
-    case 51:
+    case StoryCommandWaitUntilStanding:
+    case StoryCommandWaitAppear:
         return current_action != FighterStand;
 
-    case 8: {
+    case StoryCommandCarriedAway: {
         set_action(FighterStoryEvent8Action);
         float copied_words[3] = {0.0f, 0.0f, 0.0f};
         spawn_owned_object_via_manager(
@@ -69,7 +70,7 @@ unsigned char Marisa::handle_character_event(int event_code)
         return false;
     }
 
-    case 9:
+    case StoryCommandLeapIn:
         set_action(FighterStoryEntranceLeap);
         position_x = 70.0f;
         position_y = 240.0f;
@@ -79,7 +80,7 @@ unsigned char Marisa::handle_character_event(int event_code)
         acceleration_y = 0.5f;
         return false;
 
-    case 50:
+    case StoryCommandAppear:
         set_action(FighterStoryEntrance);
         position_x = 70.0f;
         position_y = 240.0f;
@@ -89,26 +90,26 @@ unsigned char Marisa::handle_character_event(int event_code)
         acceleration_y = 0.5f;
         return false;
 
-    case 101:
+    case StoryCommandSecondAppear:
         position_x = 1218.0f;
         position_y = 240.0f;
         set_action(FighterStoryAltEntrance);
         return false;
 
-    case 102:
-    case 106:
-    case 111:
-    case 121:
+    case StoryCommandWaitSecondAppear:
+    case StoryCommandWaitAppearBehind:
+    case StoryCommandWaitLeave:
+    case StoryCommandWaitRunOff:
         return current_action != FighterStoryIdle;
 
-    case 103:
+    case StoryCommandStartSealWeather:
         announce_weather(WEATHER_DRIZZLE);
         seal_aura_active = 1;
         seal_aura_period = 0;
         seal_aura_duration = 180;
         return false;
 
-    case 105: {
+    case StoryCommandAppearBehindOpponent: {
         Character *const other = attack_state.opponent;
         position_y = 960.0f;
         position_x = other->position_x +
@@ -118,18 +119,18 @@ unsigned char Marisa::handle_character_event(int event_code)
         return false;
     }
 
-    case 107:
+    case MarisaStoryCommandReleasePose:
         work_short_2 = 1;
         return false;
 
-    case 110:
+    case StoryCommandLeave:
         goto enter_exit_pose;
 
-    case 113:
+    case StoryCommandSignatureWeather:
         announce_weather(WEATHER_DRIZZLE);
         return false;
 
-    case 120:
+    case StoryCommandRunOff:
         facing = 1;
     enter_exit_pose:
         set_action(FighterStoryReturnRight);
