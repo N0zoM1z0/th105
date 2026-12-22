@@ -84,7 +84,7 @@ void CBattleManagerArcade::prepare_battle_setup(MatchSetup *setup)
     setup->sides[1].palette = 0;
 
     std::deque<int> available;
-    for (int character = 0; character < 13; ++character) {
+    for (int character = 0; character < CharacterIku; ++character) {
         if (character != setup->sides[0].character_key) {
             int value = character;
             available.push_back(value);

@@ -5039,7 +5039,7 @@ case AliceStoryObjectSoullessFolkDance: {
 }
 case AliceStoryObjectSoullessFolkDanceChild: {
  {
-    int collision=attack_state.collision_result;if(collision==5) RETIRE();
+    int collision=attack_state.collision_result;if(collision==th105::CollisionClashOverpowered) RETIRE();
     if (sequence_index <= 6) {
         if (frame_index == 0) {
             if (collision != 0 || sequence_time >= 60) {

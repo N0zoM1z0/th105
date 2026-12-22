@@ -198,7 +198,7 @@ void Character::initialize_battle_state()
         spell_background_index = 0;
 
         front = checked_front_sequence_slot(&hand);
-        if (front->record_id < 200) {
+        if (front->record_id < FighterSpellCardFirst) {
             const FighterSequenceSlot &selected =
                 hand[0];
             const int selected_id = selected.record_id;

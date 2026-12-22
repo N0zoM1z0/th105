@@ -40,7 +40,7 @@ void Character::dispatch_indexed_sequence_window(
             (*iterator).card_cost - (weather == WEATHER_CLOUDY ? 1 : 0));
     }
 
-    if ((*iterator).record_id >= 200) {
+    if ((*iterator).record_id >= FighterSpellCardFirst) {
         cut_in.start();
     }
 

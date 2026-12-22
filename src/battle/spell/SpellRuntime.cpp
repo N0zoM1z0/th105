@@ -1,3 +1,4 @@
+#include "battle/spell/SpellRuntime.hpp"
 #include "battle/collision/Collision.hpp"
 #include "battle/WeatherIds.hpp"
 #include "battle/info/InfoManager.hpp"
@@ -70,7 +71,7 @@ unsigned char Character::consume_spell_sequence_entry()
             0);
 
     if (story_spell_result_eligible != 0 &&
-        hand[0].record_id < 200) {
+        hand[0].record_id < FighterSpellCardFirst) {
         get_score_data()->record_story_card_clear(
             attack_state.opponent->character_key,
             character_key,
@@ -88,7 +89,7 @@ unsigned char Character::consume_spell_sequence_entry()
         // and keeps the 16-bit load.
         const SpellRecordCopyShort &record_health = SpellRecordCopyShort(record->kind_payload.value);
         attack_state.max_health = record_health;
-        if (hand[0].record_id < 200) {
+        if (hand[0].record_id < FighterSpellCardFirst) {
             const int id = hand[0].record_id;
             story_time_limit_frames =
                 spell_deck.find_local_then_common_spell_record(id)->story_time_limit_frames.value;

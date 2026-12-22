@@ -360,7 +360,7 @@ void Marisa::update_cpu_action_policy()
                 } else {
                     if (hand_count>0) {
                         if (h>200.0 && RANDOM_BELOW(1000)<5 && hand[0].record_id==MarisaCardMasterSpark && v<200.0) INPUT_DONE
-                        if (h>100.0 && RANDOM_BELOW(1000)<10 && hand[0].record_id==201 && v>50.0) INPUT_DONE
+                        if (h>100.0 && RANDOM_BELOW(1000)<10 && hand[0].record_id==FighterSpellCardFirst + 1 && v>50.0) INPUT_DONE
                         if (h<150.0f) {
                             TRY(v<600.0f,5,206)
                             TRY(true,2,207)

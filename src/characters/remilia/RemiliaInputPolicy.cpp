@@ -1,3 +1,4 @@
+#include "battle/spell/SpellRuntime.hpp"
 #include "characters/remilia/RemiliaInputPolicy.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
@@ -82,7 +83,7 @@ void Remilia::dispatch_input()
         if (SURFACE) {
             if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && can_afford_hand_entry(0)) {
                 if (try_use_skill_or_system_card(window)) return;
-                if (window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
+                if (window <= 100 && hand[0].record_id >= FighterSpellCardFirst && hand[0].record_id <= FighterSpellCardLast && PERMITTED) {
                     switch (hand[0].record_id) {
                     case RemiliaCardRedNightlessCastle: dispatch_spell_card_action(RemiliaSpellRedNightlessCastle, window); return;
                     case RemiliaCardHeartBreak: dispatch_spell_card_action(RemiliaSpellHeartBreak, window); return;
@@ -164,8 +165,8 @@ void Remilia::dispatch_input()
         } else {
             if (((input_bc > 0 && input_bc < 3) ||
                  static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) &&
-                can_afford_hand_entry(0) && window <= 100 && hand[0].record_id >= 200 &&
-                hand[0].record_id <= 299 && PERMITTED &&
+                can_afford_hand_entry(0) && window <= 100 && hand[0].record_id >= FighterSpellCardFirst &&
+                hand[0].record_id <= FighterSpellCardLast && PERMITTED &&
                 hand[0].record_id == RemiliaCardBadLadyScramble) {
                 dispatch_spell_card_action(RemiliaSpellBadLadyScramble, window);
                 return;

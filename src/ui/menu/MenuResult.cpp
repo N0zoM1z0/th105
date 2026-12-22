@@ -1,3 +1,4 @@
+#include "characters/CharacterIds.hpp"
 #include "engine/SceneIds.hpp"
 #include "ResultMenu.hpp"
 #include "ui/design/DesignObjects.hpp"
@@ -29,7 +30,7 @@ CMenuResult::CMenuResult()
         if (get_score_data()->story_route_available[character] != 0)
             available_characters.push_back(static_cast<long>(character));
         ++character;
-    } while (character < 15);
+    } while (character < CharacterCount);
 
     character_count = available_characters.size();
     selected_character = available_characters[0];

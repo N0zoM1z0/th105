@@ -573,7 +573,7 @@ finish_common_action:
         {
           if ( hand_count > 0
             && fighter_category == FighterCategoryStoryOpponent
-            && hand[0].record_id >= 248 )
+            && hand[0].record_id >= StoryNoSpellFirst )
           {
             restore_health_to_max();
           }

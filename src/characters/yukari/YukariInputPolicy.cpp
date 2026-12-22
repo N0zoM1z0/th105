@@ -1,3 +1,4 @@
+#include "battle/spell/SpellRuntime.hpp"
 #include "characters/yukari/YukariInputPolicy.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
@@ -72,7 +73,7 @@ void Yukari::dispatch_input()
         if (SURFACE) {
             if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && can_afford_hand_entry(0)) {
                 if (try_use_skill_or_system_card(window)) return;
-                if (window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
+                if (window <= 100 && hand[0].record_id >= FighterSpellCardFirst && hand[0].record_id <= FighterSpellCardLast && PERMITTED) {
                     switch (hand[0].record_id) {
                     case YukariCardShijuuKekkai: dispatch_spell_card_action(YukariSpellShijuuKekkai, window); return;
                     case YukariCardRanYakumo: dispatch_spell_card_action(YukariSpellRanYakumo, window); return;
@@ -143,8 +144,8 @@ void Yukari::dispatch_input()
         } else {
             if (((input_bc > 0 && input_bc < 3) ||
                  static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) &&
-                can_afford_hand_entry(0) && window <= 100 && hand[0].record_id >= 200 &&
-                hand[0].record_id <= 299 && PERMITTED &&
+                can_afford_hand_entry(0) && window <= 100 && hand[0].record_id >= FighterSpellCardFirst &&
+                hand[0].record_id <= FighterSpellCardLast && PERMITTED &&
                 hand[0].record_id == YukariCardHikouchuuNest) {
                 dispatch_spell_card_action(YukariSpellHikouchuuNest + SpellAirborne, window);
                 return;
