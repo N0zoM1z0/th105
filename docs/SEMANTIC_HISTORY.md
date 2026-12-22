@@ -8195,7 +8195,8 @@ checkout, not in a temporary worktree.
 `FighterStanceAction` names actions 0–10 from the movement, landing and event
 code: stand, the three crouch phases, walking, the three jumps, falling and
 landing. Fighter action states, event bridges and input policies use the names.
-Object actions keep their numbers: each object family numbers its own PAT keys.
+Object, skill and spell actions keep their numbers: each family numbers its
+own PAT keys.
 
 `FighterCommonActionState.cpp` lost its decompiler temporaries. Each fold was
 accepted only when the unit still matched. The object action headers dropped comments about call views that no longer
@@ -8212,3 +8213,17 @@ so code generation is unchanged, and about 2,300 `reinterpret_cast`s went away.
 named after the object they feed (`object815_params`). Moving them into their
 `case` blocks changes the stack layout for most of them, so they stay at
 function scope.
+
+### Link bindings and the client delay method — 2026-12-22
+
+An empty alias table leaves 19 unresolved symbols in the native link. All are
+identical-code folds in the original linker or listed call views, so the
+scanner records them with their reason; a new binding is still counted. Three
+`EffectObject`/`WeatherEffectObject` aliases resolved without help and are gone,
+as are the compression and stage-surface aliases, which the source now calls
+by their real names.
+
+Client vtable slot `+0x34` points straight at `0x0044E9E0`. The function that
+sends the delay packet is therefore `CNetworkClient::update_delay` itself; the
+separate `send_delay` and its forwarding override were removed. The native
+vtable audit reports 0 wrong and 0 unpaired slots.

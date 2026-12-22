@@ -82,6 +82,20 @@ JUSTIFIED = {
     "ReimuObjectOwnerSpawnView": "the typed call reschedules action 869's x87 heading update",
     "PatGroupDequeReadView": "reads the deque fields that the inlined checked iterator read",
 }
+# Link bindings the original executable needs: identical-code folding merged
+# these bodies, or the source declares a listed overlay or result signature.
+# Any other binding is counted.
+JUSTIFIED_BINDINGS = (
+    "?run_full_pipeline@CBattleManagerStory@", "?constant_one@CBattleManagerStory@",
+    "?unknown_menu_method@CMenuResult@", "?on_scene_exit@Ending@",
+    "?load_texture@TitleResourceManager@", "?emit_effect@EffectObjectBase@",
+    "?spawn_owned_object_via_manager@ReimuObjectOwnerSpawnView@",
+    "?spawn_unparented_related_object@AyaObjectSpawnWordCallView@",
+    "?initialize_battle_state@Aya@",
+    *("?update_cpu_action_policy@%s@" % fighter for fighter in
+      ("Sakuya", "Patchouli", "Youmu", "Remilia", "Yuyuko", "Yukari", "Suika",
+       "Udonge", "Iku", "Tenshi")),
+)
 # Names taken from the Windows SDK or standard library, and the 16.16 fixed-point format.
 SDK_NAMES = re.compile(r"data[1-4]|\w*_buffer8|native_handle|Fixed16_16")
 # The name of a compile-time layout assertion describes the offset it checks.
@@ -108,6 +122,7 @@ def main() -> int:
     files = [base] if base.is_file() else sorted(p for p in base.rglob("*") if p.suffix in (".cpp", ".hpp", ".h", ".inl", ".inc"))
     findings: list[dict] = []
     justified: Counter = Counter()
+    justified_bindings = 0
     for path in files:
         text = ASSERT_NAME.sub(r"\1assertion", strip_comments(path.read_text(errors="replace")))
         for category in selected:
@@ -132,6 +147,9 @@ def main() -> int:
         sys.path.insert(0, str(ROOT / "scripts"))
         spec.loader.exec_module(module)
         for view, owner in module.LINK_ALIASES:
+            if view.startswith(JUSTIFIED_BINDINGS):
+                justified_bindings += 1
+                continue
             findings.append({"category": "link-binding", "path": "scripts/probe-game-link.py", "line": 0,
                              "match": f"{view} -> {owner}"[:160]})
     totals = Counter(f["category"] for f in findings)
@@ -144,6 +162,8 @@ def main() -> int:
     print(f"{len(files)} source files")
     for category in selected:
         print(f"{category:18} {totals.get(category, 0):6} occurrences  {distinct.get(category, 0):5} distinct")
+    if justified_bindings:
+        print(f"justified          {justified_bindings:6} link bindings (see JUSTIFIED_BINDINGS)")
     for name, count in sorted(justified.items()):
         print(f"justified          {count:6} {name}: {JUSTIFIED[name]}")
     print(f"\ntop {args.top} files")

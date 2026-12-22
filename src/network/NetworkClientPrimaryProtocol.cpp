@@ -38,13 +38,13 @@ unsigned char CNetworkClient::finish_session()
     return false;
 }
 
-int CNetworkClient::send_delay(unsigned char value)
+void CNetworkClient::update_delay(int value)
 {
-    delay = value;
+    delay = static_cast<signed char>(value);
     CDPP_DELAY packet;
     CDPP_DELAY *request = &packet;
-    request->delay = value;
-    return transport.send_client(
+    request->delay = static_cast<unsigned char>(value);
+    transport.send_client(
         packet_buffer, request->serialize(packet_buffer), 0, 0);
 }
 

@@ -15197,7 +15197,7 @@ rel32_targets = [
 
 [[units.gpt-web-network-client-primary-protocol.functions]]
 address = "0x0044E9E0"
-symbol_base = "?send_delay@CNetworkClient@th105@@QAEHE@Z"
+symbol_base = "?update_delay@CNetworkClient@th105@@UAEXH@Z"
 rel32_targets = ["?send_client@CNetworkUDP@th105@@QAEHPBXIIPAI@Z=0x00416990"]
 dir32_targets = ["??_7CDPP_DELAY@th105@@6B@=??_7CDPP_DELAY@th105@@6B@"]
 

@@ -166,7 +166,6 @@ public:
 
     int send_packet(IPacket *packet, int option);
     int send_simple_packet(IPacket *packet, int option);
-    int send_delay(unsigned char value);
     void consume_replay(CDPP_REPLAY *packet);
     void pump_replay_request();
 

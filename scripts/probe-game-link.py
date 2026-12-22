@@ -352,7 +352,6 @@ network/transport/NetworkWinsockRuntime.cpp
 network/transport/NetworkWinsockConnectionStart.cpp
 network/NetworkDerivedConstructor.cpp
 network/NetworkDerivedLifetime.cpp
-network/NetworkOwnerCallbacks.cpp
 network/NetworkBaseConstructorRuntime.cpp
 network/NetworkBaseRuntime.cpp
 network/NetworkInputConstructor.cpp
@@ -834,11 +833,8 @@ LINK_ALIASES = (
     *((f'?update_cpu_action_policy@{fighter}@@UAEXXZ', '?update_cpu_action_policy@Komachi@@UAEXXZ')
       for fighter in ('Sakuya', 'Patchouli', 'Youmu', 'Remilia', 'Yuyuko', 'Yukari', 'Suika',
                       'Udonge', 'Iku', 'Tenshi')),  # 0x005F1F80
-    ('?update_action@WeatherEffectObject@@UAEXXZ', '?update_action@WeatherEffectObject@@QAEXXZ'),
     ('?emit_effect@EffectObjectBase@@QAEXHMMHH@Z',
      '?emit_effect@AnimationObject@@QAEXFMMEH@Z'),  # 0x00435240
-    ('?update_action@EffectObject@@UAEXXZ', '?update_action@EffectObject@@QAEXXZ'),
-    ('?initialize_effect_action@EffectObject@@UAEXXZ', '?initialize_effect_action@EffectObject@@QAEXXZ'),
 )
 
 
