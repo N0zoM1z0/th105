@@ -8466,10 +8466,17 @@ hold a coordinate, `alpha` feeds the colour alpha, `roll`/`random` hold a random
 value, `step` is the integer rate, `limit` bounds a counter, and `heading`/`turn`
 are the flight target direction and the remaining turn.
 
+The rest were read action by action. Additional aliases include `aim`/`tilt`
+(float and short packet headings), `momentum_x`/`momentum_y` (velocity kept in
+hundredths across a bounce), `side` (a plus or minus one passed as facing),
+`anchor_x`/`anchor_y`, `offset`, `radius`, `ease`, `ramp`, `push`, `interval`,
+`delay` and `segment`. A float and a short slot need different alias names for
+the same index because they share one class scope.
+
 Unresolved: the slots still spelled `work_*` are used in more than one role
-inside one handler, are plain accumulators or random seeds with no single
-reading, or are only cleared on entry. Naming them needs the individual action
-read through; do not propagate a neighbouring action's role. Two source forms
+inside one handler, are written for another object or action to read with no
+local reading, or are only cleared on entry. Naming them needs the other side
+read; do not propagate a neighbouring action's role. Two source forms
 were rejected because they change the object code: a local reference alias moves
 the stack frame, and an array instead of separate members reorders x87 operands.
 

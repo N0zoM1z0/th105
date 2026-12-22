@@ -1510,13 +1510,13 @@ namespace th105 {
                 charge_card_gauge(50);
                 if(flag_4){
                     float p[3]={
-                        static_cast<float>(work_short_2),5.0f,1.0f
+                        static_cast<float>(tilt_2),5.0f,1.0f
                     };
                     spawn_offset(MarisaObjectShotC,44,85.0,p,3);
                 }
                 else{
                     float p[3]={
-                        static_cast<float>(work_short_2),5.0f,0.0f
+                        static_cast<float>(tilt_2),5.0f,0.0f
                     };
                     spawn_offset(MarisaObjectShotC,44,85.0,p,3);
                 }
@@ -1592,13 +1592,13 @@ namespace th105 {
                 dispatch_character_wave_handle(2);
                 if(flag_4){
                     float p[3]={
-                        static_cast<float>(work_short_2),0.0f,1.0f
+                        static_cast<float>(tilt_2),0.0f,1.0f
                     };
                     spawn_offset(MarisaObjectShotC,48,104.0,p,3);
                 }
                 else{
                     float p[3]={
-                        static_cast<float>(work_short_2),0.0f,0.0f
+                        static_cast<float>(tilt_2),0.0f,0.0f
                     };
                     spawn_offset(MarisaObjectShotC,48,104.0,p,3);
                 }
@@ -1648,13 +1648,13 @@ namespace th105 {
                 charge_card_gauge(50);
                 if(flag_4==1){
                     float p[3]={
-                        static_cast<float>(work_short_2),2.0f,0.0f
+                        static_cast<float>(tilt_2),2.0f,0.0f
                     };
                     spawn_offset(MarisaObjectShot6C,48,104.0,p,3);
                 }
                 else{
                     float p[3]={
-                        static_cast<float>(work_short_2),2.0f,0.0f
+                        static_cast<float>(tilt_2),2.0f,0.0f
                     };
                     spawn_offset(MarisaObjectShot6C,48,104.0,p,3);
                 }
@@ -3170,16 +3170,16 @@ namespace th105 {
             if(sequence_index==3){
                 if(sequence_time%10==0 && sequence_time<=90){
                     float p[3]={
-                        work_float_0,0.0f,5.0f
+                        aim_0,0.0f,5.0f
                     };
                     spawn_offset(MarisaObjectDragonMeteor,30,53.0,p,3);
                 }
                 if (signed_facing() * input_horizontal > 0 || input_vertical < 0)
-                    work_float_0 = static_cast<float>(work_float_0 - static_cast<double>(0.2f));
+                    aim_0 = static_cast<float>(aim_0 - static_cast<double>(0.2f));
                 if (signed_facing() * input_horizontal < 0 || input_vertical > 0)
-                    work_float_0 = static_cast<float>(work_float_0 + static_cast<double>(0.2f));
-                velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-work_float_0))*3.0);
-                velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-work_float_0))*3.0);
+                    aim_0 = static_cast<float>(aim_0 + static_cast<double>(0.2f));
+                velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-aim_0))*3.0);
+                velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-aim_0))*3.0);
                 if(sequence_time>120){
                     next_sequence_block();
                     return;
@@ -3212,8 +3212,8 @@ namespace th105 {
             if(sequence_index==2 && !frame_timer && frame_index==2){
                 dispatch_character_wave_handle(11);
                 float p[3];
-                work_float_0=60.0f;
-                p[0]=work_float_0;
+                aim_0=60.0f;
+                p[0]=aim_0;
                 p[1]=0.0f;
                 p[2]=0.0f;
                 spawn_offset(MarisaObjectDragonMeteor,30,53.0,p,3);
@@ -3821,7 +3821,7 @@ namespace th105 {
                 else facing=1;
             }
             if(sequence_index==3){
-                work_short_3=0;
+                random_3=0;
                 flag_4=0;
                 velocity_x=static_cast<float>((target_x_4-position_x)*static_cast<double>(0.05f)*signed_facing());
                 velocity_y=static_cast<float>((target_y_3-position_y)*static_cast<double>(0.05f));
@@ -3832,12 +3832,12 @@ namespace th105 {
                 }
             }
             if(sequence_index==4){
-                work_short_3=0;
+                random_3=0;
                 flag_4=0;
             }
             if(sequence_index==5 && sequence_time>=20){
                 flag_4=1;
-                if(sequence_time%5==0)work_short_3=static_cast<short>(static_cast<short>(static_cast<unsigned>(selector_random_roll(6)))+1);
+                if(sequence_time%5==0)random_3=static_cast<short>(static_cast<short>(static_cast<unsigned>(selector_random_roll(6)))+1);
             }
             if(sequence_index==6 && sequence_time>=20)flag_4=1;
             if(sequence_index==7 && sequence_time>=60)flag_4=1;
@@ -3920,32 +3920,32 @@ namespace th105 {
                 if(sequence_index==1){
                     switch(g_battle_difficulty){
                     case DifficultyLunatic:
-                        work_float_0=static_cast<float>(work_float_0+0.5);
-                        if(work_float_0>8.0f)work_float_0=8.0f;
+                        ramp_0=static_cast<float>(ramp_0+0.5);
+                        if(ramp_0>8.0f)ramp_0=8.0f;
                         if(sequence_time>=90){
                             next_sequence_block();
                             return;
                         }
                         break;
                     case DifficultyHard:
-                        work_float_0=static_cast<float>(work_float_0+0.5);
-                        if(work_float_0>7.0)work_float_0=7.0f;
+                        ramp_0=static_cast<float>(ramp_0+0.5);
+                        if(ramp_0>7.0)ramp_0=7.0f;
                         if(sequence_time>=90){
                             next_sequence_block();
                             return;
                         }
                         break;
                     case DifficultyNormal:
-                        work_float_0=static_cast<float>(work_float_0+0.5);
-                        if(work_float_0>6.0f)work_float_0=6.0f;
+                        ramp_0=static_cast<float>(ramp_0+0.5);
+                        if(ramp_0>6.0f)ramp_0=6.0f;
                         if(sequence_time>=90){
                             next_sequence_block();
                             return;
                         }
                         break;
                     case DifficultyEasy:
-                        work_float_0=static_cast<float>(work_float_0+0.5);
-                        if(work_float_0>4.0f)work_float_0=4.0f;
+                        ramp_0=static_cast<float>(ramp_0+0.5);
+                        if(ramp_0>4.0f)ramp_0=4.0f;
                         if(sequence_time>=60){
                             next_sequence_block();
                             return;
@@ -3954,17 +3954,17 @@ namespace th105 {
                     }
                 }
                 else{
-                    work_float_0=static_cast<float>(work_float_0-0.5);
-                    if(work_float_0<0.0f)work_float_0=0.0f;
+                    ramp_0=static_cast<float>(ramp_0-0.5);
+                    if(ramp_0<0.0f)ramp_0=0.0f;
                 }
                 if(sequence_index==2 && sequence_time>=60){
                     next_sequence_block();
                     return;
                 }
-                outgoing_push_x=-work_float_0;
+                outgoing_push_x=-ramp_0;
                 if ((peer()->position_x > position_x && peer()->facing == 1) ||
                     (peer()->position_x < position_x && peer()->facing == -1))
-                    outgoing_push_x = work_float_0;
+                    outgoing_push_x = ramp_0;
                 if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
                 if(entry(1))spawn_offset(MarisaObjectSparkCharge,-80,130.0,0,0);
             }
@@ -3991,32 +3991,32 @@ namespace th105 {
                 if(sequence_index==1){
                     switch(g_battle_difficulty){
                     case DifficultyLunatic:
-                        work_float_0=static_cast<float>(work_float_0+0.5);
-                        if(work_float_0>8.0f)work_float_0=8.0f;
+                        ramp_0=static_cast<float>(ramp_0+0.5);
+                        if(ramp_0>8.0f)ramp_0=8.0f;
                         if(sequence_time>=90){
                             next_sequence_block();
                             return;
                         }
                         break;
                     case DifficultyHard:
-                        work_float_0=static_cast<float>(work_float_0+0.5);
-                        if(work_float_0>7.0)work_float_0=7.0f;
+                        ramp_0=static_cast<float>(ramp_0+0.5);
+                        if(ramp_0>7.0)ramp_0=7.0f;
                         if(sequence_time>=90){
                             next_sequence_block();
                             return;
                         }
                         break;
                     case DifficultyNormal:
-                        work_float_0=static_cast<float>(work_float_0+0.5);
-                        if(work_float_0>6.0f)work_float_0=6.0f;
+                        ramp_0=static_cast<float>(ramp_0+0.5);
+                        if(ramp_0>6.0f)ramp_0=6.0f;
                         if(sequence_time>=90){
                             next_sequence_block();
                             return;
                         }
                         break;
                     case DifficultyEasy:
-                        work_float_0=static_cast<float>(work_float_0+0.5);
-                        if(work_float_0>4.0f)work_float_0=4.0f;
+                        ramp_0=static_cast<float>(ramp_0+0.5);
+                        if(ramp_0>4.0f)ramp_0=4.0f;
                         if(sequence_time>=60){
                             next_sequence_block();
                             return;
@@ -4025,17 +4025,17 @@ namespace th105 {
                     }
                 }
                 else{
-                    work_float_0=static_cast<float>(work_float_0-0.5);
-                    if(work_float_0<0.0f)work_float_0=0.0f;
+                    ramp_0=static_cast<float>(ramp_0-0.5);
+                    if(ramp_0<0.0f)ramp_0=0.0f;
                 }
                 if(sequence_index==2 && sequence_time>=60){
                     next_sequence_block();
                     return;
                 }
-                outgoing_push_x=-work_float_0;
+                outgoing_push_x=-ramp_0;
                 if ((peer()->position_x > position_x && peer()->facing == 1) ||
                     (peer()->position_x < position_x && peer()->facing == -1))
-                    outgoing_push_x = work_float_0;
+                    outgoing_push_x = ramp_0;
                 if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
                 if(entry(1))spawn_offset(MarisaObjectSparkCharge,-80,130.0,0,0);
             }

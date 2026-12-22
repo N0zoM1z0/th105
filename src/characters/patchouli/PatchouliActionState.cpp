@@ -672,47 +672,47 @@ case FighterFlight: {
             if((input_d==0 && count_3>10) || spirit<=0) {
                 if(sequence_index==1 || sequence_index==2)release_flight(9);
                 if(sequence_index==3) {
-                    work_short_0=frame_index;
+                    frame_0=frame_index;
                     if(static_cast<unsigned char>(facing)==1) {
                         if(position_x>attack_state.opponent->position_x) {
                             facing=-1;velocity_x=-velocity_x;
                             select_sequence(9);
-                            set_sequence_frame(static_cast<unsigned short>(work_short_0));
+                            set_sequence_frame(static_cast<unsigned short>(frame_0));
                         } else {
                             select_sequence(9);
-                            set_sequence_frame(static_cast<unsigned short>(work_short_0));
+                            set_sequence_frame(static_cast<unsigned short>(frame_0));
                         }
                     } else {
                         if(position_x<attack_state.opponent->position_x) {
                             facing=-facing;velocity_x=-velocity_x;
                             select_sequence(9);
-                            set_sequence_frame(static_cast<unsigned short>(work_short_0));
+                            set_sequence_frame(static_cast<unsigned short>(frame_0));
                         } else {
                             select_sequence(9);
-                            set_sequence_frame(static_cast<unsigned short>(work_short_0));
+                            set_sequence_frame(static_cast<unsigned short>(frame_0));
                         }
                     }
                 }
                 if(sequence_index==4 || sequence_index==5)release_flight(10);
                 if(sequence_index==6 || sequence_index==7)release_flight(11);
                 if(sequence_index==8) {
-                    work_short_0=frame_index;
+                    frame_0=frame_index;
                     if(static_cast<unsigned char>(facing)==1) {
                         if(position_x>attack_state.opponent->position_x) {
                             facing=-1;velocity_x=-velocity_x;
                             select_sequence(11);
-                            set_sequence_frame(static_cast<unsigned short>(work_short_0));return;
+                            set_sequence_frame(static_cast<unsigned short>(frame_0));return;
                         }
                         select_sequence(11);
-                        set_sequence_frame(static_cast<unsigned short>(work_short_0));return;
+                        set_sequence_frame(static_cast<unsigned short>(frame_0));return;
                     }
                     if(position_x<attack_state.opponent->position_x) {
                         facing=-facing;velocity_x=-velocity_x;
                         select_sequence(11);
-                        set_sequence_frame(static_cast<unsigned short>(work_short_0));return;
+                        set_sequence_frame(static_cast<unsigned short>(frame_0));return;
                     }
                     select_sequence(11);
-                    set_sequence_frame(static_cast<unsigned short>(work_short_0));return;
+                    set_sequence_frame(static_cast<unsigned short>(frame_0));return;
                 }
                 return;
             }
@@ -1622,15 +1622,15 @@ case PatchouliSkillAutumnEdge:
             if(skill_levels[PatchouliLevelAutumnEdge]<=2)limit=3.0f;
             if(skill_levels[PatchouliLevelAutumnEdge]<=0)limit=2.0f;
             if(skill_levels[PatchouliLevelAutumnEdge]>=4)limit=5.0f;
-            if(count_1%7==0 && work_float_2<=limit) {
+            if(count_1%7==0 && counter_2<=limit) {
                 dispatch_character_wave_handle(count_1%7);
-                if(work_float_2==0.0f) {
+                if(counter_2==0.0f) {
                     float p[3]={0.0f,40.0f,0.0f};orbit_autumn_edge(p);
                 } else {
-                    float p[3]={static_cast<float>(work_float_2*7.0),40.0f,0.0f};orbit_autumn_edge(p);
-                    p[0]=static_cast<float>(work_float_2*-7.0);orbit_autumn_edge(p);
+                    float p[3]={static_cast<float>(counter_2*7.0),40.0f,0.0f};orbit_autumn_edge(p);
+                    p[0]=static_cast<float>(counter_2*-7.0);orbit_autumn_edge(p);
                 }
-                work_float_2=static_cast<float>(work_float_2+1.0);
+                counter_2=static_cast<float>(counter_2+1.0);
             }
         }
         ++count_1;
@@ -1652,15 +1652,15 @@ case PatchouliSkillAutumnEdge + SkillStrong:
             if(skill_levels[PatchouliLevelAutumnEdge]<=2)limit=3.0f;
             if(skill_levels[PatchouliLevelAutumnEdge]<=0)limit=2.0f;
             if(skill_levels[PatchouliLevelAutumnEdge]>=4)limit=5.0f;
-            if(count_1%7==0 && work_float_2<=limit) {
+            if(count_1%7==0 && counter_2<=limit) {
                 dispatch_character_wave_handle(count_1%7);
-                if(work_float_2==0.0f) {
+                if(counter_2==0.0f) {
                     float p[3]={0.0f,40.0f,0.0f};orbit_autumn_edge(p);
                 } else {
-                    float p[3]={static_cast<float>(work_float_2*7.0),40.0f,0.0f};orbit_autumn_edge(p);
-                    p[0]=static_cast<float>(work_float_2*-7.0);orbit_autumn_edge(p);
+                    float p[3]={static_cast<float>(counter_2*7.0),40.0f,0.0f};orbit_autumn_edge(p);
+                    p[0]=static_cast<float>(counter_2*-7.0);orbit_autumn_edge(p);
                 }
-                work_float_2=static_cast<float>(work_float_2+1.0);
+                counter_2=static_cast<float>(counter_2+1.0);
             }
         }
         ++count_1;
@@ -1678,7 +1678,7 @@ case PatchouliSkillAutumnBlade:
     if(entry(1)){set_action(FighterStand);return;}
     if(!sequence_index && !frame_timer && frame_index==5) {
         dispatch_character_wave_handle(16);aim(-45.0f,45.0f);
-        float p[3]={work_float_2,15.0f,0.0f};spawn_offset(PatchouliObjectAutumnBlade,70,110.0,p,3);
+        float p[3]={aim_2,15.0f,0.0f};spawn_offset(PatchouliObjectAutumnBlade,70,110.0,p,3);
         consume_spirit(200,60);charge_card_gauge(50);attack_state.collision_result=th105::CollisionHitConfirm;
     }
     return;
@@ -1688,8 +1688,8 @@ case PatchouliSkillAutumnBlade + SkillStrong:
     if(entry(1)){set_action(FighterStand);return;}
     if(!sequence_index && !frame_timer && frame_index==5) {
         dispatch_character_wave_handle(16);aim(-45.0f,45.0f);
-        float p[3]={static_cast<float>(work_float_2+45.0),15.0f,0.0f};spawn_offset(PatchouliObjectAutumnBlade,70,110.0,p,3);
-        p[0]=static_cast<float>(work_float_2-45.0);p[1]=15.0f;p[2]=0.0f;spawn_offset(PatchouliObjectAutumnBlade,70,110.0,p,3);
+        float p[3]={static_cast<float>(aim_2+45.0),15.0f,0.0f};spawn_offset(PatchouliObjectAutumnBlade,70,110.0,p,3);
+        p[0]=static_cast<float>(aim_2-45.0);p[1]=15.0f;p[2]=0.0f;spawn_offset(PatchouliObjectAutumnBlade,70,110.0,p,3);
         consume_spirit(200,60);charge_card_gauge(50);attack_state.collision_result=th105::CollisionHitConfirm;
     }
     return;
@@ -1705,7 +1705,7 @@ case PatchouliSkillAutumnBlade + SkillAirborne:
     if(!sequence_index && !frame_timer) {
         if(frame_index==5) {
             dispatch_character_wave_handle(16);aim(-45.0f,45.0f);
-            float p[3]={work_float_2,15.0f,0.0f};spawn_offset(PatchouliObjectAutumnBlade,60,110.0,p,3);
+            float p[3]={aim_2,15.0f,0.0f};spawn_offset(PatchouliObjectAutumnBlade,60,110.0,p,3);
             consume_spirit(200,60);charge_card_gauge(50);attack_state.collision_result=th105::CollisionHitConfirm;
         }
         if(!frame_timer && frame_index==9)acceleration_y=0.5f;
@@ -1723,8 +1723,8 @@ case PatchouliSkillAutumnBlade + SkillAirborneStrong:
     if(!sequence_index && !frame_timer) {
         if(frame_index==5) {
             dispatch_character_wave_handle(16);aim(-45.0f,45.0f);
-            float p[3]={static_cast<float>(work_float_2+45.0),15.0f,0.0f};spawn_offset(PatchouliObjectAutumnBlade,60,110.0,p,3);
-            p[0]=static_cast<float>(work_float_2-45.0);p[1]=15.0f;p[2]=0.0f;spawn_offset(PatchouliObjectAutumnBlade,60,110.0,p,3);
+            float p[3]={static_cast<float>(aim_2+45.0),15.0f,0.0f};spawn_offset(PatchouliObjectAutumnBlade,60,110.0,p,3);
+            p[0]=static_cast<float>(aim_2-45.0);p[1]=15.0f;p[2]=0.0f;spawn_offset(PatchouliObjectAutumnBlade,60,110.0,p,3);
             consume_spirit(200,60);charge_card_gauge(50);attack_state.collision_result=th105::CollisionHitConfirm;
         }
         if(!frame_timer && frame_index==9)acceleration_y=0.5f;
@@ -1905,16 +1905,16 @@ case PatchouliSpellStElmoPillar:
 case PatchouliSpellNoachianDeluge:
     resolve_stage_surface_landing_transition();
     if(count_0>0) {
-        ++count_0;work_float_0=static_cast<float>(work_float_0+0.5);
+        ++count_0;spread_0=static_cast<float>(spread_0+0.5);
         if(count_0%2==1 && count_1<20) {
             float p[3] = {static_cast<float>(lookup_orientation_sine_quantized_abs(
                                                  static_cast<float>(10 * count_0)) *
-                                             work_float_0),
+                                             spread_0),
                           25.0f, 1.0f};
             spawn_offset(PatchouliObjectNoachianDeluge,63,117.0,p,3);
             p[0] = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(static_cast<float>(10 * count_0)) *
-                -work_float_0);
+                -spread_0);
             p[1] = 25.0f;
             p[2] = 1.0f;
             spawn_offset(PatchouliObjectNoachianDeluge,63,117.0,p,3);
@@ -2058,16 +2058,16 @@ case PatchouliSpellNoachianDeluge + SpellAirborne:
         }
     }
     if(count_0>0) {
-        ++count_0;work_float_0=static_cast<float>(work_float_0+0.5);
+        ++count_0;spread_0=static_cast<float>(spread_0+0.5);
         if(count_0%2==1 && count_1<20) {
             float p[3] = {static_cast<float>(lookup_orientation_sine_quantized_abs(
                                                  static_cast<float>(10 * count_0)) *
-                                             work_float_0),
+                                             spread_0),
                           25.0f, 1.0f};
             spawn_offset(PatchouliObjectNoachianDeluge,71,115.0,p,3);
             p[0] = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(static_cast<float>(10 * count_0)) *
-                -work_float_0);
+                -spread_0);
             p[1] = 25.0f;
             p[2] = 1.0f;
             spawn_offset(PatchouliObjectNoachianDeluge,71,115.0,p,3);
@@ -2126,7 +2126,7 @@ case PatchouliAkibaSummerPattern:
         dispatch_character_wave_handle(11);angle_0=-90.0f;
         float dx=static_cast<float>((attack_state.opponent->position_x-position_x)*static_cast<double>(facing));
         angle_0=static_cast<float>(-atan2_degrees(attack_state.opponent->position_y-position_y,dx)-90.0);
-        work_float_2=static_cast<float>(angle_0+180.0);
+        aim_2=static_cast<float>(angle_0+180.0);
         velocity_x=static_cast<float>(3.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(6))));
         velocity_y=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(10)))*static_cast<double>(0.1f)+5.5);
         acceleration_y=0.05f;

@@ -125,7 +125,7 @@ void IkuObject::finalize_action()
         attack_state.remaining_hits = 3;
         attack_state.skill_index = 2;
         SELECT();
-        work_float_0 = 1000;
+        offset_0 = 1000;
         if (sequence_index == 2)
             attack_state.remaining_hits = 1;
         return;
@@ -201,13 +201,13 @@ void IkuObject::finalize_action()
         attack_state.skill_index = 6;
         SELECT();
         if (sequence_index == 0)
-            work_float_0 = 0.5f;
+            growth_0 = 0.5f;
         if (sequence_index == 2) {
             attack_state.remaining_hits = 1;
             scale_y = 4;
         }
         if (sequence_index == 3)
-            work_float_0 = 0.5f;
+            growth_0 = 0.5f;
         if (sequence_index == 6) {
             scale_y = 30;
             payload[0] = 0;
@@ -238,7 +238,7 @@ void IkuObject::finalize_action()
             UNSPAWN(IkuObjectRyuujinLightning);
         }
         if (sequence_index == 1) {
-            work_short_0 = 255;
+            opacity_0 = 255;
             replace_secondary_animation(990, 15, 30, 1, 2);
         }
         if (sequence_index == 2) {
@@ -253,7 +253,7 @@ void IkuObject::finalize_action()
         }
         if (sequence_index == 4) {
             float scale = random_float(10)*static_cast<double>(0.01f);
-            work_float_0 = scale + 0.25;
+            growth_0 = scale + 0.25;
             rotation_x = random_float(120) - 60.0;
             rotation_y = random_float(120) - 60.0;
         }
@@ -320,7 +320,7 @@ void IkuObject::finalize_action()
         float payload[3];
         attack_state.remaining_hits = 1;
         SELECT();
-        work_float_0 = 1000;
+        offset_0 = 1000;
         if (sequence_index == 2)
             attack_state.remaining_hits = 1;
         if (sequence_index == 5) {
@@ -342,7 +342,7 @@ void IkuObject::finalize_action()
         if (sequence_index == 1)
             scale_y = 4;
         if (sequence_index == 2) {
-            work_float_0 = 1;
+            ease_0 = 1;
             attack_state.remaining_hits = 99;
         }
         return;
@@ -415,7 +415,7 @@ void IkuObject::finalize_action()
             saved_x_0 = position_x;
             saved_y_1 = position_y;
             work_float_2 = 45;
-            work_float_3 = spawn_params[SpawnParamHeading];
+            heading_3 = spawn_params[SpawnParamHeading];
             MOVE();
         }
         if (sequence_index == 2)
@@ -490,7 +490,7 @@ void IkuObject::finalize_action()
             scale_y = 4;
         }
         if (sequence_index == 2)
-            work_float_0 = 0.5f;
+            growth_0 = 0.5f;
         if (sequence_index == 4) {
             scale_y = 30;
             payload[0] = 0;

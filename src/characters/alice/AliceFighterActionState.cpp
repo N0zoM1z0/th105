@@ -2375,11 +2375,11 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if((sequence_index==1 || sequence_index==2) && sequence_time%7==0 && count_0<=6) {
    float packet[3]; packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%110)-60.0);
    packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%170)+10.0); packet[2]=0;
-   if(static_cast<unsigned>(selector_random_roll(100))<=50) work_short_1=1; else work_short_1=-1;
+   if(static_cast<unsigned>(selector_random_roll(100))<=50) side_1=1; else side_1=-1;
    const unsigned int doll_facing = static_cast<unsigned char>(facing);
    SPAWN(AliceObjectNingyouSensou, static_cast<float>(static_cast<signed char>(doll_facing) * packet[0] + position_x),
          static_cast<float>(position_y + packet[1]), doll_facing,
-         static_cast<unsigned char>(work_short_1), packet, 3);
+         static_cast<unsigned char>(side_1), packet, 3);
    ++count_0;
   }
   if(sequence_index==2 && sequence_time>=40) { BLOCK(); return; }
@@ -2394,11 +2394,11 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    if(sequence_time%7==0 && count_0<=7) {
     float packet[3]; packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%110)-60.0);
     packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%170)+10.0); packet[2]=0;
-    if(static_cast<unsigned>(selector_random_roll(100))<=50) work_short_1=1; else work_short_1=-1;
+    if(static_cast<unsigned>(selector_random_roll(100))<=50) side_1=1; else side_1=-1;
     const unsigned int doll_facing = static_cast<unsigned char>(facing);
     SPAWN(AliceObjectNingyouSensou, static_cast<float>(static_cast<signed char>(doll_facing) * packet[0] + position_x),
           static_cast<float>(position_y + packet[1]), doll_facing,
-          static_cast<unsigned char>(work_short_1), packet, 3);
+          static_cast<unsigned char>(side_1), packet, 3);
     ++count_0;
    }
    if(sequence_index==1 && sequence_time>=60) { BLOCK(); velocity_x=0; return; }
@@ -2412,11 +2412,11 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if((sequence_index==1 || sequence_index==2) && sequence_time%7==0 && count_0<=6) {
    float packet[3]; packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%110)-60.0);
    packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%170)+10.0); packet[2]=0;
-   if(static_cast<unsigned>(selector_random_roll(100))<=50) work_short_1=1; else work_short_1=-1;
+   if(static_cast<unsigned>(selector_random_roll(100))<=50) side_1=1; else side_1=-1;
    const unsigned int doll_facing = static_cast<unsigned char>(facing);
    SPAWN(AliceObjectNingyouSensou, static_cast<float>(static_cast<signed char>(doll_facing) * packet[0] + position_x),
          static_cast<float>(position_y + packet[1]), doll_facing,
-         static_cast<unsigned char>(work_short_1), packet, 3);
+         static_cast<unsigned char>(side_1), packet, 3);
    ++count_0;
   }
   if(sequence_index==2 && sequence_time>=30) { BLOCK();return; }
@@ -2432,11 +2432,11 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if((sequence_index==1 || sequence_index==2) && sequence_time%7==0 && count_0<=10) {
    float packet[3]; packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%110)-60.0);
    packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%170)+10.0); packet[2]=0;
-   if(static_cast<unsigned>(selector_random_roll(100))<=50) work_short_1=1; else work_short_1=-1;
+   if(static_cast<unsigned>(selector_random_roll(100))<=50) side_1=1; else side_1=-1;
    const unsigned int doll_facing = static_cast<unsigned char>(facing);
    SPAWN(AliceObjectNingyouSensou, static_cast<float>(static_cast<signed char>(doll_facing) * packet[0] + position_x),
          static_cast<float>(position_y + packet[1]), doll_facing,
-         static_cast<unsigned char>(work_short_1), packet, 3);
+         static_cast<unsigned char>(side_1), packet, 3);
    ++count_0;
   }
   if(sequence_index==2 && sequence_time>=50) { BLOCK();return; }

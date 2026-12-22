@@ -107,7 +107,7 @@ void AyaObject::finalize_action()
         ::Aya *const owner = owner_character;
         attack_state.skill_index = 8;
         attack_state.remaining_hits = 1;
-        work_float_0 = static_cast<float>(175 * facing) + owner->position_x;
+        anchor_x_0 = static_cast<float>(175 * facing) + owner->position_x;
         work_float_1 = owner->position_y + 130.0f;
         select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
         int const sequence = sequence_index;
@@ -171,7 +171,7 @@ void AyaObject::finalize_action()
     }
 
     case AyaObjectTenguTachiTsumuji: {
-        work_float_0 = 0.5f;
+        growth_0 = 0.5f;
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
         select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
@@ -435,8 +435,8 @@ void AyaObject::finalize_action()
         select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
         if (sequence_index == 0) {
             rotation_z = spawn_params[SpawnParamHeading];
-            work_float_0 = spawn_params[SpawnParamHeading];
-            work_float_1 = 270.0f;
+            heading_0 = spawn_params[SpawnParamHeading];
+            bend_1 = 270.0f;
             attack_state.remaining_hits = 1;
         }
         if (sequence_index == 1)

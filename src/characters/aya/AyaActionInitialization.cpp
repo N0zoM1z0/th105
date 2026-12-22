@@ -407,10 +407,10 @@ void Aya::finalize_action()
         return;
 
     case AyaSpellGensouFuubi:
-        work_short_0 = 0;
-        work_float_0 = 0;
+        delay_0 = 0;
+        steer_0 = 0;
         count_1 = 0;
-        work_short_2 = 0;
+        delay_2 = 0;
         count_3 = 0;
         count_4 = 0;
         attack_state.collision_result = 0;
@@ -439,14 +439,14 @@ void Aya::finalize_action()
 
     case AyaGensouFuubiPattern:
         angle_0 = 0;
-        work_short_0 = 0;
+        flag_0 = 0;
         counter_1 = 0;
         count_1 = 0;
         work_float_2 = 0;
-        work_short_2 = 0;
+        delay_2 = 0;
         work_float_3 = 0;
-        work_short_3 = 0;
-        work_short_4 = 0;
+        phase_3 = 0;
+        interval_4 = 0;
         work_float_4 = 0;
         zero_velocity_acceleration();
         return;

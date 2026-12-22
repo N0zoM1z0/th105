@@ -198,7 +198,7 @@ void RemiliaObject::update_action() {
             scale_y = scale_x;
             rotation_z = angle_2 + spin_1;
             spin_1 *= AS_DOUBLE(0.95f);
-            angle_2 = work_float_3 + angle_2;
+            angle_2 = drift_3 + angle_2;
             if (static_cast<double>(sequence_time) >= spawn_params[3]) {
                 owner_character->dispatch_character_wave_handle(1);
                 float payload[3];
@@ -291,7 +291,7 @@ void RemiliaObject::update_action() {
                 (owner_character->current_action == RemiliaSkillChainGang ||
                  owner_character->current_action == RemiliaSkillChainGang + SkillStrong) &&
                 (owner_character->sequence_index == 1 || owner_character->sequence_index == 2)) {
-                work_float_2 = spawn_params[SpawnParamHeading];
+                heading_2 = spawn_params[SpawnParamHeading];
                 float const wanted = -atan2_degrees(
                     static_cast<float>(attack_state.opponent->position_y + 100.0 - position_y),
                     static_cast<float>((attack_state.opponent->position_x - position_x) * facing));
@@ -300,11 +300,11 @@ void RemiliaObject::update_action() {
                 if (diff > 180.0f) diff -= 360.0;
                 if (diff < -180.0f) diff = 360.0 + diff;
                 float const magnitude = static_cast<float>(fabs(diff));
-                if (magnitude <= 20.0f) work_float_2 = wanted;
-                else if (diff < 0.0f) work_float_2 -= 20.0;
-                else if (diff > 0.0f) work_float_2 += 20.0;
+                if (magnitude <= 20.0f) heading_2 = wanted;
+                else if (diff < 0.0f) heading_2 -= 20.0;
+                else if (diff > 0.0f) heading_2 += 20.0;
                 float payload[4];
-                payload[0] = work_float_2;
+                payload[0] = heading_2;
                 payload[1] = 0;
                 payload[3] = spawn_params[3] + 1.0;
                 if (sequence_index == 1) {
@@ -828,21 +828,21 @@ void RemiliaObject::update_action() {
             break;
         case 4:
             if (color_alpha < 5) { retire(); return; }
-            scale_y = scale_x = static_cast<float>(work_float_0 + scale_x);
+            scale_y = scale_x = static_cast<float>(growth_0 + scale_x);
             color_alpha -= 5;
             color_green -= 5;
             color_blue -= 5;
-            work_float_0 *= AS_DOUBLE(0.9f);
+            growth_0 *= AS_DOUBLE(0.9f);
             break;
         case 5:
             if (color_alpha < 5) { retire(); return; }
             color_alpha -= 5;
             color_green -= 5;
             color_blue -= 5;
-            scale_y = scale_x = static_cast<float>(work_float_0 + scale_x);
+            scale_y = scale_x = static_cast<float>(growth_0 + scale_x);
             rotation_z -= spin_1;
             spin_1 *= AS_DOUBLE(0.9f);
-            work_float_0 = AS_DOUBLE(0.9f) * work_float_0;
+            growth_0 = AS_DOUBLE(0.9f) * growth_0;
             break;
         case 6:
             if (!parent_object) { retire(); return; }
@@ -851,12 +851,12 @@ void RemiliaObject::update_action() {
             break;
         case 7:
             if (color_alpha >= 5) {
-                scale_x = work_float_0 + scale_x;
+                scale_x = growth_0 + scale_x;
                 scale_y *= AS_DOUBLE(0.95f);
                 color_alpha -= 5;
                 color_green -= 5;
                 color_blue -= 5;
-                work_float_0 *= AS_DOUBLE(0.9f);
+                growth_0 *= AS_DOUBLE(0.9f);
             } else {
                 retire();
                 return;
@@ -962,7 +962,7 @@ void RemiliaObject::update_action() {
             if (owner_character->attack_state.health <= 0) { retire(); return; }
             if (sequence_time == 1 && owner_character->current_action == RemiliaSpellMiserableFate &&
                 owner_character->sequence_index <= 1 && spawn_params[3] <= 45.0f) {
-                work_float_2 = spawn_params[SpawnParamHeading];
+                heading_2 = spawn_params[SpawnParamHeading];
                 float const wanted = -atan2_degrees(
                     static_cast<float>(attack_state.opponent->position_y + 100.0 - position_y),
                     static_cast<float>((attack_state.opponent->position_x - position_x) * facing));
@@ -971,11 +971,11 @@ void RemiliaObject::update_action() {
                 if (diff > 180.0f) diff -= 360.0;
                 if (diff < -180.0f) diff = 360.0 + diff;
                 float const magnitude = static_cast<float>(fabs(diff));
-                if (magnitude <= 7.0) work_float_2 = wanted;
-                else if (diff < 0.0f) work_float_2 -= 7.0;
-                else if (diff > 0.0f) work_float_2 += 7.0;
+                if (magnitude <= 7.0) heading_2 = wanted;
+                else if (diff < 0.0f) heading_2 -= 7.0;
+                else if (diff > 0.0f) heading_2 += 7.0;
                 float payload[4];
-                payload[0] = work_float_2;
+                payload[0] = heading_2;
                 payload[1] = 0;
                 payload[3] = spawn_params[3] + 1.0;
                 if (sequence_index == 1) {
@@ -1054,7 +1054,7 @@ void RemiliaObject::update_action() {
             if (sequence_time == 1 &&
                 ((owner_character->current_action == RemiliaMiserableFatePattern && owner_character->sequence_index <= 1) ||
                  (owner_character->current_action == RemiliaMiserableFatePatternB && owner_character->sequence_index <= 2))) {
-                work_float_2 = spawn_params[SpawnParamHeading];
+                heading_2 = spawn_params[SpawnParamHeading];
                 float const wanted = -atan2_degrees(
                     static_cast<float>(attack_state.opponent->position_y + 100.0 - position_y),
                     static_cast<float>((attack_state.opponent->position_x - position_x) * facing));
@@ -1063,11 +1063,11 @@ void RemiliaObject::update_action() {
                 if (diff > 180.0f) diff -= 360.0;
                 if (diff < -180.0f) diff = 360.0 + diff;
                 float const magnitude = static_cast<float>(fabs(diff));
-                if (magnitude <= 7.0) work_float_2 = wanted;
-                else if (diff < 0.0f) work_float_2 -= 7.0;
-                else if (diff > 0.0f) work_float_2 += 7.0;
+                if (magnitude <= 7.0) heading_2 = wanted;
+                else if (diff < 0.0f) heading_2 -= 7.0;
+                else if (diff > 0.0f) heading_2 += 7.0;
                 float payload[4];
-                payload[0] = work_float_2;
+                payload[0] = heading_2;
                 payload[1] = 0;
                 payload[3] = spawn_params[3] + 1.0;
                 if (sequence_index == 1) {

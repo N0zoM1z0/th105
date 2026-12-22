@@ -158,7 +158,7 @@ void MarisaObject::finalize_action() {
             rotation_z = random_float(360);
             scale_y = scale_x = static_cast<float>(random_float(100) * static_cast<double>(0.04f) + 1.0);
             growth_0 = static_cast<float>(random_float(20) - 10.0);
-            work_float_1 = static_cast<float>(random_float(20) + 5.0);
+            roll_1 = static_cast<float>(random_float(20) + 5.0);
         }
         if (sequence_index == 4)
             growth_0 = 1;
@@ -464,7 +464,7 @@ void MarisaObject::finalize_action() {
             unsigned const magnitude = selector_random_roll(30) + 10;
             spawn_params[1] = static_cast<float>(magnitude);
             rate_0 = static_cast<float>(random_float(20) - 10.0);
-            work_float_1 = static_cast<float>(random_float(20) + 5.0);
+            roll_1 = static_cast<float>(random_float(20) + 5.0);
         }
         if (sequence_index == 4)
             rate_0 = 5;
@@ -507,14 +507,14 @@ void MarisaObject::finalize_action() {
                 payload[2] = 5;
                 payload[3] = random_float(15);
                 if (payload[0] < 0)
-                    work_short_0 = 1;
+                    side_0 = 1;
                 else
-                    work_short_0 = -1;
+                    side_0 = -1;
                 spawn_unparented_related_object(
                     MarisaObjectUnlistedSpell212,
                     static_cast<float>(static_cast<int>(facing * sequence_time * 20) + position_x),
                     position_y, static_cast<unsigned char>(facing),
-                    static_cast<unsigned char>(work_short_0),
+                    static_cast<unsigned char>(side_0),
                     payload, 4);
             }
         }
@@ -584,7 +584,7 @@ void MarisaObject::finalize_action() {
             rotation_z = random_float(360);
             attack_state.remaining_hits = 1;
             target_x_0 = attack_state.opponent->position_x;
-            work_float_1 = static_cast<float>(attack_state.opponent->position_y + 100.0);
+            target_y_1 = static_cast<float>(attack_state.opponent->position_y + 100.0);
             replace_secondary_animation(sequence_index + 991, 30, 10, 1, 2);
             payload[0] = 0;
             payload[1] = 0;
@@ -699,7 +699,7 @@ void MarisaObject::finalize_action() {
         if (sequence_index <= 3) {
             scale_x = 0.5f;
             scale_y = 0.5f;
-            work_float_0 = static_cast<float>(random_float(1) * 16.0 - 8.0);
+            roll_0 = static_cast<float>(random_float(1) * 16.0 - 8.0);
             MOVE();
         }
         return;

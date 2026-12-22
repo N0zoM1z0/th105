@@ -413,9 +413,9 @@ void Iku::finalize_action()
         return;
 
     case STORY_REVEAL:
-        work_float_0 = 13.0f;
+        speed_0 = 13.0f;
         flag_1 = 0;
-        work_float_1 = 200.0f;
+        height_1 = 200.0f;
         work_short_0 = 0;
         return;
 

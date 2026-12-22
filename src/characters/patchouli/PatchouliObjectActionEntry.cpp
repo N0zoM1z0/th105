@@ -65,11 +65,11 @@ void PatchouliObject::finalize_action() {
         rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index == 2)
-            work_float_0 = 0.7f;
+            rate_0 = 0.7f;
         if (sequence_index == 6)
             MOVE();
         if (sequence_index == 8) {
-            work_float_0 = 0.5f;
+            rate_0 = 0.5f;
             MOVE();
             ROUND_SCALE(50, 0.01f, 1.0);
         }
@@ -79,7 +79,7 @@ void PatchouliObject::finalize_action() {
         }
         if (sequence_index == 10) {
             ROUND_SCALE(50, 0.01f, 1.0);
-            work_float_0 = random_float(10) - 5.0;
+            rate_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 11)
             ROUND_SCALE(50, 0.01f, 1.0);
@@ -116,7 +116,7 @@ void PatchouliObject::finalize_action() {
         }
         return;
     case PatchouliObjectWinterElement:
-        work_float_0 = 0.5f;
+        growth_0 = 0.5f;
         rotation_z = spawn_params[SpawnParamHeading];
         attack_state.skill_index = 1;
         SELECT();
@@ -147,7 +147,7 @@ void PatchouliObject::finalize_action() {
             attack_state.remaining_hits = 1;
             MOVE();
             velocity_0 = velocity_x;
-            work_float_1 = velocity_y;
+            velocity_1 = velocity_y;
             velocity_x = 0;
             velocity_y = 0;
         }
@@ -467,19 +467,19 @@ void PatchouliObject::finalize_action() {
         ignores_time_stop = 1;
         SELECT();
         if (sequence_index == 0)
-            work_float_0 = 1;
+            ease_0 = 1;
         if (sequence_index == 4) {
             scale_y = 0;
             if (spawn_params[1] == 0) {
                 angle_2 = 2;
                 float product = random_float(5) * static_cast<double>(0.1f);
-                work_float_0 = product + 0.5;
+                ease_0 = product + 0.5;
                 ease_1 = 1;
             }
             if (spawn_params[1] == 1) {
                 angle_2 = -4;
                 float product = random_float(2) * static_cast<double>(0.1f);
-                work_float_0 = product + static_cast<double>(0.2f);
+                ease_0 = product + static_cast<double>(0.2f);
                 ease_1 = 1;
             }
         }
@@ -569,7 +569,7 @@ void PatchouliObject::finalize_action() {
         if (sequence_index <= 4) {
             saved_x_0 = position_x;
             saved_y_1 = position_y;
-            work_float_2 = 1;
+            ease_2 = 1;
         }
         if (sequence_index >= 5 && sequence_index <= 9) {
             SCALE(10, 0.1f, 0.5);
@@ -601,7 +601,7 @@ void PatchouliObject::finalize_action() {
         if (sequence_index == 0 || sequence_index == 1) {
             work_float_0 = position_x;
             saved_y_1 = position_y;
-            work_float_2 = 8;
+            speed_2 = 8;
             replace_secondary_animation(static_cast<unsigned short>(992 + (sequence_index == 1)), 20, 20, 1, 2);
         }
         if (sequence_index == 2 || sequence_index == 3)

@@ -1276,7 +1276,7 @@ namespace th105 {
                             attack_state.collision_result=th105::CollisionHitConfirm;
                             for(int i=0;i<15;i+=5) {
                                 float request[3];
-                                request[0]=work_float_2-4.0+count_2*2+i-5.0;
+                                request[0]=aim_2-4.0+count_2*2+i-5.0;
                                 request[1]=5.0f;
                                 request[2]=0.0f;
                                 KNIFE(request,40.0,125.0,0.0);
@@ -1290,7 +1290,7 @@ namespace th105 {
                         attack_state.collision_result=th105::CollisionHitConfirm;
                         for(int i=0;i<15;i+=5) {
                             float request[3];
-                            request[0]=work_float_2-4.0+count_2*2+i-5.0;
+                            request[0]=aim_2-4.0+count_2*2+i-5.0;
                             request[1]=5.0f;
                             request[2]=0.0f;
                             KNIFE(request,40.0,125.0,0.0);
@@ -1393,7 +1393,7 @@ namespace th105 {
                         attack_state.collision_result=th105::CollisionHitConfirm;
                         for(int i=0;i<15;i+=5) {
                             float request[3];
-                            request[0]=work_float_2-4.0+count_2*2+i-5.0;
+                            request[0]=aim_2-4.0+count_2*2+i-5.0;
                             request[1]=5.0f;
                             request[2]=0.0f;
                             KNIFE(request,40.0,125.0,0.0);
@@ -1433,7 +1433,7 @@ namespace th105 {
                             attack_state.collision_result=th105::CollisionHitConfirm;
                             for(int i=0;i<15;i+=5) {
                                 float request[3];
-                                request[0]=work_float_2+4.0-static_cast<float>(count_2*2)+i-5.0;
+                                request[0]=aim_2+4.0-static_cast<float>(count_2*2)+i-5.0;
                                 request[1]=5.0f;
                                 request[2]=0.0f;
                                 KNIFE(request,80.0,100.0,0.0);
@@ -1447,7 +1447,7 @@ namespace th105 {
                         attack_state.collision_result=th105::CollisionHitConfirm;
                         for(int i=0;i<15;i+=5) {
                             float request[3];
-                            request[0]=work_float_2+4.0-static_cast<float>(count_2*2)+i-5.0;
+                            request[0]=aim_2+4.0-static_cast<float>(count_2*2)+i-5.0;
                             request[1]=5.0f;
                             request[2]=0.0f;
                             KNIFE(request,80.0,100.0,0.0);
@@ -1505,7 +1505,7 @@ namespace th105 {
                             attack_state.collision_result=th105::CollisionHitConfirm;
                             for(int i=0;i<15;i+=5) {
                                 float request[3];
-                                request[0]=work_float_2+4.0-static_cast<float>(count_2*2)+i-5.0;
+                                request[0]=aim_2+4.0-static_cast<float>(count_2*2)+i-5.0;
                                 request[1]=5.0f;
                                 request[2]=0.0f;
                                 KNIFE(request,80.0,100.0,0.0);
@@ -1519,7 +1519,7 @@ namespace th105 {
                         attack_state.collision_result=th105::CollisionHitConfirm;
                         for(int i=0;i<15;i+=5) {
                             float request[3];
-                            request[0]=work_float_2+4.0-static_cast<float>(count_2*2)+i-5.0;
+                            request[0]=aim_2+4.0-static_cast<float>(count_2*2)+i-5.0;
                             request[1]=5.0f;
                             request[2]=0.0f;
                             KNIFE(request,80.0,100.0,0.0);
@@ -1577,7 +1577,7 @@ namespace th105 {
                             attack_state.collision_result=th105::CollisionHitConfirm;
                             for(int i=0;i<15;i+=5) {
                                 float request[3];
-                                request[0]=work_float_2+4.0-static_cast<float>(count_2*2)+i-5.0;
+                                request[0]=aim_2+4.0-static_cast<float>(count_2*2)+i-5.0;
                                 request[1]=5.0f;
                                 request[2]=0.0f;
                                 KNIFE(request,80.0,100.0,0.0);
@@ -1591,7 +1591,7 @@ namespace th105 {
                         attack_state.collision_result=th105::CollisionHitConfirm;
                         for(int i=0;i<15;i+=5) {
                             float request[3];
-                            request[0]=work_float_2+4.0-static_cast<float>(count_2*2)+i-5.0;
+                            request[0]=aim_2+4.0-static_cast<float>(count_2*2)+i-5.0;
                             request[1]=5.0f;
                             request[2]=0.0f;
                             KNIFE(request,80.0,100.0,0.0);
@@ -1665,10 +1665,10 @@ namespace th105 {
                 if(!input_c)work_flag_0=0;
                 if(!sequence_index&&count_0>0) {
                     if(count_0%2==1&&count_0<=13) {
-                        work_float_0+=3.0;
+                        angle_0+=3.0;
                         dispatch_character_wave_handle(1);
                         float request[3];
-                        request[0]=30.0-work_float_0;
+                        request[0]=30.0-angle_0;
                         request[1]=20.0f;
                         request[2]=0.0f;
                         spawn_owned_object_via_manager(
@@ -1801,10 +1801,10 @@ namespace th105 {
                 if(!input_c)work_flag_0=0;
                 if(!sequence_index&&count_0>0) {
                     if(count_0%2==1&&count_0<=13) {
-                        work_float_0+=3.0;
+                        angle_0+=3.0;
                         dispatch_character_wave_handle(1);
                         float request[3];
-                        request[0]=work_float_0+5.0;
+                        request[0]=angle_0+5.0;
                         request[1]=20.0f;
                         request[2]=3.0f;
                         spawn_owned_object_via_manager(
@@ -2298,12 +2298,12 @@ namespace th105 {
                     if(skill_levels[SakuyaLevelBounceNoBounce]==0)limit=3.0f;
                     if(skill_levels[SakuyaLevelBounceNoBounce]>=1)limit=4.0f;
                     if(skill_levels[SakuyaLevelBounceNoBounce]>=4)limit=5.0f;
-                    if(!(count_1%2)&&(work_float_0<limit)) {
+                    if(!(count_1%2)&&(counter_0<limit)) {
                         float request[3];
-                        request[1]=14.0-work_float_0;
+                        request[1]=14.0-counter_0;
                         request[2]=0.0f;
                         for(float i=0.0f;i<3.0f;i+=1.0) {
-                            request[0]=i*5.0-5.0-70.0-work_float_0*3.0;
+                            request[0]=i*5.0-5.0-70.0-counter_0*3.0;
                             spawn_owned_object_via_manager(
                                 SakuyaObjectBounceNoBounce,
                                 (lookup_orientation_cosine_quantized_abs(-request[0]) * 70.0 +
@@ -2314,7 +2314,7 @@ namespace th105 {
                                 static_cast<unsigned char>(facing), 1,
                                 request, 3);
                         }
-                        work_float_0+=1.0;
+                        counter_0+=1.0;
                     }
                     ++count_1;
                 }
@@ -2323,11 +2323,11 @@ namespace th105 {
                     if(skill_levels[SakuyaLevelBounceNoBounce]==0)limit=3.0f;
                     if(skill_levels[SakuyaLevelBounceNoBounce]>=1)limit=4.0f;
                     if(skill_levels[SakuyaLevelBounceNoBounce]>=4)limit=5.0f;
-                    if(!(count_1%2)&&(work_float_0<limit)) {
+                    if(!(count_1%2)&&(counter_0<limit)) {
                         float request[3];
                         for(float i=0.0f;i<4.0f;i+=1.0) {
-                            request[0]=-70.0-work_float_0*3.0-i*5.0;
-                            request[1]=14.0-work_float_0;
+                            request[0]=-70.0-counter_0*3.0-i*5.0;
+                            request[1]=14.0-counter_0;
                             request[2]=0.0f;
                             spawn_owned_object_via_manager(
                                 SakuyaObjectBounceNoBounce,
@@ -2339,7 +2339,7 @@ namespace th105 {
                                 static_cast<unsigned char>(facing), 1,
                                 request, 3);
                         }
-                        work_float_0+=1.0;
+                        counter_0+=1.0;
                     }
                     ++count_1;
                 }
@@ -2379,12 +2379,12 @@ namespace th105 {
                     if(skill_levels[SakuyaLevelBounceNoBounce]==0)limit=3.0f;
                     if(skill_levels[SakuyaLevelBounceNoBounce]>=1)limit=4.0f;
                     if(skill_levels[SakuyaLevelBounceNoBounce]>=4)limit=5.0f;
-                    if(!(count_1%2)&&(work_float_0<limit)) {
+                    if(!(count_1%2)&&(counter_0<limit)) {
                         float request[3];
-                        request[1]=14.0-work_float_0;
+                        request[1]=14.0-counter_0;
                         request[2]=0.0f;
                         for(float i=0.0f;i<3.0f;i+=1.0) {
-                            request[0]=i*5.0-5.0-135.0-work_float_0*3.0;
+                            request[0]=i*5.0-5.0-135.0-counter_0*3.0;
                             spawn_owned_object_via_manager(
                                 SakuyaObjectBounceNoBounce,
                                 (lookup_orientation_cosine_quantized_abs(-request[0]) * 70.0 -
@@ -2395,7 +2395,7 @@ namespace th105 {
                                 static_cast<unsigned char>(facing), 1,
                                 request, 3);
                         }
-                        work_float_0+=1.0;
+                        counter_0+=1.0;
                     }
                     ++count_1;
                 }
@@ -2404,12 +2404,12 @@ namespace th105 {
                     if(skill_levels[SakuyaLevelBounceNoBounce]==0)limit=3.0f;
                     if(skill_levels[SakuyaLevelBounceNoBounce]>=1)limit=4.0f;
                     if(skill_levels[SakuyaLevelBounceNoBounce]>=4)limit=5.0f;
-                    if(!(count_1%2)&&(work_float_0<limit)) {
+                    if(!(count_1%2)&&(counter_0<limit)) {
                         float request[3];
-                        request[1]=14.0-work_float_0;
+                        request[1]=14.0-counter_0;
                         request[2]=0.0f;
                         for(float i=0.0f;i<4.0f;i+=1.0) {
-                            request[0]=i*5.0-5.0-135.0-work_float_0*3.0;
+                            request[0]=i*5.0-5.0-135.0-counter_0*3.0;
                             spawn_owned_object_via_manager(
                                 SakuyaObjectBounceNoBounce,
                                 (lookup_orientation_cosine_quantized_abs(-request[0]) * 70.0 -
@@ -2420,7 +2420,7 @@ namespace th105 {
                                 static_cast<unsigned char>(facing), 1,
                                 request, 3);
                         }
-                        work_float_0+=1.0;
+                        counter_0+=1.0;
                     }
                     ++count_1;
                 }
@@ -3698,15 +3698,15 @@ namespace th105 {
                         attack_state.collision_result=th105::CollisionHitConfirm;
                         {
                             float dx=(attack_state.opponent->position_x-position_x)*facing;
-                            work_short_2 = -static_cast<short>(static_cast<int>(
+                            tilt_2 = -static_cast<short>(static_cast<int>(
                                 atan2_degrees(attack_state.opponent->position_y - position_y, dx)));
-                            if(work_short_2<-10)work_short_2=-10;
-                            if(work_short_2>10)work_short_2=10;
+                            if(tilt_2<-10)tilt_2=-10;
+                            if(tilt_2>10)tilt_2=10;
                         }
                         dispatch_character_wave_handle(9);
                         if(flag_4==1) {
                             float request[3];
-                            double angle=work_short_2+30.0;
+                            double angle=tilt_2+30.0;
                             request[0]=angle-static_cast<float>(mt19937_next_u32()%60u);
                             request[1]=15.0f;
                             request[2]=RANDOM_FLOAT(4);
@@ -3717,7 +3717,7 @@ namespace th105 {
                         }
                         else {
                             float request[3];
-                            double angle=work_short_2+30.0;
+                            double angle=tilt_2+30.0;
                             request[0]=angle-static_cast<float>(mt19937_next_u32()%60u);
                             request[1]=15.0f;
                             request[2]=RANDOM_FLOAT(4);
@@ -3884,9 +3884,9 @@ namespace th105 {
                 if((sequence_index==2&&frame_index==2&&frame_timer==0)) {
                     {
                         float dx=(attack_state.opponent->position_x-position_x)*facing;
-                        work_short_2=-static_cast<short>(static_cast<int>(atan2_degrees(attack_state.opponent->position_y-position_y,dx)));
-                        if(work_short_2<-10)work_short_2=-10;
-                        if(work_short_2>10)work_short_2=10;
+                        tilt_2=-static_cast<short>(static_cast<int>(atan2_degrees(attack_state.opponent->position_y-position_y,dx)));
+                        if(tilt_2<-10)tilt_2=-10;
+                        if(tilt_2>10)tilt_2=10;
                     }
                     dispatch_character_wave_handle(29);
                     attack_state.collision_result=th105::CollisionHitConfirm;
@@ -4820,13 +4820,13 @@ namespace th105 {
                     float request[3];
                     switch(g_battle_difficulty) {
                         case DifficultyLunatic:
-                        if(work_float_1<10.0f) {
+                        if(counter_1<10.0f) {
                             float dx=(attack_state.opponent->position_x-position_x)*facing;
                             angle_2=-atan2_degrees(attack_state.opponent->position_y-position_y,dx);
                             for(float i=0.0f;i<3.0f;i+=1.0) {
                                 double offset=i*15.0;
                                 request[0]=offset+(angle_2-15.0);
-                                request[1]=15.0-work_float_1;
+                                request[1]=15.0-counter_1;
                                 request[2]=7.0f;
                                 spawn_owned_object_via_manager(
                                     SakuyaStoryObjectStopwatch,
@@ -4838,16 +4838,16 @@ namespace th105 {
                                     static_cast<unsigned char>(facing), 1,
                                     request, 3);
                             }
-                            work_float_1+=1.0;
+                            counter_1+=1.0;
                         }
                         break;
                         case DifficultyHard:
-                        if(work_float_1<8.0f) {
+                        if(counter_1<8.0f) {
                             float dx=(attack_state.opponent->position_x-position_x)*facing;
                             angle_2=-atan2_degrees(attack_state.opponent->position_y-position_y,dx);
                             for(float i=0.0f;i<3.0f;i+=1.0) {
                                 request[0]=i*15.0+(angle_2-15.0);
-                                request[1]=15.0-work_float_1;
+                                request[1]=15.0-counter_1;
                                 request[2]=7.0f;
                                 spawn_owned_object_via_manager(
                                     SakuyaStoryObjectStopwatch,
@@ -4859,16 +4859,16 @@ namespace th105 {
                                     static_cast<unsigned char>(facing), 1,
                                     request, 3);
                             }
-                            work_float_1+=1.0;
+                            counter_1+=1.0;
                         }
                         break;
                         case DifficultyNormal:
-                        if(work_float_1<6.0f) {
+                        if(counter_1<6.0f) {
                             float dx=(attack_state.opponent->position_x-position_x)*facing;
                             angle_2=-atan2_degrees(attack_state.opponent->position_y-position_y,dx);
                             for(float i=0.0f;i<3.0f;i+=1.0) {
                                 request[0]=i*15.0+(angle_2-15.0);
-                                request[1]=15.0-work_float_1;
+                                request[1]=15.0-counter_1;
                                 request[2]=7.0f;
                                 spawn_owned_object_via_manager(
                                     SakuyaStoryObjectStopwatch,
@@ -4880,16 +4880,16 @@ namespace th105 {
                                     static_cast<unsigned char>(facing), 1,
                                     request, 3);
                             }
-                            work_float_1+=1.0;
+                            counter_1+=1.0;
                         }
                         break;
                         case DifficultyEasy:
-                        if(work_float_1<4.0f) {
+                        if(counter_1<4.0f) {
                             float dx=(attack_state.opponent->position_x-position_x)*facing;
                             angle_2=-atan2_degrees(attack_state.opponent->position_y-position_y,dx);
                             for(float i=0.0f;i<3.0f;i+=1.0) {
                                 request[0]=i*15.0+(angle_2-15.0);
-                                request[1]=15.0-work_float_1;
+                                request[1]=15.0-counter_1;
                                 request[2]=7.0f;
                                 spawn_owned_object_via_manager(
                                     SakuyaStoryObjectStopwatch,
@@ -4901,7 +4901,7 @@ namespace th105 {
                                     static_cast<unsigned char>(facing), 1,
                                     request, 3);
                             }
-                            work_float_1+=1.0;
+                            counter_1+=1.0;
                         }
                         break;
                     }

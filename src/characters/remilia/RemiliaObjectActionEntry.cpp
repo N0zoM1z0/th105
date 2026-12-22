@@ -84,7 +84,7 @@ void RemiliaObject::finalize_action() {
             rotation_y = 70.0f;
             scale_0 = 1.0f;
             spin_1 = random_float(360) - 180.0f;
-            work_float_3 = (spin_1 < 0.0f) * 2;
+            drift_3 = (spin_1 < 0.0f) * 2;
             velocity_4 = 10.0f;
         }
         if (sequence_index == 1) {
@@ -244,16 +244,16 @@ void RemiliaObject::finalize_action() {
         if (sequence_index == 3)
             rotation_z = spawn_params[SpawnParamHeading];
         if (sequence_index == 4)
-            work_float_0 = 0.25f;
+            growth_0 = 0.25f;
         if (sequence_index == 5) {
             rotation_y = 70.0f;
-            work_float_0 = 0.4f;
+            growth_0 = 0.4f;
             spin_1 = 12.0f;
         }
         if (sequence_index == 6)
             rotation_z = spawn_params[SpawnParamHeading];
         if (sequence_index == 7)
-            work_float_0 = 0.4f;
+            growth_0 = 0.4f;
         return;
     case RemiliaObjectDraculaCradle:
         if (spawn_params[SpawnParamVariant] != 0.0f)

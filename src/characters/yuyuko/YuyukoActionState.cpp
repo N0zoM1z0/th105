@@ -753,47 +753,47 @@ case FighterFlight: {
             if((input_d==0 && count_3>10) || spirit<=0) {
                 if(sequence_index==1 || sequence_index==2)release_flight(9);
                 if(sequence_index==3) {
-                    work_short_0=frame_index;
+                    frame_0=frame_index;
                     if(static_cast<unsigned char>(facing)==1) {
                         if(position_x>peer()->position_x) {
                             facing=-1;velocity_x=-velocity_x;
                             select_sequence(9);
-                            set_sequence_frame(static_cast<unsigned short>(work_short_0));
+                            set_sequence_frame(static_cast<unsigned short>(frame_0));
                         } else {
                             select_sequence(9);
-                            set_sequence_frame(static_cast<unsigned short>(work_short_0));
+                            set_sequence_frame(static_cast<unsigned short>(frame_0));
                         }
                     } else {
                         if(position_x<peer()->position_x) {
                             facing=-facing;velocity_x=-velocity_x;
                             select_sequence(9);
-                            set_sequence_frame(static_cast<unsigned short>(work_short_0));
+                            set_sequence_frame(static_cast<unsigned short>(frame_0));
                         } else {
                             select_sequence(9);
-                            set_sequence_frame(static_cast<unsigned short>(work_short_0));
+                            set_sequence_frame(static_cast<unsigned short>(frame_0));
                         }
                     }
                 }
                 if(sequence_index==4 || sequence_index==5)release_flight(10);
                 if(sequence_index==6 || sequence_index==7)release_flight(11);
                 if(sequence_index==8) {
-                    work_short_0=frame_index;
+                    frame_0=frame_index;
                     if(static_cast<unsigned char>(facing)==1) {
                         if(position_x>peer()->position_x) {
                             facing=-1;velocity_x=-velocity_x;
                             select_sequence(11);
-                            set_sequence_frame(static_cast<unsigned short>(work_short_0));return;
+                            set_sequence_frame(static_cast<unsigned short>(frame_0));return;
                         }
                         select_sequence(11);
-                        set_sequence_frame(static_cast<unsigned short>(work_short_0));return;
+                        set_sequence_frame(static_cast<unsigned short>(frame_0));return;
                     }
                     if(position_x<peer()->position_x) {
                         facing=-facing;velocity_x=-velocity_x;
                         select_sequence(11);
-                        set_sequence_frame(static_cast<unsigned short>(work_short_0));return;
+                        set_sequence_frame(static_cast<unsigned short>(frame_0));return;
                     }
                     select_sequence(11);
-                    set_sequence_frame(static_cast<unsigned short>(work_short_0));return;
+                    set_sequence_frame(static_cast<unsigned short>(frame_0));return;
                 }
                 return;
             }
@@ -1145,7 +1145,7 @@ case FighterShotB:{
             if(!sequence_index) {if(count_0%10==1 && count_1<3){
         attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float p[3];
         for(n=0;n<5;++n) {
-            p[0]=static_cast<float>(work_short_2+(count_1+3)*n*5-static_cast<float>(10*(count_1+3)));
+            p[0]=static_cast<float>(tilt_2+(count_1+3)*n*5-static_cast<float>(10*(count_1+3)));
             p[1]=1.0f;p[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
         }
         p[2]=static_cast<float>(count_1+16.0);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
@@ -1154,7 +1154,7 @@ case FighterShotB:{
             else if(count_0%10==1 && count_1<4){
         attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float p[3];
         for(n=0;n<5;++n) {
-            p[0]=static_cast<float>(work_short_2+(count_1+2)*n*5-static_cast<float>(10*(count_1+2)));
+            p[0]=static_cast<float>(tilt_2+(count_1+2)*n*5-static_cast<float>(10*(count_1+2)));
             p[1]=1.0f;p[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
         }
         p[2]=static_cast<float>(count_1+16.0);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
@@ -1179,7 +1179,7 @@ case FighterShot6B:{
             if(!sequence_index) {if(count_0%10==1 && count_1<3){
         attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float p[3];
         for(n=0;n<5;++n) {
-            p[0]=static_cast<float>(work_short_2+(count_1+3)*n*5-static_cast<float>(10*(count_1+3)));
+            p[0]=static_cast<float>(tilt_2+(count_1+3)*n*5-static_cast<float>(10*(count_1+3)));
             p[1]=1.0f;p[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
         }
 
@@ -1188,7 +1188,7 @@ case FighterShot6B:{
             else if(count_0%10==1 && count_1<3){
         attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float p[3];
         for(n=0;n<5;++n) {
-            p[0]=static_cast<float>(work_short_2+(count_1+2)*n*5-static_cast<float>(10*(count_1+2)));
+            p[0]=static_cast<float>(tilt_2+(count_1+2)*n*5-static_cast<float>(10*(count_1+2)));
             p[1]=1.0f;p[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
         }
 
@@ -1271,7 +1271,7 @@ case FighterAirShotB:{
             if(!sequence_index) {if(count_0%10==1 && count_1<3){
         attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float p[3];
         for(n=0;n<5;++n) {
-            p[0]=static_cast<float>(work_short_2+(count_1+3)*n*5-static_cast<float>(10*(count_1+3)));
+            p[0]=static_cast<float>(tilt_2+(count_1+3)*n*5-static_cast<float>(10*(count_1+3)));
             p[1]=1.0f;p[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
         }
         p[2]=static_cast<float>(count_1+16.0);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
@@ -1280,7 +1280,7 @@ case FighterAirShotB:{
             else if(count_0%10==1 && count_1<4){
         attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float p[3];
         for(n=0;n<5;++n) {
-            p[0]=static_cast<float>(work_short_2+(count_1+2)*n*5-static_cast<float>(10*(count_1+2)));
+            p[0]=static_cast<float>(tilt_2+(count_1+2)*n*5-static_cast<float>(10*(count_1+2)));
             p[1]=1.0f;p[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
         }
         p[2]=static_cast<float>(count_1+16.0);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
@@ -1315,7 +1315,7 @@ case FighterAirShot2B:{
             if(!sequence_index) {if(count_0%10==1 && count_1<3){
         attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float p[3];
         for(n=0;n<5;++n) {
-            p[0]=static_cast<float>(work_short_2+(count_1+3)*n*5-static_cast<float>(10*(count_1+3)));
+            p[0]=static_cast<float>(tilt_2+(count_1+3)*n*5-static_cast<float>(10*(count_1+3)));
             p[1]=1.0f;p[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
         }
         p[2]=static_cast<float>(count_1+16.0);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
@@ -1324,7 +1324,7 @@ case FighterAirShot2B:{
             else if(count_0%10==1 && count_1<4){
         attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float p[3];
         for(n=0;n<5;++n) {
-            p[0]=static_cast<float>(work_short_2+(count_1+2)*n*5-static_cast<float>(10*(count_1+2)));
+            p[0]=static_cast<float>(tilt_2+(count_1+2)*n*5-static_cast<float>(10*(count_1+2)));
             p[1]=1.0f;p[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
         }
         p[2]=static_cast<float>(count_1+16.0);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
@@ -2105,18 +2105,18 @@ case YuyukoSkillKochouYumeNoMai + SkillAirborne: {
         if(count_0%4==1) {
             charge_card_gauge(10);attack_state.collision_result=th105::CollisionHitConfirm;
             float dx=static_cast<float>((peer()->position_x-position_x)*static_cast<double>(signed_facing()));
-            work_short_2=static_cast<short>(-static_cast<short>(static_cast<int>(atan2_degrees(peer()->position_y-position_y,dx))));
-            if(work_short_2<-10)work_short_2=-10;if(work_short_2>10)work_short_2=10;
+            tilt_2=static_cast<short>(-static_cast<short>(static_cast<int>(atan2_degrees(peer()->position_y-position_y,dx))));
+            if(tilt_2<-10)tilt_2=-10;if(tilt_2>10)tilt_2=10;
             dispatch_character_wave_handle(9);
             if (flag_4 == 1) {
-                double base = work_short_2 + 30.0;
+                double base = tilt_2 + 30.0;
                 float first[3];
                 first[0] = static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 60u));
                 first[1] = 15.0f;
                 first[2] = static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
                 spawn_offset(YuyukoObjectKochouYumeNoMaiA, 44, 85.0, first, 3);
             } else {
-                double base = work_short_2 + 30.0;
+                double base = tilt_2 + 30.0;
                 float second[3];
                 second[0] = static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 60u));
                 second[1] = 15.0f;
@@ -2681,10 +2681,10 @@ case STORY_HOVER:
     }
     if (sequence_index == STORY_HOVER_BARRAGE) {
         position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3.0)) *
-                                        work_float_2 + saved_y_1);
-        work_float_2 = static_cast<float>(work_float_2 + static_cast<double>(0.1f));
-        if (work_float_2 >= 60.0f)
-            work_float_2 = 60.0f;
+                                        offset_2 + saved_y_1);
+        offset_2 = static_cast<float>(offset_2 + static_cast<double>(0.1f));
+        if (offset_2 >= 60.0f)
+            offset_2 = 60.0f;
     }
     if (advance_frame_and_dispatch())
         set_action(FighterStoryIdle);

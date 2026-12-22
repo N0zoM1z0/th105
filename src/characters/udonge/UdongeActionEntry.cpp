@@ -85,9 +85,9 @@ void Udonge::finalize_action()
             reset_action_visual_state();
             return;
         case FighterAirHit:
-            work_short_0=0; velocity_x=-attack_state.hit_velocity_x; velocity_y=attack_state.hit_velocity_y; acceleration_y=0.8f;
-            if (velocity_x>0.0f) work_short_0=1;
-            if (velocity_x<0.0f) work_short_0=-1;
+            side_0=0; velocity_x=-attack_state.hit_velocity_x; velocity_y=attack_state.hit_velocity_y; acceleration_y=0.8f;
+            if (velocity_x>0.0f) side_0=1;
+            if (velocity_x<0.0f) side_0=-1;
             rotation_z=0.0f; reset_action_visual_state(); return;
         case FighterAirHitLaunched:
             velocity_x = -attack_state.hit_velocity_x;
@@ -439,7 +439,7 @@ void Udonge::finalize_action()
         case FighterStoryDashBack: velocity_x=0.0f;
         case FighterStoryLand: work_short_0=0; return;
         case UdongeObsessionerPattern:
-            work_float_0 = 0.0f;
+            spread_0 = 0.0f;
             count_0 = 0;
             count_1 = 0;
             zero_velocity_acceleration();
@@ -460,7 +460,7 @@ void Udonge::finalize_action()
             work_flag_0 = 1;
             return;
         case UdongeParallelCrossPattern:
-            zero_velocity_acceleration(); work_float_0=0.0f; count_0=0; work_short_1=0; work_short_2=0; work_short_3=0; return;
+            zero_velocity_acceleration(); work_float_0=0.0f; count_0=0; random_1=0; work_short_2=0; limit_3=0; return;
         case FighterStoryEntrance: case FighterStoryAltEntrance:
             zero_velocity_acceleration(); velocity_y=0.0f; opacity=0; work_short_0=0; dispatch_character_wave_handle(9); return;
         default: initialize_common_action_entry(); return;

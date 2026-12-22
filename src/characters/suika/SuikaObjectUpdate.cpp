@@ -629,16 +629,16 @@ void SuikaObject::update_action()
                             SuikaObjectSuikiB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
-                    work_float_0 += 0.25;
-                    if (work_float_0 > 7.0f) work_float_0 = 7.0f;
+                    push_0 += 0.25;
+                    if (push_0 > 7.0f) push_0 = 7.0f;
                     if (position_x > attack_state.opponent->position_x)
                         owner_character->outgoing_push_x = static_cast<float>(
-                            static_cast<double>(attack_state.opponent->facing) * work_float_0 +
+                            static_cast<double>(attack_state.opponent->facing) * push_0 +
                             owner_character->outgoing_push_x);
                     else
                         owner_character->outgoing_push_x = static_cast<float>(
                             owner_character->outgoing_push_x -
-                            static_cast<double>(attack_state.opponent->facing) * work_float_0);
+                            static_cast<double>(attack_state.opponent->facing) * push_0);
                 } else {
                     scale_x -= static_cast<double>(0.1f);
                     scale_y = scale_x;
@@ -709,16 +709,16 @@ void SuikaObject::update_action()
                             SuikaObjectSuikiB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
-                    work_float_0 += 0.25;
-                    if (work_float_0 > 7.0f) work_float_0 = 7.0f;
+                    push_0 += 0.25;
+                    if (push_0 > 7.0f) push_0 = 7.0f;
                     if (position_x > attack_state.opponent->position_x)
                         owner_character->outgoing_push_x = static_cast<float>(
-                            static_cast<double>(attack_state.opponent->facing) * work_float_0 +
+                            static_cast<double>(attack_state.opponent->facing) * push_0 +
                             owner_character->outgoing_push_x);
                     else
                         owner_character->outgoing_push_x = static_cast<float>(
                             owner_character->outgoing_push_x -
-                            static_cast<double>(attack_state.opponent->facing) * work_float_0);
+                            static_cast<double>(attack_state.opponent->facing) * push_0);
                 }
             }
             if (sequence_index == 5) {
@@ -1480,7 +1480,7 @@ void SuikaObject::update_action()
                     velocity_x = 0.0f;
                     velocity_y = 0.0f;
                     next_sequence_block();
-                    work_short_1 = 60;
+                    duration_1 = 60;
                     owner_character->dispatch_character_wave_handle(25);
                     scale_x = 0.0f;
                     scale_y = 0.0f;
@@ -1488,7 +1488,7 @@ void SuikaObject::update_action()
             }
             if (sequence_index == 1) {
                 rotation_z += 40.0;
-                int duration = work_short_1;
+                int duration = duration_1;
                 if (sequence_time <= duration) {
                     short action = owner_character->current_action;
                     if ((action == SuikaSkillSoki || action == SuikaSkillSoki + SkillStrong) &&
@@ -1613,16 +1613,16 @@ void SuikaObject::update_action()
                             SuikaObjectSoki, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
-                    work_float_0 += 0.25;
-                    if (work_float_0 > 7.0f) work_float_0 = 7.0f;
+                    push_0 += 0.25;
+                    if (push_0 > 7.0f) push_0 = 7.0f;
                     if (position_x > attack_state.opponent->position_x)
                         owner_character->outgoing_push_x = static_cast<float>(
-                            static_cast<double>(attack_state.opponent->facing) * work_float_0 +
+                            static_cast<double>(attack_state.opponent->facing) * push_0 +
                             owner_character->outgoing_push_x);
                     else
                         owner_character->outgoing_push_x = static_cast<float>(
                             owner_character->outgoing_push_x -
-                            static_cast<double>(attack_state.opponent->facing) * work_float_0);
+                            static_cast<double>(attack_state.opponent->facing) * push_0);
                 }
             }
             if (sequence_index == 5) {
@@ -3270,16 +3270,16 @@ void SuikaObject::update_action()
                                 SuikaStoryObjectOniDeepBreathA, position_x, position_y, static_cast<unsigned char>(facing), 1,
                                 packet, 3);
                         }
-                        work_float_0 += static_cast<double>(0.05f);
-                        if (work_float_0 > 8.0f) work_float_0 = 8.0f;
+                        push_0 += static_cast<double>(0.05f);
+                        if (push_0 > 8.0f) push_0 = 8.0f;
                         if (position_x > attack_state.opponent->position_x)
                             owner_character->outgoing_push_x = static_cast<float>(
-                                static_cast<double>(attack_state.opponent->facing) * work_float_0 +
+                                static_cast<double>(attack_state.opponent->facing) * push_0 +
                                 owner_character->outgoing_push_x);
                         else
                             owner_character->outgoing_push_x = static_cast<float>(
                                 owner_character->outgoing_push_x -
-                                static_cast<double>(attack_state.opponent->facing) * work_float_0);
+                                static_cast<double>(attack_state.opponent->facing) * push_0);
                     } else {
                         scale_x -= static_cast<double>(0.1f);
                         scale_y = scale_x;
@@ -3434,15 +3434,15 @@ void SuikaObject::update_action()
                                 SuikaStoryObjectOniDeepBreathB, position_x, position_y, static_cast<unsigned char>(facing), 1,
                                 packet, 3);
                         }
-                        work_float_0 += 0.25;
-                        if (work_float_0 > 5.0f) work_float_0 = 5.0f;
+                        push_0 += 0.25;
+                        if (push_0 > 5.0f) push_0 = 5.0f;
                         if (position_x > attack_state.opponent->position_x)
                             owner_character->outgoing_push_x = static_cast<float>(
                                 owner_character->outgoing_push_x -
-                                static_cast<double>(attack_state.opponent->facing) * work_float_0);
+                                static_cast<double>(attack_state.opponent->facing) * push_0);
                         else
                             owner_character->outgoing_push_x = static_cast<float>(
-                                static_cast<double>(attack_state.opponent->facing) * work_float_0 +
+                                static_cast<double>(attack_state.opponent->facing) * push_0 +
                                 owner_character->outgoing_push_x);
                     } else {
                         scale_x -= static_cast<double>(0.1f);

@@ -411,20 +411,20 @@ void SakuyaObject::update_action()
   if (sequence_time == 0 && frame_timer == 0 &&
       frame_index == 0 && sequence_index == 0) {
    attack_state.remaining_hits = 1;
-   work_short_0 = 25;
-   work_short_1 = 0;
+   pace_0 = 25;
+   radius_1 = 0;
   }
 
   if (sequence_index == 0) {
-   work_short_1 += work_short_0;
-   work_short_0 -= 5;
-   if (work_short_0 < 0) work_short_0 = 0;
+   radius_1 += pace_0;
+   pace_0 -= 5;
+   if (pace_0 < 0) pace_0 = 0;
 
    th105::Character *owner = owner_character;
    double cosine = lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]);
-   position_x = cosine * work_short_1 * facing + owner->position_x;
+   position_x = cosine * radius_1 * facing + owner->position_x;
    double owner_y = owner->position_y;
-   position_y = owner_y - lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) * work_short_1 + 130.0;
+   position_y = owner_y - lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) * radius_1 + 130.0;
 
    if (owner_character->current_action == SakuyaSkillMagicStarSword && owner_character->sequence_index == 2) {
     next_sequence_block();
@@ -491,7 +491,7 @@ void SakuyaObject::update_action()
       }
    rotation_z+=10.0;
   }
-  if(sequence_index==2){rotation_z-=40.0;work_float_0+=15.0;if(work_float_0>spawn_params[1])work_float_0=spawn_params[1];
+  if(sequence_index==2){rotation_z-=40.0;radius_0+=15.0;if(radius_0>spawn_params[1])radius_0=spawn_params[1];
       if (owner_character->current_action < FighterSkillActionFirst ||
           owner_character->current_action > SakuyaSkillCloseUpMagic + SkillAirborneStrong ||
           owner_character->sequence_index > 2) {
@@ -503,7 +503,7 @@ void SakuyaObject::update_action()
           advance_orbit();
       }
   }
-  if(sequence_index==3){rotation_z-=20.0;work_float_0+=15.0;if(work_float_0>spawn_params[1])work_float_0=spawn_params[1];
+  if(sequence_index==3){rotation_z-=20.0;radius_0+=15.0;if(radius_0>spawn_params[1])radius_0=spawn_params[1];
       if (owner_character->current_action < FighterSkillActionFirst ||
           owner_character->current_action > SakuyaSkillCloseUpMagic + SkillAirborneStrong ||
           owner_character->sequence_index > 2) {
@@ -648,10 +648,10 @@ void SakuyaObject::update_action()
       }
   }
   if (sequence_index == 8) {
-      work_float_0 -= AS_DOUBLE(0.2f);
-      if (work_float_0 < 0.001f)
-          work_float_0 = 0.01f;
-      double const d = work_float_0;
+      fade_0 -= AS_DOUBLE(0.2f);
+      if (fade_0 < 0.001f)
+          fade_0 = 0.01f;
+      double const d = fade_0;
       scale_y = scale_x = static_cast<float>(d + scale_x);
       if (sequence_time >= 5) {
           if (color_alpha <= 10)
@@ -680,10 +680,10 @@ void SakuyaObject::update_action()
            params[1] = 0.1f;
        angle_1 += facing * 6;
        position_x =
-           work_short_0 +
+           origin_x_0 +
            lookup_orientation_cosine_quantized_abs(angle_1 + spawn_params[SpawnParamHeading]) * work_float_0;
        position_y =
-           work_short_1 +
+           origin_y_1 +
            lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading] + angle_1) * work_float_0;
        if (frame_index == 1) {
            if (frame_timer == 0) {
@@ -1724,8 +1724,8 @@ void SakuyaObject::update_action()
         return;
        }
       } else {
-       set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed] + work_float_1);
-       work_float_1 *= AS_DOUBLE(0.85f);
+       set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed] + boost_1);
+       boost_1 *= AS_DOUBLE(0.85f);
        rotation_z = spawn_params[SpawnParamHeading];
       }
      } else {

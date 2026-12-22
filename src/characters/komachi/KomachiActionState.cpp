@@ -1514,7 +1514,7 @@ case FighterShotC:
         consume_spirit(200, 60);
         dispatch_character_wave_handle(1);
         aim(-40.0f, 40.0f);
-        float p[3] = {work_float_2, 3.0f, 0.0f};
+        float p[3] = {aim_2, 3.0f, 0.0f};
         spawn_offset(KomachiObjectShotC, 87, 184.0, p, 3);
     }
     return;
@@ -1597,7 +1597,7 @@ case FighterAirShotC:
             consume_spirit(200, 60);
             dispatch_character_wave_handle(1);
             aim(-40.0f, 40.0f);
-            float p[3] = {work_float_2, 3.0f, 0.0f};
+            float p[3] = {aim_2, 3.0f, 0.0f};
             spawn_offset(KomachiObjectShotC, 65, 175.0, p, 3);
         }
         if(!frame_timer && frame_index==10)acceleration_y=0.5f;
@@ -2284,10 +2284,10 @@ case KomachiSpellShortLife:
     if(sequence_index==1 && !frame_timer){
         if(frame_index==3)dispatch_character_wave_handle(51);
         if (!frame_timer && frame_index == 14) {
-            work_float_0 = static_cast<float>(peer()->attack_state.health * 0.5);
-            if (work_float_0 <= 1.0f)
-                work_float_0 = 0.0f;
-            forward_hit_quantity(static_cast<int>(work_float_0), 850, 1, 0);
+            damage_0 = static_cast<float>(peer()->attack_state.health * 0.5);
+            if (damage_0 <= 1.0f)
+                damage_0 = 0.0f;
+            forward_hit_quantity(static_cast<int>(damage_0), 850, 1, 0);
             peer()->attack_state.hit_velocity_x = 24.0f;
             peer()->attack_state.hit_velocity_y = 15.0f;
             peer()->set_action(FighterAirHitLaunchedWallBounce);
@@ -2399,10 +2399,10 @@ case KomachiSpellFushakuShinmyou:
         }
         if(state_0==1){
             Character *other = peer();
-            work_float_0 = static_cast<float>(other->attack_state.health);
-            work_float_1 = static_cast<float>(attack_state.health);
-            other->attack_state.health = static_cast<short>(static_cast<int>(work_float_1));
-            attack_state.health = static_cast<short>(static_cast<int>(work_float_0));
+            saved_health_0 = static_cast<float>(other->attack_state.health);
+            saved_health_1 = static_cast<float>(attack_state.health);
+            other->attack_state.health = static_cast<short>(static_cast<int>(saved_health_1));
+            attack_state.health = static_cast<short>(static_cast<int>(saved_health_0));
             publish_battle_layout_scalar(3.0f);float p[3];ring_dakkon_no_gi_a_at(p,120);
             p[0] = 0.0f;
             p[1] = 0.0f;
@@ -2508,20 +2508,20 @@ case FIGHTER_USE_GUARD_REVERSAL_CARD:resolve_stage_surface_landing_transition();
 case KomachiAwakenedJibakureiPatternA:
     if(sequence_index==1){
         if(sequence_time>=120)next_sequence_block();
-        if(!(sequence_time%work_short_3)){
+        if(!(sequence_time%interval_3)){
             dispatch_character_wave_handle(1);float p[3]={0.0f,static_cast<float>(static_cast<double>(count_0)+count_0),0.0f};
             roll_2=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(150))))+50.0);
             double x_offset = lookup_orientation_cosine_quantized_abs(static_cast<float>(
                                   static_cast<unsigned>(selector_random_roll(360)))) *
                               roll_2;
-            work_float_0=static_cast<float>(x_offset+peer()->position_x);
-            if(work_float_0<-50.0f)work_float_0=-50.0f;
-            if(work_float_1<-150.0f)work_float_1=-150.0f;
+            target_x_0=static_cast<float>(x_offset+peer()->position_x);
+            if(target_x_0<-50.0f)target_x_0=-50.0f;
+            if(target_y_1<-150.0f)target_y_1=-150.0f;
             double y_offset = lookup_orientation_sine_quantized_abs(static_cast<float>(
                                   static_cast<unsigned>(selector_random_roll(360)))) *
                               roll_2;
-            work_float_1=static_cast<float>(y_offset+peer()->position_y);
-            spawn_owned_object_via_manager(KomachiStoryObjectAwakenedJibakurei, work_float_0, work_float_1, ufacing(), 1,
+            target_y_1=static_cast<float>(y_offset+peer()->position_y);
+            spawn_owned_object_via_manager(KomachiStoryObjectAwakenedJibakurei, target_x_0, target_y_1, ufacing(), 1,
                                            p, 3);
             ++count_0;
         }
@@ -2531,13 +2531,13 @@ case KomachiAwakenedJibakureiPatternA:
         switch (g_battle_difficulty) {
         case DifficultyLunatic:
         case DifficultyHard:
-            work_short_3 = 10;
+            interval_3 = 10;
             break;
         case DifficultyNormal:
-            work_short_3 = 15;
+            interval_3 = 15;
             break;
         case DifficultyEasy:
-            work_short_3 = 20;
+            interval_3 = 20;
             break;
         }
     }

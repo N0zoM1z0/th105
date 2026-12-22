@@ -124,7 +124,7 @@ zero_scales_angle_and_positive_sequence:
         }
         if (sequence_index == 2) {
             attack_state.remaining_hits = 1;
-            work_float_0 = 13.0f;
+            speed_0 = 13.0f;
         }
         return;
     case ReimuObjectKeiseijin:
@@ -177,9 +177,9 @@ zero_scales_angle_and_positive_sequence:
             scale_x = scale;
             scale_y = scale;
             work_float_0 = unsigned_random_as_float(10) + 5.0f;
-            work_float_1 = unsigned_random_as_float(5) + 4.0f;
+            roll_1 = unsigned_random_as_float(5) + 4.0f;
             if (static_cast<unsigned int>(selector_random_roll(100)) <= 50)
-                work_float_1 = -work_float_1;
+                roll_1 = -roll_1;
             rotation_z = unsigned_random_as_float(360);
         }
         if (sequence_index == 9) {
@@ -212,7 +212,7 @@ zero_scales_angle_and_positive_sequence:
             float const scale = unsigned_random_as_float(100) * 0.01f + 0.5f;
             scale_x = scale;
             scale_y = scale;
-            work_float_0 = unsigned_random_as_float(20) - 10.0f;
+            roll_0 = unsigned_random_as_float(20) - 10.0f;
         }
         if (sequence_index == 5 || sequence_index == 6) {
             float const scaled_y = unsigned_random_as_float(40) * 0.1f;
@@ -259,13 +259,13 @@ zero_scales_angle_and_positive_sequence:
         scale_x = 0.1f;
         flag_0 = 1;
         scale_y = 0.1f;
-        work_short_1 = 1500;
+        pace_1 = 1500;
         attack_state.remaining_hits = 1;
         if (spawn_params[SpawnParamVariant] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
         return;
     case ReimuObjectUnlistedSpell202:
-        work_short_1 = 1500;
+        pace_1 = 1500;
         flag_0 = 1;
         attack_state.remaining_hits = 1;
         scale_x = 0.1f;
@@ -328,7 +328,7 @@ zero_scales_angle_and_positive_sequence:
         case 0:
             work_float_0 = 0.2f;
             work_float_1 = 360.0f;
-            work_float_2 = 10.0f;
+            spread_2 = 10.0f;
             break;
         case 2:
             rotation_z = unsigned_random_as_float(360);

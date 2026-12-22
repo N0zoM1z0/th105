@@ -135,8 +135,8 @@ void YoumuObject::update_action()
   }
   if(sequence_index==2) {
    angle_0+=5.0; if(angle_0>90.0f) angle_0=90;
-   work_float_1-=AS_DOUBLE(0.005f);
-   scale_y=scale_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_0)+work_float_1);
+   growth_1-=AS_DOUBLE(0.005f);
+   scale_y=scale_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_0)+growth_1);
    if(sequence_time>=18) { if(color_alpha>=15) { color_green-=15; color_alpha-=15; color_red-=15; } else RETIRE(); }
    else { if(emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,0,3)) RETIRE(); }
    if (sequence_time == 18) {
@@ -684,7 +684,7 @@ void YoumuObject::update_action()
        attack_state.health = 0;
        owner_character->phantom_command = Youmu::PHANTOM_NO_COMMAND;
        select_sequence(10);
-       work_float_0 = 0;
+       angle_0 = 0;
        degrees_0 = 0;
        owner_character->dispatch_character_wave_handle(1);
        return;
@@ -855,8 +855,8 @@ void YoumuObject::update_action()
     if(owner_character->skill_levels[YoumuLevelKushibiHanshin]<=1) limit=2;
     if(owner_character->skill_levels[YoumuLevelKushibiHanshin]>=4) limit=4;
     if(degrees_0<=limit && sequence_time%7==0) {
-     payload[0]=30.0-work_float_0; payload[1]=15; payload[2]=0; SPAWN(YoumuObjectPhantomChildD,1,3);
-     ++degrees_0; work_float_0+=10.0; owner_character->dispatch_character_wave_handle(0);
+     payload[0]=30.0-angle_0; payload[1]=15; payload[2]=0; SPAWN(YoumuObjectPhantomChildD,1,3);
+     ++degrees_0; angle_0+=10.0; owner_character->dispatch_character_wave_handle(0);
     }
    }
    if ((owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) ||
@@ -1095,11 +1095,11 @@ void YoumuObject::update_action()
    scale_y=scale_x=static_cast<float>(scale_x+AS_DOUBLE(0.2f));
    if(frame_index>=1) { if(color_alpha>=15) color_alpha-=15; else RETIRE(); } break;
   case 1:
-   velocity_y-=AS_DOUBLE(0.1f); velocity_x*=AS_DOUBLE(0.98f); rotation_z+=work_float_0; work_float_0*=AS_DOUBLE(0.98f);
+   velocity_y-=AS_DOUBLE(0.1f); velocity_x*=AS_DOUBLE(0.98f); rotation_z+=spin_0; spin_0*=AS_DOUBLE(0.98f);
    scale_y=scale_x=static_cast<float>(scale_x+AS_DOUBLE(0.001f));
    if(sequence_time>=120 || attack_state.remaining_hits<=0) { if(color_alpha>=5) color_alpha-=5; else RETIRE(); } STEP(); break;
   case 2:
-   scale_y+=work_float_0; work_float_0*=AS_DOUBLE(0.95f); scale_x*=AS_DOUBLE(0.98f);
+   scale_y+=spin_0; spin_0*=AS_DOUBLE(0.95f); scale_x*=AS_DOUBLE(0.98f);
    if(sequence_time>=5) { if(color_alpha>=5) color_alpha-=5; else RETIRE(); } break;
   case 3:
    scale_x+=spawn_params[SpawnParamSpeed]; spawn_params[SpawnParamSpeed]*=AS_DOUBLE(0.95f); scale_y*=AS_DOUBLE(0.99f);
@@ -1111,9 +1111,9 @@ void YoumuObject::update_action()
    if(owner_character->attack_state.health<=0) RETIRE();
    if(sequence_time%4==0) {
     payload[0]=10.0-random_float(45); payload[1]=0; payload[2]=2;
-    work_float_0=static_cast<float>(position_y+20.0-random_float(40));
-    SPAWN_AT(YoumuStoryObjectSoumokuJoubutsuZan, static_cast<float>(random_float(100) + position_x - 50.0), work_float_0,
-             static_cast<signed char>(2 * (work_float_0 <= position_y) - 1), 3);
+    spin_0=static_cast<float>(position_y+20.0-random_float(40));
+    SPAWN_AT(YoumuStoryObjectSoumokuJoubutsuZan, static_cast<float>(random_float(100) + position_x - 50.0), spin_0,
+             static_cast<signed char>(2 * (spin_0 <= position_y) - 1), 3);
    }
    if(sequence_time%5==0) {
     payload[0]=0; payload[1]=0; payload[2]=4; SPAWN(YoumuStoryObjectSoumokuJoubutsuZan,1,3); payload[2]=0;
@@ -1160,9 +1160,9 @@ void YoumuObject::update_action()
   case 10:
    velocity_y-=AS_DOUBLE(0.4f); if(velocity_y<-3.0f) velocity_y=-3;
    velocity_x*=AS_DOUBLE(0.99f);
-   if(work_float_0>0.0f && work_float_0<0.5f) work_float_0=0.5f;
-   if(work_float_0<0.0f && work_float_0>-0.5f) work_float_0=-0.5f;
-   rotation_z+=work_float_0; work_float_0*=AS_DOUBLE(0.98f);
+   if(spin_0>0.0f && spin_0<0.5f) spin_0=0.5f;
+   if(spin_0<0.0f && spin_0>-0.5f) spin_0=-0.5f;
+   rotation_z+=spin_0; spin_0*=AS_DOUBLE(0.98f);
    if (sequence_time >= 300 || attack_state.remaining_hits <= 0 ||
        owner_character->attack_state.health <= 0) {
        attack_state.remaining_hits = 0;

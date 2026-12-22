@@ -1168,13 +1168,13 @@ case FighterShotB:{
   if (!frame_timer && frame_index == 4) {
       charge_card_gauge(10);
       AIM_SHORT();
-      if (work_short_2 < -10)
-          work_short_2 = -10;
-      if (work_short_2 > 10)
-          work_short_2 = 10;
+      if (tilt_2 < -10)
+          tilt_2 = -10;
+      if (tilt_2 > 10)
+          tilt_2 = 10;
       consume_spirit(200, 45);
       attack_state.collision_result = th105::CollisionHitConfirm;
-      float packet[3] = {static_cast<float>(work_short_2), 20.0f, 0.0f};
+      float packet[3] = {static_cast<float>(tilt_2), 20.0f, 0.0f};
       spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x, position_y + 126.0, facing, 1,
                                      packet, 3);
       dispatch_character_wave_handle(0);
@@ -1183,21 +1183,21 @@ case FighterShotB:{
  if (FRAME(1, 2)) {
      charge_card_gauge(30);
      AIM_SHORT();
-     if (work_short_2 < -10)
-         work_short_2 = -10;
-     if (work_short_2 > 10)
-         work_short_2 = 10;
+     if (tilt_2 < -10)
+         tilt_2 = -10;
+     if (tilt_2 > 10)
+         tilt_2 = 10;
      consume_spirit(200, 45);
      attack_state.collision_result = th105::CollisionHitConfirm;
-     float packet[3] = {static_cast<float>(work_short_2), 20.0f, 0.0f};
+     float packet[3] = {static_cast<float>(tilt_2), 20.0f, 0.0f};
      spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x, position_y + 126.0, facing, 1,
                                     packet, 3);
-     packet[0] = work_short_2 + 15.0;
+     packet[0] = tilt_2 + 15.0;
      packet[1] = 20.0f;
      packet[2] = 0.0f;
      spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x, position_y + 126.0, facing, 1,
                                     packet, 3);
-     packet[0] = work_short_2 - 15.0;
+     packet[0] = tilt_2 - 15.0;
      packet[1] = 20.0f;
      packet[2] = 0.0f;
      spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x, position_y + 126.0, facing, 1,
@@ -1225,14 +1225,14 @@ case FighterShot6B:{
      }
   if (!frame_timer && frame_index == 4) {
       AIM_SHORT();
-      if (work_short_2 < -60)
-          work_short_2 = -60;
-      if (work_short_2 > -30)
-          work_short_2 = -30;
+      if (tilt_2 < -60)
+          tilt_2 = -60;
+      if (tilt_2 > -30)
+          tilt_2 = -30;
       consume_spirit(200, 45);
       attack_state.collision_result = th105::CollisionHitConfirm;
       charge_card_gauge(10);
-      float packet[3] = {static_cast<float>(work_short_2), 20.0f, 0.0f};
+      float packet[3] = {static_cast<float>(tilt_2), 20.0f, 0.0f};
       spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x, position_y + 126.0, facing, 1,
                                      packet, 3);
       dispatch_character_wave_handle(0);
@@ -1240,22 +1240,22 @@ case FighterShot6B:{
  }
  if (FRAME(1, 2)) {
      AIM_SHORT();
-     if (work_short_2 > -30)
-         work_short_2 = -30;
-     if (work_short_2 < -60)
-         work_short_2 = -60;
+     if (tilt_2 > -30)
+         tilt_2 = -30;
+     if (tilt_2 < -60)
+         tilt_2 = -60;
      consume_spirit(200, 45);
      attack_state.collision_result = th105::CollisionHitConfirm;
      charge_card_gauge(30);
-     float packet[3] = {static_cast<float>(work_short_2), 20.0f, 0.0f};
+     float packet[3] = {static_cast<float>(tilt_2), 20.0f, 0.0f};
      spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x, position_y + 126.0, facing, 1,
                                     packet, 3);
-     packet[0] = work_short_2 + 15.0;
+     packet[0] = tilt_2 + 15.0;
      packet[1] = 20.0f;
      packet[2] = 0.0f;
      spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x, position_y + 126.0, facing, 1,
                                     packet, 3);
-     packet[0] = work_short_2 - 15.0;
+     packet[0] = tilt_2 - 15.0;
      packet[1] = 20.0f;
      packet[2] = 0.0f;
      spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x, position_y + 126.0, facing, 1,
@@ -1300,14 +1300,14 @@ case FighterAirShotB:{
      }
      if (!frame_timer && frame_index == 4) {
          AIM_SHORT();
-         if (work_short_2 < -10)
-             work_short_2 = -10;
-         if (work_short_2 > 10)
-             work_short_2 = 10;
+         if (tilt_2 < -10)
+             tilt_2 = -10;
+         if (tilt_2 > 10)
+             tilt_2 = 10;
          consume_spirit(200, 45);
          attack_state.collision_result = th105::CollisionHitConfirm;
          charge_card_gauge(10);
-         float packet[3] = {static_cast<float>(work_short_2), 20.0f, 0.0f};
+         float packet[3] = {static_cast<float>(tilt_2), 20.0f, 0.0f};
          spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x, position_y + 126.0, facing,
                                         1, packet, 3);
          dispatch_character_wave_handle(0);
@@ -1315,22 +1315,22 @@ case FighterAirShotB:{
  }
  if (FRAME(1, 2)) {
      AIM_SHORT();
-     if (work_short_2 < -10)
-         work_short_2 = -10;
-     if (work_short_2 > 10)
-         work_short_2 = 10;
+     if (tilt_2 < -10)
+         tilt_2 = -10;
+     if (tilt_2 > 10)
+         tilt_2 = 10;
      consume_spirit(200, 45);
      attack_state.collision_result = th105::CollisionHitConfirm;
      charge_card_gauge(30);
-     float packet[3] = {static_cast<float>(work_short_2), 20.0f, 0.0f};
+     float packet[3] = {static_cast<float>(tilt_2), 20.0f, 0.0f};
      spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x, position_y + 126.0, facing, 1,
                                     packet, 3);
-     packet[0] = work_short_2 + 15.0;
+     packet[0] = tilt_2 + 15.0;
      packet[1] = 20.0f;
      packet[2] = 0.0f;
      spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x, position_y + 126.0, facing, 1,
                                     packet, 3);
-     packet[0] = work_short_2 - 15.0;
+     packet[0] = tilt_2 - 15.0;
      packet[1] = 20.0f;
      packet[2] = 0.0f;
      spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x, position_y + 126.0, facing, 1,
@@ -1360,14 +1360,14 @@ case FighterAirShot2B:{
      }
      if (!frame_timer && frame_index == 4) {
          AIM_SHORT();
-         if (work_short_2 < 20)
-             work_short_2 = 20;
-         if (work_short_2 > 40)
-             work_short_2 = 40;
+         if (tilt_2 < 20)
+             tilt_2 = 20;
+         if (tilt_2 > 40)
+             tilt_2 = 40;
          consume_spirit(200, 45);
          attack_state.collision_result = th105::CollisionHitConfirm;
          charge_card_gauge(10);
-         float packet[3] = {static_cast<float>(work_short_2), 20.0f, 0.0f};
+         float packet[3] = {static_cast<float>(tilt_2), 20.0f, 0.0f};
          spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x, position_y + 126.0, facing,
                                         1, packet, 3);
          dispatch_character_wave_handle(0);
@@ -1375,22 +1375,22 @@ case FighterAirShot2B:{
  }
  if (FRAME(1, 2)) {
      AIM_SHORT();
-     if (work_short_2 < 20)
-         work_short_2 = 20;
-     if (work_short_2 > 40)
-         work_short_2 = 40;
+     if (tilt_2 < 20)
+         tilt_2 = 20;
+     if (tilt_2 > 40)
+         tilt_2 = 40;
      consume_spirit(200, 45);
      attack_state.collision_result = th105::CollisionHitConfirm;
      charge_card_gauge(30);
-     float packet[3] = {static_cast<float>(work_short_2), 20.0f, 0.0f};
+     float packet[3] = {static_cast<float>(tilt_2), 20.0f, 0.0f};
      spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x, position_y + 126.0, facing, 1,
                                     packet, 3);
-     packet[0] = work_short_2 + 15.0;
+     packet[0] = tilt_2 + 15.0;
      packet[1] = 20.0f;
      packet[2] = 0.0f;
      spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x, position_y + 126.0, facing, 1,
                                     packet, 3);
-     packet[0] = work_short_2 - 15.0;
+     packet[0] = tilt_2 - 15.0;
      packet[1] = 20.0f;
      packet[2] = 0.0f;
      spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x, position_y + 126.0, facing, 1,
@@ -1453,10 +1453,10 @@ case FighterShotC:{
      attack_state.collision_result = th105::CollisionHitConfirm;
      charge_card_gauge(50);
      AIM_SHORT();
-     if (work_short_2 < -10)
-         work_short_2 = -10;
-     if (work_short_2 > 10)
-         work_short_2 = 10;
+     if (tilt_2 < -10)
+         tilt_2 = -10;
+     if (tilt_2 > 10)
+         tilt_2 = 10;
      dispatch_character_wave_handle(2);
      float packet[3] = {50.0f, -4.0f, 0.0f};
      spawn_owned_object_via_manager(AyaObjectShotC, 116 * facing + position_x, position_y + 105.0, facing, 1,
@@ -1530,10 +1530,10 @@ case FighterShot2C:{
      attack_state.collision_result = th105::CollisionHitConfirm;
      charge_card_gauge(50);
      AIM_SHORT();
-     if (work_short_2 < -10)
-         work_short_2 = -10;
-     if (work_short_2 > 10)
-         work_short_2 = 10;
+     if (tilt_2 < -10)
+         tilt_2 = -10;
+     if (tilt_2 > 10)
+         tilt_2 = 10;
      dispatch_character_wave_handle(2);
      float packet[3] = {50.0f, -4.0f, 0.0f};
      spawn_owned_object_via_manager(AyaObjectShotC, 116 * facing + position_x, position_y + 105.0, facing, 1,
@@ -1583,10 +1583,10 @@ case FighterAirShotC:{
      attack_state.collision_result = th105::CollisionHitConfirm;
      charge_card_gauge(50);
      AIM_SHORT();
-     if (work_short_2 < -10)
-         work_short_2 = -10;
-     if (work_short_2 > 10)
-         work_short_2 = 10;
+     if (tilt_2 < -10)
+         tilt_2 = -10;
+     if (tilt_2 > 10)
+         tilt_2 = 10;
      dispatch_character_wave_handle(2);
      float packet[3] = {50.0f, -4.0f, 0.0f};
      spawn_owned_object_via_manager(AyaObjectShotC, 116 * facing + position_x, position_y + 105.0, facing, 1,
@@ -1664,10 +1664,10 @@ case FighterAirShot2C:{
      attack_state.collision_result = th105::CollisionHitConfirm;
      charge_card_gauge(50);
      AIM_SHORT();
-     if (work_short_2 < -10)
-         work_short_2 = -10;
-     if (work_short_2 > 10)
-         work_short_2 = 10;
+     if (tilt_2 < -10)
+         tilt_2 = -10;
+     if (tilt_2 > 10)
+         tilt_2 = 10;
      dispatch_character_wave_handle(2);
      float packet[3] = {50.0f, -4.0f, 0.0f};
      spawn_owned_object_via_manager(AyaObjectShotC, 116 * facing + position_x, position_y + 105.0, facing, 1,
@@ -3295,16 +3295,16 @@ case AyaSpellGensouFuubi:{
      }
  }
  if(sequence_index==6){
-  if(work_float_0==0.0&&input_horizontal){work_float_0=static_cast<float>(input_horizontal);velocity_y+=1.0;}
-  if(work_float_0>0.0&&input_horizontal<0){work_float_0=static_cast<float>(input_horizontal);velocity_y+=1.0;}
-  if(work_float_0<0.0&&input_horizontal>0){work_float_0=static_cast<float>(input_horizontal);velocity_y+=1.0;}
+  if(steer_0==0.0&&input_horizontal){steer_0=static_cast<float>(input_horizontal);velocity_y+=1.0;}
+  if(steer_0>0.0&&input_horizontal<0){steer_0=static_cast<float>(input_horizontal);velocity_y+=1.0;}
+  if(steer_0<0.0&&input_horizontal>0){steer_0=static_cast<float>(input_horizontal);velocity_y+=1.0;}
   if(velocity_y>15.0)velocity_y=15.0;velocity_y-=static_cast<double>(0.1f);if(velocity_x<-6.0)velocity_x=-6.0;
   if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending()))velocity_y=0.0;
   force_camera_center_x(1, attack_state.opponent->position_x);
   force_camera_center_y(1, position_y);
   position_x = attack_state.opponent->position_x;
   float packet[3];
-  if(--work_short_0<=0){
+  if(--delay_0<=0){
    if(!count_1&&attack_state.opponent->position_x<640.0)count_1=1;
    if(position_y<960.0){
     dispatch_character_wave_handle(22);
@@ -3318,9 +3318,9 @@ case AyaSpellGensouFuubi:{
                                                           selector_random_roll(400)))),
             -1, 1, packet, 3);
         ++count_1;
-        work_short_0 = static_cast<short>(30 - count_1);
-        if (work_short_0 < 15)
-            work_short_0 = 15;
+        delay_0 = static_cast<short>(30 - count_1);
+        if (delay_0 < 15)
+            delay_0 = 15;
     } else {
         packet[0] = 0.0f;
         packet[1] = 120.0f;
@@ -3331,13 +3331,13 @@ case AyaSpellGensouFuubi:{
                                                           selector_random_roll(400)))),
             1, 1, packet, 3);
         ++count_1;
-        work_short_0 = static_cast<short>(30 - count_1);
-        if (work_short_0 < 10)
-            work_short_0 = 10;
+        delay_0 = static_cast<short>(30 - count_1);
+        if (delay_0 < 10)
+            delay_0 = 10;
     }
    }
   }
-  if(sequence_time>=20&&--work_short_2<=0&&position_y<960.0){
+  if(sequence_time>=20&&--delay_2<=0&&position_y<960.0){
       if (!(count_3 % 2)) {
           packet[0] = 4.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(8)));
           packet[1] = count_3 + 120.0;
@@ -3355,7 +3355,7 @@ case AyaSpellGensouFuubi:{
               static_cast<float>(static_cast<unsigned>(selector_random_roll(200))) + position_y, 1,
               1, packet, 3);
       }
-   ++count_3;work_short_2=static_cast<short>(25-count_3);if(work_short_2<10)work_short_2=10;
+   ++count_3;delay_2=static_cast<short>(25-count_3);if(delay_2<10)delay_2=10;
   }
   if(sequence_time>=100&&!(sequence_time%14)&&position_y<960.0){
       if (!(count_4 % 2)) {
@@ -3923,10 +3923,10 @@ case AyaToriiTsumujiPattern: {
     ADVANCE_TO(FighterStoryIdle);
     if (!sequence_index) {
         if (frame_index <= 4 && !(sequence_time % 3)) {
-            work_float_0 -= 16.0;
-            if (work_float_0 <= -180.0)
-                work_float_0 += 360.0;
-            float packet[3] = {work_float_0, 15.0f, 1.0f};
+            angle_0 -= 16.0;
+            if (angle_0 <= -180.0)
+                angle_0 += 360.0;
+            float packet[3] = {angle_0, 15.0f, 1.0f};
             if (packet[0] >= 0.0f && packet[0] <= 180.0f)
                 spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y, facing, 1,
                                                packet, 3);
@@ -3947,25 +3947,25 @@ case AyaToriiTsumujiPattern: {
 case AyaGensouFuubiPattern:{
  if(!sequence_index||sequence_index==5)resolve_stage_surface_landing_transition();
  if(sequence_index==1){
-  ++count_1;--work_short_2;
-  if(work_short_2<=0){
-   work_short_4-=5;if(work_short_4<10)work_short_4=10;work_short_2=work_short_4;
+  ++count_1;--delay_2;
+  if(delay_2<=0){
+   interval_4-=5;if(interval_4<10)interval_4=10;delay_2=interval_4;
    float packet[3];packet[1]=RANDOM_FLOAT(30)+60.0;if(packet[1]>=90.0)packet[1]=90.0f;packet[2]=1.0f;
-   dispatch_character_wave_handle(22);++work_short_3;
-   if(!(work_short_3%2)){JITTER_ANGLE(packet,0);ORBIT_SPAWN(packet,1680.0,100,50.0);}
+   dispatch_character_wave_handle(22);++phase_3;
+   if(!(phase_3%2)){JITTER_ANGLE(packet,0);ORBIT_SPAWN(packet,1680.0,100,50.0);}
    else{JITTER_ANGLE(packet,1);ORBIT_SPAWN(packet,1680.0,100,50.0);}
-   if(!(work_short_3%3)){
-    packet[1]=static_cast<double>(work_short_4)+static_cast<double>(work_short_4)+100.0;if(packet[1]>=100.0)packet[1]=100.0f;packet[2]=2.0f;
+   if(!(phase_3%3)){
+    packet[1]=static_cast<double>(interval_4)+static_cast<double>(interval_4)+100.0;if(packet[1]>=100.0)packet[1]=100.0f;packet[2]=2.0f;
     if(static_cast<unsigned>(selector_random_roll(100))<50){JITTER_ANGLE(packet,0);ORBIT_SPAWN(packet,1680.0,300,150.0);}
     else{JITTER_ANGLE(packet,1);ORBIT_SPAWN(packet,1680.0,300,150.0);}
    }
   }
-  if(!work_short_0){velocity_x=(640.0-position_x)*static_cast<double>(0.2f)*facing;velocity_y=(250.0-position_y)*static_cast<double>(0.2f);}
-  if(work_short_4==10){next_sequence_block();work_short_3=0;work_short_4=60;return;}
+  if(!flag_0){velocity_x=(640.0-position_x)*static_cast<double>(0.2f)*facing;velocity_y=(250.0-position_y)*static_cast<double>(0.2f);}
+  if(interval_4==10){next_sequence_block();phase_3=0;interval_4=60;return;}
  }
  if(sequence_index==2){
   if(!(count_1%60))attack_state.owner_fighter->dispatch_character_wave_handle(10);
-  ++count_1;--work_short_2;--work_short_3;
+  ++count_1;--delay_2;--phase_3;
   angle_0 = -atan2_degrees(
       attack_state.opponent->position_y - position_y,
       static_cast<float>((static_cast<double>(attack_state.opponent->position_x) - position_x) *
@@ -4028,17 +4028,17 @@ case AyaGensouFuubiPattern:{
       }
    break;
   }
-  if(work_short_2<=0){work_short_2=10;dispatch_character_wave_handle(22);float packet[3];packet[1]=RANDOM_FLOAT(30)+120.0;packet[2]=3.0f;
+  if(delay_2<=0){delay_2=10;dispatch_character_wave_handle(22);float packet[3];packet[1]=RANDOM_FLOAT(30)+120.0;packet[2]=3.0f;
    if(static_cast<unsigned>(selector_random_roll(100))<50){JITTER_ANGLE(packet,0);ORBIT_SPAWN(packet,1680.0,300,150.0);}
    else{JITTER_ANGLE(packet,1);ORBIT_SPAWN(packet,1680.0,300,150.0);}
   }
-  if (!work_short_3) {
-      work_short_4 -= 10;
-      if (work_short_4 < 5)
-          work_short_4 = 5;
-      work_short_3 = work_short_4;
+  if (!phase_3) {
+      interval_4 -= 10;
+      if (interval_4 < 5)
+          interval_4 = 5;
+      phase_3 = interval_4;
       float packet[3];
-      packet[1] = static_cast<double>(work_short_4) + static_cast<double>(work_short_4) + 100.0;
+      packet[1] = static_cast<double>(interval_4) + static_cast<double>(interval_4) + 100.0;
       if (packet[1] >= 180.0)
           packet[1] = 180.0f;
       packet[2] = 2.0f;
@@ -4053,9 +4053,9 @@ case AyaGensouFuubiPattern:{
  }
  ADVANCE_TO(FighterStand);
  if (ENTRY(1)) {
-     work_short_2 = 60;
-     work_short_3 = 60;
-     work_short_4 = 60;
+     delay_2 = 60;
+     phase_3 = 60;
+     interval_4 = 60;
      counter_1 = 0.0;
      float packet[3] = {0.0f, 0.0f, 0.0f};
      spawn_owned_object_via_manager(AyaStoryObjectGensouFuubi, position_x, position_y, facing, 1,

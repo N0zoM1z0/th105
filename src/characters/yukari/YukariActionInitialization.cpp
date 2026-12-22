@@ -20,15 +20,15 @@ void Yukari::finalize_action()
         return;
 
     case FighterAirHit:
-        work_short_0 = 0;
+        side_0 = 0;
         velocity_x = -attack_state.hit_velocity_x;
         velocity_y = attack_state.hit_velocity_y;
         acceleration_y = 0.8f;
         if (velocity_x>0.0f) {
-            work_short_0 = 1;
+            side_0 = 1;
         }
         if (velocity_x < 0.0f) {
-            work_short_0 = -1;
+            side_0 = -1;
         }
         rotation_z = 0;
         return;
@@ -272,7 +272,7 @@ void Yukari::finalize_action()
     case FighterShot2B:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_float_1 = 0;
+        counter_1 = 0;
         flag_0 = 0;
         count_1 = 0;
         work_short_3 = 0;
@@ -293,7 +293,7 @@ void Yukari::finalize_action()
         return;
 
     case FighterAirShot2B:
-        work_float_1 = 0;
+        counter_1 = 0;
         acceleration_y = 0;
         velocity_x *= 0.1f;
         velocity_y *= 0.1f;
@@ -527,7 +527,7 @@ void Yukari::finalize_action()
     case YukariSplitEverythingPatternA:
         zero_velocity_acceleration();
         work_short_0 = 0;
-        work_short_4 = 0;
+        flag_4 = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         return;

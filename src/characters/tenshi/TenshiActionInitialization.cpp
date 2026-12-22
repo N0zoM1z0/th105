@@ -119,7 +119,7 @@ void Tenshi::finalize_action()
         work_float_0 = 0;
         flag_0 = 0;
         work_short_1 = 0;
-        work_float_2 = 0;
+        aim_2 = 0;
         work_flag_0 = 1;
         return;
 
@@ -399,7 +399,7 @@ void Tenshi::finalize_action()
         policy_y = 25.0f;
         work_short_0 = 0;
         count_1 = 0;
-        work_short_2 = 0;
+        segment_2 = 0;
         count_3 = 0;
         Character *peer = attack_state.opponent;
         float distance = static_cast<float>((position_x-peer->position_x) / 45.0);
@@ -414,7 +414,7 @@ void Tenshi::finalize_action()
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         count_0 = 0;
-        work_float_0 = 0;
+        counter_0 = 0;
         return;
 
     case TenshiEarthCalmingStonePattern:
@@ -436,7 +436,7 @@ void Tenshi::finalize_action()
 
     case TenshiScarletWeatherRhapsodyTerrainStage: {
         float payload[3];
-        work_float_4 = 0;
+        remaining_4 = 0;
         payload[0] = 0;
         payload[1] = 0;
         payload[2] = 0;
@@ -457,7 +457,7 @@ void Tenshi::finalize_action()
         return;
 
     case TenshiStoryCameraRise:
-        work_short_0 = 0;
+        camera_y_0 = 0;
         return;
 
     case FighterStoryEntranceLeap:

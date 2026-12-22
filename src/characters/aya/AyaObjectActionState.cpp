@@ -430,18 +430,18 @@ void AyaObject::update_action()
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
-            work_short_0 += 10;
-            if (work_short_0 > 90)
-                work_short_0 = 90;
+            degrees_0 += 10;
+            if (degrees_0 > 90)
+                degrees_0 = 90;
             spawn_params[SpawnParamHeading] = static_cast<float>(spawn_params[SpawnParamHeading] + 5.0);
             work_float_2 = static_cast<float>(
-                lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_0))
+                lookup_orientation_sine_quantized_abs(static_cast<float>(degrees_0))
                 * spawn_params[SpawnParamSpeed]);
             position_x = static_cast<float>(
                 lookup_orientation_cosine_quantized_abs(static_cast<float>(
                     static_cast<double>(spawn_params[SpawnParamHeading])
                     * static_cast<signed char>(facing)))
-                * work_float_2 + work_float_0);
+                * work_float_2 + anchor_x_0);
             position_y = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(static_cast<float>(
                     static_cast<double>(spawn_params[SpawnParamHeading])
@@ -450,8 +450,8 @@ void AyaObject::update_action()
             rotation_z = static_cast<float>(
                 -spawn_params[SpawnParamHeading]
                 - 90 * static_cast<signed char>(facing));
-            work_float_0 = static_cast<float>(
-                static_cast<double>(work_float_0)
+            anchor_x_0 = static_cast<float>(
+                static_cast<double>(anchor_x_0)
                 + 8 * static_cast<signed char>(facing));
         } break; }
         if (position_x > 1580.0f
@@ -669,11 +669,11 @@ void AyaObject::update_action()
             rotation_z = static_cast<float>(
                 rotation_z + 30.0);
             scale = static_cast<float>(
-                scale_x + work_float_0);
+                scale_x + growth_0);
             scale_x = scale;
-            work_float_0 = static_cast<float>(work_float_0 - 0.05000000074505806);
-            if (work_float_0 < 0.0099999998f)
-                work_float_0 = 0.0099999998f;
+            growth_0 = static_cast<float>(growth_0 - 0.05000000074505806);
+            if (growth_0 < 0.0099999998f)
+                growth_0 = 0.0099999998f;
             unsigned char const current_alpha = color_alpha;
             scale_y = scale_x;
             if (current_alpha <= 15) {
@@ -731,10 +731,10 @@ void AyaObject::update_action()
     case AyaObjectTenguDownburst: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         if (sequence_index == 0) {
-            work_short_0 += 6;
-            if (work_short_0 >= 90) work_short_0 = 90;
-            work_float_0 = static_cast<float>(work_float_0 + 0.05000000074505806);
-            scale = static_cast<float>(lookup_orientation_sine(work_short_0) + 1.0 + work_float_0);
+            degrees_0 += 6;
+            if (degrees_0 >= 90) degrees_0 = 90;
+            growth_0 = static_cast<float>(growth_0 + 0.05000000074505806);
+            scale = static_cast<float>(lookup_orientation_sine(degrees_0) + 1.0 + growth_0);
             scale_x = scale;
             scale_y = scale;
         }
@@ -1154,11 +1154,11 @@ void AyaObject::update_action()
                 }
             }
             if (sequence_time < 240) {
-                work_float_1 = static_cast<float>(work_float_1 + 0.5);
-                if (work_float_1 > 7.0f) work_float_1 = 7.0f;
+                ramp_1 = static_cast<float>(ramp_1 + 0.5);
+                if (ramp_1 > 7.0f) ramp_1 = 7.0f;
             } else {
-                work_float_1 = static_cast<float>(work_float_1 - 0.5);
-                if (work_float_1 < 0.0f) work_float_1 = 0.0f;
+                ramp_1 = static_cast<float>(ramp_1 - 0.5);
+                if (ramp_1 < 0.0f) ramp_1 = 0.0f;
             }
             if (sequence_time == 240) { retire(); return; }
             if (attack_state.opponent->attack_state.health <= 0) { retire(); return; }
@@ -1166,10 +1166,10 @@ void AyaObject::update_action()
             if (owner->attack_state.health <= 0) { retire(); return; }
             if (facing == -1) {
                 owner->outgoing_push_x =
-                    static_cast<float>(static_cast<double>(owner->attack_state.opponent->facing) * (-work_float_1));
+                    static_cast<float>(static_cast<double>(owner->attack_state.opponent->facing) * (-ramp_1));
             } else {
                 owner->outgoing_push_x =
-                    static_cast<float>(static_cast<double>(owner->attack_state.opponent->facing) * work_float_1);
+                    static_cast<float>(static_cast<double>(owner->attack_state.opponent->facing) * ramp_1);
             }
         }
         if (sequence_index == 1) {
@@ -1709,9 +1709,9 @@ aya_story_sarutahiko_guidance_advance:
                 payload[0] = spawn_params[SpawnParamHeading]; payload[1] = 0.0f; payload[2] = 1.0f;
                 spawn_unparented_related_object(AyaStoryObjectHyouyouSen, position_x, position_y, facing, 1, payload, 3);
             }
-            spawn_params[SpawnParamHeading] = static_cast<float>(work_float_0 + work_float_1 - 90.0);
-            work_float_1 = static_cast<float>(work_float_1 - 2.0);
-            if (work_float_1 < 0.0f) work_float_1 = 0.0f;
+            spawn_params[SpawnParamHeading] = static_cast<float>(heading_0 + bend_1 - 90.0);
+            bend_1 = static_cast<float>(bend_1 - 2.0);
+            if (bend_1 < 0.0f) bend_1 = 0.0f;
             if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 5) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
@@ -1725,7 +1725,7 @@ aya_story_sarutahiko_guidance_advance:
             position_x +=
                 static_cast<float>(facing) * velocity_x;
             position_y += velocity_y;
-            if (work_float_1 == 0.0f && ++count_0 >= 300) {
+            if (bend_1 == 0.0f && ++count_0 >= 300) {
                 if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f || position_y < -160.0f) { retire(); return; }
             }
             break;
@@ -1776,9 +1776,9 @@ aya_story_sarutahiko_guidance_advance:
             if (facing == 1 && position_x >= 1240.0f) facing = -1;
             if (facing == -1 && position_x <= 40.0f) facing = 1;
             if (!(sequence_time % 3)) {
-                work_float_0 = static_cast<float>(work_float_0 - 16.0);
-                if (work_float_0 <= -180.0f) work_float_0 = static_cast<float>(work_float_0 + 360.0);
-                payload[0] = work_float_0; payload[1] = 15.0f; payload[2] = 1.0f;
+                angle_0 = static_cast<float>(angle_0 - 16.0);
+                if (angle_0 <= -180.0f) angle_0 = static_cast<float>(angle_0 + 360.0);
+                payload[0] = angle_0; payload[1] = 15.0f; payload[2] = 1.0f;
                 if (payload[0] >= 0.0f && payload[0] <= 180.0f)
                     spawn_unparented_related_object(AyaObjectTenguDownburst, position_x, position_y, facing, 1, payload, 3);
                 else

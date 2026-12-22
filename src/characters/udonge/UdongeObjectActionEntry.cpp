@@ -91,7 +91,7 @@ void UdongeObject::finalize_action()
         if (sequence_index == 1 || sequence_index == 10 || sequence_index == 12)
             scale_y = scale_x = 0.2f;
         if (sequence_index == 2)
-            work_float_0 = 0.4f;
+            rate_0 = 0.4f;
         if (sequence_index == 3) {
             ROUND_SCALE(100, 0.01f, 1.0);
         }
@@ -99,7 +99,7 @@ void UdongeObject::finalize_action()
             rotation_z = random_float(360);
             rotation_x = 30.0-random_float(60);
             rotation_y = 30.0-random_float(60);
-            work_float_0 = random_float(8) + 4.0;
+            rate_0 = random_float(8) + 4.0;
             float const product = random_float(8)*static_cast<double>(0.01f);
             growth_1 = product + static_cast<double>(0.04f);
             ROUND_SCALE(100, 0.01f, 1.0);
@@ -285,7 +285,7 @@ void UdongeObject::finalize_action()
         attack_state.skill_index = 3;
         rotation_z = spawn_params[SpawnParamHeading];
         acceleration_y = 0;
-        work_short_4 = owner_character->skill_levels[UdongeLevelDisbeliefAspect];
+        level_4 = owner_character->skill_levels[UdongeLevelDisbeliefAspect];
         SELECT();
         if (sequence_index == 2) {
             velocity_x = -4;

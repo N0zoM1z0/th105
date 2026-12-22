@@ -14,9 +14,9 @@ void Reimu::finalize_action()
  case FighterWalkForward:velocity_x=4.5f;return;
  case FighterWalkBackward:velocity_x=-4.5f;return;
  case FighterAirHit:
-  work_short_0=0;velocity_x=-attack_state.hit_velocity_x;velocity_y=attack_state.hit_velocity_y;acceleration_y=0.8f;
-  if(velocity_x>0.0f)work_short_0=1;
-  if(velocity_x<0.0f)work_short_0=-1;
+  side_0=0;velocity_x=-attack_state.hit_velocity_x;velocity_y=attack_state.hit_velocity_y;acceleration_y=0.8f;
+  if(velocity_x>0.0f)side_0=1;
+  if(velocity_x<0.0f)side_0=-1;
   rotation_z=0;return;
  case FighterAirHitLaunched:
   velocity_x=-attack_state.hit_velocity_x;velocity_y=attack_state.hit_velocity_y;acceleration_y=0.5f;
@@ -131,7 +131,7 @@ void Reimu::finalize_action()
  case FighterShot2B:
      attack_state.collision_result = 0;
      zero_velocity_acceleration();
-     work_short_4 = work_short_3 = work_short_1 = count_0 = 0;
+     flag_4 = work_short_3 = count_1 = count_0 = 0;
      orb_charge_locked = 1;
      return;
  case FighterAirShotB:
@@ -227,7 +227,7 @@ void Reimu::finalize_action()
      orb_charge_locked = 0;
      return;
  case ReimuSkillAkuuketsu + SkillStrong:
-  attack_state.skill_index=2;zero_velocity_acceleration();attack_state.remaining_hits=99;work_short_2=work_short_0=0;
+  attack_state.skill_index=2;zero_velocity_acceleration();attack_state.remaining_hits=99;timer_2=work_short_0=0;
   carry_dash_momentum=0;attack_state.collision_result=0;orb_charge_locked=0;return;
  case ReimuSkillFuumaAkuuketsu:case ReimuSkillFuumaAkuuketsu + SkillStrong:
      attack_state.skill_index = 6;
@@ -304,7 +304,7 @@ void Reimu::finalize_action()
   velocity_y=velocity_x=0;count_0=0;attack_state.collision_result=0;acceleration_y=0;orb_charge_locked=0;return;
  case FighterSpellActionFirst + 16:
      zero_velocity_acceleration();
-     work_float_0 = 0;
+     offset_0 = 0;
      attack_state.collision_result = 0;
      attack_state.remaining_hits = 5;
      carry_dash_momentum = 0;
@@ -327,7 +327,7 @@ void Reimu::finalize_action()
      return;
  case RELEASE_SEVEN_ORB_SPELL:
      work_short_2 = 0;
-     work_float_0 = 0;
+     angle_0 = 0;
      work_short_1 = work_short_0 = 0;
      attack_state.collision_result = th105::CollisionHitConfirm;
      zero_velocity_acceleration();

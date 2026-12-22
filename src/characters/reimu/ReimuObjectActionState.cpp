@@ -1115,9 +1115,9 @@ advance_and_retire_on_completion:
         }
             count_projectile_graze(0);
             if (attack_state.collision_result != 0) {
-                ++work_short_0;
-                if (work_short_0 >= 6) {
-                    work_short_0 = static_cast<short>(0);
+                ++phase_0;
+                if (phase_0 >= 6) {
+                    phase_0 = static_cast<short>(0);
                     attack_state.collision_result = 0;
                 }
             }
@@ -1142,7 +1142,7 @@ advance_and_retire_on_completion:
             scale_x = static_cast<float>(jitter + 1.0);
             scale_y = scale_x;
             if (sequence_time >= 40) {
-                work_short_0 = 1;
+                phase_0 = 1;
                 if (sequence_time >= 55) {
                     if (color_alpha < 20) {
                         --active;
@@ -1726,7 +1726,7 @@ advance_and_retire_on_completion:
             this->work_float_0 = static_cast<float>(this->work_float_0 + static_cast<double>(0.05f));
             if (this->work_float_0 >= 2.5f)
                 this->work_float_0 = 2.5f;
-            work_short_1 = static_cast<short>(work_short_1 + 15);
+            pace_1 = static_cast<short>(pace_1 + 15);
             scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
             scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
             if (scale_x > 1.0f) {
@@ -1735,17 +1735,17 @@ advance_and_retire_on_completion:
                 replace_secondary_animation(
                     993 - sequence_index, 40.0f, 15, 1, 2);
             }
-            set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(work_short_1 * static_cast<double>(0.01f)));
+            set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(pace_1 * static_cast<double>(0.01f)));
         }
         if (frame_index == 1) {
-            work_short_1 = static_cast<short>(work_short_1 + 75);
+            pace_1 = static_cast<short>(pace_1 + 75);
             turn_heading_toward_related(0.0f, 2.0f, 100.0f);
-            set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(work_short_1 * static_cast<double>(0.01f)));
+            set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(pace_1 * static_cast<double>(0.01f)));
         }
         if (frame_index == 2) {
             velocity_x = 0.0f;
             velocity_y = 0.0f;
-            work_short_1 = 0;
+            pace_1 = 0;
             scale_x = static_cast<float>(scale_x - static_cast<double>(0.2f));
             scale_y = static_cast<float>(scale_y - static_cast<double>(0.2f));
             color_alpha = static_cast<unsigned char>(color_alpha - 10);
@@ -1754,7 +1754,7 @@ advance_and_retire_on_completion:
                 return;
             }
         }
-        set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(work_short_1 * static_cast<double>(0.01f)));
+        set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(pace_1 * static_cast<double>(0.01f)));
         position_x += static_cast<float>(facing) * velocity_x;
         position_y += velocity_y;
         rotation_z = static_cast<float>(rotation_z + 10.0);
@@ -1790,8 +1790,8 @@ advance_and_retire_on_completion:
             }
             if (sequence_time > 60) {
                 attack_state.remaining_hits = 0;
-                work_short_2 = static_cast<short>(work_short_2 + 4);
-                if (work_short_2 > 90)
+                degrees_2 = static_cast<short>(degrees_2 + 4);
+                if (degrees_2 > 90)
                     {
             --active;
             return;
@@ -1916,9 +1916,9 @@ advance_and_retire_on_completion:
         }
         if (frame_index == 0) {
             turn_heading_toward_related(0.0f, 2.0f, 100.0f);
-            work_short_1 = static_cast<short>(work_short_1 - 50);
-            if (work_short_1 < 0) {
-                work_short_1 = 0;
+            pace_1 = static_cast<short>(pace_1 - 50);
+            if (pace_1 < 0) {
+                pace_1 = 0;
                 frame_index = 1;
                 frame_timer = 0;
                 scale_x = 1.5f;
@@ -1931,17 +1931,17 @@ advance_and_retire_on_completion:
                 scale_x = 1.5f;
                 scale_y = 1.5f;
             }
-            set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(work_short_1 * static_cast<double>(0.01f)));
+            set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(pace_1 * static_cast<double>(0.01f)));
         }
         if (frame_index == 1) {
             turn_heading_toward_related(0.0f, 4.5f, 100.0f);
-            work_short_1 = static_cast<short>(work_short_1 + 75);
-            set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(work_short_1 * static_cast<double>(0.01f)));
+            pace_1 = static_cast<short>(pace_1 + 75);
+            set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(pace_1 * static_cast<double>(0.01f)));
         }
         if (frame_index == 2) {
             velocity_x = 0.0f;
             velocity_y = 0.0f;
-            work_short_1 = 0;
+            pace_1 = 0;
             scale_x = static_cast<float>(scale_x - static_cast<double>(0.2f));
             scale_y = static_cast<float>(scale_y - static_cast<double>(0.2f));
             color_alpha = static_cast<unsigned char>(color_alpha - 10);
@@ -1950,7 +1950,7 @@ advance_and_retire_on_completion:
                 return;
             }
         }
-        set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(work_short_1 * static_cast<double>(0.01f)));
+        set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(pace_1 * static_cast<double>(0.01f)));
         position_x += static_cast<float>(facing) * velocity_x;
         position_y += velocity_y;
         rotation_z = static_cast<float>(rotation_z + 10.0);
@@ -2000,13 +2000,13 @@ advance_and_retire_on_completion:
         }
         if (frame_index < 2) {
             turn_heading_toward_related(0.0f, 0.25f, 50.0f);
-            work_short_1 = static_cast<short>(work_short_1 + 50);
-            set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(work_short_1 * static_cast<double>(0.01f) + 10.0));
+            pace_1 = static_cast<short>(pace_1 + 50);
+            set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(pace_1 * static_cast<double>(0.01f) + 10.0));
         }
         if (frame_index == 2) {
             velocity_x = 0.0f;
             velocity_y = 0.0f;
-            work_short_1 = 0;
+            pace_1 = 0;
             scale_x = static_cast<float>(scale_x - static_cast<double>(0.2f));
             scale_y = static_cast<float>(scale_y - static_cast<double>(0.2f));
             color_alpha = static_cast<unsigned char>(color_alpha - 10);
@@ -2015,7 +2015,7 @@ advance_and_retire_on_completion:
                 return;
             }
         }
-        set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(work_short_1 * static_cast<double>(0.01f)));
+        set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(pace_1 * static_cast<double>(0.01f)));
         position_x += static_cast<float>(facing) * velocity_x;
         position_y += velocity_y;
         rotation_z = static_cast<float>(rotation_z + 10.0);
@@ -2038,11 +2038,11 @@ advance_and_retire_on_completion:
         }
         if (attack_state.collision_result == th105::CollisionGrazed)
             attack_state.collision_result = 0;
-        work_short_3 = static_cast<short>(work_short_3 + 5);
-        if (work_short_3 > 90)
-            work_short_3 = 90;
-        scale_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_3)));
-        scale_x = static_cast<float>(4.0 - lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_3)) * 3.0);
+        degrees_3 = static_cast<short>(degrees_3 + 5);
+        if (degrees_3 > 90)
+            degrees_3 = 90;
+        scale_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(degrees_3)));
+        scale_x = static_cast<float>(4.0 - lookup_orientation_sine_quantized_abs(static_cast<float>(degrees_3)) * 3.0);
         if (state_0 == 0) {
             velocity_x = 1.5f;
             velocity_y = 0.0f;
@@ -2114,8 +2114,8 @@ advance_and_retire_on_completion:
             }
             if (sequence_time > 120) {
                 attack_state.remaining_hits = 0;
-                work_short_2 = static_cast<short>(work_short_2 + 4);
-                if (work_short_2 > 90)
+                degrees_2 = static_cast<short>(degrees_2 + 4);
+                if (degrees_2 > 90)
                     {
             --active;
             return;
@@ -3952,26 +3952,26 @@ advance_and_retire_on_completion:
                 }
             }
             if (state_0 == 1 && owner_character->work_short_4 == 3) {
-                if (work_short_1 > 0) {
-                    if (work_short_1 % 2 == 0) {
+                if (shake_1 > 0) {
+                    if (shake_1 % 2 == 0) {
                         float copied[3] = {this->work_float_1, 4.0f, 6.0f};
                         spawn_unparented_related_object(
                             ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(1);
-                        this->work_float_1 += work_short_1;
+                        this->work_float_1 += shake_1;
                     }
-                    work_short_1 = static_cast<short>(work_short_1 - 1);
+                    shake_1 = static_cast<short>(shake_1 - 1);
                 }
-                if (work_short_2 > 0) {
-                    if (work_short_2 % 2 == 1) {
+                if (shake_2 > 0) {
+                    if (shake_2 % 2 == 1) {
                         float copied[3] = {this->work_float_2, 4.0f, 7.0f};
                         spawn_unparented_related_object(
                             ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             copied, 3);
-                        this->work_float_2 -= work_short_2;
+                        this->work_float_2 -= shake_2;
                     }
-                    work_short_2 = static_cast<short>(work_short_2 - 1);
+                    shake_2 = static_cast<short>(shake_2 - 1);
                 }
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:
@@ -3998,8 +3998,8 @@ advance_and_retire_on_completion:
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     if (sequence_time % 150 == 0) {
-                        work_short_1 = 60;
-                        work_short_2 = 60;
+                        shake_1 = 60;
+                        shake_2 = 60;
                         this->work_float_1 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                         this->work_float_2 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                     }
@@ -4026,7 +4026,7 @@ advance_and_retire_on_completion:
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     if (sequence_time % 150 == 0) {
-                        work_short_1 = 60;
+                        shake_1 = 60;
                         this->work_float_1 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                     }
                     break;
@@ -4052,7 +4052,7 @@ advance_and_retire_on_completion:
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     if (sequence_time % 240 == 0) {
-                        work_short_1 = 60;
+                        shake_1 = 60;
                         this->work_float_1 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                     }
                     break;

@@ -176,10 +176,10 @@ void KomachiObject::finalize_action() {
         SELECT();
         if (sequence_index == 1) {
             attack_state.remaining_hits = 1;
-            work_float_0 = 1;
+            ease_0 = 1;
         }
         if (sequence_index == 4)
-            work_float_0 = 0.35f;
+            ease_0 = 0.35f;
         if (sequence_index == 2 || sequence_index == 3)
             scale_x = spawn_params[0];
         return;
@@ -240,7 +240,7 @@ void KomachiObject::finalize_action() {
         SELECT();
         if (sequence_index == 1) {
             rotation_z = random_float(360);
-            work_float_0 = 0.5f;
+            growth_0 = 0.5f;
             MOVE();
             float scale = static_cast<float>(random_float(10) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
@@ -273,7 +273,7 @@ void KomachiObject::finalize_action() {
         }
         if (sequence_index == 3) {
             rotation_z = random_float(360);
-            work_float_0 = 0.5f;
+            growth_0 = 0.5f;
             MOVE();
             float scale = static_cast<float>(random_float(10) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
@@ -282,7 +282,7 @@ void KomachiObject::finalize_action() {
     case KomachiObjectFushakuShinmyou:
         SELECT();
         if (sequence_index == 0 || sequence_index == 1) {
-            work_float_1 = 10;
+            speed_1 = 10;
             velocity_y = 10;
         }
         if (sequence_index == 2 || sequence_index == 3) {
@@ -323,7 +323,7 @@ void KomachiObject::finalize_action() {
             rotation_z = random_float(360);
         }
         if (sequence_index == 2)
-            work_float_0 = 1;
+            ease_0 = 1;
         if (sequence_index == 3) {
             float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
@@ -332,24 +332,24 @@ void KomachiObject::finalize_action() {
             spin_1 = static_cast<float>(random_float(8) - 4.0);
         }
         if (sequence_index == 4)
-            work_float_0 = 0.6f;
+            ease_0 = 0.6f;
         return;
     case KomachiObjectMugenNoHazama:
         SELECT();
         if (sequence_index == 1) {
             attack_state.remaining_hits = 1;
-            work_float_0 = 1;
+            ease_0 = 1;
         }
         if (sequence_index == 4)
-            work_float_0 = 0.5f;
+            ease_0 = 0.5f;
         return;
     case KomachiStoryObjectAwakenedJibakurei:
         SELECT();
         if (sequence_index == 0) {
             color_alpha = 0;
-            work_float_0 = static_cast<float>(random_float(20) * static_cast<double>(0.1f) + 2.0);
+            amplitude_0 = static_cast<float>(random_float(20) * static_cast<double>(0.1f) + 2.0);
             if (static_cast<unsigned>(selector_random_roll(100)) < 50)
-                work_float_0 = -work_float_0;
+                amplitude_0 = -amplitude_0;
         }
         if (sequence_index == 1)
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);
@@ -359,7 +359,7 @@ void KomachiObject::finalize_action() {
             rotation_z = spawn_params[SpawnParamHeading];
         if (sequence_index == 4) {
             attack_state.remaining_hits = 1;
-            work_float_0 = 1;
+            amplitude_0 = 1;
         }
         if (sequence_index == 5)
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);
@@ -367,11 +367,11 @@ void KomachiObject::finalize_action() {
     case KomachiStoryObjectSenbetsuScythe:
         SELECT();
         if (sequence_index == 1)
-            work_float_0 = 1;
+            ease_0 = 1;
         if (sequence_index == 2 || sequence_index == 3)
             scale_x = 2;
         if (sequence_index == 4)
-            work_float_0 = 0.6f;
+            ease_0 = 0.6f;
         if (sequence_index == 6) {
             float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);

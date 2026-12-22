@@ -350,7 +350,7 @@ void AliceObject::finalize_action()
         return;
 
     case AliceObjectSummonOrbitDoll:
-        work_float_1 = 20;
+        speed_1 = 20;
         attack_state.remaining_hits = 1;
         return;
 
@@ -497,8 +497,8 @@ void AliceObject::finalize_action()
 
     case AliceObjectLittleLegion: {
         float payload[4];
-        work_float_2 = 20;
-        work_float_3 = 100;
+        speed_2 = 20;
+        radius_3 = 100;
         SELECT();
         if (sequence_index == 0) {
             saved_x_0 = position_x;
@@ -572,7 +572,7 @@ void AliceObject::finalize_action()
 
     case AliceObjectDollsWar: {
         float payload[4];
-        work_float_2 = 30;
+        speed_2 = 30;
         SELECT();
         if (sequence_index == 0) {
             saved_x_0 = position_x;
@@ -628,7 +628,7 @@ void AliceObject::finalize_action()
         if (sequence_index == 7 && parent_object)
             AIM();
         if (sequence_index == 8) {
-            work_float_0 = (static_cast<int>(spawn_params[3])%2) * 4 - 2.0;
+            spin_0 = (static_cast<int>(spawn_params[3])%2) * 4 - 2.0;
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 0;
             scale_x = 4;

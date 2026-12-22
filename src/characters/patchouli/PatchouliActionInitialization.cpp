@@ -343,7 +343,7 @@ void Patchouli::finalize_action()
     case PatchouliSpellNoachianDeluge:
     case PatchouliSpellNoachianDeluge + SpellAirborne:
         work_short_0 = 0;
-        work_float_0 = 10.0f;
+        spread_0 = 10.0f;
         work_short_1 = 0;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -400,10 +400,10 @@ void Patchouli::finalize_action()
         emit_effect(CommonEffectCardUse, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         work_short_0 = 0;
         work_short_1 = 0;
-        work_short_4 = hand[0].record_id;
+        card_4 = hand[0].record_id;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
-        const int card = work_short_4;
+        const int card = card_4;
         switch (card) {
         case SKILL_CARD_FIRST_ID:
             if (++learned_skill_levels[PatchouliLevelSummerRed] == 0) {

@@ -85,7 +85,7 @@ void TenshiObject::finalize_action() {
         if (sequence_index == 4) {
             offset_0 = position_x - owner_character->position_x;
             offset_1 = position_y - owner_character->position_y;
-            work_short_4 = static_cast<unsigned>(selector_random_roll(100)) <= 50;
+            flag_4 = static_cast<unsigned>(selector_random_roll(100)) <= 50;
         }
         return;
     case TenshiObjectKongiNoKen:
@@ -169,7 +169,7 @@ void TenshiObject::finalize_action() {
         SELECT();
         if (sequence_index == Tenshi::ORBITER_ATTACHED) {
             color_alpha = 0;
-            work_float_0 = 0.25f;
+            factor_0 = 0.25f;
             attack_state.remaining_hits = 1;
             spin_1 = 100;
         }
@@ -211,7 +211,7 @@ void TenshiObject::finalize_action() {
         if (sequence_index == 3) {
             offset_0 = position_x - owner_character->position_x;
             offset_1 = position_y - owner_character->position_y;
-            work_float_2 = 5;
+            factor_2 = 5;
         }
         if (sequence_index == 5) {
             scale_x = 32;
@@ -466,7 +466,7 @@ void TenshiObject::finalize_action() {
         float payload[3];
         SELECT();
         if (sequence_index == 0) {
-            work_short_0 = static_cast<short>(static_cast<int>(spawn_params[SpawnParamHeading]));
+            pillar_0 = static_cast<short>(static_cast<int>(spawn_params[SpawnParamHeading]));
             offset_0 = 200;
             attack_state.remaining_hits = 1;
             replace_auxiliary_sprite(990);
@@ -479,7 +479,7 @@ void TenshiObject::finalize_action() {
         if (sequence_index == 1) {
             scale_x = 1.5f;
             scale_y = 1.5f;
-            work_short_0 = static_cast<short>(static_cast<int>(spawn_params[SpawnParamHeading]));
+            pillar_0 = static_cast<short>(static_cast<int>(spawn_params[SpawnParamHeading]));
             attack_state.remaining_hits = 1;
             set_velocity_polar(-90, spawn_params[SpawnParamSpeed]);
             replace_auxiliary_sprite(990);
@@ -501,7 +501,7 @@ void TenshiObject::finalize_action() {
         if (sequence_index == 8) {
             offset_0 = position_x - owner_character->position_x;
             offset_1 = position_y - owner_character->position_y;
-            work_short_4 = static_cast<unsigned>(selector_random_roll(100)) <= 50;
+            flag_4 = static_cast<unsigned>(selector_random_roll(100)) <= 50;
         }
         if (sequence_index == 9) {
             MOVE();
@@ -539,9 +539,9 @@ void TenshiObject::finalize_action() {
             ignores_time_stop = 1;
             color_alpha = 0;
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
             float scale = random_float(10) * static_cast<double>(0.1f);
             scale_y = scale_x = static_cast<float>(scale + 0.5);
             position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] * facing + owner_character->position_x;
@@ -563,7 +563,7 @@ void TenshiObject::finalize_action() {
             scale_x = 40;
             rotation_z = spawn_params[SpawnParamHeading];
             scale_y = 0;
-            work_float_0 = 1;
+            counter_0 = 1;
             payload[0] = spawn_params[SpawnParamHeading];
             payload[1] = 0;
             payload[2] = 6;
@@ -574,9 +574,9 @@ void TenshiObject::finalize_action() {
             scale_y = scale_x = static_cast<float>(scale + 0.5);
             rotation_z = random_float(360);
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                work_float_1 = 1;
+                spin_1 = 1;
             else
-                work_float_1 = -1;
+                spin_1 = -1;
         }
         if (sequence_index == 9) {
             rotation_z = spawn_params[SpawnParamHeading];

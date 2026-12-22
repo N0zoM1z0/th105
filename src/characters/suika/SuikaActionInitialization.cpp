@@ -166,7 +166,7 @@ void Suika::finalize_action()
         zero_velocity_acceleration();
         work_short_3 = 0;
         work_short_1 = 0;
-        work_short_0 = 0;
+        side_0 = 0;
         work_flag_0 = 1;
         return;
 
@@ -371,8 +371,8 @@ void Suika::finalize_action()
         return;
 
     case SuikaSpellMissingPower:
-        work_short_0 = 0;
-        work_float_0 = 1;
+        side_0 = 0;
+        ease_0 = 1;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         zero_velocity_acceleration();
@@ -404,11 +404,11 @@ void Suika::finalize_action()
     case SuikaSpellRinkaJutsu:
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
-        work_short_0 = 0;
+        side_0 = 0;
         return;
 
     case SuikaSpellOoeyamaMinagoroshi:
-        work_short_0 = 0;
+        side_0 = 0;
         work_short_1 = 0;
         attack_state.remaining_hits = 0;
         attack_state.collision_result = 0;
@@ -478,7 +478,7 @@ void Suika::finalize_action()
     case SuikaMouMouMeiMuPattern:
         velocity_0 = 0;
         count_0 = 0;
-        work_float_1 = 0;
+        ramp_1 = 0;
         work_short_1 = 0;
         count_2 = 0;
         velocity_3 = 0;
@@ -489,7 +489,7 @@ void Suika::finalize_action()
 
     case SuikaMillionOniFollowUp:
         zero_velocity_acceleration();
-        work_float_0 = 0;
+        ramp_0 = 0;
         attack_state.remaining_hits = 0;
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -498,7 +498,7 @@ void Suika::finalize_action()
         return;
 
     case FighterStoryEntranceLeap:
-        work_float_0 = 200.0f;
+        amplitude_0 = 200.0f;
         flag_2 = 0;
         dispatch_character_wave_handle(19);
         return;

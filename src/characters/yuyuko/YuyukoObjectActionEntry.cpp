@@ -151,7 +151,7 @@ void YuyukoObject::finalize_action() {
                     payload[2] = n;
                     SPAWN(YuyukoObjectKoushiNoRei, 1, 3);
                 }
-                work_short_4 = 3;
+                limit_4 = 3;
             } else if (owner_character->skill_levels[YuyukoLevelKoushiNoRei] <= 3) {
                 for (float n = 0; n < 4; n += 1.0) {
                     payload[0] = n * 15.0 - spawn_params[SpawnParamHeading];
@@ -159,7 +159,7 @@ void YuyukoObject::finalize_action() {
                     payload[2] = n;
                     SPAWN(YuyukoObjectKoushiNoRei, 1, 3);
                 }
-                work_short_4 = 4;
+                limit_4 = 4;
             } else {
                 for (float n = 0; n < 5; n += 1.0) {
                     payload[0] = n * 15.0 - spawn_params[SpawnParamHeading];
@@ -167,7 +167,7 @@ void YuyukoObject::finalize_action() {
                     payload[2] = static_cast<int>(n) % 4;
                     SPAWN(YuyukoObjectKoushiNoRei, 1, 3);
                 }
-                work_short_4 = 5;
+                limit_4 = 5;
             }
         }
         return;
@@ -241,8 +241,8 @@ void YuyukoObject::finalize_action() {
     case YuyukoObjectShikkaiHoukou:
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 3;
-        work_float_0 = owner_character->position_x + facing * 50;
-        work_float_1 = owner_character->position_y + 170.0;
+        anchor_x_0 = owner_character->position_x + facing * 50;
+        anchor_y_1 = owner_character->position_y + 170.0;
         factor_2 = 1;
         SELECT();
         if (sequence_index == 3)
@@ -254,7 +254,7 @@ void YuyukoObject::finalize_action() {
         if (sequence_index == 0)
             MOVE();
         if (sequence_index == 1) {
-            work_float_0 = 255;
+            counter_0 = 255;
             attack_state.remaining_hits = 1;
             MOVE();
         }
@@ -461,7 +461,7 @@ void YuyukoObject::finalize_action() {
             rate_0 = random_float(360);
             float const product = random_float(20) * static_cast<double>(0.1f);
             velocity_1 = product + 1.0;
-            work_float_2 = 200;
+            ease_2 = 200;
             if (static_cast<unsigned>(selector_random_roll(100)) < 50)
                 velocity_1 = velocity_1 * -1.0;
             color_alpha = 0;
@@ -568,8 +568,8 @@ void YuyukoObject::finalize_action() {
         }
         return;
     case YuyukoStoryObjectMeikaiMysterySpot:
-        work_float_0 = owner_character->position_x + facing * 50;
-        work_float_1 = owner_character->position_y + 170.0;
+        anchor_x_0 = owner_character->position_x + facing * 50;
+        anchor_y_1 = owner_character->position_y + 170.0;
         work_float_2 = 1;
         SELECT();
         if (sequence_index == 0)
@@ -626,10 +626,10 @@ void YuyukoObject::finalize_action() {
             scale_y = scale_x = 0.05f;
             center_x = 0;
             center_y = 100;
-            work_float_1 = work_float_0 = 1;
+            ease_1 = ease_0 = 1;
         }
         if (sequence_index == 1) {
-            work_float_0 = 0.4f;
+            ease_0 = 0.4f;
             center_x = 0;
             center_y = 100;
         }
@@ -637,7 +637,7 @@ void YuyukoObject::finalize_action() {
             SCALE(15, 0.1f, 0.5);
         }
         if (sequence_index == 4) {
-            work_float_0 = 0.6f;
+            ease_0 = 0.6f;
             rotation_z = random_float(360);
         }
         return;

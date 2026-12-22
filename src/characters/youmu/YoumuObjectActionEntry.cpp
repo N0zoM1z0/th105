@@ -426,12 +426,12 @@ void YoumuObject::finalize_action()
                 spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             unsigned int const decay_roll =
                 static_cast<unsigned int>(selector_random_roll(6));
-            work_float_0 = 3.0f - static_cast<float>(decay_roll);
+            spin_0 = 3.0f - static_cast<float>(decay_roll);
             attack_state.remaining_hits = 1;
         }
         if (sequence_index == 2) {
             rotation_z = spawn_params[SpawnParamHeading];
-            work_float_0 = 0.2f;
+            spin_0 = 0.2f;
             float const scaled_x = unsigned_random_as_float(15) * 0.1f;
             scale_x = scaled_x + 0.5f;
             float const scaled_y = unsigned_random_as_float(5) * 0.1f;
@@ -458,7 +458,7 @@ void YoumuObject::finalize_action()
                 spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             unsigned int const decay_roll =
                 static_cast<unsigned int>(selector_random_roll(10));
-            work_float_0 = 5.0f - static_cast<float>(decay_roll);
+            spin_0 = 5.0f - static_cast<float>(decay_roll);
             attack_state.remaining_hits = 1;
         }
         return;

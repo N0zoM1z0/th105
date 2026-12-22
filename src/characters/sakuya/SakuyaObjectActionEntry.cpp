@@ -98,7 +98,7 @@ void SakuyaObject::finalize_action()
         return;
     }
     case SakuyaObjectVanishingEverythingB:
-        work_float_0=1.0f; attack_state.skill_index=3; ignores_time_stop=1; select_requested_sequence(this);
+        fade_0=1.0f; attack_state.skill_index=3; ignores_time_stop=1; select_requested_sequence(this);
         if (sequence_index<=5) {
             rotation_z=random_float(90)-45.0;
             random_0=static_cast<short>(selector_random_roll(11));
@@ -115,8 +115,8 @@ void SakuyaObject::finalize_action()
         return;
     case SakuyaObjectPropellingSilver:
         rotation_x=0.0f; attack_state.skill_index=4; rotation_y=0.0f;
-        work_short_0=static_cast<short>(static_cast<int>(position_x));
-        work_short_1=static_cast<short>(static_cast<int>(position_y));
+        origin_x_0=static_cast<short>(static_cast<int>(position_x));
+        origin_y_1=static_cast<short>(static_cast<int>(position_y));
         attack_state.remaining_hits=1; attack_state.collision_result=0; rotation_z=spawn_params[SpawnParamHeading]; select_requested_sequence(this);
         if (sequence_index==2) work_float_0=0.5f;
         if (sequence_index==3) work_float_0=0.5f;
@@ -317,7 +317,7 @@ void SakuyaObject::finalize_action()
         float payload[4];
         rotation_z=spawn_params[SpawnParamHeading]; select_requested_sequence(this);
         if (sequence_index<=1) {
-            work_float_1=10.0f; spin_0=random_float(10)+20.0;
+            boost_1=10.0f; spin_0=random_float(10)+20.0;
             if (static_cast<unsigned>(selector_random_roll(100))<50) spin_0*=-1.0;
             attack_state.remaining_hits=1; ignores_time_stop=1;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -341,8 +341,8 @@ void SakuyaObject::finalize_action()
         float payload[4];
         rotation_z=spawn_params[SpawnParamHeading]; select_requested_sequence(this);
         if (sequence_index<=1) {
-            work_float_1=10.0f; work_float_0=random_float(10)+20.0;
-            if (static_cast<unsigned>(selector_random_roll(100))<50) work_float_0*=-1.0;
+            spread_1=10.0f; roll_0=random_float(10)+20.0;
+            if (static_cast<unsigned>(selector_random_roll(100))<50) roll_0*=-1.0;
             attack_state.remaining_hits=1; ignores_time_stop=1;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             payload[0]=spawn_params[SpawnParamHeading]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, Sakuya::TIME_STOP_KNIFE_RING, payload, 3);

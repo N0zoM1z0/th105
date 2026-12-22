@@ -1130,7 +1130,7 @@ void Udonge::update_action() {
             }
             if (!frame_timer && (frame_index == 3 || frame_index == 6 || frame_index == 9)) {
                 if (frame_index == 3) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
-                aim_to_peer(); if (work_float_2 < -20.0f) work_float_2 = -20.0f; if (work_float_2 > 20.0f) work_float_2 = 20.0f;
+                aim_to_peer(); if (aim_2 < -20.0f) aim_2 = -20.0f; if (aim_2 > 20.0f) aim_2 = 20.0f;
                 fan_shot_b(76, 106.0, true);
             }
         }
@@ -1138,7 +1138,7 @@ void Udonge::update_action() {
             (frame_index == 1 || frame_index == 4 || frame_index == 7 || frame_index == 10 ||
              frame_index == 13)) {
             if (frame_index == 1) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
-            aim_to_peer(); if (work_float_2 < -20.0f) work_float_2 = -20.0f; if (work_float_2 > 20.0f) work_float_2 = 20.0f;
+            aim_to_peer(); if (aim_2 < -20.0f) aim_2 = -20.0f; if (aim_2 > 20.0f) aim_2 = 20.0f;
             fan_shot_b(76, 106.0, true);
         }
         return;
@@ -1160,7 +1160,7 @@ void Udonge::update_action() {
             }
             if (!frame_timer && (frame_index == 3 || frame_index == 6 || frame_index == 9)) {
                 if (frame_index == 3) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
-                aim_to_peer(); if (work_float_2 < -60.0) work_float_2 = -60.0f; if (work_float_2 > -20.0f) work_float_2 = -20.0f;
+                aim_to_peer(); if (aim_2 < -60.0) aim_2 = -60.0f; if (aim_2 > -20.0f) aim_2 = -20.0f;
                 fan_shot_b(73, 138.0, true);
             }
         }
@@ -1168,7 +1168,7 @@ void Udonge::update_action() {
             (frame_index == 1 || frame_index == 4 || frame_index == 7 || frame_index == 10 ||
              frame_index == 13)) {
             if (frame_index == 1) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
-            aim_to_peer(); if (work_float_2 < -60.0) work_float_2 = -60.0f; if (work_float_2 > -20.0f) work_float_2 = -20.0f;
+            aim_to_peer(); if (aim_2 < -60.0) aim_2 = -60.0f; if (aim_2 > -20.0f) aim_2 = -20.0f;
             fan_shot_b(73, 138.0, true);
         }
         return;
@@ -1223,10 +1223,10 @@ void Udonge::update_action() {
             if (!frame_timer && (frame_index == 3 || frame_index == 6 || frame_index == 9)) {
                 if (frame_index == 3) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
                 aim_to_peer();
-                if (work_float_2 < -20.0f)
-                    work_float_2 = -20.0f;
-                if (work_float_2 > 20.0f)
-                    work_float_2 = 20.0f;
+                if (aim_2 < -20.0f)
+                    aim_2 = -20.0f;
+                if (aim_2 > 20.0f)
+                    aim_2 = 20.0f;
                 fan_shot_b(67, 130.0, true);
             }
             if (!frame_timer && frame_index == 12) acceleration_y = 0.6f;
@@ -1235,10 +1235,10 @@ void Udonge::update_action() {
             if (!frame_timer && (frame_index == 1 || frame_index == 4 || frame_index == 7 || frame_index == 10 || frame_index == 13)) {
                 if (frame_index == 1) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
                 aim_to_peer();
-                if (work_float_2 < -20.0f)
-                    work_float_2 = -20.0f;
-                if (work_float_2 > 20.0f)
-                    work_float_2 = 20.0f;
+                if (aim_2 < -20.0f)
+                    aim_2 = -20.0f;
+                if (aim_2 > 20.0f)
+                    aim_2 = 20.0f;
                 fan_shot_b(67, 130.0, true);
             }
             if (!frame_timer && frame_index == 15) acceleration_y = 0.6f;
@@ -1269,10 +1269,10 @@ void Udonge::update_action() {
             if (!frame_timer && (frame_index == 4 || frame_index == 7 || frame_index == 10)) {
                 if (frame_index == 4) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
                 aim_to_peer();
-                if (work_float_2 < 20.0f)
-                    work_float_2 = 20.0f;
-                if (work_float_2 > 60.0)
-                    work_float_2 = 60.0f;
+                if (aim_2 < 20.0f)
+                    aim_2 = 20.0f;
+                if (aim_2 > 60.0)
+                    aim_2 = 60.0f;
                 fan_shot_b(56, 100.0, true);
             }
             if (!frame_timer && frame_index == 12) acceleration_y = 0.6f;
@@ -1281,10 +1281,10 @@ void Udonge::update_action() {
             if (!frame_timer && (frame_index == 1 || frame_index == 4 || frame_index == 7 || frame_index == 10 || frame_index == 13)) {
                 if (frame_index == 1) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
                 aim_to_peer();
-                if (work_float_2 < 20.0f)
-                    work_float_2 = 20.0f;
-                if (work_float_2 > 60.0)
-                    work_float_2 = 60.0f;
+                if (aim_2 < 20.0f)
+                    aim_2 = 20.0f;
+                if (aim_2 > 60.0)
+                    aim_2 = 60.0f;
                 fan_shot_b(56, 100.0, true);
             }
             if (!frame_timer && frame_index == 15) acceleration_y = 0.6f;
@@ -1536,11 +1536,11 @@ void Udonge::update_action() {
             consume_spirit(200, 120);
             charge_card_gauge(50);
             aim_to_peer();
-            if (work_float_2 < -10.0f)
-                work_float_2 = -10.0f;
-            if (work_float_2 > 10.0f)
-                work_float_2 = 10.0f;
-            float p[3] = {work_float_2, 1.0f, 0.0f}; spawn_offset(UdongeObjectMindExplosion, 72, 95.0, p, 3);
+            if (aim_2 < -10.0f)
+                aim_2 = -10.0f;
+            if (aim_2 > 10.0f)
+                aim_2 = 10.0f;
+            float p[3] = {aim_2, 1.0f, 0.0f}; spawn_offset(UdongeObjectMindExplosion, 72, 95.0, p, 3);
             p[2] = 5.0f; spawn_offset(UdongeObjectMindExplosion, 72, 95.0, p, 3);
             dispatch_character_wave_handle(5);
         }
@@ -1557,11 +1557,11 @@ void Udonge::update_action() {
             consume_spirit(200, 120);
             charge_card_gauge(50);
             aim_to_peer();
-            if (work_float_2 < -50.0)
-                work_float_2 = -50.0f;
-            if (work_float_2 > -30.0)
-                work_float_2 = -30.0f;
-            float p[3] = {work_float_2, 1.0f, 0.0f}; spawn_offset(UdongeObjectMindExplosion, 68, 127.0, p, 3);
+            if (aim_2 < -50.0)
+                aim_2 = -50.0f;
+            if (aim_2 > -30.0)
+                aim_2 = -30.0f;
+            float p[3] = {aim_2, 1.0f, 0.0f}; spawn_offset(UdongeObjectMindExplosion, 68, 127.0, p, 3);
             p[2] = 5.0f; spawn_offset(UdongeObjectMindExplosion, 68, 127.0, p, 3);
             dispatch_character_wave_handle(5);
         }
@@ -1578,11 +1578,11 @@ void Udonge::update_action() {
             consume_spirit(200, 120);
             charge_card_gauge(50);
             aim_to_peer();
-            if (work_float_2 < -10.0f)
-                work_float_2 = -10.0f;
-            if (work_float_2 > 10.0f)
-                work_float_2 = 10.0f;
-            float p[3] = {work_float_2, 20.0f, 0.0f}; spawn_offset(UdongeObjectMindBending, 72, 95.0, p, 3);
+            if (aim_2 < -10.0f)
+                aim_2 = -10.0f;
+            if (aim_2 > 10.0f)
+                aim_2 = 10.0f;
+            float p[3] = {aim_2, 20.0f, 0.0f}; spawn_offset(UdongeObjectMindBending, 72, 95.0, p, 3);
             p[2] = 4.0f; spawn_offset(UdongeObjectMindBending, 72, 95.0, p, 3);
             dispatch_character_wave_handle(15);
         }
@@ -1599,11 +1599,11 @@ void Udonge::update_action() {
             consume_spirit(200, 120);
             charge_card_gauge(50);
             aim_to_peer();
-            if (work_float_2 < -50.0)
-                work_float_2 = -50.0f;
-            if (work_float_2 > -30.0)
-                work_float_2 = -30.0f;
-            float p[3] = {work_float_2, 20.0f, 0.0f}; spawn_offset(UdongeObjectMindBending, 68, 127.0, p, 3);
+            if (aim_2 < -50.0)
+                aim_2 = -50.0f;
+            if (aim_2 > -30.0)
+                aim_2 = -30.0f;
+            float p[3] = {aim_2, 20.0f, 0.0f}; spawn_offset(UdongeObjectMindBending, 68, 127.0, p, 3);
             p[2] = 4.0f;
             dispatch_character_wave_handle(15);
         }
@@ -1983,7 +1983,7 @@ void Udonge::update_action() {
         if (sequence_index == 6 && sequence_time >= 20) next_sequence_block();
         return;
     case UdongeSkillUnderSenseBreak:
-        resolve_stage_surface_landing_transition(); if (!input_b) work_flag_0 = 0; if (work_short_3 && !sequence_index) graze_time = 2;
+        resolve_stage_surface_landing_transition(); if (!input_b) work_flag_0 = 0; if (flag_3 && !sequence_index) graze_time = 2;
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index) {
             if (sequence_index != 1) return;
@@ -1997,7 +1997,7 @@ void Udonge::update_action() {
         if (sequence_index == 1 && sequence_time >= 25) next_sequence_block();
         return;
     case UdongeSkillUnderSenseBreak + SkillStrong:
-        resolve_stage_surface_landing_transition(); if (!input_b) work_flag_0 = 0; if (work_short_3 && !sequence_index) graze_time = 2;
+        resolve_stage_surface_landing_transition(); if (!input_b) work_flag_0 = 0; if (flag_3 && !sequence_index) graze_time = 2;
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index) {
             if (sequence_index != 1) return;
@@ -2053,24 +2053,24 @@ void Udonge::update_action() {
         if (sequence_index == 2) resolve_stage_surface_landing_transition();
         if (sequence_index == 1) {
             if (!count_0) {
-                work_float_0 = work_float_1 + work_float_0;
-                if (work_float_0 >= 200.0) {
-                    work_float_0 = 200.0f;
+                distance_0 = speed_1 + distance_0;
+                if (distance_0 >= 200.0) {
+                    distance_0 = 200.0f;
                     count_0 = 1;
                 }
             }
             if (count_0 >= 1 && count_0 < 20) {
-                work_float_0 += work_float_1;
-                work_float_1 = static_cast<float>(work_float_1 - 8.0);
-                if (work_float_1 < 1.0) {
-                    work_float_1 = 1.0f;
+                distance_0 += speed_1;
+                speed_1 = static_cast<float>(speed_1 - 8.0);
+                if (speed_1 < 1.0) {
+                    speed_1 = 1.0f;
                     ++count_0;
                 }
             }
             if (count_0 >= 20) {
-                work_float_0 = static_cast<float>(work_float_0 - 40.0);
-                if (work_float_0 < 0.0f) {
-                    work_float_0 = 0.0f;
+                distance_0 = static_cast<float>(distance_0 - 40.0);
+                if (distance_0 < 0.0f) {
+                    distance_0 = 0.0f;
                     next_sequence_block();
                     return;
                 }
@@ -2084,24 +2084,24 @@ void Udonge::update_action() {
         if (sequence_index == 2) resolve_stage_surface_landing_transition();
         if (sequence_index == 1) {
             if (!count_0) {
-                work_float_0 = work_float_1 + work_float_0;
-                if (work_float_0 >= 200.0) {
-                    work_float_0 = 200.0f;
+                distance_0 = speed_1 + distance_0;
+                if (distance_0 >= 200.0) {
+                    distance_0 = 200.0f;
                     count_0 = 1;
                 }
             }
             if (count_0 >= 1 && count_0 < 20) {
-                work_float_0 += work_float_1;
-                work_float_1 = static_cast<float>(work_float_1 - 8.0);
-                if (work_float_1 < 1.0) {
-                    work_float_1 = 1.0f;
+                distance_0 += speed_1;
+                speed_1 = static_cast<float>(speed_1 - 8.0);
+                if (speed_1 < 1.0) {
+                    speed_1 = 1.0f;
                     ++count_0;
                 }
             }
             if (count_0 >= 20) {
-                work_float_0 = static_cast<float>(work_float_0 - 40.0);
-                if (work_float_0 < 0.0f) {
-                    work_float_0 = 0.0f;
+                distance_0 = static_cast<float>(distance_0 - 40.0);
+                if (distance_0 < 0.0f) {
+                    distance_0 = 0.0f;
                     next_sequence_block();
                     return;
                 }
@@ -2123,24 +2123,24 @@ void Udonge::update_action() {
         }
         if (sequence_index == 1) {
             if (!count_0) {
-                work_float_0 = work_float_1 + work_float_0;
-                if (work_float_0 >= 200.0) {
-                    work_float_0 = 200.0f;
+                distance_0 = speed_1 + distance_0;
+                if (distance_0 >= 200.0) {
+                    distance_0 = 200.0f;
                     count_0 = 1;
                 }
             }
             if (count_0 >= 1 && count_0 < 20) {
-                work_float_0 += work_float_1;
-                work_float_1 = static_cast<float>(work_float_1 - 8.0);
-                if (work_float_1 < 1.0) {
-                    work_float_1 = 1.0f;
+                distance_0 += speed_1;
+                speed_1 = static_cast<float>(speed_1 - 8.0);
+                if (speed_1 < 1.0) {
+                    speed_1 = 1.0f;
                     ++count_0;
                 }
             }
             if (count_0 >= 20) {
-                work_float_0 = static_cast<float>(work_float_0 - 40.0);
-                if (work_float_0 < 0.0f) {
-                    work_float_0 = 0.0f;
+                distance_0 = static_cast<float>(distance_0 - 40.0);
+                if (distance_0 < 0.0f) {
+                    distance_0 = 0.0f;
                     next_sequence_block();
                     return;
                 }
@@ -2164,24 +2164,24 @@ void Udonge::update_action() {
         }
         if (sequence_index == 1) {
             if (!count_0) {
-                work_float_0 = work_float_1 + work_float_0;
-                if (work_float_0 >= 200.0) {
-                    work_float_0 = 200.0f;
+                distance_0 = speed_1 + distance_0;
+                if (distance_0 >= 200.0) {
+                    distance_0 = 200.0f;
                     count_0 = 1;
                 }
             }
             if (count_0 >= 1 && count_0 < 20) {
-                work_float_0 += work_float_1;
-                work_float_1 = static_cast<float>(work_float_1 - 8.0);
-                if (work_float_1 < 1.0) {
-                    work_float_1 = 1.0f;
+                distance_0 += speed_1;
+                speed_1 = static_cast<float>(speed_1 - 8.0);
+                if (speed_1 < 1.0) {
+                    speed_1 = 1.0f;
                     ++count_0;
                 }
             }
             if (count_0 >= 20) {
-                work_float_0 = static_cast<float>(work_float_0 - 40.0);
-                if (work_float_0 < 0.0f) {
-                    work_float_0 = 0.0f;
+                distance_0 = static_cast<float>(distance_0 - 40.0);
+                if (distance_0 < 0.0f) {
+                    distance_0 = 0.0f;
                     next_sequence_block();
                     return;
                 }
@@ -2337,7 +2337,7 @@ void Udonge::update_action() {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
-                work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
+                momentum_y_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
                 zero_velocity_acceleration();
                 position_y = 0.0f;
                 set_action(FighterGroundImpact);
@@ -2509,7 +2509,7 @@ void Udonge::update_action() {
         resolve_stage_surface_landing_transition(); if (advance_frame_and_dispatch()) set_action(FighterStoryIdle);
         if (!sequence_time && !frame_timer && !frame_index) {
             if (sequence_index != 1) return;
-            work_float_0 = 90.0f;
+            spread_0 = 90.0f;
             switch (g_battle_difficulty) {
             case DifficultyLunatic: count_0 = 8; break;
             case DifficultyHard: count_0 = 6; break;
@@ -2519,9 +2519,9 @@ void Udonge::update_action() {
         }
         if (sequence_index != 1) return;
         if (sequence_time % 12 == 0 && count_0 > 0) {
-            float p[3] = {work_float_0, 20.0f, 0.0f}; orbit_story_obsessioner(p);
-            p[0] = -work_float_0; p[1] = 20.0f; p[2] = 0.0f; orbit_story_obsessioner(p);
-            dispatch_character_wave_handle(5); --count_0; work_float_0 = static_cast<float>(work_float_0 + 10.0);
+            float p[3] = {spread_0, 20.0f, 0.0f}; orbit_story_obsessioner(p);
+            p[0] = -spread_0; p[1] = 20.0f; p[2] = 0.0f; orbit_story_obsessioner(p);
+            dispatch_character_wave_handle(5); --count_0; spread_0 = static_cast<float>(spread_0 + 10.0);
         }
         if (!count_0) { ++count_1; if (count_1 >= 90) next_sequence_block(); }
         return;
@@ -2591,27 +2591,27 @@ void Udonge::update_action() {
     case UdongeParallelCrossPattern:
         if (sequence_index == 1) {
             switch (g_battle_difficulty) {
-            case DifficultyLunatic: work_short_3 = 6; break;
-            case DifficultyHard: work_short_3 = 5; break;
-            case DifficultyNormal: work_short_3 = 4; break;
-            case DifficultyEasy: work_short_3 = 2; break;
+            case DifficultyLunatic: limit_3 = 6; break;
+            case DifficultyHard: limit_3 = 5; break;
+            case DifficultyNormal: limit_3 = 4; break;
+            case DifficultyEasy: limit_3 = 2; break;
             }
-            if (entry(1)) work_short_1 = static_cast<short>(static_cast<unsigned>(selector_random_roll(work_short_3)));
-            if (count_0 >= work_short_3) {
+            if (entry(1)) random_1 = static_cast<short>(static_cast<unsigned>(selector_random_roll(limit_3)));
+            if (count_0 >= limit_3) {
                 if (opacity < 30) {
                     next_sequence_block();
                     return;
                 }
                 opacity = static_cast<short>(opacity - 30);
             }
-            if (sequence_time % 15 == 0 && count_0 < work_short_3) {
+            if (sequence_time % 15 == 0 && count_0 < limit_3) {
                 dispatch_character_wave_handle(19);
                 float p[4]; p[0] = static_cast<float>(-45.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
                 p[1] = static_cast<float>(
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(5))) + 20.0);
                 p[2] = 1.0f;
                 p[3] = 0.0f;
-                if (work_short_1 == count_0) p[3] = 1.0f;
+                if (random_1 == count_0) p[3] = 1.0f;
                 if (count_0 % 2 == 0)
                     spawn_owned_object_via_manager(UdongeStoryObjectParallelCross, position_x, position_y, facing, 1,
                                                    p, 4);
@@ -2651,15 +2651,15 @@ void Udonge::update_action() {
         return;
     case FighterStoryEntrance:
         velocity_x = 3.0f;
-        if (work_short_0 < 252) work_short_0 = static_cast<short>(work_short_0 + 3); else work_short_0 = 255;
-        opacity = work_short_0;
+        if (opacity_0 < 252) opacity_0 = static_cast<short>(opacity_0 + 3); else opacity_0 = 255;
+        opacity = opacity_0;
         if (position_x >= 480.0) { position_x = 480.0f; opacity = 255; zero_velocity_acceleration(); set_action(FighterStand); return; }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         return;
     case FighterStoryAltEntrance:
         velocity_x = 3.0f;
-        if (work_short_0 < 252) work_short_0 = static_cast<short>(work_short_0 + 3); else work_short_0 = 255;
-        opacity = work_short_0;
+        if (opacity_0 < 252) opacity_0 = static_cast<short>(opacity_0 + 3); else opacity_0 = 255;
+        opacity = opacity_0;
         if (position_x <= 800.0) { position_x = 800.0f; opacity = 255; zero_velocity_acceleration(); set_action(FighterStoryIdle); return; }
         if (advance_frame_and_dispatch()) set_action(FighterStoryIdle);
         return;

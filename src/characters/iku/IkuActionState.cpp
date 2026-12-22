@@ -961,28 +961,28 @@ void Iku::update_action()
                 if ((input_d == 0 && count_3 > 10) || spirit <= 0) {
                     if (sequence_index == 1 || sequence_index == 2) { opening_face_and_select_exit(9); }
                     if (sequence_index == 3) {
-                        work_short_0 = frame_index;
+                        frame_0 = frame_index;
                         opening_face_and_select_exit_frame(9);
                     }
                     if (sequence_index == 4 || sequence_index == 5) { opening_face_and_select_exit(10); }
                     if (sequence_index == 6 || sequence_index == 7) { opening_face_and_select_exit(11); }
                     if (sequence_index == 8) {
-                        work_short_0 = frame_index;
+                        frame_0 = frame_index;
                         if (facing == 1) {
                             if (position_x > attack_state.opponent->position_x) {
                                 facing = -1;
                                 velocity_x = -velocity_x;
-                                select_sequence(11); set_sequence_frame(work_short_0); return;
+                                select_sequence(11); set_sequence_frame(frame_0); return;
                             } else {
-                                select_sequence(11); set_sequence_frame(work_short_0); return;
+                                select_sequence(11); set_sequence_frame(frame_0); return;
                             }
                         } else {
                             if (position_x < attack_state.opponent->position_x) {
                                 facing = reverse_facing();
                                 velocity_x = -velocity_x;
-                                select_sequence(11); set_sequence_frame(work_short_0); return;
+                                select_sequence(11); set_sequence_frame(frame_0); return;
                             } else {
-                                select_sequence(11); set_sequence_frame(work_short_0); return;
+                                select_sequence(11); set_sequence_frame(frame_0); return;
                             }
                         }
                     }
@@ -2222,9 +2222,9 @@ void Iku::update_action()
                 spawn_owned_object_via_manager(
                     IkuObjectRyuugyoWrath, position_x, static_cast<float>(position_y + 320.0), reverse_facing(), 1,
                     payload, 3);
-                dispatch_character_wave_handle(13); work_float_0 = static_cast<float>(random_roll(360));
+                dispatch_character_wave_handle(13); angle_0 = static_cast<float>(random_roll(360));
                 for (int angle = 0; angle < 360; angle += 45) {
-                    payload[0] = static_cast<float>(angle + 22.5 + work_float_0); payload[1] = 30.0f; payload[2] = 4.0f;
+                    payload[0] = static_cast<float>(angle + 22.5 + angle_0); payload[1] = 30.0f; payload[2] = 4.0f;
                     if (payload[0] >= 0.0f && payload[0] <= 180.0f)
                         spawn_owned_object_via_manager(IkuObjectRyuugyoWrath, position_x, position_y, facing, 1,
                                                        payload,
@@ -2262,9 +2262,9 @@ void Iku::update_action()
                 spawn_owned_object_via_manager(
                     IkuObjectRyuugyoWrath, position_x, static_cast<float>(position_y + 320.0), reverse_facing(), 1,
                     payload, 3);
-                dispatch_character_wave_handle(13); work_float_0 = static_cast<float>(random_roll(360));
+                dispatch_character_wave_handle(13); angle_0 = static_cast<float>(random_roll(360));
                 for (int angle = 0; angle < 360; angle += 45) {
-                    payload[0] = static_cast<float>(angle + 22.5 + work_float_0); payload[1] = 30.0f; payload[2] = 4.0f;
+                    payload[0] = static_cast<float>(angle + 22.5 + angle_0); payload[1] = 30.0f; payload[2] = 4.0f;
                     if (payload[0] >= 0.0f && payload[0] <= 180.0f)
                         spawn_owned_object_via_manager(IkuObjectRyuugyoWrath, position_x, position_y, facing, 1,
                                                        payload,
@@ -2878,9 +2878,9 @@ void Iku::update_action()
                     spawn_owned_object_via_manager(IkuObjectElekiRyuuguu, position_x, position_y,
                         reverse_facing(), 1, payload, 3);
                     dispatch_character_wave_handle(12);
-                    work_float_0 = static_cast<float>(random_roll(360));
+                    angle_0 = static_cast<float>(random_roll(360));
                     for (int angle = 0; angle < 360; angle += 45) {
-                        payload[0] = static_cast<float>(angle + 22.5 + work_float_0);
+                        payload[0] = static_cast<float>(angle + 22.5 + angle_0);
                         payload[1] = 40.0f;
                         payload[2] = 4.0f;
                         if (payload[0] >= 0.0f && payload[0] <= 180.0f)
@@ -3279,17 +3279,17 @@ void Iku::update_action()
             ++count_3;
             // The target multiplies by the double widening of 0.95f and
             // truncates before any float store: 20 becomes18, not19.
-            work_short_4 = static_cast<short>(work_short_4 * static_cast<double>(0.95f));
+            reach_4 = static_cast<short>(reach_4 * static_cast<double>(0.95f));
             if (count_3 <= 180) {
-                work_short_1 += 2;
+                degrees_1 += 2;
                 position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(
-                    static_cast<float>(work_short_1)) * 20.0 + static_cast<float>(work_short_4 + 100));
+                    static_cast<float>(degrees_1)) * 20.0 + static_cast<float>(reach_4 + 100));
             } else if (state_0 < 3) {
-                work_short_1 += 2;
+                degrees_1 += 2;
                 position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(
-                    static_cast<float>(work_short_1)) * 20.0 + 100.0);
+                    static_cast<float>(degrees_1)) * 20.0 + 100.0);
             } else {
-                work_short_1 += 2;
+                degrees_1 += 2;
                 float adjusted = static_cast<float>(position_y - 1.0);
                 position_y = adjusted;
                 if (adjusted <= stage_surface_height_at_x(this)) {
@@ -3367,12 +3367,12 @@ void Iku::update_action()
             force_camera_center_y(1, 0.0f);
             force_camera_scale(1, 1.0f);
             if (flag_1 == 0) {
-                double step_y = work_float_0;
-                work_float_1 = static_cast<float>(step_y + work_float_1);
-                work_float_0 = static_cast<float>(work_float_0 - 0.5);
-                story_backdrop_y = work_float_1;
-                if (work_float_1 <= 0.0f) {
-                    work_float_1 = 0.0f;
+                double step_y = speed_0;
+                height_1 = static_cast<float>(step_y + height_1);
+                speed_0 = static_cast<float>(speed_0 - 0.5);
+                story_backdrop_y = height_1;
+                if (height_1 <= 0.0f) {
+                    height_1 = 0.0f;
                     flag_1 = 1;
                     story_backdrop_y = 0.0f;
                 }

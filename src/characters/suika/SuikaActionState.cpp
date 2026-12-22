@@ -1158,7 +1158,7 @@ case FighterShot6B:
         consume_spirit(200, 45);
         charge_card_gauge(30);
         aim_float(-20.0f, 20.0f);
-        float p[3] = {work_float_2, 30.0f, 3.0f};
+        float p[3] = {aim_2, 30.0f, 3.0f};
         spawn_offset(SuikaObjectShotB, 85, 100.0, p, 3);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(3);
@@ -1167,11 +1167,11 @@ case FighterShot6B:
         consume_spirit(200, 45);
         charge_card_gauge(30);
         aim_float(-20.0f, 20.0f);
-        float p[3] = {work_float_2, 30.0f, 3.0f};
+        float p[3] = {aim_2, 30.0f, 3.0f};
         spawn_offset(SuikaObjectShotB, 85, 100.0, p, 3);
-        p[0] = static_cast<float>(work_float_2 + 10.0);
+        p[0] = static_cast<float>(aim_2 + 10.0);
         spawn_offset(SuikaObjectShotB, 85, 100.0, p, 3);
-        p[0] = static_cast<float>(work_float_2 - 10.0);
+        p[0] = static_cast<float>(aim_2 - 10.0);
         spawn_offset(SuikaObjectShotB, 85, 100.0, p, 3);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(3);
@@ -1219,10 +1219,10 @@ case FighterShot2B:
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0);
                 p[2] = 1.0f;
                 if (p[0] < 0.0f || p[0] > 180.0f)
-                    work_short_0 = -1;
+                    side_0 = -1;
                 else
-                    work_short_0 = 1;
-                spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
+                    side_0 = 1;
+                spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, p, 3, static_cast<unsigned char>(side_0));
                 n = static_cast<float>(n + 1.0);
             } while (n < 6.0f);
         }
@@ -1296,7 +1296,7 @@ case FighterAirShot6B:
             consume_spirit(200, 45);
             charge_card_gauge(30);
             aim_float(-20.0f, 20.0f);
-            float p[3] = {work_float_2, 30.0f, 3.0f};
+            float p[3] = {aim_2, 30.0f, 3.0f};
             spawn_offset(SuikaObjectShotB, 50, 100.0, p, 3);
             attack_state.collision_result = th105::CollisionHitConfirm;
             dispatch_character_wave_handle(3);
@@ -1308,11 +1308,11 @@ case FighterAirShot6B:
             consume_spirit(200, 45);
             charge_card_gauge(30);
             aim_float(-20.0f, 20.0f);
-            float p[3] = {work_float_2, 30.0f, 3.0f};
+            float p[3] = {aim_2, 30.0f, 3.0f};
             spawn_offset(SuikaObjectShotB, 50, 100.0, p, 3);
-            p[0] = static_cast<float>(work_float_2 + 10.0);
+            p[0] = static_cast<float>(aim_2 + 10.0);
             spawn_offset(SuikaObjectShotB, 50, 100.0, p, 3);
-            p[0] = static_cast<float>(work_float_2 - 10.0);
+            p[0] = static_cast<float>(aim_2 - 10.0);
             spawn_offset(SuikaObjectShotB, 50, 100.0, p, 3);
             attack_state.collision_result = th105::CollisionHitConfirm;
             dispatch_character_wave_handle(3);
@@ -1872,10 +1872,10 @@ case SuikaSkillJireiSo:
             p[1] = static_cast<float>(
                 static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0);
             if (p[0] < 0.0f || p[0] > 180.0f)
-                work_short_0 = -1;
+                side_0 = -1;
             else
-                work_short_0 = 1;
-            spawn_offset(SuikaObjectJireiSo, 103, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
+                side_0 = 1;
+            spawn_offset(SuikaObjectJireiSo, 103, 0.0, p, 3, static_cast<unsigned char>(side_0));
             n = static_cast<float>(n + 1.0);
         } while (n < 6.0f);
         p[2]=3.0f;spawn_offset(SuikaObjectJireiSo,103,0.0,p,3,-1);p[2]=0.0f;
@@ -1887,9 +1887,9 @@ case SuikaSkillJireiSo:
                 p[1] = static_cast<float>(
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(18))) + 7.0);
                 if (p[0] < 0.0f || p[0] > 180.0f)
-                    work_short_0 = -1;
+                    side_0 = -1;
                 else
-                    work_short_0 = 1;
+                    side_0 = 1;
                 spawn_offset(SuikaObjectJireiSo, 103, 0.0, p, 3);
                 m = static_cast<float>(m + 1.0);
             } while (m < count);
@@ -1909,10 +1909,10 @@ case SuikaSkillJireiSo + SkillStrong:
             p[1] = static_cast<float>(
                 static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0);
             if (p[0] < 0.0f || p[0] > 180.0f)
-                work_short_0 = -1;
+                side_0 = -1;
             else
-                work_short_0 = 1;
-            spawn_offset(SuikaObjectJireiSo, 103, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
+                side_0 = 1;
+            spawn_offset(SuikaObjectJireiSo, 103, 0.0, p, 3, static_cast<unsigned char>(side_0));
             n = static_cast<float>(n + 1.0);
         } while (n < 6.0f);
         p[2]=3.0f;spawn_offset(SuikaObjectJireiSo,103,0.0,p,3,-1);p[2]=0.0f;
@@ -1924,9 +1924,9 @@ case SuikaSkillJireiSo + SkillStrong:
                 p[1] = static_cast<float>(
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(20))) + 10.0);
                 if (p[0] < 0.0f || p[0] > 180.0f)
-                    work_short_0 = -1;
+                    side_0 = -1;
                 else
-                    work_short_0 = 1;
+                    side_0 = 1;
                 spawn_offset(SuikaObjectJireiSo, 103, 0.0, p, 3);
                 m = static_cast<float>(m + 1.0);
             } while (m < count);
@@ -2038,9 +2038,9 @@ case SuikaSkillEnmu:
         if (!frame_timer && frame_index == 3) {
             charge_card_gauge(50);
             consume_spirit(200, 120);
-            work_float_2 = static_cast<float>(static_cast<unsigned>(selector_random_roll(45)));
-            work_float_0 = 10.0f;
-            work_float_1 = 15.0f;
+            roll_2 = static_cast<float>(static_cast<unsigned>(selector_random_roll(45)));
+            distance_0 = 10.0f;
+            speed_1 = 15.0f;
             attack_state.collision_result = th105::CollisionHitConfirm;
             dispatch_character_wave_handle(19);
         }
@@ -2049,19 +2049,19 @@ case SuikaSkillEnmu:
     if(sequence_index==1){
         if(sequence_time%2==0)mist_enmu();
         if (!flag_0) {
-            work_float_0 += work_float_1;
-            work_float_1 = static_cast<float>(work_float_1 - 0.75);
-            if (work_float_1 <= 0.0f) {
-                work_float_1 = 0.0f;
+            distance_0 += speed_1;
+            speed_1 = static_cast<float>(speed_1 - 0.75);
+            if (speed_1 <= 0.0f) {
+                speed_1 = 0.0f;
                 flag_0 = 1;
             }
         }
         if(flag_0==1){
-            work_float_1=static_cast<float>(work_float_1+static_cast<double>(0.15f));work_float_0-=work_float_1;
-            if(work_float_0<=0.0f){
+            speed_1=static_cast<float>(speed_1+static_cast<double>(0.15f));distance_0-=speed_1;
+            if(distance_0<=0.0f){
                 color_alpha = 255;
                 dispatch_character_wave_handle(20);
-                work_float_0 = 0.0f;
+                distance_0 = 0.0f;
                 next_sequence_block();
                 velocity_x = static_cast<float>(velocity_x * static_cast<double>(0.3f));
                 velocity_y = 12.0f;
@@ -2116,8 +2116,8 @@ case SuikaSkillEnmu + SkillStrong:
         charge_card_gauge(50);
         consume_spirit(200, 120);
         roll_2 = static_cast<float>(static_cast<unsigned>(selector_random_roll(45)));
-        work_float_0 = 10.0f;
-        work_float_1 = 15.0f;
+        distance_0 = 10.0f;
+        speed_1 = 15.0f;
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(19);
         float n = 0.0f;
@@ -2129,15 +2129,15 @@ case SuikaSkillEnmu + SkillStrong:
     }
     if(sequence_index==1){
         if (!flag_0) {
-            work_float_0 += work_float_1;
-            work_float_1 = static_cast<float>(work_float_1 - 0.75);
-            if (work_float_1 <= 0.0f) {
-                work_float_1 = 0.0f;
+            distance_0 += speed_1;
+            speed_1 = static_cast<float>(speed_1 - 0.75);
+            if (speed_1 <= 0.0f) {
+                speed_1 = 0.0f;
                 flag_0 = 1;
             }
         }
-        if(flag_0==1){work_float_1=static_cast<float>(work_float_1+static_cast<double>(0.1f));work_float_0-=work_float_1;
-            if(work_float_0<=0.0f){dispatch_character_wave_handle(20);work_float_0=0.0f;next_sequence_block();zero_velocity_acceleration();
+        if(flag_0==1){speed_1=static_cast<float>(speed_1+static_cast<double>(0.1f));distance_0-=speed_1;
+            if(distance_0<=0.0f){dispatch_character_wave_handle(20);distance_0=0.0f;next_sequence_block();zero_velocity_acceleration();
                 float n = 0.0f;
                 do {
                     float p[3] = {static_cast<float>(n * 45.0), 15.0f, 3.0f};
@@ -2412,9 +2412,9 @@ case SuikaSpellMissingPower:
     if (frame_index >= 6 && frame_index <= 17) {
         center_x = 0.0f;
         center_y = 0.0f;
-        scale_x = static_cast<float>(2.0 - work_float_0);
+        scale_x = static_cast<float>(2.0 - ease_0);
         scale_y = scale_x;
-        work_float_0 = static_cast<float>(work_float_0 * 0.75);
+        ease_0 = static_cast<float>(ease_0 * 0.75);
     }
     if(frame_index==18){scale_x=static_cast<float>(scale_x-static_cast<double>(0.1f));if(scale_x<1.0f)scale_x=1.0f;scale_y=scale_x;}
     if(advance_frame_and_dispatch())set_action(FighterStand);
@@ -2426,10 +2426,10 @@ case SuikaSpellMissingPower:
             p[1] = 30.0f;
             p[2] = 1.0f;
             if (p[0] < 0.0f || p[0] > 180.0f)
-                work_short_0 = -1;
+                side_0 = -1;
             else
-                work_short_0 = 1;
-            spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
+                side_0 = 1;
+            spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, p, 3, static_cast<unsigned char>(side_0));
             n = static_cast<float>(n + 1.0);
         } while (n < 8.0f);
         dispatch_character_wave_handle(53);
@@ -2920,10 +2920,10 @@ case SuikaSpellUnshuuMusan:
                 p[0] = static_cast<float>(n * 45.0 - 20.0);
                 p[1] = 30.0f;
                 if (p[0] < 90.0f || p[0] > 270.0f)
-                    work_short_0 = -1;
+                    side_0 = -1;
                 else
-                    work_short_0 = 1;
-                spawn_offset(SuikaObjectUnshuuMusan, 140, 70.0, p, 3, static_cast<unsigned char>(work_short_0));
+                    side_0 = 1;
+                spawn_offset(SuikaObjectUnshuuMusan, 140, 70.0, p, 3, static_cast<unsigned char>(side_0));
                 n = static_cast<float>(n + 1.0);
             } while (n < 8.0f);
         }
@@ -2945,10 +2945,10 @@ case SuikaSpellRinkaJutsu:
                 p[1] = static_cast<float>(
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0);
                 if (p[0] < 0.0f || p[0] > 180.0f)
-                    work_short_0 = -1;
+                    side_0 = -1;
                 else
-                    work_short_0 = 1;
-                spawn_offset(SuikaObjectJireiMitsu, 100, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
+                    side_0 = 1;
+                spawn_offset(SuikaObjectJireiMitsu, 100, 0.0, p, 3, static_cast<unsigned char>(side_0));
                 n = static_cast<float>(n + 1.0);
             } while (n < 10.0f);
         }
@@ -3118,10 +3118,10 @@ case SuikaSpellOoeyamaMinagoroshi:
                     p[1] = static_cast<float>(
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0);
                     if (p[0] < 0.0f || p[0] > 180.0f)
-                        work_short_0 = -1;
+                        side_0 = -1;
                     else
-                        work_short_0 = 1;
-                    spawn_offset(SuikaObjectJireiMitsu, 95, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
+                        side_0 = 1;
+                    spawn_offset(SuikaObjectJireiMitsu, 95, 0.0, p, 3, static_cast<unsigned char>(side_0));
                     n = static_cast<float>(n + 1.0);
                 } while (n < 10.0f);
             }break;
@@ -3172,10 +3172,10 @@ case SuikaSpellOoeyamaMinagoroshi:
                 p[1] = static_cast<float>(
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 45.0);
                 if (p[0] < 0.0f || p[0] > 180.0f)
-                    work_short_0 = -1;
+                    side_0 = -1;
                 else
-                    work_short_0 = 1;
-                spawn_offset(SuikaObjectOoeyamaMinagoroshi, 37, 0.0, p, 3, static_cast<unsigned char>(work_short_0));
+                    side_0 = 1;
+                spawn_offset(SuikaObjectOoeyamaMinagoroshi, 37, 0.0, p, 3, static_cast<unsigned char>(side_0));
                 n = static_cast<float>(n + 1.0);
             } while (n < 10.0f);
             p[2]=3.0f;n=0.0f;
@@ -3336,9 +3336,9 @@ case SuikaMissingPurplePowerPattern:
         if (frame_index >= 6 && frame_index <= 15) {
             center_x = 0.0f;
             center_y = 0.0f;
-            scale_x = static_cast<float>(3.0 - work_float_0);
+            scale_x = static_cast<float>(3.0 - ease_0);
             scale_y = scale_x;
-            work_float_0 = static_cast<float>(work_float_0 * 0.75);
+            ease_0 = static_cast<float>(ease_0 * 0.75);
         }
         break;
     case 1:
@@ -3357,11 +3357,11 @@ case SuikaMissingPurplePowerPattern:
             if (input_vertical < 0) {
                 velocity_x = 0.0f;
                 velocity_y = 0.0f;
-                work_float_0 = 0.0f;
+                ease_0 = 0.0f;
                 if (input_horizontal * facing > 0)
-                    work_float_0 = 1.0f;
+                    ease_0 = 1.0f;
                 if (input_horizontal * facing < 0)
-                    work_float_0 = -1.0f;
+                    ease_0 = -1.0f;
                 select_sequence(3);
                 return;
             }
@@ -3706,18 +3706,18 @@ case SuikaMouMouMeiMuPattern:
                 float desired = -atan2_degrees(attack_state.opponent->position_y - position_y, dx);
                 float delta = desired - angle_2;
                 if (lookup_orientation_cosine_quantized_abs(delta) <= 0.0) {
-                    work_float_1 = static_cast<float>(work_float_1 - static_cast<double>(0.05f));
-                    if (work_float_1 < 0.0f)
-                        work_float_1 = 0.0f;
+                    ramp_1 = static_cast<float>(ramp_1 - static_cast<double>(0.05f));
+                    if (ramp_1 < 0.0f)
+                        ramp_1 = 0.0f;
                 } else
-                    work_float_1 = static_cast<float>(work_float_1 + 0.25);
+                    ramp_1 = static_cast<float>(ramp_1 + 0.25);
                 // No native initialized fallback is established outside difficulty0..3.
                 float turn;int period;
                 switch(g_battle_difficulty){
-                case DifficultyLunatic:turn=1.5f;period=4;if(work_float_1>=10.0f)work_float_1=10.0f;break;
-                case DifficultyHard:turn=1.25f;period=5;if(work_float_1>=8.0f)work_float_1=8.0f;break;
-                case DifficultyNormal:turn=1.0f;period=7;if(work_float_1>=7.0)work_float_1=7.0f;break;
-                case DifficultyEasy:turn=0.8f;period=10;if(work_float_1>=6.0f)work_float_1=6.0f;break;
+                case DifficultyLunatic:turn=1.5f;period=4;if(ramp_1>=10.0f)ramp_1=10.0f;break;
+                case DifficultyHard:turn=1.25f;period=5;if(ramp_1>=8.0f)ramp_1=8.0f;break;
+                case DifficultyNormal:turn=1.0f;period=7;if(ramp_1>=7.0)ramp_1=7.0f;break;
+                case DifficultyEasy:turn=0.8f;period=10;if(ramp_1>=6.0f)ramp_1=6.0f;break;
                 }
                 float wrapped = static_cast<float>(static_cast<int>(delta) % 360);
                 if (wrapped > 180.0f)
@@ -3729,10 +3729,10 @@ case SuikaMouMouMeiMuPattern:
                 if(sequence_time%period==0){dispatch_character_wave_handle(60);shot_particle_story_mou_mou_mei_mu();}
             } else {
                 attack_state.remaining_hits = 0;
-                work_float_1 = static_cast<float>(work_float_1 - static_cast<double>(0.2f));
+                ramp_1 = static_cast<float>(ramp_1 - static_cast<double>(0.2f));
                 velocity_3 = static_cast<float>(velocity_3 + static_cast<double>(0.05f));
-                if (work_float_1 < 0.0f)
-                    work_float_1 = 0.0f;
+                if (ramp_1 < 0.0f)
+                    ramp_1 = 0.0f;
                 if(count_0>=690){burst_story_carrier();color_alpha=255;velocity_y=15.0f;acceleration_y=0.2f;next_sequence_block();return;}
             }
             update_oriented_velocity();velocity_y+=velocity_3;
@@ -3810,18 +3810,18 @@ case SuikaMillionOniFollowUp:
         }}
     if(sequence_index==1){
         publish_battle_layout_scalar(2.0f);
-        work_float_0 = static_cast<float>(work_float_0 + static_cast<double>(0.1f));
+        ramp_0 = static_cast<float>(ramp_0 + static_cast<double>(0.1f));
         switch (g_battle_difficulty) {
-        case DifficultyLunatic:if(work_float_0>=6.0f)work_float_0=6.0f;break;
-        case DifficultyHard:if(work_float_0>=5.0f)work_float_0=5.0f;break;
-        case DifficultyNormal:if(work_float_0>=4.0f)work_float_0=4.0f;break;
-        case DifficultyEasy:if(work_float_0>=3.0f)work_float_0=3.0f;break;
+        case DifficultyLunatic:if(ramp_0>=6.0f)ramp_0=6.0f;break;
+        case DifficultyHard:if(ramp_0>=5.0f)ramp_0=5.0f;break;
+        case DifficultyNormal:if(ramp_0>=4.0f)ramp_0=4.0f;break;
+        case DifficultyEasy:if(ramp_0>=3.0f)ramp_0=3.0f;break;
         }
-        outgoing_push_x=work_float_0;
+        outgoing_push_x=ramp_0;
         if ((attack_state.opponent->position_x > position_x &&
              attack_state.opponent->facing == 1) ||
             (attack_state.opponent->position_x < position_x && attack_state.opponent->facing == -1))
-            outgoing_push_x = -work_float_0;
+            outgoing_push_x = -ramp_0;
         if(sequence_time>=300){next_sequence_block();return;}
     }
     if (sequence_index == 2 && !frame_timer) {
@@ -3866,13 +3866,13 @@ case FighterStoryEntranceLeap:
         if (velocity_y > -2.0f)
             velocity_y = -2.0f;
         velocity_y = -4.0f;
-        position_x = lookup_orientation_sine(sequence_time * 3) * work_float_0 + work_float_1;
-        work_float_0 = static_cast<float>(work_float_0 * static_cast<double>(0.9f));
+        position_x = lookup_orientation_sine(sequence_time * 3) * amplitude_0 + anchor_x_1;
+        amplitude_0 = static_cast<float>(amplitude_0 * static_cast<double>(0.9f));
         double y=position_y;if(stage_surface_height_at_x(this)>=y){
             position_y = stage_surface_height_at_x(this);
             next_sequence_block();
             velocity_y = 0.0f;
-            position_x = work_float_1;
+            position_x = anchor_x_1;
             float n = 0.0f;
             float p[3];
             do {

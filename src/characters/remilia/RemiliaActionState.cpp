@@ -906,7 +906,7 @@ case FighterFlight:
         else
             consume_spirit(200, 45);
         dispatch_indexed_event_member(SystemSoundDash);
-        work_short_2 = static_cast<short>(heading_1 - static_cast<int>(angle_1));
+        turn_2 = static_cast<short>(heading_1 - static_cast<int>(angle_1));
         velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1) *
                                         speed_0);
         velocity_y =
@@ -1403,7 +1403,7 @@ case FighterShotB:
             for (float n = 0.0f; n < 6.0f; n = static_cast<float>(n + 1.0)) {
                 p[0] = static_cast<float>(static_cast<double>(static_cast<float>(
                                               static_cast<unsigned>(selector_random_roll(20)))) +
-                                          (work_float_2 - 10.0));
+                                          (aim_2 - 10.0));
                 p[1] = static_cast<float>(n + 15.0);
                 p[2] = 0.0f;
                 spawn_offset(RemiliaObjectShotB, 70, 108.0, p, 3);
@@ -1698,7 +1698,7 @@ case RemiliaSkillVampireClaw + SkillStrong:
     if (!sequence_index) {
         if (frame_index >= 7 && (secondary_command_flags & (COMMAND_236_B | COMMAND_236_C))) {
             reset_input_history(this);
-            work_short_0 = 1;
+            sequence_0 = 1;
             set_action(RemiliaSkillVampireClaw);
             return;
         }
@@ -1720,13 +1720,13 @@ case RemiliaSkillVampireClaw + SkillStrong:
         if (frame_index >= 8) {
             if (secondary_command_flags & COMMAND_236_B) {
                 reset_input_history(this);
-                work_short_0 = 2;
+                sequence_0 = 2;
                 set_action(RemiliaSkillVampireClaw);
                 return;
             }
             if (secondary_command_flags & COMMAND_236_C) {
                 reset_input_history(this);
-                work_short_0 = 3;
+                sequence_0 = 3;
                 set_action(RemiliaSkillVampireClaw);
                 return;
             }
@@ -2191,7 +2191,7 @@ case RemiliaSpellBadLadyScramble:
 case RemiliaSpellMiserableFate:
     if(sequence_index==1){if(sequence_time>=120){next_sequence_block();return;}
         if (!(sequence_time % 15) && counter_0 < 4.0f) {
-            float p[4] = {static_cast<float>(counter_0 * 90.0 + work_float_2), 0.0f, 1.0f, 0.0f};
+            float p[4] = {static_cast<float>(counter_0 * 90.0 + aim_2), 0.0f, 1.0f, 0.0f};
             spawn_offset(RemiliaObjectMiserableFate, 20, 100.0, p, 4);
             if (counter_0 == 0.0f) {
                 p[2] = 0.0f;
@@ -2289,7 +2289,7 @@ case RemiliaMiserableFatePattern:{
         switch(g_battle_difficulty){
         case DifficultyLunatic:
             if (counter_0 < 4.0f) {
-                p[0] = static_cast<float>(counter_0 * 90.0 + work_float_2);
+                p[0] = static_cast<float>(counter_0 * 90.0 + aim_2);
                 p[1] = 0.0f;
                 p[2] = 1.0f;
                 p[3] = 0.0f;
@@ -2304,7 +2304,7 @@ case RemiliaMiserableFatePattern:{
             break;
         case DifficultyHard:
             if (counter_0 < 3.0f) {
-                p[0] = static_cast<float>(counter_0 * 120.0 + work_float_2);
+                p[0] = static_cast<float>(counter_0 * 120.0 + aim_2);
                 p[1] = 0.0f;
                 p[2] = 1.0f;
                 p[3] = 0.0f;
@@ -2319,15 +2319,15 @@ case RemiliaMiserableFatePattern:{
             }
             break;
         case DifficultyNormal:
-            if(work_float_2>=90.0f)work_float_2=90.0f;if(work_float_2<=-90.0f)work_float_2=-90.0f;
+            if(aim_2>=90.0f)aim_2=90.0f;if(aim_2<=-90.0f)aim_2=-90.0f;
             if (counter_0 < 2.0f) {
                 double step = counter_0 * 90.0;
-                p[0] = static_cast<float>(step + (work_float_2 - 45.0));
+                p[0] = static_cast<float>(step + (aim_2 - 45.0));
                 p[1] = 0.0f;
                 p[2] = 1.0f;
                 p[3] = 0.0f;
                 spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, p, 4);
-                p[0] = static_cast<float>(counter_0 * 90.0 + work_float_2);
+                p[0] = static_cast<float>(counter_0 * 90.0 + aim_2);
                 if (counter_0 == 0.0f) {
                     p[2] = 0.0f;
                     spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, p, 4);
@@ -2337,9 +2337,9 @@ case RemiliaMiserableFatePattern:{
             }
             break;
         case DifficultyEasy:
-            if(work_float_2>=90.0f)work_float_2=90.0f;if(work_float_2<=-90.0f)work_float_2=-90.0f;
+            if(aim_2>=90.0f)aim_2=90.0f;if(aim_2<=-90.0f)aim_2=-90.0f;
             if (counter_0 == 0.0f) {
-                p[0] = work_float_2;
+                p[0] = aim_2;
                 p[1] = 0.0f;
                 p[2] = 1.0f;
                 p[3] = 0.0f;

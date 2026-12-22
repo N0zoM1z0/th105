@@ -437,10 +437,10 @@ case MarisaObjectRadialStrike: {
                 packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%360u)-180.0);
                 packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%50u)*static_cast<double>(0.1f)+15.0);
                 packet[2]=5.0f;
-                if(packet[0]<0.0) work_short_0=1;else work_short_0=-1;
+                if(packet[0]<0.0) side_0=1;else side_0=-1;
                 SPAWN_OWNED(MarisaObjectRadialStrike, static_cast<float>(20 * sequence_time * facing + position_x),
                             position_y, static_cast<unsigned char>(facing),
-                            static_cast<unsigned char>(work_short_0), packet, 3);
+                            static_cast<unsigned char>(side_0), packet, 3);
             }
         }
         if(sequence_time<=120 && attack_state.remaining_hits>0) {MOVE();}
@@ -676,10 +676,10 @@ case MarisaObjectGroundStardust: {
                 packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%360u)-180.0);
                 packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%50u)*static_cast<double>(0.1f)+25.0);
                 packet[2]=5.0f;
-                if(packet[0]<0.0) work_short_0=1;else work_short_0=-1;
+                if(packet[0]<0.0) side_0=1;else side_0=-1;
                 SPAWN_OWNED(MarisaObjectGroundStardust, position_x, position_y,
                             static_cast<unsigned char>(facing),
-                            static_cast<unsigned char>(work_short_0), packet, 3);
+                            static_cast<unsigned char>(side_0), packet, 3);
             }
             RETIRE();
         }
@@ -700,10 +700,10 @@ case MarisaObjectGroundStardust: {
                 packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%360u)-180.0);
                 packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%50u)*static_cast<double>(0.1f)+15.0);
                 packet[2]=5.0f;
-                if(packet[0]<0.0) work_short_0=1;else work_short_0=-1;
+                if(packet[0]<0.0) side_0=1;else side_0=-1;
                 SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x - 100.0), position_y,
                             static_cast<unsigned char>(facing),
-                            static_cast<unsigned char>(work_short_0), packet, 3);
+                            static_cast<unsigned char>(side_0), packet, 3);
             }
             packet[0]=0.0f;packet[1]=0.0f;packet[2]=4.0f;
             SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x + 100.0),
@@ -716,10 +716,10 @@ case MarisaObjectGroundStardust: {
                 packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%360u)-180.0);
                 packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%50u)*static_cast<double>(0.1f)+15.0);
                 packet[2]=5.0f;
-                if(packet[0]<0.0) work_short_0=1;else work_short_0=-1;
+                if(packet[0]<0.0) side_0=1;else side_0=-1;
                 SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x + 100.0), position_y,
                             static_cast<unsigned char>(facing),
-                            static_cast<unsigned char>(work_short_0), packet, 3);
+                            static_cast<unsigned char>(side_0), packet, 3);
             }
         }
         if(sequence_time==10 && owner_character->skill_levels[MarisaLevelGroundStardust]>=4) {
@@ -735,10 +735,10 @@ case MarisaObjectGroundStardust: {
                 packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%360u)-180.0);
                 packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%50u)*static_cast<double>(0.1f)+15.0);
                 packet[2]=5.0f;
-                if(packet[0]<0.0) work_short_0=1;else work_short_0=-1;
+                if(packet[0]<0.0) side_0=1;else side_0=-1;
                 SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x - 200.0), position_y,
                             static_cast<unsigned char>(facing),
-                            static_cast<unsigned char>(work_short_0), packet, 3);
+                            static_cast<unsigned char>(side_0), packet, 3);
             }
             packet[0]=0.0f;packet[1]=0.0f;packet[2]=4.0f;
             SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x + 200.0),
@@ -751,10 +751,10 @@ case MarisaObjectGroundStardust: {
                 packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%360u)-180.0);
                 packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%50u)*static_cast<double>(0.1f)+15.0);
                 packet[2]=5.0f;
-                if(packet[0]<0.0) work_short_0=1;else work_short_0=-1;
+                if(packet[0]<0.0) side_0=1;else side_0=-1;
                 SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x + 200.0), position_y,
                             static_cast<unsigned char>(facing),
-                            static_cast<unsigned char>(work_short_0), packet, 3);
+                            static_cast<unsigned char>(side_0), packet, 3);
             }
         }
         if(sequence_time==10) RETIRE();
@@ -777,12 +777,12 @@ case MarisaObjectGroundStardust: {
                 packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%360u)-180.0);
                 packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%50u)*static_cast<double>(0.1f)+15.0);
                 packet[2]=5.0f;
-                if(packet[0]<0.0) work_short_0=1;else work_short_0=-1;
+                if(packet[0]<0.0) side_0=1;else side_0=-1;
                 SPAWN_OWNED(MarisaObjectGroundStardust,
                             static_cast<float>(static_cast<double>(20 * sequence_time * facing) +
                                                position_x),
                             position_y, static_cast<unsigned char>(facing),
-                            static_cast<unsigned char>(work_short_0), packet, 3);
+                            static_cast<unsigned char>(side_0), packet, 3);
             }
             packet[0]=0.0f;packet[1]=0.0f;packet[2]=4.0f;
             SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x - 20 * sequence_time * facing),
@@ -795,10 +795,10 @@ case MarisaObjectGroundStardust: {
                 packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%360u)-180.0);
                 packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%50u)*static_cast<double>(0.1f)+15.0);
                 packet[2]=5.0f;
-                if(packet[0]<0.0) work_short_0=1;else work_short_0=-1;
+                if(packet[0]<0.0) side_0=1;else side_0=-1;
                 SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x - 20 * sequence_time * facing),
                             position_y, static_cast<unsigned char>(facing),
-                            static_cast<unsigned char>(work_short_0), packet, 3);
+                            static_cast<unsigned char>(side_0), packet, 3);
             }
         }
         break;
@@ -1804,7 +1804,7 @@ case 856: {
     if(sequence_index<=5) {
         if(frame_index==0) {
 
-            work_float_0+=spawn_params[1];
+            distance_0+=spawn_params[1];
             spawn_params[1]-=0.5;
             if(spawn_params[1]<0.3f) spawn_params[1]=0.3f;
             if(static_cast<double>(sequence_time)>=spawn_params[3]) {
@@ -1832,11 +1832,11 @@ case 856: {
         }
         position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(
                                             3 * sequence_time + spawn_params[0])) *
-                                            work_float_0 * facing +
+                                            distance_0 * facing +
                                         owner_character->position_x);
         position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(
                                             3 * sequence_time + spawn_params[0])) *
-                                            work_float_0 +
+                                            distance_0 +
                                         (owner_character->position_y + 100.0));
     }
     if(sequence_index==6 || sequence_index==7) {
@@ -2306,7 +2306,7 @@ case MarisaObjectFruitfulMasterSpark: {
     }
     case 9: {
         if(state_0==0) {
-            work_float_0+=spawn_params[SpawnParamSpeed];spawn_params[SpawnParamSpeed]*=0.95f;
+            radius_0+=spawn_params[SpawnParamSpeed];spawn_params[SpawnParamSpeed]*=0.95f;
             scale_x+=spawn_params[3];scale_y=scale_x;spawn_params[3]*=0.8f;
             if (owner_character->current_action == MarisaSpellFruitfulMasterSpark && owner_character->sequence_index == 4) {
                 spawn_params[3] = 0.75f;
@@ -2316,15 +2316,15 @@ case MarisaObjectFruitfulMasterSpark: {
             if(owner_character->current_action!=MarisaSpellFruitfulMasterSpark) {state_0=2;return;}
         }
         if(state_0==1) {
-            work_float_0+=spawn_params[SpawnParamSpeed];spawn_params[SpawnParamSpeed]*=0.9f;
+            radius_0+=spawn_params[SpawnParamSpeed];spawn_params[SpawnParamSpeed]*=0.9f;
             scale_x=spawn_params[3]+scale_x;scale_y=scale_x;spawn_params[3]=0.95f*spawn_params[3];
             if(color_alpha>5) color_alpha-=5; else RETIRE();
         }
         if(!parent_object) {state_0=2;return;}
         double cosine=lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]);
-        position_x=static_cast<float>(cosine*work_float_0*facing+parent_object->position_x);
+        position_x=static_cast<float>(cosine*radius_0*facing+parent_object->position_x);
         double sine=lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]);
-        position_y=static_cast<float>(sine*work_float_0+parent_object->position_y);
+        position_y=static_cast<float>(sine*radius_0+parent_object->position_y);
         if(state_0==2) {if(color_alpha>10) color_alpha-=10; else RETIRE();}break;
     }
     case 10:
@@ -2406,7 +2406,7 @@ case MarisaStoryObjectPolarisUnique: {
                                           packet, 3);
         }
         rotation_z=angle_2+rotation_z;count_projectile_graze(0);
-        double verticalSquared=square_float_value(position_y-work_float_1);
+        double verticalSquared=square_float_value(position_y-target_y_1);
         if(square_float_value(position_x-target_x_0)+verticalSquared<=10000.0 || attack_state.collision_result!=0) {
             WAVE(3);float packet[3]={0.0f,0.0f,12.0f};
             spawn_unparented_related_object(MarisaStoryObjectPolarisUnique, position_x, position_y,
@@ -2727,7 +2727,7 @@ case MarisaStoryObjectFruitfulMasterSpark: {
     }
     case 9: {
         if(state_0==0) {
-            work_float_0+=spawn_params[SpawnParamSpeed];spawn_params[SpawnParamSpeed]*=0.95f;
+            radius_0+=spawn_params[SpawnParamSpeed];spawn_params[SpawnParamSpeed]*=0.95f;
             scale_x+=spawn_params[3];scale_y=scale_x;spawn_params[3]*=0.8f;
             short action=owner_character->current_action;
             if ((action == MarisaFruitfulMasterSparkFollowUpA ||
@@ -2739,15 +2739,15 @@ case MarisaStoryObjectFruitfulMasterSpark: {
             }
         }
         if(state_0==1) {
-            work_float_0+=spawn_params[SpawnParamSpeed];spawn_params[SpawnParamSpeed]*=0.9f;
+            radius_0+=spawn_params[SpawnParamSpeed];spawn_params[SpawnParamSpeed]*=0.9f;
             scale_x=spawn_params[3]+scale_x;scale_y=scale_x;spawn_params[3]=0.95f*spawn_params[3];
             if(color_alpha>5) color_alpha-=5; else RETIRE();
         }
         if(parent_object) {
             double cosine=lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]);
-            position_x=static_cast<float>(cosine*work_float_0*facing+parent_object->position_x);
+            position_x=static_cast<float>(cosine*radius_0*facing+parent_object->position_x);
             double sine=lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]);
-            position_y=static_cast<float>(sine*work_float_0+parent_object->position_y);
+            position_y=static_cast<float>(sine*radius_0+parent_object->position_y);
         }
         if(state_0==2) {if(color_alpha>10) color_alpha-=10; else RETIRE();}break;
     }

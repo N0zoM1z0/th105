@@ -3673,7 +3673,7 @@ void Youmu::update_action()
             charge_time = sequence_time;
             // The target consumes +0x730/+0x734 as signed words (JGE at 0x538AD1).
             if ( charge_time >= 60
-                && !(charge_time % work_short_1)
+                && !(charge_time % interval_1)
                 && count_0 < limit_2 )
             {
                 second_hansha_gekai_zan_b_params[0] = (float)(unsigned int)selector_random_roll(360);
@@ -3712,25 +3712,25 @@ void Youmu::update_action()
             switch ( g_battle_difficulty )
             {
             case DifficultyLunatic:
-                work_short_1 = 10;
+                interval_1 = 10;
                 limit_2 = 20;
                 break;
             case DifficultyHard:
-                work_short_1 = 13;
+                interval_1 = 13;
                 limit_2 = 15;
                 break;
             case DifficultyNormal:
-                work_short_1 = 16;
+                interval_1 = 16;
                 limit_2 = 12;
                 break;
             case DifficultyEasy:
-                work_short_1 = 20;
+                interval_1 = 20;
                 limit_2 = 10;
                 break;
             default:
                 break;
             }
-            work_short_1 = 10;
+            interval_1 = 10;
             limit_2 = 20;
             select_sequence(2);
             return;
