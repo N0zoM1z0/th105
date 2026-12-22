@@ -49,8 +49,10 @@ unsigned char initialize_mouse_device()
         return 0;
     }
 
-    if (static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device)->vtable->set_cooperative_level(
-            static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device), static_cast<HWND>(g_direct_input_backend.window_handle), 6) < 0) {
+    if (static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device)
+            ->vtable->set_cooperative_level(
+                static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device),
+                static_cast<HWND>(g_direct_input_backend.window_handle), 6) < 0) {
         MessageBoxA(
             static_cast<HWND>(g_direct_input_backend.window_handle),
             errors.cooperative,
@@ -71,7 +73,8 @@ unsigned char initialize_mouse_device()
         return 0;
     }
 
-    static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device)->vtable->acquire(static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device));
+    static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device)
+        ->vtable->acquire(static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device));
     return 1;
 }
 #pragma inline_depth()

@@ -933,12 +933,20 @@ void Iku::update_action()
             if (position_y > 680.0f && velocity_y > 0.0f) velocity_y = 0.0f;
             if (weather == WEATHER_SUNNY) consume_spirit(4, 1);
             else consume_spirit(8, 1);
-            if ((sequence_index == 1 || sequence_index == 2) && (work_float_1 > 60.0 || work_float_1 < -60.0)) { select_sequence(3); return; }
+            if ((sequence_index == 1 || sequence_index == 2) &&
+                (work_float_1 > 60.0 || work_float_1 < -60.0)) {
+                select_sequence(3);
+                return;
+            }
             if (sequence_index == 4 || sequence_index == 5) {
                 if (work_float_1 <= 45.0f && work_float_1 >= -45.0f) { select_sequence(1); return; }
                 if (work_float_1 >= 135.0f || work_float_1 <= -135.0f) { select_sequence(6); return; }
             }
-            if ((sequence_index == 6 || sequence_index == 7) && work_float_1 < 120.0 && work_float_1 > -120.0) { select_sequence(8); return; }
+            if ((sequence_index == 6 || sequence_index == 7) && work_float_1 < 120.0 &&
+                work_float_1 > -120.0) {
+                select_sequence(8);
+                return;
+            }
             if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
                 if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
                     if (sequence_index == 1 || sequence_index == 2) { opening_face_and_select_exit(9); }
@@ -990,7 +998,13 @@ void Iku::update_action()
 
     case 220: {
         if (sequence_index == 0) resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { set_action(10); { restore_surface_motion(); return; } }
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            set_action(10);
+            {
+                restore_surface_motion();
+                return;
+            }
+        }
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
             if (melee_ward_ticks > 0) melee_invulnerable_time = 2;
             graze_time = 2;
@@ -1876,7 +1890,10 @@ void Iku::update_action()
             }
             if (sequence_index == 0) {
                 if (frame_timer == 0 && frame_index == 3 && work_flag_0) {
-                    emit_effect(62, position_x - static_cast<float>(signed_facing() * 47), static_cast<float>(position_y + 132.0), facing, 1); next_sequence_block(); return;
+                    emit_effect(62, position_x - static_cast<float>(signed_facing() * 47),
+                                static_cast<float>(position_y + 132.0), facing, 1);
+                    next_sequence_block();
+                    return;
                 }
                 if (middle_frame(4)) {
                         middle_cost(60, 50);
@@ -1924,7 +1941,10 @@ void Iku::update_action()
             }
             if (sequence_index == 0) {
                 if (frame_timer == 0 && frame_index == 3 && work_flag_0) {
-                    emit_effect(62, position_x - static_cast<float>(signed_facing() * 47), static_cast<float>(position_y + 132.0), facing, 1); next_sequence_block(); return;
+                    emit_effect(62, position_x - static_cast<float>(signed_facing() * 47),
+                                static_cast<float>(position_y + 132.0), facing, 1);
+                    next_sequence_block();
+                    return;
                 }
                 if (middle_frame(4)) {
                         middle_cost(60, 50);
@@ -1987,7 +2007,12 @@ void Iku::update_action()
         if (sequence_index == 0) {
             if (middle_frame(8)) spawn_owned_object_via_manager(810,
                 static_cast<float>(signed_facing() * 130) + position_x, static_cast<float>(position_y + 125.0), facing, 1, 0, 0);
-            if (middle_frame(7)) { charge_card_gauge(50); consume_spirit(200, 120); velocity_x = 10.0f; dispatch_character_wave_handle(10); }
+            if (middle_frame(7)) {
+                charge_card_gauge(50);
+                consume_spirit(200, 120);
+                velocity_x = 10.0f;
+                dispatch_character_wave_handle(10);
+            }
         }
         return;
     }
@@ -2010,7 +2035,12 @@ void Iku::update_action()
         if (sequence_index == 0) {
             if (middle_frame(8)) spawn_owned_object_via_manager(810,
                 static_cast<float>(signed_facing() * 130) + position_x, static_cast<float>(position_y + 125.0), facing, 1, 0, 0);
-            if (middle_frame(7)) { charge_card_gauge(50); consume_spirit(200, 120); velocity_x = 15.0f; dispatch_character_wave_handle(10); }
+            if (middle_frame(7)) {
+                charge_card_gauge(50);
+                consume_spirit(200, 120);
+                velocity_x = 15.0f;
+                dispatch_character_wave_handle(10);
+            }
         }
         return;
     }
@@ -2110,7 +2140,10 @@ void Iku::update_action()
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 5; advance_or_action(0);
         if (sequence_index == 0 && middle_frame(9)) {
             float payload[3] = {0.0f, 10.0f, 0.0f}; spawn_middle(816, 90, 105.0, payload);
-            charge_card_gauge(50); consume_spirit(200, 120); dispatch_character_wave_handle(16); attack_state.collision_result = th105::CollisionHitConfirm;
+            charge_card_gauge(50);
+            consume_spirit(200, 120);
+            dispatch_character_wave_handle(16);
+            attack_state.collision_result = th105::CollisionHitConfirm;
         }
         return;
     }
@@ -2119,7 +2152,10 @@ void Iku::update_action()
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 5; advance_or_action(0);
         if (sequence_index == 0 && middle_frame(9)) {
             float payload[3] = {0.0f, 10.0f, 6.0f}; spawn_middle(816, 90, 105.0, payload);
-            charge_card_gauge(50); consume_spirit(200, 120); dispatch_character_wave_handle(16); attack_state.collision_result = th105::CollisionHitConfirm;
+            charge_card_gauge(50);
+            consume_spirit(200, 120);
+            dispatch_character_wave_handle(16);
+            attack_state.collision_result = th105::CollisionHitConfirm;
         }
         return;
     }
@@ -2137,16 +2173,24 @@ void Iku::update_action()
                     facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
             if (middle_frame(12)) {
-                attack_state.collision_result = th105::CollisionHitConfirm; float payload[3] = {0.0f, 0.0f, 2.0f}; spawn_middle(812, 0, 320.0, payload);
+                attack_state.collision_result = th105::CollisionHitConfirm;
+                float payload[3] = {0.0f, 0.0f, 2.0f};
+                spawn_middle(812, 0, 320.0, payload);
                 payload[2] = 3.0f;
-                spawn_owned_object_via_manager(812, position_x, static_cast<float>(position_y + 320.0), reverse_facing(), 1, reinterpret_cast<const unsigned *>(payload), 3);
+                spawn_owned_object_via_manager(
+                    812, position_x, static_cast<float>(position_y + 320.0), reverse_facing(), 1,
+                    reinterpret_cast<const unsigned *>(payload), 3);
                 dispatch_character_wave_handle(13); work_float_0 = static_cast<float>(random_roll(360));
                 for (int angle = 0; angle < 360; angle += 45) {
                     payload[0] = static_cast<float>(angle + 22.5 + work_float_0); payload[1] = 30.0f; payload[2] = 4.0f;
                     if (payload[0] >= 0.0f && payload[0] <= 180.0f)
-                        spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
+                        spawn_owned_object_via_manager(812, position_x, position_y, facing, 1,
+                                                       reinterpret_cast<const unsigned *>(payload),
+                                                       3);
                     else
-                        spawn_owned_object_via_manager(812, position_x, position_y, facing, -1, reinterpret_cast<const unsigned *>(payload), 3);
+                        spawn_owned_object_via_manager(812, position_x, position_y, facing, -1,
+                                                       reinterpret_cast<const unsigned *>(payload),
+                                                       3);
                 }
             }
         }
@@ -2169,16 +2213,24 @@ void Iku::update_action()
                     facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
             if (middle_frame(12)) {
-                attack_state.collision_result = th105::CollisionHitConfirm; float payload[3] = {0.0f, 0.0f, 2.0f}; spawn_middle(812, 0, 320.0, payload);
+                attack_state.collision_result = th105::CollisionHitConfirm;
+                float payload[3] = {0.0f, 0.0f, 2.0f};
+                spawn_middle(812, 0, 320.0, payload);
                 payload[2] = 3.0f;
-                spawn_owned_object_via_manager(812, position_x, static_cast<float>(position_y + 320.0), reverse_facing(), 1, reinterpret_cast<const unsigned *>(payload), 3);
+                spawn_owned_object_via_manager(
+                    812, position_x, static_cast<float>(position_y + 320.0), reverse_facing(), 1,
+                    reinterpret_cast<const unsigned *>(payload), 3);
                 dispatch_character_wave_handle(13); work_float_0 = static_cast<float>(random_roll(360));
                 for (int angle = 0; angle < 360; angle += 45) {
                     payload[0] = static_cast<float>(angle + 22.5 + work_float_0); payload[1] = 30.0f; payload[2] = 4.0f;
                     if (payload[0] >= 0.0f && payload[0] <= 180.0f)
-                        spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
+                        spawn_owned_object_via_manager(812, position_x, position_y, facing, 1,
+                                                       reinterpret_cast<const unsigned *>(payload),
+                                                       3);
                     else
-                        spawn_owned_object_via_manager(812, position_x, position_y, facing, -1, reinterpret_cast<const unsigned *>(payload), 3);
+                        spawn_owned_object_via_manager(812, position_x, position_y, facing, -1,
+                                                       reinterpret_cast<const unsigned *>(payload),
+                                                       3);
                 }
             }
         }
@@ -2227,7 +2279,11 @@ void Iku::update_action()
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 8 && work_flag_0 == 1) { next_sequence_block(); return; }
             if (frame_timer == 0 && frame_index == 6) {
-                attack_state.collision_result = th105::CollisionHitConfirm; dispatch_character_wave_handle(7); velocity_x = -4.0f; velocity_y = 8.0f; acceleration_y = 0.5f;
+                attack_state.collision_result = th105::CollisionHitConfirm;
+                dispatch_character_wave_handle(7);
+                velocity_x = -4.0f;
+                velocity_y = 8.0f;
+                acceleration_y = 0.5f;
                 spawn_owned_object_via_manager(816, static_cast<float>(signed_facing() * 30) + position_x,
                     static_cast<float>(position_y + 62.0), facing, 1, 0, 0);
                 consume_spirit(200, 120); charge_card_gauge(50);
@@ -3081,9 +3137,13 @@ void Iku::update_action()
         if (sequence_entry(5)) {
             sequence_time = 0;
             float payload[3] = {0.0f, 0.0f, 1.0f};
-            spawn_owned_object_via_manager(920, position_x, static_cast<float>(position_y + 100.0), facing, -1, reinterpret_cast<const unsigned *>(payload), 3);
+            spawn_owned_object_via_manager(920, position_x, static_cast<float>(position_y + 100.0),
+                                           facing, -1, reinterpret_cast<const unsigned *>(payload),
+                                           3);
             payload[2] = 2.0f;
-            spawn_owned_object_via_manager(920, position_x, static_cast<float>(position_y + 100.0), facing, -1, reinterpret_cast<const unsigned *>(payload), 3);
+            spawn_owned_object_via_manager(920, position_x, static_cast<float>(position_y + 100.0),
+                                           facing, -1, reinterpret_cast<const unsigned *>(payload),
+                                           3);
             switch (g_battle_difficulty) {
             case 1:
                 emit_920_ring(6.0f, 0.0, payload);

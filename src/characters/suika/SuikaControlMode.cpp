@@ -146,7 +146,8 @@ void Suika::update_control_mode()
         if (control_phase==1 && READY) {
             face_opponent_and_flip_horizontal_velocity(); set_action(730); control_phase=2; return;
         }
-        if (control_phase==2 && attack_state.opponent->attack_state.health>0 && current_action==730 && sequence_index==1 && control_delay<=0) {
+        if (control_phase == 2 && attack_state.opponent->attack_state.health > 0 &&
+            current_action == 730 && sequence_index == 1 && control_delay <= 0) {
             face_opponent_and_flip_horizontal_velocity();
             if (R(100)<50) {
                 select_sequence(2); control_phase=3; control_delay=static_cast<short>(selector_random_roll(60)+60); return;
@@ -169,7 +170,9 @@ void Suika::update_control_mode()
         }
         if (control_phase==5) {
             face_opponent_and_flip_horizontal_velocity();
-            if (attack_state.opponent->position_y>=200.0 && abs(static_cast<int>(position_x-attack_state.opponent->position_x<=350.0)) && R(100)<=80) {
+            if (attack_state.opponent->position_y >= 200.0 &&
+                abs(static_cast<int>(position_x - attack_state.opponent->position_x <= 350.0)) &&
+                R(100) <= 80) {
                 control_phase=2;
                 select_sequence(9);
                 zero_velocity_acceleration();

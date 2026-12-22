@@ -15,14 +15,36 @@ namespace th105 {
 #define C(offset) FIELD(signed char, offset)
 #define F(offset) FIELD(float, offset)
 #define SURFACE (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) != 0)
-#define PERMITTED ((current_action > 299 && static_cast<int>(attack_state.collision_result) != 0 && static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact) || current_action < 300)
+#define PERMITTED                                                                            \
+    ((current_action > 299 && static_cast<int>(attack_state.collision_result) != 0 &&        \
+      static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact) || \
+     current_action < 300)
 #define SKILL_CANCEL_AVAILABLE(cancel_blocked) (current_action >= 500 && current_action <= 599 && (cancel_blocked) == 0)
 #define SKILL_ALLOWED(key, cancel_blocked) (window <= lookup_command_gate_value(key) || SKILL_CANCEL_AVAILABLE(cancel_blocked))
 #define INPUT_SNAPSHOT (reinterpret_cast<Character *>(this)->previous_input)
 #define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
 #define FORWARD (input_horizontal * facing > 0 || INPUT_SNAPSHOT.horizontal * facing > 0)
-#define START_SKILL(key, cancel_blocked) { (cancel_blocked) = 1; reset_input_history(this); if (window >= ComboCancelWindowThreshold) combo_modifiers |= ComboSkillCancel; set_action(key); rotation_z = 0.0f; return; }
-#define START_SKILL_RESET(key, cancel_blocked) { (cancel_blocked) = 1; reset_input_history(this); if (window >= ComboCancelWindowThreshold) combo_modifiers |= ComboSkillCancel; work_short_0 = 0; set_action(key); rotation_z = 0.0f; return; }
+#define START_SKILL(key, cancel_blocked)          \
+    {                                             \
+        (cancel_blocked) = 1;                     \
+        reset_input_history(this);                \
+        if (window >= ComboCancelWindowThreshold) \
+            combo_modifiers |= ComboSkillCancel;  \
+        set_action(key);                          \
+        rotation_z = 0.0f;                        \
+        return;                                   \
+    }
+#define START_SKILL_RESET(key, cancel_blocked)    \
+    {                                             \
+        (cancel_blocked) = 1;                     \
+        reset_input_history(this);                \
+        if (window >= ComboCancelWindowThreshold) \
+            combo_modifiers |= ComboSkillCancel;  \
+        work_short_0 = 0;                         \
+        set_action(key);                          \
+        rotation_z = 0.0f;                        \
+        return;                                   \
+    }
 #define ACTION(key) { set_action(key); reinterpret_cast<Character *>(this)->reset_input_snapshot(); return; }
 } // namespace th105
 
@@ -134,14 +156,18 @@ void Remilia::dispatch_input()
             }
         }
     }
-    if (weather != WEATHER_SPRING_HAZE && ((released_a > 0 && released_a < 3) || static_cast<int>(input_a) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[0]) > 0)) {
+    if (weather != WEATHER_SPRING_HAZE &&
+        ((released_a > 0 && released_a < 3) || static_cast<int>(input_a) == 2 ||
+         static_cast<unsigned>(INPUT_SNAPSHOT.buttons[0]) > 0)) {
         if (SURFACE) {
             if (PERMITTED) {
                 if (UP && FORWARD && window <= lookup_command_gate_value(304)) ACTION(304);
                 if (UP && window <= lookup_command_gate_value(303)) ACTION(303);
                 if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(302)) ACTION(302);
             }
-            if (static_cast<int>(attack_state.collision_result) != 0 && static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact) {
+            if (static_cast<int>(attack_state.collision_result) != 0 &&
+                static_cast<int>(attack_state.collision_result) !=
+                    th105::CollisionReversalContact) {
                 if (current_action == 321 && frame_index >= 8) ACTION(322);
                 if (current_action == 320) ACTION(321);
                 if (current_action == 300) ACTION(320);

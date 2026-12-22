@@ -124,8 +124,10 @@ void Iku::update_control_mode()
                 for (float n=0.0f;n<count;n+=1.0) {
                     params[0]=static_cast<float>(n*(360.0/count)+phase+180.0/count);
                     params[1]=6.0f; params[2]=0.0f;
-                    spawn_owned_object_via_manager(930,position_x,
-                        static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
+                    spawn_owned_object_via_manager(930, position_x,
+                                                   static_cast<float>(position_y + 100.0),
+                                                   static_cast<unsigned char>(facing), 1,
+                                                   reinterpret_cast<const unsigned *>(params), 3);
                 }
             }
         }

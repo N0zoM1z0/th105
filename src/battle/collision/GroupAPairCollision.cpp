@@ -19,7 +19,9 @@ int CBattleManagerBase::test_attack_against_hurt_boxes(
                         (&second->attack_state.hurt_boxes[second_index]), second_descriptor);
                 else
                     result |= test_aabb_against_descriptor_shape(
-                        (&first->attack_state.attack_boxes[first_index]), first->attack_state.attack_box_shape_ptrs[first_index], (&second->attack_state.hurt_boxes[second_index]));
+                        (&first->attack_state.attack_boxes[first_index]),
+                        first->attack_state.attack_box_shape_ptrs[first_index],
+                        (&second->attack_state.hurt_boxes[second_index]));
             }
         } else {
             for (signed char second_index = 0; second_index < second_count; ++second_index) {
@@ -28,7 +30,8 @@ int CBattleManagerBase::test_attack_against_hurt_boxes(
                 int hit;
                 if (second_descriptor != 0) {
                     hit = test_aabb_against_descriptor_shape(
-                        (&second->attack_state.hurt_boxes[second_index]), second_descriptor, (&first->attack_state.attack_boxes[first_index]));
+                        (&second->attack_state.hurt_boxes[second_index]), second_descriptor,
+                        (&first->attack_state.attack_boxes[first_index]));
                 } else {
                     LocalAabb *second_box = (&second->attack_state.hurt_boxes[second_index]);
                     LocalAabb *first_box = (&first->attack_state.attack_boxes[first_index]);

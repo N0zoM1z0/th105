@@ -10,8 +10,12 @@ namespace th105 {
 
 #define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
 #define MAYSELECT() if (spawn_params[2] != 0.0f) SELECT()
-#define SPAWN(a, x, y, layer, count) spawn_parented_related_object(a, x, y, static_cast<unsigned char>(facing), layer, reinterpret_cast<const unsigned *>(payload), count)
-#define UNSPAWN(a, x, y, layer, count) spawn_unparented_related_object(a, x, y, static_cast<unsigned char>(facing), layer, reinterpret_cast<const unsigned *>(payload), count)
+#define SPAWN(a, x, y, layer, count)                                                  \
+    spawn_parented_related_object(a, x, y, static_cast<unsigned char>(facing), layer, \
+                                  reinterpret_cast<const unsigned *>(payload), count)
+#define UNSPAWN(a, x, y, layer, count)                                                  \
+    spawn_unparented_related_object(a, x, y, static_cast<unsigned char>(facing), layer, \
+                                    reinterpret_cast<const unsigned *>(payload), count)
 
 __forceinline static float random_float(int n) {
     return static_cast<float>(static_cast<unsigned>(selector_random_roll(n)));
@@ -83,7 +87,10 @@ void YukariObject::finalize_action() {
         if (sequence_index == 1) {
             velocity_y = -25;
             replace_auxiliary_sprite(993);
-            aux_sprite->position_x = static_cast<float>(position_x - (lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 100.0 - 105.0) * facing);
+            aux_sprite->position_x = static_cast<float>(
+                position_x -
+                (lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 100.0 - 105.0) *
+                    facing);
             aux_sprite->position_y = static_cast<float>(position_y - lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 100.0);
             aux_sprite->scale_x = 4;
             aux_sprite->scale_y = 4;

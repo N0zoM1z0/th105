@@ -46,7 +46,9 @@ void UdongeObject::update_action()
                             packet[0] = RF(360);
                             packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(15)+10));
                             packet[2] = 2.0f;
-                            spawn_unparented_related_object(800, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                            spawn_unparented_related_object(
+                                800, position_x, position_y, facing, 1,
+                                reinterpret_cast<const unsigned *>(packet), 3);
                         }
                         {
                             retire();
@@ -99,7 +101,9 @@ void UdongeObject::update_action()
                         return;
                     }
                     facing = parent_object->facing;
-                                        position_x = static_cast<float>(parent_object->facing*parent_object->velocity_x+parent_object->position_x);
+                    position_x =
+                        static_cast<float>(parent_object->facing * parent_object->velocity_x +
+                                           parent_object->position_x);
                     position_y = parent_object->velocity_y+parent_object->position_y;
                     rotation_z = parent_object->rotation_z;
                     color_alpha = parent_object->color_alpha;
@@ -137,7 +141,9 @@ void UdongeObject::update_action()
                             packet[0] = RF(360);
                             packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(15)+10));
                             packet[2] = 2.0f;
-                            spawn_unparented_related_object(800, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                            spawn_unparented_related_object(
+                                800, position_x, position_y, facing, 1,
+                                reinterpret_cast<const unsigned *>(packet), 3);
                         }
                         {
                             retire();
@@ -359,7 +365,9 @@ void UdongeObject::update_action()
                             rotation_z, 0.0f, 3.0f
                         }
                         ;
-                        spawn_unparented_related_object(801, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(trail), 3);
+                        spawn_unparented_related_object(801, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(trail),
+                                                        3);
                     }
                 } else {
                     attack_state.remaining_hits = 0;
@@ -410,7 +418,9 @@ void UdongeObject::update_action()
                             rotation_z, 0.0f, 3.0f
                         }
                         ;
-                        spawn_unparented_related_object(801, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(trail), 3);
+                        spawn_unparented_related_object(801, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(trail),
+                                                        3);
                     }
                 } else {
                     attack_state.remaining_hits = 0;
@@ -496,7 +506,10 @@ void UdongeObject::update_action()
                         0.0f, 0.0f, 12.0f
                     }
                     ;
-                    spawn_unparented_related_object(801, static_cast<float>((position_x+80.0)-RF(160)), static_cast<float>((position_y+80.0)-RF(160)), facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                    spawn_unparented_related_object(
+                        801, static_cast<float>((position_x + 80.0) - RF(160)),
+                        static_cast<float>((position_y + 80.0) - RF(160)), facing, 1,
+                        reinterpret_cast<const unsigned *>(packet), 3);
                 }
                 if (sequence_time == 10) {
                     retire();
@@ -557,11 +570,20 @@ void UdongeObject::update_action()
             }
             if (sequence_index <= 1) {
                                                 if (owner_character->current_action > 49 && owner_character->current_action < 150) {
-                    for (int offset = 80;offset < 305;offset += 15) emit_effect(201, static_cast<float>(RF(15)+(offset*facing+static_cast<double>(position_x))), static_cast<float>(RF(60)+position_y), facing, 1);
-                    {
-                        retire();
-                        return;
-                    }
+                                                    for (int offset = 80; offset < 305;
+                                                         offset += 15)
+                                                        emit_effect(
+                                                            201,
+                                                            static_cast<float>(
+                                                                RF(15) +
+                                                                (offset * facing +
+                                                                 static_cast<double>(position_x))),
+                                                            static_cast<float>(RF(60) + position_y),
+                                                            facing, 1);
+                                                    {
+                                                        retire();
+                                                        return;
+                                                    }
                 }
                 if (owner_character->current_action == 412) {
                     position_x = owner_character->position_x;
@@ -601,14 +623,24 @@ void UdongeObject::update_action()
                             spawn_params[0], 0.0f, 4.0f
                         }
                         ;
-                        spawn_unparented_related_object(810, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(810, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                     }
                     if (sequence_time%2 == 0) {
                         float packet[3];
                         packet[0] = static_cast<float>(RF(14)+(spawn_params[0]+180.0)-7.0);
                         packet[1] = 10.0f;
                         packet[2] = 3.0f;
-                        spawn_unparented_related_object(810, static_cast<float>(position_x-lookup_orientation_cosine_quantized_abs(-spawn_params[0])*static_cast<float>(35*facing)), static_cast<float>(position_y-lookup_orientation_sine_quantized_abs(-spawn_params[0])*35.0), facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(
+                            810,
+                            static_cast<float>(position_x - lookup_orientation_cosine_quantized_abs(
+                                                                -spawn_params[0]) *
+                                                                static_cast<float>(35 * facing)),
+                            static_cast<float>(
+                                position_y -
+                                lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 35.0),
+                            facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     spawn_params[1] += 0.5;
                     set_velocity_polar(spawn_params[0], spawn_params[1]);
@@ -621,19 +653,31 @@ void UdongeObject::update_action()
                             0.0f, 0.0f, 1.0f
                         }
                         ;
-                        spawn_unparented_related_object(810, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(810, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         packet[2] = 2.0f;
                         for (count = 0; count < 8; ++count) {
                             packet[0] = RF(360);
                             packet[1] = static_cast<float>(static_cast<float>(RF(50)*static_cast<double>(0.1f))+15.0);
-                            spawn_unparented_related_object(810, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                            spawn_unparented_related_object(
+                                810, position_x, position_y, facing, 1,
+                                reinterpret_cast<const unsigned *>(packet), 3);
                         }
                         packet[2] = 6.0f;
-                        spawn_unparented_related_object(810, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
-                        spawn_unparented_related_object(810, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(810, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
+                        spawn_unparented_related_object(810, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         packet[2] = 7.0f;
-                        spawn_unparented_related_object(810, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
-                        spawn_unparented_related_object(810, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(810, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
+                        spawn_unparented_related_object(810, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         {
                             retire();
                             return;
@@ -660,7 +704,9 @@ void UdongeObject::update_action()
                     }
                     count_projectile_graze(0);
                     if (attack_state.collision_result != 0) {
-                        if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted) work_short_0 = 5;
+                        if (attack_state.collision_result == th105::CollisionClashInterrupted ||
+                            attack_state.collision_result == th105::CollisionClashResisted)
+                            work_short_0 = 5;
                         if (attack_state.remaining_hits > 0 && ++work_short_0 > 5) {
                             work_short_0 = 0;
                             attack_state.collision_result = 0;
@@ -807,9 +853,13 @@ void UdongeObject::update_action()
                             0.0f, 0.0f, 1.0f
                         }
                         ;
-                        spawn_unparented_related_object(811, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(811, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         packet[2] = 2.0f;
-                        spawn_unparented_related_object(811, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(811, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         {
                             retire();
                             return;
@@ -820,16 +870,28 @@ void UdongeObject::update_action()
                         packet[0] = static_cast<float>(RF(14)+(spawn_params[0]+180.0)-7.0);
                         packet[1] = 10.0f;
                         packet[2] = 5.0f;
-                        spawn_unparented_related_object(811, static_cast<float>(position_x-lookup_orientation_cosine_quantized_abs(-spawn_params[0])*static_cast<float>(35*facing)), static_cast<float>(position_y-lookup_orientation_sine_quantized_abs(-spawn_params[0])*35.0), facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(
+                            811,
+                            static_cast<float>(position_x - lookup_orientation_cosine_quantized_abs(
+                                                                -spawn_params[0]) *
+                                                                static_cast<float>(35 * facing)),
+                            static_cast<float>(
+                                position_y -
+                                lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 35.0),
+                            facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     if (sequence_time >= 30) {
                         float packet[4];
                         packet[0] = 0.0f;
                         packet[1] = 0.0f;
                         packet[2] = 2.0f;
-                        spawn_unparented_related_object(811, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(811, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         packet[2] = 6.0f;
-                        spawn_unparented_related_object(811, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(811, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         packet[2] = 7.0f;
                         float base_angle = RF(360);
                         float index = 0.0f;
@@ -837,7 +899,9 @@ void UdongeObject::update_action()
                             packet[0] = static_cast<float>(RF(40)+static_cast<double>(base_angle)+index*45.0);
                             packet[1] = static_cast<float>(RF(150)*static_cast<double>(0.1f)+20.0);
                             packet[3] = static_cast<float>(index+index+10.0);
-                            spawn_unparented_related_object(811, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 4);
+                            spawn_unparented_related_object(
+                                811, position_x, position_y, facing, 1,
+                                reinterpret_cast<const unsigned *>(packet), 4);
                             index += 1.0;
                         } while (index < 8.0f);
                         {
@@ -930,12 +994,16 @@ void UdongeObject::update_action()
                         if (owner_character->skill_levels[4] <= 1) packet[2] = 8.0f;
                         else if (owner_character->skill_levels[4] <= 3) packet[2] = 10.0f;
                         else packet[2] = 11.0f;
-                        spawn_unparented_related_object(811, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(811, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         packet[2] = 9.0f;
                         for (count = 0; count < 4; ++count) {
                             packet[0] = RF(360);
                             packet[1] = static_cast<float>(RF(10)+10.0);
-                            spawn_unparented_related_object(811, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                            spawn_unparented_related_object(
+                                811, position_x, position_y, facing, 1,
+                                reinterpret_cast<const unsigned *>(packet), 3);
                         }
                         {
                             retire();
@@ -1026,14 +1094,24 @@ void UdongeObject::update_action()
                             spawn_params[0], 0.0f, 4.0f
                         }
                         ;
-                        spawn_unparented_related_object(810, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(810, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                     }
                     if (sequence_time%2 == 0) {
                         float packet[3];
                         packet[0] = static_cast<float>(RF(14)+(rotation_z+180.0)-7.0);
                         packet[1] = 10.0f;
                         packet[2] = 7.0f;
-                        spawn_unparented_related_object(812, static_cast<float>(position_x-lookup_orientation_cosine_quantized_abs(-spawn_params[0])*static_cast<float>(35*facing)), static_cast<float>(position_y-lookup_orientation_sine_quantized_abs(-spawn_params[0])*35.0), facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(
+                            812,
+                            static_cast<float>(position_x - lookup_orientation_cosine_quantized_abs(
+                                                                -spawn_params[0]) *
+                                                                static_cast<float>(35 * facing)),
+                            static_cast<float>(
+                                position_y -
+                                lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 35.0),
+                            facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                     rotation_z = -atan2_degrees(velocity_y, velocity_x);
                                         spawn_params[1] *= 0.95f;
@@ -1051,15 +1129,21 @@ void UdongeObject::update_action()
                             0.0f, 0.0f, 2.0f
                         }
                         ;
-                        spawn_unparented_related_object(812, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(812, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         packet[2] = 6.0f;
-                        spawn_unparented_related_object(812, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(812, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         packet[2] = 1.0f;
                         float count = static_cast<float>(owner_character->skill_levels[8]+8.0);
                         for (float index = 0.0f; index < count; index += 1.0f) {
                             packet[0] = static_cast<float>(RF(40)+index*360.0/count);
                             packet[1] = static_cast<float>(RF(20)*static_cast<double>(0.1f)+8.0);
-                            spawn_unparented_related_object(812, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                            spawn_unparented_related_object(
+                                812, position_x, position_y, facing, 1,
+                                reinterpret_cast<const unsigned *>(packet), 3);
                         }
                         {
                             retire();
@@ -1086,9 +1170,13 @@ void UdongeObject::update_action()
                             0.0f, 0.0f, 3.0f
                         }
                         ;
-                        spawn_unparented_related_object(812, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(812, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         packet[2] = 6.0f;
-                        spawn_unparented_related_object(812, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(812, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         {
                             retire();
                             return;
@@ -1221,11 +1309,18 @@ void UdongeObject::update_action()
             }
             if (sequence_index <= 1) {
                                                 if (owner_character->current_action > 49 && owner_character->current_action < 150) {
-                    for (count = 0;count < 40;++count) emit_effect(201, static_cast<float>(RF(15)+(static_cast<double>(30*count*facing)+position_x)), position_y, facing, 1);
-                    {
-                        retire();
-                        return;
-                    }
+                                                    for (count = 0; count < 40; ++count)
+                                                        emit_effect(
+                                                            201,
+                                                            static_cast<float>(
+                                                                RF(15) + (static_cast<double>(
+                                                                              30 * count * facing) +
+                                                                          position_x)),
+                                                            position_y, facing, 1);
+                                                    {
+                                                        retire();
+                                                        return;
+                                                    }
                 }
                 rotation_z = spawn_params[1]+rotation_z;
                                 if (owner_character->current_action != 520 && owner_character->current_action != 521) {
@@ -1270,10 +1365,14 @@ void UdongeObject::update_action()
             case 0:
                 {
                     if (frame_index == 0) {
-                        if ((owner_character->current_action == 525 || owner_character->current_action == 526) && owner_character->sequence_index <= 1) {
+                        if ((owner_character->current_action == 525 ||
+                             owner_character->current_action == 526) &&
+                            owner_character->sequence_index <= 1) {
                             position_x = static_cast<float>(50*facing+owner_character->position_x);
                             position_y = static_cast<float>(owner_character->position_y+110.0);
-                        } else if ((owner_character->current_action == 527 || owner_character->current_action == 528) && owner_character->sequence_index <= 1) {
+                        } else if ((owner_character->current_action == 527 ||
+                                    owner_character->current_action == 528) &&
+                                   owner_character->sequence_index <= 1) {
                             position_x = static_cast<float>(50*facing+owner_character->position_x);
                             position_y = static_cast<float>(owner_character->position_y+140.0);
                         } else {
@@ -1290,7 +1389,10 @@ void UdongeObject::update_action()
                             position_x = static_cast<float>(50*facing+owner_character->position_x);
                             position_y = static_cast<float>(owner_character->position_y+140.0);
                         }
-                        scale_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(10*sequence_time))*0.5+static_cast<double>(0.6f));
+                        scale_y = static_cast<float>(lookup_orientation_sine_quantized_abs(
+                                                         static_cast<float>(10 * sequence_time)) *
+                                                         0.5 +
+                                                     static_cast<double>(0.6f));
                     } else {
                         if (color_alpha >= 10) {
                             color_alpha -= 10;
@@ -1313,9 +1415,13 @@ void UdongeObject::update_action()
                     }
                     if (sequence_time%5 == 0) {
                         float packet[3] = { RF(360), 0.0f, 2.0f };
-                        spawn_unparented_related_object(816, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(816, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                     }
-                    if (attack_state.remaining_hits <= 0 || sequence_time >= 30 || owner_character->current_action < 525 || owner_character->current_action > 528) {
+                    if (attack_state.remaining_hits <= 0 || sequence_time >= 30 ||
+                        owner_character->current_action < 525 ||
+                        owner_character->current_action > 528) {
                         retire();
                         return;
                     }
@@ -1335,36 +1441,46 @@ void UdongeObject::update_action()
                 return;
             case 3:
                 {
-                    if ((owner_character->current_action == 525 || owner_character->current_action == 526) && owner_character->sequence_index == 2) {
-                        position_x = static_cast<float>(50*facing+owner_character->position_x);
-                        position_y = static_cast<float>(owner_character->position_y+110.0);
-                        break;
-                    }
-                    if ((owner_character->current_action != 527 && owner_character->current_action != 528) || owner_character->sequence_index != 2) {
-                        retire();
-                        return;
-                    }
+                if ((owner_character->current_action == 525 ||
+                     owner_character->current_action == 526) &&
+                    owner_character->sequence_index == 2) {
+                    position_x = static_cast<float>(50 * facing + owner_character->position_x);
+                    position_y = static_cast<float>(owner_character->position_y + 110.0);
+                    break;
+                }
+                if ((owner_character->current_action != 527 &&
+                     owner_character->current_action != 528) ||
+                    owner_character->sequence_index != 2) {
+                    retire();
+                    return;
+                }
                     position_x = static_cast<float>(50*facing+owner_character->position_x);
                     position_y = static_cast<float>(owner_character->position_y+140.0);
                     break;
                 }
             case 4:
                 {
-                    if ((owner_character->current_action == 525 || owner_character->current_action == 526) && owner_character->sequence_index <= 1) {
-                        position_x = static_cast<float>(50*facing+owner_character->position_x);
-                        position_y = static_cast<float>(owner_character->position_y+110.0);
-                    }
-                    if ((owner_character->current_action == 527 || owner_character->current_action == 528) && owner_character->sequence_index <= 1) {
-                        position_x = static_cast<float>(50*facing+owner_character->position_x);
-                        position_y = static_cast<float>(owner_character->position_y+140.0);
-                    }
-                    rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(3*sequence_time))*(spawn_params[1]*owner_character->cone_half_angle));
-                    if (color_alpha >= 10) {
-                        color_alpha -= 10;
-                        color_green -= 10;
-                        color_blue -= 10;
-                        break;
-                    }
+                if ((owner_character->current_action == 525 ||
+                     owner_character->current_action == 526) &&
+                    owner_character->sequence_index <= 1) {
+                    position_x = static_cast<float>(50 * facing + owner_character->position_x);
+                    position_y = static_cast<float>(owner_character->position_y + 110.0);
+                }
+                if ((owner_character->current_action == 527 ||
+                     owner_character->current_action == 528) &&
+                    owner_character->sequence_index <= 1) {
+                    position_x = static_cast<float>(50 * facing + owner_character->position_x);
+                    position_y = static_cast<float>(owner_character->position_y + 140.0);
+                }
+                rotation_z = static_cast<float>(
+                    lookup_orientation_sine_quantized_abs(static_cast<float>(3 * sequence_time)) *
+                    (spawn_params[1] * owner_character->cone_half_angle));
+                if (color_alpha >= 10) {
+                    color_alpha -= 10;
+                    color_green -= 10;
+                    color_blue -= 10;
+                    break;
+                }
                     retire();
                     return;
                 }
@@ -1385,7 +1501,10 @@ void UdongeObject::update_action()
                         retire();
                         return;
                     }
-                    publish_bounds_descriptor(-20, static_cast<int>(scale_x*50.0), 20, static_cast<int>(scale_x*-50.0), static_cast<short>(static_cast<int>(spawn_params[0])), 0, 0);
+                    publish_bounds_descriptor(-20, static_cast<int>(scale_x * 50.0), 20,
+                                              static_cast<int>(scale_x * -50.0),
+                                              static_cast<short>(static_cast<int>(spawn_params[0])),
+                                              0, 0);
                     scale_x += 0.03f;
                     scale_y = scale_x;
                     if (sequence_time%10 == 0) {
@@ -1394,7 +1513,9 @@ void UdongeObject::update_action()
                         }
                         ;
                         if (owner_character->skill_levels[9] >= 4) packet[2] = 3.0f;
-                        spawn_unparented_related_object(817, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 4);
+                        spawn_unparented_related_object(817, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        4);
                     }
                     count_projectile_graze(0);
                     count_recoverable_clash(3);
@@ -1425,7 +1546,10 @@ void UdongeObject::update_action()
                         retire();
                         return;
                     }
-                    publish_bounds_descriptor(static_cast<int>(scale_x*-20.0), static_cast<int>(scale_x*50.0), static_cast<int>(scale_x*20.0), static_cast<int>(scale_x*-50.0), static_cast<short>(static_cast<int>(spawn_params[0])), 0, 0);
+                    publish_bounds_descriptor(
+                        static_cast<int>(scale_x * -20.0), static_cast<int>(scale_x * 50.0),
+                        static_cast<int>(scale_x * 20.0), static_cast<int>(scale_x * -50.0),
+                        static_cast<short>(static_cast<int>(spawn_params[0])), 0, 0);
                     scale_x += 0.05f;
                     scale_y = scale_x;
                     if (sequence_time%5 == 0) {
@@ -1434,7 +1558,9 @@ void UdongeObject::update_action()
                         }
                         ;
                         if (owner_character->skill_levels[9] >= 4) packet[2] = 3.0f;
-                        spawn_unparented_related_object(817, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 4);
+                        spawn_unparented_related_object(817, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        4);
                     }
                     count_projectile_graze(0);
                     if (attack_state.collision_result != 0) {
@@ -1486,7 +1612,10 @@ void UdongeObject::update_action()
                         retire();
                         return;
                     }
-                    publish_bounds_descriptor(-20, static_cast<int>(scale_x*50.0), 20, static_cast<int>(scale_x*-50.0), static_cast<short>(static_cast<int>(spawn_params[0])), 0, 0);
+                    publish_bounds_descriptor(-20, static_cast<int>(scale_x * 50.0), 20,
+                                              static_cast<int>(scale_x * -50.0),
+                                              static_cast<short>(static_cast<int>(spawn_params[0])),
+                                              0, 0);
                     scale_x += 0.03f;
                     scale_y = scale_x;
                     count_projectile_graze(0);
@@ -1547,14 +1676,19 @@ void UdongeObject::update_action()
                     double y_squared = square_float_value(static_cast<float>(position_y-(attack_state.opponent->position_y+100.0)));
                     double distance_squared = square_float_value(position_x-attack_state.opponent->position_x)+y_squared;
                     if (square_float_value(static_cast<float>(scale_x*100.0)) > distance_squared) {
-                                                owner_character->bullet_shroud_ticks = static_cast<short>(5*((owner_character->skill_levels[2] >= 1)+(owner_character->skill_levels[2] >= 3)+2*(owner_character->skill_levels[2] >= 4)+1));
+                        owner_character->bullet_shroud_ticks = static_cast<short>(
+                            5 * ((owner_character->skill_levels[2] >= 1) +
+                                 (owner_character->skill_levels[2] >= 3) +
+                                 2 * (owner_character->skill_levels[2] >= 4) + 1));
                     }
                     if (sequence_time%15 == 0) {
                         float packet[3] = {
                             spawn_params[0], 0.0f, 3.0f
                         }
                         ;
-                        spawn_unparented_related_object(820, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(820, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                     }
                     if (color_alpha >= 10) color_alpha -= 10;
                     else color_alpha = 0;
@@ -1574,7 +1708,10 @@ void UdongeObject::update_action()
                 if (sequence_index == 3) {
                     scale_x += 0.02f;
                     scale_y = scale_x;
-                    color_alpha = static_cast<unsigned char>(static_cast<int>(lookup_orientation_sine_quantized_abs(static_cast<float>(6*sequence_time))*255.0));
+                    color_alpha = static_cast<unsigned char>(
+                        static_cast<int>(lookup_orientation_sine_quantized_abs(
+                                             static_cast<float>(6 * sequence_time)) *
+                                         255.0));
                     if (6*sequence_time >= 180) {
                         retire();
                         return;
@@ -1608,14 +1745,18 @@ void UdongeObject::update_action()
                     double y_squared = square_float_value(static_cast<float>(position_y-(attack_state.opponent->position_y+100.0)));
                     double distance_squared = square_float_value(position_x-attack_state.opponent->position_x)+y_squared;
                     if (square_float_value(static_cast<float>(scale_x*100.0)) > distance_squared) {
-                                                owner_character->illusion_shot_ticks = static_cast<short>(20*(owner_character->skill_levels[6] >= 4)+30*(owner_character->skill_levels[6] >= 2)+15);
+                        owner_character->illusion_shot_ticks =
+                            static_cast<short>(20 * (owner_character->skill_levels[6] >= 4) +
+                                               30 * (owner_character->skill_levels[6] >= 2) + 15);
                     }
                     if (sequence_time%15 == 0) {
                         float packet[3] = {
                             spawn_params[0], 0.0f, 3.0f
                         }
                         ;
-                        spawn_unparented_related_object(821, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(821, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                     }
                     if (color_alpha >= 10) color_alpha -= 10;
                     else color_alpha = 0;
@@ -1635,7 +1776,10 @@ void UdongeObject::update_action()
                 if (sequence_index == 3) {
                     scale_x += 0.02f;
                     scale_y = scale_x;
-                    color_alpha = static_cast<unsigned char>(static_cast<int>(lookup_orientation_sine_quantized_abs(static_cast<float>(6*sequence_time))*255.0));
+                    color_alpha = static_cast<unsigned char>(
+                        static_cast<int>(lookup_orientation_sine_quantized_abs(
+                                             static_cast<float>(6 * sequence_time)) *
+                                         255.0));
                     if (6*sequence_time >= 180) {
                         retire();
                         return;
@@ -1651,7 +1795,9 @@ void UdongeObject::update_action()
                 return;
             }
             if (sequence_index == 0) {
-                                                if ((owner_character->current_action != 550 && owner_character->current_action != 551) || owner_character->sequence_index > 1) {
+                if ((owner_character->current_action != 550 &&
+                     owner_character->current_action != 551) ||
+                    owner_character->sequence_index > 1) {
                     retire();
                     return;
                 }
@@ -1668,7 +1814,11 @@ void UdongeObject::update_action()
                         RF(360), 0.0f, 3.0f
                     }
                     ;
-                    spawn_parented_related_object(822, position_x, position_y, static_cast<unsigned char>(1-2*(static_cast<unsigned>(selector_random_roll(100)) > 50u)), 1, reinterpret_cast<const unsigned *>(packet), 3);
+                    spawn_parented_related_object(
+                        822, position_x, position_y,
+                        static_cast<unsigned char>(
+                            1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) > 50u)),
+                        1, reinterpret_cast<const unsigned *>(packet), 3);
                 }
                 if (attack_state.collision_result != 0 && ++work_short_0 >= 4) {
                     work_short_0 = 0;
@@ -1691,7 +1841,9 @@ void UdongeObject::update_action()
             if (sequence_index == 2) {
                 scale_x += 0.02f;
                 scale_y = scale_x;
-                color_alpha = static_cast<unsigned char>(static_cast<int>(lookup_orientation_sine_quantized_abs(static_cast<float>(6*sequence_time))*255.0));
+                color_alpha = static_cast<unsigned char>(static_cast<int>(
+                    lookup_orientation_sine_quantized_abs(static_cast<float>(6 * sequence_time)) *
+                    255.0));
                 if (6*sequence_time >= 180) {
                     retire();
                     return;
@@ -1731,7 +1883,9 @@ void UdongeObject::update_action()
             case 1:
                 {
                                         if (owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
-                                                if (owner_character->current_action == 560 || owner_character->current_action == 561) work_short_0 = 1;
+                                            if (owner_character->current_action == 560 ||
+                                                owner_character->current_action == 561)
+                                                work_short_0 = 1;
                     }
                     if (work_short_0 == 0) {
                         if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
@@ -1762,7 +1916,9 @@ void UdongeObject::update_action()
             case 3:
                 {
                                         if (owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
-                                                if (owner_character->current_action == 560 || owner_character->current_action == 561) work_short_0 = 1;
+                                            if (owner_character->current_action == 560 ||
+                                                owner_character->current_action == 561)
+                                                work_short_0 = 1;
                     }
                     if (work_short_0 == 0) {
                         if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
@@ -1794,7 +1950,9 @@ void UdongeObject::update_action()
             case 5:
                 {
                                         if (owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
-                                                if (owner_character->current_action == 560 || owner_character->current_action == 561) work_short_0 = 1;
+                                            if (owner_character->current_action == 560 ||
+                                                owner_character->current_action == 561)
+                                                work_short_0 = 1;
                     }
                     if (work_short_0 == 0) {
                         if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
@@ -1820,7 +1978,9 @@ void UdongeObject::update_action()
             case 7:
                 {
                                         if (owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
-                                                if (owner_character->current_action == 560 || owner_character->current_action == 561) work_short_0 = 1;
+                                            if (owner_character->current_action == 560 ||
+                                                owner_character->current_action == 561)
+                                                work_short_0 = 1;
                     }
                     if (work_short_0 == 0) {
                         if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
@@ -1862,7 +2022,9 @@ void UdongeObject::update_action()
                                 RF(360), static_cast<float>(static_cast<unsigned>(selector_random_roll(15)+10)), 2.0f
                             }
                             ;
-                            spawn_unparented_related_object(800, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                            spawn_unparented_related_object(
+                                800, position_x, position_y, facing, 1,
+                                reinterpret_cast<const unsigned *>(packet), 3);
                         }
                         {
                             retire();
@@ -1877,11 +2039,13 @@ void UdongeObject::update_action()
                 }
             case 9:
                 {
-                    if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) replace_secondary_animation(991, 15.0f, 10, 1, 2);
-                    if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
-                        retire();
-                        return;
-                    }
+                if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 &&
+                    sequence_index == 0)
+                    replace_secondary_animation(991, 15.0f, 10, 1, 2);
+                if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
+                    retire();
+                    return;
+                }
                     spawn_params[1] += 0.25;
                     turn_heading_toward_related(0.0f, 0.2f, 100.0f);
                                         rotation_z = spawn_params[0];
@@ -1891,7 +2055,9 @@ void UdongeObject::update_action()
                             rotation_z, 0.0f, 3.0f
                         }
                         ;
-                        spawn_unparented_related_object(801, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(801, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                     }
                     position_x = velocity_x*facing+position_x;
                     position_y = velocity_y+position_y;
@@ -1902,13 +2068,23 @@ void UdongeObject::update_action()
                             0.0f, 0.0f, 10.0f
                         }
                         ;
-                        spawn_unparented_related_object(825, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(825, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         packet[2] = 5.0f;
-                        spawn_unparented_related_object(801, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
-                        spawn_unparented_related_object(801, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(801, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
+                        spawn_unparented_related_object(801, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         packet[2] = 6.0f;
-                        spawn_unparented_related_object(801, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
-                        spawn_unparented_related_object(801, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(801, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
+                        spawn_unparented_related_object(801, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         {
                             retire();
                             return;
@@ -1975,16 +2151,23 @@ void UdongeObject::update_action()
                 }
             }
             if (sequence_index == 1 && frame_timer == 0) {
-                if (frame_index == 2 || frame_index == 5 || frame_index == 8 || frame_index == 11 || frame_index == 14 || frame_index == 17) {
+                if (frame_index == 2 || frame_index == 5 || frame_index == 8 || frame_index == 11 ||
+                    frame_index == 14 || frame_index == 17) {
                     work_float_2 = 0.0f;
                     work_float_2 = static_cast<float>(RF(9)-4.0+work_float_2);
                     float packet[3] = {
                         work_float_2, 25.0f, 8.0f
                     }
                     ;
-                    spawn_unparented_related_object(825, static_cast<float>(56*facing+position_x), static_cast<float>(position_y+106.0), facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                    spawn_unparented_related_object(
+                        825, static_cast<float>(56 * facing + position_x),
+                        static_cast<float>(position_y + 106.0), facing, 1,
+                        reinterpret_cast<const unsigned *>(packet), 3);
                     packet[2] = 1.0f;
-                    spawn_unparented_related_object(800, static_cast<float>(56*facing+position_x), static_cast<float>(position_y+106.0), facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                    spawn_unparented_related_object(
+                        800, static_cast<float>(56 * facing + position_x),
+                        static_cast<float>(position_y + 106.0), facing, 1,
+                        reinterpret_cast<const unsigned *>(packet), 3);
                 }
                 if (work_short_4 == 0 && frame_timer == 0 && frame_index == 12) {
                     set_sequence_frame(18);
@@ -1996,33 +2179,47 @@ void UdongeObject::update_action()
                 }
             }
             if (sequence_index == 3 && frame_timer == 0) {
-                if (frame_index == 4 || frame_index == 7 || frame_index == 10 || frame_index == 13 || frame_index == 16 || frame_index == 19) {
+                if (frame_index == 4 || frame_index == 7 || frame_index == 10 ||
+                    frame_index == 13 || frame_index == 16 || frame_index == 19) {
                     work_float_2 = 30.0f;
                     work_float_2 = static_cast<float>(RF(9)-4.0+work_float_2);
                     float packet[3] = {
                         work_float_2, 25.0f, 8.0f
                     }
                     ;
-                    spawn_unparented_related_object(825, static_cast<float>(56*facing+position_x), static_cast<float>(position_y+100.0), facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                    spawn_unparented_related_object(
+                        825, static_cast<float>(56 * facing + position_x),
+                        static_cast<float>(position_y + 100.0), facing, 1,
+                        reinterpret_cast<const unsigned *>(packet), 3);
                     packet[2] = 1.0f;
-                    spawn_unparented_related_object(800, static_cast<float>(56*facing+position_x), static_cast<float>(position_y+100.0), facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                    spawn_unparented_related_object(
+                        800, static_cast<float>(56 * facing + position_x),
+                        static_cast<float>(position_y + 100.0), facing, 1,
+                        reinterpret_cast<const unsigned *>(packet), 3);
                 }
-                if ((work_short_4 == 0 && frame_timer == 0 && frame_index == 14) || (work_short_4 == 1 && frame_timer == 0 && frame_index == 17)) {
+                if ((work_short_4 == 0 && frame_timer == 0 && frame_index == 14) ||
+                    (work_short_4 == 1 && frame_timer == 0 && frame_index == 17)) {
                     set_sequence_frame(20);
                     return;
                 }
             }
             if (sequence_index == 4 && frame_timer == 0 && frame_index == 4) {
-                                work_float_2 = -atan2_degrees(attack_state.opponent->position_y-position_y, static_cast<float>((attack_state.opponent->position_x-position_x)*facing));
+                work_float_2 = -atan2_degrees(
+                    attack_state.opponent->position_y - position_y,
+                    static_cast<float>((attack_state.opponent->position_x - position_x) * facing));
                 if (work_float_2 < -10.0) work_float_2 = -10.0f;
                 if (work_float_2 > 10.0) work_float_2 = 10.0f;
                 float packet[3] = {
                     work_float_2, 5.0f, 9.0f
                 }
                 ;
-                spawn_unparented_related_object(825, static_cast<float>(72*facing+position_x), static_cast<float>(position_y+95.0), facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                spawn_unparented_related_object(825, static_cast<float>(72 * facing + position_x),
+                                                static_cast<float>(position_y + 95.0), facing, 1,
+                                                reinterpret_cast<const unsigned *>(packet), 3);
                 packet[2] = 4.0f;
-                spawn_unparented_related_object(801, static_cast<float>(72*facing+position_x), static_cast<float>(position_y+95.0), facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                spawn_unparented_related_object(801, static_cast<float>(72 * facing + position_x),
+                                                static_cast<float>(position_y + 95.0), facing, 1,
+                                                reinterpret_cast<const unsigned *>(packet), 3);
                 owner_character->dispatch_character_wave_handle(3);
             }
             if (sequence_index == 5 && work_short_4 >= 4 && sequence_time >= 4 && work_short_1 == 0) {
@@ -2031,16 +2228,22 @@ void UdongeObject::update_action()
                 return;
             }
             if (sequence_index == 6 && frame_timer == 0 && frame_index == 4) {
-                                work_float_2 = -atan2_degrees(attack_state.opponent->position_y-position_y, static_cast<float>((attack_state.opponent->position_x-position_x)*facing));
+                work_float_2 = -atan2_degrees(
+                    attack_state.opponent->position_y - position_y,
+                    static_cast<float>((attack_state.opponent->position_x - position_x) * facing));
                 if (work_float_2 < 20.0) work_float_2 = 20.0f;
                 if (work_float_2 > 50.0) work_float_2 = 50.0f;
                 float packet[3] = {
                     work_float_2, 5.0f, 9.0f
                 }
                 ;
-                spawn_unparented_related_object(825, static_cast<float>(64*facing+position_x), static_cast<float>(position_y+105.0), facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                spawn_unparented_related_object(825, static_cast<float>(64 * facing + position_x),
+                                                static_cast<float>(position_y + 105.0), facing, 1,
+                                                reinterpret_cast<const unsigned *>(packet), 3);
                 packet[2] = 4.0f;
-                spawn_unparented_related_object(801, static_cast<float>(64*facing+position_x), static_cast<float>(position_y+105.0), facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                spawn_unparented_related_object(801, static_cast<float>(64 * facing + position_x),
+                                                static_cast<float>(position_y + 105.0), facing, 1,
+                                                reinterpret_cast<const unsigned *>(packet), 3);
                 owner_character->dispatch_character_wave_handle(3);
             }
             if (sequence_index == 7 && work_short_4 >= 4 && sequence_time >= 4 && work_short_1 == 0) {
@@ -2061,8 +2264,14 @@ void UdongeObject::update_action()
                         retire();
                         return;
                     }
-                    position_x = static_cast<float>(owner_character->position_x + lookup_orientation_cosine_quantized_abs(spawn_params[0])*(owner_character->work_float_0*static_cast<double>(facing)));
-                    position_y = static_cast<float>(owner_character->position_y + lookup_orientation_sine_quantized_abs(spawn_params[0])*(owner_character->work_float_0*static_cast<double>(facing)));
+                    position_x = static_cast<float>(
+                        owner_character->position_x +
+                        lookup_orientation_cosine_quantized_abs(spawn_params[0]) *
+                            (owner_character->work_float_0 * static_cast<double>(facing)));
+                    position_y = static_cast<float>(
+                        owner_character->position_y +
+                        lookup_orientation_sine_quantized_abs(spawn_params[0]) *
+                            (owner_character->work_float_0 * static_cast<double>(facing)));
                     if (sequence_index == 1 && owner_character->work_short_0 == 1) next_sequence_block();
                     if (sequence_index == 2 && owner_character->work_short_0 >= 20) next_sequence_block();
                                         if (sequence_index == 3 && owner_character->work_float_0 == 0.0f) {
@@ -2217,13 +2426,19 @@ void UdongeObject::update_action()
             case 0:
                 {
                     if (frame_index == 0) {
-                        publish_bounds_descriptor(static_cast<int>(scale_x*-35.0), static_cast<int>(scale_x*75.0), static_cast<int>(scale_x*35.0), static_cast<int>(scale_x*-75.0), static_cast<short>(static_cast<int>(spawn_params[0])), 0, 0);
+                        publish_bounds_descriptor(
+                            static_cast<int>(scale_x * -35.0), static_cast<int>(scale_x * 75.0),
+                            static_cast<int>(scale_x * 35.0), static_cast<int>(scale_x * -75.0),
+                            static_cast<short>(static_cast<int>(spawn_params[0])), 0, 0);
                         scale_x += 0.03f;
                         scale_y = scale_x;
                         count_projectile_graze(0);
                         if (attack_state.collision_result != 0) {
                             if (attack_state.remaining_hits > 0) {
-                                if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted) work_short_0 = 4;
+                                if (attack_state.collision_result ==
+                                        th105::CollisionClashInterrupted ||
+                                    attack_state.collision_result == th105::CollisionClashResisted)
+                                    work_short_0 = 4;
                                 if (++work_short_0 >= 4) {
                                     work_short_0 = 0;
                                     attack_state.collision_result = 0;
@@ -2260,8 +2475,17 @@ void UdongeObject::update_action()
                         retire();
                         return;
                     }
-                    position_x = static_cast<float>(parent_object->position_x + lookup_orientation_cosine_quantized_abs(static_cast<float>(6*sequence_time+spawn_params[0]))*static_cast<float>(2*sequence_time)*static_cast<double>(0.3f)*facing);
-                    position_y = static_cast<float>(parent_object->position_y + lookup_orientation_sine_quantized_abs(static_cast<float>(6*sequence_time+spawn_params[0]))*static_cast<float>(2*sequence_time));
+                    position_x = static_cast<float>(
+                        parent_object->position_x +
+                        lookup_orientation_cosine_quantized_abs(
+                            static_cast<float>(6 * sequence_time + spawn_params[0])) *
+                            static_cast<float>(2 * sequence_time) * static_cast<double>(0.3f) *
+                            facing);
+                    position_y =
+                        static_cast<float>(parent_object->position_y +
+                                           lookup_orientation_sine_quantized_abs(static_cast<float>(
+                                               6 * sequence_time + spawn_params[0])) *
+                                               static_cast<float>(2 * sequence_time));
                     scale_x = parent_object->scale_x;
                     scale_y = scale_x;
                     if (parent_object->frame_index == 1) {
@@ -2278,7 +2502,9 @@ void UdongeObject::update_action()
                             spawn_params[0], 1.0f, 2.0f, scale_x
                         }
                         ;
-                        spawn_unparented_related_object(850, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 4);
+                        spawn_unparented_related_object(850, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        4);
                     }
                 }
                 break;
@@ -2315,7 +2541,15 @@ void UdongeObject::update_action()
                         packet[0] = static_cast<float>(RF(14)+(spawn_params[0]+180.0)-7.0);
                         packet[1] = 10.0f;
                         packet[2] = 3.0f;
-                        spawn_unparented_related_object(852, static_cast<float>(position_x-lookup_orientation_cosine_quantized_abs(-spawn_params[0])*static_cast<float>(35*facing)), static_cast<float>(position_y-lookup_orientation_sine_quantized_abs(-spawn_params[0])*35.0), facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(
+                            852,
+                            static_cast<float>(position_x - lookup_orientation_cosine_quantized_abs(
+                                                                -spawn_params[0]) *
+                                                                static_cast<float>(35 * facing)),
+                            static_cast<float>(
+                                position_y -
+                                lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 35.0),
+                            facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                                         spawn_params[1] *= 0.95f;
                     set_velocity_polar(spawn_params[0], spawn_params[1]);
@@ -2328,12 +2562,16 @@ void UdongeObject::update_action()
                             0.0f, 0.0f, 1.0f
                         }
                         ;
-                        spawn_unparented_related_object(852, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(852, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         packet[2] = 2.0f;
                         for (count = 0; count < 4; ++count) {
                             packet[0] = RF(360);
                             packet[1] = static_cast<float>(static_cast<float>(RF(50)*static_cast<double>(0.1f))+15.0);
-                            spawn_unparented_related_object(852, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                            spawn_unparented_related_object(
+                                852, position_x, position_y, facing, 1,
+                                reinterpret_cast<const unsigned *>(packet), 3);
                         }
                         {
                             retire();
@@ -2453,7 +2691,10 @@ void UdongeObject::update_action()
             case 0:
                 {
                     if (frame_index == 0) {
-                        publish_bounds_descriptor(static_cast<int>(scale_x*-35.0), static_cast<int>(scale_x*75.0), static_cast<int>(scale_x*35.0), static_cast<int>(scale_x*-75.0), static_cast<short>(static_cast<int>(spawn_params[0])), 0, 0);
+                        publish_bounds_descriptor(
+                            static_cast<int>(scale_x * -35.0), static_cast<int>(scale_x * 75.0),
+                            static_cast<int>(scale_x * 35.0), static_cast<int>(scale_x * -75.0),
+                            static_cast<short>(static_cast<int>(spawn_params[0])), 0, 0);
                         scale_x += 0.2f;
                         if (scale_x >= 4.0f) scale_x = 4.0f;
                         scale_y = scale_x;
@@ -2463,7 +2704,9 @@ void UdongeObject::update_action()
                                 next_sequence_frame();
                                 return;
                             }
-                            if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted) work_short_0 = 4;
+                            if (attack_state.collision_result == th105::CollisionClashInterrupted ||
+                                attack_state.collision_result == th105::CollisionClashResisted)
+                                work_short_0 = 4;
                             if (++work_short_0 >= 4) {
                                 work_short_0 = 0;
                                 attack_state.collision_result = 0;
@@ -2514,7 +2757,9 @@ void UdongeObject::update_action()
                             spawn_params[0], 1.0f, 2.0f, scale_x
                         }
                         ;
-                        spawn_unparented_related_object(853, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 4);
+                        spawn_unparented_related_object(853, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        4);
                     }
                 }
                 break;
@@ -2672,7 +2917,15 @@ void UdongeObject::update_action()
                     packet[0] = RF(360);
                     packet[1] = static_cast<float>(RF(60)*static_cast<double>(0.1f)+4.0);
                     packet[2] = static_cast<float>(RF(4)+3.0);
-                    spawn_unparented_related_object(856, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*(packet[1]*10.0)*facing+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*(packet[1]*10.0)+position_y), facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                    spawn_unparented_related_object(
+                        856,
+                        static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) *
+                                               (packet[1] * 10.0) * facing +
+                                           position_x),
+                        static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0]) *
+                                               (packet[1] * 10.0) +
+                                           position_y),
+                        facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
                 }
                 packet[2] = 7.0f;
                 for (count = 0; count < 10; ++count) {
@@ -2681,7 +2934,10 @@ void UdongeObject::update_action()
                     packet[2] = 7.0f;
                     spawn_unparented_related_object(856, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
                 }
-                if ((attack_state.collision_result == th105::CollisionHitConfirm || attack_state.collision_result == th105::CollisionHitBelowReactionThreshold) && attack_state.opponent->fighter_category != FighterCategoryStoryOpponent) attack_state.opponent->reduce_card_gauge(500);
+                if ((attack_state.collision_result == th105::CollisionHitConfirm ||
+                     attack_state.collision_result == th105::CollisionHitBelowReactionThreshold) &&
+                    attack_state.opponent->fighter_category != FighterCategoryStoryOpponent)
+                    attack_state.opponent->reduce_card_gauge(500);
             }
             return;
         }
@@ -2778,28 +3034,29 @@ void UdongeObject::update_action()
                 }
             case 9:
                 {
-                    if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 9) replace_secondary_animation(991, 15.0f, 5, 1, 2);
-                    set_velocity_polar(spawn_params[0], spawn_params[1]);
-                                        spawn_params[1] += 2.5;
-                    if (spawn_params[1] >= 40.0f) spawn_params[1] = 40.0f;
-                    float packet[3] = {
-                        static_cast<float>(sequence_time*10.0), 0.0f, 10.0f
+                if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 &&
+                    sequence_index == 9)
+                    replace_secondary_animation(991, 15.0f, 5, 1, 2);
+                set_velocity_polar(spawn_params[0], spawn_params[1]);
+                spawn_params[1] += 2.5;
+                if (spawn_params[1] >= 40.0f)
+                    spawn_params[1] = 40.0f;
+                float packet[3] = {static_cast<float>(sequence_time * 10.0), 0.0f, 10.0f};
+                spawn_unparented_related_object(857, static_cast<float>(20 * facing + position_x),
+                                                position_y, facing, 1,
+                                                reinterpret_cast<const unsigned *>(packet), 3);
+                count_projectile_graze(0);
+                count_recoverable_clash(3);
+                if (attack_state.collision_result != 0) {
+                    float explosion[3] = {0.0f, 0.0f, 0.0f};
+                    spawn_unparented_related_object(857, position_x, position_y, facing, 1,
+                                                    reinterpret_cast<const unsigned *>(explosion),
+                                                    3);
+                    owner_character->dispatch_character_wave_handle(55);
+                    {
+                        retire();
+                        return;
                     }
-                    ;
-                    spawn_unparented_related_object(857, static_cast<float>(20*facing+position_x), position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
-                    count_projectile_graze(0);
-                    count_recoverable_clash(3);
-                    if (attack_state.collision_result != 0) {
-                        float explosion[3] = {
-                            0.0f, 0.0f, 0.0f
-                        }
-                        ;
-                        spawn_unparented_related_object(857, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(explosion), 3);
-                        owner_character->dispatch_character_wave_handle(55);
-                        {
-                            retire();
-                            return;
-                        }
                     }
                     if (position_x < -100.0 || position_x > 1380.0f || position_y < -200.0 || position_y > 1280.0) {
                         retire();
@@ -2854,7 +3111,15 @@ void UdongeObject::update_action()
                     packet[0] = RF(360);
                     packet[1] = static_cast<float>(RF(60)*static_cast<double>(0.1f)+4.0);
                     packet[2] = static_cast<float>(RF(5)+4.0);
-                    spawn_unparented_related_object(856, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*(packet[1]*10.0)*facing+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*(packet[1]*10.0)+position_y), facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                    spawn_unparented_related_object(
+                        856,
+                        static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) *
+                                               (packet[1] * 10.0) * facing +
+                                           position_x),
+                        static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0]) *
+                                               (packet[1] * 10.0) +
+                                           position_y),
+                        facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
                 }
                 packet[2] = 7.0f;
                 for (count = 0; count < 10; ++count) {
@@ -2863,7 +3128,9 @@ void UdongeObject::update_action()
                     packet[2] = 7.0f;
                     spawn_unparented_related_object(856, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
                 }
-                if ((attack_state.collision_result == th105::CollisionHitConfirm || attack_state.collision_result == th105::CollisionHitBelowReactionThreshold) && attack_state.opponent->fighter_category != FighterCategoryStoryOpponent) {
+                if ((attack_state.collision_result == th105::CollisionHitConfirm ||
+                     attack_state.collision_result == th105::CollisionHitBelowReactionThreshold) &&
+                    attack_state.opponent->fighter_category != FighterCategoryStoryOpponent) {
                     attack_state.opponent->reduce_card_gauge(500);
                     attack_state.opponent->reduce_card_gauge(500);
                 }
@@ -2885,7 +3152,9 @@ void UdongeObject::update_action()
                             0.0f, 0.0f, 1.0f
                         }
                         ;
-                        spawn_unparented_related_object(858, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(858, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         packet[2] = 3.0f;
                         spawn_unparented_related_object(858, 640.0f, -200.0f, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
                         owner_character->dispatch_character_wave_handle(52);
@@ -2945,7 +3214,11 @@ void UdongeObject::update_action()
                         return;
                     }
                 }
-                scale_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(static_cast<double>(sequence_time)+sequence_time))*0.1f+3.0);
+                scale_y =
+                    static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(
+                                           static_cast<double>(sequence_time) + sequence_time)) *
+                                           0.1f +
+                                       3.0);
                 break;
             }
             { if (advance_frame_and_dispatch()) retire(); return; }
@@ -2977,7 +3250,10 @@ void UdongeObject::update_action()
                         0.0f, 0.0f, 3.0f
                     }
                     ;
-                    spawn_unparented_related_object(859, static_cast<float>(RF(200)+(owner_character->position_x-100.0)), static_cast<float>(RF(200)+(owner_character->position_y+50.0)), facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                    spawn_unparented_related_object(
+                        859, static_cast<float>(RF(200) + (owner_character->position_x - 100.0)),
+                        static_cast<float>(RF(200) + (owner_character->position_y + 50.0)), facing,
+                        1, reinterpret_cast<const unsigned *>(packet), 3);
                 }
                 scale_x *= 0.9f;
                 scale_y = scale_x;
@@ -3108,14 +3384,24 @@ void UdongeObject::update_action()
                             spawn_params[0], 0.0f, 4.0f
                         }
                         ;
-                        spawn_unparented_related_object(900, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(900, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                     }
                     if (sequence_time%4 == 0) {
                         float packet[3];
                         packet[0] = static_cast<float>(RF(14)+(spawn_params[0]+180.0)-7.0);
                         packet[1] = 10.0f;
                         packet[2] = 3.0f;
-                        spawn_unparented_related_object(900, static_cast<float>(position_x-lookup_orientation_cosine_quantized_abs(-spawn_params[0])*static_cast<float>(35*facing)), static_cast<float>(position_y-lookup_orientation_sine_quantized_abs(-spawn_params[0])*35.0), facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(
+                            900,
+                            static_cast<float>(position_x - lookup_orientation_cosine_quantized_abs(
+                                                                -spawn_params[0]) *
+                                                                static_cast<float>(35 * facing)),
+                            static_cast<float>(
+                                position_y -
+                                lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 35.0),
+                            facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
                     }
                                         spawn_params[1] -= 1.0;
                     if (spawn_params[1] <= 4.0f) spawn_params[1] = 4.0f;
@@ -3128,26 +3414,38 @@ void UdongeObject::update_action()
                     count_recoverable_clash(4);
                     if (attack_state.health <= -600) {
                         float packet[3] = { 0.0f, 0.0f, 6.0f };
-                        spawn_unparented_related_object(900, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(900, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         packet[2] = 7.0f;
-                        spawn_unparented_related_object(900, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(900, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         retire();
                         return;
                     } else {
                         if (attack_state.collision_result == 0 && sequence_time < 300) break;
                         owner_character->dispatch_character_wave_handle(6);
                         float packet[3] = { 0.0f, 0.0f, 1.0f };
-                        spawn_unparented_related_object(900, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(900, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         packet[2] = 2.0f;
                         for (count = 0; count < 3; ++count) {
                             packet[0] = RF(360);
                             packet[1] = static_cast<float>(static_cast<float>(RF(50)*static_cast<double>(0.1f))+15.0);
-                            spawn_unparented_related_object(900, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                            spawn_unparented_related_object(
+                                900, position_x, position_y, facing, 1,
+                                reinterpret_cast<const unsigned *>(packet), 3);
                         }
                         packet[2] = 6.0f;
-                        spawn_unparented_related_object(900, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(900, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         packet[2] = 7.0f;
-                        spawn_unparented_related_object(900, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(900, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                         retire();
                         return;
                     }
@@ -3171,7 +3469,9 @@ void UdongeObject::update_action()
                     }
                     count_projectile_graze(0);
                     if (attack_state.collision_result != 0) {
-                        if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted) work_short_0 = 5;
+                        if (attack_state.collision_result == th105::CollisionClashInterrupted ||
+                            attack_state.collision_result == th105::CollisionClashResisted)
+                            work_short_0 = 5;
                         if (attack_state.remaining_hits > 0 && ++work_short_0 > 5) {
                             work_short_0 = 0;
                             attack_state.collision_result = 0;
@@ -3349,7 +3649,9 @@ void UdongeObject::update_action()
                         return;
                     }
                     facing = parent_object->facing;
-                                        position_x = static_cast<float>(parent_object->facing*parent_object->velocity_x+parent_object->position_x);
+                    position_x =
+                        static_cast<float>(parent_object->facing * parent_object->velocity_x +
+                                           parent_object->position_x);
                     position_y = parent_object->velocity_y+parent_object->position_y;
                     rotation_z = parent_object->rotation_z;
                     color_alpha = parent_object->color_alpha;
@@ -3383,7 +3685,9 @@ void UdongeObject::update_action()
                             packet[0] = RF(360);
                             packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(15)+10));
                             packet[2] = 2.0f;
-                            spawn_unparented_related_object(910, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                            spawn_unparented_related_object(
+                                910, position_x, position_y, facing, 1,
+                                reinterpret_cast<const unsigned *>(packet), 3);
                         }
                         {
                             retire();
@@ -3436,7 +3740,9 @@ void UdongeObject::update_action()
                             spawn_params[0], 0.0f, 3.0f
                         }
                         ;
-                        spawn_unparented_related_object(911, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(911, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                     }
                     if (color_alpha >= 10) color_alpha -= 10;
                     else color_alpha = 0;
@@ -3463,7 +3769,10 @@ void UdongeObject::update_action()
                 if (sequence_index == 3) {
                     scale_x += 0.02f;
                     scale_y = scale_x;
-                    color_alpha = static_cast<unsigned char>(static_cast<int>(lookup_orientation_sine_quantized_abs(static_cast<float>(6*sequence_time))*255.0));
+                    color_alpha = static_cast<unsigned char>(
+                        static_cast<int>(lookup_orientation_sine_quantized_abs(
+                                             static_cast<float>(6 * sequence_time)) *
+                                         255.0));
                     if (6*sequence_time >= 180) {
                         retire();
                         return;
@@ -3487,7 +3796,11 @@ void UdongeObject::update_action()
                             position_y = static_cast<float>(owner_character->position_y+110.0);
                             if (spawn_params[1] == 0.0f) rotation_z = owner_character->cone_half_angle;
                             else rotation_z = -owner_character->cone_half_angle;
-                            scale_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(10*sequence_time))*0.5+static_cast<double>(0.6f));
+                            scale_y =
+                                static_cast<float>(lookup_orientation_sine_quantized_abs(
+                                                       static_cast<float>(10 * sequence_time)) *
+                                                       0.5 +
+                                                   static_cast<double>(0.6f));
                         } else {
                             next_sequence_frame();
                             return;
@@ -3514,9 +3827,13 @@ void UdongeObject::update_action()
                     }
                     if (sequence_time%5 == 0) {
                         float packet[3] = { RF(360), 0.0f, 2.0f };
-                        spawn_unparented_related_object(816, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(816, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                     }
-                    if (attack_state.remaining_hits <= 0 || sequence_time >= 30 || owner_character->current_action < 525 || owner_character->current_action > 528) {
+                    if (attack_state.remaining_hits <= 0 || sequence_time >= 30 ||
+                        owner_character->current_action < 525 ||
+                        owner_character->current_action > 528) {
                         retire();
                         return;
                     }
@@ -3536,15 +3853,19 @@ void UdongeObject::update_action()
                 return;
             case 3:
                 {
-                    if ((owner_character->current_action == 525 || owner_character->current_action == 526) && owner_character->sequence_index == 2) {
-                        position_x = static_cast<float>(50*facing+owner_character->position_x);
-                        position_y = static_cast<float>(owner_character->position_y+110.0);
-                        break;
-                    }
-                    if ((owner_character->current_action != 527 && owner_character->current_action != 528) || owner_character->sequence_index != 2) {
-                        retire();
-                        return;
-                    }
+                if ((owner_character->current_action == 525 ||
+                     owner_character->current_action == 526) &&
+                    owner_character->sequence_index == 2) {
+                    position_x = static_cast<float>(50 * facing + owner_character->position_x);
+                    position_y = static_cast<float>(owner_character->position_y + 110.0);
+                    break;
+                }
+                if ((owner_character->current_action != 527 &&
+                     owner_character->current_action != 528) ||
+                    owner_character->sequence_index != 2) {
+                    retire();
+                    return;
+                }
                     position_x = static_cast<float>(50*facing+owner_character->position_x);
                     position_y = static_cast<float>(owner_character->position_y+140.0);
                     break;
@@ -3555,7 +3876,10 @@ void UdongeObject::update_action()
                         position_x = static_cast<float>(50*facing+owner_character->position_x);
                         position_y = static_cast<float>(owner_character->position_y+110.0);
                     }
-                    rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(3*sequence_time))*(spawn_params[1]*owner_character->cone_half_angle));
+                    rotation_z =
+                        static_cast<float>(lookup_orientation_sine_quantized_abs(
+                                               static_cast<float>(3 * sequence_time)) *
+                                           (spawn_params[1] * owner_character->cone_half_angle));
                     if (color_alpha >= 10) {
                         color_alpha -= 10;
                         color_green -= 10;
@@ -3638,7 +3962,10 @@ void UdongeObject::update_action()
                                     work_float_1+work_float_0, 15.0f, 14.0f
                                 }
                                 ;
-                                spawn_unparented_related_object(920, static_cast<float>(58*facing+position_x), static_cast<float>(position_y+110.0), facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                                spawn_unparented_related_object(
+                                    920, static_cast<float>(58 * facing + position_x),
+                                    static_cast<float>(position_y + 110.0), facing, 1,
+                                    reinterpret_cast<const unsigned *>(packet), 3);
                             }
                             work_float_1 *= 0.95f;
                         }
@@ -3680,7 +4007,9 @@ void UdongeObject::update_action()
                             RF(360), static_cast<float>(static_cast<unsigned>(selector_random_roll(15)+10)), 16.0f
                         }
                         ;
-                        spawn_unparented_related_object(920, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(packet), 3);
+                        spawn_unparented_related_object(920, position_x, position_y, facing, 1,
+                                                        reinterpret_cast<const unsigned *>(packet),
+                                                        3);
                     }
                     {
                         retire();

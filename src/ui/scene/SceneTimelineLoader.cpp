@@ -127,7 +127,10 @@ bool SceneRenderCluster::load_script(const char *path)
             break;
         }
         case TimelineNotify: {
-            unsigned time=(static_cast<unsigned>(static_cast<TCommand1<int> *>(command)->arg0)-tempo_anchor_beat)*60000u/static_cast<unsigned>(bpm)+tempo_anchor_ms;
+            unsigned time = (static_cast<unsigned>(static_cast<TCommand1<int> *>(command)->arg0) -
+                             tempo_anchor_beat) *
+                                60000u / static_cast<unsigned>(bpm) +
+                            tempo_anchor_ms;
             event.command_id=TimelineNotify;
             event.start_ms=time;
             event.end_ms=time;
@@ -135,7 +138,10 @@ bool SceneRenderCluster::load_script(const char *path)
             break;
         }
         case TimelineEnd:
-            timeline_end_ms=(static_cast<unsigned>(static_cast<TCommand1<int> *>(command)->arg0)-tempo_anchor_beat)*60000u/static_cast<unsigned>(bpm)+tempo_anchor_ms;
+            timeline_end_ms = (static_cast<unsigned>(static_cast<TCommand1<int> *>(command)->arg0) -
+                               tempo_anchor_beat) *
+                                  60000u / static_cast<unsigned>(bpm) +
+                              tempo_anchor_ms;
             break;
         }
         command=script->next_command();

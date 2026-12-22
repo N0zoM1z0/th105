@@ -50,7 +50,9 @@ void Reimu::update_action()
     if (orb_charge_ticks > 0) {
         if (attack_state.health <= 0 || attack_state.opponent->attack_state.health <= 0)
             orb_charge_ticks = 0;
-        if (orb_charge_locked == 0 && (attack_state.collision_result == th105::CollisionHitConfirm || attack_state.collision_result == th105::CollisionHitBelowReactionThreshold)) {
+        if (orb_charge_locked == 0 &&
+            (attack_state.collision_result == th105::CollisionHitConfirm ||
+             attack_state.collision_result == th105::CollisionHitBelowReactionThreshold)) {
             orb_charges = static_cast<short>(orb_charges + 1);
             orb_charge_locked = 1;
         }
@@ -8778,9 +8780,16 @@ reimu_finish_grounded:
                     case 3:
                         for (float i = 0.0f; i < 6.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
-                                i * 36.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(attack_state.opponent->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(attack_state.opponent->position_x) - position_x) * facing))) - 90.0));
+                                i * 36.0 +
+                                (-static_cast<double>(atan2_degrees(
+                                     static_cast<float>(
+                                         static_cast<double>(attack_state.opponent->position_y) -
+                                         position_y),
+                                     static_cast<float>(
+                                         (static_cast<double>(attack_state.opponent->position_x) -
+                                          position_x) *
+                                         facing))) -
+                                 90.0));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -8794,9 +8803,16 @@ reimu_finish_grounded:
                     case 2:
                         for (float i = 0.0f; i < 5.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
-                                i * 45.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(attack_state.opponent->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(attack_state.opponent->position_x) - position_x) * facing))) - 90.0));
+                                i * 45.0 +
+                                (-static_cast<double>(atan2_degrees(
+                                     static_cast<float>(
+                                         static_cast<double>(attack_state.opponent->position_y) -
+                                         position_y),
+                                     static_cast<float>(
+                                         (static_cast<double>(attack_state.opponent->position_x) -
+                                          position_x) *
+                                         facing))) -
+                                 90.0));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -8810,9 +8826,16 @@ reimu_finish_grounded:
                     case 1:
                         for (float i = 0.0f; i < 4.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
-                                i * 60.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(attack_state.opponent->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(attack_state.opponent->position_x) - position_x) * facing))) - 90.0));
+                                i * 60.0 +
+                                (-static_cast<double>(atan2_degrees(
+                                     static_cast<float>(
+                                         static_cast<double>(attack_state.opponent->position_y) -
+                                         position_y),
+                                     static_cast<float>(
+                                         (static_cast<double>(attack_state.opponent->position_x) -
+                                          position_x) *
+                                         facing))) -
+                                 90.0));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -8826,9 +8849,16 @@ reimu_finish_grounded:
                     case 0:
                         for (float i = 0.0f; i < 3.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
-                                i * 60.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(attack_state.opponent->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(attack_state.opponent->position_x) - position_x) * facing))) - 60.0));
+                                i * 60.0 +
+                                (-static_cast<double>(atan2_degrees(
+                                     static_cast<float>(
+                                         static_cast<double>(attack_state.opponent->position_y) -
+                                         position_y),
+                                     static_cast<float>(
+                                         (static_cast<double>(attack_state.opponent->position_x) -
+                                          position_x) *
+                                         facing))) -
+                                 60.0));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -8956,9 +8986,16 @@ reimu_finish_grounded:
                     case 3:
                         for (float i = 0.0f; i < 6.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
-                                i * 36.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(attack_state.opponent->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(attack_state.opponent->position_x) - position_x) * facing))) - 90.0));
+                                i * 36.0 +
+                                (-static_cast<double>(atan2_degrees(
+                                     static_cast<float>(
+                                         static_cast<double>(attack_state.opponent->position_y) -
+                                         position_y),
+                                     static_cast<float>(
+                                         (static_cast<double>(attack_state.opponent->position_x) -
+                                          position_x) *
+                                         facing))) -
+                                 90.0));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -8972,9 +9009,16 @@ reimu_finish_grounded:
                     case 2:
                         for (float i = 0.0f; i < 5.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
-                                i * 45.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(attack_state.opponent->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(attack_state.opponent->position_x) - position_x) * facing))) - 90.0));
+                                i * 45.0 +
+                                (-static_cast<double>(atan2_degrees(
+                                     static_cast<float>(
+                                         static_cast<double>(attack_state.opponent->position_y) -
+                                         position_y),
+                                     static_cast<float>(
+                                         (static_cast<double>(attack_state.opponent->position_x) -
+                                          position_x) *
+                                         facing))) -
+                                 90.0));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -8988,9 +9032,16 @@ reimu_finish_grounded:
                     case 1:
                         for (float i = 0.0f; i < 4.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
-                                i * 60.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(attack_state.opponent->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(attack_state.opponent->position_x) - position_x) * facing))) - 90.0));
+                                i * 60.0 +
+                                (-static_cast<double>(atan2_degrees(
+                                     static_cast<float>(
+                                         static_cast<double>(attack_state.opponent->position_y) -
+                                         position_y),
+                                     static_cast<float>(
+                                         (static_cast<double>(attack_state.opponent->position_x) -
+                                          position_x) *
+                                         facing))) -
+                                 90.0));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,
@@ -9004,9 +9055,16 @@ reimu_finish_grounded:
                     case 0:
                         for (float i = 0.0f; i < 3.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
-                                i * 60.0 + (-static_cast<double>(atan2_degrees(
-                                    static_cast<float>(static_cast<double>(attack_state.opponent->position_y) - position_y),
-                                    static_cast<float>((static_cast<double>(attack_state.opponent->position_x) - position_x) * facing))) - 60.0));
+                                i * 60.0 +
+                                (-static_cast<double>(atan2_degrees(
+                                     static_cast<float>(
+                                         static_cast<double>(attack_state.opponent->position_y) -
+                                         position_y),
+                                     static_cast<float>(
+                                         (static_cast<double>(attack_state.opponent->position_x) -
+                                          position_x) *
+                                         facing))) -
+                                 60.0));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
                             spawn_owned_object_via_manager(900,

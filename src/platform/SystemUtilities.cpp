@@ -112,8 +112,10 @@ unsigned char initialize_keyboard_device()
         return 0;
     }
 
-    if (static_cast<IDirectInputDevice8 *>(g_direct_input_backend.keyboard_device)->vtable->set_cooperative_level(
-            static_cast<IDirectInputDevice8 *>(g_direct_input_backend.keyboard_device), static_cast<HWND>(g_direct_input_backend.window_handle), 0x16) < 0) {
+    if (static_cast<IDirectInputDevice8 *>(g_direct_input_backend.keyboard_device)
+            ->vtable->set_cooperative_level(
+                static_cast<IDirectInputDevice8 *>(g_direct_input_backend.keyboard_device),
+                static_cast<HWND>(g_direct_input_backend.window_handle), 0x16) < 0) {
         MessageBoxA(
             static_cast<HWND>(g_direct_input_backend.window_handle),
             direct_input_cooperative_error,
@@ -122,7 +124,9 @@ unsigned char initialize_keyboard_device()
         return 0;
     }
 
-    static_cast<IDirectInputDevice8 *>(g_direct_input_backend.keyboard_device)->vtable->acquire(static_cast<IDirectInputDevice8 *>(g_direct_input_backend.keyboard_device));
+    static_cast<IDirectInputDevice8 *>(g_direct_input_backend.keyboard_device)
+        ->vtable->acquire(
+            static_cast<IDirectInputDevice8 *>(g_direct_input_backend.keyboard_device));
     return 1;
 }
 

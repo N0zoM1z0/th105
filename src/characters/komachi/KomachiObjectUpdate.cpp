@@ -40,21 +40,24 @@ namespace th105 {
         } \
         pkt[0] = velocity_x; pkt[1] = velocity_y; pkt[2] = Komachi::ORB_DRIFT; SPAWN(Komachi::BURSTABLE_ORB, 1, pkt); \
     }
-#define TRAIL(a, kind) \
-    { \
-        float pkt[3]; \
-        pkt[0] = RND(360); \
-        pkt[1] = RND(20) * D(0.1f); \
-        pkt[2] = (kind); \
-        spawn_unparented_related_object((a), RND_OFFSET(100, 50) + position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(pkt), 3); \
+#define TRAIL(a, kind)                                                                             \
+    {                                                                                              \
+        float pkt[3];                                                                              \
+        pkt[0] = RND(360);                                                                         \
+        pkt[1] = RND(20) * D(0.1f);                                                                \
+        pkt[2] = (kind);                                                                           \
+        spawn_unparented_related_object((a), RND_OFFSET(100, 50) + position_x, position_y, facing, \
+                                        1, reinterpret_cast<const unsigned *>(pkt), 3);            \
     }
-#define TRAIL_Y(a, kind) \
-    { \
-        float pkt[3]; \
-        pkt[0] = RND(360); \
-        pkt[1] = RND(20) * D(0.1f); \
-        pkt[2] = (kind); \
-        spawn_unparented_related_object((a), RND_OFFSET(100, 50) + position_x, static_cast<float>(position_y + 25.0 - RND(50)), facing, 1, reinterpret_cast<const unsigned *>(pkt), 3); \
+#define TRAIL_Y(a, kind)                                                                         \
+    {                                                                                            \
+        float pkt[3];                                                                            \
+        pkt[0] = RND(360);                                                                       \
+        pkt[1] = RND(20) * D(0.1f);                                                              \
+        pkt[2] = (kind);                                                                         \
+        spawn_unparented_related_object((a), RND_OFFSET(100, 50) + position_x,                   \
+                                        static_cast<float>(position_y + 25.0 - RND(50)), facing, \
+                                        1, reinterpret_cast<const unsigned *>(pkt), 3);          \
     }
 #define OUTSIDE(xh, xl, yh, yl) (position_x > (xh) || position_x < (xl) || position_y > (yh) || position_y < (yl))
 #define RETURN_ON_ENTRY_PHASE(p) (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == (p))
@@ -69,44 +72,71 @@ namespace th105 {
         velocity_y = work_float_0 + velocity_y; \
     }
 #define CURVED_FADE() { CURVED_FADE_VALUES(); STEP(); }
-#define ORBIT_WAVE_FACING() \
-    { \
-        SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3)) * D(0.2f) + 1.0); \
-        MOVE(); \
-        double facing_value = facing; \
-        work_float_0 = static_cast<float>(work_float_0 + facing_value * velocity_x); \
-        work_float_1 = velocity_y + work_float_1; \
-        double radius_wave = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 4)); \
-        float radius_scale = sequence_time * 0.75; \
-        work_float_2 = radius_wave * radius_scale; \
-        position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(facing * (-spawn_params[0] - 90.0))) * work_float_2 * facing + work_float_0; \
-        position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(facing * (-spawn_params[0] - 90.0))) * work_float_2 + work_float_1; \
+#define ORBIT_WAVE_FACING()                                                                  \
+    {                                                                                        \
+        SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3)) * \
+                  D(0.2f) +                                                                  \
+              1.0);                                                                          \
+        MOVE();                                                                              \
+        double facing_value = facing;                                                        \
+        work_float_0 = static_cast<float>(work_float_0 + facing_value * velocity_x);         \
+        work_float_1 = velocity_y + work_float_1;                                            \
+        double radius_wave =                                                                 \
+            lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 4));    \
+        float radius_scale = sequence_time * 0.75;                                           \
+        work_float_2 = radius_wave * radius_scale;                                           \
+        position_x = lookup_orientation_cosine_quantized_abs(                                \
+                         static_cast<float>(facing * (-spawn_params[0] - 90.0))) *           \
+                         work_float_2 * facing +                                             \
+                     work_float_0;                                                           \
+        position_y = lookup_orientation_sine_quantized_abs(                                  \
+                         static_cast<float>(facing * (-spawn_params[0] - 90.0))) *           \
+                         work_float_2 +                                                      \
+                     work_float_1;                                                           \
     }
-#define ORBIT_WAVE_CAPTURED() \
-    { \
-        SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3)) * D(0.2f) + 1.0); \
-        MOVE(); \
-        work_float_0 += facing * velocity_x; \
-        work_float_1 = velocity_y + work_float_1; \
-        double radius_wave = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 4)); \
-        float radius_scale = sequence_time * 0.75; \
-        work_float_2 = radius_wave * radius_scale; \
-        double facing_value = facing; \
-        position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(facing * (-spawn_params[0] - 90.0))) * work_float_2 * facing_value + work_float_0; \
-        position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(facing_value * (-spawn_params[0] - 90.0))) * work_float_2 + work_float_1; \
+#define ORBIT_WAVE_CAPTURED()                                                                \
+    {                                                                                        \
+        SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3)) * \
+                  D(0.2f) +                                                                  \
+              1.0);                                                                          \
+        MOVE();                                                                              \
+        work_float_0 += facing * velocity_x;                                                 \
+        work_float_1 = velocity_y + work_float_1;                                            \
+        double radius_wave =                                                                 \
+            lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 4));    \
+        float radius_scale = sequence_time * 0.75;                                           \
+        work_float_2 = radius_wave * radius_scale;                                           \
+        double facing_value = facing;                                                        \
+        position_x = lookup_orientation_cosine_quantized_abs(                                \
+                         static_cast<float>(facing * (-spawn_params[0] - 90.0))) *           \
+                         work_float_2 * facing_value +                                       \
+                     work_float_0;                                                           \
+        position_y = lookup_orientation_sine_quantized_abs(                                  \
+                         static_cast<float>(facing_value * (-spawn_params[0] - 90.0))) *     \
+                         work_float_2 +                                                      \
+                     work_float_1;                                                           \
     }
-#define ORBIT_WAVE_UNCAPTURED() \
-    { \
-        SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3)) * D(0.2f) + 1.0); \
-        MOVE(); \
-        double facing_value = facing; \
-        work_float_0 = static_cast<float>(work_float_0 + facing_value * velocity_x); \
-        work_float_1 = velocity_y + work_float_1; \
-        double radius_wave = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 4)); \
-        float radius_scale = sequence_time * 0.75; \
-        work_float_2 = radius_wave * radius_scale; \
-        position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(facing * (-spawn_params[0] - 90.0))) * work_float_2 + work_float_0; \
-        position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(facing * (-spawn_params[0] - 90.0))) * work_float_2 + work_float_1; \
+#define ORBIT_WAVE_UNCAPTURED()                                                              \
+    {                                                                                        \
+        SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3)) * \
+                  D(0.2f) +                                                                  \
+              1.0);                                                                          \
+        MOVE();                                                                              \
+        double facing_value = facing;                                                        \
+        work_float_0 = static_cast<float>(work_float_0 + facing_value * velocity_x);         \
+        work_float_1 = velocity_y + work_float_1;                                            \
+        double radius_wave =                                                                 \
+            lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 4));    \
+        float radius_scale = sequence_time * 0.75;                                           \
+        work_float_2 = radius_wave * radius_scale;                                           \
+        position_x = lookup_orientation_cosine_quantized_abs(                                \
+                         static_cast<float>(facing * (-spawn_params[0] - 90.0))) *           \
+                         work_float_2 +                                                      \
+                     work_float_0;                                                           \
+        position_y = lookup_orientation_sine_quantized_abs(                                  \
+                         static_cast<float>(facing * (-spawn_params[0] - 90.0))) *           \
+                         work_float_2 +                                                      \
+                     work_float_1;                                                           \
     }
 #define EXPANDING_TAIL() \
     { \
@@ -238,7 +268,9 @@ void KomachiObject::update_action() {
                 BURST(810, 150, 15.0, 3);
                 RETIRE();
             }
-            if ((fabsf(position_x - attack_state.opponent->position_x) < 60.0 && attack_state.opponent->position_y > position_y) || position_y != stage_surface_height_at_x(this)) {
+            if ((fabsf(position_x - attack_state.opponent->position_x) < 60.0 &&
+                 attack_state.opponent->position_y > position_y) ||
+                position_y != stage_surface_height_at_x(this)) {
                 float pkt[3];
                 if (owner_character->skill_levels[0] <= 2) {
                     pkt[0] = -90;
@@ -465,7 +497,10 @@ void KomachiObject::update_action() {
             }
             if (work_short_0 <= 1) {
                 SCALE(scale_x + D(0.005f));
-                if ((owner_character->current_action <= 539 || (owner_character->current_action >= 545 && owner_character->current_action != 731)) || owner_character->work_short_4 == 1) {
+                if ((owner_character->current_action <= 539 ||
+                     (owner_character->current_action >= 545 &&
+                      owner_character->current_action != 731)) ||
+                    owner_character->work_short_4 == 1) {
                     work_short_0 = 2;
                     return;
                 }
@@ -509,7 +544,9 @@ void KomachiObject::update_action() {
                 pkt[0] = 0;
                 pkt[1] = 0;
                 pkt[2] = 5;
-                spawn_unparented_related_object(820, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y, facing, -1, reinterpret_cast<const unsigned *>(pkt), 3);
+                spawn_unparented_related_object(820, (RND(50) - 25.0) + position_x,
+                                                (RND(50) - 25.0) + position_y, facing, -1,
+                                                reinterpret_cast<const unsigned *>(pkt), 3);
             }
             if (emit_repeated_effects_for_owner_state(0, 1, 1)) {
                 BURST(815, 50, 5.0, 2);
@@ -577,7 +614,11 @@ void KomachiObject::update_action() {
             work_float_0 += 2.0;
             work_float_0 += (spawn_params[0] - scale_x) * 10.0;
             set_sprite_uv_size(0, work_float_0);
-            if (work_short_0 == 0 && (sequence_time >= (owner_character->skill_levels[6] + 6) * 30 || (owner_character->sequence_index == 0 && owner_character->frame_index == 0 && (owner_character->current_action == 545 || owner_character->current_action == 546))))
+            if (work_short_0 == 0 &&
+                (sequence_time >= (owner_character->skill_levels[6] + 6) * 30 ||
+                 (owner_character->sequence_index == 0 && owner_character->frame_index == 0 &&
+                  (owner_character->current_action == 545 ||
+                   owner_character->current_action == 546))))
                 work_short_0 = 1;
             if (work_short_0 == 1) {
                 FADE_GE(5);
@@ -590,7 +631,11 @@ void KomachiObject::update_action() {
             work_float_0 += 8.0;
             work_float_0 += (spawn_params[0] - scale_x) * 30.0;
             set_sprite_uv_size(0, work_float_0);
-            if (work_short_0 == 0 && (sequence_time >= (owner_character->skill_levels[6] + 6) * 30 || (owner_character->sequence_index == 0 && owner_character->frame_index == 0 && (owner_character->current_action == 545 || owner_character->current_action == 546))))
+            if (work_short_0 == 0 &&
+                (sequence_time >= (owner_character->skill_levels[6] + 6) * 30 ||
+                 (owner_character->sequence_index == 0 && owner_character->frame_index == 0 &&
+                  (owner_character->current_action == 545 ||
+                   owner_character->current_action == 546))))
                 work_short_0 = 1;
             if (work_short_0 == 1) {
                 FADE_GE(5);
@@ -612,8 +657,12 @@ void KomachiObject::update_action() {
             spawn_params[1] *= D(0.95f);
             work_float_1 += work_float_2;
             work_float_2 += D(0.1f);
-            position_x = lookup_orientation_cosine_quantized_abs(spawn_params[0]) * (spawn_params[1] + 50.0) * facing + owner_character->position_x;
-            position_y = (spawn_params[1] + 50.0) * lookup_orientation_sine_quantized_abs(spawn_params[0]) * 0.25 + owner_character->position_y + work_float_1;
+            position_x = lookup_orientation_cosine_quantized_abs(spawn_params[0]) *
+                             (spawn_params[1] + 50.0) * facing +
+                         owner_character->position_x;
+            position_y = (spawn_params[1] + 50.0) *
+                             lookup_orientation_sine_quantized_abs(spawn_params[0]) * 0.25 +
+                         owner_character->position_y + work_float_1;
             if (work_short_0 == 0) {
                 if (color_alpha <= 245) {
                     color_alpha += 10;
@@ -720,7 +769,10 @@ void KomachiObject::update_action() {
                 velocity_y += D(0.2f);
                 if (velocity_y > 6.0f) velocity_y = 6.0f;
             }
-            if (sequence_time >= (owner_character->skill_levels[7] + 3) * 60 || ((owner_character->current_action == 565 || owner_character->current_action == 566) && owner_character->sequence_index == 0 && owner_character->frame_index == 0)) {
+            if (sequence_time >= (owner_character->skill_levels[7] + 3) * 60 ||
+                ((owner_character->current_action == 565 ||
+                  owner_character->current_action == 566) &&
+                 owner_character->sequence_index == 0 && owner_character->frame_index == 0)) {
                 BURST_AND_VEL(827, 50, 5.0, 1);
                 RETIRE();
             }
@@ -789,7 +841,9 @@ void KomachiObject::update_action() {
                 pkt[0] = 0;
                 pkt[1] = 0;
                 pkt[2] = 1;
-                spawn_unparented_related_object(853, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y, facing, -1, reinterpret_cast<const unsigned *>(pkt), 3);
+                spawn_unparented_related_object(853, (RND(50) - 25.0) + position_x,
+                                                (RND(50) - 25.0) + position_y, facing, -1,
+                                                reinterpret_cast<const unsigned *>(pkt), 3);
             }
             break;
         }
@@ -817,8 +871,14 @@ void KomachiObject::update_action() {
             if (owner_character->current_action != 604) RETIRE();
             if (work_short_0 == 0) {
                 spawn_params[0] += 2.0;
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + owner_character->position_x;
-                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + owner_character->position_y) * D(0.2f) + 100.0 + work_float_0;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) *
+                                 spawn_params[1] * facing +
+                             owner_character->position_x;
+                position_y =
+                    (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] +
+                     owner_character->position_y) *
+                        D(0.2f) +
+                    100.0 + work_float_0;
                 if (lookup_orientation_sine_quantized_abs(spawn_params[0]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
                 {
@@ -837,8 +897,14 @@ void KomachiObject::update_action() {
             }
             if (work_short_0 == 1) {
                 spawn_params[0] += 2.0;
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + owner_character->position_x;
-                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + owner_character->position_y) * D(0.2f) + 100.0 + work_float_0;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) *
+                                 spawn_params[1] * facing +
+                             owner_character->position_x;
+                position_y =
+                    (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] +
+                     owner_character->position_y) *
+                        D(0.2f) +
+                    100.0 + work_float_0;
                 if (lookup_orientation_sine_quantized_abs(spawn_params[0]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
                 ++work_short_1;
@@ -850,8 +916,14 @@ void KomachiObject::update_action() {
             if (work_short_0 == 2) {
                 spawn_params[1] -= 10.0;
                 if (spawn_params[1] < 0.0) spawn_params[1] = 0;
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + owner_character->position_x;
-                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + owner_character->position_y) * D(0.2f) + 100.0 + work_float_0;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) *
+                                 spawn_params[1] * facing +
+                             owner_character->position_x;
+                position_y =
+                    (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] +
+                     owner_character->position_y) *
+                        D(0.2f) +
+                    100.0 + work_float_0;
                 draw_layer = 1;
                 if (spawn_params[1] == 0.0) work_short_0 = 3;
             }
@@ -873,8 +945,14 @@ void KomachiObject::update_action() {
             if (owner_character->current_action != 604) RETIRE();
             if (work_short_0 == 0) {
                 spawn_params[0] -= 2.0;
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + attack_state.opponent->position_x;
-                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + owner_character->position_y) * D(0.2f) + 100.0 + work_float_0;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) *
+                                 spawn_params[1] * facing +
+                             attack_state.opponent->position_x;
+                position_y =
+                    (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] +
+                     owner_character->position_y) *
+                        D(0.2f) +
+                    100.0 + work_float_0;
                 if (lookup_orientation_sine_quantized_abs(spawn_params[0]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
                 {
@@ -893,8 +971,14 @@ void KomachiObject::update_action() {
             }
             if (work_short_0 == 1) {
                 spawn_params[0] -= 2.0;
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + attack_state.opponent->position_x;
-                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + owner_character->position_y) * D(0.2f) + 100.0 + work_float_0;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) *
+                                 spawn_params[1] * facing +
+                             attack_state.opponent->position_x;
+                position_y =
+                    (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] +
+                     owner_character->position_y) *
+                        D(0.2f) +
+                    100.0 + work_float_0;
                 if (lookup_orientation_sine_quantized_abs(spawn_params[0]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
                 ++work_short_1;
@@ -906,8 +990,14 @@ void KomachiObject::update_action() {
             if (work_short_0 == 2) {
                 spawn_params[1] -= 10.0;
                 if (spawn_params[1] < 0.0) spawn_params[1] = 0;
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + attack_state.opponent->position_x;
-                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + owner_character->position_y) * D(0.2f) + 100.0 + work_float_0;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) *
+                                 spawn_params[1] * facing +
+                             attack_state.opponent->position_x;
+                position_y =
+                    (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] +
+                     owner_character->position_y) *
+                        D(0.2f) +
+                    100.0 + work_float_0;
                 if (lookup_orientation_sine_quantized_abs(spawn_params[0]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
                 if (spawn_params[1] == 0.0) work_short_0 = 3;
@@ -999,7 +1089,9 @@ void KomachiObject::update_action() {
                 pkt[0] = RND(360);
                 pkt[1] = RND(50) * D(0.01f) + 5.0;
                 pkt[2] = 1;
-                spawn_unparented_related_object(856, (30.0 + position_x) - RND(60), (position_y + 30.0) - RND(60), facing, 1, reinterpret_cast<const unsigned *>(pkt), 3);
+                spawn_unparented_related_object(856, (30.0 + position_x) - RND(60),
+                                                (position_y + 30.0) - RND(60), facing, 1,
+                                                reinterpret_cast<const unsigned *>(pkt), 3);
             }
             if (sequence_time % 2 == 0) {
                 float pkt[3];

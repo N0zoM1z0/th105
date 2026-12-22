@@ -406,9 +406,15 @@ static int __stdcall parse_text_markup(
                 const unsigned char g = (decode_markup_hex(words[1].at(2)) << 4) | decode_markup_hex(words[1].at(3));
                 const unsigned char b = (decode_markup_hex(words[1].at(4)) << 4) | decode_markup_hex(words[1].at(5));
 #else
-                const unsigned char r = (decode_markup_hex(checked_markup_character(&words[1], 0)) << 4) | decode_markup_hex(checked_markup_character(&words[1], 1));
-                const unsigned char g = (decode_markup_hex(checked_markup_character(&words[1], 2)) << 4) | decode_markup_hex(checked_markup_character(&words[1], 3));
-                const unsigned char b = (decode_markup_hex(checked_markup_character(&words[1], 4)) << 4) | decode_markup_hex(checked_markup_character(&words[1], 5));
+                const unsigned char r =
+                    (decode_markup_hex(checked_markup_character(&words[1], 0)) << 4) |
+                    decode_markup_hex(checked_markup_character(&words[1], 1));
+                const unsigned char g =
+                    (decode_markup_hex(checked_markup_character(&words[1], 2)) << 4) |
+                    decode_markup_hex(checked_markup_character(&words[1], 3));
+                const unsigned char b =
+                    (decode_markup_hex(checked_markup_character(&words[1], 4)) << 4) |
+                    decode_markup_hex(checked_markup_character(&words[1], 5));
 #endif
                 set_markup_color(font, r, g, b);
             }

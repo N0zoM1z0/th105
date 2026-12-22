@@ -316,7 +316,9 @@ void WeatherEffectObject::update_action()
         }
         if (advance_frame_and_dispatch()) --active;
         position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(-rotation_z - 90.0)) * 40.0 + position_y);
-        position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(-rotation_z - 90.0)) * 40.0 + position_x);
+        position_x = static_cast<float>(
+            lookup_orientation_cosine_quantized_abs(static_cast<float>(-rotation_z - 90.0)) * 40.0 +
+            position_x);
         if (sequence_time <= 20) {
             if (color_alpha < 240) color_alpha += 15;
             else color_alpha = 255;
@@ -363,7 +365,9 @@ void WeatherEffectObject::update_action()
         }
         if (advance_frame_and_dispatch()) --active;
         position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(-rotation_z - 90.0)) * 60.0 + position_y);
-        position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(-rotation_z - 90.0)) * 60.0 + position_x);
+        position_x = static_cast<float>(
+            lookup_orientation_cosine_quantized_abs(static_cast<float>(-rotation_z - 90.0)) * 60.0 +
+            position_x);
         if (sequence_time <= 20) {
             if (color_alpha < 240) color_alpha += 15;
             else color_alpha = 255;

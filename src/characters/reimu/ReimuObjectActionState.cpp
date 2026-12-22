@@ -237,7 +237,8 @@ void ReimuObject::update_action()
                     attack_state.collision_result = 0;
                 }
             }
-            if (attack_state.collision_result == th105::CollisionGuardContact || attack_state.collision_result == th105::CollisionClashInterrupted) {
+            if (attack_state.collision_result == th105::CollisionGuardContact ||
+                attack_state.collision_result == th105::CollisionClashInterrupted) {
                 select_sequence(2);
                 attack_state.remaining_hits = 0;
                 release_secondary_animation_renderer();
@@ -255,7 +256,9 @@ void ReimuObject::update_action()
             rotation_z = spawn_params[0];
             set_velocity_polar(spawn_params[0], 35.0f);
             count_projectile_graze(10);
-            if (attack_state.collision_result == th105::CollisionGuardContact || attack_state.collision_result == th105::CollisionHitConfirm || attack_state.collision_result == th105::CollisionHitObject) {
+            if (attack_state.collision_result == th105::CollisionGuardContact ||
+                attack_state.collision_result == th105::CollisionHitConfirm ||
+                attack_state.collision_result == th105::CollisionHitObject) {
                 set_velocity_polar(spawn_params[0], 2.0f);
                 ++work_short_0;
                 if (work_short_0 > 3) {
@@ -263,8 +266,9 @@ void ReimuObject::update_action()
                     attack_state.collision_result = 0;
                 }
             }
-            if ((attack_state.collision_result == th105::CollisionGuardContact || attack_state.collision_result == th105::CollisionClashInterrupted) &&
-                    static_cast<signed char>(attack_state.remaining_hits) <= 0) {
+            if ((attack_state.collision_result == th105::CollisionGuardContact ||
+                 attack_state.collision_result == th105::CollisionClashInterrupted) &&
+                static_cast<signed char>(attack_state.remaining_hits) <= 0) {
                 select_sequence(2);
                 attack_state.remaining_hits = 0;
                 release_secondary_animation_renderer();
@@ -797,7 +801,8 @@ advance_and_retire_on_completion:
         }
             count_projectile_graze(0);
             if (static_cast<signed char>(attack_state.remaining_hits) > 0) {
-                if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted)
+                if (attack_state.collision_result == th105::CollisionClashInterrupted ||
+                    attack_state.collision_result == th105::CollisionClashResisted)
                     attack_state.collision_result = 0;
                 if (attack_state.collision_result != 0) {
                     ++work_short_0;
@@ -1035,15 +1040,15 @@ advance_and_retire_on_completion:
             if (sequence_time >= (static_cast<int>(owner_character->skill_levels[9]) + 3) * 60)
                 goto reimu_817_case0_retire; // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): shared retire block gives case 0 the target tail-merge host
             {
-            const short owner_action = owner_character->current_action; // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): keeps optimizer-local numbering for 869/901/908
-            if ((owner_action == 530 ||
-                    owner_action == 531) &&
-                    owner_character->sequence_index == 0)
-                {
-            reimu_817_case0_retire:
-            --active;
-            return;
-        }
+                const short owner_action =
+                    owner_character
+                        ->current_action; // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): keeps optimizer-local numbering for 869/901/908
+                if ((owner_action == 530 || owner_action == 531) &&
+                    owner_character->sequence_index == 0) {
+                reimu_817_case0_retire:
+                    --active;
+                    return;
+                }
             }
             break;
         }
@@ -1277,7 +1282,9 @@ advance_and_retire_on_completion:
                 release_secondary_animation_renderer();
                 next_sequence_block();
                 velocity_x = static_cast<float>(-velocity_x * 0.5);
-                const float launch = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(60))) * static_cast<double>(0.1f));
+                const float launch = static_cast<float>(
+                    static_cast<float>(static_cast<unsigned int>(selector_random_roll(60))) *
+                    static_cast<double>(0.1f));
                 velocity_y = static_cast<float>(launch + 7.0);
                 return;
             }
@@ -1289,7 +1296,9 @@ advance_and_retire_on_completion:
                 release_secondary_animation_renderer();
                 next_sequence_block();
                 velocity_x = static_cast<float>(velocity_x * 0.25);
-                const float launch = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(60))) * static_cast<double>(0.1f));
+                const float launch = static_cast<float>(
+                    static_cast<float>(static_cast<unsigned int>(selector_random_roll(60))) *
+                    static_cast<double>(0.1f));
                 velocity_y = static_cast<float>(launch + 7.0);
                 return;
             }
@@ -1396,7 +1405,9 @@ advance_and_retire_on_completion:
                     attack_state.collision_result = 0;
                     spawn_params[1] = 5.0f;
                     turn_heading_toward_related(0.0f, 360.0f, 100.0f);
-                    const float heading = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) - 15.0 + spawn_params[0]);
+                    const float heading = static_cast<float>(
+                        static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) -
+                        15.0 + spawn_params[0]);
                     spawn_params[0] = heading;
                     rotation_z = heading;
                     float copied[4] = {heading, 0.0f, 1.0f, 0.0f};
@@ -1591,11 +1602,12 @@ advance_and_retire_on_completion:
         case 1:
             scale_x = static_cast<float>(scale_x + static_cast<double>(0.025f));
             scale_y = scale_x;
-            if (owner_character->current_action != 302) // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): separate test gives 848 the target tail-merge host
-                {
-            --active;
-            return;
-        }
+            if (owner_character->current_action !=
+                302) // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): separate test gives 848 the target tail-merge host
+            {
+                --active;
+                return;
+            }
             if (owner_character->frame_index == 0)
                 {
             --active;
@@ -2403,8 +2415,10 @@ advance_and_retire_on_completion:
                     static_cast<float>(sequence_time * 4.0)) * this->work_float_1);
                 position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] +
                     owner_character->position_x);
-                position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] * this->work_float_0 +
-                    (owner_character->position_y + 100.0));
+                position_y =
+                    static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]) *
+                                           spawn_params[1] * this->work_float_0 +
+                                       (owner_character->position_y + 100.0));
                 if (owner_character->sequence_index >= 2) {
                     packet_869_sequence[0] = 0.0f;
                     packet_869_sequence[1] = 0.0f;
@@ -2424,8 +2438,10 @@ advance_and_retire_on_completion:
                     static_cast<float>(sequence_time * 4.0)) * this->work_float_1);
                 position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] +
                     owner_character->position_x);
-                position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] * this->work_float_0 +
-                    (owner_character->position_y + 100.0));
+                position_y =
+                    static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]) *
+                                           spawn_params[1] * this->work_float_0 +
+                                       (owner_character->position_y + 100.0));
                 if (lookup_orientation_sine_quantized_abs(spawn_params[0]) < 0.0)
                     draw_layer = -1;
                 else
@@ -2776,7 +2792,10 @@ advance_and_retire_on_completion:
                         reinterpret_cast<const unsigned *>(exhausted_packet), 3);
                     for (int particle = 0; particle < 8; ++particle) {
                         exhausted_packet[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                        exhausted_packet[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(20))) + 5.0);
+                        exhausted_packet[1] =
+                            static_cast<float>(static_cast<float>(static_cast<unsigned int>(
+                                                   selector_random_roll(20))) +
+                                               5.0);
                         exhausted_packet[2] = 5.0f;
                         spawn_unparented_related_object(
                             901, position_x, position_y, static_cast<unsigned char>(facing), 1,
@@ -3109,7 +3128,10 @@ advance_and_retire_on_completion:
                 if (sequence_time % 10 == 0) {
                     float copied[3];
                     copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                    copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) * static_cast<double>(0.1f) + 2.0);
+                    copied[1] = static_cast<float>(
+                        static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) *
+                            static_cast<double>(0.1f) +
+                        2.0);
                     copied[2] = static_cast<float>(sequence_index + 3.0);
                     spawn_unparented_related_object(
                         903, position_x, position_y, static_cast<unsigned char>(facing), 1,
@@ -3119,7 +3141,9 @@ advance_and_retire_on_completion:
             if (work_short_0 == 1 && owner_character->current_action == 740 &&
                     owner_character->sequence_index == 6) {
                 const int axis = selector_random_roll(2);
-                const float width = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(120))) * static_cast<double>(0.1f));
+                const float width = static_cast<float>(
+                    static_cast<float>(static_cast<unsigned int>(selector_random_roll(120))) *
+                    static_cast<double>(0.1f));
                 switch (g_battle_difficulty) {
                 case 1:
                     for (float sector = 0.0f; sector < 2.0f; sector += 1.0f) {
@@ -3219,7 +3243,10 @@ advance_and_retire_on_completion:
                 float copied[3];
                 for (int particle = 0; particle < 4; ++particle) {
                     copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                    copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(100))) * static_cast<double>(0.1f) + 5.0);
+                    copied[1] = static_cast<float>(
+                        static_cast<float>(static_cast<unsigned int>(selector_random_roll(100))) *
+                            static_cast<double>(0.1f) +
+                        5.0);
                     copied[2] = static_cast<float>(sequence_index + 3.0);
                     spawn_unparented_related_object(
                         904, position_x, position_y, static_cast<unsigned char>(facing), 1,
@@ -3235,7 +3262,10 @@ advance_and_retire_on_completion:
             if (sequence_time % 10 == 0) {
                 float copied[3];
                 copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) * static_cast<double>(0.1f) + 2.0);
+                copied[1] = static_cast<float>(
+                    static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) *
+                        static_cast<double>(0.1f) +
+                    2.0);
                 copied[2] = static_cast<float>(sequence_index + 3.0);
                 spawn_unparented_related_object(
                     903, position_x, position_y, static_cast<unsigned char>(facing), 1,
@@ -3939,7 +3969,8 @@ advance_and_retire_on_completion:
                 }
                 switch (g_battle_difficulty) {
                 case 3:
-                    if (sequence_time % 240 == 60 || sequence_time % 240 == 80 || sequence_time % 240 == 100 || sequence_time % 240 == 120) {
+                    if (sequence_time % 240 == 60 || sequence_time % 240 == 80 ||
+                        sequence_time % 240 == 100 || sequence_time % 240 == 120) {
                         float copied[3];
                         copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0);
@@ -3949,7 +3980,8 @@ advance_and_retire_on_completion:
                             reinterpret_cast<const unsigned *>(copied), 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
-                    if (sequence_time % 240 == 70 || sequence_time % 240 == 90 || sequence_time % 240 == 110 || sequence_time % 240 == 130) {
+                    if (sequence_time % 240 == 70 || sequence_time % 240 == 90 ||
+                        sequence_time % 240 == 110 || sequence_time % 240 == 130) {
                         float copied[3];
                         copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0);

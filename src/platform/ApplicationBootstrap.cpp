@@ -164,7 +164,8 @@ static bool __stdcall initialize_graphics(HWND__ *window, int width, int height,
         MessageBoxA(0, graphics_create_error, graphics_error_title, 0);
         return false;
     }
-    if (static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)->GetAdapterDisplayMode(D3DDefaultAdapter, &g_d3d_backend.adapter_display_mode) < 0) {
+    if (static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)
+            ->GetAdapterDisplayMode(D3DDefaultAdapter, &g_d3d_backend.adapter_display_mode) < 0) {
         MessageBoxA(0, graphics_display_error, graphics_error_title, 0);
         return false;
     }
@@ -229,7 +230,10 @@ static bool __stdcall initialize_audio(HWND__ *window, BootstrapAudioOptions fla
         MessageBoxA(0, sound_initialize_error, sound_error_title, 0);
         return false;
     }
-    if (static_cast<BootstrapDirectSound8 *>(g_direct_sound_globals.direct_sound)->set_cooperative_level(window, 2) < 0 && static_cast<BootstrapDirectSound8 *>(g_direct_sound_globals.direct_sound)->set_cooperative_level(window, 1) < 0) {
+    if (static_cast<BootstrapDirectSound8 *>(g_direct_sound_globals.direct_sound)
+                ->set_cooperative_level(window, 2) < 0 &&
+        static_cast<BootstrapDirectSound8 *>(g_direct_sound_globals.direct_sound)
+                ->set_cooperative_level(window, 1) < 0) {
         MessageBoxA(0, sound_cooperative_error, sound_error_title, 0);
         return false;
     }

@@ -20,32 +20,118 @@ void Udonge::finalize_action()
         switch (current_action) {
         case 4: velocity_x=4.0f; return;
         case 5: velocity_x=-4.0f; return;
-        case 50: case 57: case 63: velocity_x=-15.0f; velocity_y=0.0f; attack_state.hit_velocity_x=0.0f; attack_state.hit_velocity_y=0.0f; rotation_z=0.0f; reset_action_visual_state(); return;
-        case 51: velocity_x=-20.0f; velocity_y=0.0f; attack_state.hit_velocity_x=0.0f; attack_state.hit_velocity_y=0.0f; rotation_z=0.0f; reset_action_visual_state(); return;
+        case 50:
+        case 57:
+        case 63:
+            velocity_x = -15.0f;
+            velocity_y = 0.0f;
+            attack_state.hit_velocity_x = 0.0f;
+            attack_state.hit_velocity_y = 0.0f;
+            rotation_z = 0.0f;
+            reset_action_visual_state();
+            return;
+        case 51:
+            velocity_x = -20.0f;
+            velocity_y = 0.0f;
+            attack_state.hit_velocity_x = 0.0f;
+            attack_state.hit_velocity_y = 0.0f;
+            rotation_z = 0.0f;
+            reset_action_visual_state();
+            return;
         case 53: work_short_0=0; work_short_1=0;
-        case 52: velocity_x=-25.0f; velocity_y=0.0f; attack_state.hit_velocity_x=0.0f; attack_state.hit_velocity_y=0.0f; rotation_z=0.0f; reset_action_visual_state(); return;
-        case 54: case 60: case 66: velocity_x=0.0f; velocity_y=0.0f; attack_state.hit_velocity_x=0.0f; attack_state.hit_velocity_y=0.0f; rotation_z=0.0f; reset_action_visual_state(); return;
-        case 55: case 58: case 61: case 64: case 67: velocity_x=-20.0f; velocity_y=0.0f; attack_state.hit_velocity_x=0.0f; attack_state.hit_velocity_y=0.0f; rotation_z=0.0f; reset_action_visual_state(); return;
-        case 56: case 62: velocity_x=-10.0f; velocity_y=0.0f; attack_state.hit_velocity_x=0.0f; attack_state.hit_velocity_y=0.0f; rotation_z=0.0f; reset_action_visual_state(); return;
-        case 59: case 65: work_short_0=0; work_short_1=0; velocity_x=-25.0f; velocity_y=0.0f; attack_state.hit_velocity_x=0.0f; attack_state.hit_velocity_y=0.0f; rotation_z=0.0f; reset_action_visual_state(); return;
+        case 52:
+            velocity_x = -25.0f;
+            velocity_y = 0.0f;
+            attack_state.hit_velocity_x = 0.0f;
+            attack_state.hit_velocity_y = 0.0f;
+            rotation_z = 0.0f;
+            reset_action_visual_state();
+            return;
+        case 54:
+        case 60:
+        case 66:
+            velocity_x = 0.0f;
+            velocity_y = 0.0f;
+            attack_state.hit_velocity_x = 0.0f;
+            attack_state.hit_velocity_y = 0.0f;
+            rotation_z = 0.0f;
+            reset_action_visual_state();
+            return;
+        case 55:
+        case 58:
+        case 61:
+        case 64:
+        case 67:
+            velocity_x = -20.0f;
+            velocity_y = 0.0f;
+            attack_state.hit_velocity_x = 0.0f;
+            attack_state.hit_velocity_y = 0.0f;
+            rotation_z = 0.0f;
+            reset_action_visual_state();
+            return;
+        case 56:
+        case 62:
+            velocity_x = -10.0f;
+            velocity_y = 0.0f;
+            attack_state.hit_velocity_x = 0.0f;
+            attack_state.hit_velocity_y = 0.0f;
+            rotation_z = 0.0f;
+            reset_action_visual_state();
+            return;
+        case 59:
+        case 65:
+            work_short_0 = 0;
+            work_short_1 = 0;
+            velocity_x = -25.0f;
+            velocity_y = 0.0f;
+            attack_state.hit_velocity_x = 0.0f;
+            attack_state.hit_velocity_y = 0.0f;
+            rotation_z = 0.0f;
+            reset_action_visual_state();
+            return;
         case 70:
             work_short_0=0; velocity_x=-attack_state.hit_velocity_x; velocity_y=attack_state.hit_velocity_y; acceleration_y=0.8f;
             if (velocity_x>0.0f) work_short_0=1;
             if (velocity_x<0.0f) work_short_0=-1;
             rotation_z=0.0f; reset_action_visual_state(); return;
         case 71:
-            velocity_x=-attack_state.hit_velocity_x; velocity_y=attack_state.hit_velocity_y; acceleration_y=0.5f; work_short_0=7; rotation_z=0.0f; reset_action_visual_state(); return;
+            velocity_x = -attack_state.hit_velocity_x;
+            velocity_y = attack_state.hit_velocity_y;
+            acceleration_y = 0.5f;
+            work_short_0 = 7;
+            rotation_z = 0.0f;
+            reset_action_visual_state();
+            return;
         case 72:
-            velocity_x=-attack_state.hit_velocity_x; velocity_y=attack_state.hit_velocity_y; acceleration_y=1.3f; rotation_z=0.0f; reset_action_visual_state(); return;
+            velocity_x = -attack_state.hit_velocity_x;
+            velocity_y = attack_state.hit_velocity_y;
+            acceleration_y = 1.3f;
+            rotation_z = 0.0f;
+            reset_action_visual_state();
+            return;
         case 73: case 88:
-            velocity_x=-attack_state.hit_velocity_x; velocity_y=attack_state.hit_velocity_y; acceleration_y=0.8f; work_short_0=7; rotation_z=0.0f; reset_action_visual_state(); return;
+            velocity_x = -attack_state.hit_velocity_x;
+            velocity_y = attack_state.hit_velocity_y;
+            acceleration_y = 0.8f;
+            work_short_0 = 7;
+            rotation_z = 0.0f;
+            reset_action_visual_state();
+            return;
         case 74: case 75:
-            velocity_x=-attack_state.hit_velocity_x; velocity_y=attack_state.hit_velocity_y; acceleration_y=0.8f; rotation_z=0.0f; reset_action_visual_state(); return;
+            velocity_x = -attack_state.hit_velocity_x;
+            velocity_y = attack_state.hit_velocity_y;
+            acceleration_y = 0.8f;
+            rotation_z = 0.0f;
+            reset_action_visual_state();
+            return;
         case 76: {
             advance_secondary_event_effect_cycle();
             int n=5;
             do { emit_effect(201,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1); } while (--n);
-            ++work_short_0; center_x=static_cast<float>(default_center_x); center_y=static_cast<float>(default_center_y); attack_state.hit_stop=5;
+            ++work_short_0;
+            center_x = static_cast<float>(default_center_x);
+            center_y = static_cast<float>(default_center_y);
+            attack_state.hit_stop = 5;
             emit_effect(38,position_x-facing*50,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
             emit_effect(59,position_x-facing*50,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
             velocity_x=0.0f; velocity_y=0.0f; acceleration_y=0.0f;
@@ -53,7 +139,11 @@ void Udonge::finalize_action()
         }
         case 77:
             velocity_x=-attack_state.hit_velocity_x; velocity_y=attack_state.hit_velocity_y; acceleration_y=0.8f;
-            center_x=static_cast<float>(default_center_x); center_y=static_cast<float>(default_center_y); rotation_z=0.0f; reset_action_visual_state(); return;
+            center_x = static_cast<float>(default_center_x);
+            center_y = static_cast<float>(default_center_y);
+            rotation_z = 0.0f;
+            reset_action_visual_state();
+            return;
         case 78: {
             advance_secondary_event_effect_cycle();
             int n=5;
@@ -94,32 +184,77 @@ void Udonge::finalize_action()
             velocity_x=0.0f; work_short_3=0; velocity_y=0.0f; acceleration_y=0.6f;
             center_x=0.0f; center_y=95.0f; work_float_0=9.0f; work_float_4=0.0f; return;
         case 300: case 301:
-            if (!static_cast<unsigned char>(carry_dash_momentum)) zero_velocity_acceleration(); attack_state.collision_result=0; attack_state.remaining_hits=1; return;
+            if (!static_cast<unsigned char>(carry_dash_momentum))
+                zero_velocity_acceleration();
+            attack_state.collision_result = 0;
+            attack_state.remaining_hits = 1;
+            return;
         case 302:
-            if (!static_cast<unsigned char>(carry_dash_momentum)) zero_velocity_acceleration(); attack_state.remaining_hits=1; attack_state.collision_result=0; carry_dash_momentum=0; work_flag_0=1; return;
+            if (!static_cast<unsigned char>(carry_dash_momentum))
+                zero_velocity_acceleration();
+            attack_state.remaining_hits = 1;
+            attack_state.collision_result = 0;
+            carry_dash_momentum = 0;
+            work_flag_0 = 1;
+            return;
         case 303: case 321: case 322:
-            if (!static_cast<unsigned char>(carry_dash_momentum)) zero_velocity_acceleration(); attack_state.collision_result=0; attack_state.remaining_hits=1; return;
+            if (!static_cast<unsigned char>(carry_dash_momentum))
+                zero_velocity_acceleration();
+            attack_state.collision_result = 0;
+            attack_state.remaining_hits = 1;
+            return;
         case 304:
-            carry_dash_momentum=0; attack_state.remaining_hits=1; attack_state.collision_result=0; zero_velocity_acceleration(); work_flag_0=1; return;
+            carry_dash_momentum = 0;
+            attack_state.remaining_hits = 1;
+            attack_state.collision_result = 0;
+            zero_velocity_acceleration();
+            work_flag_0 = 1;
+            return;
         case 305: velocity_y=0.0f; velocity_x=12.5f; acceleration_y=0.0f;
         case 320: carry_dash_momentum=0; attack_state.collision_result=0; attack_state.remaining_hits=1; return;
         case 306: work_short_0=0; attack_state.collision_result=0; attack_state.remaining_hits=1; return;
         case 307:
-            attack_state.remaining_hits=1; attack_state.collision_result=0; work_flag_0=1; velocity_x*=0.2f; velocity_y=0.2f*velocity_y; acceleration_y=0.0f; return;
+            attack_state.remaining_hits = 1;
+            attack_state.collision_result = 0;
+            work_flag_0 = 1;
+            velocity_x *= 0.2f;
+            velocity_y = 0.2f * velocity_y;
+            acceleration_y = 0.0f;
+            return;
         case 308: {
             acceleration_y=0.5f;
             payload[0]=velocity_x; payload[1]=velocity_y; payload[2]=5.0f;
             work_flag_0=1; attack_state.remaining_hits=1; attack_state.collision_result=0; opacity=0;
-            spawn_owned_object_via_manager(848,position_x,position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(payload),3);
+            spawn_owned_object_via_manager(848, position_x, position_y,
+                                           static_cast<unsigned char>(facing), 1,
+                                           reinterpret_cast<const unsigned *>(payload), 3);
             work_short_0=0; velocity_y=5.5f; return;
         }
         case 309: work_flag_0=1; attack_state.remaining_hits=1; attack_state.collision_result=0; return;
         case 310:
-            velocity_x=0.0f; velocity_y=0.0f; work_short_0=0; attack_state.collision_result=0; acceleration_y=0.5f; attack_state.remaining_hits=99; return;
+            velocity_x = 0.0f;
+            velocity_y = 0.0f;
+            work_short_0 = 0;
+            attack_state.collision_result = 0;
+            acceleration_y = 0.5f;
+            attack_state.remaining_hits = 99;
+            return;
         case 400:
-            attack_state.collision_result=0; zero_velocity_acceleration(); work_short_0=0; work_short_1=0; work_short_2=0; work_flag_0=1; return;
+            attack_state.collision_result = 0;
+            zero_velocity_acceleration();
+            work_short_0 = 0;
+            work_short_1 = 0;
+            work_short_2 = 0;
+            work_flag_0 = 1;
+            return;
         case 401: case 402: case 411:
-            attack_state.collision_result=0; zero_velocity_acceleration(); work_short_0=0; work_short_1=0; work_short_3=0; work_flag_0=1; return;
+            attack_state.collision_result = 0;
+            zero_velocity_acceleration();
+            work_short_0 = 0;
+            work_short_1 = 0;
+            work_short_3 = 0;
+            work_flag_0 = 1;
+            return;
         case 404:
         case 406:
             acceleration_y = 0.0f;
@@ -132,11 +267,29 @@ void Udonge::finalize_action()
             velocity_y = 0.2f * velocity_y;
             return;
         case 408:
-            velocity_x=17.5f; velocity_y=0.0f; carry_dash_momentum=0; work_short_0=0; attack_state.remaining_hits=1; attack_state.collision_result=0; return;
+            velocity_x = 17.5f;
+            velocity_y = 0.0f;
+            carry_dash_momentum = 0;
+            work_short_0 = 0;
+            attack_state.remaining_hits = 1;
+            attack_state.collision_result = 0;
+            return;
         case 409:
-            acceleration_y=0.35f; carry_dash_momentum=0; work_short_0=0; attack_state.remaining_hits=1; attack_state.collision_result=0; return;
+            acceleration_y = 0.35f;
+            carry_dash_momentum = 0;
+            work_short_0 = 0;
+            attack_state.remaining_hits = 1;
+            attack_state.collision_result = 0;
+            return;
         case 410:
-            attack_state.collision_result=0; zero_velocity_acceleration(); work_short_0=0; work_short_1=0; work_short_3=0; work_short_4=0; work_flag_0=1; return;
+            attack_state.collision_result = 0;
+            zero_velocity_acceleration();
+            work_short_0 = 0;
+            work_short_1 = 0;
+            work_short_3 = 0;
+            work_short_4 = 0;
+            work_flag_0 = 1;
+            return;
         case 412:
             attack_state.collision_result=0; zero_velocity_acceleration(); return;
         case 414: case 415: case 416:
@@ -144,26 +297,96 @@ void Udonge::finalize_action()
             work_flag_0=1; velocity_y=0.25f*velocity_y; acceleration_y=0.0f; return;
         case 418:
             velocity_x=12.0f; attack_state.collision_result=0; carry_dash_momentum=0; attack_state.remaining_hits=1; return;
-        case 500: case 501: attack_state.skill_index=0; zero_velocity_acceleration(); attack_state.collision_result=0; carry_dash_momentum=0; work_flag_0=1; return;
-        case 505: case 506: attack_state.skill_index=4; zero_velocity_acceleration(); attack_state.collision_result=0; carry_dash_momentum=0; work_flag_0=1; return;
-        case 510: case 511: attack_state.skill_index=8; zero_velocity_acceleration(); attack_state.collision_result=0; carry_dash_momentum=0; work_flag_0=1; return;
-        case 520: case 521: attack_state.skill_index=1; zero_velocity_acceleration(); attack_state.collision_result=0; carry_dash_momentum=0; work_flag_0=1; return;
+        case 500:
+        case 501:
+            attack_state.skill_index = 0;
+            zero_velocity_acceleration();
+            attack_state.collision_result = 0;
+            carry_dash_momentum = 0;
+            work_flag_0 = 1;
+            return;
+        case 505:
+        case 506:
+            attack_state.skill_index = 4;
+            zero_velocity_acceleration();
+            attack_state.collision_result = 0;
+            carry_dash_momentum = 0;
+            work_flag_0 = 1;
+            return;
+        case 510:
+        case 511:
+            attack_state.skill_index = 8;
+            zero_velocity_acceleration();
+            attack_state.collision_result = 0;
+            carry_dash_momentum = 0;
+            work_flag_0 = 1;
+            return;
+        case 520:
+        case 521:
+            attack_state.skill_index = 1;
+            zero_velocity_acceleration();
+            attack_state.collision_result = 0;
+            carry_dash_momentum = 0;
+            work_flag_0 = 1;
+            return;
         case 525: case 526:
-            work_float_0=0.0f; work_short_0=0; work_short_1=0; attack_state.skill_index=5; zero_velocity_acceleration(); attack_state.collision_result=0; carry_dash_momentum=0; work_flag_0=1; return;
+            work_float_0 = 0.0f;
+            work_short_0 = 0;
+            work_short_1 = 0;
+            attack_state.skill_index = 5;
+            zero_velocity_acceleration();
+            attack_state.collision_result = 0;
+            carry_dash_momentum = 0;
+            work_flag_0 = 1;
+            return;
         case 527: case 528:
             work_float_0=0.0f; work_short_0=0; acceleration_y=0.0f; work_short_1=0; attack_state.skill_index=5;
             velocity_x*=0.1f; velocity_y=0.1f*velocity_y; attack_state.collision_result=0; carry_dash_momentum=0; work_flag_0=1; return;
         case 529: zero_velocity_acceleration(); carry_dash_momentum=0; return;
-        case 530: case 531: attack_state.skill_index=9; zero_velocity_acceleration(); attack_state.collision_result=0; carry_dash_momentum=0; work_flag_0=1; return;
+        case 530:
+        case 531:
+            attack_state.skill_index = 9;
+            zero_velocity_acceleration();
+            attack_state.collision_result = 0;
+            carry_dash_momentum = 0;
+            work_flag_0 = 1;
+            return;
         case 540: case 541:
-            attack_state.skill_index=2; attack_state.collision_result=0; zero_velocity_acceleration(); work_short_0=0; work_short_1=0; work_short_2=0; work_flag_0=1; return;
+            attack_state.skill_index = 2;
+            attack_state.collision_result = 0;
+            zero_velocity_acceleration();
+            work_short_0 = 0;
+            work_short_1 = 0;
+            work_short_2 = 0;
+            work_flag_0 = 1;
+            return;
         case 545: case 546:
-            attack_state.skill_index=6; attack_state.collision_result=0; zero_velocity_acceleration(); work_short_0=0; work_short_1=0; work_short_2=0; work_flag_0=1; return;
+            attack_state.skill_index = 6;
+            attack_state.collision_result = 0;
+            zero_velocity_acceleration();
+            work_short_0 = 0;
+            work_short_1 = 0;
+            work_short_2 = 0;
+            work_flag_0 = 1;
+            return;
         case 550: case 551:
-            attack_state.skill_index=10; attack_state.collision_result=0; zero_velocity_acceleration(); work_short_0=0; work_short_1=0; work_short_2=0; work_short_3=0; work_flag_0=1;
+            attack_state.skill_index = 10;
+            attack_state.collision_result = 0;
+            zero_velocity_acceleration();
+            work_short_0 = 0;
+            work_short_1 = 0;
+            work_short_2 = 0;
+            work_short_3 = 0;
+            work_flag_0 = 1;
             if (skill_levels[10]>=4) { graze_time=2; work_short_3=1; } return;
         case 560: case 561:
-            attack_state.skill_index=3; attack_state.collision_result=0; zero_velocity_acceleration(); work_short_0=0; work_short_1=0; work_flag_0=1; return;
+            attack_state.skill_index = 3;
+            attack_state.collision_result = 0;
+            zero_velocity_acceleration();
+            work_short_0 = 0;
+            work_short_1 = 0;
+            work_flag_0 = 1;
+            return;
         case 565: case 566: case 567: case 568:
             attack_state.skill_index=7; attack_state.collision_result=0; zero_velocity_acceleration(); work_float_0=0.0f;
             work_short_0=0; work_float_1=0.0f; work_flag_0=1; return;
@@ -191,11 +414,26 @@ void Udonge::finalize_action()
         case 708: velocity_x=0.0f;
         case 709: work_short_0=0; return;
         case 710:
-            work_float_0=0.0f; work_short_0=0; work_short_1=0; zero_velocity_acceleration(); attack_state.collision_result=0; carry_dash_momentum=0; work_flag_0=1; return;
+            work_float_0 = 0.0f;
+            work_short_0 = 0;
+            work_short_1 = 0;
+            zero_velocity_acceleration();
+            attack_state.collision_result = 0;
+            carry_dash_momentum = 0;
+            work_flag_0 = 1;
+            return;
         case 725:
             attack_state.collision_result=0; zero_velocity_acceleration(); work_short_0=0; work_short_1=0; work_short_2=0; return;
         case 726:
-            work_float_0=0.0f; work_short_0=0; work_short_1=0; attack_state.skill_index=5; zero_velocity_acceleration(); attack_state.collision_result=0; carry_dash_momentum=0; work_flag_0=1; return;
+            work_float_0 = 0.0f;
+            work_short_0 = 0;
+            work_short_1 = 0;
+            attack_state.skill_index = 5;
+            zero_velocity_acceleration();
+            attack_state.collision_result = 0;
+            carry_dash_momentum = 0;
+            work_flag_0 = 1;
+            return;
         case 730:
             zero_velocity_acceleration(); work_float_0=0.0f; work_short_0=0; work_short_1=0; work_short_2=0; work_short_3=0; return;
         case 797: case 798:

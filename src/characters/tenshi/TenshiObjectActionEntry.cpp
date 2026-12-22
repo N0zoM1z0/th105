@@ -11,8 +11,12 @@ namespace th105 {
 
 #define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
 #define MOVE() set_velocity_polar(spawn_params[0], spawn_params[1])
-#define SPAWN(a, x, y, l) spawn_parented_related_object(a, x, y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), 3)
-#define UNSPAWN(a, l) spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), 3)
+#define SPAWN(a, x, y, l)                                                         \
+    spawn_parented_related_object(a, x, y, static_cast<unsigned char>(facing), l, \
+                                  reinterpret_cast<const unsigned *>(payload), 3)
+#define UNSPAWN(a, l)                                                                              \
+    spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+                                    l, reinterpret_cast<const unsigned *>(payload), 3)
 
 __forceinline static float random_float(int n) {
     return static_cast<float>(static_cast<unsigned>(selector_random_roll(n)));
@@ -588,7 +592,13 @@ void TenshiObject::finalize_action() {
             payload[0] = spawn_params[0];
             payload[1] = 180;
             payload[2] = 9;
-            SPAWN(940, static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 100.0 * facing + position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 100.0 + position_y), 1);
+            SPAWN(940,
+                  static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]) *
+                                         100.0 * facing +
+                                     position_x),
+                  static_cast<float>(
+                      lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 100.0 + position_y),
+                  1);
         }
         return;
     }
@@ -627,9 +637,15 @@ void TenshiObject::finalize_action() {
             for (float n = 0; n < 8; n += 1.0) {
                 payload[0] = random_float(30) + n * 45.0;
                 if (payload[0] >= 0 && payload[0] <= 180)
-                    spawn_unparented_related_object(815, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
+                    spawn_unparented_related_object(815, position_x,
+                                                    stage_surface_height_at_x(this),
+                                                    static_cast<unsigned char>(facing), 1,
+                                                    reinterpret_cast<const unsigned *>(payload), 3);
                 else
-                    spawn_unparented_related_object(815, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(payload), 3);
+                    spawn_unparented_related_object(815, position_x,
+                                                    stage_surface_height_at_x(this),
+                                                    static_cast<unsigned char>(facing), -1,
+                                                    reinterpret_cast<const unsigned *>(payload), 3);
             }
         }
         return;

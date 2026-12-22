@@ -13,10 +13,18 @@ using namespace th105;
 
 namespace th105 {
 #define RNG(n) static_cast<unsigned>(selector_random_roll(n))
-#define PREPARE() if (static_cast<int>(attack_state.collision_result)==0) cpu_combo_roll=0; else if (static_cast<int>(attack_state.collision_result)!=th105::CollisionReversalContact && cpu_combo_roll==0) cpu_combo_roll=static_cast<short>(selector_random_roll(100))
+#define PREPARE()                                                                                  \
+    if (static_cast<int>(attack_state.collision_result) == 0)                                      \
+        cpu_combo_roll = 0;                                                                        \
+    else if (static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact && \
+             cpu_combo_roll == 0)                                                                  \
+    cpu_combo_roll = static_cast<short>(selector_random_roll(100))
 #define RANGE(a,b) (cpu_combo_roll>=(a) && cpu_combo_roll<=(b))
 #define PRESS_AND_BREAK(button,x,y) { (button)=2; input_horizontal=(x); input_vertical=(y); break; }
-#define AIM(limit) (-(int)(short)(int)atan2_degrees(attack_state.opponent->position_y-position_y, (float)facing*(attack_state.opponent->position_x-position_x)) >= (limit))
+#define AIM(limit)                                       \
+    (-(int)(short)(int)atan2_degrees(                    \
+         attack_state.opponent->position_y - position_y, \
+         (float)facing * (attack_state.opponent->position_x - position_x)) >= (limit))
 } // namespace th105
 
 void Alice::update_cpu_action_policy()
@@ -36,9 +44,51 @@ void Alice::update_cpu_action_policy()
     control_count=static_cast<short>(selector_random_roll(1000));
     if (attack_state.opponent->attack_state.health<=0) return;
 // Action-stage windows and sequence choices are specific to this target root.
-#define PREPARE200() if (static_cast<int>(attack_state.collision_result)==0) cpu_combo_roll=0; else if (static_cast<int>(attack_state.collision_result)!=th105::CollisionReversalContact && cpu_combo_roll==0) cpu_combo_roll=static_cast<short>(selector_random_roll(200))
-#define PREPARE_TIMER() if (static_cast<int>(attack_state.collision_result)==0) cpu_combo_roll=0; else if (static_cast<int>(attack_state.collision_result)!=th105::CollisionReversalContact && cpu_combo_roll==0) { cpu_combo_roll=static_cast<short>(selector_random_roll(100)); control_phase=static_cast<short>(selector_random_roll(30)); control_step=0; } if (static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) ++control_step; if (control_step<control_phase) break
-#define ALICE_SEQUENCE_SWITCH() switch (hand[0].record_id) { case 200: input_bc=2; break; case 201: input_bc=2; break; case 202: input_bc=2; break; case 203: input_bc=2; break; case 204: if (h<540.0f) input_bc=2; break; case 205: input_bc=2; break; case 206: if (h>320.0f) input_bc=2; break; }
+#define PREPARE200()                                                                               \
+    if (static_cast<int>(attack_state.collision_result) == 0)                                      \
+        cpu_combo_roll = 0;                                                                        \
+    else if (static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact && \
+             cpu_combo_roll == 0)                                                                  \
+    cpu_combo_roll = static_cast<short>(selector_random_roll(200))
+#define PREPARE_TIMER()                                                                            \
+    if (static_cast<int>(attack_state.collision_result) == 0)                                      \
+        cpu_combo_roll = 0;                                                                        \
+    else if (static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact && \
+             cpu_combo_roll == 0) {                                                                \
+        cpu_combo_roll = static_cast<short>(selector_random_roll(100));                            \
+        control_phase = static_cast<short>(selector_random_roll(30));                              \
+        control_step = 0;                                                                          \
+    }                                                                                              \
+    if (static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm)             \
+        ++control_step;                                                                            \
+    if (control_step < control_phase)                                                              \
+    break
+#define ALICE_SEQUENCE_SWITCH()  \
+    switch (hand[0].record_id) { \
+    case 200:                    \
+        input_bc = 2;            \
+        break;                   \
+    case 201:                    \
+        input_bc = 2;            \
+        break;                   \
+    case 202:                    \
+        input_bc = 2;            \
+        break;                   \
+    case 203:                    \
+        input_bc = 2;            \
+        break;                   \
+    case 204:                    \
+        if (h < 540.0f)          \
+            input_bc = 2;        \
+        break;                   \
+    case 205:                    \
+        input_bc = 2;            \
+        break;                   \
+    case 206:                    \
+        if (h > 320.0f)          \
+            input_bc = 2;        \
+        break;                   \
+    }
     switch (current_action) {
     case 200:
         if (cpu_combo_roll==0) { cpu_combo_roll=100; if (h>=700.0f) cpu_combo_roll=static_cast<short>(selector_random_roll(100)+1); }
@@ -74,10 +124,38 @@ void Alice::update_cpu_action_policy()
         if (RANGE(0,5) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(5,10) && spirit>=400) { secondary_command_flags=COMMAND_236_C; break; }
         if (RANGE(10,15) && spirit>=400) { secondary_command_flags=COMMAND_623_B; break; }
-        if (RANGE(15,20) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm) { secondary_command_flags=COMMAND_214_B; break; }
-        if (RANGE(20,25) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm) { secondary_command_flags=COMMAND_214_C; break; }
+        if (RANGE(15, 20) && spirit >= 400 &&
+            static_cast<int>(attack_state.collision_result) != th105::CollisionHitConfirm) {
+            secondary_command_flags = COMMAND_214_B;
+            break;
+        }
+        if (RANGE(20, 25) && spirit >= 400 &&
+            static_cast<int>(attack_state.collision_result) != th105::CollisionHitConfirm) {
+            secondary_command_flags = COMMAND_214_C;
+            break;
+        }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id) { case 200: if (static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm) input_bc=2; break; case 201: input_bc=2; break; case 202: input_bc=2; break; case 203: input_bc=2; break; case 204: input_bc=2; break; case 205: input_bc=2; break; }
+            switch (hand[0].record_id) {
+            case 200:
+                if (static_cast<int>(attack_state.collision_result) != th105::CollisionHitConfirm)
+                    input_bc = 2;
+                break;
+            case 201:
+                input_bc = 2;
+                break;
+            case 202:
+                input_bc = 2;
+                break;
+            case 203:
+                input_bc = 2;
+                break;
+            case 204:
+                input_bc = 2;
+                break;
+            case 205:
+                input_bc = 2;
+                break;
+            }
         }
         break;
     case 303:
@@ -97,10 +175,33 @@ void Alice::update_cpu_action_policy()
         if (RANGE(0,5) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(5,10) && spirit>=400) { secondary_command_flags=COMMAND_236_C; break; }
         if (RANGE(10,15) && spirit>=400) { secondary_command_flags=COMMAND_623_B; break; }
-        if (RANGE(15,20) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm) { secondary_command_flags=COMMAND_214_B; break; }
-        if (RANGE(20,25) && spirit>=400 && static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm) { secondary_command_flags=COMMAND_214_C; break; }
+        if (RANGE(15, 20) && spirit >= 400 &&
+            static_cast<int>(attack_state.collision_result) != th105::CollisionHitConfirm) {
+            secondary_command_flags = COMMAND_214_B;
+            break;
+        }
+        if (RANGE(20, 25) && spirit >= 400 &&
+            static_cast<int>(attack_state.collision_result) != th105::CollisionHitConfirm) {
+            secondary_command_flags = COMMAND_214_C;
+            break;
+        }
         if (RANGE(95,100) && hand_count>0) {
-            switch (hand[0].record_id) { case 200: if (static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm) input_bc=2; break; case 203: if (static_cast<int>(attack_state.collision_result)!=th105::CollisionHitConfirm) input_bc=2; break; case 201: input_bc=2; break; case 204: input_bc=2; break; }
+            switch (hand[0].record_id) {
+            case 200:
+                if (static_cast<int>(attack_state.collision_result) != th105::CollisionHitConfirm)
+                    input_bc = 2;
+                break;
+            case 203:
+                if (static_cast<int>(attack_state.collision_result) != th105::CollisionHitConfirm)
+                    input_bc = 2;
+                break;
+            case 201:
+                input_bc = 2;
+                break;
+            case 204:
+                input_bc = 2;
+                break;
+            }
         }
         break;
     case 305:
@@ -110,7 +211,22 @@ void Alice::update_cpu_action_policy()
         if (RANGE(80,85) && spirit>=400) { secondary_command_flags=COMMAND_214_B; break; }
         if (RANGE(85,90) && spirit>=400) { secondary_command_flags=COMMAND_214_C; break; }
         if (RANGE(90,100) && hand_count>0) {
-            switch (hand[0].record_id) { case 201: input_bc=2; break; case 204: input_bc=2; break; case 202: if (static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) input_bc=2; break; case 205: if (static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) input_bc=2; break; }
+            switch (hand[0].record_id) {
+            case 201:
+                input_bc = 2;
+                break;
+            case 204:
+                input_bc = 2;
+                break;
+            case 202:
+                if (static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm)
+                    input_bc = 2;
+                break;
+            case 205:
+                if (static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm)
+                    input_bc = 2;
+                break;
+            }
         }
         break;
     case 306:
@@ -206,7 +322,10 @@ void Alice::update_cpu_action_policy()
     // Common proposals, preserving independent RNG and sequence observations.
     if (cpu_input_plan==CPU_PLAN_UNSELECTED) {
         if (control_step==0) control_step=static_cast<short>(selector_random_roll(100));
-        if (((position_x>attack_state.opponent->position_x && facing==-1) || (position_x<attack_state.opponent->position_x && facing==1)) && (attack_state.opponent->current_action<=95 || attack_state.opponent->current_action>=140)) {
+        if (((position_x > attack_state.opponent->position_x && facing == -1) ||
+             (position_x < attack_state.opponent->position_x && facing == 1)) &&
+            (attack_state.opponent->current_action <= 95 ||
+             attack_state.opponent->current_action >= 140)) {
 #define INPUT_DONE { input_bc=2; goto policy_dispatch; }
 #define TRY(condition,limit,sequence) if ((condition) && RNG(1000)<(limit) && hand[0].record_id==(sequence)) INPUT_DONE
 #define PRESS_AND_DISPATCH(button,x,y) { (button)=2; input_vertical=(y); input_horizontal=(x); goto policy_dispatch; }
@@ -229,19 +348,34 @@ void Alice::update_cpu_action_policy()
                         if (RNG(1000)<=10 && spirit>=600) { secondary_command_flags=COMMAND_236_B; goto policy_dispatch; }
                         if (RNG(1000)<=10 && spirit>=600) { secondary_command_flags=COMMAND_236_C; goto policy_dispatch; }
                     }
-                    if (h<=800.0 && h>=400.0 && RNG(1000)<15 && spirit>=600) { secondary_command_flags=COMMAND_623_C; goto policy_dispatch; }
-                    if (doll_counters[PLACED_DOLL_COUNT]>0 && RNG(1000)<15 && spirit>=400) { secondary_command_flags=COMMAND_2N2_C; goto policy_dispatch; }
+                    if (h <= 800.0 && h >= 400.0 && RNG(1000) < 15 && spirit >= 600) {
+                        secondary_command_flags = COMMAND_623_C;
+                        goto policy_dispatch;
+                    }
+                    if (doll_counters[PLACED_DOLL_COUNT] > 0 && RNG(1000) < 15 && spirit >= 400) {
+                        secondary_command_flags = COMMAND_2N2_C;
+                        goto policy_dispatch;
+                    }
                     if (h<=110.0) {
                         if (RNG(1000)<60) PRESS_AND_DISPATCH(input_a,0,0)
                         if (h>80.0f && RNG(1000)<40) PRESS_AND_DISPATCH(input_a,0,1)
                     }
-                    if (RNG(1000)<75 && h<350.0f && h>80.0f) { cpu_input_plan=CPU_PLAN_DASH_ATTACK_A; control_delay=static_cast<short>(selector_random_roll(20)+10); goto policy_dispatch; }
+                    if (RNG(1000) < 75 && h < 350.0f && h > 80.0f) {
+                        cpu_input_plan = CPU_PLAN_DASH_ATTACK_A;
+                        control_delay = static_cast<short>(selector_random_roll(20) + 10);
+                        goto policy_dispatch;
+                    }
                     if (h<=300.0f && h>=60.0) {
                         if (RNG(1000)<20 && spirit>=600) { secondary_command_flags=COMMAND_623_B; goto policy_dispatch; }
                         if (h<210.0 && RNG(1000)<50) { input_a=2; input_horizontal=facing; input_vertical=1; goto policy_dispatch; }
                     }
                     if (h>=250.0 && h<=500.0 && RNG(1000)<70) PRESS_AND_DISPATCH(input_a,0,0)
-                    if (h>=250.0 && h<=400.0 && RNG(1000)<30) { input_a=2; input_horizontal=facing; input_vertical=0; goto policy_dispatch; }
+                    if (h >= 250.0 && h <= 400.0 && RNG(1000) < 30) {
+                        input_a = 2;
+                        input_horizontal = facing;
+                        input_vertical = 0;
+                        goto policy_dispatch;
+                    }
                     if (control_count<=spirit) {
                         if (h>=120.0 && RNG(1000)<=5) PRESS_AND_DISPATCH(input_b,0,0)
                         if (h>=200.0 && RNG(1000)<=5) { input_b=2; input_horizontal=facing; input_vertical=0; goto policy_dispatch; }
@@ -270,8 +404,17 @@ void Alice::update_cpu_action_policy()
                         }
                         if (h>300.0f && RNG(1000)<3 && hand[0].record_id==206 && v<400.0) INPUT_DONE
                     }
-                    if (h<=300.0f && h>=100.0 && v>50.0 && v<150.0f && RNG(1000)<10) { input_a=2; input_horizontal=facing; input_vertical=1; goto policy_dispatch; }
-                    if (RNG(1000)<75 && h<350.0f && h>80.0f && v<75.0f) { cpu_input_plan=CPU_PLAN_DASH_ATTACK_A; control_delay=static_cast<short>(selector_random_roll(20)+10); goto policy_dispatch; }
+                    if (h <= 300.0f && h >= 100.0 && v > 50.0 && v < 150.0f && RNG(1000) < 10) {
+                        input_a = 2;
+                        input_horizontal = facing;
+                        input_vertical = 1;
+                        goto policy_dispatch;
+                    }
+                    if (RNG(1000) < 75 && h < 350.0f && h > 80.0f && v < 75.0f) {
+                        cpu_input_plan = CPU_PLAN_DASH_ATTACK_A;
+                        control_delay = static_cast<short>(selector_random_roll(20) + 10);
+                        goto policy_dispatch;
+                    }
                     if (control_count<=spirit) {
                         if (h>=400.0 && v<200.0 && RNG(1000)<=5) PRESS_AND_DISPATCH(input_b,0,0)
                         if (h>=250.0) {
@@ -290,7 +433,12 @@ void Alice::update_cpu_action_policy()
                         int const rising=(position_y<attack_state.opponent->position_y && velocity_y>0.0f);
                         if (v<static_cast<float>(rising*150+100) && RNG(1000)<20) PRESS_AND_DISPATCH(input_a,0,0)
                     }
-                    if (h<=300.0f && h<=150.0f && v<80.0f && RNG(1000)<10) { input_a=2; input_horizontal=facing; input_vertical=0; goto policy_dispatch; }
+                    if (h <= 300.0f && h <= 150.0f && v < 80.0f && RNG(1000) < 10) {
+                        input_a = 2;
+                        input_horizontal = facing;
+                        input_vertical = 0;
+                        goto policy_dispatch;
+                    }
                     if (h<=static_cast<float>((velocity_x>0.0f)*120+180)) {
                         int const falling=(velocity_y<0.0f && position_y>attack_state.opponent->position_y);
                         if (v<static_cast<float>((falling+3)*50) && RNG(1000)<75) PRESS_AND_DISPATCH(input_a,0,1)
@@ -298,7 +446,10 @@ void Alice::update_cpu_action_policy()
                     if (control_count<=spirit) {
                         if (h>static_cast<float>((v<200.0)*180+120) && RNG(1000)<50) {
                             input_b=2;
-                            int const aim=static_cast<int>(atan2_degrees(attack_state.opponent->position_y-position_y,static_cast<float>(facing)*(attack_state.opponent->position_x-position_x)));
+                            int const aim = static_cast<int>(atan2_degrees(
+                                attack_state.opponent->position_y - position_y,
+                                static_cast<float>(facing) *
+                                    (attack_state.opponent->position_x - position_x)));
                             input_horizontal=0; input_vertical=-static_cast<int>(static_cast<short>(aim))>=40;
                         }
                         if (h>250.0) {
@@ -316,7 +467,12 @@ void Alice::update_cpu_action_policy()
                         int const rising=(position_y<attack_state.opponent->position_y && velocity_y>0.0f);
                         if (v<static_cast<float>(rising*150+100) && RNG(1000)<20) PRESS_AND_DISPATCH(input_a,0,0)
                     }
-                    if (h<=300.0f && h<=150.0f && v<80.0f && RNG(1000)<10) { input_a=2; input_horizontal=facing; input_vertical=0; goto policy_dispatch; }
+                    if (h <= 300.0f && h <= 150.0f && v < 80.0f && RNG(1000) < 10) {
+                        input_a = 2;
+                        input_horizontal = facing;
+                        input_vertical = 0;
+                        goto policy_dispatch;
+                    }
                     if (h<=static_cast<float>((velocity_x>0.0f)*120+180)) {
                         int const falling=(velocity_y<0.0f && position_y>attack_state.opponent->position_y);
                         if (v<static_cast<float>((falling+3)*50) && RNG(1000)<75) PRESS_AND_DISPATCH(input_a,0,1)
@@ -324,7 +480,10 @@ void Alice::update_cpu_action_policy()
                     if (control_count<=spirit) {
                         if (h>static_cast<float>((v<200.0)*180+120) && RNG(1000)<50) {
                             input_b=2;
-                            int const aim=static_cast<int>(atan2_degrees(attack_state.opponent->position_y-position_y,static_cast<float>(facing)*(attack_state.opponent->position_x-position_x)));
+                            int const aim = static_cast<int>(atan2_degrees(
+                                attack_state.opponent->position_y - position_y,
+                                static_cast<float>(facing) *
+                                    (attack_state.opponent->position_x - position_x)));
                             input_horizontal=0; input_vertical=-static_cast<int>(static_cast<short>(aim))>=40;
                         }
                         if (h>250.0) {
@@ -344,7 +503,12 @@ policy_dispatch:
 
     // Final movement policy, with independently checked Alice windows.
 #define CHOOSE(id) { cpu_input_plan=static_cast<short>(id); return; }
-#define DURATION(id,bound,add) { cpu_input_plan=static_cast<short>(id); control_delay=static_cast<short>(selector_random_roll(bound)+(add)); return; }
+#define DURATION(id, bound, add)                                                 \
+    {                                                                            \
+        cpu_input_plan = static_cast<short>(id);                                 \
+        control_delay = static_cast<short>(selector_random_roll(bound) + (add)); \
+        return;                                                                  \
+    }
 #define WAIT(bound) { control_delay=static_cast<short>(selector_random_roll(bound)); return; }
 #define WALL ((facing==1 && position_x<240.0) || (facing==-1 && position_x>1040.0f))
 #define INTERIOR ((facing==1 && position_x>=240.0) || (facing==-1 && position_x<=1040.0f))
@@ -552,36 +716,190 @@ policy_dispatch:
         cpu_input_plan=CPU_PLAN_UNSELECTED;
         if (RNG(100)<=10) control_delay=static_cast<short>(selector_random_roll(60));
         break;
-    case CPU_PLAN_JUMP_FORWARD: input_horizontal=facing; input_vertical=-1; if (position_y>0.0f) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
-    case CPU_PLAN_JUMP_NEUTRAL: input_horizontal=0; input_vertical=-1; if (position_y>0.0f) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
-    case CPU_PLAN_JUMP_RIGHT: input_horizontal=1; input_vertical=-1; if (position_y>0.0f) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
-    case CPU_PLAN_HIGH_JUMP_FORWARD: primary_command_flags=COMMAND_HIGH_JUMP_FORWARD; if (position_y>0.0f) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
-    case CPU_PLAN_HIGH_JUMP_NEUTRAL: primary_command_flags=COMMAND_HIGH_JUMP_NEUTRAL; if (position_y>0.0f) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
-    case CPU_PLAN_HIGH_JUMP_BACK: primary_command_flags=COMMAND_HIGH_JUMP_BACK; if (position_y>0.0f) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } break;
+    case CPU_PLAN_JUMP_FORWARD:
+        input_horizontal = facing;
+        input_vertical = -1;
+        if (position_y > 0.0f) {
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+            if (RNG(100) <= 100)
+                control_delay = static_cast<short>(selector_random_roll(60));
+        }
+        break;
+    case CPU_PLAN_JUMP_NEUTRAL:
+        input_horizontal = 0;
+        input_vertical = -1;
+        if (position_y > 0.0f) {
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+            if (RNG(100) <= 100)
+                control_delay = static_cast<short>(selector_random_roll(60));
+        }
+        break;
+    case CPU_PLAN_JUMP_RIGHT:
+        input_horizontal = 1;
+        input_vertical = -1;
+        if (position_y > 0.0f) {
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+            if (RNG(100) <= 100)
+                control_delay = static_cast<short>(selector_random_roll(60));
+        }
+        break;
+    case CPU_PLAN_HIGH_JUMP_FORWARD:
+        primary_command_flags = COMMAND_HIGH_JUMP_FORWARD;
+        if (position_y > 0.0f) {
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+            if (RNG(100) <= 100)
+                control_delay = static_cast<short>(selector_random_roll(60));
+        }
+        break;
+    case CPU_PLAN_HIGH_JUMP_NEUTRAL:
+        primary_command_flags = COMMAND_HIGH_JUMP_NEUTRAL;
+        if (position_y > 0.0f) {
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+            if (RNG(100) <= 100)
+                control_delay = static_cast<short>(selector_random_roll(60));
+        }
+        break;
+    case CPU_PLAN_HIGH_JUMP_BACK:
+        primary_command_flags = COMMAND_HIGH_JUMP_BACK;
+        if (position_y > 0.0f) {
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+            if (RNG(100) <= 100)
+                control_delay = static_cast<short>(selector_random_roll(60));
+        }
+        break;
     case CPU_PLAN_DASH_FORWARD:
         input_horizontal=facing; input_vertical=0; primary_command_flags = facing == 1 ? COMMAND_DOUBLE_TAP_RIGHT : COMMAND_DOUBLE_TAP_LEFT;
         if (current_action==200 || current_action==202) {
-            if (control_delay<=0) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); }
+            if (control_delay <= 0) {
+                cpu_input_plan = CPU_PLAN_UNSELECTED;
+                if (RNG(100) <= 100)
+                    control_delay = static_cast<short>(selector_random_roll(60));
+            }
         }
         else cpu_input_plan=CPU_PLAN_UNSELECTED;
         break;
     case CPU_PLAN_DASH_BACK:
-        input_horizontal=-facing; input_vertical=0; primary_command_flags = facing == -1 ? COMMAND_DOUBLE_TAP_RIGHT : COMMAND_DOUBLE_TAP_LEFT;
+        input_horizontal = -facing;
+        input_vertical = 0;
+        primary_command_flags = facing == -1 ? COMMAND_DOUBLE_TAP_RIGHT : COMMAND_DOUBLE_TAP_LEFT;
         if (current_action==201 || current_action==203) {
-            if (control_delay<=0) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); }
+            if (control_delay <= 0) {
+                cpu_input_plan = CPU_PLAN_UNSELECTED;
+                if (RNG(100) <= 100)
+                    control_delay = static_cast<short>(selector_random_roll(60));
+            }
         }
         else cpu_input_plan=CPU_PLAN_UNSELECTED;
         break;
-    case CPU_PLAN_FLY_UP_FORWARD: input_horizontal=facing; input_vertical=-1; input_d=1; if (current_action==214) { if (control_delay<=0) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else cpu_input_plan=CPU_PLAN_UNSELECTED; break;
-    case CPU_PLAN_FLY_UP: input_horizontal=0; input_vertical=-1; input_d=1; if (current_action==214) { if (control_delay<=0) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else cpu_input_plan=CPU_PLAN_UNSELECTED; break;
-    case CPU_PLAN_FLY_UP_BACK: input_horizontal=-facing; input_vertical=-1; input_d=1; if (current_action==214) { if (control_delay<=0) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else cpu_input_plan=CPU_PLAN_UNSELECTED; break;
-    case CPU_PLAN_FLY_FORWARD: input_horizontal=facing; input_vertical=0; input_d=1; if (current_action==214) { if (control_delay<=0) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else cpu_input_plan=CPU_PLAN_UNSELECTED; break;
-    case CPU_PLAN_FLY_BACK: input_horizontal=-facing; input_vertical=0; input_d=1; if (current_action==214) { if (control_delay<=0) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else cpu_input_plan=CPU_PLAN_UNSELECTED; break;
-    case CPU_PLAN_FLY_DOWN_FORWARD: input_horizontal=facing; input_vertical=1; input_d=1; if (current_action==214) { if (control_delay<=0) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else cpu_input_plan=CPU_PLAN_UNSELECTED; break;
-    case CPU_PLAN_FLY_DOWN: input_horizontal=0; input_vertical=1; input_d=1; if (current_action==214) { if (control_delay<=0) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else cpu_input_plan=CPU_PLAN_UNSELECTED; break;
-    case CPU_PLAN_FLY_DOWN_BACK: input_horizontal=-facing; input_vertical=1; input_d=1; if (current_action==214) { if (control_delay<=0) { cpu_input_plan=CPU_PLAN_UNSELECTED; if (RNG(100)<=100) control_delay=static_cast<short>(selector_random_roll(60)); } } else cpu_input_plan=CPU_PLAN_UNSELECTED; break;
+    case CPU_PLAN_FLY_UP_FORWARD:
+        input_horizontal = facing;
+        input_vertical = -1;
+        input_d = 1;
+        if (current_action == 214) {
+            if (control_delay <= 0) {
+                cpu_input_plan = CPU_PLAN_UNSELECTED;
+                if (RNG(100) <= 100)
+                    control_delay = static_cast<short>(selector_random_roll(60));
+            }
+        } else
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+        break;
+    case CPU_PLAN_FLY_UP:
+        input_horizontal = 0;
+        input_vertical = -1;
+        input_d = 1;
+        if (current_action == 214) {
+            if (control_delay <= 0) {
+                cpu_input_plan = CPU_PLAN_UNSELECTED;
+                if (RNG(100) <= 100)
+                    control_delay = static_cast<short>(selector_random_roll(60));
+            }
+        } else
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+        break;
+    case CPU_PLAN_FLY_UP_BACK:
+        input_horizontal = -facing;
+        input_vertical = -1;
+        input_d = 1;
+        if (current_action == 214) {
+            if (control_delay <= 0) {
+                cpu_input_plan = CPU_PLAN_UNSELECTED;
+                if (RNG(100) <= 100)
+                    control_delay = static_cast<short>(selector_random_roll(60));
+            }
+        } else
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+        break;
+    case CPU_PLAN_FLY_FORWARD:
+        input_horizontal = facing;
+        input_vertical = 0;
+        input_d = 1;
+        if (current_action == 214) {
+            if (control_delay <= 0) {
+                cpu_input_plan = CPU_PLAN_UNSELECTED;
+                if (RNG(100) <= 100)
+                    control_delay = static_cast<short>(selector_random_roll(60));
+            }
+        } else
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+        break;
+    case CPU_PLAN_FLY_BACK:
+        input_horizontal = -facing;
+        input_vertical = 0;
+        input_d = 1;
+        if (current_action == 214) {
+            if (control_delay <= 0) {
+                cpu_input_plan = CPU_PLAN_UNSELECTED;
+                if (RNG(100) <= 100)
+                    control_delay = static_cast<short>(selector_random_roll(60));
+            }
+        } else
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+        break;
+    case CPU_PLAN_FLY_DOWN_FORWARD:
+        input_horizontal = facing;
+        input_vertical = 1;
+        input_d = 1;
+        if (current_action == 214) {
+            if (control_delay <= 0) {
+                cpu_input_plan = CPU_PLAN_UNSELECTED;
+                if (RNG(100) <= 100)
+                    control_delay = static_cast<short>(selector_random_roll(60));
+            }
+        } else
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+        break;
+    case CPU_PLAN_FLY_DOWN:
+        input_horizontal = 0;
+        input_vertical = 1;
+        input_d = 1;
+        if (current_action == 214) {
+            if (control_delay <= 0) {
+                cpu_input_plan = CPU_PLAN_UNSELECTED;
+                if (RNG(100) <= 100)
+                    control_delay = static_cast<short>(selector_random_roll(60));
+            }
+        } else
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+        break;
+    case CPU_PLAN_FLY_DOWN_BACK:
+        input_horizontal = -facing;
+        input_vertical = 1;
+        input_d = 1;
+        if (current_action == 214) {
+            if (control_delay <= 0) {
+                cpu_input_plan = CPU_PLAN_UNSELECTED;
+                if (RNG(100) <= 100)
+                    control_delay = static_cast<short>(selector_random_roll(60));
+            }
+        } else
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+        break;
     case CPU_PLAN_DASH_ATTACK_A:
-        input_horizontal=facing; input_vertical=0; input_a=0; primary_command_flags = facing == 1 ? COMMAND_DOUBLE_TAP_RIGHT : COMMAND_DOUBLE_TAP_LEFT;
+        input_horizontal = facing;
+        input_vertical = 0;
+        input_a = 0;
+        primary_command_flags = facing == 1 ? COMMAND_DOUBLE_TAP_RIGHT : COMMAND_DOUBLE_TAP_LEFT;
         input_b=0; input_c=0; input_d=0;
         if (control_delay<=0) {
             cpu_input_plan=CPU_PLAN_UNSELECTED;

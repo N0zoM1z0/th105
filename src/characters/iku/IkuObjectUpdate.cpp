@@ -15,7 +15,9 @@ namespace th105 {
 #define STEP() do {position_x+=facing*velocity_x;position_y+=velocity_y;} while(0)
 #define SCALE(v) scale_y=scale_x=static_cast<float>(v)
 #define ENTRY(p) (sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==p)
-#define SPAWN(a,l,p) spawn_unparented_related_object(a,position_x,position_y,static_cast<unsigned char>(facing),l,reinterpret_cast<const unsigned *>(p),3)
+#define SPAWN(a, l, p)                                                                             \
+    spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+                                    l, reinterpret_cast<const unsigned *>(p), 3)
 #define PACKET(p,a,b,c) do {p[0]=a;p[1]=b;p[2]=c;} while(0)
 #define FADE(t,d) do {if(color_alpha>=t)color_alpha-=d;else{retire();return;}} while(0)
 #define FADEGT(t,d) do {if(color_alpha>t)color_alpha-=d;else{retire();return;}} while(0)
@@ -27,7 +29,11 @@ namespace th105 {
 void IkuObject::update_action()
 {
     // Each packet is consumed by a real object request. Names are provisional.
-    float p312[3], p24[3], p384[3], p192[3], p468[3], p360[3], p96[3], p336[3], p556[3], p168[3], p420[3], p48[3], p288[3], p456[3], p504[3], p144[3], p264[3], p568[3], p444[3], p72[3], p240[3], p120[3], p216[3], p408[3], p492[3], p396[3], p372[3], p540[3], p348[3], p324[3], p300[3], p276[3], p252[3], p228[3], p432[3], p480[3], p204[3], p516[3], p180[3], p156[3], p132[3], p108[3], p528[3], p84[3], p60[3], p36[3], p580[3], p12[3];
+    float p312[3], p24[3], p384[3], p192[3], p468[3], p360[3], p96[3], p336[3], p556[3], p168[3],
+        p420[3], p48[3], p288[3], p456[3], p504[3], p144[3], p264[3], p568[3], p444[3], p72[3],
+        p240[3], p120[3], p216[3], p408[3], p492[3], p396[3], p372[3], p540[3], p348[3], p324[3],
+        p300[3], p276[3], p252[3], p228[3], p432[3], p480[3], p204[3], p516[3], p180[3], p156[3],
+        p132[3], p108[3], p528[3], p84[3], p60[3], p36[3], p580[3], p12[3];
     switch (current_action) {
     case 800:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
@@ -128,7 +134,8 @@ void IkuObject::update_action()
             if (sequence_time%10 == 0) spawn_params[0] = -spawn_params[0];
             count_projectile_graze(0);
             count_recoverable_clash(1);
-            if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted) {
+            if (attack_state.collision_result == th105::CollisionClashInterrupted ||
+                attack_state.collision_result == th105::CollisionClashResisted) {
                 PACKET(p24, RND(360), 0, 2);
                 SPAWN(801, 1, p24);
                 attack_state.collision_result = 0;
@@ -254,9 +261,19 @@ void IkuObject::update_action()
                             p468[1] = 20;
                             p468[2] = 2;
                             if (p468[0] >= 0.0 && p468[0] <= 180.0f) {
-                                spawn_unparented_related_object(802, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p468)), 3);
+                                spawn_unparented_related_object(
+                                    802, position_x, stage_surface_height_at_x(this),
+                                    static_cast<unsigned char>(facing), 1,
+                                    reinterpret_cast<const unsigned *>(
+                                        reinterpret_cast<const unsigned *>(p468)),
+                                    3);
                             } else {
-                                spawn_unparented_related_object(802, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p468)), 3);
+                                spawn_unparented_related_object(
+                                    802, position_x, stage_surface_height_at_x(this),
+                                    static_cast<unsigned char>(facing), -1,
+                                    reinterpret_cast<const unsigned *>(
+                                        reinterpret_cast<const unsigned *>(p468)),
+                                    3);
                             }
                         }
                     }
@@ -320,7 +337,8 @@ void IkuObject::update_action()
         if (advance_frame_and_dispatch()) retire();
         return;
     case 810:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered || (owner_character->current_action != 500 && owner_character->current_action != 501)) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+            (owner_character->current_action != 500 && owner_character->current_action != 501)) {
             retire();
             return;
         }
@@ -370,7 +388,12 @@ void IkuObject::update_action()
             {
                 if (owner_character->current_action > 49 && owner_character->current_action < 150) {
                     for (int n = 0; n < 30; ++n) {
-                        emit_effect(201, static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(30)-15))+position_x), static_cast<float>(facing*n*30+position_y+RND(15)), static_cast<unsigned char>(facing), 1);
+                        emit_effect(201,
+                                    static_cast<float>(static_cast<float>(static_cast<unsigned>(
+                                                           selector_random_roll(30) - 15)) +
+                                                       position_x),
+                                    static_cast<float>(facing * n * 30 + position_y + RND(15)),
+                                    static_cast<unsigned char>(facing), 1);
                     }
                     {
                         retire();
@@ -453,7 +476,11 @@ void IkuObject::update_action()
                     retire();
                     return;
                 }
-                if (owner_character->current_action != 560 && owner_character->current_action != 561 && owner_character->current_action != 562 && owner_character->current_action != 563) work_short_0 = 1;
+                if (owner_character->current_action != 560 &&
+                    owner_character->current_action != 561 &&
+                    owner_character->current_action != 562 &&
+                    owner_character->current_action != 563)
+                    work_short_0 = 1;
                 count_projectile_graze(0);
                 count_recoverable_clash(3);
                 if (sequence_time%5 == 0) {
@@ -496,7 +523,9 @@ void IkuObject::update_action()
                 attack_state.remaining_hits = 0;
                 if (owner_character->skill_levels[3] >= 4) sequence_time = 10;
                 if (sequence_time == 10) {
-                    spawn_params[0] = -atan2_degrees(attack_state.opponent->position_y+100.0-position_y, facing*(attack_state.opponent->position_x-position_x));
+                    spawn_params[0] =
+                        -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y,
+                                       facing * (attack_state.opponent->position_x - position_x));
                     attack_state.remaining_hits = 1;
                     PACKET(p556, RND(360), 0, 1);
                     SPAWN(813, 1, p556);
@@ -578,7 +607,8 @@ void IkuObject::update_action()
                 retire();
                 return;
             }
-            if ((owner_character->sequence_index == 0 && owner_character->frame_index >= 13) || (owner_character->sequence_index == 1 && owner_character->frame_index >= 7)) {
+            if ((owner_character->sequence_index == 0 && owner_character->frame_index >= 13) ||
+                (owner_character->sequence_index == 1 && owner_character->frame_index >= 7)) {
                 work_short_1 = 1;
                 attack_state.remaining_hits = 0;
             } else {
@@ -610,7 +640,8 @@ void IkuObject::update_action()
                 retire();
                 return;
             }
-            if ((owner_character->sequence_index == 1 && owner_character->frame_index >= 13) || (owner_character->sequence_index == 1 && owner_character->frame_index >= 7)) {
+            if ((owner_character->sequence_index == 1 && owner_character->frame_index >= 13) ||
+                (owner_character->sequence_index == 1 && owner_character->frame_index >= 7)) {
                 work_short_1 = 1;
                 attack_state.remaining_hits = 0;
             } else {
@@ -652,7 +683,8 @@ void IkuObject::update_action()
                 retire();
                 return;
             }
-            if ((owner_character->sequence_index == 0 && owner_character->frame_index >= 13) || (owner_character->sequence_index == 1 && owner_character->frame_index >= 7)) {
+            if ((owner_character->sequence_index == 0 && owner_character->frame_index >= 13) ||
+                (owner_character->sequence_index == 1 && owner_character->frame_index >= 7)) {
                 work_short_1 = 1;
                 attack_state.remaining_hits = 0;
             } else {
@@ -684,7 +716,8 @@ void IkuObject::update_action()
                 retire();
                 return;
             }
-            if ((owner_character->sequence_index == 1 && owner_character->frame_index >= 13) || (owner_character->sequence_index == 1 && owner_character->frame_index >= 7)) {
+            if ((owner_character->sequence_index == 1 && owner_character->frame_index >= 13) ||
+                (owner_character->sequence_index == 1 && owner_character->frame_index >= 7)) {
                 work_short_1 = 1;
                 attack_state.remaining_hits = 0;
             } else {
@@ -751,9 +784,19 @@ void IkuObject::update_action()
                         for (int angle = 0; angle < 360; angle += 60) {
                             PACKET(p504, angle+30.0+RND(30), 20, 2);
                             if (p504[0] >= 0.0 && p504[0] <= 180.0f) {
-                                spawn_unparented_related_object(816, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p504)), 3);
+                                spawn_unparented_related_object(
+                                    816, position_x, stage_surface_height_at_x(this),
+                                    static_cast<unsigned char>(facing), 1,
+                                    reinterpret_cast<const unsigned *>(
+                                        reinterpret_cast<const unsigned *>(p504)),
+                                    3);
                             } else {
-                                spawn_unparented_related_object(816, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p504)), 3);
+                                spawn_unparented_related_object(
+                                    816, position_x, stage_surface_height_at_x(this),
+                                    static_cast<unsigned char>(facing), -1,
+                                    reinterpret_cast<const unsigned *>(
+                                        reinterpret_cast<const unsigned *>(p504)),
+                                    3);
                             }
                         }
                     }
@@ -902,11 +945,20 @@ void IkuObject::update_action()
             if (sequence_time >= 45) {
                 retire();
                 PACKET(p568, 0, 0, 2);
-                spawn_unparented_related_object(817, position_x, 0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p568)), 3);
+                spawn_unparented_related_object(
+                    817, position_x, 0, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p568)),
+                    3);
                 p568[2] = 3;
-                spawn_unparented_related_object(817, position_x, 0, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p568)), 3);
+                spawn_unparented_related_object(
+                    817, position_x, 0, static_cast<unsigned char>(facing), -1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p568)),
+                    3);
                 p568[2] = 7;
-                spawn_unparented_related_object(817, position_x, 0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p568)), 3);
+                spawn_unparented_related_object(
+                    817, position_x, 0, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p568)),
+                    3);
                 for (int angle = 0; angle < 360; angle += 45) {
                     PACKET(p568, angle+22.5+work_float_0, 30, 4);
                     if (p568[0] >= 0.0 && p568[0] <= 180.0f) {
@@ -940,12 +992,22 @@ void IkuObject::update_action()
                 retire();
                 return;
             }
-            if (sequence_time >= owner_character->skill_levels[6]*40+180 || (owner_character->input_b == 0 && spawn_params[1] == 0.0) || (owner_character->input_c == 0 && spawn_params[1] == 1.0)) {
+            if (sequence_time >= owner_character->skill_levels[6] * 40 + 180 ||
+                (owner_character->input_b == 0 && spawn_params[1] == 0.0) ||
+                (owner_character->input_c == 0 && spawn_params[1] == 1.0)) {
                 PACKET(p444, 0, 0, 6);
                 if (spawn_params[1] == 0.0) {
-                    spawn_unparented_related_object(817, attack_state.opponent->position_x, 640, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p444)), 3);
+                    spawn_unparented_related_object(817, attack_state.opponent->position_x, 640,
+                                                    static_cast<unsigned char>(facing), 1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p444)),
+                                                    3);
                 } else {
-                    spawn_unparented_related_object(817, owner_character->position_x, 640, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p444)), 3);
+                    spawn_unparented_related_object(817, owner_character->position_x, 640,
+                                                    static_cast<unsigned char>(facing), 1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p444)),
+                                                    3);
                 }
                 {
                     retire();
@@ -994,7 +1056,8 @@ void IkuObject::update_action()
             }
             count_projectile_graze(0);
             count_recoverable_clash(1);
-            if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted) {
+            if (attack_state.collision_result == th105::CollisionClashInterrupted ||
+                attack_state.collision_result == th105::CollisionClashResisted) {
                 PACKET(p72, RND(360), 0, 2);
                 SPAWN(801, 1, p72);
                 attack_state.collision_result = 0;
@@ -1105,10 +1168,19 @@ void IkuObject::update_action()
                 if (parent_object) {
                     if (sequence_time%60 == 0) {
                         PACKET(p216, 0, 0, 1);
-                        spawn_parented_related_object(823, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p216)), 3);
+                        spawn_parented_related_object(823, position_x, position_y,
+                                                      static_cast<unsigned char>(facing), 1,
+                                                      reinterpret_cast<const unsigned *>(
+                                                          reinterpret_cast<const unsigned *>(p216)),
+                                                      3);
                     }
-                    position_x = lookup_orientation_cosine_quantized_abs(-parent_object->rotation_z)*50.0*parent_object->scale_x*facing*spawn_params[1]+parent_object->position_x;
-                    position_y = lookup_orientation_sine_quantized_abs(-parent_object->rotation_z)*50.0*parent_object->scale_x*spawn_params[1]+parent_object->position_y;
+                    position_x =
+                        lookup_orientation_cosine_quantized_abs(-parent_object->rotation_z) * 50.0 *
+                            parent_object->scale_x * facing * spawn_params[1] +
+                        parent_object->position_x;
+                    position_y = lookup_orientation_sine_quantized_abs(-parent_object->rotation_z) *
+                                     50.0 * parent_object->scale_x * spawn_params[1] +
+                                 parent_object->position_y;
                     if (parent_object->attack_state.remaining_hits > 0) {
                         if (sequence_time%5 == 0) {
                             PACKET(p408, RND(360), RND(7)+4.0, 3);
@@ -1152,7 +1224,13 @@ void IkuObject::update_action()
         case 2:
             {
                 if (emit_repeated_effects_for_owner_state(0, 0, 0)) attack_state.remaining_hits = 0;
-                if (count_projectile_graze(10) || sequence_time >= 360 || ((owner_character->current_action == 570 || owner_character->current_action == 571 || owner_character->current_action == 572 || owner_character->current_action == 573) && owner_character->frame_index == 0 && owner_character->sequence_index == 0)) attack_state.remaining_hits = 0;
+                if (count_projectile_graze(10) || sequence_time >= 360 ||
+                    ((owner_character->current_action == 570 ||
+                      owner_character->current_action == 571 ||
+                      owner_character->current_action == 572 ||
+                      owner_character->current_action == 573) &&
+                     owner_character->frame_index == 0 && owner_character->sequence_index == 0))
+                    attack_state.remaining_hits = 0;
                 if (attack_state.collision_result != 0) {
                     if (work_short_0 <= 10) {
                         ++work_short_0;
@@ -1181,7 +1259,9 @@ void IkuObject::update_action()
                     rotation_z += spawn_params[0];
                     scale_x += D(0.05f);
                     if (scale_x >= 5.0f) scale_x = 5;
-                    publish_bounds_descriptor(static_cast<int>(scale_x*-50.0), 10, static_cast<int>(scale_x*50.0), -10, static_cast<short>(rotation_z), 0, 0);
+                    publish_bounds_descriptor(static_cast<int>(scale_x * -50.0), 10,
+                                              static_cast<int>(scale_x * 50.0), -10,
+                                              static_cast<short>(rotation_z), 0, 0);
                     position_x += facing*4;
                 }
                 break;
@@ -1450,7 +1530,11 @@ void IkuObject::update_action()
                         }
                     }
                     PACKET(p540, 0, 0, 2);
-                    spawn_parented_related_object(853, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p540)), 3);
+                    spawn_parented_related_object(853, position_x, position_y,
+                                                  static_cast<unsigned char>(facing), 1,
+                                                  reinterpret_cast<const unsigned *>(
+                                                      reinterpret_cast<const unsigned *>(p540)),
+                                                  3);
                     p540[2] = 1;
                     SPAWN(853, 1, p540);
                 }
@@ -1505,7 +1589,9 @@ void IkuObject::update_action()
                 }
                 SCALE((1.0-work_float_0)+1.0);
                 work_float_0 *= D(0.9f);
-                publish_bounds_descriptor(static_cast<int>(scale_x*-80.0), static_cast<int>(scale_x*80.0), static_cast<int>(scale_x*80.0), static_cast<int>(scale_x*-80.0), 0, 0, 0);
+                publish_bounds_descriptor(
+                    static_cast<int>(scale_x * -80.0), static_cast<int>(scale_x * 80.0),
+                    static_cast<int>(scale_x * 80.0), static_cast<int>(scale_x * -80.0), 0, 0, 0);
                 if (parent_object) {
                     if (parent_object->work_short_0 == 1) {
                         count_projectile_graze(0);
@@ -1583,7 +1669,9 @@ void IkuObject::update_action()
             if (sequence_time <= 5) {
                 attack_state.remaining_hits = 0;
                 if (sequence_time == 5) {
-                    spawn_params[0] = -atan2_degrees(attack_state.opponent->position_y+100.0-position_y, facing*(attack_state.opponent->position_x-position_x));
+                    spawn_params[0] =
+                        -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y,
+                                       facing * (attack_state.opponent->position_x - position_x));
                     attack_state.remaining_hits = 1;
                     PACKET(p276, RND(360), 0, 1);
                     SPAWN(856, 1, p276);
@@ -1663,9 +1751,19 @@ void IkuObject::update_action()
                     if (sequence_time%10 == 0) {
                         PACKET(p432, RND(360), 0, 1);
                         if (static_cast<unsigned>(selector_random_roll(100)) > 50) {
-                            spawn_unparented_related_object(Iku::MELEE_WARD_AURA, position_x, position_y+100.0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p432)), 3);
+                            spawn_unparented_related_object(
+                                Iku::MELEE_WARD_AURA, position_x, position_y + 100.0,
+                                static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(
+                                    reinterpret_cast<const unsigned *>(p432)),
+                                3);
                         } else {
-                            spawn_unparented_related_object(Iku::MELEE_WARD_AURA, position_x, position_y+100.0, static_cast<unsigned char>(-facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p432)), 3);
+                            spawn_unparented_related_object(
+                                Iku::MELEE_WARD_AURA, position_x, position_y + 100.0,
+                                static_cast<unsigned char>(-facing), 1,
+                                reinterpret_cast<const unsigned *>(
+                                    reinterpret_cast<const unsigned *>(p432)),
+                                3);
                         }
                     }
                     if (owner_character->position_y == stage_surface_height_at_x(owner_character)) {
@@ -1721,7 +1819,13 @@ void IkuObject::update_action()
         case 2:
             position_relative_to_owner_offsets(0, 100);
             ++work_short_2;
-            if (work_short_0 < 2 && (work_short_2 >= 300 || owner_character->attack_state.health <= 0 || attack_state.opponent->attack_state.health <= 0 || (owner_character->current_action >= 600 && owner_character->current_action <= 689 && (owner_character->current_action != 609 || owner_character->sequence_index < 1)))) {
+            if (work_short_0 < 2 &&
+                (work_short_2 >= 300 || owner_character->attack_state.health <= 0 ||
+                 attack_state.opponent->attack_state.health <= 0 ||
+                 (owner_character->current_action >= 600 &&
+                  owner_character->current_action <= 689 &&
+                  (owner_character->current_action != 609 ||
+                   owner_character->sequence_index < 1)))) {
                 work_short_0 = 2;
                 attack_state.remaining_hits = 0;
             }
@@ -1759,11 +1863,23 @@ void IkuObject::update_action()
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                     PACKET(p516, 0, 0, 6);
-                    spawn_parented_related_object(859, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p516)), 3);
+                    spawn_parented_related_object(859, position_x, position_y,
+                                                  static_cast<unsigned char>(facing), 1,
+                                                  reinterpret_cast<const unsigned *>(
+                                                      reinterpret_cast<const unsigned *>(p516)),
+                                                  3);
                     p516[2] = 5;
-                    spawn_parented_related_object(859, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p516)), 3);
+                    spawn_parented_related_object(859, position_x, position_y,
+                                                  static_cast<unsigned char>(facing), 1,
+                                                  reinterpret_cast<const unsigned *>(
+                                                      reinterpret_cast<const unsigned *>(p516)),
+                                                  3);
                     p516[2] = 9;
-                    spawn_parented_related_object(859, position_x, position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p516)), 3);
+                    spawn_parented_related_object(859, position_x, position_y,
+                                                  static_cast<unsigned char>(facing), -1,
+                                                  reinterpret_cast<const unsigned *>(
+                                                      reinterpret_cast<const unsigned *>(p516)),
+                                                  3);
                     return;
                 }
             }
@@ -1970,10 +2086,13 @@ void IkuObject::update_action()
                 SCALE(static_cast<float>(RND(10)*D(0.1f))+2.0);
             }
             if (work_short_0 <= 1) {
-                if ((owner_character->current_action == 610 || owner_character->current_action == 660) && owner_character->sequence_index <= 1) {
+                if ((owner_character->current_action == 610 ||
+                     owner_character->current_action == 660) &&
+                    owner_character->sequence_index <= 1) {
                     position_x = owner_character->position_x;
                     position_y = owner_character->position_y+275.0;
-                } else work_short_0 = 2;
+                } else
+                    work_short_0 = 2;
             }
             if (work_short_0 == 2) {
                 SCALE(scale_x*D(0.9f));
@@ -2116,10 +2235,19 @@ void IkuObject::update_action()
                 if (parent_object) {
                     if (sequence_time%60 == 0) {
                         PACKET(p156, 0, 0, 1);
-                        spawn_parented_related_object(900, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p156)), 3);
+                        spawn_parented_related_object(900, position_x, position_y,
+                                                      static_cast<unsigned char>(facing), 1,
+                                                      reinterpret_cast<const unsigned *>(
+                                                          reinterpret_cast<const unsigned *>(p156)),
+                                                      3);
                     }
-                    position_x = lookup_orientation_cosine_quantized_abs(-parent_object->rotation_z)*50.0*parent_object->scale_x*facing*spawn_params[1]+parent_object->position_x;
-                    position_y = lookup_orientation_sine_quantized_abs(-parent_object->rotation_z)*50.0*parent_object->scale_x*spawn_params[1]+parent_object->position_y;
+                    position_x =
+                        lookup_orientation_cosine_quantized_abs(-parent_object->rotation_z) * 50.0 *
+                            parent_object->scale_x * facing * spawn_params[1] +
+                        parent_object->position_x;
+                    position_y = lookup_orientation_sine_quantized_abs(-parent_object->rotation_z) *
+                                     50.0 * parent_object->scale_x * spawn_params[1] +
+                                 parent_object->position_y;
                     if (parent_object->attack_state.remaining_hits == 0) {
                         SCALE(scale_x*D(0.9f));
                         if (scale_x <= 0.5f) {
@@ -2199,7 +2327,9 @@ void IkuObject::update_action()
             count_projectile_graze(0);
             count_recoverable_clash(0);
             if (work_short_0 == 1 || owner_character->attack_state.health <= 0) attack_state.remaining_hits = 0;
-            publish_bounds_descriptor(static_cast<int>(scale_x*-50.0), 10, static_cast<int>(scale_x*50.0), -10, static_cast<short>(rotation_z), 0, 0);
+            publish_bounds_descriptor(static_cast<int>(scale_x * -50.0), 10,
+                                      static_cast<int>(scale_x * 50.0), -10,
+                                      static_cast<short>(rotation_z), 0, 0);
             if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0 && ++work_short_1 >= 10) {
                 work_short_1 = 0;
                 attack_state.collision_result = 0;
@@ -2293,7 +2423,8 @@ void IkuObject::update_action()
         if (sequence_index == 4 && frame_timer == 0 && frame_index == 3) {
             p528[0] = static_cast<float>(RND(10)*D(0.1f))+1.0;
             if (static_cast<unsigned>(selector_random_roll(100)) <= 50) p528[0] *= -1.0;
-            p528[1] = -atan2_degrees(attack_state.opponent->position_y+100.0-position_y, facing*(attack_state.opponent->position_x-position_x));
+            p528[1] = -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y,
+                                     facing * (attack_state.opponent->position_x - position_x));
             p528[2] = 2;
             SPAWN(900, 1, p528);
             PACKET(p528, 0, 0, 6);
@@ -2338,7 +2469,14 @@ void IkuObject::update_action()
                     }
                     ++work_short_0;
                     PACKET(p84, 0, 45, 4);
-                    spawn_unparented_related_object(910, attack_state.opponent->position_x, stage_surface_height_at_x(attack_state.opponent), static_cast<unsigned char>(1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) > 50)), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p84)), 3);
+                    spawn_unparented_related_object(
+                        910, attack_state.opponent->position_x,
+                        stage_surface_height_at_x(attack_state.opponent),
+                        static_cast<unsigned char>(
+                            1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) > 50)),
+                        1,
+                        reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p84)),
+                        3);
                 }
             }
             if (spawn_params[1] == 1.0) {
@@ -2368,7 +2506,13 @@ void IkuObject::update_action()
                     }
                     ++work_short_0;
                     PACKET(p60, 0, 15, 4);
-                    spawn_unparented_related_object(910, RND(600)+position_x-300.0, stage_surface_height_at_x(this), static_cast<unsigned char>(1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) > 50)), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p60)), 3);
+                    spawn_unparented_related_object(
+                        910, RND(600) + position_x - 300.0, stage_surface_height_at_x(this),
+                        static_cast<unsigned char>(
+                            1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) > 50)),
+                        1,
+                        reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p60)),
+                        3);
                 }
             }
             if (spawn_params[1] == 2.0f) {
@@ -2398,7 +2542,13 @@ void IkuObject::update_action()
                     }
                     ++work_short_0;
                     PACKET(p36, 0, 45, 4);
-                    spawn_unparented_related_object(910, RND(1280), 0, static_cast<unsigned char>(1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) > 50)), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p36)), 3);
+                    spawn_unparented_related_object(
+                        910, RND(1280), 0,
+                        static_cast<unsigned char>(
+                            1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) > 50)),
+                        1,
+                        reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p36)),
+                        3);
                 }
             }
             break;
@@ -2454,11 +2604,20 @@ void IkuObject::update_action()
             if (static_cast<double>(sequence_time) >= spawn_params[1]) {
                 retire();
                 PACKET(p580, 0, 0, 5);
-                spawn_unparented_related_object(910, position_x, 0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p580)), 3);
+                spawn_unparented_related_object(
+                    910, position_x, 0, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p580)),
+                    3);
                 p580[2] = 1;
-                spawn_unparented_related_object(910, position_x, 0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p580)), 3);
+                spawn_unparented_related_object(
+                    910, position_x, 0, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p580)),
+                    3);
                 p580[2] = 2;
-                spawn_unparented_related_object(910, position_x, 0, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p580)), 3);
+                spawn_unparented_related_object(
+                    910, position_x, 0, static_cast<unsigned char>(facing), -1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p580)),
+                    3);
                 for (int angle = 0; angle < 360; angle += 45) {
                     PACKET(p580, angle+22.5+work_float_0, 30, 3);
                     if (p580[0] >= 0.0 && p580[0] <= 180.0f) {

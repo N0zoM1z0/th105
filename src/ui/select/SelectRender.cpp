@@ -40,7 +40,9 @@ bool CSelect::render()
             cursor_images[player].render(character_cell_anchors[selected]->position_x, character_cell_anchors[selected]->position_y);
             int character = select_character_grid_ids[selected];
             if (character != RANDOM_CHARACTER_ID)
-                character_name_tiles.render(character_name_anchors[player]->position_x, character_name_anchors[player]->position_y, 0, character);
+                character_name_tiles.render(character_name_anchors[player]->position_x,
+                                            character_name_anchors[player]->position_y, 0,
+                                            character);
             else
                 random_name_image.render(character_name_anchors[player]->position_x, character_name_anchors[player]->position_y);
         }

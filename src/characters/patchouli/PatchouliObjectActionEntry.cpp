@@ -10,10 +10,20 @@ namespace th105 {
 
 #define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
 #define MOVE() set_velocity_polar(spawn_params[0], spawn_params[1])
-#define SPAWN(a, l, c) spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
-#define UNSPAWN(a, l, c) spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
-#define SCALE(n, factor, base) scale_y = scale_x = static_cast<float>(random_float(n) * static_cast<double>(factor) + static_cast<double>(base))
-#define ROUND_SCALE(n, factor, base) { float const product = random_float(n) * static_cast<double>(factor); scale_y = scale_x = static_cast<float>(product + static_cast<double>(base)); }
+#define SPAWN(a, l, c)                                                                           \
+    spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+                                  l, reinterpret_cast<const unsigned *>(payload), c)
+#define UNSPAWN(a, l, c)                                                                           \
+    spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+                                    l, reinterpret_cast<const unsigned *>(payload), c)
+#define SCALE(n, factor, base)                                                             \
+    scale_y = scale_x = static_cast<float>(random_float(n) * static_cast<double>(factor) + \
+                                           static_cast<double>(base))
+#define ROUND_SCALE(n, factor, base)                                                 \
+    {                                                                                \
+        float const product = random_float(n) * static_cast<double>(factor);         \
+        scale_y = scale_x = static_cast<float>(product + static_cast<double>(base)); \
+    }
 
 __forceinline static float random_float(int n) {
     return static_cast<float>(static_cast<unsigned>(selector_random_roll(n)));
@@ -310,7 +320,10 @@ void PatchouliObject::finalize_action() {
             payload[2] = 1;
             for (float n = 0; n < 6; n += 1.0) {
                 payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(40) - 20)) + n * 60.0;
-                spawn_unparented_related_object(831, position_x, static_cast<float>(position_y + 320.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
+                spawn_unparented_related_object(831, position_x,
+                                                static_cast<float>(position_y + 320.0),
+                                                static_cast<unsigned char>(facing), 1,
+                                                reinterpret_cast<const unsigned *>(payload), 3);
             }
         }
         if (sequence_index == 1) {
@@ -336,7 +349,10 @@ void PatchouliObject::finalize_action() {
             payload[2] = 1;
             for (float n = 0; n < 6; n += 1.0) {
                 payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(40) - 20)) + n * 60.0;
-                spawn_unparented_related_object(831, position_x, static_cast<float>(position_y + 480.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
+                spawn_unparented_related_object(831, position_x,
+                                                static_cast<float>(position_y + 480.0),
+                                                static_cast<unsigned char>(facing), 1,
+                                                reinterpret_cast<const unsigned *>(payload), 3);
             }
         }
         return;
@@ -511,8 +527,12 @@ void PatchouliObject::finalize_action() {
         }
         if (sequence_index == 4) {
             if (parent_object) {
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + parent_object->position_x;
-                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] * static_cast<double>(0.2f) + parent_object->position_y;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) *
+                                 spawn_params[1] * facing +
+                             parent_object->position_x;
+                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0]) *
+                                 spawn_params[1] * static_cast<double>(0.2f) +
+                             parent_object->position_y;
             }
             scale_y = 0.01f;
             scale_x = 0.01f;

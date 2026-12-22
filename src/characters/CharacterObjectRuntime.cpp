@@ -47,7 +47,8 @@ return_zero:
 template <typename FighterType, typename ObjectType>
 unsigned char CharacterObjectEx<FighterType, ObjectType>::count_recoverable_clash(int limit)
 {
-    if (attack_state.collision_result == th105::CollisionClashInterrupted || attack_state.collision_result == th105::CollisionClashResisted) {
+    if (attack_state.collision_result == th105::CollisionClashInterrupted ||
+        attack_state.collision_result == th105::CollisionClashResisted) {
         ++clash_count;
         if (limit > 0 && clash_count >= limit) {
             return 1;

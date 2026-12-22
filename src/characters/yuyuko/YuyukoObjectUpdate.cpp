@@ -19,12 +19,18 @@ namespace th105 {
 #define ENTRY(n) (sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==n)
 #define OUTSIDE(xh,xl,yh,yl) (position_x>xh || position_x<xl || position_y>yh || position_y<yl)
 #define PACKET(p,a,b,c) do{p[0]=a;p[1]=b;p[2]=c;}while(0)
-#define SPAWN(a,l,p) spawn_unparented_related_object(a,position_x,position_y,static_cast<unsigned char>(facing),l,reinterpret_cast<const unsigned *>(p),3)
+#define SPAWN(a, l, p)                                                                             \
+    spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+                                    l, reinterpret_cast<const unsigned *>(p), 3)
 } // namespace th105
 
 void YuyukoObject::update_action()
 {
-    float p12[3], p24[3], p36[3], p48[3], p60[3], p72[3], p84[3], p96[3], p108[3], p120[3], p132[3], p144[3], p156[3], p168[3], p180[3], p192[3], p204[3], p216[3], p228[3], p240[3], p252[3], p264[3], p276[3], p288[3], p300[3], p312[3], p324[3], p336[3], p348[3], p360[3], p372[3], p384[3], p396[3], p408[3], p420[3], p432[3], p444[3], p456[3], p468[3], p480[3], p492[3], p504[3], p516[3], p528[3], p540[3], p552[3];
+    float p12[3], p24[3], p36[3], p48[3], p60[3], p72[3], p84[3], p96[3], p108[3], p120[3], p132[3],
+        p144[3], p156[3], p168[3], p180[3], p192[3], p204[3], p216[3], p228[3], p240[3], p252[3],
+        p264[3], p276[3], p288[3], p300[3], p312[3], p324[3], p336[3], p348[3], p360[3], p372[3],
+        p384[3], p396[3], p408[3], p420[3], p432[3], p444[3], p456[3], p468[3], p480[3], p492[3],
+        p504[3], p516[3], p528[3], p540[3], p552[3];
     switch (current_action) {
     case 800:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
@@ -155,7 +161,11 @@ void YuyukoObject::update_action()
             }
             if (work_short_0 <= 1) {
                 SCALE(lookup_orientation_sine_quantized_abs(sequence_time*10.0)*D(0.1f)+D(0.9f));
-                if (attack_state.remaining_hits == 0 || sequence_time >= 150 || ((owner_character->current_action == 411 || owner_character->current_action == 415) && owner_character->sequence_index == 0 && owner_character->frame_index == 0)) work_short_0 = 2;
+                if (attack_state.remaining_hits == 0 || sequence_time >= 150 ||
+                    ((owner_character->current_action == 411 ||
+                      owner_character->current_action == 415) &&
+                     owner_character->sequence_index == 0 && owner_character->frame_index == 0))
+                    work_short_0 = 2;
             }
             count_projectile_graze(0);
             if (attack_state.collision_result != 0 && ++work_short_1 >= 4 && attack_state.remaining_hits > 0) {
@@ -164,7 +174,11 @@ void YuyukoObject::update_action()
             }
             if (sequence_time%5 == 0) {
                 PACKET(p120, 0, 0, 4);
-                spawn_unparented_related_object(801, (RND(70)-35.0)+position_x, (RND(70)-35.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p120)), 3);
+                spawn_unparented_related_object(
+                    801, (RND(70) - 35.0) + position_x, (RND(70) - 35.0) + position_y,
+                    static_cast<unsigned char>(facing), -1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p120)),
+                    3);
             }
             if (work_short_0 == 0) {
                 spawn_params[1] -= 0.5;
@@ -262,12 +276,20 @@ void YuyukoObject::update_action()
             }
             if (sequence_time%3 == 0) {
                 PACKET(p216, 0, 0, 13);
-                spawn_unparented_related_object(810, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p216)), 3);
+                spawn_unparented_related_object(
+                    810, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y,
+                    static_cast<unsigned char>(facing), -1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p216)),
+                    3);
             }
-            if (position_x >= g_battle_camera.viewport_right || position_x <= g_battle_camera.viewport_left || position_y >= g_battle_camera.viewport_top) {
+            if (position_x >= g_battle_camera.viewport_right ||
+                position_x <= g_battle_camera.viewport_left ||
+                position_y >= g_battle_camera.viewport_top) {
                 retire();
                 owner_character->dispatch_character_wave_handle(11);
-                work_float_1 = -atan2_degrees((attack_state.opponent->position_y+100.0)-position_y, facing*(attack_state.opponent->position_x-position_x));
+                work_float_1 =
+                    -atan2_degrees((attack_state.opponent->position_y + 100.0) - position_y,
+                                   facing * (attack_state.opponent->position_x - position_x));
                 float pattern = RND(4);
                 int offset = 0;
                 do {
@@ -376,9 +398,15 @@ void YuyukoObject::update_action()
             }
             if (sequence_time%3 == 0) {
                 PACKET(p192, 0, 0, 13);
-                spawn_unparented_related_object(811, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p192)), 3);
+                spawn_unparented_related_object(
+                    811, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y,
+                    static_cast<unsigned char>(facing), -1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p192)),
+                    3);
             }
-            if (!(position_x >= g_battle_camera.viewport_right || position_x <= g_battle_camera.viewport_left || position_y >= g_battle_camera.viewport_top)) {
+            if (!(position_x >= g_battle_camera.viewport_right ||
+                  position_x <= g_battle_camera.viewport_left ||
+                  position_y >= g_battle_camera.viewport_top)) {
                 MOVE();
                 break;
             }
@@ -393,7 +421,10 @@ void YuyukoObject::update_action()
             velocity_y -= D(0.1f);
             break;
         case 14:
-            if (work_short_0 == 0 && ((owner_character->current_action >= 50 && owner_character->current_action <= 149) || work_short_1 >= work_short_4)) work_short_0 = 1;
+            if (work_short_0 == 0 && ((owner_character->current_action >= 50 &&
+                                       owner_character->current_action <= 149) ||
+                                      work_short_1 >= work_short_4))
+                work_short_0 = 1;
             if (work_short_0 >= 1) {
                 ++work_short_0;
                 SCALE(scale_x*D(0.98f));
@@ -487,7 +518,8 @@ void YuyukoObject::update_action()
                 retire();
                 return;
             }
-            if (owner_character->current_action == 520 || owner_character->current_action == 521 || owner_character->current_action == 522 || owner_character->current_action == 523) {
+            if (owner_character->current_action == 520 || owner_character->current_action == 521 ||
+                owner_character->current_action == 522 || owner_character->current_action == 523) {
                 if (owner_character->frame_index >= 1 && owner_character->frame_index <= 16 && work_short_0 == 0) {
                     position_x = facing*95+owner_character->position_x;
                     position_y = owner_character->position_y+145.0;
@@ -531,7 +563,13 @@ void YuyukoObject::update_action()
                     if (owner_character->current_action > 49 && owner_character->current_action < 150) {
                     float n = 0;
                     do {
-                        emit_effect(201, facing*(n*130.0*lookup_orientation_cosine_quantized_abs(rotation_z))+position_x, lookup_orientation_sine_quantized_abs(rotation_z)*130.0+position_y, static_cast<unsigned char>(facing), 1);
+                        emit_effect(201,
+                                    facing * (n * 130.0 *
+                                              lookup_orientation_cosine_quantized_abs(rotation_z)) +
+                                        position_x,
+                                    lookup_orientation_sine_quantized_abs(rotation_z) * 130.0 +
+                                        position_y,
+                                    static_cast<unsigned char>(facing), 1);
                         n += 1.0;
                     } while (n < 12.0f);
                     {
@@ -539,7 +577,10 @@ void YuyukoObject::update_action()
                         return;
                     }
                 }
-                if (owner_character->current_action != 520 && owner_character->current_action != 521 && owner_character->current_action != 522 && owner_character->current_action != 523) {
+                if (owner_character->current_action != 520 &&
+                    owner_character->current_action != 521 &&
+                    owner_character->current_action != 522 &&
+                    owner_character->current_action != 523) {
                     sequence_time = 0;
                     set_sequence_frame(2);
                     return;
@@ -654,25 +695,58 @@ void YuyukoObject::update_action()
                 if (owner_character->skill_levels[5] <= 2) {
                     if (sequence_time%3 == 0) {
                         PACKET(p552, lookup_orientation_sine_quantized_abs(sequence_time*27.0)*45.0+180.0, 4, 16);
-                        spawn_unparented_related_object(816, facing*(scale_x*100.0)+position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p552)), 3);
+                        spawn_unparented_related_object(
+                            816, facing * (scale_x * 100.0) + position_x, position_y,
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p552)),
+                            3);
                         PACKET(p552, lookup_orientation_sine_quantized_abs(sequence_time*27.0+180.0)*45.0+180.0, 4, 16);
-                        spawn_unparented_related_object(816, facing*(scale_x*100.0)+position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p552)), 3);
+                        spawn_unparented_related_object(
+                            816, facing * (scale_x * 100.0) + position_x, position_y,
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p552)),
+                            3);
                     }
                 } else if (owner_character->skill_levels[5] <= 3) {
                     if (sequence_time%2 == 0) {
                         PACKET(p552, lookup_orientation_sine_quantized_abs(sequence_time*27.0)*45.0+180.0, 7, 16);
-                        spawn_unparented_related_object(816, facing*(scale_x*100.0)+position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p552)), 3);
+                        spawn_unparented_related_object(
+                            816, facing * (scale_x * 100.0) + position_x, position_y,
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p552)),
+                            3);
                         PACKET(p552, lookup_orientation_sine_quantized_abs(sequence_time*27.0+180.0)*45.0+180.0, 7, 16);
-                        spawn_unparented_related_object(816, facing*(scale_x*100.0)+position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p552)), 3);
+                        spawn_unparented_related_object(
+                            816, facing * (scale_x * 100.0) + position_x, position_y,
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p552)),
+                            3);
                     }
                 } else {
                     PACKET(p552, lookup_orientation_sine_quantized_abs(sequence_time*27.0)*45.0+180.0, 10, 16);
-                    spawn_unparented_related_object(816, facing*(scale_x*100.0)+position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p552)), 3);
+                    spawn_unparented_related_object(816, facing * (scale_x * 100.0) + position_x,
+                                                    position_y, static_cast<unsigned char>(facing),
+                                                    1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p552)),
+                                                    3);
                     PACKET(p552, lookup_orientation_sine_quantized_abs(sequence_time*27.0+180.0)*45.0+180.0, 10, 16);
-                    spawn_unparented_related_object(816, facing*(scale_x*100.0)+position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p552)), 3);
+                    spawn_unparented_related_object(816, facing * (scale_x * 100.0) + position_x,
+                                                    position_y, static_cast<unsigned char>(facing),
+                                                    1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p552)),
+                                                    3);
                 }
             }
-            publish_bounds_descriptor(0, static_cast<int>(scale_y*5.0), static_cast<int>(scale_x*100.0), static_cast<int>(scale_y*-5.0), static_cast<short>(static_cast<int>(rotation_z)), 0, 0);
+            publish_bounds_descriptor(0, static_cast<int>(scale_y * 5.0),
+                                      static_cast<int>(scale_x * 100.0),
+                                      static_cast<int>(scale_y * -5.0),
+                                      static_cast<short>(static_cast<int>(rotation_z)), 0, 0);
             break;
         case 13:
             SCALE(scale_x*D(0.9f));
@@ -733,8 +807,14 @@ void YuyukoObject::update_action()
             }
             ++work_short_4;
             spawn_params[1] = 150.0+lookup_orientation_cosine(sequence_time*9)*150.0;
-            position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(work_short_4*4)+spawn_params[0])*spawn_params[1]*facing+work_float_0;
-            position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_4*4)+spawn_params[0])*spawn_params[1]+work_float_1;
+            position_x = lookup_orientation_cosine_quantized_abs(
+                             static_cast<float>(work_short_4 * 4) + spawn_params[0]) *
+                             spawn_params[1] * facing +
+                         work_float_0;
+            position_y = lookup_orientation_sine_quantized_abs(
+                             static_cast<float>(work_short_4 * 4) + spawn_params[0]) *
+                             spawn_params[1] +
+                         work_float_1;
             if (sequence_time >= 10) {
                 next_sequence_block();
                 return;
@@ -754,11 +834,21 @@ void YuyukoObject::update_action()
             work_float_0 += facing*(work_float_2*7.5);
             work_float_1 += work_float_2*15.0;
             ++work_short_4;
-            position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(work_short_4*4)+spawn_params[0])*spawn_params[1]*facing+work_float_0;
-            position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_4*4)+spawn_params[0])*spawn_params[1]+work_float_1;
+            position_x = lookup_orientation_cosine_quantized_abs(
+                             static_cast<float>(work_short_4 * 4) + spawn_params[0]) *
+                             spawn_params[1] * facing +
+                         work_float_0;
+            position_y = lookup_orientation_sine_quantized_abs(
+                             static_cast<float>(work_short_4 * 4) + spawn_params[0]) *
+                             spawn_params[1] +
+                         work_float_1;
             if (sequence_time%3 == 0) {
                 PACKET(p336, 0, 0, 3);
-                spawn_unparented_related_object(820, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p336)), 3);
+                spawn_unparented_related_object(
+                    820, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y,
+                    static_cast<unsigned char>(facing), -1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p336)),
+                    3);
             }
             count_projectile_graze(0);
             if (attack_state.collision_result != 0 && ++work_short_0 >= 20) {
@@ -791,8 +881,14 @@ void YuyukoObject::update_action()
             }
             ++work_short_4;
             spawn_params[1] = 150.0+lookup_orientation_cosine(sequence_time*9)*150.0;
-            position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(work_short_4*4)+spawn_params[0])*spawn_params[1]*facing+work_float_0;
-            position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_4*4)+spawn_params[0])*spawn_params[1]+work_float_1;
+            position_x = lookup_orientation_cosine_quantized_abs(
+                             static_cast<float>(work_short_4 * 4) + spawn_params[0]) *
+                             spawn_params[1] * facing +
+                         work_float_0;
+            position_y = lookup_orientation_sine_quantized_abs(
+                             static_cast<float>(work_short_4 * 4) + spawn_params[0]) *
+                             spawn_params[1] +
+                         work_float_1;
             if (sequence_time >= 10) {
                 next_sequence_block();
                 return;
@@ -809,11 +905,21 @@ void YuyukoObject::update_action()
                 }
             }
             ++work_short_4;
-            position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(work_short_4*4)+spawn_params[0])*spawn_params[1]*facing+work_float_0;
-            position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_4*4)+spawn_params[0])*spawn_params[1]+work_float_1;
+            position_x = lookup_orientation_cosine_quantized_abs(
+                             static_cast<float>(work_short_4 * 4) + spawn_params[0]) *
+                             spawn_params[1] * facing +
+                         work_float_0;
+            position_y = lookup_orientation_sine_quantized_abs(
+                             static_cast<float>(work_short_4 * 4) + spawn_params[0]) *
+                             spawn_params[1] +
+                         work_float_1;
             if (sequence_time%3 == 0) {
                 PACKET(p168, 0, 0, 3);
-                spawn_unparented_related_object(820, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p168)), 3);
+                spawn_unparented_related_object(
+                    820, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y,
+                    static_cast<unsigned char>(facing), -1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p168)),
+                    3);
             }
             count_projectile_graze(0);
             if (attack_state.collision_result != 0 && ++work_short_0 >= 20) {
@@ -841,58 +947,80 @@ void YuyukoObject::update_action()
         switch (sequence_index) {
         case 0:
             {
-                if ((owner_character->current_action == 545 || owner_character->current_action == 546 || owner_character->current_action == 547 || owner_character->current_action == 548) && owner_character->sequence_index < 3) {
-                    if (sequence_time%4 == 0) {
-                        PACKET(p312, RND(360), RND(125)+50.0, 3);
-                        spawn_parented_related_object(821, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p312)), 3);
-                    }
-                    if (sequence_time%6 == 0 && work_float_0 < 5.0f) {
-                        PACKET(p48, (spawn_params[0]+144.0)-work_float_0*72.0, 6, 1);
-                        spawn_parented_related_object(821, owner_character->facing*55+owner_character->position_x, owner_character->position_y+180.0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p48)), 3);
-                        work_float_0 += 1.0;
-                    }
-                    if (owner_character->facing*owner_character->input_horizontal > 0) {
-                        velocity_x += 0.25;
-                        if (velocity_x > 10.0f) velocity_x = 10;
-                    }
-                    if (owner_character->facing*owner_character->input_horizontal < 0) {
-                        velocity_x -= 0.25;
-                        if (velocity_x < -10.0f) velocity_x = -10;
-                    }
-                    if (owner_character->input_vertical > 0) {
-                        velocity_y -= 0.25;
-                        if (velocity_y < -10.0f) velocity_y = -10;
-                    }
-                    if (owner_character->input_vertical < 0) {
-                        velocity_y += 0.25;
-                        if (velocity_y > 10.0f) velocity_y = 10;
-                    }
-                    if (owner_character->input_horizontal == 0) {
-                        if (velocity_x > 0.0) {
-                            velocity_x -= 0.25;
-                            if (velocity_x < 0.0) velocity_x = 0;
-                        }
-                        if (velocity_x < 0.0) {
-                            velocity_x += 0.25;
-                            if (velocity_x > 0.0) velocity_x = 0;
-                        }
-                    }
-                    if (owner_character->input_vertical == 0) {
-                        if (velocity_y > 0.0) {
-                            velocity_y -= 0.25;
-                            if (velocity_y < 0.0) velocity_y = 0;
-                        }
-                        if (velocity_y < 0.0) {
-                            velocity_y += 0.25;
-                            if (velocity_y > 0.0) velocity_y = 0;
-                        }
-                    }
-                } else work_short_0 = 1;
-                if (work_short_0 == 0) SCALE(lookup_orientation_sine_quantized_abs(sequence_time*3.0)*D(0.2f)+D(0.8f));
-                else {
-                    SCALE(scale_x*D(0.9f));
-                    FADE(25, 25);
+            if ((owner_character->current_action == 545 || owner_character->current_action == 546 ||
+                 owner_character->current_action == 547 ||
+                 owner_character->current_action == 548) &&
+                owner_character->sequence_index < 3) {
+                if (sequence_time % 4 == 0) {
+                    PACKET(p312, RND(360), RND(125) + 50.0, 3);
+                    spawn_parented_related_object(821, position_x, position_y,
+                                                  static_cast<unsigned char>(facing), 1,
+                                                  reinterpret_cast<const unsigned *>(
+                                                      reinterpret_cast<const unsigned *>(p312)),
+                                                  3);
                 }
+                if (sequence_time % 6 == 0 && work_float_0 < 5.0f) {
+                    PACKET(p48, (spawn_params[0] + 144.0) - work_float_0 * 72.0, 6, 1);
+                    spawn_parented_related_object(
+                        821, owner_character->facing * 55 + owner_character->position_x,
+                        owner_character->position_y + 180.0, static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p48)),
+                        3);
+                    work_float_0 += 1.0;
+                }
+                if (owner_character->facing * owner_character->input_horizontal > 0) {
+                    velocity_x += 0.25;
+                    if (velocity_x > 10.0f)
+                        velocity_x = 10;
+                }
+                if (owner_character->facing * owner_character->input_horizontal < 0) {
+                    velocity_x -= 0.25;
+                    if (velocity_x < -10.0f)
+                        velocity_x = -10;
+                }
+                if (owner_character->input_vertical > 0) {
+                    velocity_y -= 0.25;
+                    if (velocity_y < -10.0f)
+                        velocity_y = -10;
+                }
+                if (owner_character->input_vertical < 0) {
+                    velocity_y += 0.25;
+                    if (velocity_y > 10.0f)
+                        velocity_y = 10;
+                }
+                if (owner_character->input_horizontal == 0) {
+                    if (velocity_x > 0.0) {
+                        velocity_x -= 0.25;
+                        if (velocity_x < 0.0)
+                            velocity_x = 0;
+                    }
+                    if (velocity_x < 0.0) {
+                        velocity_x += 0.25;
+                        if (velocity_x > 0.0)
+                            velocity_x = 0;
+                    }
+                }
+                if (owner_character->input_vertical == 0) {
+                    if (velocity_y > 0.0) {
+                        velocity_y -= 0.25;
+                        if (velocity_y < 0.0)
+                            velocity_y = 0;
+                    }
+                    if (velocity_y < 0.0) {
+                        velocity_y += 0.25;
+                        if (velocity_y > 0.0)
+                            velocity_y = 0;
+                    }
+                }
+            } else
+                work_short_0 = 1;
+            if (work_short_0 == 0)
+                SCALE(lookup_orientation_sine_quantized_abs(sequence_time * 3.0) * D(0.2f) +
+                      D(0.8f));
+            else {
+                SCALE(scale_x * D(0.9f));
+                FADE(25, 25);
+            }
             }
             break;
         case 1:
@@ -1052,7 +1180,8 @@ void YuyukoObject::update_action()
             break;
         case 4:
             position_relative_to_owner_offsets(20, 100);
-            if (owner_character->current_action != 302 && owner_character->current_action != 408 && owner_character->current_action != FIGHTER_USE_GUARD_REVERSAL_CARD) {
+            if (owner_character->current_action != 302 && owner_character->current_action != 408 &&
+                owner_character->current_action != FIGHTER_USE_GUARD_REVERSAL_CARD) {
                 retire();
                 return;
             }
@@ -1109,7 +1238,12 @@ void YuyukoObject::update_action()
             if (work_short_0 == 0) {
                 if (sequence_time%2 == 0) {
                     PACKET(p480, 0, 0, 11);
-                    spawn_unparented_related_object(848, (RND(60)+position_x)-30.0, (RND(60)+position_y)-30.0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p480)), 3);
+                    spawn_unparented_related_object(848, (RND(60) + position_x) - 30.0,
+                                                    (RND(60) + position_y) - 30.0,
+                                                    static_cast<unsigned char>(facing), 1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p480)),
+                                                    3);
                 }
                 facing = static_cast<unsigned char>(owner_character->facing);
                 velocity_x -= 2.0;
@@ -1219,7 +1353,10 @@ void YuyukoObject::update_action()
                 }
                 if (attack_state.remaining_hits > 0) {
                     velocity_x += D(0.05f);
-                    velocity_y = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3))*D(work_float_1)+lookup_orientation_sine_quantized_abs(-spawn_params[0])*5.0;
+                    velocity_y = lookup_orientation_sine_quantized_abs(
+                                     static_cast<float>(sequence_time * 3)) *
+                                     D(work_float_1) +
+                                 lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 5.0;
                 }
                 count_projectile_graze(10);
                 if (attack_state.remaining_hits <= 0) {
@@ -1252,7 +1389,10 @@ void YuyukoObject::update_action()
                 }
                 if (work_short_0 == 2) SCALE(scale_x*D(0.8f));
                 if (work_short_0 <= 1) {
-                    if ((owner_character->current_action == 601 || owner_character->current_action == 651) && owner_character->sequence_index == 1) position_relative_to_owner_offsets(105, 146);
+                    if ((owner_character->current_action == 601 ||
+                         owner_character->current_action == 651) &&
+                        owner_character->sequence_index == 1)
+                        position_relative_to_owner_offsets(105, 146);
                     else work_short_0 = 2;
                     if (sequence_time%5 == 0) {
                         PACKET(p264, 30.0-RND(60), static_cast<float>(RND(40)*D(0.1f))+2.0, 1);
@@ -1281,7 +1421,8 @@ void YuyukoObject::update_action()
                 SPAWN(852, 1, p240);
             }
             count_projectile_graze(0);
-            if (attack_state.collision_result == th105::CollisionHitConfirm || attack_state.collision_result == th105::CollisionHitBelowReactionThreshold) {
+            if (attack_state.collision_result == th105::CollisionHitConfirm ||
+                attack_state.collision_result == th105::CollisionHitBelowReactionThreshold) {
                 position_x = attack_state.opponent->position_x;
                 position_y = attack_state.opponent->position_y+100.0;
                 color_alpha = 0;
@@ -1315,8 +1456,13 @@ void YuyukoObject::update_action()
         case 3:
             work_float_0 += work_float_1;
             if (parent_object != 0) {
-                position_x = lookup_orientation_cosine_quantized_abs(-work_float_0)*spawn_params[0]*facing+attack_state.opponent->position_x;
-                position_y = (lookup_orientation_sine_quantized_abs(-work_float_0)*spawn_params[0]*D(0.2f)+attack_state.opponent->position_y)+spawn_params[1];
+                position_x = lookup_orientation_cosine_quantized_abs(-work_float_0) *
+                                 spawn_params[0] * facing +
+                             attack_state.opponent->position_x;
+                position_y = (lookup_orientation_sine_quantized_abs(-work_float_0) *
+                                  spawn_params[0] * D(0.2f) +
+                              attack_state.opponent->position_y) +
+                             spawn_params[1];
                 if (work_float_0 >= 0.0) {
                     int angle = static_cast<int>(work_float_0)%360;
                     if (angle >= 180) draw_layer = -1;
@@ -1342,10 +1488,19 @@ void YuyukoObject::update_action()
                 else if (attack_state.opponent->attack_state.health > 0)attack_state.opponent->attack_state.health = 1;
                 if (color_alpha <= 235) color_alpha += 20;
                 else color_alpha = 255;
-                if (attack_state.opponent->attack_state.health <= 1 || emit_repeated_effects_for_owner_state(0, 0, 0) || sequence_time >= 300 || (owner_character->current_action >= 600 && owner_character->current_action <= 689 && owner_character->sequence_index == 0 && owner_character->frame_index == 0)) work_short_0 = 1;
+                if (attack_state.opponent->attack_state.health <= 1 ||
+                    emit_repeated_effects_for_owner_state(0, 0, 0) || sequence_time >= 300 ||
+                    (owner_character->current_action >= 600 &&
+                     owner_character->current_action <= 689 &&
+                     owner_character->sequence_index == 0 && owner_character->frame_index == 0))
+                    work_short_0 = 1;
                 if (sequence_time%15 == 0) {
                     PACKET(p444, RND(175)+100.0, RND(150)+50.0, 3);
-                    spawn_parented_related_object(852, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p444)), 3);
+                    spawn_parented_related_object(852, position_x, position_y,
+                                                  static_cast<unsigned char>(facing), 1,
+                                                  reinterpret_cast<const unsigned *>(
+                                                      reinterpret_cast<const unsigned *>(p444)),
+                                                  3);
                 }
             }
             if (work_short_0 == 1) {
@@ -1430,7 +1585,11 @@ void YuyukoObject::update_action()
             }
             if (attack_state.remaining_hits > 0) {
                 velocity_y += D(0.05f);
-                velocity_x = facing*(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3))*D(work_float_1)+lookup_orientation_cosine_quantized_abs(-spawn_params[0])*5.0);
+                velocity_x =
+                    facing *
+                    (lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3)) *
+                         D(work_float_1) +
+                     lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 5.0);
             }
             count_projectile_graze(10);
             break;
@@ -1473,7 +1632,12 @@ void YuyukoObject::update_action()
                 if (owner_character->attack_state.health <= 0 || attack_state.opponent->attack_state.health <= 0) work_short_0 = 2;
                 if (sequence_time%4 == 0 && sequence_time >= 20) {
                     PACKET(p516, -60.0-RND(60), static_cast<float>(RND(120)*D(0.1f))+10.0, 1);
-                    spawn_unparented_related_object(854, (position_x+100.0)-RND(200), position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p516)), 3);
+                    spawn_unparented_related_object(854, (position_x + 100.0) - RND(200),
+                                                    position_y, static_cast<unsigned char>(facing),
+                                                    1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p516)),
+                                                    3);
                     PACKET(p516, static_cast<float>(static_cast<unsigned>(selector_random_roll(6)+sequence_time*5)), 25, 3);
                     if (p516[0] >= 0.0 && p516[0] <= 180.0f) SPAWN(854, 1, p516);
                     else SPAWN(854, -1, p516);
@@ -1504,7 +1668,8 @@ void YuyukoObject::update_action()
                 SPAWN(855, 1, p396);
             }
             count_projectile_graze(0);
-            if (attack_state.collision_result == th105::CollisionHitConfirm || attack_state.collision_result == th105::CollisionHitBelowReactionThreshold) {
+            if (attack_state.collision_result == th105::CollisionHitConfirm ||
+                attack_state.collision_result == th105::CollisionHitBelowReactionThreshold) {
                 position_x = attack_state.opponent->position_x;
                 position_y = attack_state.opponent->position_y+100.0;
                 color_alpha = 0;
@@ -1514,7 +1679,11 @@ void YuyukoObject::update_action()
                 float n = 0;
                 do {
                     PACKET(p348, n*45.0, n*40.0+40.0, 3);
-                    spawn_parented_related_object(855, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p348)), 3);
+                    spawn_parented_related_object(855, position_x, position_y,
+                                                  static_cast<unsigned char>(facing), 1,
+                                                  reinterpret_cast<const unsigned *>(
+                                                      reinterpret_cast<const unsigned *>(p348)),
+                                                  3);
                     n += 1.0;
                 } while (n < 8.0f);
                 return;
@@ -1546,8 +1715,13 @@ void YuyukoObject::update_action()
             if (parent_object != 0) {
                 work_float_2 *= D(0.95f);
                 work_float_1 = 200.0-work_float_2;
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0])*work_float_1*facing+attack_state.opponent->position_x;
-                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0])*work_float_1*D(0.2f)+attack_state.opponent->position_y)+100.0;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) *
+                                 work_float_1 * facing +
+                             attack_state.opponent->position_x;
+                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) *
+                                  work_float_1 * D(0.2f) +
+                              attack_state.opponent->position_y) +
+                             100.0;
                 if (spawn_params[0] >= 0.0) {
                     int angle = static_cast<int>(spawn_params[0])%360;
                     if (angle >= 180) draw_layer = -1;
@@ -1693,12 +1867,20 @@ void YuyukoObject::update_action()
             }
             if (sequence_time%3 == 0) {
                 PACKET(p276, 0, 0, 13);
-                spawn_unparented_related_object(856, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p276)), 3);
+                spawn_unparented_related_object(
+                    856, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y,
+                    static_cast<unsigned char>(facing), -1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p276)),
+                    3);
             }
-            if (position_x >= g_battle_camera.viewport_right || position_x <= g_battle_camera.viewport_left || position_y >= g_battle_camera.viewport_top) {
+            if (position_x >= g_battle_camera.viewport_right ||
+                position_x <= g_battle_camera.viewport_left ||
+                position_y >= g_battle_camera.viewport_top) {
                 retire();
                 owner_character->dispatch_character_wave_handle(11);
-                work_float_1 = -atan2_degrees((attack_state.opponent->position_y+100.0)-position_y, facing*(attack_state.opponent->position_x-position_x));
+                work_float_1 =
+                    -atan2_degrees((attack_state.opponent->position_y + 100.0) - position_y,
+                                   facing * (attack_state.opponent->position_x - position_x));
                 float pattern = RND(4);
                 int n = 0;
                 do {
@@ -1783,7 +1965,10 @@ void YuyukoObject::update_action()
                 scale_y = scale_x;
                 count_projectile_graze(0);
                 count_recoverable_clash(3);
-                publish_bounds_descriptor(0, static_cast<int>(scale_y*5.0), static_cast<int>(scale_x*100.0), static_cast<int>(scale_y*-5.0), static_cast<short>(static_cast<int>(rotation_z)), 0, 0);
+                publish_bounds_descriptor(0, static_cast<int>(scale_y * 5.0),
+                                          static_cast<int>(scale_x * 100.0),
+                                          static_cast<int>(scale_y * -5.0),
+                                          static_cast<short>(static_cast<int>(rotation_z)), 0, 0);
             }
             if (work_short_0 == 1) {
                 scale_x *= D(0.98f);
@@ -1796,7 +1981,9 @@ void YuyukoObject::update_action()
             if (scale_x <= 0.55f) FADE(10, 10);
             break;
         case 14:
-            if ((owner_character->current_action == 607 || owner_character->current_action == 657) && owner_character->sequence_index <= 1) {
+            if ((owner_character->current_action == 607 ||
+                 owner_character->current_action == 657) &&
+                owner_character->sequence_index <= 1) {
                 if (work_short_0 == 0) {
                     scale_y += D(0.1f);
                     if (scale_y >= 1.0) {
@@ -1809,7 +1996,8 @@ void YuyukoObject::update_action()
                     work_float_0 *= D(0.9f);
                 }
                 position_relative_to_owner_offsets(-20, 0);
-            } else work_short_0 = 2;
+            } else
+                work_short_0 = 2;
             if (work_short_0 == 2) {
                 scale_x *= D(0.9f);
                 FADE(10, 10);
@@ -1842,7 +2030,12 @@ void YuyukoObject::update_action()
                 count_projectile_graze(0);
                 if (sequence_time%3 == 0) {
                     PACKET(p204, 0, 0, 3);
-                    spawn_unparented_related_object(858, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p204)), 3);
+                    spawn_unparented_related_object(858, (RND(50) - 25.0) + position_x,
+                                                    (RND(50) - 25.0) + position_y,
+                                                    static_cast<unsigned char>(facing), -1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p204)),
+                                                    3);
                 }
                 if (attack_state.collision_result != 0 && ++work_short_1 >= 10) {
                     work_short_1 = 0;
@@ -1856,8 +2049,14 @@ void YuyukoObject::update_action()
                 return;
             }
             ++work_short_4;
-            position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(work_short_4*6)+spawn_params[0])*spawn_params[1]*facing+work_float_0;
-            position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_4*6)+spawn_params[0])*spawn_params[1]+work_float_1;
+            position_x = lookup_orientation_cosine_quantized_abs(
+                             static_cast<float>(work_short_4 * 6) + spawn_params[0]) *
+                             spawn_params[1] * facing +
+                         work_float_0;
+            position_y = lookup_orientation_sine_quantized_abs(
+                             static_cast<float>(work_short_4 * 6) + spawn_params[0]) *
+                             spawn_params[1] +
+                         work_float_1;
             if (spawn_params[1] <= 100.0) {
                 next_sequence_block();
                 return;
@@ -1904,7 +2103,9 @@ void YuyukoObject::update_action()
                     spawn_params[1] = 150;
                     attack_state.remaining_hits = 1;
                     next_sequence_block();
-                    work_float_3 = -atan2_degrees((attack_state.opponent->position_y+100.0)-work_float_1, facing*(attack_state.opponent->position_x-work_float_0));
+                    work_float_3 =
+                        -atan2_degrees((attack_state.opponent->position_y + 100.0) - work_float_1,
+                                       facing * (attack_state.opponent->position_x - work_float_0));
                 }
                 {
                     position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1]+work_float_0;
@@ -1912,7 +2113,12 @@ void YuyukoObject::update_action()
                 }
                 if (sequence_time%6 == 0) {
                     PACKET(p180, 0, 0, 3);
-                    spawn_unparented_related_object(900, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p180)), 3);
+                    spawn_unparented_related_object(900, (RND(50) - 25.0) + position_x,
+                                                    (RND(50) - 25.0) + position_y,
+                                                    static_cast<unsigned char>(facing), -1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p180)),
+                                                    3);
                 }
                 break;
             case 1:
@@ -1943,7 +2149,12 @@ void YuyukoObject::update_action()
                 }
                 if (sequence_time%6 == 0) {
                     PACKET(p156, 0, 0, 3);
-                    spawn_unparented_related_object(900, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p156)), 3);
+                    spawn_unparented_related_object(900, (RND(50) - 25.0) + position_x,
+                                                    (RND(50) - 25.0) + position_y,
+                                                    static_cast<unsigned char>(facing), -1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p156)),
+                                                    3);
                 }
                 break;
             case 2:
@@ -1994,9 +2205,15 @@ void YuyukoObject::update_action()
             }
             if (sequence_time%7 == 0) {
                 PACKET(p132, 0, 0, 3);
-                spawn_unparented_related_object(901, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p132)), 3);
+                spawn_unparented_related_object(
+                    901, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y,
+                    static_cast<unsigned char>(facing), -1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p132)),
+                    3);
             }
-            if (position_x >= g_battle_camera.viewport_right || position_x <= g_battle_camera.viewport_left || position_y >= g_battle_camera.viewport_top || position_y <= 0.0) {
+            if (position_x >= g_battle_camera.viewport_right ||
+                position_x <= g_battle_camera.viewport_left ||
+                position_y >= g_battle_camera.viewport_top || position_y <= 0.0) {
                 if (position_x >= g_battle_camera.viewport_right || position_x <= g_battle_camera.viewport_left) velocity_x = -velocity_x;
                 if (position_y >= g_battle_camera.viewport_top || position_y <= 0.0) velocity_y = -velocity_y;
                 spawn_params[0] = -atan2_degrees(velocity_y, velocity_x);

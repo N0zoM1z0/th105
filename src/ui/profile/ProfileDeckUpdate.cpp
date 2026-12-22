@@ -30,7 +30,8 @@ bool CProfileDeckEdit::update()
             return true;
         case MESSAGE_FIRST_CHOICE:
             if (draft_card_count != REQUIRED_DECK_CARDS) {
-                show_profile_result("\x83\x66\x83\x62\x83\x4c\x82\xaa\x32\x30\x96\x87\x82\xc5\x82\xcd\x82\xa0\x82\xe8\x82\xdc\x82\xb9\x82\xf1");
+                show_profile_result("\x83\x66\x83\x62\x83\x4c\x82\xaa\x32\x30\x96\x87\x82\xc5\x82"
+                                    "\xcd\x82\xa0\x82\xe8\x82\xdc\x82\xb9\x82\xf1");
                 result_open = 1;
                 save_prompt_open = 0;
                 return true;
@@ -59,7 +60,10 @@ bool CProfileDeckEdit::update()
         if (editing_card_count)
             editing_card_count = 0;
         else {
-            show_profile_message("\x8d\x5c\x92\x7a\x82\xf0\x8f\x49\x97\xb9\x82\xb5\x82\xdc\x82\xb7\x81\x42\x95\xd2\x8f\x57\x93\xe0\x97\x65\x82\xf0\x83\x5a\x81\x5b\x83\x75\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81\x48", false);
+            show_profile_message("\x8d\x5c\x92\x7a\x82\xf0\x8f\x49\x97\xb9\x82\xb5\x82\xdc\x82\xb7"
+                                 "\x81\x42\x95\xd2\x8f\x57\x93\xe0\x97\x65\x82\xf0\x83\x5a\x81\x5b"
+                                 "\x83\x75\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81\x48",
+                                 false);
             save_prompt_open = 1;
         }
     }
@@ -70,7 +74,8 @@ bool CProfileDeckEdit::update()
             if (count == draft_counts.end()) {
                 draft_counts.insert(std::make_pair(
                     static_cast<short>(filtered_cards[card_list_cursor.selection]->first), static_cast<signed char>(0)));
-                count = draft_counts.find(static_cast<short>(static_cast<unsigned short>(filtered_cards[card_list_cursor.selection]->first)));
+                count = draft_counts.find(static_cast<short>(static_cast<unsigned short>(
+                    filtered_cards[card_list_cursor.selection]->first)));
             }
             if (count->second < available_count_for_index(card_list_cursor.selection) && count->second < MAX_COPIES_PER_CARD) {
                 ++count->second;

@@ -46,11 +46,25 @@ CSelect::CSelect()
  for(int i=0;i<16;++i) { character_design.bind_object_alt(&character_cell_anchors[i],i+100);character_cell_anchors[i]->enabled=true; }
  if(bonus_characters_locked) { character_cell_anchors[13]->enabled=false;character_cell_anchors[14]->enabled=false; }
  if(flags & ScoreData::FINAL_STORY_ROUTE_CLEARED) {
-  for(int i=0;i<16;++i) { stage_ids.push_back(select_stage_ids[i]);default_bgm_ids.push_back(select_default_bgm_ids[i]);alternate_bgm_ids.push_back(select_alternate_bgm_ids[i]); }
+     for (int i = 0; i < 16; ++i) {
+         stage_ids.push_back(select_stage_ids[i]);
+         default_bgm_ids.push_back(select_default_bgm_ids[i]);
+         alternate_bgm_ids.push_back(select_alternate_bgm_ids[i]);
+     }
  } else if(flags!=0) {
-  for(int i=0;i<7;++i) { stage_ids.push_back(select_stage_ids[i]);default_bgm_ids.push_back(select_default_bgm_ids[i]);int extra=-1;alternate_bgm_ids.push_back(extra); }
+     for (int i = 0; i < 7; ++i) {
+         stage_ids.push_back(select_stage_ids[i]);
+         default_bgm_ids.push_back(select_default_bgm_ids[i]);
+         int extra = -1;
+         alternate_bgm_ids.push_back(extra);
+     }
  } else {
-  for(int i=0;i<5;++i) { stage_ids.push_back(select_stage_ids[i]);default_bgm_ids.push_back(select_default_bgm_ids[i]);int extra=-1;alternate_bgm_ids.push_back(extra); }
+     for (int i = 0; i < 5; ++i) {
+         stage_ids.push_back(select_stage_ids[i]);
+         default_bgm_ids.push_back(select_default_bgm_ids[i]);
+         int extra = -1;
+         alternate_bgm_ids.push_back(extra);
+     }
  }
  stage_choice_count=stage_ids.size();
  for(int i=0;i<2;++i) {
@@ -84,8 +98,14 @@ CSelect::CSelect()
  for(int i=0;i<3;++i) stage_design.bind_object_alt(&stage_controls[i],i+500);
  stage_controls[0]->enabled=true;stage_controls[1]->enabled=true;
  stage_scroll_start_offset=0;stage_row_offset=0;stage_scroll_ticks=0;stage_panel_alpha=0;backdrop_scroll_phase=0;
- if(static_cast<int>(get_game_mode())==GAME_MODE_NETWORK_SERVER || static_cast<int>(get_game_mode())==GAME_MODE_NETWORK_CLIENT) { guides[0].load(3);guides[1].load(4); }
- else { guides[0].load(90);guides[1].load(91); }
+ if (static_cast<int>(get_game_mode()) == GAME_MODE_NETWORK_SERVER ||
+     static_cast<int>(get_game_mode()) == GAME_MODE_NETWORK_CLIENT) {
+     guides[0].load(3);
+     guides[1].load(4);
+ } else {
+     guides[0].load(90);
+     guides[1].load(91);
+ }
  for(int i=0;i<15;++i) {
   wsprintfA(name,select_ctor_palette_format,character_key_to_name(i),0);
   g_bootstrap_mode.load_palette(name, &g_texture_palette, BitmapArgb1555);

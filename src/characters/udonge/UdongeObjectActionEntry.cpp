@@ -8,10 +8,18 @@ using namespace th105;
 namespace th105 {
 #define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
 #define MOVE() set_velocity_polar(spawn_params[0],spawn_params[1])
-#define SPAWN(a,l,c) spawn_parented_related_object(a,position_x,position_y,static_cast<unsigned char>(facing),l,reinterpret_cast<const unsigned *>(payload),c)
-#define UNSPAWN(a,l,c) spawn_unparented_related_object(a,position_x,position_y,static_cast<unsigned char>(facing),l,reinterpret_cast<const unsigned *>(payload),c)
+#define SPAWN(a, l, c)                                                                           \
+    spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+                                  l, reinterpret_cast<const unsigned *>(payload), c)
+#define UNSPAWN(a, l, c)                                                                           \
+    spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+                                    l, reinterpret_cast<const unsigned *>(payload), c)
 #define SCALE(n,factor,base) scale_y=scale_x=static_cast<float>(random_float(n)*static_cast<double>(factor)+static_cast<double>(base))
-#define ROUND_SCALE(n,factor,base) { float const product=random_float(n)*static_cast<double>(factor); scale_y=scale_x=static_cast<float>(product+static_cast<double>(base)); }
+#define ROUND_SCALE(n, factor, base)                                                 \
+    {                                                                                \
+        float const product = random_float(n) * static_cast<double>(factor);         \
+        scale_y = scale_x = static_cast<float>(product + static_cast<double>(base)); \
+    }
 __forceinline static float random_float(int n) { return static_cast<float>(static_cast<unsigned>(selector_random_roll(n))); }
 } // namespace th105
 
@@ -653,7 +661,10 @@ void UdongeObject::finalize_action()
     case 911:
         SELECT();
         if (sequence_index == 0) {
-            work_float_1 = -atan2_degrees(static_cast<float>(attack_state.opponent->position_y + 100.0-position_y), static_cast<float>((attack_state.opponent->position_x-position_x)*static_cast<signed char>(facing)));
+            work_float_1 = -atan2_degrees(
+                static_cast<float>(attack_state.opponent->position_y + 100.0 - position_y),
+                static_cast<float>((attack_state.opponent->position_x - position_x) *
+                                   static_cast<signed char>(facing)));
         }
         if (sequence_index == 3) {
             rotation_z = random_float(360);

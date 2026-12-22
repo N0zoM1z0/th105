@@ -15,13 +15,24 @@ namespace th105 {
 #define C(offset) FIELD(signed char, offset)
 #define F(offset) FIELD(float, offset)
 #define SURFACE (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) != 0)
-#define PERMITTED ((current_action > 299 && static_cast<int>(attack_state.collision_result) != 0 && static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact) || current_action < 300)
+#define PERMITTED                                                                            \
+    ((current_action > 299 && static_cast<int>(attack_state.collision_result) != 0 &&        \
+      static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact) || \
+     current_action < 300)
 #define SKILL_CANCEL_AVAILABLE(cancel_blocked) (current_action >= 500 && current_action <= 599 && (cancel_blocked) == 0)
 #define SKILL_ALLOWED(key, cancel_blocked) (window <= lookup_command_gate_value(key) || SKILL_CANCEL_AVAILABLE(cancel_blocked))
 #define INPUT_SNAPSHOT (reinterpret_cast<Character *>(this)->previous_input)
 #define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
 #define FORWARD (input_horizontal * facing > 0 || INPUT_SNAPSHOT.horizontal * facing > 0)
-#define START_SKILL(key, cancel_blocked) { (cancel_blocked) = 1; reset_input_history(this); if (window >= ComboCancelWindowThreshold) combo_modifiers |= ComboSkillCancel; set_action(key); return; }
+#define START_SKILL(key, cancel_blocked)          \
+    {                                             \
+        (cancel_blocked) = 1;                     \
+        reset_input_history(this);                \
+        if (window >= ComboCancelWindowThreshold) \
+            combo_modifiers |= ComboSkillCancel;  \
+        set_action(key);                          \
+        return;                                   \
+    }
 #define ACTION(key) { set_action(key); reinterpret_cast<Character *>(this)->reset_input_snapshot(); return; }
 } // namespace th105
 
@@ -128,29 +139,43 @@ void Reimu::dispatch_input()
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_421_C) {
                     if (skill_levels[6] >= 1 && SKILL_ALLOWED(546, skill_cancel_blocked_2)) START_SKILL(546, skill_cancel_blocked_2);
-                    if (skill_levels[6] == 0 && skill_levels[10] == 0 && SKILL_ALLOWED(541, skill_cancel_blocked_2)) START_SKILL(541, skill_cancel_blocked_2);
+                    if (skill_levels[6] == 0 && skill_levels[10] == 0 &&
+                        SKILL_ALLOWED(541, skill_cancel_blocked_2))
+                        START_SKILL(541, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_421_B) {
                     if (skill_levels[6] >= 1 && SKILL_ALLOWED(545, skill_cancel_blocked_2)) START_SKILL(545, skill_cancel_blocked_2);
-                    if (skill_levels[6] == 0 && skill_levels[10] == 0 && SKILL_ALLOWED(540, skill_cancel_blocked_2)) START_SKILL(540, skill_cancel_blocked_2);
+                    if (skill_levels[6] == 0 && skill_levels[10] == 0 &&
+                        SKILL_ALLOWED(540, skill_cancel_blocked_2))
+                        START_SKILL(540, skill_cancel_blocked_2);
                 }
-                if ((secondary_command_flags & COMMAND_214_C) && skill_levels[5] == 0 && skill_levels[9] == 0 && SKILL_ALLOWED(523, skill_cancel_blocked_1)) START_SKILL(523, skill_cancel_blocked_1);
-                if ((secondary_command_flags & COMMAND_214_B) && skill_levels[5] == 0 && skill_levels[9] == 0 && SKILL_ALLOWED(522, skill_cancel_blocked_1)) START_SKILL(522, skill_cancel_blocked_1);
+                if ((secondary_command_flags & COMMAND_214_C) && skill_levels[5] == 0 &&
+                    skill_levels[9] == 0 && SKILL_ALLOWED(523, skill_cancel_blocked_1))
+                    START_SKILL(523, skill_cancel_blocked_1);
+                if ((secondary_command_flags & COMMAND_214_B) && skill_levels[5] == 0 &&
+                    skill_levels[9] == 0 && SKILL_ALLOWED(522, skill_cancel_blocked_1))
+                    START_SKILL(522, skill_cancel_blocked_1);
                 if (secondary_command_flags & COMMAND_236_C) {
                     if (skill_levels[8] >= 1 && SKILL_ALLOWED(513, skill_cancel_blocked_0)) START_SKILL(513, skill_cancel_blocked_0);
                     if (skill_levels[4] >= 1 && SKILL_ALLOWED(508, skill_cancel_blocked_0)) START_SKILL(508, skill_cancel_blocked_0);
-                    if (skill_levels[4] == 0 && skill_levels[8] == 0 && SKILL_ALLOWED(502, skill_cancel_blocked_0)) START_SKILL(503, skill_cancel_blocked_0);
+                    if (skill_levels[4] == 0 && skill_levels[8] == 0 &&
+                        SKILL_ALLOWED(502, skill_cancel_blocked_0))
+                        START_SKILL(503, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
                     if (skill_levels[8] >= 1 && SKILL_ALLOWED(512, skill_cancel_blocked_0)) START_SKILL(512, skill_cancel_blocked_0);
                     if (skill_levels[4] >= 1 && SKILL_ALLOWED(507, skill_cancel_blocked_0)) START_SKILL(507, skill_cancel_blocked_0);
-                    if (skill_levels[4] == 0 && skill_levels[8] == 0 && SKILL_ALLOWED(502, skill_cancel_blocked_0)) START_SKILL(502, skill_cancel_blocked_0);
+                    if (skill_levels[4] == 0 && skill_levels[8] == 0 &&
+                        SKILL_ALLOWED(502, skill_cancel_blocked_0))
+                        START_SKILL(502, skill_cancel_blocked_0);
                 }
             }
         }
     }
 
-    if (weather != WEATHER_SPRING_HAZE && ((released_a > 0 && released_a < 3) || static_cast<int>(input_a) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[0]) > 0)) {
+    if (weather != WEATHER_SPRING_HAZE &&
+        ((released_a > 0 && released_a < 3) || static_cast<int>(input_a) == 2 ||
+         static_cast<unsigned>(INPUT_SNAPSHOT.buttons[0]) > 0)) {
         if (SURFACE) {
             if (current_action == 200 && input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(305)) ACTION(305);
             if (PERMITTED) {
@@ -158,7 +183,9 @@ void Reimu::dispatch_input()
                 if (UP && window <= lookup_command_gate_value(303)) ACTION(303);
                 if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(302)) ACTION(302);
             }
-            if (current_action > 299 && static_cast<int>(attack_state.collision_result) != 0 && static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact) {
+            if (current_action > 299 && static_cast<int>(attack_state.collision_result) != 0 &&
+                static_cast<int>(attack_state.collision_result) !=
+                    th105::CollisionReversalContact) {
                 if (current_action == 321) ACTION(322);
                 if (current_action == 320) ACTION(321);
                 if (current_action == 300) ACTION(320);
@@ -180,7 +207,9 @@ void Reimu::dispatch_input()
 
     if ((released_b > 0 && released_b < 3) || static_cast<int>(input_b) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[1]) > 0) {
         if (SURFACE) {
-            if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(408)) ACTION(408);
+            if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 &&
+                FORWARD && window <= lookup_command_gate_value(408))
+                ACTION(408);
             if (PERMITTED) {
                 if (UP && FORWARD && window <= lookup_command_gate_value(402) && spirit >= 200) ACTION(402);
                 if (UP && window <= lookup_command_gate_value(402) && spirit >= 200) ACTION(402);
@@ -196,7 +225,9 @@ void Reimu::dispatch_input()
     }
     if ((released_c > 0 && released_c < 3) || static_cast<int>(input_c) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[2]) > 0) {
         if (SURFACE) {
-            if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(418)) ACTION(418);
+            if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 &&
+                FORWARD && window <= lookup_command_gate_value(418))
+                ACTION(418);
             if (spirit >= 200 && PERMITTED) {
                 if (UP && FORWARD && window <= lookup_command_gate_value(412)) ACTION(412);
                 if (UP && window <= lookup_command_gate_value(412)) ACTION(412);

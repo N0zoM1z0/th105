@@ -109,7 +109,9 @@ public:
     __forceinline void recovery_land(short action);
     __forceinline void recovery_slide(double step, bool counter_velocity);
     __forceinline void shower856();
-    __forceinline void simple_spell(int object, int flash_frame, int flash_x, double flash_y, int window, int shot_frame, int shot_x, double shot_y, int wave);
+    __forceinline void simple_spell(int object, int flash_frame, int flash_x, double flash_y,
+                                    int window, int shot_frame, int shot_x, double shot_y,
+                                    int wave);
     __forceinline void spawn_offset(int object, int xoff, double height, float *p, int count);
     __forceinline void spell_flash(int xoff, double height, int outcome);
     __forceinline void split801(int x, double y);

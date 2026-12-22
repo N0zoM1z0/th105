@@ -303,7 +303,11 @@ void __cdecl update_weather_emission(int weather_id)
             g_event_effect_state->target_background_red = -0.1f;
             g_event_effect_state->target_background_green = -0.1f;
             g_event_effect_state->target_background_blue = -0.1f;
-            if (T % 20u == 0) emit_weather_effect(111,static_cast<float>(static_cast<unsigned>(selector_random_roll(640))+556u),2400.0f,1,1);
+            if (T % 20u == 0)
+                emit_weather_effect(
+                    111,
+                    static_cast<float>(static_cast<unsigned>(selector_random_roll(640)) + 556u),
+                    2400.0f, 1, 1);
         } else {
             g_event_effect_state->target_background_red = 0.0f;
             g_event_effect_state->target_background_green = 0.0f;
@@ -326,7 +330,10 @@ void __cdecl update_weather_emission(int weather_id)
             g_event_effect_state->target_background_green = 0.0f;
             g_event_effect_state->target_background_blue = 0.0f;
             if (T % 15u == 0) {
-                emit_weather_effect(121,static_cast<float>(-400.0-R(128)),static_cast<float>(static_cast<unsigned>(selector_random_roll(640))-180u),1,1);
+                emit_weather_effect(
+                    121, static_cast<float>(-400.0 - R(128)),
+                    static_cast<float>(static_cast<unsigned>(selector_random_roll(640)) - 180u), 1,
+                    1);
             }
         } else {
             g_event_effect_state->target_background_red = 0.0f;
@@ -376,7 +383,11 @@ void __cdecl update_weather_emission(int weather_id)
             g_event_effect_state->target_background_red = -0.2f;
             g_event_effect_state->target_background_green = -0.2f;
             g_event_effect_state->target_background_blue = -0.2f;
-            if (T % 20u == 0) emit_weather_effect(141,static_cast<float>(static_cast<unsigned>(selector_random_roll(640))+556u),2400.0f,1,1);
+            if (T % 20u == 0)
+                emit_weather_effect(
+                    141,
+                    static_cast<float>(static_cast<unsigned>(selector_random_roll(640)) + 556u),
+                    2400.0f, 1, 1);
         } else {
             g_event_effect_state->target_background_red = 0.0f;
             g_event_effect_state->target_background_green = 0.0f;

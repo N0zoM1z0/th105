@@ -143,7 +143,9 @@ void Tenshi::finalize_action()
         payload404[0] = 0;
         payload404[1] = 0;
         payload404[2] = 2;
-        spawn_owned_object_via_manager(848, position_x, position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(payload404), 3);
+        spawn_owned_object_via_manager(848, position_x, position_y,
+                                       static_cast<unsigned char>(facing), -1,
+                                       reinterpret_cast<const unsigned *>(payload404), 3);
         return;
     }
 
@@ -160,7 +162,9 @@ void Tenshi::finalize_action()
         payload[0] = 0;
         payload[1] = 0;
         payload[2] = 2;
-        spawn_owned_object_via_manager(848, position_x, position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(payload), 3);
+        spawn_owned_object_via_manager(848, position_x, position_y,
+                                       static_cast<unsigned char>(facing), -1,
+                                       reinterpret_cast<const unsigned *>(payload), 3);
         return;
     }
 
@@ -203,7 +207,9 @@ void Tenshi::finalize_action()
         payload[0] = 0;
         payload[1] = 0;
         payload[2] = 2;
-        spawn_owned_object_via_manager(848, position_x, position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(payload), 3);
+        spawn_owned_object_via_manager(848, position_x, position_y,
+                                       static_cast<unsigned char>(facing), -1,
+                                       reinterpret_cast<const unsigned *>(payload), 3);
         return;
     }
 
@@ -217,7 +223,9 @@ void Tenshi::finalize_action()
         payload[0] = 0;
         payload[1] = 0;
         payload[2] = 2;
-        spawn_owned_object_via_manager(848, position_x, position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(payload), 3);
+        spawn_owned_object_via_manager(848, position_x, position_y,
+                                       static_cast<unsigned char>(facing), -1,
+                                       reinterpret_cast<const unsigned *>(payload), 3);
         return;
     }
 
@@ -309,7 +317,9 @@ void Tenshi::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 2;
-            spawn_owned_object_via_manager(848, position_x, position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(payload), 3);
+            spawn_owned_object_via_manager(848, position_x, position_y,
+                                           static_cast<unsigned char>(facing), -1,
+                                           reinterpret_cast<const unsigned *>(payload), 3);
         }
         return;
     }
@@ -432,7 +442,10 @@ void Tenshi::finalize_action()
         work_short_2 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        spawn_owned_object_via_manager(940, static_cast<float>(position_x + facing * 30), static_cast<float>(position_y + 120.0), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
+        spawn_owned_object_via_manager(940, static_cast<float>(position_x + facing * 30),
+                                       static_cast<float>(position_y + 120.0),
+                                       static_cast<unsigned char>(facing), 1,
+                                       reinterpret_cast<const unsigned *>(payload), 3);
         return;
     }
 

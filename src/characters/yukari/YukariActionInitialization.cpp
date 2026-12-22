@@ -70,8 +70,10 @@ void Yukari::finalize_action()
         attack_state.hit_stop = 5;
         default_center_x = 0;
         default_center_y = 85;
-        emit_effect(38, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
-        emit_effect(59, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+        emit_effect(38, static_cast<float>(position_x - facing * 50),
+                    static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+        emit_effect(59, static_cast<float>(position_x - facing * 50),
+                    static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         center_x = default_center_x;
         center_y = default_center_y;
         velocity_x = 0;
@@ -104,8 +106,10 @@ void Yukari::finalize_action()
         acceleration_y = 0;
         publish_battle_layout_scalar(4.0f);
         dispatch_indexed_event_member(22);
-        emit_effect(38, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
-        emit_effect(59, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+        emit_effect(38, static_cast<float>(position_x - facing * 50),
+                    static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+        emit_effect(59, static_cast<float>(position_x - facing * 50),
+                    static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         rotation_z = 0;
         return;
 
@@ -545,7 +549,8 @@ void Yukari::finalize_action()
         payload[1] = 0;
         payload[2] = 0;
         work_short_0 = 0;
-        spawn_owned_object_via_manager(899, 360.0f, 100.0f, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(payload), 3);
+        spawn_owned_object_via_manager(899, 360.0f, 100.0f, static_cast<unsigned char>(facing), -1,
+                                       reinterpret_cast<const unsigned *>(payload), 3);
         dispatch_character_wave_handle(1);
         return;
     }
@@ -557,7 +562,8 @@ void Yukari::finalize_action()
         payload[1] = 0;
         payload[2] = 0;
         work_short_0 = 0;
-        spawn_owned_object_via_manager(899, 920.0f, 100.0f, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(payload), 3);
+        spawn_owned_object_via_manager(899, 920.0f, 100.0f, static_cast<unsigned char>(facing), -1,
+                                       reinterpret_cast<const unsigned *>(payload), 3);
         dispatch_character_wave_handle(1);
         return;
     }

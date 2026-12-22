@@ -11,8 +11,12 @@ namespace th105 {
 #define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
 #define FRAME() set_sequence_frame(static_cast<int>(spawn_params[3]))
 #define MOVE() set_velocity_polar(spawn_params[0], spawn_params[1])
-#define SPAWN(a, l, c) spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
-#define UNSPAWN(a, l, c) spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
+#define SPAWN(a, l, c)                                                                           \
+    spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+                                  l, reinterpret_cast<const unsigned *>(payload), c)
+#define UNSPAWN(a, l, c)                                                                           \
+    spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+                                    l, reinterpret_cast<const unsigned *>(payload), c)
 
 __forceinline static float random_float(int n) {
     return static_cast<float>(static_cast<unsigned>(selector_random_roll(n)));
@@ -426,7 +430,9 @@ void MarisaObject::finalize_action() {
             payload[3] = sequence_index;
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
-            owner_character->spawn_owned_object_via_manager(859, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(payload), 4);
+            owner_character->spawn_owned_object_via_manager(
+                859, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                reinterpret_cast<const unsigned *>(payload), 4);
         }
         if (sequence_index < 4 && frame_index == 1)
             rotation_z = spawn_params[0];
@@ -502,7 +508,12 @@ void MarisaObject::finalize_action() {
                     work_short_0 = 1;
                 else
                     work_short_0 = -1;
-                spawn_unparented_related_object(863, static_cast<float>(static_cast<int>(facing * sequence_time * 20) + position_x), position_y, static_cast<unsigned char>(facing), static_cast<unsigned char>(work_short_0), reinterpret_cast<const unsigned *>(payload), 4);
+                spawn_unparented_related_object(
+                    863,
+                    static_cast<float>(static_cast<int>(facing * sequence_time * 20) + position_x),
+                    position_y, static_cast<unsigned char>(facing),
+                    static_cast<unsigned char>(work_short_0),
+                    reinterpret_cast<const unsigned *>(payload), 4);
             }
         }
         if (sequence_index == 4)
@@ -524,7 +535,10 @@ void MarisaObject::finalize_action() {
             scale_x = 2;
             attack_state.remaining_hits = 1;
             if (parent_object)
-                rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(-parent_object->spawn_params[0] - owner_character->orbit_angle)) * -4.0);
+                rotation_z = static_cast<float>(
+                    lookup_orientation_sine_quantized_abs(static_cast<float>(
+                        -parent_object->spawn_params[0] - owner_character->orbit_angle)) *
+                    -4.0);
             scale_y = 0.1f;
         }
         return;

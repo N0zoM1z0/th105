@@ -31,14 +31,23 @@ __forceinline bool Marisa::entry(short seq)
 __forceinline void Marisa::dash_dust(bool reverse)
 {
             double base=position_x+50.0;
-            emit_effect(124,             static_cast<float>(base-static_cast<float>(mt19937_next_u32()%100u)),             static_cast<float>(static_cast<float>(mt19937_next_u32()%200u)+position_y),             reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
+            emit_effect(
+                124, static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 100u)),
+                static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y),
+                reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
+                1);
         }
 
 __forceinline void Marisa::dash_effects(bool reverse,double height,bool ahead)
 {
-            emit_effect(125,             ahead?static_cast<float>(80*facing+static_cast<double>(position_x)):position_x,             static_cast<float>(position_y+height),             reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
-            emit_effect(126,position_x,static_cast<float>(position_y+height),             reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
-            dispatch_indexed_event_member(31);
+    emit_effect(
+        125, ahead ? static_cast<float>(80 * facing + static_cast<double>(position_x)) : position_x,
+        static_cast<float>(position_y + height),
+        reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing), 1);
+    emit_effect(126, position_x, static_cast<float>(position_y + height),
+                reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
+                1);
+    dispatch_indexed_event_member(31);
         }
 
 __forceinline void Marisa::decelerate(double step,bool clear)
@@ -52,7 +61,15 @@ __forceinline void Marisa::decelerate(double step,bool clear)
 
 __forceinline void Marisa::spawn_offset(int object,int xoff,double height,float *p,int count)
 {
-            spawn_owned_object_via_manager(object,             xoff==0?position_x:xoff<0?static_cast<float>(position_x-static_cast<float>(-xoff*facing)):static_cast<float>(xoff*facing+static_cast<double>(position_x)),             height==0.0?position_y:height<0.0?static_cast<float>(position_y-(-height)):static_cast<float>(position_y+height),             facing,1,reinterpret_cast<const unsigned *>(p),count);
+    spawn_owned_object_via_manager(
+        object,
+        xoff == 0  ? position_x
+        : xoff < 0 ? static_cast<float>(position_x - static_cast<float>(-xoff * facing))
+                   : static_cast<float>(xoff * facing + static_cast<double>(position_x)),
+        height == 0.0  ? position_y
+        : height < 0.0 ? static_cast<float>(position_y - (-height))
+                       : static_cast<float>(position_y + height),
+        facing, 1, reinterpret_cast<const unsigned *>(p), count);
         }
 
 __forceinline void Marisa::aimed900(int xoff,double height)
@@ -74,7 +91,12 @@ __forceinline void Marisa::spell_flash(int xoff,double height,int window)
 {
             pending_time_stop=40;
             dispatch_indexed_event_member(23);
-            emit_effect(115,static_cast<float>(xoff<0?position_x-static_cast<float>(-xoff*signed_facing()):xoff*signed_facing()+static_cast<double>(position_x)),static_cast<float>(position_y+height),static_cast<unsigned char>(facing),1);
+            emit_effect(115,
+                        static_cast<float>(
+                            xoff < 0 ? position_x - static_cast<float>(-xoff * signed_facing())
+                                     : xoff * signed_facing() + static_cast<double>(position_x)),
+                        static_cast<float>(position_y + height), static_cast<unsigned char>(facing),
+                        1);
             dispatch_indexed_sequence_window(0,window,60);
             advance_secondary_event_effect_cycle();
         }
@@ -113,7 +135,10 @@ __forceinline void Marisa::rising_trail()
 {
             float p[3];
             p[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%60u)+95.0-30.0);
-            float speed=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(100))))*static_cast<double>(0.1f));
+            float speed =
+                static_cast<float>(static_cast<double>(static_cast<float>(
+                                       static_cast<unsigned>(selector_random_roll(100)))) *
+                                   static_cast<double>(0.1f));
             p[1]=static_cast<float>(speed+10.0);
             p[2]=static_cast<float>(mt19937_next_u32()&3u);
             spawn_offset(810,40,51.0,p,3);
@@ -187,7 +212,7 @@ __forceinline void Marisa::ground_face()
 
 namespace th105 {
 
-                                                                                                                                                                                                                                                                        }
+}
 // Original Japanese v1.06a action root at 0x004A3710.
 // Canonical unit: exact-first-marisa-action-state.
     void Marisa::update_action() {
@@ -236,7 +261,10 @@ namespace th105 {
                     orbit_angular_step=static_cast<float>(orbit_angular_step+static_cast<double>(0.1f));
                     if(orbit_angular_step>3.0f)orbit_angular_step=12.0f;
                 }
-                if(orbit_attack_ticks%5==0 && orbit_command==PICK_ORBITER_TO_FIRE && orbit_attack_ticks>0)orbit_command=static_cast<short>(static_cast<unsigned>(selector_random_roll(4))+FIRE_ORBITER_FIRST);
+                if (orbit_attack_ticks % 5 == 0 && orbit_command == PICK_ORBITER_TO_FIRE &&
+                    orbit_attack_ticks > 0)
+                    orbit_command = static_cast<short>(
+                        static_cast<unsigned>(selector_random_roll(4)) + FIRE_ORBITER_FIRST);
             }
             if(orbit_command==FIRE_ORBITER_BEAMS){
                 if(orbit_angular_step>0.5f){
@@ -733,7 +761,13 @@ namespace th105 {
                     if (velocity_x < 0.0 && sequence_index == 2) select_sequence(4);
                     if (velocity_x >= 0.0 && sequence_index == 4) select_sequence(2);
                     if (sequence_time % 5 == 1) {
-                        emit_effect(125,                         lookup_orientation_cosine_quantized_abs(work_float_1) * 100.0 * facing + position_x,                         lookup_orientation_sine_quantized_abs(work_float_1) * 100.0 + position_y + 100.0,                         facing, 1);
+                        emit_effect(125,
+                                    lookup_orientation_cosine_quantized_abs(work_float_1) * 100.0 *
+                                            facing +
+                                        position_x,
+                                    lookup_orientation_sine_quantized_abs(work_float_1) * 100.0 +
+                                        position_y + 100.0,
+                                    facing, 1);
                     }
                     if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
                         if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
@@ -1056,7 +1090,11 @@ namespace th105 {
             if(!sequence_index && !frame_timer && frame_index==4){
                 if(work_flag_0==1){
                     next_sequence_block();
-                    emit_effect(62,static_cast<float>(75*signed_facing()+static_cast<double>(position_x)),static_cast<float>(position_y+98.0),static_cast<unsigned char>(facing),1);
+                    emit_effect(
+                        62,
+                        static_cast<float>(75 * signed_facing() + static_cast<double>(position_x)),
+                        static_cast<float>(position_y + 98.0), static_cast<unsigned char>(facing),
+                        1);
                     return;
                 }
                 velocity_x=15.0f;
@@ -1126,7 +1164,12 @@ namespace th105 {
                         frame_index=3;
                         return;
                     }
-                    if(sequence_time==5)emit_effect(62,static_cast<float>(position_x-static_cast<float>(70*signed_facing())),static_cast<float>(position_y+180.0),static_cast<unsigned char>(facing),1);
+                    if (sequence_time == 5)
+                        emit_effect(62,
+                                    static_cast<float>(position_x -
+                                                       static_cast<float>(70 * signed_facing())),
+                                    static_cast<float>(position_y + 180.0),
+                                    static_cast<unsigned char>(facing), 1);
                 }
                 if(!frame_timer && frame_index==3){
                     dispatch_character_wave_handle(1);
@@ -1178,7 +1221,12 @@ namespace th105 {
                         frame_index=3;
                         return;
                     }
-                    if(sequence_time==5)emit_effect(62,static_cast<float>(position_x-static_cast<float>(70*signed_facing())),static_cast<float>(position_y+180.0),static_cast<unsigned char>(facing),1);
+                    if (sequence_time == 5)
+                        emit_effect(62,
+                                    static_cast<float>(position_x -
+                                                       static_cast<float>(70 * signed_facing())),
+                                    static_cast<float>(position_y + 180.0),
+                                    static_cast<unsigned char>(facing), 1);
                 }
                 if(!frame_timer && frame_index==3){
                     dispatch_character_wave_handle(1);
@@ -1269,7 +1317,9 @@ namespace th105 {
                     float p[3]={
                         0.0f,0.0f,0.0f
                     };
-                    spawn_owned_object_via_manager(848,position_x,position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
+                    spawn_owned_object_via_manager(848, position_x, position_y,
+                                                   static_cast<unsigned char>(facing), 1,
+                                                   reinterpret_cast<const unsigned *>(p), 3);
                 }
                 if(!frame_timer && frame_index==5){
                     dispatch_indexed_event_member(29);
@@ -1287,7 +1337,10 @@ namespace th105 {
                     next_sequence_block();
                     return;
                 }
-                if(sequence_time==5)emit_effect(62,static_cast<float>(position_x-12*signed_facing()),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+                if (sequence_time == 5)
+                    emit_effect(62, static_cast<float>(position_x - 12 * signed_facing()),
+                                static_cast<float>(position_y + 100.0),
+                                static_cast<unsigned char>(facing), 1);
             }
             if(sequence_index==2 && !frame_timer && frame_index==2){
                 aim_short(-10,10);
@@ -1305,7 +1358,10 @@ namespace th105 {
                     next_sequence_block();
                     return;
                 }
-                if(sequence_time==5)emit_effect(62,static_cast<float>(position_x-12*signed_facing()),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+                if (sequence_time == 5)
+                    emit_effect(62, static_cast<float>(position_x - 12 * signed_facing()),
+                                static_cast<float>(position_y + 100.0),
+                                static_cast<unsigned char>(facing), 1);
             }
             if(sequence_index==2 && !frame_timer && frame_index==2){
                 aim_short(-40,-20);
@@ -1339,7 +1395,9 @@ namespace th105 {
             if(sequence_index==2 && !frame_timer && frame_index==2){
                 work_short_0=1;
                 consume_spirit(200,45);
-                emit_effect(62,static_cast<float>(90*signed_facing()+static_cast<double>(position_x)),static_cast<float>(position_y+70.0),static_cast<unsigned char>(facing),1);
+                emit_effect(
+                    62, static_cast<float>(90 * signed_facing() + static_cast<double>(position_x)),
+                    static_cast<float>(position_y + 70.0), static_cast<unsigned char>(facing), 1);
             }
             return;
         case 404:
@@ -1360,7 +1418,10 @@ namespace th105 {
                     next_sequence_block();
                     return;
                 }
-                if(sequence_time==5)emit_effect(62,static_cast<float>(position_x-25*signed_facing()),static_cast<float>(position_y+125.0),static_cast<unsigned char>(facing),1);
+                if (sequence_time == 5)
+                    emit_effect(62, static_cast<float>(position_x - 25 * signed_facing()),
+                                static_cast<float>(position_y + 125.0),
+                                static_cast<unsigned char>(facing), 1);
             }
             if(sequence_index==2 && !frame_timer && frame_index==2){
                 velocity_x=-6.0f;
@@ -1390,7 +1451,10 @@ namespace th105 {
                     next_sequence_block();
                     return;
                 }
-                if(sequence_time==5 && work_flag_0==1)emit_effect(62,static_cast<float>(position_x-25*signed_facing()),static_cast<float>(position_y+125.0),static_cast<unsigned char>(facing),1);
+                if (sequence_time == 5 && work_flag_0 == 1)
+                    emit_effect(62, static_cast<float>(position_x - 25 * signed_facing()),
+                                static_cast<float>(position_y + 125.0),
+                                static_cast<unsigned char>(facing), 1);
             }
             if(sequence_index==2 && !frame_timer && frame_index==2){
                 velocity_x=-6.0f;
@@ -1453,7 +1517,11 @@ namespace th105 {
                     return;
                 }
                 if(sequence_time==10){
-                    emit_effect(62,static_cast<float>(position_x-static_cast<float>(23*signed_facing())),static_cast<float>(position_y+93.0),static_cast<unsigned char>(facing),1);
+                    emit_effect(
+                        62,
+                        static_cast<float>(position_x - static_cast<float>(23 * signed_facing())),
+                        static_cast<float>(position_y + 93.0), static_cast<unsigned char>(facing),
+                        1);
                     work_short_4=1;
                 }
             }
@@ -1472,7 +1540,10 @@ namespace th105 {
                 else spawn_offset(803,44,85.0,0,0);
             }
             if(advance_frame_and_dispatch())set_action(0);
-            if((sequence_index==1 && sequence_time>4 && (!work_flag_0 || sequence_time>25)) || (sequence_index==4 && sequence_time>8))next_sequence_block();
+            if ((sequence_index == 1 && sequence_time > 4 &&
+                 (!work_flag_0 || sequence_time > 25)) ||
+                (sequence_index == 4 && sequence_time > 8))
+                next_sequence_block();
             return;
         case 412:
             resolve_stage_surface_landing_transition();
@@ -1534,7 +1605,11 @@ namespace th105 {
                 }
                 if(sequence_time==10){
                     work_short_4=1;
-                    emit_effect(62,static_cast<float>(position_x-static_cast<float>(23*signed_facing())),static_cast<float>(position_y+107.0),static_cast<unsigned char>(facing),1);
+                    emit_effect(
+                        62,
+                        static_cast<float>(position_x - static_cast<float>(23 * signed_facing())),
+                        static_cast<float>(position_y + 107.0), static_cast<unsigned char>(facing),
+                        1);
                 }
             }
             if(sequence_index==3 && sequence_time>20){
@@ -1759,7 +1834,9 @@ namespace th105 {
                     p[2]=static_cast<float>(mt19937_next_u32()&3u);
                     spawn_offset(810,-95,100.0,p,3);
                 }
-                if(attack_state.collision_result!=0 && attack_state.collision_result!=th105::CollisionHitConfirm && attack_state.collision_result!=th105::CollisionReversalContact){
+                if (attack_state.collision_result != 0 &&
+                    attack_state.collision_result != th105::CollisionHitConfirm &&
+                    attack_state.collision_result != th105::CollisionReversalContact) {
                     next_sequence_block();
                     velocity_x=-5.0f;
                     velocity_y=10.0f;
@@ -1784,7 +1861,11 @@ namespace th105 {
                 };
                 spawn_offset(849,109,84.0,p,3);
                 double y=position_y;
-                if(stage_surface_height_at_x(this)==y)emit_effect(128,static_cast<float>(200*signed_facing()+static_cast<double>(position_x)),position_y,static_cast<unsigned char>(facing),-1);
+                if (stage_surface_height_at_x(this) == y)
+                    emit_effect(
+                        128,
+                        static_cast<float>(200 * signed_facing() + static_cast<double>(position_x)),
+                        position_y, static_cast<unsigned char>(facing), -1);
                 velocity_x=20.0f;
                 consume_spirit(200,120);
                 charge_card_gauge(50);
@@ -1823,7 +1904,10 @@ namespace th105 {
                     0.0f,27.5f,0.0f,0.0f
                 };
                 spawn_offset(811,109,84.0,p,3);
-                emit_effect(127,static_cast<float>(200*signed_facing()+static_cast<double>(position_x)),position_y,static_cast<unsigned char>(facing),-1);
+                emit_effect(
+                    127,
+                    static_cast<float>(200 * signed_facing() + static_cast<double>(position_x)),
+                    position_y, static_cast<unsigned char>(facing), -1);
                 velocity_x=-7.5f;
                 velocity_y=10.0f;
                 acceleration_y=0.55f;
@@ -1849,7 +1933,10 @@ namespace th105 {
                     -30.0f,27.5f,0.0f,0.0f
                 };
                 spawn_offset(811,109,84.0,p,3);
-                emit_effect(127,static_cast<float>(200*signed_facing()+static_cast<double>(position_x)),position_y,static_cast<unsigned char>(facing),-1);
+                emit_effect(
+                    127,
+                    static_cast<float>(200 * signed_facing() + static_cast<double>(position_x)),
+                    position_y, static_cast<unsigned char>(facing), -1);
                 velocity_x=-7.5f;
                 velocity_y=10.0f;
                 acceleration_y=0.55f;
@@ -2243,7 +2330,12 @@ namespace th105 {
                             next_sequence_block();
                             return;
                         }
-                        if(sequence_time==10)emit_effect(62,static_cast<float>(position_x-static_cast<float>(23*signed_facing())),static_cast<float>(position_y+(95.0)),static_cast<unsigned char>(facing),1);
+                        if (sequence_time == 10)
+                            emit_effect(62,
+                                        static_cast<float>(
+                                            position_x - static_cast<float>(23 * signed_facing())),
+                                        static_cast<float>(position_y + (95.0)),
+                                        static_cast<unsigned char>(facing), 1);
                     }
                     if(sequence_time>=25){
                         next_sequence_block();
@@ -2280,7 +2372,12 @@ namespace th105 {
                             next_sequence_block();
                             return;
                         }
-                        if(sequence_time==10)emit_effect(62,static_cast<float>(position_x-static_cast<float>(23*signed_facing())),static_cast<float>(position_y+(95.0)),static_cast<unsigned char>(facing),1);
+                        if (sequence_time == 10)
+                            emit_effect(62,
+                                        static_cast<float>(
+                                            position_x - static_cast<float>(23 * signed_facing())),
+                                        static_cast<float>(position_y + (95.0)),
+                                        static_cast<unsigned char>(facing), 1);
                     }
                     if(sequence_time>=25){
                         next_sequence_block();
@@ -2330,7 +2427,12 @@ namespace th105 {
                             next_sequence_block();
                             return;
                         }
-                        if(sequence_time==10)emit_effect(62,static_cast<float>(position_x-static_cast<float>(23*signed_facing())),static_cast<float>(position_y+(107.0)),static_cast<unsigned char>(facing),1);
+                        if (sequence_time == 10)
+                            emit_effect(62,
+                                        static_cast<float>(
+                                            position_x - static_cast<float>(23 * signed_facing())),
+                                        static_cast<float>(position_y + (107.0)),
+                                        static_cast<unsigned char>(facing), 1);
                     }
                     if(sequence_time>=25){
                         next_sequence_block();
@@ -2380,7 +2482,12 @@ namespace th105 {
                             next_sequence_block();
                             return;
                         }
-                        if(sequence_time==10)emit_effect(62,static_cast<float>(position_x-static_cast<float>(23*signed_facing())),static_cast<float>(position_y+(107.0)),static_cast<unsigned char>(facing),1);
+                        if (sequence_time == 10)
+                            emit_effect(62,
+                                        static_cast<float>(
+                                            position_x - static_cast<float>(23 * signed_facing())),
+                                        static_cast<float>(position_y + (107.0)),
+                                        static_cast<unsigned char>(facing), 1);
                     }
                     if(sequence_time>=25){
                         next_sequence_block();
@@ -2425,8 +2532,18 @@ namespace th105 {
                     // Native 4AD134..4AD1D7 captures direction/Y before either request.
                     int direction=static_cast<unsigned char>(facing);
                     double y=position_y+(85.0);
-                    if(work_short_4==1)                 spawn_owned_object_via_manager(826,static_cast<float>((44)*static_cast<signed char>(direction)+position_x),y,direction,1,reinterpret_cast<const unsigned *>(p),3);
-                    else                 spawn_owned_object_via_manager(826,static_cast<float>((44)*static_cast<signed char>(direction)+position_x),y,direction,1,reinterpret_cast<const unsigned *>(p),3);
+                    if (work_short_4 == 1)
+                        spawn_owned_object_via_manager(
+                            826,
+                            static_cast<float>((44) * static_cast<signed char>(direction) +
+                                               position_x),
+                            y, direction, 1, reinterpret_cast<const unsigned *>(p), 3);
+                    else
+                        spawn_owned_object_via_manager(
+                            826,
+                            static_cast<float>((44) * static_cast<signed char>(direction) +
+                                               position_x),
+                            y, direction, 1, reinterpret_cast<const unsigned *>(p), 3);
                 }
                 if(advance_frame_and_dispatch())set_action(0);
                 if(entry(1)){
@@ -2461,8 +2578,18 @@ namespace th105 {
                     // Native 4AD134..4AD1D7 captures direction/Y before either request.
                     int direction=static_cast<unsigned char>(facing);
                     double y=position_y+(85.0);
-                    if(work_short_4==1)                 spawn_owned_object_via_manager(826,static_cast<float>((44)*static_cast<signed char>(direction)+position_x),y,direction,1,reinterpret_cast<const unsigned *>(p),3);
-                    else                 spawn_owned_object_via_manager(826,static_cast<float>((44)*static_cast<signed char>(direction)+position_x),y,direction,1,reinterpret_cast<const unsigned *>(p),3);
+                    if (work_short_4 == 1)
+                        spawn_owned_object_via_manager(
+                            826,
+                            static_cast<float>((44) * static_cast<signed char>(direction) +
+                                               position_x),
+                            y, direction, 1, reinterpret_cast<const unsigned *>(p), 3);
+                    else
+                        spawn_owned_object_via_manager(
+                            826,
+                            static_cast<float>((44) * static_cast<signed char>(direction) +
+                                               position_x),
+                            y, direction, 1, reinterpret_cast<const unsigned *>(p), 3);
                 }
                 if(advance_frame_and_dispatch())set_action(0);
                 if(entry(1)){
@@ -2506,8 +2633,18 @@ namespace th105 {
                     // Native 4AD134..4AD1D7 captures direction/Y before either request.
                     int direction=static_cast<unsigned char>(facing);
                     double y=position_y+(104.0);
-                    if(work_short_4==1)                 spawn_owned_object_via_manager(826,static_cast<float>((48)*static_cast<signed char>(direction)+position_x),y,direction,1,reinterpret_cast<const unsigned *>(p),3);
-                    else                 spawn_owned_object_via_manager(826,static_cast<float>((48)*static_cast<signed char>(direction)+position_x),y,direction,1,reinterpret_cast<const unsigned *>(p),3);
+                    if (work_short_4 == 1)
+                        spawn_owned_object_via_manager(
+                            826,
+                            static_cast<float>((48) * static_cast<signed char>(direction) +
+                                               position_x),
+                            y, direction, 1, reinterpret_cast<const unsigned *>(p), 3);
+                    else
+                        spawn_owned_object_via_manager(
+                            826,
+                            static_cast<float>((48) * static_cast<signed char>(direction) +
+                                               position_x),
+                            y, direction, 1, reinterpret_cast<const unsigned *>(p), 3);
                 }
                 if(advance_frame_and_dispatch())set_action(0);
                 if(entry(1)){
@@ -2556,8 +2693,18 @@ namespace th105 {
                     // Native 4AD134..4AD1D7 captures direction/Y before either request.
                     int direction=static_cast<unsigned char>(facing);
                     double y=position_y+(104.0);
-                    if(work_short_4==1)                 spawn_owned_object_via_manager(826,static_cast<float>((48)*static_cast<signed char>(direction)+position_x),y,direction,1,reinterpret_cast<const unsigned *>(p),3);
-                    else                 spawn_owned_object_via_manager(826,static_cast<float>((48)*static_cast<signed char>(direction)+position_x),y,direction,1,reinterpret_cast<const unsigned *>(p),3);
+                    if (work_short_4 == 1)
+                        spawn_owned_object_via_manager(
+                            826,
+                            static_cast<float>((48) * static_cast<signed char>(direction) +
+                                               position_x),
+                            y, direction, 1, reinterpret_cast<const unsigned *>(p), 3);
+                    else
+                        spawn_owned_object_via_manager(
+                            826,
+                            static_cast<float>((48) * static_cast<signed char>(direction) +
+                                               position_x),
+                            y, direction, 1, reinterpret_cast<const unsigned *>(p), 3);
                 }
                 if(advance_frame_and_dispatch())set_action(0);
                 if(entry(1)){
@@ -2888,11 +3035,21 @@ namespace th105 {
                 p[0]=static_cast<float>(-20-work_short_2);
                 p[1]=static_cast<float>(static_cast<short>(static_cast<short>(mt19937_next_u32()%5u)+10));
                 p[2]=0.0f;
-                spawn_owned_object_via_manager(807,static_cast<float>((work_short_0+1)*signed_facing()*20+static_cast<double>(position_x)),position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
+                spawn_owned_object_via_manager(
+                    807,
+                    static_cast<float>((work_short_0 + 1) * signed_facing() * 20 +
+                                       static_cast<double>(position_x)),
+                    position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(p), 3);
                 p[0]=static_cast<float>(mt19937_next_u32()%360u);
                 p[1]=0.0f;
                 p[2]=1.0f;
-                spawn_owned_object_via_manager(801,static_cast<float>((work_short_0+1)*signed_facing()*20+static_cast<double>(position_x)),position_y,static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
+                spawn_owned_object_via_manager(
+                    801,
+                    static_cast<float>((work_short_0 + 1) * signed_facing() * 20 +
+                                       static_cast<double>(position_x)),
+                    position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(p), 3);
                 if(work_short_0==1){
                     dispatch_character_wave_handle(0);
                     consume_spirit(200,120);
@@ -2910,7 +3067,11 @@ namespace th105 {
                     next_sequence_block();
                     return;
                 }
-                if(sequence_time%10==0)emit_effect(127,static_cast<float>(position_x-static_cast<float>(100*signed_facing())),position_y,static_cast<unsigned char>(facing),-1);
+                if (sequence_time % 10 == 0)
+                    emit_effect(
+                        127,
+                        static_cast<float>(position_x - static_cast<float>(100 * signed_facing())),
+                        position_y, static_cast<unsigned char>(facing), -1);
             }
             if(advance_frame_and_dispatch())set_action(0);
             if(!sequence_index && frame_index==2 && !frame_timer)spell_flash(-23,94.0,3);
@@ -2935,7 +3096,11 @@ namespace th105 {
                     next_sequence_block();
                     return;
                 }
-                if(sequence_time%10==0)emit_effect(127,static_cast<float>(position_x-static_cast<float>(100*signed_facing())),position_y,static_cast<unsigned char>(facing),-1);
+                if (sequence_time % 10 == 0)
+                    emit_effect(
+                        127,
+                        static_cast<float>(position_x - static_cast<float>(100 * signed_facing())),
+                        position_y, static_cast<unsigned char>(facing), -1);
             }
             if(advance_frame_and_dispatch())set_action(0);
             if(!sequence_index && frame_index==2 && !frame_timer)spell_flash(-23,94.0,3);
@@ -2962,7 +3127,10 @@ namespace th105 {
                         0.0f,0.0f,5.0f
                     };
                     spawn_offset(852,25,150.0,p,3);
-                    emit_effect(127,static_cast<float>(position_x-static_cast<float>(100*signed_facing())),position_y,static_cast<unsigned char>(facing),-1);
+                    emit_effect(
+                        127,
+                        static_cast<float>(position_x - static_cast<float>(100 * signed_facing())),
+                        position_y, static_cast<unsigned char>(facing), -1);
                 }
                 if(sequence_time>120){
                     next_sequence_block();
@@ -2995,8 +3163,10 @@ namespace th105 {
                     };
                     spawn_offset(853,30,53.0,p,3);
                 }
-                if(signed_facing()*input_horizontal>0 || input_vertical<0)work_float_0=static_cast<float>(work_float_0-static_cast<double>(0.2f));
-                if(signed_facing()*input_horizontal<0 || input_vertical>0)work_float_0=static_cast<float>(work_float_0+static_cast<double>(0.2f));
+                if (signed_facing() * input_horizontal > 0 || input_vertical < 0)
+                    work_float_0 = static_cast<float>(work_float_0 - static_cast<double>(0.2f));
+                if (signed_facing() * input_horizontal < 0 || input_vertical > 0)
+                    work_float_0 = static_cast<float>(work_float_0 + static_cast<double>(0.2f));
                 velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-work_float_0))*3.0);
                 velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-work_float_0))*3.0);
                 if(sequence_time>120){
@@ -3072,7 +3242,12 @@ namespace th105 {
                 dispatch_character_wave_handle(14);
             }
             if(sequence_index==1){
-                if((classify_fighter_x_boundary()!=0 && attack_state.collision_result!=th105::CollisionHitConfirm && ((facing==1 && position_x>640.0f) || (facing==-1 && position_x<640.0f))) || (!attack_state.remaining_hits && attack_state.collision_result==th105::CollisionGuardContact)){
+                if ((classify_fighter_x_boundary() != 0 &&
+                     attack_state.collision_result != th105::CollisionHitConfirm &&
+                     ((facing == 1 && position_x > 640.0f) ||
+                      (facing == -1 && position_x < 640.0f))) ||
+                    (!attack_state.remaining_hits &&
+                     attack_state.collision_result == th105::CollisionGuardContact)) {
                     next_sequence_block();
                     velocity_x=-2.5f;
                     velocity_y=15.0f;
@@ -3082,7 +3257,10 @@ namespace th105 {
                 p[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%60u)-30.0);
                 p[1]=static_cast<float>(mt19937_next_u32()%10u+15u);
                 p[2]=2.0f;
-                spawn_owned_object_via_manager(810,static_cast<float>(position_x-static_cast<float>(90*signed_facing())),static_cast<float>(position_y+95.0),static_cast<unsigned char>(-facing),1,reinterpret_cast<const unsigned *>(p),3);
+                spawn_owned_object_via_manager(
+                    810, static_cast<float>(position_x - static_cast<float>(90 * signed_facing())),
+                    static_cast<float>(position_y + 95.0), static_cast<unsigned char>(-facing), 1,
+                    reinterpret_cast<const unsigned *>(p), 3);
             }
             if(sequence_index==2 || sequence_index==3){
                 velocity_y-=acceleration_y;
@@ -3099,7 +3277,9 @@ namespace th105 {
                 dispatch_indexed_event_member(23);
                 dispatch_indexed_sequence_window(0,2,60);
                 advance_secondary_event_effect_cycle();
-                emit_effect(115,static_cast<float>(position_x-0.0),static_cast<float>(position_y+70.0),static_cast<unsigned char>(facing),1);
+                emit_effect(115, static_cast<float>(position_x - 0.0),
+                            static_cast<float>(position_y + 70.0),
+                            static_cast<unsigned char>(facing), 1);
             }
             if(entry(1)){
                 attack_state.remaining_hits=20;
@@ -3109,7 +3289,8 @@ namespace th105 {
                     0.0f,0.0f,0.0f
                 };
                 spawn_offset(857,0,0.0,p,3);
-                if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))emit_effect(127,position_x,0.0f,static_cast<unsigned char>(facing),1);
+                if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))
+                    emit_effect(127, position_x, 0.0f, static_cast<unsigned char>(facing), 1);
             }
             if(sequence_index==1 && !frame_timer){
                 if(attack_state.collision_result!=0){
@@ -3157,7 +3338,9 @@ namespace th105 {
                 dispatch_indexed_event_member(23);
                 dispatch_indexed_sequence_window(0,3,60);
                 advance_secondary_event_effect_cycle();
-                emit_effect(115,static_cast<float>(66*signed_facing()+static_cast<double>(position_x)),static_cast<float>(position_y+81.0),static_cast<unsigned char>(facing),1);
+                emit_effect(
+                    115, static_cast<float>(66 * signed_facing() + static_cast<double>(position_x)),
+                    static_cast<float>(position_y + 81.0), static_cast<unsigned char>(facing), 1);
             }
             if(entry(1)){
                 float p[3]={
@@ -3208,7 +3391,9 @@ namespace th105 {
                 dispatch_indexed_event_member(23);
                 dispatch_indexed_sequence_window(0,5,60);
                 advance_secondary_event_effect_cycle();
-                emit_effect(115,static_cast<float>(66*signed_facing()+static_cast<double>(position_x)),static_cast<float>(position_y+81.0),static_cast<unsigned char>(facing),1);
+                emit_effect(
+                    115, static_cast<float>(66 * signed_facing() + static_cast<double>(position_x)),
+                    static_cast<float>(position_y + 81.0), static_cast<unsigned char>(facing), 1);
                 velocity_x=-30.0f;
             }
             return;
@@ -3311,7 +3496,10 @@ namespace th105 {
                 velocity_y=10.0f;
                 acceleration_y=0.5f;
                 spawn_offset(860,73,95.0,p,4);
-                emit_effect(127,static_cast<float>(200*signed_facing()+static_cast<double>(position_x)),position_y,static_cast<unsigned char>(facing),-1);
+                emit_effect(
+                    127,
+                    static_cast<float>(200 * signed_facing() + static_cast<double>(position_x)),
+                    position_y, static_cast<unsigned char>(facing), -1);
             }
             return;
         case 610:
@@ -3336,7 +3524,9 @@ namespace th105 {
             if(!sequence_index && frame_index==2 && !frame_timer){
                 pending_time_stop=40;
                 dispatch_indexed_event_member(23);
-                emit_effect(115,static_cast<float>(position_x-20*signed_facing()),static_cast<float>(position_y+80.0),static_cast<unsigned char>(facing),1);
+                emit_effect(115, static_cast<float>(position_x - 20 * signed_facing()),
+                            static_cast<float>(position_y + 80.0),
+                            static_cast<unsigned char>(facing), 1);
                 dispatch_indexed_sequence_window(0,1,60);
             }
             if(entry(6))spell_flash(-25,106.0,4);
@@ -3366,7 +3556,9 @@ namespace th105 {
                 if(!sequence_index && frame_index==3 && !frame_timer){
                     pending_time_stop=40;
                     dispatch_indexed_event_member(23);
-                    emit_effect(115,static_cast<float>(position_x-22*signed_facing()),static_cast<float>(position_y+104.0),static_cast<unsigned char>(facing),1);
+                    emit_effect(115, static_cast<float>(position_x - 22 * signed_facing()),
+                                static_cast<float>(position_y + 104.0),
+                                static_cast<unsigned char>(facing), 1);
                     dispatch_indexed_sequence_window(0,1,60);
                 }
             }
@@ -3421,15 +3613,24 @@ namespace th105 {
                         p[0]=static_cast<float>(90.0*n);
                         p[1]=0.0f;
                         p[2]=static_cast<float>(n+0.0);
-                        spawn_owned_object_via_manager(ORBITER_OBJECT,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),-1,reinterpret_cast<const unsigned *>(p),3);
+                        spawn_owned_object_via_manager(ORBITER_OBJECT, position_x,
+                                                       static_cast<float>(position_y + 100.0),
+                                                       static_cast<unsigned char>(facing), -1,
+                                                       reinterpret_cast<const unsigned *>(p), 3);
                         n=static_cast<float>(n+1.0);
                     }
                     while(n<4.0f);
                     for(int angle=0;angle<360;angle+=45){
-                        p[0]=static_cast<float>(static_cast<double>(angle)+30.0+static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))));
+                        p[0] = static_cast<float>(
+                            static_cast<double>(angle) + 30.0 +
+                            static_cast<double>(static_cast<float>(
+                                static_cast<unsigned>(selector_random_roll(40)))));
                         p[1]=13.0f;
                         p[2]=2.0f;
-                        if(p[0]>=0.0f && p[0]<=180.0f)spawn_owned_object_via_manager(848,position_x,position_y,facing,1,reinterpret_cast<const unsigned *>(p),3);
+                        if (p[0] >= 0.0f && p[0] <= 180.0f)
+                            spawn_owned_object_via_manager(848, position_x, position_y, facing, 1,
+                                                           reinterpret_cast<const unsigned *>(p),
+                                                           3);
                         else spawn_owned_object_via_manager(848,position_x,position_y,facing,-1,reinterpret_cast<const unsigned *>(p),3);
                     }
                 }
@@ -3439,7 +3640,9 @@ namespace th105 {
         case 619:
             resolve_stage_surface_landing_transition();
             publish_texture_state(5,2);
-            if((sequence_index==1 && sequence_time>=45) || (sequence_index==4 && sequence_time>=90) || (sequence_index==5 && sequence_time>=40)){
+            if ((sequence_index == 1 && sequence_time >= 45) ||
+                (sequence_index == 4 && sequence_time >= 90) ||
+                (sequence_index == 5 && sequence_time >= 40)) {
                 next_sequence_block();
                 return;
             }
@@ -3582,9 +3785,19 @@ namespace th105 {
                 }
             }
             if(entry(2)){
-                if(position_x<640.0f)work_float_4=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(360))))+700.0);
-                else work_float_4=static_cast<float>(580.0-static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(360)))));
-                work_float_3=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(260))))+60.0);
+                if (position_x < 640.0f)
+                    work_float_4 =
+                        static_cast<float>(static_cast<double>(static_cast<float>(
+                                               static_cast<unsigned>(selector_random_roll(360)))) +
+                                           700.0);
+                else
+                    work_float_4 = static_cast<float>(
+                        580.0 - static_cast<double>(static_cast<float>(
+                                    static_cast<unsigned>(selector_random_roll(360)))));
+                work_float_3 =
+                    static_cast<float>(static_cast<double>(static_cast<float>(
+                                           static_cast<unsigned>(selector_random_roll(260)))) +
+                                       60.0);
                 if(position_x>work_float_4)facing=-1;
                 else facing=1;
             }
@@ -3730,7 +3943,9 @@ namespace th105 {
                     return;
                 }
                 outgoing_push_x=-work_float_0;
-                if((peer()->position_x>position_x && peer()->facing==1) || (peer()->position_x<position_x && peer()->facing==-1))outgoing_push_x=work_float_0;
+                if ((peer()->position_x > position_x && peer()->facing == 1) ||
+                    (peer()->position_x < position_x && peer()->facing == -1))
+                    outgoing_push_x = work_float_0;
                 if(advance_frame_and_dispatch())set_action(700);
                 if(entry(1))spawn_offset(990,-80,130.0,0,0);
             }
@@ -3799,7 +4014,9 @@ namespace th105 {
                     return;
                 }
                 outgoing_push_x=-work_float_0;
-                if((peer()->position_x>position_x && peer()->facing==1) || (peer()->position_x<position_x && peer()->facing==-1))outgoing_push_x=work_float_0;
+                if ((peer()->position_x > position_x && peer()->facing == 1) ||
+                    (peer()->position_x < position_x && peer()->facing == -1))
+                    outgoing_push_x = work_float_0;
                 if(advance_frame_and_dispatch())set_action(700);
                 if(entry(1))spawn_offset(990,-80,130.0,0,0);
             }

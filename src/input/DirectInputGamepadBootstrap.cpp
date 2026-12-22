@@ -28,8 +28,13 @@ int __stdcall enumerate_gamepad_device(const EnumDeviceInstance *instance,void *
  void *empty=0;
  g_direct_input_backend.gamepad_devices.push_back(empty);
  // CreateDevice receives the checked iterator's slot directly.
- if(static_cast<EnumDirectInput *>(g_direct_input_backend.direct_input)->vtable->create_device(static_cast<EnumDirectInput *>(g_direct_input_backend.direct_input),instance->instance_guid,&*(g_direct_input_backend.gamepad_devices.end() - 1),0)<0){
-  g_direct_input_backend.gamepad_devices.pop_back();return 0;
+ if (static_cast<EnumDirectInput *>(g_direct_input_backend.direct_input)
+         ->vtable->create_device(
+             static_cast<EnumDirectInput *>(g_direct_input_backend.direct_input),
+             instance->instance_guid, &*(g_direct_input_backend.gamepad_devices.end() - 1),
+             0) < 0) {
+     g_direct_input_backend.gamepad_devices.pop_back();
+     return 0;
  }
  EnumGamepadDevice *device=static_cast<EnumGamepadDevice *>(g_direct_input_backend.gamepad_devices.back());
  device->vtable->set_format(device,&c_dfDIJoystick);

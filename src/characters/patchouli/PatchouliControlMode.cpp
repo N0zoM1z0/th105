@@ -56,8 +56,10 @@ void Patchouli::update_control_mode()
                     for (float n=0.0f;n<12.0f;n+=1.0) {
                         params[0]=static_cast<float>(n*30.0+phase);
                         params[1]=6.0f; params[2]=3.0f;
-                        spawn_owned_object_via_manager(910,position_x,
-                            static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
+                        spawn_owned_object_via_manager(
+                            910, position_x, static_cast<float>(position_y + 100.0),
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(params), 3);
                     }
                     break;
                 case 2:
@@ -65,8 +67,10 @@ void Patchouli::update_control_mode()
                     for (float n=0.0f;n<9.0f;n+=1.0) {
                         params[0]=static_cast<float>(n*40.0+phase);
                         params[1]=6.0f; params[2]=3.0f;
-                        spawn_owned_object_via_manager(910,position_x,
-                            static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
+                        spawn_owned_object_via_manager(
+                            910, position_x, static_cast<float>(position_y + 100.0),
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(params), 3);
                     }
                     break;
                 case 1:
@@ -74,8 +78,10 @@ void Patchouli::update_control_mode()
                     for (float n=0.0f;n<8.0f;n+=1.0) {
                         params[0]=static_cast<float>(n*45.0+phase);
                         params[1]=6.0f; params[2]=3.0f;
-                        spawn_owned_object_via_manager(910,position_x,
-                            static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
+                        spawn_owned_object_via_manager(
+                            910, position_x, static_cast<float>(position_y + 100.0),
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(params), 3);
                     }
                     break;
                 case 0:
@@ -83,8 +89,10 @@ void Patchouli::update_control_mode()
                     for (float n=0.0f;n<6.0f;n+=1.0) {
                         params[0]=static_cast<float>(n*60.0+phase);
                         params[1]=6.0f; params[2]=3.0f;
-                        spawn_owned_object_via_manager(910,position_x,
-                            static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
+                        spawn_owned_object_via_manager(
+                            910, position_x, static_cast<float>(position_y + 100.0),
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(params), 3);
                     }
                     break;
                 }
@@ -132,7 +140,9 @@ void Patchouli::update_control_mode()
                         if (n==selected) params[3]=1.0f;
                         float const x=static_cast<float>(lookup_orientation_cosine_quantized_abs(-params[0])*params[1]+work_float_0);
                         float const y=static_cast<float>(lookup_orientation_sine_quantized_abs(-params[0])*params[1]+work_float_1);
-                        spawn_owned_object_via_manager(920,x,y,static_cast<unsigned char>(facing),-1,reinterpret_cast<const unsigned *>(params),4);
+                        spawn_owned_object_via_manager(
+                            920, x, y, static_cast<unsigned char>(facing), -1,
+                            reinterpret_cast<const unsigned *>(params), 4);
                         if (story_lattice_ring>=1) {
                             for (float j=0.0f;j<static_cast<float>(story_lattice_ring);j+=1.0) {
                                 float child[4];

@@ -760,8 +760,16 @@ void AyaObject::update_action()
         if (sequence_index == 3) {
             velocity_x = static_cast<float>(velocity_x - 0.5);
             if (velocity_x < 10.0f) velocity_x = 10.0f;
-            if (attack_state.collision_result == th105::CollisionClashOverpowered || position_x > 1480.0f || position_x < -200.0f || emit_repeated_effects_for_owner_state(0, 2, 5)) { retire(); return; }
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 20) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+                position_x > 1480.0f || position_x < -200.0f ||
+                emit_repeated_effects_for_owner_state(0, 2, 5)) {
+                retire();
+                return;
+            }
+            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 20) {
+                ++attack_state.remaining_hits;
+                attack_state.collision_result = 0;
+            }
             double object_y;
             if (attack_state.collision_result
                 || sequence_time >= 90
@@ -1216,7 +1224,10 @@ void AyaObject::update_action()
             color_alpha = static_cast<unsigned char>(current_alpha - 15);
         }
         if (sequence_index == 4) {
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 20) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 20) {
+                ++attack_state.remaining_hits;
+                attack_state.collision_result = 0;
+            }
             count_recoverable_clash(3);
             double object_y;
             if (sequence_time > 60
@@ -1238,7 +1249,10 @@ void AyaObject::update_action()
             position_y += velocity_y;
         }
         if (sequence_index == 6) {
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 5) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 5) {
+                ++attack_state.remaining_hits;
+                attack_state.collision_result = 0;
+            }
             double object_y;
             if (sequence_time > 60
                 || attack_state.collision_result
@@ -1571,13 +1585,57 @@ void AyaObject::update_action()
             if (((position_x >= 1280.0f && facing == 1) || (position_x <= 0.0f && facing == -1)) && !work_short_0) {
             switch (g_battle_difficulty) {
             case 3: {
-                float i = 0.0f; do { payload[0] = static_cast<float>(i * 20.0f + 120.0f); payload[1] = 6.0f; payload[2] = 3.0f; spawn_unparented_related_object(900, position_x, static_cast<float>(position_y + 100.0), facing, 1, reinterpret_cast<const unsigned *>(payload), 3); i += 1.0f; } while (i < 6.0f); break; }
+                float i = 0.0f;
+                do {
+                    payload[0] = static_cast<float>(i * 20.0f + 120.0f);
+                    payload[1] = 6.0f;
+                    payload[2] = 3.0f;
+                    spawn_unparented_related_object(
+                        900, position_x, static_cast<float>(position_y + 100.0), facing, 1,
+                        reinterpret_cast<const unsigned *>(payload), 3);
+                    i += 1.0f;
+                } while (i < 6.0f);
+                break;
+            }
             case 2: {
-                float i = 0.0f; do { payload[0] = static_cast<float>(i * 20.0f + 140.0f); payload[1] = 6.0f; payload[2] = 3.0f; spawn_unparented_related_object(900, position_x, static_cast<float>(position_y + 100.0), facing, 1, reinterpret_cast<const unsigned *>(payload), 3); i += 1.0f; } while (i < 5.0f); break; }
+                float i = 0.0f;
+                do {
+                    payload[0] = static_cast<float>(i * 20.0f + 140.0f);
+                    payload[1] = 6.0f;
+                    payload[2] = 3.0f;
+                    spawn_unparented_related_object(
+                        900, position_x, static_cast<float>(position_y + 100.0), facing, 1,
+                        reinterpret_cast<const unsigned *>(payload), 3);
+                    i += 1.0f;
+                } while (i < 5.0f);
+                break;
+            }
             case 1: {
-                float i = 0.0f; do { payload[0] = static_cast<float>(i * 20.0f + 150.0f); payload[1] = 6.0f; payload[2] = 3.0f; spawn_unparented_related_object(900, position_x, static_cast<float>(position_y + 100.0), facing, 1, reinterpret_cast<const unsigned *>(payload), 3); i += 1.0f; } while (i < 4.0f); break; }
+                float i = 0.0f;
+                do {
+                    payload[0] = static_cast<float>(i * 20.0f + 150.0f);
+                    payload[1] = 6.0f;
+                    payload[2] = 3.0f;
+                    spawn_unparented_related_object(
+                        900, position_x, static_cast<float>(position_y + 100.0), facing, 1,
+                        reinterpret_cast<const unsigned *>(payload), 3);
+                    i += 1.0f;
+                } while (i < 4.0f);
+                break;
+            }
             case 0: {
-                float i = 0.0f; do { payload[0] = static_cast<float>(i * 20.0f + 170.0f); payload[1] = 6.0f; payload[2] = 3.0f; spawn_unparented_related_object(900, position_x, static_cast<float>(position_y + 100.0), facing, 1, reinterpret_cast<const unsigned *>(payload), 3); i += 1.0f; } while (i < 2.0f); break; }
+                float i = 0.0f;
+                do {
+                    payload[0] = static_cast<float>(i * 20.0f + 170.0f);
+                    payload[1] = 6.0f;
+                    payload[2] = 3.0f;
+                    spawn_unparented_related_object(
+                        900, position_x, static_cast<float>(position_y + 100.0), facing, 1,
+                        reinterpret_cast<const unsigned *>(payload), 3);
+                    i += 1.0f;
+                } while (i < 2.0f);
+                break;
+            }
             default: break;
             }
                 if (owner_character->sequence_index == 1)
@@ -1607,7 +1665,10 @@ aya900_advance:
             return;
         case 3:
             count_recoverable_clash(2);
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 5) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 5) {
+                ++attack_state.remaining_hits;
+                attack_state.collision_result = 0;
+            }
             if (attack_state.collision_result || owner_character->attack_state.health <= 0) { next_sequence_block(); return; }
             if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f || position_y < -160.0f) { retire(); return; }
             set_velocity_polar(spawn_params[0], spawn_params[1]);
@@ -1649,7 +1710,10 @@ aya900_advance:
             spawn_params[0] = static_cast<float>(work_float_0 + work_float_1 - 90.0);
             work_float_1 = static_cast<float>(work_float_1 - 2.0);
             if (work_float_1 < 0.0f) work_float_1 = 0.0f;
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 5) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 5) {
+                ++attack_state.remaining_hits;
+                attack_state.collision_result = 0;
+            }
             count_recoverable_clash(5);
             if (attack_state.collision_result || owner_character->attack_state.health <= 0) { next_sequence_block(); return; }
             spawn_params[1] = static_cast<float>(spawn_params[1] - 0.5);
@@ -1680,7 +1744,10 @@ aya900_advance:
                 payload[0] = spawn_params[0]; payload[1] = 0.0f; payload[2] = 1.0f;
                 spawn_unparented_related_object(901, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 20) { ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 20) {
+                ++attack_state.remaining_hits;
+                attack_state.collision_result = 0;
+            }
             count_recoverable_clash(5);
             if (attack_state.collision_result || owner_character->attack_state.health <= 0) { next_sequence_block(); return; }
             spawn_params[1] = static_cast<float>(spawn_params[1] - 0.5);
@@ -1713,14 +1780,19 @@ aya900_advance:
                 if (payload[0] >= 0.0f && payload[0] <= 180.0f)
                     spawn_unparented_related_object(821, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
                 else
-                    spawn_unparented_related_object(821, position_x, position_y, facing, -1, reinterpret_cast<const unsigned *>(payload), 3);
+                    spawn_unparented_related_object(821, position_x, position_y, facing, -1,
+                                                    reinterpret_cast<const unsigned *>(payload), 3);
             }
         } else {
             velocity_x = static_cast<float>(velocity_x - 0.2f);
             if (velocity_x < 0.0f) velocity_x = 0.0f;
         }
         if (sequence_index == 1) {
-            if (attack_state.collision_result == th105::CollisionGrazed) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed) {
+                ++graze_count;
+                ++attack_state.remaining_hits;
+                attack_state.collision_result = 0;
+            }
             if (attack_state.collision_result && ++work_short_0 >= 6) {
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
@@ -1728,14 +1800,20 @@ aya900_advance:
             }
             switch (g_battle_difficulty) {
             case 3:
-                if (sequence_time > 600 || owner_character->attack_state.health <= 0) { attack_state.remaining_hits = 0; next_sequence_block(); }
+                if (sequence_time > 600 || owner_character->attack_state.health <= 0) {
+                    attack_state.remaining_hits = 0;
+                    next_sequence_block();
+                }
                 break;
             case 2:
                 if (sequence_time <= 500 && owner_character->attack_state.health > 0) break;
                 attack_state.remaining_hits = 0; next_sequence_block();
                 break;
             case 1:
-                if (sequence_time > 320 || owner_character->attack_state.health <= 0) { attack_state.remaining_hits = 0; next_sequence_block(); }
+                if (sequence_time > 320 || owner_character->attack_state.health <= 0) {
+                    attack_state.remaining_hits = 0;
+                    next_sequence_block();
+                }
                 break;
             case 0:
                 if (sequence_time <= 180 && owner_character->attack_state.health > 0) break;
@@ -1760,7 +1838,11 @@ aya900_advance:
             break;
         case 1:
             if (owner_character->attack_state.health <= 0) { retire(); return; }
-            if (attack_state.collision_result == th105::CollisionGrazed) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed) {
+                ++graze_count;
+                ++attack_state.remaining_hits;
+                attack_state.collision_result = 0;
+            }
             set_velocity_polar(spawn_params[0], spawn_params[1]);
             position_x +=
                 static_cast<float>(facing) * velocity_x;
@@ -1769,7 +1851,11 @@ aya900_advance:
             break;
         case 2: {
             if (owner_character->attack_state.health <= 0) { retire(); return; }
-            if (attack_state.collision_result == th105::CollisionGrazed) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed) {
+                ++graze_count;
+                ++attack_state.remaining_hits;
+                attack_state.collision_result = 0;
+            }
             set_velocity_polar(spawn_params[0], spawn_params[1]);
             position_x +=
                 static_cast<float>(facing) * velocity_x;
@@ -1793,7 +1879,11 @@ aya900_advance:
         }
         case 3: {
             if (owner_character->attack_state.health <= 0) { retire(); return; }
-            if (attack_state.collision_result == th105::CollisionGrazed) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed) {
+                ++graze_count;
+                ++attack_state.remaining_hits;
+                attack_state.collision_result = 0;
+            }
             set_velocity_polar(spawn_params[0], spawn_params[1]);
             position_x +=
                 static_cast<float>(facing) * velocity_x;
@@ -1845,7 +1935,11 @@ aya900_advance:
         }
         case 6:
             if (owner_character->attack_state.health <= 0) { retire(); return; }
-            if (attack_state.collision_result == th105::CollisionGrazed) { ++graze_count; ++attack_state.remaining_hits; attack_state.collision_result = 0; }
+            if (attack_state.collision_result == th105::CollisionGrazed) {
+                ++graze_count;
+                ++attack_state.remaining_hits;
+                attack_state.collision_result = 0;
+            }
             set_velocity_polar(spawn_params[0], spawn_params[1]);
             position_x +=
                 static_cast<float>(facing) * velocity_x;
@@ -1876,10 +1970,18 @@ aya900_advance:
                 static_cast<float>(facing) * velocity_x;
             position_y += velocity_y;
             if (!(sequence_time % 3)) {
-                payload[0] = static_cast<float>(-70.0f - static_cast<unsigned>(selector_random_roll(40))); payload[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(60)) * 0.1f + 4.0); payload[2] = 7.0f;
+                payload[0] =
+                    static_cast<float>(-70.0f - static_cast<unsigned>(selector_random_roll(40)));
+                payload[1] = static_cast<float>(
+                    static_cast<unsigned>(selector_random_roll(60)) * 0.1f + 4.0);
+                payload[2] = 7.0f;
                 spawn_unparented_related_object(903, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
-            if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f || position_y < -160.0f || sequence_time >= 60) { retire(); return; }
+            if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
+                position_y < -160.0f || sequence_time >= 60) {
+                retire();
+                return;
+            }
             break;
         default:
             break;

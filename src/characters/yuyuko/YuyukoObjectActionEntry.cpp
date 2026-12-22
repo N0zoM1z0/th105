@@ -10,10 +10,20 @@ namespace th105 {
 
 #define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
 #define MOVE() set_velocity_polar(spawn_params[0], spawn_params[1])
-#define SPAWN(a, l, c) spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
-#define UNSPAWN(a, l, c) spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
-#define SCALE(n, factor, base) scale_y = scale_x = static_cast<float>(random_float(n) * static_cast<double>(factor) + static_cast<double>(base))
-#define ROUND_SCALE(n, factor, base) { float const product = random_float(n) * static_cast<double>(factor); scale_y = scale_x = static_cast<float>(product + static_cast<double>(base)); }
+#define SPAWN(a, l, c)                                                                           \
+    spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+                                  l, reinterpret_cast<const unsigned *>(payload), c)
+#define UNSPAWN(a, l, c)                                                                           \
+    spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+                                    l, reinterpret_cast<const unsigned *>(payload), c)
+#define SCALE(n, factor, base)                                                             \
+    scale_y = scale_x = static_cast<float>(random_float(n) * static_cast<double>(factor) + \
+                                           static_cast<double>(base))
+#define ROUND_SCALE(n, factor, base)                                                 \
+    {                                                                                \
+        float const product = random_float(n) * static_cast<double>(factor);         \
+        scale_y = scale_x = static_cast<float>(product + static_cast<double>(base)); \
+    }
 #define JITTER() { float const product = random_float(100) * static_cast<double>(0.1f); work_float_0 = product - 5.0; }
 
 __forceinline static float random_float(int n) {
@@ -515,7 +525,8 @@ void YuyukoObject::finalize_action() {
         if (sequence_index == 12) {
             MOVE();
             for (float n = 0; n < 6; n += 1.0) {
-                payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(20))) + static_cast<double>(spawn_params[0]) - 10.0;
+                payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(20))) +
+                             static_cast<double>(spawn_params[0]) - 10.0;
                 payload[1] = random_float(20) + 10.0;
                 payload[2] = 0;
                 UNSPAWN(857, -1, 3);
@@ -542,7 +553,10 @@ void YuyukoObject::finalize_action() {
             work_float_0 = position_x;
             work_float_1 = position_y;
             attack_state.remaining_hits = 1;
-            position_x = lookup_orientation_cosine_quantized_abs(spawn_params[0] + work_short_4 * 4) * spawn_params[1] * facing + work_float_0;
+            position_x =
+                lookup_orientation_cosine_quantized_abs(spawn_params[0] + work_short_4 * 4) *
+                    spawn_params[1] * facing +
+                work_float_0;
             position_y = lookup_orientation_sine_quantized_abs(spawn_params[0] + work_short_4 * 4) * spawn_params[1] + work_float_1;
         }
         if (sequence_index == 3) {

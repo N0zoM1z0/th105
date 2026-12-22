@@ -11,14 +11,25 @@ using namespace th105;
 namespace th105 {
 #define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
 #define MOVE() set_velocity_polar(spawn_params[0],spawn_params[1])
-#define SPAWN(a,l,c) spawn_parented_related_object(a,position_x,position_y,static_cast<unsigned char>(facing),l,reinterpret_cast<const unsigned *>(payload),c)
-#define UNSPAWN(a,l,c) spawn_unparented_related_object(a,position_x,position_y,static_cast<unsigned char>(facing),l,reinterpret_cast<const unsigned *>(payload),c)
-#define AIM() { \
- rotation_z=-atan2_degrees(static_cast<float>(attack_state.opponent->position_y+100.0-position_y),static_cast<float>(attack_state.opponent->position_x-position_x)); \
- work_float_0=(parent_object->position_x-position_x)*(parent_object->position_x-position_x); \
- work_float_1=(parent_object->position_y-position_y)*(parent_object->position_y-position_y); \
- float const distance=static_cast<float>(sqrt(work_float_1+work_float_0)); work_float_2=distance; scale_x=work_float_2*0.00390625; \
-}
+#define SPAWN(a, l, c)                                                                           \
+    spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+                                  l, reinterpret_cast<const unsigned *>(payload), c)
+#define UNSPAWN(a, l, c)                                                                           \
+    spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+                                    l, reinterpret_cast<const unsigned *>(payload), c)
+#define AIM()                                                                                    \
+    {                                                                                            \
+        rotation_z = -atan2_degrees(                                                             \
+            static_cast<float>(attack_state.opponent->position_y + 100.0 - position_y),          \
+            static_cast<float>(attack_state.opponent->position_x - position_x));                 \
+        work_float_0 =                                                                           \
+            (parent_object->position_x - position_x) * (parent_object->position_x - position_x); \
+        work_float_1 =                                                                           \
+            (parent_object->position_y - position_y) * (parent_object->position_y - position_y); \
+        float const distance = static_cast<float>(sqrt(work_float_1 + work_float_0));            \
+        work_float_2 = distance;                                                                 \
+        scale_x = work_float_2 * 0.00390625;                                                     \
+    }
 __forceinline static float random_float(int n) { return static_cast<float>(static_cast<unsigned>(selector_random_roll(n))); }
 } // namespace th105
 
@@ -293,7 +304,10 @@ void AliceObject::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 5;
-            spawn_unparented_related_object(821, static_cast<float>(position_x-static_cast<signed char>(facing) * 140), position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
+            spawn_unparented_related_object(
+                821, static_cast<float>(position_x - static_cast<signed char>(facing) * 140),
+                position_y, static_cast<unsigned char>(facing), 1,
+                reinterpret_cast<const unsigned *>(payload), 3);
         }
         return;
     }

@@ -15,13 +15,24 @@ namespace th105 {
 #define C(offset) FIELD(signed char, offset)
 #define F(offset) FIELD(float, offset)
 #define SURFACE (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) != 0)
-#define PERMITTED ((current_action > 299 && static_cast<int>(attack_state.collision_result) != 0 && static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact) || current_action < 300)
+#define PERMITTED                                                                            \
+    ((current_action > 299 && static_cast<int>(attack_state.collision_result) != 0 &&        \
+      static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact) || \
+     current_action < 300)
 #define SKILL_CANCEL_AVAILABLE(cancel_blocked) (current_action >= 500 && current_action <= 599 && (cancel_blocked) == 0)
 #define SKILL_ALLOWED(key, cancel_blocked) (window <= lookup_command_gate_value(key) || SKILL_CANCEL_AVAILABLE(cancel_blocked))
 #define INPUT_SNAPSHOT (reinterpret_cast<Character *>(this)->previous_input)
 #define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
 #define FORWARD (input_horizontal * facing > 0 || INPUT_SNAPSHOT.horizontal * facing > 0)
-#define START_SKILL(key, cancel_blocked) { (cancel_blocked) = 1; reset_input_history(this); if (window >= ComboCancelWindowThreshold) combo_modifiers |= ComboSkillCancel; set_action(key); return; }
+#define START_SKILL(key, cancel_blocked)          \
+    {                                             \
+        (cancel_blocked) = 1;                     \
+        reset_input_history(this);                \
+        if (window >= ComboCancelWindowThreshold) \
+            combo_modifiers |= ComboSkillCancel;  \
+        set_action(key);                          \
+        return;                                   \
+    }
 #define ACTION(key) { set_action(key); reinterpret_cast<Character *>(this)->reset_input_snapshot(); return; }
 } // namespace th105
 
@@ -137,12 +148,16 @@ void Aya::dispatch_input()
                 if (secondary_command_flags & COMMAND_214_C) {
                     if (skill_levels[9] >= 1 && SKILL_ALLOWED(532, skill_cancel_blocked_1)) START_SKILL(532, skill_cancel_blocked_1);
                     if (skill_levels[5] >= 1 && SKILL_ALLOWED(528, skill_cancel_blocked_1)) START_SKILL(528, skill_cancel_blocked_1);
-                    if (skill_levels[5] == 0 && skill_levels[9] == 0 && SKILL_ALLOWED(523, skill_cancel_blocked_1)) START_SKILL(523, skill_cancel_blocked_1);
+                    if (skill_levels[5] == 0 && skill_levels[9] == 0 &&
+                        SKILL_ALLOWED(523, skill_cancel_blocked_1))
+                        START_SKILL(523, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
                     if (skill_levels[9] >= 1 && SKILL_ALLOWED(532, skill_cancel_blocked_1)) START_SKILL(532, skill_cancel_blocked_1);
                     if (skill_levels[5] >= 1 && SKILL_ALLOWED(527, skill_cancel_blocked_1)) START_SKILL(527, skill_cancel_blocked_1);
-                    if (skill_levels[5] == 0 && skill_levels[9] == 0 && SKILL_ALLOWED(522, skill_cancel_blocked_1)) START_SKILL(522, skill_cancel_blocked_1);
+                    if (skill_levels[5] == 0 && skill_levels[9] == 0 &&
+                        SKILL_ALLOWED(522, skill_cancel_blocked_1))
+                        START_SKILL(522, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_2N2_C) {
                     if (skill_levels[10] >= 1 && SKILL_ALLOWED(553, skill_cancel_blocked_2)) START_SKILL(553, skill_cancel_blocked_2);
@@ -158,7 +173,9 @@ void Aya::dispatch_input()
         }
     }
 
-    if (weather != WEATHER_SPRING_HAZE && ((released_a > 0 && released_a < 3) || static_cast<int>(input_a) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[0]) > 0)) {
+    if (weather != WEATHER_SPRING_HAZE &&
+        ((released_a > 0 && released_a < 3) || static_cast<int>(input_a) == 2 ||
+         static_cast<unsigned>(INPUT_SNAPSHOT.buttons[0]) > 0)) {
         if (SURFACE) {
             if (current_action == 200 && input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(305)) ACTION(305);
             if (PERMITTED) {
@@ -166,7 +183,9 @@ void Aya::dispatch_input()
                 if (UP && (window <= lookup_command_gate_value(303) || current_action == 303)) ACTION(303);
                 if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(302)) ACTION(302);
             }
-            if (static_cast<int>(attack_state.collision_result) != 0 && static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact) {
+            if (static_cast<int>(attack_state.collision_result) != 0 &&
+                static_cast<int>(attack_state.collision_result) !=
+                    th105::CollisionReversalContact) {
                 if (current_action == 321) ACTION(322);
                 if (current_action == 320) ACTION(321);
                 if (current_action == 300) ACTION(320);
@@ -210,7 +229,9 @@ void Aya::dispatch_input()
     group6fc:
     if ((released_c > 0 && released_c < 3) || static_cast<int>(input_c) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[2]) > 0) {
         if (SURFACE) {
-            if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(418)) ACTION(418);
+            if (current_action == 200 && weather != WEATHER_SPRING_HAZE && input_vertical == 0 &&
+                FORWARD && window <= lookup_command_gate_value(418))
+                ACTION(418);
             if (!PERMITTED) return;
             if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(412)) ACTION(412);
             if (UP && spirit >= 200 && window <= lookup_command_gate_value(412)) ACTION(412);

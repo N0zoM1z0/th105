@@ -21,12 +21,18 @@ namespace th105 {
 #define ENTRY(n) (sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==n)
 #define OUTSIDE(xh,xl,yh,yl) (position_x>xh || position_x<xl || position_y>yh || position_y<yl)
 #define PACKET(p,a,b,c) do{p[0]=a;p[1]=b;p[2]=c;}while(0)
-#define SPAWN(a,l,p) spawn_unparented_related_object(a,position_x,position_y,static_cast<unsigned char>(facing),l,reinterpret_cast<const unsigned *>(p),3)
+#define SPAWN(a, l, p)                                                                             \
+    spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+                                    l, reinterpret_cast<const unsigned *>(p), 3)
 } // namespace th105
 
 void YukariObject::update_action()
 {
-    float p544[3], p568[3], p556[3], p36[3], p312[3], p448[3], p84[3], p460[3], p60[3], p300[3], p12[3], p144[3], p264[3], p72[3], p240[3], p120[3], p216[3], p24[3], p436[3], p192[3], p96[3], p168[3], p360[4], p344[4], p328[4], p376[4], p48[3], p532[3], p520[3], p288[3], p412[3], p252[3], p228[3], p204[3], p180[3], p592[3], p400[3], p156[3], p472[3], p108[3], p388[3], p580[3];
+    float p544[3], p568[3], p556[3], p36[3], p312[3], p448[3], p84[3], p460[3], p60[3], p300[3],
+        p12[3], p144[3], p264[3], p72[3], p240[3], p120[3], p216[3], p24[3], p436[3], p192[3],
+        p96[3], p168[3], p360[4], p344[4], p328[4], p376[4], p48[3], p532[3], p520[3], p288[3],
+        p412[3], p252[3], p228[3], p204[3], p180[3], p592[3], p400[3], p156[3], p472[3], p108[3],
+        p388[3], p580[3];
     float p484[3], p276[3], p132[3], p424[3], p508[3], p496[3];
     switch (current_action) {
     case 800:
@@ -366,7 +372,18 @@ void YukariObject::update_action()
                         float n = 0;
                         do {
                             PACKET(p448, n*10.0-30.0, 35, 1);
-                            spawn_unparented_related_object(811, facing*(lookup_orientation_cosine_quantized_abs(-p448[0])*100.0-100.0)+position_x, lookup_orientation_sine_quantized_abs(-p448[0])*100.0+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p448)), 3);
+                            spawn_unparented_related_object(
+                                811,
+                                facing *
+                                        (lookup_orientation_cosine_quantized_abs(-p448[0]) * 100.0 -
+                                         100.0) +
+                                    position_x,
+                                lookup_orientation_sine_quantized_abs(-p448[0]) * 100.0 +
+                                    position_y,
+                                static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(
+                                    reinterpret_cast<const unsigned *>(p448)),
+                                3);
                             n += 1.0;
                         } while (n < 7.0);
                     }
@@ -378,7 +395,10 @@ void YukariObject::update_action()
                         return;
                     }
                 }
-                if (owner_character->current_action != 505 || (owner_character->sequence_index == 0 && owner_character->frame_index >= 8) || (owner_character->sequence_index == 1 && owner_character->frame_index >= 6)) work_short_0 = 1;
+                if (owner_character->current_action != 505 ||
+                    (owner_character->sequence_index == 0 && owner_character->frame_index >= 8) ||
+                    (owner_character->sequence_index == 1 && owner_character->frame_index >= 6))
+                    work_short_0 = 1;
             }
             break;
         case 1:
@@ -422,7 +442,11 @@ void YukariObject::update_action()
                         retire();
                         return;
                     }
-                    set_velocity_polar(spawn_params[0], static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0])*10.0+20.0));
+                    set_velocity_polar(
+                        spawn_params[0],
+                        static_cast<float>(
+                            lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 10.0 +
+                            20.0));
                     count_projectile_graze(0);
                     if (attack_state.remaining_hits <= 0) FADE(5, 5);
                     if (position_x > 1680.0 || position_x < -400.0) {
@@ -452,9 +476,20 @@ void YukariObject::update_action()
                     PACKET(p84, rotation_z, scale_x, 3);
                     SPAWN(812, 1, p84);
                 }
-                if (sequence_time == 40 || sequence_time == 45 || sequence_time == 50 || (sequence_time == 55 && owner_character->skill_levels[8] >= 4)) {
+                if (sequence_time == 40 || sequence_time == 45 || sequence_time == 50 ||
+                    (sequence_time == 55 && owner_character->skill_levels[8] >= 4)) {
                     PACKET(p460, RND(360), 80.0-static_cast<float>(sequence_time), 1);
-                    spawn_unparented_related_object(812, lookup_orientation_cosine_quantized_abs(180.0f-p460[0])*1280.0*facing+position_x, lookup_orientation_sine_quantized_abs(180.0f-p460[0])*1280.0+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p460)), 3);
+                    spawn_unparented_related_object(
+                        812,
+                        lookup_orientation_cosine_quantized_abs(180.0f - p460[0]) * 1280.0 *
+                                facing +
+                            position_x,
+                        lookup_orientation_sine_quantized_abs(180.0f - p460[0]) * 1280.0 +
+                            position_y,
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(
+                            reinterpret_cast<const unsigned *>(p460)),
+                        3);
                     owner_character->dispatch_character_wave_handle(22);
                 }
                 SCALE(1.0-work_float_0);
@@ -513,9 +548,21 @@ void YukariObject::update_action()
                     PACKET(p300, rotation_z, scale_x, 3);
                     SPAWN(812, 1, p300);
                 }
-                if (sequence_time == 40 || sequence_time == 45 || sequence_time == 50 || sequence_time == 55 || sequence_time == 60 || (sequence_time == 65 && owner_character->skill_levels[8] >= 4)) {
+                if (sequence_time == 40 || sequence_time == 45 || sequence_time == 50 ||
+                    sequence_time == 55 || sequence_time == 60 ||
+                    (sequence_time == 65 && owner_character->skill_levels[8] >= 4)) {
                     PACKET(p484, RND(360), 80.0-static_cast<float>(sequence_time), 1);
-                    spawn_unparented_related_object(812, lookup_orientation_cosine_quantized_abs(180.0f-p484[0])*1280.0*facing+position_x, lookup_orientation_sine_quantized_abs(180.0f-p484[0])*1280.0+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p484)), 3);
+                    spawn_unparented_related_object(
+                        812,
+                        lookup_orientation_cosine_quantized_abs(180.0f - p484[0]) * 1280.0 *
+                                facing +
+                            position_x,
+                        lookup_orientation_sine_quantized_abs(180.0f - p484[0]) * 1280.0 +
+                            position_y,
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(
+                            reinterpret_cast<const unsigned *>(p484)),
+                        3);
                     owner_character->dispatch_character_wave_handle(22);
                 }
                 SCALE(1.0-work_float_0);
@@ -536,7 +583,10 @@ void YukariObject::update_action()
             if (work_short_0 == 0) {
                 if (owner_character->current_action == 520 || owner_character->current_action == 521) {
                     position_relative_to_owner_offsets(0, 135);
-                    if ((owner_character->current_action == 520 && owner_character->sequence_index >= 2) || (owner_character->current_action == 521 && owner_character->sequence_index >= 2)) {
+                    if ((owner_character->current_action == 520 &&
+                         owner_character->sequence_index >= 2) ||
+                        (owner_character->current_action == 521 &&
+                         owner_character->sequence_index >= 2)) {
                         work_short_0 = 1;
                         return;
                     }
@@ -548,7 +598,10 @@ void YukariObject::update_action()
             if (work_short_0 == 0) {
                 if (owner_character->current_action == 520 || owner_character->current_action == 521) {
                     position_relative_to_owner_offsets(0, 135);
-                    if ((owner_character->current_action == 520 && owner_character->sequence_index >= 2) || (owner_character->current_action == 521 && owner_character->sequence_index >= 2)) {
+                    if ((owner_character->current_action == 520 &&
+                         owner_character->sequence_index >= 2) ||
+                        (owner_character->current_action == 521 &&
+                         owner_character->sequence_index >= 2)) {
                         work_short_0 = 1;
                         return;
                     }
@@ -569,7 +622,9 @@ void YukariObject::update_action()
                 attack_state.collision_result = 0;
                 attack_state.remaining_hits = 1;
             }
-            if (owner_character->sequence_index == 1 || (owner_character->sequence_index == 2 && owner_character->frame_index <= 7)) position_relative_to_owner_offsets(0, 135);
+            if (owner_character->sequence_index == 1 ||
+                (owner_character->sequence_index == 2 && owner_character->frame_index <= 7))
+                position_relative_to_owner_offsets(0, 135);
             if (owner_character->sequence_index == 2 && owner_character->frame_index == 8) {
                 attack_state.collision_result = 0;
                 if (owner_character->skill_levels[5] >= 4) attack_state.remaining_hits = 5;
@@ -744,7 +799,10 @@ void YukariObject::update_action()
             if (spawn_params[1] == 2.0f) rotation_z -= 0.5;
             if (sequence_time%60 == 0) {
                 PACKET(p264, RND(360), static_cast<float>(static_cast<unsigned>(selector_random_roll(10)-5))*D(0.2f), 4);
-                spawn_parented_related_object(Yukari::PAIRED_ORB, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p264)), 3);
+                spawn_parented_related_object(
+                    Yukari::PAIRED_ORB, position_x, position_y, static_cast<unsigned char>(facing),
+                    1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p264)),
+                    3);
             }
             if (work_short_4 == 1 && emit_repeated_effects_for_owner_state(0, 2, 4)) {
                 owner_character->paired_orb_count = 0;
@@ -764,25 +822,42 @@ void YukariObject::update_action()
             }
             if (owner_character->paired_orb_count == 2) {
                 work_short_4 = 1;
-                if (owner_character->sequence_index == 0 && owner_character->frame_index == 0 && owner_character->current_action >= Yukari::CAST_PAIRED_ORB_B && owner_character->current_action <= 549) {
+                if (owner_character->sequence_index == 0 && owner_character->frame_index == 0 &&
+                    owner_character->current_action >= Yukari::CAST_PAIRED_ORB_B &&
+                    owner_character->current_action <= 549) {
                     owner_character->paired_orb_count = 0;
                     next_sequence_block();
                     return;
                 }
                 if (spawn_params[1] == 1.0) {
-                    spawn_params[0] = -atan2_degrees(owner_character->paired_orb_y[1]-position_y, facing*(owner_character->paired_orb_x[1]-position_x));
+                    spawn_params[0] =
+                        -atan2_degrees(owner_character->paired_orb_y[1] - position_y,
+                                       facing * (owner_character->paired_orb_x[1] - position_x));
                     owner_character->paired_orb_x[0] = position_x;
                     owner_character->paired_orb_y[0] = position_y;
                 }
                 if (spawn_params[1] == 2.0f) {
-                    spawn_params[0] = -atan2_degrees(owner_character->paired_orb_y[0]-position_y, facing*(owner_character->paired_orb_x[0]-position_x));
+                    spawn_params[0] =
+                        -atan2_degrees(owner_character->paired_orb_y[0] - position_y,
+                                       facing * (owner_character->paired_orb_x[0] - position_x));
                     owner_character->paired_orb_x[1] = position_x;
                     owner_character->paired_orb_y[1] = position_y;
                 }
-                if (square_float_value(owner_character->paired_orb_y[0]-owner_character->paired_orb_y[1])+square_float_value(owner_character->paired_orb_x[0]-owner_character->paired_orb_x[1]) <= square_int_value(10)) {
+                if (square_float_value(owner_character->paired_orb_y[0] -
+                                       owner_character->paired_orb_y[1]) +
+                        square_float_value(owner_character->paired_orb_x[0] -
+                                           owner_character->paired_orb_x[1]) <=
+                    square_int_value(10)) {
                     if (spawn_params[1] == 2.0f) {
                         PACKET(p72, 0, 0, 2);
-                        spawn_unparented_related_object(Yukari::PAIRED_ORB, (owner_character->paired_orb_x[1]+position_x)*0.5, (owner_character->paired_orb_y[1]+position_y)*0.5, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p72)), 3);
+                        spawn_unparented_related_object(
+                            Yukari::PAIRED_ORB,
+                            (owner_character->paired_orb_x[1] + position_x) * 0.5,
+                            (owner_character->paired_orb_y[1] + position_y) * 0.5,
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p72)),
+                            3);
                         owner_character->paired_orb_count = 0;
                         owner_character->dispatch_character_wave_handle(20);
                         {
@@ -836,7 +911,11 @@ void YukariObject::update_action()
                 }
                 if (sequence_time%7 == 0) {
                     PACKET(p120, RND(360), static_cast<float>(static_cast<unsigned>(selector_random_roll(20)-10)), 6);
-                    spawn_parented_related_object(Yukari::PAIRED_ORB, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p120)), 3);
+                    spawn_parented_related_object(Yukari::PAIRED_ORB, position_x, position_y,
+                                                  static_cast<unsigned char>(facing), 1,
+                                                  reinterpret_cast<const unsigned *>(
+                                                      reinterpret_cast<const unsigned *>(p120)),
+                                                  3);
                 }
             }
             scale_x = (lookup_orientation_cosine_quantized_abs(sequence_time*50.0)*0.5+1.5)*work_float_0;
@@ -952,7 +1031,10 @@ void YukariObject::update_action()
         case 2:
             position_x = owner_character->position_x;
             position_y = owner_character->position_y;
-            if ((owner_character->current_action != 565 && owner_character->current_action != 566) || (owner_character->current_action == 565 && owner_character->sequence_index != 0) || (owner_character->current_action == 566 && owner_character->sequence_index != 0)) {
+            if ((owner_character->current_action != 565 &&
+                 owner_character->current_action != 566) ||
+                (owner_character->current_action == 565 && owner_character->sequence_index != 0) ||
+                (owner_character->current_action == 566 && owner_character->sequence_index != 0)) {
                 next_sequence_block();
                 return;
             }
@@ -978,7 +1060,10 @@ void YukariObject::update_action()
                 position_x = owner_character->position_x;
                 position_y = stage_surface_height_at_x(owner_character);
             }
-            if ((owner_character->current_action != 565 && owner_character->current_action != 566) || (owner_character->current_action == 565 && owner_character->sequence_index >= 2) || (owner_character->current_action == 566 && owner_character->sequence_index >= 2)) {
+            if ((owner_character->current_action != 565 &&
+                 owner_character->current_action != 566) ||
+                (owner_character->current_action == 565 && owner_character->sequence_index >= 2) ||
+                (owner_character->current_action == 566 && owner_character->sequence_index >= 2)) {
                 next_sequence_block();
                 return;
             }
@@ -1179,7 +1264,8 @@ void YukariObject::update_action()
         return;
     case 851:
         if (sequence_index < 3) {
-            if (owner_character->current_action >= 600 && owner_character->current_action <= 689 && owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
+            if (owner_character->current_action >= 600 && owner_character->current_action <= 689 &&
+                owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
                 SCALE(1.0);
                 rotation_z = 0;
                 select_sequence(3);
@@ -1222,7 +1308,10 @@ void YukariObject::update_action()
                     next_sequence_block();
                     attack_state.remaining_hits = 15;
                     PACKET(p24, 0, 0, 4);
-                    spawn_parented_related_object(851, position_x, position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p24)), 3);
+                    spawn_parented_related_object(
+                        851, position_x, position_y, static_cast<unsigned char>(facing), -1,
+                        reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p24)),
+                        3);
                     return;
                 }
             }
@@ -1371,7 +1460,11 @@ void YukariObject::update_action()
                     work_float_0 += D(0.2f);
                     if (work_float_0 > 8.0f) work_float_0 = 8;
                     owner_character->outgoing_push_x = work_float_0;
-                    if ((attack_state.opponent->position_x > position_x && attack_state.opponent->facing == 1) || (attack_state.opponent->position_x < position_x && attack_state.opponent->facing == -1)) owner_character->outgoing_push_x = -work_float_0;
+                    if ((attack_state.opponent->position_x > position_x &&
+                         attack_state.opponent->facing == 1) ||
+                        (attack_state.opponent->position_x < position_x &&
+                         attack_state.opponent->facing == -1))
+                        owner_character->outgoing_push_x = -work_float_0;
                 }
                 if (sequence_time%5 == 0) {
                     PACKET(p436, rotation_z, scale_x, 2);
@@ -1381,7 +1474,11 @@ void YukariObject::update_action()
                 }
                 if (sequence_time%15 == 0) {
                     PACKET(p192, 0, 0, 4);
-                    spawn_unparented_related_object(853, position_x, owner_character->position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p192)), 3);
+                    spawn_unparented_related_object(853, position_x, owner_character->position_y,
+                                                    static_cast<unsigned char>(facing), -1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p192)),
+                                                    3);
                 }
                 if (owner_character->frame_index <= 7) {
                     position_relative_to_owner_offsets(150, 145);
@@ -1439,7 +1536,8 @@ void YukariObject::update_action()
         return;
     case 854:
         if (sequence_index < 3) {
-            if (owner_character->current_action >= 600 && owner_character->current_action <= 689 && owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
+            if (owner_character->current_action >= 600 && owner_character->current_action <= 689 &&
+                owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
                 SCALE(1.0);
                 rotation_z = 0;
                 select_sequence(3);
@@ -1478,10 +1576,11 @@ void YukariObject::update_action()
         case 1:
         case 2:
             {
-                if ((facing*velocity_x > 0.0 && position_x >= g_battle_camera.viewport_right) || (facing*velocity_x < 0.0 && position_x <= g_battle_camera.viewport_left)) {
-                    velocity_x = -velocity_x;
-                    owner_character->dispatch_character_wave_handle(57);
-                }
+            if ((facing * velocity_x > 0.0 && position_x >= g_battle_camera.viewport_right) ||
+                (facing * velocity_x < 0.0 && position_x <= g_battle_camera.viewport_left)) {
+                velocity_x = -velocity_x;
+                owner_character->dispatch_character_wave_handle(57);
+            }
                 if (velocity_y < 0.0 && position_y <= stage_surface_height_at_x(this)) {
                     velocity_y *= -1.0;
                     if (velocity_y < 20.0f) velocity_y = 20;
@@ -1527,7 +1626,9 @@ void YukariObject::update_action()
         if (advance_frame_and_dispatch()) retire();
         if (ENTRY(2)) {
             PACKET(p96, 0, 0, 4);
-            spawn_parented_related_object(851, position_x, position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p96)), 3);
+            spawn_parented_related_object(
+                851, position_x, position_y, static_cast<unsigned char>(facing), -1,
+                reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p96)), 3);
             sequence_time = 0;
         }
         return;
@@ -1546,9 +1647,15 @@ void YukariObject::update_action()
             if (position_x >= g_battle_camera.viewport_right && spawn_params[0] == 0.0) {
                 PACKET(p360, 90, 6, 3);
                 p360[3] = 1;
-                spawn_unparented_related_object(855, g_battle_camera.viewport_right, position_y, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p360)), 4);
+                spawn_unparented_related_object(
+                    855, g_battle_camera.viewport_right, position_y, 1, 1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p360)),
+                    4);
                 p360[0] = -90;
-                spawn_unparented_related_object(855, g_battle_camera.viewport_right, position_y, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p360)), 4);
+                spawn_unparented_related_object(
+                    855, g_battle_camera.viewport_right, position_y, 1, 1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p360)),
+                    4);
                 {
                     retire();
                     return;
@@ -1557,9 +1664,15 @@ void YukariObject::update_action()
             if (position_x <= g_battle_camera.viewport_left && spawn_params[0] == 180.0f) {
                 PACKET(p344, 90, 6, 3);
                 p344[3] = -1;
-                spawn_unparented_related_object(855, g_battle_camera.viewport_left, position_y, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p344)), 4);
+                spawn_unparented_related_object(
+                    855, g_battle_camera.viewport_left, position_y, 1, 1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p344)),
+                    4);
                 p344[0] = -90;
-                spawn_unparented_related_object(855, g_battle_camera.viewport_left, position_y, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p344)), 4);
+                spawn_unparented_related_object(
+                    855, g_battle_camera.viewport_left, position_y, 1, 1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p344)),
+                    4);
                 {
                     retire();
                     return;
@@ -1568,9 +1681,15 @@ void YukariObject::update_action()
             if (position_y >= g_battle_camera.viewport_top && spawn_params[0] == -90.0f) {
                 PACKET(p328, 0, 6, 3);
                 p328[3] = 2;
-                spawn_unparented_related_object(855, position_x, g_battle_camera.viewport_top, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p328)), 4);
+                spawn_unparented_related_object(
+                    855, position_x, g_battle_camera.viewport_top, 1, 1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p328)),
+                    4);
                 p328[0] = 180;
-                spawn_unparented_related_object(855, position_x, g_battle_camera.viewport_top, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p328)), 4);
+                spawn_unparented_related_object(
+                    855, position_x, g_battle_camera.viewport_top, 1, 1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p328)),
+                    4);
                 {
                     retire();
                     return;
@@ -1579,9 +1698,15 @@ void YukariObject::update_action()
             if (position_y <= 0.0 && spawn_params[0] == 90.0f) {
                 PACKET(p376, 0, 6, 3);
                 p376[3] = -2;
-                spawn_unparented_related_object(855, position_x, 0, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p376)), 4);
+                spawn_unparented_related_object(
+                    855, position_x, 0, 1, 1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p376)),
+                    4);
                 p376[0] = 180;
-                spawn_unparented_related_object(855, position_x, 0, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p376)), 4);
+                spawn_unparented_related_object(
+                    855, position_x, 0, 1, 1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p376)),
+                    4);
                 {
                     retire();
                     return;
@@ -1761,7 +1886,17 @@ void YukariObject::update_action()
                 }
                 if (sequence_time == 40 || sequence_time == 45 || sequence_time == 50) {
                     PACKET(p412, RND(360), 80.0-static_cast<float>(sequence_time), 1);
-                    spawn_unparented_related_object(857, lookup_orientation_cosine_quantized_abs(180.0f-p412[0])*1280.0*facing+position_x, lookup_orientation_sine_quantized_abs(180.0f-p412[0])*1280.0+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p412)), 3);
+                    spawn_unparented_related_object(
+                        857,
+                        lookup_orientation_cosine_quantized_abs(180.0f - p412[0]) * 1280.0 *
+                                facing +
+                            position_x,
+                        lookup_orientation_sine_quantized_abs(180.0f - p412[0]) * 1280.0 +
+                            position_y,
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(
+                            reinterpret_cast<const unsigned *>(p412)),
+                        3);
                     owner_character->dispatch_character_wave_handle(22);
                 }
                 SCALE(1.0-work_float_0);
@@ -1837,21 +1972,37 @@ void YukariObject::update_action()
                     if (work_float_0 <= 0.01f) work_float_0 = 0;
                     if (sequence_time == 4) {
                         PACKET(p252, 0, 0, 1);
-                        spawn_unparented_related_object(865, position_x, 0, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p252)), 3);
+                        spawn_unparented_related_object(
+                            865, position_x, 0, static_cast<unsigned char>(facing), -1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p252)),
+                            3);
                         owner_character->dispatch_character_wave_handle(55);
                         owner_character->dispatch_character_wave_handle(54);
                     }
                     if (sequence_time == 40) {
                         PACKET(p228, 0, 0, 1);
-                        spawn_unparented_related_object(865, position_x, 0, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p228)), 3);
+                        spawn_unparented_related_object(
+                            865, position_x, 0, static_cast<unsigned char>(facing), -1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p228)),
+                            3);
                     }
                     if (sequence_time == 76) {
                         PACKET(p204, 0, 0, 1);
-                        spawn_unparented_related_object(865, position_x, 0, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p204)), 3);
+                        spawn_unparented_related_object(
+                            865, position_x, 0, static_cast<unsigned char>(facing), -1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p204)),
+                            3);
                     }
                     if (sequence_time == 112) {
                         PACKET(p180, 0, 0, 1);
-                        spawn_unparented_related_object(865, position_x, 0, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p180)), 3);
+                        spawn_unparented_related_object(
+                            865, position_x, 0, static_cast<unsigned char>(facing), -1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p180)),
+                            3);
                     }
                 } else {
                     scale_x *= D(0.85f);
@@ -2011,7 +2162,10 @@ void YukariObject::update_action()
         case 2:
             position_x = owner_character->position_x;
             position_y = owner_character->position_y;
-            if ((owner_character->current_action != 720 && owner_character->current_action != 721) || (owner_character->current_action == 720 && owner_character->sequence_index != 0) || (owner_character->current_action == 721 && owner_character->sequence_index != 0)) {
+            if ((owner_character->current_action != 720 &&
+                 owner_character->current_action != 721) ||
+                (owner_character->current_action == 720 && owner_character->sequence_index != 0) ||
+                (owner_character->current_action == 721 && owner_character->sequence_index != 0)) {
                 next_sequence_block();
                 return;
             }
@@ -2037,7 +2191,10 @@ void YukariObject::update_action()
                 position_x = owner_character->position_x;
                 position_y = owner_character->position_y;
             }
-            if ((owner_character->current_action != 720 && owner_character->current_action != 721) || (owner_character->current_action == 720 && owner_character->sequence_index >= 2) || (owner_character->current_action == 721 && owner_character->sequence_index >= 2)) {
+            if ((owner_character->current_action != 720 &&
+                 owner_character->current_action != 721) ||
+                (owner_character->current_action == 720 && owner_character->sequence_index >= 2) ||
+                (owner_character->current_action == 721 && owner_character->sequence_index >= 2)) {
                 next_sequence_block();
                 return;
             }
@@ -2083,19 +2240,34 @@ void YukariObject::update_action()
                 case 1:
                     if (sequence_time%6 == 0) {
                         PACKET(p592, -50.0-RND(50), RND(50)*D(0.1f)+5.0, 12);
-                        spawn_unparented_related_object(910, facing*150+position_x, owner_character->position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p592)), 3);
+                        spawn_unparented_related_object(
+                            910, facing * 150 + position_x, owner_character->position_y,
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p592)),
+                            3);
                     }
                     break;
                 case 2:
                     if (sequence_time%4 == 0) {
                         PACKET(p592, -50.0-RND(50), RND(80)*D(0.1f)+8.0, 12);
-                        spawn_unparented_related_object(910, facing*150+position_x, owner_character->position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p592)), 3);
+                        spawn_unparented_related_object(
+                            910, facing * 150 + position_x, owner_character->position_y,
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p592)),
+                            3);
                     }
                     break;
                 case 3:
                     if (sequence_time%2 == 0) {
                         PACKET(p592, -50.0-RND(50), RND(100)*D(0.1f)+10.0, 12);
-                        spawn_unparented_related_object(910, facing*150+position_x, owner_character->position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p592)), 3);
+                        spawn_unparented_related_object(
+                            910, facing * 150 + position_x, owner_character->position_y,
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p592)),
+                            3);
                     }
                     break;
                 }
@@ -2127,7 +2299,9 @@ void YukariObject::update_action()
             break;
         case 12:
             if (work_short_0 == 0) {
-                if (attack_state.collision_result != 0 || owner_character->attack_state.health <= 0 || (position_y <= 0.0 && velocity_y < 0.0)) {
+                if (attack_state.collision_result != 0 ||
+                    owner_character->attack_state.health <= 0 ||
+                    (position_y <= 0.0 && velocity_y < 0.0)) {
                     SCALE(3);
                     work_short_0 = 1;
                 }
@@ -2230,28 +2404,68 @@ void YukariObject::update_action()
                 case 3:
                     if (sequence_time == 40 || sequence_time == 45 || sequence_time == 50) {
                         PACKET(p424, RND(360), 80.0-static_cast<float>(sequence_time), 1);
-                        spawn_unparented_related_object(Yukari::STORY_CROSSFIRE, lookup_orientation_cosine_quantized_abs(180.0f-p424[0])*1280.0*facing+position_x, lookup_orientation_sine_quantized_abs(180.0f-p424[0])*1280.0+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p424)), 3);
+                        spawn_unparented_related_object(
+                            Yukari::STORY_CROSSFIRE,
+                            lookup_orientation_cosine_quantized_abs(180.0f - p424[0]) * 1280.0 *
+                                    facing +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(180.0f - p424[0]) * 1280.0 +
+                                position_y,
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p424)),
+                            3);
                         owner_character->dispatch_character_wave_handle(22);
                     }
                     break;
                 case 2:
                     if (sequence_time == 40 || sequence_time == 45 || sequence_time == 50) {
                         PACKET(p508, RND(360), 80.0-static_cast<float>(sequence_time), 1);
-                        spawn_unparented_related_object(Yukari::STORY_CROSSFIRE, lookup_orientation_cosine_quantized_abs(180.0f-p508[0])*1280.0*facing+position_x, lookup_orientation_sine_quantized_abs(180.0f-p508[0])*1280.0+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p508)), 3);
+                        spawn_unparented_related_object(
+                            Yukari::STORY_CROSSFIRE,
+                            lookup_orientation_cosine_quantized_abs(180.0f - p508[0]) * 1280.0 *
+                                    facing +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(180.0f - p508[0]) * 1280.0 +
+                                position_y,
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p508)),
+                            3);
                         owner_character->dispatch_character_wave_handle(22);
                     }
                     break;
                 case 1:
                     if (sequence_time == 45 || sequence_time == 50) {
                         PACKET(p496, RND(360), 80.0-static_cast<float>(sequence_time), 1);
-                        spawn_unparented_related_object(Yukari::STORY_CROSSFIRE, lookup_orientation_cosine_quantized_abs(180.0f-p496[0])*1280.0*facing+position_x, lookup_orientation_sine_quantized_abs(180.0f-p496[0])*1280.0+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p496)), 3);
+                        spawn_unparented_related_object(
+                            Yukari::STORY_CROSSFIRE,
+                            lookup_orientation_cosine_quantized_abs(180.0f - p496[0]) * 1280.0 *
+                                    facing +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(180.0f - p496[0]) * 1280.0 +
+                                position_y,
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p496)),
+                            3);
                         owner_character->dispatch_character_wave_handle(22);
                     }
                     break;
                 case 0:
                     if (sequence_time == 50) {
                         PACKET(p472, RND(360), 80.0-static_cast<float>(sequence_time), 1);
-                        spawn_unparented_related_object(Yukari::STORY_CROSSFIRE, lookup_orientation_cosine_quantized_abs(180.0f-p472[0])*1280.0*facing+position_x, lookup_orientation_sine_quantized_abs(180.0f-p472[0])*1280.0+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p472)), 3);
+                        spawn_unparented_related_object(
+                            Yukari::STORY_CROSSFIRE,
+                            lookup_orientation_cosine_quantized_abs(180.0f - p472[0]) * 1280.0 *
+                                    facing +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(180.0f - p472[0]) * 1280.0 +
+                                position_y,
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p472)),
+                            3);
                         owner_character->dispatch_character_wave_handle(22);
                     }
                     break;
@@ -2326,7 +2540,17 @@ void YukariObject::update_action()
                 }
                 if (sequence_time == 40 || sequence_time == 45 || sequence_time == 50 || sequence_time == 55 || sequence_time == 60) {
                     PACKET(p388, RND(360), 80.0-static_cast<float>(sequence_time), 1);
-                    spawn_unparented_related_object(812, lookup_orientation_cosine_quantized_abs(180.0f-p388[0])*1280.0*facing+position_x, lookup_orientation_sine_quantized_abs(180.0f-p388[0])*1280.0+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p388)), 3);
+                    spawn_unparented_related_object(
+                        812,
+                        lookup_orientation_cosine_quantized_abs(180.0f - p388[0]) * 1280.0 *
+                                facing +
+                            position_x,
+                        lookup_orientation_sine_quantized_abs(180.0f - p388[0]) * 1280.0 +
+                            position_y,
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(
+                            reinterpret_cast<const unsigned *>(p388)),
+                        3);
                     owner_character->dispatch_character_wave_handle(22);
                 }
                 SCALE(1.0-work_float_0);
@@ -2409,11 +2633,50 @@ void YukariObject::update_action()
                         if (radius <= 1480.0f) {
                             owner_character->dispatch_character_wave_handle(2);
                             PACKET(p580, rotation_z+90.0+spawn_params[1]*0.5, 3, 3);
-                            spawn_unparented_related_object(Yukari::STORY_FINALE_RING, static_cast<float>(lookup_orientation_cosine_quantized_abs(-rotation_z))*radius+position_x, static_cast<float>(lookup_orientation_sine_quantized_abs(-rotation_z))*radius+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p580)), 3);
+                            spawn_unparented_related_object(
+                                Yukari::STORY_FINALE_RING,
+                                static_cast<float>(
+                                    lookup_orientation_cosine_quantized_abs(-rotation_z)) *
+                                        radius +
+                                    position_x,
+                                static_cast<float>(
+                                    lookup_orientation_sine_quantized_abs(-rotation_z)) *
+                                        radius +
+                                    position_y,
+                                static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(
+                                    reinterpret_cast<const unsigned *>(p580)),
+                                3);
                             p580[0] = (rotation_z-90.0)-spawn_params[1]*0.5;
-                            spawn_unparented_related_object(Yukari::STORY_FINALE_RING, static_cast<float>(lookup_orientation_cosine_quantized_abs(-rotation_z))*radius+position_x, static_cast<float>(lookup_orientation_sine_quantized_abs(-rotation_z))*radius+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p580)), 3);
+                            spawn_unparented_related_object(
+                                Yukari::STORY_FINALE_RING,
+                                static_cast<float>(
+                                    lookup_orientation_cosine_quantized_abs(-rotation_z)) *
+                                        radius +
+                                    position_x,
+                                static_cast<float>(
+                                    lookup_orientation_sine_quantized_abs(-rotation_z)) *
+                                        radius +
+                                    position_y,
+                                static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(
+                                    reinterpret_cast<const unsigned *>(p580)),
+                                3);
                             PACKET(p580, 0, 0, 4);
-                            spawn_unparented_related_object(Yukari::STORY_FINALE_RING, static_cast<float>(lookup_orientation_cosine_quantized_abs(-rotation_z))*radius+position_x, static_cast<float>(lookup_orientation_sine_quantized_abs(-rotation_z))*radius+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p580)), 3);
+                            spawn_unparented_related_object(
+                                Yukari::STORY_FINALE_RING,
+                                static_cast<float>(
+                                    lookup_orientation_cosine_quantized_abs(-rotation_z)) *
+                                        radius +
+                                    position_x,
+                                static_cast<float>(
+                                    lookup_orientation_sine_quantized_abs(-rotation_z)) *
+                                        radius +
+                                    position_y,
+                                static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(
+                                    reinterpret_cast<const unsigned *>(p580)),
+                                3);
                         }
                     }
                     if (sequence_time >= 90) work_short_0 = 1;
@@ -2455,18 +2718,25 @@ void YukariObject::update_action()
                 position_x = owner_character->position_x;
                 position_y = owner_character->position_y;
             }
-            if (sequence_index == 1 && (owner_character->current_action == 199 || owner_character->current_action == 198 || owner_character->current_action == 197) && owner_character->frame_index >= 9) {
+            if (sequence_index == 1 &&
+                (owner_character->current_action == 199 || owner_character->current_action == 198 ||
+                 owner_character->current_action == 197) &&
+                owner_character->frame_index >= 9) {
                 next_sequence_block();
                 return;
             }
         }
         if (sequence_index == 3 || sequence_index == 4) {
             short owner_action = owner_character->current_action;
-            if ((owner_action == 199 || owner_action == 198 || owner_action == 197) && owner_character->frame_index >= 10 && owner_character->frame_index <= 22) {
+            if ((owner_action == 199 || owner_action == 198 || owner_action == 197) &&
+                owner_character->frame_index >= 10 && owner_character->frame_index <= 22) {
                 position_x = owner_character->position_x;
                 position_y = owner_character->position_y+228.0;
             }
-            if (sequence_index == 4 && (owner_character->current_action == 199 || owner_character->current_action == 198 || owner_character->current_action == 197) && owner_character->frame_index >= 22) {
+            if (sequence_index == 4 &&
+                (owner_character->current_action == 199 || owner_character->current_action == 198 ||
+                 owner_character->current_action == 197) &&
+                owner_character->frame_index >= 22) {
                 next_sequence_block();
                 return;
             }
@@ -2513,22 +2783,32 @@ void YukariObject::update_action()
         if (sequence_index == 0) position_y = owner_character->position_y;
         if (sequence_index < 3) position_x = owner_character->position_x;
         owner_character->recovery_effect_spawned = 1;
-        if (owner_character->sequence_index == 0 && owner_character->frame_index == 0 && ((owner_character->current_action >= 70 && owner_character->current_action <= 88) || owner_character->current_action == 181 || owner_character->current_action == 180 || owner_character->current_action == 145)) {
+        if (owner_character->sequence_index == 0 && owner_character->frame_index == 0 &&
+            ((owner_character->current_action >= 70 && owner_character->current_action <= 88) ||
+             owner_character->current_action == 181 || owner_character->current_action == 180 ||
+             owner_character->current_action == 145)) {
             retire();
             owner_character->recovery_effect_spawned = 0;
             return;
         }
-        if (owner_character->sequence_index == 0 && owner_character->frame_index == 0 && owner_character->current_action >= 100 && owner_character->current_action <= 111) {
+        if (owner_character->sequence_index == 0 && owner_character->frame_index == 0 &&
+            owner_character->current_action >= 100 && owner_character->current_action <= 111) {
             retire();
             owner_character->recovery_effect_spawned = 0;
             return;
         }
-        if (sequence_index == 0 && (owner_character->current_action == 96 || owner_character->current_action == 97) && owner_character->sequence_index == 3) {
+        if (sequence_index == 0 &&
+            (owner_character->current_action == 96 || owner_character->current_action == 97) &&
+            owner_character->sequence_index == 3) {
             next_sequence_block();
             rotation_z = 0;
             return;
         }
-        if ((sequence_index == 1 || sequence_index == 2) && (owner_character->current_action == 199 || owner_character->current_action == 198 || owner_character->current_action == 197 || owner_character->current_action == 796 || owner_character->current_action == 771) && owner_character->sequence_index == 0 && owner_character->frame_index == 1) {
+        if ((sequence_index == 1 || sequence_index == 2) &&
+            (owner_character->current_action == 199 || owner_character->current_action == 198 ||
+             owner_character->current_action == 197 || owner_character->current_action == 796 ||
+             owner_character->current_action == 771) &&
+            owner_character->sequence_index == 0 && owner_character->frame_index == 1) {
             select_sequence(3);
             return;
         }

@@ -34,7 +34,9 @@ void CMenuConnect::render()
             for (int i = 0; i < 4; ++i)
                 number.render(address[i], static_cast<float>(i * 49.0 + first_x), y, 3, 0);
             number.render(port, static_cast<float>(x + 266.0), y, 5, 0);
-            int column = 2 * editor_cursors[0].selection + (editor_cursors[0].selection >= 3) + (editor_cursors[0].selection >= 6) + (editor_cursors[0].selection >= 9) + (editor_cursors[0].selection >= 12);
+            int column = 2 * editor_cursors[0].selection + (editor_cursors[0].selection >= 3) +
+                         (editor_cursors[0].selection >= 6) + (editor_cursors[0].selection >= 9) +
+                         (editor_cursors[0].selection >= 12);
             column_marker.render(static_cast<float>(column * 7.0 + (x + 14.0)), y);
         } break;
         case 3: case 4: if (!substate) {

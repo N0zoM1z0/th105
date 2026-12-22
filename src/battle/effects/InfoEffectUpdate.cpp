@@ -132,7 +132,10 @@ void InfoEffectObject::update_action()
         color_alpha -= 15;
         if (advance_frame_and_dispatch()) --active; return;
     case 30: case 31:
-        color_alpha = static_cast<unsigned char>(127.0 - lookup_orientation_cosine_quantized_abs(static_cast<float>(sequence_time * 12.0)) * 127.0);
+        color_alpha =
+            static_cast<unsigned char>(127.0 - lookup_orientation_cosine_quantized_abs(
+                                                   static_cast<float>(sequence_time * 12.0)) *
+                                                   127.0);
         ++sequence_time;
         return;
     case FirstCardReadyGlow: case FollowingCardReadyGlow:
@@ -165,15 +168,50 @@ void InfoEffectObject::update_action()
     retire_before_advancing:
         --active;
         return;
-    case 101: case 111: case 121: case 131: case 141: case 151: case 161: case 171: case 181: case 191: case 201: case 211: case 221: case 231: case 241: case 251: case 261:
+    case 101:
+    case 111:
+    case 121:
+    case 131:
+    case 141:
+    case 151:
+    case 161:
+    case 171:
+    case 181:
+    case 191:
+    case 201:
+    case 211:
+    case 221:
+    case 231:
+    case 241:
+    case 251:
+    case 261:
         color_alpha = static_cast<unsigned char>(lookup_orientation_sine_quantized_abs(static_cast<float>(3 * sequence_time)) * 255.0);
         scale_x = static_cast<float>(scale_x + 0.01f);
         scale_y = scale_x;
         if (sequence_time >= 60) { --active; return; }
         if (advance_frame_and_dispatch()) --active; return;
-    case 102: case 112: case 122: case 132: case 142: case 152: case 162: case 172: case 182: case 192: case 202: case 212: case 222: case 232: case 242: case 252: case 262:
-            if (color_alpha <= 10) { --active; return; }
-            color_alpha -= 10;
+    case 102:
+    case 112:
+    case 122:
+    case 132:
+    case 142:
+    case 152:
+    case 162:
+    case 172:
+    case 182:
+    case 192:
+    case 202:
+    case 212:
+    case 222:
+    case 232:
+    case 242:
+    case 252:
+    case 262:
+        if (color_alpha <= 10) {
+            --active;
+            return;
+        }
+        color_alpha -= 10;
         if (sequence_time >= 30) sequence_time = 30;
         scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(3 * sequence_time)) * 20.0 + 1.0);
         scale_y = scale_x;
@@ -903,7 +941,9 @@ void InfoEffectObject::update_action()
     case 210:
         if (sequence_time == 0) {
             emit_info_effect(213,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_announced_weather == WEATHER_WIND_AND_RAIN && g_weather != WEATHER_NONE && get_game_mode() != GAME_MODE_STORY) emit_info_effect(215,320.0f,120.0f,1,1);
+            if (g_announced_weather == WEATHER_WIND_AND_RAIN && g_weather != WEATHER_NONE &&
+                get_game_mode() != GAME_MODE_STORY)
+                emit_info_effect(215, 320.0f, 120.0f, 1, 1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;
@@ -1171,7 +1211,9 @@ void InfoEffectObject::update_action()
     case 250:
         if (sequence_time == 0) {
             emit_info_effect(253,position_x,static_cast<float>(position_y-10.0),1,1);
-            if (g_announced_weather == WEATHER_RANDOM && g_weather != WEATHER_NONE && get_game_mode() != GAME_MODE_STORY) emit_info_effect(255,320.0f,120.0f,1,1);
+            if (g_announced_weather == WEATHER_RANDOM && g_weather != WEATHER_NONE &&
+                get_game_mode() != GAME_MODE_STORY)
+                emit_info_effect(255, 320.0f, 120.0f, 1, 1);
         }
         if (fade_timer == 0.0) {
             if (color_alpha < 245) color_alpha += 10;

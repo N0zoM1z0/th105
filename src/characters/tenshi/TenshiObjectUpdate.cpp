@@ -25,14 +25,22 @@ namespace th105 {
 #define ENTRY(n) (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == (n))
 #define OUTSIDE(xh, xl, yh, yl) (position_x > (xh) || position_x < (xl) || position_y > (yh) || position_y < (yl))
 #define PACKET(p, a, b, c) do { (p)[0] = (a); (p)[1] = (b); (p)[2] = (c); } while (0)
-#define SPAWN(a, l, p) spawn_unparented_related_object((a), position_x, position_y, static_cast<unsigned char>(facing), (l), reinterpret_cast<const unsigned *>(p), 3)
+#define SPAWN(a, l, p)                                                       \
+    spawn_unparented_related_object((a), position_x, position_y,             \
+                                    static_cast<unsigned char>(facing), (l), \
+                                    reinterpret_cast<const unsigned *>(p), 3)
 
 } // namespace th105
 
 void TenshiObject::update_action()
 {
     float fill_x;
-    float p12[3], p24[3], p36[3], p48[3], p60[3], p72[3], p84[3], p96[3], p108[3], p120[3], p132[3], p144[3], p156[3], p168[3], p180[3], p192[3], p204[3], p216[3], p228[3], p244[4], p256[3], p268[3], p280[3], p292[3], p304[3], p316[3], p328[3], p340[3], p352[3], p364[3], p384[5], p396[3], p408[3], p420[3], p432[3], p444[3], p456[3], p468[3], p480[3], p492[3], p504[3], p520[4], p532[3], p544[3], p556[3], p568[3], p584[4], p596[3], p608[3], p620[3], p632[3], p644[3], p656[3];
+    float p12[3], p24[3], p36[3], p48[3], p60[3], p72[3], p84[3], p96[3], p108[3], p120[3], p132[3],
+        p144[3], p156[3], p168[3], p180[3], p192[3], p204[3], p216[3], p228[3], p244[4], p256[3],
+        p268[3], p280[3], p292[3], p304[3], p316[3], p328[3], p340[3], p352[3], p364[3], p384[5],
+        p396[3], p408[3], p420[3], p432[3], p444[3], p456[3], p468[3], p480[3], p492[3], p504[3],
+        p520[4], p532[3], p544[3], p556[3], p568[3], p584[4], p596[3], p608[3], p620[3], p632[3],
+        p644[3], p656[3];
     switch (current_action) {
     case 800:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
@@ -221,15 +229,51 @@ void TenshiObject::update_action()
                         p584[1] = c+c+20.0;
                         p584[2] = 0;
                         if (!(p584[3] <= 90.0f) && !(p584[3] >= 270.0f)) {
-                            spawn_unparented_related_object(801, (lookup_orientation_cosine_quantized_abs(-p584[3])*20.0)*facing+position_x, lookup_orientation_sine_quantized_abs(-p584[3])*45.0+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p584)), 3);
+                            spawn_unparented_related_object(
+                                801,
+                                (lookup_orientation_cosine_quantized_abs(-p584[3]) * 20.0) *
+                                        facing +
+                                    position_x,
+                                lookup_orientation_sine_quantized_abs(-p584[3]) * 45.0 + position_y,
+                                static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(
+                                    reinterpret_cast<const unsigned *>(p584)),
+                                3);
                         } else {
-                            spawn_unparented_related_object(801, (lookup_orientation_cosine_quantized_abs(-p584[3])*20.0)*facing+position_x, lookup_orientation_sine_quantized_abs(-p584[3])*45.0+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p584)), 3);
+                            spawn_unparented_related_object(
+                                801,
+                                (lookup_orientation_cosine_quantized_abs(-p584[3]) * 20.0) *
+                                        facing +
+                                    position_x,
+                                lookup_orientation_sine_quantized_abs(-p584[3]) * 45.0 + position_y,
+                                static_cast<unsigned char>(facing), -1,
+                                reinterpret_cast<const unsigned *>(
+                                    reinterpret_cast<const unsigned *>(p584)),
+                                3);
                         }
                         p584[2] = 2;
                         if (!(p584[3] <= 90.0f) && !(p584[3] >= 270.0f)) {
-                            spawn_unparented_related_object(801, (lookup_orientation_cosine_quantized_abs(-p584[3])*20.0)*facing+position_x, lookup_orientation_sine_quantized_abs(-p584[3])*45.0+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p584)), 3);
+                            spawn_unparented_related_object(
+                                801,
+                                (lookup_orientation_cosine_quantized_abs(-p584[3]) * 20.0) *
+                                        facing +
+                                    position_x,
+                                lookup_orientation_sine_quantized_abs(-p584[3]) * 45.0 + position_y,
+                                static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(
+                                    reinterpret_cast<const unsigned *>(p584)),
+                                3);
                         } else {
-                            spawn_unparented_related_object(801, (lookup_orientation_cosine_quantized_abs(-p584[3])*20.0)*facing+position_x, lookup_orientation_sine_quantized_abs(-p584[3])*45.0+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p584)), 3);
+                            spawn_unparented_related_object(
+                                801,
+                                (lookup_orientation_cosine_quantized_abs(-p584[3]) * 20.0) *
+                                        facing +
+                                    position_x,
+                                lookup_orientation_sine_quantized_abs(-p584[3]) * 45.0 + position_y,
+                                static_cast<unsigned char>(facing), -1,
+                                reinterpret_cast<const unsigned *>(
+                                    reinterpret_cast<const unsigned *>(p584)),
+                                3);
                         }
                     }
                     owner_character->dispatch_character_wave_handle(1);
@@ -249,7 +293,12 @@ void TenshiObject::update_action()
                 position_x = owner_character->position_x+work_float_0;
                 position_y = owner_character->position_y+work_float_1;
                 velocity_y = velocity_x = 0;
-                if ((owner_character->current_action == 410 || owner_character->current_action == 411 || owner_character->current_action == 414 || owner_character->current_action == 415) && owner_character->sequence_index == 3) work_short_0 = 2;
+                if ((owner_character->current_action == 410 ||
+                     owner_character->current_action == 411 ||
+                     owner_character->current_action == 414 ||
+                     owner_character->current_action == 415) &&
+                    owner_character->sequence_index == 3)
+                    work_short_0 = 2;
             }
             if (work_short_0 == 2) {
                 velocity_y = velocity_x = 0;
@@ -280,20 +329,47 @@ void TenshiObject::update_action()
                 if (sequence_time%5 == 0) {
                     PACKET(p644, RND(20)-75.0, 20, 1);
                     double surface = stage_surface_height_at_x(this);
-                    spawn_unparented_related_object(810, RND(40)+position_x, (surface-RND(50))-25.0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p644)), 3);
+                    spawn_unparented_related_object(810, RND(40) + position_x,
+                                                    (surface - RND(50)) - 25.0,
+                                                    static_cast<unsigned char>(facing), 1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p644)),
+                                                    3);
                     owner_character->dispatch_character_wave_handle(10);
                     p644[2] = 6;
-                    spawn_unparented_related_object(810, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p644)), 3);
+                    spawn_unparented_related_object(810, position_x,
+                                                    stage_surface_height_at_x(this),
+                                                    static_cast<unsigned char>(facing), 1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p644)),
+                                                    3);
                     p644[1] = 20;
                     p644[2] = 5;
                     for (float n = 0; n < 5.0f; n += 1.0) {
                         p644[0] = RND(360);
-                        if (p644[0] >= 0.0 && p644[0] <= 180.0f) spawn_unparented_related_object(810, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p644)), 3);
-                        else spawn_unparented_related_object(810, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p644)), 3);
+                        if (p644[0] >= 0.0 && p644[0] <= 180.0f)
+                            spawn_unparented_related_object(
+                                810, position_x, stage_surface_height_at_x(this),
+                                static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(
+                                    reinterpret_cast<const unsigned *>(p644)),
+                                3);
+                        else
+                            spawn_unparented_related_object(
+                                810, position_x, stage_surface_height_at_x(this),
+                                static_cast<unsigned char>(facing), -1,
+                                reinterpret_cast<const unsigned *>(
+                                    reinterpret_cast<const unsigned *>(p644)),
+                                3);
                     }
                     for (float n = 0; n < 5.0f; n += 1.0) {
                         PACKET(p644, -RND(90)-45.0, RND(10)+8.0, RND(3)+2.0);
-                        spawn_unparented_related_object(810, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p644)), 3);
+                        spawn_unparented_related_object(
+                            810, position_x, stage_surface_height_at_x(this),
+                            static_cast<unsigned char>(facing), -1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p644)),
+                            3);
                     }
                 }
                 STEP();
@@ -405,8 +481,20 @@ void TenshiObject::update_action()
                     p316[2] = 4;
                     for (float n = 0; n < 8.0f; n += 1.0) {
                         p316[0] = n*45.0+RND(30);
-                        if (p316[0] >= 0.0 && p316[0] <= 180.0f) spawn_unparented_related_object(815, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p316)), 3);
-                        else spawn_unparented_related_object(815, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p316)), 3);
+                        if (p316[0] >= 0.0 && p316[0] <= 180.0f)
+                            spawn_unparented_related_object(
+                                815, position_x, stage_surface_height_at_x(this),
+                                static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(
+                                    reinterpret_cast<const unsigned *>(p316)),
+                                3);
+                        else
+                            spawn_unparented_related_object(
+                                815, position_x, stage_surface_height_at_x(this),
+                                static_cast<unsigned char>(facing), -1,
+                                reinterpret_cast<const unsigned *>(
+                                    reinterpret_cast<const unsigned *>(p316)),
+                                3);
                     }
                     publish_battle_layout_scalar(10);
                     owner_character->dispatch_character_wave_handle(12);
@@ -437,7 +525,10 @@ void TenshiObject::update_action()
         case 6:
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = stage_surface_height_at_x(this);
-            if (((owner_character->current_action == 520 || owner_character->current_action == 521) && owner_character->sequence_index == 0 && owner_character->frame_index == 0) || sequence_time >= owner_character->skill_levels[1]*20+90) {
+            if (((owner_character->current_action == 520 ||
+                  owner_character->current_action == 521) &&
+                 owner_character->sequence_index == 0 && owner_character->frame_index == 0) ||
+                sequence_time >= owner_character->skill_levels[1] * 20 + 90) {
                 select_sequence(7);
                 return;
             }
@@ -465,50 +556,69 @@ void TenshiObject::update_action()
         switch (sequence_index) {
         case Tenshi::ORBITER_ATTACHED:
             {
-                if (owner_character->orbiter_window_ticks <= 0 || attack_state.opponent->attack_state.health <= 0 || emit_repeated_effects_for_owner_state(0, 0, 0)) work_short_0 = 1;
-                spawn_params[0] -= 3.0;
-                if (work_short_0 == 0) {
-                    if (color_alpha <= 245) color_alpha += 10;
-                    else {
-                        attack_state.remaining_hits = 1;
-                        color_alpha = 255;
-                    }
-                    if (attack_state.collision_result != 0) attack_state.collision_result = 0;
-                    position_x = (lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1])*facing+owner_character->position_x;
-                    position_y = ((lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]*work_float_0+100.0)-work_float_1)+owner_character->position_y;
-                    if (static_cast<int>(spawn_params[0])%360 >= -180) draw_layer = -1;
-                    else draw_layer = 1;
-                    work_float_1 *= D(0.95f);
-                    if (work_float_1 <= 0.01f) work_float_1 = 0;
-                    if (owner_character->orbiter_release_command == Tenshi::ORBITER_RELEASE_AIMED) {
-                        facing = static_cast<unsigned char>(owner_character->facing);
-                        owner_character->orbiter_release_command = Tenshi::ORBITER_HOLD;
-                        attack_state.remaining_hits = 1;
-                        attack_state.collision_result = 0;
-                        select_sequence(Tenshi::ORBITER_AIMED_SHOT);
-                        float direction = -atan2_degrees((attack_state.opponent->position_y+100.0)-position_y, facing*(attack_state.opponent->position_x-position_x));
-                        spawn_params[0] = direction;
-                        if (spawn_params[0] >= 45.0f) spawn_params[0] = 45;
-                        if (spawn_params[0] <= -45.0f) spawn_params[0] = -45;
-                        spawn_params[1] = 15;
-                        color_alpha = 255;
-                        draw_layer = 1;
-                        --owner_character->held_orbiter_count;
-                        return;
-                    }
-                    if (owner_character->orbiter_release_command == Tenshi::ORBITER_RELEASE_GROUP) {
-                        facing = static_cast<unsigned char>(owner_character->facing);
-                        attack_state.remaining_hits = 1;
-                        attack_state.collision_result = 0;
-                        select_sequence(Tenshi::ORBITER_TRAVELING_ORBIT);
-                        work_float_1 = 1;
-                        work_float_2 = owner_character->position_x;
-                        work_float_3 = owner_character->position_y+100.0;
-                        color_alpha = 255;
-                        draw_layer = 1;
-                        --owner_character->held_orbiter_count;
-                        return;
-                    }
+            if (owner_character->orbiter_window_ticks <= 0 ||
+                attack_state.opponent->attack_state.health <= 0 ||
+                emit_repeated_effects_for_owner_state(0, 0, 0))
+                work_short_0 = 1;
+            spawn_params[0] -= 3.0;
+            if (work_short_0 == 0) {
+                if (color_alpha <= 245)
+                    color_alpha += 10;
+                else {
+                    attack_state.remaining_hits = 1;
+                    color_alpha = 255;
+                }
+                if (attack_state.collision_result != 0)
+                    attack_state.collision_result = 0;
+                position_x =
+                    (lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1]) *
+                        facing +
+                    owner_character->position_x;
+                position_y = ((lookup_orientation_sine_quantized_abs(-spawn_params[0]) *
+                                   spawn_params[1] * work_float_0 +
+                               100.0) -
+                              work_float_1) +
+                             owner_character->position_y;
+                if (static_cast<int>(spawn_params[0]) % 360 >= -180)
+                    draw_layer = -1;
+                else
+                    draw_layer = 1;
+                work_float_1 *= D(0.95f);
+                if (work_float_1 <= 0.01f)
+                    work_float_1 = 0;
+                if (owner_character->orbiter_release_command == Tenshi::ORBITER_RELEASE_AIMED) {
+                    facing = static_cast<unsigned char>(owner_character->facing);
+                    owner_character->orbiter_release_command = Tenshi::ORBITER_HOLD;
+                    attack_state.remaining_hits = 1;
+                    attack_state.collision_result = 0;
+                    select_sequence(Tenshi::ORBITER_AIMED_SHOT);
+                    float direction =
+                        -atan2_degrees((attack_state.opponent->position_y + 100.0) - position_y,
+                                       facing * (attack_state.opponent->position_x - position_x));
+                    spawn_params[0] = direction;
+                    if (spawn_params[0] >= 45.0f)
+                        spawn_params[0] = 45;
+                    if (spawn_params[0] <= -45.0f)
+                        spawn_params[0] = -45;
+                    spawn_params[1] = 15;
+                    color_alpha = 255;
+                    draw_layer = 1;
+                    --owner_character->held_orbiter_count;
+                    return;
+                }
+                if (owner_character->orbiter_release_command == Tenshi::ORBITER_RELEASE_GROUP) {
+                    facing = static_cast<unsigned char>(owner_character->facing);
+                    attack_state.remaining_hits = 1;
+                    attack_state.collision_result = 0;
+                    select_sequence(Tenshi::ORBITER_TRAVELING_ORBIT);
+                    work_float_1 = 1;
+                    work_float_2 = owner_character->position_x;
+                    work_float_3 = owner_character->position_y + 100.0;
+                    color_alpha = 255;
+                    draw_layer = 1;
+                    --owner_character->held_orbiter_count;
+                    return;
+                }
                 } else {
                     owner_character->held_orbiter_count = 0;
                     for (int count = 0; count < 3; ++count) {
@@ -629,7 +739,12 @@ void TenshiObject::update_action()
                 } else {
                     if (sequence_time%20 == 0) {
                         PACKET(p168, rotation_z, 0, 2);
-                        spawn_parented_related_object(820, position_x, position_y, static_cast<unsigned char>(facing), static_cast<unsigned char>(draw_layer), reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p168)), 3);
+                        spawn_parented_related_object(820, position_x, position_y,
+                                                      static_cast<unsigned char>(facing),
+                                                      static_cast<unsigned char>(draw_layer),
+                                                      reinterpret_cast<const unsigned *>(
+                                                          reinterpret_cast<const unsigned *>(p168)),
+                                                      3);
                     }
                 }
             } else {
@@ -725,16 +840,54 @@ void TenshiObject::update_action()
                     PACKET(p544, lookup_orientation_sine_quantized_abs(work_float_2)*(-3.0), 0, 1);
                     if (owner_character->skill_levels[2] >= 4) p544[2] = 5;
                     if (work_float_2 <= 90.0f) {
-                        spawn_parented_related_object(820, (lookup_orientation_cosine_quantized_abs(work_float_2)*20.0)*facing+position_x, lookup_orientation_sine_quantized_abs(work_float_2)*60.0+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p544)), 3);
+                        spawn_parented_related_object(
+                            820,
+                            (lookup_orientation_cosine_quantized_abs(work_float_2) * 20.0) *
+                                    facing +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(work_float_2) * 60.0 + position_y,
+                            static_cast<unsigned char>(facing), -1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p544)),
+                            3);
                     } else {
-                        spawn_parented_related_object(820, (lookup_orientation_cosine_quantized_abs(work_float_2)*20.0)*facing+position_x, lookup_orientation_sine_quantized_abs(work_float_2)*60.0+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p544)), 3);
+                        spawn_parented_related_object(
+                            820,
+                            (lookup_orientation_cosine_quantized_abs(work_float_2) * 20.0) *
+                                    facing +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(work_float_2) * 60.0 + position_y,
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p544)),
+                            3);
                     }
                     PACKET(p544, lookup_orientation_sine_quantized_abs(work_float_2+180.0)*(-3.0), 0, 1);
                     if (owner_character->skill_levels[2] >= 4) p544[2] = 5;
                     if (work_float_2 <= -90.0f || work_float_2 >= 90.0f) {
-                        spawn_parented_related_object(820, (lookup_orientation_cosine_quantized_abs(work_float_2+180.0)*20.0)*facing+position_x, lookup_orientation_sine_quantized_abs(work_float_2+180.0)*60.0+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p544)), 3);
+                        spawn_parented_related_object(
+                            820,
+                            (lookup_orientation_cosine_quantized_abs(work_float_2 + 180.0) * 20.0) *
+                                    facing +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(work_float_2 + 180.0) * 60.0 +
+                                position_y,
+                            static_cast<unsigned char>(facing), -1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p544)),
+                            3);
                     } else {
-                        spawn_parented_related_object(820, (lookup_orientation_cosine_quantized_abs(work_float_2+180.0)*20.0)*facing+position_x, lookup_orientation_sine_quantized_abs(work_float_2+180.0)*60.0+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p544)), 3);
+                        spawn_parented_related_object(
+                            820,
+                            (lookup_orientation_cosine_quantized_abs(work_float_2 + 180.0) * 20.0) *
+                                    facing +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(work_float_2 + 180.0) * 60.0 +
+                                position_y,
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p544)),
+                            3);
                     }
                     work_float_2 += 12.0;
                     owner_character->dispatch_character_wave_handle(13);
@@ -842,10 +995,20 @@ void TenshiObject::update_action()
                         owner_character->dispatch_character_wave_handle(15);
                         for (int count = 0; count < 8; ++count) {
                             PACKET(p656, RND(360), RND(10)+4.0, 8);
-                            spawn_unparented_related_object(821, position_x, owner_character->position_y+100.0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p656)), 3);
+                            spawn_unparented_related_object(
+                                821, position_x, owner_character->position_y + 100.0,
+                                static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(
+                                    reinterpret_cast<const unsigned *>(p656)),
+                                3);
                         }
                         p656[2] = 7;
-                        spawn_unparented_related_object(821, position_x, owner_character->position_y+100.0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p656)), 3);
+                        spawn_unparented_related_object(
+                            821, position_x, owner_character->position_y + 100.0,
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p656)),
+                            3);
                     }
                     {
                         retire();
@@ -977,20 +1140,47 @@ void TenshiObject::update_action()
                 if (sequence_time%20 == 0) {
                     PACKET(p620, RND(20)-75.0, 20, 1);
                     double surface = stage_surface_height_at_x(this);
-                    spawn_unparented_related_object(850, RND(10)+position_x, (surface-RND(50))-25.0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p620)), 3);
+                    spawn_unparented_related_object(850, RND(10) + position_x,
+                                                    (surface - RND(50)) - 25.0,
+                                                    static_cast<unsigned char>(facing), 1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p620)),
+                                                    3);
                     owner_character->dispatch_character_wave_handle(10);
                     p620[2] = 6;
-                    spawn_unparented_related_object(850, static_cast<float>(facing*100)+position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p620)), 3);
+                    spawn_unparented_related_object(
+                        850, static_cast<float>(facing * 100) + position_x,
+                        stage_surface_height_at_x(this), static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(
+                            reinterpret_cast<const unsigned *>(p620)),
+                        3);
                     p620[1] = 20;
                     p620[2] = 5;
                     for (float n = 0; n < 5.0f; n += 1.0) {
                         p620[0] = RND(360);
-                        if (p620[0] >= 0.0 && p620[0] <= 180.0f) spawn_unparented_related_object(850, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p620)), 3);
-                        else spawn_unparented_related_object(850, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p620)), 3);
+                        if (p620[0] >= 0.0 && p620[0] <= 180.0f)
+                            spawn_unparented_related_object(
+                                850, position_x, stage_surface_height_at_x(this),
+                                static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(
+                                    reinterpret_cast<const unsigned *>(p620)),
+                                3);
+                        else
+                            spawn_unparented_related_object(
+                                850, position_x, stage_surface_height_at_x(this),
+                                static_cast<unsigned char>(facing), -1,
+                                reinterpret_cast<const unsigned *>(
+                                    reinterpret_cast<const unsigned *>(p620)),
+                                3);
                     }
                     for (float n = 0; n < 5.0f; n += 1.0) {
                         PACKET(p620, -RND(90)-45.0, RND(10)+8.0, RND(3)+2.0);
-                        spawn_unparented_related_object(850, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p620)), 3);
+                        spawn_unparented_related_object(
+                            850, position_x, stage_surface_height_at_x(this),
+                            static_cast<unsigned char>(facing), -1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p620)),
+                            3);
                     }
                 }
                 STEP();
@@ -1059,19 +1249,38 @@ void TenshiObject::update_action()
             if (sequence_time == 5) {
                 if (spawn_params[1] != 0.0) {
                     PACKET(p84, 0, spawn_params[1], 0);
-                    spawn_unparented_related_object(851, position_x, position_y, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p84)), 3);
+                    spawn_unparented_related_object(
+                        851, position_x, position_y, 1, 1,
+                        reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p84)),
+                        3);
                 } else {
                     PACKET(p596, 0, 0, 1);
-                    spawn_unparented_related_object(851, position_x, position_y, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p596)), 3);
+                    spawn_unparented_related_object(851, position_x, position_y, 1, 1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p596)),
+                                                    3);
                     p596[2] = 2;
-                    spawn_unparented_related_object(851, position_x, position_y, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p596)), 3);
+                    spawn_unparented_related_object(851, position_x, position_y, 1, 1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p596)),
+                                                    3);
                     p596[2] = 3;
-                    spawn_unparented_related_object(851, position_x, position_y, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p596)), 3);
+                    spawn_unparented_related_object(851, position_x, position_y, 1, 1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p596)),
+                                                    3);
                     p596[2] = 4;
-                    spawn_unparented_related_object(851, position_x, position_y, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p596)), 3);
+                    spawn_unparented_related_object(851, position_x, position_y, 1, 1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p596)),
+                                                    3);
                     for (int count = 0; count < 12; ++count) {
                         PACKET(p596, RND(360), RND(25)+10.0, 5);
-                        spawn_unparented_related_object(851, position_x, position_y, 1, 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p596)), 3);
+                        spawn_unparented_related_object(
+                            851, position_x, position_y, 1, 1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p596)),
+                            3);
                     }
                 }
             }
@@ -1179,29 +1388,50 @@ void TenshiObject::update_action()
                 owner_character->publish_battle_layout_scalar(10);
                 owner_character->dispatch_character_wave_handle(54);
             }
-            if (sequence_time == 420 || sequence_time == 430 || sequence_time == 440 || sequence_time == 450 || sequence_time == 460 || sequence_time == 470) {
+            if (sequence_time == 420 || sequence_time == 430 || sequence_time == 440 ||
+                sequence_time == 450 || sequence_time == 460 || sequence_time == 470) {
                 double y = attack_state.opponent->position_y;
                 if (stage_surface_height_at_x(attack_state.opponent) == y) {
                     PACKET(p60, 0, 0, 6);
-                    spawn_unparented_related_object(853, attack_state.opponent->position_x, 0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p60)), 3);
+                    spawn_unparented_related_object(
+                        853, attack_state.opponent->position_x, 0,
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p60)),
+                        3);
                 }
             }
             if (sequence_time == 420 || sequence_time == 440 || sequence_time == 460) {
                 for (float n = 0; n < 22.0f; n += 1.0) {
                     PACKET(p608, RND(360), 20, 5);
-                    spawn_unparented_related_object(853, n*60.0+RND(40), 20.0-RND(40), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p608)), 3);
+                    spawn_unparented_related_object(853, n * 60.0 + RND(40), 20.0 - RND(40),
+                                                    static_cast<unsigned char>(facing), 1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p608)),
+                                                    3);
                 }
                 for (float n = 0; n < 14.0; n += 1.0) {
                     PACKET(p608, -RND(90)-45.0, RND(10)+5.0, 2);
-                    spawn_unparented_related_object(853, n*90.0+RND(60), 20.0-RND(40), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p608)), 3);
+                    spawn_unparented_related_object(853, n * 90.0 + RND(60), 20.0 - RND(40),
+                                                    static_cast<unsigned char>(facing), 1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p608)),
+                                                    3);
                 }
                 for (float n = 0; n < 10.0f; n += 1.0) {
                     PACKET(p608, -RND(90)-45.0, RND(8)+4.0, 3);
-                    spawn_unparented_related_object(853, n*120.0+RND(100), 20.0-RND(40), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p608)), 3);
+                    spawn_unparented_related_object(853, n * 120.0 + RND(100), 20.0 - RND(40),
+                                                    static_cast<unsigned char>(facing), 1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p608)),
+                                                    3);
                 }
                 for (float n = 0; n < 8.0f; n += 1.0) {
                     PACKET(p608, -RND(90)-45.0, RND(6)+3.0, 4);
-                    spawn_unparented_related_object(853, n*160.0+RND(120), 20.0-RND(40), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p608)), 3);
+                    spawn_unparented_related_object(853, n * 160.0 + RND(120), 20.0 - RND(40),
+                                                    static_cast<unsigned char>(facing), 1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p608)),
+                                                    3);
                 }
                 owner_character->dispatch_character_wave_handle(18);
                 owner_character->publish_battle_layout_scalar(10);
@@ -1210,25 +1440,44 @@ void TenshiObject::update_action()
                 double y = attack_state.opponent->position_y;
                 if (stage_surface_height_at_x(attack_state.opponent) == y) {
                     PACKET(p36, 0, 0, 7);
-                    spawn_unparented_related_object(853, attack_state.opponent->position_x, 0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p36)), 3);
+                    spawn_unparented_related_object(
+                        853, attack_state.opponent->position_x, 0,
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p36)),
+                        3);
                 }
                 for (float n = 0; n < 22.0f; n += 1.0) {
                     PACKET(p632, RND(360), 20, 5);
-                    spawn_unparented_related_object(853, n*60.0+RND(40), 20.0-RND(40), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p632)), 3);
+                    spawn_unparented_related_object(853, n * 60.0 + RND(40), 20.0 - RND(40),
+                                                    static_cast<unsigned char>(facing), 1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p632)),
+                                                    3);
                 }
                 for (float n = 0; n < 14.0; n += 1.0) {
                     PACKET(p632, -RND(90)-45.0, RND(10)+5.0, 2);
-                    spawn_unparented_related_object(853, n*90.0+RND(60), 20.0-RND(40), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p632)), 3);
+                    spawn_unparented_related_object(853, n * 90.0 + RND(60), 20.0 - RND(40),
+                                                    static_cast<unsigned char>(facing), 1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p632)),
+                                                    3);
                 }
                 for (float n = 0; n < 10.0f; n += 1.0) {
                     PACKET(p632, -RND(90)-45.0, RND(8)+4.0, 3);
-                    spawn_unparented_related_object(853, n*120.0+RND(100), 20.0-RND(40), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p632)), 3);
+                    spawn_unparented_related_object(853, n * 120.0 + RND(100), 20.0 - RND(40),
+                                                    static_cast<unsigned char>(facing), 1,
+                                                    reinterpret_cast<const unsigned *>(
+                                                        reinterpret_cast<const unsigned *>(p632)),
+                                                    3);
                 }
                 for (float n = 0; n < 8.0f; n += 1.0) {
                     PACKET(p632, -RND(90)-45.0, RND(6)+3.0, 4);
                     float x = n*160.0+RND(120);
                     float y = 20.0-RND(40);
-                    owner_character->object_manager->spawn_object(0, attack_state.credited_fighter, 853, x, y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p632), 3);
+                    owner_character->object_manager->spawn_object(
+                        0, attack_state.credited_fighter, 853, x, y,
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(p632), 3);
                 }
                 owner_character->dispatch_character_wave_handle(54);
                 owner_character->publish_battle_layout_scalar(20);
@@ -1300,7 +1549,9 @@ void TenshiObject::update_action()
             if (sequence_time%3 == 0) {
                 PACKET(p24, RND(360), RND(75)*D(0.1f)+5.0, 4);
                 double x = position_x+100.0;
-                spawn_unparented_related_object(854, x-RND(200), position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p24)), 3);
+                spawn_unparented_related_object(
+                    854, x - RND(200), position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p24)), 3);
             }
             position_x += facing*velocity_x*work_float_0;
             position_y += velocity_y;
@@ -1383,12 +1634,18 @@ void TenshiObject::update_action()
             {
                 PACKET(p420, RND(360), RND(75)*D(0.1f)+5.0, 4);
                 double x = position_x+100.0;
-                spawn_unparented_related_object(854, x-RND(200), position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p420)), 3);
+                spawn_unparented_related_object(
+                    854, x - RND(200), position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p420)),
+                    3);
             }
             {
                 PACKET(p420, static_cast<float>(static_cast<unsigned>(selector_random_roll(90)+135)), RND(75)*D(0.1f)+5.0, 8);
                 double x = position_x+100.0;
-                spawn_unparented_related_object(854, x-RND(200), position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p420)), 3);
+                spawn_unparented_related_object(
+                    854, x - RND(200), position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p420)),
+                    3);
             }
             position_x += facing*velocity_x*work_float_0;
             position_y += velocity_y;
@@ -1529,7 +1786,9 @@ void TenshiObject::update_action()
                 rotation_z = spawn_params[0];
                 position_x = static_cast<float>(facing*90)+owner_character->position_x;
                 position_y = owner_character->position_y+130.0;
-                if ((owner_character->current_action != 607 && owner_character->current_action != 657) || owner_character->sequence_index >= 2) {
+                if ((owner_character->current_action != 607 &&
+                     owner_character->current_action != 657) ||
+                    owner_character->sequence_index >= 2) {
                     work_short_0 = 1;
                     return;
                 }
@@ -1629,7 +1888,11 @@ void TenshiObject::update_action()
                         PACKET(p48, RND(360), RND(40)*D(0.1f)+2.0, 3);
                         double y = position_y+20.0;
                         double x = 20.0+position_x;
-                        spawn_unparented_related_object(900, x-RND(40), y-RND(40), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p48)), 3);
+                        spawn_unparented_related_object(
+                            900, x - RND(40), y - RND(40), static_cast<unsigned char>(facing), -1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p48)),
+                            3);
                     }
                 } else attack_state.remaining_hits = 0;
                 if (velocity_x <= 0.0 && velocity_y <= 0.0 && ++work_short_1 >= 45) {
@@ -1750,7 +2013,8 @@ void TenshiObject::update_action()
         case 2:
             owner_character->pillar_x[work_short_0] = position_x;
             owner_character->pillar_y[work_short_0] = position_y;
-            if ((owner_character->current_action == 730 && owner_character->sequence_index == 0) || owner_character->attack_state.health <= 0 || sequence_time >= 150) {
+            if ((owner_character->current_action == 730 && owner_character->sequence_index == 0) ||
+                owner_character->attack_state.health <= 0 || sequence_time >= 150) {
                 next_sequence_block();
                 owner_character->pillar_x[work_short_0] = -1;
                 owner_character->pillar_y[work_short_0] = -1;
@@ -1832,7 +2096,9 @@ void TenshiObject::update_action()
             break;
         case 8:
             if (frame_index == 0) {
-                if (owner_character->attack_state.health <= 0 || owner_character->current_action != 731 || owner_character->sequence_index >= 2) {
+                if (owner_character->attack_state.health <= 0 ||
+                    owner_character->current_action != 731 ||
+                    owner_character->sequence_index >= 2) {
                     set_sequence_frame(2);
                     return;
                 }
@@ -1849,7 +2115,9 @@ void TenshiObject::update_action()
                 position_y = owner_character->position_y+work_float_1;
             }
             if (frame_index == 1) {
-                if (owner_character->attack_state.health <= 0 || owner_character->current_action != 731 || owner_character->sequence_index >= 2) {
+                if (owner_character->attack_state.health <= 0 ||
+                    owner_character->current_action != 731 ||
+                    owner_character->sequence_index >= 2) {
                     set_sequence_frame(2);
                     return;
                 }
@@ -1873,7 +2141,15 @@ void TenshiObject::update_action()
                 if (sequence_time%interval == 0) {
                     owner_character->dispatch_character_wave_handle(1);
                     PACKET(p292, RND(360), 5, 4);
-                    spawn_unparented_related_object(920, (lookup_orientation_cosine_quantized_abs(-p292[0])*50.0)*facing+position_x, lookup_orientation_sine_quantized_abs(-p292[0])*50.0+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p292)), 3);
+                    spawn_unparented_related_object(
+                        920,
+                        (lookup_orientation_cosine_quantized_abs(-p292[0]) * 50.0) * facing +
+                            position_x,
+                        lookup_orientation_sine_quantized_abs(-p292[0]) * 50.0 + position_y,
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(
+                            reinterpret_cast<const unsigned *>(p292)),
+                        3);
                     work_float_2 += 4.0;
                 }
             }
@@ -1997,7 +2273,9 @@ void TenshiObject::update_action()
             position_relative_to_owner_offsets(58, 107);
             if (owner_character->work_short_4 == 1 && sequence_time%2 == 0) {
                 PACKET(p72, RND(360), RND(600)+100.0, 1);
-                spawn_parented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p72)), 3);
+                spawn_parented_related_object(
+                    940, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p72)), 3);
             }
             if (owner_character->work_short_4 == 2 && owner_character->work_short_1 == 0) {
                 owner_character->work_short_1 = 1;
@@ -2019,7 +2297,10 @@ void TenshiObject::update_action()
                     p244[3] = 1;
                     break;
                 }
-                spawn_parented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p244)), 4);
+                spawn_parented_related_object(
+                    940, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p244)),
+                    4);
             }
             if (owner_character->work_short_4 == 3 && owner_character->work_short_1 == 0) {
                 owner_character->work_short_1 = 1;
@@ -2046,7 +2327,10 @@ void TenshiObject::update_action()
                     p384[4] = 180;
                     break;
                 }
-                spawn_parented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p384)), 5);
+                spawn_parented_related_object(
+                    940, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p384)),
+                    5);
                 owner_character->dispatch_character_wave_handle(13);
             }
             if (owner_character->work_short_4 == 4) {
@@ -2067,7 +2351,9 @@ void TenshiObject::update_action()
                     work_short_0 = 0;
                     work_float_1 = work_float_0 = 0;
                     work_short_2 = 360;
-                    spawn_params[0] = -atan2_degrees((attack_state.opponent->position_y+100.0)-position_y, facing*(attack_state.opponent->position_x-position_x));
+                    spawn_params[0] =
+                        -atan2_degrees((attack_state.opponent->position_y + 100.0) - position_y,
+                                       facing * (attack_state.opponent->position_x - position_x));
                 }
                 int spread = work_short_2;
                 float half_spread = spread*0.5;
@@ -2082,7 +2368,11 @@ void TenshiObject::update_action()
                     owner_character->work_short_1 = 1;
                     sequence_time = 0;
                     PACKET(p216, spawn_params[0], 0, 13);
-                    spawn_parented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p216)), 3);
+                    spawn_parented_related_object(940, position_x, position_y,
+                                                  static_cast<unsigned char>(facing), 1,
+                                                  reinterpret_cast<const unsigned *>(
+                                                      reinterpret_cast<const unsigned *>(p216)),
+                                                  3);
                 }
             }
             if (owner_character->work_short_4 == 6) {
@@ -2091,17 +2381,29 @@ void TenshiObject::update_action()
                     owner_character->work_short_1 = 1;
                     sequence_time = 0;
                     PACKET(p520, spawn_params[0], 0, 13);
-                    spawn_parented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p520)), 3);
+                    spawn_parented_related_object(940, position_x, position_y,
+                                                  static_cast<unsigned char>(facing), 1,
+                                                  reinterpret_cast<const unsigned *>(
+                                                      reinterpret_cast<const unsigned *>(p520)),
+                                                  3);
                     switch (g_battle_difficulty) {
                     case 2:
                         PACKET(p520, 0, 0, 14);
                         p520[3] = 1;
-                        spawn_parented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p520)), 4);
+                        spawn_parented_related_object(940, position_x, position_y,
+                                                      static_cast<unsigned char>(facing), 1,
+                                                      reinterpret_cast<const unsigned *>(
+                                                          reinterpret_cast<const unsigned *>(p520)),
+                                                      4);
                         break;
                     case 3:
                         PACKET(p520, 0, 0, 14);
                         p520[3] = 2;
-                        spawn_parented_related_object(940, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p520)), 4);
+                        spawn_parented_related_object(940, position_x, position_y,
+                                                      static_cast<unsigned char>(facing), 1,
+                                                      reinterpret_cast<const unsigned *>(
+                                                          reinterpret_cast<const unsigned *>(p520)),
+                                                      4);
                         break;
                     }
                 }
@@ -2113,7 +2415,10 @@ void TenshiObject::update_action()
                 rotation_z += work_float_1;
                 work_float_1 *= D(0.99f);
                 if (parent_object != 0) {
-                    position_x = (lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1])*facing+parent_object->position_x;
+                    position_x = (lookup_orientation_cosine_quantized_abs(-spawn_params[0]) *
+                                  spawn_params[1]) *
+                                     facing +
+                                 parent_object->position_x;
                     position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]+parent_object->position_y;
                     spawn_params[1] *= D(0.95f);
                     if (work_short_0 == 0) {
@@ -2137,7 +2442,9 @@ void TenshiObject::update_action()
             }
         case 2:
             count_projectile_graze(2);
-            if (attack_state.collision_result != 0 || position_y <= stage_surface_height_at_x(this) || owner_character->attack_state.health <= 0 || owner_character->work_float_4 > 0.0) {
+            if (attack_state.collision_result != 0 ||
+                position_y <= stage_surface_height_at_x(this) ||
+                owner_character->attack_state.health <= 0 || owner_character->work_float_4 > 0.0) {
                 PACKET(p468, 0, 0, 3);
                 SPAWN(940, 1, p468);
                 p468[2] = 5;
@@ -2236,7 +2543,9 @@ void TenshiObject::update_action()
                 position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*100.0+parent_object->position_y;
             }
             if (work_short_0 == 0) {
-                if (owner_character->attack_state.health <= 0 || owner_character->work_float_4 > 0.0 || static_cast<double>(sequence_time) > spawn_params[1]) {
+                if (owner_character->attack_state.health <= 0 ||
+                    owner_character->work_float_4 > 0.0 ||
+                    static_cast<double>(sequence_time) > spawn_params[1]) {
                     work_short_0 = 1;
                     return;
                 }
@@ -2313,17 +2622,26 @@ void TenshiObject::update_action()
                     p156[0] = work_float_1+45.0;
                     p156[1] = 6.0-work_float_0;
                     p156[2] = 2;
-                    spawn_unparented_related_object(940, (lookup_orientation_cosine_quantized_abs(-work_float_1)*100.0)*facing+position_x, lookup_orientation_sine_quantized_abs(-work_float_1)*100.0+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p156)), 3);
+                    spawn_unparented_related_object(
+                        940,
+                        (lookup_orientation_cosine_quantized_abs(-work_float_1) * 100.0) * facing +
+                            position_x,
+                        lookup_orientation_sine_quantized_abs(-work_float_1) * 100.0 + position_y,
+                        static_cast<unsigned char>(facing), 1,
+                        reinterpret_cast<const unsigned *>(
+                            reinterpret_cast<const unsigned *>(p156)),
+                        3);
                 }
                 work_float_0 += 1.0;
             }
             break;
         case 15:
             {
-                if (owner_character->attack_state.health <= 0 || static_cast<double>(sequence_time) >= spawn_params[4] || parent_object == 0) {
-                    retire();
-                    return;
-                }
+            if (owner_character->attack_state.health <= 0 ||
+                static_cast<double>(sequence_time) >= spawn_params[4] || parent_object == 0) {
+                retire();
+                return;
+            }
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
                 int interval;
@@ -2344,7 +2662,17 @@ void TenshiObject::update_action()
                 if (sequence_time%interval == 0) {
                     for (float n = 0; n < 4.0f; n += 1.0) {
                         PACKET(p268, n*90.0-spawn_params[0], spawn_params[3], 7);
-                        spawn_parented_related_object(940, (lookup_orientation_cosine_quantized_abs(-p268[0])*spawn_params[3])*facing+position_x, lookup_orientation_sine_quantized_abs(-p268[0])*spawn_params[3]+position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p268)), 3);
+                        spawn_parented_related_object(
+                            940,
+                            (lookup_orientation_cosine_quantized_abs(-p268[0]) * spawn_params[3]) *
+                                    facing +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(-p268[0]) * spawn_params[3] +
+                                position_y,
+                            static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p268)),
+                            3);
                     }
                     spawn_params[0] += spawn_params[1];
                     spawn_params[3] += 6.0;
@@ -2392,8 +2720,18 @@ void TenshiObject::update_action()
                         p256[1] = 20;
                         p256[2] = 4;
                         p256[0] = RND(360);
-                        if (p256[0] >= 0.0 && p256[0] <= 180.0f) spawn_unparented_related_object(815, position_x, 0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p256)), 3);
-                        else spawn_unparented_related_object(815, position_x, 0, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p256)), 3);
+                        if (p256[0] >= 0.0 && p256[0] <= 180.0f)
+                            spawn_unparented_related_object(
+                                815, position_x, 0, static_cast<unsigned char>(facing), 1,
+                                reinterpret_cast<const unsigned *>(
+                                    reinterpret_cast<const unsigned *>(p256)),
+                                3);
+                        else
+                            spawn_unparented_related_object(
+                                815, position_x, 0, static_cast<unsigned char>(facing), -1,
+                                reinterpret_cast<const unsigned *>(
+                                    reinterpret_cast<const unsigned *>(p256)),
+                                3);
                     }
                     if (velocity_y > 0.0) velocity_y = 0;
                     velocity_y -= 0.25;
@@ -2402,7 +2740,8 @@ void TenshiObject::update_action()
                         fill_stage_surface_range(fill_x, 159.0+fill_x, 0);
                         velocity_y = position_y = 0;
                         if (owner_character->hand_count == 1) {
-                            if (owner_character->hand[0].record_id >= 16 && owner_character->hand[0].record_id <= 19 && g_battle_stage == 5) {
+                            if (owner_character->hand[0].record_id >= 16 &&
+                                owner_character->hand[0].record_id <= 19 && g_battle_stage == 5) {
                                 work_short_4 = 1;
                                 return;
                             }
@@ -2428,8 +2767,20 @@ void TenshiObject::update_action()
                             p364[2] = 4;
                             for (float n = 0; n < 8.0f; n += 1.0) {
                                 p364[0] = n*45.0+RND(30);
-                                if (p364[0] >= 0.0 && p364[0] <= 180.0f) spawn_unparented_related_object(815, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p364)), 3);
-                                else spawn_unparented_related_object(815, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p364)), 3);
+                                if (p364[0] >= 0.0 && p364[0] <= 180.0f)
+                                    spawn_unparented_related_object(
+                                        815, position_x, stage_surface_height_at_x(this),
+                                        static_cast<unsigned char>(facing), 1,
+                                        reinterpret_cast<const unsigned *>(
+                                            reinterpret_cast<const unsigned *>(p364)),
+                                        3);
+                                else
+                                    spawn_unparented_related_object(
+                                        815, position_x, stage_surface_height_at_x(this),
+                                        static_cast<unsigned char>(facing), -1,
+                                        reinterpret_cast<const unsigned *>(
+                                            reinterpret_cast<const unsigned *>(p364)),
+                                        3);
                             }
                         }
                         velocity_y = (owner_character->terrain_segment_heights[sequence_index]-position_y)*0.5;
@@ -2448,8 +2799,20 @@ void TenshiObject::update_action()
                             p328[2] = 4;
                             for (float n = 0; n < 8.0f; n += 1.0) {
                                 p328[0] = n*45.0+RND(30);
-                                if (p328[0] >= 0.0 && p328[0] <= 180.0f) spawn_unparented_related_object(815, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p328)), 3);
-                                else spawn_unparented_related_object(815, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p328)), 3);
+                                if (p328[0] >= 0.0 && p328[0] <= 180.0f)
+                                    spawn_unparented_related_object(
+                                        815, position_x, stage_surface_height_at_x(this),
+                                        static_cast<unsigned char>(facing), 1,
+                                        reinterpret_cast<const unsigned *>(
+                                            reinterpret_cast<const unsigned *>(p328)),
+                                        3);
+                                else
+                                    spawn_unparented_related_object(
+                                        815, position_x, stage_surface_height_at_x(this),
+                                        static_cast<unsigned char>(facing), -1,
+                                        reinterpret_cast<const unsigned *>(
+                                            reinterpret_cast<const unsigned *>(p328)),
+                                        3);
                             }
                         }
                         velocity_y = (owner_character->terrain_segment_heights[sequence_index]-position_y)*0.5;
@@ -2510,8 +2873,18 @@ void TenshiObject::update_action()
                     p280[1] = 20;
                     p280[2] = 4;
                     p280[0] = RND(360);
-                    if (p280[0] >= 0.0 && p280[0] <= 180.0f) spawn_unparented_related_object(815, position_x, 0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p280)), 3);
-                    else spawn_unparented_related_object(815, position_x, 0, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p280)), 3);
+                    if (p280[0] >= 0.0 && p280[0] <= 180.0f)
+                        spawn_unparented_related_object(
+                            815, position_x, 0, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p280)),
+                            3);
+                    else
+                        spawn_unparented_related_object(
+                            815, position_x, 0, static_cast<unsigned char>(facing), -1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p280)),
+                            3);
                 }
                 if (velocity_y > 0.0) velocity_y = 0;
                 velocity_y -= 0.25;
@@ -2538,8 +2911,20 @@ void TenshiObject::update_action()
                         p304[2] = 4;
                         for (float n = 0; n < 8.0f; n += 1.0) {
                             p304[0] = n*45.0+RND(30);
-                            if (p304[0] >= 0.0 && p304[0] <= 180.0f) spawn_unparented_related_object(815, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p304)), 3);
-                            else spawn_unparented_related_object(815, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p304)), 3);
+                            if (p304[0] >= 0.0 && p304[0] <= 180.0f)
+                                spawn_unparented_related_object(
+                                    815, position_x, stage_surface_height_at_x(this),
+                                    static_cast<unsigned char>(facing), 1,
+                                    reinterpret_cast<const unsigned *>(
+                                        reinterpret_cast<const unsigned *>(p304)),
+                                    3);
+                            else
+                                spawn_unparented_related_object(
+                                    815, position_x, stage_surface_height_at_x(this),
+                                    static_cast<unsigned char>(facing), -1,
+                                    reinterpret_cast<const unsigned *>(
+                                        reinterpret_cast<const unsigned *>(p304)),
+                                    3);
                         }
                     }
                     velocity_y = (owner_character->terrain_segment_heights[sequence_index]-position_y)*0.5;
@@ -2558,8 +2943,20 @@ void TenshiObject::update_action()
                         p352[2] = 4;
                         for (float n = 0; n < 8.0f; n += 1.0) {
                             p352[0] = n*45.0+RND(30);
-                            if (p352[0] >= 0.0 && p352[0] <= 180.0f) spawn_unparented_related_object(815, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p352)), 3);
-                            else spawn_unparented_related_object(815, position_x, stage_surface_height_at_x(this), static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p352)), 3);
+                            if (p352[0] >= 0.0 && p352[0] <= 180.0f)
+                                spawn_unparented_related_object(
+                                    815, position_x, stage_surface_height_at_x(this),
+                                    static_cast<unsigned char>(facing), 1,
+                                    reinterpret_cast<const unsigned *>(
+                                        reinterpret_cast<const unsigned *>(p352)),
+                                    3);
+                            else
+                                spawn_unparented_related_object(
+                                    815, position_x, stage_surface_height_at_x(this),
+                                    static_cast<unsigned char>(facing), -1,
+                                    reinterpret_cast<const unsigned *>(
+                                        reinterpret_cast<const unsigned *>(p352)),
+                                    3);
                         }
                     }
                     velocity_y = (owner_character->terrain_segment_heights[sequence_index]-position_y)*0.5;
@@ -2621,8 +3018,18 @@ void TenshiObject::update_action()
                     p340[1] = 20;
                     p340[2] = 4;
                     p340[0] = RND(360);
-                    if (p340[0] >= 0.0 && p340[0] <= 180.0f) spawn_unparented_related_object(815, position_x, 0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p340)), 3);
-                    else spawn_unparented_related_object(815, position_x, 0, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned*>(p340)), 3);
+                    if (p340[0] >= 0.0 && p340[0] <= 180.0f)
+                        spawn_unparented_related_object(
+                            815, position_x, 0, static_cast<unsigned char>(facing), 1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p340)),
+                            3);
+                    else
+                        spawn_unparented_related_object(
+                            815, position_x, 0, static_cast<unsigned char>(facing), -1,
+                            reinterpret_cast<const unsigned *>(
+                                reinterpret_cast<const unsigned *>(p340)),
+                            3);
                 }
                 if (owner_character->current_action != 99) {
                     work_short_1 = 1;
