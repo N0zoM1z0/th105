@@ -132,7 +132,7 @@ struct SpellDeck : SpellCardResources {
     short draw_next_card_id(); // -1 when the queue is empty.
     unsigned char load_spell_data(
         int character_key,
-        signed char arg2,
+        signed char story_mode,
         unsigned char alternate_loader);
     unsigned char load_spell_csv(
         int character_key,
