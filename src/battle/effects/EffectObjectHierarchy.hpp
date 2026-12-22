@@ -68,6 +68,13 @@ public:
         StoryRoundIntro = 13,
         RoundStartCue = 15
     };
+    // The knock-out banners; each emits the burst, which plays its sound.
+    enum KnockoutAction {
+        RoundKnockoutBanner = 16,
+        MatchKnockoutBanner = 17,
+        StoryKnockoutBanner = 18,
+        KnockoutBurst = 22
+    };
     enum CardReadyAction {
         FirstCardReadyGlow = 32,
         FollowingCardReadyGlow = 33

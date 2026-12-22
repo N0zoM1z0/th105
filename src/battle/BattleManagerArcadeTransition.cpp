@@ -1,3 +1,4 @@
+#include "battle/effects/EffectObjectHierarchy.hpp"
 #include "BattleManagerArcade.hpp"
 #include "battle/CardRewards.hpp"
 #include "battle/info/InfoManager.hpp"
@@ -15,7 +16,7 @@ void CBattleManagerArcade::enter_battle_phase(int phase)
 
     switch (phase) {
     case BattlePhaseMatchEnd:
-        g_info_manager->publish_transition_effect(17);
+        g_info_manager->publish_transition_effect(InfoEffectObject::MatchKnockoutBanner);
         if (fighters[1]->lost_match != 0) {
             preload_next_opponent();
             if (fighters[1]->round_marks != 0)

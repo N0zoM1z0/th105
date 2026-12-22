@@ -47,17 +47,17 @@ void CBattleManagerStory::enter_battle_phase(int phase)
             round_transition_code = g_battle_phase_block->consume_transition_code();
             switch (static_cast<signed char>(round_transition_code)) {
             case StoryRoundTransitionFullRate:
-                info_manager->publish_transition_effect(22);
+                info_manager->publish_transition_effect(InfoEffectObject::KnockoutBurst);
                 break;
             case StoryRoundTransitionQuarterRate120:
-                info_manager->publish_transition_effect(18);
+                info_manager->publish_transition_effect(InfoEffectObject::StoryKnockoutBanner);
                 break;
             case StoryRoundTransitionQuarterRate180:
-                info_manager->publish_transition_effect(17);
+                info_manager->publish_transition_effect(InfoEffectObject::MatchKnockoutBanner);
                 break;
             }
         } else if (fighters[0]->defeat_state != FighterDefeatNone) {
-            info_manager->publish_transition_effect(22);
+            info_manager->publish_transition_effect(InfoEffectObject::KnockoutBurst);
         }
         break;
     case BattlePhaseMatchEnd:
@@ -66,7 +66,7 @@ void CBattleManagerStory::enter_battle_phase(int phase)
             g_battle_phase_block->page_index < g_battle_phase_block->page_count) {
             start_async_engine_scene_load(SceneLoadStoryOpponent);
         }
-        info_manager->publish_transition_effect(17);
+        info_manager->publish_transition_effect(InfoEffectObject::MatchKnockoutBanner);
         break;
     case BattlePhaseResult:
         if (fighters[0]->lost_match != 0) {

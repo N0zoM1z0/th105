@@ -31,14 +31,14 @@ void CBattleManager::enter_battle_phase(int phase)
     case BattlePhaseKnockout:
         fighters[0]->phase_ready = fighters[0]->defeat_state == FighterDefeatNone;
         fighters[1]->phase_ready = fighters[1]->defeat_state == FighterDefeatNone;
-        g_info_manager->publish_transition_effect(16);
+        g_info_manager->publish_transition_effect(InfoEffectObject::RoundKnockoutBanner);
         break;
     case BattlePhaseMatchEnd:
         if (fighters[0]->round_marks >= 2)
             fighters[0]->phase_ready = fighters[0]->defeat_state == FighterDefeatNone;
         if (fighters[1]->round_marks >= 2)
             fighters[1]->phase_ready = fighters[1]->defeat_state == FighterDefeatNone;
-        g_info_manager->publish_transition_effect(17);
+        g_info_manager->publish_transition_effect(InfoEffectObject::MatchKnockoutBanner);
         break;
     case BattlePhaseResult:
         begin_win_quote();

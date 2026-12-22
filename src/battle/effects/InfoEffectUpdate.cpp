@@ -62,9 +62,9 @@ void InfoEffectObject::update_action()
         }
         if (advance_frame_and_dispatch()) --active; return;
     }
-    case 16: {
+    case RoundKnockoutBanner: {
         if (sequence_time == 0) {
-            emit_info_effect(22,position_x,position_y,1,1);
+            emit_info_effect(KnockoutBurst,position_x,position_y,1,1);
             dispatch_indexed_event_member(44);
         }
         if (scale_x <= 1.5) {
@@ -82,9 +82,9 @@ void InfoEffectObject::update_action()
         }
         if (advance_frame_and_dispatch()) --active; return;
     }
-    case 17: {
+    case MatchKnockoutBanner: {
         if (sequence_time == 0) {
-            emit_info_effect(22,position_x,position_y,1,1);
+            emit_info_effect(KnockoutBurst,position_x,position_y,1,1);
         }
         if (scale_x <= 2.0) {
             scale_x = static_cast<float>(scale_x + 0.2f);
@@ -101,9 +101,9 @@ void InfoEffectObject::update_action()
         }
         if (advance_frame_and_dispatch()) --active; return;
     }
-    case 18: {
+    case StoryKnockoutBanner: {
         if (sequence_time == 0) {
-            emit_info_effect(22,position_x,position_y,1,1);
+            emit_info_effect(KnockoutBurst,position_x,position_y,1,1);
         }
         if (scale_x <= 1.5) {
             scale_x = static_cast<float>(scale_x + 0.2f);
@@ -125,7 +125,7 @@ void InfoEffectObject::update_action()
         scale_y = static_cast<float>(scale_y + 0.001f);
         if (sequence_time == 90) { --active; return; }
         if (advance_frame_and_dispatch()) --active; return;
-    case 21: case 22:
+    case 21: case KnockoutBurst:
         scale_x = static_cast<float>(scale_x + 0.3f);
         scale_y = static_cast<float>(scale_y + 0.3f);
         if (color_alpha < 15) { --active; return; }

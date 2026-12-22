@@ -8342,3 +8342,8 @@ Story action policies that branch on `g_battle_difficulty` now compare it with
 each fighter off screen and start `FighterStoryEntrance` (797) or
 `FighterStoryAltEntrance` (798).
 
+The HUD's knock-out banners are `InfoEffectObject::KnockoutAction`: 16 after an
+ordinary round, 17 when the match is decided, 18 for the story's shorter slow
+motion and 22 alone otherwise. The three banners each emit 22, which plays the
+knock-out sound.
+

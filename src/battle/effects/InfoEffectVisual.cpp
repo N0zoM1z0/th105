@@ -25,10 +25,10 @@ void InfoEffectObject::initialize_effect_action()
     switch(current_action) {
     case FirstRoundIntro: case SecondRoundIntro: case FinalRoundIntro: case StoryRoundIntro:
         scale_y=scale_x=2.0f; break;
-    case RoundStartCue: case 16: case 17: case 18:
+    case RoundStartCue: case RoundKnockoutBanner: case MatchKnockoutBanner: case StoryKnockoutBanner:
         scale_y=scale_x=0.5f; break;
     case 20: color_alpha=128; break;
-    case 22: dispatch_indexed_event_member(44); break;
+    case KnockoutBurst: dispatch_indexed_event_member(44); break;
     case FirstCardReadyGlow: center_x=20.0f; center_y=-33.0f; break;
     case 100:
     case 110:
