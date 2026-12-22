@@ -8491,6 +8491,10 @@ the stack frame, and an array instead of separate members reorders x87 operands.
 (five slots for Patchouli, four for the others). Of 145 reads inside skill
 actions, 144 read the action's own level under this formula; Komachi's Dakkon no
 Gi also reads Muken no Michi. `<Name>SkillLevel` names the indices.
+Indices for a third form with no established card name are
+`<Name>LevelSlot<N>Form2`; the input policies still test them. The skill-card
+learning code computes `learned_skill_levels` indices arithmetically and stays
+numeric.
 
 ### Platform values
 

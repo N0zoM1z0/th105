@@ -32,7 +32,8 @@ enum YukariSkillLevel {
     YukariLevelGensouManjiGasa = 5,
     YukariLevelMatterAntimatterUniverse = 6,
     YukariLevelNikutaiBunkaiKi = 7,
-    YukariLevelMiwakuNoEsa = 8
+    YukariLevelMiwakuNoEsa = 8,
+    YukariLevelSlot3Form2 = 11 // no card name established
 };
 
 // Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.

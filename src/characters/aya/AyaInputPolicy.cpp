@@ -97,7 +97,7 @@ void Aya::dispatch_input()
                         START_SKILL(AyaSkillAnyaNoTsubute, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[8] >= 1 &&
+                    if (skill_levels[AyaLevelSlot0Form2] >= 1 &&
                         SKILL_ALLOWED(FighterSkillActionFirst + 11, skill_cancel_blocked_0))
                         START_SKILL(FighterSkillActionFirst + 11, skill_cancel_blocked_0);
                     if (skill_levels[AyaLevelReppuusen] >= 1 && SKILL_ALLOWED(AyaSkillReppuusen + SkillStrong, skill_cancel_blocked_0))
@@ -105,7 +105,7 @@ void Aya::dispatch_input()
                     if (SKILL_ALLOWED(AyaSkillShippuusen, skill_cancel_blocked_0)) START_SKILL(AyaSkillShippuusen, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[8] >= 1 &&
+                    if (skill_levels[AyaLevelSlot0Form2] >= 1 &&
                         SKILL_ALLOWED(FighterSkillActionFirst + 10, skill_cancel_blocked_0))
                         START_SKILL(FighterSkillActionFirst + 10, skill_cancel_blocked_0);
                     if (skill_levels[AyaLevelReppuusen] >= 1 && SKILL_ALLOWED(AyaSkillReppuusen, skill_cancel_blocked_0))

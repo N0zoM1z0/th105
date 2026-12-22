@@ -152,10 +152,10 @@ void Yukari::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if ((secondary_command_flags & COMMAND_421_C) && skill_levels[YukariLevelNikutaiBunkaiKi] == 0 &&
-                    skill_levels[11] == 0 && SKILL_ALLOWED(YukariSkillGensouKyousouAna + SkillAirborneStrong, skill_cancel_blocked_3))
+                    skill_levels[YukariLevelSlot3Form2] == 0 && SKILL_ALLOWED(YukariSkillGensouKyousouAna + SkillAirborneStrong, skill_cancel_blocked_3))
                     START_SKILL(YukariSkillGensouKyousouAna + SkillAirborneStrong, skill_cancel_blocked_3);
                 if ((secondary_command_flags & COMMAND_421_B) && skill_levels[YukariLevelNikutaiBunkaiKi] == 0 &&
-                    skill_levels[11] == 0 && SKILL_ALLOWED(YukariSkillGensouKyousouAna + SkillAirborne, skill_cancel_blocked_3))
+                    skill_levels[YukariLevelSlot3Form2] == 0 && SKILL_ALLOWED(YukariSkillGensouKyousouAna + SkillAirborne, skill_cancel_blocked_3))
                     START_SKILL(YukariSkillGensouKyousouAna + SkillAirborne, skill_cancel_blocked_3);
                 if ((secondary_command_flags & COMMAND_214_C) && skill_levels[YukariLevelMatterAntimatterUniverse] >= 1 &&
                     SKILL_ALLOWED(CAST_PAIRED_ORB_C, skill_cancel_blocked_2))

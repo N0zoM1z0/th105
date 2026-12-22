@@ -36,6 +36,7 @@ enum MarisaSkillLevel {
     MarisaLevelNarrowSpark = 7,
     MarisaLevelUpSweep = 8,
     MarisaLevelStellarMissile = 9,
+    MarisaLevelSlot2Form2 = 10, // no card name established
     MarisaLevelGreenSpread = 11
 };
 

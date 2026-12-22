@@ -176,14 +176,14 @@ void Alice::dispatch_input()
                 if (secondary_command_flags & COMMAND_214_C) {
                     if (skill_levels[AliceLevelNingyouSensou] >= 1 && SKILL_ALLOWED(AliceSkillNingyouSensou + SkillAirborneStrong, skill_cancel_blocked_2))
                         START_SKILL(AliceSkillNingyouSensou + SkillAirborneStrong, skill_cancel_blocked_2);
-                    if (skill_levels[AliceLevelNingyouSensou] == 0 && skill_levels[10] == 0 &&
+                    if (skill_levels[AliceLevelNingyouSensou] == 0 && skill_levels[AliceLevelSlot2Form2] == 0 &&
                         SKILL_ALLOWED(AliceSkillNingyouSensou + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(AliceSkillNingyouOkisou + SkillAirborneStrong, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
                     if (skill_levels[AliceLevelNingyouSensou] >= 1 && SKILL_ALLOWED(AliceSkillNingyouSensou + SkillAirborne, skill_cancel_blocked_2))
                         START_SKILL(AliceSkillNingyouSensou + SkillAirborne, skill_cancel_blocked_2);
-                    if (skill_levels[AliceLevelNingyouSensou] == 0 && skill_levels[10] == 0 &&
+                    if (skill_levels[AliceLevelNingyouSensou] == 0 && skill_levels[AliceLevelSlot2Form2] == 0 &&
                         SKILL_ALLOWED(AliceSkillNingyouSensou, skill_cancel_blocked_2))
                         START_SKILL(AliceSkillNingyouOkisou + SkillAirborne, skill_cancel_blocked_2);
                 }

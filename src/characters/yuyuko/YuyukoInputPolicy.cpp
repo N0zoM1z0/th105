@@ -129,14 +129,14 @@ void Yuyuko::dispatch_input()
                 if (secondary_command_flags & COMMAND_236_C) {
                     if (skill_levels[YuyukoLevelAgehaYari] >= 1 && SKILL_ALLOWED(YuyukoSkillAgehaYari, skill_cancel_blocked_1))
                         START_SKILL(YuyukoSkillAgehaYari, skill_cancel_blocked_1);
-                    if (skill_levels[YuyukoLevelAgehaYari] == 0 && skill_levels[9] == 0 &&
+                    if (skill_levels[YuyukoLevelAgehaYari] == 0 && skill_levels[YuyukoLevelSlot1Form2] == 0 &&
                         SKILL_ALLOWED(YuyukoSkillMishouNoHikari + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(YuyukoSkillMishouNoHikari + SkillStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
                     if (skill_levels[YuyukoLevelAgehaYari] >= 1 && SKILL_ALLOWED(YuyukoSkillAgehaYari, skill_cancel_blocked_1))
                         START_SKILL(YuyukoSkillAgehaYari, skill_cancel_blocked_1);
-                    if (skill_levels[YuyukoLevelAgehaYari] == 0 && skill_levels[9] == 0 &&
+                    if (skill_levels[YuyukoLevelAgehaYari] == 0 && skill_levels[YuyukoLevelSlot1Form2] == 0 &&
                         SKILL_ALLOWED(YuyukoSkillMishouNoHikari, skill_cancel_blocked_1))
                         START_SKILL(YuyukoSkillMishouNoHikari, skill_cancel_blocked_1);
                 }
@@ -167,10 +167,10 @@ void Yuyuko::dispatch_input()
                         START_SKILL(YuyukoSkillYuukochou + SkillAirborne, skill_cancel_blocked_0);
                 }
                 if ((secondary_command_flags & COMMAND_236_C) && skill_levels[YuyukoLevelAgehaYari] == 0 &&
-                    skill_levels[9] == 0 && SKILL_ALLOWED(YuyukoSkillMishouNoHikari + SkillAirborneStrong, skill_cancel_blocked_1))
+                    skill_levels[YuyukoLevelSlot1Form2] == 0 && SKILL_ALLOWED(YuyukoSkillMishouNoHikari + SkillAirborneStrong, skill_cancel_blocked_1))
                     START_SKILL(YuyukoSkillMishouNoHikari + SkillAirborneStrong, skill_cancel_blocked_1);
                 if ((secondary_command_flags & COMMAND_236_B) && skill_levels[YuyukoLevelAgehaYari] == 0 &&
-                    skill_levels[9] == 0 && SKILL_ALLOWED(YuyukoSkillMishouNoHikari + SkillAirborne, skill_cancel_blocked_1))
+                    skill_levels[YuyukoLevelSlot1Form2] == 0 && SKILL_ALLOWED(YuyukoSkillMishouNoHikari + SkillAirborne, skill_cancel_blocked_1))
                     START_SKILL(YuyukoSkillMishouNoHikari + SkillAirborne, skill_cancel_blocked_1);
             }
         }

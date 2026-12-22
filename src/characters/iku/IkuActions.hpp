@@ -32,6 +32,7 @@ enum IkuSkillLevel {
     IkuLevelHagoromoWind = 5,
     IkuLevelRyuujinWrath = 6,
     IkuLevelRyuujinLightning = 7,
+    IkuLevelSlot0Form2 = 8, // no card name established
     IkuLevelDragonEye = 11
 };
 

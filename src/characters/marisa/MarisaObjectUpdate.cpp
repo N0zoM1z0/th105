@@ -990,7 +990,7 @@ case MarisaObjectUnlistedSkillSlot3: {
             if(++count_1>=60) {count_1=0;work_short_0=4;}
         }
         else if(state==4) {
-            int level=owner_character->skill_levels[10];
+            int level=owner_character->skill_levels[MarisaLevelSlot2Form2];
             if(count_1%(2*(10-level))==0 && count_2<level+2) {
                 ++count_2;
                 WAVE(33);

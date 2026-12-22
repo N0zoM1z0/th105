@@ -33,6 +33,7 @@ enum AyaSkillLevel {
     AyaLevelShissouYuubi = 5,
     AyaLevelTenguDownburst = 6,
     AyaLevelKamaitachiVeiling = 7,
+    AyaLevelSlot0Form2 = 8, // no card name established
     AyaLevelTenguNameshi = 9,
     AyaLevelTenguDrum = 10
 };

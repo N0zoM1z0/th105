@@ -34,7 +34,9 @@ enum PatchouliSkillLevel {
     PatchouliLevelCondensedBubble = 6,
     PatchouliLevelFlashOfSpring = 7,
     PatchouliLevelAutumnBlade = 8,
-    PatchouliLevelEmeraldCity = 9
+    PatchouliLevelEmeraldCity = 9,
+    PatchouliLevelSlot0Form2 = 10, // no card name established
+    PatchouliLevelSlot3Form2 = 13 // no card name established
 };
 
 // Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.

@@ -110,7 +110,7 @@ void Remilia::dispatch_input()
                         START_SKILL(RemiliaSkillDemonLordCradle, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[8] >= 1 &&
+                    if (skill_levels[RemiliaLevelSlot0Form2] >= 1 &&
                         SKILL_ALLOWED(FighterSkillActionFirst + 11, skill_cancel_blocked_0))
                         START_SKILL_RESET(FighterSkillActionFirst + 11, skill_cancel_blocked_0);
                     if (skill_levels[RemiliaLevelVampireClaw] >= 1 &&
@@ -120,7 +120,7 @@ void Remilia::dispatch_input()
                         START_SKILL(RemiliaSkillDemonLordWalk + SkillStrong, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[8] >= 1 &&
+                    if (skill_levels[RemiliaLevelSlot0Form2] >= 1 &&
                         SKILL_ALLOWED(FighterSkillActionFirst + 10, skill_cancel_blocked_0))
                         START_SKILL_RESET(FighterSkillActionFirst + 10, skill_cancel_blocked_0);
                     if (skill_levels[RemiliaLevelVampireClaw] >= 1 &&
@@ -146,7 +146,7 @@ void Remilia::dispatch_input()
                         START_SKILL(RemiliaSkillServantFlier, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_2N2_C) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(RemiliaSkillSealingFear + SkillStrong, skill_cancel_blocked_3))
+                    if (skill_levels[RemiliaLevelSlot3Form2] >= 1 && SKILL_ALLOWED(RemiliaSkillSealingFear + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(RemiliaSkillSealingFear + SkillStrong, skill_cancel_blocked_3);
                     if (skill_levels[RemiliaLevelSealingFear] >= 1 && SKILL_ALLOWED(RemiliaSkillSealingFear + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(RemiliaSkillSealingFear + SkillStrong, skill_cancel_blocked_3);
@@ -154,7 +154,7 @@ void Remilia::dispatch_input()
                         START_SKILL(RemiliaSkillDemonLordArrow + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(RemiliaSkillSealingFear, skill_cancel_blocked_3))
+                    if (skill_levels[RemiliaLevelSlot3Form2] >= 1 && SKILL_ALLOWED(RemiliaSkillSealingFear, skill_cancel_blocked_3))
                         START_SKILL(RemiliaSkillSealingFear, skill_cancel_blocked_3);
                     if (skill_levels[RemiliaLevelSealingFear] >= 1 && SKILL_ALLOWED(RemiliaSkillSealingFear, skill_cancel_blocked_3))
                         START_SKILL(RemiliaSkillSealingFear, skill_cancel_blocked_3);

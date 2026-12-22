@@ -36,7 +36,8 @@ enum UdongeSkillLevel {
     UdongeLevelDisorderEye = 7,
     UdongeLevelMindDropping = 8,
     UdongeLevelRippleVision = 9,
-    UdongeLevelUnderSenseBreak = 10
+    UdongeLevelUnderSenseBreak = 10,
+    UdongeLevelSlot3Form2 = 11 // no card name established
 };
 
 // Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.

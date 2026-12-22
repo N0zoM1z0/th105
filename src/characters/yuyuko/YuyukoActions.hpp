@@ -32,7 +32,8 @@ enum YuyukoSkillLevel {
     YuyukoLevelAgehaYari = 5,
     YuyukoLevelYuureiNoKanmitsu = 6,
     YuyukoLevelSakasaByoubu = 7,
-    YuyukoLevelSphereBloom = 8
+    YuyukoLevelSphereBloom = 8,
+    YuyukoLevelSlot1Form2 = 9 // no card name established
 };
 
 // Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.

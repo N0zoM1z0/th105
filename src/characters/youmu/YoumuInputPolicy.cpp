@@ -114,7 +114,7 @@ void Youmu::dispatch_input()
                         START_SKILL(YoumuSkillGengetsuZan, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[10] >= 1 &&
+                    if (skill_levels[YoumuLevelSlot2Form2] >= 1 &&
                         SKILL_ALLOWED(FighterSkillSlot3First + 10, skill_cancel_blocked_2))
                         START_SKILL(FighterSkillSlot3First + 10, skill_cancel_blocked_2);
                     if (skill_levels[YoumuLevelShinshouZan] >= 1 && SKILL_ALLOWED(YoumuSkillShinshouZan + SkillStrong, skill_cancel_blocked_2))
@@ -123,7 +123,7 @@ void Youmu::dispatch_input()
                         START_SKILL(YoumuSkillShoujiRutenZan, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[10] >= 1 &&
+                    if (skill_levels[YoumuLevelSlot2Form2] >= 1 &&
                         SKILL_ALLOWED(FighterSkillSlot3First + 10, skill_cancel_blocked_2))
                         START_SKILL(FighterSkillSlot3First + 10, skill_cancel_blocked_2);
                     if (skill_levels[YoumuLevelShinshouZan] >= 1 && SKILL_ALLOWED(YoumuSkillShinshouZan, skill_cancel_blocked_2))

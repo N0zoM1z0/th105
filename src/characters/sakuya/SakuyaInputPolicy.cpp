@@ -147,10 +147,10 @@ void Sakuya::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if ((secondary_command_flags & COMMAND_623_C) && skill_levels[SakuyaLevelPropellingSilver] == 0 &&
-                    skill_levels[8] == 0 && SKILL_ALLOWED(SakuyaSkillCloseUpMagic + SkillAirborneStrong, skill_cancel_blocked_0))
+                    skill_levels[SakuyaLevelSlot0Form2] == 0 && SKILL_ALLOWED(SakuyaSkillCloseUpMagic + SkillAirborneStrong, skill_cancel_blocked_0))
                     START_SKILL(SakuyaSkillCloseUpMagic + SkillAirborneStrong, skill_cancel_blocked_0);
                 if ((secondary_command_flags & COMMAND_623_B) && skill_levels[SakuyaLevelPropellingSilver] == 0 &&
-                    skill_levels[8] == 0 && SKILL_ALLOWED(SakuyaSkillCloseUpMagic + SkillAirborne, skill_cancel_blocked_0))
+                    skill_levels[SakuyaLevelSlot0Form2] == 0 && SKILL_ALLOWED(SakuyaSkillCloseUpMagic + SkillAirborne, skill_cancel_blocked_0))
                     START_SKILL(SakuyaSkillCloseUpMagic + SkillAirborne, skill_cancel_blocked_0);
                 if (secondary_command_flags & COMMAND_236_C) {
                     if (skill_levels[SakuyaLevelRikenNoKen] >= 1 && SKILL_ALLOWED(SakuyaSkillRikenNoKen + SkillAirborneStrong, skill_cancel_blocked_2))

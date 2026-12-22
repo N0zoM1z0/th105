@@ -34,6 +34,7 @@ enum AliceSkillLevel {
     AliceLevelNingyouSensou = 6,
     AliceLevelNingyouSp = 7,
     AliceLevelOoedoKarakuriDoll = 9,
+    AliceLevelSlot2Form2 = 10, // no card name established
     AliceLevelSeekerWire = 11
 };
 

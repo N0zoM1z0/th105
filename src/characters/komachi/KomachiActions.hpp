@@ -34,6 +34,7 @@ enum KomachiSkillLevel {
     KomachiLevelMugenNoMichi = 6,
     KomachiLevelLonelyJibakurei = 7,
     KomachiLevelPassingHitodama = 8,
+    KomachiLevelSlot1Form2 = 9, // no card name established
     KomachiLevelTrialWelcome = 10
 };
 

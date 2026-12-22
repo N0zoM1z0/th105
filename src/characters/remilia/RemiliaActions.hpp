@@ -32,7 +32,9 @@ enum RemiliaSkillLevel {
     RemiliaLevelChainGang = 5,
     RemiliaLevelRocketKickUp = 6,
     RemiliaLevelSealingFear = 7,
-    RemiliaLevelDemonsDinnerFork = 9
+    RemiliaLevelSlot0Form2 = 8, // no card name established
+    RemiliaLevelDemonsDinnerFork = 9,
+    RemiliaLevelSlot3Form2 = 11 // no card name established
 };
 
 // Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.

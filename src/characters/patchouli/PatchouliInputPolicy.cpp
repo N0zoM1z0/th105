@@ -123,7 +123,7 @@ void Patchouli::dispatch_input()
                         START_SKILL(PatchouliSkillSummerRed, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[13] >= 1 &&
+                    if (skill_levels[PatchouliLevelSlot3Form2] >= 1 &&
                         SKILL_ALLOWED(FighterSkillSlot4First + 11, skill_cancel_blocked_3))
                         START_SKILL(FighterSkillSlot4First + 11, skill_cancel_blocked_3);
                     if (skill_levels[PatchouliLevelAutumnBlade] >= 1 && SKILL_ALLOWED(PatchouliSkillAutumnBlade + SkillStrong, skill_cancel_blocked_3))
@@ -132,7 +132,7 @@ void Patchouli::dispatch_input()
                         START_SKILL(PatchouliSkillAutumnEdge + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[13] >= 1 &&
+                    if (skill_levels[PatchouliLevelSlot3Form2] >= 1 &&
                         SKILL_ALLOWED(FighterSkillSlot4First + 10, skill_cancel_blocked_3))
                         START_SKILL(FighterSkillSlot4First + 10, skill_cancel_blocked_3);
                     if (skill_levels[PatchouliLevelAutumnBlade] >= 1 && SKILL_ALLOWED(PatchouliSkillAutumnBlade, skill_cancel_blocked_3))
@@ -164,10 +164,10 @@ void Patchouli::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if ((secondary_command_flags & COMMAND_236_C) && skill_levels[PatchouliLevelSummerFlame] == 0 &&
-                    skill_levels[10] == 0 && SKILL_ALLOWED(PatchouliSkillSummerRed + SkillAirborneStrong, skill_cancel_blocked_0))
+                    skill_levels[PatchouliLevelSlot0Form2] == 0 && SKILL_ALLOWED(PatchouliSkillSummerRed + SkillAirborneStrong, skill_cancel_blocked_0))
                     START_SKILL(PatchouliSkillSummerRed + SkillAirborneStrong, skill_cancel_blocked_0);
                 if ((secondary_command_flags & COMMAND_236_B) && skill_levels[PatchouliLevelSummerFlame] == 0 &&
-                    skill_levels[10] == 0 && SKILL_ALLOWED(PatchouliSkillSummerRed + SkillAirborne, skill_cancel_blocked_0))
+                    skill_levels[PatchouliLevelSlot0Form2] == 0 && SKILL_ALLOWED(PatchouliSkillSummerRed + SkillAirborne, skill_cancel_blocked_0))
                     START_SKILL(PatchouliSkillSummerRed + SkillAirborne, skill_cancel_blocked_0);
                 if ((secondary_command_flags & COMMAND_214_C) && skill_levels[PatchouliLevelAutumnBlade] >= 1 &&
                     SKILL_ALLOWED(PatchouliSkillAutumnBlade + SkillAirborneStrong, skill_cancel_blocked_3))

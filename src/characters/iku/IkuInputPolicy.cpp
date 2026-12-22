@@ -100,7 +100,7 @@ void Iku::dispatch_input()
                         START_SKILL(IkuSkillHagoromoWater, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[8] >= 1 &&
+                    if (skill_levels[IkuLevelSlot0Form2] >= 1 &&
                         SKILL_ALLOWED(FighterSkillActionFirst + 10, skill_cancel_blocked_0))
                         START_SKILL(FighterSkillActionFirst + 10, skill_cancel_blocked_0);
                     if (skill_levels[IkuLevelRyuujinStrike] >= 1 && SKILL_ALLOWED(IkuSkillRyuujinStrike + SkillStrong, skill_cancel_blocked_0))
@@ -109,7 +109,7 @@ void Iku::dispatch_input()
                         START_SKILL(IkuSkillRyuugyoStrike + SkillStrong, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[8] >= 1 &&
+                    if (skill_levels[IkuLevelSlot0Form2] >= 1 &&
                         SKILL_ALLOWED(FighterSkillActionFirst + 10, skill_cancel_blocked_0))
                         START_SKILL(FighterSkillActionFirst + 10, skill_cancel_blocked_0);
                     if (skill_levels[IkuLevelRyuujinStrike] >= 1 && SKILL_ALLOWED(IkuSkillRyuujinStrike, skill_cancel_blocked_0))
