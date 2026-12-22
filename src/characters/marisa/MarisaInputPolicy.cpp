@@ -1,3 +1,4 @@
+#include "battle/spell/SpellRuntime.hpp"
 #include "characters/marisa/MarisaInputPolicy.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
@@ -82,24 +83,24 @@ void Marisa::dispatch_input()
                 if (window <= 100 && hand[0].record_id >= 200 && hand[0].record_id <= 299 && PERMITTED) {
                     switch (hand[0].record_id) {
                     case MarisaCardMasterSpark: dispatch_spell_card_action(MarisaSpellMasterSpark, window); return;
-                    case 201: dispatch_spell_card_action(601, window); return;
+                    case FighterSpellCardFirst + 1: dispatch_spell_card_action(FighterSpellActionFirst + 1, window); return;
                     case MarisaCardFinalSpark: dispatch_spell_card_action(MarisaSpellFinalSpark, window); return;
                     case MarisaCardDragonMeteor: dispatch_spell_card_action(MarisaSpellDragonMeteor, window); return;
-                    case 204: dispatch_spell_card_action(604, window); return;
+                    case FighterSpellCardFirst + 4: dispatch_spell_card_action(FighterSpellActionFirst + 4, window); return;
                     case MarisaCardStardustReverie: dispatch_spell_card_action(MarisaSpellStardustReverie, window); return;
                     case MarisaCardEscapeVelocity: dispatch_spell_card_action(MarisaSpellEscapeVelocity, window); return;
                     case MarisaCardBlazingStar: dispatch_spell_card_action(MarisaSpellBlazingStar, window); return;
                     case MarisaCardMeteonicShower: dispatch_spell_card_action(MarisaSpellMeteonicShower, window); return;
-                    case 209: dispatch_spell_card_action(609, window); return;
-                    case 210: dispatch_spell_card_action(610, window); return;
+                    case FighterSpellCardFirst + 9: dispatch_spell_card_action(FighterSpellActionFirst + 9, window); return;
+                    case FighterSpellCardFirst + 10: dispatch_spell_card_action(FighterSpellActionFirst + 10, window); return;
                     case MarisaCardLuminousStrike: dispatch_spell_card_action(MarisaSpellLuminousStrike, window); return;
-                    case 212: dispatch_spell_card_action(612, window); return;
-                    case 213: dispatch_spell_card_action(613, window); return;
-                    case 214: dispatch_spell_card_action(614, window); return;
+                    case FighterSpellCardFirst + 12: dispatch_spell_card_action(FighterSpellActionFirst + 12, window); return;
+                    case FighterSpellCardFirst + 13: dispatch_spell_card_action(FighterSpellActionFirst + 13, window); return;
+                    case FighterSpellCardFirst + 14: dispatch_spell_card_action(FighterSpellActionFirst + 14, window); return;
                     case MarisaCardOrrerysSun: dispatch_spell_card_action(SUMMON_ORBITERS, window); return;
-                    case 216: dispatch_spell_card_action(616, window); return;
-                    case 217: dispatch_spell_card_action(617, window); return;
-                    case 218: dispatch_spell_card_action(618, window); return;
+                    case FighterSpellCardFirst + 16: dispatch_spell_card_action(FighterSpellActionFirst + 16, window); return;
+                    case FighterSpellCardFirst + 17: dispatch_spell_card_action(FighterSpellActionFirst + 17, window); return;
+                    case FighterSpellCardFirst + 18: dispatch_spell_card_action(FighterSpellActionFirst + 18, window); return;
                     case MarisaCardFruitfulMasterSpark: dispatch_spell_card_action(MarisaSpellFruitfulMasterSpark, window); return;
                     }
                 }

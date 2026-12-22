@@ -680,17 +680,17 @@ default_center_y = 106;
 if (fighter_category == FighterCategoryStoryOpponent && hand_count > 0) {
     const short record_id = hand[0].record_id;
     switch (record_id) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
+    case KomachiStoryAwakenedJibakurei + DifficultyEasy:
+    case KomachiStoryAwakenedJibakurei + DifficultyNormal:
+    case KomachiStoryAwakenedJibakurei + DifficultyHard:
+    case KomachiStoryAwakenedJibakurei + DifficultyLunatic:
+    case KomachiStorySenbetsuScythe + DifficultyEasy:
         check_story_card_damage_expiry();
         break;
-    case 5:
-    case 6:
-    case 7:
-    case 8:
+    case KomachiStorySenbetsuScythe + DifficultyNormal:
+    case KomachiStorySenbetsuScythe + DifficultyHard:
+    case KomachiStorySenbetsuScythe + DifficultyLunatic:
+    case KomachiStorySoulGame + DifficultyEasy:
         check_story_card_damage_expiry();
         break;
     }

@@ -213,10 +213,10 @@ void Komachi::update_control_mode()
             }
             return;
 
-        case 12:
-        case 13:
-        case 14:
-        case 15:
+        case FighterStoryUnusedSpell4Record + DifficultyEasy:
+        case FighterStoryUnusedSpell4Record + DifficultyNormal:
+        case FighterStoryUnusedSpell4Record + DifficultyHard:
+        case FighterStoryUnusedSpell4Record + DifficultyLunatic:
             if (control_phase == 0) {
                 if (current_action == FighterStoryIdle || current_action == FighterStand) {
                     set_action(FighterStorySpellDeclare);
@@ -243,10 +243,10 @@ void Komachi::update_control_mode()
             update_cpu_action_policy();
             return;
 
-        case 16:
-        case 17:
-        case 18:
-        case 19:
+        case FighterStoryUnusedSpell5Record + DifficultyEasy:
+        case FighterStoryUnusedSpell5Record + DifficultyNormal:
+        case FighterStoryUnusedSpell5Record + DifficultyHard:
+        case FighterStoryUnusedSpell5Record + DifficultyLunatic:
             if (current_action != FighterStoryUnusedSpell5Pattern)
                 secondary_command_flags = FighterStoryUnusedSpell5Pattern;
             return;

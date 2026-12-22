@@ -43,8 +43,8 @@ void Udonge::update_control_mode()
 
     if (hand_count >= 1) {
         int record_id = (&hand[0])->record_id;
-        if (record_id <= 11) {
-            if (record_id < 8) {
+        if (record_id <= UdongeStoryParallelCross + DifficultyLunatic) {
+            if (record_id < UdongeStoryParallelCross) {
                 switch (record_id) {
                 case UdongeStoryObsessioner + DifficultyEasy: case UdongeStoryObsessioner + DifficultyNormal:
                 case UdongeStoryObsessioner + DifficultyHard: case UdongeStoryObsessioner + DifficultyLunatic:

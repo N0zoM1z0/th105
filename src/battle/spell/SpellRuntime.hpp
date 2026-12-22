@@ -18,7 +18,9 @@ enum CardActivationId {
     SYSTEM_CARD_HEALING = 4,
     SYSTEM_CARD_SPIRIT_REPAIR = 5,
     SKILL_CARD_FIRST_ID = 100,
-    SKILL_CARD_LAST_ID = 199
+    SKILL_CARD_LAST_ID = 199,
+    // Spell card 200 + n runs spell action 600 + n.
+    FighterSpellCardFirst = 200
 };
 
 enum FighterCardAction {

@@ -1,3 +1,4 @@
+#include "battle/spell/SpellRuntime.hpp"
 #include "characters/iku/IkuInputPolicy.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/WeatherIds.hpp"
@@ -76,10 +77,10 @@ void Iku::dispatch_input()
                     case IkuCardRyuugyoDrill: dispatch_spell_card_action(IkuSpellRyuugyoDrill, window); return;
                     case IkuCardElekiRyuuguu: dispatch_spell_card_action(IkuSpellElekiRyuuguu, window); return;
                     case IkuCardKouryuuBreath: dispatch_spell_card_action(IkuSpellKouryuuBreath, window); return;
-                    case 205: dispatch_spell_card_action(605, window); return;
+                    case FighterSpellCardFirst + 5: dispatch_spell_card_action(FighterSpellActionFirst + 5, window); return;
                     case IkuCardThunderFishSwarm: dispatch_spell_card_action(IkuSpellThunderFishSwarm, window); return;
                     case MELEE_WARD_CARD: dispatch_spell_card_action(CAST_MELEE_WARD, window); return;
-                    case 208: dispatch_spell_card_action(608, window); return;
+                    case FighterSpellCardFirst + 8: dispatch_spell_card_action(FighterSpellActionFirst + 8, window); return;
                     case IkuCardThunderThornfish: dispatch_spell_card_action(IkuSpellThunderThornfish, window); return;
                     case IkuCardRyuuguuMessengerSwarm: dispatch_spell_card_action(IkuSpellRyuuguuMessengerSwarm, window); return;
                     }

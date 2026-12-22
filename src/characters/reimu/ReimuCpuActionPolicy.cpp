@@ -1,3 +1,4 @@
+#include "battle/spell/SpellRuntime.hpp"
 #include "engine/AngleAtan2.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/CpuInputPlan.hpp"
@@ -99,15 +100,15 @@ void Reimu::update_cpu_action_policy()
             switch (hand[0].record_id) {
             case ReimuCardMusouMyouju: input_bc=2; break;
             case ReimuCardMusouFuuin: input_bc=2; break;
-            case 202: input_bc=2; break;
-            case 204:
+            case FighterSpellCardFirst + 2: input_bc=2; break;
+            case FighterSpellCardFirst + 4:
                 if (static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm &&
                     ((facing == 1 && position_x > 880.0) ||
                      (facing == -1 && position_x < 300.0f))) {
                     input_bc = 2;
                     break;
                 }
-            case 205: input_bc=2; break;
+            case FighterSpellCardFirst + 5: input_bc=2; break;
             case ReimuCardHappouKibakujin:
                 if (static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm &&
                     ((facing == 1 && position_x > 880.0) ||
@@ -123,7 +124,7 @@ void Reimu::update_cpu_action_policy()
                     break;
                 }
             case ReimuCardOnmyouKishinGyoku: input_bc=2; break;
-            case 212: input_bc=2; break;
+            case FighterSpellCardFirst + 12: input_bc=2; break;
             case ReimuCardTenhaFuujinkyaku:
                 if (static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm &&
                     ((facing == 1 && position_x > 980.0) || (facing == -1 && position_x < 200.0)))

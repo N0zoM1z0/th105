@@ -171,6 +171,11 @@ enum FighterCommonObjectAction {
     // Moves its fighter around during story entrances and exits.
     FighterObjectStoryCarrier = 999
 };
+// Story records of a fourth and fifth spell some controllers still handle.
+enum FighterStoryUnusedRecord {
+    FighterStoryUnusedSpell4Record = 12,
+    FighterStoryUnusedSpell5Record = 16
+};
 // Scenario event 8 starts it together with the story carrier.
 enum FighterStoryEventAction {
     FighterStoryEvent8Action = 139

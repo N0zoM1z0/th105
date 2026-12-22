@@ -1,3 +1,5 @@
+#include "battle/spell/SpellRuntime.hpp"
+#include "characters/komachi/KomachiActions.hpp"
 #include "engine/AngleAtan2.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/CpuInputPlan.hpp"
@@ -87,24 +89,24 @@ void Komachi::update_cpu_action_policy()
         }
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) {
-            case 200:
+            case KomachiCardRiverFlow:
                 if (((position_x > 960.0 && facing == 1) ||
                      (position_x < 300.0f && facing == -1)) &&
                     static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm) {
                     input_bc = 2;
                     break;
                 }
-            case 201:
+            case KomachiCardShortLife:
                 if ((position_x>960.0 && facing==1) || (position_x<300.0f && facing==-1)) { input_bc=2; break; }
-            case 202:
+            case KomachiCardWanderingFuyuurei:
                 input_bc=2; break;
-            case 205:
+            case KomachiCardGrudgeJibakurei:
                 if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
                     static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm) {
                     input_bc = 2;
                     break;
                 }
-            case 212:
+            case FighterSpellCardFirst + 12:
                 if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
                     static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm)
                     input_bc = 2;
@@ -132,8 +134,12 @@ void Komachi::update_cpu_action_policy()
         }
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) {
-            case 200: case 201: case 202: input_bc=2; break;
-            case 205: case 212: if (static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) input_bc=2; break;
+            case KomachiCardRiverFlow: case KomachiCardShortLife: case KomachiCardWanderingFuyuurei: input_bc=2; break;
+            case KomachiCardGrudgeJibakurei:
+            case FighterSpellCardFirst + 12:
+                if (static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm)
+                    input_bc = 2;
+                break;
             }
         }
         break;
@@ -165,8 +171,15 @@ void Komachi::update_cpu_action_policy()
         }
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) {
-            case 211: if (static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) { input_bc=2; break; }
-            case 212: if (static_cast<int>(attack_state.collision_result)==th105::CollisionHitConfirm) input_bc=2; break;
+            case KomachiCardMugenNoHazama:
+                if (static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm) {
+                    input_bc = 2;
+                    break;
+                }
+            case FighterSpellCardFirst + 12:
+                if (static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm)
+                    input_bc = 2;
+                break;
             }
         }
         break;
@@ -174,7 +187,7 @@ void Komachi::update_cpu_action_policy()
         PREPARE();
         if (RANGE(0,25) && spirit>=300) PRESS_AND_BREAK(input_b,0,AIM(20))
         if (RANGE(25,35) && spirit>=300) PRESS_AND_BREAK(input_c,0,1)
-        if (RANGE(95, 100) && hand_count > 0 && hand[0].record_id == 211 &&
+        if (RANGE(95, 100) && hand_count > 0 && hand[0].record_id == KomachiCardMugenNoHazama &&
             static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm)
             input_bc = 2;
         break;
@@ -200,24 +213,24 @@ void Komachi::update_cpu_action_policy()
         }
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) {
-            case 200:
+            case KomachiCardRiverFlow:
                 if (((position_x > 960.0 && facing == 1) ||
                      (position_x < 300.0f && facing == -1)) &&
                     static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm) {
                     input_bc = 2;
                     break;
                 }
-            case 201:
+            case KomachiCardShortLife:
                 if ((position_x>960.0 && facing==1) || (position_x<300.0f && facing==-1)) { input_bc=2; break; }
-            case 202:
+            case KomachiCardWanderingFuyuurei:
                 input_bc=2; break;
-            case 205:
+            case KomachiCardGrudgeJibakurei:
                 if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
                     static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm) {
                     input_bc = 2;
                     break;
                 }
-            case 212:
+            case FighterSpellCardFirst + 12:
                 if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
                     static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm)
                     input_bc = 2;
@@ -231,9 +244,9 @@ void Komachi::update_cpu_action_policy()
         if (RANGE(10,20) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) {
-            case 202: input_bc=2; break;
-            case 205: if (v<150.0f) { input_bc=2; break; }
-            case 211: input_bc=2; break;
+            case KomachiCardWanderingFuyuurei: input_bc=2; break;
+            case KomachiCardGrudgeJibakurei: if (v<150.0f) { input_bc=2; break; }
+            case KomachiCardMugenNoHazama: input_bc=2; break;
             }
         }
         break;
@@ -254,7 +267,7 @@ void Komachi::update_cpu_action_policy()
             secondary_command_flags = COMMAND_236_B;
             break;
         }
-        if (RANGE(95,100) && hand_count>0 && hand[0].record_id==211) input_bc=2;
+        if (RANGE(95,100) && hand_count>0 && hand[0].record_id==KomachiCardMugenNoHazama) input_bc=2;
         break;
     case FighterShotC: case FighterShot2C:
         PREPARE();
@@ -266,15 +279,15 @@ void Komachi::update_cpu_action_policy()
         }
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) {
-            case 200:
+            case KomachiCardRiverFlow:
                 if ((position_x>960.0 && facing==1) || (position_x<300.0f && facing==-1)) { input_bc=2; break; }
-            case 201:
+            case KomachiCardShortLife:
                 if ((position_x>960.0 && facing==1) || (position_x<300.0f && facing==-1)) { input_bc=2; break; }
-            case 202:
+            case KomachiCardWanderingFuyuurei:
                 input_bc=2; break;
-            case 205:
+            case KomachiCardGrudgeJibakurei:
                 input_bc=2; break;
-            case 212:
+            case FighterSpellCardFirst + 12:
                 if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
                     static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm)
                     input_bc = 2;
@@ -292,8 +305,8 @@ void Komachi::update_cpu_action_policy()
         }
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) {
-            case 211: input_bc=2; break;
-            case 212: if (v<150.0f) { input_bc=2; break; }
+            case KomachiCardMugenNoHazama: input_bc=2; break;
+            case FighterSpellCardFirst + 12: if (v<150.0f) { input_bc=2; break; }
             }
             break;
         }

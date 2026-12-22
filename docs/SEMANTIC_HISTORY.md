@@ -8390,3 +8390,10 @@ named spawner, including the ones reached through spawn helpers. The ids still
 numeric are listed in [ACTION_IDS.md](ACTION_IDS.md): nothing spawns them with a
 literal id.
 
+### Card ids and story records
+
+Hand record ids are written through the card numbering: `SKILL_CARD_FIRST_ID + n`
+for skill cards, the character's `<Name>Card...` enumerator for spell cards, and
+`FighterSpellCardFirst + n` for spell ids that have no card. Story record ranges
+use the story spell stem plus a difficulty.
+

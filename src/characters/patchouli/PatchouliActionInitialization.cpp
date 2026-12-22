@@ -403,7 +403,7 @@ void Patchouli::finalize_action()
         zero_velocity_acceleration();
         const int card = work_short_4;
         switch (card) {
-        case 100:
+        case SKILL_CARD_FIRST_ID:
             if (++learned_skill_levels[0] == 0) {
                 learned_skill_levels[0] = 1;
             }
@@ -414,7 +414,7 @@ void Patchouli::finalize_action()
             learned_skill_levels[10] = -1;
             break;
 
-        case 101:
+        case SKILL_CARD_FIRST_ID + 1:
             if (++learned_skill_levels[1] == 0) {
                 learned_skill_levels[1] = 1;
             }
@@ -425,7 +425,7 @@ void Patchouli::finalize_action()
             learned_skill_levels[11] = -1;
             break;
 
-        case 102:
+        case SKILL_CARD_FIRST_ID + 2:
             if (++learned_skill_levels[2] == 0) {
                 learned_skill_levels[2] = 1;
             }
@@ -436,7 +436,7 @@ void Patchouli::finalize_action()
             learned_skill_levels[12] = -1;
             break;
 
-        case 103:
+        case SKILL_CARD_FIRST_ID + 3:
             if (++learned_skill_levels[3] == 0) {
                 learned_skill_levels[3] = 1;
             }
@@ -447,7 +447,7 @@ void Patchouli::finalize_action()
             learned_skill_levels[13] = -1;
             break;
 
-        case 104:
+        case SKILL_CARD_FIRST_ID + 4:
             if (++learned_skill_levels[4] == 0) {
                 learned_skill_levels[4] = 1;
             }
@@ -458,7 +458,7 @@ void Patchouli::finalize_action()
             learned_skill_levels[9] = -1;
             break;
 
-        case 105:
+        case SKILL_CARD_FIRST_ID + 5:
             if (++learned_skill_levels[5] == 0) {
                 learned_skill_levels[5] = 1;
             }
@@ -469,7 +469,7 @@ void Patchouli::finalize_action()
             learned_skill_levels[10] = -1;
             break;
 
-        case 106:
+        case SKILL_CARD_FIRST_ID + 6:
             if (++learned_skill_levels[6] == 0) {
                 learned_skill_levels[6] = 1;
             }
@@ -480,7 +480,7 @@ void Patchouli::finalize_action()
             learned_skill_levels[11] = -1;
             break;
 
-        case 107:
+        case SKILL_CARD_FIRST_ID + 7:
             if (++learned_skill_levels[7] == 0) {
                 learned_skill_levels[7] = 1;
             }
@@ -491,7 +491,7 @@ void Patchouli::finalize_action()
             learned_skill_levels[12] = -1;
             break;
 
-        case 108:
+        case SKILL_CARD_FIRST_ID + 8:
             if (++learned_skill_levels[8] == 0) {
                 learned_skill_levels[8] = 1;
             }
@@ -502,7 +502,7 @@ void Patchouli::finalize_action()
             learned_skill_levels[13] = -1;
             break;
 
-        case 109:
+        case SKILL_CARD_FIRST_ID + 9:
             if (++learned_skill_levels[9] == 0) {
                 learned_skill_levels[9] = 1;
             }
@@ -513,7 +513,7 @@ void Patchouli::finalize_action()
             learned_skill_levels[14] = -1;
             break;
 
-        case 110:
+        case SKILL_CARD_FIRST_ID + 10:
             if (++learned_skill_levels[10] == 0) {
                 learned_skill_levels[10] = 1;
             }
@@ -524,7 +524,7 @@ void Patchouli::finalize_action()
             learned_skill_levels[5] = -1;
             break;
 
-        case 111:
+        case SKILL_CARD_FIRST_ID + 11:
             if (++learned_skill_levels[11] == 0) {
                 learned_skill_levels[11] = 1;
             }
@@ -535,7 +535,7 @@ void Patchouli::finalize_action()
             learned_skill_levels[6] = -1;
             break;
 
-        case 112:
+        case SKILL_CARD_FIRST_ID + 12:
             if (++learned_skill_levels[12] == 0) {
                 learned_skill_levels[12] = 1;
             }
@@ -546,7 +546,7 @@ void Patchouli::finalize_action()
             learned_skill_levels[7] = -1;
             break;
 
-        case 113:
+        case SKILL_CARD_FIRST_ID + 13:
             if (++learned_skill_levels[13] == 0) {
                 learned_skill_levels[13] = 1;
             }
@@ -557,7 +557,7 @@ void Patchouli::finalize_action()
             learned_skill_levels[8] = -1;
             break;
 
-        case 114:
+        case SKILL_CARD_FIRST_ID + 14:
             if (++learned_skill_levels[14] == 0) {
                 learned_skill_levels[14] = 1;
             }

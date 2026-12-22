@@ -141,7 +141,10 @@ void Alice::update_control_mode()
             }
         }
         return;
-    case 12: case 13: case 14: case 15:
+    case FighterStoryUnusedSpell4Record + DifficultyEasy:
+    case FighterStoryUnusedSpell4Record + DifficultyNormal:
+    case FighterStoryUnusedSpell4Record + DifficultyHard:
+    case FighterStoryUnusedSpell4Record + DifficultyLunatic:
         if (control_phase==0 && READY) { set_action(FighterStorySpellDeclare); control_phase=1; return; }
         if (control_phase==1 && READY) { control_phase=2; set_action(FighterStoryUnusedSpell4Pattern); return; }
         return;
@@ -151,7 +154,10 @@ void Alice::update_control_mode()
     case StoryNoSpellSecond + DifficultyHard: case StoryNoSpellSecond + DifficultyLunatic:
         if (current_action==FighterStoryIdle) set_action(FighterStand);
         update_cpu_action_policy(); return;
-    case 16: case 17: case 18: case 19:
+    case FighterStoryUnusedSpell5Record + DifficultyEasy:
+    case FighterStoryUnusedSpell5Record + DifficultyNormal:
+    case FighterStoryUnusedSpell5Record + DifficultyHard:
+    case FighterStoryUnusedSpell5Record + DifficultyLunatic:
         if (current_action!=FighterStoryUnusedSpell5Pattern) secondary_command_flags=FighterStoryUnusedSpell5Pattern;
         return;
     }

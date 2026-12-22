@@ -92,15 +92,15 @@ void CharacterEx::update_common_action_state()
           set_action(FighterStand);
         break;
 
-      case 54:
-      case 60:
+      case FighterStandingHitFirst + 4:
+      case FighterAlternateStandingHitFirst + 4:
         resolve_stage_surface_landing_transition();
         if (advance_frame_and_dispatch())
           set_action(FighterStand);
         return;
 
-      case 55:
-      case 61:
+      case FighterStandingHitFirst + 5:
+      case FighterAlternateStandingHitFirst + 5:
         resolve_stage_surface_landing_transition();
         if (velocity_x > 0.0f) {
           if ((velocity_x = (velocity_x - 1.5)) > 0.0f)
@@ -162,13 +162,13 @@ void CharacterEx::update_common_action_state()
           set_action(FighterCrouch);
         break;
 
-      case 66:
+      case FighterCrouchingHitFirst + 4:
         resolve_stage_surface_landing_transition();
         if (advance_frame_and_dispatch())
           set_action(FighterCrouch);
         break;
 
-      case 67:
+      case FighterCrouchingHitFirst + 5:
         resolve_stage_surface_landing_transition();
         if (velocity_x > 0.0f) {
           if ((velocity_x = (velocity_x - 1.5)) > 0.0f)
@@ -1014,7 +1014,7 @@ advance_spirit_repair:
           }
         }
         break;
-      case 700:
+      case FighterStoryIdle:
         resolve_stage_surface_landing_transition();
         if (!velocity_x)
           carry_dash_momentum = 0;
@@ -1072,7 +1072,7 @@ advance_spirit_repair:
           acceleration_y = policy_scale;
         }
         return;
-      case 704:
+      case FighterStoryFall:
         velocity_y = velocity_y - acceleration_y;
         if ( static_cast<char>(has_crossed_stage_surface_while_descending()) )
         {
@@ -1085,22 +1085,22 @@ advance_spirit_repair:
           advance_frame_and_dispatch();
         }
         break;
-      case 705:
+      case FighterStoryWalkForward:
         resolve_stage_surface_landing_transition();
         velocity_x = motion_x;
         advance_frame_and_dispatch();
         break;
-      case 706:
+      case FighterStoryWalkBackward:
         resolve_stage_surface_landing_transition();
         velocity_x = motion_y;
         advance_frame_and_dispatch();
         break;
-      case 709:
+      case FighterStoryLand:
         resolve_stage_surface_landing_transition();
         if (advance_frame_and_dispatch())
           set_action(FighterStoryIdle);
         return;
-      case 789:
+      case FighterStoryExitPose:
         zero_velocity_acceleration();
         advance_frame_and_dispatch();
         if ( !frame_index && !frame_timer && story_pose_exit_requested )
@@ -1109,7 +1109,7 @@ advance_spirit_repair:
           story_pose_exit_requested = 0;
         }
         break;
-      case 790:
+      case FighterStoryHighLeap:
         if ( sequence_index == 1 )
         {
           if ( position_y > 1580.0 )
@@ -1144,7 +1144,7 @@ advance_spirit_repair:
           }
         }
         break;
-      case 796:
+      case FighterStoryReturnRight:
         if (sequence_index > 0
           && sequence_index < 4
           && (velocity_y = velocity_y - acceleration_y, (unsigned char)has_crossed_stage_surface_while_descending()))
@@ -1168,7 +1168,7 @@ advance_spirit_repair:
           acceleration_y = 0.25555557;
         }
         break;
-      case 799:
+      case FighterStoryReturnLeft:
         if (sequence_index > 0
           && sequence_index < 4
           && (velocity_y = velocity_y - acceleration_y, (unsigned char)has_crossed_stage_surface_while_descending()))
