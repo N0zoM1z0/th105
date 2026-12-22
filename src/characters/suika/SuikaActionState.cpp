@@ -322,11 +322,19 @@ void Suika::update_action() {
 case FighterStand:
     resolve_stage_surface_landing_transition();if(velocity_x==0.0f)carry_dash_momentum=0;idle_motion();break;
 case FighterCrouchDown:
-    resolve_stage_surface_landing_transition();idle_motion();if(advance_frame_and_dispatch() && !frame_index)set_action(FighterCrouch);return;
+    resolve_stage_surface_landing_transition();
+    idle_motion();
+    if (advance_frame_and_dispatch() && !frame_index)
+        set_action(FighterCrouch);
+    return;
 case FighterCrouch:
     resolve_stage_surface_landing_transition();idle_motion();break;
 case FighterStandUp:
-    resolve_stage_surface_landing_transition();idle_motion();if(advance_frame_and_dispatch() && !frame_index)set_action(FighterStand);return;
+    resolve_stage_surface_landing_transition();
+    idle_motion();
+    if (advance_frame_and_dispatch() && !frame_index)
+        set_action(FighterStand);
+    return;
 case FighterWalkForward:resolve_stage_surface_landing_transition();velocity_x=5.5f;break;
 case FighterWalkBackward:resolve_stage_surface_landing_transition();velocity_x=-5.5f;break;
 case FighterNeutralJump:if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -1200,7 +1208,16 @@ case 404:
         zero_velocity_acceleration();
         return;
     }
-    if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1)){set_action(FighterFall);return;}if(entry(2)){set_action(FighterFall);return;}
+    if (advance_frame_and_dispatch())
+        set_action(FighterStand);
+    if (entry(1)) {
+        set_action(FighterFall);
+        return;
+    }
+    if (entry(2)) {
+        set_action(FighterFall);
+        return;
+    }
     if(!sequence_index){
         if (!frame_timer && frame_index == 4 && work_flag_0) {
             next_sequence_block();
@@ -2107,7 +2124,14 @@ case 547:
             return;
         }
     }
-    if(sequence_index<=1 && !input_b)work_flag_0=0;if(advance_frame_and_dispatch())set_action(FighterFall);if(entry(1)){set_action(FighterFall);return;}
+    if (sequence_index <= 1 && !input_b)
+        work_flag_0 = 0;
+    if (advance_frame_and_dispatch())
+        set_action(FighterFall);
+    if (entry(1)) {
+        set_action(FighterFall);
+        return;
+    }
     if(!sequence_index){
         if(!frame_timer && frame_index==8 && work_flag_0==1){next_sequence_block();return;}
         if (!frame_timer && frame_index == 6) {
@@ -3199,7 +3223,13 @@ case 711:
     }}
     if(entry(1)){dispatch_character_wave_handle(25);float p[3]={0.0f,0.0f,0.0f};spawn_offset(901,0,100.0,p,3,-1);}return;
 case 720:
-    resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(700);if(entry(1)){set_action(FighterStand);return;}
+    resolve_stage_surface_landing_transition();
+    if (advance_frame_and_dispatch())
+        set_action(700);
+    if (entry(1)) {
+        set_action(FighterStand);
+        return;
+    }
     if(!sequence_index && !frame_timer && frame_index==7){
         publish_battle_layout_scalar(10.0f);float p[3];switch(g_battle_difficulty){
         case 3:

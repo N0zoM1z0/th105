@@ -59,7 +59,6 @@ void Youmu::update_action()
     short current_frame;
     short heading_step;
     int charge_time;
-    int side;
     float ray;
     float sweep;
     float second_ray;
@@ -278,7 +277,7 @@ void Youmu::update_action()
             }
         }
         if ( !advance_frame_and_dispatch() )
-            goto LABEL_117;
+            goto action197_frame_events;
         if ( fighter_category == FighterCategoryStoryOpponent )
         {
             set_action(700);
@@ -289,7 +288,7 @@ void Youmu::update_action()
         set_action(0);
         if ( input_vertical > 0 )
             set_action(1);
-    LABEL_117:
+    action197_frame_events:
         if ( sequence_index == 3 && frame_index == 2 && !frame_timer )
         {
             if ( position_x > attack_state.opponent->position_x )
@@ -323,7 +322,7 @@ void Youmu::update_action()
             }
         }
         if ( !advance_frame_and_dispatch() )
-            goto LABEL_140;
+            goto action198_frame_events;
         if ( fighter_category == FighterCategoryStoryOpponent )
         {
             set_action(700);
@@ -336,7 +335,7 @@ void Youmu::update_action()
             set_action(0);
             if ( input_vertical > 0 )
                 set_action(1);
-        LABEL_140:
+        action198_frame_events:
             if ( sequence_index == 3 && frame_index == 2 && !frame_timer )
             {
                 if ( position_x > attack_state.opponent->position_x )
@@ -355,7 +354,7 @@ void Youmu::update_action()
     case 199:
         resolve_stage_surface_landing_transition();
         if ( !advance_frame_and_dispatch() )
-            goto LABEL_156;
+            goto action199_frame_events;
         if ( fighter_category == FighterCategoryStoryOpponent )
         {
             set_action(700);
@@ -367,7 +366,7 @@ void Youmu::update_action()
             set_action(0);
             if ( input_vertical > 0 )
                 set_action(1);
-        LABEL_156:
+        action199_frame_events:
             if ( !sequence_index && frame_index == 6 && !frame_timer )
             {
                 if ( position_x > attack_state.opponent->position_x )
@@ -383,7 +382,7 @@ void Youmu::update_action()
         configure_render_history(3, 4, 16776960);
         advance_frame_and_dispatch();
         if ( sequence_index != 1 )
-            goto LABEL_174;
+            goto action200_dash_events;
         if ( !(sequence_time % 5) )
         {
             emit_effect(
@@ -407,7 +406,7 @@ void Youmu::update_action()
             set_action(204);
             return;
         }
-    LABEL_174:
+    action200_dash_events:
         if ( sequence_entry(1) )
         {
             velocity_x = 15.0;
@@ -832,7 +831,6 @@ void Youmu::update_action()
             resolve_stage_surface_landing_transition();
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
-        LABEL_99:
             set_action(10);
             {
                 position_y = stage_surface_height_at_x(this);
@@ -1322,12 +1320,12 @@ void Youmu::update_action()
             }
         }
         if ( sequence_index )
-            goto LABEL_636;
+            goto action305_decelerate;
         if ( !frame_timer && frame_index == 3 )
             dispatch_indexed_event_member(0x1Cu);
         if ( frame_index < 4 )
         {
-        LABEL_636:
+        action305_decelerate:
             ;
         }
         else
@@ -1642,7 +1640,7 @@ void Youmu::update_action()
         if ( advance_frame_and_dispatch() )
             set_action(0);
         if ( sequence_time )
-            goto LABEL_778;
+            goto action400_fire;
         if ( frame_timer )
             return;
         if ( !frame_index && sequence_index == 1 )
@@ -1650,7 +1648,7 @@ void Youmu::update_action()
             set_action(0);
             return;
         }
-    LABEL_778:
+    action400_fire:
         if ( !frame_timer && frame_index == 3 )
         {
             consume_spirit(200, 45);
@@ -1670,7 +1668,7 @@ void Youmu::update_action()
         if ( advance_frame_and_dispatch() )
             set_action(0);
         if ( sequence_time )
-            goto LABEL_790;
+            goto action401_fire;
         if ( frame_timer )
             return;
         if ( !frame_index && sequence_index == 1 )
@@ -1678,7 +1676,7 @@ void Youmu::update_action()
             set_action(0);
             return;
         }
-    LABEL_790:
+    action401_fire:
         if ( !frame_timer && frame_index == 4 )
         {
             consume_spirit(200, 45);
@@ -1698,7 +1696,7 @@ void Youmu::update_action()
         if ( advance_frame_and_dispatch() )
             set_action(2);
         if ( sequence_time )
-            goto LABEL_802;
+            goto action402_fire;
         if ( frame_timer )
             return;
         if ( !frame_index && sequence_index == 1 )
@@ -1706,7 +1704,7 @@ void Youmu::update_action()
             set_action(0);
             return;
         }
-    LABEL_802:
+    action402_fire:
         if ( !frame_timer && frame_index == 4 )
         {
             consume_spirit(200, 45);
@@ -1994,7 +1992,6 @@ void Youmu::update_action()
         if ( advance_frame_and_dispatch() )
             set_action(0);
         if ( !frame_timer && frame_index == 6 )
-    LABEL_843:
         dispatch_indexed_event_member(0x1Du);
         return;
     case 500:
@@ -2024,8 +2021,7 @@ void Youmu::update_action()
         if ( frame_timer || frame_index != 3 )
             return;
         second_single_param = 0.0;
-        side = (unsigned char)facing;
-        spawn_owned_object_via_manager(810, (((double)(30 * (char)side) + position_x)), (position_y + 150.0), side, 1, &second_single_param, 1);
+        spawn_owned_object_via_manager(810, position_x + 30 * facing, (position_y + 150.0), facing, 1, &second_single_param, 1);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(3);
         emit_effect(127,
@@ -2171,14 +2167,14 @@ void Youmu::update_action()
         if ( !input_b )
             work_flag_0 = 0;
         if ( sequence_time || frame_timer || frame_index )
-            goto LABEL_1020;
+            goto action521_slow_down;
         if ( !sequence_index )
         {
             consume_spirit(200, 120);
             charge_card_gauge(50);
             velocity_x = 15.0;
             emit_effect(128, position_x + 200 * facing, position_y, facing, -1);
-        LABEL_1020:
+        action521_slow_down:
             if ( !sequence_index )
             {
                 velocity_x = velocity_x - 0.75;
@@ -2187,7 +2183,7 @@ void Youmu::update_action()
             }
         }
         if ( sequence_index != 1 && sequence_index != 2 )
-            goto LABEL_1770;
+            goto action521_frame_events;
         velocity_x = velocity_x - 0.4000000059604645;
         if ( velocity_x < 0.0 )
             velocity_x = 0.0;
@@ -2200,7 +2196,7 @@ void Youmu::update_action()
         }
         else
         {
-        LABEL_1770:
+        action521_frame_events:
             if ( advance_frame_and_dispatch() )
                 set_action(0);
             if ( !sequence_index && !frame_timer )
@@ -2251,7 +2247,8 @@ void Youmu::update_action()
         }
         return;
     case 525:
-        if ( !sequence_index || sequence_index == 2 || sequence_index == 3 || sequence_index == 4 || sequence_index == 1 && frame_index >= 6 )
+        if (!sequence_index || sequence_index == 2 || sequence_index == 3 || sequence_index == 4 ||
+            sequence_index == 1 && frame_index >= 6)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 5;
         if ( !input_b )
@@ -2479,7 +2476,7 @@ void Youmu::update_action()
         if ( advance_frame_and_dispatch() )
             set_action(0);
         if ( sequence_time )
-            goto LABEL_1174;
+            goto action529_frame_events;
         if ( !frame_timer && !frame_index && sequence_index == 1 )
         {
             velocity_x = 25.0;
@@ -2488,7 +2485,7 @@ void Youmu::update_action()
             dispatch_indexed_event_member(0x1Du);
         }
         if ( sequence_time )
-            goto LABEL_1174;
+            goto action529_frame_events;
         if ( !frame_timer )
         {
             if ( !frame_index && sequence_index == 2 )
@@ -2496,7 +2493,7 @@ void Youmu::update_action()
                 set_action(9);
                 return;
             }
-        LABEL_1174:
+        action529_frame_events:
             if ( !frame_timer && frame_index == 4 )
                 dispatch_indexed_event_member(0x1Cu);
         }
@@ -2545,7 +2542,9 @@ void Youmu::update_action()
                         third_object821_params[0] = 60.0;
                         third_object821_params[1] = 0.0;
                         third_object821_params[2] = 0.0;
-                        spawn_owned_object_via_manager(821, position_x + 150 * facing, position_y + 115.0, facing, 1, third_object821_params, 3);
+                        spawn_owned_object_via_manager(821, position_x + 150 * facing,
+                                                       position_y + 115.0, facing, 1,
+                                                       third_object821_params, 3);
                     }
                 }
             }
@@ -2808,7 +2807,7 @@ void Youmu::update_action()
             resolve_stage_surface_landing_transition();
         publish_texture_state(3, 2);
         if ( work_short_0 )
-            goto LABEL_1769;
+            goto action600_frame_events;
         if ( attack_state.collision_result == th105::CollisionHitConfirm )
         {
             work_short_0 = 1;
@@ -2826,7 +2825,7 @@ void Youmu::update_action()
         }
         if ( work_short_0 || !attack_state.collision_result )
         {
-        LABEL_1769:
+        action600_frame_events:
             if ( advance_frame_and_dispatch() )
                 set_action(0);
             if ( !sequence_index )
@@ -2842,8 +2841,7 @@ void Youmu::update_action()
                 if ( !frame_timer && frame_index == 7 )
                 {
                     velocity_x = 30.0;
-                    int face_opponent = (unsigned char)facing;
-                    emit_effect(128, ((double)(200 * (char)face_opponent) + position_x), position_y, face_opponent, -1);
+                    emit_effect(128, position_x + 200 * facing, position_y, facing, -1);
                     center_x = 35.0;
                     center_y = 70.0;
                     dispatch_character_wave_handle(0x32u);
@@ -3185,7 +3183,9 @@ void Youmu::update_action()
                         if ( heading_step == 7 || heading_step == 15 )
                             params[0] = 315.0;
                         // Target adds peerY+100 before adding the sine contribution.
-                        double orbit_y = lookup_orientation_sine_quantized_abs((90.0 - params[0])) * 200.0 + (attack_state.opponent->position_y + 100.0);
+                        double orbit_y =
+                            lookup_orientation_sine_quantized_abs((90.0 - params[0])) * 200.0 +
+                            (attack_state.opponent->position_y + 100.0);
                         double orbit_x = lookup_orientation_cosine_quantized_abs((90.0 - params[0])) * 200.0;
                         // Target prepares trailing spawn arguments before the remaining sine-Y/cosine-X calls.
                         spawn_owned_object_via_manager(853,
@@ -3598,7 +3598,9 @@ void Youmu::update_action()
                 work_short_0 = 1;
                 dispatch_character_wave_handle(15);
                 for (float ray = 0.0f; ray < 8.0f; ray += 1.0f) {
-                    second_object812_params[0] = (static_cast<float>(static_cast<unsigned>(selector_random_roll(18))) + (ray * 45.0 + 22.5));
+                    second_object812_params[0] =
+                        (static_cast<float>(static_cast<unsigned>(selector_random_roll(18))) +
+                         (ray * 45.0 + 22.5));
                     second_object812_params[1] = 20.0f;
                     second_object812_params[2] = 5.0f;
                     if (second_object812_params[0] >= 0.0f && second_object812_params[0] <= 180.0f)
@@ -3673,7 +3675,7 @@ void Youmu::update_action()
         if ( advance_frame_and_dispatch() )
             set_action(700);
         if ( sequence_time )
-            goto LABEL_1674;
+            goto action720_rush_events;
         if ( !frame_timer
             && !frame_index
             && sequence_index == 1
@@ -3713,21 +3715,21 @@ void Youmu::update_action()
                 return;
             }
         }
-    LABEL_1674:
+    action720_rush_events:
         ;
         if ( sequence_index )
-            goto LABEL_1683;
+            goto action720_recovery;
         if ( frame_timer )
-            goto LABEL_1678;
+            goto action720_stretch;
         if ( frame_index != 7 )
-            goto LABEL_1683;
+            goto action720_recovery;
         velocity_x = 30.0;
         emit_effect(128, (position_x + 200 * facing), position_y, facing, -1);
         center_x = 35.0;
         center_y = 70.0;
         dispatch_character_wave_handle(0x32u);
         ;
-    LABEL_1678:
+    action720_stretch:
         if ( frame_index == 7 )
         {
             scale_x = scale_x + 0.2f;
@@ -3739,7 +3741,7 @@ void Youmu::update_action()
         }
         else
         {
-        LABEL_1683:
+        action720_recovery:
             ;
         }
         if ( sequence_index == 3 )
@@ -3775,16 +3777,15 @@ void Youmu::update_action()
             object902_params[0] = 0.0;
             object902_params[1] = 10.0;
             object902_params[2] = 5.0;
-            int facing_value = (unsigned char)facing;
             spawn_owned_object_via_manager(902,
-                ((double)(100 * (char)facing_value) + position_x),
+                position_x + 100 * facing,
                 position_y,
-                facing_value,
+                facing,
                 1,
                 object902_params,
                 3);
             dispatch_character_wave_handle(0x34u);
-            goto LABEL_1593;
+            goto action730_publish_layout;
         }
         return;
     case 731:
@@ -3798,7 +3799,7 @@ void Youmu::update_action()
             second_object902_params[2] = 6.0;
             spawn_owned_object_via_manager(902, position_x + 100 * facing, (position_y - 20.0), facing, 1, second_object902_params, 3);
             dispatch_character_wave_handle(0x37u);
-        LABEL_1593:
+        action730_publish_layout:
             publish_battle_layout_scalar(10.0);
         }
         return;
@@ -3806,9 +3807,9 @@ void Youmu::update_action()
         if ( advance_frame_and_dispatch() )
             set_action(0);
         if ( sequence_index )
-            goto LABEL_1720;
+            goto action740_return_to_center;
         if ( frame_timer )
-            goto LABEL_1715;
+            goto action740_stretch;
         if ( frame_index == 7 )
         {
             velocity_x = 30.0;
@@ -3817,7 +3818,7 @@ void Youmu::update_action()
             center_y = 70.0;
             dispatch_character_wave_handle(0x32u);
             phantom_command = PHANTOM_STORY_CENTER;
-        LABEL_1715:
+        action740_stretch:
             if ( frame_index == 7 )
             {
                 scale_x = scale_x + 0.2f;
@@ -3828,7 +3829,7 @@ void Youmu::update_action()
                     scale_x = 3.0;
             }
         }
-    LABEL_1720:
+    action740_return_to_center:
         if ( sequence_index == 1 )
         {
             if ( !sequence_time && !frame_timer && !frame_index )

@@ -1161,7 +1161,11 @@ void Udonge::update_action() {
         }
         return;
     case 402:
-        resolve_stage_surface_landing_transition(); if (!input_b) work_flag_0 = 0; if (advance_frame_and_dispatch()) set_action(FighterCrouch);
+        resolve_stage_surface_landing_transition();
+        if (!input_b)
+            work_flag_0 = 0;
+        if (advance_frame_and_dispatch())
+            set_action(FighterCrouch);
         if (entry(1)) { set_action(FighterCrouch); return; }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3 && work_flag_0) {

@@ -900,7 +900,6 @@ finish_common_action:
       case 181:
         velocity_y = velocity_y - acceleration_y;
         if (static_cast<char>(has_crossed_stage_surface_while_descending())) {
-LABEL_357:
           set_action(FighterLand);
           position_y = 0.0;
           zero_velocity_acceleration();
@@ -981,7 +980,7 @@ LABEL_357:
       case FIGHTER_USE_SPIRIT_REPAIR_CARD:
         resolve_stage_surface_landing_transition();
         if ( sequence_index != 1 )
-          goto LABEL_522;
+          goto advance_spirit_repair;
         if (max_spirit < FullSpiritCapacity)
         {
           repair_before = orb_repair_progress;
@@ -997,12 +996,11 @@ LABEL_357:
           emit_effect(154, position_x, position_y, facing, -1);
         if ( sequence_time >= 20 )
         {
-LABEL_444:
           next_sequence_block();
         }
         else
         {
-LABEL_522:
+advance_spirit_repair:
           if (advance_frame_and_dispatch())
             set_action(FighterStand);
           if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )

@@ -8227,3 +8227,17 @@ Client vtable slot `+0x34` points straight at `0x0044E9E0`. The function that
 sends the delay packet is therefore `CNetworkClient::update_delay` itself; the
 separate `send_delay` and its forwarding override were removed. The native
 vtable audit reports 0 wrong and 0 unpaired slots.
+
+### Named branch labels and native replay check — 2026-12-22
+
+The 44 `LABEL_N` targets in the Youmu and common action states are named after
+the action and the step they start, or removed where nothing jumps to them.
+Every function that differs between the native link and the pre-cleanup link
+either has an exact unit or only calls an aliased body directly. Five recorded
+replays (Reimu, Marisa, Youmu, Komachi, Alice, Remilia, Sakuya, Suika) played
+through the original and rebuilt executables with silent audio; no compared
+frame differs.
+
+The native link had been broken since `f9b1ba46` renamed the background list
+without updating two sources outside every exact unit; the type-name commit
+`3edd7c5f` fixed it. Relink after header changes: exact replay does not compile these.

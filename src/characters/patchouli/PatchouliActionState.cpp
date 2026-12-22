@@ -339,11 +339,19 @@ void Patchouli::update_action()
 case FighterStand:
     resolve_stage_surface_landing_transition();if(velocity_x==0.0f)carry_dash_momentum=0;idle_motion();break;
 case FighterCrouchDown:
-    resolve_stage_surface_landing_transition();idle_motion();if(advance_frame_and_dispatch() && !frame_index)set_action(FighterCrouch);return;
+    resolve_stage_surface_landing_transition();
+    idle_motion();
+    if (advance_frame_and_dispatch() && !frame_index)
+        set_action(FighterCrouch);
+    return;
 case FighterCrouch:
     resolve_stage_surface_landing_transition();idle_motion();break;
 case FighterStandUp:
-    resolve_stage_surface_landing_transition();idle_motion();if(advance_frame_and_dispatch() && !frame_index)set_action(FighterStand);return;
+    resolve_stage_surface_landing_transition();
+    idle_motion();
+    if (advance_frame_and_dispatch() && !frame_index)
+        set_action(FighterStand);
+    return;
 case FighterWalkForward:
     resolve_stage_surface_landing_transition();velocity_x=4.0f;break;
 case FighterWalkBackward:

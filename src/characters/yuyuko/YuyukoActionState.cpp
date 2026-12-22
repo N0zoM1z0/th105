@@ -356,11 +356,19 @@ void Yuyuko::update_action()
 case FighterStand:
     resolve_stage_surface_landing_transition();if(velocity_x==0.0f)carry_dash_momentum=0;idle_motion();break;
 case FighterCrouchDown:
-    resolve_stage_surface_landing_transition();idle_motion();if(advance_frame_and_dispatch() && !frame_index)set_action(FighterCrouch);return;
+    resolve_stage_surface_landing_transition();
+    idle_motion();
+    if (advance_frame_and_dispatch() && !frame_index)
+        set_action(FighterCrouch);
+    return;
 case FighterCrouch:
     resolve_stage_surface_landing_transition();idle_motion();break;
 case FighterStandUp:
-    resolve_stage_surface_landing_transition();idle_motion();if(advance_frame_and_dispatch() && !frame_index)set_action(FighterStand);return;
+    resolve_stage_surface_landing_transition();
+    idle_motion();
+    if (advance_frame_and_dispatch() && !frame_index)
+        set_action(FighterStand);
+    return;
 case FighterWalkForward:resolve_stage_surface_landing_transition();velocity_x=4.0f;break;
 case FighterWalkBackward:resolve_stage_surface_landing_transition();velocity_x=-4.0f;break;
 case FighterNeutralJump:{
@@ -2169,7 +2177,10 @@ case 600:
         next_sequence_block();
         return;
     }
-    if(advance_frame_and_dispatch())set_action(FighterStand);if((!sequence_time && !frame_timer && !frame_index && sequence_index==2))sequence_time=0;
+    if (advance_frame_and_dispatch())
+        set_action(FighterStand);
+    if ((!sequence_time && !frame_timer && !frame_index && sequence_index == 2))
+        sequence_time = 0;
     if (!sequence_index) {
         if (!frame_timer && frame_index == 2)
             spell_flash(0, 125.0, 2);
@@ -2248,7 +2259,10 @@ case 603:
         }
         ++work_short_1;
     }
-    if(advance_frame_and_dispatch())set_action(FighterStand);if((!sequence_time && !frame_timer && !frame_index && sequence_index==2))sequence_time=0;
+    if (advance_frame_and_dispatch())
+        set_action(FighterStand);
+    if ((!sequence_time && !frame_timer && !frame_index && sequence_index == 2))
+        sequence_time = 0;
     if(!sequence_index){if(!frame_timer && frame_index==2)spell_flash(0,125.0,4);if(!frame_timer && frame_index==4)work_short_0=1;}return;
 case 604:
     resolve_stage_surface_landing_transition();
@@ -2285,7 +2299,10 @@ case 606:
         next_sequence_block();
         return;
     }
-    if(advance_frame_and_dispatch())set_action(FighterStand);if((!sequence_time && !frame_timer && !frame_index && sequence_index==2))sequence_time=0;
+    if (advance_frame_and_dispatch())
+        set_action(FighterStand);
+    if ((!sequence_time && !frame_timer && !frame_index && sequence_index == 2))
+        sequence_time = 0;
     if (!sequence_index) {
         if (!frame_timer && frame_index == 2)
             spell_flash(0, 125.0, 2);
@@ -2305,7 +2322,10 @@ case 607:
     resolve_stage_surface_landing_transition();publish_texture_state(2,2);
     if(sequence_index==1){if(sequence_time%15==0 && work_short_0<=3)pair857(false);if(sequence_time>=60){next_sequence_block();return;}}
     if(sequence_index==2 && sequence_time>=0){next_sequence_block();return;}
-    if(advance_frame_and_dispatch())set_action(FighterStand);if((!sequence_time && !frame_timer && !frame_index && sequence_index==2))sequence_time=0;
+    if (advance_frame_and_dispatch())
+        set_action(FighterStand);
+    if ((!sequence_time && !frame_timer && !frame_index && sequence_index == 2))
+        sequence_time = 0;
     if (!sequence_index && !frame_timer && frame_index == 3) {
         spell_flash(-40, 153.0, 4);
         float p[3] = {0.0f, 0.0f, 14.0f};
@@ -2327,7 +2347,10 @@ case 657:
     }
     if(sequence_index==1){if(sequence_time%15==0 && work_short_0<=3)pair857(true);if(sequence_time>=60){next_sequence_block();return;}}
     if(sequence_index==2 && sequence_time>=0){next_sequence_block();return;}
-    if(advance_frame_and_dispatch())set_action(FighterStand);if((!sequence_time && !frame_timer && !frame_index && sequence_index==2))sequence_time=0;
+    if (advance_frame_and_dispatch())
+        set_action(FighterStand);
+    if ((!sequence_time && !frame_timer && !frame_index && sequence_index == 2))
+        sequence_time = 0;
     if (!sequence_index && !frame_timer && frame_index == 3) {
         spell_flash(-40, 153.0, 4);
         float p[3] = {0.0f, 0.0f, 14.0f};
