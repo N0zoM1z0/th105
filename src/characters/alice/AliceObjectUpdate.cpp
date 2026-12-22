@@ -11,8 +11,8 @@ using namespace th105;
 
 namespace th105 {
 
-#define R(n) static_cast<unsigned>(selector_random_roll(n))
-#define RF(n) static_cast<float>(R(n))
+#define RANDOM_BELOW(n) static_cast<unsigned>(selector_random_roll(n))
+#define RANDOM_FLOAT(n) static_cast<float>(RANDOM_BELOW(n))
 #define TURN_TO_OWNER()                                      \
     do {                                                     \
         draw_layer = -1;                                     \
@@ -138,7 +138,7 @@ case AliceObjectShotBA: {
                         work_float_2 = 20.0f;
                 }
                 float packet[3];
-                packet[0] = static_cast<float>(static_cast<double>(RF(20)) + work_float_2 - 10.0);
+                packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + work_float_2 - 10.0);
                 packet[1] = 12.5f;
                 packet[2] = static_cast<float>(work_short_0 % 7);
                 spawn_unparented_related_object(
@@ -333,7 +333,7 @@ case AliceObjectShotBB: {
             if (work_float_2 > 20.0f)
                 work_float_2 = 20.0f;
             float packet[3];
-            packet[0] = static_cast<float>(static_cast<double>(RF(20)) + work_float_2 - 10.0);
+            packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + work_float_2 - 10.0);
             packet[1] = 17.5f;
             packet[2] = static_cast<float>(work_short_0 % 7);
             spawn_unparented_related_object(
@@ -406,7 +406,7 @@ case AliceObjectShot6B: {
             if (work_float_2 > 20.0f)
                 work_float_2 = 20.0f;
             float packet[3];
-            packet[0] = static_cast<float>(static_cast<double>(RF(60)) - 30.0);
+            packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(60)) - 30.0);
             packet[1] = 30.0f;
             packet[2] = static_cast<float>(work_short_0 % 7);
             spawn_unparented_related_object(
@@ -468,8 +468,8 @@ case AliceObjectShot6BChild: {
                 spawn_params[1] = 0.5f;
                 for (int count = 4; count != 0; --count) {
                     float packet[3];
-                    packet[0] = RF(360);
-                    packet[1] = static_cast<float>(static_cast<double>(RF(30)) + 10.0);
+                    packet[0] = RANDOM_FLOAT(360);
+                    packet[1] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(30)) + 10.0);
                     packet[2] = static_cast<float>(sequence_index + 7);
                     spawn_unparented_related_object(AliceObjectShot6BChild, position_x, position_y, facing, 1,
                                                     packet, 3);
@@ -582,7 +582,7 @@ case Alice::DEPLOYABLE_DOLL: {
                 if (work_float_2 > 80.0f)
                     work_float_2 = 80.0f;
                 float packet[3];
-                packet[0] = static_cast<float>(static_cast<double>(RF(20)) + work_float_2 - 10.0);
+                packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + work_float_2 - 10.0);
                 packet[1] = 12.5f;
                 packet[2] = static_cast<float>(work_short_0 % 7);
                 spawn_unparented_related_object(
@@ -1980,9 +1980,9 @@ case AliceObjectOrbitDollActivation: {
                 double centerY = position_y + 10.0;
                 emit_effect(
                     CommonEffectSmallOrb,
-                    static_cast<float>(static_cast<double>(RF(20)) +
+                    static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) +
                                        (static_cast<double>(40 * index * facing) + position_x)),
-                    static_cast<float>(centerY - static_cast<double>(RF(20))), facing, 1);
+                    static_cast<float>(centerY - static_cast<double>(RANDOM_FLOAT(20))), facing, 1);
             }
             RETIRE();
         }
@@ -2154,9 +2154,9 @@ case AliceObjectOrbitDollAllActivation: {
                 double centerY = position_y + 10.0;
                 emit_effect(
                     CommonEffectSmallOrb,
-                    static_cast<float>(static_cast<double>(RF(30)) +
+                    static_cast<float>(static_cast<double>(RANDOM_FLOAT(30)) +
                                        (static_cast<double>(60 * index * facing) + position_x)),
-                    static_cast<float>(centerY - static_cast<double>(RF(20))), facing, 1);
+                    static_cast<float>(centerY - static_cast<double>(RANDOM_FLOAT(20))), facing, 1);
             }
             RETIRE();
         }
@@ -2216,7 +2216,7 @@ case AliceObjectMelee: {
             position_y = static_cast<float>(owner_character->position_y + 100.0 + work_float_1);
             owner_character->attack_state.collision_result = attack_state.collision_result;
             if (sequence_index == 2 && sequence_time % 2 == 0 && frame_index >= 1) {
-                work_float_2 = static_cast<float>(static_cast<double>(RF(90)) - 45.0);
+                work_float_2 = static_cast<float>(static_cast<double>(RANDOM_FLOAT(90)) - 45.0);
                 float packet[3] = {work_float_2, 0.0f, 5.0f};
                 spawn_unparented_related_object(
                     AliceObjectMelee,
@@ -2580,7 +2580,7 @@ case AliceObjectMelee: {
             position_y = static_cast<float>(owner_character->position_y + 100.0 + work_float_1);
             owner_character->attack_state.collision_result = attack_state.collision_result;
             if (sequence_index == 20 && sequence_time % 2 == 0 && frame_index >= 1) {
-                work_float_2 = static_cast<float>(static_cast<double>(RF(90)) - 45.0);
+                work_float_2 = static_cast<float>(static_cast<double>(RANDOM_FLOAT(90)) - 45.0);
                 float packet[3] = {work_float_2, 0.0f, 5.0f};
                 spawn_unparented_related_object(
                     AliceObjectMelee,
@@ -3112,7 +3112,7 @@ case AliceObjectShanghaiDoll: {
             if (sequence_time % 2 == 0) {
                 float packet[3] = {0.0f, 0.0f, 7.0f};
                 spawn_parented_related_object(
-                    AliceObjectShanghaiDoll, static_cast<float>(static_cast<double>(RF(960)) * facing + position_x),
+                    AliceObjectShanghaiDoll, static_cast<float>(static_cast<double>(RANDOM_FLOAT(960)) * facing + position_x),
                     position_y, facing, 1, packet, 3);
             }
             if (parent_object) {
@@ -3958,7 +3958,7 @@ case AliceObjectFutureBunraku: {
         if (velocity_y < 0.5f)
             velocity_y = 0.5f;
         if (frame_index >= 2 && sequence_time % 2 == 0 && frame_index >= 1) {
-            work_float_2 = static_cast<float>(static_cast<double>(RF(90)) - 45.0);
+            work_float_2 = static_cast<float>(static_cast<double>(RANDOM_FLOAT(90)) - 45.0);
             float packet[3] = {work_float_2, 0.0f, 21.0f};
             spawn_unparented_related_object(
                 AliceObjectFutureBunraku,
@@ -4250,7 +4250,7 @@ case AliceObjectFutureBunraku: {
             if (work_float_2 > 30.0f)
                 work_float_2 = 30.0f;
             float packet[3];
-            packet[0] = static_cast<float>(static_cast<double>(RF(20)) + work_float_2 - 10.0);
+            packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + work_float_2 - 10.0);
             packet[1] = 12.5f;
             packet[2] = static_cast<float>(static_cast<double>(work_short_0 % 7) + 26.0);
             spawn_unparented_related_object(
@@ -4526,8 +4526,8 @@ case Alice::SPELL_COMMANDED_DOLL: {
             }
             if (sequence_time % 3 == 0) {
                 float packet[3];
-                packet[0] = RF(360);
-                packet[1] = static_cast<float>(static_cast<double>(RF(15)) + 5.0);
+                packet[0] = RANDOM_FLOAT(360);
+                packet[1] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(15)) + 5.0);
                 packet[2] = 6.0f;
                 spawn_unparented_related_object(Alice::SPELL_COMMANDED_DOLL, position_x, position_y,
                                                 facing, -1,
@@ -4625,7 +4625,7 @@ case AliceStoryObjectSuicideSquad: {
                 atan2_degrees(static_cast<float>(target->position_y + 100.0 - position_y),
                               static_cast<float>(
                                   (target->position_x - static_cast<double>(position_x)) * facing));
-            spawn_params[0] = static_cast<float>(15.0 - aim - static_cast<double>(RF(30)));
+            spawn_params[0] = static_cast<float>(15.0 - aim - static_cast<double>(RANDOM_FLOAT(30)));
             spawn_params[1] = 0.0f;
             if (spawn_params[0] > 60.0f)
                 spawn_params[0] = 60.0f;
@@ -4657,7 +4657,7 @@ case AliceStoryObjectSuicideSquad: {
             spawn_unparented_related_object(AliceStoryObjectSuicideSquad, position_x, position_y, facing, 1,
                                             packet, 3);
             owner_character->dispatch_character_wave_handle(6);
-            velocity_y = static_cast<float>(static_cast<double>(RF(5)) + 8.0);
+            velocity_y = static_cast<float>(static_cast<double>(RANDOM_FLOAT(5)) + 8.0);
             velocity_x *= static_cast<double>(0.2f);
             return;
         }
@@ -4891,7 +4891,7 @@ case AliceStoryObjectSoullessFolkDance: {
         spawn_params[0] = angle;
         rotation_z = angle;
         if (sequence_time % 2 == 0) {
-            work_float_2 = static_cast<float>(static_cast<double>(RF(90)) + spawn_params[0] - 45.0);
+            work_float_2 = static_cast<float>(static_cast<double>(RANDOM_FLOAT(90)) + spawn_params[0] - 45.0);
             float packet[3] = {work_float_2, 0.0f, 5.0f};
             spawn_unparented_related_object(
                 AliceStoryObjectSoullessFolkDance,
@@ -4906,10 +4906,10 @@ case AliceStoryObjectSoullessFolkDance: {
         case DifficultyLunatic:
             if (sequence_time % 6 == 0) {
                 work_float_2 =
-                    static_cast<float>(static_cast<double>(RF(20)) + spawn_params[0] - 10.0);
+                    static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + spawn_params[0] - 10.0);
                 float packet[3];
                 packet[0] = work_float_2;
-                packet[1] = static_cast<float>(RF(60) * static_cast<double>(0.1f) + 7.0);
+                packet[1] = static_cast<float>(RANDOM_FLOAT(60) * static_cast<double>(0.1f) + 7.0);
                 packet[2] = static_cast<float>(work_short_2 % 7);
                 spawn_unparented_related_object(
                     AliceStoryObjectSoullessFolkDanceChild,
@@ -4926,10 +4926,10 @@ case AliceStoryObjectSoullessFolkDance: {
         case DifficultyHard:
             if (sequence_time % 6 == 0) {
                 work_float_2 =
-                    static_cast<float>(static_cast<double>(RF(20)) + spawn_params[0] - 10.0);
+                    static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + spawn_params[0] - 10.0);
                 float packet[3];
                 packet[0] = work_float_2;
-                packet[1] = static_cast<float>(RF(60) * static_cast<double>(0.1f) + 7.0);
+                packet[1] = static_cast<float>(RANDOM_FLOAT(60) * static_cast<double>(0.1f) + 7.0);
                 packet[2] = static_cast<float>(work_short_2 % 7);
                 spawn_unparented_related_object(
                     AliceStoryObjectSoullessFolkDanceChild,
@@ -4946,10 +4946,10 @@ case AliceStoryObjectSoullessFolkDance: {
         case DifficultyNormal:
             if (sequence_time % 6 == 0) {
                 work_float_2 =
-                    static_cast<float>(static_cast<double>(RF(20)) + spawn_params[0] - 10.0);
+                    static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + spawn_params[0] - 10.0);
                 float packet[3];
                 packet[0] = work_float_2;
-                packet[1] = static_cast<float>(RF(60) * static_cast<double>(0.1f) + 7.0);
+                packet[1] = static_cast<float>(RANDOM_FLOAT(60) * static_cast<double>(0.1f) + 7.0);
                 packet[2] = static_cast<float>(work_short_2 % 7);
                 spawn_unparented_related_object(
                     AliceStoryObjectSoullessFolkDanceChild,
@@ -4966,10 +4966,10 @@ case AliceStoryObjectSoullessFolkDance: {
         case DifficultyEasy:
             if (sequence_time % 6 == 0) {
                 work_float_2 =
-                    static_cast<float>(static_cast<double>(RF(20)) + spawn_params[0] - 10.0);
+                    static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + spawn_params[0] - 10.0);
                 float packet[3];
                 packet[0] = work_float_2;
-                packet[1] = static_cast<float>(RF(60) * static_cast<double>(0.1f) + 7.0);
+                packet[1] = static_cast<float>(RANDOM_FLOAT(60) * static_cast<double>(0.1f) + 7.0);
                 packet[2] = static_cast<float>(work_short_2 % 7);
                 spawn_unparented_related_object(
                     AliceStoryObjectSoullessFolkDanceChild,

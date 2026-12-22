@@ -12,8 +12,8 @@
 using namespace th105;
 
 namespace th105 {
-#define D(x) static_cast<double>(x)
-#define RND(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
+#define AS_DOUBLE(x) static_cast<double>(x)
+#define RANDOM_FLOAT(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
 #define MOVE() set_velocity_polar(spawn_params[0],spawn_params[1])
 #define STEP() do {position_x+=facing*velocity_x;position_y+=velocity_y;} while(0)
 #define SCALE(v) scale_y=scale_x=static_cast<float>(v)
@@ -55,14 +55,14 @@ void IkuObject::update_action()
                 return;
             }
             if (frame_timer > 180 || attack_state.collision_result != 0 || position_y <= 0.0) {
-                rotation_z = RND(360);
+                rotation_z = RANDOM_FLOAT(360);
                 next_sequence_block();
                 velocity_y = velocity_x = 0;
                 return;
             }
             break;
         case 1:
-            SCALE(scale_x+D(0.05f));
+            SCALE(scale_x+AS_DOUBLE(0.05f));
             break;
         }
         STEP();
@@ -84,7 +84,7 @@ void IkuObject::update_action()
             if (spawn_params[1] < 2.0f) spawn_params[1] = 2;
             MOVE();
             if (count_projectile_graze(15)) {
-                rotation_z = RND(360);
+                rotation_z = RANDOM_FLOAT(360);
                 select_sequence(2);
                 velocity_y = velocity_x = 0;
                 return;
@@ -116,7 +116,7 @@ void IkuObject::update_action()
                 retire();
                 return;
             }
-            spawn_params[1] -= D(0.7f);
+            spawn_params[1] -= AS_DOUBLE(0.7f);
             if (spawn_params[1] < 1.0f) spawn_params[1] = 1;
             MOVE();
             if (OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0)) {
@@ -124,14 +124,14 @@ void IkuObject::update_action()
                 return;
             }
             if (sequence_time >= 60 || attack_state.remaining_hits <= 0) {
-                rotation_z = RND(360);
+                rotation_z = RANDOM_FLOAT(360);
                 select_sequence(2);
                 velocity_y = velocity_x = 0;
                 return;
             }
             break;
         case 2:
-            SCALE(scale_x+D(0.05f));
+            SCALE(scale_x+AS_DOUBLE(0.05f));
             break;
         case 3:
             if (sequence_time%10 == 0) spawn_params[0] = -spawn_params[0];
@@ -139,7 +139,7 @@ void IkuObject::update_action()
             count_recoverable_clash(1);
             if (attack_state.collision_result == th105::CollisionClashInterrupted ||
                 attack_state.collision_result == th105::CollisionClashResisted) {
-                PACKET(shot_c_params_2, RND(360), 0, 2);
+                PACKET(shot_c_params_2, RANDOM_FLOAT(360), 0, 2);
                 SPAWN(IkuObjectShotC, 1, shot_c_params_2);
                 attack_state.collision_result = 0;
                 {
@@ -148,7 +148,7 @@ void IkuObject::update_action()
                 }
             }
             if (attack_state.collision_result != 0) {
-                PACKET(shot_c_params_3, RND(360), 0, 2);
+                PACKET(shot_c_params_3, RANDOM_FLOAT(360), 0, 2);
                 SPAWN(IkuObjectShotC, 1, shot_c_params_3);
                 attack_state.collision_result = 0;
                 attack_state.remaining_hits = 0;
@@ -165,8 +165,8 @@ void IkuObject::update_action()
             break;
         case 4:
             if (parent_object != 0) {
-                position_x = RND(40)+parent_object->position_x-20.0;
-                position_y = RND(40)+parent_object->position_y-20.0;
+                position_x = RANDOM_FLOAT(40)+parent_object->position_x-20.0;
+                position_y = RANDOM_FLOAT(40)+parent_object->position_y-20.0;
             } else {
                 color_alpha = 0;
                 work_short_0 -= 5;
@@ -206,7 +206,7 @@ void IkuObject::update_action()
                     PACKET(shot_c_params_4, -atan2_degrees(velocity_y, velocity_x), 0, 6);
                     SPAWN(IkuObjectShotC, 1, shot_c_params_4);
                 }
-                if (D(velocity_y)+position_y <= stage_surface_height_at_x(this) && velocity_y < 0.0) velocity_y *= -1.0;
+                if (AS_DOUBLE(velocity_y)+position_y <= stage_surface_height_at_x(this) && velocity_y < 0.0) velocity_y *= -1.0;
                 if (position_x > 1380.0f || position_x < -100.0 || position_y > 1280.0f) {
                     retire();
                     return;
@@ -260,7 +260,7 @@ void IkuObject::update_action()
                 if (sequence_time%20 == 0) {
                     if (position_y-stage_surface_height_at_x(this) <= 200.0) {
                         for (int angle = 0; angle < 360; angle += 60) {
-                            shot_2c_params[0] = angle+30.0+RND(30);
+                            shot_2c_params[0] = angle+30.0+RANDOM_FLOAT(30);
                             shot_2c_params[1] = 20;
                             shot_2c_params[2] = 2;
                             if (shot_2c_params[0] >= 0.0 && shot_2c_params[0] <= 180.0f) {
@@ -287,16 +287,16 @@ void IkuObject::update_action()
             }
         case 1:
             rotation_z += 38.0;
-            SCALE(scale_x*D(0.85f));
+            SCALE(scale_x*AS_DOUBLE(0.85f));
             FADE(7, 7);
             STEP();
             break;
         case 2:
             MOVE();
-            spawn_params[1] *= D(0.9f);
+            spawn_params[1] *= AS_DOUBLE(0.9f);
             if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             rotation_z += work_float_1;
-            SCALE(scale_x+D(0.02f));
+            SCALE(scale_x+AS_DOUBLE(0.02f));
             if (sequence_time >= 0) FADEGT(5, 5);
             position_x += facing*velocity_x;
             position_y += velocity_y*0.25;
@@ -307,7 +307,7 @@ void IkuObject::update_action()
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
                 if (parent_object->sequence_index != 0) {
-                    SCALE(scale_x-D(0.02f));
+                    SCALE(scale_x-AS_DOUBLE(0.02f));
                     FADEGT(10, 10);
                 } else if (sequence_time%10 == 0) {
                     PACKET(shot_2c_params_2, rotation_x, 0, 4);
@@ -319,17 +319,17 @@ void IkuObject::update_action()
             break;
         case 4:
             rotation_z -= 25.0;
-            SCALE(scale_x+D(0.05f));
-            velocity_x *= D(0.95f);
+            SCALE(scale_x+AS_DOUBLE(0.05f));
+            velocity_x *= AS_DOUBLE(0.95f);
             FADEGT(10, 10);
             STEP();
             break;
         case 5:
             MOVE();
-            spawn_params[1] *= D(0.9f);
+            spawn_params[1] *= AS_DOUBLE(0.9f);
             if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             rotation_z += work_float_1;
-            SCALE(scale_x+D(0.02f));
+            SCALE(scale_x+AS_DOUBLE(0.02f));
             if (sequence_time >= 0) FADEGT(5, 5);
             position_x += facing*velocity_x*0.25;
             position_y += velocity_y;
@@ -396,7 +396,7 @@ void IkuObject::update_action()
                                 static_cast<float>(static_cast<float>(static_cast<unsigned>(
                                                        selector_random_roll(30) - 15)) +
                                                    position_x),
-                                static_cast<float>(facing * n * 30 + position_y + RND(15)),
+                                static_cast<float>(facing * n * 30 + position_y + RANDOM_FLOAT(15)),
                                 static_cast<unsigned char>(facing), 1);
                 }
                 {
@@ -412,7 +412,7 @@ void IkuObject::update_action()
                     attack_state.collision_result = 0;
                 }
                 if (sequence_time >= 30) {
-                    scale_x *= D(0.95f);
+                    scale_x *= AS_DOUBLE(0.95f);
                     if (sequence_time >= 25) FADE(15, 15);
                 }
                 break;
@@ -432,7 +432,7 @@ void IkuObject::update_action()
                 attack_state.collision_result = 0;
             }
             if (sequence_time >= 20) {
-                scale_x *= D(0.95f);
+                scale_x *= AS_DOUBLE(0.95f);
                 if (sequence_time >= 25) FADE(15, 15);
             }
             break;
@@ -458,11 +458,11 @@ void IkuObject::update_action()
             break;
         case 4:
             MOVE();
-            spawn_params[1] *= D(0.9f);
+            spawn_params[1] *= AS_DOUBLE(0.9f);
             if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing*velocity_x;
-            position_y += velocity_y*D(0.2f);
-            SCALE(scale_x*D(0.99f));
+            position_y += velocity_y*AS_DOUBLE(0.2f);
+            SCALE(scale_x*AS_DOUBLE(0.99f));
             if (sequence_time >= 12) FADEGT(5, 5);
             break;
         }
@@ -492,7 +492,7 @@ void IkuObject::update_action()
                     SPAWN(IkuObjectStaticHomingBullet, 1, static_homing_bullet_params);
                 }
                 if (sequence_time%2 == 0) {
-                    PACKET(static_homing_bullet_params_2, RND(360), RND(10)+2.0, 4);
+                    PACKET(static_homing_bullet_params_2, RANDOM_FLOAT(360), RANDOM_FLOAT(10)+2.0, 4);
                     SPAWN(IkuObjectStaticHomingBullet, 1, static_homing_bullet_params_2);
                 }
                 if (sequence_time >= 25 && owner_character->work_flag_0 != 0 && work_short_0 == 0) {
@@ -511,7 +511,7 @@ void IkuObject::update_action()
                 break;
             }
         case 1:
-            SCALE(scale_x+D(0.01f));
+            SCALE(scale_x+AS_DOUBLE(0.01f));
             break;
         case 2:
             if (sequence_time >= 20) WARMCOLOR(10);
@@ -531,7 +531,7 @@ void IkuObject::update_action()
                         -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y,
                                        facing * (attack_state.opponent->position_x - position_x));
                     attack_state.remaining_hits = 1;
-                    PACKET(static_homing_bullet_params_3, RND(360), 0, 1);
+                    PACKET(static_homing_bullet_params_3, RANDOM_FLOAT(360), 0, 1);
                     SPAWN(IkuObjectStaticHomingBullet, 1, static_homing_bullet_params_3);
                     if (owner_character->skill_levels[3] >= 4) {
                         PACKET(static_homing_bullet_params_3, spawn_params[0]+20.0, spawn_params[1], 5);
@@ -547,17 +547,17 @@ void IkuObject::update_action()
                     SPAWN(IkuObjectStaticHomingBullet, 1, static_homing_bullet_params_4);
                 }
                 if (sequence_time%2 == 0) {
-                    PACKET(static_homing_bullet_params_5, RND(360), RND(10)+2.0, 4);
+                    PACKET(static_homing_bullet_params_5, RANDOM_FLOAT(360), RANDOM_FLOAT(10)+2.0, 4);
                     SPAWN(IkuObjectStaticHomingBullet, 1, static_homing_bullet_params_5);
                 }
             }
             STEP();
             break;
         case 4:
-            spawn_params[1] *= D(0.9f);
+            spawn_params[1] *= AS_DOUBLE(0.9f);
             MOVE();
-            scale_x += D(0.1f);
-            scale_y *= D(0.9f);
+            scale_x += AS_DOUBLE(0.1f);
+            scale_y *= AS_DOUBLE(0.9f);
             if (sequence_time >= 25) {
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
@@ -587,7 +587,7 @@ void IkuObject::update_action()
                 SPAWN(IkuObjectStaticHomingBullet, 1, static_homing_bullet_params_6);
             }
             if (sequence_time%10 == 0) {
-                PACKET(static_homing_bullet_params_7, RND(360), RND(10)+2.0, 4);
+                PACKET(static_homing_bullet_params_7, RANDOM_FLOAT(360), RANDOM_FLOAT(10)+2.0, 4);
                 SPAWN(IkuObjectStaticHomingBullet, 1, static_homing_bullet_params_7);
             }
             STEP();
@@ -624,7 +624,7 @@ void IkuObject::update_action()
                 }
             }
             if (work_short_1 == 1) {
-                SCALE(scale_x*D(0.85f));
+                SCALE(scale_x*AS_DOUBLE(0.85f));
                 if (color_alpha >= 20) {
                     color_alpha -= 20;
                     color_green -= 20;
@@ -657,7 +657,7 @@ void IkuObject::update_action()
                 }
             }
             if (work_short_1 == 1) {
-                SCALE(scale_x*D(0.85f));
+                SCALE(scale_x*AS_DOUBLE(0.85f));
                 if (color_alpha >= 20) {
                     color_alpha -= 20;
                     color_green -= 20;
@@ -673,7 +673,7 @@ void IkuObject::update_action()
             spawn_params[1] -= 0.5;
             if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             rotation_z += work_float_1;
-            SCALE(scale_x+D(0.02f));
+            SCALE(scale_x+AS_DOUBLE(0.02f));
             if (sequence_time >= 0) FADEGT(5, 5);
             position_x += facing*velocity_x;
             position_y += velocity_y*0.25;
@@ -700,7 +700,7 @@ void IkuObject::update_action()
                 }
             }
             if (work_short_1 == 1) {
-                SCALE(scale_x*D(0.85f));
+                SCALE(scale_x*AS_DOUBLE(0.85f));
                 if (color_alpha >= 20) {
                     color_alpha -= 20;
                     color_green -= 20;
@@ -733,7 +733,7 @@ void IkuObject::update_action()
                 }
             }
             if (work_short_1 == 1) {
-                SCALE(scale_x*D(0.85f));
+                SCALE(scale_x*AS_DOUBLE(0.85f));
                 if (color_alpha >= 20) {
                     color_alpha -= 20;
                     color_green -= 20;
@@ -773,7 +773,7 @@ void IkuObject::update_action()
                 count_projectile_graze(0);
                 if (attack_state.collision_result != 0 || sequence_time >= (owner_character->skill_levels[5]+6)*10) {
                     for (int angle = 0; angle < 360; angle += 60) {
-                        PACKET(hagoromo_wind_params, angle+30.0+RND(30), 20, 2);
+                        PACKET(hagoromo_wind_params, angle+30.0+RANDOM_FLOAT(30), 20, 2);
                         if (hagoromo_wind_params[0] >= 0.0 && hagoromo_wind_params[0] <= 180.0f) {
                             SPAWN(IkuObjectHagoromoWind, 1, hagoromo_wind_params);
                         } else {
@@ -786,7 +786,7 @@ void IkuObject::update_action()
                 if (sequence_time%20 == 0) {
                     if (position_y-stage_surface_height_at_x(this) <= 200.0) {
                         for (int angle = 0; angle < 360; angle += 60) {
-                            PACKET(hagoromo_wind_params_2, angle+30.0+RND(30), 20, 2);
+                            PACKET(hagoromo_wind_params_2, angle+30.0+RANDOM_FLOAT(30), 20, 2);
                             if (hagoromo_wind_params_2[0] >= 0.0 && hagoromo_wind_params_2[0] <= 180.0f) {
                                 spawn_unparented_related_object(
                                     IkuObjectHagoromoWind, position_x, stage_surface_height_at_x(this),
@@ -811,16 +811,16 @@ void IkuObject::update_action()
             }
         case 1:
             rotation_z += 38.0;
-            SCALE(scale_x*D(0.85f));
+            SCALE(scale_x*AS_DOUBLE(0.85f));
             FADE(7, 7);
             STEP();
             break;
         case 2:
             MOVE();
-            spawn_params[1] *= D(0.9f);
+            spawn_params[1] *= AS_DOUBLE(0.9f);
             if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             rotation_z += work_float_1;
-            SCALE(scale_x+D(0.02f));
+            SCALE(scale_x+AS_DOUBLE(0.02f));
             if (sequence_time >= 0) FADEGT(5, 5);
             position_x += facing*velocity_x;
             position_y += velocity_y*0.25;
@@ -837,23 +837,23 @@ void IkuObject::update_action()
                     }
                     break;
                 }
-                SCALE(scale_x-D(0.02f));
+                SCALE(scale_x-AS_DOUBLE(0.02f));
             }
             FADEGT(10, 10);
             break;
         case 4:
             rotation_z -= 25.0;
-            SCALE(scale_x+D(0.05f));
-            velocity_x *= D(0.95f);
+            SCALE(scale_x+AS_DOUBLE(0.05f));
+            velocity_x *= AS_DOUBLE(0.95f);
             FADEGT(10, 10);
             STEP();
             break;
         case 5:
             MOVE();
-            spawn_params[1] *= D(0.9f);
+            spawn_params[1] *= AS_DOUBLE(0.9f);
             if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             rotation_z += work_float_1;
-            SCALE(scale_x+D(0.02f));
+            SCALE(scale_x+AS_DOUBLE(0.02f));
             if (sequence_time >= 0) FADEGT(5, 5);
             position_x += facing*velocity_x*0.25;
             position_y += velocity_y;
@@ -868,7 +868,7 @@ void IkuObject::update_action()
         }
         switch (sequence_index) {
         case 0:
-            SCALE(scale_x*D(0.9f));
+            SCALE(scale_x*AS_DOUBLE(0.9f));
             if (sequence_time >= 10) {
                 if (color_alpha >= 15) {
                     color_alpha -= 15;
@@ -881,12 +881,12 @@ void IkuObject::update_action()
             }
             break;
         case 2:
-            scale_x *= D(0.99f);
-            scale_y -= D(0.001f);
+            scale_x *= AS_DOUBLE(0.99f);
+            scale_y -= AS_DOUBLE(0.001f);
             count_projectile_graze(0);
             count_recoverable_clash(0);
-            work_float_0 *= D(0.95f);
-            if (work_float_0 <= D(0.05f)) work_float_0 = 0.05f;
+            work_float_0 *= AS_DOUBLE(0.95f);
+            if (work_float_0 <= AS_DOUBLE(0.05f)) work_float_0 = 0.05f;
             if (sequence_time >= 10) {
                 if (color_alpha >= 15) {
                     color_alpha -= 15;
@@ -903,8 +903,8 @@ void IkuObject::update_action()
                 double scale = scale_x;
                 SCALE(scale+work_float_0);
             }
-            work_float_0 *= D(0.85f);
-            if (work_float_0 <= D(0.05f)) work_float_0 = 0.05f;
+            work_float_0 *= AS_DOUBLE(0.85f);
+            if (work_float_0 <= AS_DOUBLE(0.05f)) work_float_0 = 0.05f;
             if (sequence_time >= 3) {
                 if (color_alpha >= 25) {
                     color_alpha -= 25;
@@ -918,18 +918,18 @@ void IkuObject::update_action()
             break;
         case 4:
             MOVE();
-            spawn_params[1] *= D(0.9f);
+            spawn_params[1] *= AS_DOUBLE(0.9f);
             if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing*velocity_x;
-            position_y += velocity_y*D(0.2f);
-            SCALE(scale_x*D(0.99f));
+            position_y += velocity_y*AS_DOUBLE(0.2f);
+            SCALE(scale_x*AS_DOUBLE(0.99f));
             if (sequence_time >= 12) FADEGT(5, 5);
             break;
         case 5:
             velocity_y = 6;
             position_y += 6.0;
             if (emit_repeated_effects_for_owner_state(0, 0, 0)) work_short_0 = 1;
-            scale_x *= D(0.95f);
+            scale_x *= AS_DOUBLE(0.95f);
             scale_y += 0.5;
             if (scale_x <= 0.01f && work_short_0 == 0) {
                 PACKET(ryuujin_wrath_params, 0, spawn_params[1], 8);
@@ -941,9 +941,9 @@ void IkuObject::update_action()
             }
             break;
         case 6:
-            position_y *= D(0.85f);
-            scale_x *= D(0.99f);
-            scale_y *= D(0.95f);
+            position_y *= AS_DOUBLE(0.85f);
+            scale_x *= AS_DOUBLE(0.99f);
+            scale_y *= AS_DOUBLE(0.95f);
             if (sequence_time >= 45) {
                 retire();
                 PACKET(ryuujin_wrath_params_2, 0, 0, 2);
@@ -974,10 +974,10 @@ void IkuObject::update_action()
             }
             break;
         case 7:
-            if (sequence_time%4 == 0) rotation_z = RND(360);
-            SCALE(scale_x*D(0.95f));
-            work_float_0 *= D(0.95f);
-            if (work_float_0 <= D(0.05f)) work_float_0 = 0.05f;
+            if (sequence_time%4 == 0) rotation_z = RANDOM_FLOAT(360);
+            SCALE(scale_x*AS_DOUBLE(0.95f));
+            work_float_0 *= AS_DOUBLE(0.95f);
+            if (work_float_0 <= AS_DOUBLE(0.05f)) work_float_0 = 0.05f;
             if (sequence_time >= 10) {
                 if (color_alpha >= 15) {
                     color_alpha -= 15;
@@ -1022,7 +1022,7 @@ void IkuObject::update_action()
                 retire();
                 return;
             }
-            SCALE(scale_x+D(0.02f));
+            SCALE(scale_x+AS_DOUBLE(0.02f));
             break;
         }
         if (advance_frame_and_dispatch()) retire();
@@ -1058,7 +1058,7 @@ void IkuObject::update_action()
             count_recoverable_clash(1);
             if (attack_state.collision_result == th105::CollisionClashInterrupted ||
                 attack_state.collision_result == th105::CollisionClashResisted) {
-                PACKET(shot_c_params_5, RND(360), 0, 2);
+                PACKET(shot_c_params_5, RANDOM_FLOAT(360), 0, 2);
                 SPAWN(IkuObjectShotC, 1, shot_c_params_5);
                 attack_state.collision_result = 0;
                 {
@@ -1067,7 +1067,7 @@ void IkuObject::update_action()
                 }
             }
             if (attack_state.collision_result != 0) {
-                PACKET(shot_c_params_6, RND(360), 0, 2);
+                PACKET(shot_c_params_6, RANDOM_FLOAT(360), 0, 2);
                 SPAWN(IkuObjectShotC, 1, shot_c_params_6);
                 attack_state.collision_result = 0;
                 attack_state.remaining_hits = 0;
@@ -1083,10 +1083,10 @@ void IkuObject::update_action()
             break;
         case 1:
             if (parent_object != 0) {
-                position_x = RND(60)+parent_object->position_x-30.0;
-                position_y = RND(60)+parent_object->position_y-30.0;
+                position_x = RANDOM_FLOAT(60)+parent_object->position_x-30.0;
+                position_y = RANDOM_FLOAT(60)+parent_object->position_y-30.0;
                 if (sequence_time%3 == 0 && parent_object->sequence_time >= 12) {
-                    PACKET(ryuujin_lightning_params, RND(360), RND(7)+4.0, 2);
+                    PACKET(ryuujin_lightning_params, RANDOM_FLOAT(360), RANDOM_FLOAT(7)+4.0, 2);
                     SPAWN(IkuObjectRyuujinLightning, 1, ryuujin_lightning_params);
                 }
             } else {
@@ -1104,7 +1104,7 @@ void IkuObject::update_action()
             }
             break;
         case 2:
-            spawn_params[1] *= D(0.9f);
+            spawn_params[1] *= AS_DOUBLE(0.9f);
             MOVE();
             if (sequence_time >= 25) {
                 if (color_alpha >= 5) {
@@ -1118,8 +1118,8 @@ void IkuObject::update_action()
             }
             break;
         case 3:
-            SCALE(scale_x*D(0.7f));
-            if (scale_x < D(0.1f)) {
+            SCALE(scale_x*AS_DOUBLE(0.7f));
+            if (scale_x < AS_DOUBLE(0.1f)) {
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
                     color_red -= 10;
@@ -1135,7 +1135,7 @@ void IkuObject::update_action()
                 double scale = scale_x;
                 SCALE(scale+work_float_0);
             }
-            work_float_0 *= D(0.95f);
+            work_float_0 *= AS_DOUBLE(0.95f);
             if (sequence_time >= 12) {
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
@@ -1164,7 +1164,7 @@ void IkuObject::update_action()
                     retire();
                     return;
                 }
-                SCALE(scale_x+D(0.005f));
+                SCALE(scale_x+AS_DOUBLE(0.005f));
                 if (parent_object) {
                     if (sequence_time%60 == 0) {
                         PACKET(dragon_eye_params, 0, 0, 1);
@@ -1182,13 +1182,13 @@ void IkuObject::update_action()
                                  parent_object->position_y;
                     if (parent_object->attack_state.remaining_hits > 0) {
                         if (sequence_time%5 == 0) {
-                            PACKET(dragon_eye_params_2, RND(360), RND(7)+4.0, 3);
+                            PACKET(dragon_eye_params_2, RANDOM_FLOAT(360), RANDOM_FLOAT(7)+4.0, 3);
                             SPAWN(IkuObjectDragonEye, 1, dragon_eye_params_2);
                         }
                         break;
                     }
                 }
-                SCALE(scale_x*D(0.9f));
+                SCALE(scale_x*AS_DOUBLE(0.9f));
                 if (scale_x <= 0.5f) {
                     if (color_alpha >= 10) {
                         color_alpha -= 10;
@@ -1208,7 +1208,7 @@ void IkuObject::update_action()
             }
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
-            SCALE(scale_x+D(0.02f));
+            SCALE(scale_x+AS_DOUBLE(0.02f));
             if (sequence_time >= 15) {
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
@@ -1243,7 +1243,7 @@ void IkuObject::update_action()
                     }
                 }
                 if (attack_state.remaining_hits == 0) {
-                    scale_y *= D(0.9f);
+                    scale_y *= AS_DOUBLE(0.9f);
                     if (scale_y <= 0.5f) {
                         if (color_alpha >= 10) {
                             color_alpha -= 10;
@@ -1256,7 +1256,7 @@ void IkuObject::update_action()
                     }
                 } else {
                     rotation_z += spawn_params[0];
-                    scale_x += D(0.05f);
+                    scale_x += AS_DOUBLE(0.05f);
                     if (scale_x >= 5.0f) scale_x = 5;
                     publish_bounds_descriptor(static_cast<int>(scale_x * -50.0), 10,
                                               static_cast<int>(scale_x * 50.0), -10,
@@ -1266,9 +1266,9 @@ void IkuObject::update_action()
                 break;
             }
         case 3:
-            spawn_params[1] *= D(0.9f);
+            spawn_params[1] *= AS_DOUBLE(0.9f);
             MOVE();
-            SCALE(scale_x*D(0.9f));
+            SCALE(scale_x*AS_DOUBLE(0.9f));
             if (sequence_time >= 25) {
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
@@ -1315,7 +1315,7 @@ void IkuObject::update_action()
                 SPAWN(IkuObjectRaikoDan, 1, raiko_dan_params_2);
             }
             if (count_projectile_graze(15)) {
-                rotation_z = RND(360);
+                rotation_z = RANDOM_FLOAT(360);
                 select_sequence(2);
                 velocity_y = velocity_x = 0;
                 return;
@@ -1333,7 +1333,7 @@ void IkuObject::update_action()
             {
                 if (spawn_params[1] < 1.0f) spawn_params[1] = 1;
                 spawn_params[1] = (1.0-work_float_2)*250.0;
-                work_float_2 *= D(0.96f);
+                work_float_2 *= AS_DOUBLE(0.96f);
                 spawn_params[0] += 4.0;
                 count_projectile_graze(0);
                 count_recoverable_clash(2);
@@ -1342,20 +1342,20 @@ void IkuObject::update_action()
                 if (sequence_time < 60 && attack_state.remaining_hits > 0) break;
                 select_sequence(2);
                 for (int n = 0; n < 6; ++n) {
-                    PACKET(raiko_dan_params_3, RND(360), RND(6)+6.0, 3);
+                    PACKET(raiko_dan_params_3, RANDOM_FLOAT(360), RANDOM_FLOAT(6)+6.0, 3);
                     SPAWN(IkuObjectRaikoDan, 1, raiko_dan_params_3);
                 }
-                rotation_z = RND(360);
+                rotation_z = RANDOM_FLOAT(360);
                 break;
             }
         case 2:
-            SCALE(scale_x+D(0.05f));
+            SCALE(scale_x+AS_DOUBLE(0.05f));
             break;
         case 3:
             MOVE();
-            spawn_params[1] *= D(0.95f);
+            spawn_params[1] *= AS_DOUBLE(0.95f);
             if (sequence_time >= 15) {
-                SCALE(scale_x*D(0.99f));
+                SCALE(scale_x*AS_DOUBLE(0.99f));
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
                     color_green -= 10;
@@ -1371,7 +1371,7 @@ void IkuObject::update_action()
                 double scale = scale_x;
                 SCALE(scale+work_float_0);
             }
-            work_float_0 *= D(0.9f);
+            work_float_0 *= AS_DOUBLE(0.9f);
             if (sequence_time >= 15) {
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
@@ -1425,7 +1425,7 @@ void IkuObject::update_action()
                     attack_state.collision_result = 0;
                 }
                 if (sequence_time >= 30) {
-                    scale_x *= D(0.95f);
+                    scale_x *= AS_DOUBLE(0.95f);
                     if (sequence_time >= 25) FADE(15, 15);
                 }
                 break;
@@ -1441,7 +1441,7 @@ void IkuObject::update_action()
             position_x = owner_character->position_x;
             count_projectile_graze(0);
             if (sequence_time >= 20) {
-                scale_x *= D(0.95f);
+                scale_x *= AS_DOUBLE(0.95f);
                 if (sequence_time >= 25) FADE(15, 15);
             }
             break;
@@ -1474,15 +1474,15 @@ void IkuObject::update_action()
             break;
         case 4:
             MOVE();
-            spawn_params[1] *= D(0.9f);
+            spawn_params[1] *= AS_DOUBLE(0.9f);
             if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing*velocity_x;
-            position_y += velocity_y*D(0.2f);
-            SCALE(scale_x*D(0.99f));
+            position_y += velocity_y*AS_DOUBLE(0.2f);
+            SCALE(scale_x*AS_DOUBLE(0.99f));
             if (sequence_time >= 12) FADEGT(5, 5);
             break;
         case 5:
-            SCALE(scale_x*D(0.9f));
+            SCALE(scale_x*AS_DOUBLE(0.9f));
             if (sequence_time >= 5) {
                 if (color_alpha > 10) {
                     color_alpha -= 10;
@@ -1495,7 +1495,7 @@ void IkuObject::update_action()
             }
             break;
         case 6:
-            SCALE(scale_x+D(0.15f));
+            SCALE(scale_x+AS_DOUBLE(0.15f));
             if (color_alpha > 15) {
                 color_alpha -= 15;
                 color_green -= 15;
@@ -1517,7 +1517,7 @@ void IkuObject::update_action()
         case 0:
             if (work_short_0 <= 1 && owner_character->attack_state.health <= 0) work_short_0 = 2;
             if (work_short_0 == 0) {
-                SCALE(scale_x+D(0.1f));
+                SCALE(scale_x+AS_DOUBLE(0.1f));
                 if (scale_x >= 1.0) {
                     work_short_0 = 1;
                     for (int angle = 0; angle < 360; angle += 45) {
@@ -1538,22 +1538,22 @@ void IkuObject::update_action()
                 }
             }
             if (work_short_0 == 1) {
-                velocity_y += D(0.1f);
+                velocity_y += AS_DOUBLE(0.1f);
                 if (velocity_y > 2.0f) velocity_y = 2;
                 if (sequence_time%2 == 0) {
-                    rotation_z = RND(360);
-                    SCALE(static_cast<float>(RND(10)*D(0.1f))+2.0);
+                    rotation_z = RANDOM_FLOAT(360);
+                    SCALE(static_cast<float>(RANDOM_FLOAT(10)*AS_DOUBLE(0.1f))+2.0);
                 }
                 if (sequence_time >= 160) work_short_0 = 2;
             }
             if (work_short_0 == 2) {
-                SCALE(scale_x*D(0.9f));
+                SCALE(scale_x*AS_DOUBLE(0.9f));
                 COLORFADE(15);
             }
             position_y += velocity_y;
             break;
         case 1:
-            scale_x *= D(0.99f);
+            scale_x *= AS_DOUBLE(0.99f);
             if (owner_character->current_action != IkuSpellKouryuuBreath) {
                 retire();
                 return;
@@ -1586,7 +1586,7 @@ void IkuObject::update_action()
                     SPAWN(IkuObjectKouryuuBreath, 1, kouryuu_breath_params_2);
                 }
                 SCALE((1.0-work_float_0)+1.0);
-                work_float_0 *= D(0.9f);
+                work_float_0 *= AS_DOUBLE(0.9f);
                 publish_bounds_descriptor(
                     static_cast<int>(scale_x * -80.0), static_cast<int>(scale_x * 80.0),
                     static_cast<int>(scale_x * 80.0), static_cast<int>(scale_x * -80.0), 0, 0, 0);
@@ -1603,21 +1603,21 @@ void IkuObject::update_action()
             }
             if (work_short_0 == 1) {
                 attack_state.remaining_hits = 0;
-                SCALE(scale_x*D(0.9f));
+                SCALE(scale_x*AS_DOUBLE(0.9f));
                 COLORFADE(15);
             }
             break;
         case 3:
-            SCALE(scale_x+D(0.3f));
+            SCALE(scale_x+AS_DOUBLE(0.3f));
             COLORFADE(20);
             break;
         case 4:
             MOVE();
-            spawn_params[1] *= D(0.9f);
+            spawn_params[1] *= AS_DOUBLE(0.9f);
             if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing*velocity_x;
-            position_y += velocity_y*D(0.2f);
-            SCALE(scale_x*D(0.99f));
+            position_y += velocity_y*AS_DOUBLE(0.2f);
+            SCALE(scale_x*AS_DOUBLE(0.99f));
             if (sequence_time >= 12) FADEGT(5, 5);
             break;
         }
@@ -1637,7 +1637,7 @@ void IkuObject::update_action()
                 SPAWN(IkuObjectThunderFishSwarm, 1, thunder_fish_swarm_params);
             }
             if (sequence_time%2 == 0) {
-                PACKET(thunder_fish_swarm_params_2, RND(360), RND(10)+2.0, 4);
+                PACKET(thunder_fish_swarm_params_2, RANDOM_FLOAT(360), RANDOM_FLOAT(10)+2.0, 4);
                 SPAWN(IkuObjectThunderFishSwarm, 1, thunder_fish_swarm_params_2);
             }
             if (sequence_time >= 30) {
@@ -1652,7 +1652,7 @@ void IkuObject::update_action()
             STEP();
             break;
         case 1:
-            SCALE(scale_x+D(0.01f));
+            SCALE(scale_x+AS_DOUBLE(0.01f));
             break;
         case 2:
             if (sequence_time >= 20) WARMCOLOR(10);
@@ -1671,7 +1671,7 @@ void IkuObject::update_action()
                         -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y,
                                        facing * (attack_state.opponent->position_x - position_x));
                     attack_state.remaining_hits = 1;
-                    PACKET(thunder_fish_swarm_params_3, RND(360), 0, 1);
+                    PACKET(thunder_fish_swarm_params_3, RANDOM_FLOAT(360), 0, 1);
                     SPAWN(IkuObjectThunderFishSwarm, 1, thunder_fish_swarm_params_3);
                 }
             } else {
@@ -1681,7 +1681,7 @@ void IkuObject::update_action()
                     SPAWN(IkuObjectThunderFishSwarm, 1, thunder_fish_swarm_params_4);
                 }
                 if (sequence_time%2 == 0) {
-                    PACKET(thunder_fish_swarm_params_5, RND(360), RND(10)+2.0, 4);
+                    PACKET(thunder_fish_swarm_params_5, RANDOM_FLOAT(360), RANDOM_FLOAT(10)+2.0, 4);
                     SPAWN(IkuObjectThunderFishSwarm, 1, thunder_fish_swarm_params_5);
                 }
                 if (sequence_time >= 30 && work_short_0 < 2) {
@@ -1697,10 +1697,10 @@ void IkuObject::update_action()
             STEP();
             break;
         case 4:
-            spawn_params[1] *= D(0.9f);
+            spawn_params[1] *= AS_DOUBLE(0.9f);
             MOVE();
-            scale_x += D(0.1f);
-            scale_y *= D(0.9f);
+            scale_x += AS_DOUBLE(0.1f);
+            scale_y *= AS_DOUBLE(0.9f);
             if (sequence_time >= 25) {
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
@@ -1747,7 +1747,7 @@ void IkuObject::update_action()
                 if (work_short_0 == 1) FADEGT(10, 10);
                 else {
                     if (sequence_time%10 == 0) {
-                        PACKET(melee_ward_aura_params, RND(360), 0, 1);
+                        PACKET(melee_ward_aura_params, RANDOM_FLOAT(360), 0, 1);
                         if (static_cast<unsigned>(selector_random_roll(100)) > 50) {
                             spawn_unparented_related_object(
                                 Iku::MELEE_WARD_AURA, position_x, position_y + 100.0,
@@ -1767,7 +1767,7 @@ void IkuObject::update_action()
                         else color_alpha = 255;
                         if (sequence_time%60 == 0) {
                             for (int angle = 0; angle < 360; angle += 60) {
-                                PACKET(hagoromo_water_b_params, angle+30.0+RND(30), 12, 2);
+                                PACKET(hagoromo_water_b_params, angle+30.0+RANDOM_FLOAT(30), 12, 2);
                                 if (hagoromo_water_b_params[0] >= 0.0 && hagoromo_water_b_params[0] <= 180.0f) {
                                     SPAWN(IkuObjectHagoromoWaterB, 1, hagoromo_water_b_params);
                                 } else {
@@ -1785,7 +1785,7 @@ void IkuObject::update_action()
                 position_x = owner_character->position_x;
                 position_y = owner_character->position_y+100.0;
                 rotation_z += 15.0;
-                SCALE(scale_x+D(0.05f));
+                SCALE(scale_x+AS_DOUBLE(0.05f));
                 FADEGT(15, 15);
             }
             break;
@@ -1798,7 +1798,7 @@ void IkuObject::update_action()
         case 1:
             if (owner_character->current_action != IkuSpellThunderThornfish && work_short_0 == 0) work_short_0 = 1;
             if (work_short_0 == 1) {
-                SCALE(scale_x*D(0.9f));
+                SCALE(scale_x*AS_DOUBLE(0.9f));
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
                     color_red -= 10;
@@ -1809,7 +1809,7 @@ void IkuObject::update_action()
                 }
             } else {
                 position_relative_to_owner_offsets(0, 275);
-                SCALE(scale_x*D(0.9f));
+                SCALE(scale_x*AS_DOUBLE(0.9f));
             }
             break;
         case 2:
@@ -1827,9 +1827,9 @@ void IkuObject::update_action()
             }
             if (work_short_0 == 0) {
                 if (sequence_time%4 == 0) {
-                    rotation_z = RND(360);
-                    SCALE(static_cast<float>(RND(75)*D(0.01f))+0.75);
-                    PACKET(thunder_thornfish_params, RND(360), RND(15)+10.0, 4);
+                    rotation_z = RANDOM_FLOAT(360);
+                    SCALE(static_cast<float>(RANDOM_FLOAT(75)*AS_DOUBLE(0.01f))+0.75);
+                    PACKET(thunder_thornfish_params, RANDOM_FLOAT(360), RANDOM_FLOAT(15)+10.0, 4);
                     SPAWN(IkuObjectThunderThornfish, 1, thunder_thornfish_params);
                 }
                 if (attack_state.collision_result == th105::CollisionGrazed) {
@@ -1847,7 +1847,7 @@ void IkuObject::update_action()
                 }
             }
             if (work_short_0 == 1) {
-                scale_x -= D(0.1f);
+                scale_x -= AS_DOUBLE(0.1f);
                 if (scale_x < 0.5f) scale_x = 1;
                 scale_y = scale_x;
                 attack_state.remaining_hits = 0;
@@ -1878,7 +1878,7 @@ void IkuObject::update_action()
             }
             if (work_short_0 == 2) {
                 attack_state.remaining_hits = 0;
-                SCALE(scale_x*D(0.95f));
+                SCALE(scale_x*AS_DOUBLE(0.95f));
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
                     color_green -= 10;
@@ -1919,7 +1919,7 @@ void IkuObject::update_action()
             break;
         case 4:
             MOVE();
-            spawn_params[1] *= D(0.98f);
+            spawn_params[1] *= AS_DOUBLE(0.98f);
             if (OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0)) {
                 retire();
                 return;
@@ -1943,10 +1943,10 @@ void IkuObject::update_action()
             }
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
-            if (frame_timer == 0 && frame_index == 4) rotation_z = RND(360);
+            if (frame_timer == 0 && frame_index == 4) rotation_z = RANDOM_FLOAT(360);
             break;
         case 6:
-            SCALE(scale_x+D(0.35f));
+            SCALE(scale_x+AS_DOUBLE(0.35f));
             if (sequence_time >= 10) {
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
@@ -1965,7 +1965,7 @@ void IkuObject::update_action()
                 return;
             }
             if (attack_state.collision_result != 0 || position_y <= 0.0 || work_short_0 == 1) {
-                rotation_z = RND(360);
+                rotation_z = RANDOM_FLOAT(360);
                 next_sequence_block();
                 velocity_y = velocity_x = 0;
                 return;
@@ -1973,7 +1973,7 @@ void IkuObject::update_action()
             STEP();
             break;
         case 8:
-            SCALE(scale_x+D(0.05f));
+            SCALE(scale_x+AS_DOUBLE(0.05f));
             break;
         case 9:
             if (parent_object != 0) {
@@ -1984,9 +1984,9 @@ void IkuObject::update_action()
             if (work_short_0 == 0) {
                 if (color_alpha <= 250) color_alpha += 5;
                 else color_alpha = 255;
-                SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3.0))*D(0.3f)+D(1.2f));
+                SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3.0))*AS_DOUBLE(0.3f)+AS_DOUBLE(1.2f));
             } else {
-                SCALE(scale_x*D(0.995f));
+                SCALE(scale_x*AS_DOUBLE(0.995f));
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
                     color_green -= 10;
@@ -2031,7 +2031,7 @@ void IkuObject::update_action()
                 }
             }
             if (work_short_0 == 1) {
-                SCALE(scale_x*D(0.99f));
+                SCALE(scale_x*AS_DOUBLE(0.99f));
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
                     color_green -= 10;
@@ -2045,7 +2045,7 @@ void IkuObject::update_action()
             position_y += velocity_y;
             break;
         case 1:
-            SCALE(scale_x+D(0.01f));
+            SCALE(scale_x+AS_DOUBLE(0.01f));
             break;
         case 2:
             count_projectile_graze(0);
@@ -2053,10 +2053,10 @@ void IkuObject::update_action()
             if (sequence_time >= 0) WARMCOLOR(10);
             break;
         case 3:
-            spawn_params[1] *= D(0.9f);
+            spawn_params[1] *= AS_DOUBLE(0.9f);
             MOVE();
             if (sequence_time >= 10) {
-                SCALE(scale_x*D(0.98f));
+                SCALE(scale_x*AS_DOUBLE(0.98f));
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
                     color_red -= 5;
@@ -2071,12 +2071,12 @@ void IkuObject::update_action()
             break;
         case 4:
             if (work_short_0 == 0) {
-                SCALE(scale_x+D(0.1f));
+                SCALE(scale_x+AS_DOUBLE(0.1f));
                 if (scale_x >= 1.0) work_short_0 = 1;
             }
             if (work_short_0 == 1 && sequence_time%2 == 0) {
-                rotation_z = RND(360);
-                SCALE(static_cast<float>(RND(10)*D(0.1f))+2.0);
+                rotation_z = RANDOM_FLOAT(360);
+                SCALE(static_cast<float>(RANDOM_FLOAT(10)*AS_DOUBLE(0.1f))+2.0);
             }
             if (work_short_0 <= 1) {
                 if ((owner_character->current_action == IkuSpellRyuuguuMessengerSwarm ||
@@ -2088,7 +2088,7 @@ void IkuObject::update_action()
                     work_short_0 = 2;
             }
             if (work_short_0 == 2) {
-                SCALE(scale_x*D(0.9f));
+                SCALE(scale_x*AS_DOUBLE(0.9f));
                 COLORFADE(15);
             }
             break;
@@ -2100,7 +2100,7 @@ void IkuObject::update_action()
             count_projectile_graze(0);
             count_recoverable_clash(0);
             if (sequence_time >= 4) attack_state.remaining_hits = 0;
-            SCALE(scale_x*D(0.95f));
+            SCALE(scale_x*AS_DOUBLE(0.95f));
             COLORFADE(15);
             break;
         }
@@ -2116,8 +2116,8 @@ void IkuObject::update_action()
         case 0:
             {
                 if (frame_index == 4) {
-                    scale_x *= D(0.995f);
-                    scale_y *= D(0.9995f);
+                    scale_x *= AS_DOUBLE(0.995f);
+                    scale_y *= AS_DOUBLE(0.9995f);
                     FADEGT(5, 5);
                 }
             }
@@ -2134,7 +2134,7 @@ void IkuObject::update_action()
                         color_green -= 15;
                     }
                 }
-                SCALE(scale_x*D(0.95f));
+                SCALE(scale_x*AS_DOUBLE(0.95f));
             }
             break;
         case 2:
@@ -2148,7 +2148,7 @@ void IkuObject::update_action()
                         color_green -= 5;
                     }
                 }
-                SCALE(scale_x+D(0.01f));
+                SCALE(scale_x+AS_DOUBLE(0.01f));
             }
             break;
         }
@@ -2172,7 +2172,7 @@ void IkuObject::update_action()
                     }
                 }
                 if (work_short_0 > 0) {
-                    SCALE(scale_x*D(0.85f));
+                    SCALE(scale_x*AS_DOUBLE(0.85f));
                     if (scale_x <= 0.01) {
                         retire();
                         return;
@@ -2185,7 +2185,7 @@ void IkuObject::update_action()
                 position_x = facing*166+owner_character->position_x;
                 position_y = owner_character->position_y+137.0;
                 if (sequence_time >= 6) {
-                    SCALE(scale_x*D(0.85f));
+                    SCALE(scale_x*AS_DOUBLE(0.85f));
                     if (scale_x <= 0.01) {
                         retire();
                         return;
@@ -2204,7 +2204,7 @@ void IkuObject::update_action()
                     position_y = owner_character->position_y+129.0;
                     if (owner_character->current_action != FighterAttackA || owner_character->frame_index >= 6) work_short_0 = 1;
                 } else {
-                    SCALE(scale_x*D(0.95f));
+                    SCALE(scale_x*AS_DOUBLE(0.95f));
                     if (color_alpha >= 15) {
                         color_alpha -= 15;
                         color_green -= 15;
@@ -2224,7 +2224,7 @@ void IkuObject::update_action()
         switch (sequence_index) {
         case 0:
             {
-                SCALE(scale_x+D(0.005f));
+                SCALE(scale_x+AS_DOUBLE(0.005f));
                 if (parent_object) {
                     if (sequence_time%60 == 0) {
                         PACKET(story_dragon_eyes_params, 0, 0, 1);
@@ -2241,7 +2241,7 @@ void IkuObject::update_action()
                                      50.0 * parent_object->scale_x * spawn_params[1] +
                                  parent_object->position_y;
                     if (parent_object->attack_state.remaining_hits == 0) {
-                        SCALE(scale_x*D(0.9f));
+                        SCALE(scale_x*AS_DOUBLE(0.9f));
                         if (scale_x <= 0.5f) {
                             if (color_alpha >= 10) {
                                 color_alpha -= 10;
@@ -2254,7 +2254,7 @@ void IkuObject::update_action()
                         }
                     } else {
                         if (sequence_time%5 == 0) {
-                            PACKET(story_dragon_eyes_params_2, RND(360), RND(7)+4.0, 3);
+                            PACKET(story_dragon_eyes_params_2, RANDOM_FLOAT(360), RANDOM_FLOAT(7)+4.0, 3);
                             SPAWN(IkuStoryObjectDragonEyes, 1, story_dragon_eyes_params_2);
                         }
                         if (sequence_time%10 == 0 && g_battle_difficulty == DifficultyLunatic) {
@@ -2263,7 +2263,7 @@ void IkuObject::update_action()
                         }
                     }
                 } else {
-                    SCALE(scale_x*D(0.9f));
+                    SCALE(scale_x*AS_DOUBLE(0.9f));
                     if (scale_x <= 0.5f) {
                         if (color_alpha >= 10) {
                             color_alpha -= 10;
@@ -2284,7 +2284,7 @@ void IkuObject::update_action()
             }
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
-            SCALE(scale_x+D(0.02f));
+            SCALE(scale_x+AS_DOUBLE(0.02f));
             if (sequence_time >= 15) {
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
@@ -2300,19 +2300,19 @@ void IkuObject::update_action()
             rotation_z += spawn_params[0];
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
-                scale_x += D(0.05f);
+                scale_x += AS_DOUBLE(0.05f);
                 if (scale_x >= 7.0) scale_x = 7;
                 break;
             case DifficultyHard:
-                scale_x += D(0.06f);
+                scale_x += AS_DOUBLE(0.06f);
                 if (scale_x >= 6.0f) scale_x = 6;
                 break;
             case DifficultyNormal:
-                scale_x += D(0.04f);
+                scale_x += AS_DOUBLE(0.04f);
                 if (scale_x >= 4.0f) scale_x = 4;
                 break;
             case DifficultyEasy:
-                scale_x += D(0.025f);
+                scale_x += AS_DOUBLE(0.025f);
                 if (scale_x >= 2.5f) scale_x = 2.5f;
                 break;
             }
@@ -2328,8 +2328,8 @@ void IkuObject::update_action()
             }
             if (attack_state.remaining_hits == 0 || sequence_time >= 300) {
                 attack_state.remaining_hits = 0;
-                scale_y *= D(0.9f);
-                if (scale_y <= D(0.1f)) {
+                scale_y *= AS_DOUBLE(0.9f);
+                if (scale_y <= AS_DOUBLE(0.1f)) {
                     if (color_alpha >= 10) {
                         color_alpha -= 10;
                         color_red -= 10;
@@ -2344,9 +2344,9 @@ void IkuObject::update_action()
             position_y = lookup_orientation_sine_quantized_abs(-spawn_params[1])*3.0+position_y;
             break;
         case 3:
-            spawn_params[1] *= D(0.9f);
+            spawn_params[1] *= AS_DOUBLE(0.9f);
             MOVE();
-            SCALE(scale_x*D(0.9f));
+            SCALE(scale_x*AS_DOUBLE(0.9f));
             if (sequence_time >= 25) {
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
@@ -2366,12 +2366,12 @@ void IkuObject::update_action()
             }
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
-            scale_x *= D(0.95f);
+            scale_x *= AS_DOUBLE(0.95f);
             break;
         case 5:
             if (owner_character->current_action != IkuDragonEyesPattern && work_short_0 == 0) work_short_0 = 1;
             if (work_short_0 == 1) {
-                SCALE(scale_x*D(0.9f));
+                SCALE(scale_x*AS_DOUBLE(0.9f));
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
                     color_red -= 10;
@@ -2382,11 +2382,11 @@ void IkuObject::update_action()
                 }
             } else {
                 position_relative_to_owner_offsets(100, 145);
-                SCALE(scale_x*D(0.9f));
+                SCALE(scale_x*AS_DOUBLE(0.9f));
             }
             break;
         case 6:
-            SCALE(scale_x+D(0.3f));
+            SCALE(scale_x+AS_DOUBLE(0.3f));
             if (color_alpha >= 10) {
                 color_alpha -= 10;
                 color_red -= 10;
@@ -2413,7 +2413,7 @@ void IkuObject::update_action()
         if (advance_frame_and_dispatch()) retire();
         if (ENTRY(5)) retire();
         if (sequence_index == 4 && frame_timer == 0 && frame_index == 3) {
-            story_dragon_eyes_params_4[0] = static_cast<float>(RND(10)*D(0.1f))+1.0;
+            story_dragon_eyes_params_4[0] = static_cast<float>(RANDOM_FLOAT(10)*AS_DOUBLE(0.1f))+1.0;
             if (static_cast<unsigned>(selector_random_roll(100)) <= 50) story_dragon_eyes_params_4[0] *= -1.0;
             story_dragon_eyes_params_4[1] = -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y,
                                      facing * (attack_state.opponent->position_x - position_x));
@@ -2499,7 +2499,7 @@ void IkuObject::update_action()
                     ++work_short_0;
                     PACKET(story_kaminari_home_params_3, 0, 15, 4);
                     spawn_unparented_related_object(
-                        IkuStoryObjectKaminariHome, RND(600) + position_x - 300.0, stage_surface_height_at_x(this),
+                        IkuStoryObjectKaminariHome, RANDOM_FLOAT(600) + position_x - 300.0, stage_surface_height_at_x(this),
                         static_cast<unsigned char>(
                             1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) > 50)),
                         1,
@@ -2535,7 +2535,7 @@ void IkuObject::update_action()
                     ++work_short_0;
                     PACKET(story_kaminari_home_params, 0, 45, 4);
                     spawn_unparented_related_object(
-                        IkuStoryObjectKaminariHome, RND(1280), 0,
+                        IkuStoryObjectKaminariHome, RANDOM_FLOAT(1280), 0,
                         static_cast<unsigned char>(
                             1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) > 50)),
                         1,
@@ -2545,12 +2545,12 @@ void IkuObject::update_action()
             }
             break;
         case 1:
-            scale_x *= D(0.98f);
-            scale_y -= D(0.001f);
+            scale_x *= AS_DOUBLE(0.98f);
+            scale_y -= AS_DOUBLE(0.001f);
             count_projectile_graze(0);
             count_recoverable_clash(0);
-            work_float_0 *= D(0.95f);
-            if (work_float_0 <= D(0.05f)) work_float_0 = 0.05f;
+            work_float_0 *= AS_DOUBLE(0.95f);
+            if (work_float_0 <= AS_DOUBLE(0.05f)) work_float_0 = 0.05f;
             if (sequence_time >= 10) {
                 if (color_alpha >= 15) {
                     color_alpha -= 15;
@@ -2567,8 +2567,8 @@ void IkuObject::update_action()
                 double scale = scale_x;
                 SCALE(scale+work_float_0);
             }
-            work_float_0 *= D(0.85f);
-            if (work_float_0 <= D(0.05f)) work_float_0 = 0.05f;
+            work_float_0 *= AS_DOUBLE(0.85f);
+            if (work_float_0 <= AS_DOUBLE(0.05f)) work_float_0 = 0.05f;
             if (sequence_time >= 3) {
                 if (color_alpha >= 20) {
                     color_alpha -= 20;
@@ -2582,17 +2582,17 @@ void IkuObject::update_action()
             break;
         case 3:
             MOVE();
-            spawn_params[1] *= D(0.9f);
+            spawn_params[1] *= AS_DOUBLE(0.9f);
             if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing*velocity_x;
-            position_y += velocity_y*D(0.2f);
-            SCALE(scale_x*D(0.99f));
+            position_y += velocity_y*AS_DOUBLE(0.2f);
+            SCALE(scale_x*AS_DOUBLE(0.99f));
             if (sequence_time >= 12) FADEGT(5, 5);
             break;
         case 4:
-            position_y *= D(0.85f);
-            scale_x *= D(0.99f);
-            scale_y *= D(0.95f);
+            position_y *= AS_DOUBLE(0.85f);
+            scale_x *= AS_DOUBLE(0.99f);
+            scale_y *= AS_DOUBLE(0.95f);
             if (static_cast<double>(sequence_time) >= spawn_params[1]) {
                 retire();
                 PACKET(story_kaminari_home_params_4, 0, 0, 5);
@@ -2620,7 +2620,7 @@ void IkuObject::update_action()
                 }
                 if (g_battle_difficulty == DifficultyLunatic) {
                     for (int n = 0; n < 7; ++n) {
-                        PACKET(story_kaminari_home_params_4, -10.0-RND(160), RND(25)+10.0, 7);
+                        PACKET(story_kaminari_home_params_4, -10.0-RANDOM_FLOAT(160), RANDOM_FLOAT(25)+10.0, 7);
                         SPAWN(IkuStoryObjectKaminariHome, 1, story_kaminari_home_params_4);
                     }
                 }
@@ -2629,10 +2629,10 @@ void IkuObject::update_action()
             }
             break;
         case 5:
-            if (sequence_time%4 == 0) rotation_z = RND(360);
-            SCALE(scale_x*D(0.95f));
-            work_float_0 *= D(0.95f);
-            if (work_float_0 <= D(0.05f)) work_float_0 = 0.05f;
+            if (sequence_time%4 == 0) rotation_z = RANDOM_FLOAT(360);
+            SCALE(scale_x*AS_DOUBLE(0.95f));
+            work_float_0 *= AS_DOUBLE(0.95f);
+            if (work_float_0 <= AS_DOUBLE(0.05f)) work_float_0 = 0.05f;
             if (sequence_time >= 10) {
                 if (color_alpha >= 15) {
                     color_alpha -= 15;
@@ -2651,20 +2651,20 @@ void IkuObject::update_action()
                 retire();
                 return;
             }
-            SCALE(scale_x+D(0.02f));
+            SCALE(scale_x+AS_DOUBLE(0.02f));
             break;
         case 7:
             if (owner_character->attack_state.health <= 0 && work_short_0 == 0) work_short_0 = 1;
             if (sequence_time >= 60) work_short_0 = 1;
             MOVE();
-            spawn_params[1] *= D(0.9f);
+            spawn_params[1] *= AS_DOUBLE(0.9f);
             if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             if (OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0)) {
                 retire();
                 return;
             }
             if (attack_state.collision_result != 0 || work_short_0 == 1) {
-                rotation_z = RND(360);
+                rotation_z = RANDOM_FLOAT(360);
                 next_sequence_block();
                 velocity_y = velocity_x = 0;
                 return;
@@ -2672,7 +2672,7 @@ void IkuObject::update_action()
             STEP();
             break;
         case 8:
-            SCALE(scale_x+D(0.05f));
+            SCALE(scale_x+AS_DOUBLE(0.05f));
             break;
         }
         if (advance_frame_and_dispatch()) retire();
@@ -2684,7 +2684,7 @@ void IkuObject::update_action()
         case 1:
             if (owner_character->current_action != IkuThunderThornfishPattern && work_short_0 == 0) work_short_0 = 1;
             if (work_short_0 == 1) {
-                SCALE(scale_x*D(0.9f));
+                SCALE(scale_x*AS_DOUBLE(0.9f));
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
                     color_red -= 10;
@@ -2695,7 +2695,7 @@ void IkuObject::update_action()
                 }
             } else {
                 position_relative_to_owner_offsets(0, 275);
-                SCALE(scale_x*D(0.9f));
+                SCALE(scale_x*AS_DOUBLE(0.9f));
             }
             break;
         case 2:
@@ -2703,9 +2703,9 @@ void IkuObject::update_action()
             else work_short_0 = 1;
             if (work_short_0 == 0) {
                 if (sequence_time%4 == 0) {
-                    rotation_z = RND(360);
-                    SCALE(static_cast<float>(RND(75)*D(0.01f))+0.75);
-                    PACKET(story_thunder_thornfish_params, RND(360), RND(15)+10.0, 4);
+                    rotation_z = RANDOM_FLOAT(360);
+                    SCALE(static_cast<float>(RANDOM_FLOAT(75)*AS_DOUBLE(0.01f))+0.75);
+                    PACKET(story_thunder_thornfish_params, RANDOM_FLOAT(360), RANDOM_FLOAT(15)+10.0, 4);
                     SPAWN(IkuStoryObjectThunderThornfish, 1, story_thunder_thornfish_params);
                 }
                 if (attack_state.collision_result == th105::CollisionGrazed) {
@@ -2748,7 +2748,7 @@ void IkuObject::update_action()
                     work_short_0 = 1;
             } else {
                 attack_state.remaining_hits = 0;
-                SCALE(scale_x*D(0.95f));
+                SCALE(scale_x*AS_DOUBLE(0.95f));
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
                     color_green -= 10;
@@ -2788,7 +2788,7 @@ void IkuObject::update_action()
             break;
         case 4:
             MOVE();
-            spawn_params[1] *= D(0.98f);
+            spawn_params[1] *= AS_DOUBLE(0.98f);
             if (OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0)) {
                 retire();
                 return;
@@ -2812,10 +2812,10 @@ void IkuObject::update_action()
             }
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
-            if (frame_timer == 0 && frame_index == 4) rotation_z = RND(360);
+            if (frame_timer == 0 && frame_index == 4) rotation_z = RANDOM_FLOAT(360);
             break;
         case 6:
-            SCALE(scale_x+D(0.35f));
+            SCALE(scale_x+AS_DOUBLE(0.35f));
             if (sequence_time >= 10) {
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
@@ -2834,7 +2834,7 @@ void IkuObject::update_action()
                 return;
             }
             if (attack_state.collision_result != 0 || position_y <= 0.0 || work_short_0 == 1) {
-                rotation_z = RND(360);
+                rotation_z = RANDOM_FLOAT(360);
                 next_sequence_block();
                 velocity_y = velocity_x = 0;
                 return;
@@ -2842,7 +2842,7 @@ void IkuObject::update_action()
             STEP();
             break;
         case 8:
-            SCALE(scale_x+D(0.05f));
+            SCALE(scale_x+AS_DOUBLE(0.05f));
             break;
         case 9:
             if (parent_object != 0) {
@@ -2853,9 +2853,9 @@ void IkuObject::update_action()
             if (work_short_0 == 0) {
                 if (color_alpha <= 250) color_alpha += 5;
                 else color_alpha = 255;
-                SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3.0))*D(0.3f)+D(1.2f));
+                SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3.0))*AS_DOUBLE(0.3f)+AS_DOUBLE(1.2f));
             } else {
-                SCALE(scale_x*D(0.995f));
+                SCALE(scale_x*AS_DOUBLE(0.995f));
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
                     color_green -= 10;
@@ -2881,7 +2881,7 @@ void IkuObject::update_action()
                 return;
             }
             if (attack_state.collision_result != 0 || position_y <= 0.0 || work_short_0 == 1) {
-                rotation_z = RND(360);
+                rotation_z = RANDOM_FLOAT(360);
                 next_sequence_block();
                 velocity_y = velocity_x = 0;
                 return;
@@ -2889,11 +2889,11 @@ void IkuObject::update_action()
             STEP();
             break;
         case 1:
-            SCALE(scale_x+D(0.05f));
+            SCALE(scale_x+AS_DOUBLE(0.05f));
             break;
         case 2:
             if (work_short_0 == 0) {
-                scale_y += D(0.01f);
+                scale_y += AS_DOUBLE(0.01f);
                 if (scale_y > 0.25f) scale_y = 0.25f;
                 if (sequence_time >= 60) {
                     owner_character->dispatch_character_wave_handle(1);
@@ -2903,7 +2903,7 @@ void IkuObject::update_action()
                     return;
                 }
             } else {
-                scale_y *= D(0.98f);
+                scale_y *= AS_DOUBLE(0.98f);
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
                     color_green -= 10;
@@ -2921,7 +2921,7 @@ void IkuObject::update_action()
                 if (sequence_time >= 30) work_short_0 = 1;
             } else {
                 attack_state.remaining_hits = 0;
-                scale_y *= D(0.98f);
+                scale_y *= AS_DOUBLE(0.98f);
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
                     color_green -= 10;
@@ -2982,7 +2982,7 @@ void IkuObject::update_action()
         return;
     case FighterObjectGuardBarrier:
         rotation_z += 20.0;
-        SCALE(scale_x+D(0.05f));
+        SCALE(scale_x+AS_DOUBLE(0.05f));
         if (owner_character->current_action > FighterCrouchingGuardFirst - 1 && owner_character->current_action < FighterAirGuard) {
             position_x = facing*58+owner_character->position_x;
             position_y = owner_character->position_y+87.0;
@@ -3004,8 +3004,8 @@ void IkuObject::update_action()
 }
 
 namespace th105 {
-#undef D
-#undef RND
+#undef AS_DOUBLE
+#undef RANDOM_FLOAT
 #undef MOVE
 #undef STEP
 #undef SCALE

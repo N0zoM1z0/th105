@@ -10,8 +10,8 @@
 using namespace th105;
 
 namespace th105 {
-#define R(n) static_cast<unsigned>(selector_random_roll(n))
-#define RF(n) static_cast<float>(R(n))
+#define RANDOM_BELOW(n) static_cast<unsigned>(selector_random_roll(n))
+#define RANDOM_FLOAT(n) static_cast<float>(RANDOM_BELOW(n))
 #define WAVE(n) owner_character->dispatch_character_wave_handle(n)
 #define SPAWN_OWNED(a,x,y,d,l,p,n) owner_character->spawn_owned_object_via_manager(a,x,y,d,l,p,n)
 #define RETIRE() do { retire(); return; } while(0)
@@ -47,7 +47,7 @@ case MarisaObjectShotB: {
             retire();
             float packet[3] = {0.0f,0.0f,0.0f};
             for (int count = 0; count < 6; ++count) {
-                packet[0] = RF(360);
+                packet[0] = RANDOM_FLOAT(360);
                 packet[2] = 7.0f;
                 spawn_unparented_related_object(MarisaObjectShotB, position_x, position_y,
                                                 static_cast<unsigned char>(facing), 1,
@@ -67,7 +67,7 @@ case MarisaObjectShotB: {
             float packet[3] = {0.0f,0.0f,8.0f};
             SPAWN_OWNED(MarisaObjectShotB,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
             for (int count = 0; count < 4; ++count) {
-                packet[0] = RF(360);
+                packet[0] = RANDOM_FLOAT(360);
                 packet[2] = 7.0f;
                 spawn_unparented_related_object(MarisaObjectShotB, position_x, position_y,
                                                 static_cast<unsigned char>(facing), 1,
@@ -150,8 +150,8 @@ case MarisaObjectShotC: {
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
             for (int count = 0; count < 12; ++count) {
-                packet[0]=RF(360);
-                packet[1]=static_cast<float>(RF(10)+5.0);
+                packet[0]=RANDOM_FLOAT(360);
+                packet[1]=static_cast<float>(RANDOM_FLOAT(10)+5.0);
                 packet[2]=5.0f;
                 spawn_unparented_related_object(MarisaObjectShotC, position_x, position_y,
                                                 static_cast<unsigned char>(facing), 1,
@@ -193,7 +193,7 @@ case MarisaObjectShotC: {
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
             for (int count = 0; count < 12; ++count) {
-                packet[0]=RF(360);
+                packet[0]=RANDOM_FLOAT(360);
                 packet[1]=static_cast<float>(static_cast<unsigned>(selector_random_roll(15)+5));
                 packet[2]=5.0f;
                 spawn_unparented_related_object(MarisaObjectShotC, position_x, position_y,
@@ -361,7 +361,7 @@ case MarisaObjectShot6C: {
             for (count = 0; count < 40; ++count)
                 emit_effect(CommonEffectSmallOrb,
                             static_cast<float>(
-                                RF(15) + (static_cast<double>(30 * count * facing) + position_x)),
+                                RANDOM_FLOAT(15) + (static_cast<double>(30 * count * facing) + position_x)),
                             position_y, static_cast<unsigned char>(facing), 1);
             RETIRE();
         }
@@ -389,7 +389,7 @@ case MarisaObjectMeleeA: {
         set_velocity_polar(spawn_params[0],spawn_params[1]);
         position_x=facing*velocity_x+position_x;
         position_y+=velocity_y;
-        float scale=static_cast<float>(RF(60)*static_cast<double>(0.01f)+0.7f);
+        float scale=static_cast<float>(RANDOM_FLOAT(60)*static_cast<double>(0.01f)+0.7f);
         scale_x=scale;scale_y=scale;
         if(attack_state.collision_result==th105::CollisionGrazed) {attack_state.collision_result=0;++attack_state.remaining_hits;}
         int land=attack_state.collision_result;
@@ -527,7 +527,7 @@ case MarisaObjectUpSweep: {
         rotation_z=owner_character->rotation_z;
         float packet[3];
         packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%60u)+static_cast<double>(rotation_z)-30.0);
-        float speed=static_cast<float>(RF(150)*static_cast<double>(0.1f));
+        float speed=static_cast<float>(RANDOM_FLOAT(150)*static_cast<double>(0.1f));
         packet[1]=static_cast<float>(speed+10.0);
         packet[2]=static_cast<float>(mt19937_next_u32()&3u);
         spawn_unparented_related_object(MarisaObjectWitchLeyLineA, position_x, position_y,
@@ -561,8 +561,8 @@ case MarisaObjectStellarMissile: {
         if(attack_state.collision_result==th105::CollisionGrazed) {attack_state.collision_result=0;++attack_state.remaining_hits;}
         if(sequence_time%3==0) {
             float trail[3];
-            trail[0]=static_cast<float>(RF(30)-15.0+spawn_params[0]+180.0);
-            trail[1]=static_cast<float>(RF(15)+15.0);
+            trail[0]=static_cast<float>(RANDOM_FLOAT(30)-15.0+spawn_params[0]+180.0);
+            trail[1]=static_cast<float>(RANDOM_FLOAT(15)+15.0);
             trail[2]=5.0f;
             spawn_unparented_related_object(MarisaObjectStellarMissile, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
@@ -914,8 +914,8 @@ case MarisaObjectDevildomTorchB: {
         if(sequence_time%3==0 && sequence_time<20) {
             float packet[1]={6.0f};
             spawn_unparented_related_object(
-                MarisaObjectDevildomTorchB, static_cast<float>(RF(60) + static_cast<double>(position_x) - 30.0),
-                static_cast<float>(RF(60) + static_cast<double>(position_y) - 30.0),
+                MarisaObjectDevildomTorchB, static_cast<float>(RANDOM_FLOAT(60) + static_cast<double>(position_x) - 30.0),
+                static_cast<float>(RANDOM_FLOAT(60) + static_cast<double>(position_y) - 30.0),
                 static_cast<unsigned char>(facing), 1, packet,
                 1);
         }
@@ -1040,7 +1040,7 @@ case MarisaObjectUnlistedSkillSlot3: {
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
             for (count = 0; count < 6; ++count) {
-                packet[0]=RF(360);packet[1]=static_cast<float>(RF(15)+10.0);packet[2]=10.0f;
+                packet[0]=RANDOM_FLOAT(360);packet[1]=static_cast<float>(RANDOM_FLOAT(15)+10.0);packet[2]=10.0f;
                 spawn_unparented_related_object(MarisaObjectUnlistedSkillSlot3, position_x, position_y,
                                                 static_cast<unsigned char>(facing), 1,
                                                 packet, 3);
@@ -1230,7 +1230,7 @@ case MarisaObjectNarrowSpark: {
             for (count = 0; count < 40; ++count)
                 emit_effect(CommonEffectSmallOrb,
                             static_cast<float>(
-                                RF(15) + (static_cast<double>(30 * count * facing) + position_x)),
+                                RANDOM_FLOAT(15) + (static_cast<double>(30 * count * facing) + position_x)),
                             position_y, static_cast<unsigned char>(facing), 1);
             RETIRE();
         }
@@ -1383,8 +1383,8 @@ case MarisaObjectGreenSpread: {
         }
         if(sequence_time<45 && attack_state.remaining_hits>0) {
             float packet[3];
-            packet[0]=RF(360);
-            float speed=static_cast<float>(RF(250)*static_cast<double>(0.01f));
+            packet[0]=RANDOM_FLOAT(360);
+            float speed=static_cast<float>(RANDOM_FLOAT(250)*static_cast<double>(0.01f));
             packet[1]=static_cast<float>(speed+10.0);
             packet[2]=5.0f;
             spawn_unparented_related_object(MarisaObjectGreenSpread, position_x, position_y,
@@ -1509,8 +1509,8 @@ case MarisaObjectMeleeB: {
         }
         if(sequence_index==1 && frame_timer==0 && frame_index==3) {
             float packet[3];
-            packet[0] = RF(360);
-            float speed = static_cast<float>(RF(10) * static_cast<double>(0.1f));
+            packet[0] = RANDOM_FLOAT(360);
+            float speed = static_cast<float>(RANDOM_FLOAT(10) * static_cast<double>(0.1f));
             packet[1] = static_cast<float>(speed + 1.0);
             packet[2] = 2.0f;
             spawn_unparented_related_object(MarisaObjectMeleeB, position_x, position_y,
@@ -2032,7 +2032,7 @@ case MarisaObjectUnlistedSpell210: {
         if(owner_character->current_action==FighterSpellActionFirst + 10 && owner_character->sequence_index<=1) {
             position_x = static_cast<float>(28 * facing + owner_character->position_x);
             position_y = static_cast<float>(owner_character->position_y + 185.0);
-            float variation=static_cast<float>(RF(20)*static_cast<double>(0.01f));
+            float variation=static_cast<float>(RANDOM_FLOAT(20)*static_cast<double>(0.01f));
             scale_x=variation+0.9f;scale_y=scale_x;
         } else {
             if(color_alpha<=20) RETIRE();scale_x*=0.85f;scale_y=scale_x;color_alpha-=20;
@@ -2291,7 +2291,7 @@ case MarisaObjectFruitfulMasterSpark: {
     case 7: {
         if(work_short_0!=0) {if(color_alpha>10) color_alpha-=10; else RETIRE();break;}
         if(sequence_time%2==0) {
-            float packet[3];packet[0]=RF(360);packet[1]=static_cast<float>(RF(70)*static_cast<double>(0.1f)+10.0);packet[2]=12.0f;
+            float packet[3];packet[0]=RANDOM_FLOAT(360);packet[1]=static_cast<float>(RANDOM_FLOAT(70)*static_cast<double>(0.1f)+10.0);packet[2]=12.0f;
             spawn_unparented_related_object(MarisaStoryObjectFruitfulMasterSpark, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
@@ -2362,7 +2362,7 @@ case MarisaObjectFruitfulMasterSpark: {
     case 11: {
         if(work_short_0!=0) {if(color_alpha>10) color_alpha-=10; else RETIRE();break;}
         if(sequence_time%2==0) {
-            float packet[3];packet[0]=RF(360);packet[1]=static_cast<float>(RF(30)*static_cast<double>(0.1f)+2.0);packet[2]=12.0f;
+            float packet[3];packet[0]=RANDOM_FLOAT(360);packet[1]=static_cast<float>(RANDOM_FLOAT(30)*static_cast<double>(0.1f)+2.0);packet[2]=12.0f;
             spawn_unparented_related_object(MarisaObjectFruitfulMasterSpark, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
@@ -2393,8 +2393,8 @@ case MarisaStoryObjectPolarisUnique: {
     case 0:case 1:case 2:case 3: {
         if(owner_character->attack_state.health<=0) RETIRE();
         if(sequence_time%5==0) {
-            float packet[3];packet[0]=static_cast<float>(static_cast<double>(RF(60))+(spawn_params[0]+150.0));
-            packet[1]=static_cast<float>(RF(9)+6.0);packet[2]=static_cast<float>(sequence_index+14.0);
+            float packet[3];packet[0]=static_cast<float>(static_cast<double>(RANDOM_FLOAT(60))+(spawn_params[0]+150.0));
+            packet[1]=static_cast<float>(RANDOM_FLOAT(9)+6.0);packet[2]=static_cast<float>(sequence_index+14.0);
             spawn_parented_related_object(MarisaStoryObjectPolarisUnique, position_x, position_y,
                                           static_cast<unsigned char>(facing), 1,
                                           packet, 3);
@@ -2692,23 +2692,23 @@ case MarisaStoryObjectFruitfulMasterSpark: {
     case 7: {
         if(work_short_0!=0) {if(color_alpha>10) color_alpha-=10; else RETIRE();break;}
         if(sequence_time%2==0) {
-            float packet[3];packet[0]=RF(360);packet[1]=static_cast<float>(RF(70)*static_cast<double>(0.1f)+10.0);packet[2]=12.0f;
+            float packet[3];packet[0]=RANDOM_FLOAT(360);packet[1]=static_cast<float>(RANDOM_FLOAT(70)*static_cast<double>(0.1f)+10.0);packet[2]=12.0f;
             spawn_unparented_related_object(MarisaStoryObjectFruitfulMasterSpark, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
         }
         if(g_battle_difficulty==DifficultyLunatic && sequence_time%3==0) {
             double center=spawn_params[0]+180.0+60.0;float packet[4];
-            packet[0]=static_cast<float>(center-static_cast<double>(RF(120)));packet[1]=static_cast<float>(RF(13)+12.0);packet[2]=RF(4);
-            packet[3]=static_cast<float>(RF(60)*static_cast<double>(0.1f)-3.0);
+            packet[0]=static_cast<float>(center-static_cast<double>(RANDOM_FLOAT(120)));packet[1]=static_cast<float>(RANDOM_FLOAT(13)+12.0);packet[2]=RANDOM_FLOAT(4);
+            packet[3]=static_cast<float>(RANDOM_FLOAT(60)*static_cast<double>(0.1f)-3.0);
             spawn_unparented_related_object(MarisaStoryObjectFruitfulMasterSparkChild, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 4);
         }
         if(g_battle_difficulty==DifficultyHard && sequence_time%5==0) {
             double center=spawn_params[0]+180.0+40.0;float packet[4];
-            packet[0]=static_cast<float>(center-static_cast<double>(RF(80)));packet[1]=static_cast<float>(RF(13)+12.0);packet[2]=RF(4);
-            packet[3]=static_cast<float>(RF(60)*static_cast<double>(0.1f)-3.0);
+            packet[0]=static_cast<float>(center-static_cast<double>(RANDOM_FLOAT(80)));packet[1]=static_cast<float>(RANDOM_FLOAT(13)+12.0);packet[2]=RANDOM_FLOAT(4);
+            packet[3]=static_cast<float>(RANDOM_FLOAT(60)*static_cast<double>(0.1f)-3.0);
             spawn_unparented_related_object(MarisaStoryObjectFruitfulMasterSparkChild, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 4);
@@ -2803,7 +2803,7 @@ case MarisaStoryObjectFruitfulMasterSpark: {
     case 11: {
         if(work_short_0!=0) {if(color_alpha>10) color_alpha-=10; else RETIRE();break;}
         if(sequence_time%2==0) {
-            float packet[3];packet[0]=RF(360);packet[1]=static_cast<float>(RF(30)*static_cast<double>(0.1f)+2.0);packet[2]=12.0f;
+            float packet[3];packet[0]=RANDOM_FLOAT(360);packet[1]=static_cast<float>(RANDOM_FLOAT(30)*static_cast<double>(0.1f)+2.0);packet[2]=12.0f;
             spawn_unparented_related_object(MarisaStoryObjectFruitfulMasterSpark, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);

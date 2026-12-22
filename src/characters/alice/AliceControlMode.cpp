@@ -7,7 +7,7 @@
 
 using namespace th105;
 namespace th105 {
-#define R(n) static_cast<unsigned>(selector_random_roll(n))
+#define RANDOM_BELOW(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (current_action==FighterStoryIdle || current_action==FighterStand)
 } // namespace th105
 
@@ -33,8 +33,8 @@ void Alice::update_control_mode()
         }
         if (control_phase==2 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
-            policy_x=10.0-static_cast<float>(R(20));
-            policy_y=static_cast<float>(R(4))+10.0;
+            policy_x=10.0-static_cast<float>(RANDOM_BELOW(20));
+            policy_y=static_cast<float>(RANDOM_BELOW(4))+10.0;
             policy_scale=0.5f; set_action(FighterStoryJump); control_phase=3; return;
         }
         if (control_phase==3) {
@@ -44,8 +44,8 @@ void Alice::update_control_mode()
         }
         if (control_phase==4 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
-            policy_x=10.0-static_cast<float>(R(20));
-            policy_y=static_cast<float>(R(4))+10.0;
+            policy_x=10.0-static_cast<float>(RANDOM_BELOW(20));
+            policy_y=static_cast<float>(RANDOM_BELOW(4))+10.0;
             policy_scale=0.5f; set_action(FighterStoryJump); control_phase=1; return;
         }
         return;
@@ -74,8 +74,8 @@ void Alice::update_control_mode()
         }
         if (control_phase==3 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
-            policy_x=10.0-static_cast<float>(R(20));
-            policy_y=static_cast<float>(R(4))+10.0;
+            policy_x=10.0-static_cast<float>(RANDOM_BELOW(20));
+            policy_y=static_cast<float>(RANDOM_BELOW(4))+10.0;
             policy_scale=0.5f; set_action(FighterStoryJump); control_phase=1; return;
         }
         return;
@@ -88,25 +88,25 @@ void Alice::update_control_mode()
         if (control_phase==2 && READY) {
             control_step=static_cast<short>(selector_random_roll(3));
             if (control_step==0) {
-                policy_x=-static_cast<float>(R(8))-10.0;
-                policy_y=static_cast<float>(R(4))+8.0;
+                policy_x=-static_cast<float>(RANDOM_BELOW(8))-10.0;
+                policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
                 policy_scale=0.5f; set_action(FighterStoryJump + 2); control_phase=3; return;
             }
             if (control_step==1) {
-                policy_y=static_cast<float>(R(4))+8.0;
+                policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
                 policy_scale=0.5f;
-                policy_x=static_cast<float>(R(8))+10.0;
+                policy_x=static_cast<float>(RANDOM_BELOW(8))+10.0;
                 set_action(FighterStoryJump + 1); control_phase=3; return;
             }
             if (control_step==2) {
                 if (position_x<=640.0f) {
                     facing=1;
-                    policy_x=static_cast<float>(R(12))+8.0;
-                    policy_y=static_cast<float>(R(4))+8.0;
+                    policy_x=static_cast<float>(RANDOM_BELOW(12))+8.0;
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
                 } else {
                     facing=-1;
-                    policy_x=static_cast<float>(R(12))+8.0;
-                    policy_y=static_cast<float>(R(4))+8.0;
+                    policy_x=static_cast<float>(RANDOM_BELOW(12))+8.0;
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
                 }
                 policy_scale=0.5f; set_action(FighterStoryJump + 1); control_phase=3; return;
             }
@@ -117,25 +117,25 @@ void Alice::update_control_mode()
         if (control_phase==4 && READY) {
             control_step=static_cast<short>(selector_random_roll(3));
             if (control_step==0) {
-                policy_x=-static_cast<float>(R(8))-10.0;
-                policy_y=static_cast<float>(R(4))+8.0;
+                policy_x=-static_cast<float>(RANDOM_BELOW(8))-10.0;
+                policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
                 policy_scale=0.5f; set_action(FighterStoryJump + 2); control_phase=1; return;
             }
             if (control_step==1) {
-                policy_y=static_cast<float>(R(4))+8.0;
+                policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
                 policy_scale=0.5f;
-                policy_x=static_cast<float>(R(8))+10.0;
+                policy_x=static_cast<float>(RANDOM_BELOW(8))+10.0;
                 set_action(FighterStoryJump + 1); control_phase=1; return;
             }
             if (control_step==2) {
                 if (position_x<=640.0f) {
                     facing=1;
-                    policy_x=static_cast<float>(R(12))+8.0;
-                    policy_y=static_cast<float>(R(4))+8.0;
+                    policy_x=static_cast<float>(RANDOM_BELOW(12))+8.0;
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
                 } else {
                     facing=-1;
-                    policy_x=static_cast<float>(R(12))+8.0;
-                    policy_y=static_cast<float>(R(4))+8.0;
+                    policy_x=static_cast<float>(RANDOM_BELOW(12))+8.0;
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
                 }
                 policy_scale=0.5f; set_action(FighterStoryJump + 1); control_phase=1; return;
             }
@@ -165,5 +165,5 @@ void Alice::update_control_mode()
 
 namespace th105 {
 #undef READY
-#undef R
+#undef RANDOM_BELOW
 }

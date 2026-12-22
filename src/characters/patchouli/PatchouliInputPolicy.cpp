@@ -224,7 +224,7 @@ void Patchouli::dispatch_input()
                 if (input_vertical == 0) {
                     if (BACKWARD && spirit >= 200 && window <= lookup_command_gate_value(FighterShot4B)) ACTION(FighterShot4B);
                     if (input_vertical == 0 && FORWARD) {
-                        if (spirit < 200) goto group6fc;
+                        if (spirit < 200) goto shot_c_inputs;
                         if (window <= lookup_command_gate_value(FighterShot6B)) ACTION(FighterShot6B);
                     }
                 }
@@ -234,14 +234,14 @@ void Patchouli::dispatch_input()
             if (PERMITTED) {
                 if (DOWN && spirit >= 200 && window <= lookup_command_gate_value(FighterAirShot2B)) ACTION(FighterAirShot2B);
                 if (input_vertical == 0 && BACKWARD) {
-                    if (spirit < 200) goto group6fc;
+                    if (spirit < 200) goto shot_c_inputs;
                     if (window <= lookup_command_gate_value(FighterAirShot4B)) ACTION(FighterAirShot4B);
                 }
                 if (spirit >= 200 && window <= lookup_command_gate_value(FighterAirShotB) && PERMITTED) ACTION(FighterAirShotB);
             }
         }
     }
-    group6fc:
+    shot_c_inputs:
     if ((released_c > 0 && released_c < 3) || static_cast<int>(input_c) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[2]) > 0) {
         if (SURFACE) {
             if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE &&

@@ -8,7 +8,7 @@
 
 using namespace th105;
 namespace th105 {
-#define R(n) static_cast<unsigned>(selector_random_roll(n))
+#define RANDOM_BELOW(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (current_action==FighterStoryIdle || current_action==FighterStand)
 
 static __forceinline void publish_launch_motion(Suika &fighter, short phase)
@@ -43,27 +43,27 @@ void Suika::update_control_mode()
             face_opponent_and_flip_horizontal_velocity();
             if (position_x<320.0f) {
                 if (facing==1) {
-                    policy_x=static_cast<float>(R(5))+5.0;
-                    policy_y=static_cast<float>(R(4))+8.0;
+                    policy_x=static_cast<float>(RANDOM_BELOW(5))+5.0;
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
                     publish_launch_motion(*this, 3);
                 } else {
-                    policy_x=-5.0-static_cast<float>(R(5));
-                    policy_y=static_cast<float>(R(4))+8.0;
+                    policy_x=-5.0-static_cast<float>(RANDOM_BELOW(5));
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
                     publish_launch_motion(*this, 3);
                 }
             } else if (position_x>960.0) {
                 if (facing==1) {
-                    policy_x=-5.0-static_cast<float>(R(5));
-                    policy_y=static_cast<float>(R(4))+8.0;
+                    policy_x=-5.0-static_cast<float>(RANDOM_BELOW(5));
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
                     publish_launch_motion(*this, 3);
                 } else {
-                    policy_x=static_cast<float>(R(5))+5.0;
-                    policy_y=static_cast<float>(R(4))+8.0;
+                    policy_x=static_cast<float>(RANDOM_BELOW(5))+5.0;
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
                     publish_launch_motion(*this, 3);
                 }
             } else {
-                policy_x=5.0-static_cast<float>(R(10));
-                policy_y=static_cast<float>(R(4))+8.0;
+                policy_x=5.0-static_cast<float>(RANDOM_BELOW(10));
+                policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
                 publish_launch_motion(*this, 3);
                 return;
             }
@@ -75,31 +75,31 @@ void Suika::update_control_mode()
             face_opponent_and_flip_horizontal_velocity();
             if (position_x<320.0f) {
                 if (facing==1) {
-                    policy_x=static_cast<float>(R(5))+5.0;
-                    policy_y=static_cast<float>(R(4))+12.0;
+                    policy_x=static_cast<float>(RANDOM_BELOW(5))+5.0;
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+12.0;
                     publish_launch_motion(*this, 1);
                     return;
                 } else {
-                    policy_x=-5.0-static_cast<float>(R(5));
-                    policy_y=static_cast<float>(R(4))+12.0;
+                    policy_x=-5.0-static_cast<float>(RANDOM_BELOW(5));
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+12.0;
                     publish_launch_motion(*this, 1);
                     return;
                 }
             } else if (position_x>960.0) {
                 if (facing==1) {
-                    policy_x=-5.0-static_cast<float>(R(5));
-                    policy_y=static_cast<float>(R(4))+12.0;
+                    policy_x=-5.0-static_cast<float>(RANDOM_BELOW(5));
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+12.0;
                     publish_launch_motion(*this, 1);
                     return;
                 } else {
-                    policy_x=static_cast<float>(R(5))+5.0;
-                    policy_y=static_cast<float>(R(4))+12.0;
+                    policy_x=static_cast<float>(RANDOM_BELOW(5))+5.0;
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+12.0;
                     publish_launch_motion(*this, 1);
                     return;
                 }
             } else {
-                policy_x=5.0-static_cast<float>(R(10));
-                policy_y=static_cast<float>(R(4))+10.0;
+                policy_x=5.0-static_cast<float>(RANDOM_BELOW(10));
+                policy_y=static_cast<float>(RANDOM_BELOW(4))+10.0;
                 publish_launch_motion(*this, 1);
                 return;
             }
@@ -115,31 +115,31 @@ void Suika::update_control_mode()
             face_opponent_and_flip_horizontal_velocity();
             if (position_x<320.0f) {
                 if (facing==1) {
-                    policy_x=static_cast<float>(R(5))+10.0;
-                    policy_y=static_cast<float>(R(4))+10.0;
+                    policy_x=static_cast<float>(RANDOM_BELOW(5))+10.0;
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+10.0;
                     publish_launch_motion(*this, 1);
                     return;
                 } else {
-                    policy_x=-10.0-static_cast<float>(R(5));
-                    policy_y=static_cast<float>(R(4))+10.0;
+                    policy_x=-10.0-static_cast<float>(RANDOM_BELOW(5));
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+10.0;
                     publish_launch_motion(*this, 1);
                     return;
                 }
             } else if (position_x>960.0) {
                 if (facing==1) {
-                    policy_x=-10.0-static_cast<float>(R(5));
-                    policy_y=static_cast<float>(R(4))+10.0;
+                    policy_x=-10.0-static_cast<float>(RANDOM_BELOW(5));
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+10.0;
                     publish_launch_motion(*this, 1);
                     return;
                 } else {
-                    policy_x=static_cast<float>(R(5))+10.0;
-                    policy_y=static_cast<float>(R(4))+10.0;
+                    policy_x=static_cast<float>(RANDOM_BELOW(5))+10.0;
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+10.0;
                     publish_launch_motion(*this, 1);
                     return;
                 }
             } else {
-                policy_x=10.0-static_cast<float>(R(20));
-                policy_y=static_cast<float>(R(4))+12.0;
+                policy_x=10.0-static_cast<float>(RANDOM_BELOW(20));
+                policy_y=static_cast<float>(RANDOM_BELOW(4))+12.0;
                 publish_launch_motion(*this, 1);
                 return;
             }
@@ -154,7 +154,7 @@ void Suika::update_control_mode()
         if (control_phase == 2 && attack_state.opponent->attack_state.health > 0 &&
             current_action == SuikaMissingPurplePowerPattern && sequence_index == 1 && control_delay <= 0) {
             face_opponent_and_flip_horizontal_velocity();
-            if (R(100)<50) {
+            if (RANDOM_BELOW(100)<50) {
                 select_sequence(2); control_phase=3; control_delay=static_cast<short>(selector_random_roll(60)+60); return;
             } else {
                 select_sequence(3); attack_state.collision_result=0; attack_state.remaining_hits=1; control_phase=4; return;
@@ -162,14 +162,14 @@ void Suika::update_control_mode()
         }
         if (control_phase==3 && control_delay<=0 && sequence_index==2) {
             face_opponent_and_flip_horizontal_velocity(); select_sequence(1); velocity_x=0.0f; control_phase=5;
-            if (R(100)<=20) {
+            if (RANDOM_BELOW(100)<=20) {
                 select_sequence(3); attack_state.collision_result=0; attack_state.remaining_hits=1; control_phase=4;
             }
             return;
         }
         if (control_phase==4 && current_action==SuikaMissingPurplePowerPattern && sequence_index==1) {
             control_phase=5;
-            if (R(100)<20) {
+            if (RANDOM_BELOW(100)<20) {
                 select_sequence(2); control_phase=3; control_delay=static_cast<short>(selector_random_roll(60)+60); return;
             }
         }
@@ -177,7 +177,7 @@ void Suika::update_control_mode()
             face_opponent_and_flip_horizontal_velocity();
             if (attack_state.opponent->position_y >= 200.0 &&
                 abs(static_cast<int>(position_x - attack_state.opponent->position_x <= 350.0)) &&
-                R(100) <= 80) {
+                RANDOM_BELOW(100) <= 80) {
                 control_phase=2;
                 select_sequence(9);
                 zero_velocity_acceleration();
@@ -208,31 +208,31 @@ void Suika::update_control_mode()
             face_opponent_and_flip_horizontal_velocity();
             if (position_x<320.0f) {
                 if (facing==1) {
-                    policy_x=static_cast<float>(R(5))+3.0;
-                    policy_y=static_cast<float>(R(4))+10.0;
+                    policy_x=static_cast<float>(RANDOM_BELOW(5))+3.0;
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+10.0;
                     publish_launch_motion(*this, 1);
                     return;
                 } else {
-                    policy_x=-3.0-static_cast<float>(R(5));
-                    policy_y=static_cast<float>(R(4))+10.0;
+                    policy_x=-3.0-static_cast<float>(RANDOM_BELOW(5));
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+10.0;
                     publish_launch_motion(*this, 1);
                     return;
                 }
             } else if (position_x>960.0) {
                 if (facing==1) {
-                    policy_x=-3.0-static_cast<float>(R(5));
-                    policy_y=static_cast<float>(R(4))+10.0;
+                    policy_x=-3.0-static_cast<float>(RANDOM_BELOW(5));
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+10.0;
                     publish_launch_motion(*this, 1);
                     return;
                 } else {
-                    policy_x=static_cast<float>(R(5))+3.0;
-                    policy_y=static_cast<float>(R(4))+10.0;
+                    policy_x=static_cast<float>(RANDOM_BELOW(5))+3.0;
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+10.0;
                     publish_launch_motion(*this, 1);
                     return;
                 }
             } else {
-                policy_x=6.0-static_cast<float>(R(12));
-                policy_y=static_cast<float>(R(4))+12.0;
+                policy_x=6.0-static_cast<float>(RANDOM_BELOW(12));
+                policy_y=static_cast<float>(RANDOM_BELOW(4))+12.0;
                 publish_launch_motion(*this, 1);
                 return;
             }
@@ -245,5 +245,5 @@ void Suika::update_control_mode()
 
 namespace th105 {
 #undef READY
-#undef R
+#undef RANDOM_BELOW
 }

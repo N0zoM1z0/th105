@@ -7,7 +7,7 @@
 
 using namespace th105;
 namespace th105 {
-#define R(n) static_cast<unsigned>(selector_random_roll(n))
+#define RANDOM_BELOW(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (current_action==FighterStoryIdle || current_action==FighterStand)
 } // namespace th105
 
@@ -28,8 +28,8 @@ void Aya::update_control_mode()
         if (control_phase==0 && READY) { set_action(FighterStorySpellDeclare); control_phase=1; return; }
         if (control_phase==1 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
-            policy_x=-static_cast<float>(R(20));
-            policy_y=static_cast<float>(R(4))+10.0;
+            policy_x=-static_cast<float>(RANDOM_BELOW(20));
+            policy_y=static_cast<float>(RANDOM_BELOW(4))+10.0;
             policy_scale=0.5f; set_action(FighterStoryJump); control_phase=2; return;
         }
         if (control_phase==2) {
@@ -43,7 +43,7 @@ void Aya::update_control_mode()
         if (control_phase==0 && READY) { set_action(FighterStorySpellDeclare); control_phase=1; return; }
         if ((control_phase==1 || control_phase==3) && READY) {
             face_opponent_and_flip_horizontal_velocity();
-            if (R(100)<=50 && control_phase==1) {
+            if (RANDOM_BELOW(100)<=50 && control_phase==1) {
                 set_action(AyaHyouyouSenPatternB); control_phase=3; return;
             } else {
                 policy_x=((attack_state.opponent->position_x-position_x)/80.0)*static_cast<float>(facing);
@@ -63,31 +63,31 @@ void Aya::update_control_mode()
             control_step=static_cast<short>(selector_random_roll(3));
             if (control_step==0) {
                 if ((position_x>=640.0f && facing==1) || (position_x<=640.0f && facing==-1)) {
-                    policy_x=-static_cast<float>(R(8))-10.0;
-                    policy_y=static_cast<float>(R(4))+8.0;
+                    policy_x=-static_cast<float>(RANDOM_BELOW(8))-10.0;
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
                     policy_scale=0.5f; set_action(FighterStoryJump + 2); control_phase=1; return;
                 }
-                policy_y=static_cast<float>(R(4))+8.0;
+                policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
                 policy_scale=0.5f;
-                policy_x=static_cast<float>(R(8))+10.0;
+                policy_x=static_cast<float>(RANDOM_BELOW(8))+10.0;
                 set_action(FighterStoryJump + 1); control_phase=1; return;
             }
             if (control_step==1) {
-                policy_y=static_cast<float>(R(4))+8.0;
+                policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
                 policy_scale=0.5f;
-                policy_x=static_cast<float>(R(8))+10.0;
+                policy_x=static_cast<float>(RANDOM_BELOW(8))+10.0;
                 set_action(FighterStoryJump + 1); control_phase=1; return;
             }
             if (control_step==2) {
                 if (position_x<=640.0f) {
                     facing=1;
-                    policy_x=static_cast<float>(R(12))+8.0;
-                    policy_y=static_cast<float>(R(4))+8.0;
+                    policy_x=static_cast<float>(RANDOM_BELOW(12))+8.0;
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
                     policy_scale=0.5f; set_action(FighterStoryJump + 1);
                 } else {
                     facing=-1;
-                    policy_x=static_cast<float>(R(12))+8.0;
-                    policy_y=static_cast<float>(R(4))+8.0;
+                    policy_x=static_cast<float>(RANDOM_BELOW(12))+8.0;
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
                     policy_scale=0.5f; set_action(FighterStoryJump + 1);
                 }
                 control_phase=1; return;
@@ -116,5 +116,5 @@ void Aya::update_control_mode()
 
 namespace th105 {
 #undef READY
-#undef R
+#undef RANDOM_BELOW
 }

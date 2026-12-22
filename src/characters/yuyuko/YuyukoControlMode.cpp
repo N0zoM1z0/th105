@@ -7,7 +7,7 @@
 
 using namespace th105;
 namespace th105 {
-#define R(n) static_cast<unsigned>(selector_random_roll(n))
+#define RANDOM_BELOW(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (current_action==FighterStoryIdle || current_action==FighterStand)
 } // namespace th105
 
@@ -30,23 +30,23 @@ void Yuyuko::update_control_mode()
             face_opponent_and_flip_horizontal_velocity();
             if (position_x<320.0f) {
                 if (facing==1) {
-                    policy_x=static_cast<float>(R(5))+5.0;
-                    policy_y=static_cast<float>(R(4))+12.0;
+                    policy_x=static_cast<float>(RANDOM_BELOW(5))+5.0;
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+12.0;
                 } else {
-                    policy_x=-5.0-static_cast<float>(R(5));
-                    policy_y=static_cast<float>(R(4))+12.0;
+                    policy_x=-5.0-static_cast<float>(RANDOM_BELOW(5));
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+12.0;
                 }
             } else if (position_x>960.0) {
                 if (facing==1) {
-                    policy_x=-5.0-static_cast<float>(R(5));
-                    policy_y=static_cast<float>(R(4))+12.0;
+                    policy_x=-5.0-static_cast<float>(RANDOM_BELOW(5));
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+12.0;
                 } else {
-                    policy_x=static_cast<float>(R(5))+5.0;
-                    policy_y=static_cast<float>(R(4))+12.0;
+                    policy_x=static_cast<float>(RANDOM_BELOW(5))+5.0;
+                    policy_y=static_cast<float>(RANDOM_BELOW(4))+12.0;
                 }
             } else {
-                policy_x=5.0-static_cast<float>(R(10));
-                policy_y=static_cast<float>(R(4))+10.0;
+                policy_x=5.0-static_cast<float>(RANDOM_BELOW(10));
+                policy_y=static_cast<float>(RANDOM_BELOW(4))+10.0;
                 policy_scale=0.3f; set_action(FighterStoryJump); control_phase=2; return;
             }
             policy_scale=0.3f; set_action(FighterStoryJump); control_phase=2;
@@ -75,7 +75,7 @@ void Yuyuko::update_control_mode()
                 if (facing==1) { set_action(YuyukoChouNoHanePatternC); control_phase=1; return; }
                 else { set_action(YuyukoChouNoHanePatternB); control_phase=1; return; }
             } else {
-                if (R(100)<=50) { set_action(YuyukoChouNoHanePatternB); control_phase=1; return; }
+                if (RANDOM_BELOW(100)<=50) { set_action(YuyukoChouNoHanePatternB); control_phase=1; return; }
                 else { set_action(YuyukoChouNoHanePatternC); control_phase=1; return; }
             }
         }
@@ -100,10 +100,10 @@ void Yuyuko::update_control_mode()
                 }
                 if (spiral_wave_ticks % 30 == 0) {
                     if (wave_limit > static_cast<float>(spiral_waves_emitted)) {
-                        float const center_x = static_cast<float>(static_cast<float>(R(800)) + 240.0);
-                        float const center_y = static_cast<float>(static_cast<float>(R(400)) + 100.0);
+                        float const center_x = static_cast<float>(static_cast<float>(RANDOM_BELOW(800)) + 240.0);
+                        float const center_y = static_cast<float>(static_cast<float>(RANDOM_BELOW(400)) + 100.0);
                         float payload[3];
-                        payload[1] = static_cast<float>(R(100)) + 650.0;
+                        payload[1] = static_cast<float>(RANDOM_BELOW(100)) + 650.0;
                         for (float index = 0.0f; index < 12.0f; index += 1.0) {
                             payload[0] = index * 30.0;
                             payload[2] = 0.0f;
@@ -135,5 +135,5 @@ void Yuyuko::update_control_mode()
 
 namespace th105 {
 #undef READY
-#undef R
+#undef RANDOM_BELOW
 }

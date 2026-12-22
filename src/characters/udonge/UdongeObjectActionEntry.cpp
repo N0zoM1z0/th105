@@ -243,7 +243,7 @@ void UdongeObject::finalize_action()
         }
         if (sequence_index == 3) {
             attack_state.remaining_hits = 1;
-            goto input3_scales;
+            goto apply_spawn_scales;
         }
         return;
 
@@ -396,7 +396,7 @@ void UdongeObject::finalize_action()
             SPAWN(UdongeObjectCrownVision, 1, 3);
         }
         if (sequence_index == 2) {
-        input3_scales:
+        apply_spawn_scales:
             scale_x = spawn_params[3];
             scale_y = spawn_params[3];
         }

@@ -7,7 +7,7 @@
 
 using namespace th105;
 namespace th105 {
-#define R(n) static_cast<unsigned>(selector_random_roll(n))
+#define RANDOM_BELOW(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (current_action==FighterStoryIdle || current_action==FighterStand)
 } // namespace th105
 
@@ -38,8 +38,8 @@ void Patchouli::update_control_mode()
         }
         if (control_phase==2 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
-            policy_x=static_cast<float>(R(15));
-            policy_y=static_cast<float>(R(4))+8.0;
+            policy_x=static_cast<float>(RANDOM_BELOW(15));
+            policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
             policy_scale=0.3f; set_action(FighterStoryJump); control_phase=1; return;
         }
         return;
@@ -60,7 +60,7 @@ void Patchouli::update_control_mode()
             --story_ring_cooldown_ticks;
             if (story_ring_cooldown_ticks<=0) {
                 dispatch_character_wave_handle(12);
-                float const phase=static_cast<float>(R(360));
+                float const phase=static_cast<float>(RANDOM_BELOW(360));
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:
                     story_ring_cooldown_ticks=300;
@@ -151,7 +151,7 @@ void Patchouli::update_control_mode()
                 }
                 if (static_cast<float>(story_lattice_ring)<rings) {
                     dispatch_character_wave_handle(61);
-                    float const selected=static_cast<float>(R(6));
+                    float const selected=static_cast<float>(RANDOM_BELOW(6));
                     float params[4];
                     for (float n=0.0f;n<6.0f;n+=1.0) {
                         params[0]=static_cast<float>(n*60.0);
@@ -168,7 +168,7 @@ void Patchouli::update_control_mode()
                                 float child[4];
                                 child[0]=static_cast<float>(params[0]-120.0);
                                 child[1]=static_cast<float>((j+1.0)*200.0);
-                                if (static_cast<float>(R(100))<=chance) params[3]=1.0f;
+                                if (static_cast<float>(RANDOM_BELOW(100))<=chance) params[3]=1.0f;
                                 spawn_owned_object_via_manager(PatchouliStoryObjectSunshineReflector,
                                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-child[0])*child[1]+x),
                                     static_cast<float>(lookup_orientation_sine_quantized_abs(-child[0])*child[1]+y),
@@ -188,5 +188,5 @@ void Patchouli::update_control_mode()
 
 namespace th105 {
 #undef READY
-#undef R
+#undef RANDOM_BELOW
 }

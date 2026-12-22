@@ -7,7 +7,7 @@
 
 using namespace th105;
 namespace th105 {
-#define R(n) static_cast<unsigned>(selector_random_roll(n))
+#define RANDOM_BELOW(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (current_action==FighterStoryIdle || current_action==FighterStand)
 } // namespace th105
 
@@ -28,10 +28,10 @@ void Sakuya::update_control_mode()
         if (control_phase==0 && READY) { set_action(FighterStorySpellDeclare); control_phase=1; return; }
         if (control_phase==1 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
-            if (R(100)<=50) { set_action(SakuyaSilverBoundPatternA); control_phase=2; return; }
+            if (RANDOM_BELOW(100)<=50) { set_action(SakuyaSilverBoundPatternA); control_phase=2; return; }
             set_action(SakuyaSilverBoundPatternB);
-            policy_x=static_cast<float>(R(6))-3.0;
-            policy_y=static_cast<float>(R(3))+12.0;
+            policy_x=static_cast<float>(RANDOM_BELOW(6))-3.0;
+            policy_y=static_cast<float>(RANDOM_BELOW(3))+12.0;
             control_phase=2; policy_scale=0.5f; return;
         }
         if (control_phase==2 && attack_state.opponent->attack_state.health>0 && READY) {
@@ -41,7 +41,7 @@ void Sakuya::update_control_mode()
                     set_action(FighterStoryWalkForward); motion_x=6.0f;
                     control_delay=static_cast<short>(selector_random_roll(60)+60); return;
                 }
-                if (R(100)>50) {
+                if (RANDOM_BELOW(100)>50) {
                     set_action(FighterStoryWalkForward); motion_x=6.0f;
                     control_delay=static_cast<short>(selector_random_roll(60)+90); return;
                 } else {
@@ -53,7 +53,7 @@ void Sakuya::update_control_mode()
                     set_action(FighterStoryWalkForward); motion_x=6.0f;
                     control_delay=static_cast<short>(selector_random_roll(60)+60); return;
                 }
-                if (R(100)>50) {
+                if (RANDOM_BELOW(100)>50) {
                     set_action(FighterStoryWalkForward); motion_x=6.0f;
                     control_delay=static_cast<short>(selector_random_roll(60)+90); return;
                 } else {
@@ -77,8 +77,8 @@ void Sakuya::update_control_mode()
         }
         if (control_phase==2 && READY) {
             set_action(SakuyaStopwatchPatternB);
-            policy_x=static_cast<float>(R(6))-3.0;
-            policy_y=static_cast<float>(R(3))+12.0;
+            policy_x=static_cast<float>(RANDOM_BELOW(6))-3.0;
+            policy_y=static_cast<float>(RANDOM_BELOW(3))+12.0;
             policy_scale=0.5f; control_phase=3;
             face_opponent_and_flip_horizontal_velocity(); return;
         }
@@ -144,5 +144,5 @@ void Sakuya::update_control_mode()
 
 namespace th105 {
 #undef READY
-#undef R
+#undef RANDOM_BELOW
 }

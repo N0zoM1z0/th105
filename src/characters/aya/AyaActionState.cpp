@@ -12,33 +12,33 @@ using namespace th105;
 namespace th105 {
 extern int g_battle_difficulty;
 
-#define URAND(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
+#define RANDOM_FLOAT(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
 #define JITTER_ANGLE(p, opposite)                                                               \
     do {                                                                                        \
         if (opposite)                                                                           \
-            (p)[0] = static_cast<float>(URAND(40) * static_cast<double>(0.1f) +                 \
+            (p)[0] = static_cast<float>(RANDOM_FLOAT(40) * static_cast<double>(0.1f) +                 \
                                         (work_float_1 + 180.0) - 2.0);                          \
         else                                                                                    \
             (p)[0] =                                                                            \
-                static_cast<float>(URAND(40) * static_cast<double>(0.1f) + work_float_1 - 2.0); \
+                static_cast<float>(RANDOM_FLOAT(40) * static_cast<double>(0.1f) + work_float_1 - 2.0); \
     } while (0)
 #define WIDE_ANGLE(p, opposite)                                                     \
     do {                                                                            \
         if (opposite)                                                               \
-            (p)[0] = static_cast<float>(URAND(30) + (work_float_1 + 180.0) - 15.0); \
+            (p)[0] = static_cast<float>(RANDOM_FLOAT(30) + (work_float_1 + 180.0) - 15.0); \
         else                                                                        \
-            (p)[0] = static_cast<float>(URAND(30) + work_float_1 - 15.0);           \
+            (p)[0] = static_cast<float>(RANDOM_FLOAT(30) + work_float_1 - 15.0);           \
     } while (0)
 #define ORBIT_SPAWN(p, radius, range, offset)                                             \
     do {                                                                                  \
         spawn_owned_object_via_manager(                                                   \
             903,                                                                          \
-            static_cast<float>((URAND(range) + (lookup_orientation_cosine_quantized_abs(  \
+            static_cast<float>((RANDOM_FLOAT(range) + (lookup_orientation_cosine_quantized_abs(  \
                                                     static_cast<float>(180.0 - (p)[0])) * \
                                                     (radius) * facing +                   \
                                                 position_x)) -                            \
                                (offset)),                                                 \
-            static_cast<float>((URAND(range) + (lookup_orientation_sine_quantized_abs(    \
+            static_cast<float>((RANDOM_FLOAT(range) + (lookup_orientation_sine_quantized_abs(    \
                                                     static_cast<float>(180.0 - (p)[0])) * \
                                                     (radius) +                            \
                                                 (position_y + 100.0))) -                  \
@@ -3950,7 +3950,7 @@ case AyaGensouFuubiPattern:{
   ++work_short_1;--work_short_2;
   if(work_short_2<=0){
    work_short_4-=5;if(work_short_4<10)work_short_4=10;work_short_2=work_short_4;
-   float packet[3];packet[1]=URAND(30)+60.0;if(packet[1]>=90.0)packet[1]=90.0f;packet[2]=1.0f;
+   float packet[3];packet[1]=RANDOM_FLOAT(30)+60.0;if(packet[1]>=90.0)packet[1]=90.0f;packet[2]=1.0f;
    dispatch_character_wave_handle(22);++work_short_3;
    if(!(work_short_3%2)){JITTER_ANGLE(packet,0);ORBIT_SPAWN(packet,1680.0,100,50.0);}
    else{JITTER_ANGLE(packet,1);ORBIT_SPAWN(packet,1680.0,100,50.0);}
@@ -3986,7 +3986,7 @@ case AyaGensouFuubiPattern:{
   if (!(work_short_1 % 20)) {
       float packet[3];
       JITTER_ANGLE(packet, 0);
-      packet[1] = URAND(30) + 60.0;
+      packet[1] = RANDOM_FLOAT(30) + 60.0;
       packet[2] = 6.0f;
       ORBIT_SPAWN(packet, 1680.0, 100, 50.0);
   }
@@ -4028,7 +4028,7 @@ case AyaGensouFuubiPattern:{
       }
    break;
   }
-  if(work_short_2<=0){work_short_2=10;dispatch_character_wave_handle(22);float packet[3];packet[1]=URAND(30)+120.0;packet[2]=3.0f;
+  if(work_short_2<=0){work_short_2=10;dispatch_character_wave_handle(22);float packet[3];packet[1]=RANDOM_FLOAT(30)+120.0;packet[2]=3.0f;
    if(static_cast<unsigned>(selector_random_roll(100))<50){JITTER_ANGLE(packet,0);ORBIT_SPAWN(packet,1680.0,300,150.0);}
    else{JITTER_ANGLE(packet,1);ORBIT_SPAWN(packet,1680.0,300,150.0);}
   }

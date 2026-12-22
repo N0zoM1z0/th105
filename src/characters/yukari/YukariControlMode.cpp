@@ -9,7 +9,7 @@ using namespace th105;
 
 namespace th105 {
 
-#define R(n) static_cast<unsigned>(selector_random_roll(n))
+#define RANDOM_BELOW(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (current_action == FighterStoryIdle || current_action == FighterStand)
 
 } // namespace th105
@@ -117,8 +117,8 @@ void Yukari::update_control_mode()
                 params[2] = 0.0f;
                 spawn_owned_object_via_manager(
                     STORY_AMBUSH_GAP,
-                    static_cast<float>(position_x + (100.0 - static_cast<float>(R(300))) * static_cast<float>(facing)),
-                    static_cast<float>((position_y + 300.0) - static_cast<float>(R(400))),
+                    static_cast<float>(position_x + (100.0 - static_cast<float>(RANDOM_BELOW(300))) * static_cast<float>(facing)),
+                    static_cast<float>((position_y + 300.0) - static_cast<float>(RANDOM_BELOW(400))),
                     static_cast<unsigned char>(facing),
                     -1,
                     params,
@@ -141,7 +141,7 @@ void Yukari::update_control_mode()
                         control_delay = static_cast<short>(selector_random_roll(30) + 30);
                         return;
                     } else {
-                        if (R(100) > 50) {
+                        if (RANDOM_BELOW(100) > 50) {
                             set_action(FighterStoryWalkForward);
                             motion_x = 4.0f;
                             control_delay = static_cast<short>(selector_random_roll(30) + 30);
@@ -160,7 +160,7 @@ void Yukari::update_control_mode()
                         control_delay = static_cast<short>(selector_random_roll(30) + 30);
                         return;
                     } else {
-                        if (R(100) > 50) {
+                        if (RANDOM_BELOW(100) > 50) {
                             set_action(FighterStoryWalkForward);
                             motion_x = 4.0f;
                             control_delay = static_cast<short>(selector_random_roll(30) + 30);
@@ -186,25 +186,25 @@ void Yukari::update_control_mode()
             control_step = static_cast<short>(selector_random_roll(3));
             if (control_step == 0) {
                 if ((position_x >= 640.0f && facing == 1) || (position_x <= 640.0f && facing == -1)) {
-                    policy_x = -static_cast<float>(R(3)) - 6.0;
-                    policy_y = static_cast<float>(R(4)) + 8.0;
+                    policy_x = -static_cast<float>(RANDOM_BELOW(3)) - 6.0;
+                    policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                     policy_scale = 0.2f;
                     set_action(FighterStoryJump + 2);
                     control_phase = 1;
                     return;
                 } else {
-                    policy_y = static_cast<float>(R(4)) + 8.0;
+                    policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                     policy_scale = 0.2f;
-                    policy_x = static_cast<float>(R(3)) + 6.0;
+                    policy_x = static_cast<float>(RANDOM_BELOW(3)) + 6.0;
                     set_action(FighterStoryJump + 1);
                     control_phase = 1;
                     return;
                 }
             }
             if (control_step == 1) {
-                policy_y = static_cast<float>(R(4)) + 8.0;
+                policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                 policy_scale = 0.2f;
-                policy_x = static_cast<float>(R(3)) + 6.0;
+                policy_x = static_cast<float>(RANDOM_BELOW(3)) + 6.0;
                 set_action(FighterStoryJump + 1);
                 control_phase = 1;
                 return;
@@ -212,15 +212,15 @@ void Yukari::update_control_mode()
             if (control_step == 2) {
                 if (position_x <= 640.0f) {
                     facing = 1;
-                    policy_x = static_cast<float>(R(3)) + 6.0;
-                    policy_y = static_cast<float>(R(4)) + 8.0;
+                    policy_x = static_cast<float>(RANDOM_BELOW(3)) + 6.0;
+                    policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                     policy_scale = 0.2f;
                     control_phase = 1;
                     set_action(FighterStoryJump + 1);
                 } else {
                     facing = -1;
-                    policy_x = static_cast<float>(R(3)) + 6.0;
-                    policy_y = static_cast<float>(R(4)) + 8.0;
+                    policy_x = static_cast<float>(RANDOM_BELOW(3)) + 6.0;
+                    policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                     policy_scale = 0.2f;
                     control_phase = 1;
                     set_action(FighterStoryJump + 1);
@@ -323,25 +323,25 @@ void Yukari::update_control_mode()
             control_step = static_cast<short>(selector_random_roll(3));
             if (control_step == 0) {
                 if ((position_x >= 640.0f && facing == 1) || (position_x <= 640.0f && facing == -1)) {
-                    policy_x = -static_cast<float>(R(3)) - 6.0;
-                    policy_y = static_cast<float>(R(4)) + 8.0;
+                    policy_x = -static_cast<float>(RANDOM_BELOW(3)) - 6.0;
+                    policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                     policy_scale = 0.3f;
                     set_action(FighterStoryJump + 2);
                     control_phase = 1;
                     return;
                 } else {
-                    policy_y = static_cast<float>(R(4)) + 8.0;
+                    policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                     policy_scale = 0.3f;
-                    policy_x = static_cast<float>(R(3)) + 6.0;
+                    policy_x = static_cast<float>(RANDOM_BELOW(3)) + 6.0;
                     set_action(FighterStoryJump + 1);
                     control_phase = 1;
                     return;
                 }
             }
             if (control_step == 1) {
-                policy_y = static_cast<float>(R(4)) + 8.0;
+                policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                 policy_scale = 0.3f;
-                policy_x = static_cast<float>(R(3)) + 6.0;
+                policy_x = static_cast<float>(RANDOM_BELOW(3)) + 6.0;
                 set_action(FighterStoryJump + 1);
                 control_phase = 1;
                 return;
@@ -349,12 +349,12 @@ void Yukari::update_control_mode()
             if (control_step == 2) {
                 if (position_x <= 640.0f) {
                     facing = 1;
-                    policy_x = static_cast<float>(R(3)) + 6.0;
-                    policy_y = static_cast<float>(R(4)) + 8.0;
+                    policy_x = static_cast<float>(RANDOM_BELOW(3)) + 6.0;
+                    policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                 } else {
                     facing = -1;
-                    policy_x = static_cast<float>(R(3)) + 6.0;
-                    policy_y = static_cast<float>(R(4)) + 8.0;
+                    policy_x = static_cast<float>(RANDOM_BELOW(3)) + 6.0;
+                    policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                 }
                 control_phase = 1;
                 policy_scale = 0.3f;
@@ -389,7 +389,7 @@ void Yukari::update_control_mode()
                 case DifficultyNormal: count = 6.0f; break;
                 case DifficultyEasy: count = 6.0f; break;
                 }
-                float const phase = static_cast<float>(R(360));
+                float const phase = static_cast<float>(RANDOM_BELOW(360));
                 for (float n = 0.0f; n < count; n += 1.0) {
                     params[0] = static_cast<float>(n * (360.0 / count) + phase);
                     params[1] = static_cast<float>(360.0 / count);
@@ -428,6 +428,6 @@ void Yukari::update_control_mode()
 namespace th105 {
 
 #undef READY
-#undef R
+#undef RANDOM_BELOW
 
 } // namespace th105

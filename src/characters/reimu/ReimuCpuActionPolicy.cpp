@@ -17,7 +17,7 @@ namespace th105 {
 unsigned int __cdecl mt19937_next_u32();
 int __cdecl selector_random_roll(int limit);
 
-#define RNG(n) static_cast<unsigned>(selector_random_roll(n))
+#define RANDOM_BELOW(n) static_cast<unsigned>(selector_random_roll(n))
 #define PREPARE()                                                                                  \
     if (static_cast<int>(attack_state.collision_result) == 0)                                      \
         cpu_combo_roll = 0;                                                                        \
@@ -55,9 +55,9 @@ void Reimu::update_cpu_action_policy()
         if (cpu_combo_roll==0) { cpu_combo_roll=100; if (h>=700.0f) cpu_combo_roll=static_cast<short>(selector_random_roll(100)+1); }
         if ((position_x>attack_state.opponent->position_x && facing==-1) || (position_x<attack_state.opponent->position_x && facing==1)) {
             if (cpu_combo_roll<50) break;
-            if (h<220.0 && RNG(1000)<85 && v<50.0) { input_horizontal=facing; input_a=2; }
-            else if (h>=400.0 && h<=600.0f && v<80.0f && RNG(1000)<50) { input_horizontal=facing; input_b=2; }
-            else if (h>=200.0 && h<=350.0f && v<150.0f && RNG(1000)<50) { input_horizontal=facing; input_c=2; }
+            if (h<220.0 && RANDOM_BELOW(1000)<85 && v<50.0) { input_horizontal=facing; input_a=2; }
+            else if (h>=400.0 && h<=600.0f && v<80.0f && RANDOM_BELOW(1000)<50) { input_horizontal=facing; input_b=2; }
+            else if (h>=200.0 && h<=350.0f && v<150.0f && RANDOM_BELOW(1000)<50) { input_horizontal=facing; input_c=2; }
         }
         break;
     case FighterAttackA:
@@ -289,16 +289,16 @@ void Reimu::update_cpu_action_policy()
              attack_state.opponent->current_action >= FighterFirstAfterDownReaction))
             do {
 #define INPUT_DONE { input_bc=2; break; }
-#define TRY(condition,limit,sequence) if ((condition) && hand_count>0 && RNG(1000)<(limit) && hand[0].record_id==(sequence)) INPUT_DONE
+#define TRY(condition,limit,sequence) if ((condition) && hand_count>0 && RANDOM_BELOW(1000)<(limit) && hand[0].record_id==(sequence)) INPUT_DONE
 #define PRESS_VERTICAL_FIRST_AND_BREAK(button,x,y) { (button)=2; input_vertical=(y); input_horizontal=(x); break; }
             if (position_y==0.0f) {
                 if (attack_state.opponent->position_y==0.0f) {
                     if (h<=90.0f) {
-                        if (RNG(1000)<75) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,0)
-                        if (RNG(1000)<10 && skill_levels[7]==0 && spirit<=800) { secondary_command_flags=COMMAND_421_B; break; }
-                        if (hand_count>0 && RNG(1000)<10 && hand[0].record_id==ReimuCardTenhaFuujinkyaku) INPUT_DONE
+                        if (RANDOM_BELOW(1000)<75) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,0)
+                        if (RANDOM_BELOW(1000)<10 && skill_levels[7]==0 && spirit<=800) { secondary_command_flags=COMMAND_421_B; break; }
+                        if (hand_count>0 && RANDOM_BELOW(1000)<10 && hand[0].record_id==ReimuCardTenhaFuujinkyaku) INPUT_DONE
                     }
-                    if (RNG(1000) < 75 && h < 350.0f && h > 120.0) {
+                    if (RANDOM_BELOW(1000) < 75 && h < 350.0f && h > 120.0) {
                         cpu_input_plan = CPU_PLAN_DASH_ATTACK_A;
                         control_delay = static_cast<short>(selector_random_roll(20) + 10);
                         break;
@@ -309,74 +309,74 @@ void Reimu::update_cpu_action_policy()
                     TRY(h>180.0f,20,200)
                     TRY(h>320.0f,10,208)
                     if (h<=240.0 && h>=90.0f) {
-                        if (RNG(1000)<20 && spirit>=600) { secondary_command_flags=COMMAND_421_B; break; }
-                        if (RNG(1000)<20 && spirit>=600) { secondary_command_flags=COMMAND_421_C; break; }
-                        if (RNG(1000)<100) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,0)
-                        if (RNG(1000)<125) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,1)
-                        if (RNG(1000)<50) { input_horizontal=facing; input_a=2; input_vertical=0; break; }
+                        if (RANDOM_BELOW(1000)<20 && spirit>=600) { secondary_command_flags=COMMAND_421_B; break; }
+                        if (RANDOM_BELOW(1000)<20 && spirit>=600) { secondary_command_flags=COMMAND_421_C; break; }
+                        if (RANDOM_BELOW(1000)<100) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,0)
+                        if (RANDOM_BELOW(1000)<125) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,1)
+                        if (RANDOM_BELOW(1000)<50) { input_horizontal=facing; input_a=2; input_vertical=0; break; }
                     }
-                    if (h<=180.0f && h>=120.0 && RNG(1000)<=50) { input_a=2; input_horizontal=facing; input_vertical=1; break; }
+                    if (h<=180.0f && h>=120.0 && RANDOM_BELOW(1000)<=50) { input_a=2; input_horizontal=facing; input_vertical=1; break; }
                     if (h<520.0f && h>180.0f) {
-                        if (RNG(1000)<=10 && spirit>=400) { secondary_command_flags=COMMAND_214_B; break; }
-                        if (RNG(1000)<=10 && spirit>=400) { secondary_command_flags=COMMAND_214_C; break; }
+                        if (RANDOM_BELOW(1000)<=10 && spirit>=400) { secondary_command_flags=COMMAND_214_B; break; }
+                        if (RANDOM_BELOW(1000)<=10 && spirit>=400) { secondary_command_flags=COMMAND_214_C; break; }
                     }
                     if (control_count<=spirit) {
-                        if (h>=120.0 && RNG(1000)<=5) PRESS_VERTICAL_FIRST_AND_BREAK(input_b,0,1)
+                        if (h>=120.0 && RANDOM_BELOW(1000)<=5) PRESS_VERTICAL_FIRST_AND_BREAK(input_b,0,1)
                         if (h>=180.0f) {
-                            if (RNG(1000)<=10) PRESS_VERTICAL_FIRST_AND_BREAK(input_b,0,0)
-                            if (h>=240.0 && RNG(1000)<=5) { input_c=2; input_vertical=0; input_horizontal=0; }
+                            if (RANDOM_BELOW(1000)<=10) PRESS_VERTICAL_FIRST_AND_BREAK(input_b,0,0)
+                            if (h>=240.0 && RANDOM_BELOW(1000)<=5) { input_c=2; input_vertical=0; input_horizontal=0; }
                         }
                     }
                 } else {
                     if (h<520.0f && h>240.0) {
-                        if (RNG(1000)<=5 && spirit>=600) { secondary_command_flags=COMMAND_214_B; break; }
-                        if (RNG(1000)<=5 && spirit>=600) { secondary_command_flags=COMMAND_214_C; break; }
+                        if (RANDOM_BELOW(1000)<=5 && spirit>=600) { secondary_command_flags=COMMAND_214_B; break; }
+                        if (RANDOM_BELOW(1000)<=5 && spirit>=600) { secondary_command_flags=COMMAND_214_C; break; }
                     }
                     TRY(h<280.0f,10,206)
                     TRY(h>240.0,10,210)
                     TRY(h>240.0,10,201)
-                    if (h>180.0f && hand_count>0 && RNG(1000)<20 && hand[0].record_id==ReimuCardMusouMyouju && v<150.0f) INPUT_DONE
+                    if (h>180.0f && hand_count>0 && RANDOM_BELOW(1000)<20 && hand[0].record_id==ReimuCardMusouMyouju && v<150.0f) INPUT_DONE
                     TRY(h>320.0f,10,208)
-                    if (h<=90.0f && v<80.0f && RNG(1000)<5 && skill_levels[7]==0) { secondary_command_flags=COMMAND_421_B; break; }
-                    if (h<=150.0f && v>250.0 && RNG(1000)<5 && skill_levels[7]==0) { secondary_command_flags=COMMAND_421_C; break; }
-                    if (RNG(1000) < 75 && h < 350.0f && h > 120.0 && v < 75.0f) {
+                    if (h<=90.0f && v<80.0f && RANDOM_BELOW(1000)<5 && skill_levels[7]==0) { secondary_command_flags=COMMAND_421_B; break; }
+                    if (h<=150.0f && v>250.0 && RANDOM_BELOW(1000)<5 && skill_levels[7]==0) { secondary_command_flags=COMMAND_421_C; break; }
+                    if (RANDOM_BELOW(1000) < 75 && h < 350.0f && h > 120.0 && v < 75.0f) {
                         cpu_input_plan = CPU_PLAN_DASH_ATTACK_A;
                         control_delay = static_cast<short>(selector_random_roll(20) + 10);
                         break;
                     }
                     if (h<=240.0 && h>=150.0f) {
-                        if (RNG(1000)<10 && spirit>=600) { secondary_command_flags=COMMAND_421_B; break; }
-                        if (RNG(1000)<20 && v<100.0) { input_horizontal=facing; input_a=2; input_vertical=0; break; }
+                        if (RANDOM_BELOW(1000)<10 && spirit>=600) { secondary_command_flags=COMMAND_421_B; break; }
+                        if (RANDOM_BELOW(1000)<20 && v<100.0) { input_horizontal=facing; input_a=2; input_vertical=0; break; }
                     }
-                    if (h <= 200.0 && h >= 100.0 && v > 50.0 && v < 150.0f && RNG(1000) < 10) {
+                    if (h <= 200.0 && h >= 100.0 && v > 50.0 && v < 150.0f && RANDOM_BELOW(1000) < 10) {
                         input_a = 2;
                         input_horizontal = facing;
                         input_vertical = 1;
                         break;
                     }
                     if (control_count<=spirit) {
-                        if (h>480.0 && RNG(1000)<10 && spirit>=600) secondary_command_flags=COMMAND_421_B;
-                        else if (h<=150.0f && RNG(1000)<=5) { input_c=2; input_vertical=1; input_horizontal=0; }
+                        if (h>480.0 && RANDOM_BELOW(1000)<10 && spirit>=600) secondary_command_flags=COMMAND_421_B;
+                        else if (h<=150.0f && RANDOM_BELOW(1000)<=5) { input_c=2; input_vertical=1; input_horizontal=0; }
                     }
                 }
             } else if (attack_state.opponent->position_y==0.0f) {
                 TRY(h>240.0 && v<100.0,10,201)
-                if (h>180.0f && hand_count>0 && RNG(1000)<20 && hand[0].record_id==ReimuCardMusouMyouju && v<150.0f) INPUT_DONE
+                if (h>180.0f && hand_count>0 && RANDOM_BELOW(1000)<20 && hand[0].record_id==ReimuCardMusouMyouju && v<150.0f) INPUT_DONE
                 TRY(h>320.0f,10,208)
                 if (h<520.0f && h>180.0f) {
-                    if (RNG(1000)<=5 && spirit>=600) { secondary_command_flags=COMMAND_214_B; break; }
-                    if (RNG(1000)<=5 && spirit>=600) { secondary_command_flags=COMMAND_214_C; break; }
+                    if (RANDOM_BELOW(1000)<=5 && spirit>=600) { secondary_command_flags=COMMAND_214_B; break; }
+                    if (RANDOM_BELOW(1000)<=5 && spirit>=600) { secondary_command_flags=COMMAND_214_C; break; }
                 }
                 if (h<=static_cast<float>(((velocity_x>0.0f)+1)*120)) {
                     int const rising=(position_y<attack_state.opponent->position_y && velocity_y>0.0f);
-                    if (v<static_cast<float>(rising*150+100) && RNG(1000)<50) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,0)
+                    if (v<static_cast<float>(rising*150+100) && RANDOM_BELOW(1000)<50) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,0)
                 }
                 if (h<=static_cast<float>((velocity_x>0.0f)*120+180)) {
                     int const falling=(velocity_y<0.0f && position_y>attack_state.opponent->position_y);
-                    if (v<static_cast<float>((falling+3)*50) && RNG(1000)<75) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,1)
+                    if (v<static_cast<float>((falling+3)*50) && RANDOM_BELOW(1000)<75) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,1)
                 }
                 if (control_count<=spirit) {
-                    if (h>static_cast<float>((v<200.0)*180+120) && RNG(1000)<50) {
+                    if (h>static_cast<float>((v<200.0)*180+120) && RANDOM_BELOW(1000)<50) {
                         input_b=2;
                         int const aim = static_cast<int>(
                             atan2_degrees(attack_state.opponent->position_y - position_y,
@@ -384,9 +384,9 @@ void Reimu::update_cpu_action_policy()
                                               (attack_state.opponent->position_x - position_x)));
                         input_horizontal=0; input_vertical=-static_cast<int>(static_cast<short>(aim))>=30;
                     }
-                    if (h>250.0 && v<200.0 && RNG(1000)<20) { input_c=2; input_vertical=0; input_horizontal=0; }
+                    if (h>250.0 && v<200.0 && RANDOM_BELOW(1000)<20) { input_c=2; input_vertical=0; input_horizontal=0; }
                     if (h < 300.0f && v > 200.0 && position_y > attack_state.opponent->position_y &&
-                        RNG(1000) < 25) {
+                        RANDOM_BELOW(1000) < 25) {
                         input_c = 2;
                         input_vertical = 1;
                         input_horizontal = 0;
@@ -394,26 +394,26 @@ void Reimu::update_cpu_action_policy()
                 }
             } else {
                 TRY(h>240.0 && v<100.0,10,201)
-                if (h>120.0 && hand_count>0 && RNG(1000)<20 && hand[0].record_id==ReimuCardMusouMyouju && v<150.0f) INPUT_DONE
+                if (h>120.0 && hand_count>0 && RANDOM_BELOW(1000)<20 && hand[0].record_id==ReimuCardMusouMyouju && v<150.0f) INPUT_DONE
                 TRY(h>320.0f,10,208)
-                if (RNG(1000)<10 && spirit>=600) { secondary_command_flags=COMMAND_421_B; break; }
-                if (RNG(1000)<10 && spirit>=600) { secondary_command_flags=COMMAND_421_C; break; }
+                if (RANDOM_BELOW(1000)<10 && spirit>=600) { secondary_command_flags=COMMAND_421_B; break; }
+                if (RANDOM_BELOW(1000)<10 && spirit>=600) { secondary_command_flags=COMMAND_421_C; break; }
                 if (h<=static_cast<float>(((velocity_x>0.0f)+1)*120)) {
                     int const rising=(position_y<attack_state.opponent->position_y && velocity_y>0.0f);
-                    if (v<static_cast<float>(rising*150+100) && RNG(1000)<50) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,0)
+                    if (v<static_cast<float>(rising*150+100) && RANDOM_BELOW(1000)<50) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,0)
                 }
                 if (h<=static_cast<float>((velocity_x>0.0f)*120+180)) {
                     int const falling=(velocity_y<0.0f && position_y>attack_state.opponent->position_y);
-                    if (v<static_cast<float>((falling+2)*50) && RNG(1000)<75) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,1)
+                    if (v<static_cast<float>((falling+2)*50) && RANDOM_BELOW(1000)<75) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,1)
                 }
                 if (h <= 210.0 && h >= 90.0f && v < 100.0 &&
-                    position_y < attack_state.opponent->position_y && RNG(1000) < 75) {
+                    position_y < attack_state.opponent->position_y && RANDOM_BELOW(1000) < 75) {
                     input_horizontal = facing;
                     input_a = 2;
                     input_vertical = 0;
                     break;
                 }
-                if (h>static_cast<float>((v<200.0)*180+120) && RNG(1000)<50) {
+                if (h>static_cast<float>((v<200.0)*180+120) && RANDOM_BELOW(1000)<50) {
                     input_b=2;
                     int const aim = static_cast<int>(
                         atan2_degrees(attack_state.opponent->position_y - position_y,
@@ -421,9 +421,9 @@ void Reimu::update_cpu_action_policy()
                                           (attack_state.opponent->position_x - position_x)));
                     input_horizontal=0; input_vertical=-static_cast<int>(static_cast<short>(aim))>=30;
                 }
-                if (h>250.0 && v<200.0 && RNG(1000)<20) { input_c=2; input_vertical=0; input_horizontal=0; }
+                if (h>250.0 && v<200.0 && RANDOM_BELOW(1000)<20) { input_c=2; input_vertical=0; input_horizontal=0; }
                 if (h < 300.0f && v > 200.0 && position_y > attack_state.opponent->position_y &&
-                    RNG(1000) < 25) {
+                    RANDOM_BELOW(1000) < 25) {
                     input_c = 2;
                     input_vertical = 0;
                     input_horizontal = 0;
@@ -450,209 +450,209 @@ void Reimu::update_cpu_action_policy()
         if (control_delay>0) return;
         int const roll=selector_random_roll(100);
         control_phase=static_cast<short>(roll);
-#define P(a,b) (control_phase>=(a) && control_phase<=(b))
+#define PHASE_IN(a,b) (control_phase>=(a) && control_phase<=(b))
         if (position_y==0.0f) {
             if (attack_state.opponent->position_y==0.0f) {
                 if (h<=90.0f) {
-                    if (P(0,9)) CHOOSE(CPU_PLAN_JUMP_NEUTRAL)
-                    if (P(10,14)) CHOOSE(CPU_PLAN_HIGH_JUMP_NEUTRAL)
-                    if (P(15,29)) CHOOSE(CPU_PLAN_JUMP_RIGHT)
-                    if (P(30,39)) CHOOSE(CPU_PLAN_HIGH_JUMP_BACK)
+                    if (PHASE_IN(0,9)) CHOOSE(CPU_PLAN_JUMP_NEUTRAL)
+                    if (PHASE_IN(10,14)) CHOOSE(CPU_PLAN_HIGH_JUMP_NEUTRAL)
+                    if (PHASE_IN(15,29)) CHOOSE(CPU_PLAN_JUMP_RIGHT)
+                    if (PHASE_IN(30,39)) CHOOSE(CPU_PLAN_HIGH_JUMP_BACK)
                     if (WALL) {
-                        if (P(40,44)) CHOOSE(CPU_PLAN_JUMP_FORWARD)
-                        if (P(45,49)) CHOOSE(CPU_PLAN_HIGH_JUMP_FORWARD)
+                        if (PHASE_IN(40,44)) CHOOSE(CPU_PLAN_JUMP_FORWARD)
+                        if (PHASE_IN(45,49)) CHOOSE(CPU_PLAN_HIGH_JUMP_FORWARD)
                     }
-                    if (P(50,74)) DURATION((facing==1)+CPU_PLAN_WALK_RIGHT,30,15)
-                    if (P(75,89) && INTERIOR) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
+                    if (PHASE_IN(50,74)) DURATION((facing==1)+CPU_PLAN_WALK_RIGHT,30,15)
+                    if (PHASE_IN(75,89) && INTERIOR) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
                     WAIT(10)
                 }
                 if (h<=240.0) {
-                    if (P(0,2)) CHOOSE(CPU_PLAN_JUMP_NEUTRAL)
-                    if (P(3,5)) CHOOSE(CPU_PLAN_HIGH_JUMP_NEUTRAL)
-                    if (P(6,8)) CHOOSE(CPU_PLAN_JUMP_RIGHT)
-                    if (P(9,11)) CHOOSE(CPU_PLAN_HIGH_JUMP_BACK)
-                    if (P(12,14)) CHOOSE(CPU_PLAN_JUMP_FORWARD)
-                    if (P(15,17)) CHOOSE(CPU_PLAN_HIGH_JUMP_FORWARD)
+                    if (PHASE_IN(0,2)) CHOOSE(CPU_PLAN_JUMP_NEUTRAL)
+                    if (PHASE_IN(3,5)) CHOOSE(CPU_PLAN_HIGH_JUMP_NEUTRAL)
+                    if (PHASE_IN(6,8)) CHOOSE(CPU_PLAN_JUMP_RIGHT)
+                    if (PHASE_IN(9,11)) CHOOSE(CPU_PLAN_HIGH_JUMP_BACK)
+                    if (PHASE_IN(12,14)) CHOOSE(CPU_PLAN_JUMP_FORWARD)
+                    if (PHASE_IN(15,17)) CHOOSE(CPU_PLAN_HIGH_JUMP_FORWARD)
                     if (WALL) {
-                        if (P(20,24)) CHOOSE(CPU_PLAN_JUMP_FORWARD)
-                        if (P(25,29)) CHOOSE(CPU_PLAN_HIGH_JUMP_FORWARD)
+                        if (PHASE_IN(20,24)) CHOOSE(CPU_PLAN_JUMP_FORWARD)
+                        if (PHASE_IN(25,29)) CHOOSE(CPU_PLAN_HIGH_JUMP_FORWARD)
                     }
-                    if (P(30,39)) DURATION((facing==-1)+CPU_PLAN_WALK_RIGHT,30,15)
-                    if (P(40,54)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,15)
-                    if (P(55,69)) DURATION((facing==1)+CPU_PLAN_WALK_RIGHT,30,15)
-                    if (P(70,89)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
+                    if (PHASE_IN(30,39)) DURATION((facing==-1)+CPU_PLAN_WALK_RIGHT,30,15)
+                    if (PHASE_IN(40,54)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,15)
+                    if (PHASE_IN(55,69)) DURATION((facing==1)+CPU_PLAN_WALK_RIGHT,30,15)
+                    if (PHASE_IN(70,89)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
                     WAIT(10)
                 }
                 if (h>=520.0f) {
-                    if (P(0,4)) CHOOSE(CPU_PLAN_JUMP_NEUTRAL)
-                    if (P(5,9)) CHOOSE(CPU_PLAN_HIGH_JUMP_NEUTRAL)
-                    if (P(10,14)) CHOOSE(CPU_PLAN_JUMP_RIGHT)
-                    if (P(15,17)) CHOOSE(CPU_PLAN_HIGH_JUMP_BACK)
-                    if (P(18,24)) CHOOSE(CPU_PLAN_JUMP_FORWARD)
-                    if (P(25,29)) CHOOSE(CPU_PLAN_HIGH_JUMP_FORWARD)
-                    if (P(30,44)) DURATION((facing==-1)+CPU_PLAN_WALK_RIGHT,30,30)
-                    if (P(45,79)) DURATION(CPU_PLAN_DASH_FORWARD,30,60)
-                    if (P(80,82) && INTERIOR) DURATION((facing==1)+CPU_PLAN_WALK_RIGHT,30,15)
-                    if (P(83,89) && INTERIOR) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
+                    if (PHASE_IN(0,4)) CHOOSE(CPU_PLAN_JUMP_NEUTRAL)
+                    if (PHASE_IN(5,9)) CHOOSE(CPU_PLAN_HIGH_JUMP_NEUTRAL)
+                    if (PHASE_IN(10,14)) CHOOSE(CPU_PLAN_JUMP_RIGHT)
+                    if (PHASE_IN(15,17)) CHOOSE(CPU_PLAN_HIGH_JUMP_BACK)
+                    if (PHASE_IN(18,24)) CHOOSE(CPU_PLAN_JUMP_FORWARD)
+                    if (PHASE_IN(25,29)) CHOOSE(CPU_PLAN_HIGH_JUMP_FORWARD)
+                    if (PHASE_IN(30,44)) DURATION((facing==-1)+CPU_PLAN_WALK_RIGHT,30,30)
+                    if (PHASE_IN(45,79)) DURATION(CPU_PLAN_DASH_FORWARD,30,60)
+                    if (PHASE_IN(80,82) && INTERIOR) DURATION((facing==1)+CPU_PLAN_WALK_RIGHT,30,15)
+                    if (PHASE_IN(83,89) && INTERIOR) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
                     WAIT(10)
                 }
                 if (!(h>=240.0)) return;
-                if (P(0,2)) CHOOSE(CPU_PLAN_JUMP_NEUTRAL)
-                if (P(3,5)) CHOOSE(CPU_PLAN_HIGH_JUMP_NEUTRAL)
-                if (P(6,8)) CHOOSE(CPU_PLAN_JUMP_RIGHT)
-                if (P(9,11)) CHOOSE(CPU_PLAN_HIGH_JUMP_BACK)
-                if (P(12,15)) CHOOSE(CPU_PLAN_JUMP_FORWARD)
-                if (P(16,18)) CHOOSE(CPU_PLAN_HIGH_JUMP_FORWARD)
+                if (PHASE_IN(0,2)) CHOOSE(CPU_PLAN_JUMP_NEUTRAL)
+                if (PHASE_IN(3,5)) CHOOSE(CPU_PLAN_HIGH_JUMP_NEUTRAL)
+                if (PHASE_IN(6,8)) CHOOSE(CPU_PLAN_JUMP_RIGHT)
+                if (PHASE_IN(9,11)) CHOOSE(CPU_PLAN_HIGH_JUMP_BACK)
+                if (PHASE_IN(12,15)) CHOOSE(CPU_PLAN_JUMP_FORWARD)
+                if (PHASE_IN(16,18)) CHOOSE(CPU_PLAN_HIGH_JUMP_FORWARD)
                 if (WALL) {
-                    if (P(20,29)) CHOOSE(CPU_PLAN_JUMP_FORWARD)
-                    if (P(30,39)) CHOOSE(CPU_PLAN_HIGH_JUMP_FORWARD)
+                    if (PHASE_IN(20,29)) CHOOSE(CPU_PLAN_JUMP_FORWARD)
+                    if (PHASE_IN(30,39)) CHOOSE(CPU_PLAN_HIGH_JUMP_FORWARD)
                 }
-                if (P(40,54)) DURATION((facing==-1)+CPU_PLAN_WALK_RIGHT,30,10)
-                if (P(55,79)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,0)
-                if (P(80,84)) DURATION((facing==1)+CPU_PLAN_WALK_RIGHT,30,10)
-                if (P(85,99)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
+                if (PHASE_IN(40,54)) DURATION((facing==-1)+CPU_PLAN_WALK_RIGHT,30,10)
+                if (PHASE_IN(55,79)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,0)
+                if (PHASE_IN(80,84)) DURATION((facing==1)+CPU_PLAN_WALK_RIGHT,30,10)
+                if (PHASE_IN(85,99)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
                 WAIT(10)
             }
             if (h<=90.0f) {
                 if (v>100.0) {
-                    if (P(0,6)) CHOOSE(CPU_PLAN_JUMP_NEUTRAL)
-                    if (P(7,10) && v>=200.0) CHOOSE(CPU_PLAN_HIGH_JUMP_NEUTRAL)
-                    if (P(11,18)) CHOOSE(CPU_PLAN_JUMP_RIGHT)
-                    if (P(19,24) && v>=200.0) CHOOSE(CPU_PLAN_HIGH_JUMP_BACK)
+                    if (PHASE_IN(0,6)) CHOOSE(CPU_PLAN_JUMP_NEUTRAL)
+                    if (PHASE_IN(7,10) && v>=200.0) CHOOSE(CPU_PLAN_HIGH_JUMP_NEUTRAL)
+                    if (PHASE_IN(11,18)) CHOOSE(CPU_PLAN_JUMP_RIGHT)
+                    if (PHASE_IN(19,24) && v>=200.0) CHOOSE(CPU_PLAN_HIGH_JUMP_BACK)
                 }
-                if (WALL && P(25,49) && v>=250.0) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,15)
-                if (P(50,69)) DURATION((facing==1)+CPU_PLAN_WALK_RIGHT,30,15)
-                if (P(70,74)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
+                if (WALL && PHASE_IN(25,49) && v>=250.0) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,15)
+                if (PHASE_IN(50,69)) DURATION((facing==1)+CPU_PLAN_WALK_RIGHT,30,15)
+                if (PHASE_IN(70,74)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
                 WAIT(10)
             }
             if (h<=240.0) {
-                if (P(0,6)) CHOOSE(CPU_PLAN_JUMP_NEUTRAL)
-                if (P(7,10) && v>=200.0) CHOOSE(CPU_PLAN_HIGH_JUMP_NEUTRAL)
-                if (P(11,18)) CHOOSE(CPU_PLAN_JUMP_RIGHT)
-                if (P(19,24) && v>=200.0) CHOOSE(CPU_PLAN_HIGH_JUMP_BACK)
-                if (WALL && P(35,50) && v>=400.0) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,15)
-                if (P(50,69)) DURATION((facing==1)+CPU_PLAN_WALK_RIGHT,30,15)
-                if (P(70,74)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
+                if (PHASE_IN(0,6)) CHOOSE(CPU_PLAN_JUMP_NEUTRAL)
+                if (PHASE_IN(7,10) && v>=200.0) CHOOSE(CPU_PLAN_HIGH_JUMP_NEUTRAL)
+                if (PHASE_IN(11,18)) CHOOSE(CPU_PLAN_JUMP_RIGHT)
+                if (PHASE_IN(19,24) && v>=200.0) CHOOSE(CPU_PLAN_HIGH_JUMP_BACK)
+                if (WALL && PHASE_IN(35,50) && v>=400.0) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,15)
+                if (PHASE_IN(50,69)) DURATION((facing==1)+CPU_PLAN_WALK_RIGHT,30,15)
+                if (PHASE_IN(70,74)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
                 WAIT(10)
             }
             if (h>=520.0f) {
-                if (P(0,9)) CHOOSE(CPU_PLAN_JUMP_NEUTRAL)
-                if (P(10,19)) CHOOSE(CPU_PLAN_HIGH_JUMP_NEUTRAL)
-                if (P(20,24)) CHOOSE(CPU_PLAN_JUMP_RIGHT)
-                if (P(25,29)) CHOOSE(CPU_PLAN_HIGH_JUMP_BACK)
-                if (P(30,39)) CHOOSE(CPU_PLAN_JUMP_FORWARD)
-                if (P(40,49)) CHOOSE(CPU_PLAN_HIGH_JUMP_FORWARD)
-                if (P(50,54)) DURATION((facing==-1)+CPU_PLAN_WALK_RIGHT,30,15)
-                if (P(55,95)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,45)
+                if (PHASE_IN(0,9)) CHOOSE(CPU_PLAN_JUMP_NEUTRAL)
+                if (PHASE_IN(10,19)) CHOOSE(CPU_PLAN_HIGH_JUMP_NEUTRAL)
+                if (PHASE_IN(20,24)) CHOOSE(CPU_PLAN_JUMP_RIGHT)
+                if (PHASE_IN(25,29)) CHOOSE(CPU_PLAN_HIGH_JUMP_BACK)
+                if (PHASE_IN(30,39)) CHOOSE(CPU_PLAN_JUMP_FORWARD)
+                if (PHASE_IN(40,49)) CHOOSE(CPU_PLAN_HIGH_JUMP_FORWARD)
+                if (PHASE_IN(50,54)) DURATION((facing==-1)+CPU_PLAN_WALK_RIGHT,30,15)
+                if (PHASE_IN(55,95)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,45)
                 WAIT(10)
             }
             if (!(h>=240.0)) return;
-            if (P(0,6)) CHOOSE(CPU_PLAN_JUMP_NEUTRAL)
-            if (P(7,12)) CHOOSE(CPU_PLAN_HIGH_JUMP_NEUTRAL)
-            if (P(13,20)) CHOOSE(CPU_PLAN_JUMP_RIGHT)
-            if (P(21,30)) CHOOSE(CPU_PLAN_HIGH_JUMP_BACK)
+            if (PHASE_IN(0,6)) CHOOSE(CPU_PLAN_JUMP_NEUTRAL)
+            if (PHASE_IN(7,12)) CHOOSE(CPU_PLAN_HIGH_JUMP_NEUTRAL)
+            if (PHASE_IN(13,20)) CHOOSE(CPU_PLAN_JUMP_RIGHT)
+            if (PHASE_IN(21,30)) CHOOSE(CPU_PLAN_HIGH_JUMP_BACK)
             if (WALL) {
-                if (P(40,49)) CHOOSE(CPU_PLAN_JUMP_FORWARD)
-                if (P(50,59)) CHOOSE(CPU_PLAN_HIGH_JUMP_FORWARD)
+                if (PHASE_IN(40,49)) CHOOSE(CPU_PLAN_JUMP_FORWARD)
+                if (PHASE_IN(50,59)) CHOOSE(CPU_PLAN_HIGH_JUMP_FORWARD)
             }
-            if (P(60,64)) DURATION((facing==-1)+CPU_PLAN_WALK_RIGHT,30,10)
-            if (P(65,79)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,20)
-            if (P(80,89)) DURATION((facing==1)+CPU_PLAN_WALK_RIGHT,40,10)
-            if (P(90,99)) cpu_input_plan=static_cast<short>((facing==1)+CPU_PLAN_DASH_FORWARD);
+            if (PHASE_IN(60,64)) DURATION((facing==-1)+CPU_PLAN_WALK_RIGHT,30,10)
+            if (PHASE_IN(65,79)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,20)
+            if (PHASE_IN(80,89)) DURATION((facing==1)+CPU_PLAN_WALK_RIGHT,40,10)
+            if (PHASE_IN(90,99)) cpu_input_plan=static_cast<short>((facing==1)+CPU_PLAN_DASH_FORWARD);
             WAIT(10)
         }
         if (attack_state.opponent->position_y==0.0f) {
             if (attack_state.opponent->position_y!=0.0f) return;
             if (h<=90.0f) {
                 if (WALL) {
-                    if (P(0,29) && v>200.0) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,15)
-                    if (P(30,44)) DURATION(CPU_PLAN_FLY_UP_FORWARD,30,15)
+                    if (PHASE_IN(0,29) && v>200.0) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,15)
+                    if (PHASE_IN(30,44)) DURATION(CPU_PLAN_FLY_UP_FORWARD,30,15)
                 }
-                if (P(45,59) && v>150.0f) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
+                if (PHASE_IN(45,59) && v>150.0f) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
                 WAIT(60)
             }
             if (h<=240.0) {
                 if (WALL) {
-                    if (P(0,29) && v>100.0) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,0)
-                    if (P(30,44)) DURATION(CPU_PLAN_FLY_UP_FORWARD,30,15)
+                    if (PHASE_IN(0,29) && v>100.0) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,0)
+                    if (PHASE_IN(30,44)) DURATION(CPU_PLAN_FLY_UP_FORWARD,30,15)
                 }
-                if (P(45,54)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,20)
-                if (P(55,64)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
+                if (PHASE_IN(45,54)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,20)
+                if (PHASE_IN(55,64)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
                 WAIT(40)
             }
             if (h>=520.0f) {
-                if (P(0,34)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,20)
-                if (P(35,39)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,10)
+                if (PHASE_IN(0,34)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,20)
+                if (PHASE_IN(35,39)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,10)
                 WAIT(10)
             }
             if (!(h>=240.0)) return;
-            if (P(0,9)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,15,15)
-            if (P(10,19)) DURATION(CPU_PLAN_FLY_UP_FORWARD,30,30)
-            if (P(20,24)) DURATION(CPU_PLAN_FLY_UP,30,20)
-            if (P(45,54)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,0)
-            if (P(55,64)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,20,15)
+            if (PHASE_IN(0,9)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,15,15)
+            if (PHASE_IN(10,19)) DURATION(CPU_PLAN_FLY_UP_FORWARD,30,30)
+            if (PHASE_IN(20,24)) DURATION(CPU_PLAN_FLY_UP,30,20)
+            if (PHASE_IN(45,54)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,0)
+            if (PHASE_IN(55,64)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,20,15)
             WAIT(10)
         }
         if (h<=90.0f) {
-            if (P(0,5)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
+            if (PHASE_IN(0,5)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
             if (!(v>320.0f)) WAIT(60)
             if (position_y<attack_state.opponent->position_y) {
-                if (P(5,9)) DURATION(CPU_PLAN_FLY_UP,30,15)
-                if (P(10,14)) DURATION(CPU_PLAN_FLY_UP_FORWARD,30,15)
-                if (P(15,24)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,0)
+                if (PHASE_IN(5,9)) DURATION(CPU_PLAN_FLY_UP,30,15)
+                if (PHASE_IN(10,14)) DURATION(CPU_PLAN_FLY_UP_FORWARD,30,15)
+                if (PHASE_IN(15,24)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,0)
             }
             if (position_y>attack_state.opponent->position_y) {
-                if (P(25,27)) DURATION(CPU_PLAN_FLY_DOWN,20,5)
-                if (P(28,31)) DURATION(CPU_PLAN_FLY_DOWN_FORWARD,20,5)
-                if (P(32,35)) DURATION(CPU_PLAN_FLY_DOWN_BACK,20,5)
-                if (P(36,39)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
+                if (PHASE_IN(25,27)) DURATION(CPU_PLAN_FLY_DOWN,20,5)
+                if (PHASE_IN(28,31)) DURATION(CPU_PLAN_FLY_DOWN_FORWARD,20,5)
+                if (PHASE_IN(32,35)) DURATION(CPU_PLAN_FLY_DOWN_BACK,20,5)
+                if (PHASE_IN(36,39)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
             }
             WAIT(60)
         }
         if (h<=240.0) {
             if (WALL) {
-                if (P(0,14) && position_y>attack_state.opponent->position_y) DURATION(CPU_PLAN_FLY_UP_FORWARD,30,15)
-                if (P(15,29) && v>150.0f) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,0)
+                if (PHASE_IN(0,14) && position_y>attack_state.opponent->position_y) DURATION(CPU_PLAN_FLY_UP_FORWARD,30,15)
+                if (PHASE_IN(15,29) && v>150.0f) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,0)
             }
-            if (P(30,34)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,0)
-            if (P(35,44)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
-            if (P(45,47)) DURATION(CPU_PLAN_FLY_DOWN,20,5)
-            if (P(48,50)) DURATION(CPU_PLAN_FLY_DOWN_FORWARD,20,5)
-            if (P(51,54)) DURATION(CPU_PLAN_FLY_DOWN_BACK,20,5)
+            if (PHASE_IN(30,34)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,0)
+            if (PHASE_IN(35,44)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
+            if (PHASE_IN(45,47)) DURATION(CPU_PLAN_FLY_DOWN,20,5)
+            if (PHASE_IN(48,50)) DURATION(CPU_PLAN_FLY_DOWN_FORWARD,20,5)
+            if (PHASE_IN(51,54)) DURATION(CPU_PLAN_FLY_DOWN_BACK,20,5)
             WAIT(60)
         }
         if (h>=520.0f) {
-            if (P(0,3)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,0)
-            if (P(4,5)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
+            if (PHASE_IN(0,3)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,0)
+            if (PHASE_IN(4,5)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
             WAIT(30)
         }
         if (!(h>=240.0)) return;
-        if (P(0,4)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,0)
-        if (P(5,9)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
-        if (P(45,47)) DURATION(CPU_PLAN_FLY_DOWN,20,5)
-        if (P(48,50)) DURATION(CPU_PLAN_FLY_DOWN_FORWARD,20,5)
-        if (P(51,54)) DURATION(CPU_PLAN_FLY_DOWN_BACK,20,5)
+        if (PHASE_IN(0,4)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,0)
+        if (PHASE_IN(5,9)) DURATION((facing==1)+CPU_PLAN_DASH_FORWARD,30,0)
+        if (PHASE_IN(45,47)) DURATION(CPU_PLAN_FLY_DOWN,20,5)
+        if (PHASE_IN(48,50)) DURATION(CPU_PLAN_FLY_DOWN_FORWARD,20,5)
+        if (PHASE_IN(51,54)) DURATION(CPU_PLAN_FLY_DOWN_BACK,20,5)
         WAIT(40)
-#undef P
+#undef PHASE_IN
     }
     case CPU_PLAN_WALK_RIGHT:
         input_horizontal=1;
         if (control_delay>0) break;
         cpu_input_plan=CPU_PLAN_UNSELECTED;
-        if (RNG(100)<=10) control_delay=static_cast<short>(selector_random_roll(60));
+        if (RANDOM_BELOW(100)<=10) control_delay=static_cast<short>(selector_random_roll(60));
         break;
     case CPU_PLAN_WALK_LEFT:
         input_horizontal=-1;
         if (control_delay>0) break;
         cpu_input_plan=CPU_PLAN_UNSELECTED;
-        if (RNG(100)<=10) control_delay=static_cast<short>(selector_random_roll(60));
+        if (RANDOM_BELOW(100)<=10) control_delay=static_cast<short>(selector_random_roll(60));
         break;
     case CPU_PLAN_JUMP_FORWARD:
         input_horizontal = facing;
         input_vertical = -1;
         if (position_y > 0.0f) {
             cpu_input_plan = CPU_PLAN_UNSELECTED;
-            if (RNG(100) <= 100)
+            if (RANDOM_BELOW(100) <= 100)
                 control_delay = static_cast<short>(selector_random_roll(60));
         }
         break;
@@ -661,7 +661,7 @@ void Reimu::update_cpu_action_policy()
         input_vertical = -1;
         if (position_y > 0.0f) {
             cpu_input_plan = CPU_PLAN_UNSELECTED;
-            if (RNG(100) <= 100)
+            if (RANDOM_BELOW(100) <= 100)
                 control_delay = static_cast<short>(selector_random_roll(60));
         }
         break;
@@ -670,7 +670,7 @@ void Reimu::update_cpu_action_policy()
         input_vertical = -1;
         if (position_y > 0.0f) {
             cpu_input_plan = CPU_PLAN_UNSELECTED;
-            if (RNG(100) <= 100)
+            if (RANDOM_BELOW(100) <= 100)
                 control_delay = static_cast<short>(selector_random_roll(60));
         }
         break;
@@ -678,7 +678,7 @@ void Reimu::update_cpu_action_policy()
         primary_command_flags = COMMAND_HIGH_JUMP_FORWARD;
         if (position_y > 0.0f) {
             cpu_input_plan = CPU_PLAN_UNSELECTED;
-            if (RNG(100) <= 100)
+            if (RANDOM_BELOW(100) <= 100)
                 control_delay = static_cast<short>(selector_random_roll(60));
         }
         break;
@@ -686,7 +686,7 @@ void Reimu::update_cpu_action_policy()
         primary_command_flags = COMMAND_HIGH_JUMP_NEUTRAL;
         if (position_y > 0.0f) {
             cpu_input_plan = CPU_PLAN_UNSELECTED;
-            if (RNG(100) <= 100)
+            if (RANDOM_BELOW(100) <= 100)
                 control_delay = static_cast<short>(selector_random_roll(60));
         }
         break;
@@ -694,7 +694,7 @@ void Reimu::update_cpu_action_policy()
         primary_command_flags = COMMAND_HIGH_JUMP_BACK;
         if (position_y > 0.0f) {
             cpu_input_plan = CPU_PLAN_UNSELECTED;
-            if (RNG(100) <= 100)
+            if (RANDOM_BELOW(100) <= 100)
                 control_delay = static_cast<short>(selector_random_roll(60));
         }
         break;
@@ -703,7 +703,7 @@ void Reimu::update_cpu_action_policy()
         if (current_action==FighterGroundDashForward || current_action==FighterAirDashForward) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
-                if (RNG(100) <= 100)
+                if (RANDOM_BELOW(100) <= 100)
                     control_delay = static_cast<short>(selector_random_roll(60));
             }
         }
@@ -716,7 +716,7 @@ void Reimu::update_cpu_action_policy()
         if (current_action==FighterGroundDashBack || current_action==FighterAirDashBack) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
-                if (RNG(100) <= 100)
+                if (RANDOM_BELOW(100) <= 100)
                     control_delay = static_cast<short>(selector_random_roll(60));
             }
         }
@@ -729,7 +729,7 @@ void Reimu::update_cpu_action_policy()
         if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
-                if (RNG(100) <= 100)
+                if (RANDOM_BELOW(100) <= 100)
                     control_delay = static_cast<short>(selector_random_roll(60));
             }
         } else
@@ -742,7 +742,7 @@ void Reimu::update_cpu_action_policy()
         if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
-                if (RNG(100) <= 100)
+                if (RANDOM_BELOW(100) <= 100)
                     control_delay = static_cast<short>(selector_random_roll(60));
             }
         } else
@@ -755,7 +755,7 @@ void Reimu::update_cpu_action_policy()
         if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
-                if (RNG(100) <= 100)
+                if (RANDOM_BELOW(100) <= 100)
                     control_delay = static_cast<short>(selector_random_roll(60));
             }
         } else
@@ -768,7 +768,7 @@ void Reimu::update_cpu_action_policy()
         if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
-                if (RNG(100) <= 100)
+                if (RANDOM_BELOW(100) <= 100)
                     control_delay = static_cast<short>(selector_random_roll(60));
             }
         } else
@@ -781,7 +781,7 @@ void Reimu::update_cpu_action_policy()
         if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
-                if (RNG(100) <= 100)
+                if (RANDOM_BELOW(100) <= 100)
                     control_delay = static_cast<short>(selector_random_roll(60));
             }
         } else
@@ -794,7 +794,7 @@ void Reimu::update_cpu_action_policy()
         if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
-                if (RNG(100) <= 100)
+                if (RANDOM_BELOW(100) <= 100)
                     control_delay = static_cast<short>(selector_random_roll(60));
             }
         } else
@@ -807,7 +807,7 @@ void Reimu::update_cpu_action_policy()
         if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
-                if (RNG(100) <= 100)
+                if (RANDOM_BELOW(100) <= 100)
                     control_delay = static_cast<short>(selector_random_roll(60));
             }
         } else
@@ -820,7 +820,7 @@ void Reimu::update_cpu_action_policy()
         if (current_action == FighterFlight) {
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
-                if (RNG(100) <= 100)
+                if (RANDOM_BELOW(100) <= 100)
                     control_delay = static_cast<short>(selector_random_roll(60));
             }
         } else
@@ -834,7 +834,7 @@ void Reimu::update_cpu_action_policy()
         input_b=0; input_c=0; input_d=0;
         if (control_delay <= 0) {
             cpu_input_plan = CPU_PLAN_UNSELECTED;
-            if (RNG(100) <= 100)
+            if (RANDOM_BELOW(100) <= 100)
                 control_delay = static_cast<short>(selector_random_roll(60));
             break;
         }
@@ -851,5 +851,5 @@ void Reimu::update_cpu_action_policy()
 #undef PRESS_AND_BREAK
 #undef RANGE
 #undef PREPARE
-#undef RNG
+#undef RANDOM_BELOW
 }

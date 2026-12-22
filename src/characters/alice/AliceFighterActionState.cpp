@@ -46,7 +46,7 @@ float __cdecl lookup_orientation_cosine_quantized_abs(float);
 // See docs/ALICE_FIGHTER_UPDATE_2026_10_25.md.
 
 namespace th105 {
-#define D(x) static_cast<double>(x)
+#define AS_DOUBLE(x) static_cast<double>(x)
 #define RESOLVE() resolve_stage_surface_landing_transition()
 #define FRAME() advance_frame_and_dispatch()
 #define ZERO() zero_velocity_acceleration()
@@ -1813,7 +1813,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
  }
  case FighterDashShotC:
   RESOLVE(); if(GATE(1)) return;
-  velocity_x-=D(0.35f); if(velocity_x<0.0f) { velocity_x=0; carry_dash_momentum=0; }
+  velocity_x-=AS_DOUBLE(0.35f); if(velocity_x<0.0f) { velocity_x=0; carry_dash_momentum=0; }
   if(FRAME()) ACTION(FighterStand);
   if(frame_timer==0 && frame_index==2) {
    float packet[3]={0,0,21};
@@ -2420,7 +2420,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    ++work_short_0;
   }
   if(sequence_index==2 && sequence_time>=30) { BLOCK();return; }
-  if(sequence_index<=2) velocity_y-=D(0.1f);
+  if(sequence_index<=2) velocity_y-=AS_DOUBLE(0.1f);
   if(sequence_index==3) { velocity_y-=acceleration_y; if(CROSSED()) { ZERO(); position_y=GROUND(); BLOCK();return; } }
   if(FRAME()) ACTION(FighterStand);
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) { ADJUST(200,120); SCALE(50); }
@@ -2440,7 +2440,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    ++work_short_0;
   }
   if(sequence_index==2 && sequence_time>=50) { BLOCK();return; }
-  if(sequence_index<=2) velocity_y-=D(0.1f);
+  if(sequence_index<=2) velocity_y-=AS_DOUBLE(0.1f);
   if(sequence_index==3) { velocity_y-=acceleration_y; if(CROSSED()) { ZERO(); position_y=GROUND(); BLOCK();return; } }
   if(FRAME()) ACTION(FighterStand);
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) { ADJUST(200,120); SCALE(50); }
@@ -2786,7 +2786,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    velocity_y-=acceleration_y;
    if(work_short_0>0) {
     if(velocity_y<-1.0f) velocity_y=-1;
-    velocity_x+=D(0.2f); if(velocity_x>-1.0f) velocity_x=-1;
+    velocity_x+=AS_DOUBLE(0.2f); if(velocity_x>-1.0f) velocity_x=-1;
    }
    if(CROSSED()) { position_y=GROUND(); ZERO(); SEQUENCE(3); return; }
   }
@@ -2906,7 +2906,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   }
   if(FRAME()) ACTION(FighterStoryIdle);
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
-   velocity_x=5; velocity_y=static_cast<float>(static_cast<unsigned>(selector_random_roll(35)))*D(0.1f)+11.5; acceleration_y=0.3f;
+   velocity_x=5; velocity_y=static_cast<float>(static_cast<unsigned>(selector_random_roll(35)))*AS_DOUBLE(0.1f)+11.5; acceleration_y=0.3f;
   }
   if(sequence_time!=0 || frame_timer!=0 || frame_index!=0 || sequence_index!=4) return;
   ZERO();
@@ -2951,7 +2951,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   control_step=0; control_phase=1; cpu_input_plan=CPU_PLAN_UNSELECTED; control_delay=0; cpu_combo_roll=0; EVENT(23); return;
  case FighterStoryEntranceLeap:
   if(sequence_index==0) {
-   velocity_y-=D(0.3f);
+   velocity_y-=AS_DOUBLE(0.3f);
    if(CROSSED()) { EVENT(30); SEQUENCE(1); position_y=GROUND(); ZERO(); return; }
   }
   if(FRAME()) ACTION(FighterStoryIdle);
@@ -2986,7 +2986,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
 }
 
 namespace th105 {
-#undef D
+#undef AS_DOUBLE
 #undef RESOLVE
 #undef FRAME
 #undef ZERO

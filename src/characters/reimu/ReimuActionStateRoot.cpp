@@ -2489,10 +2489,10 @@ reimu_shot_c_after_frame_gates:
             set_action(FighterStand);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0
                 && sequence_index == 1)
-            goto reimu_air_shot_c_set_action9_exit;
+            goto reimu_air_shot_c_fall_exit;
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 3) {
-reimu_air_shot_c_set_action9_exit:
+reimu_air_shot_c_fall_exit:
             set_action(FighterFall);
             return;
         }
@@ -2571,10 +2571,10 @@ reimu_air_shot_2c_common:
             set_action(FighterStand);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0
                 && sequence_index == 1)
-            goto reimu_shot_action9_exit;
+            goto reimu_shot_fall_exit;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0
                 && sequence_index == 3)
-            goto reimu_shot_action9_exit;
+            goto reimu_shot_fall_exit;
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 3 && work_flag_0 != 0) {
                 register int frame3_direction =
@@ -4786,7 +4786,7 @@ reimu_air_shot_2c_gravity:
             }
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 5) {
-                goto reimu_shot_action9_exit;
+                goto reimu_shot_fall_exit;
                 set_action(FighterFall);
             }
         }
@@ -4794,7 +4794,7 @@ reimu_air_shot_2c_gravity:
     }
 
 // Shared550/551 body and direct560, ending before the high-table selector.
-    reimu_shot_action9_exit:
+    reimu_shot_fall_exit:
     set_action(FighterFall);
     return;
     case ReimuSkillSetsunaAkuuketsu: case ReimuSkillSetsunaAkuuketsu + SkillStrong:

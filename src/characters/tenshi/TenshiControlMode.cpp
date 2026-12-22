@@ -7,7 +7,7 @@
 
 using namespace th105;
 namespace th105 {
-#define R(n) static_cast<unsigned>(selector_random_roll(n))
+#define RANDOM_BELOW(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (current_action==FighterStoryIdle || current_action==FighterStand)
 } // namespace th105
 
@@ -38,11 +38,11 @@ void Tenshi::update_control_mode()
         if (control_phase==2 && READY) {
             face_opponent_and_flip_horizontal_velocity();
             if (position_x<=640.0f) {
-                policy_x=static_cast<float>(R(12))*static_cast<float>(facing);
-                policy_y=static_cast<float>(R(4))+12.0;
+                policy_x=static_cast<float>(RANDOM_BELOW(12))*static_cast<float>(facing);
+                policy_y=static_cast<float>(RANDOM_BELOW(4))+12.0;
             } else {
-                policy_x=-static_cast<float>(R(12))*static_cast<float>(facing);
-                policy_y=static_cast<float>(R(4))+12.0;
+                policy_x=-static_cast<float>(RANDOM_BELOW(12))*static_cast<float>(facing);
+                policy_y=static_cast<float>(RANDOM_BELOW(4))+12.0;
             }
             policy_scale=0.35f; set_action(FighterStoryJump); control_phase=1; return;
         }
@@ -73,10 +73,10 @@ void Tenshi::update_control_mode()
         }
         float params[3];
         if (pillar_rain_tick % period == 0) {
-            params[0]=static_cast<float>(R(40))+70.0;
+            params[0]=static_cast<float>(RANDOM_BELOW(40))+70.0;
             params[1]=6.0f; params[2]=9.0f;
             spawn_owned_object_via_manager(TenshiStoryObjectEarthCalmingStone,
-                static_cast<float>(static_cast<float>(R(1000))+120.0),900.0f,
+                static_cast<float>(static_cast<float>(RANDOM_BELOW(1000))+120.0),900.0f,
                 static_cast<unsigned char>(facing),1,params,3);
         }
         if (current_action == FighterStand || current_action == FighterStoryIdle) {
@@ -95,8 +95,8 @@ void Tenshi::update_control_mode()
         if (control_phase==1 && READY) { control_phase=2; set_action(TenshiWorldOverlookPattern); return; }
         if (control_phase==2 && READY) {
             face_opponent_and_flip_horizontal_velocity();
-            policy_x=static_cast<float>(R(8))+5.0;
-            policy_y=static_cast<float>(R(4))+12.0;
+            policy_x=static_cast<float>(RANDOM_BELOW(8))+5.0;
+            policy_y=static_cast<float>(RANDOM_BELOW(4))+12.0;
             policy_scale=0.5f; set_action(FighterStoryJump); control_phase=1; return;
         }
         return;
@@ -162,7 +162,7 @@ void Tenshi::update_control_mode()
                     if (control_step%3==0) {
                         control_delay=180; control_phase=4; ++control_step; work_short_1=0; return;
                     }
-                    if (R(100)<50) {
+                    if (RANDOM_BELOW(100)<50) {
                         ++control_step; control_delay=240; work_short_1=0; control_phase=2; work_short_4=2; return;
                     } else {
                         ++control_step; control_delay=240; work_short_1=0; control_phase=3; work_short_4=3; return;
@@ -209,5 +209,5 @@ void Tenshi::update_control_mode()
 
 namespace th105 {
 #undef READY
-#undef R
+#undef RANDOM_BELOW
 }
