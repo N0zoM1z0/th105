@@ -2572,14 +2572,14 @@ advance_and_retire_on_completion:
                 completed_sequence_zero[0] = spawn_params[0];
                 completed_sequence_zero[1] = 0.0f;
                 completed_sequence_zero[2] = 3.0f;
-                const int match_identifier = g_battle_difficulty;
-                if (match_identifier == 3)
+                const int difficulty = g_battle_difficulty;
+                if (difficulty == DifficultyLunatic)
                     completed_sequence_zero[3] = 50.0f;
-                else if (match_identifier == 2)
+                else if (difficulty == DifficultyHard)
                     completed_sequence_zero[3] = 25.0f;
-                else if (match_identifier == 1)
+                else if (difficulty == DifficultyNormal)
                     completed_sequence_zero[3] = 15.0f;
-                else if (match_identifier == 0)
+                else if (difficulty == DifficultyEasy)
                     completed_sequence_zero[3] = 8.0f;
                 spawn_unparented_related_object(
                     ReimuStoryObjectYakuyokeKigan, position_x, position_y,

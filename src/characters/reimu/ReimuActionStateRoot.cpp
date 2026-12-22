@@ -6040,11 +6040,11 @@ reimu_finish_grounded:
         if (sequence_index == 4 && frame_timer == 0) {
             if (frame_index == 1) {
                 dispatch_character_wave_handle(4);
-                const unsigned int mode = static_cast<unsigned int>(g_battle_difficulty);
+                const unsigned int difficulty = static_cast<unsigned int>(g_battle_difficulty);
                 float parameters[3];
                 {
-                    switch (mode) {
-                    case 3:
+                    switch (difficulty) {
+                    case DifficultyLunatic:
                         for (float i = 0.0f; i < 8.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 45.0 + (-static_cast<double>(atan2_degrees(
@@ -6060,7 +6060,7 @@ reimu_finish_grounded:
                                 static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
-                    case 2:
+                    case DifficultyHard:
                         for (float i = 0.0f; i < 6.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 60.0 + (-static_cast<double>(atan2_degrees(
@@ -6076,7 +6076,7 @@ reimu_finish_grounded:
                                 static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
-                    case 1:
+                    case DifficultyNormal:
                         for (float i = 0.0f; i < 4.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 90.0 + (-static_cast<double>(atan2_degrees(
@@ -6092,7 +6092,7 @@ reimu_finish_grounded:
                                 static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
-                    case 0:
+                    case DifficultyEasy:
                         for (float i = 0.0f; i < 3.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 120.0 + (-static_cast<double>(atan2_degrees(
@@ -6149,11 +6149,11 @@ reimu_finish_grounded:
         if (sequence_index == 4 && frame_timer == 0) {
             if (frame_index == 1) {
                 dispatch_character_wave_handle(4);
-                const unsigned int mode = static_cast<unsigned int>(g_battle_difficulty);
+                const unsigned int difficulty = static_cast<unsigned int>(g_battle_difficulty);
                 float parameters[3];
                 {
-                    switch (mode) {
-                    case 3:
+                    switch (difficulty) {
+                    case DifficultyLunatic:
                         for (float i = 0.0f; i < 6.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 36.0 +
@@ -6176,7 +6176,7 @@ reimu_finish_grounded:
                                 static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
-                    case 2:
+                    case DifficultyHard:
                         for (float i = 0.0f; i < 5.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 45.0 +
@@ -6199,7 +6199,7 @@ reimu_finish_grounded:
                                 static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
-                    case 1:
+                    case DifficultyNormal:
                         for (float i = 0.0f; i < 4.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 60.0 +
@@ -6222,7 +6222,7 @@ reimu_finish_grounded:
                                 static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
-                    case 0:
+                    case DifficultyEasy:
                         for (float i = 0.0f; i < 3.0f; i += 1.0f) {
                             parameters[0] = static_cast<float>(
                                 i * 60.0 +
@@ -6306,13 +6306,13 @@ reimu_finish_grounded:
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
                 dispatch_character_wave_handle(13);
-                const unsigned int mode = static_cast<unsigned int>(g_battle_difficulty);
+                const unsigned int difficulty = static_cast<unsigned int>(g_battle_difficulty);
                 float parameters[4];
                 float base;
-                switch (mode) {
+                switch (difficulty) {
                 default:
                     return;
-                case 3: {
+                case DifficultyLunatic: {
                     base = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                     for (float i = 0.0f; i < 8.0f; i += 1.0f) {
                         parameters[0] = static_cast<float>(i * 45.0 + base);
@@ -6324,7 +6324,7 @@ reimu_finish_grounded:
                     }
                     break;
                 }
-                case 2: {
+                case DifficultyHard: {
                     base = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                     for (float i = 0.0f; i < 6.0f; i += 1.0f) {
                         parameters[0] = static_cast<float>(i * 60.0 + base);
@@ -6336,7 +6336,7 @@ reimu_finish_grounded:
                     }
                     break;
                 }
-                case 1: {
+                case DifficultyNormal: {
                     base = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                     for (float i = 0.0f; i < 4.0f; i += 1.0f) {
                         parameters[0] = static_cast<float>(i * 90.0 + base);
@@ -6348,7 +6348,7 @@ reimu_finish_grounded:
                     }
                     break;
                 }
-                case 0: {
+                case DifficultyEasy: {
                     base = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                     for (float i = 0.0f; i < 3.0f; i += 1.0f) {
                         parameters[0] = static_cast<float>(i * 120.0 + base);
@@ -6396,12 +6396,12 @@ reimu_finish_grounded:
         }
         {
             if (sequence_index == 5) {
-                const unsigned int mode = static_cast<unsigned int>(g_battle_difficulty);
-                if (mode > 3)
+                const unsigned int difficulty = static_cast<unsigned int>(g_battle_difficulty);
+                if (difficulty > DifficultyLunatic)
                     return;
                 float parameters[3];
-                switch (mode) {
-                case 0:
+                switch (difficulty) {
+                case DifficultyEasy:
                     if (sequence_time % 8 == 0) {
                         parameters[0] = work_float_0;
                         parameters[1] = 4.0f;
@@ -6414,7 +6414,7 @@ reimu_finish_grounded:
                             static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     break;
-                case 1:
+                case DifficultyNormal:
                     if (sequence_time % 6 == 0) {
                         parameters[0] = work_float_0;
                         parameters[1] = 4.0f;
@@ -6427,7 +6427,7 @@ reimu_finish_grounded:
                             static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     break;
-                case 2:
+                case DifficultyHard:
                     if (sequence_time % 5 == 0) {
                         parameters[0] = work_float_0;
                         parameters[1] = static_cast<float>(4.0
@@ -6441,7 +6441,7 @@ reimu_finish_grounded:
                             static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     break;
-                case 3:
+                case DifficultyLunatic:
                     if (sequence_time % 4 == 0) {
                         const double angle = static_cast<double>(work_float_0) + 7.0;
                         parameters[0] = static_cast<float>(angle - static_cast<float>(static_cast<unsigned int>(selector_random_roll(14))));
