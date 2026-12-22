@@ -1819,7 +1819,7 @@ case TenshiSpellHisouHiHisouNoKen:
     if(!sequence_index && !frame_timer) {
         if(frame_index==3)spell_flash(50,110.0,2);
         if(!frame_timer && frame_index==6) {
-            float p[3]={0.0f,20.0f,3.0f};burst_payload(p,12.0f,30.0,110,0.0,false,848);
+            float p[3]={0.0f,20.0f,3.0f};burst_payload(p,12.0f,30.0,110,0.0,false,TenshiObjectHisouNoKenB);
         }
     }
     if(sequence_index==1 && !frame_timer && frame_index==3) {
@@ -1863,7 +1863,7 @@ case TenshiSpellTendouZehiNoKen:
         if(frame_index==2)spell_flash(-25,160.0,3);
         if(!frame_timer && frame_index==9) {
             float p[3]={0.0f,25.0f,3.0f};
-            burst_payload(p,18.0f,20.0,100,0.0,false,848);
+            burst_payload(p,18.0f,20.0,100,0.0,false,TenshiObjectHisouNoKenB);
             velocity_x=15.0f;velocity_y=35.0f;acceleration_y=0.5f;dispatch_character_wave_handle(50);
             p[2] = 4.0f;
             spawn_owned_object_via_manager(TenshiObjectTendouZehiNoKen, position_x, position_y,
@@ -1881,7 +1881,7 @@ case TenshiSpellSenyuuKourakuNoKen:
                                            static_cast<unsigned char>(facing), 1,
                                            p, 3);
             effect127_pair();publish_battle_layout_scalar(3.0f);dispatch_character_wave_handle(10);
-            p[1]=20.0f;p[2]=1.0f;burst_payload(p,8.0f,45.0,0,0.0,false,848);
+            p[1]=20.0f;p[2]=1.0f;burst_payload(p,8.0f,45.0,0,0.0,false,TenshiObjectHisouNoKenB);
         }
     }return;
 case TenshiSpellTenkeiKishouNoKen:
@@ -1926,7 +1926,7 @@ case TenshiSpellTenkeiKishouNoKen:
                 int direction=static_cast<unsigned char>(facing);float y=static_cast<float>(position_y+90.0);
                 float x=static_cast<float>(120*static_cast<signed char>(direction)+static_cast<double>(position_x));
                 spawn_owned_object_via_manager(TenshiObjectTenkeiKishouNoKen,x,y,direction,1,p,3);
-                p[1]=20.0f;p[2]=5.0f;burst_payload(p,12.0f,30.0,120,90.0,false,854);
+                p[1]=20.0f;p[2]=5.0f;burst_payload(p,12.0f,30.0,120,90.0,false,TenshiObjectTenkeiKishouNoKen);
                 dispatch_character_wave_handle(55);
             }
         }
@@ -1984,7 +1984,7 @@ case TenshiSpellKanameishiPress:
     if(!sequence_index && !frame_timer) {
         if(frame_index==2)spell_flash(-25,160.0,3);
         if(!frame_timer && frame_index==9) {
-            float p[3]={0.0f,25.0f,3.0f};burst_payload(p,18.0f,20.0,100,0.0,false,848);
+            float p[3]={0.0f,25.0f,3.0f};burst_payload(p,18.0f,20.0,100,0.0,false,TenshiObjectHisouNoKenB);
             velocity_x=7.0f;velocity_y=35.0f;acceleration_y=0.5f;dispatch_character_wave_handle(50);
         }
     }
@@ -2119,7 +2119,7 @@ case TenshiMotherEarthPattern:
             }
             zero_velocity_acceleration();position_y=stage_surface_height_at_x(this);publish_battle_layout_scalar(5.0f);
             float p[3]={0.0f,20.0f,1.0f};
-            burst_payload(p,8.0f,45.0,0,0.0,false,848);next_sequence_block();
+            burst_payload(p,8.0f,45.0,0,0.0,false,TenshiObjectHisouNoKenB);next_sequence_block();
         }
         break;
     case 4:position_y=stage_surface_height_at_x(this);break;
@@ -2395,7 +2395,7 @@ case TenshiStoryCrashLanding:
         velocity_y=-5.0f;
         if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             publish_battle_layout_scalar(5.0f);float p[3]={0.0f,20.0f,1.0f};dispatch_character_wave_handle(2);
-            burst_payload(p,8.0f,45.0,0,0.0,false,848);
+            burst_payload(p,8.0f,45.0,0,0.0,false,TenshiObjectHisouNoKenB);
             next_sequence_block();zero_velocity_acceleration();position_y=stage_surface_height_at_x(this);return;
         }
         if(!frame_timer && frame_index==5)dispatch_character_wave_handle(50);
@@ -2433,7 +2433,7 @@ case FighterStoryEntranceLeap:
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             publish_battle_layout_scalar(5.0f);
-            float p[3]={0.0f,20.0f,1.0f};burst_payload(p,8.0f,45.0,0,0.0,false,848);
+            float p[3]={0.0f,20.0f,1.0f};burst_payload(p,8.0f,45.0,0,0.0,false,TenshiObjectHisouNoKenB);
             dispatch_character_wave_handle(2);
         }
     }
@@ -2460,7 +2460,7 @@ case FighterStoryEntrance:
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             publish_battle_layout_scalar(5.0f);
-            float p[3]={0.0f,20.0f,1.0f};burst_payload(p,8.0f,45.0,0,0.0,false,848);
+            float p[3]={0.0f,20.0f,1.0f};burst_payload(p,8.0f,45.0,0,0.0,false,TenshiObjectHisouNoKenB);
             dispatch_character_wave_handle(2);
         }
     }
@@ -2488,7 +2488,7 @@ case FighterStoryAltEntrance:
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             publish_battle_layout_scalar(5.0f);
-            float p[3]={0.0f,20.0f,1.0f};burst_payload(p,8.0f,45.0,0,0.0,false,848);
+            float p[3]={0.0f,20.0f,1.0f};burst_payload(p,8.0f,45.0,0,0.0,false,TenshiObjectHisouNoKenB);
             dispatch_character_wave_handle(2);
         }
     }

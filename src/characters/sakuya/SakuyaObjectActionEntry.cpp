@@ -39,11 +39,11 @@ void SakuyaObject::finalize_action()
         attack_state.remaining_hits=1; rotation_z=spawn_params[0]; select_requested_sequence(this);
         if (sequence_index<=2) {
             set_velocity_polar(spawn_params[0], spawn_params[1]);
-            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 800, payload, 3);
+            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, SakuyaObjectShot6B, payload, 3);
         }
         if (sequence_index>=4 && sequence_index<=6) {
             set_velocity_polar(spawn_params[0], spawn_params[1]);
-            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=7.0f; spawn_entry_child(this, 800, payload, 3);
+            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=7.0f; spawn_entry_child(this, SakuyaObjectShot6B, payload, 3);
         }
         return;
     }
@@ -52,7 +52,7 @@ void SakuyaObject::finalize_action()
         attack_state.remaining_hits=1; rotation_z=spawn_params[0]; select_requested_sequence(this);
         if (sequence_index<=2) {
             set_velocity_polar(spawn_params[0], spawn_params[1]);
-            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 801, payload, 3);
+            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, SakuyaObjectShotCA, payload, 3);
         }
         return;
     }
@@ -71,7 +71,7 @@ void SakuyaObject::finalize_action()
             payload[0] = rotation_z;
             payload[1] = 0.0f;
             payload[2] = 2.0f;
-            spawn_entry_child(this, 803, payload, 3);
+            spawn_entry_child(this, SakuyaObjectShotCB, payload, 3);
         }
         return;
     }
@@ -87,14 +87,14 @@ void SakuyaObject::finalize_action()
         if (sequence_index==0) {
             set_velocity_polar(spawn_params[0], spawn_params[1]);
             rotation_z = -atan2_degrees(velocity_y, velocity_x);
-            payload[0]=rotation_z; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 811, payload, 3);
+            payload[0]=rotation_z; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, SakuyaObjectBounceNoBounce, payload, 3);
         }
         return;
     }
     case SakuyaObjectMagicStarSword: {
         float payload[4];
         attack_state.skill_index=2; attack_state.remaining_hits=1; rotation_z=spawn_params[0]; select_requested_sequence(this);
-        if (sequence_index==0) { payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=1.0f; spawn_entry_child(this, 812, payload, 3); }
+        if (sequence_index==0) { payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=1.0f; spawn_entry_child(this, SakuyaObjectMagicStarSword, payload, 3); }
         return;
     }
     case SakuyaObjectVanishingEverythingB:
@@ -132,7 +132,7 @@ void SakuyaObject::finalize_action()
         if (sequence_index==0) {
             set_velocity_polar(spawn_params[0], spawn_params[1]);
             rotation_z = -atan2_degrees(velocity_y, velocity_x);
-            payload[0]=rotation_z; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 816, payload, 3);
+            payload[0]=rotation_z; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, SakuyaObjectSquareRicochet, payload, 3);
         }
         return;
     }
@@ -173,8 +173,8 @@ void SakuyaObject::finalize_action()
         float payload[4];
         attack_state.remaining_hits=1; rotation_z=spawn_params[0]; select_requested_sequence(this);
         if (sequence_index==1) {
-            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=4.0f; payload[3]=0.0f; spawn_entry_child(this, 853, payload, 4);
-            payload[2]=5.0f; spawn_entry_child(this, 853, payload, 4);
+            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=4.0f; payload[3]=0.0f; spawn_entry_child(this, SakuyaObjectNightMistMurderer, payload, 4);
+            payload[2]=5.0f; spawn_entry_child(this, SakuyaObjectNightMistMurderer, payload, 4);
         }
         return;
     }
@@ -204,7 +204,7 @@ void SakuyaObject::finalize_action()
         if (sequence_index==0) {
             set_velocity_polar(spawn_params[0], spawn_params[1]);
             rotation_z = -atan2_degrees(velocity_y, velocity_x);
-            payload[0]=rotation_z; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 856, payload, 3);
+            payload[0]=rotation_z; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, SakuyaObjectSilverBound, payload, 3);
         }
         return;
     }
@@ -217,13 +217,13 @@ void SakuyaObject::finalize_action()
                 payload[0] = spawn_params[0];
                 payload[1] = 0.0f;
                 payload[2] = 2.0f;
-                spawn_entry_child(this, 857, payload, 3);
+                spawn_entry_child(this, SakuyaObjectEternalMeek, payload, 3);
             }
             if (sequence_index == 1) {
                 payload[0] = spawn_params[0];
                 payload[1] = 0.0f;
                 payload[2] = 3.0f;
-                spawn_entry_child(this, 857, payload, 3);
+                spawn_entry_child(this, SakuyaObjectEternalMeek, payload, 3);
             }
         }
         return;
@@ -232,7 +232,7 @@ void SakuyaObject::finalize_action()
         float payload[4];
         attack_state.remaining_hits=1; rotation_z=spawn_params[0]; select_requested_sequence(this);
         if (sequence_index==0) {
-            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=1.0f; payload[3]=0.0f; spawn_entry_child(this, 858, payload, 3);
+            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=1.0f; payload[3]=0.0f; spawn_entry_child(this, SakuyaObjectLuminesRicochet, payload, 3);
             set_velocity_polar(spawn_params[0], spawn_params[1]);
         }
         if (sequence_index==2) {
@@ -276,7 +276,7 @@ void SakuyaObject::finalize_action()
         if (sequence_index==0) {
             set_velocity_polar(spawn_params[0], spawn_params[1]);
             rotation_z = -atan2_degrees(velocity_y, velocity_x);
-            payload[0]=rotation_z; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, 856, payload, 3);
+            payload[0]=rotation_z; payload[1]=0.0f; payload[2]=3.0f; spawn_entry_child(this, SakuyaObjectSilverBound, payload, 3);
         }
         return;
     }
@@ -308,7 +308,7 @@ void SakuyaObject::finalize_action()
         if (sequence_index==7) {
             double const heading=spawn_params[0]; attack_state.remaining_hits=1; rotation_z=heading;
             set_velocity_polar(spawn_params[0], spawn_params[1]);
-            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=8.0f; spawn_entry_child(this, 901, payload, 3);
+            payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=8.0f; spawn_entry_child(this, SakuyaStoryObjectStopwatch, payload, 3);
         }
         if (sequence_index==8) rotation_z=spawn_params[0];
         return;

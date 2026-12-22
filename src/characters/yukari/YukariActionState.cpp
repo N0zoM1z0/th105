@@ -891,7 +891,7 @@ case FighterAirHitLaunched:
     if(sequence_index==1 && velocity_y<2.0f){next_sequence_block();return;}
     velocity_y-=acceleration_y;if(velocity_y>0.0f)velocity_y-=acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-        recovery_land(97);
+        recovery_land(FighterGroundImpact);
         publish_battle_layout_scalar(2.0f);
         dispatch_indexed_event_member(SystemSoundImpact);
         return;
@@ -901,7 +901,7 @@ case FighterAirHitHeavyFall:
     if(sequence_index==1 && velocity_y<2.0f){next_sequence_block();return;}
     if(entry(1))ensure_recovery_object();velocity_y-=acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-        recovery_land(97);
+        recovery_land(FighterGroundImpact);
         publish_battle_layout_scalar(2.0f);
         dispatch_indexed_event_member(SystemSoundImpact);
         return;
@@ -909,7 +909,7 @@ case FighterAirHitHeavyFall:
     recovery_slide(1.0,false);advance_frame_and_dispatch();return;
 case FighterAirHitBlownBack:
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-        recovery_land(97);
+        recovery_land(FighterGroundImpact);
         publish_battle_layout_scalar(5.0f);
         dispatch_indexed_event_member(SystemSoundImpact);
         return;
@@ -923,7 +923,7 @@ case FighterAirHitLaunchedWallBounce:
     if(classify_fighter_x_boundary() && velocity_x<=-15.0f){set_action(FighterWallBounce);return;}
     velocity_y-=acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-        recovery_land(97);
+        recovery_land(FighterGroundImpact);
         publish_battle_layout_scalar(2.0f);
         dispatch_indexed_event_member(SystemSoundImpact);
         return;
@@ -931,7 +931,7 @@ case FighterAirHitLaunchedWallBounce:
     advance_frame_and_dispatch();return;
 case FighterAirHitBlownBackWallBounce:
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-        recovery_land(97);
+        recovery_land(FighterGroundImpact);
         publish_battle_layout_scalar(5.0f);
         dispatch_indexed_event_member(SystemSoundImpact);
         return;
@@ -944,7 +944,7 @@ case FighterWallSlam:
     velocity_y-=acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         dispatch_indexed_event_member(SystemSoundImpact);
-        recovery_land(97);
+        recovery_land(FighterGroundImpact);
         rotation_z = 0.0f;
         publish_battle_layout_scalar(4.0f);
         reset_transform();
@@ -963,7 +963,7 @@ case FighterAirHitSpinning:
     rotation_z=static_cast<float>(rotation_z-30.0);velocity_y-=acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         dispatch_indexed_event_member(SystemSoundImpact);
-        recovery_land(97);
+        recovery_land(FighterGroundImpact);
         rotation_z = 0.0f;
         publish_battle_layout_scalar(2.0f);
         reset_transform();
@@ -974,7 +974,7 @@ case FighterWallBounce:
     velocity_y-=acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         dispatch_indexed_event_member(SystemSoundImpact);
-        recovery_land(97);
+        recovery_land(FighterGroundImpact);
         publish_battle_layout_scalar(2.0f);
         return;
     }
@@ -989,7 +989,7 @@ case FighterWallBounce:
     return;
 case FighterAirHitBlownBackGroundBounce:
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-        recovery_land(89);
+        recovery_land(FighterGroundBounce);
         publish_battle_layout_scalar(5.0f);
         dispatch_indexed_event_member(SystemSoundImpact);
         return;
@@ -1001,7 +1001,7 @@ case FighterGroundBounce:
         rotation_z = static_cast<float>(rotation_z - 40.0);
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            recovery_land(97);
+            recovery_land(FighterGroundImpact);
             rotation_z = 0.0f;
             publish_battle_layout_scalar(2.0f);
             reset_transform();
@@ -1025,7 +1025,7 @@ case FighterAirGuardCrush:
     if(sequence_index==1 && velocity_y<2.0f){next_sequence_block();return;}
     velocity_y-=acceleration_y;if(velocity_y>0.0f)velocity_y-=acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-        recovery_land(97);
+        recovery_land(FighterGroundImpact);
         publish_battle_layout_scalar(2.0f);
         dispatch_indexed_event_member(SystemSoundImpact);
         return;

@@ -268,23 +268,23 @@ void Marisa::dispatch_input()
             if (PERMITTED) {
                 if (DOWN && FORWARD && spirit >= 200 &&
                     window <= lookup_command_gate_value(FighterShot2B))
-                    ACTION_MODE(402, MarisaOrbiterShot2B);
-                if (DOWN && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2B)) ACTION_MODE(402, MarisaOrbiterShot2B);
+                    ACTION_MODE(FighterShot2B, MarisaOrbiterShot2B);
+                if (DOWN && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2B)) ACTION_MODE(FighterShot2B, MarisaOrbiterShot2B);
                 if (input_vertical == 0 && FORWARD) {
                     if (spirit < 200) goto group6fc;
-                    if (window <= lookup_command_gate_value(FighterShot6B)) ACTION_MODE(401, MarisaOrbiterShotB);
+                    if (window <= lookup_command_gate_value(FighterShot6B)) ACTION_MODE(FighterShot6B, MarisaOrbiterShotB);
                 }
-                if (spirit >= 200 && window <= lookup_command_gate_value(FighterShotB) && PERMITTED) ACTION_MODE(400, MarisaOrbiterShotB);
+                if (spirit >= 200 && window <= lookup_command_gate_value(FighterShotB) && PERMITTED) ACTION_MODE(FighterShotB, MarisaOrbiterShotB);
             }
         } else {
             if (PERMITTED) {
                 if (DOWN) {
                     if (spirit < 200) goto group6fc;
-                    if (window <= lookup_command_gate_value(FighterAirShot2B)) ACTION_MODE(406, MarisaOrbiterAirShotB);
+                    if (window <= lookup_command_gate_value(FighterAirShot2B)) ACTION_MODE(FighterAirShot2B, MarisaOrbiterAirShotB);
                 }
                 if (spirit >= 200 && window <= lookup_command_gate_value(FighterAirShotB) &&
                     PERMITTED)
-                    ACTION_MODE(404, MarisaOrbiterAirShotB);
+                    ACTION_MODE(FighterAirShotB, MarisaOrbiterAirShotB);
             }
         }
     }

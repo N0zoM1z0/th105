@@ -183,7 +183,7 @@ void KomachiObject::update_action() {
             ORBIT_WAVE_UNCAPTURED();
             count_projectile_graze(0);
             if (attack_state.collision_result != 0) {
-                BURST_AND_VEL(801, 50, 5.0, 1);
+                BURST_AND_VEL(KomachiObjectShotC, 50, 5.0, 1);
                 RETIRE();
             }
             break;
@@ -242,10 +242,10 @@ void KomachiObject::update_action() {
         switch (sequence_index) {
         case 0: {
             if (emit_repeated_effects_for_owner_state(0, 2, 5)) RETIRE();
-            if (sequence_time % 3 == 0) TRAIL(810, 2);
+            if (sequence_time % 3 == 0) TRAIL(KomachiObjectMayowazuIkitaHitodama, 2);
             count_projectile_graze(0);
             if (attack_state.collision_result != 0) {
-                BURST(810, 150, 15.0, 3);
+                BURST(KomachiObjectMayowazuIkitaHitodama, 150, 15.0, 3);
                 RETIRE();
             }
             if ((fabsf(position_x - attack_state.opponent->position_x) < 60.0 &&
@@ -290,9 +290,9 @@ void KomachiObject::update_action() {
         case 1:
             if (emit_repeated_effects_for_owner_state(0, 2, 5) || spawn_burst_if_ordered()) RETIRE();
             count_projectile_graze(0);
-            if (sequence_time % 3 == 0) TRAIL_Y(810, 2);
+            if (sequence_time % 3 == 0) TRAIL_Y(KomachiObjectMayowazuIkitaHitodama, 2);
             if (attack_state.collision_result != 0) {
-                BURST(810, 150, 15.0, 3);
+                BURST(KomachiObjectMayowazuIkitaHitodama, 150, 15.0, 3);
                 RETIRE();
             }
             spawn_params[1] = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 6)) * 3.0 + 5.0;
@@ -315,9 +315,9 @@ void KomachiObject::update_action() {
             if (emit_repeated_effects_for_owner_state(0, 1, 5)) RETIRE();
             if (spawn_burst_if_ordered()) RETIRE();
             count_projectile_graze(0);
-            if (sequence_time % 3 == 0) TRAIL_Y(810, 2);
+            if (sequence_time % 3 == 0) TRAIL_Y(KomachiObjectMayowazuIkitaHitodama, 2);
             if (attack_state.collision_result != 0) {
-                BURST(810, 150, 15.0, 3);
+                BURST(KomachiObjectMayowazuIkitaHitodama, 150, 15.0, 3);
                 RETIRE();
             }
             spawn_params[1] = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 6)) * 3.0 + 5.0;
@@ -329,9 +329,9 @@ void KomachiObject::update_action() {
             if (emit_repeated_effects_for_owner_state(0, 1, 2)) RETIRE();
             if (spawn_burst_if_ordered()) RETIRE();
             count_projectile_graze(0);
-            if (sequence_time % 3 == 0) TRAIL_Y(810, 2);
+            if (sequence_time % 3 == 0) TRAIL_Y(KomachiObjectMayowazuIkitaHitodama, 2);
             if (attack_state.collision_result != 0) {
-                BURST(810, 150, 15.0, 3);
+                BURST(KomachiObjectMayowazuIkitaHitodama, 150, 15.0, 3);
                 RETIRE();
             }
             spawn_params[1] = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 6)) * 3.0 + 5.0;
@@ -367,10 +367,10 @@ void KomachiObject::update_action() {
         switch (sequence_index) {
         case 0:
             if (emit_repeated_effects_for_owner_state(0, 2, 5)) RETIRE();
-            if (sequence_time % 3 == 0) TRAIL(810, 2);
+            if (sequence_time % 3 == 0) TRAIL(KomachiObjectMayowazuIkitaHitodama, 2);
             count_projectile_graze(0);
             if (attack_state.collision_result != 0 || position_y != stage_surface_height_at_x(this)) {
-                BURST(812, 150, 15.0, 1);
+                BURST(KomachiObjectPassingHitodama, 150, 15.0, 1);
                 RETIRE();
             }
             MOVE();
@@ -385,11 +385,11 @@ void KomachiObject::update_action() {
             break;
         case 2:
             if (emit_repeated_effects_for_owner_state(0, 2, 5)) RETIRE();
-            if (sequence_time % 2 == 0) TRAIL(812, 3);
+            if (sequence_time % 2 == 0) TRAIL(KomachiObjectPassingHitodama, 3);
             count_projectile_graze(0);
             count_recoverable_clash(3);
             if (attack_state.collision_result != 0 || position_y != stage_surface_height_at_x(this)) {
-                BURST(812, 150, 15.0, 1);
+                BURST(KomachiObjectPassingHitodama, 150, 15.0, 1);
                 RETIRE();
             }
             MOVE();
@@ -412,7 +412,7 @@ void KomachiObject::update_action() {
         switch (sequence_index) {
         case 0:
             if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
-                BURST(815, 50, 5.0, 2);
+                BURST(KomachiObjectJibakurei, 50, 5.0, 2);
                 RETIRE();
             }
             if (spawn_burst_if_ordered()) RETIRE();
@@ -421,7 +421,7 @@ void KomachiObject::update_action() {
             count_projectile_graze(10);
             count_recoverable_clash(4);
             if (attack_state.collision_result != 0 || sequence_time >= 120) {
-                BURST_AND_VEL(815, 50, 5.0, 2);
+                BURST_AND_VEL(KomachiObjectJibakurei, 50, 5.0, 2);
                 RETIRE();
             }
             break;
@@ -529,13 +529,13 @@ void KomachiObject::update_action() {
                                                 pkt, 3);
             }
             if (emit_repeated_effects_for_owner_state(0, 1, 1)) {
-                BURST(815, 50, 5.0, 2);
+                BURST(KomachiObjectJibakurei, 50, 5.0, 2);
                 RETIRE();
             }
             if (spawn_burst_if_ordered()) RETIRE();
             velocity_y += D(0.05f);
             if (attack_state.collision_result != 0 || sequence_time >= 30) {
-                BURST(815, 50, 5.0, 2);
+                BURST(KomachiObjectJibakurei, 50, 5.0, 2);
                 RETIRE();
             }
             STEP();
@@ -661,7 +661,7 @@ void KomachiObject::update_action() {
         switch (sequence_index) {
         case 0:
             if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
-                BURST(825, 50, 5.0, 1);
+                BURST(KomachiObjectLazyFuyuureiB, 50, 5.0, 1);
                 RETIRE();
             }
             if (spawn_burst_if_ordered()) RETIRE();
@@ -671,7 +671,7 @@ void KomachiObject::update_action() {
                 attack_state.collision_result = 0;
             }
             if (attack_state.collision_result != 0) {
-                BURST_AND_VEL(825, 50, 5.0, 1);
+                BURST_AND_VEL(KomachiObjectLazyFuyuureiB, 50, 5.0, 1);
                 RETIRE();
             }
             break;
@@ -753,11 +753,11 @@ void KomachiObject::update_action() {
                 ((owner_character->current_action == KomachiSkillLonelyJibakurei ||
                   owner_character->current_action == KomachiSkillLonelyJibakurei + SkillStrong) &&
                  owner_character->sequence_index == 0 && owner_character->frame_index == 0)) {
-                BURST_AND_VEL(827, 50, 5.0, 1);
+                BURST_AND_VEL(KomachiObjectLonelyJibakureiB, 50, 5.0, 1);
                 RETIRE();
             }
             if (attack_state.opponent->attack_state.health <= 0 || owner_character->attack_state.health <= 0) {
-                BURST(827, 50, 5.0, 1);
+                BURST(KomachiObjectLonelyJibakureiB, 50, 5.0, 1);
                 RETIRE();
             }
             STEP();
@@ -795,7 +795,7 @@ void KomachiObject::update_action() {
             count_projectile_graze(0);
             count_recoverable_clash(2);
             if (attack_state.collision_result != 0) {
-                BURST_AND_VEL(852, 50, 5.0, 1);
+                BURST_AND_VEL(KomachiObjectWanderingFuyuurei, 50, 5.0, 1);
                 RETIRE();
             }
             break;
@@ -1040,11 +1040,11 @@ void KomachiObject::update_action() {
                 if (velocity_y > 6.0f) velocity_y = 6.0f;
             }
             if (sequence_time >= 900) {
-                BURST_AND_VEL(855, 50, 5.0, 1);
+                BURST_AND_VEL(KomachiObjectGrudgeJibakurei, 50, 5.0, 1);
                 RETIRE();
             }
             if (attack_state.opponent->attack_state.health <= 0 || owner_character->attack_state.health <= 0) {
-                BURST(855, 50, 5.0, 1);
+                BURST(KomachiObjectGrudgeJibakurei, 50, 5.0, 1);
                 RETIRE();
             }
             STEP();

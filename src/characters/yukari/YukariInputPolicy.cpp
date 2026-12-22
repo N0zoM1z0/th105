@@ -177,7 +177,7 @@ void Yukari::dispatch_input()
         if (SURFACE) {
             if (current_action == FighterGroundDashForward && input_vertical == 0 && FORWARD &&
                 window <= lookup_command_gate_value(FighterDashAttackA))
-                ACTION_KEEP(305);
+                ACTION_KEEP(FighterDashAttackA);
             if (PERMITTED) {
                 if (DOWN && FORWARD && window <= lookup_command_gate_value(FighterAttack3A)) ACTION(FighterAttack3A);
                 if (DOWN && (window <= lookup_command_gate_value(FighterAttack2A) ||

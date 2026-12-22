@@ -214,7 +214,7 @@ void SakuyaObject::update_action()
   if (sequence_index <= 2 && frame_timer == 0 && frame_index == 2) {
       replace_secondary_animation(994, 4.0f, 10, 2, 2);
       float payload[3] = {spawn_params[0], 0, 3};
-      PARENTED(802, -1, 3);
+      PARENTED(SakuyaObjectShot2C, -1, 3);
   }
   return;
  case SakuyaObjectShotCB:
@@ -869,7 +869,7 @@ void SakuyaObject::update_action()
    if (frame_timer == 0 && frame_index == 2) {
        replace_secondary_animation(994, 4.0f, 10, 2, 2);
        float payload[3] = {spawn_params[0], 0, 3};
-       PARENTED(817, -1, 3);
+       PARENTED(SakuyaObjectRikenNoKen, -1, 3);
    }
    if(frame_index<3){
        if (CONTACT2468) {
@@ -927,7 +927,7 @@ void SakuyaObject::update_action()
      ignores_time_stop = 0;
      replace_secondary_animation(994, 4.0f, 10, 2, 2);
      float payload[3] = {spawn_params[0], 0, 1};
-     PARENTED(818, -1, 3);
+     PARENTED(SakuyaObjectPerfectMaidA, -1, 3);
      return;
     }
     set_velocity_polar(spawn_params[0], 0);

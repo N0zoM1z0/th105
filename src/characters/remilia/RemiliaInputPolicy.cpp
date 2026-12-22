@@ -114,7 +114,7 @@ void Remilia::dispatch_input()
                         START_SKILL_RESET(FighterSkillActionFirst + 11, skill_cancel_blocked_0);
                     if (skill_levels[4] >= 1 &&
                         SKILL_ALLOWED(RemiliaSkillVampireClaw, skill_cancel_blocked_0))
-                        START_SKILL_RESET(505, skill_cancel_blocked_0);
+                        START_SKILL_RESET(RemiliaSkillVampireClaw, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(RemiliaSkillDemonLordWalk + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(RemiliaSkillDemonLordWalk + SkillStrong, skill_cancel_blocked_0);
                 }
@@ -124,7 +124,7 @@ void Remilia::dispatch_input()
                         START_SKILL_RESET(FighterSkillActionFirst + 10, skill_cancel_blocked_0);
                     if (skill_levels[4] >= 1 &&
                         SKILL_ALLOWED(RemiliaSkillVampireClaw, skill_cancel_blocked_0))
-                        START_SKILL_RESET(505, skill_cancel_blocked_0);
+                        START_SKILL_RESET(RemiliaSkillVampireClaw, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(RemiliaSkillDemonLordWalk, skill_cancel_blocked_0))
                         START_SKILL(RemiliaSkillDemonLordWalk, skill_cancel_blocked_0);
                 }
