@@ -64,7 +64,7 @@ __forceinline void SakuyaObject::advance_orbit()
 
 namespace th105 {
 
-static __forceinline void spawn_805_child(
+static __forceinline void spawn_close_up_magic_child(
     SakuyaObject &object, const float (&parameters)[3])
 {
  object.owner_character->spawn_owned_object_via_manager(
@@ -72,7 +72,7 @@ static __forceinline void spawn_805_child(
      -1, parameters, 3);
 }
 
-static __forceinline void spawn_853_child(
+static __forceinline void spawn_night_mist_murderer_child(
     SakuyaObject &object, const float (&parameters)[4])
 {
  object.spawn_unparented_related_object(SakuyaObjectNightMistMurderer, object.position_x, object.position_y,
@@ -258,7 +258,7 @@ void SakuyaObject::update_action()
      color_alpha -= 20;
     }
    }
-   goto step803;
+   goto step_shot_cb;
   case 2:
       if (!parent_object)
           RETIRE();
@@ -271,7 +271,7 @@ void SakuyaObject::update_action()
               goto retire_inline;
           color_alpha -= 20;
       }
-   goto step803;
+   goto step_shot_cb;
   case 3:case 4:
    if(frame_index==0 && emit_repeated_effects_for_owner_state(0,0,3))RETIRE();
    if(frame_timer==0 && frame_index==0)replace_secondary_animation(994,4.0f,10,2,2);
@@ -318,10 +318,10 @@ void SakuyaObject::update_action()
      color_alpha -= 20;
     }
    }
-   goto step803;
-  default:goto step803;
+   goto step_shot_cb;
+  default:goto step_shot_cb;
   }
- step803:
+ step_shot_cb:
   STEP();
   if (advance_frame_and_dispatch()) {
   retire_inline:
@@ -434,7 +434,7 @@ void SakuyaObject::update_action()
    if (owner_character->current_action != SakuyaSkillMagicStarSword) select_sequence(2);
 
    float payload[3] = {spawn_params[0], 0, 3};
-   spawn_805_child(*this, payload);
+   spawn_close_up_magic_child(*this, payload);
   }
 
   if (sequence_index == 1) {
@@ -444,7 +444,7 @@ void SakuyaObject::update_action()
    position_y += velocity_y;
 
    float payload[3] = {spawn_params[0], 0, 3};
-   spawn_805_child(*this, payload);
+   spawn_close_up_magic_child(*this, payload);
    if (attack_state.collision_result == th105::CollisionGrazed) {
     ++attack_state.remaining_hits;
     attack_state.collision_result = 0;
@@ -1103,14 +1103,14 @@ void SakuyaObject::update_action()
     float child_index = 0;
     do {
      child_parameters[0] = (spawn_params[0] + 15.0) - child_index * 15.0;
-     spawn_853_child(*this, child_parameters);
+     spawn_night_mist_murderer_child(*this, child_parameters);
      child_index += 1.0;
     } while (child_index < 3.0f);
 
     child_parameters[2] = 6;
-    spawn_853_child(*this, child_parameters);
+    spawn_night_mist_murderer_child(*this, child_parameters);
     child_parameters[2] = 7;
-    spawn_853_child(*this, child_parameters);
+    spawn_night_mist_murderer_child(*this, child_parameters);
    }
   }
   if (sequence_index == 1) {

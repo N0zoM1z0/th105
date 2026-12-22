@@ -68,36 +68,36 @@ void Youmu::update_action()
     float second_ray;
     float second_sweep;
     double next_y;
-    float object856_params[3];
-    float object821_params[3];
-    float second_object821_params[3];
+    float ouka_sen_sen_params[3];
+    float keigan_ken_params[3];
+    float second_keigan_ken_params[3];
     float second_single_param;
     float single_param;
-    float object815_params[3];
-    float second_object815_params[3];
-    float object811_params[3];
-    float object848_params[3];
-    float second_object848_params[3];
-    float second_object811_params[3];
-    float object857_params[3];
-    float third_object848_params[3];
-    float object901_params[3];
-    float second_object901_params[3];
-    float object902_params[3];
-    float object850_params[3];
-    float second_object902_params[3];
-    float fourth_object848_params[3];
-    float third_object821_params[3];
-    float object851_params[3];
-    float third_object811_params[3];
-    float object820_params[3];
-    float object817_params[4];
-    float second_object817_params[4];
-    float object800_params[5];
-    float second_object800_params[5];
-    float third_object800_params[5];
-    float fourth_object800_params[5];
-    float fifth_object800_params[5];
+    float kekka_fuza_zan_params[3];
+    float second_kekka_fuza_zan_params[3];
+    float gengetsu_zan_params[3];
+    float melee_params[3];
+    float second_melee_params[3];
+    float second_gengetsu_zan_params[3];
+    float joubutsu_tokudatsu_zan_params[3];
+    float third_melee_params[3];
+    float hansha_gekai_zan_b_params[3];
+    float second_hansha_gekai_zan_b_params[3];
+    float story_soumoku_joubutsu_zan_params[3];
+    float gensei_zan_params[3];
+    float second_story_soumoku_joubutsu_zan_params[3];
+    float fourth_melee_params[3];
+    float third_keigan_ken_params[3];
+    float meisou_zan_params[3];
+    float third_gengetsu_zan_params[3];
+    float unlisted_skill_params[3];
+    float shinshou_zan_params[4];
+    float second_shinshou_zan_params[4];
+    float shot_b_params[5];
+    float second_shot_b_params[5];
+    float third_shot_b_params[5];
+    float fourth_shot_b_params[5];
+    float fifth_shot_b_params[5];
 
     default_center_x = 0;
     default_center_y = 90;
@@ -281,7 +281,7 @@ void Youmu::update_action()
             }
         }
         if ( !advance_frame_and_dispatch() )
-            goto action197_frame_events;
+            goto get_up_forward_frame_events;
         if ( fighter_category == FighterCategoryStoryOpponent )
         {
             set_action(FighterStoryIdle);
@@ -292,7 +292,7 @@ void Youmu::update_action()
         set_action(FighterStand);
         if ( input_vertical > 0 )
             set_action(FighterCrouchDown);
-    action197_frame_events:
+    get_up_forward_frame_events:
         if ( sequence_index == 3 && frame_index == 2 && !frame_timer )
         {
             if ( position_x > attack_state.opponent->position_x )
@@ -326,7 +326,7 @@ void Youmu::update_action()
             }
         }
         if ( !advance_frame_and_dispatch() )
-            goto action198_frame_events;
+            goto get_up_back_frame_events;
         if ( fighter_category == FighterCategoryStoryOpponent )
         {
             set_action(FighterStoryIdle);
@@ -339,7 +339,7 @@ void Youmu::update_action()
             set_action(FighterStand);
             if ( input_vertical > 0 )
                 set_action(FighterCrouchDown);
-        action198_frame_events:
+        get_up_back_frame_events:
             if ( sequence_index == 3 && frame_index == 2 && !frame_timer )
             {
                 if ( position_x > attack_state.opponent->position_x )
@@ -358,7 +358,7 @@ void Youmu::update_action()
     case FighterGetUp:
         resolve_stage_surface_landing_transition();
         if ( !advance_frame_and_dispatch() )
-            goto action199_frame_events;
+            goto get_up_frame_events;
         if ( fighter_category == FighterCategoryStoryOpponent )
         {
             set_action(FighterStoryIdle);
@@ -370,7 +370,7 @@ void Youmu::update_action()
             set_action(FighterStand);
             if ( input_vertical > 0 )
                 set_action(FighterCrouchDown);
-        action199_frame_events:
+        get_up_frame_events:
             if ( !sequence_index && frame_index == 6 && !frame_timer )
             {
                 if ( position_x > attack_state.opponent->position_x )
@@ -386,7 +386,7 @@ void Youmu::update_action()
         configure_render_history(3, 4, 16776960);
         advance_frame_and_dispatch();
         if ( sequence_index != 1 )
-            goto action200_dash_events;
+            goto guard_or_recovery_end_dash_events;
         if ( !(sequence_time % 5) )
         {
             emit_effect(
@@ -410,7 +410,7 @@ void Youmu::update_action()
             set_action(FighterGroundDashForwardBrake);
             return;
         }
-    action200_dash_events:
+    guard_or_recovery_end_dash_events:
         if ( sequence_entry(1) )
         {
             velocity_x = 15.0;
@@ -1149,15 +1149,15 @@ void Youmu::update_action()
             if ( !frame_timer && frame_index == 5 )
             {
                 dispatch_indexed_event_member(SystemSoundSwingHeavy);
-                third_object848_params[0] = 0.0;
-                third_object848_params[1] = 0.0;
-                third_object848_params[2] = 0.0;
+                third_melee_params[0] = 0.0;
+                third_melee_params[1] = 0.0;
+                third_melee_params[2] = 0.0;
                 spawn_owned_object_via_manager(YoumuObjectMelee,
                     position_x,
                     position_y,
                     facing,
                     1,
-                    third_object848_params,
+                    third_melee_params,
                     3);
             }
             if ( frame_index >= 5 )
@@ -1174,15 +1174,15 @@ void Youmu::update_action()
             velocity_x = 30.0;
             carry_dash_momentum = 0;
             dispatch_indexed_event_member(SystemSoundSwingHeavy);
-            object848_params[0] = 0.0;
-            object848_params[1] = 0.0;
-            object848_params[2] = 0.0;
+            melee_params[0] = 0.0;
+            melee_params[1] = 0.0;
+            melee_params[2] = 0.0;
             spawn_owned_object_via_manager(YoumuObjectMelee,
                 position_x,
                 position_y,
                 facing,
                 1,
-                object848_params,
+                melee_params,
                 3);
         }
         if ( frame_index >= 2 )
@@ -1254,15 +1254,15 @@ void Youmu::update_action()
             if ( !frame_timer && frame_index == 6 )
             {
                 dispatch_indexed_event_member(SystemSoundSwingHeavy);
-                fourth_object848_params[0] = 0.0;
-                fourth_object848_params[1] = 0.0;
-                fourth_object848_params[2] = 1.0;
+                fourth_melee_params[0] = 0.0;
+                fourth_melee_params[1] = 0.0;
+                fourth_melee_params[2] = 1.0;
                 spawn_owned_object_via_manager(YoumuObjectMelee,
                     position_x,
                     position_y,
                     facing,
                     1,
-                    fourth_object848_params,
+                    fourth_melee_params,
                     3);
             }
             if ( frame_index >= 5 )
@@ -1282,15 +1282,15 @@ void Youmu::update_action()
         }
         if ( !frame_timer && frame_index == 2 )
         {
-            second_object848_params[0] = 0.0;
-            second_object848_params[1] = 0.0;
-            second_object848_params[2] = 1.0;
+            second_melee_params[0] = 0.0;
+            second_melee_params[1] = 0.0;
+            second_melee_params[2] = 1.0;
             spawn_owned_object_via_manager(YoumuObjectMelee,
                 position_x,
                 position_y,
                 facing,
                 1,
-                second_object848_params,
+                second_melee_params,
                 3);
         }
         if ( frame_index >= 2 )
@@ -1324,12 +1324,12 @@ void Youmu::update_action()
             }
         }
         if ( sequence_index )
-            goto action305_decelerate;
+            goto dash_attack_a_decelerate;
         if ( !frame_timer && frame_index == 3 )
             dispatch_indexed_event_member(SystemSoundSwingMedium);
         if ( frame_index < 4 )
         {
-        action305_decelerate:
+        dash_attack_a_decelerate:
             ;
         }
         else
@@ -1644,7 +1644,7 @@ void Youmu::update_action()
         if ( advance_frame_and_dispatch() )
             set_action(FighterStand);
         if ( sequence_time )
-            goto action400_fire;
+            goto shot_b_fire;
         if ( frame_timer )
             return;
         if ( !frame_index && sequence_index == 1 )
@@ -1652,18 +1652,18 @@ void Youmu::update_action()
             set_action(FighterStand);
             return;
         }
-    action400_fire:
+    shot_b_fire:
         if ( !frame_timer && frame_index == 3 )
         {
             consume_spirit(200, 45);
             charge_card_gauge(50);
-            fourth_object800_params[0] = 35.0;
-            fourth_object800_params[1] = 40.0;
-            fourth_object800_params[2] = 0.0;
-            fourth_object800_params[3] = 5.0;
-            fourth_object800_params[4] = 0.0;
+            fourth_shot_b_params[0] = 35.0;
+            fourth_shot_b_params[1] = 40.0;
+            fourth_shot_b_params[2] = 0.0;
+            fourth_shot_b_params[3] = 5.0;
+            fourth_shot_b_params[4] = 0.0;
             spawn_owned_object_via_manager(YoumuObjectShotB, (position_x - 80 * facing),
-                                           position_y + 210.0, facing, 1, fourth_object800_params,
+                                           position_y + 210.0, facing, 1, fourth_shot_b_params,
                                            5);
         }
         return;
@@ -1674,7 +1674,7 @@ void Youmu::update_action()
         if ( advance_frame_and_dispatch() )
             set_action(FighterStand);
         if ( sequence_time )
-            goto action401_fire;
+            goto shot_6b_fire;
         if ( frame_timer )
             return;
         if ( !frame_index && sequence_index == 1 )
@@ -1682,18 +1682,18 @@ void Youmu::update_action()
             set_action(FighterStand);
             return;
         }
-    action401_fire:
+    shot_6b_fire:
         if ( !frame_timer && frame_index == 4 )
         {
             consume_spirit(200, 45);
             charge_card_gauge(50);
-            object800_params[0] = -35.0;
-            object800_params[1] = 40.0;
-            object800_params[2] = 0.0;
-            object800_params[3] = 5.0;
-            object800_params[4] = 0.0;
+            shot_b_params[0] = -35.0;
+            shot_b_params[1] = 40.0;
+            shot_b_params[2] = 0.0;
+            shot_b_params[3] = 5.0;
+            shot_b_params[4] = 0.0;
             spawn_owned_object_via_manager(YoumuObjectShotB, (position_x - 150 * facing),
-                                           position_y + 25.0, facing, 1, object800_params, 5);
+                                           position_y + 25.0, facing, 1, shot_b_params, 5);
         }
         return;
     case FighterShot2B:
@@ -1703,7 +1703,7 @@ void Youmu::update_action()
         if ( advance_frame_and_dispatch() )
             set_action(FighterCrouch);
         if ( sequence_time )
-            goto action402_fire;
+            goto shot_2b_fire;
         if ( frame_timer )
             return;
         if ( !frame_index && sequence_index == 1 )
@@ -1711,18 +1711,18 @@ void Youmu::update_action()
             set_action(FighterStand);
             return;
         }
-    action402_fire:
+    shot_2b_fire:
         if ( !frame_timer && frame_index == 4 )
         {
             consume_spirit(200, 45);
             charge_card_gauge(50);
-            second_object800_params[0] = -120.0;
-            second_object800_params[1] = 30.0;
-            second_object800_params[2] = 0.0;
-            second_object800_params[3] = 5.0;
-            second_object800_params[4] = -25.0;
+            second_shot_b_params[0] = -120.0;
+            second_shot_b_params[1] = 30.0;
+            second_shot_b_params[2] = 0.0;
+            second_shot_b_params[3] = 5.0;
+            second_shot_b_params[4] = -25.0;
             spawn_owned_object_via_manager(YoumuObjectShotB, position_x + 170 * facing,
-                                           position_y + 25.0, facing, 1, second_object800_params,
+                                           position_y + 25.0, facing, 1, second_shot_b_params,
                                            5);
         }
         return;
@@ -1754,13 +1754,13 @@ void Youmu::update_action()
         {
             consume_spirit(200, 45);
             charge_card_gauge(50);
-            third_object800_params[0] = 70.0;
-            third_object800_params[1] = 30.0;
-            third_object800_params[2] = 0.0;
-            third_object800_params[3] = 5.0;
-            third_object800_params[4] = 10.0;
+            third_shot_b_params[0] = 70.0;
+            third_shot_b_params[1] = 30.0;
+            third_shot_b_params[2] = 0.0;
+            third_shot_b_params[3] = 5.0;
+            third_shot_b_params[4] = 10.0;
             spawn_owned_object_via_manager(YoumuObjectShotB, (position_x - 45 * facing),
-                                           position_y + 225.0, facing, 1, third_object800_params,
+                                           position_y + 225.0, facing, 1, third_shot_b_params,
                                            5);
         }
         return;
@@ -1794,13 +1794,13 @@ void Youmu::update_action()
         {
             consume_spirit(200, 45);
             charge_card_gauge(50);
-            fifth_object800_params[0] = 70.0;
-            fifth_object800_params[1] = 30.0;
-            fifth_object800_params[2] = 0.0;
-            fifth_object800_params[3] = 5.0;
-            fifth_object800_params[4] = 60.0;
+            fifth_shot_b_params[0] = 70.0;
+            fifth_shot_b_params[1] = 30.0;
+            fifth_shot_b_params[2] = 0.0;
+            fifth_shot_b_params[3] = 5.0;
+            fifth_shot_b_params[4] = 60.0;
             spawn_owned_object_via_manager(YoumuObjectShotB, (position_x - 45 * facing),
-                                           position_y + 225.0, facing, 1, fifth_object800_params,
+                                           position_y + 225.0, facing, 1, fifth_shot_b_params,
                                            5);
         }
         return;
@@ -2054,12 +2054,12 @@ void Youmu::update_action()
             set_action(FighterStand);
         if ( frame_timer || frame_index != 6 )
             return;
-        object815_params[0] = 15.0;
-        object815_params[1] = 0.0;
-        object815_params[2] = 0.0;
+        kekka_fuza_zan_params[0] = 15.0;
+        kekka_fuza_zan_params[1] = 0.0;
+        kekka_fuza_zan_params[2] = 0.0;
         if ( skill_levels[4] >= 2 )
-            object815_params[2] = 3.0;
-        spawn_owned_object_via_manager(YoumuObjectKekkaFuzaZan, position_x + 80 * facing, position_y, facing, 1, object815_params, 3);
+            kekka_fuza_zan_params[2] = 3.0;
+        spawn_owned_object_via_manager(YoumuObjectKekkaFuzaZan, position_x + 80 * facing, position_y, facing, 1, kekka_fuza_zan_params, 3);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(7);
         emit_effect(CommonEffectSmokeB,
@@ -2077,13 +2077,13 @@ void Youmu::update_action()
             set_action(FighterStand);
         if ( frame_timer || frame_index != 6 )
             return;
-        second_object815_params[0] = 25.0;
-        second_object815_params[1] = 0.0;
-        second_object815_params[2] = 0.0;
+        second_kekka_fuza_zan_params[0] = 25.0;
+        second_kekka_fuza_zan_params[1] = 0.0;
+        second_kekka_fuza_zan_params[2] = 0.0;
         if ( skill_levels[4] >= 2 )
-            second_object815_params[2] = 3.0;
+            second_kekka_fuza_zan_params[2] = 3.0;
         spawn_owned_object_via_manager(YoumuObjectKekkaFuzaZan, position_x + 80 * facing,
-                                       position_y, facing, 1, second_object815_params, 3);
+                                       position_y, facing, 1, second_kekka_fuza_zan_params, 3);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(7);
         emit_effect(CommonEffectSmokeB,
@@ -2105,11 +2105,11 @@ void Youmu::update_action()
             if ( work_short_0 % 4 == 0 )
             {
                 dispatch_character_wave_handle(0xDu);
-                object820_params[0] = 0.0;
-                object820_params[1] = work_short_0 + 30.0;
-                object820_params[2] = 0.0;
+                unlisted_skill_params[0] = 0.0;
+                unlisted_skill_params[1] = work_short_0 + 30.0;
+                unlisted_skill_params[2] = 0.0;
                 spawn_owned_object_via_manager(YoumuObjectUnlistedSkill, position_x + 170 * facing,
-                                               position_y + 74.0, facing, 1, object820_params, 2);
+                                               position_y + 74.0, facing, 1, unlisted_skill_params, 2);
             }
             ++work_short_0;
         }
@@ -2149,15 +2149,15 @@ void Youmu::update_action()
             set_action(FighterStand);
         if ( !sequence_index && !frame_timer && frame_index == 3 )
         {
-            second_object811_params[0] = 0.0;
-            second_object811_params[1] = 0.0;
-            second_object811_params[2] = 0.0;
+            second_gengetsu_zan_params[0] = 0.0;
+            second_gengetsu_zan_params[1] = 0.0;
+            second_gengetsu_zan_params[2] = 0.0;
             spawn_owned_object_via_manager(YoumuObjectGengetsuZan,
                 position_x,
                 position_y,
                 facing,
                 1,
-                second_object811_params,
+                second_gengetsu_zan_params,
                 3);
         }
         if ( sequence_entry(1) )
@@ -2184,14 +2184,14 @@ void Youmu::update_action()
         if ( !input_b )
             work_flag_0 = 0;
         if ( sequence_time || frame_timer || frame_index )
-            goto action521_slow_down;
+            goto gengetsu_zan_strong_slow_down;
         if ( !sequence_index )
         {
             consume_spirit(200, 120);
             charge_card_gauge(50);
             velocity_x = 15.0;
             emit_effect(CommonEffectSmokeA, position_x + 200 * facing, position_y, facing, -1);
-        action521_slow_down:
+        gengetsu_zan_strong_slow_down:
             if ( !sequence_index )
             {
                 velocity_x = velocity_x - 0.75;
@@ -2200,7 +2200,7 @@ void Youmu::update_action()
             }
         }
         if ( sequence_index != 1 && sequence_index != 2 )
-            goto action521_frame_events;
+            goto gengetsu_zan_strong_frame_events;
         velocity_x = velocity_x - 0.4000000059604645;
         if ( velocity_x < 0.0 )
             velocity_x = 0.0;
@@ -2213,7 +2213,7 @@ void Youmu::update_action()
         }
         else
         {
-        action521_frame_events:
+        gengetsu_zan_strong_frame_events:
             if ( advance_frame_and_dispatch() )
                 set_action(FighterStand);
             if ( !sequence_index && !frame_timer )
@@ -2221,28 +2221,28 @@ void Youmu::update_action()
                 if ( frame_index == 3 )
                 {
                     dispatch_character_wave_handle(4u);
-                    third_object811_params[0] = 0.0;
-                    third_object811_params[1] = 0.0;
-                    third_object811_params[2] = 1.0;
+                    third_gengetsu_zan_params[0] = 0.0;
+                    third_gengetsu_zan_params[1] = 0.0;
+                    third_gengetsu_zan_params[2] = 1.0;
                     spawn_owned_object_via_manager(YoumuObjectGengetsuZan,
                         position_x,
                         position_y,
                         facing,
                         1,
-                        third_object811_params,
+                        third_gengetsu_zan_params,
                         3);
                 }
                 if ( !frame_timer && frame_index == 14 )
                 {
-                    object811_params[0] = 0.0;
-                    object811_params[1] = 0.0;
-                    object811_params[2] = 0.0;
+                    gengetsu_zan_params[0] = 0.0;
+                    gengetsu_zan_params[1] = 0.0;
+                    gengetsu_zan_params[2] = 0.0;
                     spawn_owned_object_via_manager(YoumuObjectGengetsuZan,
                         position_x,
                         position_y,
                         facing,
                         1,
-                        object811_params,
+                        gengetsu_zan_params,
                         3);
                 }
             }
@@ -2493,7 +2493,7 @@ void Youmu::update_action()
         if ( advance_frame_and_dispatch() )
             set_action(FighterStand);
         if ( sequence_time )
-            goto action529_frame_events;
+            goto fushi_ori_muken_plus4_frame_events;
         if ( !frame_timer && !frame_index && sequence_index == 1 )
         {
             velocity_x = 25.0;
@@ -2502,7 +2502,7 @@ void Youmu::update_action()
             dispatch_indexed_event_member(SystemSoundSwingHeavy);
         }
         if ( sequence_time )
-            goto action529_frame_events;
+            goto fushi_ori_muken_plus4_frame_events;
         if ( !frame_timer )
         {
             if ( !frame_index && sequence_index == 2 )
@@ -2510,7 +2510,7 @@ void Youmu::update_action()
                 set_action(FighterFall);
                 return;
             }
-        action529_frame_events:
+        fushi_ori_muken_plus4_frame_events:
             if ( !frame_timer && frame_index == 4 )
                 dispatch_indexed_event_member(SystemSoundSwingMedium);
         }
@@ -2556,12 +2556,12 @@ void Youmu::update_action()
                     }
                     if ( !frame_timer && frame_index == 12 )
                     {
-                        third_object821_params[0] = 60.0;
-                        third_object821_params[1] = 0.0;
-                        third_object821_params[2] = 0.0;
+                        third_keigan_ken_params[0] = 60.0;
+                        third_keigan_ken_params[1] = 0.0;
+                        third_keigan_ken_params[2] = 0.0;
                         spawn_owned_object_via_manager(YoumuObjectKeiganKen, position_x + 150 * facing,
                                                        position_y + 115.0, facing, 1,
-                                                       third_object821_params, 3);
+                                                       third_keigan_ken_params, 3);
                     }
                 }
             }
@@ -2575,9 +2575,9 @@ void Youmu::update_action()
         }
     case YoumuSkillShoujiRutenZan: {
             float params[3];
-            float second_object812_params[3];
-            float object812_params[3];
-            float third_object812_params[3];
+            float second_shouji_ruten_zan_params[3];
+            float shouji_ruten_zan_params[3];
+            float third_shouji_ruten_zan_params[3];
             if (sequence_index == 0 || sequence_index == 1 ||
                 (sequence_index == 2 && frame_index <= 2) || sequence_index == 4)
             resolve_stage_surface_landing_transition();
@@ -2605,8 +2605,8 @@ void Youmu::update_action()
                 if (frame_index >= 3) velocity_x -= 1.0;
                 if (velocity_x < 0.0f) velocity_x = 0.0f;
                 if (!frame_timer && frame_index == 3) {
-                    object812_params[0] = 0.0f; object812_params[1] = 0.0f; object812_params[2] = 1.0f;
-                    spawn_owned_object_via_manager(YoumuObjectShoujiRutenZan, position_x, position_y, facing, 1, object812_params, 3);
+                    shouji_ruten_zan_params[0] = 0.0f; shouji_ruten_zan_params[1] = 0.0f; shouji_ruten_zan_params[2] = 1.0f;
+                    spawn_owned_object_via_manager(YoumuObjectShoujiRutenZan, position_x, position_y, facing, 1, shouji_ruten_zan_params, 3);
                     velocity_x = 12.5f;
                     emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
                     charge_card_gauge(25);
@@ -2629,10 +2629,10 @@ void Youmu::update_action()
                     if (!frame_timer && frame_index == 7) {
                         dispatch_character_wave_handle(6);
                         charge_card_gauge(25);
-                        second_object812_params[0] = 0.0f; second_object812_params[1] = 0.0f; second_object812_params[2] = 2.0f;
+                        second_shouji_ruten_zan_params[0] = 0.0f; second_shouji_ruten_zan_params[1] = 0.0f; second_shouji_ruten_zan_params[2] = 2.0f;
                         spawn_owned_object_via_manager(YoumuObjectShoujiRutenZan, position_x,
                                                        position_y, facing, 1,
-                                                       second_object812_params, 3);
+                                                       second_shouji_ruten_zan_params, 3);
                     }
                 }
             }
@@ -2653,10 +2653,10 @@ void Youmu::update_action()
                     if (!frame_timer && frame_index == 7) {
                         dispatch_character_wave_handle(6);
                         charge_card_gauge(25);
-                        third_object812_params[0] = 0.0f; third_object812_params[1] = 0.0f; third_object812_params[2] = 2.0f;
+                        third_shouji_ruten_zan_params[0] = 0.0f; third_shouji_ruten_zan_params[1] = 0.0f; third_shouji_ruten_zan_params[2] = 2.0f;
                         spawn_owned_object_via_manager(YoumuObjectShoujiRutenZan, position_x,
                                                        position_y, facing, 1,
-                                                       third_object812_params, 3);
+                                                       third_shouji_ruten_zan_params, 3);
                     }
                 }
             }
@@ -2694,16 +2694,16 @@ void Youmu::update_action()
                     charge_card_gauge(50);
                     velocity_x = 30.0;
                     dispatch_character_wave_handle(9u);
-                    object817_params[0] = 0.0;
-                    object817_params[1] = 0.0;
-                    object817_params[2] = 0.0;
-                    object817_params[3] = 1.0;
+                    shinshou_zan_params[0] = 0.0;
+                    shinshou_zan_params[1] = 0.0;
+                    shinshou_zan_params[2] = 0.0;
+                    shinshou_zan_params[3] = 1.0;
                     spawn_owned_object_via_manager(YoumuObjectShinshouZan,
                         position_x,
                         position_y,
                         facing,
                         1,
-                        object817_params,
+                        shinshou_zan_params,
                         4);
                 }
                 if ( !frame_timer && frame_index == 7 )
@@ -2752,16 +2752,16 @@ void Youmu::update_action()
                     charge_card_gauge(50);
                     velocity_x = 30.0;
                     dispatch_character_wave_handle(9u);
-                    second_object817_params[0] = 0.0;
-                    second_object817_params[1] = 0.0;
-                    second_object817_params[2] = 0.0;
-                    second_object817_params[3] = 1.5;
+                    second_shinshou_zan_params[0] = 0.0;
+                    second_shinshou_zan_params[1] = 0.0;
+                    second_shinshou_zan_params[2] = 0.0;
+                    second_shinshou_zan_params[3] = 1.5;
                     spawn_owned_object_via_manager(YoumuObjectShinshouZan,
                         position_x,
                         position_y,
                         facing,
                         1,
-                        second_object817_params,
+                        second_shinshou_zan_params,
                         4);
                 }
                 if ( !frame_timer && frame_index == 7 )
@@ -2828,25 +2828,25 @@ void Youmu::update_action()
             resolve_stage_surface_landing_transition();
         publish_texture_state(3, 2);
         if ( work_short_0 )
-            goto action600_frame_events;
+            goto spell_gensei_zan_frame_events;
         if ( attack_state.collision_result == th105::CollisionHitConfirm )
         {
             work_short_0 = 1;
-            object850_params[0] = 0.0;
-            object850_params[1] = 0.0;
-            object850_params[2] = 0.0;
+            gensei_zan_params[0] = 0.0;
+            gensei_zan_params[1] = 0.0;
+            gensei_zan_params[2] = 0.0;
             spawn_owned_object_via_manager(YoumuObjectGenseiZan,
                 position_x,
                 (position_y + 100.0),
                 facing,
                 1,
-                object850_params,
+                gensei_zan_params,
                 3);
             dispatch_character_wave_handle(0x33u);
         }
         if ( work_short_0 || !attack_state.collision_result )
         {
-        action600_frame_events:
+        spell_gensei_zan_frame_events:
             if ( advance_frame_and_dispatch() )
                 set_action(FighterStand);
             if ( !sequence_index )
@@ -2938,15 +2938,15 @@ void Youmu::update_action()
             {
                 if ( frame_index == 3 )
                 {
-                    object851_params[0] = 0.0;
-                    object851_params[1] = 0.0;
-                    object851_params[2] = 0.0;
+                    meisou_zan_params[0] = 0.0;
+                    meisou_zan_params[1] = 0.0;
+                    meisou_zan_params[2] = 0.0;
                     spawn_owned_object_via_manager(YoumuObjectMeisouZan,
                         position_x,
                         position_y,
                         facing,
                         1,
-                        object851_params,
+                        meisou_zan_params,
                         3);
                 }
                 if ( !frame_timer )
@@ -2959,23 +2959,23 @@ void Youmu::update_action()
                         do
                         {
                             // Target adds 22.5 to index*45 before adding the unsigned random roll.
-                            object821_params[0] = (float)(unsigned int)selector_random_roll(0x12u) + (ray * 45.0 + 22.5);
-                            object821_params[1] = 20.0;
-                            object821_params[2] = 2.0;
+                            keigan_ken_params[0] = (float)(unsigned int)selector_random_roll(0x12u) + (ray * 45.0 + 22.5);
+                            keigan_ken_params[1] = 20.0;
+                            keigan_ken_params[2] = 2.0;
                             // The target sends unordered angles to the outside path as well.
-                            if ( !(object821_params[0] >= 0.0 && object821_params[0] <= 180.0) )
+                            if ( !(keigan_ken_params[0] >= 0.0 && keigan_ken_params[0] <= 180.0) )
                             {
                                 spawn_owned_object_via_manager(YoumuObjectKeiganKen,
                                     (float)position_x + 175 * facing,
                                     position_y,
-                                    facing, -1, object821_params, 3);
+                                    facing, -1, keigan_ken_params, 3);
                             }
                             else
                             {
                                 spawn_owned_object_via_manager(YoumuObjectKeiganKen,
                                     (float)position_x + 150 * facing,
                                     position_y,
-                                    facing, 1, object821_params, 3);
+                                    facing, 1, keigan_ken_params, 3);
                             }
                             ray = ray + 1.0;
                         }
@@ -3072,8 +3072,8 @@ void Youmu::update_action()
         return;
     case YoumuSpellMiraiEigouZan: {
             float params[3];
-            float second_object812_params[3];
-            float object812_params[3];
+            float second_shouji_ruten_zan_params[3];
+            float shouji_ruten_zan_params[3];
             publish_texture_state(3, 2);
             if ( sequence_index == 5 || !sequence_index && ((current_frame = frame_index, current_frame <= 6) || current_frame >= 10) )
                 resolve_stage_surface_landing_transition();
@@ -3083,15 +3083,15 @@ void Youmu::update_action()
 
                 if ( attack_state.collision_result == th105::CollisionHitConfirm )
                 {
-                    second_object812_params[0] = 0.0;
-                    second_object812_params[1] = 0.0;
-                    second_object812_params[2] = 0.0;
+                    second_shouji_ruten_zan_params[0] = 0.0;
+                    second_shouji_ruten_zan_params[1] = 0.0;
+                    second_shouji_ruten_zan_params[2] = 0.0;
                     spawn_owned_object_via_manager(YoumuObjectMiraiEigouZan,
                         position_x,
                         (position_y + 100.0),
                         facing,
                         1,
-                        second_object812_params,
+                        second_shouji_ruten_zan_params,
                         3);
                     zero_velocity_acceleration();
                     next_sequence_block();
@@ -3238,15 +3238,15 @@ void Youmu::update_action()
                 }
                 if ( attack_state.collision_result == th105::CollisionHitConfirm )
                 {
-                    object812_params[0] = -90.0;
-                    object812_params[1] = 0.0;
-                    object812_params[2] = 0.0;
+                    shouji_ruten_zan_params[0] = -90.0;
+                    shouji_ruten_zan_params[1] = 0.0;
+                    shouji_ruten_zan_params[2] = 0.0;
                     spawn_owned_object_via_manager(YoumuObjectMiraiEigouZan,
                         position_x,
                         (position_y + 100.0),
                         facing,
                         1,
-                        object812_params,
+                        shouji_ruten_zan_params,
                         3);
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 0;
@@ -3265,7 +3265,7 @@ void Youmu::update_action()
             return;
         }
     case YoumuSpellMeishinJikouZan:
-        float second_object812_params[3];
+        float second_shouji_ruten_zan_params[3];
         resolve_stage_surface_landing_transition();
         publish_texture_state(3, 2);
         if ( attack_state.collision_result )
@@ -3292,15 +3292,15 @@ void Youmu::update_action()
             {
                 if ( frame_index == 3 )
                 {
-                    second_object812_params[0] = 0.0;
-                    second_object812_params[1] = 0.0;
-                    second_object812_params[2] = 0.0;
+                    second_shouji_ruten_zan_params[0] = 0.0;
+                    second_shouji_ruten_zan_params[1] = 0.0;
+                    second_shouji_ruten_zan_params[2] = 0.0;
                     spawn_owned_object_via_manager(YoumuObjectMeishinJikouZan,
                         position_x,
                         position_y,
                         facing,
                         1,
-                        second_object812_params,
+                        second_shouji_ruten_zan_params,
                         3);
                 }
                 if ( !frame_timer )
@@ -3313,18 +3313,18 @@ void Youmu::update_action()
                         do
                         {
                             // Target adds 22.5 to index*45 before adding the unsigned random roll.
-                            second_object821_params[0] = (float)(unsigned int)selector_random_roll(0x12u) + (second_ray * 45.0 + 22.5);
-                            second_object821_params[1] = 20.0;
-                            second_object821_params[2] = 2.0;
+                            second_keigan_ken_params[0] = (float)(unsigned int)selector_random_roll(0x12u) + (second_ray * 45.0 + 22.5);
+                            second_keigan_ken_params[1] = 20.0;
+                            second_keigan_ken_params[2] = 2.0;
                             // The target sends unordered angles to the outside path as well.
-                            if ( !(second_object821_params[0] >= 0.0 && second_object821_params[0] <= 180.0) )
+                            if ( !(second_keigan_ken_params[0] >= 0.0 && second_keigan_ken_params[0] <= 180.0) )
                             {
                                 spawn_owned_object_via_manager(YoumuObjectKeiganKen,
                                     position_x + 175 * facing,
                                     position_y,
                                     facing,
                                     -1,
-                                    second_object821_params,
+                                    second_keigan_ken_params,
                                     3);
                             }
                             else
@@ -3334,7 +3334,7 @@ void Youmu::update_action()
                                     position_y,
                                     facing,
                                     1,
-                                    second_object821_params,
+                                    second_keigan_ken_params,
                                     3);
                             }
                             second_ray = second_ray + 1.0;
@@ -3346,7 +3346,7 @@ void Youmu::update_action()
         }
         return;
     case YoumuSpellYuumeiGumonji: {
-            float object855_params[3];
+            float yuumei_gumonji_params[3];
             resolve_stage_surface_landing_transition();
             publish_texture_state(3, 2);
             if ( sequence_index == 1 && sequence_time >= 16 )
@@ -3372,45 +3372,45 @@ void Youmu::update_action()
                     if ( sequence_entry(3) )
                     {
                         phantom_mimic_ticks = 600;
-                        object855_params[0] = 0.0;
-                        object855_params[1] = 0.0;
-                        object855_params[2] = 0.0;
+                        yuumei_gumonji_params[0] = 0.0;
+                        yuumei_gumonji_params[1] = 0.0;
+                        yuumei_gumonji_params[2] = 0.0;
                         spawn_owned_object_via_manager(YoumuObjectYuumeiGumonji,
                             position_x,
                             (position_y + 100.0),
                             facing,
                             1,
-                            object855_params,
+                            yuumei_gumonji_params,
                             3);
-                        object855_params[0] = (float)(unsigned int)selector_random_roll(0x258u);
-                        object855_params[2] = 1.0;
+                        yuumei_gumonji_params[0] = (float)(unsigned int)selector_random_roll(0x258u);
+                        yuumei_gumonji_params[2] = 1.0;
                         spawn_owned_object_via_manager(YoumuObjectYuumeiGumonji,
                             position_x,
                             (position_y + 100.0),
                             facing,
                             1,
-                            object855_params,
+                            yuumei_gumonji_params,
                             3);
-                        object855_params[0] = (float)(unsigned int)selector_random_roll(0x168u);
+                        yuumei_gumonji_params[0] = (float)(unsigned int)selector_random_roll(0x168u);
                         spawn_owned_object_via_manager(YoumuObjectYuumeiGumonji,
                             position_x,
                             (position_y + 100.0),
                             (unsigned char)-facing,
                             1,
-                            object855_params,
+                            yuumei_gumonji_params,
                             3);
                         second_sweep = 0.0;
                         do
                         {
-                            object855_params[0] = (float)(unsigned int)selector_random_roll(0x168u);
-                            object855_params[1] = 0.0;
-                            object855_params[2] = 2.0;
+                            yuumei_gumonji_params[0] = (float)(unsigned int)selector_random_roll(0x168u);
+                            yuumei_gumonji_params[1] = 0.0;
+                            yuumei_gumonji_params[2] = 2.0;
                             spawn_owned_object_via_manager(YoumuObjectYuumeiGumonji,
                                 position_x,
                                 (position_y + 100.0),
                                 facing,
                                 1,
-                                object855_params,
+                                yuumei_gumonji_params,
                                 3);
                             second_sweep = second_sweep + 1.0;
                         }
@@ -3428,25 +3428,25 @@ void Youmu::update_action()
         {
             if ( work_short_0 % 2 == 0 )
             {
-                object856_params[0] = 10.0 - (float)(unsigned int)selector_random_roll(0x2Du);
-                object856_params[1] = 0.0;
-                object856_params[2] = 2.0;
+                ouka_sen_sen_params[0] = 10.0 - (float)(unsigned int)selector_random_roll(0x2Du);
+                ouka_sen_sen_params[1] = 0.0;
+                ouka_sen_sen_params[2] = 2.0;
                 work_float_0 = (position_y + 20.0) - (float)(unsigned int)selector_random_roll(0x28u);
                 spawn_owned_object_via_manager(YoumuObjectOukaSenSen,
                     (float)(unsigned int)selector_random_roll(100) + position_x - 50.0,
                     work_float_0,
                     facing,
                     (unsigned char)(2 * (position_y >= work_float_0) - 1),
-                    object856_params, 3);
-                object856_params[0] = 0.0;
-                object856_params[1] = work_short_0 * 0.0 + 45.0;
-                object856_params[2] = 5.0;
+                    ouka_sen_sen_params, 3);
+                ouka_sen_sen_params[0] = 0.0;
+                ouka_sen_sen_params[1] = work_short_0 * 0.0 + 45.0;
+                ouka_sen_sen_params[2] = 5.0;
                 spawn_owned_object_via_manager(YoumuObjectOukaSenSen,
                     position_x,
                     position_y,
                     facing,
                     1,
-                    object856_params,
+                    ouka_sen_sen_params,
                     3);
             }
             ++work_short_0;
@@ -3528,12 +3528,12 @@ void Youmu::update_action()
             }
             if ( !frame_timer && frame_index == 6 )
             {
-                object857_params[0] = 0.0;
-                object857_params[1] = 0.0;
-                object857_params[2] = 0.0;
+                joubutsu_tokudatsu_zan_params[0] = 0.0;
+                joubutsu_tokudatsu_zan_params[1] = 0.0;
+                joubutsu_tokudatsu_zan_params[2] = 0.0;
                 spawn_owned_object_via_manager(YoumuObjectJoubutsuTokudatsuZan,
                                                position_x + 50 * facing, (position_y - 20.0),
-                                               facing, 1, object857_params, 3);
+                                               facing, 1, joubutsu_tokudatsu_zan_params, 3);
                 dispatch_character_wave_handle(0x37u);
                 publish_battle_layout_scalar(10.0);
             }
@@ -3581,59 +3581,59 @@ void Youmu::update_action()
         }
         return;
     case YoumuTennyoGaeshiPattern: {
-            float second_object812_params[3];
-            float object900_params[3];
+            float second_shouji_ruten_zan_params[3];
+            float story_tennyo_gaeshi_params[3];
             resolve_stage_surface_landing_transition();
             if (advance_frame_and_dispatch()) set_action(FighterStoryIdle);
             if (!sequence_index && !frame_timer && frame_index == 7) {
-                object900_params[0] = -120.0f;
-                object900_params[1] = 0.0f;
-                object900_params[2] = 0.0f;
+                story_tennyo_gaeshi_params[0] = -120.0f;
+                story_tennyo_gaeshi_params[1] = 0.0f;
+                story_tennyo_gaeshi_params[2] = 0.0f;
                 spawn_owned_object_via_manager(YoumuStoryObjectTennyoGaeshi,
                     (140 * facing) + position_x,
-                    position_y + 20.0, facing, 1, object900_params, 3);
+                    position_y + 20.0, facing, 1, story_tennyo_gaeshi_params, 3);
                 if (g_battle_difficulty == DifficultyLunatic) {
-                    object900_params[0] = -95.0f;
-                    object900_params[1] = 0.0f;
-                    object900_params[2] = 0.0f;
+                    story_tennyo_gaeshi_params[0] = -95.0f;
+                    story_tennyo_gaeshi_params[1] = 0.0f;
+                    story_tennyo_gaeshi_params[2] = 0.0f;
                     spawn_owned_object_via_manager(YoumuStoryObjectTennyoGaeshi,
                         (140 * facing) + position_x,
-                        position_y + 20.0, facing, 1, object900_params, 3);
+                        position_y + 20.0, facing, 1, story_tennyo_gaeshi_params, 3);
                 }
                 dispatch_character_wave_handle(12);
                 for (float ray = 0.0f; ray < 8.0f; ray += 1.0f) {
-                    object900_params[0] = (static_cast<float>(static_cast<unsigned>(selector_random_roll(18))) + (ray * 45.0 + 22.5));
-                    object900_params[1] = 20.0f;
-                    object900_params[2] = 5.0f;
-                    if (object900_params[0] >= 0.0f && object900_params[0] <= 180.0f) {
+                    story_tennyo_gaeshi_params[0] = (static_cast<float>(static_cast<unsigned>(selector_random_roll(18))) + (ray * 45.0 + 22.5));
+                    story_tennyo_gaeshi_params[1] = 20.0f;
+                    story_tennyo_gaeshi_params[2] = 5.0f;
+                    if (story_tennyo_gaeshi_params[0] >= 0.0f && story_tennyo_gaeshi_params[0] <= 180.0f) {
                         spawn_owned_object_via_manager(YoumuStoryObjectTennyoGaeshi,
                             (140 * facing) + position_x,
-                            position_y, facing, 1, object900_params, 3);
+                            position_y, facing, 1, story_tennyo_gaeshi_params, 3);
                     } else {
                         spawn_owned_object_via_manager(YoumuStoryObjectTennyoGaeshi,
                             (140 * facing) + position_x,
-                            position_y, facing, -1, object900_params, 3);
+                            position_y, facing, -1, story_tennyo_gaeshi_params, 3);
                     }
                 }
             }
             if (sequence_index == 1 && !frame_timer && frame_index == 5) {
-                float second_object812_params[3];
+                float second_shouji_ruten_zan_params[3];
                 work_short_0 = 1;
                 dispatch_character_wave_handle(15);
                 for (float ray = 0.0f; ray < 8.0f; ray += 1.0f) {
-                    second_object812_params[0] =
+                    second_shouji_ruten_zan_params[0] =
                         (static_cast<float>(static_cast<unsigned>(selector_random_roll(18))) +
                          (ray * 45.0 + 22.5));
-                    second_object812_params[1] = 20.0f;
-                    second_object812_params[2] = 5.0f;
-                    if (second_object812_params[0] >= 0.0f && second_object812_params[0] <= 180.0f)
+                    second_shouji_ruten_zan_params[1] = 20.0f;
+                    second_shouji_ruten_zan_params[2] = 5.0f;
+                    if (second_shouji_ruten_zan_params[0] >= 0.0f && second_shouji_ruten_zan_params[0] <= 180.0f)
                         spawn_owned_object_via_manager(YoumuStoryObjectTennyoGaeshi, position_x,
                                                        position_y, facing, 1,
-                                                       second_object812_params, 3);
+                                                       second_shouji_ruten_zan_params, 3);
                     else
                         spawn_owned_object_via_manager(YoumuStoryObjectTennyoGaeshi, position_x,
                                                        position_y, facing, -1,
-                                                       second_object812_params, 3);
+                                                       second_shouji_ruten_zan_params, 3);
                 }
             }
             return;
@@ -3647,15 +3647,15 @@ void Youmu::update_action()
         {
             if ( sequence_time == 30 )
             {
-                object901_params[0] = 0.0;
-                object901_params[1] = 20.0;
-                object901_params[2] = 6.0;
+                hansha_gekai_zan_b_params[0] = 0.0;
+                hansha_gekai_zan_b_params[1] = 20.0;
+                hansha_gekai_zan_b_params[2] = 6.0;
                 spawn_owned_object_via_manager(YoumuObjectHanshaGekaiZanB,
                     attack_state.opponent->position_x,
                     (attack_state.opponent->position_y + 100.0),
                     facing,
                     1,
-                    object901_params,
+                    hansha_gekai_zan_b_params,
                     3);
             }
             velocity_x = velocity_x - 1.0;
@@ -3676,16 +3676,16 @@ void Youmu::update_action()
                 && !(charge_time % work_short_1)
                 && work_short_0 < work_short_2 )
             {
-                second_object901_params[0] = (float)(unsigned int)selector_random_roll(0x168u);
-                second_object901_params[1] = 20.0;
-                second_object901_params[2] = 8.0;
+                second_hansha_gekai_zan_b_params[0] = (float)(unsigned int)selector_random_roll(0x168u);
+                second_hansha_gekai_zan_b_params[1] = 20.0;
+                second_hansha_gekai_zan_b_params[2] = 8.0;
                 spawn_owned_object_via_manager(
                     YoumuObjectHanshaGekaiZanB,
                     (float)(unsigned int)selector_random_roll(0x4B0u) + 40.0,
                     (float)(unsigned int)selector_random_roll(0x280u) + 100.0,
                     facing,
                     1,
-                    second_object901_params,
+                    second_hansha_gekai_zan_b_params,
                     3);
                 ++work_short_0;
             }
@@ -3702,7 +3702,7 @@ void Youmu::update_action()
         if ( advance_frame_and_dispatch() )
             set_action(FighterStoryIdle);
         if ( sequence_time )
-            goto action720_rush_events;
+            goto sen_sen_sanka_pattern_rush_events;
         if ( !frame_timer
             && !frame_index
             && sequence_index == 1
@@ -3742,21 +3742,21 @@ void Youmu::update_action()
                 return;
             }
         }
-    action720_rush_events:
+    sen_sen_sanka_pattern_rush_events:
         ;
         if ( sequence_index )
-            goto action720_recovery;
+            goto sen_sen_sanka_pattern_recovery;
         if ( frame_timer )
-            goto action720_stretch;
+            goto sen_sen_sanka_pattern_stretch;
         if ( frame_index != 7 )
-            goto action720_recovery;
+            goto sen_sen_sanka_pattern_recovery;
         velocity_x = 30.0;
         emit_effect(CommonEffectSmokeA, (position_x + 200 * facing), position_y, facing, -1);
         center_x = 35.0;
         center_y = 70.0;
         dispatch_character_wave_handle(0x32u);
         ;
-    action720_stretch:
+    sen_sen_sanka_pattern_stretch:
         if ( frame_index == 7 )
         {
             scale_x = scale_x + 0.2f;
@@ -3768,7 +3768,7 @@ void Youmu::update_action()
         }
         else
         {
-        action720_recovery:
+        sen_sen_sanka_pattern_recovery:
             ;
         }
         if ( sequence_index == 3 )
@@ -3801,18 +3801,18 @@ void Youmu::update_action()
             set_action(FighterStoryIdle);
         if ( !sequence_index && !frame_timer && frame_index == 11 )
         {
-            object902_params[0] = 0.0;
-            object902_params[1] = 10.0;
-            object902_params[2] = 5.0;
+            story_soumoku_joubutsu_zan_params[0] = 0.0;
+            story_soumoku_joubutsu_zan_params[1] = 10.0;
+            story_soumoku_joubutsu_zan_params[2] = 5.0;
             spawn_owned_object_via_manager(YoumuStoryObjectSoumokuJoubutsuZan,
                 position_x + 100 * facing,
                 position_y,
                 facing,
                 1,
-                object902_params,
+                story_soumoku_joubutsu_zan_params,
                 3);
             dispatch_character_wave_handle(0x34u);
-            goto action730_publish_layout;
+            goto soumoku_joubutsu_zan_pattern_a_publish_layout;
         }
         return;
     case YoumuSoumokuJoubutsuZanPatternB:
@@ -3821,14 +3821,14 @@ void Youmu::update_action()
             set_action(FighterStoryIdle);
         if ( !sequence_index && !frame_timer && frame_index == 6 )
         {
-            second_object902_params[0] = 0.0;
-            second_object902_params[1] = 120.0;
-            second_object902_params[2] = 6.0;
+            second_story_soumoku_joubutsu_zan_params[0] = 0.0;
+            second_story_soumoku_joubutsu_zan_params[1] = 120.0;
+            second_story_soumoku_joubutsu_zan_params[2] = 6.0;
             spawn_owned_object_via_manager(YoumuStoryObjectSoumokuJoubutsuZan,
                                            position_x + 100 * facing, (position_y - 20.0), facing,
-                                           1, second_object902_params, 3);
+                                           1, second_story_soumoku_joubutsu_zan_params, 3);
             dispatch_character_wave_handle(0x37u);
-        action730_publish_layout:
+        soumoku_joubutsu_zan_pattern_a_publish_layout:
             publish_battle_layout_scalar(10.0);
         }
         return;
@@ -3836,9 +3836,9 @@ void Youmu::update_action()
         if ( advance_frame_and_dispatch() )
             set_action(FighterStand);
         if ( sequence_index )
-            goto action740_return_to_center;
+            goto roukan_minds_eye_pattern_return_to_center;
         if ( frame_timer )
-            goto action740_stretch;
+            goto roukan_minds_eye_pattern_stretch;
         if ( frame_index == 7 )
         {
             velocity_x = 30.0;
@@ -3847,7 +3847,7 @@ void Youmu::update_action()
             center_y = 70.0;
             dispatch_character_wave_handle(0x32u);
             phantom_command = PHANTOM_STORY_CENTER;
-        action740_stretch:
+        roukan_minds_eye_pattern_stretch:
             if ( frame_index == 7 )
             {
                 scale_x = scale_x + 0.2f;
@@ -3858,7 +3858,7 @@ void Youmu::update_action()
                     scale_x = 3.0;
             }
         }
-    action740_return_to_center:
+    roukan_minds_eye_pattern_return_to_center:
         if ( sequence_index == 1 )
         {
             if ( !sequence_time && !frame_timer && !frame_index )

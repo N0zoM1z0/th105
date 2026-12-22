@@ -130,14 +130,14 @@ __forceinline bool Yukari::recovery_entry_sequence()
         return false;
     }
 
-__forceinline void Yukari::packet981(float mode)
+__forceinline void Yukari::packet_recovery(float mode)
 {
     float p[3] = {0.0f, 0.0f, mode};
     spawn_owned_object_via_manager(YukariObjectRecovery, position_x, position_y, facing, -1,
                                    p, 3);
     }
 
-__forceinline void Yukari::packet981_pair()
+__forceinline void Yukari::packet_recovery_pair()
 {
     float p[3] = {0.0f, 0.0f, 0.0f};
     spawn_owned_object_via_manager(YukariObjectRecovery, position_x, position_y, facing, -1,
@@ -165,14 +165,14 @@ __forceinline void Yukari::decelerate(double amount, bool clear)
         if (velocity_x < 0.0f) { velocity_x = 0.0f; if (clear) carry_dash_momentum = 0; }
     }
 
-__forceinline void Yukari::packet848(float mode, int layer)
+__forceinline void Yukari::packet_melee(float mode, int layer)
 {
     float p[3] = {0.0f, 0.0f, mode};
     spawn_owned_object_via_manager(YukariObjectMelee, position_x, position_y, facing, layer,
                                    p, 3);
     }
 
-__forceinline void Yukari::aim800(float cap)
+__forceinline void Yukari::aim_shot_b(float cap)
 {
     work_float_2 =
         -atan2_degrees(attack_state.opponent->position_y - position_y,
@@ -184,14 +184,14 @@ __forceinline void Yukari::aim800(float cap)
         work_float_2 = cap;
     }
 
-__forceinline void Yukari::charge800()
+__forceinline void Yukari::charge_shot_b()
 {
         next_sequence_block();
         emit_effect(CommonEffectShockwave, static_cast<float>(30 * facing + static_cast<double>(position_x)),
                     static_cast<float>(position_y + 190.0), static_cast<unsigned char>(facing), 1);
     }
 
-__forceinline void Yukari::fan800(double height, bool air)
+__forceinline void Yukari::fan_shot_b(double height, bool air)
 {
         if (work_short_0 != 1) return;
         if (!sequence_index) {
@@ -222,12 +222,12 @@ __forceinline void Yukari::fan800(double height, bool air)
         ++work_short_1;
     }
 
-__forceinline void Yukari::ground800()
+__forceinline void Yukari::ground_shot_b()
 {
-        resolve_stage_surface_landing_transition(); if (!input_b) work_flag_0 = 0; fan800(135.0, false);
+        resolve_stage_surface_landing_transition(); if (!input_b) work_flag_0 = 0; fan_shot_b(135.0, false);
         if (advance_frame_and_dispatch()) set_action(FighterStand); if (entry(1)) { set_action(FighterStand); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 2 && work_flag_0) { charge800(); return; }
+            if (!frame_timer && frame_index == 2 && work_flag_0) { charge_shot_b(); return; }
             if (!frame_timer && frame_index == 3) {
                 work_short_0 = 1;
                 work_float_2 = -atan2_degrees(
@@ -238,10 +238,10 @@ __forceinline void Yukari::ground800()
                 if (work_float_2 < -30.0f) work_float_2 = -30.0f; if (work_float_2 > 30.0f) work_float_2 = 30.0f;
             }
         }
-        if (sequence_index == 1 && !frame_timer && frame_index == 2) { work_short_0 = 1; consume_spirit(200, 45); aim800(30.0f); }
+        if (sequence_index == 1 && !frame_timer && frame_index == 2) { work_short_0 = 1; consume_spirit(200, 45); aim_shot_b(30.0f); }
     }
 
-__forceinline void Yukari::fan801(int x, double y, float angle)
+__forceinline void Yukari::fan_shot_c(int x, double y, float angle)
 {
         float p[4];
         for (float n = 0.0f; n < 2.0f; n = static_cast<float>(n + 1.0)) {
@@ -261,7 +261,7 @@ __forceinline void Yukari::fan801(int x, double y, float angle)
         p[0] = angle; p[1] = 0.0f; p[2] = 0.0f; p[3] = 0.0f; spawn_offset(YukariObjectShotC, x, y, p, 4);
     }
 
-__forceinline void Yukari::split801(int x, double y)
+__forceinline void Yukari::split_shot_c(int x, double y)
 {
         float p[4];
         for (float n = 0.0f; n < 3.0f; n = static_cast<float>(n + 1.0)) {
@@ -280,7 +280,7 @@ __forceinline void Yukari::split801(int x, double y)
         }
     }
 
-__forceinline void Yukari::ground810(unsigned &control, int frame, int x)
+__forceinline void Yukari::ground_tamatebako(unsigned &control, int frame, int x)
 {
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 0; if (!control) work_flag_0 = 0;
         if (advance_frame_and_dispatch()) set_action(FighterStand); if (entry(1)) { set_action(FighterStand); return; }
@@ -296,7 +296,7 @@ __forceinline void Yukari::ground810(unsigned &control, int frame, int x)
         }
     }
 
-__forceinline void Yukari::air810(unsigned &control, int x)
+__forceinline void Yukari::air_tamatebako(unsigned &control, int x)
 {
         if (sequence_index == 2) resolve_stage_surface_landing_transition(); attack_state.skill_index = 0; if (!control) work_flag_0 = 0;
         if (advance_frame_and_dispatch()) set_action(FighterStand); if (entry(1) || entry(2)) { set_action(FighterFall); return; }
@@ -316,7 +316,7 @@ __forceinline void Yukari::air810(unsigned &control, int x)
         }
     }
 
-__forceinline void Yukari::ground811(unsigned &control)
+__forceinline void Yukari::ground_itarutokoro_seizan(unsigned &control)
 {
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 4; if (!control) work_flag_0 = 0;
         if (advance_frame_and_dispatch()) set_action(FighterStand); if (entry(1)) { set_action(FighterStand); return; }
@@ -329,7 +329,7 @@ __forceinline void Yukari::ground811(unsigned &control)
         }
     }
 
-__forceinline void Yukari::ground812(unsigned &control, int x, double y)
+__forceinline void Yukari::ground_miwaku_no_esa(unsigned &control, int x, double y)
 {
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 8; if (!control) work_flag_0 = 0;
         if (advance_frame_and_dispatch()) set_action(FighterStand); if (entry(1)) { set_action(FighterStand); return; }
@@ -358,7 +358,7 @@ __forceinline void Yukari::ground812(unsigned &control, int x, double y)
         }
     }
 
-__forceinline void Yukari::air802(float speed, float first_x, float first_square, float second_x, float second_square)
+__forceinline void Yukari::air_zenji_youchou_a(float speed, float first_x, float first_square, float second_x, float second_square)
 {
         if (sequence_index == 5) resolve_stage_surface_landing_transition(); attack_state.skill_index = 1;
         if (sequence_index < 5) {
@@ -399,7 +399,7 @@ __forceinline void Yukari::air802(float speed, float first_x, float first_square
             next_sequence_block();
     }
 
-__forceinline void Yukari::hold816(unsigned &control, float angle)
+__forceinline void Yukari::hold_gensou_manji_gasa(unsigned &control, float angle)
 {
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 5; if (!control) work_flag_0 = 0;
         if (sequence_index == 1) {
@@ -498,12 +498,12 @@ __forceinline void Yukari::cast_paired_orb(bool air)
     }
 }
 
-__forceinline void Yukari::vanish825()
+__forceinline void Yukari::vanish_gensou_kyousou_ana()
 {
         center_x = 0.0f; center_y = 100.0f; scale_x = static_cast<float>(scale_x * static_cast<double>(0.8f));
     }
 
-__forceinline void Yukari::opening825()
+__forceinline void Yukari::opening_gensou_kyousou_ana()
 {
     dispatch_character_wave_handle(15);
     float p[3] = {0.0f, 0.0f, 0.0f};
@@ -511,13 +511,13 @@ __forceinline void Yukari::opening825()
                                    -1, p, 3);
     }
 
-__forceinline void Yukari::ground825()
+__forceinline void Yukari::ground_gensou_kyousou_ana()
 {
         if (sequence_index > 0) resolve_stage_surface_landing_transition(); attack_state.skill_index = 3;
-        if (!sequence_index) { if (frame_index >= 5) vanish825(); } else decelerate(static_cast<double>(0.3f), false);
+        if (!sequence_index) { if (frame_index >= 5) vanish_gensou_kyousou_ana(); } else decelerate(static_cast<double>(0.3f), false);
         if (sequence_index == 1 && sequence_time >= 36) next_sequence_block(); if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 2) opening825();
+            if (!frame_timer && frame_index == 2) opening_gensou_kyousou_ana();
             {
                 if (!frame_timer && frame_index == 5) { consume_spirit(200, 120); charge_card_gauge(50); }
                 if (!frame_timer && frame_index == 7) {
@@ -552,13 +552,13 @@ __forceinline void Yukari::ground825()
         }
     }
 
-__forceinline void Yukari::diving825()
+__forceinline void Yukari::diving_gensou_kyousou_ana()
 {
     if (sequence_index == 2)
         resolve_stage_surface_landing_transition();
     attack_state.skill_index = 3;
     if (!sequence_index && frame_index >= 5)
-        vanish825();
+        vanish_gensou_kyousou_ana();
     if (sequence_index == 1) {
         center_x = 0.0f;
         center_y = 100.0f;
@@ -577,7 +577,7 @@ __forceinline void Yukari::diving825()
     }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 2) opening825();
+            if (!frame_timer && frame_index == 2) opening_gensou_kyousou_ana();
             {
                 if (!frame_timer && frame_index == 5) { consume_spirit(200, 120); charge_card_gauge(50); }
                 if (!frame_timer && frame_index == 7) {
@@ -609,7 +609,7 @@ __forceinline void Yukari::diving825()
         }
     }
 
-__forceinline void Yukari::opening826()
+__forceinline void Yukari::opening_nikutai_bunkai_ki()
 {
     center_x = 0.0f;
     center_y = 135.0f;
@@ -629,14 +629,14 @@ __forceinline void Yukari::opening826()
     charge_card_gauge(50);
     }
 
-__forceinline void Yukari::packet826(float mode)
+__forceinline void Yukari::packet_nikutai_bunkai_ki(float mode)
 {
     float p[3] = {0.0f, 0.0f, mode};
     spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y, facing, 1,
                                    p, 3);
     }
 
-__forceinline void Yukari::launch826(float mode)
+__forceinline void Yukari::launch_nikutai_bunkai_ki(float mode)
 {
     velocity_x = 6.0f;
     float p[3] = {0.0f, 0.5f, 4.0f};
@@ -657,7 +657,7 @@ __forceinline void Yukari::interval_clear()
         if (attack_state.collision_result && ++work_short_0 >= 6) { attack_state.collision_result = 0; work_short_0 = 0; }
     }
 
-__forceinline void Yukari::falling826()
+__forceinline void Yukari::falling_nikutai_bunkai_ki()
 {
     velocity_y -= acceleration_y;
     if (sequence_time % 12 == 0)
@@ -699,7 +699,7 @@ __forceinline void Yukari::spell_flash(int xoff, double height, int outcome)
         }
     }
 
-__forceinline void Yukari::shower856()
+__forceinline void Yukari::shower_hikouchuu_nest()
 {
         short tick = work_short_0; if (tick <= 0) return;
         if (tick % 2 == 0 && tick <= 60) {
@@ -720,7 +720,7 @@ __forceinline void Yukari::shower856()
         ++work_short_0;
     }
 
-__forceinline void Yukari::difficulty900(int period, int extra_modulus)
+__forceinline void Yukari::difficulty_story_doppler_effect(int period, int extra_modulus)
 {
         if (work_short_1 % period) return; dispatch_character_wave_handle(2); float p[3]; p[1] = 0.0f; p[2] = 0.0f;
         for (float n = 0.0f; n < 12.0f; n = static_cast<float>(n + 1.0)) {
@@ -752,7 +752,7 @@ __forceinline void Yukari::difficulty900(int period, int extra_modulus)
         ++work_short_2;
     }
 
-__forceinline void Yukari::opening910()
+__forceinline void Yukari::opening_story_split_everything()
 {
     center_x = 0.0f;
     center_y = 135.0f;
@@ -770,14 +770,14 @@ __forceinline void Yukari::opening910()
     dispatch_character_wave_handle(1);
     }
 
-__forceinline void Yukari::packet910(float mode)
+__forceinline void Yukari::packet_story_split_everything(float mode)
 {
     float p[3] = {0.0f, 0.0f, mode};
     spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y, facing, 1,
                                    p, 3);
     }
 
-__forceinline void Yukari::launch910(float mode, float vx)
+__forceinline void Yukari::launch_story_split_everything(float mode, float vx)
 {
     velocity_x = vx;
     float p[3] = {0.0f, 0.5f, 4.0f};
@@ -793,7 +793,7 @@ __forceinline void Yukari::launch910(float mode, float vx)
     dispatch_character_wave_handle(1);
     }
 
-__forceinline void Yukari::burst910(float *p, int count, double angle, int range, int speed_range, double speed)
+__forceinline void Yukari::burst_story_split_everything(float *p, int count, double angle, int range, int speed_range, double speed)
 {
         work_short_4 = 1;
         for (int i = 0; i < count; ++i) {
@@ -1032,22 +1032,22 @@ case FighterAirGuardCrush:
     }
     if(work_short_0>0)--work_short_0;recovery_slide(1.0,true);advance_frame_and_dispatch();return;
 case FighterGetUpForward:
-    if(!frame_timer && !frame_index)packet981_pair();
+    if(!frame_timer && !frame_index)packet_recovery_pair();
     if(!frame_index || frame_index>=22)resolve_stage_surface_landing_transition();
     if(recover_action())return;
     if(!frame_timer && frame_index==9)velocity_x=30.0f;
-    if(!frame_timer && frame_index==10){velocity_x=0.0f;packet981(3.0f);}
+    if(!frame_timer && frame_index==10){velocity_x=0.0f;packet_recovery(3.0f);}
     if(!frame_timer && frame_index==23)ground_face();return;
 case FighterGetUpBack:
-    if(!frame_timer && !frame_index)packet981_pair();
+    if(!frame_timer && !frame_index)packet_recovery_pair();
     if(!frame_index || frame_index>=22)resolve_stage_surface_landing_transition();
     if(recover_action())return;
     if(!frame_timer && frame_index==9)velocity_x=-30.0f;
-    if(!frame_timer && frame_index==10){velocity_x=0.0f;packet981(3.0f);}
+    if(!frame_timer && frame_index==10){velocity_x=0.0f;packet_recovery(3.0f);}
     if(!frame_timer && frame_index==23)ground_face();return;
 case FighterGetUp:
     if(!frame_index || frame_index>=22)resolve_stage_surface_landing_transition();
-    if(!frame_timer && !frame_index)packet981_pair();
+    if(!frame_timer && !frame_index)packet_recovery_pair();
     if(recover_action())return;
     if(!frame_timer && frame_index==10 && hand_count>0) {
         if (fighter_category == FighterCategoryStoryOpponent && hand[0].record_id >= YukariStoryYakumoNest + DifficultyEasy &&
@@ -1059,7 +1059,7 @@ case FighterGetUp:
             facing = 1;
             return;
         }
-        packet981(3.0f);
+        packet_recovery(3.0f);
     }
     if(!frame_timer && frame_index==23)ground_face();return;
 case FighterGroundDashForward:
@@ -1508,7 +1508,7 @@ case FighterAttackFarA:
     if (!frame_timer && frame_index == 3) {
         velocity_x = 2.0f;
         carry_dash_momentum = 0;
-        packet848(0.0f, 1);
+        packet_melee(0.0f, 1);
     }
     if (!frame_timer && frame_index == 4) {
         dispatch_character_wave_handle(0);
@@ -1569,7 +1569,7 @@ case FighterAttack3A:
     if(advance_frame_and_dispatch())set_action(FighterCrouch);if(entry(1)){set_action(FighterCrouch);return;}
     if (!sequence_index) {
         if (!frame_timer && frame_index == 1)
-            packet848(6.0f, -1);
+            packet_melee(6.0f, -1);
         if (!frame_timer && frame_index == 4) {
             dispatch_indexed_event_member(SystemSoundSwingHeavy);
             velocity_x = 0.0f;
@@ -1595,7 +1595,7 @@ case FighterDashAttackA:
     if (velocity_x < 0.0f)
         velocity_x = 0.0f;
     if(advance_frame_and_dispatch())set_action(FighterStand);
-    if(!frame_timer && frame_index==2)packet848(2.0f,1);if(!frame_timer && frame_index==3)dispatch_character_wave_handle(0);return;
+    if(!frame_timer && frame_index==2)packet_melee(2.0f,1);if(!frame_timer && frame_index==3)dispatch_character_wave_handle(0);return;
 case FighterAirAttackA:
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1605,7 +1605,7 @@ case FighterAirAttackA:
         return;
     }
     if(advance_frame_and_dispatch())set_action(FighterFall);
-    if(!frame_timer && frame_index==2)packet848(1.0f,1);if(!frame_timer && frame_index==5)dispatch_character_wave_handle(0);return;
+    if(!frame_timer && frame_index==2)packet_melee(1.0f,1);if(!frame_timer && frame_index==5)dispatch_character_wave_handle(0);return;
 case FighterAirAttack6A:
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1618,7 +1618,7 @@ case FighterAirAttack6A:
     if(advance_frame_and_dispatch())set_action(FighterFall);if(entry(1)){set_action(FighterFall);return;}
     if (!sequence_index) {
         if (!frame_timer && frame_index == 2)
-            packet848(3.0f, 1);
+            packet_melee(3.0f, 1);
         if (!frame_timer && frame_index == 4) {
             velocity_x = 15.0f;
             velocity_y = 0.0f;
@@ -1663,7 +1663,7 @@ case FighterAirAttack8A:
         return;
     }
     if(advance_frame_and_dispatch())set_action(FighterFall);
-    if(!frame_timer && frame_index==2)packet848(2.0f,1);if(!frame_timer && frame_index==3)dispatch_character_wave_handle(0);return;
+    if(!frame_timer && frame_index==2)packet_melee(2.0f,1);if(!frame_timer && frame_index==3)dispatch_character_wave_handle(0);return;
 case FighterAirDiveAttack:
     if(attack_state.collision_result){if(++work_short_0>5){attack_state.collision_result=0;work_short_0=0;}}
     if (sequence_index == 1) {
@@ -1703,7 +1703,7 @@ case FighterAttackAAA:
     if (!frame_timer && frame_index == 3) {
         velocity_x = 5.0f;
         carry_dash_momentum = 0;
-        packet848(5.0f, 1);
+        packet_melee(5.0f, 1);
     }
     if (!frame_timer && frame_index == 4) {
         dispatch_character_wave_handle(0);
@@ -1730,8 +1730,8 @@ case FighterAttackAAAA:
         velocity_x = 0.0f;
     return;
 
-case FighterShotB:ground800();return;
-case FighterShot6B:ground800();return;
+case FighterShotB:ground_shot_b();return;
+case FighterShot6B:ground_shot_b();return;
 case FighterShot2B:
     resolve_stage_surface_landing_transition();if(!input_b)work_flag_0=0;
     if (entry(0)) {
@@ -1761,7 +1761,7 @@ case FighterShot2B:
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1)){set_action(FighterStand);return;}
     if(!sequence_index && !frame_timer && frame_index==5){work_short_0=1;consume_spirit(200,45);work_float_2=-60.0f;}
-    if(sequence_index==1 && !frame_timer && frame_index==2){work_short_0=1;consume_spirit(200,45);aim800(10.0f);}return;
+    if(sequence_index==1 && !frame_timer && frame_index==2){work_short_0=1;consume_spirit(200,45);aim_shot_b(10.0f);}return;
 case FighterAirShotB:
     if(sequence_index==2)resolve_stage_surface_landing_transition();velocity_y-=acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
@@ -1773,7 +1773,7 @@ case FighterAirShotB:
         zero_velocity_acceleration();
         return;
     }
-    if(!input_b)work_flag_0=0;fan800(104.0,true);
+    if(!input_b)work_flag_0=0;fan_shot_b(104.0,true);
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -1786,12 +1786,12 @@ case FighterAirShotB:
     }
     if (!sequence_index) {
         if (!frame_timer && frame_index == 2 && work_flag_0) {
-            charge800();
+            charge_shot_b();
             return;
         }
         if (!frame_timer && frame_index == 3) {
             work_short_0 = 1;
-            aim800(30.0f);
+            aim_shot_b(30.0f);
         }
         if (!frame_timer && frame_index == 8)
             acceleration_y = 0.6f;
@@ -1799,7 +1799,7 @@ case FighterAirShotB:
     if (sequence_index == 1 && !frame_timer) {
         if (frame_index == 2) {
             work_short_0 = 1;
-            aim800(30.0f);
+            aim_shot_b(30.0f);
         }
         if (!frame_timer && frame_index == 7)
             acceleration_y = 0.6f;
@@ -1862,7 +1862,7 @@ case FighterDashShotB:
         velocity_x = static_cast<float>(velocity_x - static_cast<double>(0.1f));
     if(velocity_x<0.0f)velocity_x=0.0f;if(advance_frame_and_dispatch())set_action(FighterStand);
     if (!frame_timer && frame_index == 2)
-        packet848(1.0f, 1);
+        packet_melee(1.0f, 1);
     if (!frame_timer && frame_index == 5)
         dispatch_indexed_event_member(SystemSoundSwingHeavy);
     return;
@@ -1881,7 +1881,7 @@ case FighterShotC:
         consume_spirit(200, 60);
         charge_card_gauge(50);
         dispatch_character_wave_handle(3);
-        fan801(177, 90.0, 90.0f);
+        fan_shot_c(177, 90.0, 90.0f);
     }
     return;
 case FighterShot6C:
@@ -1899,7 +1899,7 @@ case FighterShot6C:
         consume_spirit(200, 60);
         charge_card_gauge(50);
         dispatch_character_wave_handle(3);
-        split801(177, 90.0);
+        split_shot_c(177, 90.0);
     }
     return;
 case FighterShot2C:
@@ -1948,7 +1948,7 @@ case FighterAirShotC:
         velocity_x = -5.0f;
         velocity_y = 7.5f;
         acceleration_y = 0.5f;
-        fan801(75, 85.0, 90.0f);
+        fan_shot_c(75, 85.0, 90.0f);
     }
     return;
 case FighterAirShot6C:
@@ -1972,7 +1972,7 @@ case FighterAirShot6C:
         velocity_x = -5.0f;
         velocity_y = 7.5f;
         acceleration_y = 0.5f;
-        split801(75, 85.0);
+        split_shot_c(75, 85.0);
     }
     return;
 case FighterAirShot2C:
@@ -1996,7 +1996,7 @@ case FighterAirShot2C:
         velocity_x = -5.0f;
         velocity_y = 7.5f;
         acceleration_y = 0.5f;
-        fan801(75, 85.0, 120.0f);
+        fan_shot_c(75, 85.0, 120.0f);
     }
     return;
 case FighterDashShotC:
@@ -2013,7 +2013,7 @@ case FighterDashShotC:
     }
     if (!sequence_index) {
         if (!frame_timer && frame_index == 1)
-            packet848(6.0f, -1);
+            packet_melee(6.0f, -1);
         if (!frame_timer && frame_index == 3)
             dispatch_indexed_event_member(SystemSoundSwingHeavy);
     }
@@ -2029,14 +2029,14 @@ case FighterDashShotC:
     }
     return;
 
-case YukariSkillTamatebako:ground810(input_b,3,300);return;
-case YukariSkillTamatebako + SkillStrong:ground810(input_c,4,600);return;
-case YukariSkillTamatebako + SkillAirborne:air810(input_b,300);return;
-case YukariSkillTamatebako + SkillAirborneStrong:air810(input_c,600);return;
-case YukariSkillItarutokoroSeizan:ground811(input_b);return;
-case YukariSkillItarutokoroSeizan + SkillStrong:ground811(input_c);return;
-case YukariSkillMiwakuNoEsa:ground812(input_b,200,120.0);return;
-case YukariSkillMiwakuNoEsa + SkillStrong:ground812(input_c,400,360.0);return;
+case YukariSkillTamatebako:ground_tamatebako(input_b,3,300);return;
+case YukariSkillTamatebako + SkillStrong:ground_tamatebako(input_c,4,600);return;
+case YukariSkillTamatebako + SkillAirborne:air_tamatebako(input_b,300);return;
+case YukariSkillTamatebako + SkillAirborneStrong:air_tamatebako(input_c,600);return;
+case YukariSkillItarutokoroSeizan:ground_itarutokoro_seizan(input_b);return;
+case YukariSkillItarutokoroSeizan + SkillStrong:ground_itarutokoro_seizan(input_c);return;
+case YukariSkillMiwakuNoEsa:ground_miwaku_no_esa(input_b,200,120.0);return;
+case YukariSkillMiwakuNoEsa + SkillStrong:ground_miwaku_no_esa(input_c,400,360.0);return;
 case YukariSkillZenjiYouchou:
     if(!sequence_index || sequence_index==4)resolve_stage_surface_landing_transition();attack_state.skill_index=1;
     if(!sequence_index && skill_levels[1]>=4)melee_invulnerable_time=2;
@@ -2100,10 +2100,10 @@ case YukariSkillZenjiYouchou + SkillStrong:
         dispatch_character_wave_handle(12);
     }
     if(entry(3))reset_transform();return;
-case YukariSkillZenjiYouchou + SkillAirborne:air802(12.0f,135.0f,37825.0f,225.0f,65025.0f);return;
-case YukariSkillZenjiYouchou + SkillAirborneStrong:air802(25.0f,330.0f,128500.0f,420.0f,190800.0f);return;
-case YukariSkillGensouManjiGasa:hold816(input_b,0.0f);return;
-case YukariSkillGensouManjiGasa + SkillStrong:hold816(input_c,-45.0f);return;
+case YukariSkillZenjiYouchou + SkillAirborne:air_zenji_youchou_a(12.0f,135.0f,37825.0f,225.0f,65025.0f);return;
+case YukariSkillZenjiYouchou + SkillAirborneStrong:air_zenji_youchou_a(25.0f,330.0f,128500.0f,420.0f,190800.0f);return;
+case YukariSkillGensouManjiGasa:hold_gensou_manji_gasa(input_b,0.0f);return;
+case YukariSkillGensouManjiGasa + SkillStrong:hold_gensou_manji_gasa(input_c,-45.0f);return;
 case OPEN_CAPTURE_GAP: open_shot_stockpile_gap(false, CAPTURE_GAP_OPENING, 13); return;
 case OPEN_RELEASE_GAP: open_shot_stockpile_gap(false, RELEASE_GAP, 14); return;
 case OPEN_AIR_CAPTURE_GAP: open_shot_stockpile_gap(true, CAPTURE_GAP_OPENING, 13); return;
@@ -2112,10 +2112,10 @@ case CAST_PAIRED_ORB_B:cast_paired_orb(false);return;
 case CAST_PAIRED_ORB_C:cast_paired_orb(false);return;
 case CAST_AIR_PAIRED_ORB_B:cast_paired_orb(true);return;
 case CAST_AIR_PAIRED_ORB_C:cast_paired_orb(true);return;
-case YukariSkillGensouKyousouAna:ground825();return;
-case YukariSkillGensouKyousouAna + SkillStrong:diving825();return;
-case YukariSkillGensouKyousouAna + SkillAirborne:ground825();return;
-case YukariSkillGensouKyousouAna + SkillAirborneStrong:diving825();return;
+case YukariSkillGensouKyousouAna:ground_gensou_kyousou_ana();return;
+case YukariSkillGensouKyousouAna + SkillStrong:diving_gensou_kyousou_ana();return;
+case YukariSkillGensouKyousouAna + SkillAirborne:ground_gensou_kyousou_ana();return;
+case YukariSkillGensouKyousouAna + SkillAirborneStrong:diving_gensou_kyousou_ana();return;
 case YukariSkillNikutaiBunkaiKi:
     attack_state.skill_index = 7;
     if (sequence_index == 3)
@@ -2128,9 +2128,9 @@ case YukariSkillNikutaiBunkaiKi:
         velocity_x = 30.0f;
     if (!sequence_index) {
         if (!frame_timer && frame_index == 1)
-            opening826();
+            opening_nikutai_bunkai_ki();
         if (!frame_timer && frame_index == 5) {
-            packet826(5.0f);
+            packet_nikutai_bunkai_ki(5.0f);
             dispatch_character_wave_handle(5);
         }
     }
@@ -2146,11 +2146,11 @@ case YukariSkillNikutaiBunkaiKi:
                 next_sequence_frame();
         }
         if (!frame_timer && !frame_index)
-            packet826(6.0f);
+            packet_nikutai_bunkai_ki(6.0f);
         if (!frame_timer && frame_index == 1)
-            launch826(9.0f);
+            launch_nikutai_bunkai_ki(9.0f);
     }
-    if(sequence_index==2)falling826();return;
+    if(sequence_index==2)falling_nikutai_bunkai_ki();return;
 case YukariSkillNikutaiBunkaiKi + SkillStrong:
     attack_state.skill_index = 7;
     if (sequence_index == 3)
@@ -2161,13 +2161,13 @@ case YukariSkillNikutaiBunkaiKi + SkillStrong:
         set_action(FighterStand);
     if (!sequence_index) {
         if (!frame_timer && frame_index == 1)
-            opening826();
+            opening_nikutai_bunkai_ki();
         if (!frame_timer && frame_index == 5) {
-            packet826(5.0f);
+            packet_nikutai_bunkai_ki(5.0f);
             dispatch_character_wave_handle(5);
         }
     }
-    if(sequence_index==1){if(!frame_timer && !frame_index)packet826(6.0f);
+    if(sequence_index==1){if(!frame_timer && !frame_index)packet_nikutai_bunkai_ki(6.0f);
         if (!frame_index) {
             if (frame_timer < 75) {
                 if (input_horizontal * facing > 0)
@@ -2180,10 +2180,10 @@ case YukariSkillNikutaiBunkaiKi + SkillStrong:
                     frame_timer = 75;
             }
             if (frame_timer == 75)
-                launch826(10.0f);
+                launch_nikutai_bunkai_ki(10.0f);
         }
         if(frame_index==1){velocity_x=static_cast<float>(velocity_x+0.5);if(velocity_x>15.0f)velocity_x=15.0f;interval_clear();}}
-    if(sequence_index==2)falling826();return;
+    if(sequence_index==2)falling_nikutai_bunkai_ki();return;
 
 case YukariSpellShijuuKekkai:simple_spell(YukariObjectShijuuKekkai,2,-55,122.0,3,5,150,145.0,50);return;
 case YukariSpellRanYakumo:simple_spell(YukariObjectRanYakumo,3,0,100.0,3,4,75,135.0,51);return;
@@ -2251,7 +2251,7 @@ case YukariSpellKyakkanKekkai:
     return;
 case YukariSpellHikouchuuNest:
     publish_texture_state(2,2);if(sequence_index==1 && sequence_time>=40){next_sequence_block();return;}
-    shower856();if(sequence_index==2 && sequence_time>=80){next_sequence_block();return;}
+    shower_hikouchuu_nest();if(sequence_index==2 && sequence_time>=80){next_sequence_block();return;}
     if(advance_frame_and_dispatch()){set_action(FighterStand);return;}
     if(!sequence_index && !frame_timer && frame_index==3){spell_flash(-114,172.0,3);work_short_0=1;}return;
 case YukariSpellHikouchuuNest + SpellAirborne:
@@ -2269,7 +2269,7 @@ case YukariSpellHikouchuuNest + SpellAirborne:
         next_sequence_block();
         return;
     }
-    shower856();
+    shower_hikouchuu_nest();
     if (sequence_index == 2 && sequence_time >= 80) {
         next_sequence_block();
         return;
@@ -2381,16 +2381,16 @@ case YukariDopplerEffectPattern:
             }
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
-                difficulty900(60, 2);
+                difficulty_story_doppler_effect(60, 2);
                 break;
             case DifficultyHard:
-                difficulty900(72, 2);
+                difficulty_story_doppler_effect(72, 2);
                 break;
             case DifficultyNormal:
-                difficulty900(72, 3);
+                difficulty_story_doppler_effect(72, 3);
                 break;
             case DifficultyEasy:
-                difficulty900(90, 0);
+                difficulty_story_doppler_effect(90, 0);
                 break;
             }
             ++work_short_1;
@@ -2421,9 +2421,9 @@ case YukariSplitEverythingPatternA:
         velocity_x = 30.0f;
     if (!sequence_index) {
         if (!frame_timer && frame_index == 1)
-            opening910();
+            opening_story_split_everything();
         if (!frame_timer && frame_index == 5) {
-            packet910(5.0f);
+            packet_story_split_everything(5.0f);
             dispatch_character_wave_handle(5);
         }
     }
@@ -2463,33 +2463,33 @@ case YukariSplitEverythingPatternA:
                 break;
             }
         }
-        if(!frame_timer && !frame_index)packet910(6.0f);if(!frame_timer && frame_index==1)launch910(9.0f);
+        if(!frame_timer && !frame_index)packet_story_split_everything(6.0f);if(!frame_timer && frame_index==1)launch_story_split_everything(9.0f);
     }
     if (sequence_index == 2) {
         if (!work_short_4) {
             float p[3];
             switch (g_battle_difficulty) {
             case DifficultyNormal:
-                burst910(p, 13, -60.0, 60, 70, 5.0);
+                burst_story_split_everything(p, 13, -60.0, 60, 70, 5.0);
                 break;
             case DifficultyHard:
-                burst910(p, 18, -50.0, 80, 80, 8.0);
+                burst_story_split_everything(p, 18, -50.0, 80, 80, 8.0);
                 break;
             case DifficultyLunatic:
-                burst910(p, 23, -40.0, 100, 100, 10.0);
+                burst_story_split_everything(p, 23, -40.0, 100, 100, 10.0);
                 break;
             }
         }
-        falling826();
+        falling_nikutai_bunkai_ki();
     }
     return;
 case YukariSplitEverythingPatternB:
     if(sequence_index==3)resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
     if (!sequence_index) {
         if (!frame_timer && frame_index == 1)
-            opening910();
+            opening_story_split_everything();
         if (!frame_timer && frame_index == 5) {
-            packet910(5.0f);
+            packet_story_split_everything(5.0f);
             dispatch_character_wave_handle(5);
         }
     }
@@ -2503,11 +2503,11 @@ case YukariSplitEverythingPatternB:
                 position_y = 200.0f;
             if (choice == 2.0f)
                 position_y = 400.0f;
-            packet910(6.0f);
+            packet_story_split_everything(6.0f);
         }
-        if(!frame_index){if(frame_timer<10)velocity_x=7.0f;if(frame_timer==10)launch910(10.0f,7.0f);}if(frame_index==1)interval_clear();
+        if(!frame_index){if(frame_timer<10)velocity_x=7.0f;if(frame_timer==10)launch_story_split_everything(10.0f,7.0f);}if(frame_index==1)interval_clear();
     }
-    if(sequence_index==2)falling826();return;
+    if(sequence_index==2)falling_nikutai_bunkai_ki();return;
 case CAST_STORY_AMBUSH:
     velocity_x = static_cast<float>(velocity_x * static_cast<double>(0.98f));
     velocity_y = static_cast<float>(static_cast<double>(0.98f) * velocity_y);

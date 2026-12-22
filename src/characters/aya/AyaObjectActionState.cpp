@@ -1644,7 +1644,7 @@ void AyaObject::update_action()
                     reinterpret_cast<::AyaObject *>(owner_character)->next_sequence_block();
                 work_short_0 = 1;
             }
-            if (!(position_x >= 2000.0f || position_x <= -720.0f)) goto aya900_advance;
+            if (!(position_x >= 2000.0f || position_x <= -720.0f)) goto aya_story_sarutahiko_guidance_advance;
             // 61DC18..61DC64 reloads owner after each state publication.
             if (!owner_character->work_short_0) {
                 owner_character->work_short_0 = 1;
@@ -1661,7 +1661,7 @@ void AyaObject::update_action()
             position_x = parent_object->position_x;
             position_y = static_cast<float>(static_cast<double>(parent_object->position_y) + 100.0);
         // Target 61DC9E shares this tail from the other sequence paths.
-aya900_advance:
+aya_story_sarutahiko_guidance_advance:
             if (advance_frame_and_dispatch()) retire();
             if (!sequence_time && !frame_timer && !frame_index && sequence_index == 5) retire();
             return;
@@ -1677,7 +1677,7 @@ aya900_advance:
             position_x +=
                 static_cast<float>(facing) * velocity_x;
             position_y += velocity_y;
-            goto aya900_advance;
+            goto aya_story_sarutahiko_guidance_advance;
         case 4: {
             scale = static_cast<float>(scale_x + 0.05000000074505806);
             scale_x = scale;
@@ -1687,7 +1687,7 @@ aya900_advance:
             position_x +=
                 static_cast<float>(facing) * velocity_x;
             position_y += velocity_y;
-            goto aya900_advance;
+            goto aya_story_sarutahiko_guidance_advance;
         }
         case 5: {
             owner_character->position_x = position_x; owner_character->position_y = position_y;
@@ -1695,9 +1695,9 @@ aya900_advance:
             position_y = static_cast<float>(position_y - velocity_y);
             velocity_x = static_cast<float>(velocity_x - 0.75); if (velocity_x < 10.0f) velocity_x = 10.0f;
             if (sequence_time >= 20) { owner_character->work_short_0 = 1; retire(); return; }
-            goto aya900_advance;
+            goto aya_story_sarutahiko_guidance_advance;
         }
-        default: goto aya900_advance;
+        default: goto aya_story_sarutahiko_guidance_advance;
         }
     }
 

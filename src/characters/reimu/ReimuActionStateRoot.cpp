@@ -1484,7 +1484,7 @@ void Reimu::update_action()
             return;
         }
     }
-reimu_action_300_320_event_gate:
+reimu_attack_a_event_gate:
     if (frame_timer == 0 && frame_index == 3) {
         dispatch_indexed_event_member(SystemSoundSwingLight);
         carry_dash_momentum = 0;
@@ -1798,17 +1798,17 @@ reimu_action_300_320_event_gate:
         if (reimu_directional_result)
             return;
         if (carry_dash_momentum == reimu_directional_result)
-            goto reimu_action_320_advance;
+            goto reimu_attack_aa_advance;
         velocity_x = static_cast<float>(velocity_x - 0.5);
         if (velocity_x < 0.0f) {
             velocity_x = 0.0f;
             carry_dash_momentum = 0;
         }
-reimu_action_320_advance:
+reimu_attack_aa_advance:
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
 
-        goto reimu_action_300_320_event_gate;
+        goto reimu_attack_a_event_gate;
     }
         case FighterAttackAAA:
         resolve_stage_surface_landing_transition();
@@ -2368,16 +2368,16 @@ reimu_action_320_advance:
             return;
         }
         if (sequence_index != 0)
-            goto reimu_action410_after_frame_gates;
+            goto reimu_shot_c_after_frame_gates;
         register unsigned short frame_timer_value = frame_timer;
         switch (frame_timer_value) {
         case 0:
             break;
         default:
-            goto reimu_action410_frame3_done;
+            goto reimu_shot_c_frame3_done;
         }
         if (frame_index != (6))
-            goto reimu_action410_frame3_done;
+            goto reimu_shot_c_frame3_done;
         if (work_flag_0 != static_cast<unsigned char>(frame_timer_value)) {
             register int frame3_direction =
                 static_cast<unsigned char>(facing);
@@ -2385,14 +2385,14 @@ reimu_action_320_advance:
                 static_cast<float>(static_cast<float>(
                     static_cast<signed char>(frame3_direction) * 67) + position_x),
                 static_cast<float>(position_y + 57.0), frame3_direction, 1);
-            typedef unsigned char (__thiscall *Action410EffectNextSequenceSlot)(Character *);
+            typedef unsigned char (__thiscall *ShotCEffectNextSequenceSlot)(Character *);
             register void **action_vtable = *reinterpret_cast<void ***>(this);
-            register Action410EffectNextSequenceSlot action_slot =
-                reinterpret_cast<Action410EffectNextSequenceSlot>(action_vtable[5]);
+            register ShotCEffectNextSequenceSlot action_slot =
+                reinterpret_cast<ShotCEffectNextSequenceSlot>(action_vtable[5]);
             action_slot(this);
             return;
         }
-reimu_action410_frame3_done:
+reimu_shot_c_frame3_done:
         if (frame_timer_value == 0 && frame_index == (8)) {
                 const float delta_x = static_cast<float>(
                     (static_cast<double>(attack_state.opponent->position_x) - position_x) * facing);
@@ -2413,7 +2413,7 @@ reimu_action410_frame3_done:
                     static_cast<float>(position_y + (100.0)),
                     static_cast<unsigned char>(facing), 1, parameters, 4);
         }
-reimu_action410_after_frame_gates:
+reimu_shot_c_after_frame_gates:
         if (sequence_index == 1 && sequence_time >= 25) {
             next_sequence_block();
             return;
@@ -2489,10 +2489,10 @@ reimu_action410_after_frame_gates:
             set_action(FighterStand);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0
                 && sequence_index == 1)
-            goto reimu_action414_set_action9_exit;
+            goto reimu_air_shot_c_set_action9_exit;
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 3) {
-reimu_action414_set_action9_exit:
+reimu_air_shot_c_set_action9_exit:
             set_action(FighterFall);
             return;
         }
@@ -2561,10 +2561,10 @@ reimu_action414_set_action9_exit:
         if (sequence_index == landing_sequence)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 0 && frame_index >= frame_threshold)
-            goto reimu_action416_gravity_frame_threshold;
+            goto reimu_air_shot_2c_gravity_frame_threshold;
         if (sequence_index == 2 && frame_index >= 1)
-            goto reimu_action416_gravity;
-reimu_action416_common:
+            goto reimu_air_shot_2c_gravity;
+reimu_air_shot_2c_common:
         if (input_c == 0)
             work_flag_0 = 0;
         if (advance_frame_and_dispatch())
@@ -2586,10 +2586,10 @@ reimu_action416_common:
                 next_sequence_block();
                 return;
             }
-            goto reimu_action416_frame_threshold_check;
+            goto reimu_air_shot_2c_frame_threshold_check;
         }
-        goto reimu_action416_after_frame_threshold;
-reimu_action416_frame_threshold_check:
+        goto reimu_air_shot_2c_after_frame_threshold;
+reimu_air_shot_2c_frame_threshold_check:
         if (frame_timer == 0 && frame_index == frame_threshold) {
             velocity_x = -5.0f;
             velocity_y = 6.5f;
@@ -2605,7 +2605,7 @@ reimu_action416_frame_threshold_check:
                 static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(facing), 1, parameters, frame_threshold);
         }
-reimu_action416_after_frame_threshold:
+reimu_air_shot_2c_after_frame_threshold:
         if (sequence_index == 1 && sequence_time >= 25) {
             next_sequence_block();
             return;
@@ -2626,8 +2626,8 @@ reimu_action416_after_frame_threshold:
                 static_cast<unsigned char>(facing), 1, parameters, frame_threshold);
         }
         return;
-reimu_action416_gravity_frame_threshold:
-reimu_action416_gravity:
+reimu_air_shot_2c_gravity_frame_threshold:
+reimu_air_shot_2c_gravity:
         acceleration_y = 0.6f;
         velocity_y = static_cast<float>(velocity_y - static_cast<double>(0.6f));
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -2636,7 +2636,7 @@ reimu_action416_gravity:
             select_sequence(3);
             return;
         }
-        goto reimu_action416_common;
+        goto reimu_air_shot_2c_common;
     }
         case FighterDashShotC:
         if ((sequence_index == 0 && frame_index <= 2) || sequence_index == 2)

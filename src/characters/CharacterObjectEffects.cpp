@@ -248,8 +248,8 @@ void CharacterObjectEx<FighterType, ObjectType>::update_ping_pong_motion_and_per
 template <typename FighterType, typename ObjectType>
 unsigned char CharacterObjectEx<FighterType, ObjectType>::emit_repeated_effects_for_owner_state(
     int mode,
-    int effect_200_count,
-    int effect_201_count)
+    int big_orb_count,
+    int small_orb_count)
 {
     if (mode == 0) {
         short const owner_state = owner_character->current_action;
@@ -272,8 +272,8 @@ unsigned char CharacterObjectEx<FighterType, ObjectType>::emit_repeated_effects_
         }
     }
 
-    if (effect_200_count > 0) {
-        int count = effect_200_count;
+    if (big_orb_count > 0) {
+        int count = big_orb_count;
         do {
             emit_effect(
                 CommonEffectBigOrb,
@@ -283,8 +283,8 @@ unsigned char CharacterObjectEx<FighterType, ObjectType>::emit_repeated_effects_
                 1);
         } while (--count != 0);
     }
-    if (effect_201_count > 0) {
-        int count = effect_201_count;
+    if (small_orb_count > 0) {
+        int count = small_orb_count;
         do {
             emit_effect(
                 CommonEffectSmallOrb,

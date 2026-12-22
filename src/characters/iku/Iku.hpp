@@ -38,13 +38,12 @@ public:
     __forceinline void begin_spell_effect();
     __forceinline void clamp_x(float upper, float lower);
     __forceinline void clamp_y(float upper, float lower);
-    __forceinline void emit_813_aimed(int variant);
+    __forceinline void emit_static_homing_bullet_aimed(int variant);
     __forceinline void emit_upper_burst(bool second, bool wave_first);
-    __forceinline void emit_860_triplet(bool reverse_first);
-    __forceinline void emit_920_ring(float speed, double offset, float *payload);
-    __forceinline void emit_object818(float *payload);
-    __forceinline void emit_object818_phase(int count);
-    __forceinline void emit_object860_triplet(bool reverse_first);
+    __forceinline void emit_ryuuguu_messenger_swarm_triplet(bool reverse_first);
+    __forceinline void emit_story_thunder_thornfish_ring(float speed, double offset, float *payload);
+    __forceinline void emit_ryuujin_lightning(float *payload);
+    __forceinline void emit_ryuujin_lightning_phase(int count);
     __forceinline void emit_six_ring(float speed, bool ahead, float *payload);
     __forceinline void emit_six_ring(float speed, bool ahead);
     __forceinline void emit_upper_object(int object, float *payload);
@@ -52,11 +51,11 @@ public:
     __forceinline void finish_spell_effect(int outcome);
     __forceinline void middle_cost(int floor, int scaled);
     __forceinline void middle_decelerate(double amount);
-    __forceinline void middle_fan800(int ahead, double height, double first, int step, int limit);
+    __forceinline void middle_fan_shot_b(int ahead, double height, double first, int step, int limit);
     __forceinline bool middle_frame(short frame);
     __forceinline void middle_ring(int object, int ahead, float speed, bool on_surface, float *payload);
     __forceinline void middle_ring(int object, int ahead, float speed, bool on_surface);
-    __forceinline void middle_scatter801(bool second_sequence);
+    __forceinline void middle_scatter_shot_c(bool second_sequence);
     __forceinline void opening_brake(double amount, bool clear_motion);
     __forceinline void opening_effect_pair(bool reverse, bool ahead, double height);
     __forceinline void opening_face_and_select_exit(int sequence);
@@ -68,7 +67,7 @@ public:
     __forceinline bool sequence_entry(short sequence);
     __forceinline int signed_facing();
     __forceinline void spawn_middle(int object, int ahead, double height, float *payload);
-    __forceinline void start_object818_emission(bool second_variant);
+    __forceinline void start_ryuujin_lightning_emission(bool second_variant);
     __forceinline void steer(bool fixed_limit);
 };
 

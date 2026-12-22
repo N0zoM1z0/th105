@@ -74,7 +74,7 @@ enum StoryUpperControlId {
     StoryUpperCountdownNumber = 110,
     StoryUpperSecondaryCountdownNumber = 111,
     StoryUpperCountdownCompanion = 120,
-    StoryUpperControl121 = 121
+    StoryUpperUnusedControl = 121
 };
 
 void StoryOpponentPanel::initialize_story(
@@ -90,7 +90,7 @@ void StoryOpponentPanel::initialize_story(
     upper_design->bind_object_alt(&countdown_number, StoryUpperCountdownNumber);
     upper_design->bind_object_alt(&secondary_countdown_number, StoryUpperSecondaryCountdownNumber);
     upper_design->bind_object_alt(&countdown_companion, StoryUpperCountdownCompanion);
-    upper_design->bind_object_alt(&unused_upper_control, StoryUpperControl121);
+    upper_design->bind_object_alt(&unused_upper_control, StoryUpperUnusedControl);
 }
 
 void StoryOpponentPanel::attach_story_fighter(Character *fighter)

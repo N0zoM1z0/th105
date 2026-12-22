@@ -95,7 +95,7 @@ __forceinline void Udonge::aim_to_peer()
         work_float_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx);
     }
 
-__forceinline void Udonge::fan800(int xoff, double height, bool aimed)
+__forceinline void Udonge::fan_shot_b(int xoff, double height, bool aimed)
 {
         float p[3];
         if (aimed)
@@ -121,7 +121,7 @@ __forceinline void Udonge::aim_short(short lo, short hi)
         if (work_short_2 > hi) work_short_2 = hi;
     }
 
-__forceinline void Udonge::fan801(int xoff, double height, bool charged, bool air)
+__forceinline void Udonge::fan_shot_c(int xoff, double height, bool charged, bool air)
 {
         float p[3]; p[0] = static_cast<float>(work_short_2); p[1] = 5.0f; p[2] = charged ? 7.0f : 0.0f;
         spawn_offset(UdongeObjectShotC, xoff, height, p, 3); p[2] = 4.0f; spawn_offset(UdongeObjectShotC, xoff, height, p, 3);
@@ -176,7 +176,7 @@ __forceinline bool Udonge::peer_in_cone()
     return false;
     }
 
-__forceinline void Udonge::beam_pair826(float *p)
+__forceinline void Udonge::beam_pair_disorder_eye(float *p)
 {
         spawn_owned_object_via_manager(UdongeObjectDisorderEye, position_x, position_y, facing, 1, p, 3);
         spawn_owned_object_via_manager(
@@ -185,7 +185,7 @@ __forceinline void Udonge::beam_pair826(float *p)
             p, 3);
     }
 
-__forceinline void Udonge::begin_beams826(bool diagonal)
+__forceinline void Udonge::begin_beams_disorder_eye(bool diagonal)
 {
         work_short_0 = 0; work_float_0 = 0.0f; work_float_1 = 40.0f;
         dispatch_character_wave_handle(19);
@@ -194,8 +194,8 @@ __forceinline void Udonge::begin_beams826(bool diagonal)
         attack_state.collision_result = th105::CollisionHitConfirm;
         float p[3];
         if (diagonal) {
-            p[0] = -45.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair826(p);
-            p[0] = 45.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair826(p);
+            p[0] = -45.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair_disorder_eye(p);
+            p[0] = 45.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair_disorder_eye(p);
             if (skill_levels[7] >= 4) {
                 p[1] = 0.0f; p[2] = 1.0f; p[0] = 90.0f; spawn_offset(UdongeObjectDisorderEye, 0, 0.0, p, 3);
                 p[0] = 90.0f;
@@ -205,10 +205,10 @@ __forceinline void Udonge::begin_beams826(bool diagonal)
                     p, 3);
             }
         } else {
-            p[0] = 0.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair826(p);
+            p[0] = 0.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair_disorder_eye(p);
             if (skill_levels[7] >= 4) {
-                p[0] = -45.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair826(p);
-                p[0] = 45.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair826(p);
+                p[0] = -45.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair_disorder_eye(p);
+                p[0] = 45.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair_disorder_eye(p);
             }
         }
         p[2] = 5.0f; spawn_offset(UdongeObjectDisorderEye, 0, 100.0, p, 3);
@@ -227,7 +227,7 @@ __forceinline void Udonge::spell_flash(int xoff, double height, int window)
         dispatch_indexed_sequence_window(0, window, 60); advance_secondary_event_effect_cycle();
     }
 
-__forceinline void Udonge::orbit900(float *p)
+__forceinline void Udonge::orbit_story_obsessioner(float *p)
 {
         spawn_owned_object_via_manager(
             UdongeStoryObjectObsessioner,
@@ -239,7 +239,7 @@ __forceinline void Udonge::orbit900(float *p)
             3);
     }
 
-__forceinline void Udonge::orbit852(float *p)
+__forceinline void Udonge::orbit_mind_starmine(float *p)
 {
         spawn_owned_object_via_manager(
             UdongeObjectMindStarmine,
@@ -1131,7 +1131,7 @@ void Udonge::update_action() {
             if (!frame_timer && (frame_index == 3 || frame_index == 6 || frame_index == 9)) {
                 if (frame_index == 3) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
                 aim_to_peer(); if (work_float_2 < -20.0f) work_float_2 = -20.0f; if (work_float_2 > 20.0f) work_float_2 = 20.0f;
-                fan800(76, 106.0, true);
+                fan_shot_b(76, 106.0, true);
             }
         }
         if (sequence_index == 1 && !frame_timer &&
@@ -1139,7 +1139,7 @@ void Udonge::update_action() {
              frame_index == 13)) {
             if (frame_index == 1) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
             aim_to_peer(); if (work_float_2 < -20.0f) work_float_2 = -20.0f; if (work_float_2 > 20.0f) work_float_2 = 20.0f;
-            fan800(76, 106.0, true);
+            fan_shot_b(76, 106.0, true);
         }
         return;
     case FighterShot6B:
@@ -1161,7 +1161,7 @@ void Udonge::update_action() {
             if (!frame_timer && (frame_index == 3 || frame_index == 6 || frame_index == 9)) {
                 if (frame_index == 3) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
                 aim_to_peer(); if (work_float_2 < -60.0) work_float_2 = -60.0f; if (work_float_2 > -20.0f) work_float_2 = -20.0f;
-                fan800(73, 138.0, true);
+                fan_shot_b(73, 138.0, true);
             }
         }
         if (sequence_index == 1 && !frame_timer &&
@@ -1169,7 +1169,7 @@ void Udonge::update_action() {
              frame_index == 13)) {
             if (frame_index == 1) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
             aim_to_peer(); if (work_float_2 < -60.0) work_float_2 = -60.0f; if (work_float_2 > -20.0f) work_float_2 = -20.0f;
-            fan800(73, 138.0, true);
+            fan_shot_b(73, 138.0, true);
         }
         return;
     case FighterShot2B:
@@ -1188,14 +1188,14 @@ void Udonge::update_action() {
             }
             if (!frame_timer && (frame_index == 3 || frame_index == 6 || frame_index == 9)) {
                 if (frame_index == 3) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
-                fan800(70, 64.0, false);
+                fan_shot_b(70, 64.0, false);
             }
         }
         if (sequence_index == 1 && !frame_timer &&
             (frame_index == 1 || frame_index == 4 || frame_index == 7 || frame_index == 10 ||
              frame_index == 13)) {
             if (frame_index == 1) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
-            fan800(70, 64.0, false);
+            fan_shot_b(70, 64.0, false);
         }
         return;
     case FighterAirShotB:
@@ -1227,7 +1227,7 @@ void Udonge::update_action() {
                     work_float_2 = -20.0f;
                 if (work_float_2 > 20.0f)
                     work_float_2 = 20.0f;
-                fan800(67, 130.0, true);
+                fan_shot_b(67, 130.0, true);
             }
             if (!frame_timer && frame_index == 12) acceleration_y = 0.6f;
         }
@@ -1239,7 +1239,7 @@ void Udonge::update_action() {
                     work_float_2 = -20.0f;
                 if (work_float_2 > 20.0f)
                     work_float_2 = 20.0f;
-                fan800(67, 130.0, true);
+                fan_shot_b(67, 130.0, true);
             }
             if (!frame_timer && frame_index == 15) acceleration_y = 0.6f;
         }
@@ -1273,7 +1273,7 @@ void Udonge::update_action() {
                     work_float_2 = 20.0f;
                 if (work_float_2 > 60.0)
                     work_float_2 = 60.0f;
-                fan800(56, 100.0, true);
+                fan_shot_b(56, 100.0, true);
             }
             if (!frame_timer && frame_index == 12) acceleration_y = 0.6f;
         }
@@ -1285,7 +1285,7 @@ void Udonge::update_action() {
                     work_float_2 = 20.0f;
                 if (work_float_2 > 60.0)
                     work_float_2 = 60.0f;
-                fan800(56, 100.0, true);
+                fan_shot_b(56, 100.0, true);
             }
             if (!frame_timer && frame_index == 15) acceleration_y = 0.6f;
         }
@@ -1358,12 +1358,12 @@ void Udonge::update_action() {
                 next_sequence_block();
                 return;
             }
-            if (!frame_timer && frame_index == 4) { consume_spirit(200, 60); aim_short(-10, 10); fan801(72, 95.0, false); }
+            if (!frame_timer && frame_index == 4) { consume_spirit(200, 60); aim_short(-10, 10); fan_shot_c(72, 95.0, false); }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
             consume_spirit(200, 60);
             aim_short(-10, 10);
-            fan801(72, 95.0, true);
+            fan_shot_c(72, 95.0, true);
         }
         return;
     case FighterShot6C:
@@ -1384,12 +1384,12 @@ void Udonge::update_action() {
                 next_sequence_block();
                 return;
             }
-            if (!frame_timer && frame_index == 4) { consume_spirit(200, 60); aim_short(-50, -20); fan801(66, 128.0, false); }
+            if (!frame_timer && frame_index == 4) { consume_spirit(200, 60); aim_short(-50, -20); fan_shot_c(66, 128.0, false); }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
             consume_spirit(200, 60);
             aim_short(-50, -20);
-            fan801(66, 128.0, true);
+            fan_shot_c(66, 128.0, true);
         }
         return;
     case FighterShot2C:
@@ -1423,12 +1423,12 @@ void Udonge::update_action() {
                 next_sequence_block();
                 return;
             }
-            if (!frame_timer && frame_index == 4) { consume_spirit(200, 60); aim_short(-10, 10); fan801(62, 127.0, false, true); }
+            if (!frame_timer && frame_index == 4) { consume_spirit(200, 60); aim_short(-10, 10); fan_shot_c(62, 127.0, false, true); }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
             consume_spirit(200, 60);
             aim_short(-10, 10);
-            fan801(62, 127.0, true, true);
+            fan_shot_c(62, 127.0, true, true);
         }
         return;
     case FighterAirShot6C:
@@ -1452,12 +1452,12 @@ void Udonge::update_action() {
                 next_sequence_block();
                 return;
             }
-            if (!frame_timer && frame_index == 4) { consume_spirit(200, 60); aim_short(-10, 10); fan801(62, 127.0, false, true); }
+            if (!frame_timer && frame_index == 4) { consume_spirit(200, 60); aim_short(-10, 10); fan_shot_c(62, 127.0, false, true); }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
             consume_spirit(200, 60);
             aim_short(-10, 10);
-            fan801(62, 127.0, true, true);
+            fan_shot_c(62, 127.0, true, true);
         }
         return;
     case FighterAirShot2C:
@@ -1481,12 +1481,12 @@ void Udonge::update_action() {
                             static_cast<float>(position_y + 142.0), facing, 1);
                 return;
             }
-            if (!frame_timer && frame_index == 4) { consume_spirit(200, 60); aim_short(20, 50); fan801(64, 105.0, false, true); }
+            if (!frame_timer && frame_index == 4) { consume_spirit(200, 60); aim_short(20, 50); fan_shot_c(64, 105.0, false, true); }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
             consume_spirit(200, 60);
             aim_short(-10, 10);
-            fan801(64, 105.0, true, true);
+            fan_shot_c(64, 105.0, true, true);
         }
         return;
     case FighterDashShotC:
@@ -2077,7 +2077,7 @@ void Udonge::update_action() {
             }
         }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
-        if (entry(1)) begin_beams826(false);
+        if (entry(1)) begin_beams_disorder_eye(false);
         return;
     case UdongeSkillDisorderEye + SkillStrong:
         if (!input_b) work_flag_0 = 0;
@@ -2108,7 +2108,7 @@ void Udonge::update_action() {
             }
         }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
-        if (entry(1)) begin_beams826(true);
+        if (entry(1)) begin_beams_disorder_eye(true);
         return;
     case UdongeSkillDisorderEye + SkillAirborne:
         if (!input_b) work_flag_0 = 0;
@@ -2147,7 +2147,7 @@ void Udonge::update_action() {
             }
         }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
-        if (entry(1)) begin_beams826(false);
+        if (entry(1)) begin_beams_disorder_eye(false);
         if (entry(4)) { set_action(FighterFall); return; }
         if (sequence_index == 2 && !frame_timer && frame_index == 6) acceleration_y = 0.5f;
         return;
@@ -2188,7 +2188,7 @@ void Udonge::update_action() {
             }
         }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
-        if (entry(1)) begin_beams826(true);
+        if (entry(1)) begin_beams_disorder_eye(true);
         if (entry(4)) { set_action(FighterFall); return; }
         if (sequence_index == 2 && !frame_timer && frame_index == 6) acceleration_y = 0.5f;
         return;
@@ -2215,7 +2215,7 @@ void Udonge::update_action() {
                     p[1] = 25.0f;
                     p[2] = 0.0f;
                     p[3] = 5.0f;
-                    orbit852(p);
+                    orbit_mind_starmine(p);
                     n = static_cast<float>(n + 1.0);
                 } while (n < 6.0f);
             }
@@ -2227,7 +2227,7 @@ void Udonge::update_action() {
                     p[1] = 25.0f;
                     p[2] = 0.0f;
                     p[3] = 20.0f;
-                    orbit852(p);
+                    orbit_mind_starmine(p);
                     n = static_cast<float>(n + 1.0);
                 } while (n < 6.0f);
             }
@@ -2239,7 +2239,7 @@ void Udonge::update_action() {
                     p[1] = 25.0f;
                     p[2] = 0.0f;
                     p[3] = 35.0f;
-                    orbit852(p);
+                    orbit_mind_starmine(p);
                     n = static_cast<float>(n + 1.0);
                 } while (n < 6.0f);
             }
@@ -2423,7 +2423,7 @@ void Udonge::update_action() {
                     p[1] = 25.0f;
                     p[2] = 0.0f;
                     p[3] = 5.0f;
-                    orbit852(p);
+                    orbit_mind_starmine(p);
                     n = static_cast<float>(n + 1.0);
                 } while (n < 6.0f);
             }
@@ -2435,7 +2435,7 @@ void Udonge::update_action() {
                     p[1] = 25.0f;
                     p[2] = 0.0f;
                     p[3] = 20.0f;
-                    orbit852(p);
+                    orbit_mind_starmine(p);
                     n = static_cast<float>(n + 1.0);
                 } while (n < 6.0f);
             }
@@ -2447,7 +2447,7 @@ void Udonge::update_action() {
                     p[1] = 25.0f;
                     p[2] = 0.0f;
                     p[3] = 35.0f;
-                    orbit852(p);
+                    orbit_mind_starmine(p);
                     n = static_cast<float>(n + 1.0);
                 } while (n < 6.0f);
             }
@@ -2519,8 +2519,8 @@ void Udonge::update_action() {
         }
         if (sequence_index != 1) return;
         if (sequence_time % 12 == 0 && work_short_0 > 0) {
-            float p[3] = {work_float_0, 20.0f, 0.0f}; orbit900(p);
-            p[0] = -work_float_0; p[1] = 20.0f; p[2] = 0.0f; orbit900(p);
+            float p[3] = {work_float_0, 20.0f, 0.0f}; orbit_story_obsessioner(p);
+            p[0] = -work_float_0; p[1] = 20.0f; p[2] = 0.0f; orbit_story_obsessioner(p);
             dispatch_character_wave_handle(5); --work_short_0; work_float_0 = static_cast<float>(work_float_0 + 10.0);
         }
         if (!work_short_0) { ++work_short_1; if (work_short_1 >= 90) next_sequence_block(); }

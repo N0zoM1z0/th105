@@ -56,7 +56,7 @@ __forceinline void Iku::finish_effect(int outcome)
         advance_secondary_event_effect_cycle();
     }
 
-__forceinline void Iku::emit_860_triplet(bool reverse_first)
+__forceinline void Iku::emit_ryuuguu_messenger_swarm_triplet(bool reverse_first)
 {
         dispatch_character_wave_handle(14);
         float payload[3];
@@ -99,7 +99,7 @@ __forceinline void Iku::emit_six_ring(float speed, bool ahead)
         emit_six_ring(speed, ahead, payload);
     }
 
-__forceinline void Iku::emit_920_ring(float speed, double offset, float *payload)
+__forceinline void Iku::emit_story_thunder_thornfish_ring(float speed, double offset, float *payload)
 {
         // Unlike the integer ring above, the target stores this loop carrier
         // as float and increments it with a floating addition.
@@ -163,7 +163,7 @@ __forceinline void Iku::restore_surface_motion()
         zero_velocity_acceleration();
     }
 
-__forceinline void Iku::emit_object818(float *payload)
+__forceinline void Iku::emit_ryuujin_lightning(float *payload)
 {
         // The target rounds each coordinate to float before passing it. Keep
         // signed facing for the offset and its raw byte for the direction.
@@ -174,7 +174,7 @@ __forceinline void Iku::emit_object818(float *payload)
             facing, 1, payload, 3);
     }
 
-__forceinline void Iku::emit_object818_phase(int count)
+__forceinline void Iku::emit_ryuujin_lightning_phase(int count)
 {
         if (work_short_1 % 6 == 0 && work_short_2 < count) {
             float payload[3];
@@ -184,37 +184,37 @@ __forceinline void Iku::emit_object818_phase(int count)
             if (work_short_2 == 0) {
                 payload[0] = -30.0f;
                 payload[1] = 10.0f;
-                emit_object818(payload);
+                emit_ryuujin_lightning(payload);
                 payload[0] = -15.0f;
-                emit_object818(payload);
+                emit_ryuujin_lightning(payload);
             }
             if (work_short_2 == 1) {
                 payload[0] = -20.0f;
                 payload[1] = 20.0f;
-                emit_object818(payload);
+                emit_ryuujin_lightning(payload);
                 payload[0] = -10.0f;
-                emit_object818(payload);
+                emit_ryuujin_lightning(payload);
             }
             if (work_short_2 == 2) {
                 payload[0] = -10.0f;
                 payload[1] = 30.0f;
-                emit_object818(payload);
+                emit_ryuujin_lightning(payload);
                 payload[0] = -5.0f;
-                emit_object818(payload);
+                emit_ryuujin_lightning(payload);
             }
             if (count == 4 && work_short_2 == 3) {
                 payload[0] = -5.0f;
                 payload[1] = 40.0f;
-                emit_object818(payload);
+                emit_ryuujin_lightning(payload);
                 payload[0] = -2.5f;
-                emit_object818(payload);
+                emit_ryuujin_lightning(payload);
             }
             ++work_short_2;
         }
         ++work_short_1;
     }
 
-__forceinline void Iku::start_object818_emission(bool second_variant)
+__forceinline void Iku::start_ryuujin_lightning_emission(bool second_variant)
 {
         work_short_0 = 1;
         consume_spirit(200, 120);
@@ -246,24 +246,6 @@ __forceinline void Iku::finish_spell_effect(int outcome)
         advance_secondary_event_effect_cycle();
     }
 
-__forceinline void Iku::emit_object860_triplet(bool reverse_first)
-{
-        dispatch_character_wave_handle(14);
-        float payload[3];
-        payload[0] = static_cast<float>(random_roll(360));
-        payload[1] = 12.0f;
-        payload[2] = 0.0f;
-        spawn_owned_object_via_manager(IkuObjectRyuuguuMessengerSwarm, position_x,
-            static_cast<float>(position_y + 275.0),
-            reverse_first ? reverse_facing() : facing, 1, payload, 3);
-        payload[2] = 5.0f;
-        spawn_owned_object_via_manager(IkuObjectRyuuguuMessengerSwarm, position_x,
-            static_cast<float>(position_y + 275.0), reverse_facing(), 1, payload, 3);
-        payload[2] = 6.0f;
-        spawn_owned_object_via_manager(IkuObjectRyuuguuMessengerSwarm, position_x,
-            static_cast<float>(position_y + 275.0), reverse_facing(), 1, payload, 3);
-    }
-
 __forceinline void Iku::emit_upper_object(int object, float *payload)
 {
         spawn_owned_object_via_manager(object,
@@ -272,7 +254,7 @@ __forceinline void Iku::emit_upper_object(int object, float *payload)
             facing, 1, payload, 3);
     }
 
-__forceinline void Iku::emit_813_aimed(int variant)
+__forceinline void Iku::emit_static_homing_bullet_aimed(int variant)
 {
         float x = static_cast<float>(signed_facing()) * (attack_state.opponent->position_x - position_x);
         const float &peer_y = attack_state.opponent->position_y;
@@ -358,7 +340,7 @@ __forceinline void Iku::middle_ring(int object, int ahead, float speed, bool on_
         middle_ring(object, ahead, speed, on_surface, payload);
     }
 
-__forceinline void Iku::middle_fan800(int ahead, double height, double first, int step, int limit)
+__forceinline void Iku::middle_fan_shot_b(int ahead, double height, double first, int step, int limit)
 {
         float payload[3] = {0.0f, 8.0f, 0.0f};
         for (int ray = 0; ray < limit; ray += step) {
@@ -370,7 +352,7 @@ __forceinline void Iku::middle_fan800(int ahead, double height, double first, in
         }
     }
 
-__forceinline void Iku::middle_scatter801(bool second_sequence)
+__forceinline void Iku::middle_scatter_shot_c(bool second_sequence)
 {
         float payload[3] = {second_sequence ? 15.0f : 10.0f, 35.0f, 3.0f};
         spawn_middle(IkuObjectShotC, 70, 140.0, payload);
@@ -1556,7 +1538,7 @@ void Iku::update_action()
                 dispatch_character_wave_handle(0);
                 middle_cost(45, 30);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                middle_fan800(60, 132.0, 40.0, 20, 100);
+                middle_fan_shot_b(60, 132.0, 40.0, 20, 100);
             }
         }
         if (sequence_index == 1) {
@@ -1564,7 +1546,7 @@ void Iku::update_action()
                 middle_cost(45, 50);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 dispatch_character_wave_handle(0);
-                middle_fan800(60, 132.0, 60.0, 15, 135);
+                middle_fan_shot_b(60, 132.0, 60.0, 15, 135);
             }
         }
         return;
@@ -1586,7 +1568,7 @@ void Iku::update_action()
                 middle_cost(45, 30);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 dispatch_character_wave_handle(0);
-                middle_fan800(60, 132.0, 40.0, 20, 100);
+                middle_fan_shot_b(60, 132.0, 40.0, 20, 100);
             }
         }
         if (sequence_index == 1) {
@@ -1594,7 +1576,7 @@ void Iku::update_action()
                 middle_cost(45, 50);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 dispatch_character_wave_handle(0);
-                middle_fan800(60, 132.0, 60.0, 15, 135);
+                middle_fan_shot_b(60, 132.0, 60.0, 15, 135);
             }
         }
         return;
@@ -1616,7 +1598,7 @@ void Iku::update_action()
                 middle_cost(45, 30);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 dispatch_character_wave_handle(0);
-                middle_fan800(55, 85.0, 12.0, 12, 36);
+                middle_fan_shot_b(55, 85.0, 12.0, 12, 36);
             }
         }
         if (sequence_index == 1) {
@@ -1624,7 +1606,7 @@ void Iku::update_action()
                 middle_cost(45, 50);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 dispatch_character_wave_handle(0);
-                middle_fan800(55, 85.0, 10.0, 10, 50);
+                middle_fan_shot_b(55, 85.0, 10.0, 10, 50);
             }
         }
         return;
@@ -1653,7 +1635,7 @@ void Iku::update_action()
                 middle_cost(45, 30);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 dispatch_character_wave_handle(0);
-                middle_fan800(52, 150.0, 40.0, 20, 100);
+                middle_fan_shot_b(52, 150.0, 40.0, 20, 100);
             }
             if (frame_timer == 0) { if (frame_index == 14) acceleration_y = 0.5f; }
         }
@@ -1662,7 +1644,7 @@ void Iku::update_action()
                 middle_cost(45, 50);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 dispatch_character_wave_handle(0);
-                middle_fan800(52, 150.0, 60.0, 15, 135);
+                middle_fan_shot_b(52, 150.0, 60.0, 15, 135);
             }
             if (middle_frame(11)) acceleration_y = 0.5f;
         }
@@ -1692,7 +1674,7 @@ void Iku::update_action()
                 dispatch_character_wave_handle(0);
                 middle_cost(45, 30);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                middle_fan800(52, 150.0, 40.0, 20, 100);
+                middle_fan_shot_b(52, 150.0, 40.0, 20, 100);
             }
             if (frame_timer == 0) { if (frame_index == 14) acceleration_y = 0.5f; }
         }
@@ -1701,7 +1683,7 @@ void Iku::update_action()
                 dispatch_character_wave_handle(0);
                 middle_cost(45, 50);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                middle_fan800(52, 150.0, 60.0, 15, 135);
+                middle_fan_shot_b(52, 150.0, 60.0, 15, 135);
             }
             if (middle_frame(11)) acceleration_y = 0.5f;
         }
@@ -1804,14 +1786,14 @@ void Iku::update_action()
                         middle_cost(60, 50);
 
                         dispatch_character_wave_handle(1);
-                        middle_scatter801(false);
+                        middle_scatter_shot_c(false);
                     }
                 }
             }
             if (sequence_index == 1) {
                 if (middle_frame(2)) {
                     middle_cost(60, 50); attack_state.collision_result = th105::CollisionHitConfirm; dispatch_character_wave_handle(1);
-                    middle_scatter801(true);
+                    middle_scatter_shot_c(true);
                 }
             }
             return;
@@ -1916,14 +1898,14 @@ void Iku::update_action()
                         middle_cost(60, 50);
 
                         dispatch_character_wave_handle(1);
-                        middle_scatter801(false);
+                        middle_scatter_shot_c(false);
                 }
                 if (middle_frame(9)) acceleration_y = 0.5f;
             }
             if (sequence_index == 1) {
                 if (middle_frame(2)) {
                     middle_cost(60, 50); attack_state.collision_result = th105::CollisionHitConfirm; dispatch_character_wave_handle(1);
-                    middle_scatter801(true);
+                    middle_scatter_shot_c(true);
                 }
                 if (middle_frame(5)) acceleration_y = 0.5f;
             }
@@ -2365,7 +2347,7 @@ void Iku::update_action()
         }
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 7)
-                emit_813_aimed(0);
+                emit_static_homing_bullet_aimed(0);
             if (frame_timer == 0 && frame_index == 8 && work_flag_0) {
                 next_sequence_block();
                 return;
@@ -2388,7 +2370,7 @@ void Iku::update_action()
         }
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 7)
-                emit_813_aimed(((1)));
+                emit_static_homing_bullet_aimed(((1)));
             if (frame_timer == 0 && frame_index == 8 && work_flag_0) {
                 next_sequence_block();
                 return;
@@ -2424,7 +2406,7 @@ void Iku::update_action()
         }
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 7)
-                emit_813_aimed(0);
+                emit_static_homing_bullet_aimed(0);
             if (frame_timer == 0 && frame_index == 8 && work_flag_0) {
                 next_sequence_block();
                 return;
@@ -2463,7 +2445,7 @@ void Iku::update_action()
         }
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 7)
-                emit_813_aimed(((2)));
+                emit_static_homing_bullet_aimed(((2)));
             if (frame_timer == 0 && frame_index == 8 && work_flag_0) {
                 next_sequence_block();
                 return;
@@ -2487,9 +2469,9 @@ void Iku::update_action()
 
         if (work_short_0 == 1) {
             if (sequence_index == 0)
-                emit_object818_phase(3);
+                emit_ryuujin_lightning_phase(3);
             if (sequence_index == 1)
-                emit_object818_phase(4);
+                emit_ryuujin_lightning_phase(4);
         }
 
         if (advance_frame_and_dispatch())
@@ -2510,12 +2492,12 @@ void Iku::update_action()
                 return;
             }
             if (frame_timer == 0 && frame_index == 6)
-                start_object818_emission(false);
+                start_ryuujin_lightning_emission(false);
         }
 
         if (sequence_index == 1) {
             if (frame_timer == 0 && frame_index == 2)
-                start_object818_emission(false);
+                start_ryuujin_lightning_emission(false);
             // The shared 62AEDC tail rechecks the timer after the wave call.
         }
         return;
@@ -2532,9 +2514,9 @@ void Iku::update_action()
 
         if (work_short_0 == 1) {
             if (sequence_index == 0)
-                emit_object818_phase(3);
+                emit_ryuujin_lightning_phase(3);
             if (sequence_index == 1)
-                emit_object818_phase(4);
+                emit_ryuujin_lightning_phase(4);
         }
 
         if (advance_frame_and_dispatch())
@@ -2555,12 +2537,12 @@ void Iku::update_action()
                 return;
             }
             if (frame_timer == 0 && frame_index == 6)
-                start_object818_emission(true);
+                start_ryuujin_lightning_emission(true);
         }
 
         if (sequence_index == 1) {
             if (frame_timer == 0 && frame_index == 2)
-                start_object818_emission(true);
+                start_ryuujin_lightning_emission(true);
             // The shared 62AEDC tail rechecks the timer after the wave call.
         }
         return;
@@ -2585,9 +2567,9 @@ void Iku::update_action()
 
         if (work_short_0 == 1) {
             if (sequence_index == 0)
-                emit_object818_phase(3);
+                emit_ryuujin_lightning_phase(3);
             if (sequence_index == 1)
-                emit_object818_phase(4);
+                emit_ryuujin_lightning_phase(4);
         }
 
         if (advance_frame_and_dispatch())
@@ -2610,14 +2592,14 @@ void Iku::update_action()
                 return;
             }
             if (frame_timer == 0 && frame_index == 6)
-                start_object818_emission(false);
+                start_ryuujin_lightning_emission(false);
             if ((frame_timer == 0) && frame_index == 10)
                 acceleration_y = 0.6f;
         }
 
         if (sequence_index == 1) {
             if (frame_timer == 0 && frame_index == 2)
-                start_object818_emission(false);
+                start_ryuujin_lightning_emission(false);
             // The shared 62AEDC tail rechecks the timer after the wave call.
             if ((frame_timer == 0) && frame_index == 6)
                 acceleration_y = 0.6f;
@@ -2644,9 +2626,9 @@ void Iku::update_action()
 
         if (work_short_0 == 1) {
             if (sequence_index == 0)
-                emit_object818_phase(3);
+                emit_ryuujin_lightning_phase(3);
             if (sequence_index == 1)
-                emit_object818_phase(4);
+                emit_ryuujin_lightning_phase(4);
         }
 
         if (advance_frame_and_dispatch())
@@ -2669,14 +2651,14 @@ void Iku::update_action()
                 return;
             }
             if (frame_timer == 0 && frame_index == 6)
-                start_object818_emission(true);
+                start_ryuujin_lightning_emission(true);
             if ((frame_timer == 0) && frame_index == 10)
                 acceleration_y = 0.6f;
         }
 
         if (sequence_index == 1) {
             if (frame_timer == 0 && frame_index == 2)
-                start_object818_emission(true);
+                start_ryuujin_lightning_emission(true);
             // The shared 62AEDC tail rechecks the timer after the wave call.
             if ((frame_timer == 0) && frame_index == 6)
                 acceleration_y = 0.6f;
@@ -3032,9 +3014,9 @@ void Iku::update_action()
         resolve_stage_surface_landing_transition();
         if (sequence_index == 1) {
             if (sequence_time % 20 == 0)
-                emit_object860_triplet(false);
+                emit_ryuuguu_messenger_swarm_triplet(false);
             if (sequence_time % 20 == 10)
-                emit_object860_triplet(true);
+                emit_ryuuguu_messenger_swarm_triplet(true);
             if (sequence_time >= 120) {
                 next_sequence_block();
                 return;
@@ -3096,8 +3078,8 @@ void Iku::update_action()
     case IkuSpellRyuuguuMessengerSwarm + SpellAirborne: {
         publish_texture_state(2, 2);
         if (sequence_index == 1) {
-            if (sequence_time % 20 == 0) emit_860_triplet(false);
-            if (sequence_time % 20 == 10) emit_860_triplet(true);
+            if (sequence_time % 20 == 0) emit_ryuuguu_messenger_swarm_triplet(false);
+            if (sequence_time % 20 == 10) emit_ryuuguu_messenger_swarm_triplet(true);
             if (sequence_time >= 120) { next_sequence_block(); return; }
         }
         if (advance_frame_and_dispatch()) {
@@ -3218,16 +3200,16 @@ void Iku::update_action()
                                            3);
             switch (g_battle_difficulty) {
             case DifficultyNormal:
-                emit_920_ring(6.0f, 0.0, payload);
+                emit_story_thunder_thornfish_ring(6.0f, 0.0, payload);
                 break;
             case DifficultyHard:
-                emit_920_ring(6.0f, 0.0, payload);
-                emit_920_ring(4.0f, 10.0, payload);
+                emit_story_thunder_thornfish_ring(6.0f, 0.0, payload);
+                emit_story_thunder_thornfish_ring(4.0f, 10.0, payload);
                 break;
             case DifficultyLunatic:
-                emit_920_ring(6.0f, 0.0, payload);
-                emit_920_ring(4.0f, 10.0, payload);
-                emit_920_ring(2.0f, 20.0, payload);
+                emit_story_thunder_thornfish_ring(6.0f, 0.0, payload);
+                emit_story_thunder_thornfish_ring(4.0f, 10.0, payload);
+                emit_story_thunder_thornfish_ring(2.0f, 20.0, payload);
                 break;
             }
             dispatch_character_wave_handle(13);

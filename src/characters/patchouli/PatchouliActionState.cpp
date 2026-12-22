@@ -84,7 +84,7 @@ __forceinline void Patchouli::spawn_offset(int object,int xoff,double yoff,float
         spawn_owned_object_via_manager(object,x,y,direction,1,p,count);
     }
 
-__forceinline void Patchouli::ring820_ground(float *p,int xoff)
+__forceinline void Patchouli::ring_spring_wind_ground(float *p,int xoff)
 {
         for(int angle=0;angle<360;angle+=45) {
             p[0]=static_cast<float>(static_cast<unsigned>(selector_random_roll(30))+angle);
@@ -116,7 +116,7 @@ __forceinline void Patchouli::charge_effect(int xoff,double height)
         emit_effect(CommonEffectShockwave,x,y,direction,1);next_sequence_block();
     }
 
-__forceinline void Patchouli::fan800_emit(int xoff,double height,double spread)
+__forceinline void Patchouli::fan_shot_4b_emit(int xoff,double height,double spread)
 {
         attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);
         float p[3]={static_cast<float>(-15*work_short_1+static_cast<double>(work_float_2)+spread),12.0f,0.0f};
@@ -128,8 +128,8 @@ __forceinline void Patchouli::ground_fan_tick(int xoff,double height)
         if(work_short_0>0) {
             ++work_short_0;
             if(!sequence_index) {
-                if(work_short_0%3==1 && work_short_1<3)fan800_emit(xoff,height,15.0);
-            } else if(work_short_0%3==1 && work_short_1<5)fan800_emit(xoff,height,30.0);
+                if(work_short_0%3==1 && work_short_1<3)fan_shot_4b_emit(xoff,height,15.0);
+            } else if(work_short_0%3==1 && work_short_1<5)fan_shot_4b_emit(xoff,height,30.0);
         }
     }
 
@@ -137,8 +137,8 @@ __forceinline void Patchouli::air_fan_tick(int xoff,double height)
 {
         if(work_short_0>0) {
             ++work_short_0;
-            if(!sequence_index && work_short_0%3==1 && work_short_1<3)fan800_emit(xoff,height,15.0);
-            if(sequence_index==1 && work_short_0%3==1 && work_short_1<5)fan800_emit(xoff,height,30.0);
+            if(!sequence_index && work_short_0%3==1 && work_short_1<3)fan_shot_4b_emit(xoff,height,15.0);
+            if(sequence_index==1 && work_short_0%3==1 && work_short_1<5)fan_shot_4b_emit(xoff,height,30.0);
         }
     }
 
@@ -154,7 +154,7 @@ __forceinline void Patchouli::air_fan_motion()
         }
     }
 
-__forceinline void Patchouli::burst800(int xoff,double height)
+__forceinline void Patchouli::burst_shot_4b(int xoff,double height)
 {
         if(work_short_0>0) {
         work_short_0=0;
@@ -174,7 +174,7 @@ __forceinline void Patchouli::burst800(int xoff,double height)
         }
     }
 
-__forceinline void Patchouli::pair801_emit(int bound,double center,int xoff,double height)
+__forceinline void Patchouli::pair_shot_c_emit(int bound,double center,int xoff,double height)
 {
         attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(5);
         float p[3]={static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(bound)))-center),25.0f,6.0f};
@@ -182,24 +182,24 @@ __forceinline void Patchouli::pair801_emit(int bound,double center,int xoff,doub
         dispatch_character_wave_handle(2);++work_short_1;
     }
 
-__forceinline void Patchouli::pair801_tick(int xoff,double height)
+__forceinline void Patchouli::pair_shot_c_tick(int xoff,double height)
 {
         if(work_short_0>0) {
             ++work_short_0;
             if(!sequence_index) {
-                if(work_short_0%2==1 && work_short_1<5)pair801_emit(16,8.0,xoff,height);
-            } else if(sequence_index==1 && work_short_0%2==1 && work_short_1<10)pair801_emit(30,15.0,xoff,height);
+                if(work_short_0%2==1 && work_short_1<5)pair_shot_c_emit(16,8.0,xoff,height);
+            } else if(sequence_index==1 && work_short_0%2==1 && work_short_1<10)pair_shot_c_emit(30,15.0,xoff,height);
         }
     }
 
-__forceinline void Patchouli::circle801()
+__forceinline void Patchouli::circle_shot_c()
 {
         float p[3];p[1]=5.0f;p[2]=0.0f;
         for(int angle=0;angle<315;angle+=45){p[0]=static_cast<float>(angle);spawn_offset(PatchouliObjectShotC,100,140.0,p,3);}
         p[2]=2.0f;spawn_offset(PatchouliObjectShotC,100,140.0,p,3);
     }
 
-__forceinline void Patchouli::ground810_emit(float speed,float mode)
+__forceinline void Patchouli::ground_summer_red_emit(float speed,float mode)
 {
         float p[3]={0.0f,speed,mode};spawn_offset(PatchouliObjectSummerRed,60,114.0,p,3);
         int direction=static_cast<unsigned char>(facing);
@@ -207,7 +207,7 @@ __forceinline void Patchouli::ground810_emit(float speed,float mode)
                position_y,direction,-1);
     }
 
-__forceinline void Patchouli::ring820_surface(float *p)
+__forceinline void Patchouli::ring_spring_wind_surface(float *p)
 {
         for(int angle=0;angle<360;angle+=45) {
             p[0]=static_cast<float>(static_cast<unsigned>(selector_random_roll(30))+angle);
@@ -220,7 +220,7 @@ __forceinline void Patchouli::ring820_surface(float *p)
         }
     }
 
-__forceinline void Patchouli::orbit825(float *p)
+__forceinline void Patchouli::orbit_autumn_edge(float *p)
 {
     spawn_owned_object_via_manager(
         PatchouliObjectAutumnEdge,
@@ -240,7 +240,7 @@ __forceinline void Patchouli::spell_flash(int xoff,double height,int outcome)
         advance_secondary_event_effect_cycle();
     }
 
-__forceinline void Patchouli::orbit852(float *p,double radius)
+__forceinline void Patchouli::orbit_elemental_harvester(float *p,double radius)
 {
     spawn_owned_object_via_manager(
         PatchouliObjectElementalHarvester,
@@ -255,7 +255,7 @@ __forceinline bool Patchouli::entry(short seq)
         return !sequence_time && !frame_timer && !frame_index && sequence_index==seq;
     }
 
-__forceinline void Patchouli::orbit900(float *p,float &angle)
+__forceinline void Patchouli::orbit_story_akiba_summer(float *p,float &angle)
 {
     spawn_owned_object_via_manager(
         PatchouliStoryObjectAkibaSummer,
@@ -326,26 +326,26 @@ void Patchouli::update_action()
                               static_cast<float>(static_cast<unsigned>(selector_random_roll(10))) +
                               work_float_0 - 5.0),
                           25.0f, 0.0f};
-            orbit900(p,work_float_0);
+            orbit_story_akiba_summer(p,work_float_0);
             for(int n=2;n;--n) {
                 p[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
                 p[1] = static_cast<float>(
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(4))) + 8.0);
                 p[2] = 4.0f;
-                orbit900(p,work_float_0);
+                orbit_story_akiba_summer(p,work_float_0);
             }
             if(g_battle_difficulty==DifficultyLunatic || g_battle_difficulty==DifficultyHard) {
                 float q[3] = {static_cast<float>(static_cast<float>(static_cast<unsigned>(
                                                      selector_random_roll(10))) +
                                                  work_float_2 - 5.0),
                               25.0f, 2.0f};
-                orbit900(q,work_float_2);
+                orbit_story_akiba_summer(q,work_float_2);
                 for(int n=2;n;--n) {
                     q[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
                     q[1] = static_cast<float>(
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(4))) + 8.0);
                     q[2] = 5.0f;
-                    orbit900(q,work_float_2);
+                    orbit_story_akiba_summer(q,work_float_2);
                 }
             }
         }
@@ -892,7 +892,7 @@ case FighterAttack6A:
     if(sequence_index==1 && !frame_timer) {
         if(frame_index==1)velocity_x=13.0f;
         if(!frame_timer && frame_index==3) {
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);float p[3];p[2]=0.0f;p[1]=12.0f;ring820_ground(p,77);
+            dispatch_indexed_event_member(SystemSoundSwingHeavy);float p[3];p[2]=0.0f;p[1]=12.0f;ring_spring_wind_ground(p,77);
         }
     }
     return;
@@ -929,7 +929,7 @@ case FighterAttack3A:
         }
         if(frame_index>=2 && frame_index<=7) {
             velocity_x=static_cast<float>(velocity_x-0.5);if(velocity_x<10.0f)velocity_x=10.0f;
-            if(sequence_time%10==0){float p[3];p[2]=0.0f;p[1]=10.0f;ring820_ground(p,77);}
+            if(sequence_time%10==0){float p[3];p[2]=0.0f;p[1]=10.0f;ring_spring_wind_ground(p,77);}
         }
         if(frame_index>=8) {
             velocity_x=static_cast<float>(velocity_x-static_cast<double>(0.3f));
@@ -1063,7 +1063,7 @@ case FighterAttackAAA:
             dispatch_indexed_event_member(SystemSoundSwingHeavy);
             float p[3] = {0.0f, 0.0f, 10.0f};
             spawn_offset(PatchouliObjectMelee, 101, 111.0, p, 3);
-            p[2]=0.0f;p[1]=12.0f;ring820_ground(p,101);
+            p[2]=0.0f;p[1]=12.0f;ring_spring_wind_ground(p,101);
         }
         if(!frame_timer && frame_index==7){velocity_x=static_cast<float>(velocity_x-10.0);carry_dash_momentum=0;}
     }
@@ -1186,7 +1186,7 @@ case FighterDashShotB:
     }
     return;
 case FighterAirShot4B:
-    air_fan_motion();burst800(70,115.0);
+    air_fan_motion();burst_shot_4b(70,115.0);
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(entry(1)){set_action(FighterFall);return;}
     if(entry(2)){set_action(FighterFall);return;}
@@ -1215,7 +1215,7 @@ case FighterShotC:
     return;
 case FighterShot6C:
     resolve_stage_surface_landing_transition();if(!input_c)work_flag_0=0;
-    pair801_tick(63,117.0);
+    pair_shot_c_tick(63,117.0);
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(entry(1)){set_action(FighterStand);return;}
     if(!sequence_index && !frame_timer && frame_index==4) {
@@ -1250,7 +1250,7 @@ case FighterAirShotC:
         consume_spirit(200, 48);
         charge_card_gauge(50);
         dispatch_character_wave_handle(1);
-        circle801();
+        circle_shot_c();
     }
     if(!frame_timer && frame_index==15)acceleration_y=0.6f;
     return;
@@ -1261,7 +1261,7 @@ case FighterAirShot6C:
         select_sequence(2);air_action_count=0;position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;
     }
     if(!input_c)work_flag_0=0;
-    pair801_tick(70,115.0);
+    pair_shot_c_tick(70,115.0);
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(entry(1)){set_action(FighterFall);return;}
     if(entry(2)){set_action(FighterFall);return;}
@@ -1314,8 +1314,8 @@ case PatchouliSkillSummerRed:{
         if(advance_frame_and_dispatch())set_action(FighterStand);
         if(entry(1)){set_action(FighterStand);return;}
         if(!sequence_index && !frame_timer && frame_index==7) {
-            if(skill_levels[0]>=3)ground810_emit(15.0f,6.0f);
-            else ground810_emit(15.0f,0.0f);
+            if(skill_levels[0]>=3)ground_summer_red_emit(15.0f,6.0f);
+            else ground_summer_red_emit(15.0f,0.0f);
             charge_card_gauge(50);consume_spirit(200,60);dispatch_character_wave_handle(3);
         }
         if(sequence_index==1 && !frame_timer && frame_index==2) {
@@ -1333,8 +1333,8 @@ case PatchouliSkillSummerRed + SkillStrong:{
         if(advance_frame_and_dispatch())set_action(FighterStand);
         if(entry(1)){set_action(FighterStand);return;}
         if(!sequence_index && !frame_timer && frame_index==7) {
-            if(skill_levels[0]>=3)ground810_emit(25.0f,6.0f);
-            else ground810_emit(25.0f,0.0f);
+            if(skill_levels[0]>=3)ground_summer_red_emit(25.0f,6.0f);
+            else ground_summer_red_emit(25.0f,0.0f);
             charge_card_gauge(50);consume_spirit(200,60);dispatch_character_wave_handle(3);
         }
         if(sequence_index==1 && !frame_timer && frame_index==2) {
@@ -1545,7 +1545,7 @@ case PatchouliSkillSpringWind:{
             if(sequence_time%10==0) {
                 double y=position_y;
                 if(y-stage_surface_height_at_x(this)<200.0) {
-                    float p[3];p[2]=0.0f;p[1]=12.0f;ring820_surface(p);
+                    float p[3];p[2]=0.0f;p[1]=12.0f;ring_spring_wind_surface(p);
                 }
             }
             if(sequence_time>=34){next_sequence_block();return;}
@@ -1570,7 +1570,7 @@ case PatchouliSkillSpringWind + SkillStrong:{
             if(sequence_time%10==0) {
                 double y=position_y;
                 if(y-stage_surface_height_at_x(this)<500.0) {
-                    float p[3];p[2]=0.0f;p[1]=12.0f;ring820_surface(p);
+                    float p[3];p[2]=0.0f;p[1]=12.0f;ring_spring_wind_surface(p);
                 }
             }
             if(sequence_time>=34){next_sequence_block();return;}
@@ -1625,10 +1625,10 @@ case PatchouliSkillAutumnEdge:
             if(work_short_1%7==0 && work_float_2<=limit) {
                 dispatch_character_wave_handle(work_short_1%7);
                 if(work_float_2==0.0f) {
-                    float p[3]={0.0f,40.0f,0.0f};orbit825(p);
+                    float p[3]={0.0f,40.0f,0.0f};orbit_autumn_edge(p);
                 } else {
-                    float p[3]={static_cast<float>(work_float_2*7.0),40.0f,0.0f};orbit825(p);
-                    p[0]=static_cast<float>(work_float_2*-7.0);orbit825(p);
+                    float p[3]={static_cast<float>(work_float_2*7.0),40.0f,0.0f};orbit_autumn_edge(p);
+                    p[0]=static_cast<float>(work_float_2*-7.0);orbit_autumn_edge(p);
                 }
                 work_float_2=static_cast<float>(work_float_2+1.0);
             }
@@ -1655,10 +1655,10 @@ case PatchouliSkillAutumnEdge + SkillStrong:
             if(work_short_1%7==0 && work_float_2<=limit) {
                 dispatch_character_wave_handle(work_short_1%7);
                 if(work_float_2==0.0f) {
-                    float p[3]={0.0f,40.0f,0.0f};orbit825(p);
+                    float p[3]={0.0f,40.0f,0.0f};orbit_autumn_edge(p);
                 } else {
-                    float p[3]={static_cast<float>(work_float_2*7.0),40.0f,0.0f};orbit825(p);
-                    p[0]=static_cast<float>(work_float_2*-7.0);orbit825(p);
+                    float p[3]={static_cast<float>(work_float_2*7.0),40.0f,0.0f};orbit_autumn_edge(p);
+                    p[0]=static_cast<float>(work_float_2*-7.0);orbit_autumn_edge(p);
                 }
                 work_float_2=static_cast<float>(work_float_2+1.0);
             }
@@ -1953,11 +1953,11 @@ case PatchouliSpellElementalHarvester:
         spawn_owned_object_via_manager(PatchouliObjectElementalHarvester, position_x, static_cast<float>(position_y + 100.0),
                                        static_cast<unsigned char>(facing), -1,
                                        p, 3);
-        p[0]=30.0f;p[1]=0.0f;p[2]=1.0f;orbit852(p,150.0);
-        p[0]=-90.0f;p[1]=0.0f;p[2]=1.0f;orbit852(p,150.0);
-        p[0]=150.0f;p[1]=0.0f;p[2]=1.0f;orbit852(p,150.0);
+        p[0]=30.0f;p[1]=0.0f;p[2]=1.0f;orbit_elemental_harvester(p,150.0);
+        p[0]=-90.0f;p[1]=0.0f;p[2]=1.0f;orbit_elemental_harvester(p,150.0);
+        p[0]=150.0f;p[1]=0.0f;p[2]=1.0f;orbit_elemental_harvester(p,150.0);
         for(float n=0.0f;n<4.0f;n=static_cast<float>(n+1.0)) {
-            p[0]=static_cast<float>(n*90.0+45.0);p[1]=100.0f;p[2]=2.0f;orbit852(p,100.0);
+            p[0]=static_cast<float>(n*90.0+45.0);p[1]=100.0f;p[2]=2.0f;orbit_elemental_harvester(p,100.0);
         }
     }
     return;
@@ -2213,7 +2213,7 @@ case FighterStoryEntrance:
         velocity_y-=acceleration_y;
         if(position_y<=150.0f) {
             dispatch_character_wave_handle(6);select_sequence(1);zero_velocity_acceleration();acceleration_y=0.2f;velocity_y=4.0f;
-            float p[3];p[2]=0.0f;p[1]=12.0f;ring820_surface(p);return;
+            float p[3];p[2]=0.0f;p[1]=12.0f;ring_spring_wind_surface(p);return;
         }
     }
     if(sequence_index==1 || sequence_index==2) {
@@ -2234,7 +2234,7 @@ case FighterStoryAltEntrance:
         velocity_y-=acceleration_y;
         if(position_y<=150.0f) {
             dispatch_character_wave_handle(6);select_sequence(1);zero_velocity_acceleration();acceleration_y=0.2f;velocity_y=4.0f;
-            float p[3];p[2]=0.0f;p[1]=12.0f;ring820_surface(p);return;
+            float p[3];p[2]=0.0f;p[1]=12.0f;ring_spring_wind_surface(p);return;
         }
     }
     if(sequence_index==1 || sequence_index==2) {

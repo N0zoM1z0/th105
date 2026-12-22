@@ -24,7 +24,7 @@ namespace th105 {
 #define OUTSIDE(xhi,xlo,yhi,ylo) (position_x>xhi || position_x<xlo || position_y>yhi || position_y<ylo)
 #define random_float(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
 extern int g_battle_difficulty;
-#define RADIAL_901(final_kind, hard_only)                                                          \
+#define RADIAL_HANSHA_GEKAI_ZAN_B(final_kind, hard_only)                                                          \
     {                                                                                              \
         if (owner_character->attack_state.health <= 0)                                             \
             RETIRE();                                                                              \
@@ -1067,7 +1067,7 @@ void YoumuObject::update_action()
   case 3: case 4:
    scale_y=scale_x=static_cast<float>(scale_x+spawn_params[1]); spawn_params[1]*=D(0.95f); count_projectile_graze(0);
    if(color_alpha>=10) color_alpha-=10; else RETIRE(); break;
-  case 5: RADIAL_901(3,0); break;
+  case 5: RADIAL_HANSHA_GEKAI_ZAN_B(3,0); break;
   case 6:
    if(owner_character->attack_state.health<=0) RETIRE();
    if(sequence_time%work_short_1==0 && work_short_0<work_short_2) {
@@ -1086,7 +1086,7 @@ void YoumuObject::update_action()
     if(color_alpha>=15) { color_green-=15; color_alpha-=15; color_red-=15; } else RETIRE();
    }
    break;
-  case 8: RADIAL_901(4,1); break;
+  case 8: RADIAL_HANSHA_GEKAI_ZAN_B(4,1); break;
   }
   FRAME_EXIT();
  case YoumuStoryObjectSoumokuJoubutsuZan:
@@ -1313,7 +1313,7 @@ void YoumuObject::update_action()
 }
 
 namespace th105 {
-#undef RADIAL_901
+#undef RADIAL_HANSHA_GEKAI_ZAN_B
 #undef D
 #undef MOVE
 #undef STEP

@@ -94,7 +94,7 @@ __forceinline void Suika::aim_float(float minimum, float maximum)
         if (work_float_2 > maximum) work_float_2 = maximum;
     }
 
-__forceinline void Suika::release_fragments811()
+__forceinline void Suika::release_fragments_jirei_mitsu()
 {
         work_short_1 = 1; float p[3]; p[2] = 1.0f; float n = 0.0f;
         do {
@@ -106,7 +106,7 @@ __forceinline void Suika::release_fragments811()
         } while (n < 6.0f);
     }
 
-__forceinline void Suika::impact_fragments811()
+__forceinline void Suika::impact_fragments_jirei_mitsu()
 {
         float p[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, p, 3);
         p[2] = 2.0f; spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, p, 3, -1); p[2] = 1.0f; float n = 0.0f;
@@ -119,7 +119,7 @@ __forceinline void Suika::impact_fragments811()
         } while (n < 6.0f);
     }
 
-__forceinline void Suika::mist817()
+__forceinline void Suika::mist_enmu()
 {
         float p[3];
         p[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
@@ -146,7 +146,7 @@ __forceinline void Suika::steer_cloud(double rate)
         if (velocity_y < -10.0f) velocity_y = -10.0f;
     }
 
-__forceinline void Suika::shot808_burst(bool air, bool phase)
+__forceinline void Suika::suiki_a_burst(bool air, bool phase)
 {
         if (work_short_0 > 0 && (sequence_index == 2 || sequence_index == 3)) {
             if (work_short_0 % 4 == 1) {
@@ -198,7 +198,7 @@ __forceinline void Suika::pose_grab_peer(float rotation, int xoff, double height
         attack_state.opponent->position_y = static_cast<float>(position_y + height);
     }
 
-__forceinline void Suika::ending_smoke999()
+__forceinline void Suika::ending_smoke_story_carrier()
 {
         float p[3]; p[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
         p[1] = static_cast<float>(
@@ -209,7 +209,7 @@ __forceinline void Suika::ending_smoke999()
         spawn_offset(FighterObjectStoryCarrier, 0, 100.0, p, 3);
     }
 
-__forceinline void Suika::ending_fragments811()
+__forceinline void Suika::ending_fragments_jirei_mitsu()
 {
         float p[3]; float n = 0.0f;
         do {
@@ -222,7 +222,7 @@ __forceinline void Suika::ending_fragments811()
         } while (n < 10.0f);
     }
 
-__forceinline void Suika::burst999()
+__forceinline void Suika::burst_story_carrier()
 {
         float n = 0.0f; float p[3];
         do {
@@ -234,7 +234,7 @@ __forceinline void Suika::burst999()
         } while (n < 8.0f);
     }
 
-__forceinline void Suika::orbit_particle930()
+__forceinline void Suika::orbit_particle_story_mou_mou_mei_mu()
 {
     float p[3];
     p[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
@@ -246,7 +246,7 @@ __forceinline void Suika::orbit_particle930()
         facing, 1, p, 3);
     }
 
-__forceinline void Suika::shot_particle930()
+__forceinline void Suika::shot_particle_story_mou_mou_mei_mu()
 {
         float p[3]; p[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360))); p[1] = 0.0f; p[2] = 4.0f;
         float radius = static_cast<float>(static_cast<unsigned>(selector_random_roll(120)));
@@ -278,7 +278,7 @@ __forceinline void Suika::grab_impact_effect(int object, int xoff)
         emit_effect(object, static_cast<float>(xoff * facing + position_x), static_cast<float>(position_y + 10.0), facing, 1);
     }
 
-__forceinline void Suika::giant_ring855(float *p, float count, double spacing, float speed, int xoff)
+__forceinline void Suika::giant_ring_story_missing_purple_power_a(float *p, float count, double spacing, float speed, int xoff)
 {
         float n = 0.0f;
         do {
@@ -290,7 +290,7 @@ __forceinline void Suika::giant_ring855(float *p, float count, double spacing, f
         } while (n < count);
     }
 
-__forceinline void Suika::giant_ring920(int object, float *p, float count, double spacing, float speed, int xoff)
+__forceinline void Suika::giant_ring_story_missing_purple_power_b(int object, float *p, float count, double spacing, float speed, int xoff)
 {
         float n = 0.0f;
         do {
@@ -1676,7 +1676,7 @@ case SuikaSkillGanKiDama:
         charge_card_gauge(50);
     }
     if(sequence_index==1){if(work_short_0>=0 && (!work_flag_0 || work_short_0>=180)){next_sequence_block();return;}++work_short_0;}
-    if(sequence_index==2 && !frame_timer && frame_index==2)release_fragments811();return;
+    if(sequence_index==2 && !frame_timer && frame_index==2)release_fragments_jirei_mitsu();return;
 case SuikaSkillGanKiDama + SkillStrong:
     resolve_stage_surface_landing_transition();attack_state.skill_index=4;if(!input_c)work_flag_0=0;
     if(advance_frame_and_dispatch())set_action(FighterStand);
@@ -1687,7 +1687,7 @@ case SuikaSkillGanKiDama + SkillStrong:
         charge_card_gauge(50);
     }
     if(sequence_index==1){if(work_short_0>=0 && (!work_flag_0 || work_short_0>=180)){next_sequence_block();return;}++work_short_0;}
-    if(sequence_index==2 && !frame_timer && frame_index==2)release_fragments811();return;
+    if(sequence_index==2 && !frame_timer && frame_index==2)release_fragments_jirei_mitsu();return;
 case SuikaSkillGanKiDama + SkillAirborne:
     if(sequence_index==3)resolve_stage_surface_landing_transition();attack_state.skill_index=4;if(!input_b)work_flag_0=0;
     if (sequence_index <= 2) {
@@ -1707,7 +1707,7 @@ case SuikaSkillGanKiDama + SkillAirborne:
     }
     if(sequence_index==1){if(work_short_0>=0 && (!work_flag_0 || work_short_0>=180)){next_sequence_block();return;}++work_short_0;}
     if(sequence_index==2){
-        if(!frame_timer && frame_index==2){release_fragments811();acceleration_y=0.5f;velocity_x=-6.0f;velocity_y=7.5f;}
+        if(!frame_timer && frame_index==2){release_fragments_jirei_mitsu();acceleration_y=0.5f;velocity_x=-6.0f;velocity_y=7.5f;}
         if(!frame_timer && frame_index==8)acceleration_y=0.5f;
     }return;
 case SuikaSkillGanKiDama + SkillAirborneStrong:
@@ -1729,7 +1729,7 @@ case SuikaSkillGanKiDama + SkillAirborneStrong:
     }
     if(sequence_index==1){if(work_short_0>=0 && (!work_flag_0 || work_short_0>=180)){next_sequence_block();return;}++work_short_0;}
     if(sequence_index==2){
-        if(!frame_timer && frame_index==2){release_fragments811();acceleration_y=0.5f;velocity_x=-6.0f;velocity_y=7.5f;}
+        if(!frame_timer && frame_index==2){release_fragments_jirei_mitsu();acceleration_y=0.5f;velocity_x=-6.0f;velocity_y=7.5f;}
         if(!frame_timer && frame_index==8)acceleration_y=0.5f;
     }return;
 case SuikaSkillJireiMitsu:
@@ -1745,7 +1745,7 @@ case SuikaSkillJireiMitsu:
             velocity_x = -12.5f;
             velocity_y = 5.5f;
             acceleration_y = 0.35f;
-            impact_fragments811();
+            impact_fragments_jirei_mitsu();
             return;
         }
         if (sequence_index == 4 || sequence_index == 5) {
@@ -1778,7 +1778,7 @@ case SuikaSkillJireiMitsu + SkillStrong:
             velocity_x = -12.5f;
             velocity_y = 5.5f;
             acceleration_y = 0.35f;
-            impact_fragments811();
+            impact_fragments_jirei_mitsu();
             return;
         }
         if (sequence_index == 4 || sequence_index == 5) {
@@ -1811,7 +1811,7 @@ case SuikaSkillJireiMitsu + SkillAirborne:
             velocity_x = -12.5f;
             velocity_y = 5.5f;
             acceleration_y = 0.35f;
-            impact_fragments811();
+            impact_fragments_jirei_mitsu();
             return;
         }
         if (sequence_index == 3 || sequence_index == 4) {
@@ -1843,7 +1843,7 @@ case SuikaSkillJireiMitsu + SkillAirborneStrong:
             velocity_x = -12.5f;
             velocity_y = 5.5f;
             acceleration_y = 0.35f;
-            impact_fragments811();
+            impact_fragments_jirei_mitsu();
             return;
         }
         if (sequence_index == 3 || sequence_index == 4) {
@@ -2044,10 +2044,10 @@ case SuikaSkillEnmu:
             attack_state.collision_result = th105::CollisionHitConfirm;
             dispatch_character_wave_handle(19);
         }
-        if(frame_index>=2){if(sequence_time%2==0)mist817();if(frame_index==3){if(color_alpha>=15)color_alpha-=15;else color_alpha=0;}}
+        if(frame_index>=2){if(sequence_time%2==0)mist_enmu();if(frame_index==3){if(color_alpha>=15)color_alpha-=15;else color_alpha=0;}}
     }
     if(sequence_index==1){
-        if(sequence_time%2==0)mist817();
+        if(sequence_time%2==0)mist_enmu();
         if (!work_short_0) {
             work_float_0 += work_float_1;
             work_float_1 = static_cast<float>(work_float_1 - 0.75);
@@ -2249,7 +2249,7 @@ case SuikaSkillSuiki + SkillAirborne:
             return;
         }
     }
-    if(sequence_index<2 && !input_c)work_flag_0=0;shot808_burst(true,true);
+    if(sequence_index<2 && !input_c)work_flag_0=0;suiki_a_burst(true,true);
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(5)){set_action(FighterFall);return;}
     if(sequence_index==1 && sequence_time>4 && (!work_flag_0 || sequence_time>25))next_sequence_block();
     if (entry(1)) {
@@ -2700,7 +2700,7 @@ case GIANT_FORM:
             dispatch_character_wave_handle(56);
             publish_battle_layout_scalar(4.0f);
             float p[3];
-            giant_ring855(p, 8.0f, 45.0, 30.0f, 0);
+            giant_ring_story_missing_purple_power_a(p, 8.0f, 45.0, 30.0f, 0);
             return;
         }
         if ((released_a > 0 && released_a < 3) || input_a == 2 || previous_input.buttons[0] > 0) {
@@ -2779,7 +2779,7 @@ case GIANT_FORM:
             publish_battle_layout_scalar(10.0f);
             select_sequence(13);
             float p[3];
-            giant_ring855(p, 8.0f, 45.0, 30.0f, 0);
+            giant_ring_story_missing_purple_power_a(p, 8.0f, 45.0, 30.0f, 0);
         }
         break;
     case 13:
@@ -2809,7 +2809,7 @@ case GIANT_FORM:
         acceleration_y = 0.3f;
         velocity_x = static_cast<float>(work_float_0 * 5.0);
         float p[3];
-        giant_ring855(p, 8.0f, 45.0, 30.0f, 0);
+        giant_ring_story_missing_purple_power_a(p, 8.0f, 45.0, 30.0f, 0);
     }
     if(entry(7)){select_sequence(1);return;}
     if(entry(8)){select_sequence(1);return;}
@@ -2825,7 +2825,7 @@ case GIANT_FORM:
         if (!frame_timer && frame_index == 6) {
             float p[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(SuikaStoryObjectMissingPurplePowerA, 0, 0.0, p, 3, -1);
-            giant_ring855(p, 8.0f, 45.0, 30.0f, 40);
+            giant_ring_story_missing_purple_power_a(p, 8.0f, 45.0, 30.0f, 40);
             dispatch_character_wave_handle(53);
         }
         if(!frame_timer && frame_index==16){scale_x=1.0f;scale_y=1.0f;return;}break;
@@ -2835,13 +2835,13 @@ case GIANT_FORM:
             dispatch_character_wave_handle(56);
             publish_battle_layout_scalar(2.0f);
             float p[3];
-            giant_ring855(p, 6.0f, 60.0, 20.0f, 70);
+            giant_ring_story_missing_purple_power_a(p, 6.0f, 60.0, 20.0f, 70);
         }
         if (!frame_timer && frame_index == 7) {
             dispatch_character_wave_handle(56);
             publish_battle_layout_scalar(2.0f);
             float p[3];
-            giant_ring855(p, 6.0f, 60.0, 20.0f, 70);
+            giant_ring_story_missing_purple_power_a(p, 6.0f, 60.0, 20.0f, 70);
             return;
         }
         break;
@@ -2853,7 +2853,7 @@ case GIANT_FORM:
             dispatch_character_wave_handle(57);
             publish_battle_layout_scalar(10.0f);
             float p[3];
-            giant_ring855(p, 8.0f, 45.0, 30.0f, 420);
+            giant_ring_story_missing_purple_power_a(p, 8.0f, 45.0, 30.0f, 420);
         }
         break;
     case 8:
@@ -2863,7 +2863,7 @@ case GIANT_FORM:
             dispatch_character_wave_handle(58);
             publish_battle_layout_scalar(10.0f);
             float p[3];
-            giant_ring855(p, 8.0f, 45.0, 30.0f, 310);
+            giant_ring_story_missing_purple_power_a(p, 8.0f, 45.0, 30.0f, 310);
         }
         break;
     case 9:
@@ -2873,7 +2873,7 @@ case GIANT_FORM:
             dispatch_character_wave_handle(57);
             publish_battle_layout_scalar(10.0f);
             float p[4];
-            giant_ring855(p, 8.0f, 45.0, 30.0f, 240);
+            giant_ring_story_missing_purple_power_a(p, 8.0f, 45.0, 30.0f, 240);
             p[0] = -65.0f;
             p[1] = 20.0f;
             p[2] = 5.0f;
@@ -3394,7 +3394,7 @@ case SuikaMissingPurplePowerPattern:
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
             float p[3];
-            giant_ring920(SuikaStoryObjectMissingPurplePowerB, p, 8.0f, 45.0, 30.0f, 0);
+            giant_ring_story_missing_purple_power_b(SuikaStoryObjectMissingPurplePowerB, p, 8.0f, 45.0, 30.0f, 0);
             return;
         }
         break;
@@ -3453,7 +3453,7 @@ case SuikaMissingPurplePowerPattern:
             publish_battle_layout_scalar(10.0f);
             select_sequence(13);
             float p[3];
-            giant_ring920(SuikaStoryObjectMissingPurplePowerB, p, 8.0f, 45.0, 30.0f, 0);
+            giant_ring_story_missing_purple_power_b(SuikaStoryObjectMissingPurplePowerB, p, 8.0f, 45.0, 30.0f, 0);
         }
         break;
     case 13:
@@ -3499,7 +3499,7 @@ case SuikaMissingPurplePowerPattern:
                 velocity_x = 6.0f;
             break;
         }
-        float p[3];giant_ring920(SuikaStoryObjectMissingPurplePowerB,p,8.0f,45.0,30.0f,0);
+        float p[3];giant_ring_story_missing_purple_power_b(SuikaStoryObjectMissingPurplePowerB,p,8.0f,45.0,30.0f,0);
     }
     if(entry(7)){select_sequence(1);return;}
     if(entry(8)){select_sequence(1);return;}
@@ -3513,7 +3513,7 @@ case SuikaMissingPurplePowerPattern:
             if (frame_index == 6) {
                 float p[3] = {0.0f, 0.0f, 0.0f};
                 spawn_offset(SuikaStoryObjectMissingPurplePowerB, 0, 0.0, p, 3, -1);
-                giant_ring920(SuikaStoryObjectMissingPurplePowerB, p, 8.0f, 45.0, 30.0f, 40);
+                giant_ring_story_missing_purple_power_b(SuikaStoryObjectMissingPurplePowerB, p, 8.0f, 45.0, 30.0f, 40);
                 dispatch_character_wave_handle(53);
             }
             if(!frame_timer && frame_index==16){scale_x=1.0f;scale_y=1.0f;return;}
@@ -3524,14 +3524,14 @@ case SuikaMissingPurplePowerPattern:
             dispatch_character_wave_handle(56);
             publish_battle_layout_scalar(2.0f);
             float p[3];
-            giant_ring920(SuikaStoryObjectMissingPurplePowerB, p, 6.0f, 60.0, 20.0f, 70);
+            giant_ring_story_missing_purple_power_b(SuikaStoryObjectMissingPurplePowerB, p, 6.0f, 60.0, 20.0f, 70);
         }
         if(!frame_timer && frame_index==6){attack_state.collision_result=0;attack_state.remaining_hits=1;}
         if (!frame_timer && frame_index == 7) {
             dispatch_character_wave_handle(56);
             publish_battle_layout_scalar(2.0f);
             float p[3];
-            giant_ring920(SuikaStoryObjectMissingPurplePowerB, p, 6.0f, 60.0, 20.0f, 70);
+            giant_ring_story_missing_purple_power_b(SuikaStoryObjectMissingPurplePowerB, p, 6.0f, 60.0, 20.0f, 70);
             return;
         }
         break;
@@ -3542,7 +3542,7 @@ case SuikaMissingPurplePowerPattern:
             dispatch_character_wave_handle(57);
             publish_battle_layout_scalar(10.0f);
             float p[4];
-            giant_ring920(SuikaStoryObjectMissingPurplePowerB, p, 8.0f, 45.0, 30.0f, 420);
+            giant_ring_story_missing_purple_power_b(SuikaStoryObjectMissingPurplePowerB, p, 8.0f, 45.0, 30.0f, 420);
             switch(g_battle_difficulty){
             case DifficultyNormal: {
                 p[0] = 0.0f;
@@ -3593,7 +3593,7 @@ case SuikaMissingPurplePowerPattern:
             dispatch_character_wave_handle(58);
             publish_battle_layout_scalar(10.0f);
             float p[3];
-            giant_ring920(SuikaStoryObjectMissingPurplePowerA, p, 8.0f, 45.0, 30.0f, 310);
+            giant_ring_story_missing_purple_power_b(SuikaStoryObjectMissingPurplePowerA, p, 8.0f, 45.0, 30.0f, 310);
             return;
         }
         break;
@@ -3604,7 +3604,7 @@ case SuikaMissingPurplePowerPattern:
             dispatch_character_wave_handle(57);
             publish_battle_layout_scalar(10.0f);
             float p[4];
-            giant_ring920(SuikaStoryObjectMissingPurplePowerA, p, 8.0f, 45.0, 30.0f, 240);
+            giant_ring_story_missing_purple_power_b(SuikaStoryObjectMissingPurplePowerA, p, 8.0f, 45.0, 30.0f, 240);
             switch(g_battle_difficulty){
             case DifficultyNormal: {
                 p[0] = -65.0f;
@@ -3669,7 +3669,7 @@ case SuikaMouMouMeiMuPattern:
         }
     }
     if(sequence_index==1){
-        damage_taken_multiplier=0.2f;if(sequence_time%6==0)orbit_particle930();
+        damage_taken_multiplier=0.2f;if(sequence_time%6==0)orbit_particle_story_mou_mou_mei_mu();
         if (work_float_0 > 0.0f) {
             velocity_y = work_float_0;
             work_float_0 = static_cast<float>(work_float_0 * static_cast<double>(0.95f));
@@ -3726,14 +3726,14 @@ case SuikaMouMouMeiMuPattern:
                     wrapped = static_cast<float>(wrapped + 360.0);
                 if(absolute_scalar_float(wrapped)<=turn)work_float_2=desired;
                 else{if(wrapped<0.0f)work_float_2-=turn;else if(wrapped>0.0f)work_float_2+=turn;}
-                if(sequence_time%period==0){dispatch_character_wave_handle(60);shot_particle930();}
+                if(sequence_time%period==0){dispatch_character_wave_handle(60);shot_particle_story_mou_mou_mei_mu();}
             } else {
                 attack_state.remaining_hits = 0;
                 work_float_1 = static_cast<float>(work_float_1 - static_cast<double>(0.2f));
                 work_float_3 = static_cast<float>(work_float_3 + static_cast<double>(0.05f));
                 if (work_float_1 < 0.0f)
                     work_float_1 = 0.0f;
-                if(work_short_0>=690){burst999();color_alpha=255;velocity_y=15.0f;acceleration_y=0.2f;next_sequence_block();return;}
+                if(work_short_0>=690){burst_story_carrier();color_alpha=255;velocity_y=15.0f;acceleration_y=0.2f;next_sequence_block();return;}
             }
             update_oriented_velocity();velocity_y+=work_float_3;
         }
@@ -3750,8 +3750,8 @@ case SuikaMouMouMeiMuPattern:
     }
     if(advance_frame_and_dispatch())set_action(FighterStoryIdle);if(entry(1))work_float_0=25.0f;
     if(!sequence_index){
-        if(!frame_timer && frame_index==3){burst999();dispatch_character_wave_handle(19);}
-        if(frame_index>=2){if(sequence_time%2==0)mist817();if(frame_index==3){if(color_alpha>=15)color_alpha-=15;else color_alpha=0;}}
+        if(!frame_timer && frame_index==3){burst_story_carrier();dispatch_character_wave_handle(19);}
+        if(frame_index>=2){if(sequence_time%2==0)mist_enmu();if(frame_index==3){if(color_alpha>=15)color_alpha-=15;else color_alpha=0;}}
     }return;
 case SuikaMillionOniPattern:
     if (sequence_index == 1) {
@@ -3827,7 +3827,7 @@ case SuikaMillionOniFollowUp:
     if (sequence_index == 2 && !frame_timer) {
         if (frame_index == 2) {
             face_opponent_and_flip_horizontal_velocity();
-            release_fragments811();
+            release_fragments_jirei_mitsu();
         }
         if (!frame_timer && frame_index == 9)
             acceleration_y = 0.2f;
@@ -3859,7 +3859,7 @@ case FighterStorySpellDeclare:
     return;
 case FighterStoryEntranceLeap:
     if(!sequence_index){
-        if(sequence_time%4==0)ending_smoke999();
+        if(sequence_time%4==0)ending_smoke_story_carrier();
         velocity_y = static_cast<float>(-position_y * static_cast<double>(0.1f));
         if (velocity_y < -12.0f)
             velocity_y = -12.0f;
@@ -3897,11 +3897,11 @@ case FighterStoryEntrance:
             select_sequence(2);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
-            ending_fragments811();
+            ending_fragments_jirei_mitsu();
             return;
         }
     }
-    if((!sequence_index || sequence_index==1) && sequence_time%5==0)ending_smoke999();
+    if((!sequence_index || sequence_index==1) && sequence_time%5==0)ending_smoke_story_carrier();
     if(sequence_index==3 && work_short_2==1){next_sequence_block();return;}if(advance_frame_and_dispatch())set_action(FighterStand);return;
 case FighterStoryAltEntrance:
     if(!sequence_index && sequence_time>=0){next_sequence_block();return;}
@@ -3912,11 +3912,11 @@ case FighterStoryAltEntrance:
             select_sequence(2);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
-            ending_fragments811();
+            ending_fragments_jirei_mitsu();
             return;
         }
     }
-    if((!sequence_index || sequence_index==1) && sequence_time%4==0)ending_smoke999();
+    if((!sequence_index || sequence_index==1) && sequence_time%4==0)ending_smoke_story_carrier();
     if (sequence_index == 3 && work_short_2 == 1) {
         next_sequence_block();
         return;

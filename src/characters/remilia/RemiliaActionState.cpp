@@ -125,7 +125,7 @@ __forceinline void Remilia::decelerate(double amount, bool clear)
         if (velocity_x < 0.0f) { velocity_x = 0.0f; if (clear) carry_dash_momentum = 0; }
     }
 
-__forceinline void Remilia::packet848(float mode)
+__forceinline void Remilia::packet_melee(float mode)
 {
     float p[3] = {0.0f, 0.0f, mode};
     spawn_owned_object_via_manager(RemiliaObjectMelee, position_x, position_y, facing, 1,
@@ -137,7 +137,7 @@ __forceinline void Remilia::interval_clear()
         if (attack_state.collision_result && ++work_short_0 > 5) { attack_state.collision_result = 0; work_short_0 = 0; }
     }
 
-__forceinline void Remilia::aim800(float low, float high)
+__forceinline void Remilia::aim_shot_b(float low, float high)
 {
     work_float_2 =
         -atan2_degrees(attack_state.opponent->position_y - position_y,
@@ -159,7 +159,7 @@ __forceinline void Remilia::charge(int xoff, double y)
     next_sequence_block();
     }
 
-__forceinline void Remilia::fan800(int count, int random_range, double bias, double speed, int x, double y)
+__forceinline void Remilia::fan_shot_b(int count, int random_range, double bias, double speed, int x, double y)
 {
         float p[3];
         for (int n = 0; n < count; ++n) {
@@ -172,14 +172,14 @@ __forceinline void Remilia::fan800(int count, int random_range, double bias, dou
         }
     }
 
-__forceinline void Remilia::shot800(float low, float high, int count, int range, double bias, double speed, int x, double y, bool air)
+__forceinline void Remilia::fire_shot_b(float low, float high, int count, int range, double bias, double speed, int x, double y, bool air)
 {
-        attack_state.collision_result = th105::CollisionHitConfirm; aim800(low, high); consume_spirit(200, 45);
+        attack_state.collision_result = th105::CollisionHitConfirm; aim_shot_b(low, high); consume_spirit(200, 45);
         if (air) { velocity_x = -4.0f; velocity_y = 9.0f; acceleration_y = 0.65f; }
-        charge_card_gauge(30); dispatch_character_wave_handle(0); fan800(count, range, bias, speed, x, y);
+        charge_card_gauge(30); dispatch_character_wave_handle(0); fan_shot_b(count, range, bias, speed, x, y);
     }
 
-__forceinline void Remilia::air800(float low, float high, int x, double y)
+__forceinline void Remilia::air_shot_b(float low, float high, int x, double y)
 {
         if (sequence_index == 2) resolve_stage_surface_landing_transition();
         if (!input_b) work_flag_0 = 0;
@@ -196,25 +196,25 @@ __forceinline void Remilia::air800(float low, float high, int x, double y)
         if (entry(1) || entry(2)) { set_action(FighterFall); return; }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3 && work_flag_0 == 1) { charge(-22, 96.0); return; }
-            if (!frame_timer && frame_index == 4) shot800(low, high, 6, 20, 10.0, 15.0, x, y, true);
+            if (!frame_timer && frame_index == 4) fire_shot_b(low, high, 6, 20, 10.0, 15.0, x, y, true);
         }
-        if (sequence_index == 1 && !frame_timer && frame_index == 2) shot800(low, high, 10, 30, 15.0, 10.0, x, y, true);
+        if (sequence_index == 1 && !frame_timer && frame_index == 2) fire_shot_b(low, high, 10, 30, 15.0, 10.0, x, y, true);
     }
 
-__forceinline void Remilia::packet801(float angle, float speed, int x, double y)
+__forceinline void Remilia::packet_shot_c(float angle, float speed, int x, double y)
 {
         float p[3] = {angle, speed, 0.0f}; spawn_offset(RemiliaObjectShotC, x, y, p, 3); dispatch_character_wave_handle(1);
     }
 
-__forceinline void Remilia::start801(int x, double y, float angle)
+__forceinline void Remilia::start_shot_c(int x, double y, float angle)
 {
     attack_state.collision_result = th105::CollisionHitConfirm;
     consume_spirit(200, 60);
     charge_card_gauge(50);
-    packet801(angle, 12.0f, x, y);
+    packet_shot_c(angle, 12.0f, x, y);
     }
 
-__forceinline void Remilia::ring810()
+__forceinline void Remilia::ring_demon_lord_walk_a()
 {
         float p[3]; p[2] = 0.0f; p[1] = 30.0f;
         for (float n = 0.0f; n < 8.0f; n = static_cast<float>(n + 1.0)) {
@@ -228,14 +228,14 @@ __forceinline void Remilia::ring810()
         }
     }
 
-__forceinline void Remilia::packet811(float mode)
+__forceinline void Remilia::packet_vampire_claw(float mode)
 {
     float p[3] = {0.0f, 0.0f, mode};
     spawn_owned_object_via_manager(RemiliaObjectVampireClaw, position_x, position_y, facing, 1,
                                    p, 3);
     }
 
-__forceinline void Remilia::ring815(float speed, bool charged)
+__forceinline void Remilia::ring_servant_flier(float speed, bool charged)
 {
     dispatch_character_wave_handle(11);
     attack_state.collision_result = th105::CollisionHitConfirm;
@@ -268,7 +268,7 @@ __forceinline void Remilia::ring815(float speed, bool charged)
     spawn_offset(RemiliaObjectServantFlier, 40, 102.0, p, 3);
     }
 
-__forceinline void Remilia::ground815(unsigned &control, float speed)
+__forceinline void Remilia::ground_servant_flier(unsigned &control, float speed)
 {
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 1;
@@ -282,12 +282,12 @@ __forceinline void Remilia::ground815(unsigned &control, float speed)
     }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3 && work_flag_0) { charge(0, 107.0); return; }
-            if (!frame_timer && frame_index == 5) ring815(speed, false);
+            if (!frame_timer && frame_index == 5) ring_servant_flier(speed, false);
         }
-        if (sequence_index == 1 && !frame_timer && frame_index == 3) ring815(speed, true);
+        if (sequence_index == 1 && !frame_timer && frame_index == 3) ring_servant_flier(speed, true);
     }
 
-__forceinline void Remilia::ground816(unsigned &control)
+__forceinline void Remilia::ground_chain_gang(unsigned &control)
 {
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 5; if (!control) work_flag_0 = 0;
         if (sequence_index == 2 && (sequence_time >= 10 * (skill_levels[5] + 1) || !work_flag_0)) { next_sequence_block(); return; }
@@ -304,13 +304,13 @@ __forceinline void Remilia::ground816(unsigned &control)
         }
     }
 
-__forceinline void Remilia::fan817(double offset, bool charged)
+__forceinline void Remilia::fan_demons_dinner_fork(double offset, bool charged)
 {
     attack_state.collision_result = th105::CollisionHitConfirm;
     consume_spirit(200, 120);
     dispatch_character_wave_handle(20);
     charge_card_gauge(50);
-    aim800(-15.0f, 0.0f);
+    aim_shot_b(-15.0f, 0.0f);
     float p[3];
     if (charged) {
         for (float n = 0.0f; n < 6.0f; n = static_cast<float>(n + 1.0)) {
@@ -341,7 +341,7 @@ __forceinline void Remilia::fan817(double offset, bool charged)
         }
     }
 
-__forceinline void Remilia::ground817(unsigned &control, double offset)
+__forceinline void Remilia::ground_demons_dinner_fork(unsigned &control, double offset)
 {
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 9;
@@ -355,12 +355,12 @@ __forceinline void Remilia::ground817(unsigned &control, double offset)
     }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 10 && work_flag_0) { charge(-140, 160.0); return; }
-            if (!frame_timer && frame_index == 12) fan817(offset, false);
+            if (!frame_timer && frame_index == 12) fan_demons_dinner_fork(offset, false);
         }
-        if (sequence_index == 1 && !frame_timer && frame_index == 3) fan817(offset, true);
+        if (sequence_index == 1 && !frame_timer && frame_index == 3) fan_demons_dinner_fork(offset, true);
     }
 
-__forceinline void Remilia::ground821(float angle)
+__forceinline void Remilia::ground_demon_lord_walk_b(float angle)
 {
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 6;
@@ -386,7 +386,7 @@ __forceinline void Remilia::ground821(float angle)
     }
     }
 
-__forceinline void Remilia::diving826(float vx)
+__forceinline void Remilia::diving_sealing_fear(float vx)
 {
         if (sequence_index == 6) resolve_stage_surface_landing_transition();
         if (sequence_index == 3) {
@@ -488,7 +488,7 @@ __forceinline void Remilia::aim_unbounded()
                                           static_cast<double>(facing)));
     }
 
-__forceinline void Remilia::random902(int range)
+__forceinline void Remilia::random_story_vampire_swoop(int range)
 {
         dispatch_character_wave_handle(58);
         float p[3];
@@ -501,7 +501,7 @@ __forceinline void Remilia::random902(int range)
         spawn_offset(RemiliaStoryObjectVampireSwoop, 30, 90.0, p, 3);
     }
 
-__forceinline void Remilia::ring902(float *p, int count)
+__forceinline void Remilia::ring_story_vampire_swoop(float *p, int count)
 {
         for (float n = 0.0f; n < count; n = static_cast<float>(n + 1.0)) {
             p[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
@@ -523,7 +523,7 @@ __forceinline void Remilia::ring902(float *p, int count)
         }
     }
 
-__forceinline void Remilia::burst902(float *p, int count, double bias)
+__forceinline void Remilia::burst_story_vampire_swoop(float *p, int count, double bias)
 {
     for (float n = 0.0f; n < count; n = static_cast<float>(n + 1.0)) {
         p[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
@@ -535,15 +535,15 @@ __forceinline void Remilia::burst902(float *p, int count, double bias)
     }
     }
 
-__forceinline void Remilia::teleport902(float vx, float vy)
+__forceinline void Remilia::teleport_story_vampire_swoop(float vx, float vy)
 {
         if (sequence_index == 1 || sequence_index == 2) {
             if (sequence_time <= 60) {
                 switch (g_battle_difficulty) {
-                case DifficultyLunatic: if (!(sequence_time % 3)) random902(100); break;
-                case DifficultyHard: if (!(sequence_time % 4)) random902(80); break;
-                case DifficultyNormal: if (!(sequence_time % 6)) random902(60);
-                case DifficultyEasy: if (!(sequence_time % 10)) random902(40); break;
+                case DifficultyLunatic: if (!(sequence_time % 3)) random_story_vampire_swoop(100); break;
+                case DifficultyHard: if (!(sequence_time % 4)) random_story_vampire_swoop(80); break;
+                case DifficultyNormal: if (!(sequence_time % 6)) random_story_vampire_swoop(60);
+                case DifficultyEasy: if (!(sequence_time % 10)) random_story_vampire_swoop(40); break;
                 }
             }
             if (sequence_time >= 50) {
@@ -565,16 +565,16 @@ __forceinline void Remilia::teleport902(float vx, float vy)
                 float p[3];
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:
-                    ring902(p, 20);
+                    ring_story_vampire_swoop(p, 20);
                     break;
                 case DifficultyHard:
-                    ring902(p, 15);
+                    ring_story_vampire_swoop(p, 15);
                     break;
                 case DifficultyNormal:
-                    ring902(p, 10);
+                    ring_story_vampire_swoop(p, 10);
                     break;
                 case DifficultyEasy:
-                    ring902(p, 10);
+                    ring_story_vampire_swoop(p, 10);
                     break;
                 }
             }
@@ -582,13 +582,13 @@ __forceinline void Remilia::teleport902(float vx, float vy)
                 dispatch_character_wave_handle(60); float p[3];
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:
-                    burst902(p, 25, 1.0);
+                    burst_story_vampire_swoop(p, 25, 1.0);
                     break;
                 case DifficultyHard:
-                    burst902(p, 18, 2.0);
+                    burst_story_vampire_swoop(p, 18, 2.0);
                     break;
                 case DifficultyNormal:
-                    burst902(p, 12, 2.0);
+                    burst_story_vampire_swoop(p, 12, 2.0);
                     break;
                 }
                 p[0] = 0.0f; p[1] = 0.0f; p[2] = 2.0f;
@@ -630,7 +630,7 @@ __forceinline void Remilia::spell_finish()
     dispatch_indexed_event_member(SystemSoundSpellDeclare);
     }
 
-__forceinline void Remilia::ring903(float *p, int count, double step)
+__forceinline void Remilia::ring_story_remilia_stalker(float *p, int count, double step)
 {
         float angle = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
         for (float n = 0.0f; n < count; n = static_cast<float>(n + 1.0)) {
@@ -641,7 +641,7 @@ __forceinline void Remilia::ring903(float *p, int count, double step)
         }
     }
 
-__forceinline void Remilia::burst903(float *p, int count, double bias)
+__forceinline void Remilia::burst_story_remilia_stalker(float *p, int count, double bias)
 {
     for (float n = 0.0f; n < count; n = static_cast<float>(n + 1.0)) {
         p[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
@@ -1129,7 +1129,7 @@ case FighterAttack6A:
                 return;
             }
             velocity_x = 15.0f;
-            packet848(0.0f);
+            packet_melee(0.0f);
         }
         if (!frame_timer && frame_index == 6) {
             velocity_x = 10.0f;
@@ -1143,7 +1143,7 @@ case FighterAttack6A:
         if (!frame_timer) {
             if (frame_index == 1) {
                 velocity_x = 15.0f;
-                packet848(0.0f);
+                packet_melee(0.0f);
             }
             if (!frame_timer && frame_index == 3) {
                 velocity_x = 10.0f;
@@ -1165,7 +1165,7 @@ case FighterAttack2A:
         set_action(FighterCrouch);
     if (!frame_timer && frame_index == 2) {
         dispatch_indexed_event_member(SystemSoundSwingMedium);
-        packet848(3.0f);
+        packet_melee(3.0f);
     }
     return;
 case FighterAttack3A:
@@ -1257,7 +1257,7 @@ case FighterAirAttack2A:
         set_action(FighterFall);
     if (!frame_timer) {
         if (frame_index == 2)
-            packet848(4.0f);
+            packet_melee(4.0f);
         if (!frame_timer && frame_index == 3)
             dispatch_indexed_event_member(SystemSoundSwingHeavy);
     }
@@ -1326,7 +1326,7 @@ case FighterAttackAAA:
         set_action(FighterStand);
     if (!frame_timer) {
         if (frame_index == 2)
-            packet848(1.0f);
+            packet_melee(1.0f);
         if (!frame_timer && frame_index == 3) {
             dispatch_indexed_event_member(SystemSoundSwingMedium);
             carry_dash_momentum = 0;
@@ -1335,7 +1335,7 @@ case FighterAttackAAA:
             dispatch_indexed_event_member(SystemSoundSwingMedium);
             attack_state.collision_result = 0;
             velocity_x = 10.0f;
-            packet848(2.0f);
+            packet_melee(2.0f);
         }
     }
     return;
@@ -1356,7 +1356,7 @@ case FighterAttackAAAA:
     if (!sequence_index) {
         if (!frame_timer && frame_index == 5) {
             velocity_x = 15.0f;
-            packet848(0.0f);
+            packet_melee(0.0f);
         }
         if (!frame_timer && frame_index == 6) {
             velocity_x = 10.0f;
@@ -1395,7 +1395,7 @@ case FighterShotB:
     if(!sequence_index){if(!frame_timer && frame_index==2 && work_flag_0==1){charge(-22,96.0);return;}
         if (!frame_timer && frame_index == 5) {
             attack_state.collision_result = th105::CollisionHitConfirm;
-            aim800(-5.0f, 5.0f);
+            aim_shot_b(-5.0f, 5.0f);
             consume_spirit(200, 45);
             charge_card_gauge(30);
             dispatch_character_wave_handle(0);
@@ -1410,7 +1410,7 @@ case FighterShotB:
             }
         }
     }
-    if(sequence_index==1 && !frame_timer && frame_index==4)shot800(-5.0f,5.0f,10,30,15.0,10.0,70,108.0,false);return;
+    if(sequence_index==1 && !frame_timer && frame_index==4)fire_shot_b(-5.0f,5.0f,10,30,15.0,10.0,70,108.0,false);return;
 case FighterShot6B:
     resolve_stage_surface_landing_transition();
     if (!input_b)
@@ -1427,18 +1427,18 @@ case FighterShot6B:
             return;
         }
         if (!frame_timer && frame_index == 5)
-            shot800(-55.0f, -45.0f, 6, 20, 10.0, 15.0, 60, 162.0, false);
+            fire_shot_b(-55.0f, -45.0f, 6, 20, 10.0, 15.0, 60, 162.0, false);
     }
-    if(sequence_index==1 && !frame_timer && frame_index==4)shot800(-55.0f,-45.0f,10,30,15.0,10.0,60,162.0,false);return;
+    if(sequence_index==1 && !frame_timer && frame_index==4)fire_shot_b(-55.0f,-45.0f,10,30,15.0,10.0,60,162.0,false);return;
 case FighterShot2B:
     resolve_stage_surface_landing_transition();
     if (advance_frame_and_dispatch())
         set_action(FighterCrouch);
     if (!frame_timer && frame_index == 4)
-        shot800(-55.0f, -45.0f, 8, 30, 15.0, 10.0, 30, 135.0, false);
+        fire_shot_b(-55.0f, -45.0f, 8, 30, 15.0, 10.0, 30, 135.0, false);
     return;
-case FighterAirShotB:air800(-5.0f,5.0f,43,112.0);return;
-case FighterAirShot2B:air800(35.0f,45.0f,37,86.0);return;
+case FighterAirShotB:air_shot_b(-5.0f,5.0f,43,112.0);return;
+case FighterAirShot2B:air_shot_b(35.0f,45.0f,37,86.0);return;
 // Native passes count three from one written scalar; extra values are unrecovered.
 case FighterDashShotB:
     resolve_stage_surface_landing_transition();decelerate(0.5,false);if(advance_frame_and_dispatch())set_action(FighterStand);
@@ -1468,15 +1468,15 @@ case FighterShotC:
             return;
         }
         if (!frame_timer && frame_index == 5)
-            start801(36, 102.0, 0.0f);
+            start_shot_c(36, 102.0, 0.0f);
     }
     if (sequence_index == 1) {
         if (!frame_timer && frame_index == 3)
-            start801(36, 102.0, 0.0f);
+            start_shot_c(36, 102.0, 0.0f);
         if (!frame_timer && frame_index == 5)
-            packet801(20.0f, 12.0f, 36, 102.0);
+            packet_shot_c(20.0f, 12.0f, 36, 102.0);
         if (!frame_timer && frame_index == 7)
-            packet801(-20.0f, 12.0f, 36, 102.0);
+            packet_shot_c(-20.0f, 12.0f, 36, 102.0);
     }
     return;
 case FighterShot6C:
@@ -1493,7 +1493,7 @@ case FighterShot2C:
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (!sequence_index && !frame_timer && frame_index == 4)
-        start801(83, 180.0, -70.0f);
+        start_shot_c(83, 180.0, -70.0f);
     return;
 case FighterAirShotC:
     if(sequence_index==2)resolve_stage_surface_landing_transition();
@@ -1511,13 +1511,13 @@ case FighterAirShotC:
     if(entry(1) || entry(2)){set_action(FighterFall);return;}
     if(!sequence_index){
         if(!frame_timer && frame_index==3 && work_flag_0==1){charge(5,107.0);return;}
-        if(!frame_timer && frame_index==5)start801(36,102.0,0.0f);
+        if(!frame_timer && frame_index==5)start_shot_c(36,102.0,0.0f);
         if(!frame_timer && frame_index==12)acceleration_y=0.5f;
     }
     if(sequence_index==1){
-        if(!frame_timer && frame_index==3)start801(36,102.0,0.0f);
-        if(!frame_timer && frame_index==5)packet801(20.0f,12.0f,36,102.0);
-        if(!frame_timer && frame_index==7)packet801(-20.0f,12.0f,36,102.0);
+        if(!frame_timer && frame_index==3)start_shot_c(36,102.0,0.0f);
+        if(!frame_timer && frame_index==5)packet_shot_c(20.0f,12.0f,36,102.0);
+        if(!frame_timer && frame_index==7)packet_shot_c(-20.0f,12.0f,36,102.0);
         if(!frame_timer && frame_index==10)acceleration_y=0.5f;
     }return;
 case FighterAirShot6C:
@@ -1536,13 +1536,13 @@ case FighterAirShot6C:
     if(entry(1) || entry(2)){set_action(FighterFall);return;}
     if(!sequence_index){
         if(!frame_timer && frame_index==3 && work_flag_0==1){charge(5,107.0);return;}
-        if(!frame_timer && frame_index==5)start801(36,102.0,0.0f);
+        if(!frame_timer && frame_index==5)start_shot_c(36,102.0,0.0f);
         if(!frame_timer && frame_index==12)acceleration_y=0.5f;
     }
     if(sequence_index==1){
-        if(!frame_timer && frame_index==3)start801(36,102.0,0.0f);
-        if(!frame_timer && frame_index==5)packet801(20.0f,12.0f,36,102.0);
-        if(!frame_timer && frame_index==7)packet801(-20.0f,12.0f,36,102.0);
+        if(!frame_timer && frame_index==3)start_shot_c(36,102.0,0.0f);
+        if(!frame_timer && frame_index==5)packet_shot_c(20.0f,12.0f,36,102.0);
+        if(!frame_timer && frame_index==7)packet_shot_c(-20.0f,12.0f,36,102.0);
         if(!frame_timer && frame_index==10)acceleration_y=0.5f;
     }return;
 case FighterAirShot2C:
@@ -1631,7 +1631,7 @@ case RemiliaSkillDemonLordWalk:
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if (entry(1)) {
-        ring810();
+        ring_demon_lord_walk_a();
         velocity_x = 30.0f;
         velocity_y = 12.0f;
         acceleration_y = 2.0f;
@@ -1663,7 +1663,7 @@ case RemiliaSkillDemonLordWalk + SkillStrong:
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if (entry(1)) {
-        ring810();
+        ring_demon_lord_walk_a();
         velocity_x = 17.5f;
         velocity_y = 12.0f;
         acceleration_y = 2.0f;
@@ -1678,7 +1678,7 @@ case RemiliaSkillDemonLordWalk + SkillStrong:
     if (entry(4)) {
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
-        ring810();
+        ring_demon_lord_walk_a();
         velocity_x = 27.5f;
         velocity_y = 15.0f;
         acceleration_y = 2.0f;
@@ -1712,7 +1712,7 @@ case RemiliaSkillVampireClaw + SkillStrong:
                 velocity_x = 5.0f;
                 consume_spirit(200, 120);
                 charge_card_gauge(30);
-                packet811(0.0f);
+                packet_vampire_claw(0.0f);
             }
         }
     }
@@ -1735,7 +1735,7 @@ case RemiliaSkillVampireClaw + SkillStrong:
             if (frame_index == 5) {
                 velocity_x = 30.0f;
                 emit_effect(CommonEffectSmokeB, position_x, position_y, static_cast<unsigned char>(facing), -1);
-                packet811(1.0f);
+                packet_vampire_claw(1.0f);
             }
             if (!frame_timer && frame_index == 6) {
                 dispatch_character_wave_handle(21);
@@ -1748,7 +1748,7 @@ case RemiliaSkillVampireClaw + SkillStrong:
         if (frame_index == 6) {
             velocity_x = 20.0f;
             emit_effect(CommonEffectSmokeB, position_x, position_y, static_cast<unsigned char>(facing), -1);
-            packet811(2.0f);
+            packet_vampire_claw(2.0f);
         }
         if (!frame_timer && frame_index == 8) {
             dispatch_character_wave_handle(22);
@@ -1765,12 +1765,12 @@ case RemiliaSkillVampireClaw + SkillStrong:
         }
     }
     return;
-case RemiliaSkillServantFlier:ground815(input_b,7.0f);return;
-case RemiliaSkillServantFlier + SkillStrong:ground815(input_c,9.0f);return;
-case RemiliaSkillChainGang:ground816(input_b);return;
-case RemiliaSkillChainGang + SkillStrong:ground816(input_c);return;
-case RemiliaSkillDemonsDinnerFork:ground817(input_b,0.0);return;
-case RemiliaSkillDemonsDinnerFork + SkillStrong:ground817(input_c,20.0);return;
+case RemiliaSkillServantFlier:ground_servant_flier(input_b,7.0f);return;
+case RemiliaSkillServantFlier + SkillStrong:ground_servant_flier(input_c,9.0f);return;
+case RemiliaSkillChainGang:ground_chain_gang(input_b);return;
+case RemiliaSkillChainGang + SkillStrong:ground_chain_gang(input_c);return;
+case RemiliaSkillDemonsDinnerFork:ground_demons_dinner_fork(input_b,0.0);return;
+case RemiliaSkillDemonsDinnerFork + SkillStrong:ground_demons_dinner_fork(input_c,20.0);return;
 case RemiliaSkillDemonLordCradle:
     if(!sequence_index || sequence_index==6)resolve_stage_surface_landing_transition();attack_state.skill_index=2;if(!input_b)work_flag_0=0;
     if (sequence_index < 6) {
@@ -1833,8 +1833,8 @@ case RemiliaSkillDemonLordCradle + SkillStrong:
                                        p, 3);
     }
     if(entry(4))velocity_x=static_cast<float>(velocity_x*0.5);return;
-case RemiliaSkillRocketKickUp:ground821(-70.0f);return;
-case RemiliaSkillRocketKickUp + SkillStrong:ground821(-50.0f);return;
+case RemiliaSkillRocketKickUp:ground_demon_lord_walk_b(-70.0f);return;
+case RemiliaSkillRocketKickUp + SkillStrong:ground_demon_lord_walk_b(-50.0f);return;
 case RemiliaSkillRocketKickUp + SkillAirborne:
     if (sequence_index == 2)
         resolve_stage_surface_landing_transition();
@@ -1895,7 +1895,7 @@ case RemiliaSkillDemonLordArrow + SkillStrong:
         dispatch_character_wave_handle(13);
     }
     if(entry(4)){
-        aim800(10.0f, 70.0f);
+        aim_shot_b(10.0f, 70.0f);
         set_velocity_polar(work_float_2, 50.0f);
         charge_card_gauge(50);
         center_x = 0.0f;
@@ -1956,8 +1956,8 @@ case RemiliaSkillDemonLordArrow + 4:{
         return;
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);return;}
-case RemiliaSkillSealingFear:diving826(20.0f);return;
-case RemiliaSkillSealingFear + SkillStrong:diving826(40.0f);return;
+case RemiliaSkillSealingFear:diving_sealing_fear(20.0f);return;
+case RemiliaSkillSealingFear + SkillStrong:diving_sealing_fear(40.0f);return;
 
 case FighterSkillActionLast:
     if(work_short_0>0 && frame_index<7 && work_short_0<12){
@@ -2559,7 +2559,7 @@ case RemiliaBombardNightPatternB:
         dispatch_character_wave_handle(13);
     }
     if (entry(4)) {
-        aim800(10.0f, 70.0f);
+        aim_shot_b(10.0f, 70.0f);
         work_float_2 = 0.0f;
         set_velocity_polar(0.0f, 50.0f);
         center_x = 0.0f;
@@ -2657,8 +2657,8 @@ case RemiliaBombardNightPatternB:
         }
     }
     return;
-case RemiliaVampireSwoopPatternA:teleport902(12.0f,18.0f);return;
-case RemiliaVampireSwoopPatternB:teleport902(20.0f,12.0f);return;
+case RemiliaVampireSwoopPatternA:teleport_story_vampire_swoop(12.0f,18.0f);return;
+case RemiliaVampireSwoopPatternB:teleport_story_vampire_swoop(20.0f,12.0f);return;
 
 case RemiliaRemiliaStalkerPattern:
     if (sequence_index >= 1 && sequence_index <= 3) {
@@ -2731,7 +2731,7 @@ case RemiliaRemiliaStalkerFollowUp:
             switch(g_battle_difficulty){
             case DifficultyLunatic:
                 if (!work_short_1)
-                    ring903(p, 12, 30.0);
+                    ring_story_remilia_stalker(p, 12, 30.0);
                 if (work_short_1 >= 90) {
                     work_short_1 = 0;
                     work_short_0 = 2;
@@ -2740,7 +2740,7 @@ case RemiliaRemiliaStalkerFollowUp:
                 break;
             case DifficultyHard:
                 if (!work_short_1)
-                    ring903(p, 10, 36.0);
+                    ring_story_remilia_stalker(p, 10, 36.0);
                 if (work_short_1 >= 90) {
                     work_short_1 = 0;
                     work_short_0 = 2;
@@ -2749,7 +2749,7 @@ case RemiliaRemiliaStalkerFollowUp:
                 break;
             case DifficultyNormal:
                 if (!work_short_1)
-                    ring903(p, 8, 45.0);
+                    ring_story_remilia_stalker(p, 8, 45.0);
                 if (work_short_1 >= 90) {
                     work_short_1 = 0;
                     work_short_0 = 2;
@@ -2758,7 +2758,7 @@ case RemiliaRemiliaStalkerFollowUp:
                 break;
             case DifficultyEasy:
                 if (!work_short_1)
-                    ring903(p, 6, 60.0);
+                    ring_story_remilia_stalker(p, 6, 60.0);
                 if (work_short_1 >= 90) {
                     work_short_1 = 0;
                     work_short_0 = 2;
@@ -2778,16 +2778,16 @@ case RemiliaRemiliaStalkerFollowUp:
                 float p[3];
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:
-                    burst903(p, 30, 2.0);
+                    burst_story_remilia_stalker(p, 30, 2.0);
                     break;
                 case DifficultyHard:
-                    burst903(p, 20, 3.0);
+                    burst_story_remilia_stalker(p, 20, 3.0);
                     break;
                 case DifficultyNormal:
-                    burst903(p, 12, 3.0);
+                    burst_story_remilia_stalker(p, 12, 3.0);
                     break;
                 case DifficultyEasy:
-                    burst903(p, 8, 3.0);
+                    burst_story_remilia_stalker(p, 8, 3.0);
                     break;
                 }
             }

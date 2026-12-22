@@ -9,7 +9,7 @@ using namespace th105;
 
 void Tenshi::finalize_action()
 {
-    float payload404[3];
+    float hisou_no_ken_payload[3];
     switch (current_action) {
     case FighterWalkForward:
         velocity_x = 4.5f;
@@ -142,12 +142,12 @@ void Tenshi::finalize_action()
         work_short_3 = 0;
         work_flag_0 = 1;
         velocity_y *= 0.2f;
-        payload404[0] = 0;
-        payload404[1] = 0;
-        payload404[2] = 2;
+        hisou_no_ken_payload[0] = 0;
+        hisou_no_ken_payload[1] = 0;
+        hisou_no_ken_payload[2] = 2;
         spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y,
                                        static_cast<unsigned char>(facing), -1,
-                                       payload404, 3);
+                                       hisou_no_ken_payload, 3);
         return;
     }
 

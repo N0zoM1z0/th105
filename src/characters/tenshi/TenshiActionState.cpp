@@ -115,7 +115,7 @@ __forceinline void Tenshi::spawn_vertical_pair()
         consume_spirit(200,120);charge_card_gauge(50);
     }
 
-__forceinline void Tenshi::burst848(int offset,float mode)
+__forceinline void Tenshi::burst_hisou_no_ken_b(int offset,float mode)
 {
         float p[3]={0.0f,20.0f,mode};
         for(float n=0.0f;n<8.0f;n=static_cast<float>(n+1.0)) {
@@ -134,7 +134,7 @@ __forceinline void Tenshi::burst848(int offset,float mode)
         }
     }
 
-__forceinline void Tenshi::dash825()
+__forceinline void Tenshi::dash_hisou_no_ken_a()
 {
         float p[3];
         p[0]=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
@@ -180,7 +180,7 @@ __forceinline void Tenshi::burst_payload(float *p,float count,double step,int xo
         }
     }
 
-__forceinline void Tenshi::effect127_pair()
+__forceinline void Tenshi::smoke_b_pair()
 {
         emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
         emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),-1);
@@ -1602,7 +1602,7 @@ case TenshiSkillHisouNoKen:
         dispatch_character_wave_handle(19);emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
     }
     if(sequence_index==1) {
-        if(skill_levels[3]>=4)dash825();
+        if(skill_levels[3]>=4)dash_hisou_no_ken_a();
         float delta=position_x-attack_state.opponent->position_x;
         float distance=static_cast<float>(fabs(static_cast<double>(delta)));
         if(distance<=200.0f) {
@@ -1647,7 +1647,7 @@ case TenshiSkillHisouNoKen + SkillStrong:
         dispatch_character_wave_handle(19);emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
     }
     if(sequence_index==1) {
-        if(skill_levels[3]>=4)dash825();
+        if(skill_levels[3]>=4)dash_hisou_no_ken_a();
         float delta=position_x-attack_state.opponent->position_x;
         float distance=static_cast<float>(fabs(static_cast<double>(delta)));
         if(distance<=200.0f) {
@@ -1693,7 +1693,7 @@ case TenshiSkillScarletThoughtSword:
         if (!frame_timer && frame_index == 7) {
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
-            burst848(100, 3.0f);
+            burst_hisou_no_ken_b(100, 3.0f);
             dispatch_character_wave_handle(17);
         }
     }return;
@@ -1721,7 +1721,7 @@ case TenshiSkillScarletThoughtSword + SkillStrong:
             if (!frame_timer && frame_index == 12) {
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
-                burst848(100, 3.0f);
+                burst_hisou_no_ken_b(100, 3.0f);
                 dispatch_character_wave_handle(17);
             }
         }
@@ -1800,7 +1800,7 @@ case TenshiSpellFujouDojouNoKen:
                 TenshiObjectFujouDojouNoKen, position_x, position_y,
                 static_cast<unsigned char>(-static_cast<unsigned char>(facing)), 1,
                 p, 3);
-            effect127_pair();publish_battle_layout_scalar(10.0f);
+            smoke_b_pair();publish_battle_layout_scalar(10.0f);
         }
     }return;
 case TenshiSpellHisouHiHisouNoKen:
@@ -1880,7 +1880,7 @@ case TenshiSpellSenyuuKourakuNoKen:
             spawn_owned_object_via_manager(TenshiObjectSenyuuKourakuNoKen, position_x, position_y,
                                            static_cast<unsigned char>(facing), 1,
                                            p, 3);
-            effect127_pair();publish_battle_layout_scalar(3.0f);dispatch_character_wave_handle(10);
+            smoke_b_pair();publish_battle_layout_scalar(3.0f);dispatch_character_wave_handle(10);
             p[1]=20.0f;p[2]=1.0f;burst_payload(p,8.0f,45.0,0,0.0,false,TenshiObjectHisouNoKenB);
         }
     }return;
@@ -2406,7 +2406,7 @@ case TenshiStoryCrashLanding:
 case TenshiStoryQuakeStrike:
     if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
     if (!sequence_index && !frame_timer && frame_index == 11) {
-        effect127_pair();
+        smoke_b_pair();
         publish_battle_layout_scalar(10.0f);
         dispatch_character_wave_handle(10);
     }
@@ -2415,7 +2415,7 @@ case TenshiStoryHeldQuakeStrike:
     if(sequence_index==1 && sequence_time>=60){next_sequence_block();return;}
     if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
     if (!sequence_index && !frame_timer && frame_index == 9) {
-        effect127_pair();
+        smoke_b_pair();
         publish_battle_layout_scalar(10.0f);
         dispatch_character_wave_handle(12);
     }

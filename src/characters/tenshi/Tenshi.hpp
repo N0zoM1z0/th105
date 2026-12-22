@@ -60,13 +60,13 @@ public:
     int pillar_rain_tick;
     short finale_intro_state;
     __forceinline void aim(float low,float high);
-    __forceinline void burst848(int offset,float mode);
+    __forceinline void burst_hisou_no_ken_b(int offset,float mode);
     __forceinline void burst_payload(float *p,float count,double step,int xoff,double yoff,bool surface,int object);
     __forceinline short card();
-    __forceinline void dash825();
+    __forceinline void dash_hisou_no_ken_a();
     __forceinline void dash_dust(bool reverse);
     __forceinline void dash_effects(bool reverse,double height,bool ahead);
-    __forceinline void effect127_pair();
+    __forceinline void smoke_b_pair();
     __forceinline void ground_face();
     __forceinline void idle_motion();
     __forceinline void spawn_vertical_pair();

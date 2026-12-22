@@ -271,7 +271,7 @@ void AyaObject::finalize_action()
             attack_state.remaining_hits = 2;
         if (owner_character->skill_levels[7] >= 4)
             attack_state.remaining_hits = 3;
-        goto action826_861_shared;
+        goto kamaitachi_objects_shared;
     }
 
     case AyaObjectMomijiSenpuu:
@@ -378,7 +378,7 @@ void AyaObject::finalize_action()
 
     case AyaObjectKamaitachiBailing:
         attack_state.remaining_hits = 10;
-    action826_861_shared: {
+    kamaitachi_objects_shared: {
         work_float_0 = 0.3f;
         scale_x = 0.25f;
         scale_y = 0.25f;

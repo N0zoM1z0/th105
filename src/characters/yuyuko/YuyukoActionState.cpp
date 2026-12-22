@@ -99,7 +99,7 @@ __forceinline void Yuyuko::decelerate(double amount,bool clear)
         if(velocity_x<0.0f){velocity_x=0.0f;if(clear)carry_dash_momentum=0;}
     }
 
-__forceinline void Yuyuko::mode848(float mode,int xoff,double height)
+__forceinline void Yuyuko::mode_melee(float mode,int xoff,double height)
 {
         float p[3]={0.0f,0.0f,mode};spawn_offset(YuyukoObjectMelee,xoff,height,p,3);
     }
@@ -128,7 +128,7 @@ __forceinline void Yuyuko::fan_charge()
         next_sequence_block();
     }
 
-__forceinline void Yuyuko::circle801(float *p)
+__forceinline void Yuyuko::circle_shot_c(float *p)
 {
     spawn_owned_object_via_manager(
         YuyukoObjectShotC,
@@ -139,27 +139,27 @@ __forceinline void Yuyuko::circle801(float *p)
         static_cast<unsigned char>(facing), 1, p, 3);
     }
 
-__forceinline void Yuyuko::spread810_loop(float *p,double base,int count)
+__forceinline void Yuyuko::spread_yuukochou_loop(float *p,double base,int count)
 {
         for(int n=0;n<count;++n){p[0]=static_cast<float>(base-n*10);spawn_offset(YuyukoObjectYuukochou,38,177.0,p,3);}
     }
 
-__forceinline void Yuyuko::spread810(double base)
+__forceinline void Yuyuko::spread_yuukochou(double base)
 {
         float p[3];p[1]=6.0f;p[2]=12.0f;
-        if(skill_levels[0]>=4)spread810_loop(p,base,6);
-        else if(skill_levels[0]>=1)spread810_loop(p,base,5);
-        else spread810_loop(p,base,4);
+        if(skill_levels[0]>=4)spread_yuukochou_loop(p,base,6);
+        else if(skill_levels[0]>=1)spread_yuukochou_loop(p,base,5);
+        else spread_yuukochou_loop(p,base,4);
         charge_card_gauge(50);consume_spirit(200,120);dispatch_character_wave_handle(10);
     }
 
-__forceinline void Yuyuko::shot811(float angle)
+__forceinline void Yuyuko::fire_koushi_no_rei(float angle)
 {
         float p[3];p[1]=6.0f;p[2]=12.0f;p[0]=angle;
         spawn_offset(YuyukoObjectKoushiNoRei,38,177.0,p,3);charge_card_gauge(50);consume_spirit(200,120);dispatch_character_wave_handle(6);
     }
 
-__forceinline void Yuyuko::arc812_emit(float limit,double angle_scale,double speed_scale)
+__forceinline void Yuyuko::arc_sphere_bloom_emit(float limit,double angle_scale,double speed_scale)
 {
         if(work_float_1<limit) {
             float p[4];p[0]=static_cast<float>(80.0-work_float_1*9.0);
@@ -178,7 +178,7 @@ __forceinline void Yuyuko::arc812_emit(float limit,double angle_scale,double spe
         work_float_1=static_cast<float>(work_float_1+1.0);
     }
 
-__forceinline void Yuyuko::spread815(int step,double bias,bool ground_first)
+__forceinline void Yuyuko::spread_mishou_no_hikari(int step,double bias,bool ground_first)
 {
     attack_state.collision_result = th105::CollisionHitConfirm;
     float p[3] = {0.0f, 0.0f, 0.0f};
@@ -198,7 +198,7 @@ __forceinline void Yuyuko::spread815(int step,double bias,bool ground_first)
         consume_spirit(200,120);
     }
 
-__forceinline void Yuyuko::ring820(float mode)
+__forceinline void Yuyuko::ring_shikkai_houkou(float mode)
 {
     charge_card_gauge(50);
     consume_spirit(200, 120);
@@ -226,7 +226,7 @@ __forceinline void Yuyuko::ring820(float mode)
     }
     }
 
-__forceinline void Yuyuko::petal826(int xoff,double height)
+__forceinline void Yuyuko::petal_sakasa_byoubu(int xoff,double height)
 {
     float p[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))), 0.0f, 0.0f};
     spawn_offset(YuyukoObjectSakasaByoubu, xoff, height, p, 3);
@@ -278,7 +278,7 @@ __forceinline void Yuyuko::ring_spell(int object,bool growing)
         dispatch_character_wave_handle(50);
     }
 
-__forceinline void Yuyuko::pair857(bool air)
+__forceinline void Yuyuko::pair_ageha_shisou(bool air)
 {
         float radius=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(125)))+50.0);
         float height=static_cast<float>(work_short_0*60.0+100.0);
@@ -294,7 +294,7 @@ __forceinline void Yuyuko::pair857(bool air)
         dispatch_character_wave_handle(16);++work_short_0;
     }
 
-__forceinline void Yuyuko::difficulty900(float *p,bool every_wave)
+__forceinline void Yuyuko::difficulty_story_meikai_mystery_spot(float *p,bool every_wave)
 {
         float phase=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));if(!every_wave)dispatch_character_wave_handle(13);
         int n=0;
@@ -317,7 +317,7 @@ __forceinline void Yuyuko::difficulty900(float *p,bool every_wave)
         }
     }
 
-__forceinline void Yuyuko::difficulty901(float *p,int period,double turn)
+__forceinline void Yuyuko::difficulty_story_chou_no_hane(float *p,int period,double turn)
 {
         if(!sequence_time)work_float_1=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
         if(sequence_time%period==0 && work_float_0<=100.0f) {
@@ -941,7 +941,7 @@ case FighterAttackA:
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if (!frame_timer) {
         if (frame_index == 2)
-            mode848(1.0f);
+            mode_melee(1.0f);
         if (!frame_timer && frame_index == 3) {
             dispatch_indexed_event_member(SystemSoundSwingMedium);
             carry_dash_momentum = 0;
@@ -957,7 +957,7 @@ case FighterAttackFarA:
         if (frame_index == 2) {
             velocity_x = 4.0f;
             carry_dash_momentum = 0;
-            mode848(3.0f);
+            mode_melee(3.0f);
         }
         if (!frame_timer && frame_index == 3) {
             dispatch_character_wave_handle(0);
@@ -973,14 +973,14 @@ case FighterAttack6A:
     if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){set_action(FighterStand);return;}
     if(!sequence_index) {
         if(!frame_timer) {
-            if(frame_index==4){if(work_flag_0){charge_flash(-43,162.0);return;}mode848(4.0f);velocity_x=10.0f;carry_dash_momentum=0;}
+            if(frame_index==4){if(work_flag_0){charge_flash(-43,162.0);return;}mode_melee(4.0f);velocity_x=10.0f;carry_dash_momentum=0;}
             if(!frame_timer && frame_index==5)dispatch_character_wave_handle(0);
         }
         if(frame_index>=6)decelerate(static_cast<double>(1.2f),false);
     }
     if(sequence_index==1) {
         if(!frame_timer) {
-            if(frame_index==1){velocity_x=10.0f;carry_dash_momentum=0;mode848(4.0f);}
+            if(frame_index==1){velocity_x=10.0f;carry_dash_momentum=0;mode_melee(4.0f);}
             if(!frame_timer && frame_index==2)dispatch_character_wave_handle(0);
         }
         if(frame_index>=3)decelerate(static_cast<double>(1.2f),false);
@@ -989,7 +989,7 @@ case FighterAttack2A:
     resolve_stage_surface_landing_transition();if(try_directional_high_jump(0))return;
     if(carry_dash_momentum>0)decelerate(static_cast<double>(0.6f),true);
     if(advance_frame_and_dispatch())set_action(FighterCrouch);
-    if(!frame_timer && frame_index==1){dispatch_indexed_event_member(SystemSoundSwingMedium);mode848(2.0f);}return;
+    if(!frame_timer && frame_index==1){dispatch_indexed_event_member(SystemSoundSwingMedium);mode_melee(2.0f);}return;
 case FighterAttack3A:
     resolve_stage_surface_landing_transition();if(try_directional_high_jump(1))return;
     if(carry_dash_momentum>0)decelerate(static_cast<double>(0.6f),true);
@@ -998,7 +998,7 @@ case FighterAttack3A:
     if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){set_action(FighterCrouch);return;}
     if(!sequence_index) {
         if(!frame_timer) {
-            if(frame_index==3)mode848(5.0f);
+            if(frame_index==3)mode_melee(5.0f);
             if (!frame_timer && frame_index == 3) {
                 if (work_flag_0) {
                     charge_flash(-20, 50.0);
@@ -1013,7 +1013,7 @@ case FighterAttack3A:
     if(sequence_index==1) {
         if(!frame_timer) {
             if(frame_index==1){velocity_x=2.0f;dispatch_indexed_event_member(SystemSoundSwingHeavy);}
-            if(!frame_timer && frame_index==1)mode848(5.0f);
+            if(!frame_timer && frame_index==1)mode_melee(5.0f);
         }
         if(frame_index>=3)decelerate(static_cast<double>(0.15f),true);
     }return;
@@ -1022,7 +1022,7 @@ case FighterDashAttackA:
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if (!frame_timer) {
         if (frame_index == 1)
-            mode848(10.0f, -40, 120.0);
+            mode_melee(10.0f, -40, 120.0);
         if (!frame_timer && frame_index == 2)
             dispatch_indexed_event_member(SystemSoundSwingMedium);
     }
@@ -1037,7 +1037,7 @@ case FighterAirAttackA:
         if (!frame_timer && frame_index == 2)
             dispatch_indexed_event_member(SystemSoundSwingMedium);
         if (!frame_timer && frame_index == 2)
-            mode848(6.0f);
+            mode_melee(6.0f);
     }
     return;
 case FighterAirAttack6A:
@@ -1050,7 +1050,7 @@ case FighterAirAttack6A:
     if(advance_frame_and_dispatch())set_action(FighterFall);
     if(!sequence_index) {
         if(!frame_timer && frame_index==1){velocity_x=12.5f;velocity_y=10.0f;acceleration_y=0.5f;}
-        if(!frame_timer && frame_index==2)mode848(7.0f);
+        if(!frame_timer && frame_index==2)mode_melee(7.0f);
         if(!frame_timer && frame_index==3)dispatch_character_wave_handle(0);
         if(!frame_timer && frame_index==8)acceleration_y=0.6f;
     }return;
@@ -1061,7 +1061,7 @@ case FighterAirAttack2A:
         set_action(FighterLand);position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;}
     if(advance_frame_and_dispatch())set_action(FighterFall);
     if(!sequence_index) {
-        if(!frame_timer && frame_index==4)mode848(8.0f);
+        if(!frame_timer && frame_index==4)mode_melee(8.0f);
         if(!frame_timer && frame_index==5)dispatch_indexed_event_member(SystemSoundSwingHeavy);
         if(!frame_timer && frame_index==6)attack_state.collision_result=0;
         if(!frame_timer && frame_index==7)attack_state.collision_result=0;
@@ -1109,7 +1109,7 @@ case FighterAttackAA:
         if (frame_index == 2) {
             velocity_x = 4.0f;
             carry_dash_momentum = 0;
-            mode848(3.0f);
+            mode_melee(3.0f);
         }
         if (!frame_timer && frame_index == 3) {
             dispatch_character_wave_handle(0);
@@ -1127,7 +1127,7 @@ case FighterAttackAAA:
         if (!frame_timer && frame_index == 3) {
             dispatch_character_wave_handle(0);
             carry_dash_momentum = 0;
-            mode848(12.0f);
+            mode_melee(12.0f);
         }
     }
     return;
@@ -1351,7 +1351,7 @@ case FighterDashShotB:
     if(advance_frame_and_dispatch()){set_action(FighterStand);carry_dash_momentum=0;}
     if (!sequence_index) {
         if (!frame_timer && frame_index == 4) {
-            mode848(4.0f);
+            mode_melee(4.0f);
             carry_dash_momentum = 0;
         }
         if (!frame_timer && frame_index == 4)
@@ -1461,11 +1461,11 @@ case FighterShot2C:
                     p[0] = static_cast<float>(n * 60.0);
                     p[1] = 6.0f;
                     p[2] = 1.0f;
-                    circle801(p);
+                    circle_shot_c(p);
                     p[0] = 0.0f;
                     p[1] = 0.0f;
                     p[2] = 0.0f;
-                    circle801(p);
+                    circle_shot_c(p);
                 }
                 velocity_y = static_cast<float>(velocity_y * 0.25);
                 consume_spirit(200, 60);
@@ -1636,7 +1636,7 @@ case FighterDashShotC:
     if(!sequence_index) {
         if(!frame_timer && frame_index==3){velocity_x=15.0f;velocity_y=10.0f;acceleration_y=0.5f;}
         if(!frame_timer && frame_index==3)dispatch_character_wave_handle(0);
-        if(!frame_timer && frame_index==4)mode848(7.0f);
+        if(!frame_timer && frame_index==4)mode_melee(7.0f);
     }return;
 
 case YuyukoSkillYuukochou:
@@ -1648,7 +1648,7 @@ case YuyukoSkillYuukochou:
         set_action(FighterStand);
         return;
     }
-    if(!sequence_index && !frame_timer && frame_index==4)spread810(-20.0);return;
+    if(!sequence_index && !frame_timer && frame_index==4)spread_yuukochou(-20.0);return;
 case YuyukoSkillYuukochou + SkillStrong:
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 0;
@@ -1658,7 +1658,7 @@ case YuyukoSkillYuukochou + SkillStrong:
         set_action(FighterStand);
         return;
     }
-    if(!sequence_index && !frame_timer && frame_index==4)spread810(-110.0);return;
+    if(!sequence_index && !frame_timer && frame_index==4)spread_yuukochou(-110.0);return;
 case YuyukoSkillYuukochou + SkillAirborne:
 
         if(sequence_index==2)resolve_stage_surface_landing_transition();attack_state.skill_index=0;
@@ -1681,7 +1681,7 @@ case YuyukoSkillYuukochou + SkillAirborne:
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){set_action(FighterFall);return;}
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==2)){set_action(FighterFall);return;}
 
-    if(!sequence_index){if(!frame_timer && frame_index==4)spread810(-20.0);if(!frame_timer && frame_index==11)acceleration_y=0.4f;}return;
+    if(!sequence_index){if(!frame_timer && frame_index==4)spread_yuukochou(-20.0);if(!frame_timer && frame_index==11)acceleration_y=0.4f;}return;
 case YuyukoSkillYuukochou + SkillAirborneStrong:
 
         if(sequence_index==2)resolve_stage_surface_landing_transition();attack_state.skill_index=0;
@@ -1704,7 +1704,7 @@ case YuyukoSkillYuukochou + SkillAirborneStrong:
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){set_action(FighterFall);return;}
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==2)){set_action(FighterFall);return;}
 
-    if(!sequence_index){if(!frame_timer && frame_index==4)spread810(-110.0);if(!frame_timer && frame_index==11)acceleration_y=0.4f;}return;
+    if(!sequence_index){if(!frame_timer && frame_index==4)spread_yuukochou(-110.0);if(!frame_timer && frame_index==11)acceleration_y=0.4f;}return;
 case YuyukoSkillKoushiNoRei:
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 4;
@@ -1714,7 +1714,7 @@ case YuyukoSkillKoushiNoRei:
         set_action(FighterStand);
         return;
     }
-    if(!sequence_index && !frame_timer && frame_index==4)shot811(-60.0f);return;
+    if(!sequence_index && !frame_timer && frame_index==4)fire_koushi_no_rei(-60.0f);return;
 case YuyukoSkillKoushiNoRei + SkillStrong:
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 4;
@@ -1724,7 +1724,7 @@ case YuyukoSkillKoushiNoRei + SkillStrong:
         set_action(FighterStand);
         return;
     }
-    if(!sequence_index && !frame_timer && frame_index==4)shot811(-45.0f);return;
+    if(!sequence_index && !frame_timer && frame_index==4)fire_koushi_no_rei(-45.0f);return;
 case YuyukoSkillKoushiNoRei + SkillAirborne:
 
         if(sequence_index==2)resolve_stage_surface_landing_transition();attack_state.skill_index=4;
@@ -1747,7 +1747,7 @@ case YuyukoSkillKoushiNoRei + SkillAirborne:
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){set_action(FighterFall);return;}
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==2)){set_action(FighterFall);return;}
 
-    if(!sequence_index){if(!frame_timer && frame_index==4)shot811(-60.0f);if(!frame_timer && frame_index==11)acceleration_y=0.4f;}return;
+    if(!sequence_index){if(!frame_timer && frame_index==4)fire_koushi_no_rei(-60.0f);if(!frame_timer && frame_index==11)acceleration_y=0.4f;}return;
 case YuyukoSkillKoushiNoRei + SkillAirborneStrong:
 
         if(sequence_index==2)resolve_stage_surface_landing_transition();attack_state.skill_index=4;
@@ -1770,9 +1770,9 @@ case YuyukoSkillKoushiNoRei + SkillAirborneStrong:
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){set_action(FighterFall);return;}
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==2)){set_action(FighterFall);return;}
 
-    if(!sequence_index){if(!frame_timer && frame_index==4)shot811(-45.0f);if(!frame_timer && frame_index==11)acceleration_y=0.4f;}return;
+    if(!sequence_index){if(!frame_timer && frame_index==4)fire_koushi_no_rei(-45.0f);if(!frame_timer && frame_index==11)acceleration_y=0.4f;}return;
 case YuyukoSkillSphereBloom:{
-        resolve_stage_surface_landing_transition();attack_state.skill_index=8;if(work_short_0==1)arc812_emit(16.0f,12.0,16.0);
+        resolve_stage_surface_landing_transition();attack_state.skill_index=8;if(work_short_0==1)arc_sphere_bloom_emit(16.0f,12.0,16.0);
         if(advance_frame_and_dispatch())set_action(FighterStand);
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){set_action(FighterStand);return;}
         if (!sequence_index && !frame_timer && frame_index == 3) {
@@ -1785,7 +1785,7 @@ case YuyukoSkillSphereBloom:{
     return;
 }
 case YuyukoSkillSphereBloom + SkillStrong:{
-        resolve_stage_surface_landing_transition();attack_state.skill_index=8;if(work_short_0==1)arc812_emit(30.0f,10.0,20.0);
+        resolve_stage_surface_landing_transition();attack_state.skill_index=8;if(work_short_0==1)arc_sphere_bloom_emit(30.0f,10.0,20.0);
         if(advance_frame_and_dispatch())set_action(FighterStand);
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){set_action(FighterStand);return;}
         if (!sequence_index && !frame_timer && frame_index == 3) {
@@ -1807,7 +1807,7 @@ case YuyukoSkillSphereBloom + SkillAirborne:{
                 work_short_0 = 0;
             }
         }
-        attack_state.skill_index=8;if(work_short_0==1)arc812_emit(16.0f,12.0,16.0);
+        attack_state.skill_index=8;if(work_short_0==1)arc_sphere_bloom_emit(16.0f,12.0,16.0);
         if(advance_frame_and_dispatch())set_action(FighterStand);
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){set_action(FighterFall);return;}
         if (!sequence_index) {
@@ -1833,7 +1833,7 @@ case YuyukoSkillSphereBloom + SkillAirborneStrong:{
                 work_short_0 = 0;
             }
         }
-        attack_state.skill_index=8;if(work_short_0==1)arc812_emit(30.0f,10.0,20.0);
+        attack_state.skill_index=8;if(work_short_0==1)arc_sphere_bloom_emit(30.0f,10.0,20.0);
         if(advance_frame_and_dispatch())set_action(FighterStand);
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){set_action(FighterFall);return;}
         if (!sequence_index) {
@@ -1858,7 +1858,7 @@ case YuyukoSkillMishouNoHikari:
         set_action(FighterStand);
         return;
     }
-    if(!sequence_index && !frame_timer && frame_index==6)spread815(5,10.0,true);return;
+    if(!sequence_index && !frame_timer && frame_index==6)spread_mishou_no_hikari(5,10.0,true);return;
 case YuyukoSkillMishouNoHikari + SkillStrong:
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 1;
@@ -1868,7 +1868,7 @@ case YuyukoSkillMishouNoHikari + SkillStrong:
         set_action(FighterStand);
         return;
     }
-    if(!sequence_index && !frame_timer && frame_index==6)spread815(8,16.0,false);return;
+    if(!sequence_index && !frame_timer && frame_index==6)spread_mishou_no_hikari(8,16.0,false);return;
 case YuyukoSkillMishouNoHikari + SkillAirborne:{
         if(sequence_index==2)resolve_stage_surface_landing_transition();attack_state.skill_index=1;
         if (sequence_index <= 1) {
@@ -1885,7 +1885,7 @@ case YuyukoSkillMishouNoHikari + SkillAirborne:{
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==2)){set_action(FighterFall);return;}
         if (!sequence_index) {
             if (!frame_timer && frame_index == 6)
-                spread815(5, 10.0, false);
+                spread_mishou_no_hikari(5, 10.0, false);
             if (!frame_timer && frame_index == 17)
                 acceleration_y = 0.4f;
         }
@@ -1908,7 +1908,7 @@ case YuyukoSkillMishouNoHikari + SkillAirborneStrong:{
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==2)){set_action(FighterFall);return;}
         if (!sequence_index) {
             if (!frame_timer && frame_index == 6)
-                spread815(8, 16.0, false);
+                spread_mishou_no_hikari(8, 16.0, false);
             if (!frame_timer && frame_index == 17)
                 acceleration_y = 0.4f;
         }
@@ -1961,7 +1961,7 @@ case YuyukoSkillShikkaiHoukou:
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if ((!sequence_time && !frame_timer && !frame_index && sequence_index == 1))
-        ring820(4.0f);
+        ring_shikkai_houkou(4.0f);
     return;
 case YuyukoSkillShikkaiHoukou + SkillStrong:
     resolve_stage_surface_landing_transition();
@@ -1971,7 +1971,7 @@ case YuyukoSkillShikkaiHoukou + SkillStrong:
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if ((!sequence_time && !frame_timer && !frame_index && sequence_index == 1))
-        ring820(0.0f);
+        ring_shikkai_houkou(0.0f);
     return;
 case YuyukoSkillYuureiNoKanmitsu:{
         resolve_stage_surface_landing_transition();attack_state.skill_index=6;if(!input_b)work_flag_0=0;
@@ -2150,12 +2150,12 @@ case YuyukoSkillSakasaByoubu:{
                 dispatch_character_wave_handle(17);
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
-                petal826(45, 26.0);
+                petal_sakasa_byoubu(45, 26.0);
             }
-            if(!frame_timer && frame_index==3)petal826(58,217.0);
-            if(!frame_timer && frame_index==4)petal826(5,266.0);
-            if(!frame_timer && frame_index==5)petal826(-64,234.0);
-            if(!frame_timer && frame_index==6)petal826(-90,132.0);
+            if(!frame_timer && frame_index==3)petal_sakasa_byoubu(58,217.0);
+            if(!frame_timer && frame_index==4)petal_sakasa_byoubu(5,266.0);
+            if(!frame_timer && frame_index==5)petal_sakasa_byoubu(-64,234.0);
+            if(!frame_timer && frame_index==6)petal_sakasa_byoubu(-90,132.0);
         }
 
     return;
@@ -2170,12 +2170,12 @@ case YuyukoSkillSakasaByoubu + SkillStrong:{
                 dispatch_character_wave_handle(17);
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
-                petal826(45, 26.0);
+                petal_sakasa_byoubu(45, 26.0);
             }
-            if(!frame_timer && frame_index==3)petal826(58,217.0);
-            if(!frame_timer && frame_index==4)petal826(5,266.0);
-            if(!frame_timer && frame_index==5)petal826(-64,234.0);
-            if(!frame_timer && frame_index==6)petal826(-90,132.0);
+            if(!frame_timer && frame_index==3)petal_sakasa_byoubu(58,217.0);
+            if(!frame_timer && frame_index==4)petal_sakasa_byoubu(5,266.0);
+            if(!frame_timer && frame_index==5)petal_sakasa_byoubu(-64,234.0);
+            if(!frame_timer && frame_index==6)petal_sakasa_byoubu(-90,132.0);
         }
 
     return;
@@ -2207,12 +2207,12 @@ case YuyukoSkillSakasaByoubu + SkillAirborne:
             dispatch_character_wave_handle(17);
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            petal826(80, 40.0);
+            petal_sakasa_byoubu(80, 40.0);
         }
-        if(!frame_timer && frame_index==3)petal826(95,230.0);
-        if(!frame_timer && frame_index==4)petal826(20,290.0);
-        if(!frame_timer && frame_index==5)petal826(-80,250.0);
-        if(!frame_timer && frame_index==6)petal826(-110,160.0);
+        if(!frame_timer && frame_index==3)petal_sakasa_byoubu(95,230.0);
+        if(!frame_timer && frame_index==4)petal_sakasa_byoubu(20,290.0);
+        if(!frame_timer && frame_index==5)petal_sakasa_byoubu(-80,250.0);
+        if(!frame_timer && frame_index==6)petal_sakasa_byoubu(-110,160.0);
     }
     if(sequence_index==1 && sequence_time>=50)set_action(FighterFall);return;
 case FighterSkillActionLast:
@@ -2386,7 +2386,7 @@ case YuyukoSpellChouNoHane:
     return;
 case YuyukoSpellAgehaShisou:
     resolve_stage_surface_landing_transition();publish_texture_state(2,2);
-    if(sequence_index==1){if(sequence_time%15==0 && work_short_0<=3)pair857(false);if(sequence_time>=60){next_sequence_block();return;}}
+    if(sequence_index==1){if(sequence_time%15==0 && work_short_0<=3)pair_ageha_shisou(false);if(sequence_time>=60){next_sequence_block();return;}}
     if(sequence_index==2 && sequence_time>=0){next_sequence_block();return;}
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
@@ -2411,7 +2411,7 @@ case YuyukoSpellAgehaShisou + SpellAirborne:
             return;
         }
     }
-    if(sequence_index==1){if(sequence_time%15==0 && work_short_0<=3)pair857(true);if(sequence_time>=60){next_sequence_block();return;}}
+    if(sequence_index==1){if(sequence_time%15==0 && work_short_0<=3)pair_ageha_shisou(true);if(sequence_time>=60){next_sequence_block();return;}}
     if(sequence_index==2 && sequence_time>=0){next_sequence_block();return;}
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
@@ -2468,7 +2468,7 @@ case FIGHTER_USE_GUARD_REVERSAL_CARD:
     if (!sequence_index) {
         if (!frame_timer) {
             if (frame_index == 4) {
-                mode848(4.0f);
+                mode_melee(4.0f);
                 velocity_x = 10.0f;
                 carry_dash_momentum = 0;
             }
@@ -2543,7 +2543,7 @@ case YuyukoMeikaiMysterySpotPattern: {
         switch(g_battle_difficulty) {
         case DifficultyLunatic:
             if (!sequence_time || sequence_time == 60 || sequence_time == 120)
-                difficulty900(p, false);
+                difficulty_story_meikai_mystery_spot(p, false);
             if (sequence_time >= 180) {
                 next_sequence_block();
                 return;
@@ -2551,14 +2551,14 @@ case YuyukoMeikaiMysterySpotPattern: {
             break;
         case DifficultyHard:
             if (!sequence_time || sequence_time == 60)
-                difficulty900(p, false);
+                difficulty_story_meikai_mystery_spot(p, false);
             if (sequence_time >= 150) {
                 next_sequence_block();
                 return;
             }
             break;
-        case DifficultyNormal:if(!sequence_time)difficulty900(p,true);if(sequence_time>=120){next_sequence_block();return;}break;
-        case DifficultyEasy:if(!sequence_time)difficulty900(p,true);if(sequence_time>=90){next_sequence_block();return;}break;
+        case DifficultyNormal:if(!sequence_time)difficulty_story_meikai_mystery_spot(p,true);if(sequence_time>=120){next_sequence_block();return;}break;
+        case DifficultyEasy:if(!sequence_time)difficulty_story_meikai_mystery_spot(p,true);if(sequence_time>=90){next_sequence_block();return;}break;
         }
     }
     if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
@@ -2575,15 +2575,15 @@ case YuyukoChouNoHanePatternA: {
     if(sequence_index==1) {
         float p[3];
         switch(g_battle_difficulty) {
-        case DifficultyLunatic:difficulty901(p,5,10.0);break;
-        case DifficultyHard:difficulty901(p,10,12.0);break;
-        case DifficultyNormal:difficulty901(p,15,15.0);break;
-        case DifficultyEasy:difficulty901(p,20,20.0);break;
-        default:goto difficulty901_done;
+        case DifficultyLunatic:difficulty_story_chou_no_hane(p,5,10.0);break;
+        case DifficultyHard:difficulty_story_chou_no_hane(p,10,12.0);break;
+        case DifficultyNormal:difficulty_story_chou_no_hane(p,15,15.0);break;
+        case DifficultyEasy:difficulty_story_chou_no_hane(p,20,20.0);break;
+        default:goto difficulty_story_chou_no_hane_done;
         }
         if(sequence_time>=210){next_sequence_block();return;}
     }
-difficulty901_done:
+difficulty_story_chou_no_hane_done:
     if (sequence_index == 2 || sequence_index == 3) {
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {

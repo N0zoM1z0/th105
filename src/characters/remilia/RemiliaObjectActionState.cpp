@@ -18,7 +18,7 @@ namespace th105 {
 #define SPAWN_AT(a, x, y, l, c) spawn_unparented_related_object(a, x, y, facing, l, payload, c)
 #define OUTSIDE(xhi, xlo, yhi, ylo) (position_x > xhi || position_x < xlo || position_y > yhi || position_y < ylo)
 
-#define ACTIVE_821(period)                                                          \
+#define ACTIVE_DEMON_LORD_WALK_B(period)                                                          \
     {                                                                               \
         if (emit_repeated_effects_for_owner_state(0, 3, 5)) {                       \
             retire();                                                               \
@@ -422,7 +422,7 @@ void RemiliaObject::update_action() {
 
     case RemiliaObjectDemonLordWalkB:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
-        if (sequence_index == 0) ACTIVE_821(10);
+        if (sequence_index == 0) ACTIVE_DEMON_LORD_WALK_B(10);
         if (sequence_index == 1) {
             scale_y = scale_x = static_cast<float>(scale_x + D(0.15f));
             if (sequence_time >= 10) {
@@ -440,8 +440,8 @@ void RemiliaObject::update_action() {
             color_green -= 10;
             color_blue -= 10;
         }
-        if (sequence_index == 3) ACTIVE_821(7);
-        if (sequence_index == 4) ACTIVE_821(5);
+        if (sequence_index == 3) ACTIVE_DEMON_LORD_WALK_B(7);
+        if (sequence_index == 4) ACTIVE_DEMON_LORD_WALK_B(5);
         if (OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0)) { retire(); return; }
         position_x += facing * velocity_x;
         position_y += velocity_y;

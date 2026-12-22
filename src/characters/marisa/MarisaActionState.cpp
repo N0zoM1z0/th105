@@ -76,7 +76,7 @@ __forceinline void Marisa::spawn_offset(int object,int xoff,double height,float 
         facing, 1, p, count);
         }
 
-__forceinline void Marisa::aimed900(int xoff,double height)
+__forceinline void Marisa::aimed_story_polaris_unique(int xoff,double height)
 {
             face_opponent_and_flip_horizontal_velocity();
             float dx=static_cast<float>((peer()->position_x-position_x)*signed_facing());
@@ -105,7 +105,7 @@ __forceinline void Marisa::spell_flash(int xoff,double height,int window)
             advance_secondary_event_effect_cycle();
         }
 
-__forceinline void Marisa::shot825_burst(bool air,bool phase)
+__forceinline void Marisa::meteonic_debris_burst(bool air,bool phase)
 {
             if(work_short_0>0 && (sequence_index==2 || sequence_index==3)){
                 if(work_short_0%4==1){
@@ -156,7 +156,7 @@ __forceinline void Marisa::aim_short(short low,short high)
             if(work_short_2>high)work_short_2=high;
         }
 
-__forceinline void Marisa::shot800_fan(int xoff,double height,int angle_step)
+__forceinline void Marisa::shot_b_fan(int xoff,double height,int angle_step)
 {
             if(work_short_0>0){
                 ++work_short_0;
@@ -1341,7 +1341,7 @@ namespace th105 {
         case FighterShotB:
             resolve_stage_surface_landing_transition();
             if((!sequence_index || (sequence_index==1 && sequence_time<=4)) && !input_b)work_flag_0=0;
-            shot800_fan(94,102.0);
+            shot_b_fan(94,102.0);
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(sequence_index==1){
                 if((!work_flag_0 && sequence_time>=2 && sequence_time<5) || sequence_time>15){
@@ -1362,7 +1362,7 @@ namespace th105 {
         case FighterShot6B:
             resolve_stage_surface_landing_transition();
             if((!sequence_index || (sequence_index==1 && sequence_time<=4)) && !input_b)work_flag_0=0;
-            shot800_fan(96,130.0);
+            shot_b_fan(96,130.0);
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(sequence_index==1){
                 if((!work_flag_0 && sequence_time>=2 && sequence_time<5) || sequence_time>15){
@@ -1422,7 +1422,7 @@ namespace th105 {
                 zero_velocity_acceleration();
                 return;
             }
-            shot800_fan(80,115.0);
+            shot_b_fan(80,115.0);
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(sequence_index==1){
                 if((!work_flag_0 && sequence_time>=2 && sequence_time<=4) || sequence_time>15){
@@ -1455,7 +1455,7 @@ namespace th105 {
                 zero_velocity_acceleration();
                 return;
             }
-            shot800_fan(69,87.0,10);
+            shot_b_fan(69,87.0,10);
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(sequence_index==1){
                 if((!work_flag_0 && sequence_time>=2 && sequence_time<=4) || sequence_time>15){
@@ -2333,7 +2333,7 @@ namespace th105 {
                 resolve_stage_surface_landing_transition();
                 attack_state.skill_index=3;
                 if((!sequence_index || (sequence_index==1 && sequence_time<=9)) && !(input_b))work_flag_0=0;
-                shot825_burst(false,false);
+                meteonic_debris_burst(false,false);
                 if(advance_frame_and_dispatch())set_action(FighterStand);
                 if(sequence_index==1){
                     if(sequence_time>=4 && sequence_time<=10){
@@ -2375,7 +2375,7 @@ namespace th105 {
                 resolve_stage_surface_landing_transition();
                 attack_state.skill_index=3;
                 if((!sequence_index || (sequence_index==1 && sequence_time<=9)) && !(input_c))work_flag_0=0;
-                shot825_burst(false,true);
+                meteonic_debris_burst(false,true);
                 if(advance_frame_and_dispatch())set_action(FighterStand);
                 if(sequence_index==1){
                     if(sequence_time>=4 && sequence_time<=10){
@@ -2426,7 +2426,7 @@ namespace th105 {
                     }
                 }
                 if((!sequence_index || (sequence_index==1 && sequence_time<=9)) && !(input_b))work_flag_0=0;
-                shot825_burst(true,true);
+                meteonic_debris_burst(true,true);
                 if(advance_frame_and_dispatch())set_action(FighterStand);
                 if(entry(5)){
                     set_action(FighterFall);
@@ -2481,7 +2481,7 @@ namespace th105 {
                     }
                 }
                 if((!sequence_index || (sequence_index==1 && sequence_time<=9)) && !(input_c))work_flag_0=0;
-                shot825_burst(true,true);
+                meteonic_debris_burst(true,true);
                 if(advance_frame_and_dispatch())set_action(FighterStand);
                 if(entry(5)){
                     set_action(FighterFall);
@@ -3763,7 +3763,7 @@ namespace th105 {
         case MarisaPolarisUniquePatternA:
             resolve_stage_surface_landing_transition();
             if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
-            if(!sequence_index && !frame_timer && frame_index==5)aimed900(94,102.0);
+            if(!sequence_index && !frame_timer && frame_index==5)aimed_story_polaris_unique(94,102.0);
             if(sequence_index==1 && sequence_time>60)next_sequence_block();
             return;
         case MarisaPolarisUniquePatternB:
@@ -3784,7 +3784,7 @@ namespace th105 {
                 acceleration_y=0.3f;
             }
             if(sequence_index==1 && !frame_timer && frame_index==7){
-                aimed900(72,88.0);
+                aimed_story_polaris_unique(72,88.0);
                 velocity_x=-10.0f;
                 velocity_y=5.0f;
                 acceleration_y=0.3f;
