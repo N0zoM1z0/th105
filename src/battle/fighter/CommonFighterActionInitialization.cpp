@@ -53,9 +53,9 @@ void CharacterEx::initialize_common_action_entry()
         zero_velocity_acceleration();
         return;
 
-    case 50:
-    case 57:
-    case 63:
+    case FighterStandingHitFirst:
+    case FighterAlternateStandingHitFirst + 1:
+    case FighterCrouchingHitFirst + 1:
         velocity_x = -15.0f;
         velocity_y = 0;
         attack_state.hit_velocity_x = 0;
@@ -63,7 +63,7 @@ void CharacterEx::initialize_common_action_entry()
         rotation_z = 0;
         return;
 
-    case 51:
+    case FighterStandingHitFirst + 1:
         velocity_x = -20.0f;
         velocity_y = 0;
         attack_state.hit_velocity_x = 0;
@@ -71,12 +71,12 @@ void CharacterEx::initialize_common_action_entry()
         rotation_z = 0;
         return;
 
-    case 53:
+    case FighterStandingHitFirst + 3:
         work_short_0 = 0;
         work_short_1 = 0;
         // The raw case53 prefix falls into the separate case52 literal load.
 
-    case 52:
+    case FighterStandingHitFirst + 2:
         velocity_x = -25.0f;
         velocity_y = 0;
         attack_state.hit_velocity_x = 0;
@@ -95,9 +95,9 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case 55:
-    case 58:
+    case FighterAlternateStandingHitFirst + 2:
     case 61:
-    case 64:
+    case FighterCrouchingHitFirst + 2:
     case 67:
         velocity_x = -20.0f;
         velocity_y = 0;
@@ -106,8 +106,8 @@ void CharacterEx::initialize_common_action_entry()
         rotation_z = 0;
         return;
 
-    case 56:
-    case 62:
+    case FighterAlternateStandingHitFirst:
+    case FighterCrouchingHitFirst:
         velocity_x = -10.0f;
         velocity_y = 0;
         attack_state.hit_velocity_x = 0;
@@ -115,8 +115,8 @@ void CharacterEx::initialize_common_action_entry()
         rotation_z = 0;
         return;
 
-    case 59:
-    case 65:
+    case FighterAlternateStandingHitFirst + 3:
+    case FighterCrouchingHitFirst + 3:
         work_short_0 = 0;
         work_short_1 = 0;
         velocity_x = -25.0f;
@@ -126,7 +126,7 @@ void CharacterEx::initialize_common_action_entry()
         rotation_z = 0;
         return;
 
-    case 70:
+    case FighterAirHit:
         work_short_0 = 0;
         velocity_x = -attack_state.hit_velocity_x;
         velocity_y = attack_state.hit_velocity_y;
@@ -138,7 +138,7 @@ void CharacterEx::initialize_common_action_entry()
         rotation_z = 0;
         return;
 
-    case 71:
+    case FighterAirHitLaunched:
         velocity_x = -attack_state.hit_velocity_x;
         velocity_y = attack_state.hit_velocity_y;
         acceleration_y = 0.5f;

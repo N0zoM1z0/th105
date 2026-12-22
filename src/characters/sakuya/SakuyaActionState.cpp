@@ -138,12 +138,12 @@ namespace th105 {
         int threshold;
         default_center_x=0;
         default_center_y=94;
-        if(current_action>149&&current_action<159&&!work_flag_1) {
+        if(current_action > FighterHitReactionLast&&current_action < FighterAirGuard + 1&&!work_flag_1) {
             work_flag_1=1;
-            if (current_action > 149 && current_action < 154)
+            if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)
                 spawn_owned_object_via_manager(998, 57 * facing + position_x, position_y + 94.0,
                                                static_cast<unsigned char>(facing), 1, 0, 0);
-            if (current_action > 153 && current_action < 158)
+            if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard)
                 spawn_owned_object_via_manager(998, 57 * facing + position_x, position_y + 60.0,
                                                static_cast<unsigned char>(facing), 1, 0, 0);
             if (current_action == 158)
@@ -155,7 +155,7 @@ namespace th105 {
             if (attack_state.opponent->attack_state.health <= 0 ||
                 attack_state.health <= 0 || is_in_hit_reaction(this))
                 alternating_time_stop_ticks = 0;
-            if (current_action >= 600 && current_action <= 689 &&
+            if (current_action >= FighterSpellActionFirst && current_action <= FighterSpellActionLast &&
                 (current_action != 601 || sequence_index < 4))
                 alternating_time_stop_ticks = 0;
             if (!(alternating_time_stop_ticks % 2))
@@ -167,7 +167,7 @@ namespace th105 {
                 continuous_time_stop_ticks = 0;
                 attack_state.opponent->color_mode = 0;
             }
-            if (current_action >= 600 && current_action <= 689 &&
+            if (current_action >= FighterSpellActionFirst && current_action <= FighterSpellActionLast &&
                 (current_action != 604 || sequence_index < 4)) {
                 continuous_time_stop_ticks = 0;
                 attack_state.opponent->color_mode = 0;

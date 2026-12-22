@@ -36,11 +36,11 @@ void Alice::update_cpu_action_policy()
     float const v=static_cast<float>(abs(dy));
     input_a=0; input_b=0; input_c=0;
     input_d=0; input_ab=0; input_bc=0;
-    if (current_action>49 && current_action<150) {
+    if (current_action > FighterLastBeforeHitReaction && current_action < FighterStandingGuardFirst) {
         control_step=0; control_phase=0; cpu_input_plan=CPU_PLAN_UNSELECTED; control_delay=0; cpu_combo_roll=0;
         if (mt19937_next_u32()%100<=10) { input_a=1; input_horizontal=selector_random_roll(3)-1; }
     }
-    if (current_action<=199) { control_step=0; cpu_combo_roll=0; }
+    if (current_action<=FighterGuardOrRecoveryEnd - 1) { control_step=0; cpu_combo_roll=0; }
     control_count=static_cast<short>(selector_random_roll(1000));
     if (attack_state.opponent->attack_state.health<=0) return;
 // Action-stage windows and sequence choices are specific to this target root.

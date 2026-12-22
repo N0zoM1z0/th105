@@ -822,13 +822,13 @@ __forceinline void Yukari::finish_story_state()
 
 void Yukari::update_action() {
 default_center_x=0;default_center_y=100;
-if(current_action>149 && current_action<159 && !work_flag_1) {
+if(current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !work_flag_1) {
     work_flag_1=1;float p[1];
-    if(current_action>149 && current_action<154) {
+    if(current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst) {
         p[0]=10.0f;spawn_offset(998,80,130.0,p,1);
         p[0]=-10.0f;spawn_offset(998,80,130.0,p,1);
     }
-    if(current_action>153 && current_action<158) {
+    if(current_action>FighterCrouchingGuardFirst - 1 && current_action<FighterAirGuard) {
         p[0]=10.0f;spawn_offset(998,60,80.0,p,1);
         p[0]=-10.0f;spawn_offset(998,60,80.0,p,1);
     }

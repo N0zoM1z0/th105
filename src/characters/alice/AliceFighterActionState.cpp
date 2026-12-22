@@ -66,11 +66,11 @@ void Alice::update_action()
  default_center_x=0; default_center_y=100;
  ++doll_orbit_phase; if(doll_orbit_phase>=360) doll_orbit_phase=0;
  if(attack_state.health<=0) doll_counter_pair=0;
- if(current_action>149 && current_action<159 && work_flag_1==0) {
+ if(current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && work_flag_1==0) {
   work_flag_1=1;
-  if(current_action>149 && current_action<154)
+  if(current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)
    SPAWN(998,static_cast<float>(60*facing+position_x),static_cast<float>(position_y+110.0),static_cast<unsigned char>(facing),1,0,0);
-  if(current_action>153 && current_action<158)
+  if(current_action>FighterCrouchingGuardFirst - 1 && current_action<FighterAirGuard)
    SPAWN(998,static_cast<float>(60*facing+position_x),static_cast<float>(position_y+60.0),static_cast<unsigned char>(facing),1,0,0);
   if(current_action==158)
    SPAWN(998,static_cast<float>(60*facing+position_x),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,0,0);

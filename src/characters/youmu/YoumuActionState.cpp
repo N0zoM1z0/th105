@@ -107,7 +107,7 @@ void Youmu::update_action()
         --phantom_mimic_ticks;
         if (attack_state.health <= 0 || attack_state.opponent->attack_state.health <= 0)
             phantom_mimic_ticks = 0;
-        if (current_action >= 600)
+        if (current_action >= FighterSpellActionFirst)
         {
             if (current_action <= 699)
             {
@@ -2332,7 +2332,7 @@ void Youmu::update_action()
                                     attack_state.opponent->position_x = position_x + 45 * facing;
                                     attack_state.opponent->attack_state.hit_velocity_x = -10.0;
                                     attack_state.opponent->attack_state.hit_velocity_y = 7.5;
-                                    attack_state.opponent->set_action(71);
+                                    attack_state.opponent->set_action(FighterAirHitLaunched);
                                     attack_state.opponent->facing = -facing;
                                 }
                                 else
@@ -2431,7 +2431,7 @@ void Youmu::update_action()
                                     attack_state.opponent->position_x = position_x - (25 * facing);
                                     attack_state.opponent->attack_state.hit_velocity_x = -10.0;
                                     attack_state.opponent->attack_state.hit_velocity_y = 7.5;
-                                    attack_state.opponent->set_action(71);
+                                    attack_state.opponent->set_action(FighterAirHitLaunched);
                                     attack_state.opponent->facing = facing;
                                 }
                                 else

@@ -354,7 +354,7 @@ case 803: {
     if(sequence_index==0 || sequence_index==1) {
         if(work_short_0%3==0) attack_state.collision_result=0;
 
-        if(owner_character->current_action>49 && owner_character->current_action<150) {
+        if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
             for (count = 0; count < 40; ++count)
                 emit_effect(201,
                             static_cast<float>(
@@ -540,7 +540,7 @@ case 817: {
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     switch(sequence_index) {
     case 0: {
-        if(owner_character->current_action>49 && owner_character->current_action<150) {
+        if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
             for (count = 0; count < 7; ++count)
                 emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1);
             for (count = 0; count < 3; ++count)
@@ -626,7 +626,7 @@ case 820: {
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     switch(sequence_index) {
     case 0: case 1: {
-        if(owner_character->current_action>49 && owner_character->current_action<150 && sequence_index==0) {
+        if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst && sequence_index==0) {
             for (count = 0; count < 10; ++count) emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1);
             for (count = 0; count < 5; ++count) emit_effect(200,position_x,position_y,static_cast<unsigned char>(facing),1);
             RETIRE();
@@ -920,10 +920,10 @@ case 822: {
     switch(sequence_index) {
     case 0:case 1:case 2:case 3:case 4:case 5: {
         if(work_short_0<=4) {
-            if(owner_character->current_action>49 && owner_character->current_action<150) work_short_0=5;
+            if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) work_short_0=5;
             if(owner_character->current_action==550 || owner_character->current_action==551) {
                 if(owner_character->frame_index==0) work_short_0=5;
-            } else if(owner_character->current_action>=500 && owner_character->current_action<=799) work_short_0=5;
+            } else if(owner_character->current_action>=FighterSkillActionFirst && owner_character->current_action<=799) work_short_0=5;
         }
         short state=work_short_0;
         if(state==0) {
@@ -988,7 +988,7 @@ case 822: {
         break;
     }
     case 6: {
-        if(owner_character->current_action>49 && owner_character->current_action<150) {
+        if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
             for (count = 0; count < 10; ++count) emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1);
             for (count = 0; count < 5; ++count) emit_effect(200,position_x,position_y,static_cast<unsigned char>(facing),1);
             RETIRE();
@@ -1071,7 +1071,7 @@ case 825: {
     switch(sequence_index) {
     case 0:case 1:case 2:case 3: {
         if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
-        if(owner_character->current_action>49 && owner_character->current_action<150) {
+        if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
             for (count = 0; count < 4; ++count) emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1);
             RETIRE();
         }
@@ -1187,7 +1187,7 @@ case 826: {
                                           packet, 3);
         }
 
-        if(owner_character->current_action>49 && owner_character->current_action<150) {
+        if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
             for (count = 0; count < 40; ++count)
                 emit_effect(201,
                             static_cast<float>(
@@ -1310,7 +1310,7 @@ case 827: {
             set_secondary_animation_alpha(static_cast<unsigned char>(work_float_1));
             work_float_1-=20.0;
         } else {
-            if(owner_character->current_action>49 && owner_character->current_action<150) {
+            if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
                 for (count = 0; count < 4; ++count) emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1);
                 RETIRE();
             }
@@ -1366,7 +1366,7 @@ case 827: {
                                             packet, 3);
             RETIRE();
         }
-        if(owner_character->current_action>49 && owner_character->current_action<150) RETIRE();
+        if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) RETIRE();
         spawn_params[0]-=1.5;velocity_x=spawn_params[0];
         MOVE();break;
     }
@@ -1389,7 +1389,7 @@ case 827: {
             set_secondary_animation_alpha(static_cast<unsigned char>(work_float_1));
             work_float_1-=20.0;
         } else {
-            if(owner_character->current_action>49 && owner_character->current_action<150) {
+            if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
                 for (count = 0; count < 4; ++count) emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1);
                 RETIRE();
             }
@@ -2780,7 +2780,7 @@ case 980: {
 }
 case 989: {
  {
-    if(owner_character->current_action<300) RETIRE();if(owner_character->attack_state.hit_stop>0) return;
+    if(owner_character->current_action<FighterHitCancelOnlyFirst) RETIRE();if(owner_character->attack_state.hit_stop>0) return;
     if(sequence_index==0) {
         position_x = static_cast<float>(static_cast<float>(facing) * spawn_params[0] +
                                         owner_character->position_x);
@@ -2837,11 +2837,11 @@ case 998: {
 
     rotation_z+=5.0;
     if(sequence_index==0) {
-        if (owner_character->current_action > 153 && owner_character->current_action < 158) {
+        if (owner_character->current_action > FighterCrouchingGuardFirst - 1 && owner_character->current_action < FighterAirGuard) {
             position_x = static_cast<float>(57 * facing + owner_character->position_x);
             position_y = static_cast<float>(owner_character->position_y + 60.0);
         }
-        if (owner_character->current_action > 149 && owner_character->current_action < 154) {
+        if (owner_character->current_action > FighterHitReactionLast && owner_character->current_action < FighterCrouchingGuardFirst) {
             position_x = static_cast<float>(57 * facing + owner_character->position_x);
             position_y = static_cast<float>(owner_character->position_y + 94.0);
         }
@@ -2849,7 +2849,7 @@ case 998: {
             position_x = static_cast<float>(57 * facing + owner_character->position_x);
             position_y = static_cast<float>(owner_character->position_y + 100.0);
         }
-        if (owner_character->current_action < 150 || owner_character->current_action > 158) {
+        if (owner_character->current_action < FighterStandingGuardFirst || owner_character->current_action > FighterAirGuard) {
             next_sequence_block();
             owner_character->work_flag_1 = 0;
         }

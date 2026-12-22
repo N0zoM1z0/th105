@@ -256,7 +256,7 @@ void Patchouli::update_action()
     default_center_x=0;default_center_y=103;
     if(element_orb_ticks>0) {
         --element_orb_ticks;
-        if(current_action>=600 && current_action<=689 && (current_action!=CAST_ELEMENT_ORBS || sequence_index<1))element_orb_ticks=0;
+        if(current_action>=FighterSpellActionFirst && current_action<=FighterSpellActionLast && (current_action!=CAST_ELEMENT_ORBS || sequence_index<1))element_orb_ticks=0;
         if(attack_state.owner_fighter->attack_state.health<=0 || attack_state.opponent->attack_state.health<=0)element_orb_ticks=0;
     }
     if(skill_pushback_speed>0.0f) {
@@ -269,13 +269,13 @@ void Patchouli::update_action()
            (attack_state.opponent->position_x<position_x && attack_state.opponent->facing==-1))outgoing_push_x=skill_pushback_speed;
     }
     if(linked_shot_redirect_ticks>0)--linked_shot_redirect_ticks;
-    if(current_action>149 && current_action<159 && !work_flag_1) {
+    if(current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !work_flag_1) {
         work_flag_1=1;
-        if(current_action>149 && current_action<154)
+        if(current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)
             spawn_owned_object_via_manager(
                 998, static_cast<float>(57 * facing + static_cast<double>(position_x)),
                 static_cast<float>(position_y + 94.0), static_cast<unsigned char>(facing), 1, 0, 0);
-        if(current_action>153 && current_action<158)
+        if(current_action>FighterCrouchingGuardFirst - 1 && current_action<FighterAirGuard)
             spawn_owned_object_via_manager(
                 998, static_cast<float>(57 * facing + static_cast<double>(position_x)),
                 static_cast<float>(position_y + 60.0), static_cast<unsigned char>(facing), 1, 0, 0);

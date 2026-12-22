@@ -78,36 +78,36 @@ threshold_done:
 
         if (fighter->attack_state.health <= 0 || fighter->limit >= 100) {
             unsigned short action = frame->airborne_hit_action;
-            selected_action = action == 0x46 ? 0x47 : action;
+            selected_action = action == FighterAirHit ? FighterAirHitLaunched : action;
         } else if (static_cast<signed char>(is_y_at_or_below_stage_surface(fighter)) != 0 &&
                    (fighter->attack_state.collision_frame->state_flags & PatUseAirborneReaction) == 0) {
             unsigned short action = frame->ground_hit_action_override;
             if (action != 0) {
                 if (boosted_path) {
-                    if (action == 0x47) selected_action = 0x4a;
-                    else if (action == 0x49) selected_action = 0x58;
+                    if (action == FighterAirHitLaunched) selected_action = 74;
+                    else if (action == 73) selected_action = 88;
                     else selected_action = action;
                 } else {
                     selected_action = action;
                     goto action_decided;
                 }
-            } else if ((fighter->attack_state.collision_frame->state_flags & 1) != 0) {
-                if ((candidate->attack_state.prepared_frame->attack_flags & 1) != 0)
-                    selected_action = static_cast<unsigned short>(action_bias + 0x38);
+            } else if ((fighter->attack_state.collision_frame->state_flags & PatStandingFrame) != 0) {
+                if ((candidate->attack_state.prepared_frame->attack_flags & PatAlternateStandingReaction) != 0)
+                    selected_action = static_cast<unsigned short>(action_bias + FighterAlternateStandingHitFirst);
                 else
-                    selected_action = static_cast<unsigned short>(action_bias + 0x32);
-            } else if ((fighter->attack_state.collision_frame->state_flags & 2) != 0) {
-                selected_action = static_cast<unsigned short>(action_bias + 0x3e);
+                    selected_action = static_cast<unsigned short>(action_bias + FighterStandingHitFirst);
+            } else if ((fighter->attack_state.collision_frame->state_flags & PatCrouchingFrame) != 0) {
+                selected_action = static_cast<unsigned short>(action_bias + FighterCrouchingHitFirst);
             }
         } else {
             unsigned short action = frame->airborne_hit_action;
             if (action != 0) {
                 if (boosted_path) {
-                    if (action == 0x47) selected_action = 0x4a;
-                    else if (action == 0x49) selected_action = 0x58;
+                    if (action == FighterAirHitLaunched) selected_action = 74;
+                    else if (action == 73) selected_action = 88;
                     else selected_action = action;
                 } else selected_action = action;
-            } else selected_action = 0x46;
+            } else selected_action = FighterAirHit;
         }
     } else {
         candidate->attack_state.collision_result = CollisionHitBelowReactionThreshold;
@@ -182,7 +182,7 @@ action_decided:
         if (fighter->attack_state.health <= 0) {
             fighter->attack_state.health = 0;
             on_fighter_defeated(fighter);
-            selected_action = frame->airborne_hit_action == 0x46 ? 0x47 :
+            selected_action = frame->airborne_hit_action == FighterAirHit ? FighterAirHitLaunched :
                 frame->airborne_hit_action;
         }
     }

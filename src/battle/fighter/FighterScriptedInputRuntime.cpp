@@ -23,7 +23,7 @@ void Character::update_scripted_input_state()
         sample = (sample << 1) | (input_vertical < 0);
         sample = (sample << 1) | (input_horizontal * facing > 0);
         sample = (sample << 1) | (input_horizontal * facing < 0);
-        if(current_action>=300 &&
+        if(current_action>=FighterHitCancelOnlyFirst &&
             (input_a==1 || input_b==1 || input_c==1 ||
              input_d==1 || input_ab==1 || input_bc==1)) {
             previous_input.horizontal=input_horizontal;
@@ -35,7 +35,7 @@ void Character::update_scripted_input_state()
             previous_input.buttons[3]=input_d==1;
             previous_input.buttons[4]=input_ab==1;
             previous_input.buttons[5]=input_bc==1;
-        } else if(current_action<300 || buffered_press_frames<=0) {
+        } else if(current_action<FighterHitCancelOnlyFirst || buffered_press_frames<=0) {
             previous_input.horizontal=0;
             previous_input.vertical=0;
             previous_input.buttons[0]=0;

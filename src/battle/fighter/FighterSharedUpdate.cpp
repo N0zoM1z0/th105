@@ -36,7 +36,7 @@ void CharacterEx::update_shared_state()
     }
 
     if (current_health <= 0 && fighter_category == FighterCategoryStoryOpponent &&
-        current_action >= 50 && current_action <= 149) {
+        current_action >= FighterHitReactionFirst && current_action <= FighterHitReactionLast) {
         set_story_card_banner(0);
         publish_texture_state(0, 0);
     }
@@ -87,7 +87,7 @@ void CharacterEx::update_shared_state()
         limit_effect_shown = 1;
     }
 
-    if ((current_action < 50 || current_action > 149) && hit_exchange_hold_frames <= 0)
+    if ((current_action < FighterHitReactionFirst || current_action > FighterHitReactionLast) && hit_exchange_hold_frames <= 0)
         limit_effect_shown = 0;
 
     float zero = 0.0f;
@@ -168,7 +168,7 @@ void CharacterEx::update_shared_state()
         return;
 
     case WEATHER_BLUE_SKY:
-        if (current_action <= 499 || current_action >= 600) {
+        if (current_action <= 499 || current_action >= FighterSpellActionFirst) {
             skill_cancel_blocked_0 = 0;
             skill_cancel_blocked_1 = 0;
             skill_cancel_blocked_2 = 0;
@@ -206,7 +206,7 @@ void CharacterEx::update_shared_state()
         return;
 
     case WEATHER_RIVER_MIST:
-        if (current_action <= 599 &&
+        if (current_action <= FighterSkillActionLast &&
             (current_action <= 99 || current_action >= 112)) {
             th105::Character *const peer = attack_state.opponent;
             const float delta_x = peer->position_x - position_x;

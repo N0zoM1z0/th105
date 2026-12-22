@@ -15,10 +15,10 @@ void Patchouli::update_control_mode()
     primary_command_flags=0; secondary_command_flags=0;
     input_horizontal=0; input_vertical=0; input_a=0; input_b=0;
     input_c=0; input_d=0; input_ab=0; input_bc=0;
-    if (current_action>49 && current_action<150) {
+    if (current_action > FighterLastBeforeHitReaction && current_action < FighterStandingGuardFirst) {
         control_step=0; control_phase=0; cpu_input_plan=CPU_PLAN_UNSELECTED; control_delay=0; cpu_combo_roll=0;
     }
-    if (current_action<=199) { control_step=0; cpu_combo_roll=0; }
+    if (current_action<=FighterGuardOrRecoveryEnd - 1) { control_step=0; cpu_combo_roll=0; }
     if (hand_count<1) return;
     switch (hand[0].record_id) {
     case 0: case 1: case 2: case 3:

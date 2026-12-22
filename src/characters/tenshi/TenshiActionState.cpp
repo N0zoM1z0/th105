@@ -196,12 +196,12 @@ void Tenshi::update_action()
         damage_taken_multiplier=static_cast<float>(damage_taken_multiplier*0.75);
         guard_disabled_time=1;
     }
-    if((current_action>=50 && current_action<=149) ||
+    if((current_action >= FighterHitReactionFirst && current_action <= FighterHitReactionLast) ||
        held_orbiter_count<=0 || attack_state.opponent->attack_state.health<=0) orbiter_window_ticks=0;
     if(attack_state.health<=0 || attack_state.opponent->attack_state.health<=0) armor_buff_frames=0;
-    if(current_action>=600 && current_action<=689 &&
+    if(current_action>=FighterSpellActionFirst && current_action<=FighterSpellActionLast &&
        (current_action!=606 || sequence_index<1)) armor_buff_frames=0;
-    if(attack_state.health<=0 && fighter_category==FighterCategoryStoryOpponent && current_action>=70 && current_action<=149) {
+    if(attack_state.health<=0 && fighter_category==FighterCategoryStoryOpponent && current_action >= FighterAirHit && current_action <= FighterHitReactionLast) {
         if(static_cast<signed char>(hand_count)>0 && (card()<=15 || card()>=248)) announce_weather(WEATHER_NONE);
         terrain_targets_active=0;
     }
@@ -217,12 +217,12 @@ void Tenshi::update_action()
             set_bgm_volume(2000, 0);
         }
     }
-    if(current_action>149 && current_action<159 && !work_flag_1) {
+    if(current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !work_flag_1) {
         work_flag_1=1;
-        if(current_action>149 && current_action<154)
+        if(current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)
             spawn_owned_object_via_manager(998,static_cast<float>(57*facing+static_cast<double>(position_x)),
                   static_cast<float>(position_y+94.0),static_cast<unsigned char>(facing),1,0,0);
-        if(current_action>153 && current_action<158)
+        if(current_action>FighterCrouchingGuardFirst - 1 && current_action<FighterAirGuard)
             spawn_owned_object_via_manager(998,static_cast<float>(57*facing+static_cast<double>(position_x)),
                   static_cast<float>(position_y+60.0),static_cast<unsigned char>(facing),1,0,0);
         if(current_action==158)

@@ -264,16 +264,16 @@ void Udonge::update_action() {
             if (opacity_scale > 1.0f) opacity_scale = 1.0f;
         }
     }
-    if (current_action > 149 && current_action < 159 && !work_flag_1) {
+    if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !work_flag_1) {
         work_flag_1 = 1;
         float p[3];
         p[0] = 0.0f;
         p[2] = 0.0f;
-        if (current_action > 149 && current_action < 154) {
+        if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst) {
             p[1] = 0.0f; spawn_offset(998, 20, 130.0, p, 3);
             p[1] = 1.0f; spawn_offset(998, 60, 130.0, p, 3);
         }
-        if (current_action > 153 && current_action < 158) {
+        if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard) {
             p[1] = 0.0f; spawn_offset(998, 30, 80.0, p, 3);
             p[1] = 1.0f; spawn_offset(998, 70, 80.0, p, 3);
         }

@@ -1768,7 +1768,7 @@ case 540:{
     if (advance_frame_and_dispatch())
         set_action(FighterFall);
     if(entry(2)){
-        if(peer()->current_action<=599){
+        if(peer()->current_action<=FighterSkillActionLast){
             float p[3]={0.0f,0.0f,1.0f};spawn_offset(820,0,100.0,p,3);
             p[1] = 1.0f;
             spawn_owned_object_via_manager(820, peer()->position_x,
@@ -1839,7 +1839,7 @@ case 541:{
     if (advance_frame_and_dispatch())
         set_action(FighterFall);
     if(entry(2)){
-        if(peer()->current_action<=599){
+        if(peer()->current_action<=FighterSkillActionLast){
             float p[3]={0.0f,0.0f,1.0f};spawn_offset(820,0,100.0,p,3);
             p[1] = 1.0f;
             spawn_owned_object_via_manager(820, peer()->position_x,
@@ -1919,7 +1919,7 @@ case 542:{
     if (advance_frame_and_dispatch())
         set_action(FighterFall);
     if(entry(2)){
-        if(peer()->current_action<=599){
+        if(peer()->current_action<=FighterSkillActionLast){
             float p[3]={0.0f,0.0f,1.0f};spawn_offset(820,0,100.0,p,3);
             p[1] = 1.0f;
             spawn_owned_object_via_manager(820, peer()->position_x,
@@ -1990,7 +1990,7 @@ case 543:{
     if (advance_frame_and_dispatch())
         set_action(FighterFall);
     if(entry(2)){
-        if(peer()->current_action<=599){
+        if(peer()->current_action<=FighterSkillActionLast){
             float p[3]={0.0f,0.0f,1.0f};spawn_offset(820,0,100.0,p,3);
             p[1] = 1.0f;
             spawn_owned_object_via_manager(820, peer()->position_x,
@@ -2370,7 +2370,7 @@ case 604:
         if (work_short_0 == 2 && ++work_short_1 >= 30) {
             peer()->attack_state.hit_velocity_x = 5.0f;
             peer()->attack_state.hit_velocity_y = 10.0f;
-            peer()->set_action(71);
+            peer()->set_action(FighterAirHitLaunched);
             next_sequence_block();
         }
     }return;
@@ -2631,7 +2631,7 @@ case 732:
                                        ufacing(), -1, p, 3);
     }
     if(entry(2)){
-        if(peer()->current_action<=599){
+        if(peer()->current_action<=FighterSkillActionLast){
             float p[3]={0.0f,0.0f,1.0f};spawn_offset(930,0,100.0,p,3);
             p[1] = 1.0f;
             spawn_owned_object_via_manager(930, peer()->position_x,

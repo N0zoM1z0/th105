@@ -28,7 +28,7 @@ void CharacterEx::update_common_action_state()
   const int action = current_action;
   switch (action) {
       // The switch exit keeps this clamp ahead of the later copies.
-      case 50:
+      case FighterStandingHitFirst:
         resolve_stage_surface_landing_transition();
         if (velocity_x < 0.0) {
           if ((velocity_x = (velocity_x + 3.0)) > 0.0f)
@@ -40,7 +40,7 @@ void CharacterEx::update_common_action_state()
           set_action(FighterStand);
         break;
 
-      case 51:
+      case FighterStandingHitFirst + 1:
         resolve_stage_surface_landing_transition();
         if (velocity_x < 0.0) {
           const float adjusted = (velocity_x + 3.0);
@@ -54,7 +54,7 @@ void CharacterEx::update_common_action_state()
           set_action(FighterStand);
         break;
 
-      case 52:
+      case FighterStandingHitFirst + 2:
         resolve_stage_surface_landing_transition();
         if (velocity_x < 0.0) {
           float adjusted;
@@ -69,9 +69,9 @@ void CharacterEx::update_common_action_state()
           set_action(FighterStand);
         break;
 
-      case 53:
-      case 59:
-      case 65:
+      case FighterStandingHitFirst + 3:
+      case FighterAlternateStandingHitFirst + 3:
+      case FighterCrouchingHitFirst + 3:
         resolve_stage_surface_landing_transition();
         if (velocity_x < 0.0 && work_short_1 == 0) {
           if ((velocity_x = (velocity_x + 1.5)) > 0.0)
@@ -111,9 +111,9 @@ void CharacterEx::update_common_action_state()
           set_action(FighterStand);
         break;
 
-      case 56:
-      case 57:
-      case 58:
+      case FighterAlternateStandingHitFirst:
+      case FighterAlternateStandingHitFirst + 1:
+      case FighterAlternateStandingHitFirst + 2:
         resolve_stage_surface_landing_transition();
         if (velocity_x < 0.0f) {
           if ((velocity_x = (velocity_x + 1.5)) > 0.0f)
@@ -125,7 +125,7 @@ void CharacterEx::update_common_action_state()
           set_action(FighterStand);
         break;
 
-      case 62:
+      case FighterCrouchingHitFirst:
         resolve_stage_surface_landing_transition();
         if (velocity_x < 0.0f) {
           if ((velocity_x = (velocity_x + 1.5)) > 0.0f)
@@ -137,7 +137,7 @@ void CharacterEx::update_common_action_state()
           set_action(FighterCrouch);
         break;
 
-      case 63:
+      case FighterCrouchingHitFirst + 1:
         resolve_stage_surface_landing_transition();
         if (velocity_x < 0.0f) {
           if ((velocity_x = (velocity_x + 1.5)) > 0.0f)
@@ -149,7 +149,7 @@ void CharacterEx::update_common_action_state()
           set_action(FighterCrouch);
         break;
 
-      case 64:
+      case FighterCrouchingHitFirst + 2:
         resolve_stage_surface_landing_transition();
         if (velocity_x < 0.0f) {
           if ((velocity_x = (velocity_x + 1.5)) > 0.0f)
@@ -179,7 +179,7 @@ void CharacterEx::update_common_action_state()
           set_action(FighterCrouch);
         break;
 
-      case 70: {
+      case FighterAirHit: {
         const short direction = work_short_0;
         if (direction > 0) {
           if (velocity_x > 2.0f)
@@ -211,7 +211,7 @@ void CharacterEx::update_common_action_state()
         return;
       }
 
-      case 71:
+      case FighterAirHitLaunched:
         // The switch exit keeps this landing sequence as the shared copy.
         if (sequence_index == 1 && velocity_y < 2.0) {
           next_sequence_block();

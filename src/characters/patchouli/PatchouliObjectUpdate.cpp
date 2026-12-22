@@ -3217,11 +3217,11 @@ void PatchouliObject::update_action()
                             lookup_orientation_sine_quantized_abs(-spawn_params[0]) *
                                 spawn_params[1] * static_cast<double>(0.2f) +
                             (owner_character->position_y + 100.0));
-                        if ((sequence_index == 0 && owner_character->current_action >= 500 && owner_character->current_action <= 519)
+                        if ((sequence_index == 0 && owner_character->current_action >= FighterSkillActionFirst && owner_character->current_action <= 519)
                             || (sequence_index == 1 && owner_character->current_action >= 520 && owner_character->current_action <= 539)
                             || (sequence_index == 2 && owner_character->current_action >= 540 && owner_character->current_action <= 559)
                             || (sequence_index == 3 && owner_character->current_action >= 560 && owner_character->current_action <= 579)
-                            || (sequence_index == 4 && owner_character->current_action >= 580 && owner_character->current_action <= 599)) {
+                            || (sequence_index == 4 && owner_character->current_action >= 580 && owner_character->current_action <= FighterSkillActionLast)) {
                             float packet[3];
                             for (int count = 0;count < 8;++count) {
                                 packet[0] = RF(360);
@@ -3441,7 +3441,7 @@ void PatchouliObject::update_action()
                         return;
                     }
                     short action = owner_character->current_action;
-                    if (action < 600 || attack_state.opponent->current_action > 689 ||
+                    if (action < 600 || attack_state.opponent->current_action > FighterSpellActionLast ||
                         (action == 606 && owner_character->sequence_index >= 1)) {
                         if (frame_index == 0) {
                             scale_x += static_cast<double>(0.1f);
@@ -3882,7 +3882,7 @@ void PatchouliObject::update_action()
                     }
                     ::Patchouli *owner = owner_character;
                     if (owner->attack_state.health <= 0 || work_short_1 >= 480 ||
-                        (owner->current_action >= 600 && owner->current_action <= 699 &&
+                        (owner->current_action >= FighterSpellActionFirst && owner->current_action <= 699 &&
                          (owner->current_action != 610 || owner->sequence_index == 0))) {
                         work_short_0 = 2;
                         return;
@@ -4751,14 +4751,14 @@ void PatchouliObject::update_action()
         {
             rotation_z += 1.0;
             if (sequence_index == 0) {
-                if (owner_character->current_action > 153) {
-                    if (owner_character->current_action < 158) {
+                if (owner_character->current_action > FighterCrouchingGuardFirst - 1) {
+                    if (owner_character->current_action < FighterAirGuard) {
                         position_x = static_cast<float>(static_cast<double>(57*facing)+owner_character->position_x);
                         position_y = static_cast<float>(owner_character->position_y+60.0);
                     }
                 }
-                if (owner_character->current_action > 149) {
-                    if (owner_character->current_action < 154) {
+                if (owner_character->current_action > FighterHitReactionLast) {
+                    if (owner_character->current_action < FighterCrouchingGuardFirst) {
                         position_x = static_cast<float>(static_cast<double>(57*facing)+owner_character->position_x);
                         position_y = static_cast<float>(owner_character->position_y+94.0);
                     }
@@ -4767,7 +4767,7 @@ void PatchouliObject::update_action()
                     position_x = static_cast<float>(static_cast<double>(57*facing)+owner_character->position_x);
                     position_y = static_cast<float>(owner_character->position_y+100.0);
                 }
-                if (owner_character->current_action < 150 || owner_character->current_action > 158) {
+                if (owner_character->current_action < FighterStandingGuardFirst || owner_character->current_action > FighterAirGuard) {
                     next_sequence_block();
                     owner_character->work_flag_1 = 0;
                 }

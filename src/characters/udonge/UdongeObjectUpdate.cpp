@@ -569,7 +569,7 @@ void UdongeObject::update_action()
                 return;
             }
             if (sequence_index <= 1) {
-                                                if (owner_character->current_action > 49 && owner_character->current_action < 150) {
+                                                if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
                                                     for (int offset = 80; offset < 305;
                                                          offset += 15)
                                                         emit_effect(
@@ -1308,7 +1308,7 @@ void UdongeObject::update_action()
                 }
             }
             if (sequence_index <= 1) {
-                                                if (owner_character->current_action > 49 && owner_character->current_action < 150) {
+                                                if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
                                                     for (count = 0; count < 40; ++count)
                                                         emit_effect(
                                                             201,
@@ -1658,7 +1658,7 @@ void UdongeObject::update_action()
                     retire();
                     return;
                 }
-                                if (owner_character->current_action > 49 && owner_character->current_action < 150 && sequence_index <= 1) {
+                                if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 1) {
                     select_sequence(2);
                     return;
                 }
@@ -1727,7 +1727,7 @@ void UdongeObject::update_action()
                     retire();
                     return;
                 }
-                                if (owner_character->current_action > 49 && owner_character->current_action < 150 && sequence_index <= 1) {
+                                if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 1) {
                     select_sequence(2);
                     return;
                 }
@@ -4104,11 +4104,11 @@ void UdongeObject::update_action()
     case 998:
         {
             {
-                                if (owner_character->current_action > 153 && owner_character->current_action < 158) {
+                                if (owner_character->current_action > FighterCrouchingGuardFirst - 1 && owner_character->current_action < FighterAirGuard) {
                     if (spawn_params[1] == 0.0f) position_relative_to_owner_offsets(30, 80);
                     else position_relative_to_owner_offsets(70, 80);
                 }
-                                if (owner_character->current_action > 149 && owner_character->current_action < 154) {
+                                if (owner_character->current_action > FighterHitReactionLast && owner_character->current_action < FighterCrouchingGuardFirst) {
                     if (spawn_params[1] == 0.0f) position_relative_to_owner_offsets(20, 130);
                     else position_relative_to_owner_offsets(60, 130);
                 }
@@ -4120,7 +4120,7 @@ void UdongeObject::update_action()
                 if (scale_x > 4.0f) scale_x = 1.0f;
                 scale_y = scale_x;
                 if (work_short_0 == 0) {
-                                        if (owner_character->current_action < 150 || owner_character->current_action > 158) {
+                                        if (owner_character->current_action < FighterStandingGuardFirst || owner_character->current_action > FighterAirGuard) {
                         work_short_0 = 1;
                         if (spawn_params[1] == 0.0f) owner_character->work_flag_1 = 0;
                     }

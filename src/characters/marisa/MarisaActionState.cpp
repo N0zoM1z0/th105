@@ -219,7 +219,7 @@ namespace th105 {
         default_center_x=0;
         default_center_y=106;
         if(orbit_lifetime_ticks>0){
-            if((current_action>=600 && current_action!=SUMMON_ORBITERS) || (current_action==SUMMON_ORBITERS && !frame_index)){
+            if((current_action>=FighterSpellActionFirst && current_action!=SUMMON_ORBITERS) || (current_action==SUMMON_ORBITERS && !frame_index)){
                 orbit_lifetime_ticks=0;
                 orbit_attack_ticks=0;
                 orbit_command=ORBIT_IDLE;
@@ -233,7 +233,7 @@ namespace th105 {
                 orbit_attack_ticks=0;
                 orbit_command=ORBIT_IDLE;
             }
-            if(current_action>=50 && current_action<=149){
+            if(current_action >= FighterHitReactionFirst && current_action <= FighterHitReactionLast){
                 orbit_attack_ticks=0;
                 orbit_command=ORBIT_IDLE;
             }
@@ -334,10 +334,10 @@ namespace th105 {
                 work_float_0+=work_float_2;
             }
         }
-        if(current_action>149 && current_action<159 && !work_flag_1){
+        if(current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !work_flag_1){
             work_flag_1=1;
-            if(current_action>149 && current_action<154)spawn_offset(998,57,94.0,0,0);
-            if(current_action>153 && current_action<158)spawn_offset(998,57,60.0,0,0);
+            if(current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)spawn_offset(998,57,94.0,0,0);
+            if(current_action>FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard)spawn_offset(998,57,60.0,0,0);
             if(current_action==158)spawn_offset(998,57,100.0,0,0);
         }
         if(attack_state.hit_stop || peer()->time_stop)return;

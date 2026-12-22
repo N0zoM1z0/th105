@@ -309,7 +309,7 @@ void YukariObject::update_action()
         }
         switch (sequence_index) {
         case 0:
-            if (owner_character->current_action > 49 && owner_character->current_action < 150 && frame_index <= 20) {
+            if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst && frame_index <= 20) {
                 set_sequence_frame(21);
                 return;
             }
@@ -1259,7 +1259,7 @@ void YukariObject::update_action()
         return;
     case 851:
         if (sequence_index < 3) {
-            if (owner_character->current_action >= 600 && owner_character->current_action <= 689 &&
+            if (owner_character->current_action >= FighterSpellActionFirst && owner_character->current_action <= FighterSpellActionLast &&
                 owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
                 SCALE(1.0);
                 rotation_z = 0;
@@ -1530,7 +1530,7 @@ void YukariObject::update_action()
         return;
     case 854:
         if (sequence_index < 3) {
-            if (owner_character->current_action >= 600 && owner_character->current_action <= 689 &&
+            if (owner_character->current_action >= FighterSpellActionFirst && owner_character->current_action <= FighterSpellActionLast &&
                 owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
                 SCALE(1.0);
                 rotation_z = 0;
@@ -2736,11 +2736,11 @@ void YukariObject::update_action()
     case 998:
         rotation_z += spawn_params[0];
         if (sequence_index == 0) {
-            if (owner_character->current_action > 153 && owner_character->current_action < 158) {
+            if (owner_character->current_action > FighterCrouchingGuardFirst - 1 && owner_character->current_action < FighterAirGuard) {
                 position_x = facing*60+owner_character->position_x;
                 position_y = owner_character->position_y+80.0;
             }
-            if (owner_character->current_action > 149 && owner_character->current_action < 154) {
+            if (owner_character->current_action > FighterHitReactionLast && owner_character->current_action < FighterCrouchingGuardFirst) {
                 position_x = facing*80+owner_character->position_x;
                 position_y = owner_character->position_y+130.0;
             }
@@ -2748,7 +2748,7 @@ void YukariObject::update_action()
                 position_x = facing*75+owner_character->position_x;
                 position_y = owner_character->position_y+140.0;
             }
-            if (owner_character->current_action < 150 || owner_character->current_action > 158) {
+            if (owner_character->current_action < FighterStandingGuardFirst || owner_character->current_action > FighterAirGuard) {
                 next_sequence_block();
                 owner_character->work_flag_1 = 0;
             }

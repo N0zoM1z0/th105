@@ -10,11 +10,11 @@ extern signed char g_foreground_fighter_slot;
 
 void FighterPhaseContext::render_fighters_with_priority()
 {
-    if (active_fighters[1]->current_action >= 300) {
-        if (active_fighters[0]->current_action < 300)
+    if (active_fighters[1]->current_action >= FighterHitCancelOnlyFirst) {
+        if (active_fighters[0]->current_action < FighterHitCancelOnlyFirst)
             g_foreground_fighter_slot = 1;
     } else {
-        if (active_fighters[0]->current_action >= 300)
+        if (active_fighters[0]->current_action >= FighterHitCancelOnlyFirst)
             g_foreground_fighter_slot = 0;
     }
 

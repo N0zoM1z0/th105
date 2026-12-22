@@ -648,10 +648,10 @@ __forceinline void Remilia::burst903(float *p, int count, double bias)
 
 void Remilia::update_action() {
 default_center_x=0;default_center_y=76;
-if(current_action>149 && current_action<159 && !work_flag_1) {
+if(current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !work_flag_1) {
     work_flag_1=1;
-    if(current_action>149 && current_action<154)spawn_offset(998,35,95.0,0,0);
-    if(current_action>153 && current_action<158)spawn_offset(998,55,55.0,0,0);
+    if(current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)spawn_offset(998,35,95.0,0,0);
+    if(current_action>FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard)spawn_offset(998,55,55.0,0,0);
     if(current_action==158)spawn_offset(998,85,90.0,0,0);
 }
 if(attack_state.hit_stop || attack_state.opponent->time_stop)return;

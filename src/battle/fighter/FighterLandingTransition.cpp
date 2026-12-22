@@ -22,11 +22,11 @@ unsigned char Character::resolve_stage_surface_landing_transition()
         return 0;
     }
 
-    if (current_action >= 50 && current_action <= 149) {
+    if (current_action >= FighterHitReactionFirst && current_action <= FighterHitReactionLast) {
         rotation_z = 0.0f;
         attack_state.hit_velocity_y = 0.0f;
         attack_state.hit_velocity_x = -velocity_x;
-        set_action(71);
+        set_action(FighterAirHitLaunched);
         rotation_z = 0.0f;
         acceleration_y = 0.5f;
         return 1;

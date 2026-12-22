@@ -99,7 +99,7 @@ void YoumuObject::update_action()
  case 800:
   if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
   if(sequence_index==0) {
-   if(owner_character->current_action>49 && owner_character->current_action<150) RETIRE();
+   if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) RETIRE();
    MOVE(); STEP();
    if(sequence_time%2==0) {
     owner_character->dispatch_character_wave_handle(0);
@@ -353,7 +353,7 @@ void YoumuObject::update_action()
   attack_state.skill_index=8; if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
   if(sequence_index==0) {
    if(attack_state.collision_result==0) {
-    if(owner_character->current_action>49 && owner_character->current_action<150) {
+    if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
      for(int n=0;n<3;++n) emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1);
      RETIRE();
     }
@@ -672,7 +672,7 @@ void YoumuObject::update_action()
         1, 3);
     ++work_short_0;
    }
-   if ((owner_character->current_action > 49 && owner_character->current_action < 150) ||
+   if ((owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) ||
        sequence_time >= 90) {
        owner_character->phantom_command_status = 0;
        select_sequence(0);
@@ -726,7 +726,7 @@ void YoumuObject::update_action()
         1, 3);
     ++work_short_0;
    }
-   if ((owner_character->current_action > 49 && owner_character->current_action < 150) ||
+   if ((owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) ||
        sequence_time >= 90) {
        owner_character->phantom_command_status = 0;
        select_sequence(0);
@@ -791,7 +791,7 @@ void YoumuObject::update_action()
      if(sequence_time%2==0) { payload[0]=random_float(360); payload[1]=random_float(60)*D(0.1f)+10.0; payload[2]=2; SPAWN(818,1,3); }
     }
    }
-   if ((owner_character->current_action > 49 && owner_character->current_action < 150) ||
+   if ((owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) ||
        sequence_time >= 120) {
        owner_character->phantom_command_status = 0;
        select_sequence(0);
@@ -812,7 +812,7 @@ void YoumuObject::update_action()
      ++work_short_0; work_float_0+=10.0; owner_character->dispatch_character_wave_handle(0);
     }
    }
-   if ((owner_character->current_action > 49 && owner_character->current_action < 150) ||
+   if ((owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) ||
        sequence_time >= 150) {
        owner_character->phantom_command_status = 0;
        select_sequence(0);

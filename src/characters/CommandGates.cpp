@@ -299,9 +299,9 @@ unsigned char CharacterEx::try_start_flight(
         (input_horizontal == 0 && input_vertical == 0) ||
         (!(velocity_y <= 0.0f) && !(position_y > 100.0)) ||
         (window_value > lookup_command_gate_value(FighterFlight) && bypass_window_gate == 0) ||
-        ((current_action <= 299 || attack_state.collision_result == 0 ||
+        ((current_action <= FighterHitCancelOnlyFirst - 1 || attack_state.collision_result == 0 ||
           attack_state.collision_result == th105::CollisionReversalContact) &&
-         current_action >= 300)) {
+         current_action >= FighterHitCancelOnlyFirst)) {
         return 0;
     }
 
@@ -399,9 +399,9 @@ unsigned char Character::try_use_skill_or_system_card(
         (&hand[0])->record_id == SYSTEM_CARD_GUARD_REVERSAL) {
         if (current_action >= FighterGuardOrRecoveryFirst &&
             current_action <= FighterGroundGuardLast &&
-            ((current_action > 299 && attack_state.collision_result != 0 &&
+            ((current_action > FighterHitCancelOnlyFirst - 1 && attack_state.collision_result != 0 &&
               attack_state.collision_result != th105::CollisionReversalContact) ||
-             current_action < 300)) {
+             current_action < FighterHitCancelOnlyFirst)) {
             reset_input_history(this);
             set_action(FIGHTER_USE_GUARD_REVERSAL_CARD);
             return 1;

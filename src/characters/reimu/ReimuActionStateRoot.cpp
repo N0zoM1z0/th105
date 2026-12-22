@@ -24,17 +24,17 @@ void Reimu::update_action()
     default_center_x = 0;
     reimu_center_height = 85;
     default_center_y = static_cast<short>(reimu_center_height);
-    if (current_action > 149 && current_action < 159 && !work_flag_1) {
+    if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !work_flag_1) {
         work_flag_1 = 1;
         // Each call can change owner state. Preserve the three later action
         // reads and the unsigned direction argument independently of signed X.
-        if (current_action > 149 && current_action < 154) {
+        if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst) {
             const int direction = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(998,
                 static_cast<float>(static_cast<signed char>(direction) * 57) + position_x,
                 static_cast<float>(position_y + 94.0), direction, 1, 0, 0);
         }
-        if (current_action > 153 && current_action < 158) {
+        if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard) {
             const int direction = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(998,
                 static_cast<float>(static_cast<signed char>(direction) * 57) + position_x,

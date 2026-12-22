@@ -384,7 +384,7 @@ void IkuObject::update_action()
         switch (sequence_index) {
         case 0:
             {
-                if (owner_character->current_action > 49 && owner_character->current_action < 150) {
+                if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
                     for (int n = 0; n < 30; ++n) {
                         emit_effect(201,
                                     static_cast<float>(static_cast<float>(static_cast<unsigned>(
@@ -1812,8 +1812,8 @@ void IkuObject::update_action()
             if (work_short_0 < 2 &&
                 (work_short_2 >= 300 || owner_character->attack_state.health <= 0 ||
                  attack_state.opponent->attack_state.health <= 0 ||
-                 (owner_character->current_action >= 600 &&
-                  owner_character->current_action <= 689 &&
+                 (owner_character->current_action >= FighterSpellActionFirst &&
+                  owner_character->current_action <= FighterSpellActionLast &&
                   (owner_character->current_action != 609 ||
                    owner_character->sequence_index < 1)))) {
                 work_short_0 = 2;
@@ -2975,11 +2975,11 @@ void IkuObject::update_action()
     case 998:
         rotation_z += 20.0;
         SCALE(scale_x+D(0.05f));
-        if (owner_character->current_action > 153 && owner_character->current_action < 158) {
+        if (owner_character->current_action > FighterCrouchingGuardFirst - 1 && owner_character->current_action < FighterAirGuard) {
             position_x = facing*58+owner_character->position_x;
             position_y = owner_character->position_y+87.0;
         }
-        if (owner_character->current_action > 149 && owner_character->current_action < 154) {
+        if (owner_character->current_action > FighterHitReactionLast && owner_character->current_action < FighterCrouchingGuardFirst) {
             position_x = facing*71+owner_character->position_x;
             position_y = owner_character->position_y+137.0;
         }

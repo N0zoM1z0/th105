@@ -8271,3 +8271,17 @@ read `position_x` of the opponent through `FIELD(unsigned char *, 0x170) +
 `PEER(t, o)`. All now use `attack_state.opponent`. The other copies of these
 macros, and every other macro nothing expands, were removed. The scanner now
 reports macros that add an offset to a byte pointer.
+
+### Fighter action ranges — 2026-12-22
+
+Hit resolution picks the reaction entries: a grounded standing target takes
+`50 + offset` (`56 + offset` when the attack sets attack flag bit 0), a
+crouching one `62 + offset`, an airborne one the frame's air action (70 by
+default), and 71 is the launched variant. `offset` is the attacker's prepared
+PAT offset, raised by one on a counter hit. Frame state bits 1 and 2 are the
+standing and crouching postures that choose between these families.
+
+The fighter ranges now have names: hit reactions 50-149, guard 150-158,
+cancels that need a connected attack from 300, skills 500-599 and spell cards
+600-689. VC8 compiles `> 49` and `>= 50` differently, so each comparison keeps
+its operator and spells the old constant as an enum expression.

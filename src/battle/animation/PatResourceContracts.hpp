@@ -92,6 +92,9 @@ enum PatFrameGeometryFlags {
 // Bit 0x40 makes a fighter eligible for a counter hit; on an object it
 // selects attack-box damage instead of an ordinary projectile clash.
 enum PatFrameStateFlags {
+    // Select the standing or crouching grounded hit reaction.
+    PatStandingFrame = 0x00000001,
+    PatCrouchingFrame = 0x00000002,
     PatUseAirborneReaction = 0x00000004,
     PatCanGuard = 0x00000010,
     PatAllowFighterAttackInput = 0x00000020,
@@ -116,6 +119,7 @@ enum PatFrameStateFlags {
 };
 
 enum PatAttackFlags {
+    PatAlternateStandingReaction = 0x00000001,
     PatAllowsStandingGuard = 0x00000002,
     PatAllowsCrouchingGuard = 0x00000004,
     PatAllowsAirGuard = 0x00000008,

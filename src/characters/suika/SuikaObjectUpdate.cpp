@@ -498,7 +498,7 @@ void SuikaObject::update_action()
                 }
                 unsigned short phase = static_cast<unsigned short>(sequence_index);
                 if (phase == 2 || phase == 3) {
-                    if (owner_character->current_action > 49 && owner_character->current_action < 150) {
+                    if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
                         for (int count = 2; count != 0; --count)
                             emit_effect(201, position_x, position_y,
                                         static_cast<unsigned char>(facing), 1);
@@ -4908,11 +4908,11 @@ void SuikaObject::update_action()
         {
             rotation_z += 5.0;
             if (sequence_index == 0) {
-                if (owner_character->current_action > 153 && owner_character->current_action < 158) {
+                if (owner_character->current_action > FighterCrouchingGuardFirst - 1 && owner_character->current_action < FighterAirGuard) {
                     position_x = static_cast<float>(static_cast<double>(57*facing)+owner_character->position_x);
                     position_y = static_cast<float>(owner_character->position_y+60.0);
                 }
-                if (owner_character->current_action > 149 && owner_character->current_action < 154) {
+                if (owner_character->current_action > FighterHitReactionLast && owner_character->current_action < FighterCrouchingGuardFirst) {
                     position_x = static_cast<float>(static_cast<double>(57*facing)+owner_character->position_x);
                     position_y = static_cast<float>(owner_character->position_y+94.0);
                 }
@@ -4920,7 +4920,7 @@ void SuikaObject::update_action()
                     position_x = static_cast<float>(static_cast<double>(57*facing)+owner_character->position_x);
                     position_y = static_cast<float>(owner_character->position_y+100.0);
                 }
-                if (owner_character->current_action < 150 || owner_character->current_action > 158) {
+                if (owner_character->current_action < FighterStandingGuardFirst || owner_character->current_action > FighterAirGuard) {
                     next_sequence_block();
                     owner_character->work_flag_1 = 0;
                 }

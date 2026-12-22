@@ -952,9 +952,9 @@ void AyaObject::update_action()
             ::Aya *const owner = owner_character;
             if (owner->current_action != 565
                 && owner->current_action != 567) {
-                if (owner->current_action >= 50
-                    && owner->current_action <= 149) { retire(); return; }
-                if (owner->current_action >= 500
+                if (owner->current_action >= FighterHitReactionFirst
+                    && owner->current_action <= FighterHitReactionLast) { retire(); return; }
+                if (owner->current_action >= FighterSkillActionFirst
                     && owner->current_action <= 700) { retire(); return; }
             } else {
                 short const owner_frame = owner->frame_index;
@@ -1474,8 +1474,8 @@ void AyaObject::update_action()
         short const sequence = sequence_index;
         if (sequence == 0) {
             ::Aya *const owner = owner_character;
-            if (owner->current_action >= 50
-                && owner->current_action <= 149) {
+            if (owner->current_action >= FighterHitReactionFirst
+                && owner->current_action <= FighterHitReactionLast) {
                 retire();
                 return;
             }
@@ -2008,16 +2008,16 @@ aya900_advance:
             static_cast<float>(rotation_z + 15.0);
         if (sequence_index == 0) {
             ::Aya *const owner = owner_character;
-            if (owner->current_action > 153
-                && owner->current_action < 158) {
+            if (owner->current_action > FighterCrouchingGuardFirst - 1
+                && owner->current_action < FighterAirGuard) {
                 position_x = static_cast<float>(
                     static_cast<double>(57 * static_cast<signed char>(facing))
                     + owner->position_x);
                 position_y = static_cast<float>(
                     static_cast<double>(owner->position_y) + 60.0);
             }
-            if (owner->current_action > 149
-                && owner->current_action < 154) {
+            if (owner->current_action > FighterHitReactionLast
+                && owner->current_action < FighterCrouchingGuardFirst) {
                 position_x = static_cast<float>(
                     static_cast<double>(57 * static_cast<signed char>(facing))
                     + owner->position_x);
@@ -2031,8 +2031,8 @@ aya900_advance:
                 position_y = static_cast<float>(
                     static_cast<double>(owner->position_y) + 100.0);
             }
-            if (owner->current_action < 150
-                || owner->current_action > 158) {
+            if (owner->current_action < FighterStandingGuardFirst
+                || owner->current_action > FighterAirGuard) {
                 next_sequence_block();
                 owner_character->work_flag_1 = 0;
             }

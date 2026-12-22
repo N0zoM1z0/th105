@@ -92,10 +92,10 @@ extern int g_battle_difficulty;
 void Aya::update_action()
 {
 default_center_x=0;default_center_y=101;
-if(current_action>149&&current_action<159&&!work_flag_1){
+if(current_action > FighterHitReactionLast&&current_action < FighterAirGuard + 1&&!work_flag_1){
  work_flag_1=1;
- if(current_action>149&&current_action<154)spawn_owned_object_via_manager(998,57*facing+position_x,position_y+94.0,facing,1,0,0);
- if(current_action>153&&current_action<158)spawn_owned_object_via_manager(998,57*facing+position_x,position_y+60.0,facing,1,0,0);
+ if(current_action > FighterHitReactionLast&&current_action < FighterCrouchingGuardFirst)spawn_owned_object_via_manager(998,57*facing+position_x,position_y+94.0,facing,1,0,0);
+ if(current_action>FighterCrouchingGuardFirst - 1&&current_action < FighterAirGuard)spawn_owned_object_via_manager(998,57*facing+position_x,position_y+60.0,facing,1,0,0);
  if(current_action==158)spawn_owned_object_via_manager(998,57*facing+position_x,position_y+100.0,facing,1,0,0);
 }
 if(attack_state.hit_stop||attack_state.opponent->time_stop)return;

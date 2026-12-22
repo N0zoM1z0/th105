@@ -329,7 +329,7 @@ void SakuyaObject::update_action()
   return;
  case 804: {
   if (attack_state.collision_result == th105::CollisionClashOverpowered ||
-      (owner_character->current_action > 49 && owner_character->current_action < 150 &&
+      (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst &&
        sequence_index == 0)) {
    --active;
    return;
@@ -402,7 +402,7 @@ void SakuyaObject::update_action()
  }
  case 805: {
   if (attack_state.collision_result == th105::CollisionClashOverpowered ||
-      (owner_character->current_action > 49 && owner_character->current_action < 150 &&
+      (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst &&
        frame_index < 2)) {
    --active;
    return;
@@ -477,7 +477,7 @@ void SakuyaObject::update_action()
  }
  case 810:
   if(sequence_index<=1) {
-      if (owner_character->current_action < 500 || owner_character->current_action > 503 ||
+      if (owner_character->current_action < FighterSkillActionFirst || owner_character->current_action > 503 ||
           sequence_index > 2) {
           if (color_alpha > 20)
               color_alpha -= 20;
@@ -490,7 +490,7 @@ void SakuyaObject::update_action()
    rotation_z+=10.0;
   }
   if(sequence_index==2){rotation_z-=40.0;work_float_0+=15.0;if(work_float_0>spawn_params[1])work_float_0=spawn_params[1];
-      if (owner_character->current_action < 500 || owner_character->current_action > 503 ||
+      if (owner_character->current_action < FighterSkillActionFirst || owner_character->current_action > 503 ||
           owner_character->sequence_index > 2) {
           advance_orbit();
           if (color_alpha <= 20)
@@ -501,7 +501,7 @@ void SakuyaObject::update_action()
       }
   }
   if(sequence_index==3){rotation_z-=20.0;work_float_0+=15.0;if(work_float_0>spawn_params[1])work_float_0=spawn_params[1];
-      if (owner_character->current_action < 500 || owner_character->current_action > 503 ||
+      if (owner_character->current_action < FighterSkillActionFirst || owner_character->current_action > 503 ||
           owner_character->sequence_index > 2) {
           advance_orbit();
           if (color_alpha <= 20)
@@ -1073,7 +1073,7 @@ void SakuyaObject::update_action()
  case 852:
   if(sequence_index==0){scale_x+=D(0.1f);scale_y+=D(0.02f);}
   if (sequence_index == 1 &&
-      ((owner_character->current_action > 49 && owner_character->current_action < 150) ||
+      ((owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) ||
        owner_character->current_action != 602 || sequence_time >= 15))
       RETIRE();
   STEP();FRAME_EXIT();
@@ -1181,7 +1181,7 @@ void SakuyaObject::update_action()
   if(sequence_index==0){scale_x+=0.5;scale_y+=D(0.02f);}
   if(sequence_index==1){scale_x+=0.5;scale_y*=D(0.98f);spawn_params[1]+=1.0;MOVE();if(sequence_time>=120 || scale_y<=D(0.1f))RETIRE();}
   if (sequence_index == 2 &&
-      ((owner_character->current_action > 49 && owner_character->current_action < 150) ||
+      ((owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) ||
        owner_character->current_action != 605 || sequence_time >= 40))
       RETIRE();
   STEP();
@@ -1825,11 +1825,11 @@ void SakuyaObject::update_action()
  case 980:update_ping_pong_motion_and_periodic_spawn();FRAME_EXIT();
  case 998:
      if (sequence_index == 0) {
-         if (owner_character->current_action > 153 && owner_character->current_action < 158) {
+         if (owner_character->current_action > FighterCrouchingGuardFirst - 1 && owner_character->current_action < FighterAirGuard) {
              position_x = facing * 57 + owner_character->position_x;
              position_y = owner_character->position_y + 60.0;
          }
-         if (owner_character->current_action > 149 && owner_character->current_action < 154) {
+         if (owner_character->current_action > FighterHitReactionLast && owner_character->current_action < FighterCrouchingGuardFirst) {
              position_x = facing * 57 + owner_character->position_x;
              position_y = owner_character->position_y + 94.0;
          }
@@ -1837,7 +1837,7 @@ void SakuyaObject::update_action()
              position_x = facing * 57 + owner_character->position_x;
              position_y = owner_character->position_y + 100.0;
          }
-         if (owner_character->current_action < 150 || owner_character->current_action > 158) {
+         if (owner_character->current_action < FighterStandingGuardFirst || owner_character->current_action > FighterAirGuard) {
              next_sequence_block();
              owner_character->work_flag_1 = 0;
          }

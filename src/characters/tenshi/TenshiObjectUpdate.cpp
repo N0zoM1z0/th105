@@ -3049,11 +3049,11 @@ void TenshiObject::update_action()
         return;
     case 998:
         if (sequence_index == 0) {
-            if (owner_character->current_action > 153 && owner_character->current_action < 158) {
+            if (owner_character->current_action > FighterCrouchingGuardFirst - 1 && owner_character->current_action < FighterAirGuard) {
                 position_x = static_cast<float>(facing*57)+owner_character->position_x;
                 position_y = owner_character->position_y+60.0;
             }
-            if (owner_character->current_action > 149 && owner_character->current_action < 154) {
+            if (owner_character->current_action > FighterHitReactionLast && owner_character->current_action < FighterCrouchingGuardFirst) {
                 position_x = static_cast<float>(facing*57)+owner_character->position_x;
                 position_y = owner_character->position_y+94.0;
             }
@@ -3061,7 +3061,7 @@ void TenshiObject::update_action()
                 position_x = static_cast<float>(facing*57)+owner_character->position_x;
                 position_y = owner_character->position_y+100.0;
             }
-            if (owner_character->current_action < 150 || owner_character->current_action > 158) {
+            if (owner_character->current_action < FighterStandingGuardFirst || owner_character->current_action > FighterAirGuard) {
                 next_sequence_block();
                 owner_character->work_flag_1 = 0;
             }

@@ -1485,8 +1485,8 @@ void RemiliaObject::update_action() {
 
     case 998:
         if (sequence_index == 0) {
-            if (owner_character->current_action > 153 && owner_character->current_action < 158) position_relative_to_owner_offsets(55, 55);
-            if (owner_character->current_action > 149 && owner_character->current_action < 154) position_relative_to_owner_offsets(35, 95);
+            if (owner_character->current_action > FighterCrouchingGuardFirst - 1 && owner_character->current_action < FighterAirGuard) position_relative_to_owner_offsets(55, 55);
+            if (owner_character->current_action > FighterHitReactionLast && owner_character->current_action < FighterCrouchingGuardFirst) position_relative_to_owner_offsets(35, 95);
             if (owner_character->current_action == 158) position_relative_to_owner_offsets(85, 90);
         }
         if (advance_frame_and_dispatch()) {

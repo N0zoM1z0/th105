@@ -26,14 +26,14 @@ void Youmu::update_control_mode()
     input_ab = 0;
     input_bc = 0;
 
-    if (current_action > 49 && current_action < 150) {
+    if (current_action > FighterLastBeforeHitReaction && current_action < FighterStandingGuardFirst) {
         control_step = 0;
         control_phase = 0;
         cpu_input_plan = CPU_PLAN_UNSELECTED;
         control_delay = 0;
         cpu_combo_roll = 0;
     }
-    if (current_action <= 199) {
+    if (current_action <= FighterGuardOrRecoveryEnd - 1) {
         control_step = 0;
         cpu_combo_roll = 0;
     }

@@ -4306,14 +4306,14 @@ advance_and_retire_on_completion:
         if (sequence_index == 0) {
             // The owner is reread after the virtual sequence operation below.
             const Reimu *const owner = owner_character;
-            if (owner->current_action > 153 &&
-                    owner->current_action < 158) {
+            if (owner->current_action > FighterCrouchingGuardFirst - 1 &&
+                    owner->current_action < FighterAirGuard) {
                 position_x = static_cast<float>(facing * 57 +
                     owner->position_x);
                 position_y = static_cast<float>(owner->position_y + 60.0);
             }
-            if (owner->current_action > 149 &&
-                    owner->current_action < 154) {
+            if (owner->current_action > FighterHitReactionLast &&
+                    owner->current_action < FighterCrouchingGuardFirst) {
                 position_x = static_cast<float>(facing * 57 +
                     owner->position_x);
                 position_y = static_cast<float>(owner->position_y + 94.0);
@@ -4323,8 +4323,8 @@ advance_and_retire_on_completion:
                     owner->position_x);
                 position_y = static_cast<float>(owner->position_y + 100.0);
             }
-            if (owner->current_action < 150 ||
-                    owner->current_action > 158) {
+            if (owner->current_action < FighterStandingGuardFirst ||
+                    owner->current_action > FighterAirGuard) {
                 next_sequence_block();
                 owner_character->work_flag_1 = 0;
             }

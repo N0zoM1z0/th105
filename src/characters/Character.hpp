@@ -243,6 +243,16 @@ int __cdecl selector_random_roll(int limit);
 int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object);
 enum FighterReactionActionRange {
     FighterHitReactionFirst = 50,
+    // The resolver adds the attacker's prepared PAT offset (0-3) to these
+    // grounded bases; a frame's ground override replaces the result.
+    FighterStandingHitFirst = 50,
+    FighterAlternateStandingHitFirst = 56,
+    FighterCrouchingHitFirst = 62,
+    FighterAirHit = 70,
+    // Also set when a reacting fighter leaves the stage surface.
+    FighterAirHitLaunched = 71,
+    FighterLastBeforeHitReaction = FighterHitReactionFirst - 1,
+    FighterHitReactionLast = 149,
     FighterGroundGuardCrush = 143,
     FighterAirGuardCrush = 145,
     FighterStandingGuardFirst = 150,
@@ -255,6 +265,16 @@ enum FighterReactionActionRange {
     FighterGuardOrRecoveryEnd = 200,
     FighterAirRecoverForward = 180,
     FighterAirRecoverBackward = 181,
+};
+
+// Attack, skill and spell card actions follow the guard and recovery range.
+enum FighterAttackActionRange {
+    // From here on, a cancel needs an attack that connected.
+    FighterHitCancelOnlyFirst = 300,
+    FighterSkillActionFirst = 500,
+    FighterSkillActionLast = 599,
+    FighterSpellActionFirst = 600,
+    FighterSpellActionLast = 689,
 };
 
 bool __fastcall is_in_basic_movement_range(Character *fighter);

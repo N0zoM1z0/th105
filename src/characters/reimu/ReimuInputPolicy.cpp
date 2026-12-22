@@ -10,10 +10,10 @@ using namespace th105;
 namespace th105 {
 #define SURFACE (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) != 0)
 #define PERMITTED                                                                            \
-    ((current_action > 299 && static_cast<int>(attack_state.collision_result) != 0 &&        \
+    ((current_action > FighterHitCancelOnlyFirst - 1 && static_cast<int>(attack_state.collision_result) != 0 &&        \
       static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact) || \
-     current_action < 300)
-#define SKILL_CANCEL_AVAILABLE(cancel_blocked) (current_action >= 500 && current_action <= 599 && (cancel_blocked) == 0)
+     current_action < FighterHitCancelOnlyFirst)
+#define SKILL_CANCEL_AVAILABLE(cancel_blocked) (current_action >= FighterSkillActionFirst && current_action <= FighterSkillActionLast && (cancel_blocked) == 0)
 #define SKILL_ALLOWED(key, cancel_blocked) (window <= lookup_command_gate_value(key) || SKILL_CANCEL_AVAILABLE(cancel_blocked))
 #define INPUT_SNAPSHOT (previous_input)
 #define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
@@ -36,7 +36,7 @@ void Reimu::dispatch_input()
     unsigned const flags = attack_state.collision_frame->state_flags;
     unsigned const allow_attack_input = flags & PatAllowFighterAttackInput;
     unsigned const movement_override = flags & PatFighterMovementInputOverride;
-    if (static_cast<int>(input_ab) == 1 && current_action <= 599) {
+    if (static_cast<int>(input_ab) == 1 && current_action <= FighterSkillActionLast) {
         input_ab = 4;
         rotate_front_spell_sequence_entry_to_back();
         return;
@@ -177,7 +177,7 @@ void Reimu::dispatch_input()
                 if (UP && window <= lookup_command_gate_value(303)) ACTION(303);
                 if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(302)) ACTION(302);
             }
-            if (current_action > 299 && static_cast<int>(attack_state.collision_result) != 0 &&
+            if (current_action > FighterHitCancelOnlyFirst - 1 && static_cast<int>(attack_state.collision_result) != 0 &&
                 static_cast<int>(attack_state.collision_result) !=
                     th105::CollisionReversalContact) {
                 if (current_action == 321) ACTION(322);

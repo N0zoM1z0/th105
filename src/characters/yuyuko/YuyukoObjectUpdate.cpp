@@ -386,7 +386,7 @@ void YuyukoObject::update_action()
             }
             break;
         case 12:
-            if (owner_character->current_action > 49 && owner_character->current_action < 150) {
+            if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
                 for (int count = 0; count < 4; ++count) {
                     emit_effect(201, position_x, position_y, static_cast<unsigned char>(facing), 1);
                 }
@@ -420,8 +420,8 @@ void YuyukoObject::update_action()
             velocity_y -= D(0.1f);
             break;
         case 14:
-            if (work_short_0 == 0 && ((owner_character->current_action >= 50 &&
-                                       owner_character->current_action <= 149) ||
+            if (work_short_0 == 0 && ((owner_character->current_action >= FighterHitReactionFirst &&
+                                       owner_character->current_action <= FighterHitReactionLast) ||
                                       work_short_1 >= work_short_4))
                 work_short_0 = 1;
             if (work_short_0 >= 1) {
@@ -513,7 +513,7 @@ void YuyukoObject::update_action()
     case 815:
         attack_state.skill_index = 1;
         if (sequence_index == 0) {
-            if (owner_character->current_action > 49 && owner_character->current_action < 150) {
+            if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
                 retire();
                 return;
             }
@@ -559,7 +559,7 @@ void YuyukoObject::update_action()
         }
         if (sequence_index == 1) {
             if (frame_index <= 1) {
-                    if (owner_character->current_action > 49 && owner_character->current_action < 150) {
+                    if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
                     float n = 0;
                     do {
                         emit_effect(201,
@@ -814,7 +814,7 @@ void YuyukoObject::update_action()
             }
         }
         if (sequence_index == 1) {
-            if (owner_character->current_action > 49 && owner_character->current_action < 150) {
+            if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
                 for (int count = 0; count < 4; ++count) {
                     emit_effect(201, position_x, position_y, static_cast<unsigned char>(facing), 1);
                 }
@@ -888,7 +888,7 @@ void YuyukoObject::update_action()
             }
         }
         if (sequence_index == 5) {
-            if (owner_character->current_action > 49 && owner_character->current_action < 150) {
+            if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
                 for (int count = 0; count < 4; ++count) {
                     emit_effect(201, position_x, position_y, static_cast<unsigned char>(facing), 1);
                 }
@@ -1481,8 +1481,8 @@ void YuyukoObject::update_action()
                 else color_alpha = 255;
                 if (attack_state.opponent->attack_state.health <= 1 ||
                     emit_repeated_effects_for_owner_state(0, 0, 0) || sequence_time >= 300 ||
-                    (owner_character->current_action >= 600 &&
-                     owner_character->current_action <= 689 &&
+                    (owner_character->current_action >= FighterSpellActionFirst &&
+                     owner_character->current_action <= FighterSpellActionLast &&
                      owner_character->sequence_index == 0 && owner_character->frame_index == 0))
                     work_short_0 = 1;
                 if (sequence_time%15 == 0) {
@@ -2422,11 +2422,11 @@ void YuyukoObject::update_action()
     case 998:
         rotation_z += 5.0;
         if (sequence_index == 0) {
-            if (owner_character->current_action > 153 && owner_character->current_action < 158) {
+            if (owner_character->current_action > FighterCrouchingGuardFirst - 1 && owner_character->current_action < FighterAirGuard) {
                 position_x = facing*57+owner_character->position_x;
                 position_y = owner_character->position_y+60.0;
             }
-            if (owner_character->current_action > 149 && owner_character->current_action < 154) {
+            if (owner_character->current_action > FighterHitReactionLast && owner_character->current_action < FighterCrouchingGuardFirst) {
                 position_x = facing*57+owner_character->position_x;
                 position_y = owner_character->position_y+94.0;
             }
@@ -2434,7 +2434,7 @@ void YuyukoObject::update_action()
                 position_x = facing*57+owner_character->position_x;
                 position_y = owner_character->position_y+100.0;
             }
-            if (owner_character->current_action < 150 || owner_character->current_action > 158) {
+            if (owner_character->current_action < FighterStandingGuardFirst || owner_character->current_action > FighterAirGuard) {
                 next_sequence_block();
                 owner_character->work_flag_1 = 0;
             }
