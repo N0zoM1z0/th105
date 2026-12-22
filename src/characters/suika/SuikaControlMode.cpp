@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "SuikaControlMode.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include <deque>
@@ -13,7 +14,7 @@ namespace th105 {
 static __forceinline void publish_launch_motion(Suika &fighter, short phase)
 {
     fighter.policy_scale = 0.5f;
-    fighter.set_action(701);
+    fighter.set_action(FighterStoryJump);
     fighter.control_phase = phase;
 }
 

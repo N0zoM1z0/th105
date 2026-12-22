@@ -130,7 +130,7 @@ unsigned char Iku::handle_character_event(int event_code)
         color_blue = 32;
         work_float_1 = 100.0f;
         work_short_0 = 0;
-        set_action(780);
+        set_action(IkuStorySpiralDescent);
         return false;
     case 131:
         work_short_0 = 1;

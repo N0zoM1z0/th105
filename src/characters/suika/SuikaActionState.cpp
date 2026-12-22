@@ -465,7 +465,7 @@ case FighterGroundDashBack:
             dash_dust(true);
         ++work_short_0;
         if ((input_horizontal * facing >= 0 && work_short_0 >= 10) || work_short_0 > 60) {
-            set_action(205);
+            set_action(SuikaDashSlide);
             return;
         }
     }
@@ -515,7 +515,7 @@ case FighterGroundDashForwardBrake:
         carry_dash_momentum = 0;
     }
     return;
-case 205:
+case SuikaDashSlide:
     resolve_stage_surface_landing_transition();
     velocity_x = static_cast<float>(velocity_x + 0.5);
     if (velocity_x > 0.0f) {
@@ -791,7 +791,7 @@ case FighterGroundBorderEscapeBack:
             dash_dust(true);
         ++work_short_0;
         if ((input_horizontal * facing >= 0 && work_short_0 >= 10) || work_short_0 > 60) {
-            set_action(205);
+            set_action(SuikaDashSlide);
             return;
         }
     }
@@ -1052,7 +1052,7 @@ case FighterAttackAAAA:
     if(sequence_index==3)decelerate(static_cast<double>(0.8f),true);
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(entry(1)){dispatch_indexed_event_member(29);velocity_x=15.0f;velocity_y=6.0f;acceleration_y=0.9f;}return;
-case 330:
+case SuikaLeapAttack:
     if(frame_index>=7)velocity_y-=acceleration_y;else velocity_y=static_cast<float>(velocity_y-0.5);
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         set_action(FighterLand);
@@ -1062,7 +1062,7 @@ case 330:
         return;
     }
     if(advance_frame_and_dispatch())set_action(FighterFall);if(!frame_timer && frame_index==4)dispatch_indexed_event_member(28);return;
-case 331:
+case SuikaRollAttack:
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         set_action(FighterLand);
@@ -2292,7 +2292,7 @@ case SuikaSkillSoki + SkillStrong:
         dispatch_character_wave_handle(14);
     }
     return;
-case 599:
+case FighterSkillActionLast:
     if(work_short_0>0 && frame_index<7 && work_short_0<12){
         work_short_2=static_cast<short>(mt19937_next_u32()%35u);
         float p[3];
@@ -3726,9 +3726,17 @@ case SuikaMouMouMeiMuPattern:
         if(frame_index>=2){if(sequence_time%2==0)mist817();if(frame_index==3){if(color_alpha>=15)color_alpha-=15;else color_alpha=0;}}
     }return;
 case SuikaMillionOniPattern:
-    if(sequence_index==1){velocity_y-=acceleration_y;if(velocity_y<=0.0f){velocity_y=0.0f;acceleration_y=0.0f;set_action(751);return;}}
+    if (sequence_index == 1) {
+        velocity_y -= acceleration_y;
+        if (velocity_y <= 0.0f) {
+            velocity_y = 0.0f;
+            acceleration_y = 0.0f;
+            set_action(SuikaMillionOniFollowUp);
+            return;
+        }
+    }
     if(advance_frame_and_dispatch())set_action(FighterStoryIdle);if(entry(1)){velocity_x=0.0f;velocity_y=15.0f;acceleration_y=0.5f;}return;
-case 751:
+case SuikaMillionOniFollowUp:
     if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
     if(!sequence_index && !frame_timer && frame_index==2){float p[3];switch(g_battle_difficulty){
         case DifficultyLunatic:

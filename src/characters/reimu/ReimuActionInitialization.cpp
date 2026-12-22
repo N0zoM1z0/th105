@@ -246,7 +246,12 @@ void Reimu::finalize_action()
  case ReimuSkillShouchiShoutenkyaku:case ReimuSkillShouchiShoutenkyaku + SkillStrong:
   velocity_y=velocity_x=0;work_short_1=work_short_0=0;acceleration_y=0;carry_dash_momentum=0;attack_state.collision_result=0;
   orb_charge_locked=0;attack_state.skill_index=7;attack_state.remaining_hits=1;work_flag_0=1;return;
- case ReimuSpellMusouMyouju:case ReimuSpellMusouFuuin:case 602:case 604:case 605:case ReimuSpellHappouKibakujin:
+ case ReimuSpellMusouMyouju:
+ case ReimuSpellMusouFuuin:
+ case FighterSpellActionFirst + 2:
+ case FighterSpellActionFirst + 4:
+ case FighterSpellActionFirst + 5:
+ case ReimuSpellHappouKibakujin:
      work_short_1 = work_short_0 = 0;
      attack_state.collision_result = th105::CollisionHitConfirm;
      zero_velocity_acceleration();
@@ -268,7 +273,7 @@ void Reimu::finalize_action()
   dispatch_indexed_sequence_window(0,4,60);advance_secondary_event_effect_cycle();pending_time_stop=40;dispatch_indexed_event_member(23);
   emit_effect(115,static_cast<float>(facing*24+position_x),static_cast<float>(position_y+144.0),static_cast<unsigned char>(facing),1);
   orb_charge_locked=1;return;
- case 612:
+ case FighterSpellActionFirst + 12:
      zero_velocity_acceleration();
      attack_state.collision_result = 0;
      carry_dash_momentum = 0;
@@ -277,7 +282,7 @@ void Reimu::finalize_action()
      return;
  case ReimuSpellTenhaFuujinkyaku:
   velocity_y=velocity_x=0;work_short_0=0;attack_state.collision_result=0;acceleration_y=0;orb_charge_locked=0;return;
- case 616:
+ case FighterSpellActionFirst + 16:
      zero_velocity_acceleration();
      work_float_0 = 0;
      attack_state.collision_result = 0;
@@ -322,9 +327,9 @@ void Reimu::finalize_action()
  case ReimuYakuyokeKiganPatternA:
  case ReimuYakuyokeKiganPatternB:
  case ReimuOdoruOnmyouDamaPattern:
- case 721:
+ case ReimuOdoruOnmyouDamaPatternB:
  case CAST_STORY_BOUNDARY_PATTERN:
- case 731:
+ case ReimuNijuuDaiKekkaiPatternB:
  case ReimuShinreiHoujuPattern:
      zero_velocity_acceleration();
  case FighterStoryEntrance:work_short_0=0;return;

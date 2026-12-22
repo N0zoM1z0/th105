@@ -1960,7 +1960,7 @@ void Iku::update_action()
         }
     }
 
-    case 417: {
+    case IkuShot4C: {
         {
             if (sequence_index == 2) resolve_stage_surface_landing_transition();
             if (input_c == 0) work_flag_0 = 0;
@@ -2730,7 +2730,7 @@ void Iku::update_action()
         return;
     }
 
-    case 599: {
+    case FighterSkillActionLast: {
         if (work_short_0 > 0 && frame_index < 7 && work_short_0 < 12) {
             work_short_2 = static_cast<short>(mt19937_next_u32() % 35U);
             float payload[3];
@@ -3258,7 +3258,7 @@ void Iku::update_action()
         return;
     }
 
-    case 780: {
+    case IkuStorySpiralDescent: {
         if (sequence_index <= 3) {
             ++work_short_3;
             // The target multiplies by the double widening of 0.95f and

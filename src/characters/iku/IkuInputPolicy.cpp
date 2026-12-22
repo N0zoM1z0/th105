@@ -99,14 +99,18 @@ void Iku::dispatch_input()
                         START_SKILL(IkuSkillHagoromoWater, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(510, skill_cancel_blocked_0)) START_SKILL(510, skill_cancel_blocked_0);
+                    if (skill_levels[8] >= 1 &&
+                        SKILL_ALLOWED(FighterSkillActionFirst + 10, skill_cancel_blocked_0))
+                        START_SKILL(FighterSkillActionFirst + 10, skill_cancel_blocked_0);
                     if (skill_levels[4] >= 1 && SKILL_ALLOWED(IkuSkillRyuujinStrike + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(IkuSkillRyuujinStrike + SkillStrong, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(IkuSkillRyuugyoStrike + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(IkuSkillRyuugyoStrike + SkillStrong, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(510, skill_cancel_blocked_0)) START_SKILL(510, skill_cancel_blocked_0);
+                    if (skill_levels[8] >= 1 &&
+                        SKILL_ALLOWED(FighterSkillActionFirst + 10, skill_cancel_blocked_0))
+                        START_SKILL(FighterSkillActionFirst + 10, skill_cancel_blocked_0);
                     if (skill_levels[4] >= 1 && SKILL_ALLOWED(IkuSkillRyuujinStrike, skill_cancel_blocked_0))
                         START_SKILL(IkuSkillRyuujinStrike, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(IkuSkillRyuugyoStrike, skill_cancel_blocked_0))
@@ -256,7 +260,7 @@ void Iku::dispatch_input()
                 }
                 if (facing * input_horizontal < 0) {
                     if (spirit < 200) return;
-                    if (window <= lookup_command_gate_value(417)) ACTION(417);
+                    if (window <= lookup_command_gate_value(IkuShot4C)) ACTION(IkuShot4C);
                 } else {
                     if (spirit < 200) return;
                     if (window <= lookup_command_gate_value(FighterAirShot2C)) ACTION(FighterAirShot2C);

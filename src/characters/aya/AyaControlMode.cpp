@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "AyaControlMode.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include <deque>
@@ -105,7 +106,7 @@ void Aya::update_control_mode()
         if (current_action==FighterStoryIdle) set_action(FighterStand);
         update_cpu_action_policy(); return;
     case 16: case 17: case 18: case 19:
-        if (current_action!=750) secondary_command_flags=750;
+        if (current_action!=FighterStoryUnusedSpell5Pattern) secondary_command_flags=FighterStoryUnusedSpell5Pattern;
         return;
     }
 }

@@ -336,7 +336,7 @@ void Yuyuko::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 599:
+    case FighterSkillActionLast:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -356,8 +356,8 @@ void Yuyuko::finalize_action()
     case YuyukoSpellYomotsuHirasaka:
     case YuyukoSpellGensoukyouYomigaeri:
     case YuyukoSpellYuugaYuugatou:
-    case 610:
-    case 611:
+    case FighterSpellActionFirst + 10:
+    case FighterSpellActionFirst + 11:
         work_short_0 = 0;
         work_short_1 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
@@ -389,8 +389,8 @@ void Yuyuko::finalize_action()
         work_short_1 = 0;
         return;
 
-    case 612:
-    case 615:
+    case FighterSpellActionFirst + 12:
+    case FighterSpellActionFirst + 15:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -400,7 +400,7 @@ void Yuyuko::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 613:
+    case FighterSpellActionFirst + 13:
         attack_state.collision_result = 0;
         work_flag_0 = 1;
         return;

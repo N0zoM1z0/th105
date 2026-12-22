@@ -156,6 +156,12 @@ enum FighterCrushVariantAction {
     FighterStoryCardCrush = 149,
     FighterAirGuardShallow = 167
 };
+// Story controllers number spell patterns from 710 in steps of ten. Three
+// fighters also carry code for a fourth and fifth spell they do not have.
+enum FighterStoryUnusedPattern {
+    FighterStoryUnusedSpell4Pattern = 740,
+    FighterStoryUnusedSpell5Pattern = 750
+};
 // Scenario event 8 starts it together with object 999.
 enum FighterStoryEventAction {
     FighterStoryEvent8Action = 139

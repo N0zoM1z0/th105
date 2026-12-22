@@ -332,7 +332,7 @@ void Komachi::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 599:
+    case FighterSkillActionLast:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_1 = 0;
@@ -384,8 +384,8 @@ void Komachi::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case 612:
-    case 615:
+    case FighterSpellActionFirst + 12:
+    case FighterSpellActionFirst + 15:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -395,7 +395,7 @@ void Komachi::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 613:
+    case FighterSpellActionFirst + 13:
         attack_state.collision_result = 0;
         work_flag_0 = 1;
         return;

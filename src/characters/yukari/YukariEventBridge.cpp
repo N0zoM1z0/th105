@@ -133,12 +133,12 @@ unsigned char Yukari::handle_character_event(int event_code)
         acceleration_y = 0.30000001f;
         return false;
     case 155:
-        set_action(794);
+        set_action(YukariStoryEventVolley);
         return false;
     case 156:
-        if (current_action == 794 && sequence_index == 1)
+        if (current_action == YukariStoryEventVolley && sequence_index == 1)
             return false;
-        if (current_action != 794)
+        if (current_action != YukariStoryEventVolley)
             return false;
         break;
     }

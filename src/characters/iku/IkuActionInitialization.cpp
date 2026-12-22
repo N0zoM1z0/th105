@@ -188,7 +188,7 @@ void Iku::finalize_action()
         return;
 
     case FighterAirShot2C:
-    case 417:
+    case IkuShot4C:
         acceleration_y = 0;
         work_short_3 = 0;
         work_flag_0 = 1;
@@ -320,7 +320,7 @@ void Iku::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 599:
+    case FighterSkillActionLast:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_3 = 0;
@@ -352,7 +352,7 @@ void Iku::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case 605:
+    case FighterSpellActionFirst + 5:
         work_short_0 = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 6;
@@ -367,10 +367,10 @@ void Iku::finalize_action()
         work_short_0 = 0;
         return;
 
-    case 608:
+    case FighterSpellActionFirst + 8:
     case IkuSpellThunderThornfish:
     case IkuSpellRyuuguuMessengerSwarm:
-    case 611:
+    case FighterSpellActionFirst + 11:
     case IkuSpellRyuuguuMessengerSwarm + SpellAirborne:
         work_short_0 = 0;
         work_short_1 = 0;
@@ -378,8 +378,8 @@ void Iku::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case 612:
-    case 615:
+    case FighterSpellActionFirst + 12:
+    case FighterSpellActionFirst + 15:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_3 = 0;
@@ -389,7 +389,7 @@ void Iku::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 613:
+    case FighterSpellActionFirst + 13:
         attack_state.collision_result = 0;
         work_flag_0 = 1;
         return;
@@ -408,7 +408,7 @@ void Iku::finalize_action()
         work_short_0 = 0;
         return;
 
-    case 780:
+    case IkuStorySpiralDescent:
         zero_velocity_acceleration();
         return;
 

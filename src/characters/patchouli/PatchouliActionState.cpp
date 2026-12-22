@@ -1721,7 +1721,7 @@ case PatchouliSkillAutumnBlade + SkillAirborneStrong:
         if(!frame_timer && frame_index==9)acceleration_y=0.5f;
     }
     return;
-case 570:
+case FighterSkillSlot4First + 10:
     resolve_stage_surface_landing_transition();attack_state.skill_index=13;if(!input_b)work_flag_0=0;
     if(!sequence_index && work_short_0>0) {
         if(work_short_0%4==1 && work_short_0<35) {
@@ -1752,7 +1752,7 @@ case 570:
         dispatch_character_wave_handle(8);
     }
     return;
-case 571:
+case FighterSkillSlot4First + 11:
     resolve_stage_surface_landing_transition();attack_state.skill_index=13;if(!input_c)work_flag_0=0;
     if(!sequence_index && work_short_0>0) {
         if(work_short_0%4==1 && work_short_0<35) {
@@ -1861,7 +1861,7 @@ case PatchouliSkillEmeraldCity + SkillStrong:
         consume_spirit(200,60);charge_card_gauge(50);attack_state.collision_result=th105::CollisionHitConfirm;
     }
     return;
-case 599:
+case FighterSkillActionLast:
     if(work_short_0>0 && frame_index<7 && work_short_0<12) {
         work_short_2=static_cast<short>(mt19937_next_u32()%35u);
         float p[3];p[0]=static_cast<float>(-20-work_short_2);

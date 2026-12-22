@@ -98,4 +98,20 @@ enum SuikaObjectAction {
     SuikaStoryObjectMouMouMeiMu = 930
 };
 
+// Reached from another move or a special input; no card table names them.
+enum SuikaFollowUpAction {
+    SuikaDashSlide = 205
+};
+
+// Attacks with animations that no input or story code selects.
+enum SuikaUnselectedAction {
+    SuikaLeapAttack = 330,
+    SuikaRollAttack = 331
+};
+
+// Later stages, unselected alternates and event actions of the story patterns.
+enum SuikaStoryStageAction {
+    SuikaMillionOniFollowUp = 751
+};
+
 } // namespace th105

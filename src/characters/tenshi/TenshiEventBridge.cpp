@@ -135,13 +135,13 @@ unsigned char Tenshi::handle_character_event(int event_code)
         g_battle_camera.snap_to_target();
         return --work_short_0 > 0;
     case 132:
-        set_action(788);
+        set_action(TenshiStoryCameraRise);
         return false;
     case 133:
         publish_battle_layout_scalar(6.0f);
         return false;
     case 134:
-        set_action(780);
+        set_action(TenshiStoryCrashLanding);
         position_x = 800.0f;
         position_y = 100.0f;
         g_battle_camera.force_center_x(1, 640.0f);
@@ -149,10 +149,10 @@ unsigned char Tenshi::handle_character_event(int event_code)
         publish_battle_layout_scalar(25.0f);
         return false;
     case 135:
-        set_action(781);
+        set_action(TenshiStoryQuakeStrike);
         return false;
     case 137:
-        set_action(782);
+        set_action(TenshiStoryHeldQuakeStrike);
         return false;
     case 139:
         story_effect_resume_requested = 1;

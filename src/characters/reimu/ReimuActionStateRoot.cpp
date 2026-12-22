@@ -5206,7 +5206,7 @@ reimu_action416_gravity:
         }
         return;
     }
-        case 602: {
+        case FighterSpellActionFirst + 2: {
         resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
         const int limit = 45;
@@ -5242,7 +5242,7 @@ reimu_action416_gravity:
         }
         return;
     }
-        case 604:
+        case FighterSpellActionFirst + 4:
         resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
         if ((sequence_index == 1 && sequence_time > (30))
@@ -5272,7 +5272,7 @@ reimu_action416_gravity:
         return;
 
 // Middle high-table families; no separate callable boundary.
-        case 605:
+        case FighterSpellActionFirst + 5:
         resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
         if ((sequence_index == 1 && sequence_time > (30))) {
@@ -5436,7 +5436,7 @@ reimu_action416_gravity:
             dispatch_character_wave_handle(13);
         }
         return;
-        case 612: {
+        case FighterSpellActionFirst + 12: {
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 1) {
                 center_x = 0.0f;
@@ -5595,7 +5595,7 @@ reimu_action416_gravity:
                 acceleration_y = 0.5f;
         }
         return;
-        case 616: {
+        case FighterSpellActionFirst + 16: {
         if (sequence_index == 8)
             resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);

@@ -111,7 +111,7 @@ void Youmu::update_action()
             phantom_mimic_ticks = 0;
         if (current_action >= FighterSpellActionFirst)
         {
-            if (current_action <= 699)
+            if (current_action <= FighterStoryIdle - 1)
             {
                 if (current_action == YoumuSpellYuumeiNoKurin || current_action == YoumuSpellYuumeiGumonji)
                 {
@@ -1525,7 +1525,7 @@ void Youmu::update_action()
             return;
         }
         return;
-    case 311:
+    case YoumuAttackFar2A:
         resolve_stage_surface_landing_transition();
         if ( (unsigned char)try_directional_high_jump(0) )
             return;
@@ -1614,7 +1614,7 @@ void Youmu::update_action()
             }
         }
         return;
-    case 323:
+    case YoumuAttackAAAAA:
         resolve_stage_surface_landing_transition();
         if ( (unsigned char)try_directional_high_jump(1) )
             return;
@@ -2092,8 +2092,8 @@ void Youmu::update_action()
         consume_spirit(200, 120);
         charge_card_gauge(50);
         return;
-    case 510:
-    case 511:
+    case FighterSkillActionFirst + 10:
+    case FighterSkillActionFirst + 11:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 8;
         if ( sequence_index == 1 || sequence_index == 2 )

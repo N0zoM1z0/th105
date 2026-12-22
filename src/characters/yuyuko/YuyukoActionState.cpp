@@ -2207,7 +2207,7 @@ case YuyukoSkillSakasaByoubu + SkillAirborne:
         if(!frame_timer && frame_index==6)petal826(-110,160.0);
     }
     if(sequence_index==1 && sequence_time>=50)set_action(FighterFall);return;
-case 599:
+case FighterSkillActionLast:
     if(work_short_0>0 && frame_index<7 && work_short_0<12) {
         work_short_2=static_cast<short>(mt19937_next_u32()%35u);
         float p[3]={static_cast<float>(-20-work_short_2),static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10)),0.0f};

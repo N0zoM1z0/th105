@@ -94,4 +94,9 @@ enum UdongeObjectAction {
     UdongeStoryObjectParallelCross = 920
 };
 
+// Reached from another move or a special input; no card table names them.
+enum UdongeFollowUpAction {
+    UdongeAirAttackLanding = 11
+};
+
 } // namespace th105

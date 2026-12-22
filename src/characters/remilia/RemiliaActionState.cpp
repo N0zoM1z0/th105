@@ -1356,7 +1356,7 @@ case FighterAttackAAAA:
             decelerate(2.0, false);
     }
     return;
-case 325:
+case RemiliaAirAttackAA:
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         set_action(FighterLand);
@@ -1944,7 +1944,7 @@ case RemiliaSkillDemonLordArrow + 4:{
 case RemiliaSkillSealingFear:diving826(20.0f);return;
 case RemiliaSkillSealingFear + SkillStrong:diving826(40.0f);return;
 
-case 599:
+case FighterSkillActionLast:
     if(work_short_0>0 && frame_index<7 && work_short_0<12){
         work_short_2=static_cast<short>(mt19937_next_u32()%35u);
         float p[3]={static_cast<float>(-20-work_short_2),static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10)),0.0f};
@@ -2347,7 +2347,7 @@ case RemiliaMiserableFatePattern:{
         aim_unbounded();
     return;
 }
-case 711:
+case RemiliaMiserableFatePatternB:
     if(sequence_index==5)resolve_stage_surface_landing_transition();
     if(sequence_index==2 && sequence_time>60){next_sequence_block();acceleration_y=0.4f;return;}
     if (sequence_index >= 3 && sequence_index <= 4) {
@@ -2656,7 +2656,7 @@ case RemiliaRemiliaStalkerPattern:
         }
     }
     if(sequence_index==1 && velocity_y<4.0f)next_sequence_block();
-    if(advance_frame_and_dispatch()){set_action(741);facing=-1;}
+    if(advance_frame_and_dispatch()){set_action(RemiliaRemiliaStalkerFollowUp);facing=-1;}
     if (entry(1)) {
         velocity_x = static_cast<float>((640.0 - position_x) / 30.0 * facing);
         velocity_y = 15.0f;
@@ -2666,7 +2666,7 @@ case RemiliaRemiliaStalkerPattern:
         spell_finish();
     }
     return;
-case 741:
+case RemiliaRemiliaStalkerFollowUp:
     if (sequence_index >= 1 && sequence_index <= 3) {
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -2774,7 +2774,7 @@ case 741:
         }
     }
     if (advance_frame_and_dispatch()) {
-        set_action(741);
+        set_action(RemiliaRemiliaStalkerFollowUp);
         face_opponent_and_flip_horizontal_velocity();
     }
     if (entry(1)) {

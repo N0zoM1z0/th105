@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "YuyukoControlMode.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include <deque>

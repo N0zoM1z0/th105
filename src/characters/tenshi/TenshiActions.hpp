@@ -86,4 +86,15 @@ enum TenshiObjectAction {
     TenshiStoryObjectEarthCalmingStone = 920
 };
 
+// Later stages, unselected alternates and event actions of the story patterns.
+enum TenshiStoryStageAction {
+    TenshiEarthCalmingStoneAlternatePattern = 730,
+    TenshiWorldOverlookFollowUp = 741,
+    TenshiScarletWeatherRhapsodyTerrainStage = 750,
+    TenshiStoryCrashLanding = 780,
+    TenshiStoryQuakeStrike = 781,
+    TenshiStoryHeldQuakeStrike = 782,
+    TenshiStoryCameraRise = 788
+};
+
 } // namespace th105

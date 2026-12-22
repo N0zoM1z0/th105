@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/collision/Collision.hpp"
 #include "battle/spell/SpellRuntime.hpp"

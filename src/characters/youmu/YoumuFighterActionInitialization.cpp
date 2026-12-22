@@ -40,10 +40,10 @@ void Youmu::finalize_action()
     case FighterAttackA:
     case FighterAttackFarA:
     case FighterAttack2A:
-    case 311:
+    case YoumuAttackFar2A:
     case FighterAttackAAA:
     case FighterAttackAAAA:
-    case 323:
+    case YoumuAttackAAAAA:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
@@ -183,8 +183,8 @@ void Youmu::finalize_action()
 
     case YoumuSkillKekkaFuzaZan:
     case YoumuSkillKekkaFuzaZan + SkillStrong:
-    case 510:
-    case 511:
+    case FighterSkillActionFirst + 10:
+    case FighterSkillActionFirst + 11:
     case YoumuSkillYorimashiNoBaku:
     case YoumuSkillYorimashiNoBaku + SkillStrong:
     case YoumuSkillAshikiTama:

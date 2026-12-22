@@ -100,4 +100,22 @@ enum MarisaObjectAction {
     MarisaStoryObjectFruitfulMasterSparkChild = 921
 };
 
+// Reached from another move or a special input; no card table names them.
+enum MarisaFollowUpAction {
+    MarisaOrbiterShotB = 420,
+    MarisaOrbiterShot2B = 421,
+    MarisaOrbiterAirShotB = 422,
+    MarisaOrbiterShotC = 430,
+    MarisaOrbiterShot2C = 431,
+    MarisaOrbiterAirShotC = 432
+};
+
+// Later stages, unselected alternates and event actions of the story patterns.
+enum MarisaStoryStageAction {
+    MarisaOrrerysUniversePatternB = 721,
+    MarisaOrrerysUniversePatternC = 722,
+    MarisaFruitfulMasterSparkFollowUpA = 731,
+    MarisaFruitfulMasterSparkFollowUpB = 733
+};
+
 } // namespace th105

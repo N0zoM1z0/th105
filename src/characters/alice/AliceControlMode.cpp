@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "AliceControlMode.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include <deque>
@@ -142,7 +143,7 @@ void Alice::update_control_mode()
         return;
     case 12: case 13: case 14: case 15:
         if (control_phase==0 && READY) { set_action(FighterStorySpellDeclare); control_phase=1; return; }
-        if (control_phase==1 && READY) { control_phase=2; set_action(740); return; }
+        if (control_phase==1 && READY) { control_phase=2; set_action(FighterStoryUnusedSpell4Pattern); return; }
         return;
     case StoryNoSpellFirst + DifficultyEasy: case StoryNoSpellFirst + DifficultyNormal:
     case StoryNoSpellFirst + DifficultyHard: case StoryNoSpellFirst + DifficultyLunatic:
@@ -151,7 +152,7 @@ void Alice::update_control_mode()
         if (current_action==FighterStoryIdle) set_action(FighterStand);
         update_cpu_action_policy(); return;
     case 16: case 17: case 18: case 19:
-        if (current_action!=750) secondary_command_flags=750;
+        if (current_action!=FighterStoryUnusedSpell5Pattern) secondary_command_flags=FighterStoryUnusedSpell5Pattern;
         return;
     }
 }

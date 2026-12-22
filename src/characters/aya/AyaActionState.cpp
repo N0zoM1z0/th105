@@ -1882,7 +1882,7 @@ case AyaSkillReppuusen + SkillAirborneStrong:{
  }return;
 }
 
-case 510: {
+case FighterSkillActionFirst + 10: {
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 0;
     ADVANCE_TO(0);
@@ -3138,7 +3138,7 @@ case AyaSpellTenguMacroburst:{
  return;
 }
 
-case 604: {
+case FighterSpellActionFirst + 4: {
     resolve_stage_surface_landing_transition();
     ADVANCE_TO(0);
     if (ENTRY(1)) {
@@ -4056,7 +4056,7 @@ case FighterStorySpellDeclare: {
     return;
 }
 
-case 791: {
+case AyaStoryDownburst: {
     advance_frame_and_dispatch();
     if (FRAME(0, 5))
         spawn_owned_object_via_manager(990, position_x, position_y, facing, 1, 0, 0);

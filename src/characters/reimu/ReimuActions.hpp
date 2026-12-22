@@ -100,4 +100,10 @@ enum ReimuObjectAction {
     ReimuStoryObjectKyoukaiMikoD = 908
 };
 
+// Later stages, unselected alternates and event actions of the story patterns.
+enum ReimuStoryStageAction {
+    ReimuOdoruOnmyouDamaPatternB = 721,
+    ReimuNijuuDaiKekkaiPatternB = 731
+};
+
 } // namespace th105

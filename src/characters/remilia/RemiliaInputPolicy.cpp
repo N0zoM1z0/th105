@@ -109,7 +109,9 @@ void Remilia::dispatch_input()
                         START_SKILL(RemiliaSkillDemonLordCradle, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(511, skill_cancel_blocked_0)) START_SKILL_RESET(511, skill_cancel_blocked_0);
+                    if (skill_levels[8] >= 1 &&
+                        SKILL_ALLOWED(FighterSkillActionFirst + 11, skill_cancel_blocked_0))
+                        START_SKILL_RESET(FighterSkillActionFirst + 11, skill_cancel_blocked_0);
                     if (skill_levels[4] >= 1 &&
                         SKILL_ALLOWED(RemiliaSkillVampireClaw, skill_cancel_blocked_0))
                         START_SKILL_RESET(505, skill_cancel_blocked_0);
@@ -117,7 +119,9 @@ void Remilia::dispatch_input()
                         START_SKILL(RemiliaSkillDemonLordWalk + SkillStrong, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(510, skill_cancel_blocked_0)) START_SKILL_RESET(510, skill_cancel_blocked_0);
+                    if (skill_levels[8] >= 1 &&
+                        SKILL_ALLOWED(FighterSkillActionFirst + 10, skill_cancel_blocked_0))
+                        START_SKILL_RESET(FighterSkillActionFirst + 10, skill_cancel_blocked_0);
                     if (skill_levels[4] >= 1 &&
                         SKILL_ALLOWED(RemiliaSkillVampireClaw, skill_cancel_blocked_0))
                         START_SKILL_RESET(505, skill_cancel_blocked_0);
@@ -208,7 +212,7 @@ void Remilia::dispatch_input()
                     && window <= lookup_command_gate_value(FighterAirAttack8A)) ACTION(FighterAirAttack8A);
                 if (DOWN && window <= lookup_command_gate_value(FighterAirAttack2A)) ACTION(FighterAirAttack2A);
                 if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAirAttack6A)) ACTION(FighterAirAttack6A);
-                if (current_action == FighterAirAttackA) ACTION(325);
+                if (current_action == FighterAirAttackA) ACTION(RemiliaAirAttackAA);
                 if (window <= lookup_command_gate_value(FighterAirAttackA) && PERMITTED) ACTION(FighterAirAttackA);
             }
         }

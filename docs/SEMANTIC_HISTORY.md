@@ -8365,3 +8365,21 @@ give the opponent; River Mist skips that range. Actions 140, 144 and 167 have
 animations but no selector in code or attack data, and 149 is selected only
 when a story card breaks in Komachi's fight.
 
+### Follow-ups, unused slots and story stages
+
+The remaining numeric fighter actions are now named from what selects them.
+
+- **Follow-ups** take the move and input that start them: air A after air A,
+  Youmu's fifth A and far 2A, Iku's 4C, and Marisa's shots while orbiters are
+  out (420-432).
+- **Card slots without a card** stay expressed through the numbering rule:
+  `FighterSpellActionFirst + n` for spell ids missing from a character's card
+  table, and `FighterSkillSlot3First + 10` and its relatives for skill
+  variants no card teaches. The code for them is shared template code.
+- **Story stages** take the spell whose decade they are in (7n0 is spell n),
+  with `FollowUp` for a stage the previous one hands over to and `PatternB` or
+  `PatternC` for the others. Actions a story event starts are named for what
+  they do. Alice, Aya and Komachi carry code for fourth or fifth spells they do
+  not have (`FighterStoryUnusedSpell4Pattern`, `...5Pattern`).
+- **No selector:** Suika's 330 and 331 have animations but nothing starts them.
+

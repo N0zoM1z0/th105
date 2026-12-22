@@ -347,7 +347,7 @@ void Tenshi::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case 599:
+    case FighterSkillActionLast:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -409,7 +409,7 @@ void Tenshi::finalize_action()
         return;
     }
 
-    case 730:
+    case TenshiEarthCalmingStoneAlternatePattern:
         face_opponent_and_flip_horizontal_velocity();
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -426,7 +426,7 @@ void Tenshi::finalize_action()
         return;
 
     case TenshiWorldOverlookPattern:
-    case 741:
+    case TenshiWorldOverlookFollowUp:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_float_0 = 0;
@@ -434,7 +434,7 @@ void Tenshi::finalize_action()
         work_float_1 = 0;
         return;
 
-    case 750: {
+    case TenshiScarletWeatherRhapsodyTerrainStage: {
         float payload[3];
         work_float_4 = 0;
         payload[0] = 0;
@@ -452,11 +452,11 @@ void Tenshi::finalize_action()
         return;
     }
 
-    case 780:
+    case TenshiStoryCrashLanding:
         zero_velocity_acceleration();
         return;
 
-    case 788:
+    case TenshiStoryCameraRise:
         work_short_0 = 0;
         return;
 

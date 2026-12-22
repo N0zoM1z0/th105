@@ -123,14 +123,18 @@ void Patchouli::dispatch_input()
                         START_SKILL(PatchouliSkillSummerRed, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[13] >= 1 && SKILL_ALLOWED(571, skill_cancel_blocked_3)) START_SKILL(571, skill_cancel_blocked_3);
+                    if (skill_levels[13] >= 1 &&
+                        SKILL_ALLOWED(FighterSkillSlot4First + 11, skill_cancel_blocked_3))
+                        START_SKILL(FighterSkillSlot4First + 11, skill_cancel_blocked_3);
                     if (skill_levels[8] >= 1 && SKILL_ALLOWED(PatchouliSkillAutumnBlade + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(PatchouliSkillAutumnBlade + SkillStrong, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(PatchouliSkillAutumnEdge + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(PatchouliSkillAutumnEdge + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[13] >= 1 && SKILL_ALLOWED(570, skill_cancel_blocked_3)) START_SKILL(570, skill_cancel_blocked_3);
+                    if (skill_levels[13] >= 1 &&
+                        SKILL_ALLOWED(FighterSkillSlot4First + 10, skill_cancel_blocked_3))
+                        START_SKILL(FighterSkillSlot4First + 10, skill_cancel_blocked_3);
                     if (skill_levels[8] >= 1 && SKILL_ALLOWED(PatchouliSkillAutumnBlade, skill_cancel_blocked_3))
                         START_SKILL(PatchouliSkillAutumnBlade, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(PatchouliSkillAutumnEdge, skill_cancel_blocked_3))

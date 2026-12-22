@@ -189,8 +189,8 @@ void Marisa::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 420:
-    case 421:
+    case MarisaOrbiterShotB:
+    case MarisaOrbiterShot2B:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -200,7 +200,7 @@ void Marisa::finalize_action()
         orbit_command = ORBIT_IDLE;
         return;
 
-    case 422:
+    case MarisaOrbiterAirShotB:
         acceleration_y = 0;
         attack_state.collision_result = 0;
         velocity_x *= 0.2f;
@@ -212,8 +212,8 @@ void Marisa::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case 430:
-    case 431:
+    case MarisaOrbiterShotC:
+    case MarisaOrbiterShot2C:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -224,7 +224,7 @@ void Marisa::finalize_action()
         orbit_command = ORBIT_IDLE;
         return;
 
-    case 432:
+    case MarisaOrbiterAirShotC:
         acceleration_y = 0;
         attack_state.collision_result = 0;
         velocity_x *= 0.2f;
@@ -346,8 +346,8 @@ void Marisa::finalize_action()
         work_flag_0 = 0;
         return;
 
-    case 550:
-    case 551:
+    case FighterSkillSlot3First + 10:
+    case FighterSkillSlot3First + 11:
         attack_state.skill_index = 10;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -430,7 +430,7 @@ void Marisa::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case 599:
+    case FighterSkillActionLast:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -440,10 +440,10 @@ void Marisa::finalize_action()
         return;
 
     case MarisaSpellMasterSpark:
-    case 601:
+    case FighterSpellActionFirst + 1:
     case MarisaSpellFinalSpark:
     case MarisaSpellMeteonicShower:
-    case 610:
+    case FighterSpellActionFirst + 10:
     case MarisaSpellLuminousStrike:
     case MarisaSpellMeteonicShower + SpellAirborne:
         work_short_0 = 0;
@@ -490,7 +490,7 @@ void Marisa::finalize_action()
         work_short_0 = 0;
         return;
 
-    case 612:
+    case FighterSpellActionFirst + 12:
     case SUMMON_ORBITERS:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
@@ -501,7 +501,7 @@ void Marisa::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 613:
+    case FighterSpellActionFirst + 13:
         attack_state.collision_result = 0;
         work_flag_0 = 1;
         return;
@@ -516,7 +516,7 @@ void Marisa::finalize_action()
 
     case FighterStoryDashForward:
     case MarisaOrrerysUniversePattern:
-    case 722:
+    case MarisaOrrerysUniversePatternC:
         zero_velocity_acceleration();
         return;
 
@@ -531,15 +531,15 @@ void Marisa::finalize_action()
         face_opponent_and_flip_horizontal_velocity();
         return;
 
-    case 721:
+    case MarisaOrrerysUniversePatternB:
         zero_velocity_acceleration();
         work_short_1 = 0;
         work_short_4 = 0;
         work_short_3 = 0;
         return;
 
-    case 731:
-    case 733:
+    case MarisaFruitfulMasterSparkFollowUpA:
+    case MarisaFruitfulMasterSparkFollowUpB:
         work_short_0 = 0;
         work_float_0 = 0;
         work_short_1 = 0;

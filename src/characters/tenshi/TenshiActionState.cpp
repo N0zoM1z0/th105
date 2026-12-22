@@ -347,7 +347,7 @@ case FighterDefeated:
         for(;i<8;++i,++position) {
             *position=static_cast<float>(*position+40.0);
             if(*position>=1000.0f) {
-                set_action(750);change_stage(6,0);
+                set_action(TenshiScarletWeatherRhapsodyTerrainStage);change_stage(6,0);
                 attack_state.opponent->position_x=480.0f;
                 attack_state.opponent->position_y=stage_surface_height_at_x(attack_state.opponent);
                 attack_state.opponent->facing=1;
@@ -1750,7 +1750,7 @@ case TenshiSkillScarletThoughtSword + SkillAirborne:
     if(sequence_index==4 && !frame_timer && frame_index==5)acceleration_y=0.6f;
     return;
 
-case 599:
+case FighterSkillActionLast:
     if(work_short_0>0 && frame_index<7 && work_short_0<12) {
         work_short_2=static_cast<short>(mt19937_next_u32()%35u);
         float p[3];
@@ -2149,7 +2149,7 @@ case TenshiMotherEarthPattern:
         if(ENTRY(2))zero_velocity_acceleration();
     }
     return;
-case 730:
+case TenshiEarthCalmingStoneAlternatePattern:
     if(sequence_index==1) {
         if(work_short_0%5==0 && work_float_0<=5.0f) {
             float p[3]={work_float_0,0.0f,0.0f};
@@ -2201,7 +2201,7 @@ case TenshiEarthCalmingStonePattern:
 case TenshiWorldOverlookPattern:
     position_y=stage_surface_height_at_x(this);
     if(advance_frame_and_dispatch()) {
-        if(g_battle_difficulty!=DifficultyEasy)set_action(741);else set_action(FighterStoryIdle);
+        if(g_battle_difficulty!=DifficultyEasy)set_action(TenshiWorldOverlookFollowUp);else set_action(FighterStoryIdle);
     }
     if(!sequence_index && !frame_timer && frame_index==10) {
         dispatch_character_wave_handle(10);
@@ -2249,7 +2249,7 @@ case TenshiWorldOverlookPattern:
         set_background_offset(0.0f,terrain_backdrop_shift);
     }
     return;
-case 741:
+case TenshiWorldOverlookFollowUp:
     position_y=stage_surface_height_at_x(this);
     if(sequence_index==1) {
         int interval,duration;float speed;
@@ -2282,7 +2282,7 @@ case 741:
     if(advance_frame_and_dispatch()){set_action(FighterStoryIdle);face_opponent_and_flip_horizontal_velocity();}
     if(ENTRY(1) && !work_short_0){work_short_0=1;sequence_time=0;}
     return;
-case 750:
+case TenshiScarletWeatherRhapsodyTerrainStage:
     if(work_short_4==5 && sequence_time%5==0)publish_battle_layout_scalar(5.0f);
     if(!sequence_index) {
         if(!sequence_time && !frame_timer && !frame_index) {
@@ -2353,7 +2353,7 @@ case FighterStorySpellDeclare:
 case TenshiScarletWeatherRhapsodyPattern:
     if(sequence_index==1) {
         if(color_alpha>=3)color_alpha-=3;
-        else {color_alpha=0;set_action(750);select_sequence(2);return;}
+        else {color_alpha=0;set_action(TenshiScarletWeatherRhapsodyTerrainStage);select_sequence(2);return;}
     }
     if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
     if(ENTRY(1)) {
@@ -2368,7 +2368,7 @@ case TenshiScarletWeatherRhapsodyPattern:
         dispatch_indexed_event_member(23);
     }
     return;
-case 780:
+case TenshiStoryCrashLanding:
     if(!sequence_index) {
         velocity_y=-5.0f;
         if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -2381,7 +2381,7 @@ case 780:
     if(sequence_index==2 && sequence_time>=20){next_sequence_block();return;}
     if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
     return;
-case 781:
+case TenshiStoryQuakeStrike:
     if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
     if (!sequence_index && !frame_timer && frame_index == 11) {
         effect127_pair();
@@ -2389,7 +2389,7 @@ case 781:
         dispatch_character_wave_handle(10);
     }
     return;
-case 782:
+case TenshiStoryHeldQuakeStrike:
     if(sequence_index==1 && sequence_time>=60){next_sequence_block();return;}
     if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
     if (!sequence_index && !frame_timer && frame_index == 9) {
@@ -2398,7 +2398,7 @@ case 782:
         dispatch_character_wave_handle(12);
     }
     return;
-case 788:
+case TenshiStoryCameraRise:
     force_camera_center_x(1,640.0f);force_camera_center_y(1,static_cast<float>(work_short_0));work_short_0+=4;
     if(work_short_0>=480){work_short_0=480;story_effect_phase_done=1;}
     return;

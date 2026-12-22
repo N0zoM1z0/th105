@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "SakuyaControlMode.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include <deque>
@@ -91,7 +92,7 @@ void Sakuya::update_control_mode()
             }
         }
         if (control_phase==4 && control_delay<=0 && READY) {
-            set_action(722); face_opponent_and_flip_horizontal_velocity(); control_phase=1;
+            set_action(SakuyaStopwatchPatternC); face_opponent_and_flip_horizontal_velocity(); control_phase=1;
         }
         return;
     case SakuyaStoryMyKnifeRecursion + DifficultyEasy: case SakuyaStoryMyKnifeRecursion + DifficultyNormal:
@@ -110,7 +111,7 @@ void Sakuya::update_control_mode()
             control_phase=3;
         }
         if (control_phase==3 && control_delay<=0 && READY) {
-            set_action(722); face_opponent_and_flip_horizontal_velocity(); control_phase=1;
+            set_action(SakuyaStopwatchPatternC); face_opponent_and_flip_horizontal_velocity(); control_phase=1;
         }
         return;
     case StoryNoSpellFirst + DifficultyEasy: case StoryNoSpellFirst + DifficultyNormal:
@@ -135,7 +136,7 @@ void Sakuya::update_control_mode()
             control_phase=3;
         }
         if (control_phase==3 && control_delay<=0 && READY) {
-            set_action(722); face_opponent_and_flip_horizontal_velocity(); control_phase=1;
+            set_action(SakuyaStopwatchPatternC); face_opponent_and_flip_horizontal_velocity(); control_phase=1;
         }
         return;
     }

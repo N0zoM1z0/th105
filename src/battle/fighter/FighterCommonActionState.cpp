@@ -1041,9 +1041,9 @@ advance_spirit_repair:
         carry_dash_momentum = 0;
         advance_frame_and_dispatch();
         return;
-      case 701:
-      case 702:
-      case 703:
+      case FighterStoryJump:
+      case FighterStoryJump + 1:
+      case FighterStoryJump + 2:
         if (!sequence_index) {
           resolve_stage_surface_landing_transition();
         if (sequence_index == 1 && velocity_y < 4.0)

@@ -104,11 +104,11 @@ unsigned char Aya::handle_character_event(int event_code)
         return false;
 
     case 52:
-        set_action(791);
+        set_action(AyaStoryDownburst);
         return false;
 
     case 53:
-        return current_action != 791 || sequence_index < 2;
+        return current_action != AyaStoryDownburst || sequence_index < 2;
 
     case 101:
         position_x = 920.0f;

@@ -3909,7 +3909,7 @@ namespace th105 {
                 if((sequence_index==4&&frame_timer==0&&frame_index==5))acceleration_y=0.6f;
                 return;
             }
-            case 599:
+            case FighterSkillActionLast:
             {
                 if(work_short_0>0&&frame_index<7&&work_short_0<12) {
                     work_short_2=static_cast<short>(mt19937_next_u32()%35u);
@@ -4906,7 +4906,7 @@ namespace th105 {
                 if(FRAME(5,1))acceleration_y=0.25f;
                 return;
             }
-            case 722:
+            case SakuyaStopwatchPatternC:
             {
                 if(!sequence_index||sequence_index==4)resolve_stage_surface_landing_transition();
                 if(ENTRY(2)) {

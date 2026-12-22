@@ -96,4 +96,9 @@ enum SakuyaObjectAction {
     SakuyaStoryObjectStopwatch = 901
 };
 
+// Later stages, unselected alternates and event actions of the story patterns.
+enum SakuyaStoryStageAction {
+    SakuyaStopwatchPatternC = 722
+};
+
 } // namespace th105

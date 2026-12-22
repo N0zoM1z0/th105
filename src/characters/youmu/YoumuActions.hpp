@@ -86,4 +86,10 @@ enum YoumuObjectAction {
     YoumuStoryObjectSoumokuJoubutsuZan = 902
 };
 
+// Reached from another move or a special input; no card table names them.
+enum YoumuFollowUpAction {
+    YoumuAttackFar2A = 311,
+    YoumuAttackAAAAA = 323
+};
+
 } // namespace th105

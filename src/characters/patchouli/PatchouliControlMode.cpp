@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "PatchouliControlMode.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include <deque>

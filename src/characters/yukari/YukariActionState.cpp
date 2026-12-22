@@ -2659,7 +2659,7 @@ case YukariYakumoNestPattern:
         set_action(STORY_FINALE);
     }
     return;
-case 794:
+case YukariStoryEventVolley:
     if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
     if (!sequence_index) {
         if (!frame_timer && frame_index == 4) {

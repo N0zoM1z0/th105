@@ -1709,7 +1709,7 @@ namespace th105 {
                 }
             }
             return;
-        case 420:
+        case MarisaOrbiterShotB:
             resolve_stage_surface_landing_transition();
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(sequence_index==1 && sequence_time>=2){
@@ -1724,7 +1724,7 @@ namespace th105 {
                 consume_spirit(200,60);
             }
             return;
-        case 421:
+        case MarisaOrbiterShot2B:
             resolve_stage_surface_landing_transition();
             if(advance_frame_and_dispatch())set_action(FighterCrouch);
             if(sequence_index==2 && !frame_timer && frame_index==2){
@@ -1735,7 +1735,7 @@ namespace th105 {
                 consume_spirit(200,60);
             }
             return;
-        case 422:
+        case MarisaOrbiterAirShotB:
             if(sequence_index==3)resolve_stage_surface_landing_transition();
             velocity_y-=acceleration_y;
             if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) && sequence_index<3){
@@ -1762,7 +1762,7 @@ namespace th105 {
             }
             if(entry(3))set_action(FighterFall);
             return;
-        case 430:
+        case MarisaOrbiterShotC:
             resolve_stage_surface_landing_transition();
             if(sequence_index<2 && !input_c)work_flag_0=0;
             if(sequence_index==2 && frame_index==2 && !frame_timer){
@@ -1775,7 +1775,7 @@ namespace th105 {
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if((sequence_index==1 && sequence_time>16) || (sequence_index==3 && sequence_time>20))next_sequence_block();
             return;
-        case 431:
+        case MarisaOrbiterShot2C:
             resolve_stage_surface_landing_transition();
             if(advance_frame_and_dispatch())set_action(FighterCrouch);
             if(sequence_index==2 && !frame_timer && frame_index==2){
@@ -1787,7 +1787,7 @@ namespace th105 {
             }
             if(sequence_index==3 && sequence_time>20)next_sequence_block();
             return;
-        case 432:
+        case MarisaOrbiterAirShotC:
             if(sequence_index==5)resolve_stage_surface_landing_transition();
             velocity_y-=acceleration_y;
             if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) && sequence_index<5){
@@ -2296,7 +2296,7 @@ namespace th105 {
                 }
             }
             return;
-        case 550:
+        case FighterSkillSlot3First + 10:
             resolve_stage_surface_landing_transition();
             attack_state.skill_index=10;
             if(advance_frame_and_dispatch())set_action(FighterFall);
@@ -2308,7 +2308,7 @@ namespace th105 {
                 spawn_offset(822,53,124.0,p,3);
             }
             return;
-        case 551:
+        case FighterSkillSlot3First + 11:
             resolve_stage_surface_landing_transition();
             attack_state.skill_index=10;
             if(advance_frame_and_dispatch())set_action(FighterFall);
@@ -3031,7 +3031,7 @@ namespace th105 {
                 if(sequence_index==4 && !frame_timer && frame_index==5)acceleration_y=0.6f;
             }
             return;
-        case 599:
+        case FighterSkillActionLast:
             if(work_short_0>0 && frame_index<7 && work_short_0<12){
                 work_short_2=static_cast<short>(mt19937_next_u32()%35u);
                 float p[3];
@@ -3091,7 +3091,7 @@ namespace th105 {
                 spawn_offset(MarisaObjectMasterSpark,25,87.0,p,3);
             }
             return;
-        case 601:
+        case FighterSpellActionFirst + 1:
             resolve_stage_surface_landing_transition();
             publish_texture_state(5,2);
             if(sequence_index==1){
@@ -3216,7 +3216,7 @@ namespace th105 {
             }
             if(sequence_index==4 && !frame_timer && frame_index==1)acceleration_y=0.5f;
             return;
-        case 604:
+        case FighterSpellActionFirst + 4:
             resolve_stage_surface_landing_transition();
             publish_texture_state(5,2);
             if(sequence_index==1 && sequence_time>120){
@@ -3505,7 +3505,7 @@ namespace th105 {
                     position_y, static_cast<unsigned char>(facing), -1);
             }
             return;
-        case 610:
+        case FighterSpellActionFirst + 10:
             resolve_stage_surface_landing_transition();
             if(sequence_index==1){
                 float p[4]={
@@ -3545,7 +3545,7 @@ namespace th105 {
             }
             if(sequence_index==7 && frame_index==2 && !frame_timer)work_short_0=1;
             return;
-        case 612:
+        case FighterSpellActionFirst + 12:
             resolve_stage_surface_landing_transition();
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(!sequence_index){
@@ -3566,7 +3566,7 @@ namespace th105 {
                 }
             }
             return;
-        case 613:
+        case FighterSpellActionFirst + 13:
             if(sequence_index==2)resolve_stage_surface_landing_transition();
             if(sequence_index<2){
                 velocity_y-=acceleration_y;
@@ -3888,7 +3888,7 @@ namespace th105 {
                 next_sequence_block();
                 return;
             }
-            if(advance_frame_and_dispatch())set_action(731);
+            if(advance_frame_and_dispatch())set_action(MarisaFruitfulMasterSparkFollowUpA);
             if(!sequence_index && !frame_timer && frame_index==5){
                 float p[3]={
                     0.0f,0.0f,11.0f
@@ -3898,7 +3898,7 @@ namespace th105 {
                 ++work_short_1;
             }
             return;
-        case 731:
+        case MarisaFruitfulMasterSparkFollowUpA:
             {
                 resolve_stage_surface_landing_transition();
                 if(sequence_index==1){
@@ -3959,7 +3959,7 @@ namespace th105 {
                 next_sequence_block();
                 return;
             }
-            if(advance_frame_and_dispatch())set_action(733);
+            if(advance_frame_and_dispatch())set_action(MarisaFruitfulMasterSparkFollowUpB);
             if(!sequence_index && !frame_timer && frame_index==5){
                 float p[3]={
                     -35.0f,0.0f,11.0f
@@ -3969,7 +3969,7 @@ namespace th105 {
                 ++work_short_1;
             }
             return;
-        case 733:
+        case MarisaFruitfulMasterSparkFollowUpB:
             {
                 resolve_stage_surface_landing_transition();
                 if(sequence_index==1){

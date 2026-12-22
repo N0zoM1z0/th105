@@ -89,4 +89,15 @@ enum RemiliaObjectAction {
     RemiliaStoryObjectVampireSwoop = 902
 };
 
+// Reached from another move or a special input; no card table names them.
+enum RemiliaFollowUpAction {
+    RemiliaAirAttackAA = 325
+};
+
+// Later stages, unselected alternates and event actions of the story patterns.
+enum RemiliaStoryStageAction {
+    RemiliaMiserableFatePatternB = 711,
+    RemiliaRemiliaStalkerFollowUp = 741
+};
+
 } // namespace th105

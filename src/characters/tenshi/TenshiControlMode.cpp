@@ -111,7 +111,7 @@ void Tenshi::update_control_mode()
         {
         if (READY) { set_action(TenshiScarletWeatherRhapsodyPattern); return; }
         float params[3];
-        if (current_action==750 && sequence_index==1) {
+        if (current_action==TenshiScarletWeatherRhapsodyTerrainStage && sequence_index==1) {
             if (work_short_3==1 && attack_state.health<=7500) {
                 work_float_4=2.0f;
                 params[0]=0.0f; params[1]=0.0f; params[2]=18.0f;

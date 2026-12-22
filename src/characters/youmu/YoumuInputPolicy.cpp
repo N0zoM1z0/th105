@@ -113,14 +113,18 @@ void Youmu::dispatch_input()
                         START_SKILL(YoumuSkillGengetsuZan, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(550, skill_cancel_blocked_2)) START_SKILL(550, skill_cancel_blocked_2);
+                    if (skill_levels[10] >= 1 &&
+                        SKILL_ALLOWED(FighterSkillSlot3First + 10, skill_cancel_blocked_2))
+                        START_SKILL(FighterSkillSlot3First + 10, skill_cancel_blocked_2);
                     if (skill_levels[6] >= 1 && SKILL_ALLOWED(YoumuSkillShinshouZan + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(YoumuSkillShinshouZan + SkillStrong, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(YoumuSkillShoujiRutenZan, skill_cancel_blocked_2))
                         START_SKILL(YoumuSkillShoujiRutenZan, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(550, skill_cancel_blocked_2)) START_SKILL(550, skill_cancel_blocked_2);
+                    if (skill_levels[10] >= 1 &&
+                        SKILL_ALLOWED(FighterSkillSlot3First + 10, skill_cancel_blocked_2))
+                        START_SKILL(FighterSkillSlot3First + 10, skill_cancel_blocked_2);
                     if (skill_levels[6] >= 1 && SKILL_ALLOWED(YoumuSkillShinshouZan, skill_cancel_blocked_2))
                         START_SKILL(YoumuSkillShinshouZan, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(YoumuSkillShoujiRutenZan, skill_cancel_blocked_2))
@@ -176,7 +180,7 @@ void Youmu::dispatch_input()
                 if (DOWN) {
                     float const delta = position_x - attack_state.opponent->position_x;
                     float const distance = static_cast<float>(std::fabs(delta));
-                    if (distance > 100.0 && window <= lookup_command_gate_value(311) && PERMITTED) ACTION(311);
+                    if (distance > 100.0 && window <= lookup_command_gate_value(YoumuAttackFar2A) && PERMITTED) ACTION(YoumuAttackFar2A);
                     if (window <= lookup_command_gate_value(FighterAttack2A) || current_action == FighterAttack2A) ACTION(FighterAttack2A);
                 }
                 if (input_vertical == 0 && FORWARD) {
@@ -189,7 +193,7 @@ void Youmu::dispatch_input()
             if (current_action > FighterHitCancelOnlyFirst - 1 && static_cast<int>(attack_state.collision_result) != 0 &&
                 static_cast<int>(attack_state.collision_result) !=
                     th105::CollisionReversalContact) {
-                if (current_action == FighterAttackAAAA) ACTION(323);
+                if (current_action == FighterAttackAAAA) ACTION(YoumuAttackAAAAA);
                 if (current_action == FighterAttackAAA) ACTION(FighterAttackAAAA);
                 if (current_action == FighterAttackAA) ACTION(FighterAttackAAA);
                 if (current_action == FighterAttackA) ACTION(FighterAttackAA);

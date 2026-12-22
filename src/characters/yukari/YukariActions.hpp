@@ -93,4 +93,9 @@ enum YukariObjectAction {
     YukariStoryObjectSplitEverything = 910
 };
 
+// Later stages, unselected alternates and event actions of the story patterns.
+enum YukariStoryStageAction {
+    YukariStoryEventVolley = 794
+};
+
 } // namespace th105

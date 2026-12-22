@@ -87,4 +87,14 @@ enum IkuObjectAction {
     IkuStoryObjectThunderThornfish = 920
 };
 
+// Reached from another move or a special input; no card table names them.
+enum IkuFollowUpAction {
+    IkuShot4C = 417
+};
+
+// Later stages, unselected alternates and event actions of the story patterns.
+enum IkuStoryStageAction {
+    IkuStorySpiralDescent = 780
+};
+
 } // namespace th105

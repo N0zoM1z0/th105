@@ -133,14 +133,18 @@ void Udonge::dispatch_input()
                         START_SKILL(UdongeSkillIllusionaryBlast, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_2N2_C) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(571, skill_cancel_blocked_3)) START_SKILL(571, skill_cancel_blocked_3);
+                    if (skill_levels[11] >= 1 &&
+                        SKILL_ALLOWED(FighterSkillSlot4First + 11, skill_cancel_blocked_3))
+                        START_SKILL(FighterSkillSlot4First + 11, skill_cancel_blocked_3);
                     if (skill_levels[7] >= 1 && SKILL_ALLOWED(UdongeSkillDisorderEye + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(UdongeSkillDisorderEye + SkillStrong, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(UdongeSkillDisbeliefAspect + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(UdongeSkillDisbeliefAspect + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(570, skill_cancel_blocked_3)) START_SKILL(570, skill_cancel_blocked_3);
+                    if (skill_levels[11] >= 1 &&
+                        SKILL_ALLOWED(FighterSkillSlot4First + 10, skill_cancel_blocked_3))
+                        START_SKILL(FighterSkillSlot4First + 10, skill_cancel_blocked_3);
                     if (skill_levels[7] >= 1 && SKILL_ALLOWED(UdongeSkillDisorderEye, skill_cancel_blocked_3))
                         START_SKILL(UdongeSkillDisorderEye, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(UdongeSkillDisbeliefAspect, skill_cancel_blocked_3))

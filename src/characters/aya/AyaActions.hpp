@@ -93,4 +93,9 @@ enum AyaObjectAction {
     AyaStoryObjectGensouFuubi = 903
 };
 
+// Later stages, unselected alternates and event actions of the story patterns.
+enum AyaStoryStageAction {
+    AyaStoryDownburst = 791
+};
+
 } // namespace th105

@@ -264,7 +264,7 @@ void Aya::finalize_action()
         work_short_4 = 0;
         return;
 
-    case 510:
+    case FighterSkillActionFirst + 10:
         attack_state.skill_index = 8;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -384,7 +384,7 @@ void Aya::finalize_action()
     case AyaSpellMomijiSenpuu:
     case AyaSpellTensonKourin:
     case AyaSpellNingenKinsei:
-    case 604:
+    case FighterSpellActionFirst + 4:
     case AyaSpellTenguDouKaifuu:
     case AyaSpellKamaitachiBailing:
     case AyaSpellKamaitachiBailing + SpellAirborne:
@@ -451,7 +451,7 @@ void Aya::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case 791:
+    case AyaStoryDownburst:
         zero_velocity_acceleration();
         return;
 

@@ -397,7 +397,7 @@ void Udonge::update_action() {
         if (entry(1)) { velocity_x = -5.0f; velocity_y = 15.0f; acceleration_y = 0.6f; carry_dash_momentum = 0; }
         return;
     case FighterFall:
-    case 11:
+    case UdongeAirAttackLanding:
         if (acceleration_y == 0.0f) acceleration_y = 0.6f;
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -967,7 +967,7 @@ void Udonge::update_action() {
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch()) set_action(11);
+        if (advance_frame_and_dispatch()) set_action(UdongeAirAttackLanding);
         if (!frame_timer && frame_index == 4) dispatch_indexed_event_member(28);
         return;
     case FighterAirAttack6A:
