@@ -96,7 +96,7 @@ void SakuyaObject::update_action()
  case SakuyaObjectShot6B:
   if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
   if(sequence_index<=2) {
-   if(frame_index<2 && emit_repeated_effects_for_owner_state(0,0,2))RETIRE();
+   if(frame_index<2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,0,2))RETIRE();
    if(frame_index==0)MOVE();else velocity_y-=0.5;
    spawn_params[SpawnParamSpeed]+=0.5;
    if (frame_index < 2 && (attack_state.collision_result == th105::CollisionGrazed ||
@@ -121,7 +121,7 @@ void SakuyaObject::update_action()
    position_x=parent_object->position_x;position_y=parent_object->position_y;facing=parent_object->facing;
   }
   if(sequence_index>=4 && sequence_index<=6) {
-   if(frame_index<2 && emit_repeated_effects_for_owner_state(0,0,4))RETIRE();
+   if(frame_index<2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,0,4))RETIRE();
    if(frame_timer==0 && frame_index==0)replace_secondary_animation(994,4.0f,5,2,2);
    if (frame_index < 2 && (attack_state.collision_result == th105::CollisionGuardContact ||
                            attack_state.collision_result == th105::CollisionClashInterrupted ||
@@ -144,7 +144,7 @@ void SakuyaObject::update_action()
  case SakuyaObjectShotCA:
   if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
   switch(sequence_index){case 0:case 1:case 2: {
-   if(frame_index<2 && emit_repeated_effects_for_owner_state(0,0,4))RETIRE();
+   if(frame_index<2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,0,4))RETIRE();
    if(frame_timer==0 && frame_index==0)replace_secondary_animation(994,4.0f,10,2,2);
    if(frame_index<2) {
     count_projectile_graze(10);
@@ -182,7 +182,7 @@ void SakuyaObject::update_action()
   if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
   switch(sequence_index){case 0:case 1:case 2: {
    if(frame_timer==0 && frame_index==0)replace_secondary_animation(994,4.0f,10,2,2);
-   if(frame_index<=2 && emit_repeated_effects_for_owner_state(0,2,5))RETIRE();
+   if(frame_index<=2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,2,5))RETIRE();
    if(frame_index<3) {
     count_projectile_graze(5);
     if (CONTACT2468) {
@@ -221,7 +221,7 @@ void SakuyaObject::update_action()
   // VC8 shares the frame-index-1 update while retaining both alpha calls.
   switch(sequence_index) {
   case 0:case 1:
-   if(frame_index==0 && emit_repeated_effects_for_owner_state(0,0,3))RETIRE();
+   if(frame_index==0 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,0,3))RETIRE();
    if(frame_timer==0 && frame_index==0)replace_secondary_animation(994,4.0f,10,2,2);
    if(frame_index==0) {
        if (CONTACT24768) {
@@ -272,7 +272,7 @@ void SakuyaObject::update_action()
       }
    goto step_shot_cb;
   case 3:case 4:
-   if(frame_index==0 && emit_repeated_effects_for_owner_state(0,0,3))RETIRE();
+   if(frame_index==0 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,0,3))RETIRE();
    if(frame_timer==0 && frame_index==0)replace_secondary_animation(994,4.0f,10,2,2);
    if(frame_index==0) {
        if (CONTACT24768) {
@@ -518,7 +518,7 @@ void SakuyaObject::update_action()
   if(advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
  case SakuyaObjectBounceNoBounce:
   if(attack_state.collision_result==th105::CollisionClashOverpowered || is_outside_wide())RETIRE();
-  if(sequence_index<=2 && frame_index<2 && emit_repeated_effects_for_owner_state(0,0,3))RETIRE();
+  if(sequence_index<=2 && frame_index<2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,0,3))RETIRE();
   if(sequence_index==0 || sequence_index==1 || sequence_index==2) {
    if(frame_index==0) {
        if (CONTACT24768) {
@@ -587,7 +587,7 @@ void SakuyaObject::update_action()
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==0)replace_secondary_animation(994,6.0f,30,2,2);
   if (sequence_index == 0) {
       if (frame_index == 0) {
-          if (emit_repeated_effects_for_owner_state(0, 2, 2))
+          if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 2))
               RETIRE();
           MOVE();
           count_projectile_graze(10);
@@ -671,7 +671,7 @@ void SakuyaObject::update_action()
  case SakuyaObjectPropellingSilver:
   switch(sequence_index) {
   case 0:
-   if(emit_repeated_effects_for_owner_state(0,1,2))RETIRE();rotation_z+=20.0;
+   if(emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,1,2))RETIRE();rotation_z+=20.0;
    if (frame_index <= 1) {
        params = spawn_params;
        work_float_0 += params[1];
@@ -774,7 +774,7 @@ void SakuyaObject::update_action()
   if(advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
  case SakuyaObjectSquareRicochet:
   if (attack_state.collision_result == th105::CollisionClashOverpowered ||
-      (sequence_index <= 2 && frame_index < 2 && emit_repeated_effects_for_owner_state(1, 3, 5))) RETIRE();
+      (sequence_index <= 2 && frame_index < 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 3, 5))) RETIRE();
   if (sequence_index == 0 || sequence_index == 1 || sequence_index == 2) {
    if (frame_timer == 0 && frame_index == 0)
     replace_secondary_animation(994, 6.0f, 40, 2, 2);
@@ -864,7 +864,7 @@ void SakuyaObject::update_action()
  case SakuyaObjectRikenNoKen:
   if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
   switch(sequence_index){case 0:case 1:case 2:{
-   if(frame_index<2 && emit_repeated_effects_for_owner_state(0,2,5))RETIRE();
+   if(frame_index<2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,2,5))RETIRE();
    if (frame_timer == 0 && frame_index == 2) {
        replace_secondary_animation(994, 4.0f, 10, 2, 2);
        float payload[3] = {spawn_params[SpawnParamHeading], 0, 3};
@@ -918,7 +918,7 @@ void SakuyaObject::update_action()
  case SakuyaObjectPerfectMaidA:
   if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
   switch(sequence_index){case 0:{
-   if(frame_index<2 && emit_repeated_effects_for_owner_state(0,0,3))RETIRE();
+   if(frame_index<2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,0,3))RETIRE();
    if(frame_index==0)MOVE();
    if (frame_index == 1) {
     if (owner_character->time_stop <= 0) {

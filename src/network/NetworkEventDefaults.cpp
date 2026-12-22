@@ -10,6 +10,6 @@ void INetworkUDPEventProc::on_peer_data(unsigned, const void *, int) {}
 int INetworkUDPEventProc::route_payload(unsigned, int *,
     const unsigned char *, int, void **, unsigned short *)
 {
-    return 9;
+    return RoutePayloadRejected;
 }
 void INetworkUDPEventProc::on_peer_removed(unsigned) {}

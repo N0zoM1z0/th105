@@ -20,7 +20,7 @@ namespace th105 {
 
 #define ACTIVE_DEMON_LORD_WALK_B(period)                                                          \
     {                                                                               \
-        if (emit_repeated_effects_for_owner_state(0, 3, 5)) {                       \
+        if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {                       \
             retire();                                                               \
             return;                                                                 \
         }                                                                           \
@@ -63,7 +63,7 @@ void RemiliaObject::update_action() {
             return;
         }
         if (sequence_index == 0) {
-            if (emit_repeated_effects_for_owner_state(0, 0, 3)) { retire(); return; }
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)) { retire(); return; }
             if (frame_timer >= 90 || attack_state.collision_result != 0) {
                 retire();
                 float payload[3];
@@ -105,7 +105,7 @@ void RemiliaObject::update_action() {
     case RemiliaObjectShotC: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         if (sequence_index == 0) {
-            if (emit_repeated_effects_for_owner_state(0, 2, 2)) { retire(); return; }
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 2)) { retire(); return; }
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
                 replace_secondary_animation(991, 20, 20, 1, 2);
             }
@@ -192,7 +192,7 @@ void RemiliaObject::update_action() {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         switch (sequence_index) {
         case 0: {
-            if (emit_repeated_effects_for_owner_state(0, 1, 2)) { retire(); return; }
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 2)) { retire(); return; }
             scale_x = 1.0f - scale_0;
             scale_0 *= AS_DOUBLE(0.85f);
             scale_y = scale_x;
@@ -222,7 +222,7 @@ void RemiliaObject::update_action() {
             break;
         }
         case 1:
-            if (emit_repeated_effects_for_owner_state(0, 1, 2)) { retire(); return; }
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 2)) { retire(); return; }
             if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 10) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
@@ -286,7 +286,7 @@ void RemiliaObject::update_action() {
             break;
         case 1:
         case 2: {
-            if (emit_repeated_effects_for_owner_state(0, 0, 2)) { retire(); return; }
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 2)) { retire(); return; }
             if (sequence_time == 1 &&
                 (owner_character->current_action == RemiliaSkillChainGang ||
                  owner_character->current_action == RemiliaSkillChainGang + SkillStrong) &&
@@ -366,7 +366,7 @@ void RemiliaObject::update_action() {
             return;
         }
         if (sequence_index == 0) {
-            if (emit_repeated_effects_for_owner_state(0, 1, 4)) { retire(); return; }
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 4)) { retire(); return; }
             if (attack_state.collision_result == th105::CollisionGrazed) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;

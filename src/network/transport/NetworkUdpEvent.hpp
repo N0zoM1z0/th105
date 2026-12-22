@@ -1,5 +1,11 @@
 #pragma once
 
+// route_payload admits a joining peer or refuses it with its own code.
+enum RoutePayloadResult {
+    RoutePayloadAccepted = 0,
+    RoutePayloadRejected = 9
+};
+
 // Original six-slot UDP event interface; there is no virtual destructor.
 class INetworkUDPEventProc {
 public:

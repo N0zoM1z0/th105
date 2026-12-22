@@ -45,7 +45,7 @@ void YukariObject::update_action()
         switch (sequence_index) {
         case 0:
             if (frame_index == 0) {
-                if (emit_repeated_effects_for_owner_state(0, 0, 2)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 2)) {
                     retire();
                     return;
                 }
@@ -70,7 +70,7 @@ void YukariObject::update_action()
         case 1:
             if (frame_index == 0) {
                 if (sequence_time == 5) release_auxiliary_renderer();
-                if (emit_repeated_effects_for_owner_state(0, 0, 2)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 2)) {
                     retire();
                     return;
                 }
@@ -95,7 +95,7 @@ void YukariObject::update_action()
         case 2:
             if (frame_index == 0) {
                 if (sequence_time == 5) release_auxiliary_renderer();
-                if (emit_repeated_effects_for_owner_state(0, 0, 2)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 2)) {
                     retire();
                     return;
                 }
@@ -140,7 +140,7 @@ void YukariObject::update_action()
     case YukariObjectShotC:
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(0, 0, 5)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 5)) {
                 retire();
                 return;
             }
@@ -155,7 +155,7 @@ void YukariObject::update_action()
             break;
         case 1:
             if (sequence_time == 0) replace_secondary_animation(991, 5, 20, 1, 2);
-            if (emit_repeated_effects_for_owner_state(0, 0, 5)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 5)) {
                 retire();
                 return;
             }
@@ -206,7 +206,7 @@ void YukariObject::update_action()
             break;
         case 5:
             if (sequence_time == 0) replace_secondary_animation(991, 5, 20, 1, 2);
-            if (emit_repeated_effects_for_owner_state(0, 0, 5)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 5)) {
                 retire();
                 return;
             }
@@ -223,7 +223,7 @@ void YukariObject::update_action()
             break;
         case 6:
             if (sequence_time == 0) replace_secondary_animation(991, 5, 20, 1, 2);
-            if (emit_repeated_effects_for_owner_state(0, 0, 5)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 5)) {
                 retire();
                 return;
             }
@@ -239,7 +239,7 @@ void YukariObject::update_action()
             }
             break;
         case 7:
-            if (emit_repeated_effects_for_owner_state(0, 0, 5)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 5)) {
                 retire();
                 return;
             }
@@ -272,7 +272,7 @@ void YukariObject::update_action()
             }
             break;
         case 8:
-            if (emit_repeated_effects_for_owner_state(0, 0, 5)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 5)) {
                 retire();
                 return;
             }
@@ -444,7 +444,7 @@ void YukariObject::update_action()
                     }
                 }
                 if (state_0 == 3) {
-                    if (emit_repeated_effects_for_owner_state(0, 1, 2)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 2)) {
                         retire();
                         return;
                     }
@@ -474,7 +474,7 @@ void YukariObject::update_action()
                 SCALE(scale_x+AS_DOUBLE(0.2f));
                 COLORFADE(25, 25);
             } else {
-                if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
                     retire();
                     return;
                 }
@@ -545,7 +545,7 @@ void YukariObject::update_action()
                 SCALE(scale_x+AS_DOUBLE(0.2f));
                 COLORFADE(25, 25);
             } else {
-                if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
                     retire();
                     return;
                 }
@@ -645,7 +645,7 @@ void YukariObject::update_action()
             }
         }
         if (sequence_index == 1 || sequence_index == 3) {
-            if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -681,7 +681,7 @@ void YukariObject::update_action()
         case Yukari::CAPTURE_GAP_OPENING:
         case Yukari::CAPTURE_GAP_ACTIVE:
         case Yukari::CAPTURE_GAP_CLOSING:
-            if (sequence_index <= 1 && emit_repeated_effects_for_owner_state(0, 2, 8)) {
+            if (sequence_index <= 1 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 8)) {
                 retire();
                 return;
             }
@@ -715,7 +715,7 @@ void YukariObject::update_action()
             }
             break;
         case Yukari::RELEASE_GAP:
-            if (work_short_0 <= 1 && emit_repeated_effects_for_owner_state(0, 2, 8)) {
+            if (work_short_0 <= 1 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 8)) {
                 owner_character->stored_shot_count = 0;
                 {
                     retire();
@@ -755,7 +755,7 @@ void YukariObject::update_action()
             if (sequence_index == 5) scale_x *= AS_DOUBLE(0.85f);
             break;
         case Yukari::RELEASED_SHOT:
-            if (emit_repeated_effects_for_owner_state(0, 0, 3)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)) {
                 retire();
                 return;
             }
@@ -813,7 +813,7 @@ void YukariObject::update_action()
                     1, paired_orb_params,
                     3);
             }
-            if (flag_4 == 1 && emit_repeated_effects_for_owner_state(0, 2, 4)) {
+            if (flag_4 == 1 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 4)) {
                 owner_character->paired_orb_count = 0;
                 {
                     retire();
@@ -1290,7 +1290,7 @@ void YukariObject::update_action()
                 select_sequence(3);
                 return;
             }
-            if (emit_repeated_effects_for_owner_state(0, 0, 0)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0)) {
                 SCALE(1.0);
                 rotation_z = 0;
                 select_sequence(3);
@@ -1563,7 +1563,7 @@ void YukariObject::update_action()
                 select_sequence(3);
                 return;
             }
-            if (emit_repeated_effects_for_owner_state(0, 0, 0)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0)) {
                 SCALE(1.0);
                 rotation_z = 0;
                 select_sequence(3);
@@ -2546,7 +2546,7 @@ void YukariObject::update_action()
                 SCALE(scale_x+AS_DOUBLE(0.2f));
                 COLORFADE(25, 25);
             } else {
-                if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
                     retire();
                     return;
                 }
@@ -2570,7 +2570,7 @@ void YukariObject::update_action()
                 }
                 SCALE(1.0-work_float_0);
                 work_float_0 *= AS_DOUBLE(0.9f);
-                if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
                     retire();
                     return;
                 }

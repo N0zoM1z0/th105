@@ -13,8 +13,8 @@ void BattleThreadHandle::wait_for_exit()
 {
     if (handle_ != 0) {
         SetThreadPriority(handle_, Win32ThreadPriorityTimeCritical);
-        unsigned long exit_code = 259;
-        while (exit_code == 259)
+        unsigned long exit_code = th105::Win32StillActive;
+        while (exit_code == th105::Win32StillActive)
             GetExitCodeThread(handle_, &exit_code);
         CloseHandle(handle_);
         handle_ = 0;

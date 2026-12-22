@@ -2,6 +2,7 @@
 #include "battle/WeatherIds.hpp"
 #include "characters/CharacterEx.hpp"
 #include "characters/FighterCommandBits.hpp"
+#include "battle/collision/CollisionResults.hpp"
 
 namespace th105 {
 
@@ -11,9 +12,10 @@ unsigned char Character::try_directional_high_jump(
     if (weather != WEATHER_WIND_AND_RAIN || weather_seal_time != 0)
         return 0;
 
-    const int action_mode = attack_state.collision_result;
-    if ((!action_mode || option) &&
-        ((action_mode != 1 && action_mode != 7 && action_mode != 9) || option != 1))
+    const int contact = attack_state.collision_result;
+    if ((!contact || option) &&
+        ((contact != CollisionHitConfirm &&
+          contact != CollisionHitBelowReactionThreshold && contact != CollisionHitObject) || option != 1))
         return 0;
 
     if (input_vertical < 0 &&

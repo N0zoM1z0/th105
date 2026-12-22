@@ -36,7 +36,7 @@ case MarisaObjectShotB: {
         RETIRE();
     switch (sequence_index) {
     case 0: case 1: {
-        if (emit_repeated_effects_for_owner_state(0,0,4)) RETIRE();
+        if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,0,4)) RETIRE();
         bool burst = frame_timer > 180 || attack_state.collision_result;
         if (!burst) {
             double y_before_height = position_y;
@@ -61,7 +61,7 @@ case MarisaObjectShotB: {
         break;
     }
     case 2: case 3: case 4: case 5:
-        if (emit_repeated_effects_for_owner_state(0,0,3)) RETIRE();
+        if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,0,3)) RETIRE();
         rotation_z += 30.0;
         if (sequence_time == 10) {
             float packet[3] = {0.0f,0.0f,8.0f};
@@ -121,7 +121,7 @@ case MarisaObjectShotC: {
 
     switch (sequence_index) {
     case 0: {
-        if (attack_state.collision_result==th105::CollisionClashOverpowered || emit_repeated_effects_for_owner_state(0,3,5)) RETIRE();
+        if (attack_state.collision_result==th105::CollisionClashOverpowered || emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,3,5)) RETIRE();
         spawn_params[SpawnParamSpeed] += 0.5;
         set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
         rotation_z += 10.0;
@@ -166,7 +166,7 @@ case MarisaObjectShotC: {
         break;
     }
     case 1: {
-        if (attack_state.collision_result==th105::CollisionClashOverpowered || emit_repeated_effects_for_owner_state(0,3,5)) RETIRE();
+        if (attack_state.collision_result==th105::CollisionClashOverpowered || emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,3,5)) RETIRE();
         spawn_params[SpawnParamSpeed] += 0.5;
         set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
         rotation_z += 10.0;
@@ -276,7 +276,7 @@ case MarisaObjectShot2C: {
     if (attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     switch (sequence_index) {
     case 0: {
-        if (emit_repeated_effects_for_owner_state(0,4,5)) RETIRE();
+        if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,4,5)) RETIRE();
         rotation_z+=12.0;
         velocity_y-=0.85f;
         if (position_x>1380.0f || position_x<-100.0) RETIRE();
@@ -429,7 +429,7 @@ case MarisaObjectRadialStrike: {
 
     switch(sequence_index) {
     case 0:
-        if(attack_state.collision_result==th105::CollisionClashOverpowered || emit_repeated_effects_for_owner_state(1,3,7)) RETIRE();
+        if(attack_state.collision_result==th105::CollisionClashOverpowered || emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit,3,7)) RETIRE();
         count_projectile_graze(0);
         if(sequence_time>0 && sequence_time%5==0 && sequence_time<=10) {
             for (count = 0; count < 6; ++count) {
@@ -866,7 +866,7 @@ case MarisaObjectGroundStardust: {
 case MarisaObjectDevildomTorchB: {
 
     if(sequence_index==0) {
-        if(emit_repeated_effects_for_owner_state(0,3,7)) RETIRE();
+        if(emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,3,7)) RETIRE();
         velocity_y-=1.0;
         double next_y=static_cast<double>(velocity_y)+position_y;
         if(stage_surface_height_at_x(this)>=next_y) {
@@ -2208,7 +2208,7 @@ case Marisa::ORBITER_OBJECT: {
         scale_x+=0.2f;scale_y=scale_x;
         if(color_alpha>10) {color_alpha-=10;color_red-=10;color_green-=10;} else RETIRE();break;
     case 8: {
-        count_projectile_graze(5);if(emit_repeated_effects_for_owner_state(0,0,3)) RETIRE();
+        count_projectile_graze(5);if(emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,0,3)) RETIRE();
         if(attack_state.remaining_hits<=0) {
             float packet[3]={0.0f,0.0f,9.0f};
             spawn_unparented_related_object(Marisa::ORBITER_OBJECT, position_x, position_y,

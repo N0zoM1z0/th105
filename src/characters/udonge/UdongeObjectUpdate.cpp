@@ -31,7 +31,7 @@ void UdongeObject::update_action()
             switch (sequence_index) {
             case 0:
                 {
-                    if (emit_repeated_effects_for_owner_state(0, 0, 3)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)) {
                         retire();
                         return;
                     }
@@ -116,7 +116,7 @@ void UdongeObject::update_action()
                 {
                     if (owner_character->illusion_shot_ticks > 0) {
                         attack_state.remaining_hits = 1;
-                        if (emit_repeated_effects_for_owner_state(0, 0, 3)) {
+                        if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)) {
                             retire();
                             return;
                         }
@@ -124,7 +124,7 @@ void UdongeObject::update_action()
                         else color_alpha = 255;
                     } else {
                         attack_state.remaining_hits = 0;
-                        if (emit_repeated_effects_for_owner_state(0, 0, 0)) {
+                        if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0)) {
                             retire();
                             return;
                         }
@@ -175,7 +175,7 @@ void UdongeObject::update_action()
             }
             if (sequence_index == 0) {
                 if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) replace_secondary_animation(991, 15.0f, 10, 1, 2);
-                if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                     retire();
                     return;
                 }
@@ -315,7 +315,7 @@ void UdongeObject::update_action()
                 }
             }
             if (sequence_index == 7) {
-                if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                     retire();
                     return;
                 }
@@ -357,7 +357,7 @@ void UdongeObject::update_action()
             if (sequence_index == 8) {
                 if (owner_character->illusion_shot_ticks > 0) {
                     attack_state.remaining_hits = 1;
-                    if (emit_repeated_effects_for_owner_state(0, 1, 4)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 4)) {
                         retire();
                         return;
                     }
@@ -374,7 +374,7 @@ void UdongeObject::update_action()
                     }
                 } else {
                     attack_state.remaining_hits = 0;
-                    if (emit_repeated_effects_for_owner_state(0, 0, 0)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0)) {
                         retire();
                         return;
                     }
@@ -410,7 +410,7 @@ void UdongeObject::update_action()
             if (sequence_index == 9) {
                 if (owner_character->illusion_shot_ticks > 0) {
                     attack_state.remaining_hits = 1;
-                    if (emit_repeated_effects_for_owner_state(0, 1, 4)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 4)) {
                         retire();
                         return;
                     }
@@ -427,7 +427,7 @@ void UdongeObject::update_action()
                     }
                 } else {
                     attack_state.remaining_hits = 0;
-                    if (emit_repeated_effects_for_owner_state(0, 0, 0)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0)) {
                         retire();
                         return;
                     }
@@ -611,7 +611,7 @@ void UdongeObject::update_action()
             switch (sequence_index) {
             case 0:
                 {
-                    if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                         retire();
                         return;
                     }
@@ -836,7 +836,7 @@ void UdongeObject::update_action()
             switch (sequence_index) {
             case 0:
                 {
-                    if (emit_repeated_effects_for_owner_state(0, 0, 4)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4)) {
                         retire();
                         return;
                     }
@@ -1084,7 +1084,7 @@ void UdongeObject::update_action()
             switch (sequence_index) {
             case 0:
                 {
-                    if (emit_repeated_effects_for_owner_state(0, 3, 8)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 8)) {
                         retire();
                         return;
                     }
@@ -1153,7 +1153,7 @@ void UdongeObject::update_action()
                 }
             case 1:
                 {
-                    if (emit_repeated_effects_for_owner_state(0, 0, 4)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4)) {
                         retire();
                         return;
                     }
@@ -1501,7 +1501,7 @@ void UdongeObject::update_action()
             if (sequence_index == 0) {
                 rotation_z += 6.0;
                 if (frame_index == 0) {
-                    if (emit_repeated_effects_for_owner_state(0, 3, 8)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 8)) {
                         retire();
                         return;
                     }
@@ -1546,7 +1546,7 @@ void UdongeObject::update_action()
             if (sequence_index == 1) {
                 rotation_z += 6.0;
                 if (frame_index == 0) {
-                    if (emit_repeated_effects_for_owner_state(0, 3, 8)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 8)) {
                         retire();
                         return;
                     }
@@ -1612,7 +1612,7 @@ void UdongeObject::update_action()
             if (sequence_index == 3) {
                 rotation_z += 6.0;
                 if (frame_index == 0) {
-                    if (emit_repeated_effects_for_owner_state(0, 0, 0)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0)) {
                         retire();
                         return;
                     }
@@ -1896,7 +1896,7 @@ void UdongeObject::update_action()
                                                 count_0 = 1;
                     }
                     if (count_0 == 0) {
-                        if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
+                        if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                             retire();
                             return;
                         }
@@ -1929,7 +1929,7 @@ void UdongeObject::update_action()
                                                 count_0 = 1;
                     }
                     if (count_0 == 0) {
-                        if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
+                        if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                             retire();
                             return;
                         }
@@ -1963,7 +1963,7 @@ void UdongeObject::update_action()
                                                 count_0 = 1;
                     }
                     if (count_0 == 0) {
-                        if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
+                        if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                             retire();
                             return;
                         }
@@ -1991,7 +1991,7 @@ void UdongeObject::update_action()
                                                 count_0 = 1;
                     }
                     if (count_0 == 0) {
-                        if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
+                        if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                             retire();
                             return;
                         }
@@ -2013,7 +2013,7 @@ void UdongeObject::update_action()
                 }
             case 8:
                 {
-                    if (emit_repeated_effects_for_owner_state(0, 0, 3)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)) {
                         retire();
                         return;
                     }
@@ -2050,7 +2050,7 @@ void UdongeObject::update_action()
                 if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 &&
                     sequence_index == 0)
                     replace_secondary_animation(991, 15.0f, 10, 1, 2);
-                if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                     retire();
                     return;
                 }
@@ -2268,7 +2268,7 @@ void UdongeObject::update_action()
                     return;
                 }
                 if (sequence_index <= 3) {
-                    if (emit_repeated_effects_for_owner_state(0, 1, 2)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 2)) {
                         retire();
                         return;
                     }

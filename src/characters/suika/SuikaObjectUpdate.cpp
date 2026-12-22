@@ -29,7 +29,7 @@ void SuikaObject::update_action()
                 return;
             }
             if (sequence_index == 0) {
-                if (emit_repeated_effects_for_owner_state(0, 0, 5)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 5)) {
                     retire();
                     return;
                 }
@@ -83,7 +83,7 @@ void SuikaObject::update_action()
                 color_green -= 12;
             }
             if (sequence_index == 3) {
-                if (emit_repeated_effects_for_owner_state(0, 2, 3)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 3)) {
                     retire();
                     return;
                 }
@@ -180,7 +180,7 @@ void SuikaObject::update_action()
                 return;
             }
             if (sequence_index == 0) {
-                if (emit_repeated_effects_for_owner_state(1, 3, 5)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 3, 5)) {
                     retire();
                     return;
                 }
@@ -218,7 +218,7 @@ void SuikaObject::update_action()
                 }
             }
             if (sequence_index == 1) {
-                if (emit_repeated_effects_for_owner_state(0, 1, 0)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 0)) {
                     retire();
                     return;
                 }
@@ -271,7 +271,7 @@ void SuikaObject::update_action()
                 return;
             }
             if (sequence_index == 0) {
-                if (emit_repeated_effects_for_owner_state(1, 3, 5)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 3, 5)) {
                     retire();
                     return;
                 }
@@ -331,7 +331,7 @@ void SuikaObject::update_action()
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             }
             if (sequence_index == 4) {
-                if (emit_repeated_effects_for_owner_state(1, 3, 5)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 3, 5)) {
                     retire();
                     return;
                 }
@@ -379,12 +379,12 @@ void SuikaObject::update_action()
         {
             {
                 int collision = attack_state.collision_result;
-                if (collision == 5) {
+                if (collision == th105::CollisionClashOverpowered) {
                     retire();
                     return;
                 }
                 if (sequence_index == 0) {
-                    if (collision == 6) {
+                    if (collision == th105::CollisionGrazed) {
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
                     }
@@ -478,12 +478,12 @@ void SuikaObject::update_action()
         {
             {
                 int collision = attack_state.collision_result;
-                if (collision == 5) {
+                if (collision == th105::CollisionClashOverpowered) {
                     retire();
                     return;
                 }
                 if (sequence_index == 0 || sequence_index == 1) {
-                    if (emit_repeated_effects_for_owner_state(0, 2, 0)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 0)) {
                         retire();
                         return;
                     }
@@ -583,7 +583,7 @@ void SuikaObject::update_action()
     case SuikaObjectSuikiB:
         {
             if (sequence_index == 0) {
-                if (emit_repeated_effects_for_owner_state(0, 2, 3)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 3)) {
                     retire();
                     return;
                 }
@@ -748,7 +748,7 @@ void SuikaObject::update_action()
             case 0:
                 {
                     rotation_z += 40.0;
-                    if (emit_repeated_effects_for_owner_state(1, 2, 2)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 2, 2)) {
                         retire();
                         return;
                     }
@@ -794,7 +794,7 @@ void SuikaObject::update_action()
             case 1:
                 {
                     rotation_z += 40.0;
-                    if (emit_repeated_effects_for_owner_state(1, 2, 5)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 2, 5)) {
                         retire();
                         return;
                     }
@@ -841,7 +841,7 @@ void SuikaObject::update_action()
             case 2:
                 {
                     rotation_z += 40.0;
-                    if (emit_repeated_effects_for_owner_state(1, 3, 5)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 3, 5)) {
                         retire();
                         return;
                     }
@@ -950,7 +950,7 @@ void SuikaObject::update_action()
                 }
             case 7:
                 {
-                    if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
                         retire();
                         return;
                     }
@@ -1016,7 +1016,7 @@ void SuikaObject::update_action()
                 }
             case 8:
                 {
-                    if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
                         retire();
                         return;
                     }
@@ -1082,7 +1082,7 @@ void SuikaObject::update_action()
                 }
             case 9:
                 {
-                    if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
                         retire();
                         return;
                     }
@@ -1241,7 +1241,7 @@ void SuikaObject::update_action()
                 return;
             }
             if (sequence_index == 0) {
-                if (emit_repeated_effects_for_owner_state(0, 0, 3)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)) {
                     retire();
                     return;
                 }
@@ -1387,7 +1387,7 @@ void SuikaObject::update_action()
                     break;
                 }
             case 3:
-                if (emit_repeated_effects_for_owner_state(0, 0, 4)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4)) {
                     retire();
                     return;
                 }
@@ -1462,7 +1462,7 @@ void SuikaObject::update_action()
     case SuikaObjectSoki:
         {
             if (sequence_index == 0) {
-                if (emit_repeated_effects_for_owner_state(0, 2, 3)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 3)) {
                     retire();
                     return;
                 }
@@ -1496,7 +1496,7 @@ void SuikaObject::update_action()
                         sequence_time = duration+1;
                         return;
                     }
-                    if (emit_repeated_effects_for_owner_state(0, 2, 3)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 3)) {
                         retire();
                         return;
                     }
@@ -1640,7 +1640,7 @@ void SuikaObject::update_action()
                     next_sequence_block();
                     return;
                 }
-                if (emit_repeated_effects_for_owner_state(0, 0, 3)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)) {
                     retire();
                     return;
                 }
@@ -1676,7 +1676,7 @@ void SuikaObject::update_action()
             case 0:
                 {
                     rotation_z -= 2.0;
-                    if (emit_repeated_effects_for_owner_state(1, 4, 4)) {
+                    if (emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 4, 4)) {
                         retire();
                         return;
                     }
@@ -1866,7 +1866,7 @@ void SuikaObject::update_action()
                 }
                 break;
             case 6:
-                if (emit_repeated_effects_for_owner_state(0, 0, 4)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4)) {
                     retire();
                     return;
                 }
@@ -4172,7 +4172,7 @@ void SuikaObject::update_action()
         {
             {
                 int collision = attack_state.collision_result;
-                if (collision == 5) {
+                if (collision == th105::CollisionClashOverpowered) {
                     retire();
                     return;
                 }

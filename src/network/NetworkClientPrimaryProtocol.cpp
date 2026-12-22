@@ -4,6 +4,7 @@
 #include "NetworkOwners.hpp"
 
 #include <stddef.h>
+#include "network/transport/NetworkWinsockOwner.hpp"
 
 template short &std::deque<short>::front();
 
@@ -12,11 +13,11 @@ namespace th105 {
 unsigned char CNetworkClient::disconnected()
 {
     int state = transport.status();
-    if (state == 0)
+    if (state == TransportConnected)
         return false;
-    if (state == 2)
+    if (state == TransportContacting)
         return false;
-    return state != 3;
+    return state != TransportJoinPending;
 }
 
 // Keep sending the last input until the server's terminate packet arrives.

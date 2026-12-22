@@ -12,6 +12,12 @@ class Character;
 
 // The intermediate base owns the child deque, not the children. Destruction
 // unlinks both directions before CharacterObject releases its own resources.
+// Which hit reactions of the owner break up a summoned object.
+enum OwnerHitScatter {
+    ScatterOnOwnerHit = 0,    // any hit reaction, 50..149
+    ScatterOnOwnerAirHit = 1  // only past the air hit, 71..149
+};
+
 template <typename FighterType, typename ObjectType>
 class CharacterObjectEx : public CharacterObject {
 public:

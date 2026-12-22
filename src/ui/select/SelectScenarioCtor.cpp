@@ -4,6 +4,7 @@
 #include "input/InputSelection.hpp"
 #include "config/ScoreData.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"
+#include "characters/CharacterIds.hpp"
 
 template __declspec(noinline) void std::vector<int>::push_back(const int &);
 
@@ -41,7 +42,7 @@ CSelectScenario::CSelectScenario()
         if (score->story_route_available[scenario_id] != 0)
             scenario_ids.push_back(static_cast<int>(scenario_id));
         ++scenario_id;
-    } while (scenario_id < 15);
+    } while (scenario_id < CharacterCount);
     scenario_count = scenario_ids.size();
 
     scenario_design.load(select_design_path);

@@ -5,6 +5,7 @@
 namespace th105 {
 
 const unsigned long Win32Infinite = 0xFFFFFFFFu;
+const unsigned long Win32StillActive = 259;
 const int Win32ThreadPriorityTimeCritical = 15;
 
 const unsigned long Win32GenericRead = 0x80000000u;

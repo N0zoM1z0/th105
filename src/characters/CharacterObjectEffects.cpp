@@ -251,18 +251,18 @@ unsigned char CharacterObjectEx<FighterType, ObjectType>::emit_repeated_effects_
     int big_orb_count,
     int small_orb_count)
 {
-    if (mode == 0) {
+    if (mode == ScatterOnOwnerHit) {
         short const owner_state = owner_character->current_action;
-        if (owner_state <= 49 || owner_state >= 150) {
+        if (owner_state <= FighterLastBeforeHitReaction || owner_state >= FighterStandingGuardFirst) {
             return 0;
         }
     } else {
-        if (mode != 1) {
+        if (mode != ScatterOnOwnerAirHit) {
             return 0;
         }
         short const owner_state = owner_character->current_action;
-        if (owner_state > 70) {
-            if (owner_state < 150) {
+        if (owner_state > FighterAirHit) {
+            if (owner_state < FighterStandingGuardFirst) {
                 // Accepted mode-one owner action window.
             } else {
                 return 0;

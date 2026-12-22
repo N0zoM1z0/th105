@@ -140,7 +140,7 @@ void KomachiObject::update_action() {
     switch (current_action) {
     case KomachiObjectShotB:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
-        if (sequence_index <= 2 && emit_repeated_effects_for_owner_state(0, 0, 4)) RETIRE();
+        if (sequence_index <= 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4)) RETIRE();
         switch (sequence_index) {
         case 0:
         case 1:
@@ -179,7 +179,7 @@ void KomachiObject::update_action() {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(0, 3, 5) || spawn_burst_if_ordered()) RETIRE();
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5) || spawn_burst_if_ordered()) RETIRE();
             ORBIT_WAVE_UNCAPTURED();
             count_projectile_graze(0);
             if (attack_state.collision_result != 0) {
@@ -192,7 +192,7 @@ void KomachiObject::update_action() {
             break;
         case 2: {
             float pkt[3];
-            if (emit_repeated_effects_for_owner_state(0, 2, 5)) RETIRE();
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) RETIRE();
             rotation_z -= 40.0;
             count_projectile_graze(0);
             count_recoverable_clash(3);
@@ -241,7 +241,7 @@ void KomachiObject::update_action() {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0: {
-            if (emit_repeated_effects_for_owner_state(0, 2, 5)) RETIRE();
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) RETIRE();
             if (sequence_time % 3 == 0) TRAIL(KomachiObjectMayowazuIkitaHitodama, 2);
             count_projectile_graze(0);
             if (attack_state.collision_result != 0) {
@@ -288,7 +288,7 @@ void KomachiObject::update_action() {
             break;
         }
         case 1:
-            if (emit_repeated_effects_for_owner_state(0, 2, 5) || spawn_burst_if_ordered()) RETIRE();
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5) || spawn_burst_if_ordered()) RETIRE();
             count_projectile_graze(0);
             if (sequence_time % 3 == 0) TRAIL_Y(KomachiObjectMayowazuIkitaHitodama, 2);
             if (attack_state.collision_result != 0) {
@@ -312,7 +312,7 @@ void KomachiObject::update_action() {
             }
             break;
         case 4:
-            if (emit_repeated_effects_for_owner_state(0, 1, 5)) RETIRE();
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 5)) RETIRE();
             if (spawn_burst_if_ordered()) RETIRE();
             count_projectile_graze(0);
             if (sequence_time % 3 == 0) TRAIL_Y(KomachiObjectMayowazuIkitaHitodama, 2);
@@ -326,7 +326,7 @@ void KomachiObject::update_action() {
             velocity_x *= work_float_0;
             break;
         case 5:
-            if (emit_repeated_effects_for_owner_state(0, 1, 2)) RETIRE();
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 2)) RETIRE();
             if (spawn_burst_if_ordered()) RETIRE();
             count_projectile_graze(0);
             if (sequence_time % 3 == 0) TRAIL_Y(KomachiObjectMayowazuIkitaHitodama, 2);
@@ -366,7 +366,7 @@ void KomachiObject::update_action() {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(0, 2, 5)) RETIRE();
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) RETIRE();
             if (sequence_time % 3 == 0) TRAIL(KomachiObjectMayowazuIkitaHitodama, 2);
             count_projectile_graze(0);
             if (attack_state.collision_result != 0 || position_y != stage_surface_height_at_x(this)) {
@@ -384,7 +384,7 @@ void KomachiObject::update_action() {
             }
             break;
         case 2:
-            if (emit_repeated_effects_for_owner_state(0, 2, 5)) RETIRE();
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) RETIRE();
             if (sequence_time % 2 == 0) TRAIL(KomachiObjectPassingHitodama, 3);
             count_projectile_graze(0);
             count_recoverable_clash(3);
@@ -411,7 +411,7 @@ void KomachiObject::update_action() {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
                 BURST(KomachiObjectJibakurei, 50, 5.0, 2);
                 RETIRE();
             }
@@ -528,7 +528,7 @@ void KomachiObject::update_action() {
                                                 (RANDOM_FLOAT(50) - 25.0) + position_y, facing, -1,
                                                 pkt, 3);
             }
-            if (emit_repeated_effects_for_owner_state(0, 1, 1)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 1)) {
                 BURST(KomachiObjectJibakurei, 50, 5.0, 2);
                 RETIRE();
             }
@@ -660,7 +660,7 @@ void KomachiObject::update_action() {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                 BURST(KomachiObjectLazyFuyuureiB, 50, 5.0, 1);
                 RETIRE();
             }
@@ -689,7 +689,7 @@ void KomachiObject::update_action() {
         switch (sequence_index) {
         case Komachi::ORB_DRIFT: {
             float pkt[3];
-            if (emit_repeated_effects_for_owner_state(0, 0, 0)) RETIRE();
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0)) RETIRE();
             if (sequence_time >= 90) {
                 FADE_GE(10);
             } else {

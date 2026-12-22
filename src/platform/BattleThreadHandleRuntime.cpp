@@ -1,4 +1,5 @@
 #include "platform/BattleThreadHandle.hpp"
+#include "platform/Win32Constants.hpp"
 
 namespace th105 {
 
@@ -38,7 +39,7 @@ bool BattleThreadHandle::is_running()
     if (handle_ != 0) {
         unsigned long exit_code;
         GetExitCodeThread(handle_, &exit_code);
-        return exit_code == 259;
+        return exit_code == th105::Win32StillActive;
     }
     return false;
 }

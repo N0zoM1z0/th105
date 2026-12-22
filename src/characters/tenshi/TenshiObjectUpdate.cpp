@@ -51,7 +51,7 @@ void TenshiObject::update_action()
         }
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(0, 1, 4)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 4)) {
                 retire();
                 return;
             }
@@ -90,7 +90,7 @@ void TenshiObject::update_action()
             color_green -= 10;
             break;
         case 4:
-            if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
                 retire();
                 return;
             }
@@ -126,7 +126,7 @@ void TenshiObject::update_action()
             STEP();
             break;
         case 5:
-            if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
                 retire();
                 return;
             }
@@ -165,7 +165,7 @@ void TenshiObject::update_action()
     case TenshiObjectShotC:
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(0, 0, 5)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 5)) {
                 retire();
                 return;
             }
@@ -551,7 +551,7 @@ void TenshiObject::update_action()
             {
             if (owner_character->orbiter_window_ticks <= 0 ||
                 attack_state.opponent->attack_state.health <= 0 ||
-                emit_repeated_effects_for_owner_state(0, 0, 0))
+                emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0))
                 flag_0 = 1;
             spawn_params[SpawnParamHeading] -= 3.0;
             if (flag_0 == 0) {
@@ -629,7 +629,7 @@ void TenshiObject::update_action()
             }
         case Tenshi::ORBITER_AIMED_SHOT:
             {
-                if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
                     retire();
                     return;
                 }
@@ -658,7 +658,7 @@ void TenshiObject::update_action()
             }
         case Tenshi::ORBITER_TRAVELING_ORBIT:
             {
-                if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
                     retire();
                     return;
                 }
@@ -805,7 +805,7 @@ void TenshiObject::update_action()
             if (state_0 == 0) {
                 if (owner_character->current_action != TenshiSkillHisouNoIkou &&
                     owner_character->current_action != TenshiSkillHisouNoIkou + SkillStrong) {
-                    emit_repeated_effects_for_owner_state(0, 3, 5);
+                    emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5);
                     state_0 = 2;
                     return;
                 }
@@ -824,7 +824,7 @@ void TenshiObject::update_action()
             if (state_0 == 1) {
                 if (owner_character->current_action != TenshiSkillHisouNoIkou &&
                     owner_character->current_action != TenshiSkillHisouNoIkou + SkillStrong) {
-                    emit_repeated_effects_for_owner_state(0, 3, 5);
+                    emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5);
                     state_0 = 2;
                     return;
                 }
@@ -901,7 +901,7 @@ void TenshiObject::update_action()
             {
             if (owner_character->current_action < TenshiSkillHeavenEarthPress ||
                 owner_character->current_action > TenshiSkillHeavenEarthPress + 4) {
-                emit_repeated_effects_for_owner_state(0, 2, 5);
+                emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5);
                 for (int count = 0; count < 4; ++count) {
                     PACKET(heaven_earth_press_params_2, RANDOM_FLOAT(360), RANDOM_FLOAT(10) + 4.0, 4);
                     SPAWN(TenshiObjectHeavenEarthPress, 1, heaven_earth_press_params_2);
@@ -947,7 +947,7 @@ void TenshiObject::update_action()
         case 2:
         case 3:
             {
-                if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
                     for (int count = 0; count < 4; ++count) {
                         PACKET(heaven_earth_press_params, RANDOM_FLOAT(360), RANDOM_FLOAT(10)+4.0, 4);
                         SPAWN(TenshiObjectHeavenEarthPress, 1, heaven_earth_press_params);

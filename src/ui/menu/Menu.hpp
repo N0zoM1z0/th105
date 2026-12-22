@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include "engine/SceneIds.hpp"
 
 extern "C" int g_scene_mode;
 
@@ -17,8 +18,8 @@ struct PlayerSlotRecord;
 
 class Menu {
 public:
-    Menu() { g_scene_mode = 22; }
-    virtual ~Menu() { g_scene_mode = 22; }
+    Menu() { g_scene_mode = th105::SceneNoRequest; }
+    virtual ~Menu() { g_scene_mode = th105::SceneNoRequest; }
 
     virtual void on_resume();
     virtual bool update() = 0;

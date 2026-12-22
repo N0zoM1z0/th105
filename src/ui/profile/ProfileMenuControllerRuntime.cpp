@@ -62,14 +62,14 @@ LONG __cdecl refresh_profile_ime_composition()
 
     LONG length = ImmGetCompositionStringA(
         g_profile_menu_controller.ime_context,
-        8,
+        ImeCompositionString,
         g_profile_menu_controller.composition_text,
         0xff);
     g_profile_menu_controller.composition_text[length] = 0;
 
     ImmGetCompositionStringA(
         g_profile_menu_controller.ime_context,
-        0x10,
+        ImeCompositionAttributes,
         g_profile_menu_controller.composition_attributes,
         0xff);
 

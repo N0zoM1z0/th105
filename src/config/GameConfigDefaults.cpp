@@ -1,4 +1,5 @@
 #include "GameConfig.hpp"
+#include "characters/FighterCommandBits.hpp"
 
 extern template std::string &std::string::assign(const char *, size_t);
 extern template void std::deque<std::string>::_Tidy();
@@ -22,7 +23,7 @@ GameConfig::GameConfig()
     unused_option_second = true;
     unused_option_third = true;
     unused_option_value = 1;
-    difficulty = 1;
+    difficulty = DifficultyNormal;
     fullscreen = false;
     auto_save_replay = false;
 }

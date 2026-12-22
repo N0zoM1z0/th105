@@ -1,3 +1,4 @@
+#include "platform/Win32Constants.hpp"
 #ifdef TH105_WAVE_MERGED
 #include "audio/BgmService.hpp"
 #include "assets/ResourceHandleManager.hpp"
@@ -9,7 +10,6 @@
 #undef TH105_BGM_PLAY_LOCAL_OPTIMIZATION
 #undef TH105_BGM_SEPARATE_BUFFER_VOLUME
 #include "audio/BgmStreamRelease.cpp"
-#include "platform/Win32Constants.hpp"
 #endif
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
     void *, unsigned long);

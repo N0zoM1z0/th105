@@ -1,3 +1,4 @@
+#include "characters/CharacterIds.hpp"
 #include "battle/GameMode.hpp"
 #include "input/InputSelection.hpp"
 #include "input/MenuInputRuntime.hpp"
@@ -17,9 +18,9 @@ extern unsigned g_session_setup_option;
 
 void __cdecl prepare_title_match_mode(int mode, int option)
 {
-    g_match_setup.sides[1].character_key = 1;
+    g_match_setup.sides[1].character_key = CharacterMarisa;
     g_match_setup.stage_was_random = 1;
-    g_match_setup.sides[0].character_key = 0;
+    g_match_setup.sides[0].character_key = CharacterReimu;
     g_match_setup.stage = 0;
     g_match_setup.character_was_random[0] = 0;
     g_match_setup.character_was_random[1] = 0;

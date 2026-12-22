@@ -2,6 +2,7 @@
 #include "network/transport/NetworkReceiveLock.hpp"
 #include <string.h>
 #include <new>
+#include "platform/Win32Constants.hpp"
 
 namespace th105 {
 
@@ -31,7 +32,7 @@ static __forceinline bool connection_worker_active(const BattleThreadHandle &wor
     if (worker.native_handle() != 0) {
         unsigned long exit_code;
         GetExitCodeThread(worker.native_handle(), &exit_code);
-        return exit_code == 259;
+        return exit_code == th105::Win32StillActive;
     }
     return false;
 }

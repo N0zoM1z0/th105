@@ -10,16 +10,16 @@ int CNetworkClient::route_payload(unsigned, int *code, const unsigned char *pack
 {
     if (packet[0] != 0) {
         *code = static_cast<unsigned char>(option_flag);
-        return 9;
+        return RoutePayloadRejected;
     }
     if (option_flag == 0) {
         *code = 0;
-        return 9;
+        return RoutePayloadRejected;
     }
     *code = 17;
     *data = &profile;
     *length = sizeof(profile);
-    return 0;
+    return RoutePayloadAccepted;
 }
 
 // Slot 0 is the joining player, who sends its name; later slots are
@@ -30,25 +30,25 @@ int CNetworkServer::route_payload(unsigned slot, int *code, const unsigned char 
     if (slot > 0) {
         if (packet[0]) {
             *code = -1;
-            return 9;
+            return RoutePayloadRejected;
         }
         if (!option_flag) {
             *code = 0;
-            return 9;
+            return RoutePayloadRejected;
         }
         if (!peer_joined) {
             *code = 1;
-            return 9;
+            return RoutePayloadRejected;
         }
         *code = 17;
     } else {
         if (peer_joined) {
             *code = -1;
-            return 9;
+            return RoutePayloadRejected;
         }
         if (!packet[0]) {
             *code = option_flag != 0;
-            return 9;
+            return RoutePayloadRejected;
         }
         signed char count = static_cast<signed char>(packet[1]);
         if (static_cast<unsigned char>(count) < 0x20 && count > 0) {
@@ -62,14 +62,14 @@ int CNetworkServer::route_payload(unsigned slot, int *code, const unsigned char 
             *code = option ? 0x10 : 0;
         } else {
             *code = -1;
-            return 9;
+            return RoutePayloadRejected;
         }
     }
 
     profile.score_flags = score_flags;
     *data = &profile;
     *length = sizeof(profile);
-    return 0;
+    return RoutePayloadAccepted;
 }
 
 } // namespace th105

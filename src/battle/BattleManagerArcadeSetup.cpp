@@ -100,10 +100,10 @@ void CBattleManagerArcade::prepare_battle_setup(MatchSetup *setup)
         available.erase(available.begin() + index);
     }
 
-    if (get_score_data()->arcade_reward_available[13])
-        opponents.push_back(13);
-    if (get_score_data()->arcade_reward_available[14])
-        opponents.push_back(14);
+    if (get_score_data()->arcade_reward_available[CharacterIku])
+        opponents.push_back(CharacterIku);
+    if (get_score_data()->arcade_reward_available[CharacterTenshi])
+        opponents.push_back(CharacterTenshi);
 
     setup->sides[1].character_key = opponents.front();
     opponents.erase(opponents.begin());

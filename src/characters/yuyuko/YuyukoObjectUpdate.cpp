@@ -44,7 +44,7 @@ void YuyukoObject::update_action()
         case 1:
         case 2:
         case 3:
-            if (emit_repeated_effects_for_owner_state(0, 0, 4)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4)) {
                 retire();
                 return;
             }
@@ -92,7 +92,7 @@ void YuyukoObject::update_action()
         case 13:
         case 14:
         case 15:
-            if (emit_repeated_effects_for_owner_state(0, 0, 4)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4)) {
                 retire();
                 return;
             }
@@ -130,7 +130,7 @@ void YuyukoObject::update_action()
             FADE(15, 15);
             break;
         case 1:
-            if (emit_repeated_effects_for_owner_state(0, 0, 4)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4)) {
                 retire();
                 return;
             }
@@ -157,7 +157,7 @@ void YuyukoObject::update_action()
             velocity_0 += AS_DOUBLE(0.2f);
             break;
         case 3:
-            if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -208,7 +208,7 @@ void YuyukoObject::update_action()
             velocity_y += 0.5;
             break;
         case 5:
-            if (emit_repeated_effects_for_owner_state(0, 0, 4)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4)) {
                 retire();
                 return;
             }
@@ -238,7 +238,7 @@ void YuyukoObject::update_action()
             return;
         }
         if (sequence_index <= 3) {
-            if (emit_repeated_effects_for_owner_state(0, 0, 3)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)) {
                 retire();
                 return;
             }
@@ -272,7 +272,7 @@ void YuyukoObject::update_action()
             SCALE(lookup_orientation_sine_quantized_abs(sequence_time*6.0)*0.5+1.0);
         }
         if (sequence_index == 12) {
-            if (emit_repeated_effects_for_owner_state(0, 0, 4)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4)) {
                 retire();
                 return;
             }
@@ -325,7 +325,7 @@ void YuyukoObject::update_action()
         case 1:
         case 2:
         case 3:
-            if (emit_repeated_effects_for_owner_state(0, 1, 4)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 4)) {
                 retire();
                 return;
             }
@@ -445,7 +445,7 @@ void YuyukoObject::update_action()
         }
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(0, 1, 0)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 0)) {
                 retire();
                 return;
             }
@@ -636,7 +636,7 @@ void YuyukoObject::update_action()
         case 1:
         case 2:
         case 3:
-            if (emit_repeated_effects_for_owner_state(0, 0, 2)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 2)) {
                 retire();
                 return;
             }
@@ -678,7 +678,7 @@ void YuyukoObject::update_action()
             color_alpha = parent_object->color_alpha;
             break;
         case 12:
-            if (emit_repeated_effects_for_owner_state(0, 3, 4)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 4)) {
                 retire();
                 return;
             }
@@ -767,7 +767,7 @@ void YuyukoObject::update_action()
             break;
         case 16:
             if (count_0 == 0) {
-                if (emit_repeated_effects_for_owner_state(0, 0, 2)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 2)) {
                     retire();
                     return;
                 }
@@ -784,7 +784,7 @@ void YuyukoObject::update_action()
                 if (attack_state.remaining_hits <= 0 || count_0 >= 10) {
                     attack_state.remaining_hits = 0;
                     FADE(10, 10);
-                } else if (emit_repeated_effects_for_owner_state(0, 0, 2)) {
+                } else if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 2)) {
                     retire();
                     return;
                 }
@@ -803,7 +803,7 @@ void YuyukoObject::update_action()
     case YuyukoObjectShikkaiHoukou:
         attack_state.skill_index = 2;
         if (sequence_index == 0) {
-            if (emit_repeated_effects_for_owner_state(0, 0, 4)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4)) {
                 retire();
                 return;
             }
@@ -878,7 +878,7 @@ void YuyukoObject::update_action()
             velocity_y += AS_DOUBLE(0.1f);
         }
         if (sequence_index == 4) {
-            if (emit_repeated_effects_for_owner_state(0, 0, 4)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4)) {
                 retire();
                 return;
             }
@@ -1031,7 +1031,7 @@ void YuyukoObject::update_action()
             break;
         case 1:
             {
-                if (emit_repeated_effects_for_owner_state(0, 0, 4)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4)) {
                     retire();
                     return;
                 }
@@ -1494,7 +1494,7 @@ void YuyukoObject::update_action()
                 if (color_alpha <= 235) color_alpha += 20;
                 else color_alpha = 255;
                 if (attack_state.opponent->attack_state.health <= 1 ||
-                    emit_repeated_effects_for_owner_state(0, 0, 0) || sequence_time >= 300 ||
+                    emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0) || sequence_time >= 300 ||
                     (owner_character->current_action >= FighterSpellActionFirst &&
                      owner_character->current_action <= FighterSpellActionLast &&
                      owner_character->sequence_index == 0 && owner_character->frame_index == 0))
@@ -1629,7 +1629,7 @@ void YuyukoObject::update_action()
             }
             if (work_short_0 == 2) SCALE(scale_x*AS_DOUBLE(0.8f));
             if (work_short_0 <= 1) {
-                if (++count_1 >= 210 || emit_repeated_effects_for_owner_state(0, 0, 0)) {
+                if (++count_1 >= 210 || emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0)) {
                     work_short_0 = 2;
                     return;
                 }
@@ -1773,7 +1773,7 @@ void YuyukoObject::update_action()
                         return;
                     }
                 }
-                if (attack_state.opponent->attack_state.health <= 0 || emit_repeated_effects_for_owner_state(0, 0, 0)) flag_0 = 1;
+                if (attack_state.opponent->attack_state.health <= 0 || emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0)) flag_0 = 1;
             }
             if (flag_0 == 1) {
                 scale_x *= AS_DOUBLE(0.98f);

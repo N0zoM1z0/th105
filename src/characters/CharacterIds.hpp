@@ -19,6 +19,7 @@ enum CharacterId {
     CharacterKomachi = 12,
     CharacterIku = 13,
     CharacterTenshi = 14,
+    CharacterCount = 15
 };
 
 } // namespace th105

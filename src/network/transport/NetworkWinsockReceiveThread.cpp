@@ -222,7 +222,7 @@ void __stdcall network_udp_receive_request(CNetworkUDP *owner,
                 int result = state.callback->route_payload(slot, &response_code,
                     reinterpret_cast<const unsigned char *>(packet + 1), payload_size,
                     &reply_data, &reply_size);
-                if (result == 0) {
+                if (result == RoutePayloadAccepted) {
                     request_peer(state.records, slot).endpoint = *sender;
                     request_peer(state.records, slot).slot = slot;
                     request_peer(state.records, slot).missed_probes = 0;
@@ -237,7 +237,7 @@ void __stdcall network_udp_receive_request(CNetworkUDP *owner,
                     ++state.active_count;
                     break;
                 }
-                if (result == 9) {
+                if (result == RoutePayloadRejected) {
                     reply.rejected.opcode = TransportJoinReject;
                     reply.rejected.code = response_code;
                     sendto(state.socket, reinterpret_cast<const char *>(&reply), sizeof(NetworkRequestReject), 0, sender, sizeof(NetworkSocketAddress));

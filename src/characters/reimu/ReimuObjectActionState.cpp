@@ -57,7 +57,7 @@ void ReimuObject::update_action()
             return;
         }
         if (sequence_index == 0 &&
-                emit_repeated_effects_for_owner_state(0, 0, 3)) {
+                emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)) {
             --active;
             return;
         }
@@ -126,7 +126,7 @@ void ReimuObject::update_action()
     case ReimuObjectShotC:
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -240.0 ||
                 attack_state.collision_result == th105::CollisionClashOverpowered || (sequence_index < 2 &&
-                    emit_repeated_effects_for_owner_state(0, 3, 8)))
+                    emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 8)))
             {
             --active;
             return;
@@ -219,7 +219,7 @@ void ReimuObject::update_action()
 
     case 804:
         if (attack_state.collision_result == th105::CollisionClashOverpowered || (sequence_index < 2 &&
-                emit_repeated_effects_for_owner_state(0, 0, 5)))
+                emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 5)))
             {
             --active;
             return;
@@ -310,8 +310,8 @@ void ReimuObject::update_action()
         return;
 
     case ReimuObjectShot2B:
-        if ((sequence_index == 0 && emit_repeated_effects_for_owner_state(0, 3, 10)) ||
-                (sequence_index == 1 && emit_repeated_effects_for_owner_state(0, 0, 0)))
+        if ((sequence_index == 0 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 10)) ||
+                (sequence_index == 1 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0)))
             {
             --active;
             return;
@@ -348,7 +348,7 @@ advance_and_retire_on_completion:
 
     case ReimuObjectShot2C:
         if (sequence_index == 0) {
-            if (emit_repeated_effects_for_owner_state(1, 2, 5))
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 2, 5))
                 {
             --active;
             return;
@@ -399,7 +399,7 @@ advance_and_retire_on_completion:
     case ReimuObjectHakureiAmulet:
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -240.0 ||
                 attack_state.collision_result == th105::CollisionClashOverpowered || (sequence_index < 3 &&
-                    emit_repeated_effects_for_owner_state(0, 2, 8)))
+                    emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 8)))
             {
             --active;
             return;
@@ -510,7 +510,7 @@ advance_and_retire_on_completion:
             return;
         }
         if (sequence_index == 0) {
-            if (emit_repeated_effects_for_owner_state(0, 1, 4))
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 4))
                 {
             --active;
             return;
@@ -640,8 +640,8 @@ advance_and_retire_on_completion:
     case ReimuObjectSpreadAmulet: {
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -240.0 ||
                 attack_state.collision_result == th105::CollisionClashOverpowered || (sequence_index <= 1 &&
-                    emit_repeated_effects_for_owner_state(0, 2, 8)) ||
-                (sequence_index == 2 && emit_repeated_effects_for_owner_state(0, 0, 4)))
+                    emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 8)) ||
+                (sequence_index == 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4)))
             {
             --active;
             return;
@@ -797,7 +797,7 @@ advance_and_retire_on_completion:
             color_red = static_cast<unsigned char>(color_red - 10);
         }
         if (sequence_index == 3) {
-            if (emit_repeated_effects_for_owner_state(1, 5, 10))
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 5, 10))
                 {
             --active;
             return;
@@ -841,7 +841,7 @@ advance_and_retire_on_completion:
         }
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(0, 1, 5))
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 5))
                 {
             --active;
             return;
@@ -895,7 +895,7 @@ advance_and_retire_on_completion:
             position_x += static_cast<float>(facing) * velocity_x;
             break;
         case 4:
-            if (emit_repeated_effects_for_owner_state(0, 1, 5))
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 5))
                 {
             --active;
             return;
@@ -1262,7 +1262,7 @@ advance_and_retire_on_completion:
 
     case ReimuObjectFuumaAkuuketsu:
         if (attack_state.collision_result == th105::CollisionClashOverpowered || (sequence_index == 0 &&
-                emit_repeated_effects_for_owner_state(0, 0, 3)))
+                emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)))
             {
             --active;
             return;

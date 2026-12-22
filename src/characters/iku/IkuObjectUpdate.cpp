@@ -45,7 +45,7 @@ void IkuObject::update_action()
         }
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(0, 0, 3)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)) {
                 retire();
                 return;
             }
@@ -76,7 +76,7 @@ void IkuObject::update_action()
         }
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -112,7 +112,7 @@ void IkuObject::update_action()
             }
             break;
         case 1:
-            if (emit_repeated_effects_for_owner_state(0, 0, 3)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)) {
                 retire();
                 return;
             }
@@ -153,7 +153,7 @@ void IkuObject::update_action()
                 attack_state.collision_result = 0;
                 attack_state.remaining_hits = 0;
             }
-            if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -183,7 +183,7 @@ void IkuObject::update_action()
             break;
         case 5:
             {
-                if (emit_repeated_effects_for_owner_state(0, 2, 4)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 4)) {
                     retire();
                     return;
                 }
@@ -232,7 +232,7 @@ void IkuObject::update_action()
         switch (sequence_index) {
         case 0:
             {
-                if (emit_repeated_effects_for_owner_state(0, 2, 5)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
                     retire();
                     return;
                 }
@@ -476,7 +476,7 @@ void IkuObject::update_action()
         switch (sequence_index) {
         case 0:
             {
-                if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                     retire();
                     return;
                 }
@@ -517,7 +517,7 @@ void IkuObject::update_action()
             if (sequence_time >= 20) WARMCOLOR(10);
             break;
         case 3:
-            if (emit_repeated_effects_for_owner_state(0, 3, 5) || sequence_time >= 180) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5) || sequence_time >= 180) {
                 retire();
                 return;
             }
@@ -571,7 +571,7 @@ void IkuObject::update_action()
             STEP();
             break;
         case 5:
-            if (emit_repeated_effects_for_owner_state(0, 1, 2)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 2)) {
                 retire();
                 return;
             }
@@ -603,7 +603,7 @@ void IkuObject::update_action()
     case IkuObjectHagoromoWaterB:
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -636,7 +636,7 @@ void IkuObject::update_action()
             }
             break;
         case 1:
-            if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -679,7 +679,7 @@ void IkuObject::update_action()
             position_y += velocity_y*0.25;
             break;
         case 3:
-            if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -712,7 +712,7 @@ void IkuObject::update_action()
             }
             break;
         case 4:
-            if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -761,7 +761,7 @@ void IkuObject::update_action()
         case 0:
         case 6:
             {
-                if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                     retire();
                     return;
                 }
@@ -928,7 +928,7 @@ void IkuObject::update_action()
         case 5:
             velocity_y = 6;
             position_y += 6.0;
-            if (emit_repeated_effects_for_owner_state(0, 0, 0)) flag_0 = 1;
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0)) flag_0 = 1;
             scale_x *= AS_DOUBLE(0.95f);
             scale_y += 0.5;
             if (scale_x <= 0.01f && flag_0 == 0) {
@@ -990,7 +990,7 @@ void IkuObject::update_action()
             }
             break;
         case 8:
-            if (emit_repeated_effects_for_owner_state(0, 0, 0) || attack_state.opponent->attack_state.health <= 0) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0) || attack_state.opponent->attack_state.health <= 0) {
                 retire();
                 return;
             }
@@ -1072,7 +1072,7 @@ void IkuObject::update_action()
                 attack_state.collision_result = 0;
                 attack_state.remaining_hits = 0;
             }
-            if (emit_repeated_effects_for_owner_state(0, 3, 5)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -1160,7 +1160,7 @@ void IkuObject::update_action()
         switch (sequence_index) {
         case 0:
             {
-                if (emit_repeated_effects_for_owner_state(0, 2, 3)) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 3)) {
                     retire();
                     return;
                 }
@@ -1222,7 +1222,7 @@ void IkuObject::update_action()
             break;
         case 2:
             {
-                if (emit_repeated_effects_for_owner_state(0, 0, 0)) attack_state.remaining_hits = 0;
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0)) attack_state.remaining_hits = 0;
                 if (count_projectile_graze(10) || sequence_time >= 360 ||
                     ((owner_character->current_action == IkuSkillDragonEye ||
                       owner_character->current_action == IkuSkillDragonEye + SkillStrong ||

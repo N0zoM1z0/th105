@@ -26,9 +26,9 @@ unit = "exact-first-bgm-service-lifetime"
 "src/library/UnsignedIntVector.cpp" = "c199617f8b35c32a7f5d3d2af6fcbc49255deea0e2ce8b5bc80034d27c2c31c3"
 "src/library/WaveFreeSlotErase.cpp" = "6280a7b36d5219476fefc22672d98c1b11471e6c58d3646d7ad59ffb9fec89ec"
 "src/platform/BattleThreadHandle.hpp" = "4b3230d84be5e0f3c761a330f7b0dca06884d76e125836627ce7a29e0e91440a"
-"src/platform/BattleThreadHandleRuntime.cpp" = "fb294fc10ab8411dee788cb27b0d9f624a00f777f8a6aa5804c1f98209b5d518"
+"src/platform/BattleThreadHandleRuntime.cpp" = "af4ee573cc2da2b3210fdb74c3e4ffd29cdb2c72575b1127b09aaa8aba5084d0"
 "src/platform/BattleThreadStart.cpp" = "2abe2e409f99a4ce48dc608e56bef115be828971e1797e8b69025aa6a5a11052"
-"src/platform/BattleThreadWait.cpp" = "26ec3fcaac90be7a6d5d90c116cf6a325554f269c15cdb2553a0026cda01cdd0"
+"src/platform/BattleThreadWait.cpp" = "b6539cdf10fadbf9e5a2572f991874055e34c3ebc5def5ca6459001f15f5f89b"
 
 [[anchors]]
 address = "0x00402700"

@@ -20,7 +20,8 @@ enum CardActivationId {
     SKILL_CARD_FIRST_ID = 100,
     SKILL_CARD_LAST_ID = 199,
     // Spell card 200 + n runs spell action 600 + n.
-    FighterSpellCardFirst = 200
+    FighterSpellCardFirst = 200,
+    FighterSpellCardLast = 299
 };
 
 enum FighterCardAction {

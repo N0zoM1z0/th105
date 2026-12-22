@@ -8,6 +8,9 @@
 #include <cstring>
 #include <stddef.h>
 #include "ScoreData.hpp"
+#include "characters/CharacterIds.hpp"
+#include "characters/FighterCommandBits.hpp"
+#include "battle/spell/SpellRuntime.hpp"
 namespace th105 {
 const char *__cdecl character_key_to_name(int);
 int __cdecl resolve_scenario_event_name(std::string);
@@ -27,7 +30,7 @@ void ScoreData::initialize_defaults()
     SpellMap &common = g_common_spell_tree;
     for (SpellMap::iterator it = common.begin(); it != common.end(); ++it)
         common_counts.insert(std::pair<int, int>(it->first, 0));
-    for (int character = 0; character < 15; ++character) {
+    for (int character = 0; character < CharacterCount; ++character) {
         character_counts[character].clear();
         resources.load_character_card_resources(character, 0, 0);
         for (SpellMap::iterator it = resources.local_records.begin(); it != resources.local_records.end(); ++it)
@@ -62,10 +65,10 @@ void ScoreData::initialize_defaults()
             int rows = reader.next_int();
             reader.advance_row();
             for (int row = 0; row < rows; ++row) {
-                for (int difficulty = 0; difficulty < 4; ++difficulty) {
+                for (int difficulty = 0; difficulty < DifficultyLunatic + 1; ++difficulty) {
                     record.record_id = reader.next_int();
                     record.difficulty = difficulty;
-                    if (record.record_id < 200) {
+                    if (record.record_id < FighterSpellCardFirst) {
                         bool found = false;
                         unsigned index = 0;
                         for (; index < story_card_results[character].size(); ++index) {

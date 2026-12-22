@@ -47,7 +47,7 @@ extern "C" void __cdecl application_graphics_worker()
                 for (int attempt = 0; attempt < 16; ++attempt) {
                     if (g_renderer.frame_pending_present
                             && TryEnterCriticalSection(&g_d3d_backend.native.native) > 0) {
-                        if (g_d3d_backend.swap_chain->Present(0, 0, 0, 0, 1) != 0) {
+                        if (g_d3d_backend.swap_chain->Present(0, 0, 0, 0, D3DPresentDoNotWait) != 0) {
                             LeaveCriticalSection(&g_d3d_backend.native.native);
                         } else {
                             g_renderer.frame_pending_present = 0;

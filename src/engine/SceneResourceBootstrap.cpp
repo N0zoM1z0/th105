@@ -18,6 +18,7 @@
 #include "ui/profile/ProfileUiInfrastructure.hpp"
 #include "audio/BgmService.hpp"
 #include "input/DirectInputScanCodes.hpp"
+#include "characters/CharacterIds.hpp"
 
 namespace th105 {
 
@@ -40,7 +41,7 @@ void __cdecl initialize_scene_resources()
         "zpvnv", "sfnjmjb", "zvzvlp", "zvlbsj", "tvjlb",
         "vepohf", "bzb", "lpnbdij", "jlv", "ufotij"
     };
-    for (int character = 0; character < 15; ++character) {
+    for (int character = 0; character < CharacterCount; ++character) {
         for (unsigned offset = 0; offset < std::strlen(names[character]); ++offset)
             --names[character][offset];
         g_scenario_event_name_map.insert(

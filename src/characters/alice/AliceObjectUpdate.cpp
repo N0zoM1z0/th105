@@ -457,7 +457,7 @@ case AliceObjectShot6BChild: {
             spawn_params[SpawnParamSpeed] -= 2.0;
             if (spawn_params[SpawnParamSpeed] < 0.5f)
                 spawn_params[SpawnParamSpeed] = 0.5f;
-            if (emit_repeated_effects_for_owner_state(0, 0, 3))
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3))
                 RETIRE();
             if (sequence_time >= 30) {
                 next_sequence_frame();
@@ -693,7 +693,7 @@ case AliceObjectDeployableDollChild: {
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     if(sequence_index<=6) {
         if (frame_index == 0) {
-            if (emit_repeated_effects_for_owner_state(0, 0, 4))
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4))
                 RETIRE();
             if (attack_state.collision_result != 0 || sequence_time > 60) {
                 next_sequence_frame();
@@ -749,7 +749,7 @@ case AliceObjectShot6BChildB: {
 }
 case AliceObjectNingyouSousou: {
 
-    if(sequence_index<=2 && (emit_repeated_effects_for_owner_state(0,1,3) || attack_state.health<=-750)) select_sequence(3);
+    if(sequence_index<=2 && (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,1,3) || attack_state.health<=-750)) select_sequence(3);
     if (sequence_index == 0) {
         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         spawn_params[SpawnParamHeading] -= 2.0;
@@ -842,7 +842,7 @@ case AliceObjectNingyouSousou: {
 case AliceObjectNingyouKisou: {
 
     if(sequence_index==0) {
-        if(emit_repeated_effects_for_owner_state(0,1,3) || attack_state.health<=-500) select_sequence(1);
+        if(emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,1,3) || attack_state.health<=-500) select_sequence(1);
         if (sequence_time == 0) {
             float packet[3] = {0.0f, 0.0f, 3.0f};
             spawn_parented_related_object(AliceObjectNingyouKisou, position_x, position_y, facing, 1,
@@ -933,7 +933,7 @@ case AliceObjectNingyouMusou: {
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     switch(sequence_index) {
     case 0: {
-        if (emit_repeated_effects_for_owner_state(0, 1, 4))
+        if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 4))
             RETIRE();
         if (static_cast<double>(position_y) + velocity_y <= stage_surface_height_at_x(this) ||
             attack_state.health < 0) {
@@ -1016,7 +1016,7 @@ case AliceObjectNingyouKasou: {
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     switch(sequence_index) {
     case 0: {
-        rotation_z+=15.0;if(rotation_z>=360.0f) rotation_z=360.0f;if(emit_repeated_effects_for_owner_state(0,1,4)) RETIRE();
+        rotation_z+=15.0;if(rotation_z>=360.0f) rotation_z=360.0f;if(emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,1,4)) RETIRE();
         if(velocity_y<0.0f) {
             double dySquared=square_float_value(static_cast<float>(attack_state.opponent->position_y+100.0-position_y));
             if (square_float_value(attack_state.opponent->position_x - position_x) + dySquared <=
@@ -1128,7 +1128,7 @@ case AliceObjectOoedoKarakuriDoll: {
             velocity_y = 7.5f;
             return;
         }
-        if (emit_repeated_effects_for_owner_state(0, 3, 5))
+        if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5))
             RETIRE();
         if (static_cast<double>(position_y) + velocity_y <= stage_surface_height_at_x(this)) {
             velocity_x = 0.0f;
@@ -1154,7 +1154,7 @@ case AliceObjectOoedoKarakuriDoll: {
             velocity_y = 7.5f;
             return;
         }
-        if (emit_repeated_effects_for_owner_state(0, 3, 5))
+        if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5))
             RETIRE();
         velocity_x = 2.0f;
         velocity_y = 0.0f;
@@ -1266,7 +1266,7 @@ case AliceObjectOoedoKarakuriDoll: {
             velocity_y = 7.5f;
             return;
         }
-        if (emit_repeated_effects_for_owner_state(0, 3, 5))
+        if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5))
             RETIRE();
         velocity_y -= 0.5;
         if (static_cast<double>(velocity_y) + position_y <= stage_surface_height_at_x(this)) {
@@ -1297,7 +1297,7 @@ case AliceObjectOoedoKarakuriDoll: {
         break;
     }
     case 8: {
-        if (emit_repeated_effects_for_owner_state(0, 3, 5))
+        if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5))
             RETIRE();
         velocity_y -= 0.5;
         if (static_cast<double>(velocity_y) + position_y <= stage_surface_height_at_x(this) ||
@@ -1331,7 +1331,7 @@ case AliceObjectOoedoKarakuriDoll: {
             velocity_y = 7.5f;
             return;
         }
-        if (emit_repeated_effects_for_owner_state(0, 3, 5))
+        if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5))
             RETIRE();
         if (static_cast<double>(position_y) + velocity_y <= stage_surface_height_at_x(this)) {
             velocity_x = 0.0f;
@@ -1357,7 +1357,7 @@ case AliceObjectOoedoKarakuriDoll: {
             velocity_y = 7.5f;
             return;
         }
-        if (emit_repeated_effects_for_owner_state(0, 3, 5))
+        if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5))
             RETIRE();
         velocity_x = static_cast<float>(owner_character->skill_levels[AliceLevelOoedoKarakuriDoll] + 3.0);
         velocity_y = 0.0f;
@@ -1405,7 +1405,7 @@ case AliceObjectNingyouOkisou: {
 
     attack_state.skill_index = 2;
     if (sequence_index <= 4 &&
-        (emit_repeated_effects_for_owner_state(0, 1, 3) || attack_state.health <= -500))
+        (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 3) || attack_state.health <= -500))
         select_sequence(5);
     if (sequence_index == 0) {
         rotation_z += 20.0;
@@ -1549,7 +1549,7 @@ case AliceObjectNingyouSensou: {
 case Alice::COMMANDED_DOLL: {
 
     attack_state.skill_index=3;
-    if(sequence_index<=2 && (emit_repeated_effects_for_owner_state(0,1,3) || attack_state.health<=-750)) select_sequence(3);
+    if(sequence_index<=2 && (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,1,3) || attack_state.health<=-750)) select_sequence(3);
     if (sequence_index == 0) {
         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         spawn_params[SpawnParamHeading] -= 2.0;
@@ -1651,7 +1651,7 @@ case Alice::DOLL_CHAIN_PROJECTILE: {
 
     switch(sequence_index) {
     case 0:case 3: {
-        if (emit_repeated_effects_for_owner_state(0, 3, 5))
+        if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5))
             RETIRE();
         float trail[3] = {0.0f, 0.0f, 1.0f};
         spawn_unparented_related_object(Alice::DOLL_CHAIN_PROJECTILE, position_x, position_y,
@@ -1739,7 +1739,7 @@ case Alice::DOLL_CHAIN_PROJECTILE: {
         color_blue -= 10;
         break;
     case 5:case 6: {
-        if (emit_repeated_effects_for_owner_state(0, 3, 5))
+        if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5))
             RETIRE();
         float trail[3] = {0.0f, 0.0f, 1.0f};
         spawn_unparented_related_object(Alice::DOLL_CHAIN_PROJECTILE, position_x, position_y,
@@ -4406,7 +4406,7 @@ case AliceObjectFutureBunraku: {
         break;
     case 26:case 27:case 28:case 29:case 30:case 31:case 32:
         if (frame_index == 0) {
-            if (emit_repeated_effects_for_owner_state(0, 0, 4))
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4))
                 RETIRE();
             if (attack_state.collision_result != 0) {
                 next_sequence_frame();

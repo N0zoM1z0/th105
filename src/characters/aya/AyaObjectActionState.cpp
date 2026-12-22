@@ -37,7 +37,7 @@ void AyaObject::update_action()
             return;
         }
         if (sequence_index == 0) {
-            if (emit_repeated_effects_for_owner_state(0, 0, 5)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 5)) {
                 retire();
                 return;
             }
@@ -76,7 +76,7 @@ void AyaObject::update_action()
             return;
         }
         if (sequence_index == 0) {
-            if (emit_repeated_effects_for_owner_state(0, 3, 7)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 7)) {
                 retire();
                 return;
             }
@@ -135,7 +135,7 @@ void AyaObject::update_action()
             return;
         }
         if (sequence_index == 0) {
-            if (emit_repeated_effects_for_owner_state(0, 3, 10)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 10)) {
                 retire();
                 return;
             }
@@ -175,7 +175,7 @@ void AyaObject::update_action()
     case AyaObjectShot2B: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered
             || (!sequence_index
-                && emit_repeated_effects_for_owner_state(0, 0, 10))) {
+                && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 10))) {
             retire();
             return;
         }
@@ -238,7 +238,7 @@ void AyaObject::update_action()
             return;
         }
         if (sequence_index < 3
-            && emit_repeated_effects_for_owner_state(0, 5, 10)) {
+            && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 5, 10)) {
             retire();
             return;
         }
@@ -323,7 +323,7 @@ void AyaObject::update_action()
             return;
         }
         if (sequence_index == 0) {
-            if (emit_repeated_effects_for_owner_state(0, 0, 7)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 7)) {
                 retire();
                 return;
             }
@@ -422,7 +422,7 @@ void AyaObject::update_action()
             }
         } break; case 0: {
             if (!frame_index
-                && emit_repeated_effects_for_owner_state(0, 0, 4)) {
+                && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4)) {
                 retire();
                 return;
             }
@@ -554,7 +554,7 @@ void AyaObject::update_action()
             return;
         }
         switch (sequence_index) { case 0: {
-            if (emit_repeated_effects_for_owner_state(0, 4, 3)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 4, 3)) {
                 retire();
                 return;
             }
@@ -627,7 +627,7 @@ void AyaObject::update_action()
             return;
         }
         if (sequence_index == 0 || sequence_index == 4) {
-            if (emit_repeated_effects_for_owner_state(0, 5, 10)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 5, 10)) {
                 retire();
                 return;
             }
@@ -764,7 +764,7 @@ void AyaObject::update_action()
             if (velocity_x < 10.0f) velocity_x = 10.0f;
             if (attack_state.collision_result == th105::CollisionClashOverpowered ||
                 position_x > 1480.0f || position_x < -200.0f ||
-                emit_repeated_effects_for_owner_state(0, 2, 5)) {
+                emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
                 retire();
                 return;
             }
@@ -818,7 +818,7 @@ void AyaObject::update_action()
             return;
         }
         switch (sequence_index) { case 0: {
-            if (emit_repeated_effects_for_owner_state(0, 4, 3)) {
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 4, 3)) {
                 retire();
                 return;
             }

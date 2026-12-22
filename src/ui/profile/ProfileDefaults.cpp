@@ -1,5 +1,6 @@
 #include "PlayerSlotRecord.hpp"
 #include <string.h>
+#include "characters/CharacterIds.hpp"
 
 extern template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
 
@@ -44,7 +45,7 @@ void PlayerSlotRecord::initialize_defaults()
     for (int i = 0; i < SAVED_DECK_SLOTS; ++i)
         decks[i].clear();
     // Only the fifteen roster slots have stock decks.
-    for (int character = 0; character < 15; ++character)
+    for (int character = 0; character < CharacterCount; ++character)
         load_default_deck(&decks[character], character);
 }
 
