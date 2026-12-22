@@ -19,7 +19,7 @@ namespace th105 {
      (cancel_blocked) == 0)
 #define SKILL_ALLOWED(key, cancel_blocked) (window <= lookup_command_gate_value(key) || SKILL_CANCEL_AVAILABLE(cancel_blocked))
 #define INPUT_SNAPSHOT (previous_input)
-#define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
+#define DOWN (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
 #define FORWARD (input_horizontal * facing > 0 || INPUT_SNAPSHOT.horizontal * facing > 0)
 #define START_SKILL(key, cancel_blocked)          \
     {                                             \
@@ -179,8 +179,8 @@ void Yukari::dispatch_input()
                 window <= lookup_command_gate_value(FighterDashAttackA))
                 ACTION_KEEP(305);
             if (PERMITTED) {
-                if (UP && FORWARD && window <= lookup_command_gate_value(FighterAttack3A)) ACTION(FighterAttack3A);
-                if (UP && (window <= lookup_command_gate_value(FighterAttack2A) ||
+                if (DOWN && FORWARD && window <= lookup_command_gate_value(FighterAttack3A)) ACTION(FighterAttack3A);
+                if (DOWN && (window <= lookup_command_gate_value(FighterAttack2A) ||
                            current_action == FighterAttack2A))
                     ACTION(FighterAttack2A);
                 if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAttack6A)) ACTION(FighterAttack6A);
@@ -200,7 +200,7 @@ void Yukari::dispatch_input()
             if (PERMITTED) {
                 if ((input_vertical < 0 || INPUT_SNAPSHOT.vertical < 0) && facing * input_horizontal == 0
                     && window <= lookup_command_gate_value(FighterAirAttack8A)) ACTION(FighterAirAttack8A);
-                if (UP && window <= lookup_command_gate_value(FighterAirAttack2A)) ACTION(FighterAirAttack2A);
+                if (DOWN && window <= lookup_command_gate_value(FighterAirAttack2A)) ACTION(FighterAirAttack2A);
                 if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAirAttack6A)) ACTION(FighterAirAttack6A);
                 if (window <= lookup_command_gate_value(FighterAirAttackA) && PERMITTED) ACTION(FighterAirAttackA);
             }
@@ -212,8 +212,8 @@ void Yukari::dispatch_input()
                 FORWARD && window <= lookup_command_gate_value(FighterDashShotB))
                 ACTION(FighterDashShotB);
             if (PERMITTED) {
-                if (UP && FORWARD && window <= lookup_command_gate_value(FighterShot2B) && spirit >= 200) ACTION(FighterShot2B);
-                if (UP && window <= lookup_command_gate_value(FighterShot2B) && spirit >= 200) ACTION(FighterShot2B);
+                if (DOWN && FORWARD && window <= lookup_command_gate_value(FighterShot2B) && spirit >= 200) ACTION(FighterShot2B);
+                if (DOWN && window <= lookup_command_gate_value(FighterShot2B) && spirit >= 200) ACTION(FighterShot2B);
                 if (input_vertical == 0 && FORWARD &&
                     window <= lookup_command_gate_value(FighterShotB) && spirit >= 200)
                     ACTION(FighterShotB);
@@ -221,7 +221,7 @@ void Yukari::dispatch_input()
             }
         } else {
             if (PERMITTED) {
-                if (UP && window <= lookup_command_gate_value(FighterAirShot2B) && spirit >= 200) ACTION(FighterAirShot2B);
+                if (DOWN && window <= lookup_command_gate_value(FighterAirShot2B) && spirit >= 200) ACTION(FighterAirShot2B);
                 if (window <= lookup_command_gate_value(FighterAirShotB) && spirit >= 200 && PERMITTED) ACTION(FighterAirShotB);
             }
         }
@@ -233,14 +233,14 @@ void Yukari::dispatch_input()
                 ACTION(FighterDashShotC);
             if (spirit < 200) return;
             if (!PERMITTED) return;
-            if (UP && FORWARD && window <= lookup_command_gate_value(FighterShot2C)) ACTION(FighterShot2C);
-            if (UP && window <= lookup_command_gate_value(FighterShot2C)) ACTION(FighterShot2C);
+            if (DOWN && FORWARD && window <= lookup_command_gate_value(FighterShot2C)) ACTION(FighterShot2C);
+            if (DOWN && window <= lookup_command_gate_value(FighterShot2C)) ACTION(FighterShot2C);
             if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterShot6C)) ACTION(FighterShot6C);
             if (window <= lookup_command_gate_value(FighterShotC) && PERMITTED) ACTION(FighterShotC);
         } else {
             if (spirit < 200) return;
             if (!PERMITTED) return;
-            if (UP && window <= lookup_command_gate_value(FighterAirShot2C)) ACTION(FighterAirShot2C);
+            if (DOWN && window <= lookup_command_gate_value(FighterAirShot2C)) ACTION(FighterAirShot2C);
             if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAirShot6C)) ACTION(FighterAirShot6C);
             if (window <= lookup_command_gate_value(FighterAirShotC) && PERMITTED) ACTION(FighterAirShotC);
         }
@@ -252,7 +252,7 @@ namespace th105 {
 #undef ACTION_KEEP
 #undef START_SKILL
 #undef FORWARD
-#undef UP
+#undef DOWN
 #undef SKILL_ALLOWED
 #undef SKILL_CANCEL_AVAILABLE
 #undef PERMITTED

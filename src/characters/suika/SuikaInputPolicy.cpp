@@ -19,7 +19,7 @@ namespace th105 {
      (cancel_blocked) == 0)
 #define SKILL_ALLOWED(key, cancel_blocked) (window <= lookup_command_gate_value(key) || SKILL_CANCEL_AVAILABLE(cancel_blocked))
 #define INPUT_SNAPSHOT (previous_input)
-#define UP (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
+#define DOWN (input_vertical > 0 || INPUT_SNAPSHOT.vertical > 0)
 #define FORWARD (input_horizontal * facing > 0 || INPUT_SNAPSHOT.horizontal * facing > 0)
 #define START_SKILL(key, cancel_blocked)          \
     {                                             \
@@ -169,8 +169,8 @@ void Suika::dispatch_input()
                 window <= lookup_command_gate_value(FighterDashAttackA))
                 ACTION(FighterDashAttackA);
             if (PERMITTED) {
-                if (UP && FORWARD && window <= lookup_command_gate_value(FighterAttack3A)) ACTION(FighterAttack3A);
-                if (UP && window <= lookup_command_gate_value(FighterAttack2A)) ACTION(FighterAttack2A);
+                if (DOWN && FORWARD && window <= lookup_command_gate_value(FighterAttack3A)) ACTION(FighterAttack3A);
+                if (DOWN && window <= lookup_command_gate_value(FighterAttack2A)) ACTION(FighterAttack2A);
                 if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAttack6A)) ACTION(FighterAttack6A);
             }
             if (static_cast<int>(attack_state.collision_result) != 0 &&
@@ -188,8 +188,8 @@ void Suika::dispatch_input()
             if (PERMITTED) {
                 if ((input_vertical < 0 || INPUT_SNAPSHOT.vertical < 0) && input_horizontal == 0
                     && window <= lookup_command_gate_value(FighterAirAttack8A)) ACTION(FighterAirAttack8A);
-                if (UP && FORWARD && window <= lookup_command_gate_value(FighterAirAttack2A)) ACTION(FighterAirAttack2A);
-                if (UP && window <= lookup_command_gate_value(FighterAirAttack2A)) ACTION(FighterAirAttack2A);
+                if (DOWN && FORWARD && window <= lookup_command_gate_value(FighterAirAttack2A)) ACTION(FighterAirAttack2A);
+                if (DOWN && window <= lookup_command_gate_value(FighterAirAttack2A)) ACTION(FighterAirAttack2A);
                 if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAirAttack6A)) ACTION(FighterAirAttack6A);
                 if (window <= lookup_command_gate_value(FighterAirAttackA) && PERMITTED) ACTION(FighterAirAttackA);
             }
@@ -201,8 +201,8 @@ void Suika::dispatch_input()
                 input_vertical == 0 && FORWARD)
                 ACTION(FighterDashShotB);
             if (PERMITTED) {
-                if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2B)) ACTION(FighterShot2B);
-                if (UP && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2B)) ACTION(FighterShot2B);
+                if (DOWN && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2B)) ACTION(FighterShot2B);
+                if (DOWN && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2B)) ACTION(FighterShot2B);
                 if (input_vertical == 0 && FORWARD) {
                     if (spirit < 200) goto group6fc;
                     if (window <= lookup_command_gate_value(FighterShot6B)) ACTION(FighterShot6B);
@@ -211,7 +211,7 @@ void Suika::dispatch_input()
             }
         } else {
             if (PERMITTED) {
-                if (UP && spirit >= 200 && window <= lookup_command_gate_value(FighterAirShot2B)) ACTION(FighterAirShot2B);
+                if (DOWN && spirit >= 200 && window <= lookup_command_gate_value(FighterAirShot2B)) ACTION(FighterAirShot2B);
                 if (input_vertical == 0 && FORWARD) {
                     if (spirit < 200) goto group6fc;
                     if (window <= lookup_command_gate_value(FighterAirShot6B)) ACTION(FighterAirShot6B);
@@ -227,8 +227,8 @@ void Suika::dispatch_input()
                 input_vertical == 0 && FORWARD)
                 ACTION(FighterDashShotC);
             if (!PERMITTED) return;
-            if (UP && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2C)) ACTION(FighterShot2C);
-            if (UP && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2C)) ACTION(FighterShot2C);
+            if (DOWN && FORWARD && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2C)) ACTION(FighterShot2C);
+            if (DOWN && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2C)) ACTION(FighterShot2C);
             if (input_vertical == 0 && FORWARD) {
                 if (spirit < 200) return;
                 if (window <= lookup_command_gate_value(FighterShot6C)) ACTION(FighterShot6C);
@@ -253,7 +253,7 @@ namespace th105 {
 #undef ACTION
 #undef START_SKILL
 #undef FORWARD
-#undef UP
+#undef DOWN
 #undef SKILL_ALLOWED
 #undef SKILL_CANCEL_AVAILABLE
 #undef PERMITTED

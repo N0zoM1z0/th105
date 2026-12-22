@@ -8285,3 +8285,19 @@ The fighter ranges now have names: hit reactions 50-149, guard 150-158,
 cancels that need a connected attack from 300, skills 500-599 and spell cards
 600-689. VC8 compiles `> 49` and `>= 50` differently, so each comparison keeps
 its operator and spells the old constant as an enum expression.
+
+### Character action numbers — 2026-12-22
+
+The game's own card tables give the action numbering. A skill action is
+`500 + 20 * slot + 5 * variant` plus its B/C and ground/air form, where skill
+card `100 + 4 * variant + slot` (5 for Patchouli) selects the variant; every
+input policy follows this. Spell card `200 + n` runs action `600 + n` or
+`650 + n`, and story record `4 * spell + difficulty` selects the story
+patterns. Projectile object ids take the name of the move that spawns them.
+The names and their Japanese originals are in [ACTION_IDS.md](ACTION_IDS.md).
+
+The same pass found that the input policies' `UP` macro tests
+`input_vertical > 0`, which is down (2A, not 8A); it is now `DOWN`.
+
+Unnamed follow-up actions, reactions 72-149 and a few object ids stay numeric:
+no table or caller says what they are.
