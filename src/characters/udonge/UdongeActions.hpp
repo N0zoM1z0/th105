@@ -23,6 +23,22 @@ enum UdongeSkillAction {
     UdongeSkillDisorderEye = 565 // 2N2
 };
 
+// Indices into skill_levels: command slot + 4 * form, so the levels of
+// one command's forms are 4 apart.
+enum UdongeSkillLevel {
+    UdongeLevelMindExplosion = 0,
+    UdongeLevelIllusionaryBlast = 1,
+    UdongeLevelFieldUltraRed = 2,
+    UdongeLevelDisbeliefAspect = 3,
+    UdongeLevelMindBending = 4,
+    UdongeLevelEyesightCleaning = 5,
+    UdongeLevelFieldUltraViolet = 6,
+    UdongeLevelDisorderEye = 7,
+    UdongeLevelMindDropping = 8,
+    UdongeLevelRippleVision = 9,
+    UdongeLevelUnderSenseBreak = 10
+};
+
 // Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
 enum UdongeSpellAction {
     UdongeSpellCorollaVision = 600,

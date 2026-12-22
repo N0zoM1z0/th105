@@ -22,6 +22,21 @@ enum KomachiSkillAction {
     KomachiSkillLonelyJibakurei = 565 // 214
 };
 
+// Indices into skill_levels: command slot + 4 * form, so the levels of
+// one command's forms are 4 apart.
+enum KomachiSkillLevel {
+    KomachiLevelMayowazuIkitaHitodama = 0,
+    KomachiLevelJibakurei = 1,
+    KomachiLevelDakkonNoGi = 2,
+    KomachiLevelLazyFuyuurei = 3,
+    KomachiLevelReaperScythe = 4,
+    KomachiLevelShideNoKaze = 5,
+    KomachiLevelMugenNoMichi = 6,
+    KomachiLevelLonelyJibakurei = 7,
+    KomachiLevelPassingHitodama = 8,
+    KomachiLevelTrialWelcome = 10
+};
+
 // Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
 enum KomachiSpellAction {
     KomachiSpellRiverFlow = 600,

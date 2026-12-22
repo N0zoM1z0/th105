@@ -368,7 +368,7 @@ void Yukari::finalize_action()
         attack_state.remaining_hits = 4;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        if (current_action == YukariSkillZenjiYouchou && skill_levels[1] >= 4) {
+        if (current_action == YukariSkillZenjiYouchou && skill_levels[YukariLevelZenjiYouchou] >= 4) {
             melee_invulnerable_time = 2;
         }
         return;

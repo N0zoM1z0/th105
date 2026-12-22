@@ -70,7 +70,7 @@ void Marisa::update_cpu_action_policy()
         break;
     case FighterAttack6A:
         PREPARE();
-        if (RANGE(0, 25) && skill_levels[5] == 0 &&
+        if (RANGE(0, 25) && skill_levels[MarisaLevelBaskySweeper] == 0 &&
             static_cast<int>(attack_state.collision_result) != th105::CollisionHitConfirm &&
             spirit >= 200 && h < 200.0) {
             secondary_command_flags = COMMAND_623_B;
@@ -313,7 +313,7 @@ void Marisa::update_cpu_action_policy()
                 if (attack_state.opponent->position_y==0.0f) {
                     if (h<=90.0f) {
                         if (RANDOM_BELOW(1000)<75) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,0)
-                        if (RANDOM_BELOW(1000)<10 && skill_levels[7]==0 && spirit<=800) { secondary_command_flags=COMMAND_421_B; break; }
+                        if (RANDOM_BELOW(1000)<10 && skill_levels[MarisaLevelNarrowSpark]==0 && spirit<=800) { secondary_command_flags=COMMAND_421_B; break; }
                         if (hand_count>0 && RANDOM_BELOW(1000)<10 && hand[0].record_id==MarisaCardEscapeVelocity) INPUT_DONE
                     }
                     if (RANDOM_BELOW(1000) < 50 && h < 250.0 && h > 120.0) {
@@ -370,9 +370,9 @@ void Marisa::update_cpu_action_policy()
                             TRY(v<200.0,5,211)
                         }
                     }
-                    if (h<=90.0f && v<80.0f && RANDOM_BELOW(1000)<5 && skill_levels[5]==0) { secondary_command_flags=COMMAND_421_B; break; }
+                    if (h<=90.0f && v<80.0f && RANDOM_BELOW(1000)<5 && skill_levels[MarisaLevelBaskySweeper]==0) { secondary_command_flags=COMMAND_421_B; break; }
                     if (h <= 300.0f && v > 100.0 && v < 500.0 && RANDOM_BELOW(1000) < 5 &&
-                        skill_levels[5] == 0) {
+                        skill_levels[MarisaLevelBaskySweeper] == 0) {
                         secondary_command_flags = COMMAND_421_C;
                         break;
                     }

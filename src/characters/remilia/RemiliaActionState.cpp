@@ -241,7 +241,7 @@ __forceinline void Remilia::ring_servant_flier(float speed, bool charged)
     attack_state.collision_result = th105::CollisionHitConfirm;
     consume_spirit(200, 120);
     charge_card_gauge(50);
-    switch (skill_levels[1]) {
+    switch (skill_levels[RemiliaLevelServantFlier]) {
     case 0:
         work_float_1 = charged ? 5.0f : 3.0f;
         break;
@@ -290,7 +290,7 @@ __forceinline void Remilia::ground_servant_flier(unsigned &control, float speed)
 __forceinline void Remilia::ground_chain_gang(unsigned &control)
 {
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 5; if (!control) work_flag_0 = 0;
-        if (sequence_index == 2 && (sequence_time >= 10 * (skill_levels[5] + 1) || !work_flag_0)) { next_sequence_block(); return; }
+        if (sequence_index == 2 && (sequence_time >= 10 * (skill_levels[RemiliaLevelChainGang] + 1) || !work_flag_0)) { next_sequence_block(); return; }
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (entry(1)) {
@@ -328,7 +328,7 @@ __forceinline void Remilia::fan_demons_dinner_fork(double offset, bool charged)
                 facing, 1, p, 4);
         }
         } else {
-            for (float n = 0.0f; n < skill_levels[9] + 1; n = static_cast<float>(n + 1.0)) {
+            for (float n = 0.0f; n < skill_levels[RemiliaLevelDemonsDinnerFork] + 1; n = static_cast<float>(n + 1.0)) {
                 p[0] = offset == 0.0 ? static_cast<float>(work_float_2 - n * 6.0)
                                      : static_cast<float>(work_float_2 - n * 6.0 - offset);
                 p[1] = 35.0f;
@@ -371,9 +371,9 @@ __forceinline void Remilia::ground_demon_lord_walk_b(float angle)
         consume_spirit(200, 120);
         attack_state.collision_result = th105::CollisionHitConfirm;
         float p[3] = {angle, 20.0f, 4.0f};
-        if (skill_levels[6] <= 3)
+        if (skill_levels[RemiliaLevelRocketKickUp] <= 3)
             p[2] = 3.0f;
-        if (skill_levels[6] <= 1)
+        if (skill_levels[RemiliaLevelRocketKickUp] <= 1)
             p[2] = 0.0f;
         spawn_offset(RemiliaObjectDemonLordWalkB, 110, 227.0, p, 3);
         p[0] = 0.0f;
@@ -417,8 +417,8 @@ __forceinline void Remilia::diving_sealing_fear(float vx)
                     else spawn_owned_object_via_manager(RemiliaObjectSealingFear, position_x, position_y, facing, -1, p, 3);
                 }
                 p[0] = 0.0f; p[1] = 50.0f; p[2] = 6.0f;
-                if (skill_levels[7] <= 3) { p[1] = 42.5f; p[2] = 4.0f; }
-                if (skill_levels[7] <= 1) { p[1] = 35.0f; p[2] = 4.0f; }
+                if (skill_levels[RemiliaLevelSealingFear] <= 3) { p[1] = 42.5f; p[2] = 4.0f; }
+                if (skill_levels[RemiliaLevelSealingFear] <= 1) { p[1] = 35.0f; p[2] = 4.0f; }
                 spawn_owned_object_via_manager(
                     RemiliaObjectSealingFear, static_cast<float>(50 * facing + static_cast<double>(position_x)),
                     position_y, facing, 1, p, 3);

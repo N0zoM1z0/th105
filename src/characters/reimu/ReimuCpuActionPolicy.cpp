@@ -75,7 +75,7 @@ void Reimu::update_cpu_action_policy()
         PREPARE();
         if (RANGE(0,30) && spirit>=300) PRESS_AND_BREAK(input_b,0,0)
         if (RANGE(30,50) && spirit>=400) PRESS_AND_BREAK(input_c,0,0)
-        if (skill_levels[7] == 0 &&
+        if (skill_levels[ReimuLevelShouchiShoutenkyaku] == 0 &&
             static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm &&
             RANGE(60, 95) && spirit >= 200 &&
             ((facing == 1 && position_x > 880.0) || (facing == -1 && position_x < 300.0f))) {
@@ -91,7 +91,7 @@ void Reimu::update_cpu_action_policy()
             secondary_command_flags = COMMAND_214_B;
             break;
         }
-        if (skill_levels[5] >= 1 && RANGE(82, 84) && spirit >= 400 &&
+        if (skill_levels[ReimuLevelKeibakujin] >= 1 && RANGE(82, 84) && spirit >= 400 &&
             static_cast<int>(attack_state.collision_result) != th105::CollisionHitConfirm) {
             secondary_command_flags = COMMAND_214_C;
             break;
@@ -295,7 +295,7 @@ void Reimu::update_cpu_action_policy()
                 if (attack_state.opponent->position_y==0.0f) {
                     if (h<=90.0f) {
                         if (RANDOM_BELOW(1000)<75) PRESS_VERTICAL_FIRST_AND_BREAK(input_a,0,0)
-                        if (RANDOM_BELOW(1000)<10 && skill_levels[7]==0 && spirit<=800) { secondary_command_flags=COMMAND_421_B; break; }
+                        if (RANDOM_BELOW(1000)<10 && skill_levels[ReimuLevelShouchiShoutenkyaku]==0 && spirit<=800) { secondary_command_flags=COMMAND_421_B; break; }
                         if (hand_count>0 && RANDOM_BELOW(1000)<10 && hand[0].record_id==ReimuCardTenhaFuujinkyaku) INPUT_DONE
                     }
                     if (RANDOM_BELOW(1000) < 75 && h < 350.0f && h > 120.0) {
@@ -337,8 +337,8 @@ void Reimu::update_cpu_action_policy()
                     TRY(h>240.0,10,201)
                     if (h>180.0f && hand_count>0 && RANDOM_BELOW(1000)<20 && hand[0].record_id==ReimuCardMusouMyouju && v<150.0f) INPUT_DONE
                     TRY(h>320.0f,10,208)
-                    if (h<=90.0f && v<80.0f && RANDOM_BELOW(1000)<5 && skill_levels[7]==0) { secondary_command_flags=COMMAND_421_B; break; }
-                    if (h<=150.0f && v>250.0 && RANDOM_BELOW(1000)<5 && skill_levels[7]==0) { secondary_command_flags=COMMAND_421_C; break; }
+                    if (h<=90.0f && v<80.0f && RANDOM_BELOW(1000)<5 && skill_levels[ReimuLevelShouchiShoutenkyaku]==0) { secondary_command_flags=COMMAND_421_B; break; }
+                    if (h<=150.0f && v>250.0 && RANDOM_BELOW(1000)<5 && skill_levels[ReimuLevelShouchiShoutenkyaku]==0) { secondary_command_flags=COMMAND_421_C; break; }
                     if (RANDOM_BELOW(1000) < 75 && h < 350.0f && h > 120.0 && v < 75.0f) {
                         cpu_input_plan = CPU_PLAN_DASH_ATTACK_A;
                         control_delay = static_cast<short>(selector_random_roll(20) + 10);

@@ -22,6 +22,21 @@ enum PatchouliSkillAction {
     PatchouliSkillEmeraldCity = 585 // 421
 };
 
+// Indices into skill_levels: command slot + 5 * form, so the levels of
+// one command's forms are 5 apart.
+enum PatchouliSkillLevel {
+    PatchouliLevelSummerRed = 0,
+    PatchouliLevelWinterElement = 1,
+    PatchouliLevelSpringWind = 2,
+    PatchouliLevelAutumnEdge = 3,
+    PatchouliLevelDoyouSpear = 4,
+    PatchouliLevelSummerFlame = 5,
+    PatchouliLevelCondensedBubble = 6,
+    PatchouliLevelFlashOfSpring = 7,
+    PatchouliLevelAutumnBlade = 8,
+    PatchouliLevelEmeraldCity = 9
+};
+
 // Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
 enum PatchouliSpellAction {
     PatchouliSpellStElmoPillar = 600,

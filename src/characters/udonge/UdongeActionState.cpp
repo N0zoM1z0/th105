@@ -196,7 +196,7 @@ __forceinline void Udonge::begin_beams_disorder_eye(bool diagonal)
         if (diagonal) {
             p[0] = -45.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair_disorder_eye(p);
             p[0] = 45.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair_disorder_eye(p);
-            if (skill_levels[7] >= 4) {
+            if (skill_levels[UdongeLevelDisorderEye] >= 4) {
                 p[1] = 0.0f; p[2] = 1.0f; p[0] = 90.0f; spawn_offset(UdongeObjectDisorderEye, 0, 0.0, p, 3);
                 p[0] = 90.0f;
                 spawn_owned_object_via_manager(
@@ -206,7 +206,7 @@ __forceinline void Udonge::begin_beams_disorder_eye(bool diagonal)
             }
         } else {
             p[0] = 0.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair_disorder_eye(p);
-            if (skill_levels[7] >= 4) {
+            if (skill_levels[UdongeLevelDisorderEye] >= 4) {
                 p[0] = -45.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair_disorder_eye(p);
                 p[0] = 45.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair_disorder_eye(p);
             }
@@ -1907,7 +1907,7 @@ void Udonge::update_action() {
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float p[3] = {2.5f, static_cast<float>(skill_levels[2] * 45.0 + 120.0), 0.0f};
+            float p[3] = {2.5f, static_cast<float>(skill_levels[UdongeLevelFieldUltraRed] * 45.0 + 120.0), 0.0f};
             spawn_offset(UdongeObjectFieldUltraRed, -8, 120.0, p, 3);
         }
         if (sequence_index == 2 && sequence_time >= 12) next_sequence_block();
@@ -1927,7 +1927,7 @@ void Udonge::update_action() {
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float p[3] = {1.5f, static_cast<float>(skill_levels[2] * 20.0 + 60.0), 0.0f};
+            float p[3] = {1.5f, static_cast<float>(skill_levels[UdongeLevelFieldUltraRed] * 20.0 + 60.0), 0.0f};
             spawn_owned_object_via_manager(
                 UdongeObjectFieldUltraRed, attack_state.opponent->position_x,
                 static_cast<float>(attack_state.opponent->position_y + 120.0), facing, 1,
@@ -1950,7 +1950,7 @@ void Udonge::update_action() {
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float p[3] = {static_cast<float>(skill_levels[6] * static_cast<double>(0.3f) +
+            float p[3] = {static_cast<float>(skill_levels[UdongeLevelFieldUltraViolet] * static_cast<double>(0.3f) +
                                              static_cast<double>(2.2f)),
                           180.0f, 0.0f};
             spawn_offset(UdongeObjectFieldUltraViolet, -8, 120.0, p, 3);
@@ -1972,7 +1972,7 @@ void Udonge::update_action() {
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float p[3] = {static_cast<float>(skill_levels[6] * 0.25 + 1.5), 90.0f, 0.0f};
+            float p[3] = {static_cast<float>(skill_levels[UdongeLevelFieldUltraViolet] * 0.25 + 1.5), 90.0f, 0.0f};
             spawn_owned_object_via_manager(
                 UdongeObjectFieldUltraViolet, attack_state.opponent->position_x,
                 static_cast<float>(attack_state.opponent->position_y + 120.0), facing, 1,

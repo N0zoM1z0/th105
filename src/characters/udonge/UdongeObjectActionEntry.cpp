@@ -285,7 +285,7 @@ void UdongeObject::finalize_action()
         attack_state.skill_index = 3;
         rotation_z = spawn_params[SpawnParamHeading];
         acceleration_y = 0;
-        work_short_4 = owner_character->skill_levels[3];
+        work_short_4 = owner_character->skill_levels[UdongeLevelDisbeliefAspect];
         SELECT();
         if (sequence_index == 2) {
             velocity_x = -4;

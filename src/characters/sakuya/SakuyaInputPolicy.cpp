@@ -87,49 +87,49 @@ void Sakuya::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_623_C) {
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(SakuyaSkillPropellingSilver + SkillStrong, skill_cancel_blocked_0))
+                    if (skill_levels[SakuyaLevelPropellingSilver] >= 1 && SKILL_ALLOWED(SakuyaSkillPropellingSilver + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(SakuyaSkillPropellingSilver + SkillStrong, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(SakuyaSkillCloseUpMagic + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(SakuyaSkillCloseUpMagic + SkillStrong, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(SakuyaSkillPropellingSilver, skill_cancel_blocked_0))
+                    if (skill_levels[SakuyaLevelPropellingSilver] >= 1 && SKILL_ALLOWED(SakuyaSkillPropellingSilver, skill_cancel_blocked_0))
                         START_SKILL(SakuyaSkillPropellingSilver, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(SakuyaSkillCloseUpMagic, skill_cancel_blocked_0))
                         START_SKILL(SakuyaSkillCloseUpMagic, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(SakuyaSkillRikenNoKen + SkillStrong, skill_cancel_blocked_2))
+                    if (skill_levels[SakuyaLevelRikenNoKen] >= 1 && SKILL_ALLOWED(SakuyaSkillRikenNoKen + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(SakuyaSkillRikenNoKen + SkillStrong, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(SakuyaSkillMagicStarSword + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(SakuyaSkillMagicStarSword + SkillStrong, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(SakuyaSkillRikenNoKen, skill_cancel_blocked_2))
+                    if (skill_levels[SakuyaLevelRikenNoKen] >= 1 && SKILL_ALLOWED(SakuyaSkillRikenNoKen, skill_cancel_blocked_2))
                         START_SKILL(SakuyaSkillRikenNoKen, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(SakuyaSkillMagicStarSword, skill_cancel_blocked_2))
                         START_SKILL(SakuyaSkillMagicStarSword, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(SakuyaSkillSquareRicochet + SkillStrong, skill_cancel_blocked_1))
+                    if (skill_levels[SakuyaLevelSquareRicochet] >= 1 && SKILL_ALLOWED(SakuyaSkillSquareRicochet + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(SakuyaSkillSquareRicochet + SkillStrong, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(SakuyaSkillBounceNoBounce + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(SakuyaSkillBounceNoBounce + SkillStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(SakuyaSkillSquareRicochet, skill_cancel_blocked_1))
+                    if (skill_levels[SakuyaLevelSquareRicochet] >= 1 && SKILL_ALLOWED(SakuyaSkillSquareRicochet, skill_cancel_blocked_1))
                         START_SKILL(SakuyaSkillSquareRicochet, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(SakuyaSkillBounceNoBounce, skill_cancel_blocked_1))
                         START_SKILL(SakuyaSkillBounceNoBounce, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_2N2_C) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(SakuyaSkillPerfectMaid + SkillStrong, skill_cancel_blocked_3))
+                    if (skill_levels[SakuyaLevelPerfectMaid] >= 1 && SKILL_ALLOWED(SakuyaSkillPerfectMaid + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(SakuyaSkillPerfectMaid + SkillStrong, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(SakuyaSkillVanishingEverything + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(SakuyaSkillVanishingEverything + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(SakuyaSkillPerfectMaid, skill_cancel_blocked_3))
+                    if (skill_levels[SakuyaLevelPerfectMaid] >= 1 && SKILL_ALLOWED(SakuyaSkillPerfectMaid, skill_cancel_blocked_3))
                         START_SKILL(SakuyaSkillPerfectMaid, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(SakuyaSkillVanishingEverything, skill_cancel_blocked_3))
                         START_SKILL(SakuyaSkillVanishingEverything, skill_cancel_blocked_3);
@@ -145,20 +145,20 @@ void Sakuya::dispatch_input()
                 return;
             }
             if (spirit >= 200 && PERMITTED) {
-                if ((secondary_command_flags & COMMAND_623_C) && skill_levels[4] == 0 &&
+                if ((secondary_command_flags & COMMAND_623_C) && skill_levels[SakuyaLevelPropellingSilver] == 0 &&
                     skill_levels[8] == 0 && SKILL_ALLOWED(SakuyaSkillCloseUpMagic + SkillAirborneStrong, skill_cancel_blocked_0))
                     START_SKILL(SakuyaSkillCloseUpMagic + SkillAirborneStrong, skill_cancel_blocked_0);
-                if ((secondary_command_flags & COMMAND_623_B) && skill_levels[4] == 0 &&
+                if ((secondary_command_flags & COMMAND_623_B) && skill_levels[SakuyaLevelPropellingSilver] == 0 &&
                     skill_levels[8] == 0 && SKILL_ALLOWED(SakuyaSkillCloseUpMagic + SkillAirborne, skill_cancel_blocked_0))
                     START_SKILL(SakuyaSkillCloseUpMagic + SkillAirborne, skill_cancel_blocked_0);
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(SakuyaSkillRikenNoKen + SkillAirborneStrong, skill_cancel_blocked_2))
+                    if (skill_levels[SakuyaLevelRikenNoKen] >= 1 && SKILL_ALLOWED(SakuyaSkillRikenNoKen + SkillAirborneStrong, skill_cancel_blocked_2))
                         START_SKILL(SakuyaSkillRikenNoKen + SkillAirborneStrong, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(SakuyaSkillMagicStarSword + SkillAirborneStrong, skill_cancel_blocked_2))
                         START_SKILL(SakuyaSkillMagicStarSword + SkillAirborneStrong, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(SakuyaSkillRikenNoKen + SkillAirborne, skill_cancel_blocked_2))
+                    if (skill_levels[SakuyaLevelRikenNoKen] >= 1 && SKILL_ALLOWED(SakuyaSkillRikenNoKen + SkillAirborne, skill_cancel_blocked_2))
                         START_SKILL(SakuyaSkillRikenNoKen + SkillAirborne, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(SakuyaSkillMagicStarSword + SkillAirborne, skill_cancel_blocked_2))
                         START_SKILL(SakuyaSkillMagicStarSword + SkillAirborne, skill_cancel_blocked_2);

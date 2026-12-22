@@ -88,7 +88,7 @@ void Youmu::dispatch_input()
                     reset_input_history(this); set_action(YoumuSkillShoujiRutenZan); select_sequence(2);
                 }
                 if (sequence_index == 0 && frame_index >= 7) {
-                    if ((secondary_command_flags & COMMAND_214_C) && skill_levels[2] >= 2) {
+                    if ((secondary_command_flags & COMMAND_214_C) && skill_levels[YoumuLevelShoujiRutenZan] >= 2) {
                         reset_input_history(this); set_action(YoumuSkillShoujiRutenZan); select_sequence(6);
                     } else {
                         reset_input_history(this); set_action(YoumuSkillShoujiRutenZan); select_sequence(1);
@@ -97,17 +97,17 @@ void Youmu::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_623_C) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(YoumuSkillKeiganKen + SkillStrong, skill_cancel_blocked_1))
+                    if (skill_levels[YoumuLevelKeiganKen] >= 1 && SKILL_ALLOWED(YoumuSkillKeiganKen + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(YoumuSkillKeiganKen + SkillStrong, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(YoumuSkillFushiOriMuken + SkillStrong, skill_cancel_blocked_1))
+                    if (skill_levels[YoumuLevelFushiOriMuken] >= 1 && SKILL_ALLOWED(YoumuSkillFushiOriMuken + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(YoumuSkillFushiOriMuken + SkillStrong, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(YoumuSkillGengetsuZan + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(YoumuSkillGengetsuZan + SkillStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(YoumuSkillKeiganKen, skill_cancel_blocked_1))
+                    if (skill_levels[YoumuLevelKeiganKen] >= 1 && SKILL_ALLOWED(YoumuSkillKeiganKen, skill_cancel_blocked_1))
                         START_SKILL(YoumuSkillKeiganKen, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(YoumuSkillFushiOriMuken, skill_cancel_blocked_1))
+                    if (skill_levels[YoumuLevelFushiOriMuken] >= 1 && SKILL_ALLOWED(YoumuSkillFushiOriMuken, skill_cancel_blocked_1))
                         START_SKILL(YoumuSkillFushiOriMuken, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(YoumuSkillGengetsuZan, skill_cancel_blocked_1))
                         START_SKILL(YoumuSkillGengetsuZan, skill_cancel_blocked_1);
@@ -116,7 +116,7 @@ void Youmu::dispatch_input()
                     if (skill_levels[10] >= 1 &&
                         SKILL_ALLOWED(FighterSkillSlot3First + 10, skill_cancel_blocked_2))
                         START_SKILL(FighterSkillSlot3First + 10, skill_cancel_blocked_2);
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(YoumuSkillShinshouZan + SkillStrong, skill_cancel_blocked_2))
+                    if (skill_levels[YoumuLevelShinshouZan] >= 1 && SKILL_ALLOWED(YoumuSkillShinshouZan + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(YoumuSkillShinshouZan + SkillStrong, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(YoumuSkillShoujiRutenZan, skill_cancel_blocked_2))
                         START_SKILL(YoumuSkillShoujiRutenZan, skill_cancel_blocked_2);
@@ -125,35 +125,35 @@ void Youmu::dispatch_input()
                     if (skill_levels[10] >= 1 &&
                         SKILL_ALLOWED(FighterSkillSlot3First + 10, skill_cancel_blocked_2))
                         START_SKILL(FighterSkillSlot3First + 10, skill_cancel_blocked_2);
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(YoumuSkillShinshouZan, skill_cancel_blocked_2))
+                    if (skill_levels[YoumuLevelShinshouZan] >= 1 && SKILL_ALLOWED(YoumuSkillShinshouZan, skill_cancel_blocked_2))
                         START_SKILL(YoumuSkillShinshouZan, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(YoumuSkillShoujiRutenZan, skill_cancel_blocked_2))
                         START_SKILL(YoumuSkillShoujiRutenZan, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(YoumuSkillKekkaFuzaZan + SkillStrong, skill_cancel_blocked_0))
+                    if (skill_levels[YoumuLevelKekkaFuzaZan] >= 1 && SKILL_ALLOWED(YoumuSkillKekkaFuzaZan + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(YoumuSkillKekkaFuzaZan + SkillStrong, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(YoumuSkillHanshaGekaiZan, skill_cancel_blocked_0))
                         START_SKILL(YoumuSkillHanshaGekaiZan, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(YoumuSkillKekkaFuzaZan, skill_cancel_blocked_0))
+                    if (skill_levels[YoumuLevelKekkaFuzaZan] >= 1 && SKILL_ALLOWED(YoumuSkillKekkaFuzaZan, skill_cancel_blocked_0))
                         START_SKILL(YoumuSkillKekkaFuzaZan, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(YoumuSkillHanshaGekaiZan, skill_cancel_blocked_0))
                         START_SKILL(YoumuSkillHanshaGekaiZan, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_2N2_C) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(YoumuSkillKushibiHanshin + SkillStrong, skill_cancel_blocked_3))
+                    if (skill_levels[YoumuLevelKushibiHanshin] >= 1 && SKILL_ALLOWED(YoumuSkillKushibiHanshin + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(YoumuSkillKushibiHanshin + SkillStrong, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(YoumuSkillAshikiTama + SkillStrong, skill_cancel_blocked_3))
+                    if (skill_levels[YoumuLevelAshikiTama] >= 1 && SKILL_ALLOWED(YoumuSkillAshikiTama + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(YoumuSkillAshikiTama + SkillStrong, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(YoumuSkillYorimashiNoBaku + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(YoumuSkillYorimashiNoBaku + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(YoumuSkillKushibiHanshin, skill_cancel_blocked_3))
+                    if (skill_levels[YoumuLevelKushibiHanshin] >= 1 && SKILL_ALLOWED(YoumuSkillKushibiHanshin, skill_cancel_blocked_3))
                         START_SKILL(YoumuSkillKushibiHanshin, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(YoumuSkillAshikiTama, skill_cancel_blocked_3))
+                    if (skill_levels[YoumuLevelAshikiTama] >= 1 && SKILL_ALLOWED(YoumuSkillAshikiTama, skill_cancel_blocked_3))
                         START_SKILL(YoumuSkillAshikiTama, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(YoumuSkillYorimashiNoBaku, skill_cancel_blocked_3))
                         START_SKILL(YoumuSkillYorimashiNoBaku, skill_cancel_blocked_3);

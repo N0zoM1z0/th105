@@ -2087,9 +2087,9 @@ namespace th105 {
                 float p[3];
                 p[0]=-85.0f;
                 p[1]=0.0f;
-                if(skill_levels[5]>=4)p[2]=5.0f;
-                if(skill_levels[5]<=3)p[2]=4.0f;
-                if(skill_levels[5]<=1)p[2]=3.0f;
+                if(skill_levels[MarisaLevelBaskySweeper]>=4)p[2]=5.0f;
+                if(skill_levels[MarisaLevelBaskySweeper]<=3)p[2]=4.0f;
+                if(skill_levels[MarisaLevelBaskySweeper]<=1)p[2]=3.0f;
                 spawn_offset(MarisaObjectWitchLeyLineB,61,232.0,p,3);
                 emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
                 dispatch_character_wave_handle(28);
@@ -2538,7 +2538,7 @@ namespace th105 {
                     float p[3];
                     p[0]=0.0f;
                     p[1]=0.0f;
-                    if(skill_levels[7]<=3)p[2]=0.0f;
+                    if(skill_levels[MarisaLevelNarrowSpark]<=3)p[2]=0.0f;
                     else p[2]=6.0f;
                     // Native 4AD134..4AD1D7 captures direction/Y before either request.
                     int direction=static_cast<unsigned char>(facing);
@@ -2584,7 +2584,7 @@ namespace th105 {
                     float p[3];
                     p[0]=0.0f;
                     p[1]=0.0f;
-                    if(skill_levels[7]<=3)p[2]=0.0f;
+                    if(skill_levels[MarisaLevelNarrowSpark]<=3)p[2]=0.0f;
                     else p[2]=6.0f;
                     // Native 4AD134..4AD1D7 captures direction/Y before either request.
                     int direction=static_cast<unsigned char>(facing);
@@ -2639,7 +2639,7 @@ namespace th105 {
                     float p[3];
                     p[0]=0.0f;
                     p[1]=0.0f;
-                    if(skill_levels[7]<=3)p[2]=0.0f;
+                    if(skill_levels[MarisaLevelNarrowSpark]<=3)p[2]=0.0f;
                     else p[2]=6.0f;
                     // Native 4AD134..4AD1D7 captures direction/Y before either request.
                     int direction=static_cast<unsigned char>(facing);
@@ -2699,7 +2699,7 @@ namespace th105 {
                     float p[3];
                     p[0]=0.0f;
                     p[1]=0.0f;
-                    if(skill_levels[7]<=3)p[2]=0.0f;
+                    if(skill_levels[MarisaLevelNarrowSpark]<=3)p[2]=0.0f;
                     else p[2]=6.0f;
                     // Native 4AD134..4AD1D7 captures direction/Y before either request.
                     int direction=static_cast<unsigned char>(facing);
@@ -2752,7 +2752,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(n*5.0+10.0);
-                                if(skill_levels[11]<=3)p[2]=0.0f;
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2763,7 +2763,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(-n*5.0-10.0);
-                                if(skill_levels[11]<=3)p[2]=0.0f;
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2777,7 +2777,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(n*5.0+10.0);
-                                if(skill_levels[11]<=3)p[2]=0.0f;
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2788,7 +2788,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(-n*5.0-10.0);
-                                if(skill_levels[11]<=3)p[2]=0.0f;
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2821,7 +2821,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(n*5.0+20.0);
-                                if(skill_levels[11]<=3)p[2]=0.0f;
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2832,7 +2832,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(-n*5.0-20.0);
-                                if(skill_levels[11]<=3)p[2]=0.0f;
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2846,7 +2846,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(n*5.0+20.0);
-                                if(skill_levels[11]<=3)p[2]=0.0f;
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2857,7 +2857,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(-n*5.0-20.0);
-                                if(skill_levels[11]<=3)p[2]=0.0f;
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2900,7 +2900,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(n*5.0+10.0);
-                                if(skill_levels[11]<=3)p[2]=0.0f;
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(MarisaObjectGreenSpread,48,104.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2911,7 +2911,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(-n*5.0-10.0);
-                                if(skill_levels[11]<=3)p[2]=0.0f;
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(MarisaObjectGreenSpread,48,104.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2925,7 +2925,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(n*5.0+10.0);
-                                if(skill_levels[11]<=3)p[2]=0.0f;
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(MarisaObjectGreenSpread,48,104.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2936,7 +2936,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(-n*5.0-10.0);
-                                if(skill_levels[11]<=3)p[2]=0.0f;
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(MarisaObjectGreenSpread,48,104.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2984,7 +2984,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(n*5.0+20.0);
-                                if(skill_levels[11]<=3)p[2]=0.0f;
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(MarisaObjectGreenSpread,48,104.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -2995,7 +2995,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(-n*5.0-20.0);
-                                if(skill_levels[11]<=3)p[2]=0.0f;
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(MarisaObjectGreenSpread,48,104.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -3009,7 +3009,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(n*5.0+20.0);
-                                if(skill_levels[11]<=3)p[2]=0.0f;
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(MarisaObjectGreenSpread,48,104.0,p,3);
                                 n=static_cast<float>(n+1.0);
@@ -3020,7 +3020,7 @@ namespace th105 {
                             float n=0.0f;
                             do{
                                 p[1]=static_cast<float>(-n*5.0-20.0);
-                                if(skill_levels[11]<=3)p[2]=0.0f;
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
                                 else p[2]=6.0f;
                                 spawn_offset(MarisaObjectGreenSpread,48,104.0,p,3);
                                 n=static_cast<float>(n+1.0);

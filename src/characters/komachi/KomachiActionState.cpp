@@ -327,7 +327,7 @@ __forceinline void Komachi::fire_reaper_scythe(float mode,float extra)
     float p[3] = {0.0f, 0.0f, mode};
     spawn_owned_object_via_manager(KomachiObjectReaperScythe, position_x, position_y, ufacing(), 1,
                                    p, 3);
-    if (skill_levels[4] >= 4) {
+    if (skill_levels[KomachiLevelReaperScythe] >= 4) {
         p[2] = extra;
         spawn_owned_object_via_manager(KomachiObjectReaperScythe, position_x, position_y, ufacing(), 1,
                                        p, 3);
@@ -352,7 +352,7 @@ __forceinline void Komachi::stream_jibakurei(double speed)
 {
         resolve_stage_surface_landing_transition();attack_state.skill_index=1;
         if(flag_0==1){
-            int limit=5;if(skill_levels[1]>=2)limit=6;if(skill_levels[1]>=4)limit=8;
+            int limit=5;if(skill_levels[KomachiLevelJibakurei]>=2)limit=6;if(skill_levels[KomachiLevelJibakurei]>=4)limit=8;
             if(count_1<limit){
                 if (!(count_2 % 3)) {
                     float p[3];
@@ -455,7 +455,7 @@ __forceinline void Komachi::ground_mugen_no_michi(unsigned &control)
 
 __forceinline void Komachi::accelerate_trial_welcome()
 {
-        work_float_0=static_cast<float>(work_float_0+static_cast<double>(0.2f));double limit=skill_levels[10]*1.5+4.0;
+        work_float_0=static_cast<float>(work_float_0+static_cast<double>(0.2f));double limit=skill_levels[KomachiLevelTrialWelcome]*1.5+4.0;
         if(limit<work_float_0)work_float_0=static_cast<float>(limit);
     }
 
@@ -540,11 +540,11 @@ __forceinline void Komachi::ground_lazy_fuyuurei_b(unsigned &control)
             if (!sequence_index) {
                 if (!(count_1 % 6)) {
                     attack_state.collision_result = th105::CollisionHitConfirm;
-                    if (work_short_2 < (skill_levels[3] >= 4) + 3)
+                    if (work_short_2 < (skill_levels[KomachiLevelLazyFuyuurei] >= 4) + 3)
                         primary_lazy_fuyuurei_b();
                 }
             } else if (!(count_1 % 6)) {
-                attack_state.collision_result=th105::CollisionHitConfirm;int high=skill_levels[3]>=4;
+                attack_state.collision_result=th105::CollisionHitConfirm;int high=skill_levels[KomachiLevelLazyFuyuurei]>=4;
                 if(work_short_2<high+3)primary_lazy_fuyuurei_b();
                 else if (count_3 < high + 2) {
                     dispatch_character_wave_handle(14);
@@ -1775,7 +1775,7 @@ case KomachiSkillPassingHitodama:
     if (entry(1))
         set_action(FighterStand);
     if(!sequence_index && !frame_timer && frame_index==10){
-        float p[3]={0.0f,10.0f,0.0f};if(skill_levels[8]>=4)p[2]=2.0f;
+        float p[3]={0.0f,10.0f,0.0f};if(skill_levels[KomachiLevelPassingHitodama]>=4)p[2]=2.0f;
         if (facing == 1)
             spawn_owned_object_via_manager(
                 KomachiObjectPassingHitodama, static_cast<float>(g_battle_camera.viewport_right + 100.0), position_y, -1, 1,
@@ -1794,7 +1794,7 @@ case KomachiSkillPassingHitodama + SkillStrong:
     if (entry(1))
         set_action(FighterStand);
     if(!sequence_index && !frame_timer && frame_index==10){
-        float p[3]={0.0f,10.0f,0.0f};if(skill_levels[8]>=4)p[2]=2.0f;
+        float p[3]={0.0f,10.0f,0.0f};if(skill_levels[KomachiLevelPassingHitodama]>=4)p[2]=2.0f;
         if (facing == -1)
             spawn_owned_object_via_manager(
                 KomachiObjectPassingHitodama, static_cast<float>(g_battle_camera.viewport_right + 100.0), position_y, -1, 1,
@@ -1812,13 +1812,13 @@ case KomachiSkillShideNoKaze:
     if(sequence_index==1 && sweep_dakkon_no_gi_a(1.0f,10.0,40))return;
     if(sequence_index==3 && sweep_dakkon_no_gi_a(1.5f,20.0,40))return;
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(3)){set_action(FighterStand);return;}
-    if(entry(1)){sweep_entry();if(skill_levels[5]>=4)select_sequence(3);}return;
+    if(entry(1)){sweep_entry();if(skill_levels[KomachiLevelShideNoKaze]>=4)select_sequence(3);}return;
 case KomachiSkillShideNoKaze + SkillStrong:
     resolve_stage_surface_landing_transition();attack_state.skill_index=5;decelerate(0.25,false);
     if(sequence_index==1 && sweep_dakkon_no_gi_a(1.0f,10.0,65))return;
     if(sequence_index==3 && sweep_dakkon_no_gi_a(1.5f,20.0,65))return;
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(3)){set_action(FighterStand);return;}
-    if(entry(1)){sweep_entry();if(skill_levels[5]>=4){select_sequence(3);return;}}
+    if(entry(1)){sweep_entry();if(skill_levels[KomachiLevelShideNoKaze]>=4){select_sequence(3);return;}}
     if(!sequence_index && !frame_timer && frame_index==5)velocity_x=10.0f;return;
 case KomachiSkillDakkonNoGi:{
     attack_state.skill_index = 2;
@@ -1838,7 +1838,7 @@ case KomachiSkillDakkonNoGi:{
             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, peer()->position_x,
                                            static_cast<float>(peer()->position_y + 100.0),
                                            ufacing(), 1, p, 3);
-            if(skill_levels[2]!=4){peer()->melee_invulnerable_time=15;peer()->bullet_invulnerable_time=15;}
+            if(skill_levels[KomachiLevelDakkonNoGi]!=4){peer()->melee_invulnerable_time=15;peer()->bullet_invulnerable_time=15;}
             if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))){
                 for (int angle = 0; angle < 360; angle += 45) {
                     p[0] =
@@ -1941,7 +1941,7 @@ case KomachiSkillDakkonNoGi + SkillStrong:{
                                                        p, 3);
                 }
             }
-            if(skill_levels[2]==4){
+            if(skill_levels[KomachiLevelDakkonNoGi]==4){
                 float ring[3]={0.0f,0.0f,4.0f};
                 for(float n=0.0f;n<6.0f;n=static_cast<float>(n+1.0)){
                     float angle=static_cast<float>(-n*60.0);
@@ -2021,7 +2021,7 @@ case KomachiSkillDakkonNoGi + SkillAirborne:{
                                                        p, 3);
                 }
             }
-            if(skill_levels[6]!=4){peer()->melee_invulnerable_time=15;peer()->bullet_invulnerable_time=15;}
+            if(skill_levels[KomachiLevelMugenNoMichi]!=4){peer()->melee_invulnerable_time=15;peer()->bullet_invulnerable_time=15;}
             saved_x_0 = position_x;
             saved_y_1 = position_y;
             position_x = peer()->position_x;
@@ -2092,7 +2092,7 @@ case KomachiSkillDakkonNoGi + SkillAirborneStrong:{
                                                        p, 3);
                 }
             }
-            if(skill_levels[2]==4){
+            if(skill_levels[KomachiLevelDakkonNoGi]==4){
                 float ring[3]={0.0f,0.0f,4.0f};
                 for(float n=0.0f;n<6.0f;n=static_cast<float>(n+1.0)){
                     float angle=static_cast<float>(-n*60.0);

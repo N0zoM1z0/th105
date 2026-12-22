@@ -576,7 +576,7 @@ case MarisaObjectStellarMissile: {
         }
         WAVE(31);
         float packet[3];packet[0]=0.0f;packet[1]=0.0f;
-        packet[2]=owner_character->skill_levels[9]>=4?6.0f:1.0f;
+        packet[2]=owner_character->skill_levels[MarisaLevelStellarMissile]>=4?6.0f:1.0f;
         spawn_unparented_related_object(MarisaObjectStellarMissile, position_x, position_y,
                                         static_cast<unsigned char>(facing), 1,
                                         packet, 3);
@@ -596,7 +596,7 @@ case MarisaObjectStellarMissile: {
         RETIRE();
     }
     case 1: case 6:
-        if(attack_state.remaining_hits>0 && sequence_time<=20*((owner_character->skill_levels[9]>=4)+3)) {
+        if(attack_state.remaining_hits>0 && sequence_time<=20*((owner_character->skill_levels[MarisaLevelStellarMissile]>=4)+3)) {
             if(attack_state.collision_result==th105::CollisionGrazed) {attack_state.collision_result=0;++attack_state.remaining_hits;}
             if(attack_state.collision_result) {
                 if(++count_0>=10) {count_0=0;attack_state.collision_result=0;}
@@ -666,8 +666,8 @@ case MarisaObjectGroundStardust: {
             emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
             emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),-1);
             packet[2]=8.0f;
-            if(owner_character->skill_levels[2]>=2) packet[2]=9.0f;
-            if(owner_character->skill_levels[2]>=4) packet[2]=10.0f;
+            if(owner_character->skill_levels[MarisaLevelGroundStardust]>=2) packet[2]=9.0f;
+            if(owner_character->skill_levels[MarisaLevelGroundStardust]>=4) packet[2]=10.0f;
             SPAWN_OWNED(MarisaObjectGroundStardust,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
             packet[2]=6.0f;
             SPAWN_OWNED(MarisaObjectGroundStardust,position_x,position_y,static_cast<unsigned char>(facing),1,packet,3);
@@ -687,7 +687,7 @@ case MarisaObjectGroundStardust: {
         break;
     }
     case 2:
-        if(sequence_time==5 && owner_character->skill_levels[2]>=1) {
+        if(sequence_time==5 && owner_character->skill_levels[MarisaLevelGroundStardust]>=1) {
             float packet[3];
             packet[0]=0.0f;packet[1]=0.0f;packet[2]=4.0f;
             SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x - 100.0),
@@ -722,7 +722,7 @@ case MarisaObjectGroundStardust: {
                             static_cast<unsigned char>(work_short_0), packet, 3);
             }
         }
-        if(sequence_time==10 && owner_character->skill_levels[2]>=4) {
+        if(sequence_time==10 && owner_character->skill_levels[MarisaLevelGroundStardust]>=4) {
             float packet[3];
             packet[0]=0.0f;packet[1]=0.0f;packet[2]=4.0f;
             SPAWN_OWNED(MarisaObjectGroundStardust, static_cast<float>(position_x - 200.0),
@@ -879,16 +879,16 @@ case MarisaObjectDevildomTorchB: {
         position_x=facing*velocity_x+position_x;
     }
     if(sequence_index==3) {
-        signed char level=owner_character->skill_levels[6];
+        signed char level=owner_character->skill_levels[MarisaLevelDevildomTorch];
         int limit=2;
         if(level>=2) limit=3;
         if(level>=4) ++limit;
         if(sequence_time%6==0 && count_0<=limit) {
             WAVE(27);
             float packet[2]={5.0f,9.0f};
-            if(owner_character->skill_levels[6]>=2) packet[1]=11.0f;
-            if(owner_character->skill_levels[6]>=3) packet[1]=13.0f;
-            if(owner_character->skill_levels[6]>=4) packet[1]=18.0f;
+            if(owner_character->skill_levels[MarisaLevelDevildomTorch]>=2) packet[1]=11.0f;
+            if(owner_character->skill_levels[MarisaLevelDevildomTorch]>=3) packet[1]=13.0f;
+            if(owner_character->skill_levels[MarisaLevelDevildomTorch]>=4) packet[1]=18.0f;
             spawn_unparented_related_object(
                 MarisaObjectDevildomTorchB, static_cast<float>(20 * sequence_time * facing + position_x), position_y,
                 static_cast<unsigned char>(facing), 1, packet,

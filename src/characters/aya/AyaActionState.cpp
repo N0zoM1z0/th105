@@ -1765,11 +1765,11 @@ case AyaSkillReppuusen:{
      attack_state.collision_result = th105::CollisionHitConfirm;
      charge_card_gauge(50);
      int count;
-     if (skill_levels[4] >= 4)
+     if (skill_levels[AyaLevelReppuusen] >= 4)
          count = 4;
-     if (skill_levels[4] <= 3)
+     if (skill_levels[AyaLevelReppuusen] <= 3)
          count = 3;
-     if (skill_levels[4] <= 1)
+     if (skill_levels[AyaLevelReppuusen] <= 1)
          count = 2;
      float packet[3];
      for (int i = 0; i < count; ++i) {
@@ -1795,11 +1795,11 @@ case AyaSkillReppuusen + SkillStrong:{
      attack_state.collision_result = th105::CollisionHitConfirm;
      charge_card_gauge(50);
      int count;
-     if (skill_levels[4] >= 4)
+     if (skill_levels[AyaLevelReppuusen] >= 4)
          count = 4;
-     if (skill_levels[4] <= 3)
+     if (skill_levels[AyaLevelReppuusen] <= 3)
          count = 3;
-     if (skill_levels[4] <= 1)
+     if (skill_levels[AyaLevelReppuusen] <= 1)
          count = 2;
      float packet[3];
      for (int i = 0; i < count; ++i) {
@@ -1843,11 +1843,11 @@ case AyaSkillReppuusen + SkillAirborne:{
          attack_state.collision_result = th105::CollisionHitConfirm;
          charge_card_gauge(50);
          int count;
-         if (skill_levels[4] >= 4)
+         if (skill_levels[AyaLevelReppuusen] >= 4)
              count = 4;
-         if (skill_levels[4] <= 3)
+         if (skill_levels[AyaLevelReppuusen] <= 3)
              count = 3;
-         if (skill_levels[4] <= 1)
+         if (skill_levels[AyaLevelReppuusen] <= 1)
              count = 2;
          float packet[3];
          for (int i = 0; i < count; ++i) {
@@ -1892,11 +1892,11 @@ case AyaSkillReppuusen + SkillAirborneStrong:{
          attack_state.collision_result = th105::CollisionHitConfirm;
          charge_card_gauge(50);
          int count;
-         if (skill_levels[4] >= 4)
+         if (skill_levels[AyaLevelReppuusen] >= 4)
              count = 4;
-         if (skill_levels[4] <= 3)
+         if (skill_levels[AyaLevelReppuusen] <= 3)
              count = 3;
-         if (skill_levels[4] <= 1)
+         if (skill_levels[AyaLevelReppuusen] <= 1)
              count = 2;
          float packet[3];
          for (int i = 0; i < count; ++i) {
@@ -2358,7 +2358,7 @@ case AyaSkillShissouYuubi + 4:{
  if(sequence_index==16||sequence_index==19)resolve_stage_surface_landing_transition();
  if(sequence_index==2||sequence_index==5||sequence_index==8||sequence_index==11||sequence_index==14){
   if(sequence_time>=20){next_sequence_block();return;}
-  if (((!count_4 && skill_levels[5] >= 2) || (count_4 == 1 && skill_levels[5] >= 4)) &&
+  if (((!count_4 && skill_levels[AyaLevelShissouYuubi] >= 2) || (count_4 == 1 && skill_levels[AyaLevelShissouYuubi] >= 4)) &&
       (input_a > 0 || input_b > 0 || input_c > 0)) {
       CHOOSE_FOLLOWUP(1);
       ++count_4;
@@ -2377,7 +2377,7 @@ case AyaSkillShissouYuubi + 4:{
              velocity_y *= 0.5;
          return;
      }
-     if (!count_4 && skill_levels[5] >= 4 && (input_a > 0 || input_b > 0 || input_c > 0)) {
+     if (!count_4 && skill_levels[AyaLevelShissouYuubi] >= 4 && (input_a > 0 || input_b > 0 || input_c > 0)) {
          CHOOSE_FOLLOWUP(1);
          count_4 = 1;
          set_action(AyaSkillShissouYuubi + 4);
@@ -2517,7 +2517,7 @@ case AyaSkillTenguTachiTsumuji:{
     packet[2] = 5.0f;
     spawn_owned_object_via_manager(AyaObjectTenguTachiTsumuji, position_x, position_y, facing, 1,
                                    packet, 3);
-    if (skill_levels[2] >= 4) {
+    if (skill_levels[AyaLevelTenguTachiTsumuji] >= 4) {
         packet[2] = 6.0f;
         packet[0] = 150.0f;
         spawn_owned_object_via_manager(AyaObjectTenguTachiTsumuji, position_x, position_y, facing, 1,
@@ -2536,7 +2536,7 @@ case AyaSkillTenguTachiTsumuji:{
     packet[2] = 5.0f;
     spawn_owned_object_via_manager(AyaObjectTenguTachiTsumuji, position_x, position_y, facing, 1,
                                    packet, 3);
-    if (skill_levels[2] >= 4) {
+    if (skill_levels[AyaLevelTenguTachiTsumuji] >= 4) {
         packet[2] = 6.0f;
         packet[0] = 30.0f;
         spawn_owned_object_via_manager(AyaObjectTenguTachiTsumuji, position_x, position_y, facing, 1,
@@ -2554,7 +2554,7 @@ case AyaSkillTenguTachiTsumuji:{
    packet[2] = 5.0f;
    spawn_owned_object_via_manager(AyaObjectTenguTachiTsumuji, position_x, position_y, facing, 1,
                                   packet, 3);
-   if (skill_levels[2] >= 4) {
+   if (skill_levels[AyaLevelTenguTachiTsumuji] >= 4) {
        packet[2] = 6.0f;
        packet[0] = 105.0f;
        spawn_owned_object_via_manager(AyaObjectTenguTachiTsumuji, position_x, position_y, facing, 1,
@@ -2641,7 +2641,7 @@ case AyaSkillTenguDownburst + SkillStrong:{
                                     packet, 3);
      spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, 0.0f, static_cast<unsigned char>(-facing), 1,
                                     packet, 3);
-     if (skill_levels[6] >= 4) {
+     if (skill_levels[AyaLevelTenguDownburst] >= 4) {
          packet[1] = 30.0f;
          spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, 0.0f, facing, 1,
                                         packet, 3);
@@ -2681,8 +2681,8 @@ case AyaSkillTenguDrum:{
  if(sequence_index==1||sequence_index==2){
   if(absolute_scalar_float(position_x-attack_state.opponent->position_x)<=100.0)flag_0=1;
   if(flag_0==1)velocity_x*=static_cast<double>(0.92f);
-  if(facing*input_horizontal>0)velocity_x+=(static_cast<double>(skill_levels[10])*static_cast<double>(0.1f)+0.25);
-  if(facing*input_horizontal<0)velocity_x-=(static_cast<double>(skill_levels[10])*static_cast<double>(0.1f)+0.25);
+  if(facing*input_horizontal>0)velocity_x+=(static_cast<double>(skill_levels[AyaLevelTenguDrum])*static_cast<double>(0.1f)+0.25);
+  if(facing*input_horizontal<0)velocity_x-=(static_cast<double>(skill_levels[AyaLevelTenguDrum])*static_cast<double>(0.1f)+0.25);
   if(velocity_x>10.0)velocity_x=10.0;if(velocity_x<-12.0)velocity_x=-12.0;
  }
  if(sequence_index==5||sequence_index==6){
@@ -2734,8 +2734,8 @@ case AyaSkillTenguDrum + SkillStrong:{
  if(sequence_index==1||sequence_index==2){
   if(absolute_scalar_float(position_x-attack_state.opponent->position_x)<=300.0)flag_0=1;
   if(flag_0==1)velocity_x*=static_cast<double>(0.92f);
-  if(facing*input_horizontal>0)velocity_x+=(static_cast<double>(skill_levels[10])*static_cast<double>(0.1f)+0.25);
-  if(facing*input_horizontal<0)velocity_x-=(static_cast<double>(skill_levels[10])*static_cast<double>(0.1f)+0.25);
+  if(facing*input_horizontal>0)velocity_x+=(static_cast<double>(skill_levels[AyaLevelTenguDrum])*static_cast<double>(0.1f)+0.25);
+  if(facing*input_horizontal<0)velocity_x-=(static_cast<double>(skill_levels[AyaLevelTenguDrum])*static_cast<double>(0.1f)+0.25);
   if(velocity_x>25.0)velocity_x=25.0;if(velocity_x<-12.0)velocity_x=-12.0;
  }
  if(sequence_index==5||sequence_index==6){
@@ -2941,7 +2941,7 @@ case AyaSkillTenguDrum + 4:{
 
 case AyaSkillAnyaNoTsubute:{
  resolve_stage_surface_landing_transition();attack_state.skill_index=3;
- if(flag_0==1){if(!(count_1%4)&&count_1*0.25<=skill_levels[3]+5){
+ if(flag_0==1){if(!(count_1%4)&&count_1*0.25<=skill_levels[AyaLevelAnyaNoTsubute]+5){
          float packet[3];
          packet[0] =
              (static_cast<float>(static_cast<unsigned>(selector_random_roll(400))) + position_x) -
@@ -2967,7 +2967,7 @@ case AyaSkillAnyaNoTsubute:{
 
 case AyaSkillAnyaNoTsubute + SkillStrong:{
  resolve_stage_surface_landing_transition();attack_state.skill_index=3;
- if(flag_0==1){if(!(count_1%4)&&count_1*0.25<=skill_levels[3]+5){
+ if(flag_0==1){if(!(count_1%4)&&count_1*0.25<=skill_levels[AyaLevelAnyaNoTsubute]+5){
          float packet[3];
          packet[0] = (static_cast<float>(static_cast<unsigned>(selector_random_roll(400))) +
                       attack_state.opponent->position_x) -

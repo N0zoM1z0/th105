@@ -86,58 +86,58 @@ void Komachi::dispatch_input()
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_623_C) {
                     if (skill_levels[9] >= 1 && SKILL_ALLOWED(FighterSkillSlot2First + 11, skill_cancel_blocked_1)) START_SKILL(FighterSkillSlot2First + 11, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(KomachiSkillShideNoKaze + SkillStrong, skill_cancel_blocked_1))
+                    if (skill_levels[KomachiLevelShideNoKaze] >= 1 && SKILL_ALLOWED(KomachiSkillShideNoKaze + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(KomachiSkillShideNoKaze + SkillStrong, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(KomachiSkillJibakurei + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(KomachiSkillJibakurei + SkillStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
                     if (skill_levels[9] >= 1 && SKILL_ALLOWED(FighterSkillSlot2First + 10, skill_cancel_blocked_1)) START_SKILL(FighterSkillSlot2First + 10, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(KomachiSkillShideNoKaze, skill_cancel_blocked_1))
+                    if (skill_levels[KomachiLevelShideNoKaze] >= 1 && SKILL_ALLOWED(KomachiSkillShideNoKaze, skill_cancel_blocked_1))
                         START_SKILL(KomachiSkillShideNoKaze, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(KomachiSkillJibakurei, skill_cancel_blocked_1))
                         START_SKILL(KomachiSkillJibakurei, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(KomachiSkillPassingHitodama + SkillStrong, skill_cancel_blocked_0))
+                    if (skill_levels[KomachiLevelPassingHitodama] >= 1 && SKILL_ALLOWED(KomachiSkillPassingHitodama + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(KomachiSkillPassingHitodama + SkillStrong, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(KomachiSkillReaperScythe + SkillStrong, skill_cancel_blocked_0))
+                    if (skill_levels[KomachiLevelReaperScythe] >= 1 && SKILL_ALLOWED(KomachiSkillReaperScythe + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(KomachiSkillReaperScythe + SkillStrong, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(KomachiSkillMayowazuIkitaHitodama + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(KomachiSkillMayowazuIkitaHitodama + SkillStrong, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(KomachiSkillPassingHitodama, skill_cancel_blocked_0))
+                    if (skill_levels[KomachiLevelPassingHitodama] >= 1 && SKILL_ALLOWED(KomachiSkillPassingHitodama, skill_cancel_blocked_0))
                         START_SKILL(KomachiSkillPassingHitodama, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(KomachiSkillReaperScythe, skill_cancel_blocked_0))
+                    if (skill_levels[KomachiLevelReaperScythe] >= 1 && SKILL_ALLOWED(KomachiSkillReaperScythe, skill_cancel_blocked_0))
                         START_SKILL(KomachiSkillReaperScythe, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(KomachiSkillMayowazuIkitaHitodama, skill_cancel_blocked_0))
                         START_SKILL(KomachiSkillMayowazuIkitaHitodama, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(KomachiSkillLonelyJibakurei + SkillStrong, skill_cancel_blocked_3))
+                    if (skill_levels[KomachiLevelLonelyJibakurei] >= 1 && SKILL_ALLOWED(KomachiSkillLonelyJibakurei + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(KomachiSkillLonelyJibakurei + SkillStrong, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(KomachiSkillLazyFuyuurei + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(KomachiSkillLazyFuyuurei + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(KomachiSkillLonelyJibakurei, skill_cancel_blocked_3))
+                    if (skill_levels[KomachiLevelLonelyJibakurei] >= 1 && SKILL_ALLOWED(KomachiSkillLonelyJibakurei, skill_cancel_blocked_3))
                         START_SKILL(KomachiSkillLonelyJibakurei, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(KomachiSkillLazyFuyuurei, skill_cancel_blocked_3))
                         START_SKILL(KomachiSkillLazyFuyuurei, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_2N2_C) {
-                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(KomachiSkillTrialWelcome + SkillStrong, skill_cancel_blocked_2))
+                    if (skill_levels[KomachiLevelTrialWelcome] >= 1 && SKILL_ALLOWED(KomachiSkillTrialWelcome + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(KomachiSkillTrialWelcome + SkillStrong, skill_cancel_blocked_2);
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(KomachiSkillMugenNoMichi + SkillStrong, skill_cancel_blocked_2))
+                    if (skill_levels[KomachiLevelMugenNoMichi] >= 1 && SKILL_ALLOWED(KomachiSkillMugenNoMichi + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(KomachiSkillMugenNoMichi + SkillStrong, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(KomachiSkillDakkonNoGi + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(KomachiSkillDakkonNoGi + SkillStrong, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
-                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(KomachiSkillTrialWelcome, skill_cancel_blocked_2))
+                    if (skill_levels[KomachiLevelTrialWelcome] >= 1 && SKILL_ALLOWED(KomachiSkillTrialWelcome, skill_cancel_blocked_2))
                         START_SKILL(KomachiSkillTrialWelcome, skill_cancel_blocked_2);
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(KomachiSkillMugenNoMichi, skill_cancel_blocked_2))
+                    if (skill_levels[KomachiLevelMugenNoMichi] >= 1 && SKILL_ALLOWED(KomachiSkillMugenNoMichi, skill_cancel_blocked_2))
                         START_SKILL(KomachiSkillMugenNoMichi, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(KomachiSkillDakkonNoGi, skill_cancel_blocked_2))
                         START_SKILL(KomachiSkillDakkonNoGi, skill_cancel_blocked_2);
@@ -146,17 +146,17 @@ void Komachi::dispatch_input()
         } else {
             if ((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) can_afford_hand_entry(0);
             if (spirit >= 200 && PERMITTED) {
-                if ((secondary_command_flags & COMMAND_236_C) && skill_levels[4] >= 1 &&
+                if ((secondary_command_flags & COMMAND_236_C) && skill_levels[KomachiLevelReaperScythe] >= 1 &&
                     SKILL_ALLOWED(KomachiSkillReaperScythe + SkillAirborneStrong, skill_cancel_blocked_0))
                     START_SKILL(KomachiSkillReaperScythe + SkillAirborneStrong, skill_cancel_blocked_0);
-                if ((secondary_command_flags & COMMAND_236_B) && skill_levels[4] >= 1 &&
+                if ((secondary_command_flags & COMMAND_236_B) && skill_levels[KomachiLevelReaperScythe] >= 1 &&
                     SKILL_ALLOWED(KomachiSkillReaperScythe + SkillAirborne, skill_cancel_blocked_0))
                     START_SKILL(KomachiSkillReaperScythe + SkillAirborne, skill_cancel_blocked_0);
-                if ((secondary_command_flags & COMMAND_2N2_C) && skill_levels[6] == 0 &&
-                    skill_levels[10] == 0 && SKILL_ALLOWED(KomachiSkillDakkonNoGi + SkillAirborneStrong, skill_cancel_blocked_2))
+                if ((secondary_command_flags & COMMAND_2N2_C) && skill_levels[KomachiLevelMugenNoMichi] == 0 &&
+                    skill_levels[KomachiLevelTrialWelcome] == 0 && SKILL_ALLOWED(KomachiSkillDakkonNoGi + SkillAirborneStrong, skill_cancel_blocked_2))
                     START_SKILL(KomachiSkillDakkonNoGi + SkillAirborneStrong, skill_cancel_blocked_2);
-                if ((secondary_command_flags & COMMAND_2N2_B) && skill_levels[6] == 0 &&
-                    skill_levels[10] == 0 && SKILL_ALLOWED(KomachiSkillDakkonNoGi + SkillAirborne, skill_cancel_blocked_2))
+                if ((secondary_command_flags & COMMAND_2N2_B) && skill_levels[KomachiLevelMugenNoMichi] == 0 &&
+                    skill_levels[KomachiLevelTrialWelcome] == 0 && SKILL_ALLOWED(KomachiSkillDakkonNoGi + SkillAirborne, skill_cancel_blocked_2))
                     START_SKILL(KomachiSkillDakkonNoGi + SkillAirborne, skill_cancel_blocked_2);
             }
         }

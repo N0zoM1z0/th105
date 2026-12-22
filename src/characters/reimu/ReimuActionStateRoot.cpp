@@ -4292,7 +4292,7 @@ reimu_air_shot_2c_gravity:
                     static_cast<float>(attack_state.opponent->position_y + 125.0),
                     static_cast<unsigned char>(-facing), 1, parameters, 3);
             }
-            if (skill_levels[5] >= 4) {
+            if (skill_levels[ReimuLevelKeibakujin] >= 4) {
                 parameters[0] = 90.0f;
                 parameters[1] = 30.0f;
                 parameters[2] = 4.0f;
@@ -4334,7 +4334,7 @@ reimu_air_shot_2c_gravity:
                     static_cast<float>(attack_state.opponent->position_y + 150.0),
                     static_cast<unsigned char>(facing), 1, parameters, 3);
             }
-            if (skill_levels[5] >= 4) {
+            if (skill_levels[ReimuLevelKeibakujin] >= 4) {
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 parameters[2] = 0.0f;
@@ -4640,7 +4640,7 @@ reimu_air_shot_2c_gravity:
                 charge_card_gauge(50);
                 float parameters[3];
                 for (int i = 0; i <= 5; ++i) {
-                    if (skill_levels[6] >= 4 && i <= 4) {
+                    if (skill_levels[ReimuLevelFuumaAkuuketsu] >= 4 && i <= 4) {
                         parameters[0] = static_cast<float>(i * 9.0 + 34.5);
                         parameters[1] = 22.0f;
                         parameters[2] = 0.0f;
@@ -4756,7 +4756,7 @@ reimu_air_shot_2c_gravity:
                 charge_card_gauge(50);
                 float parameters[3];
                 for (int i = 0; i <= 5; ++i) {
-                    if (skill_levels[6] >= 4 && i <= 4) {
+                    if (skill_levels[ReimuLevelFuumaAkuuketsu] >= 4 && i <= 4) {
                         parameters[0] = static_cast<float>(35.5 - i * 9.0);
                         parameters[1] = 22.0f;
                         parameters[2] = 0.0f;
@@ -5007,7 +5007,7 @@ reimu_air_shot_2c_gravity:
             charge_card_gauge(50);
         }
         if (sequence_index == 4 && frame_timer == 0 && frame_index == 4
-                && work_flag_0 != 0 && skill_levels[7] >= 4) {
+                && work_flag_0 != 0 && skill_levels[ReimuLevelShouchiShoutenkyaku] >= 4) {
             select_sequence(7);
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
@@ -5098,7 +5098,7 @@ reimu_air_shot_2c_gravity:
             charge_card_gauge(50);
         }
         if (sequence_index == 4 && frame_timer == 0 && frame_index == 4
-                && work_flag_0 != 0 && skill_levels[7] >= 4) {
+                && work_flag_0 != 0 && skill_levels[ReimuLevelShouchiShoutenkyaku] >= 4) {
             select_sequence(7);
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;

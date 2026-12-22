@@ -107,49 +107,49 @@ void Marisa::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_623_C) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(MarisaSkillStellarMissile + SkillStrong, skill_cancel_blocked_1))
+                    if (skill_levels[MarisaLevelStellarMissile] >= 1 && SKILL_ALLOWED(MarisaSkillStellarMissile + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(MarisaSkillStellarMissile + SkillStrong, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(MarisaSkillBaskySweeper + SkillStrong, skill_cancel_blocked_1))
+                    if (skill_levels[MarisaLevelBaskySweeper] >= 1 && SKILL_ALLOWED(MarisaSkillBaskySweeper + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(MarisaSkillBaskySweeper + SkillStrong, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(MarisaSkillMiasmaSweep + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(MarisaSkillMiasmaSweep + SkillStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(MarisaSkillStellarMissile, skill_cancel_blocked_1))
+                    if (skill_levels[MarisaLevelStellarMissile] >= 1 && SKILL_ALLOWED(MarisaSkillStellarMissile, skill_cancel_blocked_1))
                         START_SKILL(MarisaSkillStellarMissile, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(MarisaSkillBaskySweeper, skill_cancel_blocked_1))
+                    if (skill_levels[MarisaLevelBaskySweeper] >= 1 && SKILL_ALLOWED(MarisaSkillBaskySweeper, skill_cancel_blocked_1))
                         START_SKILL(MarisaSkillBaskySweeper, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(MarisaSkillMiasmaSweep, skill_cancel_blocked_1))
                         START_SKILL(MarisaSkillMiasmaSweep, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(MarisaSkillGreenSpread + SkillStrong, skill_cancel_blocked_3))
+                    if (skill_levels[MarisaLevelGreenSpread] >= 1 && SKILL_ALLOWED(MarisaSkillGreenSpread + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(MarisaSkillGreenSpread + SkillStrong, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(MarisaSkillNarrowSpark + SkillStrong, skill_cancel_blocked_3))
+                    if (skill_levels[MarisaLevelNarrowSpark] >= 1 && SKILL_ALLOWED(MarisaSkillNarrowSpark + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(MarisaSkillNarrowSpark + SkillStrong, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(MarisaSkillMeteonicDebris + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(MarisaSkillMeteonicDebris + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(MarisaSkillGreenSpread, skill_cancel_blocked_3))
+                    if (skill_levels[MarisaLevelGreenSpread] >= 1 && SKILL_ALLOWED(MarisaSkillGreenSpread, skill_cancel_blocked_3))
                         START_SKILL(MarisaSkillGreenSpread, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(MarisaSkillNarrowSpark, skill_cancel_blocked_3))
+                    if (skill_levels[MarisaLevelNarrowSpark] >= 1 && SKILL_ALLOWED(MarisaSkillNarrowSpark, skill_cancel_blocked_3))
                         START_SKILL(MarisaSkillNarrowSpark, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(MarisaSkillMeteonicDebris, skill_cancel_blocked_3))
                         START_SKILL(MarisaSkillMeteonicDebris, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(MarisaSkillUpSweep, skill_cancel_blocked_0))
+                    if (skill_levels[MarisaLevelUpSweep] >= 1 && SKILL_ALLOWED(MarisaSkillUpSweep, skill_cancel_blocked_0))
                         START_SKILL(MarisaSkillUpSweep, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(MarisaSkillRadialStrike + SkillStrong, skill_cancel_blocked_0))
+                    if (skill_levels[MarisaLevelRadialStrike] >= 1 && SKILL_ALLOWED(MarisaSkillRadialStrike + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(MarisaSkillRadialStrike + SkillStrong, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(MarisaSkillWitchLeyLine, skill_cancel_blocked_0))
                         START_SKILL(MarisaSkillWitchLeyLine, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(MarisaSkillUpSweep, skill_cancel_blocked_0))
+                    if (skill_levels[MarisaLevelUpSweep] >= 1 && SKILL_ALLOWED(MarisaSkillUpSweep, skill_cancel_blocked_0))
                         START_SKILL(MarisaSkillUpSweep, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(MarisaSkillRadialStrike, skill_cancel_blocked_0))
+                    if (skill_levels[MarisaLevelRadialStrike] >= 1 && SKILL_ALLOWED(MarisaSkillRadialStrike, skill_cancel_blocked_0))
                         START_SKILL(MarisaSkillRadialStrike, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(MarisaSkillWitchLeyLine, skill_cancel_blocked_0))
                         START_SKILL(MarisaSkillWitchLeyLine, skill_cancel_blocked_0);
@@ -158,7 +158,7 @@ void Marisa::dispatch_input()
                     if (skill_levels[10] >= 1 &&
                         SKILL_ALLOWED(FighterSkillSlot3First + 11, skill_cancel_blocked_2))
                         START_SKILL(FighterSkillSlot3First + 11, skill_cancel_blocked_2);
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(MarisaSkillDevildomTorch, skill_cancel_blocked_2))
+                    if (skill_levels[MarisaLevelDevildomTorch] >= 1 && SKILL_ALLOWED(MarisaSkillDevildomTorch, skill_cancel_blocked_2))
                         START_SKILL(MarisaSkillDevildomTorch, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(MarisaSkillGroundStardust + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(MarisaSkillGroundStardust + SkillStrong, skill_cancel_blocked_2);
@@ -167,7 +167,7 @@ void Marisa::dispatch_input()
                     if (skill_levels[10] >= 1 &&
                         SKILL_ALLOWED(FighterSkillSlot3First + 10, skill_cancel_blocked_2))
                         START_SKILL(FighterSkillSlot3First + 10, skill_cancel_blocked_2);
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(MarisaSkillDevildomTorch, skill_cancel_blocked_2))
+                    if (skill_levels[MarisaLevelDevildomTorch] >= 1 && SKILL_ALLOWED(MarisaSkillDevildomTorch, skill_cancel_blocked_2))
                         START_SKILL(MarisaSkillDevildomTorch, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(MarisaSkillGroundStardust, skill_cancel_blocked_2))
                         START_SKILL(MarisaSkillGroundStardust, skill_cancel_blocked_2);
@@ -185,41 +185,41 @@ void Marisa::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(MarisaSkillGreenSpread + SkillAirborneStrong, skill_cancel_blocked_3))
+                    if (skill_levels[MarisaLevelGreenSpread] >= 1 && SKILL_ALLOWED(MarisaSkillGreenSpread + SkillAirborneStrong, skill_cancel_blocked_3))
                         START_SKILL(MarisaSkillGreenSpread + SkillAirborneStrong, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(MarisaSkillNarrowSpark + SkillAirborneStrong, skill_cancel_blocked_3))
+                    if (skill_levels[MarisaLevelNarrowSpark] >= 1 && SKILL_ALLOWED(MarisaSkillNarrowSpark + SkillAirborneStrong, skill_cancel_blocked_3))
                         START_SKILL(MarisaSkillNarrowSpark + SkillAirborneStrong, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(MarisaSkillMeteonicDebris + SkillAirborneStrong, skill_cancel_blocked_3))
                         START_SKILL(MarisaSkillMeteonicDebris + SkillAirborneStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(MarisaSkillGreenSpread + SkillAirborne, skill_cancel_blocked_3))
+                    if (skill_levels[MarisaLevelGreenSpread] >= 1 && SKILL_ALLOWED(MarisaSkillGreenSpread + SkillAirborne, skill_cancel_blocked_3))
                         START_SKILL(MarisaSkillGreenSpread + SkillAirborne, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(MarisaSkillNarrowSpark + SkillAirborne, skill_cancel_blocked_3))
+                    if (skill_levels[MarisaLevelNarrowSpark] >= 1 && SKILL_ALLOWED(MarisaSkillNarrowSpark + SkillAirborne, skill_cancel_blocked_3))
                         START_SKILL(MarisaSkillNarrowSpark + SkillAirborne, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(MarisaSkillMeteonicDebris + SkillAirborne, skill_cancel_blocked_3))
                         START_SKILL(MarisaSkillMeteonicDebris + SkillAirborne, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(MarisaSkillUpSweep + SkillAirborne, skill_cancel_blocked_0))
+                    if (skill_levels[MarisaLevelUpSweep] >= 1 && SKILL_ALLOWED(MarisaSkillUpSweep + SkillAirborne, skill_cancel_blocked_0))
                         START_SKILL(MarisaSkillUpSweep + SkillAirborne, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(MarisaSkillRadialStrike + SkillStrong, skill_cancel_blocked_0))
+                    if (skill_levels[MarisaLevelRadialStrike] >= 1 && SKILL_ALLOWED(MarisaSkillRadialStrike + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(MarisaSkillRadialStrike + SkillStrong, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(MarisaSkillWitchLeyLine, skill_cancel_blocked_0))
                         START_SKILL(MarisaSkillWitchLeyLine, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(MarisaSkillUpSweep + SkillAirborne, skill_cancel_blocked_0))
+                    if (skill_levels[MarisaLevelUpSweep] >= 1 && SKILL_ALLOWED(MarisaSkillUpSweep + SkillAirborne, skill_cancel_blocked_0))
                         START_SKILL(MarisaSkillUpSweep + SkillAirborne, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(MarisaSkillRadialStrike, skill_cancel_blocked_0))
+                    if (skill_levels[MarisaLevelRadialStrike] >= 1 && SKILL_ALLOWED(MarisaSkillRadialStrike, skill_cancel_blocked_0))
                         START_SKILL(MarisaSkillRadialStrike, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(MarisaSkillWitchLeyLine, skill_cancel_blocked_0))
                         START_SKILL(MarisaSkillWitchLeyLine, skill_cancel_blocked_0);
                 }
-                if ((secondary_command_flags & COMMAND_2N2_C) && skill_levels[6] == 0 &&
+                if ((secondary_command_flags & COMMAND_2N2_C) && skill_levels[MarisaLevelDevildomTorch] == 0 &&
                     skill_levels[10] == 0 && SKILL_ALLOWED(MarisaSkillGroundStardust + SkillAirborne, skill_cancel_blocked_2))
                     START_SKILL(MarisaSkillGroundStardust + SkillAirborne, skill_cancel_blocked_2);
-                if ((secondary_command_flags & COMMAND_2N2_B) && skill_levels[6] == 0 &&
+                if ((secondary_command_flags & COMMAND_2N2_B) && skill_levels[MarisaLevelDevildomTorch] == 0 &&
                     skill_levels[10] == 0 && SKILL_ALLOWED(MarisaSkillGroundStardust + SkillAirborne, skill_cancel_blocked_2))
                     START_SKILL(MarisaSkillGroundStardust + SkillAirborne, skill_cancel_blocked_2);
             }

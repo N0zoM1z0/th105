@@ -267,9 +267,9 @@ void AyaObject::finalize_action()
     case AyaObjectKamaitachiVeiling: {
         attack_state.skill_index = 7;
         attack_state.remaining_hits = 1;
-        if (owner_character->skill_levels[7] == 3)
+        if (owner_character->skill_levels[AyaLevelKamaitachiVeiling] == 3)
             attack_state.remaining_hits = 2;
-        if (owner_character->skill_levels[7] >= 4)
+        if (owner_character->skill_levels[AyaLevelKamaitachiVeiling] >= 4)
             attack_state.remaining_hits = 3;
         goto kamaitachi_objects_shared;
     }

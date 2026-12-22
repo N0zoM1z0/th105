@@ -216,7 +216,7 @@ void Youmu::finalize_action()
         attack_state.remaining_hits = 1;
         pending_pose.mimic_hit_reload = 1;
         zero_velocity_acceleration();
-        signed char sequence = skill_levels[5];
+        signed char sequence = skill_levels[YoumuLevelFushiOriMuken];
         work_flag_0 = 1;
         if (sequence >= 2) {
             select_sequence(static_cast<short>(sequence));

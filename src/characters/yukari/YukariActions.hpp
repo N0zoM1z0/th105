@@ -21,6 +21,20 @@ enum YukariSkillAction {
     YukariSkillNikutaiBunkaiKi = 565 // 421
 };
 
+// Indices into skill_levels: command slot + 4 * form, so the levels of
+// one command's forms are 4 apart.
+enum YukariSkillLevel {
+    YukariLevelTamatebako = 0,
+    YukariLevelZenjiYouchou = 1,
+    YukariLevelChinsekiSouryuu = 2,
+    YukariLevelGensouKyousouAna = 3,
+    YukariLevelItarutokoroSeizan = 4,
+    YukariLevelGensouManjiGasa = 5,
+    YukariLevelMatterAntimatterUniverse = 6,
+    YukariLevelNikutaiBunkaiKi = 7,
+    YukariLevelMiwakuNoEsa = 8
+};
+
 // Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
 enum YukariSpellAction {
     YukariSpellShijuuKekkai = 600,

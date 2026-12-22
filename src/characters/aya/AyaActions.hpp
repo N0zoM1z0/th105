@@ -22,6 +22,21 @@ enum AyaSkillAction {
     AyaSkillKamaitachiVeiling = 565 // 421
 };
 
+// Indices into skill_levels: command slot + 4 * form, so the levels of
+// one command's forms are 4 apart.
+enum AyaSkillLevel {
+    AyaLevelShippuusen = 0,
+    AyaLevelShissoufuubi = 1,
+    AyaLevelTenguTachiTsumuji = 2,
+    AyaLevelAnyaNoTsubute = 3,
+    AyaLevelReppuusen = 4,
+    AyaLevelShissouYuubi = 5,
+    AyaLevelTenguDownburst = 6,
+    AyaLevelKamaitachiVeiling = 7,
+    AyaLevelTenguNameshi = 9,
+    AyaLevelTenguDrum = 10
+};
+
 // Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
 enum AyaSpellAction {
     AyaSpellMomijiSenpuu = 600,

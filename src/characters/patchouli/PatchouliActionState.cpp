@@ -278,7 +278,7 @@ void Patchouli::update_action()
     if(skill_pushback_speed>0.0f) {
         skill_pushback_speed = static_cast<float>(
             skill_pushback_speed -
-            (static_cast<double>(0.4f) - skill_levels[2] * static_cast<double>(0.05f)));
+            (static_cast<double>(0.4f) - skill_levels[PatchouliLevelSpringWind] * static_cast<double>(0.05f)));
         if(skill_pushback_speed<0.0f)skill_pushback_speed=0.0f;
         outgoing_push_x=-skill_pushback_speed;
         if((attack_state.opponent->position_x>position_x && attack_state.opponent->facing==1) ||
@@ -1314,7 +1314,7 @@ case PatchouliSkillSummerRed:{
         if(advance_frame_and_dispatch())set_action(FighterStand);
         if(entry(1)){set_action(FighterStand);return;}
         if(!sequence_index && !frame_timer && frame_index==7) {
-            if(skill_levels[0]>=3)ground_summer_red_emit(15.0f,6.0f);
+            if(skill_levels[PatchouliLevelSummerRed]>=3)ground_summer_red_emit(15.0f,6.0f);
             else ground_summer_red_emit(15.0f,0.0f);
             charge_card_gauge(50);consume_spirit(200,60);dispatch_character_wave_handle(3);
         }
@@ -1333,7 +1333,7 @@ case PatchouliSkillSummerRed + SkillStrong:{
         if(advance_frame_and_dispatch())set_action(FighterStand);
         if(entry(1)){set_action(FighterStand);return;}
         if(!sequence_index && !frame_timer && frame_index==7) {
-            if(skill_levels[0]>=3)ground_summer_red_emit(25.0f,6.0f);
+            if(skill_levels[PatchouliLevelSummerRed]>=3)ground_summer_red_emit(25.0f,6.0f);
             else ground_summer_red_emit(25.0f,0.0f);
             charge_card_gauge(50);consume_spirit(200,60);dispatch_character_wave_handle(3);
         }
@@ -1362,7 +1362,7 @@ case PatchouliSkillSummerRed + SkillAirborne:{
         if(entry(1)){set_action(FighterFall);return;}
         if(entry(2)){set_action(FighterFall);return;}
         if(!sequence_index && !frame_timer && frame_index==3) {
-            if(skill_levels[0]>=3){float upgraded[3]={60.0f,15.0f,6.0f};spawn_offset(PatchouliObjectSummerRed,40,45.0,upgraded,3);}
+            if(skill_levels[PatchouliLevelSummerRed]>=3){float upgraded[3]={60.0f,15.0f,6.0f};spawn_offset(PatchouliObjectSummerRed,40,45.0,upgraded,3);}
             else {float ordinary[3]={60.0f,15.0f,0.0f};spawn_offset(PatchouliObjectSummerRed,40,45.0,ordinary,3);}
             consume_spirit(200,60);charge_card_gauge(50);dispatch_character_wave_handle(3);
             velocity_x=-6.0f;velocity_y=8.0f;acceleration_y=0.45f;
@@ -1394,7 +1394,7 @@ case PatchouliSkillSummerRed + SkillAirborneStrong:{
         if(entry(1)){set_action(FighterFall);return;}
         if(entry(2)){set_action(FighterFall);return;}
         if(!sequence_index && !frame_timer && frame_index==3) {
-            if(skill_levels[0]>=3){float upgraded[3]={45.0f,15.0f,6.0f};spawn_offset(PatchouliObjectSummerRed,40,45.0,upgraded,3);}
+            if(skill_levels[PatchouliLevelSummerRed]>=3){float upgraded[3]={45.0f,15.0f,6.0f};spawn_offset(PatchouliObjectSummerRed,40,45.0,upgraded,3);}
             else {float ordinary[3]={45.0f,15.0f,0.0f};spawn_offset(PatchouliObjectSummerRed,40,45.0,ordinary,3);}
             consume_spirit(200,60);charge_card_gauge(50);dispatch_character_wave_handle(3);
             velocity_x=-6.0f;velocity_y=8.0f;acceleration_y=0.45f;
@@ -1420,7 +1420,7 @@ case PatchouliSkillSummerFlame:
                           18.0f, 0.0f};
             spawn_offset(PatchouliObjectSummerFlame,66,117.0,p,3);
         }
-        if(sequence_time>=10*(skill_levels[5]+4) || (sequence_time>=20 && !work_flag_0)){next_sequence_block();return;}
+        if(sequence_time>=10*(skill_levels[PatchouliLevelSummerFlame]+4) || (sequence_time>=20 && !work_flag_0)){next_sequence_block();return;}
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if (entry(1)) {
@@ -1441,7 +1441,7 @@ case PatchouliSkillSummerFlame + SkillStrong:
                           20.0f, 0.0f};
             spawn_offset(PatchouliObjectSummerFlame,66,117.0,p,3);
         }
-        if(sequence_time>=10*(skill_levels[5]+4) || (sequence_time>=20 && !work_flag_0)){next_sequence_block();return;}
+        if(sequence_time>=10*(skill_levels[PatchouliLevelSummerFlame]+4) || (sequence_time>=20 && !work_flag_0)){next_sequence_block();return;}
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if (entry(1)) {
@@ -1462,14 +1462,14 @@ case PatchouliSkillWinterElement:
                                        stage_surface_height_at_x(attack_state.opponent),
                                        static_cast<unsigned char>(facing), 1,
                                        p, 3);
-        if(skill_levels[1]>=3) {
+        if(skill_levels[PatchouliLevelWinterElement]>=3) {
             p[1]=40.0f;p[2]=4.0f;
             spawn_owned_object_via_manager(PatchouliObjectWinterElement, attack_state.opponent->position_x - 100.0,
                                            stage_surface_height_at_x(attack_state.opponent),
                                            static_cast<unsigned char>(facing), 1,
                                            p, 3);
         }
-        if(skill_levels[1]>=4) {
+        if(skill_levels[PatchouliLevelWinterElement]>=4) {
             p[1]=40.0f;p[2]=4.0f;
             spawn_owned_object_via_manager(PatchouliObjectWinterElement, attack_state.opponent->position_x + 100.0,
                                            stage_surface_height_at_x(attack_state.opponent),
@@ -1490,14 +1490,14 @@ case PatchouliSkillWinterElement + SkillStrong:
                                        stage_surface_height_at_x(attack_state.opponent),
                                        static_cast<unsigned char>(facing), 1,
                                        p, 3);
-        if(skill_levels[1]>=3) {
+        if(skill_levels[PatchouliLevelWinterElement]>=3) {
             p[1]=40.0f;p[2]=4.0f;
             spawn_owned_object_via_manager(PatchouliObjectWinterElement, attack_state.opponent->position_x + 100.0,
                                            stage_surface_height_at_x(attack_state.opponent),
                                            static_cast<unsigned char>(facing), 1,
                                            p, 3);
         }
-        if(skill_levels[1]>=4) {
+        if(skill_levels[PatchouliLevelWinterElement]>=4) {
             p[1]=40.0f;p[2]=4.0f;
             spawn_owned_object_via_manager(PatchouliObjectWinterElement, attack_state.opponent->position_x - 100.0,
                                            stage_surface_height_at_x(attack_state.opponent),
@@ -1511,7 +1511,7 @@ case PatchouliSkillCondensedBubble:
     resolve_stage_surface_landing_transition();attack_state.skill_index=6;
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!sequence_index && !frame_timer && frame_index==5) {
-        float p[3]={-10.0f,5.0f,0.0f};if(skill_levels[6]>=4)p[2]=3.0f;
+        float p[3]={-10.0f,5.0f,0.0f};if(skill_levels[PatchouliLevelCondensedBubble]>=4)p[2]=3.0f;
         spawn_offset(PatchouliObjectCondensedBubble, 62, 118.0, p, 3);
         consume_spirit(200, 60);
         charge_card_gauge(50);
@@ -1523,7 +1523,7 @@ case PatchouliSkillCondensedBubble + SkillStrong:
     resolve_stage_surface_landing_transition();attack_state.skill_index=6;
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!sequence_index && !frame_timer && frame_index==5) {
-        float p[3]={-30.0f,5.0f,0.0f};if(skill_levels[6]>=4)p[2]=3.0f;
+        float p[3]={-30.0f,5.0f,0.0f};if(skill_levels[PatchouliLevelCondensedBubble]>=4)p[2]=3.0f;
         spawn_offset(PatchouliObjectCondensedBubble, 62, 118.0, p, 3);
         consume_spirit(200, 60);
         charge_card_gauge(50);
@@ -1618,10 +1618,10 @@ case PatchouliSkillAutumnEdge:
     if(sequence_index<=1) {
         if(state_0==1) {
             float limit;
-            if(skill_levels[3]<=3)limit=4.0f;
-            if(skill_levels[3]<=2)limit=3.0f;
-            if(skill_levels[3]<=0)limit=2.0f;
-            if(skill_levels[3]>=4)limit=5.0f;
+            if(skill_levels[PatchouliLevelAutumnEdge]<=3)limit=4.0f;
+            if(skill_levels[PatchouliLevelAutumnEdge]<=2)limit=3.0f;
+            if(skill_levels[PatchouliLevelAutumnEdge]<=0)limit=2.0f;
+            if(skill_levels[PatchouliLevelAutumnEdge]>=4)limit=5.0f;
             if(count_1%7==0 && work_float_2<=limit) {
                 dispatch_character_wave_handle(count_1%7);
                 if(work_float_2==0.0f) {
@@ -1648,10 +1648,10 @@ case PatchouliSkillAutumnEdge + SkillStrong:
     if(sequence_index<=1) {
         if(state_0==1) {
             float limit;
-            if(skill_levels[3]<=3)limit=4.0f;
-            if(skill_levels[3]<=2)limit=3.0f;
-            if(skill_levels[3]<=0)limit=2.0f;
-            if(skill_levels[3]>=4)limit=5.0f;
+            if(skill_levels[PatchouliLevelAutumnEdge]<=3)limit=4.0f;
+            if(skill_levels[PatchouliLevelAutumnEdge]<=2)limit=3.0f;
+            if(skill_levels[PatchouliLevelAutumnEdge]<=0)limit=2.0f;
+            if(skill_levels[PatchouliLevelAutumnEdge]>=4)limit=5.0f;
             if(count_1%7==0 && work_float_2<=limit) {
                 dispatch_character_wave_handle(count_1%7);
                 if(work_float_2==0.0f) {
@@ -1796,10 +1796,10 @@ case PatchouliSkillDoyouSpear:
     resolve_stage_surface_landing_transition();attack_state.skill_index=4;
     if(flag_0==1) {
         float limit=4.0f;
-        if(skill_levels[4]==4)limit=7.0f;
-        if(skill_levels[4]<=3)limit=6.0f;
-        if(skill_levels[4]<=2)limit=5.0f;
-        if(skill_levels[4]<=0)limit=4.0f;
+        if(skill_levels[PatchouliLevelDoyouSpear]==4)limit=7.0f;
+        if(skill_levels[PatchouliLevelDoyouSpear]<=3)limit=6.0f;
+        if(skill_levels[PatchouliLevelDoyouSpear]<=2)limit=5.0f;
+        if(skill_levels[PatchouliLevelDoyouSpear]<=0)limit=4.0f;
         if(work_short_1%5==0 && angle_2<=limit) {
             float p[4]={0.0f,0.0f,0.0f,static_cast<float>(angle_2*4.0)};
             spawn_owned_object_via_manager(PatchouliObjectDoyouSpear,
@@ -1824,10 +1824,10 @@ case PatchouliSkillDoyouSpear + SkillStrong:
     if(flag_0==1) {
         // Native leaves the scratch cap undefined for skill levels greater than4.
         float limit;
-        if(skill_levels[4]==4)limit=7.0f;
-        if(skill_levels[4]<=3)limit=6.0f;
-        if(skill_levels[4]<=2)limit=5.0f;
-        if(skill_levels[4]<=0)limit=4.0f;
+        if(skill_levels[PatchouliLevelDoyouSpear]==4)limit=7.0f;
+        if(skill_levels[PatchouliLevelDoyouSpear]<=3)limit=6.0f;
+        if(skill_levels[PatchouliLevelDoyouSpear]<=2)limit=5.0f;
+        if(skill_levels[PatchouliLevelDoyouSpear]<=0)limit=4.0f;
         if(work_short_1%5==0 && angle_2<=limit) {
             float p[4]={0.0f,0.0f,0.0f,static_cast<float>(angle_2*4.0)};
             spawn_owned_object_via_manager(PatchouliObjectDoyouSpear,
@@ -1854,7 +1854,7 @@ case PatchouliSkillEmeraldCity + SkillStrong:
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!sequence_index && !frame_timer && frame_index==3) {
         publish_battle_layout_scalar(5.0f);dispatch_character_wave_handle(17);float p[3];p[0]=-95.0f;p[1]=100.0f;
-        if(skill_levels[9]>=4) {
+        if(skill_levels[PatchouliLevelEmeraldCity]>=4) {
             p[2]=3.0f;spawn_offset(PatchouliObjectEmeraldCity,-110,-480.0,p,3);
             int direction=static_cast<unsigned char>(-static_cast<unsigned char>(facing));
             float y=static_cast<float>(position_y-480.0);

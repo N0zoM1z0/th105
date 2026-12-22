@@ -2295,9 +2295,9 @@ namespace th105 {
                 if(!input_b)work_flag_0=0;
                 if(state_0==1) {
                     float limit;
-                    if(skill_levels[1]==0)limit=3.0f;
-                    if(skill_levels[1]>=1)limit=4.0f;
-                    if(skill_levels[1]>=4)limit=5.0f;
+                    if(skill_levels[SakuyaLevelBounceNoBounce]==0)limit=3.0f;
+                    if(skill_levels[SakuyaLevelBounceNoBounce]>=1)limit=4.0f;
+                    if(skill_levels[SakuyaLevelBounceNoBounce]>=4)limit=5.0f;
                     if(!(count_1%2)&&(work_float_0<limit)) {
                         float request[3];
                         request[1]=14.0-work_float_0;
@@ -2320,9 +2320,9 @@ namespace th105 {
                 }
                 if(state_0==2) {
                     float limit;
-                    if(skill_levels[1]==0)limit=3.0f;
-                    if(skill_levels[1]>=1)limit=4.0f;
-                    if(skill_levels[1]>=4)limit=5.0f;
+                    if(skill_levels[SakuyaLevelBounceNoBounce]==0)limit=3.0f;
+                    if(skill_levels[SakuyaLevelBounceNoBounce]>=1)limit=4.0f;
+                    if(skill_levels[SakuyaLevelBounceNoBounce]>=4)limit=5.0f;
                     if(!(count_1%2)&&(work_float_0<limit)) {
                         float request[3];
                         for(float i=0.0f;i<4.0f;i+=1.0) {
@@ -2376,9 +2376,9 @@ namespace th105 {
                 if(!input_c)work_flag_0=0;
                 if(state_0==1) {
                     float limit;
-                    if(skill_levels[1]==0)limit=3.0f;
-                    if(skill_levels[1]>=1)limit=4.0f;
-                    if(skill_levels[1]>=4)limit=5.0f;
+                    if(skill_levels[SakuyaLevelBounceNoBounce]==0)limit=3.0f;
+                    if(skill_levels[SakuyaLevelBounceNoBounce]>=1)limit=4.0f;
+                    if(skill_levels[SakuyaLevelBounceNoBounce]>=4)limit=5.0f;
                     if(!(count_1%2)&&(work_float_0<limit)) {
                         float request[3];
                         request[1]=14.0-work_float_0;
@@ -2401,9 +2401,9 @@ namespace th105 {
                 }
                 if(state_0==2) {
                     float limit;
-                    if(skill_levels[1]==0)limit=3.0f;
-                    if(skill_levels[1]>=1)limit=4.0f;
-                    if(skill_levels[1]>=4)limit=5.0f;
+                    if(skill_levels[SakuyaLevelBounceNoBounce]==0)limit=3.0f;
+                    if(skill_levels[SakuyaLevelBounceNoBounce]>=1)limit=4.0f;
+                    if(skill_levels[SakuyaLevelBounceNoBounce]>=4)limit=5.0f;
                     if(!(count_1%2)&&(work_float_0<limit)) {
                         float request[3];
                         request[1]=14.0-work_float_0;
@@ -2570,7 +2570,7 @@ namespace th105 {
                     attack_state.collision_result=th105::CollisionHitConfirm;
                     float request[3];
                     request[2]=0.0f;
-                    if(skill_levels[2]>=4)work_float_0=1.15f;
+                    if(skill_levels[SakuyaLevelMagicStarSword]>=4)work_float_0=1.15f;
                     else work_float_0=1.0f;
                     {
                         request[0]=2.0f;
@@ -2700,7 +2700,7 @@ namespace th105 {
                     attack_state.collision_result=th105::CollisionHitConfirm;
                     float request[3];
                     request[2]=0.0f;
-                    if(skill_levels[2]>=4)work_float_0=1.15f;
+                    if(skill_levels[SakuyaLevelMagicStarSword]>=4)work_float_0=1.15f;
                     else work_float_0=1.0f;
                     {
                         request[0]=3.0f;
@@ -2838,7 +2838,7 @@ namespace th105 {
                     attack_state.collision_result=th105::CollisionHitConfirm;
                     float request[3];
                     request[2]=0.0f;
-                    if(skill_levels[2]>=4)work_float_0=1.15f;
+                    if(skill_levels[SakuyaLevelMagicStarSword]>=4)work_float_0=1.15f;
                     else work_float_0=1.0f;
                     {
                         request[0]=2.0f;
@@ -2973,7 +2973,7 @@ namespace th105 {
                     attack_state.collision_result=th105::CollisionHitConfirm;
                     float request[3];
                     request[2]=0.0f;
-                    if(skill_levels[2]>=4)work_float_0=1.15f;
+                    if(skill_levels[SakuyaLevelMagicStarSword]>=4)work_float_0=1.15f;
                     else work_float_0=1.0f;
                     {
                         request[0]=3.0f;
@@ -3097,7 +3097,7 @@ namespace th105 {
                 float request[3]= {
                     0.0f,15.0f,0.0f
                 };
-                switch(skill_levels[6]) {
+                switch(skill_levels[SakuyaLevelRikenNoKen]) {
                     case 1:
                     {
                         for(float i=0.0f;i<3.0f;i+=1.0) {
@@ -3191,7 +3191,7 @@ namespace th105 {
                 float request[3]= {
                     0.0f,15.0f,0.0f
                 };
-                switch(skill_levels[6]) {
+                switch(skill_levels[SakuyaLevelRikenNoKen]) {
                     case 1:
                     {
                         for(float i=0.0f;i<4.0;i+=1.0) {
@@ -3320,7 +3320,7 @@ namespace th105 {
                 float request[3]= {
                     0.0f,15.0f,0.0f
                 };
-                switch(skill_levels[6]) {
+                switch(skill_levels[SakuyaLevelRikenNoKen]) {
                     case 1:
                     {
                         for(float i=0.0f;i<3.0f;i+=1.0) {
@@ -3429,7 +3429,7 @@ namespace th105 {
                 float request[3]= {
                     0.0f,15.0f,0.0f
                 };
-                switch(skill_levels[6]) {
+                switch(skill_levels[SakuyaLevelRikenNoKen]) {
                     case 1:
                     {
                         for(float i=0.0f;i<4.0;i+=1.0) {
@@ -3553,7 +3553,7 @@ namespace th105 {
                     next_sequence_block();
                     velocity_x=750.0;
                     velocity_y=30.0;
-                    if(skill_levels[3]>=4)velocity_y=15.0;
+                    if(skill_levels[SakuyaLevelVanishingEverything]>=4)velocity_y=15.0;
                     acceleration_y=0.25f;
                     dispatch_character_wave_handle(13);
                     return;
@@ -3601,7 +3601,7 @@ namespace th105 {
                         }
                     }
                 }
-                if(sequence_index>=3&&skill_levels[3]>=4)melee_invulnerable_time=2;
+                if(sequence_index>=3&&skill_levels[SakuyaLevelVanishingEverything]>=4)melee_invulnerable_time=2;
                 return;
             }
             case SakuyaSkillVanishingEverything + SkillStrong:
@@ -3627,7 +3627,7 @@ namespace th105 {
                     next_sequence_block();
                     velocity_x=-750.0;
                     velocity_y=30.0;
-                    if(skill_levels[3]>=4)velocity_y=15.0;
+                    if(skill_levels[SakuyaLevelVanishingEverything]>=4)velocity_y=15.0;
                     acceleration_y=0.25f;
                     dispatch_character_wave_handle(13);
                     return;
@@ -3675,7 +3675,7 @@ namespace th105 {
                         }
                     }
                 }
-                if(sequence_index>=3&&skill_levels[3]>=4)melee_invulnerable_time=2;
+                if(sequence_index>=3&&skill_levels[SakuyaLevelVanishingEverything]>=4)melee_invulnerable_time=2;
                 return;
             }
             case SakuyaSkillVanishingEverything + SkillAirborne:

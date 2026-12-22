@@ -252,7 +252,7 @@ void Reimu::finalize_action()
      attack_state.remaining_hits = 1;
      attack_state.collision_result = 0;
      orb_charge_locked = 0;
-     if (skill_levels[3] >= 4)
+     if (skill_levels[ReimuLevelShoutenkyaku] >= 4)
          bullet_invulnerable_time = melee_invulnerable_time = 15;
      return;
  case ReimuSkillShouchiShoutenkyaku:case ReimuSkillShouchiShoutenkyaku + SkillStrong:

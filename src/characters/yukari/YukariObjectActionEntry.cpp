@@ -136,7 +136,7 @@ void YukariObject::finalize_action() {
         return;
     case YukariObjectGensouManjiGasa:
         attack_state.remaining_hits = 0;
-        if (owner_character->skill_levels[5] >= 3)
+        if (owner_character->skill_levels[YukariLevelGensouManjiGasa] >= 3)
             attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         attack_state.skill_index = 5;

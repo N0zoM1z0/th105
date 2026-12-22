@@ -22,6 +22,21 @@ enum YoumuSkillAction {
     YoumuSkillKushibiHanshin = 570 // 2N2
 };
 
+// Indices into skill_levels: command slot + 4 * form, so the levels of
+// one command's forms are 4 apart.
+enum YoumuSkillLevel {
+    YoumuLevelHanshaGekaiZan = 0,
+    YoumuLevelGengetsuZan = 1,
+    YoumuLevelShoujiRutenZan = 2,
+    YoumuLevelYorimashiNoBaku = 3,
+    YoumuLevelKekkaFuzaZan = 4,
+    YoumuLevelFushiOriMuken = 5,
+    YoumuLevelShinshouZan = 6,
+    YoumuLevelAshikiTama = 7,
+    YoumuLevelKeiganKen = 9,
+    YoumuLevelKushibiHanshin = 11
+};
+
 // Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
 enum YoumuSpellAction {
     YoumuSpellGenseiZan = 600,

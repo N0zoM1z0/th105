@@ -1040,7 +1040,7 @@ advance_and_retire_on_completion:
                 }
             }
 
-            if (sequence_time >= (static_cast<int>(owner_character->skill_levels[9]) + 3) * 60)
+            if (sequence_time >= (static_cast<int>(owner_character->skill_levels[ReimuLevelJoochijin]) + 3) * 60)
                 goto reimu_joochijin_case0_retire; // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): shared retire block gives case 0 the target tail-merge host
             {
                 const short owner_action =
@@ -1227,7 +1227,7 @@ advance_and_retire_on_completion:
                 }
             }
 
-            if (sequence_time >= (static_cast<int>(owner_character->skill_levels[9]) + 3) * 60)
+            if (sequence_time >= (static_cast<int>(owner_character->skill_levels[ReimuLevelJoochijin]) + 3) * 60)
                 {
             --active;
             return;

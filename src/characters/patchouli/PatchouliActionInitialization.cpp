@@ -406,112 +406,112 @@ void Patchouli::finalize_action()
         const int card = work_short_4;
         switch (card) {
         case SKILL_CARD_FIRST_ID:
-            if (++learned_skill_levels[0] == 0) {
-                learned_skill_levels[0] = 1;
+            if (++learned_skill_levels[PatchouliLevelSummerRed] == 0) {
+                learned_skill_levels[PatchouliLevelSummerRed] = 1;
             }
-            if (learned_skill_levels[0] >= 5) {
-                learned_skill_levels[0] = 4;
+            if (learned_skill_levels[PatchouliLevelSummerRed] >= 5) {
+                learned_skill_levels[PatchouliLevelSummerRed] = 4;
             }
-            learned_skill_levels[5] = -1;
+            learned_skill_levels[PatchouliLevelSummerFlame] = -1;
             learned_skill_levels[10] = -1;
             break;
 
         case SKILL_CARD_FIRST_ID + 1:
-            if (++learned_skill_levels[1] == 0) {
-                learned_skill_levels[1] = 1;
+            if (++learned_skill_levels[PatchouliLevelWinterElement] == 0) {
+                learned_skill_levels[PatchouliLevelWinterElement] = 1;
             }
-            if (learned_skill_levels[1] >= 5) {
-                learned_skill_levels[1] = 4;
+            if (learned_skill_levels[PatchouliLevelWinterElement] >= 5) {
+                learned_skill_levels[PatchouliLevelWinterElement] = 4;
             }
-            learned_skill_levels[6] = -1;
+            learned_skill_levels[PatchouliLevelCondensedBubble] = -1;
             learned_skill_levels[11] = -1;
             break;
 
         case SKILL_CARD_FIRST_ID + 2:
-            if (++learned_skill_levels[2] == 0) {
-                learned_skill_levels[2] = 1;
+            if (++learned_skill_levels[PatchouliLevelSpringWind] == 0) {
+                learned_skill_levels[PatchouliLevelSpringWind] = 1;
             }
-            if (learned_skill_levels[2] >= 5) {
-                learned_skill_levels[2] = 4;
+            if (learned_skill_levels[PatchouliLevelSpringWind] >= 5) {
+                learned_skill_levels[PatchouliLevelSpringWind] = 4;
             }
-            learned_skill_levels[7] = -1;
+            learned_skill_levels[PatchouliLevelFlashOfSpring] = -1;
             learned_skill_levels[12] = -1;
             break;
 
         case SKILL_CARD_FIRST_ID + 3:
-            if (++learned_skill_levels[3] == 0) {
-                learned_skill_levels[3] = 1;
+            if (++learned_skill_levels[PatchouliLevelAutumnEdge] == 0) {
+                learned_skill_levels[PatchouliLevelAutumnEdge] = 1;
             }
-            if (learned_skill_levels[3] >= 5) {
-                learned_skill_levels[3] = 4;
+            if (learned_skill_levels[PatchouliLevelAutumnEdge] >= 5) {
+                learned_skill_levels[PatchouliLevelAutumnEdge] = 4;
             }
-            learned_skill_levels[8] = -1;
+            learned_skill_levels[PatchouliLevelAutumnBlade] = -1;
             learned_skill_levels[13] = -1;
             break;
 
         case SKILL_CARD_FIRST_ID + 4:
-            if (++learned_skill_levels[4] == 0) {
-                learned_skill_levels[4] = 1;
+            if (++learned_skill_levels[PatchouliLevelDoyouSpear] == 0) {
+                learned_skill_levels[PatchouliLevelDoyouSpear] = 1;
             }
-            if (learned_skill_levels[4] >= 5) {
-                learned_skill_levels[4] = 4;
+            if (learned_skill_levels[PatchouliLevelDoyouSpear] >= 5) {
+                learned_skill_levels[PatchouliLevelDoyouSpear] = 4;
             }
             learned_skill_levels[14] = -1;
-            learned_skill_levels[9] = -1;
+            learned_skill_levels[PatchouliLevelEmeraldCity] = -1;
             break;
 
         case SKILL_CARD_FIRST_ID + 5:
-            if (++learned_skill_levels[5] == 0) {
-                learned_skill_levels[5] = 1;
+            if (++learned_skill_levels[PatchouliLevelSummerFlame] == 0) {
+                learned_skill_levels[PatchouliLevelSummerFlame] = 1;
             }
-            if (learned_skill_levels[5] >= 5) {
-                learned_skill_levels[5] = 4;
+            if (learned_skill_levels[PatchouliLevelSummerFlame] >= 5) {
+                learned_skill_levels[PatchouliLevelSummerFlame] = 4;
             }
-            learned_skill_levels[0] = -1;
+            learned_skill_levels[PatchouliLevelSummerRed] = -1;
             learned_skill_levels[10] = -1;
             break;
 
         case SKILL_CARD_FIRST_ID + 6:
-            if (++learned_skill_levels[6] == 0) {
-                learned_skill_levels[6] = 1;
+            if (++learned_skill_levels[PatchouliLevelCondensedBubble] == 0) {
+                learned_skill_levels[PatchouliLevelCondensedBubble] = 1;
             }
-            if (learned_skill_levels[6] >= 5) {
-                learned_skill_levels[6] = 4;
+            if (learned_skill_levels[PatchouliLevelCondensedBubble] >= 5) {
+                learned_skill_levels[PatchouliLevelCondensedBubble] = 4;
             }
-            learned_skill_levels[1] = -1;
+            learned_skill_levels[PatchouliLevelWinterElement] = -1;
             learned_skill_levels[11] = -1;
             break;
 
         case SKILL_CARD_FIRST_ID + 7:
-            if (++learned_skill_levels[7] == 0) {
-                learned_skill_levels[7] = 1;
+            if (++learned_skill_levels[PatchouliLevelFlashOfSpring] == 0) {
+                learned_skill_levels[PatchouliLevelFlashOfSpring] = 1;
             }
-            if (learned_skill_levels[7] >= 5) {
-                learned_skill_levels[7] = 4;
+            if (learned_skill_levels[PatchouliLevelFlashOfSpring] >= 5) {
+                learned_skill_levels[PatchouliLevelFlashOfSpring] = 4;
             }
-            learned_skill_levels[2] = -1;
+            learned_skill_levels[PatchouliLevelSpringWind] = -1;
             learned_skill_levels[12] = -1;
             break;
 
         case SKILL_CARD_FIRST_ID + 8:
-            if (++learned_skill_levels[8] == 0) {
-                learned_skill_levels[8] = 1;
+            if (++learned_skill_levels[PatchouliLevelAutumnBlade] == 0) {
+                learned_skill_levels[PatchouliLevelAutumnBlade] = 1;
             }
-            if (learned_skill_levels[8] >= 5) {
-                learned_skill_levels[8] = 4;
+            if (learned_skill_levels[PatchouliLevelAutumnBlade] >= 5) {
+                learned_skill_levels[PatchouliLevelAutumnBlade] = 4;
             }
-            learned_skill_levels[3] = -1;
+            learned_skill_levels[PatchouliLevelAutumnEdge] = -1;
             learned_skill_levels[13] = -1;
             break;
 
         case SKILL_CARD_FIRST_ID + 9:
-            if (++learned_skill_levels[9] == 0) {
-                learned_skill_levels[9] = 1;
+            if (++learned_skill_levels[PatchouliLevelEmeraldCity] == 0) {
+                learned_skill_levels[PatchouliLevelEmeraldCity] = 1;
             }
-            if (learned_skill_levels[9] >= 5) {
-                learned_skill_levels[9] = 4;
+            if (learned_skill_levels[PatchouliLevelEmeraldCity] >= 5) {
+                learned_skill_levels[PatchouliLevelEmeraldCity] = 4;
             }
-            learned_skill_levels[4] = -1;
+            learned_skill_levels[PatchouliLevelDoyouSpear] = -1;
             learned_skill_levels[14] = -1;
             break;
 
@@ -522,8 +522,8 @@ void Patchouli::finalize_action()
             if (learned_skill_levels[10] >= 5) {
                 learned_skill_levels[10] = 4;
             }
-            learned_skill_levels[0] = -1;
-            learned_skill_levels[5] = -1;
+            learned_skill_levels[PatchouliLevelSummerRed] = -1;
+            learned_skill_levels[PatchouliLevelSummerFlame] = -1;
             break;
 
         case SKILL_CARD_FIRST_ID + 11:
@@ -533,8 +533,8 @@ void Patchouli::finalize_action()
             if (learned_skill_levels[11] >= 5) {
                 learned_skill_levels[11] = 4;
             }
-            learned_skill_levels[1] = -1;
-            learned_skill_levels[6] = -1;
+            learned_skill_levels[PatchouliLevelWinterElement] = -1;
+            learned_skill_levels[PatchouliLevelCondensedBubble] = -1;
             break;
 
         case SKILL_CARD_FIRST_ID + 12:
@@ -544,8 +544,8 @@ void Patchouli::finalize_action()
             if (learned_skill_levels[12] >= 5) {
                 learned_skill_levels[12] = 4;
             }
-            learned_skill_levels[2] = -1;
-            learned_skill_levels[7] = -1;
+            learned_skill_levels[PatchouliLevelSpringWind] = -1;
+            learned_skill_levels[PatchouliLevelFlashOfSpring] = -1;
             break;
 
         case SKILL_CARD_FIRST_ID + 13:
@@ -555,8 +555,8 @@ void Patchouli::finalize_action()
             if (learned_skill_levels[13] >= 5) {
                 learned_skill_levels[13] = 4;
             }
-            learned_skill_levels[3] = -1;
-            learned_skill_levels[8] = -1;
+            learned_skill_levels[PatchouliLevelAutumnEdge] = -1;
+            learned_skill_levels[PatchouliLevelAutumnBlade] = -1;
             break;
 
         case SKILL_CARD_FIRST_ID + 14:
@@ -566,8 +566,8 @@ void Patchouli::finalize_action()
             if (learned_skill_levels[14] >= 5) {
                 learned_skill_levels[14] = 4;
             }
-            learned_skill_levels[4] = -1;
-            learned_skill_levels[9] = -1;
+            learned_skill_levels[PatchouliLevelDoyouSpear] = -1;
+            learned_skill_levels[PatchouliLevelEmeraldCity] = -1;
             break;
         }
         emit_effect(skill_card_activation_effect(card), position_x, position_y, 1, 1);

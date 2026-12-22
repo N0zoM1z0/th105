@@ -88,53 +88,53 @@ void Yukari::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_421_C) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(YukariSkillNikutaiBunkaiKi + SkillStrong, skill_cancel_blocked_3))
+                    if (skill_levels[YukariLevelNikutaiBunkaiKi] >= 1 && SKILL_ALLOWED(YukariSkillNikutaiBunkaiKi + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(YukariSkillNikutaiBunkaiKi + SkillStrong, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(YukariSkillGensouKyousouAna + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(YukariSkillGensouKyousouAna + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_421_B) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(YukariSkillNikutaiBunkaiKi, skill_cancel_blocked_3))
+                    if (skill_levels[YukariLevelNikutaiBunkaiKi] >= 1 && SKILL_ALLOWED(YukariSkillNikutaiBunkaiKi, skill_cancel_blocked_3))
                         START_SKILL(YukariSkillNikutaiBunkaiKi, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(YukariSkillGensouKyousouAna, skill_cancel_blocked_3))
                         START_SKILL(YukariSkillGensouKyousouAna, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_623_C) {
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(YukariSkillGensouManjiGasa + SkillStrong, skill_cancel_blocked_1))
+                    if (skill_levels[YukariLevelGensouManjiGasa] >= 1 && SKILL_ALLOWED(YukariSkillGensouManjiGasa + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(YukariSkillGensouManjiGasa + SkillStrong, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(YukariSkillZenjiYouchou + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(YukariSkillZenjiYouchou + SkillStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(YukariSkillGensouManjiGasa, skill_cancel_blocked_1))
+                    if (skill_levels[YukariLevelGensouManjiGasa] >= 1 && SKILL_ALLOWED(YukariSkillGensouManjiGasa, skill_cancel_blocked_1))
                         START_SKILL(YukariSkillGensouManjiGasa, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(YukariSkillZenjiYouchou, skill_cancel_blocked_1))
                         START_SKILL(YukariSkillZenjiYouchou, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[6] >= 1 &&
+                    if (skill_levels[YukariLevelMatterAntimatterUniverse] >= 1 &&
                         SKILL_ALLOWED(CAST_PAIRED_ORB_C, skill_cancel_blocked_2))
                         START_SKILL(CAST_PAIRED_ORB_C, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(OPEN_RELEASE_GAP, skill_cancel_blocked_2)) START_SKILL(OPEN_RELEASE_GAP, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[6] >= 1 &&
+                    if (skill_levels[YukariLevelMatterAntimatterUniverse] >= 1 &&
                         SKILL_ALLOWED(CAST_PAIRED_ORB_B, skill_cancel_blocked_2))
                         START_SKILL(CAST_PAIRED_ORB_B, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(OPEN_CAPTURE_GAP, skill_cancel_blocked_2)) START_SKILL(OPEN_CAPTURE_GAP, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(YukariSkillMiwakuNoEsa + SkillStrong, skill_cancel_blocked_0))
+                    if (skill_levels[YukariLevelMiwakuNoEsa] >= 1 && SKILL_ALLOWED(YukariSkillMiwakuNoEsa + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(YukariSkillMiwakuNoEsa + SkillStrong, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(YukariSkillItarutokoroSeizan, skill_cancel_blocked_0))
+                    if (skill_levels[YukariLevelItarutokoroSeizan] >= 1 && SKILL_ALLOWED(YukariSkillItarutokoroSeizan, skill_cancel_blocked_0))
                         START_SKILL(YukariSkillItarutokoroSeizan, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(YukariSkillTamatebako, skill_cancel_blocked_0))
                         START_SKILL(YukariSkillTamatebako + SkillStrong, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(YukariSkillMiwakuNoEsa, skill_cancel_blocked_0))
+                    if (skill_levels[YukariLevelMiwakuNoEsa] >= 1 && SKILL_ALLOWED(YukariSkillMiwakuNoEsa, skill_cancel_blocked_0))
                         START_SKILL(YukariSkillMiwakuNoEsa, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(YukariSkillItarutokoroSeizan, skill_cancel_blocked_0))
+                    if (skill_levels[YukariLevelItarutokoroSeizan] >= 1 && SKILL_ALLOWED(YukariSkillItarutokoroSeizan, skill_cancel_blocked_0))
                         START_SKILL(YukariSkillItarutokoroSeizan, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(YukariSkillTamatebako, skill_cancel_blocked_0))
                         START_SKILL(YukariSkillTamatebako, skill_cancel_blocked_0);
@@ -150,23 +150,23 @@ void Yukari::dispatch_input()
                 return;
             }
             if (spirit >= 200 && PERMITTED) {
-                if ((secondary_command_flags & COMMAND_421_C) && skill_levels[7] == 0 &&
+                if ((secondary_command_flags & COMMAND_421_C) && skill_levels[YukariLevelNikutaiBunkaiKi] == 0 &&
                     skill_levels[11] == 0 && SKILL_ALLOWED(YukariSkillGensouKyousouAna + SkillAirborneStrong, skill_cancel_blocked_3))
                     START_SKILL(YukariSkillGensouKyousouAna + SkillAirborneStrong, skill_cancel_blocked_3);
-                if ((secondary_command_flags & COMMAND_421_B) && skill_levels[7] == 0 &&
+                if ((secondary_command_flags & COMMAND_421_B) && skill_levels[YukariLevelNikutaiBunkaiKi] == 0 &&
                     skill_levels[11] == 0 && SKILL_ALLOWED(YukariSkillGensouKyousouAna + SkillAirborne, skill_cancel_blocked_3))
                     START_SKILL(YukariSkillGensouKyousouAna + SkillAirborne, skill_cancel_blocked_3);
-                if ((secondary_command_flags & COMMAND_214_C) && skill_levels[6] >= 1 &&
+                if ((secondary_command_flags & COMMAND_214_C) && skill_levels[YukariLevelMatterAntimatterUniverse] >= 1 &&
                     SKILL_ALLOWED(CAST_PAIRED_ORB_C, skill_cancel_blocked_2))
                     START_SKILL(CAST_AIR_PAIRED_ORB_C, skill_cancel_blocked_2);
-                if ((secondary_command_flags & COMMAND_214_B) && skill_levels[6] >= 1 &&
+                if ((secondary_command_flags & COMMAND_214_B) && skill_levels[YukariLevelMatterAntimatterUniverse] >= 1 &&
                     SKILL_ALLOWED(CAST_PAIRED_ORB_B, skill_cancel_blocked_2))
                     START_SKILL(CAST_AIR_PAIRED_ORB_B, skill_cancel_blocked_2);
-                if ((secondary_command_flags & COMMAND_236_C) && skill_levels[4] == 0 &&
-                    skill_levels[8] == 0 && SKILL_ALLOWED(YukariSkillTamatebako, skill_cancel_blocked_0))
+                if ((secondary_command_flags & COMMAND_236_C) && skill_levels[YukariLevelItarutokoroSeizan] == 0 &&
+                    skill_levels[YukariLevelMiwakuNoEsa] == 0 && SKILL_ALLOWED(YukariSkillTamatebako, skill_cancel_blocked_0))
                     START_SKILL(YukariSkillTamatebako + SkillAirborneStrong, skill_cancel_blocked_0);
-                if ((secondary_command_flags & COMMAND_236_B) && skill_levels[4] == 0 &&
-                    skill_levels[8] == 0 && SKILL_ALLOWED(YukariSkillTamatebako, skill_cancel_blocked_0))
+                if ((secondary_command_flags & COMMAND_236_B) && skill_levels[YukariLevelItarutokoroSeizan] == 0 &&
+                    skill_levels[YukariLevelMiwakuNoEsa] == 0 && SKILL_ALLOWED(YukariSkillTamatebako, skill_cancel_blocked_0))
                     START_SKILL(YukariSkillTamatebako + SkillAirborne, skill_cancel_blocked_0);
             }
         }

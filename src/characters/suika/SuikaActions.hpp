@@ -21,6 +21,20 @@ enum SuikaSkillAction {
     SuikaSkillSoki = 565 // 2N2
 };
 
+// Indices into skill_levels: command slot + 4 * form, so the levels of
+// one command's forms are 4 apart.
+enum SuikaSkillLevel {
+    SuikaLevelYoukiMitsu = 0,
+    SuikaLevelJireiMitsu = 1,
+    SuikaLevelYoukiSo = 2,
+    SuikaLevelSuiki = 3,
+    SuikaLevelGanKiDama = 4,
+    SuikaLevelJireiSo = 5,
+    SuikaLevelEnmu = 6,
+    SuikaLevelSoki = 7,
+    SuikaLevelHiOni = 9
+};
+
 // Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
 enum SuikaSpellAction {
     SuikaSpellTogakushiyamaNage = 600,

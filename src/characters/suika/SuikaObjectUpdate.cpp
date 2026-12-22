@@ -393,7 +393,7 @@ void SuikaObject::update_action()
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
                     }
-                    if (sequence_time == 6 && owner_character->skill_levels[1] >= 4) {
+                    if (sequence_time == 6 && owner_character->skill_levels[SuikaLevelJireiMitsu] >= 4) {
                         float packet[3] = {
                             0.0f, 0.0f, 3.0f
                         }
@@ -436,7 +436,7 @@ void SuikaObject::update_action()
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
                     }
-                    if (sequence_time == 6 && owner_character->skill_levels[1] >= 4) {
+                    if (sequence_time == 6 && owner_character->skill_levels[SuikaLevelJireiMitsu] >= 4) {
                         float packet[3] = {
                             0.0f, 0.0f, 4.0f
                         }
@@ -600,7 +600,7 @@ void SuikaObject::update_action()
                 if (sequence_time >= 40) {
                     velocity_x = 0.0f;
                     velocity_y = 0.0f;
-                    work_short_1 = static_cast<short>(20*(owner_character->skill_levels[3]+3));
+                    work_short_1 = static_cast<short>(20*(owner_character->skill_levels[SuikaLevelSuiki]+3));
                     next_sequence_block();
                     owner_character->dispatch_character_wave_handle(15);
                     scale_x = 0.0f;
@@ -982,7 +982,7 @@ void SuikaObject::update_action()
                             SuikaObjectGanKiDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
-                    if (sequence_time >= 15*(3-(owner_character->skill_levels[4] >= 4))) {
+                    if (sequence_time >= 15*(3-(owner_character->skill_levels[SuikaLevelGanKiDama] >= 4))) {
                         float packet[3] = {
                             0.0f, 0.0f, 12.0f
                         }
@@ -1048,7 +1048,7 @@ void SuikaObject::update_action()
                             SuikaObjectGanKiDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
-                    if (sequence_time >= 20*(3-(owner_character->skill_levels[4] >= 4))) {
+                    if (sequence_time >= 20*(3-(owner_character->skill_levels[SuikaLevelGanKiDama] >= 4))) {
                         float packet[3] = {
                             0.0f, 0.0f, 12.0f
                         }
@@ -1513,12 +1513,12 @@ void SuikaObject::update_action()
                             SuikaObjectSoki, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
-                    signed char level = owner_character->skill_levels[7];
+                    signed char level = owner_character->skill_levels[SuikaLevelSoki];
                     if (level <= 2) {
                         if (sequence_time%5 == 0) {
                             float packet[3];
                             packet[0] = RANDOM_FLOAT(360);
-                            packet[1] = static_cast<float>(owner_character->skill_levels[7]*1.5+13.0);
+                            packet[1] = static_cast<float>(owner_character->skill_levels[SuikaLevelSoki]*1.5+13.0);
                             packet[2] = 7.0f;
                             spawn_unparented_related_object(
                                 SuikaObjectSoki, position_x, position_y, static_cast<unsigned char>(facing), 1,
@@ -1528,7 +1528,7 @@ void SuikaObject::update_action()
                         if (sequence_time%4 == 0) {
                             float packet[3];
                             packet[0] = RANDOM_FLOAT(360);
-                            packet[1] = static_cast<float>(owner_character->skill_levels[7]*1.5+13.0);
+                            packet[1] = static_cast<float>(owner_character->skill_levels[SuikaLevelSoki]*1.5+13.0);
                             packet[2] = 7.0f;
                             spawn_unparented_related_object(
                                 SuikaObjectSoki, position_x, position_y, static_cast<unsigned char>(facing), 1,
@@ -1537,7 +1537,7 @@ void SuikaObject::update_action()
                     } else if (sequence_time%3 == 0) {
                         float packet[3];
                         packet[0] = RANDOM_FLOAT(360);
-                        packet[1] = static_cast<float>(owner_character->skill_levels[7]*1.5+13.0);
+                        packet[1] = static_cast<float>(owner_character->skill_levels[SuikaLevelSoki]*1.5+13.0);
                         packet[2] = 7.0f;
                         spawn_unparented_related_object(
                             SuikaObjectSoki, position_x, position_y, static_cast<unsigned char>(facing), 1,
@@ -1764,7 +1764,7 @@ void SuikaObject::update_action()
                     spawn_unparented_related_object(SuikaObjectHiOni, position_x, position_y,
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
-                    if (owner_character->skill_levels[9] >= 4) {
+                    if (owner_character->skill_levels[SuikaLevelHiOni] >= 4) {
                         packet[0] = -150.0f;
                         packet[1] = 11.0f;
                         spawn_unparented_related_object(

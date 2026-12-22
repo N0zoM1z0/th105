@@ -86,61 +86,61 @@ void Reimu::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_421_C) {
-                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(ReimuSkillSetsunaAkuuketsu, skill_cancel_blocked_2))
+                    if (skill_levels[ReimuLevelSetsunaAkuuketsu] >= 1 && SKILL_ALLOWED(ReimuSkillSetsunaAkuuketsu, skill_cancel_blocked_2))
                         START_SKILL(ReimuSkillSetsunaAkuuketsu, skill_cancel_blocked_2);
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(ReimuSkillFuumaAkuuketsu + SkillStrong, skill_cancel_blocked_2))
+                    if (skill_levels[ReimuLevelFuumaAkuuketsu] >= 1 && SKILL_ALLOWED(ReimuSkillFuumaAkuuketsu + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(ReimuSkillFuumaAkuuketsu + SkillStrong, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(ReimuSkillAkuuketsu + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(ReimuSkillAkuuketsu + SkillStrong, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_421_B) {
-                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(ReimuSkillSetsunaAkuuketsu, skill_cancel_blocked_2))
+                    if (skill_levels[ReimuLevelSetsunaAkuuketsu] >= 1 && SKILL_ALLOWED(ReimuSkillSetsunaAkuuketsu, skill_cancel_blocked_2))
                         START_SKILL(ReimuSkillSetsunaAkuuketsu, skill_cancel_blocked_2);
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(ReimuSkillFuumaAkuuketsu, skill_cancel_blocked_2))
+                    if (skill_levels[ReimuLevelFuumaAkuuketsu] >= 1 && SKILL_ALLOWED(ReimuSkillFuumaAkuuketsu, skill_cancel_blocked_2))
                         START_SKILL(ReimuSkillFuumaAkuuketsu, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(ReimuSkillAkuuketsu, skill_cancel_blocked_2))
                         START_SKILL(ReimuSkillAkuuketsu, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_623_C) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(ReimuSkillShouchiShoutenkyaku + SkillStrong, skill_cancel_blocked_3))
+                    if (skill_levels[ReimuLevelShouchiShoutenkyaku] >= 1 && SKILL_ALLOWED(ReimuSkillShouchiShoutenkyaku + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(ReimuSkillShouchiShoutenkyaku + SkillStrong, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(ReimuSkillShoutenkyaku + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(ReimuSkillShoutenkyaku + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(ReimuSkillShouchiShoutenkyaku, skill_cancel_blocked_3))
+                    if (skill_levels[ReimuLevelShouchiShoutenkyaku] >= 1 && SKILL_ALLOWED(ReimuSkillShouchiShoutenkyaku, skill_cancel_blocked_3))
                         START_SKILL(ReimuSkillShouchiShoutenkyaku, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(ReimuSkillShoutenkyaku, skill_cancel_blocked_3))
                         START_SKILL(ReimuSkillShoutenkyaku, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(ReimuSkillJoochijin + SkillStrong, skill_cancel_blocked_1))
+                    if (skill_levels[ReimuLevelJoochijin] >= 1 && SKILL_ALLOWED(ReimuSkillJoochijin + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(ReimuSkillJoochijin + SkillStrong, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(ReimuSkillKeibakujin + SkillStrong, skill_cancel_blocked_1))
+                    if (skill_levels[ReimuLevelKeibakujin] >= 1 && SKILL_ALLOWED(ReimuSkillKeibakujin + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(ReimuSkillKeibakujin + SkillStrong, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(ReimuSkillKeiseijin + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(ReimuSkillKeiseijin + SkillStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(ReimuSkillJoochijin, skill_cancel_blocked_1))
+                    if (skill_levels[ReimuLevelJoochijin] >= 1 && SKILL_ALLOWED(ReimuSkillJoochijin, skill_cancel_blocked_1))
                         START_SKILL(ReimuSkillJoochijin, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(ReimuSkillKeibakujin, skill_cancel_blocked_1))
+                    if (skill_levels[ReimuLevelKeibakujin] >= 1 && SKILL_ALLOWED(ReimuSkillKeibakujin, skill_cancel_blocked_1))
                         START_SKILL(ReimuSkillKeibakujin, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(ReimuSkillKeiseijin, skill_cancel_blocked_1))
                         START_SKILL(ReimuSkillKeiseijin, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(ReimuSkillSpreadAmulet + SkillStrong, skill_cancel_blocked_0))
+                    if (skill_levels[ReimuLevelSpreadAmulet] >= 1 && SKILL_ALLOWED(ReimuSkillSpreadAmulet + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(ReimuSkillSpreadAmulet + SkillStrong, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(ReimuSkillYoukaiBuster + SkillStrong, skill_cancel_blocked_0))
+                    if (skill_levels[ReimuLevelYoukaiBuster] >= 1 && SKILL_ALLOWED(ReimuSkillYoukaiBuster + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(ReimuSkillYoukaiBuster + SkillStrong, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(ReimuSkillHakureiAmulet, skill_cancel_blocked_0))
                         START_SKILL(ReimuSkillHakureiAmulet + SkillStrong, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(ReimuSkillSpreadAmulet, skill_cancel_blocked_0))
+                    if (skill_levels[ReimuLevelSpreadAmulet] >= 1 && SKILL_ALLOWED(ReimuSkillSpreadAmulet, skill_cancel_blocked_0))
                         START_SKILL(ReimuSkillSpreadAmulet, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(ReimuSkillYoukaiBuster, skill_cancel_blocked_0))
+                    if (skill_levels[ReimuLevelYoukaiBuster] >= 1 && SKILL_ALLOWED(ReimuSkillYoukaiBuster, skill_cancel_blocked_0))
                         START_SKILL(ReimuSkillYoukaiBuster, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(ReimuSkillHakureiAmulet, skill_cancel_blocked_0))
                         START_SKILL(ReimuSkillHakureiAmulet, skill_cancel_blocked_0);
@@ -157,40 +157,40 @@ void Reimu::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_421_C) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(ReimuSkillFuumaAkuuketsu + SkillStrong, skill_cancel_blocked_2))
+                    if (skill_levels[ReimuLevelFuumaAkuuketsu] >= 1 && SKILL_ALLOWED(ReimuSkillFuumaAkuuketsu + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(ReimuSkillFuumaAkuuketsu + SkillStrong, skill_cancel_blocked_2);
-                    if (skill_levels[6] == 0 && skill_levels[10] == 0 &&
+                    if (skill_levels[ReimuLevelFuumaAkuuketsu] == 0 && skill_levels[ReimuLevelSetsunaAkuuketsu] == 0 &&
                         SKILL_ALLOWED(ReimuSkillAkuuketsu + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(ReimuSkillAkuuketsu + SkillStrong, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_421_B) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(ReimuSkillFuumaAkuuketsu, skill_cancel_blocked_2))
+                    if (skill_levels[ReimuLevelFuumaAkuuketsu] >= 1 && SKILL_ALLOWED(ReimuSkillFuumaAkuuketsu, skill_cancel_blocked_2))
                         START_SKILL(ReimuSkillFuumaAkuuketsu, skill_cancel_blocked_2);
-                    if (skill_levels[6] == 0 && skill_levels[10] == 0 &&
+                    if (skill_levels[ReimuLevelFuumaAkuuketsu] == 0 && skill_levels[ReimuLevelSetsunaAkuuketsu] == 0 &&
                         SKILL_ALLOWED(ReimuSkillAkuuketsu, skill_cancel_blocked_2))
                         START_SKILL(ReimuSkillAkuuketsu, skill_cancel_blocked_2);
                 }
-                if ((secondary_command_flags & COMMAND_214_C) && skill_levels[5] == 0 &&
-                    skill_levels[9] == 0 && SKILL_ALLOWED(ReimuSkillKeiseijin + SkillAirborneStrong, skill_cancel_blocked_1))
+                if ((secondary_command_flags & COMMAND_214_C) && skill_levels[ReimuLevelKeibakujin] == 0 &&
+                    skill_levels[ReimuLevelJoochijin] == 0 && SKILL_ALLOWED(ReimuSkillKeiseijin + SkillAirborneStrong, skill_cancel_blocked_1))
                     START_SKILL(ReimuSkillKeiseijin + SkillAirborneStrong, skill_cancel_blocked_1);
-                if ((secondary_command_flags & COMMAND_214_B) && skill_levels[5] == 0 &&
-                    skill_levels[9] == 0 && SKILL_ALLOWED(ReimuSkillKeiseijin + SkillAirborne, skill_cancel_blocked_1))
+                if ((secondary_command_flags & COMMAND_214_B) && skill_levels[ReimuLevelKeibakujin] == 0 &&
+                    skill_levels[ReimuLevelJoochijin] == 0 && SKILL_ALLOWED(ReimuSkillKeiseijin + SkillAirborne, skill_cancel_blocked_1))
                     START_SKILL(ReimuSkillKeiseijin + SkillAirborne, skill_cancel_blocked_1);
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(ReimuSkillSpreadAmulet + SkillAirborneStrong, skill_cancel_blocked_0))
+                    if (skill_levels[ReimuLevelSpreadAmulet] >= 1 && SKILL_ALLOWED(ReimuSkillSpreadAmulet + SkillAirborneStrong, skill_cancel_blocked_0))
                         START_SKILL(ReimuSkillSpreadAmulet + SkillAirborneStrong, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(ReimuSkillYoukaiBuster + SkillAirborneStrong, skill_cancel_blocked_0))
+                    if (skill_levels[ReimuLevelYoukaiBuster] >= 1 && SKILL_ALLOWED(ReimuSkillYoukaiBuster + SkillAirborneStrong, skill_cancel_blocked_0))
                         START_SKILL(ReimuSkillYoukaiBuster + SkillAirborneStrong, skill_cancel_blocked_0);
-                    if (skill_levels[4] == 0 && skill_levels[8] == 0 &&
+                    if (skill_levels[ReimuLevelYoukaiBuster] == 0 && skill_levels[ReimuLevelSpreadAmulet] == 0 &&
                         SKILL_ALLOWED(ReimuSkillHakureiAmulet + SkillAirborne, skill_cancel_blocked_0))
                         START_SKILL(ReimuSkillHakureiAmulet + SkillAirborneStrong, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(ReimuSkillSpreadAmulet + SkillAirborne, skill_cancel_blocked_0))
+                    if (skill_levels[ReimuLevelSpreadAmulet] >= 1 && SKILL_ALLOWED(ReimuSkillSpreadAmulet + SkillAirborne, skill_cancel_blocked_0))
                         START_SKILL(ReimuSkillSpreadAmulet + SkillAirborne, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(ReimuSkillYoukaiBuster + SkillAirborne, skill_cancel_blocked_0))
+                    if (skill_levels[ReimuLevelYoukaiBuster] >= 1 && SKILL_ALLOWED(ReimuSkillYoukaiBuster + SkillAirborne, skill_cancel_blocked_0))
                         START_SKILL(ReimuSkillYoukaiBuster + SkillAirborne, skill_cancel_blocked_0);
-                    if (skill_levels[4] == 0 && skill_levels[8] == 0 &&
+                    if (skill_levels[ReimuLevelYoukaiBuster] == 0 && skill_levels[ReimuLevelSpreadAmulet] == 0 &&
                         SKILL_ALLOWED(ReimuSkillHakureiAmulet + SkillAirborne, skill_cancel_blocked_0))
                         START_SKILL(ReimuSkillHakureiAmulet + SkillAirborne, skill_cancel_blocked_0);
                 }

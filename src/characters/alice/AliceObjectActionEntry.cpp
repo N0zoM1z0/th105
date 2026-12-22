@@ -166,9 +166,9 @@ void AliceObject::finalize_action()
         SELECT();
         if (sequence_index == 0) {
             attack_state.remaining_hits = 4;
-            if (owner_character->skill_levels[0] >= 2)
+            if (owner_character->skill_levels[AliceLevelNingyouSousou] >= 2)
                 attack_state.remaining_hits = 5;
-            if (owner_character->skill_levels[0] >= 4)
+            if (owner_character->skill_levels[AliceLevelNingyouSousou] >= 4)
                 ++attack_state.remaining_hits;
             payload[0] = 0;
             payload[1] = 0;
@@ -236,7 +236,7 @@ void AliceObject::finalize_action()
         if (sequence_index == 0) {
             velocity_x = spawn_params[0];
             velocity_y = spawn_params[1];
-            attack_state.remaining_hits = owner_character->skill_levels[5] >= 4;
+            attack_state.remaining_hits = owner_character->skill_levels[AliceLevelNingyouKasou] >= 4;
         }
         if (sequence_index == 2) {
             payload[0] = 0;
@@ -320,9 +320,9 @@ void AliceObject::finalize_action()
         SELECT();
         if (sequence_index == 0) {
             attack_state.remaining_hits = 4;
-            if (owner_character->skill_levels[3] >= 2)
+            if (owner_character->skill_levels[AliceLevelNingyouShinki] >= 2)
                 attack_state.remaining_hits = 5;
-            if (owner_character->skill_levels[3] >= 4)
+            if (owner_character->skill_levels[AliceLevelNingyouShinki] >= 4)
                 ++attack_state.remaining_hits;
             payload[0] = 0;
             payload[1] = 0;

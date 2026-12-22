@@ -229,9 +229,9 @@ void PatchouliObject::finalize_action() {
         if (sequence_index == 0) {
             MOVE();
             attack_state.remaining_hits = 3;
-            if (owner_character->skill_levels[8] >= 2)
+            if (owner_character->skill_levels[PatchouliLevelAutumnBlade] >= 2)
                 attack_state.remaining_hits = 4;
-            if (owner_character->skill_levels[8] >= 4)
+            if (owner_character->skill_levels[PatchouliLevelAutumnBlade] >= 4)
                 attack_state.remaining_hits = 5;
             payload[0] = rotation_z;
             payload[1] = 0;

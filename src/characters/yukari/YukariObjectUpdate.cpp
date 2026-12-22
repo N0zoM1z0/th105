@@ -429,7 +429,7 @@ void YukariObject::update_action()
                 }
                 if (state_0 == 1 && (sequence_time >= 20 || owner_character->current_action != YukariSkillItarutokoroSeizan)) {
                     state_0 = 2;
-                    if (sequence_time >= 20 && owner_character->skill_levels[4] >= 4 && work_short_4 == 2) {
+                    if (sequence_time >= 20 && owner_character->skill_levels[YukariLevelItarutokoroSeizan] >= 4 && work_short_4 == 2) {
                         state_0 = 3;
                         attack_state.remaining_hits = 1;
                         attack_state.collision_result = 0;
@@ -483,7 +483,7 @@ void YukariObject::update_action()
                     SPAWN(YukariObjectMiwakuNoEsa, 1, miwaku_no_esa_params);
                 }
                 if (sequence_time == 40 || sequence_time == 45 || sequence_time == 50 ||
-                    (sequence_time == 55 && owner_character->skill_levels[8] >= 4)) {
+                    (sequence_time == 55 && owner_character->skill_levels[YukariLevelMiwakuNoEsa] >= 4)) {
                     PACKET(miwaku_no_esa_params_2, RANDOM_FLOAT(360), 80.0-static_cast<float>(sequence_time), 1);
                     spawn_unparented_related_object(
                         YukariObjectMiwakuNoEsa,
@@ -555,7 +555,7 @@ void YukariObject::update_action()
                 }
                 if (sequence_time == 40 || sequence_time == 45 || sequence_time == 50 ||
                     sequence_time == 55 || sequence_time == 60 ||
-                    (sequence_time == 65 && owner_character->skill_levels[8] >= 4)) {
+                    (sequence_time == 65 && owner_character->skill_levels[YukariLevelMiwakuNoEsa] >= 4)) {
                     PACKET(miwaku_no_esa_params_7, RANDOM_FLOAT(360), 80.0-static_cast<float>(sequence_time), 1);
                     spawn_unparented_related_object(
                         YukariObjectMiwakuNoEsa,
@@ -636,9 +636,9 @@ void YukariObject::update_action()
                 position_relative_to_owner_offsets(0, 135);
             if (owner_character->sequence_index == 2 && owner_character->frame_index == 8) {
                 attack_state.collision_result = 0;
-                if (owner_character->skill_levels[5] >= 4) attack_state.remaining_hits = 5;
-                if (owner_character->skill_levels[5] <= 3) attack_state.remaining_hits = 4;
-                if (owner_character->skill_levels[5] <= 1) attack_state.remaining_hits = 3;
+                if (owner_character->skill_levels[YukariLevelGensouManjiGasa] >= 4) attack_state.remaining_hits = 5;
+                if (owner_character->skill_levels[YukariLevelGensouManjiGasa] <= 3) attack_state.remaining_hits = 4;
+                if (owner_character->skill_levels[YukariLevelGensouManjiGasa] <= 1) attack_state.remaining_hits = 3;
                 sequence_time = 0;
                 next_sequence_block();
                 return;
@@ -698,10 +698,10 @@ void YukariObject::update_action()
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 1;
                     ++owner_character->stored_shot_count;
-                    if (owner_character->skill_levels[2] >= 4) ++owner_character->stored_shot_count;
+                    if (owner_character->skill_levels[YukariLevelChinsekiSouryuu] >= 4) ++owner_character->stored_shot_count;
                     if (owner_character->stored_shot_count >= 14) owner_character->stored_shot_count = 13;
                 }
-                if (sequence_time >= (owner_character->skill_levels[2]+4)*15) {
+                if (sequence_time >= (owner_character->skill_levels[YukariLevelChinsekiSouryuu]+4)*15) {
                     next_sequence_block();
                     return;
                 }
@@ -879,7 +879,7 @@ void YukariObject::update_action()
                     }
                 }
                 speed_0 += AS_DOUBLE(0.3f);
-                double limit = 2.0+owner_character->skill_levels[6]*2.0;
+                double limit = 2.0+owner_character->skill_levels[YukariLevelMatterAntimatterUniverse]*2.0;
                 if (speed_0 >= limit) speed_0 = static_cast<float>(limit);
                 set_velocity_polar(spawn_params[SpawnParamHeading], speed_0);
                 STEP();
@@ -905,7 +905,7 @@ void YukariObject::update_action()
                     sequence_time = 0;
                 }
             } else {
-                if (attack_state.remaining_hits <= 0 || sequence_time >= ((owner_character->skill_levels[6] >= 4)+2)*30) {
+                if (attack_state.remaining_hits <= 0 || sequence_time >= ((owner_character->skill_levels[YukariLevelMatterAntimatterUniverse] >= 4)+2)*30) {
                     next_sequence_block();
                     return;
                 }

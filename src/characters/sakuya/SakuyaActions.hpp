@@ -20,6 +20,19 @@ enum SakuyaSkillAction {
     SakuyaSkillPerfectMaid = 565 // 2N2
 };
 
+// Indices into skill_levels: command slot + 4 * form, so the levels of
+// one command's forms are 4 apart.
+enum SakuyaSkillLevel {
+    SakuyaLevelCloseUpMagic = 0,
+    SakuyaLevelBounceNoBounce = 1,
+    SakuyaLevelMagicStarSword = 2,
+    SakuyaLevelVanishingEverything = 3,
+    SakuyaLevelPropellingSilver = 4,
+    SakuyaLevelSquareRicochet = 5,
+    SakuyaLevelRikenNoKen = 6,
+    SakuyaLevelPerfectMaid = 7
+};
+
 // Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
 enum SakuyaSpellAction {
     SakuyaSpellKillingDoll = 600,

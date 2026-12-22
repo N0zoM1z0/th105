@@ -86,52 +86,52 @@ void Suika::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_623_C) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(SuikaSkillHiOni + SkillStrong, skill_cancel_blocked_1))
+                    if (skill_levels[SuikaLevelHiOni] >= 1 && SKILL_ALLOWED(SuikaSkillHiOni + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(SuikaSkillHiOni + SkillStrong, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(SuikaSkillJireiSo + SkillStrong, skill_cancel_blocked_1))
+                    if (skill_levels[SuikaLevelJireiSo] >= 1 && SKILL_ALLOWED(SuikaSkillJireiSo + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(SuikaSkillJireiSo + SkillStrong, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(SuikaSkillJireiMitsu + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(SuikaSkillJireiMitsu + SkillStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(SuikaSkillHiOni, skill_cancel_blocked_1))
+                    if (skill_levels[SuikaLevelHiOni] >= 1 && SKILL_ALLOWED(SuikaSkillHiOni, skill_cancel_blocked_1))
                         START_SKILL(SuikaSkillHiOni, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(SuikaSkillJireiSo, skill_cancel_blocked_1))
+                    if (skill_levels[SuikaLevelJireiSo] >= 1 && SKILL_ALLOWED(SuikaSkillJireiSo, skill_cancel_blocked_1))
                         START_SKILL(SuikaSkillJireiSo, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(SuikaSkillJireiMitsu, skill_cancel_blocked_1))
                         START_SKILL(SuikaSkillJireiMitsu, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(SuikaSkillGanKiDama + SkillStrong, skill_cancel_blocked_0))
+                    if (skill_levels[SuikaLevelGanKiDama] >= 1 && SKILL_ALLOWED(SuikaSkillGanKiDama + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(SuikaSkillGanKiDama + SkillStrong, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(SuikaSkillYoukiMitsu + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(SuikaSkillYoukiMitsu + SkillStrong, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(SuikaSkillGanKiDama, skill_cancel_blocked_0))
+                    if (skill_levels[SuikaLevelGanKiDama] >= 1 && SKILL_ALLOWED(SuikaSkillGanKiDama, skill_cancel_blocked_0))
                         START_SKILL(SuikaSkillGanKiDama, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(SuikaSkillYoukiMitsu, skill_cancel_blocked_0))
                         START_SKILL(SuikaSkillYoukiMitsu, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(SuikaSkillEnmu, skill_cancel_blocked_2))
+                    if (skill_levels[SuikaLevelEnmu] >= 1 && SKILL_ALLOWED(SuikaSkillEnmu, skill_cancel_blocked_2))
                         START_SKILL(SuikaSkillEnmu, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(SuikaSkillYoukiSo + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(SuikaSkillYoukiSo + SkillStrong, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(SuikaSkillEnmu, skill_cancel_blocked_2))
+                    if (skill_levels[SuikaLevelEnmu] >= 1 && SKILL_ALLOWED(SuikaSkillEnmu, skill_cancel_blocked_2))
                         START_SKILL(SuikaSkillEnmu, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(SuikaSkillYoukiSo, skill_cancel_blocked_2)) START_SKILL(SuikaSkillYoukiSo, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_2N2_C) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(SuikaSkillSoki + SkillStrong, skill_cancel_blocked_3))
+                    if (skill_levels[SuikaLevelSoki] >= 1 && SKILL_ALLOWED(SuikaSkillSoki + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(SuikaSkillSoki + SkillStrong, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(SuikaSkillSuiki + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(SuikaSkillSuiki + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(SuikaSkillSoki, skill_cancel_blocked_3))
+                    if (skill_levels[SuikaLevelSoki] >= 1 && SKILL_ALLOWED(SuikaSkillSoki, skill_cancel_blocked_3))
                         START_SKILL(SuikaSkillSoki, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(SuikaSkillSuiki, skill_cancel_blocked_3)) START_SKILL(SuikaSkillSuiki, skill_cancel_blocked_3);
                 }
@@ -146,16 +146,16 @@ void Suika::dispatch_input()
                 return;
             }
             if (spirit >= 200 && PERMITTED) {
-                if ((secondary_command_flags & COMMAND_623_C) && skill_levels[5] == 0 &&
-                    skill_levels[9] == 0 && SKILL_ALLOWED(SuikaSkillJireiMitsu + SkillAirborneStrong, skill_cancel_blocked_1))
+                if ((secondary_command_flags & COMMAND_623_C) && skill_levels[SuikaLevelJireiSo] == 0 &&
+                    skill_levels[SuikaLevelHiOni] == 0 && SKILL_ALLOWED(SuikaSkillJireiMitsu + SkillAirborneStrong, skill_cancel_blocked_1))
                     START_SKILL(SuikaSkillJireiMitsu + SkillAirborneStrong, skill_cancel_blocked_1);
-                if ((secondary_command_flags & COMMAND_623_B) && skill_levels[5] == 0 &&
-                    skill_levels[9] == 0 && SKILL_ALLOWED(SuikaSkillJireiMitsu + SkillAirborne, skill_cancel_blocked_1))
+                if ((secondary_command_flags & COMMAND_623_B) && skill_levels[SuikaLevelJireiSo] == 0 &&
+                    skill_levels[SuikaLevelHiOni] == 0 && SKILL_ALLOWED(SuikaSkillJireiMitsu + SkillAirborne, skill_cancel_blocked_1))
                     START_SKILL(SuikaSkillJireiMitsu + SkillAirborne, skill_cancel_blocked_1);
-                if ((secondary_command_flags & COMMAND_236_C) && skill_levels[4] >= 1 &&
+                if ((secondary_command_flags & COMMAND_236_C) && skill_levels[SuikaLevelGanKiDama] >= 1 &&
                     SKILL_ALLOWED(SuikaSkillGanKiDama + SkillAirborneStrong, skill_cancel_blocked_0))
                     START_SKILL(SuikaSkillGanKiDama + SkillAirborneStrong, skill_cancel_blocked_0);
-                if ((secondary_command_flags & COMMAND_236_B) && skill_levels[4] >= 1 &&
+                if ((secondary_command_flags & COMMAND_236_B) && skill_levels[SuikaLevelGanKiDama] >= 1 &&
                     SKILL_ALLOWED(SuikaSkillGanKiDama + SkillAirborne, skill_cancel_blocked_0))
                     START_SKILL(SuikaSkillGanKiDama + SkillAirborne, skill_cancel_blocked_0);
             }

@@ -803,7 +803,7 @@ void YoumuObject::update_action()
   case 8:
    owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; count_projectile_graze(0);
    if(attack_state.collision_result==th105::CollisionHitConfirm) owner_character->phantom_follow_opponent_ticks=180;
-   if(sequence_time>=14 || position_x>1380.0f || position_x<-100.0 || attack_state.health<=(-1-owner_character->skill_levels[3])*500) {
+   if(sequence_time>=14 || position_x>1380.0f || position_x<-100.0 || attack_state.health<=(-1-owner_character->skill_levels[YoumuLevelYorimashiNoBaku])*500) {
        attack_state.remaining_hits = 0;
        spawn_params[SpawnParamSpeed] = 0;
        velocity_x = 0;
@@ -826,7 +826,7 @@ void YoumuObject::update_action()
     velocity_x=0; velocity_y=0;
     if(degrees_0<=4) {
      if(sequence_time%7==0) {
-      payload[0]=static_cast<float>(degrees_0*20); payload[1]=0.5f; if(owner_character->skill_levels[7]>=3) payload[1]=0.6f;
+      payload[0]=static_cast<float>(degrees_0*20); payload[1]=0.5f; if(owner_character->skill_levels[YoumuLevelAshikiTama]>=3) payload[1]=0.6f;
       payload[2]=0; SPAWN(YoumuObjectPhantomChildC,1,3); ++degrees_0;
      }
      if(sequence_time%10==0) { payload[0]=random_float(360); payload[1]=0; payload[2]=1; SPAWN(YoumuObjectPhantomChildC,1,3); }
@@ -851,9 +851,9 @@ void YoumuObject::update_action()
    if(sequence_time>=5) {
     velocity_x=0; velocity_y=0;
     int limit;
-    if(owner_character->skill_levels[11]<=3) limit=3;
-    if(owner_character->skill_levels[11]<=1) limit=2;
-    if(owner_character->skill_levels[11]>=4) limit=4;
+    if(owner_character->skill_levels[YoumuLevelKushibiHanshin]<=3) limit=3;
+    if(owner_character->skill_levels[YoumuLevelKushibiHanshin]<=1) limit=2;
+    if(owner_character->skill_levels[YoumuLevelKushibiHanshin]>=4) limit=4;
     if(degrees_0<=limit && sequence_time%7==0) {
      payload[0]=30.0-work_float_0; payload[1]=15; payload[2]=0; SPAWN(YoumuObjectPhantomChildD,1,3);
      ++degrees_0; work_float_0+=10.0; owner_character->dispatch_character_wave_handle(0);

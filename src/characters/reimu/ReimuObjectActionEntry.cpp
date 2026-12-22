@@ -134,9 +134,9 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
         if (sequence_index == 3) {
             attack_state.remaining_hits = 2;
-            if (owner_character->skill_levels[1] >= 1)
+            if (owner_character->skill_levels[ReimuLevelKeiseijin] >= 1)
                 attack_state.remaining_hits = 3;
-            if (owner_character->skill_levels[1] >= 4)
+            if (owner_character->skill_levels[ReimuLevelKeiseijin] >= 4)
                 attack_state.remaining_hits = 4;
         }
         return;
@@ -204,7 +204,7 @@ zero_scales_angle_and_positive_sequence:
         if (spawn_params[SpawnParamVariant] > 0.0f)
             select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
         if (sequence_index == 0)
-            attack_state.remaining_hits = owner_character->skill_levels[10] >= 4;
+            attack_state.remaining_hits = owner_character->skill_levels[ReimuLevelSetsunaAkuuketsu] >= 4;
         if (sequence_index == 1)
             color_alpha = 0;
         if (sequence_index == 4) {

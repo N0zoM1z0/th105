@@ -397,7 +397,7 @@ void Udonge::finalize_action()
             work_short_2 = 0;
             flag_3 = 0;
             work_flag_0 = 1;
-            if (skill_levels[10]>=4) { graze_time=2; flag_3=1; } return;
+            if (skill_levels[UdongeLevelUnderSenseBreak]>=4) { graze_time=2; flag_3=1; } return;
         case UdongeSkillDisbeliefAspect: case UdongeSkillDisbeliefAspect + SkillStrong:
             attack_state.skill_index = 3;
             attack_state.collision_result = 0;

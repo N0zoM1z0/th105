@@ -252,13 +252,13 @@ void KomachiObject::update_action() {
                  attack_state.opponent->position_y > position_y) ||
                 position_y != stage_surface_height_at_x(this)) {
                 float pkt[3];
-                if (owner_character->skill_levels[0] <= 2) {
+                if (owner_character->skill_levels[KomachiLevelMayowazuIkitaHitodama] <= 2) {
                     pkt[0] = -90;
                     pkt[1] = 0;
                     pkt[2] = 1;
                     SPAWN(KomachiObjectMayowazuIkitaHitodama, 1, pkt);
                 }
-                if (owner_character->skill_levels[0] == 3) {
+                if (owner_character->skill_levels[KomachiLevelMayowazuIkitaHitodama] == 3) {
                     pkt[0] = -70;
                     pkt[1] = 0;
                     pkt[2] = 4;
@@ -267,7 +267,7 @@ void KomachiObject::update_action() {
                     pkt[2] = 4;
                     SPAWN(KomachiObjectMayowazuIkitaHitodama, 1, pkt);
                 }
-                if (owner_character->skill_levels[0] == 4) {
+                if (owner_character->skill_levels[KomachiLevelMayowazuIkitaHitodama] == 4) {
                     pkt[0] = -70;
                     pkt[1] = 0;
                     pkt[2] = 4;
@@ -595,7 +595,7 @@ void KomachiObject::update_action() {
             work_float_0 += (spawn_params[0] - scale_x) * 10.0;
             set_sprite_uv_size(0, work_float_0);
             if (flag_0 == 0 &&
-                (sequence_time >= (owner_character->skill_levels[6] + 6) * 30 ||
+                (sequence_time >= (owner_character->skill_levels[KomachiLevelMugenNoMichi] + 6) * 30 ||
                  (owner_character->sequence_index == 0 && owner_character->frame_index == 0 &&
                   (owner_character->current_action == KomachiSkillMugenNoMichi ||
                    owner_character->current_action == KomachiSkillMugenNoMichi + SkillStrong))))
@@ -612,7 +612,7 @@ void KomachiObject::update_action() {
             work_float_0 += (spawn_params[0] - scale_x) * 30.0;
             set_sprite_uv_size(0, work_float_0);
             if (flag_0 == 0 &&
-                (sequence_time >= (owner_character->skill_levels[6] + 6) * 30 ||
+                (sequence_time >= (owner_character->skill_levels[KomachiLevelMugenNoMichi] + 6) * 30 ||
                  (owner_character->sequence_index == 0 && owner_character->frame_index == 0 &&
                   (owner_character->current_action == KomachiSkillMugenNoMichi ||
                    owner_character->current_action == KomachiSkillMugenNoMichi + SkillStrong))))
@@ -749,7 +749,7 @@ void KomachiObject::update_action() {
                 velocity_y += AS_DOUBLE(0.2f);
                 if (velocity_y > 6.0f) velocity_y = 6.0f;
             }
-            if (sequence_time >= (owner_character->skill_levels[7] + 3) * 60 ||
+            if (sequence_time >= (owner_character->skill_levels[KomachiLevelLonelyJibakurei] + 3) * 60 ||
                 ((owner_character->current_action == KomachiSkillLonelyJibakurei ||
                   owner_character->current_action == KomachiSkillLonelyJibakurei + SkillStrong) &&
                  owner_character->sequence_index == 0 && owner_character->frame_index == 0)) {

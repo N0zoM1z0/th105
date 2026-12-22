@@ -1409,7 +1409,7 @@ case TenshiSkillPunishmentPillar:
         spawn_owned_object_via_manager(
             TenshiObjectPunishmentPillar, static_cast<float>(position_x - static_cast<float>(150 * facing)), 1000.0f,
             static_cast<unsigned char>(facing), 1, p, 3);
-        if(skill_levels[1]>=4) {
+        if(skill_levels[TenshiLevelPunishmentPillar]>=4) {
             int direction=static_cast<unsigned char>(facing);
             float x=static_cast<float>(150*static_cast<signed char>(direction)+static_cast<double>(position_x));
             spawn_owned_object_via_manager(TenshiObjectPunishmentPillar,x,1000.0f,direction,1,p,3);
@@ -1424,7 +1424,7 @@ case TenshiSkillPunishmentPillar + SkillStrong:
         spawn_owned_object_via_manager(
             TenshiObjectPunishmentPillar, static_cast<float>(static_cast<double>(150 * facing) + position_x), 1000.0f,
             static_cast<unsigned char>(facing), 1, p, 3);
-        if(skill_levels[1]>=4) {
+        if(skill_levels[TenshiLevelPunishmentPillar]>=4) {
             int direction=static_cast<unsigned char>(facing);
             float x=static_cast<float>(position_x-static_cast<float>(150*static_cast<signed char>(direction)));
             spawn_owned_object_via_manager(TenshiObjectPunishmentPillar,x,1000.0f,direction,1,p,3);
@@ -1450,13 +1450,13 @@ case SUMMON_SKILL_ORBITERS:
                 static_cast<unsigned char>(facing), 1, p, 3);
             ++held_orbiter_count;
         }
-        orbiter_window_ticks = static_cast<short>(60 * (skill_levels[5] + 2));
+        orbiter_window_ticks = static_cast<short>(60 * (skill_levels[TenshiLevelGuardianKeystone] + 2));
         consume_spirit(200, 45);
         charge_card_gauge(50);
         dispatch_character_wave_handle(16);
     }
     if (frame_index >= 6)
-        orbiter_window_ticks = static_cast<short>(60 * (skill_levels[5] + 2));
+        orbiter_window_ticks = static_cast<short>(60 * (skill_levels[TenshiLevelGuardianKeystone] + 2));
     return;
 case RELEASE_ONE_ORBITER:
     resolve_stage_surface_landing_transition();
@@ -1598,11 +1598,11 @@ case TenshiSkillHisouNoKen:
     if(ENTRY(3)){set_action(FighterStand);return;}
     if(!sequence_index && !frame_timer && frame_index==1) {
         consume_spirit(200,120);charge_card_gauge(50);velocity_x=10.0f;
-        if(skill_levels[3]>=2)velocity_x=11.5f;if(skill_levels[3]>=4)velocity_x=13.0f;
+        if(skill_levels[TenshiLevelHisouNoKen]>=2)velocity_x=11.5f;if(skill_levels[TenshiLevelHisouNoKen]>=4)velocity_x=13.0f;
         dispatch_character_wave_handle(19);emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
     }
     if(sequence_index==1) {
-        if(skill_levels[3]>=4)dash_hisou_no_ken_a();
+        if(skill_levels[TenshiLevelHisouNoKen]>=4)dash_hisou_no_ken_a();
         float delta=position_x-attack_state.opponent->position_x;
         float distance=static_cast<float>(fabs(static_cast<double>(delta)));
         if(distance<=200.0f) {
@@ -1616,7 +1616,7 @@ case TenshiSkillHisouNoKen:
     }
     if(sequence_index==2 && !frame_timer) {
         if(frame_index==1)dispatch_character_wave_handle(14);
-        if(!frame_timer && frame_index==2 && skill_levels[3]>=4) {
+        if(!frame_timer && frame_index==2 && skill_levels[TenshiLevelHisouNoKen]>=4) {
         float p[3];p[1]=20.0f;p[2]=3.0f;
         for(float n=0.0f;n<8.0f;n=static_cast<float>(n+1.0)) {
             p[0]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(30)))+n*45.0);
@@ -1643,11 +1643,11 @@ case TenshiSkillHisouNoKen + SkillStrong:
     if(ENTRY(3)){set_action(FighterStand);return;}
     if(!sequence_index && !frame_timer && frame_index==1) {
         consume_spirit(200,120);charge_card_gauge(50);velocity_x=15.0f;
-        if(skill_levels[3]>=2)velocity_x=17.0f;if(skill_levels[3]>=4)velocity_x=19.0f;
+        if(skill_levels[TenshiLevelHisouNoKen]>=2)velocity_x=17.0f;if(skill_levels[TenshiLevelHisouNoKen]>=4)velocity_x=19.0f;
         dispatch_character_wave_handle(19);emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
     }
     if(sequence_index==1) {
-        if(skill_levels[3]>=4)dash_hisou_no_ken_a();
+        if(skill_levels[TenshiLevelHisouNoKen]>=4)dash_hisou_no_ken_a();
         float delta=position_x-attack_state.opponent->position_x;
         float distance=static_cast<float>(fabs(static_cast<double>(delta)));
         if(distance<=200.0f) {
@@ -1661,7 +1661,7 @@ case TenshiSkillHisouNoKen + SkillStrong:
     }
     if(sequence_index==2 && !frame_timer) {
         if(frame_index==1)dispatch_character_wave_handle(14);
-        if(!frame_timer && frame_index==2 && skill_levels[3]>=4) {
+        if(!frame_timer && frame_index==2 && skill_levels[TenshiLevelHisouNoKen]>=4) {
         float p[3];p[1]=20.0f;p[2]=3.0f;
         for(float n=0.0f;n<8.0f;n=static_cast<float>(n+1.0)) {
             p[0]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(30)))+n*45.0);

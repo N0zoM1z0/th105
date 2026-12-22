@@ -21,6 +21,20 @@ enum RemiliaSkillAction {
     RemiliaSkillSealingFear = 565 // 2N2
 };
 
+// Indices into skill_levels: command slot + 4 * form, so the levels of
+// one command's forms are 4 apart.
+enum RemiliaSkillLevel {
+    RemiliaLevelDemonLordWalk = 0,
+    RemiliaLevelServantFlier = 1,
+    RemiliaLevelDemonLordCradle = 2,
+    RemiliaLevelDemonLordArrow = 3,
+    RemiliaLevelVampireClaw = 4,
+    RemiliaLevelChainGang = 5,
+    RemiliaLevelRocketKickUp = 6,
+    RemiliaLevelSealingFear = 7,
+    RemiliaLevelDemonsDinnerFork = 9
+};
+
 // Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
 enum RemiliaSpellAction {
     RemiliaSpellRedNightlessCastle = 600,

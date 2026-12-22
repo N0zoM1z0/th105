@@ -20,6 +20,19 @@ enum TenshiSkillAction {
     TenshiSkillScarletThoughtSword = 565 // 623
 };
 
+// Indices into skill_levels: command slot + 4 * form, so the levels of
+// one command's forms are 4 apart.
+enum TenshiSkillLevel {
+    TenshiLevelKongiNoKen = 0,
+    TenshiLevelPunishmentPillar = 1,
+    TenshiLevelHisouNoIkou = 2,
+    TenshiLevelHisouNoKen = 3,
+    TenshiLevelSixQuakes = 4,
+    TenshiLevelGuardianKeystone = 5,
+    TenshiLevelHeavenEarthPress = 6,
+    TenshiLevelScarletThoughtSword = 7
+};
+
 // Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
 enum TenshiSpellAction {
     TenshiSpellFujouDojouNoKen = 600,

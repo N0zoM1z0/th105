@@ -2057,7 +2057,7 @@ void Youmu::update_action()
         kekka_fuza_zan_params[0] = 15.0;
         kekka_fuza_zan_params[1] = 0.0;
         kekka_fuza_zan_params[2] = 0.0;
-        if ( skill_levels[4] >= 2 )
+        if ( skill_levels[YoumuLevelKekkaFuzaZan] >= 2 )
             kekka_fuza_zan_params[2] = 3.0;
         spawn_owned_object_via_manager(YoumuObjectKekkaFuzaZan, position_x + 80 * facing, position_y, facing, 1, kekka_fuza_zan_params, 3);
         attack_state.collision_result = th105::CollisionHitConfirm;
@@ -2080,7 +2080,7 @@ void Youmu::update_action()
         second_kekka_fuza_zan_params[0] = 25.0;
         second_kekka_fuza_zan_params[1] = 0.0;
         second_kekka_fuza_zan_params[2] = 0.0;
-        if ( skill_levels[4] >= 2 )
+        if ( skill_levels[YoumuLevelKekkaFuzaZan] >= 2 )
             second_kekka_fuza_zan_params[2] = 3.0;
         spawn_owned_object_via_manager(YoumuObjectKekkaFuzaZan, position_x + 80 * facing,
                                        position_y, facing, 1, second_kekka_fuza_zan_params, 3);

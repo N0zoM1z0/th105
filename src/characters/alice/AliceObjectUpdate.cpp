@@ -670,11 +670,11 @@ case Alice::DEPLOYABLE_DOLL: {
     }
     if (advance_frame_and_dispatch()) --active;
     if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
-        unsigned char level = static_cast<unsigned char>(owner_character->skill_levels[3]);
+        unsigned char level = static_cast<unsigned char>(owner_character->skill_levels[AliceLevelNingyouShinki]);
         short maximum = 1;
-        if (level == 2 || owner_character->skill_levels[11] == 2) maximum = 2;
-        if (level == 3 || owner_character->skill_levels[11] == 3) maximum = 2;
-        if (level == 4 || owner_character->skill_levels[11] == 4) maximum = 3;
+        if (level == 2 || owner_character->skill_levels[AliceLevelSeekerWire] == 2) maximum = 2;
+        if (level == 3 || owner_character->skill_levels[AliceLevelSeekerWire] == 3) maximum = 2;
+        if (level == 4 || owner_character->skill_levels[AliceLevelSeekerWire] == 4) maximum = 3;
         short index = owner_character->doll_counters[Alice::PLACED_DOLL_COUNT];
         if (index <= maximum) {
             placed_doll_slot = index;
@@ -777,7 +777,7 @@ case AliceObjectNingyouSousou: {
             return;
         }
         if(attack_state.collision_result!=0 && ++count_0>=4) {count_0=0;attack_state.collision_result=0;}
-        if (sequence_time >= 10 * (owner_character->skill_levels[0] + 8) ||
+        if (sequence_time >= 10 * (owner_character->skill_levels[AliceLevelNingyouSousou] + 8) ||
             attack_state.remaining_hits <= 0) {
             next_sequence_block();
             draw_layer = -1;
@@ -859,7 +859,7 @@ case AliceObjectNingyouKisou: {
             MOVE();
         }
         if (state_0 == 1 && ++count_1 >= 30) {
-            if (owner_character->skill_levels[4] >= 3) {
+            if (owner_character->skill_levels[AliceLevelNingyouKisou] >= 3) {
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
             }
@@ -1162,7 +1162,7 @@ case AliceObjectOoedoKarakuriDoll: {
             select_sequence(0);
             return;
         }
-        if (owner_character->skill_levels[9] >= 2 && flag_0 == 0) {
+        if (owner_character->skill_levels[AliceLevelOoedoKarakuriDoll] >= 2 && flag_0 == 0) {
             th105::Character *target = attack_state.opponent;
             double dx = (target->position_x - static_cast<double>(position_x)) * facing;
             if (dx <= 200.0 && dx >= 0.0 && target->position_y > position_y) {
@@ -1170,7 +1170,7 @@ case AliceObjectOoedoKarakuriDoll: {
                 select_sequence(7);
                 velocity_x = 4.0f;
                 velocity_y = static_cast<float>(
-                    (static_cast<double>(owner_character->skill_levels[9]) - 2.0) * 4.0 + 7.0);
+                    (static_cast<double>(owner_character->skill_levels[AliceLevelOoedoKarakuriDoll]) - 2.0) * 4.0 + 7.0);
                 return;
             }
         }
@@ -1359,13 +1359,13 @@ case AliceObjectOoedoKarakuriDoll: {
         }
         if (emit_repeated_effects_for_owner_state(0, 3, 5))
             RETIRE();
-        velocity_x = static_cast<float>(owner_character->skill_levels[9] + 3.0);
+        velocity_x = static_cast<float>(owner_character->skill_levels[AliceLevelOoedoKarakuriDoll] + 3.0);
         velocity_y = 0.0f;
         if (position_y > stage_surface_height_at_x(this)) {
             select_sequence(0);
             return;
         }
-        if (owner_character->skill_levels[9] >= 2) {
+        if (owner_character->skill_levels[AliceLevelOoedoKarakuriDoll] >= 2) {
             th105::Character *target = attack_state.opponent;
             double dx = (target->position_x - static_cast<double>(position_x)) * facing;
             if (dx <= 200.0 && dx >= 0.0 && target->position_y <= position_y) {
@@ -1582,7 +1582,7 @@ case Alice::COMMANDED_DOLL: {
             return;
         }
         if(attack_state.collision_result!=0 && ++count_0>=4) {count_0=0;attack_state.collision_result=0;}
-        if (sequence_time >= 5 * (owner_character->skill_levels[3] + 18) ||
+        if (sequence_time >= 5 * (owner_character->skill_levels[AliceLevelNingyouShinki] + 18) ||
             attack_state.remaining_hits <= 0) {
             next_sequence_block();
             draw_layer = -1;

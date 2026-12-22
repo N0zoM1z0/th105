@@ -318,7 +318,7 @@ void TenshiObject::update_action()
         case 0:
             {
                 MOVE();
-                signed char level = owner_character->skill_levels[0];
+                signed char level = owner_character->skill_levels[TenshiLevelKongiNoKen];
                 int limit = 20;
                 if (level >= 2) limit = 25;
                 if (level >= 4) limit = 35;
@@ -521,7 +521,7 @@ void TenshiObject::update_action()
             if (((owner_character->current_action == TenshiSkillPunishmentPillar ||
                   owner_character->current_action == TenshiSkillPunishmentPillar + SkillStrong) &&
                  owner_character->sequence_index == 0 && owner_character->frame_index == 0) ||
-                sequence_time >= owner_character->skill_levels[1] * 20 + 90) {
+                sequence_time >= owner_character->skill_levels[TenshiLevelPunishmentPillar] * 20 + 90) {
                 select_sequence(7);
                 return;
             }
@@ -832,7 +832,7 @@ void TenshiObject::update_action()
                 position_y = owner_character->position_y+offset_1;
                 if (sequence_time%2 == 0 && work_float_2 < 180.0f) {
                     PACKET(hisou_no_ikou_params_2, lookup_orientation_sine_quantized_abs(work_float_2)*(-3.0), 0, 1);
-                    if (owner_character->skill_levels[2] >= 4) hisou_no_ikou_params_2[2] = 5;
+                    if (owner_character->skill_levels[TenshiLevelHisouNoIkou] >= 4) hisou_no_ikou_params_2[2] = 5;
                     if (work_float_2 <= 90.0f) {
                         spawn_parented_related_object(
                             TenshiObjectHisouNoIkou,
@@ -855,7 +855,7 @@ void TenshiObject::update_action()
                             3);
                     }
                     PACKET(hisou_no_ikou_params_2, lookup_orientation_sine_quantized_abs(work_float_2+180.0)*(-3.0), 0, 1);
-                    if (owner_character->skill_levels[2] >= 4) hisou_no_ikou_params_2[2] = 5;
+                    if (owner_character->skill_levels[TenshiLevelHisouNoIkou] >= 4) hisou_no_ikou_params_2[2] = 5;
                     if (work_float_2 <= -90.0f || work_float_2 >= 90.0f) {
                         spawn_parented_related_object(
                             TenshiObjectHisouNoIkou,

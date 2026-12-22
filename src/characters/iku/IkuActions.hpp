@@ -21,6 +21,20 @@ enum IkuSkillAction {
     IkuSkillDragonEye = 570 // 214
 };
 
+// Indices into skill_levels: command slot + 4 * form, so the levels of
+// one command's forms are 4 apart.
+enum IkuSkillLevel {
+    IkuLevelRyuugyoStrike = 0,
+    IkuLevelHagoromoWater = 1,
+    IkuLevelRyuugyoWrath = 2,
+    IkuLevelStaticHomingBullet = 3,
+    IkuLevelRyuujinStrike = 4,
+    IkuLevelHagoromoWind = 5,
+    IkuLevelRyuujinWrath = 6,
+    IkuLevelRyuujinLightning = 7,
+    IkuLevelDragonEye = 11
+};
+
 // Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
 enum IkuSpellAction {
     IkuSpellRaikoDan = 600,

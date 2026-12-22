@@ -781,7 +781,7 @@ void SakuyaObject::update_action()
 
    if (frame_index == 0) {
     if (count_projectile_graze(15)) attack_state.remaining_hits = 0;
-    if (owner_character->skill_levels[5] <= 1 &&
+    if (owner_character->skill_levels[SakuyaLevelSquareRicochet] <= 1 &&
         attack_state.collision_result != 0) {
      attack_state.remaining_hits = 0;
     }

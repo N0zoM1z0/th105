@@ -147,8 +147,8 @@ __forceinline void Yuyuko::spread_yuukochou_loop(float *p,double base,int count)
 __forceinline void Yuyuko::spread_yuukochou(double base)
 {
         float p[3];p[1]=6.0f;p[2]=12.0f;
-        if(skill_levels[0]>=4)spread_yuukochou_loop(p,base,6);
-        else if(skill_levels[0]>=1)spread_yuukochou_loop(p,base,5);
+        if(skill_levels[YuyukoLevelYuukochou]>=4)spread_yuukochou_loop(p,base,6);
+        else if(skill_levels[YuyukoLevelYuukochou]>=1)spread_yuukochou_loop(p,base,5);
         else spread_yuukochou_loop(p,base,4);
         charge_card_gauge(50);consume_spirit(200,120);dispatch_character_wave_handle(10);
     }
@@ -1983,7 +1983,7 @@ case YuyukoSkillYuureiNoKanmitsu:{
             attack_state.collision_result = th105::CollisionHitConfirm;
             float p[3]={0.0f,10.0f,0.0f};spawn_offset(YuyukoObjectYuureiNoKanmitsu,55,180.0,p,3);
         }
-        if(sequence_index==1){int time=sequence_time;if((time>=24 && !work_flag_0) || time>=20*(skill_levels[6]+3))next_sequence_block();}
+        if(sequence_index==1){int time=sequence_time;if((time>=24 && !work_flag_0) || time>=20*(skill_levels[YuyukoLevelYuureiNoKanmitsu]+3))next_sequence_block();}
 
     return;
 }
@@ -1997,7 +1997,7 @@ case YuyukoSkillYuureiNoKanmitsu + SkillStrong:{
             attack_state.collision_result = th105::CollisionHitConfirm;
             float p[3]={-90.0f,10.0f,0.0f};spawn_offset(YuyukoObjectYuureiNoKanmitsu,55,180.0,p,3);
         }
-        if(sequence_index==1){int time=sequence_time;if((time>=24 && !work_flag_0) || time>=20*(skill_levels[6]+3))next_sequence_block();}
+        if(sequence_index==1){int time=sequence_time;if((time>=24 && !work_flag_0) || time>=20*(skill_levels[YuyukoLevelYuureiNoKanmitsu]+3))next_sequence_block();}
 
     return;
 }

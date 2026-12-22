@@ -88,13 +88,13 @@ void Iku::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_623_C) {
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(IkuSkillHagoromoWind + SkillStrong, skill_cancel_blocked_1))
+                    if (skill_levels[IkuLevelHagoromoWind] >= 1 && SKILL_ALLOWED(IkuSkillHagoromoWind + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(IkuSkillHagoromoWind + SkillStrong, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(IkuSkillHagoromoWater + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(IkuSkillHagoromoWater + SkillStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(IkuSkillHagoromoWind, skill_cancel_blocked_1))
+                    if (skill_levels[IkuLevelHagoromoWind] >= 1 && SKILL_ALLOWED(IkuSkillHagoromoWind, skill_cancel_blocked_1))
                         START_SKILL(IkuSkillHagoromoWind, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(IkuSkillHagoromoWater, skill_cancel_blocked_1))
                         START_SKILL(IkuSkillHagoromoWater, skill_cancel_blocked_1);
@@ -103,7 +103,7 @@ void Iku::dispatch_input()
                     if (skill_levels[8] >= 1 &&
                         SKILL_ALLOWED(FighterSkillActionFirst + 10, skill_cancel_blocked_0))
                         START_SKILL(FighterSkillActionFirst + 10, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(IkuSkillRyuujinStrike + SkillStrong, skill_cancel_blocked_0))
+                    if (skill_levels[IkuLevelRyuujinStrike] >= 1 && SKILL_ALLOWED(IkuSkillRyuujinStrike + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(IkuSkillRyuujinStrike + SkillStrong, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(IkuSkillRyuugyoStrike + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(IkuSkillRyuugyoStrike + SkillStrong, skill_cancel_blocked_0);
@@ -112,35 +112,35 @@ void Iku::dispatch_input()
                     if (skill_levels[8] >= 1 &&
                         SKILL_ALLOWED(FighterSkillActionFirst + 10, skill_cancel_blocked_0))
                         START_SKILL(FighterSkillActionFirst + 10, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(IkuSkillRyuujinStrike, skill_cancel_blocked_0))
+                    if (skill_levels[IkuLevelRyuujinStrike] >= 1 && SKILL_ALLOWED(IkuSkillRyuujinStrike, skill_cancel_blocked_0))
                         START_SKILL(IkuSkillRyuujinStrike, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(IkuSkillRyuugyoStrike, skill_cancel_blocked_0))
                         START_SKILL(IkuSkillRyuugyoStrike, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(IkuSkillDragonEye + SkillStrong, skill_cancel_blocked_3))
+                    if (skill_levels[IkuLevelDragonEye] >= 1 && SKILL_ALLOWED(IkuSkillDragonEye + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(IkuSkillDragonEye + SkillStrong, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(IkuSkillRyuujinLightning + SkillStrong, skill_cancel_blocked_3))
+                    if (skill_levels[IkuLevelRyuujinLightning] >= 1 && SKILL_ALLOWED(IkuSkillRyuujinLightning + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(IkuSkillRyuujinLightning + SkillStrong, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(IkuSkillStaticHomingBullet + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(IkuSkillStaticHomingBullet + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(IkuSkillDragonEye, skill_cancel_blocked_3))
+                    if (skill_levels[IkuLevelDragonEye] >= 1 && SKILL_ALLOWED(IkuSkillDragonEye, skill_cancel_blocked_3))
                         START_SKILL(IkuSkillDragonEye, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(IkuSkillRyuujinLightning, skill_cancel_blocked_3))
+                    if (skill_levels[IkuLevelRyuujinLightning] >= 1 && SKILL_ALLOWED(IkuSkillRyuujinLightning, skill_cancel_blocked_3))
                         START_SKILL(IkuSkillRyuujinLightning, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(IkuSkillStaticHomingBullet, skill_cancel_blocked_3))
                         START_SKILL(IkuSkillStaticHomingBullet, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_2N2_C) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(IkuSkillRyuujinWrath, skill_cancel_blocked_2))
+                    if (skill_levels[IkuLevelRyuujinWrath] >= 1 && SKILL_ALLOWED(IkuSkillRyuujinWrath, skill_cancel_blocked_2))
                         START_SKILL(IkuSkillRyuujinWrath + SkillStrong, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(IkuSkillRyuugyoWrath + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(IkuSkillRyuugyoWrath, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(IkuSkillRyuujinWrath, skill_cancel_blocked_2))
+                    if (skill_levels[IkuLevelRyuujinWrath] >= 1 && SKILL_ALLOWED(IkuSkillRyuujinWrath, skill_cancel_blocked_2))
                         START_SKILL(IkuSkillRyuujinWrath, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(IkuSkillRyuugyoWrath, skill_cancel_blocked_2))
                         START_SKILL(IkuSkillRyuugyoWrath, skill_cancel_blocked_2);
@@ -160,20 +160,20 @@ void Iku::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(IkuSkillDragonEye + SkillAirborneStrong, skill_cancel_blocked_3))
+                    if (skill_levels[IkuLevelDragonEye] >= 1 && SKILL_ALLOWED(IkuSkillDragonEye + SkillAirborneStrong, skill_cancel_blocked_3))
                         START_SKILL(IkuSkillDragonEye + SkillAirborneStrong, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(IkuSkillDragonEye + SkillAirborneStrong, skill_cancel_blocked_3))
+                    if (skill_levels[IkuLevelRyuujinLightning] >= 1 && SKILL_ALLOWED(IkuSkillDragonEye + SkillAirborneStrong, skill_cancel_blocked_3))
                         START_SKILL(IkuSkillRyuujinLightning + SkillAirborneStrong, skill_cancel_blocked_3);
-                    if (skill_levels[7] == 0 && skill_levels[11] == 0 &&
+                    if (skill_levels[IkuLevelRyuujinLightning] == 0 && skill_levels[IkuLevelDragonEye] == 0 &&
                         SKILL_ALLOWED(IkuSkillStaticHomingBullet + SkillAirborneStrong, skill_cancel_blocked_3))
                         START_SKILL(IkuSkillStaticHomingBullet + SkillAirborneStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[11] >= 1 && SKILL_ALLOWED(IkuSkillDragonEye + SkillAirborne, skill_cancel_blocked_3))
+                    if (skill_levels[IkuLevelDragonEye] >= 1 && SKILL_ALLOWED(IkuSkillDragonEye + SkillAirborne, skill_cancel_blocked_3))
                         START_SKILL(IkuSkillDragonEye + SkillAirborne, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(IkuSkillDragonEye + SkillAirborneStrong, skill_cancel_blocked_3))
+                    if (skill_levels[IkuLevelRyuujinLightning] >= 1 && SKILL_ALLOWED(IkuSkillDragonEye + SkillAirborneStrong, skill_cancel_blocked_3))
                         START_SKILL(IkuSkillRyuujinLightning + SkillAirborne, skill_cancel_blocked_3);
-                    if (skill_levels[7] == 0 && skill_levels[11] == 0 &&
+                    if (skill_levels[IkuLevelRyuujinLightning] == 0 && skill_levels[IkuLevelDragonEye] == 0 &&
                         SKILL_ALLOWED(IkuSkillStaticHomingBullet + SkillAirborne, skill_cancel_blocked_3))
                         START_SKILL(IkuSkillStaticHomingBullet + SkillAirborne, skill_cancel_blocked_3);
                 }

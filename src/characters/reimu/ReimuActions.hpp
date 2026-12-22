@@ -23,6 +23,22 @@ enum ReimuSkillAction {
     ReimuSkillShouchiShoutenkyaku = 565 // 623
 };
 
+// Indices into skill_levels: command slot + 4 * form, so the levels of
+// one command's forms are 4 apart.
+enum ReimuSkillLevel {
+    ReimuLevelHakureiAmulet = 0,
+    ReimuLevelKeiseijin = 1,
+    ReimuLevelAkuuketsu = 2,
+    ReimuLevelShoutenkyaku = 3,
+    ReimuLevelYoukaiBuster = 4,
+    ReimuLevelKeibakujin = 5,
+    ReimuLevelFuumaAkuuketsu = 6,
+    ReimuLevelShouchiShoutenkyaku = 7,
+    ReimuLevelSpreadAmulet = 8,
+    ReimuLevelJoochijin = 9,
+    ReimuLevelSetsunaAkuuketsu = 10
+};
+
 // Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
 enum ReimuSpellAction {
     ReimuSpellMusouMyouju = 600,

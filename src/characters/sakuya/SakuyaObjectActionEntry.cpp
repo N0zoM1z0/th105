@@ -125,7 +125,7 @@ void SakuyaObject::finalize_action()
     case SakuyaObjectSquareRicochet: {
         float payload[4];
         attack_state.skill_index=5;
-        if (owner_character->skill_levels[5]==4) {
+        if (owner_character->skill_levels[SakuyaLevelSquareRicochet]==4) {
             attack_state.remaining_hits=6; if (spawn_params[3]==1.0f) attack_state.remaining_hits=7;
         } else { attack_state.remaining_hits=5; if (spawn_params[3]==1.0f) attack_state.remaining_hits=6; }
         work_float_1=255.0f; select_requested_sequence(this);

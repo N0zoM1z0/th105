@@ -494,7 +494,7 @@ void PatchouliObject::update_action()
                     retire();
                     return;
                 }
-                if (owner_character->skill_levels[0] <= 3) {
+                if (owner_character->skill_levels[PatchouliLevelSummerRed] <= 3) {
                     if (sequence_time%6 == 0) {
                         float packet[3];
                         packet[0] = RANDOM_FLOAT(360);
@@ -658,7 +658,7 @@ void PatchouliObject::update_action()
                     count_1 = 0;
                     attack_state.collision_result = 0;
                 }
-                if (sequence_time > 10 * (owner_character->skill_levels[1] + 5) ||
+                if (sequence_time > 10 * (owner_character->skill_levels[PatchouliLevelWinterElement] + 5) ||
                     ((owner_character->current_action == PatchouliSkillWinterElement ||
                       owner_character->current_action == PatchouliSkillWinterElement + SkillStrong) &&
                      owner_character->sequence_index == 0 && owner_character->frame_index == 0)) {
@@ -797,7 +797,7 @@ void PatchouliObject::update_action()
                                 static_cast<unsigned char>(facing), 1,
                                 packet, 3);
                         }
-                        if (owner_character->skill_levels[6] >= 2) {
+                        if (owner_character->skill_levels[PatchouliLevelCondensedBubble] >= 2) {
                             for (float index = 0.0f;index < 6.0f;index += 1.0) {
                                 packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(40))+index*60.0);
                                 packet[1] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(15))+10.0);
@@ -1269,7 +1269,7 @@ void PatchouliObject::update_action()
                     spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x - 50 * facing, position_y,
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 3);
-                    if (owner_character->skill_levels[7] >= 3 &&
+                    if (owner_character->skill_levels[PatchouliLevelFlashOfSpring] >= 3 &&
                         (attack_state.collision_result == th105::CollisionClashInterrupted ||
                          attack_state.collision_result == th105::CollisionClashResisted)) {
                         float burst[3] = {
@@ -1281,7 +1281,7 @@ void PatchouliObject::update_action()
                             burst, 3);
                         burst[0] = 40.0f;
                         burst[1] = 15.0f;
-                        if (owner_character->skill_levels[7] >= 4) burst[1] = 30.0f;
+                        if (owner_character->skill_levels[PatchouliLevelFlashOfSpring] >= 4) burst[1] = 30.0f;
                         burst[2] = 8.0f;
                         spawn_unparented_related_object(
                             PatchouliObjectFlashOfSpring, position_x, position_y, static_cast<unsigned char>(facing), 1,
@@ -1595,7 +1595,7 @@ void PatchouliObject::update_action()
                             attack_state.collision_result ==
                                 th105::CollisionHitBelowReactionThreshold ||
                             attack_state.collision_result == th105::CollisionGuardContact) {
-                            if (owner_character->skill_levels[3] >= 4) {
+                            if (owner_character->skill_levels[PatchouliLevelAutumnEdge] >= 4) {
                                 owner_character->linked_shot_redirect_ticks = 2;
                                 work_short_0 = 1;
                             }

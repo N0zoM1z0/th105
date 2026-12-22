@@ -416,7 +416,7 @@ __forceinline void Yukari::hold_gensou_manji_gasa(unsigned &control, float angle
             consume_spirit(200, 120);
             charge_card_gauge(50);
             float p[3] = {angle, 15.0f, 0.0f};
-            if (skill_levels[5] >= 4)
+            if (skill_levels[YukariLevelGensouManjiGasa] >= 4)
                 p[2] = 2.0f;
             spawn_offset(YukariObjectGensouManjiGasa, 0, 135.0, p, 3);
             center_x = 0.0f;
@@ -2039,7 +2039,7 @@ case YukariSkillMiwakuNoEsa:ground_miwaku_no_esa(input_b,200,120.0);return;
 case YukariSkillMiwakuNoEsa + SkillStrong:ground_miwaku_no_esa(input_c,400,360.0);return;
 case YukariSkillZenjiYouchou:
     if(!sequence_index || sequence_index==4)resolve_stage_surface_landing_transition();attack_state.skill_index=1;
-    if(!sequence_index && skill_levels[1]>=4)melee_invulnerable_time=2;
+    if(!sequence_index && skill_levels[YukariLevelZenjiYouchou]>=4)melee_invulnerable_time=2;
     if (sequence_index >= 1 && sequence_index <= 3) {
         velocity_y -= acceleration_y;
         if (sequence_index == 1) {
@@ -2068,7 +2068,7 @@ case YukariSkillZenjiYouchou:
         charge_card_gauge(50);
         center_x = 0.0f;
         center_y = 135.0f;
-        if (skill_levels[1] >= 4)
+        if (skill_levels[YukariLevelZenjiYouchou] >= 4)
             melee_invulnerable_time = 5;
         float p[3] = {0.0f, 0.0f, 1.0f};
         spawn_offset(YukariObjectZenjiYouchouB, 0, 135.0, p, 3);

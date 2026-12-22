@@ -8,7 +8,7 @@ using namespace th105;
 
 // JP1.06a 0x0063B310, exact.
 namespace th105 {
-#define SKILL (owner_character->skill_levels[11])
+#define SKILL (owner_character->skill_levels[IkuLevelDragonEye])
 #define SELECT() select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]))
 #define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed])
 #define SPAWN(a, x, y, layer)                                                         \

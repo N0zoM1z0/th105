@@ -455,7 +455,7 @@ void YuyukoObject::update_action()
             if (sequence_time >= 90) {
                 sphere_bloom_params[0] = 0;
                 sphere_bloom_params[1] = 0;
-                sphere_bloom_params[2] = owner_character->skill_levels[8] >= 4 ? 5.0f : owner_character->skill_levels[8] >= 3 ? 4.0f : 1.0f;
+                sphere_bloom_params[2] = owner_character->skill_levels[YuyukoLevelSphereBloom] >= 4 ? 5.0f : owner_character->skill_levels[YuyukoLevelSphereBloom] >= 3 ? 4.0f : 1.0f;
                 SPAWN(YuyukoObjectSphereBloom, 1, sphere_bloom_params);
                 for (int count = 0; count < 2; ++count) {
                     PACKET(sphere_bloom_params, RANDOM_FLOAT(360), RANDOM_FLOAT(50)*AS_DOUBLE(0.1f)+5.0, 2);
@@ -700,7 +700,7 @@ void YuyukoObject::update_action()
                     PACKET(ageha_yari_params_2, 0, scale_x, 15);
                     SPAWN(YuyukoObjectAgehaYari, 1, ageha_yari_params_2);
                 }
-                if (owner_character->skill_levels[5] <= 2) {
+                if (owner_character->skill_levels[YuyukoLevelAgehaYari] <= 2) {
                     if (sequence_time%3 == 0) {
                         PACKET(ageha_yari_params_2, lookup_orientation_sine_quantized_abs(sequence_time*27.0)*45.0+180.0, 4, 16);
                         spawn_unparented_related_object(
@@ -715,7 +715,7 @@ void YuyukoObject::update_action()
                             ageha_yari_params_2,
                             3);
                     }
-                } else if (owner_character->skill_levels[5] <= 3) {
+                } else if (owner_character->skill_levels[YuyukoLevelAgehaYari] <= 3) {
                     if (sequence_time%2 == 0) {
                         PACKET(ageha_yari_params_2, lookup_orientation_sine_quantized_abs(sequence_time*27.0)*45.0+180.0, 7, 16);
                         spawn_unparented_related_object(
@@ -858,7 +858,7 @@ void YuyukoObject::update_action()
                 count_0 = 0;
                 attack_state.collision_result = 0;
             }
-            if (owner_character->skill_levels[2] >= 4) {
+            if (owner_character->skill_levels[YuyukoLevelShikkaiHoukou] >= 4) {
                 if (sequence_time >= 90) {
                     next_sequence_block();
                     return;
@@ -935,7 +935,7 @@ void YuyukoObject::update_action()
                 select_sequence(2);
                 return;
             }
-            if (owner_character->skill_levels[2] >= 4) {
+            if (owner_character->skill_levels[YuyukoLevelShikkaiHoukou] >= 4) {
                 if (sequence_time >= 90) {
                     select_sequence(2);
                     return;

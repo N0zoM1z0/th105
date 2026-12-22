@@ -2207,7 +2207,7 @@ void Iku::update_action()
         if (input_b == 0) work_flag_0 = 0; advance_or_action(FighterStand);
         if (sequence_entry(1)) { set_action(FighterStand); return; }
         if (sequence_index == 0) {
-            if (frame_index >= 6 && frame_index <= 13 && skill_levels[2] >= 4) melee_invulnerable_time = 2;
+            if (frame_index >= 6 && frame_index <= 13 && skill_levels[IkuLevelRyuugyoWrath] >= 4) melee_invulnerable_time = 2;
             if (middle_frame(8)) {
                 charge_card_gauge(50); consume_spirit(200, 120);
                 float payload[3] = {0.0f, 0.0f, 1.0f};
@@ -2247,7 +2247,7 @@ void Iku::update_action()
         if (input_c == 0) work_flag_0 = 0; advance_or_action(FighterStand);
         if (sequence_entry(1)) { set_action(FighterStand); return; }
         if (sequence_index == 0) {
-            if (frame_index >= 6 && frame_index <= 13 && skill_levels[2] >= 4) melee_invulnerable_time = 2;
+            if (frame_index >= 6 && frame_index <= 13 && skill_levels[IkuLevelRyuugyoWrath] >= 4) melee_invulnerable_time = 2;
             if (middle_frame(8)) {
                 charge_card_gauge(50); consume_spirit(200, 120);
                 float payload[3] = {0.0f, 0.0f, 1.0f};

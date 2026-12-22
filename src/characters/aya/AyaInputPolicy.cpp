@@ -84,13 +84,13 @@ void Aya::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_421_C) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(AyaSkillKamaitachiVeiling, skill_cancel_blocked_3))
+                    if (skill_levels[AyaLevelKamaitachiVeiling] >= 1 && SKILL_ALLOWED(AyaSkillKamaitachiVeiling, skill_cancel_blocked_3))
                         START_SKILL(AyaSkillKamaitachiVeiling, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(AyaSkillAnyaNoTsubute + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(AyaSkillAnyaNoTsubute + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_421_B) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(AyaSkillKamaitachiVeiling, skill_cancel_blocked_3))
+                    if (skill_levels[AyaLevelKamaitachiVeiling] >= 1 && SKILL_ALLOWED(AyaSkillKamaitachiVeiling, skill_cancel_blocked_3))
                         START_SKILL(AyaSkillKamaitachiVeiling, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(AyaSkillAnyaNoTsubute, skill_cancel_blocked_3))
                         START_SKILL(AyaSkillAnyaNoTsubute, skill_cancel_blocked_3);
@@ -99,7 +99,7 @@ void Aya::dispatch_input()
                     if (skill_levels[8] >= 1 &&
                         SKILL_ALLOWED(FighterSkillActionFirst + 11, skill_cancel_blocked_0))
                         START_SKILL(FighterSkillActionFirst + 11, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(AyaSkillReppuusen + SkillStrong, skill_cancel_blocked_0))
+                    if (skill_levels[AyaLevelReppuusen] >= 1 && SKILL_ALLOWED(AyaSkillReppuusen + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(AyaSkillReppuusen + SkillStrong, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(AyaSkillShippuusen, skill_cancel_blocked_0)) START_SKILL(AyaSkillShippuusen, skill_cancel_blocked_0);
                 }
@@ -107,32 +107,32 @@ void Aya::dispatch_input()
                     if (skill_levels[8] >= 1 &&
                         SKILL_ALLOWED(FighterSkillActionFirst + 10, skill_cancel_blocked_0))
                         START_SKILL(FighterSkillActionFirst + 10, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(AyaSkillReppuusen, skill_cancel_blocked_0))
+                    if (skill_levels[AyaLevelReppuusen] >= 1 && SKILL_ALLOWED(AyaSkillReppuusen, skill_cancel_blocked_0))
                         START_SKILL(AyaSkillReppuusen, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(AyaSkillShippuusen, skill_cancel_blocked_0)) START_SKILL(AyaSkillShippuusen, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(AyaSkillTenguNameshi, skill_cancel_blocked_1))
+                    if (skill_levels[AyaLevelTenguNameshi] >= 1 && SKILL_ALLOWED(AyaSkillTenguNameshi, skill_cancel_blocked_1))
                         START_SKILL(AyaSkillTenguNameshi, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(AyaSkillShissouYuubi + SkillStrong, skill_cancel_blocked_1))
+                    if (skill_levels[AyaLevelShissouYuubi] >= 1 && SKILL_ALLOWED(AyaSkillShissouYuubi + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(AyaSkillShissouYuubi + SkillStrong, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(AyaSkillShissoufuubi + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(AyaSkillShissoufuubi + SkillStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(AyaSkillTenguNameshi, skill_cancel_blocked_1))
+                    if (skill_levels[AyaLevelTenguNameshi] >= 1 && SKILL_ALLOWED(AyaSkillTenguNameshi, skill_cancel_blocked_1))
                         START_SKILL(AyaSkillTenguNameshi, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(AyaSkillShissouYuubi, skill_cancel_blocked_1))
+                    if (skill_levels[AyaLevelShissouYuubi] >= 1 && SKILL_ALLOWED(AyaSkillShissouYuubi, skill_cancel_blocked_1))
                         START_SKILL(AyaSkillShissouYuubi, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(AyaSkillShissoufuubi, skill_cancel_blocked_1))
                         START_SKILL(AyaSkillShissoufuubi, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_2N2_C) {
-                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(AyaSkillTenguDrum + SkillStrong, skill_cancel_blocked_2))
+                    if (skill_levels[AyaLevelTenguDrum] >= 1 && SKILL_ALLOWED(AyaSkillTenguDrum + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(AyaSkillTenguDrum + SkillStrong, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
-                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(AyaSkillTenguDrum, skill_cancel_blocked_2))
+                    if (skill_levels[AyaLevelTenguDrum] >= 1 && SKILL_ALLOWED(AyaSkillTenguDrum, skill_cancel_blocked_2))
                         START_SKILL(AyaSkillTenguDrum, skill_cancel_blocked_2);
                 }
             }
@@ -147,55 +147,55 @@ void Aya::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_421_C) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(AyaSkillKamaitachiVeiling + SkillAirborne, skill_cancel_blocked_3))
+                    if (skill_levels[AyaLevelKamaitachiVeiling] >= 1 && SKILL_ALLOWED(AyaSkillKamaitachiVeiling + SkillAirborne, skill_cancel_blocked_3))
                         START_SKILL(AyaSkillKamaitachiVeiling + SkillAirborne, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_421_B) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(AyaSkillKamaitachiVeiling + SkillAirborne, skill_cancel_blocked_2))
+                    if (skill_levels[AyaLevelKamaitachiVeiling] >= 1 && SKILL_ALLOWED(AyaSkillKamaitachiVeiling + SkillAirborne, skill_cancel_blocked_2))
                         START_SKILL(AyaSkillKamaitachiVeiling + SkillAirborne, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(AyaSkillReppuusen + SkillAirborneStrong, skill_cancel_blocked_0))
+                    if (skill_levels[AyaLevelReppuusen] >= 1 && SKILL_ALLOWED(AyaSkillReppuusen + SkillAirborneStrong, skill_cancel_blocked_0))
                         START_SKILL(AyaSkillReppuusen + SkillAirborneStrong, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(AyaSkillShippuusen + SkillAirborne, skill_cancel_blocked_0))
                         START_SKILL(AyaSkillShippuusen + SkillAirborne, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(AyaSkillReppuusen + SkillAirborne, skill_cancel_blocked_0))
+                    if (skill_levels[AyaLevelReppuusen] >= 1 && SKILL_ALLOWED(AyaSkillReppuusen + SkillAirborne, skill_cancel_blocked_0))
                         START_SKILL(AyaSkillReppuusen + SkillAirborne, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(AyaSkillShippuusen + SkillAirborne, skill_cancel_blocked_0))
                         START_SKILL(AyaSkillShippuusen + SkillAirborne, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(AyaSkillTenguNameshi + SkillAirborne, skill_cancel_blocked_1))
+                    if (skill_levels[AyaLevelTenguNameshi] >= 1 && SKILL_ALLOWED(AyaSkillTenguNameshi + SkillAirborne, skill_cancel_blocked_1))
                         START_SKILL(AyaSkillTenguNameshi + SkillAirborne, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(AyaSkillShissouYuubi + SkillAirborneStrong, skill_cancel_blocked_1))
+                    if (skill_levels[AyaLevelShissouYuubi] >= 1 && SKILL_ALLOWED(AyaSkillShissouYuubi + SkillAirborneStrong, skill_cancel_blocked_1))
                         START_SKILL(AyaSkillShissouYuubi + SkillAirborneStrong, skill_cancel_blocked_1);
-                    if (skill_levels[5] == 0 && skill_levels[9] == 0 &&
+                    if (skill_levels[AyaLevelShissouYuubi] == 0 && skill_levels[AyaLevelTenguNameshi] == 0 &&
                         SKILL_ALLOWED(AyaSkillShissoufuubi + SkillAirborneStrong, skill_cancel_blocked_1))
                         START_SKILL(AyaSkillShissoufuubi + SkillAirborneStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(AyaSkillTenguNameshi + SkillAirborne, skill_cancel_blocked_1))
+                    if (skill_levels[AyaLevelTenguNameshi] >= 1 && SKILL_ALLOWED(AyaSkillTenguNameshi + SkillAirborne, skill_cancel_blocked_1))
                         START_SKILL(AyaSkillTenguNameshi + SkillAirborne, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(AyaSkillShissouYuubi + SkillAirborne, skill_cancel_blocked_1))
+                    if (skill_levels[AyaLevelShissouYuubi] >= 1 && SKILL_ALLOWED(AyaSkillShissouYuubi + SkillAirborne, skill_cancel_blocked_1))
                         START_SKILL(AyaSkillShissouYuubi + SkillAirborne, skill_cancel_blocked_1);
-                    if (skill_levels[5] == 0 && skill_levels[9] == 0 &&
+                    if (skill_levels[AyaLevelShissouYuubi] == 0 && skill_levels[AyaLevelTenguNameshi] == 0 &&
                         SKILL_ALLOWED(AyaSkillShissoufuubi + SkillAirborne, skill_cancel_blocked_1))
                         START_SKILL(AyaSkillShissoufuubi + SkillAirborne, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_2N2_C) {
-                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(AyaSkillTenguDrum + SkillAirborneStrong, skill_cancel_blocked_2))
+                    if (skill_levels[AyaLevelTenguDrum] >= 1 && SKILL_ALLOWED(AyaSkillTenguDrum + SkillAirborneStrong, skill_cancel_blocked_2))
                         START_SKILL(AyaSkillTenguDrum + SkillAirborneStrong, skill_cancel_blocked_2);
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(AyaSkillTenguDownburst + SkillStrong, skill_cancel_blocked_2))
+                    if (skill_levels[AyaLevelTenguDownburst] >= 1 && SKILL_ALLOWED(AyaSkillTenguDownburst + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(AyaSkillTenguDownburst + SkillStrong, skill_cancel_blocked_2);
                     if (position_y <= 480.0 && SKILL_ALLOWED(AyaSkillTenguTachiTsumuji, skill_cancel_blocked_2))
                         START_SKILL(AyaSkillTenguTachiTsumuji, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
-                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(AyaSkillTenguDrum + SkillAirborne, skill_cancel_blocked_2))
+                    if (skill_levels[AyaLevelTenguDrum] >= 1 && SKILL_ALLOWED(AyaSkillTenguDrum + SkillAirborne, skill_cancel_blocked_2))
                         START_SKILL(AyaSkillTenguDrum + SkillAirborne, skill_cancel_blocked_2);
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(AyaSkillTenguDownburst, skill_cancel_blocked_2))
+                    if (skill_levels[AyaLevelTenguDownburst] >= 1 && SKILL_ALLOWED(AyaSkillTenguDownburst, skill_cancel_blocked_2))
                         START_SKILL(AyaSkillTenguDownburst, skill_cancel_blocked_2);
                     if (position_y <= 480.0 && SKILL_ALLOWED(AyaSkillTenguTachiTsumuji, skill_cancel_blocked_2))
                         START_SKILL(AyaSkillTenguTachiTsumuji, skill_cancel_blocked_2);

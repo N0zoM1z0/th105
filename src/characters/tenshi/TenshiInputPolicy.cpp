@@ -85,55 +85,55 @@ void Tenshi::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_623_C) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(TenshiSkillScarletThoughtSword + SkillStrong, skill_cancel_blocked_3))
+                    if (skill_levels[TenshiLevelScarletThoughtSword] >= 1 && SKILL_ALLOWED(TenshiSkillScarletThoughtSword + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(TenshiSkillScarletThoughtSword + SkillStrong, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(TenshiSkillHisouNoKen + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(TenshiSkillHisouNoKen + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(TenshiSkillScarletThoughtSword, skill_cancel_blocked_3))
+                    if (skill_levels[TenshiLevelScarletThoughtSword] >= 1 && SKILL_ALLOWED(TenshiSkillScarletThoughtSword, skill_cancel_blocked_3))
                         START_SKILL(TenshiSkillScarletThoughtSword, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(TenshiSkillHisouNoKen, skill_cancel_blocked_3))
                         START_SKILL(TenshiSkillHisouNoKen, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(TenshiSkillHeavenEarthPress + SkillStrong, skill_cancel_blocked_2))
+                    if (skill_levels[TenshiLevelHeavenEarthPress] >= 1 && SKILL_ALLOWED(TenshiSkillHeavenEarthPress + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(TenshiSkillHeavenEarthPress + SkillStrong, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(TenshiSkillHisouNoIkou, skill_cancel_blocked_2))
                         START_SKILL(TenshiSkillHisouNoIkou, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(TenshiSkillHeavenEarthPress, skill_cancel_blocked_2))
+                    if (skill_levels[TenshiLevelHeavenEarthPress] >= 1 && SKILL_ALLOWED(TenshiSkillHeavenEarthPress, skill_cancel_blocked_2))
                         START_SKILL(TenshiSkillHeavenEarthPress, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(TenshiSkillHisouNoIkou, skill_cancel_blocked_2))
                         START_SKILL(TenshiSkillHisouNoIkou, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(TenshiSkillSixQuakes, skill_cancel_blocked_0))
+                    if (skill_levels[TenshiLevelSixQuakes] >= 1 && SKILL_ALLOWED(TenshiSkillSixQuakes, skill_cancel_blocked_0))
                         START_SKILL(TenshiSkillSixQuakes, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(TenshiSkillKongiNoKen + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(TenshiSkillKongiNoKen + SkillStrong, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(TenshiSkillSixQuakes, skill_cancel_blocked_0))
+                    if (skill_levels[TenshiLevelSixQuakes] >= 1 && SKILL_ALLOWED(TenshiSkillSixQuakes, skill_cancel_blocked_0))
                         START_SKILL(TenshiSkillSixQuakes, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(TenshiSkillKongiNoKen, skill_cancel_blocked_0))
                         START_SKILL(TenshiSkillKongiNoKen, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_2N2_C) {
-                    if (orbiter_window_ticks > 0 && skill_levels[5] >= 1 &&
+                    if (orbiter_window_ticks > 0 && skill_levels[TenshiLevelGuardianKeystone] >= 1 &&
                             SKILL_ALLOWED(RELEASE_ALL_ORBITERS, skill_cancel_blocked_1))
                         START_SKILL(RELEASE_ALL_ORBITERS, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(SUMMON_SKILL_ORBITERS, skill_cancel_blocked_1))
+                    if (skill_levels[TenshiLevelGuardianKeystone] >= 1 && SKILL_ALLOWED(SUMMON_SKILL_ORBITERS, skill_cancel_blocked_1))
                         START_SKILL(SUMMON_SKILL_ORBITERS, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(TenshiSkillPunishmentPillar + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(TenshiSkillPunishmentPillar + SkillStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
-                    if (orbiter_window_ticks > 0 && skill_levels[5] >= 1 &&
+                    if (orbiter_window_ticks > 0 && skill_levels[TenshiLevelGuardianKeystone] >= 1 &&
                             SKILL_ALLOWED(RELEASE_ONE_ORBITER, skill_cancel_blocked_1))
                         START_SKILL(RELEASE_ONE_ORBITER, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(SUMMON_SKILL_ORBITERS, skill_cancel_blocked_1))
+                    if (skill_levels[TenshiLevelGuardianKeystone] >= 1 && SKILL_ALLOWED(SUMMON_SKILL_ORBITERS, skill_cancel_blocked_1))
                         START_SKILL(SUMMON_SKILL_ORBITERS, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(TenshiSkillPunishmentPillar, skill_cancel_blocked_1))
                         START_SKILL(TenshiSkillPunishmentPillar, skill_cancel_blocked_1);
@@ -150,11 +150,11 @@ void Tenshi::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(TenshiSkillHeavenEarthPress + SkillAirborneStrong, skill_cancel_blocked_2))
+                    if (skill_levels[TenshiLevelHeavenEarthPress] >= 1 && SKILL_ALLOWED(TenshiSkillHeavenEarthPress + SkillAirborneStrong, skill_cancel_blocked_2))
                         START_SKILL(TenshiSkillHeavenEarthPress + SkillAirborneStrong, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(TenshiSkillHeavenEarthPress + SkillAirborne, skill_cancel_blocked_2))
+                    if (skill_levels[TenshiLevelHeavenEarthPress] >= 1 && SKILL_ALLOWED(TenshiSkillHeavenEarthPress + SkillAirborne, skill_cancel_blocked_2))
                         START_SKILL(TenshiSkillHeavenEarthPress + SkillAirborne, skill_cancel_blocked_2);
                 }
             }

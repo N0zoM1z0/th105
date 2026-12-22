@@ -144,7 +144,7 @@ void YuyukoObject::finalize_action() {
         if (sequence_index == 13)
             velocity_y = 5;
         if (sequence_index == 14) {
-            if (owner_character->skill_levels[4] <= 1) {
+            if (owner_character->skill_levels[YuyukoLevelKoushiNoRei] <= 1) {
                 for (float n = 0; n < 3; n += 1.0) {
                     payload[0] = n * 15.0 - spawn_params[SpawnParamHeading];
                     payload[1] = 20;
@@ -152,7 +152,7 @@ void YuyukoObject::finalize_action() {
                     SPAWN(YuyukoObjectKoushiNoRei, 1, 3);
                 }
                 work_short_4 = 3;
-            } else if (owner_character->skill_levels[4] <= 3) {
+            } else if (owner_character->skill_levels[YuyukoLevelKoushiNoRei] <= 3) {
                 for (float n = 0; n < 4; n += 1.0) {
                     payload[0] = n * 15.0 - spawn_params[SpawnParamHeading];
                     payload[1] = 20;

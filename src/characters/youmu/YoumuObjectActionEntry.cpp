@@ -85,15 +85,15 @@ void YoumuObject::finalize_action()
             static_cast<float>(30 * static_cast<int>(facing));
         attack_state.skill_index = 0;
         attack_state.remaining_hits = 1;
-        if (owner_character->skill_levels[0] == 0) {
+        if (owner_character->skill_levels[YoumuLevelHanshaGekaiZan] == 0) {
             count_0 = 30;
             velocity_x = 2.0f;
         }
-        if (owner_character->skill_levels[0] >= 1) {
+        if (owner_character->skill_levels[YoumuLevelHanshaGekaiZan] >= 1) {
             count_0 = 50;
             velocity_x = 3.0f;
         }
-        if (owner_character->skill_levels[0] >= 4) {
+        if (owner_character->skill_levels[YoumuLevelHanshaGekaiZan] >= 4) {
             velocity_x = 4.0f;
             count_0 = 80;
             next_sequence_block();

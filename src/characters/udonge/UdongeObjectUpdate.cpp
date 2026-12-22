@@ -990,8 +990,8 @@ void UdongeObject::update_action()
                         float packet[3];
                         packet[0] = 0.0f;
                         packet[1] = 0.0f;
-                        if (owner_character->skill_levels[4] <= 1) packet[2] = 8.0f;
-                        else if (owner_character->skill_levels[4] <= 3) packet[2] = 10.0f;
+                        if (owner_character->skill_levels[UdongeLevelMindBending] <= 1) packet[2] = 8.0f;
+                        else if (owner_character->skill_levels[UdongeLevelMindBending] <= 3) packet[2] = 10.0f;
                         else packet[2] = 11.0f;
                         spawn_unparented_related_object(UdongeObjectMindBending, position_x, position_y, facing, 1,
                                                         packet,
@@ -1136,7 +1136,7 @@ void UdongeObject::update_action()
                                                         packet,
                                                         3);
                         packet[2] = 1.0f;
-                        float count = static_cast<float>(owner_character->skill_levels[8]+8.0);
+                        float count = static_cast<float>(owner_character->skill_levels[UdongeLevelMindDropping]+8.0);
                         for (float index = 0.0f; index < count; index += 1.0f) {
                             packet[0] = static_cast<float>(RANDOM_FLOAT(40)+index*360.0/count);
                             packet[1] = static_cast<float>(RANDOM_FLOAT(20)*static_cast<double>(0.1f)+8.0);
@@ -1516,7 +1516,7 @@ void UdongeObject::update_action()
                             spawn_params[SpawnParamHeading], 1.0f, 2.0f, scale_x
                         }
                         ;
-                        if (owner_character->skill_levels[9] >= 4) packet[2] = 3.0f;
+                        if (owner_character->skill_levels[UdongeLevelRippleVision] >= 4) packet[2] = 3.0f;
                         spawn_unparented_related_object(UdongeObjectRippleVision, position_x, position_y, facing, 1,
                                                         packet,
                                                         4);
@@ -1561,7 +1561,7 @@ void UdongeObject::update_action()
                             spawn_params[SpawnParamHeading], 1.0f, 2.0f, scale_x
                         }
                         ;
-                        if (owner_character->skill_levels[9] >= 4) packet[2] = 3.0f;
+                        if (owner_character->skill_levels[UdongeLevelRippleVision] >= 4) packet[2] = 3.0f;
                         spawn_unparented_related_object(UdongeObjectRippleVision, position_x, position_y, facing, 1,
                                                         packet,
                                                         4);
@@ -1683,9 +1683,9 @@ void UdongeObject::update_action()
                     double distance_squared = square_float_value(position_x-attack_state.opponent->position_x)+y_squared;
                     if (square_float_value(static_cast<float>(scale_x*100.0)) > distance_squared) {
                         owner_character->bullet_shroud_ticks = static_cast<short>(
-                            5 * ((owner_character->skill_levels[2] >= 1) +
-                                 (owner_character->skill_levels[2] >= 3) +
-                                 2 * (owner_character->skill_levels[2] >= 4) + 1));
+                            5 * ((owner_character->skill_levels[UdongeLevelFieldUltraRed] >= 1) +
+                                 (owner_character->skill_levels[UdongeLevelFieldUltraRed] >= 3) +
+                                 2 * (owner_character->skill_levels[UdongeLevelFieldUltraRed] >= 4) + 1));
                     }
                     if (sequence_time%15 == 0) {
                         float packet[3] = {
@@ -1754,8 +1754,8 @@ void UdongeObject::update_action()
                     double distance_squared = square_float_value(position_x-attack_state.opponent->position_x)+y_squared;
                     if (square_float_value(static_cast<float>(scale_x*100.0)) > distance_squared) {
                         owner_character->illusion_shot_ticks =
-                            static_cast<short>(20 * (owner_character->skill_levels[6] >= 4) +
-                                               30 * (owner_character->skill_levels[6] >= 2) + 15);
+                            static_cast<short>(20 * (owner_character->skill_levels[UdongeLevelFieldUltraViolet] >= 4) +
+                                               30 * (owner_character->skill_levels[UdongeLevelFieldUltraViolet] >= 2) + 15);
                     }
                     if (sequence_time%15 == 0) {
                         float packet[3] = {

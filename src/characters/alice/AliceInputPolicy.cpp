@@ -87,54 +87,54 @@ void Alice::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_623_C) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(AliceSkillOoedoKarakuriDoll + SkillStrong, skill_cancel_blocked_1))
+                    if (skill_levels[AliceLevelOoedoKarakuriDoll] >= 1 && SKILL_ALLOWED(AliceSkillOoedoKarakuriDoll + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(AliceSkillOoedoKarakuriDoll + SkillStrong, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(AliceSkillNingyouKasou + SkillStrong, skill_cancel_blocked_1))
+                    if (skill_levels[AliceLevelNingyouKasou] >= 1 && SKILL_ALLOWED(AliceSkillNingyouKasou + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(AliceSkillNingyouKasou + SkillStrong, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(AliceSkillNingyouMusou + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(AliceSkillNingyouMusou + SkillStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(AliceSkillOoedoKarakuriDoll, skill_cancel_blocked_1))
+                    if (skill_levels[AliceLevelOoedoKarakuriDoll] >= 1 && SKILL_ALLOWED(AliceSkillOoedoKarakuriDoll, skill_cancel_blocked_1))
                         START_SKILL(AliceSkillOoedoKarakuriDoll, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(AliceSkillNingyouKasou, skill_cancel_blocked_1))
+                    if (skill_levels[AliceLevelNingyouKasou] >= 1 && SKILL_ALLOWED(AliceSkillNingyouKasou, skill_cancel_blocked_1))
                         START_SKILL(AliceSkillNingyouKasou, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(AliceSkillNingyouMusou, skill_cancel_blocked_1))
                         START_SKILL(AliceSkillNingyouMusou, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(AliceSkillNingyouKisou + SkillStrong, skill_cancel_blocked_0))
+                    if (skill_levels[AliceLevelNingyouKisou] >= 1 && SKILL_ALLOWED(AliceSkillNingyouKisou + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(AliceSkillNingyouKisou + SkillStrong, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(AliceSkillNingyouSousou + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(AliceSkillNingyouSousou + SkillStrong, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(AliceSkillNingyouKisou, skill_cancel_blocked_0))
+                    if (skill_levels[AliceLevelNingyouKisou] >= 1 && SKILL_ALLOWED(AliceSkillNingyouKisou, skill_cancel_blocked_0))
                         START_SKILL(AliceSkillNingyouKisou, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(AliceSkillNingyouSousou, skill_cancel_blocked_0))
                         START_SKILL(AliceSkillNingyouSousou, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(AliceSkillNingyouSensou + SkillStrong, skill_cancel_blocked_2))
+                    if (skill_levels[AliceLevelNingyouSensou] >= 1 && SKILL_ALLOWED(AliceSkillNingyouSensou + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(AliceSkillNingyouSensou + SkillStrong, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(AliceSkillNingyouOkisou + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(AliceSkillNingyouOkisou + SkillStrong, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(AliceSkillNingyouSensou, skill_cancel_blocked_2))
+                    if (skill_levels[AliceLevelNingyouSensou] >= 1 && SKILL_ALLOWED(AliceSkillNingyouSensou, skill_cancel_blocked_2))
                         START_SKILL(AliceSkillNingyouSensou, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(AliceSkillNingyouOkisou, skill_cancel_blocked_2))
                         START_SKILL(AliceSkillNingyouOkisou, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
-                    if (doll_counters[PLACED_DOLL_COUNT] >= 1 && skill_levels[11] >= 1 &&
+                    if (doll_counters[PLACED_DOLL_COUNT] >= 1 && skill_levels[AliceLevelSeekerWire] >= 1 &&
                         SKILL_ALLOWED(FIRE_DOLL_CHAIN, skill_cancel_blocked_3))
                         START_SKILL(FIRE_DOLL_CHAIN, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 &&
+                    if (skill_levels[AliceLevelNingyouSp] >= 1 &&
                         SKILL_ALLOWED(COMMAND_ALL_ORBIT_DOLLS, skill_cancel_blocked_3) &&
                         doll_counters[ORBIT_DOLL_COUNT] >= 3)
                         START_SKILL(COMMAND_ALL_ORBIT_DOLLS, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 &&
+                    if (skill_levels[AliceLevelNingyouSp] >= 1 &&
                         SKILL_ALLOWED(SUMMON_ORBIT_DOLL, skill_cancel_blocked_3) &&
                         doll_counters[ORBIT_DOLL_COUNT] <= 2)
                         START_SKILL(SUMMON_ORBIT_DOLL, skill_cancel_blocked_3);
@@ -145,14 +145,14 @@ void Alice::dispatch_input()
                 if (secondary_command_flags & COMMAND_2N2_C) {
                     reset_input_history(this);
                     if (window >= 10) combo_modifiers |= 8;
-                    if (doll_counters[PLACED_DOLL_COUNT] >= 1 && skill_levels[11] >= 1 &&
+                    if (doll_counters[PLACED_DOLL_COUNT] >= 1 && skill_levels[AliceLevelSeekerWire] >= 1 &&
                         SKILL_ALLOWED(FIRE_DOLL_CHAIN, skill_cancel_blocked_3))
                         START_SKILL(FIRE_DOLL_CHAIN, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 &&
+                    if (skill_levels[AliceLevelNingyouSp] >= 1 &&
                         SKILL_ALLOWED(COMMAND_ONE_ORBIT_DOLL, skill_cancel_blocked_3) &&
                         doll_counters[ORBIT_DOLL_COUNT] >= 1)
                         START_SKILL(COMMAND_ONE_ORBIT_DOLL, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 &&
+                    if (skill_levels[AliceLevelNingyouSp] >= 1 &&
                         SKILL_ALLOWED(SUMMON_ORBIT_DOLL, skill_cancel_blocked_3) &&
                         doll_counters[ORBIT_DOLL_COUNT] == 0)
                         START_SKILL(SUMMON_ORBIT_DOLL, skill_cancel_blocked_3);
@@ -164,32 +164,32 @@ void Alice::dispatch_input()
         } else {
             if ((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) can_afford_hand_entry(0);
             if (spirit >= 200 && PERMITTED) {
-                if ((secondary_command_flags & COMMAND_623_C) && skill_levels[1] >= 2 &&
-                    skill_levels[5] == 0 && skill_levels[9] == 0 &&
+                if ((secondary_command_flags & COMMAND_623_C) && skill_levels[AliceLevelNingyouMusou] >= 2 &&
+                    skill_levels[AliceLevelNingyouKasou] == 0 && skill_levels[AliceLevelOoedoKarakuriDoll] == 0 &&
                     SKILL_ALLOWED(AliceSkillNingyouMusou + SkillAirborneStrong, skill_cancel_blocked_1))
                     START_SKILL(AliceSkillNingyouMusou + SkillAirborneStrong, skill_cancel_blocked_1);
-                if ((secondary_command_flags & COMMAND_623_B) && skill_levels[1] >= 2 &&
-                    skill_levels[5] == 0 && skill_levels[9] == 0 &&
+                if ((secondary_command_flags & COMMAND_623_B) && skill_levels[AliceLevelNingyouMusou] >= 2 &&
+                    skill_levels[AliceLevelNingyouKasou] == 0 && skill_levels[AliceLevelOoedoKarakuriDoll] == 0 &&
                     SKILL_ALLOWED(AliceSkillNingyouMusou + SkillAirborne, skill_cancel_blocked_1))
                     START_SKILL(AliceSkillNingyouMusou + SkillAirborne, skill_cancel_blocked_1);
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(AliceSkillNingyouSensou + SkillAirborneStrong, skill_cancel_blocked_2))
+                    if (skill_levels[AliceLevelNingyouSensou] >= 1 && SKILL_ALLOWED(AliceSkillNingyouSensou + SkillAirborneStrong, skill_cancel_blocked_2))
                         START_SKILL(AliceSkillNingyouSensou + SkillAirborneStrong, skill_cancel_blocked_2);
-                    if (skill_levels[6] == 0 && skill_levels[10] == 0 &&
+                    if (skill_levels[AliceLevelNingyouSensou] == 0 && skill_levels[10] == 0 &&
                         SKILL_ALLOWED(AliceSkillNingyouSensou + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(AliceSkillNingyouOkisou + SkillAirborneStrong, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(AliceSkillNingyouSensou + SkillAirborne, skill_cancel_blocked_2))
+                    if (skill_levels[AliceLevelNingyouSensou] >= 1 && SKILL_ALLOWED(AliceSkillNingyouSensou + SkillAirborne, skill_cancel_blocked_2))
                         START_SKILL(AliceSkillNingyouSensou + SkillAirborne, skill_cancel_blocked_2);
-                    if (skill_levels[6] == 0 && skill_levels[10] == 0 &&
+                    if (skill_levels[AliceLevelNingyouSensou] == 0 && skill_levels[10] == 0 &&
                         SKILL_ALLOWED(AliceSkillNingyouSensou, skill_cancel_blocked_2))
                         START_SKILL(AliceSkillNingyouOkisou + SkillAirborne, skill_cancel_blocked_2);
                 }
-                if ((secondary_command_flags & COMMAND_236_C) && skill_levels[4] >= 1 &&
+                if ((secondary_command_flags & COMMAND_236_C) && skill_levels[AliceLevelNingyouKisou] >= 1 &&
                     SKILL_ALLOWED(AliceSkillNingyouKisou + SkillAirborneStrong, skill_cancel_blocked_0))
                     START_SKILL(AliceSkillNingyouKisou + SkillAirborneStrong, skill_cancel_blocked_0);
-                if ((secondary_command_flags & COMMAND_236_B) && skill_levels[4] >= 1 &&
+                if ((secondary_command_flags & COMMAND_236_B) && skill_levels[AliceLevelNingyouKisou] >= 1 &&
                     SKILL_ALLOWED(AliceSkillNingyouKisou + SkillAirborne, skill_cancel_blocked_0))
                     START_SKILL(AliceSkillNingyouKisou + SkillAirborne, skill_cancel_blocked_0);
             }

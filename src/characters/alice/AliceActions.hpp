@@ -22,6 +22,21 @@ enum AliceSkillAction {
     AliceSkillSeekerWire = 570 // ?
 };
 
+// Indices into skill_levels: command slot + 4 * form, so the levels of
+// one command's forms are 4 apart.
+enum AliceSkillLevel {
+    AliceLevelNingyouSousou = 0,
+    AliceLevelNingyouMusou = 1,
+    AliceLevelNingyouOkisou = 2,
+    AliceLevelNingyouShinki = 3,
+    AliceLevelNingyouKisou = 4,
+    AliceLevelNingyouKasou = 5,
+    AliceLevelNingyouSensou = 6,
+    AliceLevelNingyouSp = 7,
+    AliceLevelOoedoKarakuriDoll = 9,
+    AliceLevelSeekerWire = 11
+};
+
 // Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
 enum AliceSpellAction {
     AliceSpellArtfulSacrifice = 600,

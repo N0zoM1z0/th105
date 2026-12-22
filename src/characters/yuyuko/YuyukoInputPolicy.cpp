@@ -86,56 +86,56 @@ void Yuyuko::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_623_C) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(YuyukoSkillSakasaByoubu + SkillStrong, skill_cancel_blocked_3))
+                    if (skill_levels[YuyukoLevelSakasaByoubu] >= 1 && SKILL_ALLOWED(YuyukoSkillSakasaByoubu + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(YuyukoSkillSakasaByoubu + SkillStrong, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(YuyukoSkillKochouYumeNoMai + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(YuyukoSkillKochouYumeNoMai + SkillStrong, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(YuyukoSkillSakasaByoubu, skill_cancel_blocked_3))
+                    if (skill_levels[YuyukoLevelSakasaByoubu] >= 1 && SKILL_ALLOWED(YuyukoSkillSakasaByoubu, skill_cancel_blocked_3))
                         START_SKILL(YuyukoSkillSakasaByoubu, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(YuyukoSkillKochouYumeNoMai, skill_cancel_blocked_3))
                         START_SKILL(YuyukoSkillKochouYumeNoMai, skill_cancel_blocked_3);
                 }
                 if (secondary_command_flags & COMMAND_421_C) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(YuyukoSkillYuureiNoKanmitsu + SkillStrong, skill_cancel_blocked_2))
+                    if (skill_levels[YuyukoLevelYuureiNoKanmitsu] >= 1 && SKILL_ALLOWED(YuyukoSkillYuureiNoKanmitsu + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(YuyukoSkillYuureiNoKanmitsu + SkillStrong, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(YuyukoSkillShikkaiHoukou + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(YuyukoSkillShikkaiHoukou + SkillStrong, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_421_B) {
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(YuyukoSkillYuureiNoKanmitsu, skill_cancel_blocked_2))
+                    if (skill_levels[YuyukoLevelYuureiNoKanmitsu] >= 1 && SKILL_ALLOWED(YuyukoSkillYuureiNoKanmitsu, skill_cancel_blocked_2))
                         START_SKILL(YuyukoSkillYuureiNoKanmitsu, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(YuyukoSkillShikkaiHoukou, skill_cancel_blocked_2))
                         START_SKILL(YuyukoSkillShikkaiHoukou, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(YuyukoSkillSphereBloom + SkillStrong, skill_cancel_blocked_0))
+                    if (skill_levels[YuyukoLevelSphereBloom] >= 1 && SKILL_ALLOWED(YuyukoSkillSphereBloom + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(YuyukoSkillSphereBloom + SkillStrong, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(YuyukoSkillKoushiNoRei + SkillStrong, skill_cancel_blocked_0))
+                    if (skill_levels[YuyukoLevelKoushiNoRei] >= 1 && SKILL_ALLOWED(YuyukoSkillKoushiNoRei + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(YuyukoSkillKoushiNoRei + SkillStrong, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(YuyukoSkillYuukochou + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(YuyukoSkillYuukochou + SkillStrong, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(YuyukoSkillSphereBloom, skill_cancel_blocked_0))
+                    if (skill_levels[YuyukoLevelSphereBloom] >= 1 && SKILL_ALLOWED(YuyukoSkillSphereBloom, skill_cancel_blocked_0))
                         START_SKILL(YuyukoSkillSphereBloom, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(YuyukoSkillKoushiNoRei, skill_cancel_blocked_0))
+                    if (skill_levels[YuyukoLevelKoushiNoRei] >= 1 && SKILL_ALLOWED(YuyukoSkillKoushiNoRei, skill_cancel_blocked_0))
                         START_SKILL(YuyukoSkillKoushiNoRei, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(YuyukoSkillYuukochou, skill_cancel_blocked_0))
                         START_SKILL(YuyukoSkillYuukochou, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(YuyukoSkillAgehaYari, skill_cancel_blocked_1))
+                    if (skill_levels[YuyukoLevelAgehaYari] >= 1 && SKILL_ALLOWED(YuyukoSkillAgehaYari, skill_cancel_blocked_1))
                         START_SKILL(YuyukoSkillAgehaYari, skill_cancel_blocked_1);
-                    if (skill_levels[5] == 0 && skill_levels[9] == 0 &&
+                    if (skill_levels[YuyukoLevelAgehaYari] == 0 && skill_levels[9] == 0 &&
                         SKILL_ALLOWED(YuyukoSkillMishouNoHikari + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(YuyukoSkillMishouNoHikari + SkillStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(YuyukoSkillAgehaYari, skill_cancel_blocked_1))
+                    if (skill_levels[YuyukoLevelAgehaYari] >= 1 && SKILL_ALLOWED(YuyukoSkillAgehaYari, skill_cancel_blocked_1))
                         START_SKILL(YuyukoSkillAgehaYari, skill_cancel_blocked_1);
-                    if (skill_levels[5] == 0 && skill_levels[9] == 0 &&
+                    if (skill_levels[YuyukoLevelAgehaYari] == 0 && skill_levels[9] == 0 &&
                         SKILL_ALLOWED(YuyukoSkillMishouNoHikari, skill_cancel_blocked_1))
                         START_SKILL(YuyukoSkillMishouNoHikari, skill_cancel_blocked_1);
                 }
@@ -150,25 +150,25 @@ void Yuyuko::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(YuyukoSkillSphereBloom + SkillAirborneStrong, skill_cancel_blocked_0))
+                    if (skill_levels[YuyukoLevelSphereBloom] >= 1 && SKILL_ALLOWED(YuyukoSkillSphereBloom + SkillAirborneStrong, skill_cancel_blocked_0))
                         START_SKILL(YuyukoSkillSphereBloom + SkillAirborneStrong, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(YuyukoSkillKoushiNoRei + SkillAirborneStrong, skill_cancel_blocked_0))
+                    if (skill_levels[YuyukoLevelKoushiNoRei] >= 1 && SKILL_ALLOWED(YuyukoSkillKoushiNoRei + SkillAirborneStrong, skill_cancel_blocked_0))
                         START_SKILL(YuyukoSkillKoushiNoRei + SkillAirborneStrong, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(YuyukoSkillYuukochou + SkillAirborneStrong, skill_cancel_blocked_0))
                         START_SKILL(YuyukoSkillYuukochou + SkillAirborneStrong, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(YuyukoSkillSphereBloom + SkillAirborne, skill_cancel_blocked_0))
+                    if (skill_levels[YuyukoLevelSphereBloom] >= 1 && SKILL_ALLOWED(YuyukoSkillSphereBloom + SkillAirborne, skill_cancel_blocked_0))
                         START_SKILL(YuyukoSkillSphereBloom + SkillAirborne, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(YuyukoSkillKoushiNoRei + SkillAirborne, skill_cancel_blocked_0))
+                    if (skill_levels[YuyukoLevelKoushiNoRei] >= 1 && SKILL_ALLOWED(YuyukoSkillKoushiNoRei + SkillAirborne, skill_cancel_blocked_0))
                         START_SKILL(YuyukoSkillKoushiNoRei + SkillAirborne, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(YuyukoSkillYuukochou + SkillAirborne, skill_cancel_blocked_0))
                         START_SKILL(YuyukoSkillYuukochou + SkillAirborne, skill_cancel_blocked_0);
                 }
-                if ((secondary_command_flags & COMMAND_236_C) && skill_levels[5] == 0 &&
+                if ((secondary_command_flags & COMMAND_236_C) && skill_levels[YuyukoLevelAgehaYari] == 0 &&
                     skill_levels[9] == 0 && SKILL_ALLOWED(YuyukoSkillMishouNoHikari + SkillAirborneStrong, skill_cancel_blocked_1))
                     START_SKILL(YuyukoSkillMishouNoHikari + SkillAirborneStrong, skill_cancel_blocked_1);
-                if ((secondary_command_flags & COMMAND_236_B) && skill_levels[5] == 0 &&
+                if ((secondary_command_flags & COMMAND_236_B) && skill_levels[YuyukoLevelAgehaYari] == 0 &&
                     skill_levels[9] == 0 && SKILL_ALLOWED(YuyukoSkillMishouNoHikari + SkillAirborne, skill_cancel_blocked_1))
                     START_SKILL(YuyukoSkillMishouNoHikari + SkillAirborne, skill_cancel_blocked_1);
             }

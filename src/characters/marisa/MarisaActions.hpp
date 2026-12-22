@@ -23,6 +23,22 @@ enum MarisaSkillAction {
     MarisaSkillGreenSpread = 570 // 236
 };
 
+// Indices into skill_levels: command slot + 4 * form, so the levels of
+// one command's forms are 4 apart.
+enum MarisaSkillLevel {
+    MarisaLevelWitchLeyLine = 0,
+    MarisaLevelMiasmaSweep = 1,
+    MarisaLevelGroundStardust = 2,
+    MarisaLevelMeteonicDebris = 3,
+    MarisaLevelRadialStrike = 4,
+    MarisaLevelBaskySweeper = 5,
+    MarisaLevelDevildomTorch = 6,
+    MarisaLevelNarrowSpark = 7,
+    MarisaLevelUpSweep = 8,
+    MarisaLevelStellarMissile = 9,
+    MarisaLevelGreenSpread = 11
+};
+
 // Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
 enum MarisaSpellAction {
     MarisaSpellMasterSpark = 600,

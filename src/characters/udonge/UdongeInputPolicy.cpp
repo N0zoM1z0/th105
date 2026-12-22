@@ -85,49 +85,49 @@ void Udonge::dispatch_input()
             }
             if (spirit >= 200 && PERMITTED) {
                 if (secondary_command_flags & COMMAND_623_C) {
-                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(UdongeSkillUnderSenseBreak + SkillStrong, skill_cancel_blocked_2))
+                    if (skill_levels[UdongeLevelUnderSenseBreak] >= 1 && SKILL_ALLOWED(UdongeSkillUnderSenseBreak + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(UdongeSkillUnderSenseBreak + SkillStrong, skill_cancel_blocked_2);
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(UdongeSkillFieldUltraViolet + SkillStrong, skill_cancel_blocked_2))
+                    if (skill_levels[UdongeLevelFieldUltraViolet] >= 1 && SKILL_ALLOWED(UdongeSkillFieldUltraViolet + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(UdongeSkillFieldUltraViolet + SkillStrong, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(UdongeSkillFieldUltraRed + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(UdongeSkillFieldUltraRed + SkillStrong, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
-                    if (skill_levels[10] >= 1 && SKILL_ALLOWED(UdongeSkillUnderSenseBreak, skill_cancel_blocked_2))
+                    if (skill_levels[UdongeLevelUnderSenseBreak] >= 1 && SKILL_ALLOWED(UdongeSkillUnderSenseBreak, skill_cancel_blocked_2))
                         START_SKILL(UdongeSkillUnderSenseBreak, skill_cancel_blocked_2);
-                    if (skill_levels[6] >= 1 && SKILL_ALLOWED(UdongeSkillFieldUltraViolet, skill_cancel_blocked_2))
+                    if (skill_levels[UdongeLevelFieldUltraViolet] >= 1 && SKILL_ALLOWED(UdongeSkillFieldUltraViolet, skill_cancel_blocked_2))
                         START_SKILL(UdongeSkillFieldUltraViolet, skill_cancel_blocked_2);
                     if (SKILL_ALLOWED(UdongeSkillFieldUltraRed, skill_cancel_blocked_2))
                         START_SKILL(UdongeSkillFieldUltraRed, skill_cancel_blocked_2);
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(UdongeSkillMindDropping + SkillStrong, skill_cancel_blocked_0))
+                    if (skill_levels[UdongeLevelMindDropping] >= 1 && SKILL_ALLOWED(UdongeSkillMindDropping + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(UdongeSkillMindDropping + SkillStrong, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(UdongeSkillMindBending + SkillStrong, skill_cancel_blocked_0))
+                    if (skill_levels[UdongeLevelMindBending] >= 1 && SKILL_ALLOWED(UdongeSkillMindBending + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(UdongeSkillMindBending + SkillStrong, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(UdongeSkillMindExplosion + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(UdongeSkillMindExplosion + SkillStrong, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
-                    if (skill_levels[8] >= 1 && SKILL_ALLOWED(UdongeSkillMindDropping, skill_cancel_blocked_0))
+                    if (skill_levels[UdongeLevelMindDropping] >= 1 && SKILL_ALLOWED(UdongeSkillMindDropping, skill_cancel_blocked_0))
                         START_SKILL(UdongeSkillMindDropping, skill_cancel_blocked_0);
-                    if (skill_levels[4] >= 1 && SKILL_ALLOWED(UdongeSkillMindBending, skill_cancel_blocked_0))
+                    if (skill_levels[UdongeLevelMindBending] >= 1 && SKILL_ALLOWED(UdongeSkillMindBending, skill_cancel_blocked_0))
                         START_SKILL(UdongeSkillMindBending, skill_cancel_blocked_0);
                     if (SKILL_ALLOWED(UdongeSkillMindExplosion, skill_cancel_blocked_0))
                         START_SKILL(UdongeSkillMindExplosion, skill_cancel_blocked_0);
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(UdongeSkillRippleVision + SkillStrong, skill_cancel_blocked_1))
+                    if (skill_levels[UdongeLevelRippleVision] >= 1 && SKILL_ALLOWED(UdongeSkillRippleVision + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(UdongeSkillRippleVision + SkillStrong, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(UdongeSkillEyesightCleaning + SkillStrong, skill_cancel_blocked_1))
+                    if (skill_levels[UdongeLevelEyesightCleaning] >= 1 && SKILL_ALLOWED(UdongeSkillEyesightCleaning + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(UdongeSkillEyesightCleaning + SkillStrong, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(UdongeSkillIllusionaryBlast + SkillStrong, skill_cancel_blocked_1))
                         START_SKILL(UdongeSkillIllusionaryBlast + SkillStrong, skill_cancel_blocked_1);
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
-                    if (skill_levels[9] >= 1 && SKILL_ALLOWED(UdongeSkillRippleVision, skill_cancel_blocked_1))
+                    if (skill_levels[UdongeLevelRippleVision] >= 1 && SKILL_ALLOWED(UdongeSkillRippleVision, skill_cancel_blocked_1))
                         START_SKILL(UdongeSkillRippleVision, skill_cancel_blocked_1);
-                    if (skill_levels[5] >= 1 && SKILL_ALLOWED(UdongeSkillEyesightCleaning, skill_cancel_blocked_1))
+                    if (skill_levels[UdongeLevelEyesightCleaning] >= 1 && SKILL_ALLOWED(UdongeSkillEyesightCleaning, skill_cancel_blocked_1))
                         START_SKILL(UdongeSkillEyesightCleaning, skill_cancel_blocked_1);
                     if (SKILL_ALLOWED(UdongeSkillIllusionaryBlast, skill_cancel_blocked_1))
                         START_SKILL(UdongeSkillIllusionaryBlast, skill_cancel_blocked_1);
@@ -136,7 +136,7 @@ void Udonge::dispatch_input()
                     if (skill_levels[11] >= 1 &&
                         SKILL_ALLOWED(FighterSkillSlot4First + 11, skill_cancel_blocked_3))
                         START_SKILL(FighterSkillSlot4First + 11, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(UdongeSkillDisorderEye + SkillStrong, skill_cancel_blocked_3))
+                    if (skill_levels[UdongeLevelDisorderEye] >= 1 && SKILL_ALLOWED(UdongeSkillDisorderEye + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(UdongeSkillDisorderEye + SkillStrong, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(UdongeSkillDisbeliefAspect + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(UdongeSkillDisbeliefAspect + SkillStrong, skill_cancel_blocked_3);
@@ -145,7 +145,7 @@ void Udonge::dispatch_input()
                     if (skill_levels[11] >= 1 &&
                         SKILL_ALLOWED(FighterSkillSlot4First + 10, skill_cancel_blocked_3))
                         START_SKILL(FighterSkillSlot4First + 10, skill_cancel_blocked_3);
-                    if (skill_levels[7] >= 1 && SKILL_ALLOWED(UdongeSkillDisorderEye, skill_cancel_blocked_3))
+                    if (skill_levels[UdongeLevelDisorderEye] >= 1 && SKILL_ALLOWED(UdongeSkillDisorderEye, skill_cancel_blocked_3))
                         START_SKILL(UdongeSkillDisorderEye, skill_cancel_blocked_3);
                     if (SKILL_ALLOWED(UdongeSkillDisbeliefAspect, skill_cancel_blocked_3))
                         START_SKILL(UdongeSkillDisbeliefAspect, skill_cancel_blocked_3);
@@ -161,16 +161,16 @@ void Udonge::dispatch_input()
                 }
             }
             if (spirit >= 200 && PERMITTED) {
-                if ((secondary_command_flags & COMMAND_214_C) && skill_levels[5] >= 1 &&
+                if ((secondary_command_flags & COMMAND_214_C) && skill_levels[UdongeLevelEyesightCleaning] >= 1 &&
                     SKILL_ALLOWED(UdongeSkillEyesightCleaning + SkillAirborneStrong, skill_cancel_blocked_1))
                     START_SKILL(UdongeSkillEyesightCleaning + SkillAirborneStrong, skill_cancel_blocked_1);
-                if ((secondary_command_flags & COMMAND_214_B) && skill_levels[5] >= 1 &&
+                if ((secondary_command_flags & COMMAND_214_B) && skill_levels[UdongeLevelEyesightCleaning] >= 1 &&
                     SKILL_ALLOWED(UdongeSkillEyesightCleaning + SkillAirborne, skill_cancel_blocked_1))
                     START_SKILL(UdongeSkillEyesightCleaning + SkillAirborne, skill_cancel_blocked_1);
-                if ((secondary_command_flags & COMMAND_2N2_C) && skill_levels[7] >= 1 &&
+                if ((secondary_command_flags & COMMAND_2N2_C) && skill_levels[UdongeLevelDisorderEye] >= 1 &&
                     SKILL_ALLOWED(UdongeSkillDisorderEye + SkillAirborneStrong, skill_cancel_blocked_3))
                     START_SKILL(UdongeSkillDisorderEye + SkillAirborneStrong, skill_cancel_blocked_3);
-                if ((secondary_command_flags & COMMAND_2N2_B) && skill_levels[7] >= 1 &&
+                if ((secondary_command_flags & COMMAND_2N2_B) && skill_levels[UdongeLevelDisorderEye] >= 1 &&
                     SKILL_ALLOWED(UdongeSkillDisorderEye + SkillAirborne, skill_cancel_blocked_3))
                     START_SKILL(UdongeSkillDisorderEye + SkillAirborne, skill_cancel_blocked_3);
             }

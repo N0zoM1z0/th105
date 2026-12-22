@@ -525,7 +525,7 @@ void IkuObject::update_action()
             count_recoverable_clash(3);
             if (sequence_time <= 10) {
                 attack_state.remaining_hits = 0;
-                if (owner_character->skill_levels[3] >= 4) sequence_time = 10;
+                if (owner_character->skill_levels[IkuLevelStaticHomingBullet] >= 4) sequence_time = 10;
                 if (sequence_time == 10) {
                     spawn_params[SpawnParamHeading] =
                         -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y,
@@ -533,7 +533,7 @@ void IkuObject::update_action()
                     attack_state.remaining_hits = 1;
                     PACKET(static_homing_bullet_params_3, RANDOM_FLOAT(360), 0, 1);
                     SPAWN(IkuObjectStaticHomingBullet, 1, static_homing_bullet_params_3);
-                    if (owner_character->skill_levels[3] >= 4) {
+                    if (owner_character->skill_levels[IkuLevelStaticHomingBullet] >= 4) {
                         PACKET(static_homing_bullet_params_3, spawn_params[SpawnParamHeading]+20.0, spawn_params[SpawnParamSpeed], 5);
                         SPAWN(IkuObjectStaticHomingBullet, 1, static_homing_bullet_params_3);
                         PACKET(static_homing_bullet_params_3, spawn_params[SpawnParamHeading]-20.0, spawn_params[SpawnParamSpeed], 5);
@@ -771,7 +771,7 @@ void IkuObject::update_action()
                 }
                 rotation_z += 38.0;
                 count_projectile_graze(0);
-                if (attack_state.collision_result != 0 || sequence_time >= (owner_character->skill_levels[5]+6)*10) {
+                if (attack_state.collision_result != 0 || sequence_time >= (owner_character->skill_levels[IkuLevelHagoromoWind]+6)*10) {
                     for (int angle = 0; angle < 360; angle += 60) {
                         PACKET(hagoromo_wind_params, angle+30.0+RANDOM_FLOAT(30), 20, 2);
                         if (hagoromo_wind_params[0] >= 0.0 && hagoromo_wind_params[0] <= 180.0f) {
@@ -994,7 +994,7 @@ void IkuObject::update_action()
                 retire();
                 return;
             }
-            if (sequence_time >= owner_character->skill_levels[6] * 40 + 180 ||
+            if (sequence_time >= owner_character->skill_levels[IkuLevelRyuujinWrath] * 40 + 180 ||
                 (owner_character->input_b == 0 && spawn_params[SpawnParamSpeed] == 0.0) ||
                 (owner_character->input_c == 0 && spawn_params[SpawnParamSpeed] == 1.0)) {
                 PACKET(ryuujin_wrath_params_3, 0, 0, 6);
@@ -1036,10 +1036,10 @@ void IkuObject::update_action()
         case 0:
             if (sequence_time == 12) {
                 turn_heading_toward_related(0, 360, 100);
-                if (owner_character->skill_levels[7] <= 1) {
+                if (owner_character->skill_levels[IkuLevelRyuujinLightning] <= 1) {
                     if (spawn_params[SpawnParamHeading] > 30.0) spawn_params[SpawnParamHeading] = 30;
                     if (spawn_params[SpawnParamHeading] < -30.0) spawn_params[SpawnParamHeading] = -30;
-                } else if (owner_character->skill_levels[7] <= 3) {
+                } else if (owner_character->skill_levels[IkuLevelRyuujinLightning] <= 3) {
                     if (spawn_params[SpawnParamHeading] > 45.0f) spawn_params[SpawnParamHeading] = 45;
                     if (spawn_params[SpawnParamHeading] < -45.0f) spawn_params[SpawnParamHeading] = -45;
                 } else {
@@ -1050,7 +1050,7 @@ void IkuObject::update_action()
                 MOVE();
                 attack_state.remaining_hits = 1;
             }
-            if (sequence_time >= 12 && owner_character->skill_levels[7] >= 4 && velocity_y < 0.0 && position_y <= 0.0) {
+            if (sequence_time >= 12 && owner_character->skill_levels[IkuLevelRyuujinLightning] >= 4 && velocity_y < 0.0 && position_y <= 0.0) {
                 velocity_y = -velocity_y;
                 velocity_x *= 0.5;
             }

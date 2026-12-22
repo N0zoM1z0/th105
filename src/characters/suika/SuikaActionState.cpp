@@ -1599,9 +1599,9 @@ case SuikaSkillYoukiMitsu:
     if(entry(3) || entry(4)){set_action(FighterStand);return;}
     if(sequence_index==1){
         if(count_0>=14 && (!work_flag_0 || count_0>=120)){
-            if(skill_levels[0]<=1){next_sequence_block();return;}
-            if(skill_levels[0]==2 || skill_levels[0]==3){select_sequence(3);return;}
-            if(skill_levels[0]>=4){select_sequence(4);return;}
+            if(skill_levels[SuikaLevelYoukiMitsu]<=1){next_sequence_block();return;}
+            if(skill_levels[SuikaLevelYoukiMitsu]==2 || skill_levels[SuikaLevelYoukiMitsu]==3){select_sequence(3);return;}
+            if(skill_levels[SuikaLevelYoukiMitsu]>=4){select_sequence(4);return;}
         }
         if (count_0 == 30) {
             emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 5 * facing),
@@ -1618,7 +1618,7 @@ case SuikaSkillYoukiMitsu:
             dispatch_character_wave_handle(10);
             publish_battle_layout_scalar(12.0f);
         } else {
-            float p[4] = {0.0f, 8.0f, 0.0f, static_cast<float>(skill_levels[0] * 5.0 + 15.0)};
+            float p[4] = {0.0f, 8.0f, 0.0f, static_cast<float>(skill_levels[SuikaLevelYoukiMitsu] * 5.0 + 15.0)};
             spawn_offset(SuikaObjectYoukiMitsu, 140, 70.0, p, 4);
             emit_effect(CommonEffectSmokeA, static_cast<float>(200 * facing + position_x), position_y, facing, -1);
             consume_spirit(200, 120);
@@ -1638,9 +1638,9 @@ case SuikaSkillYoukiMitsu + SkillStrong:
     if(entry(4)){set_action(FighterStand);return;}
     if(sequence_index==1){
         if(count_0>=14 && (!work_flag_0 || count_0>=120)){
-            if(skill_levels[0]<=1){next_sequence_block();return;}
-            if(skill_levels[0]==2 || skill_levels[0]==3){select_sequence(3);return;}
-            if(skill_levels[0]>=4){select_sequence(4);return;}
+            if(skill_levels[SuikaLevelYoukiMitsu]<=1){next_sequence_block();return;}
+            if(skill_levels[SuikaLevelYoukiMitsu]==2 || skill_levels[SuikaLevelYoukiMitsu]==3){select_sequence(3);return;}
+            if(skill_levels[SuikaLevelYoukiMitsu]>=4){select_sequence(4);return;}
         }
         if (count_0 == 30) {
             emit_effect(CommonEffectShockwave, static_cast<float>(13 * facing + position_x),
@@ -1657,7 +1657,7 @@ case SuikaSkillYoukiMitsu + SkillStrong:
             dispatch_character_wave_handle(10);
             publish_battle_layout_scalar(12.0f);
         } else {
-            float p[4] = {-60.0f, 8.0f, 4.0f, static_cast<float>(skill_levels[0] * 5.0 + 15.0)};
+            float p[4] = {-60.0f, 8.0f, 4.0f, static_cast<float>(skill_levels[SuikaLevelYoukiMitsu] * 5.0 + 15.0)};
             spawn_offset(SuikaObjectYoukiMitsu, 80, 166.0, p, 4);
             emit_effect(CommonEffectSmokeA, static_cast<float>(200 * facing + position_x), position_y, facing, -1);
             consume_spirit(200, 120);
@@ -1879,7 +1879,7 @@ case SuikaSkillJireiSo:
             n = static_cast<float>(n + 1.0);
         } while (n < 6.0f);
         p[2]=3.0f;spawn_offset(SuikaObjectJireiSo,103,0.0,p,3,-1);p[2]=0.0f;
-        float limit=static_cast<float>(skill_levels[5]+5.0);float m=0.0f;double count=limit;
+        float limit=static_cast<float>(skill_levels[SuikaLevelJireiSo]+5.0);float m=0.0f;double count=limit;
         if (0.0 < limit) {
             do {
                 p[0] = static_cast<float>(
@@ -1916,7 +1916,7 @@ case SuikaSkillJireiSo + SkillStrong:
             n = static_cast<float>(n + 1.0);
         } while (n < 6.0f);
         p[2]=3.0f;spawn_offset(SuikaObjectJireiSo,103,0.0,p,3,-1);p[2]=0.0f;
-        float limit=static_cast<float>(skill_levels[5]+7.0);float m=0.0f;double count=limit;
+        float limit=static_cast<float>(skill_levels[SuikaLevelJireiSo]+7.0);float m=0.0f;double count=limit;
         if (0.0 < limit) {
             do {
                 p[0] = static_cast<float>(
@@ -1993,7 +1993,7 @@ case SuikaSkillYoukiSo:
     }
     if(!sequence_index && !frame_timer && frame_index==6){
         charge_card_gauge(50);consume_spirit(200,120);attack_state.collision_result=th105::CollisionHitConfirm;float p[3];p[2]=0.0f;
-        for(int n=0;n<skill_levels[2]+6;++n){
+        for(int n=0;n<skill_levels[SuikaLevelYoukiSo]+6;++n){
             p[0] = static_cast<float>(static_cast<float>(static_cast<float>(static_cast<unsigned>(
                                                              selector_random_roll(50))) *
                                                          static_cast<double>(0.1f)) +
@@ -2015,7 +2015,7 @@ case SuikaSkillYoukiSo + SkillStrong:
     }
     if(!sequence_index && !frame_timer && frame_index==6){
         charge_card_gauge(50);consume_spirit(200,120);attack_state.collision_result=th105::CollisionHitConfirm;float p[3];p[2]=2.0f;
-        for(int n=0;n<skill_levels[2]+6;++n){
+        for(int n=0;n<skill_levels[SuikaLevelYoukiSo]+6;++n){
             p[0] = static_cast<float>(
                 -static_cast<float>(static_cast<unsigned>(selector_random_roll(45))) - 10.0);
             p[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(6)) + 6u);
@@ -2066,7 +2066,7 @@ case SuikaSkillEnmu:
                 velocity_x = static_cast<float>(velocity_x * static_cast<double>(0.3f));
                 velocity_y = 12.0f;
                 acceleration_y = 0.5f;
-                if(skill_levels[6]>=4){
+                if(skill_levels[SuikaLevelEnmu]>=4){
                     float p[3];
                     float n = 0.0f;
                     do {
@@ -2086,7 +2086,7 @@ case SuikaSkillEnmu:
                     } while (n < 6.0f);
                     return;
                 }
-                if(skill_levels[6]<2)return;
+                if(skill_levels[SuikaLevelEnmu]<2)return;
                 float p[3];
                 float n = 0.0f;
                 do {
