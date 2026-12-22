@@ -38,7 +38,7 @@ void CBattleManagerStory::advance_round_resolution()
             fighters[0]->lost_match = 1;
             fighters[1]->set_story_card_banner(0);
             fighters[1]->story_time_remaining_frames = -1;
-            enter_battle_phase(4);
+            enter_battle_phase(BattlePhaseMatchEnd);
             return;
         }
         --fighters[0]->round_marks;
@@ -60,7 +60,7 @@ void CBattleManagerStory::advance_round_resolution()
 
         if (fighters[1]->consume_spell_sequence_entry() != 0) {
             info_manager->bind_opponent_gauge_values();
-            enter_battle_phase(3);
+            enter_battle_phase(BattlePhaseKnockout);
             return;
         }
 
@@ -79,12 +79,12 @@ void CBattleManagerStory::advance_round_resolution()
         }
         fighters[0]->defeat_state = FighterDefeatNone;
         fighters[0]->lost_match = 0;
-        enter_battle_phase(4);
+        enter_battle_phase(BattlePhaseMatchEnd);
         return;
     }
 
     if (spent_round != 0) {
-        enter_battle_phase(3);
+        enter_battle_phase(BattlePhaseKnockout);
     }
 }
 

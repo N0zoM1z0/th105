@@ -1,3 +1,5 @@
+#include "battle/BattleManagerBase.hpp"
+#include "engine/SceneIds.hpp"
 #include "battle/BattleManagerStory.hpp"
 #include "battle/GameMode.hpp"
 #include "audio/IndexedSoundEvents.hpp"
@@ -148,9 +150,9 @@ bool CMenuEnd::update()
 
 complete:
     if (owner != 0)
-        owner->scene_result = 1;
+        owner->scene_result = BattleFrameLeave;
     else
-        g_scene_mode = 2;
+        g_scene_mode = SceneTitle;
     return true;
 }
 

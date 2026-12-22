@@ -44,14 +44,14 @@ int CBattleManagerArcade::run_info_phase_pipeline()
     ArcadeOpponentProgress &progress = arcade_progress;
     if (progress.opponent_swap_pending != 0) {
         if (static_cast<unsigned char>(is_scene_fade_in_progress()) != 0)
-            return 0;
+            return BattleFrameContinue;
         if (get_async_scene_load_request() != 0)
-            return 0;
+            return BattleFrameContinue;
 
         start_next_opponent();
         start_scene_fade_out(0xff000000u, 60);
         progress.opponent_swap_pending = 0;
-        return 0;
+        return BattleFrameContinue;
     }
 
     update_battle_input();
@@ -68,14 +68,14 @@ int CBattleManagerArcade::run_info_phase_pipeline()
             start_scene_fade_in(0xff000000u, 60);
             progress.opponent_swap_pending = 1;
         } else {
-            enter_battle_phase(6);
+            enter_battle_phase(BattlePhaseEndMenu);
         }
     }
 
     run_fighter_action_phase();
     run_fighter_physics_phase();
     finish_frame();
-    return 0;
+    return BattleFrameContinue;
 }
 
 } // namespace th105

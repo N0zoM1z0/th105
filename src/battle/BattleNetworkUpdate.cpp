@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "battle/BattleScenes.hpp"
 #include "battle/BattleManagerBase.hpp"
 #include "input/InputSelection.hpp"
@@ -11,60 +12,60 @@ namespace th105 {
 int CBattleSV::update()
 {
     CNetworkBase *session=get_network_session();
-    if(session->disconnected())return 2;
-    if(!has_menu_above_suspended() && g_scene_renderer->battle_phase!=5) {
+    if(session->disconnected())return SceneTitle;
+    if(!has_menu_above_suspended() && g_scene_renderer->battle_phase!=BattlePhaseResult) {
         local_input->update_player_input_counters_from_raw();
         session->publish_input();
-        if(session->peer_scene()!=3) {
+        if(session->peer_scene()!=SceneSelect) {
             while(session->advance_frame()) {
                 switch(g_scene_renderer->update_frame()) {
-                case 1:
+                case BattleFrameLeave:
                     session->mark_replay_end();
-                    return 8;
+                    return SceneSelectSV;
                 }
             }
             session->flush_replay_values();
         } else {
             if(!session->replay_end)session->replay_end=session->replay_values.size();
-            return 8;
+            return SceneSelectSV;
         }
     } else {
         if(!session->replay_end)session->replay_end=session->replay_values.size();
         switch(g_scene_renderer->update_frame()) {
-        case 1:return 8;
+        case BattleFrameLeave:return SceneSelectSV;
         }
     }
-    return 13;
+    return SceneBattleSV;
 }
 
 int CBattleCL::update()
 {
     CNetworkBase *session=get_network_session();
-    if(session->disconnected())return 2;
-    if(!has_menu_above_suspended() && g_scene_renderer->battle_phase!=5) {
+    if(session->disconnected())return SceneTitle;
+    if(!has_menu_above_suspended() && g_scene_renderer->battle_phase!=BattlePhaseResult) {
         local_input->update_player_input_counters_from_raw();
         session->publish_input();
-        if(session->peer_scene()!=3) {
+        if(session->peer_scene()!=SceneSelect) {
             while(session->advance_frame()) {
                 switch(g_scene_renderer->update_frame()) {
-                case 1:
+                case BattleFrameLeave:
                     session->mark_replay_end();
-                    return 9;
+                    return SceneSelectCL;
                 }
             }
             session->flush_replay_values();
         } else {
             if(!session->replay_end)session->replay_end=session->replay_values.size();
-            return 9;
+            return SceneSelectCL;
         }
     } else {
         if(!session->replay_end)session->replay_end=session->replay_values.size();
         switch(g_scene_renderer->update_frame()) {
-        case 1:
+        case BattleFrameLeave:
             get_combined_menu_input()->reset_counters();
-            return 8;
+            return SceneSelectSV;
         }
     }
-    return 14;
+    return SceneBattleCL;
 }
 }

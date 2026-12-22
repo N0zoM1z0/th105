@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "ui/select/SelectConstructor.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "ui/menu/MenuCursor.hpp"
@@ -15,15 +16,15 @@ void __cdecl rebind_selected_input(int slot,signed char distinct);
 extern "C" int g_scene_mode;
 int CSelect::update()
 {
-    if(has_menu_above_suspended())return g_scene_mode==2?2:3;
+    if(has_menu_above_suspended())return g_scene_mode==SceneTitle?SceneTitle:SceneSelect;
     for(int i=0;i<2;++i) {
         if(inputs[i] && inputs[i]->hold.buttons[2]==1) {
             dispatch_indexed_event(40);
             install_menu_object(new CMenuSelect);
-            return 3;
+            return SceneSelect;
         }
     }
-    if(is_menu_initial_press(1,false,false,false))return 2;
+    if(is_menu_initial_press(1,false,false,false))return SceneTitle;
     if(get_game_mode()!=GAME_MODE_VS_PLAYER) {
         if(character_confirmed[1]==0)inputs[0]=get_selected_input(0);
         else inputs[0]=0;

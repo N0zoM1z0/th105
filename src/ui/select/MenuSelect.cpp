@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "MenuSelect.hpp"
 #include "ui/design/DesignObjects.hpp"
 
@@ -9,7 +10,7 @@ namespace th105 {
 
 CMenuSelect::CMenuSelect()
 {
-    g_scene_mode = 3;
+    g_scene_mode = SceneSelect;
     design.load(menu_select_design_path);
 
     if (g_active_menu_input != 0)
@@ -35,7 +36,7 @@ CMenuSelect::CMenuSelect()
     step = 0;
     guides[0].load(5);
     guides[1].load(11);
-    g_scene_mode = 22;
+    g_scene_mode = SceneNoRequest;
 }
 
 CMenuSelect::~CMenuSelect()

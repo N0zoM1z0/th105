@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "ui/select/SelectConstructor.hpp"
 #include "battle/animation/EffectSprite.hpp"
 #include <stddef.h>
@@ -36,7 +37,7 @@ int CSelect::update_selection()
     switch (selection_page) {
     case SELECT_CHARACTERS: return update_characters();
     case SELECT_STAGE: return update_stage();
-    default: return 3;
+    default: return SceneSelect;
     }
 }
 } // namespace th105

@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "NetworkOwners.hpp"
 #include "network/packets/NetworkAckInfoPacket.hpp"
 
@@ -75,7 +76,7 @@ bool CNetworkClient::export_setup(MatchSetup *destination)
         const bool still_player = watching == 0;
         export_pending = 0;
         if (!still_player)
-            set_peer_scene(5);
+            set_peer_scene(SceneBattle);
         state_lock->leave();
         return true;
     }

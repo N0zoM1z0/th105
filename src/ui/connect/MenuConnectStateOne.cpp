@@ -1,3 +1,5 @@
+#include "battle/GameMode.hpp"
+#include "engine/SceneIds.hpp"
 #include "MenuConnectStateRuntime.hpp"
 
 namespace th105 {
@@ -49,8 +51,8 @@ bool CMenuConnect::update_host()
         guides[4].visible = true;
         if (network->peer_joined != 0) {
             dispatch_indexed_event(0x39);
-            g_scene_mode = 8;
-            g_next_scene_mode = 4;
+            g_scene_mode = SceneSelectSV;
+            g_next_scene_mode = GAME_MODE_NETWORK_SERVER;
             substate = -1;
             return true;
         }

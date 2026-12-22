@@ -47,5 +47,5 @@ void CSceneManager::initialize()
     g_bgm_service.initialize();
     g_wave_service_lifetime.initialize();
     initialize_scene_resources();
-    start_async_engine_scene_load(1);
+    start_async_engine_scene_load(SceneLoadEventSounds);
 }

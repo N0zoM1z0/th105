@@ -15,6 +15,25 @@ struct LocalAabb;
 struct ShapeWords;
 struct WorldAabb;
 
+// enter_battle_phase arguments and the pipeline each one selects.
+enum BattlePhase {
+    BattlePhaseEntrance = 0,  // the fighters enter; the BGM or scenario starts
+    BattlePhaseRoundIntro = 1,  // waits for the HUD's round-start request
+    BattlePhaseFight = 2,
+    BattlePhaseKnockout = 3,  // the round or story card is over
+    BattlePhaseMatchEnd = 4,
+    BattlePhaseResult = 5,  // win quote or story epilogue lines
+    BattlePhaseEndMenu = 6,
+};
+
+// What update_frame returns to the battle scene.
+enum BattleFrameResult {
+    BattleFrameContinue = 0,
+    BattleFrameLeave = 1,  // back to character or scenario select
+    BattleFrameQuit = 2,  // back to the title
+    BattleFrameEnding = 3,  // the story is complete
+};
+
 // The 17-slot base vtable at 0x006C3624 owns the collision lists. Normal,
 // Arcade and Story keep the prefix and override different phase slots.
 // RTTI places the empty Environment base at +4.
@@ -160,10 +179,9 @@ struct CBattleManagerBase : ::Environment {
     // Both totals accumulate as ints and narrow to signed shorts on apply.
     int collision_healing_by_side[2];
     int collision_card_drain_by_side[2];
-    // What update_frame returns while a menu is up: 0 keep playing, else
-    // the scene's exit code.
+    // What update_frame returns while a menu is up (a BattleFrameResult).
     int scene_result;
-    // Selects the pipeline update_frame runs this frame (0..6).
+    // Selects the pipeline update_frame runs this frame (a BattlePhase).
     int battle_phase;
 };
 

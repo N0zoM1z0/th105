@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "NetworkOwners.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"
 #include "input/InputSelection.hpp"
@@ -20,7 +21,7 @@ void CNetworkClient::consume_ack_info(const CDPP_ACK_INFO *packet)
     ScopedClientStateLock scope(&setup_lock);
     if (watching == 1) {
         if (match_serial != packet->match_serial) {
-            set_peer_scene(3);
+            set_peer_scene(SceneSelect);
             match_serial = packet->match_serial;
             replay_frames_received = 0;
             replay_end = 0;

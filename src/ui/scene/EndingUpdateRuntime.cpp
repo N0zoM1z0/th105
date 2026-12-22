@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "Ending.hpp"
 #include "ui/menu/MenuContinueEnd.hpp"
 #include "audio/BgmTransition.hpp"
@@ -15,7 +16,7 @@ int Ending::update()
         cluster.ending_alpha += 15;
 
     if (has_menu_above_suspended())
-        return g_scene_mode == 22 ? 20 : 2;
+        return g_scene_mode == SceneNoRequest ? SceneEnding : SceneTitle;
 
     if (cluster.ending_script_active) {
         if (!g_battle_phase_block->run_scenario_step())
@@ -40,7 +41,7 @@ int Ending::update()
             install_menu_object(new CMenuEnd(0));
         }
     }
-    return 20;
+    return SceneEnding;
 }
 
 } // namespace th105

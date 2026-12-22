@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "ui/select/SelectConstructor.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "ui/menu/MenuCursor.hpp"
@@ -31,7 +32,7 @@ static void bind_cursor(MenuCursorState *cursor,CInputManager *input,int count,b
 void CSelect::on_scene_enter(int previous_scene)
 {
     setup=get_match_setup();
-    if(previous_scene!=2)play_bgm(title_bgm_path);
+    if(previous_scene!=SceneTitle)play_bgm(title_bgm_path);
     show_character_panel[0]=1;
     show_character_panel[1]=(get_game_mode()!=GAME_MODE_STORY && get_game_mode()!=GAME_MODE_ARCADE) ? 1 : 0;
     SelectCursor2D *cursors=character_cursors;

@@ -68,7 +68,7 @@ void CBattleManagerStory::prepare_match_roster()
     fighters[0]->attack_state.health = fighters[0]->attack_state.max_health;
     info_manager->bind_story_opponent();
     g_battle_phase_block->load_next_story_page();
-    enter_battle_phase(0);
+    enter_battle_phase(BattlePhaseEntrance);
 }
 
 void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
@@ -127,7 +127,7 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
             arcade_bgm_path_format,
             setup->bgm_id);
         play_bgm(path);
-        enter_battle_phase(1);
+        enter_battle_phase(BattlePhaseRoundIntro);
     }
 
     g_card_reward_rolls = 0;

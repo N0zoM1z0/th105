@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "battle/GameMode.hpp"
 #include "input/InputSelection.hpp"
 #include "input/MenuInputRuntime.hpp"
@@ -20,7 +21,7 @@ static __forceinline void enter_network_select(Scene &scene, int previous_scene)
 {
     CNetworkBase *session=get_network_session();
     SelectEventWait event;
-    while(!session->enter_scene(3)) {
+    while(!session->enter_scene(SceneSelect)) {
         if(session->disconnected())break;
         event.wait();
     }
@@ -43,25 +44,25 @@ int CSelectSV::update()
 {
     CNetworkBase *session=get_network_session();
     if(session->disconnected() || is_menu_initial_press(1,false,false,false))
-        return 2;
+        return SceneTitle;
     if(pending) {
         if(session->finish_session()) {
             session->send_request_info();
-            if(session->export_setup(setup))return 10;
+            if(session->export_setup(setup))return SceneLoadingSV;
         }
     } else {
         session->publish_input();
         while(session->advance_frame()) {
             inputs[0]->update_player_input_counters_from_raw();
             inputs[1]->update_player_input_counters_from_raw();
-            if(update_selection()==6) {
+            if(update_selection()==SceneLoading) {
                 session->import_setup(setup);
                 pending=1;
                 break;
             }
         }
     }
-    return 8;
+    return SceneSelectSV;
 }
 
 int CSelectCL::update()
@@ -69,7 +70,7 @@ int CSelectCL::update()
     CNetworkBase *session=get_network_session();
     if(get_game_mode()!=GAME_MODE_NETWORK_CLIENT ||
        is_menu_initial_press(1,false,false,false) || session->disconnected())
-        return 2;
+        return SceneTitle;
     if(g_direct_input_backend.is_raw_key_down(0x2a) ||
        g_direct_input_backend.is_raw_key_down(0x36)) {
         for(int i=0;i<9;++i) {
@@ -80,21 +81,21 @@ int CSelectCL::update()
     if(pending) {
         if(session->finish_session()) {
             session->send_request_info();
-            if(session->export_setup(setup))return 11;
+            if(session->export_setup(setup))return SceneLoadingCL;
         }
     } else {
         session->publish_input();
         while(session->advance_frame()) {
             inputs[0]->update_player_input_counters_from_raw();
             inputs[1]->update_player_input_counters_from_raw();
-            if(update_selection()==6) {
+            if(update_selection()==SceneLoading) {
                 session->import_setup(setup);
                 pending=1;
                 break;
             }
         }
     }
-    return 9;
+    return SceneSelectCL;
 }
 
 }

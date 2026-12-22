@@ -1,4 +1,6 @@
 // JP1.06a connect-menu middle states, exact.
+#include "battle/GameMode.hpp"
+#include "engine/SceneIds.hpp"
 #include "ui/connect/MenuConnectStateRuntime.hpp"
 namespace th105 {
 extern "C" const char connect_play_prompt[],connect_connecting_message[],connect_watch_instead_prompt[],
@@ -45,7 +47,7 @@ bool CMenuConnect::update_join()
    break;
   case 6:substate=10;show_profile_result(connect_failed_message);break;
   case 0:
-   dispatch_indexed_event(0x28);g_scene_mode=9;g_next_scene_mode=5;
+   dispatch_indexed_event(0x28);g_scene_mode=SceneSelectCL;g_next_scene_mode=GAME_MODE_NETWORK_CLIENT;
    remember_endpoint();substate=-1;return true;
   default:break;
   }
@@ -80,7 +82,7 @@ bool CMenuConnect::update_join()
    break;
   case 6:substate=10;show_profile_result(connect_failed_message);break;
   case 0:
-   dispatch_indexed_event(0x28);g_scene_mode=12;g_next_scene_mode=6;
+   dispatch_indexed_event(0x28);g_scene_mode=SceneLoadingWatch;g_next_scene_mode=GAME_MODE_NETWORK_WATCH;
    remember_endpoint();substate=-1;return true;
   default:break;
   }

@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "Menu.hpp"
 #include "ui/connect/MenuConnect.hpp"
 #include "ui/design/DesignObjects.hpp"
@@ -21,7 +22,7 @@ void CMenuConnect::on_resume()
 {
     state=0;
     g_profile_message_main->enabled=false;
-    g_scene_mode=22;
+    g_scene_mode=SceneNoRequest;
 }
 
 bool CMenuConnect::update()

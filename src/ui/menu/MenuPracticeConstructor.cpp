@@ -1,4 +1,5 @@
 // JP1.06a practice menu construction; ordinary ownership and temporary result.
+#include "engine/SceneIds.hpp"
 #include "ui/menu/MenuPractice.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "input/InputManager.hpp"
@@ -35,6 +36,6 @@ CMenuPractice::CMenuPractice(CBattleManagerBase *owner) : texture(0)
     guide.visible = true;
     unread_constructor_flag = 0;
     configure_subcursor(ResumeRow);
-    g_scene_mode = 22;
+    g_scene_mode = SceneNoRequest;
 }
 }

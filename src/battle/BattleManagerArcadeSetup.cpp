@@ -1,3 +1,4 @@
+#include "ui/scene/SceneTransitionState.hpp"
 #include "battle/BattleManagerArcade.hpp"
 #include "battle/CardRewards.hpp"
 #include "battle/GameMode.hpp"
@@ -74,7 +75,7 @@ void CBattleManagerArcade::preload_next_opponent()
 
     get_player_slot_record(1)->load_default_deck(
         &setup->sides[1].deck, character);
-    start_async_engine_scene_load(4);
+    start_async_engine_scene_load(SceneLoadStoryOpponent);
 }
 
 void CBattleManagerArcade::prepare_battle_setup(MatchSetup *setup)

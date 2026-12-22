@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "SceneManager.hpp"
 #include "battle/BattleScenes.hpp"
 #include "ui/scene/TitleScene.hpp"
@@ -13,22 +14,22 @@ IScene *CSceneManager::create_scene(int scene)
 {
     using namespace th105;
     switch (scene) {
-    case 0: return new CLogo;
-    case 1: return new Opening;
-    case 6: return new CLoading;
-    case 2: return new CTitle;
-    case 3: return new CSelect;
-    case 16: return new CSelectScenario;
-    case 5: return new CBattle;
-    case 20: return new Ending;
-    case 8: return new CSelectSV;
-    case 10: return new CLoadingSV;
-    case 13: return new CBattleSV;
-    case 9: return new CSelectCL;
-    case 11: return new CLoadingCL;
-    case 14: return new CBattleCL;
-    case 12: return new CLoadingWatch;
-    case 15: return new CBattleWatch;
+    case SceneLogo: return new CLogo;
+    case SceneOpening: return new Opening;
+    case SceneLoading: return new CLoading;
+    case SceneTitle: return new CTitle;
+    case SceneSelect: return new CSelect;
+    case SceneSelectScenario: return new CSelectScenario;
+    case SceneBattle: return new CBattle;
+    case SceneEnding: return new Ending;
+    case SceneSelectSV: return new CSelectSV;
+    case SceneLoadingSV: return new CLoadingSV;
+    case SceneBattleSV: return new CBattleSV;
+    case SceneSelectCL: return new CSelectCL;
+    case SceneLoadingCL: return new CLoadingCL;
+    case SceneBattleCL: return new CBattleCL;
+    case SceneLoadingWatch: return new CLoadingWatch;
+    case SceneBattleWatch: return new CBattleWatch;
     default: return 0;
     }
 }

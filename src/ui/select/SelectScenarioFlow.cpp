@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "SelectScenario.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
@@ -54,23 +55,23 @@ extern MatchSetup *get_match_setup();
 int CSelectScenario::update()
 {
     if (has_menu_above_suspended())
-        return g_scene_mode == 2 ? 2 : 16;
+        return g_scene_mode == SceneTitle ? SceneTitle : SceneSelectScenario;
 
     if (scenario_input != 0 && scenario_input->hold.buttons[2] == 1) {
         dispatch_indexed_event(0x28);
         install_menu_object(new CMenuSelect);
-        return 16;
+        return SceneSelectScenario;
     }
 
     if (is_menu_initial_press(1, 0, 0, 0))
-        return 2;
+        return SceneTitle;
     return update_selection();
 }
 
 void CSelectScenario::on_scene_enter(int previous_scene)
 {
     match_setup = get_match_setup();
-    if (previous_scene != 2)
+    if (previous_scene != SceneTitle)
         play_bgm(title_bgm_path);
 
     CInputManager *player_input =
@@ -137,12 +138,12 @@ int CSelectScenario::update_selection()
         dispatch_indexed_event(0x28);
         prepare_scenario_match(0);
         fade_bgm(1000, 0);
-        return 6;
+        return SceneLoading;
     } else if (scenario_input->hold.buttons[1] == one) {
         dispatch_indexed_event(0x29);
-        return 2;
+        return SceneTitle;
     }
-    return 16;
+    return SceneSelectScenario;
 }
 
 } // namespace th105

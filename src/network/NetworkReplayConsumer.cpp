@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "NetworkOwners.hpp"
 #include "network/packets/NetworkReplayPacket.hpp"
 #include "input/ReplayStorage.hpp"
@@ -9,7 +10,7 @@ namespace th105 {
 void CNetworkClient::consume_replay(CDPP_REPLAY *packet)
 {
  if(packet->match_serial!=match_serial) {
-  set_peer_scene(3);
+  set_peer_scene(SceneSelect);
   return;
  }
  unsigned count=packet->frame_count-replay_frames_received;

@@ -14,7 +14,7 @@ void CBattleManagerArcade::enter_battle_phase(int phase)
     battle_phase = phase;
 
     switch (phase) {
-    case 4:
+    case BattlePhaseMatchEnd:
         g_info_manager->publish_transition_effect(17);
         if (fighters[1]->lost_match != 0) {
             preload_next_opponent();
@@ -24,7 +24,7 @@ void CBattleManagerArcade::enter_battle_phase(int phase)
                 g_card_reward_rolls += 2;
         }
         break;
-    case 6:
+    case BattlePhaseEndMenu:
         install_menu_object(new CMenuEnd(this));
         break;
     default:

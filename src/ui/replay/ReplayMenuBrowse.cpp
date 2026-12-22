@@ -1,4 +1,5 @@
 // JP1.06a 0x446860: replay browse policy.
+#include "engine/SceneIds.hpp"
 #include "ui/replay/ReplayMenu.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
@@ -29,7 +30,7 @@ bool CMenuReplay::update_browse_state()
             const char *directory=replay_list.current_directory()->c_str();
             char path[260];
             wsprintfA(path,"%s/%s",directory,name);
-            if(get_player2_input()->load(path)) g_scene_mode=6;
+            if(get_player2_input()->load(path)) g_scene_mode=SceneLoading;
         }
         return 1;
     } else if(input->buttons[1]==1) {

@@ -24,9 +24,9 @@ bool CMenuPractice::update()
         dispatch_indexed_event(40);
         int row = cursors[RowCursor].selection;
         if (row == ExitToSelectRow)
-            battle->scene_result = 1;
+            battle->scene_result = BattleFrameLeave;
         else if (row == ExitToTitleRow)
-            battle->scene_result = 2;
+            battle->scene_result = BattleFrameQuit;
         else
             return false;
     } else if (input->buttons[1] == 1 || is_menu_initial_press(1, 0, 0, 0)) {

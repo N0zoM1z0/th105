@@ -8301,3 +8301,20 @@ The same pass found that the input policies' `UP` macro tests
 
 Unnamed follow-up actions, reactions 72-149 and a few object ids stay numeric:
 no table or caller says what they are.
+
+### Scene ids, battle phases and frame results — 2026-12-22
+
+`CSceneManager::create_scene` defines the scene numbering
+([SceneIds.hpp](../src/engine/SceneIds.hpp)); scene `update`, the enter and exit
+hooks, the network peer scene and the menu request in `g_scene_mode` all use it.
+No class is built for 4 or 7, although the title's enter hook lists 4.
+`g_next_scene_mode` holds a `GameMode`, not a second scene id. In the replay
+branch `CBattleCL::update` returns `SceneSelectSV`, the server's select scene;
+the source keeps that.
+
+`enter_battle_phase` takes a `BattlePhase`, and `update_frame` returns a
+`BattleFrameResult`: continue, leave for select, quit to the title or ending.
+`g_async_scene_load_request` names the loader thread's five jobs, and
+`MatchSetup::Side::character_key` follows the factory's roster order
+([CharacterIds.hpp](../src/characters/CharacterIds.hpp)).
+

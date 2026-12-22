@@ -42,7 +42,7 @@ void __cdecl prepare_title_match_mode(int mode, int option)
         g_network_session->replay_storage = &g_replay_storage;
         break;
     }
-    start_async_engine_scene_load(2);
+    start_async_engine_scene_load(SceneLoadModeResources);
 }
 
 } // namespace th105

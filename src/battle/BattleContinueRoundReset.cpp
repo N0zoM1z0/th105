@@ -38,7 +38,7 @@ void CBattleManagerStory::continue_battle()
     fighters[0]->round_marks = 3;
     if (g_battle_phase_block->select_script_label(std::string("Continue")))
         while (g_battle_phase_block->run_scenario_step()) {}
-    enter_battle_phase(1);
+    enter_battle_phase(BattlePhaseRoundIntro);
 }
 
 } // namespace th105

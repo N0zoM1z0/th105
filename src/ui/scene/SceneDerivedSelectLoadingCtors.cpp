@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "ui/select/SelectNetworkScenes.hpp"
 #include "ui/scene/LoadingScene.hpp"
 
@@ -12,17 +13,17 @@ CLoadingCL::CLoadingCL() {}
 int CLoadingSV::update()
 {
     switch (CLoading::update()) {
-    case 5: return 13;
-    case 6: return 10;
-    default: return 13;
+    case th105::SceneBattle: return th105::SceneBattleSV;
+    case th105::SceneLoading: return th105::SceneLoadingSV;
+    default: return th105::SceneBattleSV;
     }
 }
 
 int CLoadingCL::update()
 {
     switch (CLoading::update()) {
-    case 5: return 14;
-    case 6: return 11;
-    default: return 14;
+    case th105::SceneBattle: return th105::SceneBattleCL;
+    case th105::SceneLoading: return th105::SceneLoadingCL;
+    default: return th105::SceneBattleCL;
     }
 }

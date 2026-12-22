@@ -1,3 +1,5 @@
+#include "ui/scene/SceneTransitionState.hpp"
+#include "engine/SceneIds.hpp"
 #include "LoadingScene.hpp"
 #include "SceneTransitionState.hpp"
 #include "Title.hpp"
@@ -13,7 +15,7 @@ CLoading::CLoading()
 {
     texture.value = g_title_resource_manager.load_texture("data/scene/logo/0002.bmp", 0, 0);
     sprite.set_texture(texture, 0, 0, 128, 32);
-    start_async_engine_scene_load(3);
+    start_async_engine_scene_load(SceneLoadMatch);
 }
 
 CLoading::~CLoading()
@@ -24,7 +26,8 @@ CLoading::~CLoading()
 int CLoading::update()
 {
     ++frame;
-    return (get_async_scene_load_request() != 0) + 5;
+    // SceneLoading while the load runs, SceneBattle once it is done.
+    return (get_async_scene_load_request() != 0) + SceneBattle;
 }
 
 bool CLoading::render()

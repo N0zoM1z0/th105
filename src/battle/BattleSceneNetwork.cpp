@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "BattleScenes.hpp"
 #include "network/NetworkOwners.hpp"
 #include "input/ReplayStorage.hpp"
@@ -40,16 +41,16 @@ static unsigned watch_buffered_control_count()
 int CBattle::update()
 {
     switch (g_scene_renderer->update_frame()) {
-    case 1:
+    case BattleFrameLeave:
         if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK)
-            return 2;
-        return get_game_mode() != GAME_MODE_STORY ? 3 : 16;
-    case 2:
-        return 2;
-    case 3:
-        return 20;
+            return SceneTitle;
+        return get_game_mode() != GAME_MODE_STORY ? SceneSelect : SceneSelectScenario;
+    case BattleFrameQuit:
+        return SceneTitle;
+    case BattleFrameEnding:
+        return SceneEnding;
     default:
-        return 5;
+        return SceneBattle;
     }
 }
 
@@ -63,7 +64,7 @@ void CBattleSV::on_scene_enter(int)
 {
     CNetworkBase *session = get_network_session();
     SceneEventWait event;
-    while (!session->enter_scene(5)) {
+    while (!session->enter_scene(SceneBattle)) {
         if (session->disconnected())
             break;
         event.wait();
@@ -75,7 +76,7 @@ void CBattleCL::on_scene_enter(int)
 {
     CNetworkBase *session = get_network_session();
     SceneEventWait event;
-    while (!session->enter_scene(5)) {
+    while (!session->enter_scene(SceneBattle)) {
         if (session->disconnected())
             break;
         event.wait();
@@ -105,23 +106,23 @@ int CBattleWatch::update()
     if (session->disconnected() ||
         is_menu_initial_press(1, false, false, false) ||
         get_combined_menu_hold_counters()->buttons[1] == 1)
-        return 2;
+        return SceneTitle;
 
     session->pump_replay_request();
-    if (session->peer_scene() != 3) {
+    if (session->peer_scene() != SceneSelect) {
         while (session->advance_frame()) {
             int phase = g_scene_renderer->update_frame();
-            if (phase > 0 && phase <= 2)
-                return 12;
-            if (g_scene_renderer->battle_phase == 5) {
+            if (phase > BattleFrameContinue && phase <= BattleFrameQuit)
+                return SceneLoadingWatch;
+            if (g_scene_renderer->battle_phase == BattlePhaseResult) {
                 session->save_replay_if_enabled();
-                return 12;
+                return SceneLoadingWatch;
             }
         }
-        return 15;
+        return SceneBattleWatch;
     }
     session->save_replay_if_enabled();
-    return 12;
+    return SceneLoadingWatch;
 }
 
 } // namespace th105

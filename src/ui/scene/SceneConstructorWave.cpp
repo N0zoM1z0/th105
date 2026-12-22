@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "engine/SceneBase.hpp"
 #include "ui/scene/Fade.hpp"
 #include "ui/scene/Opening.hpp"
@@ -39,7 +40,7 @@ CLoadingWatch::CLoadingWatch()
     texture.value = g_title_resource_manager.load_texture("data/scene/logo/0002.bmp", 0, 0);
     sprite.set_texture(texture, 0, 0, 128, 32);
     load_started = 0;
-    get_network_session()->set_peer_scene(3);
+    get_network_session()->set_peer_scene(SceneSelect);
 }
 
 typedef char DesignTextureHandle_size[sizeof(DesignTextureHandle) == 4 ? 1 : -1];
@@ -59,8 +60,8 @@ Opening::Opening()
 int Opening::update()
 {
     if (cluster.advance_timeline()) {
-        return (th105::get_combined_menu_hold_counters()->buttons[0] - 1) ? 1 : 2;
+        return (th105::get_combined_menu_hold_counters()->buttons[0] - 1) ? th105::SceneOpening : th105::SceneTitle;
     }
     fade->tint_rgb = 0xFFFFFF;
-    return 2;
+    return th105::SceneTitle;
 }

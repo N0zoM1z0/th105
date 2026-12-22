@@ -1,3 +1,4 @@
+#include "ui/scene/SceneTransitionState.hpp"
 #include <string>
 #include "battle/info/InfoManager.hpp"
 #include "battle/BattlePhaseBlock.hpp"
@@ -21,24 +22,24 @@ void CBattleManagerStory::enter_battle_phase(int phase)
 {
     battle_phase = phase;
     switch (phase) {
-    case 0:
+    case BattlePhaseEntrance:
         damage_rank_delta = 0;
         time_rank_delta = 0;
         spell_rank_delta = 0;
         player_defeated_in_segment = 0;
         fighters[0]->attack_state.round_damage = 0;
         break;
-    case 1:
+    case BattlePhaseRoundIntro:
         reset_fighter_round_counters(fighters[0]);
         reset_fighter_round_counters(fighters[1]);
         info_manager->publish_transition_effect(InfoEffectObject::StoryRoundIntro);
         info_manager->show_bgm_banner(480.0f);
         break;
-    case 2:
+    case BattlePhaseFight:
         fighters[0]->phase_ready = 0;
         fighters[1]->phase_ready = 0;
         break;
-    case 3:
+    case BattlePhaseKnockout:
         fighters[0]->phase_ready = fighters[0]->defeat_state == FighterDefeatNone;
         fighters[1]->phase_ready = fighters[1]->defeat_state == FighterDefeatNone;
         round_transition_code = StoryRoundTransitionFullRate;
@@ -59,18 +60,18 @@ void CBattleManagerStory::enter_battle_phase(int phase)
             info_manager->publish_transition_effect(22);
         }
         break;
-    case 4:
+    case BattlePhaseMatchEnd:
         if (fighters[0]->lost_match == 0 &&
             g_battle_phase_block != 0 &&
             g_battle_phase_block->page_index < g_battle_phase_block->page_count) {
-            start_async_engine_scene_load(4);
+            start_async_engine_scene_load(SceneLoadStoryOpponent);
         }
         info_manager->publish_transition_effect(17);
         break;
-    case 5:
+    case BattlePhaseResult:
         if (fighters[0]->lost_match != 0) {
             if (g_battle_stage == 6) {
-                enter_battle_phase(6);
+                enter_battle_phase(BattlePhaseEndMenu);
                 break;
             }
             g_battle_phase_block->select_script_label(std::string("Lose"));
@@ -78,7 +79,7 @@ void CBattleManagerStory::enter_battle_phase(int phase)
             g_battle_phase_block->select_script_label(std::string("Win"));
         }
         break;
-    case 6:
+    case BattlePhaseEndMenu:
         if (remaining_continues > 0) {
             install_menu_object(new CMenuContinue(this));
         } else {

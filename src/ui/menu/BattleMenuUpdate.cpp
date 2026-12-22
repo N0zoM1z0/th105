@@ -48,9 +48,9 @@ bool CMenuBattle::update()
                     if (get_game_config()->auto_save_replay) {
                         save_recorded_replay();
                         if (menu_entries[entry_cursor.selection] == EXIT_TO_SELECT)
-                            battle->scene_result = 1;
+                            battle->scene_result = BattleFrameLeave;
                         else
-                            battle->scene_result = 2;
+                            battle->scene_result = BattleFrameQuit;
                         return true;
                     } else {
                         pause_state = static_cast<signed char>(menu_entries[entry_cursor.selection]) *
@@ -63,9 +63,9 @@ bool CMenuBattle::update()
                     }
                 }
                 if (menu_entries[entry_cursor.selection] == EXIT_TO_SELECT)
-                    battle->scene_result = 1;
+                    battle->scene_result = BattleFrameLeave;
                 else
-                    battle->scene_result = 2;
+                    battle->scene_result = BattleFrameQuit;
                 return true;
             }
         } else if (input->buttons[1] == 1 || is_menu_initial_press(1, false, false, false)) {
@@ -83,9 +83,9 @@ bool CMenuBattle::update()
             return true;
         case MESSAGE_SECOND_CHOICE:
             if (pause_state == ASK_SAVE_BEFORE_SELECT)
-                battle->scene_result = 1;
+                battle->scene_result = BattleFrameLeave;
             else
-                battle->scene_result = 2;
+                battle->scene_result = BattleFrameQuit;
             // Declining requests the transition, then clears the prompt state.
         case MESSAGE_CANCELLED:
             pause_state = SELECT_ENTRY;
@@ -96,9 +96,9 @@ bool CMenuBattle::update()
     case SAVED_BEFORE_TITLE:
         if (update_profile_confirmation()) {
             if (pause_state == SAVED_BEFORE_SELECT)
-                battle->scene_result = 1;
+                battle->scene_result = BattleFrameLeave;
             else
-                battle->scene_result = 2;
+                battle->scene_result = BattleFrameQuit;
             return true;
         }
         break;

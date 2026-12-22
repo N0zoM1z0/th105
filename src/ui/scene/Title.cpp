@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "TitleScene.hpp"
 #include "ui/select/UiMenuStackControl.hpp"
 #include "LoadingWatch.hpp"
@@ -43,13 +44,14 @@ void CTitle::advance_menu_item_wave()
 
 void CTitle::on_scene_enter(int previous_scene)
 {
-    if (previous_scene != 4 &&
-        previous_scene != 3 &&
-        previous_scene != 16 &&
-        previous_scene != 12 &&
-        previous_scene != 1 &&
-        previous_scene != 8 &&
-        previous_scene != 9)
+    if (// 4 has no scene in the factory.
+        previous_scene != 4 &&
+        previous_scene != SceneSelect &&
+        previous_scene != SceneSelectScenario &&
+        previous_scene != SceneLoadingWatch &&
+        previous_scene != SceneOpening &&
+        previous_scene != SceneSelectSV &&
+        previous_scene != SceneSelectCL)
         play_bgm(title_bgm_path);
 
     clear_network_session();
@@ -64,7 +66,7 @@ void CTitle::on_scene_exit(int)
 
 void CLoadingWatch::on_scene_enter(int previous_scene)
 {
-    if (previous_scene != 2)
+    if (previous_scene != SceneTitle)
         play_bgm(title_bgm_path);
 }
 

@@ -44,10 +44,10 @@ void CBattleManagerStory::update_battle_input()
         get_player2_input()->collect_control_words();
     }
 
-    if (battle_phase == 2 || battle_phase == 3) {
+    if (battle_phase == BattlePhaseFight || battle_phase == BattlePhaseKnockout) {
         return;
     }
-    if (battle_phase != 1) {
+    if (battle_phase != BattlePhaseRoundIntro) {
         clear_fighter_attack_input(
             this);
         return;

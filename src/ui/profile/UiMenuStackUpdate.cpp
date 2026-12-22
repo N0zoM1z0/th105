@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "ui/select/UiMenuStackControl.hpp"
 #include "ui/menu/Menu.hpp"
 #include "input/MenuInputRuntime.hpp"
@@ -19,7 +20,7 @@ void __cdecl update_ui_menu_stack()
                 pop_profile_ui_menu();
                 g_ui_menu_close_pending = 0;
             }
-        } else if (g_ui_suspended_menu_count < g_ui_menu_stack.size() && g_scene_mode == 22) {
+        } else if (g_ui_suspended_menu_count < g_ui_menu_stack.size() && g_scene_mode == SceneNoRequest) {
             if (!g_ui_menu_stack.back()->update())
                 g_ui_menu_close_pending = 1;
         }

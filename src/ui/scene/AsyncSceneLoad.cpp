@@ -55,29 +55,29 @@ unsigned long __stdcall async_scene_load_worker(void *)
 {
     if (CoInitialize(0) >= 0) {
         switch (g_async_scene_load_request) {
-        case 1:
+        case SceneLoadEventSounds:
             g_async_scene_thread.set_priority(0);
             load_indexed_event_wave_resources();
             break;
-        case 2:
+        case SceneLoadModeResources:
             g_async_scene_thread.set_priority(0);
             prepare_scene_resources_by_mode();
             break;
-        case 3:
+        case SceneLoadMatch:
             g_async_scene_thread.set_priority(0);
             apply_story_match_setup(&g_match_setup);
             break;
-        case 4:
+        case SceneLoadStoryOpponent:
             g_async_scene_thread.set_priority(0);
             initialize_story_slot_two();
             break;
-        case 5:
+        case SceneLoadBattleRelease:
             g_async_scene_thread.set_priority(-15);
             reset_story_loading_runtime();
             break;
         }
         CoUninitialize();
-        g_async_scene_load_request = 0;
+        g_async_scene_load_request = SceneLoadNone;
     }
     return 0;
 }

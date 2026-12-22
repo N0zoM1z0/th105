@@ -1,3 +1,5 @@
+#include "characters/CharacterIds.hpp"
+#include "engine/SceneIds.hpp"
 #include "ui/select/SelectConstructor.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
@@ -30,7 +32,7 @@ int CSelect::update_stage()
             stage_row_offset = static_cast<float>(stage_row_offset - 1.0);
             stage_scroll_start_offset = stage_row_offset;
         }
-        return 3;
+        return SceneSelect;
     }
     if (stage_input.hold.buttons[0] == 1) {
         if (stage_cursor.selection != RANDOM_STAGE_ROW)
@@ -61,7 +63,8 @@ int CSelect::update_stage()
             if (alternate_bgm_ids[index] >= 0 && selector_random_roll(2))
                 setup->bgm_id = static_cast<signed char>(alternate_bgm_ids[index]);
         }
-        if (setup->sides[0].character_key == 6 || setup->sides[1].character_key == 6) {
+        if (setup->sides[0].character_key == CharacterRemilia ||
+            setup->sides[1].character_key == CharacterRemilia) {
             if (setup->stage != 14 && setup->stage != 16) {
                 if (selector_random_roll(2))
                     setup->stage = 14;
@@ -72,7 +75,7 @@ int CSelect::update_stage()
         dispatch_indexed_event(40);
         prepare_match_runtime_by_mode(0);
         fade_bgm(1000, 0);
-        return 6;
+        return SceneLoading;
     }
     if (stage_input.hold.buttons[1] == 1) {
         dispatch_indexed_event(41);
@@ -80,6 +83,6 @@ int CSelect::update_stage()
         character_confirmed[1] = 0;
         character_confirmed[0] = 0;
     }
-    return 3;
+    return SceneSelect;
 }
 } // namespace th105

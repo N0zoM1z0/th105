@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "MenuSelect.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
@@ -76,7 +77,7 @@ bool CMenuSelect::update_primary_selection()
             break;
         }
         case 6:
-            g_scene_mode = 2;
+            g_scene_mode = SceneTitle;
             break;
         case 7:
             return false;

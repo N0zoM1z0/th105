@@ -8,18 +8,18 @@ void CBattleManagerArcade::advance_round_resolution()
             fighters[1]->round_marks = 1;
             fighters[0]->round_marks = 1;
             round_intro_index = 2;
-            enter_battle_phase(3);
+            enter_battle_phase(BattlePhaseKnockout);
             return;
         }
         ++fighters[1]->round_marks;
         if (fighters[1]->round_marks == 2) {
             fighters[0]->lost_match = 1;
             round_intro_index = 2;
-            enter_battle_phase(4);
+            enter_battle_phase(BattlePhaseMatchEnd);
             return;
         }
         ++round_intro_index;
-        enter_battle_phase(3);
+        enter_battle_phase(BattlePhaseKnockout);
         return;
     }
     if (fighters[1]->defeat_state != FighterDefeatNone) {
@@ -27,11 +27,11 @@ void CBattleManagerArcade::advance_round_resolution()
         if (fighters[0]->round_marks == 2) {
             fighters[1]->lost_match = 1;
             round_intro_index = 2;
-            enter_battle_phase(4);
+            enter_battle_phase(BattlePhaseMatchEnd);
             return;
         }
         ++round_intro_index;
-        enter_battle_phase(3);
+        enter_battle_phase(BattlePhaseKnockout);
     }
 }
 }

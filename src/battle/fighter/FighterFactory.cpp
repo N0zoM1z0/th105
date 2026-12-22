@@ -1,3 +1,4 @@
+#include "characters/CharacterIds.hpp"
 #include "FighterPhaseContext.hpp"
 #include "battle/collision/Collision.hpp"
 #include "characters/RosterFighters.hpp"
@@ -13,63 +14,63 @@ int FighterPhaseContext::create_fighter_for_slot(
     Character *fighter = 0;
 
     switch (setup->character_key) {
-    case 0: {
+    case CharacterReimu: {
         fighter = new Reimu(setup);
         break;
     }
-    case 1: {
+    case CharacterMarisa: {
         fighter = new Marisa(setup);
         break;
     }
-    case 2: {
+    case CharacterSakuya: {
         fighter = new Sakuya(setup);
         break;
     }
-    case 5: {
+    case CharacterYoumu: {
         fighter = new Youmu(setup);
         break;
     }
-    case 3: {
+    case CharacterAlice: {
         fighter = new Alice(setup);
         break;
     }
-    case 4: {
+    case CharacterPatchouli: {
         fighter = new Patchouli(setup);
         break;
     }
-    case 6: {
+    case CharacterRemilia: {
         fighter = new Remilia(setup);
         break;
     }
-    case 7: {
+    case CharacterYuyuko: {
         fighter = new Yuyuko(setup);
         break;
     }
-    case 8: {
+    case CharacterYukari: {
         fighter = new Yukari(setup);
         break;
     }
-    case 9: {
+    case CharacterSuika: {
         fighter = new Suika(setup);
         break;
     }
-    case 11: {
+    case CharacterAya: {
         fighter = new Aya(setup);
         break;
     }
-    case 10: {
+    case CharacterUdonge: {
         fighter = new Udonge(setup);
         break;
     }
-    case 12: {
+    case CharacterKomachi: {
         fighter = new Komachi(setup);
         break;
     }
-    case 13: {
+    case CharacterIku: {
         fighter = new Iku(setup);
         break;
     }
-    case 14: {
+    case CharacterTenshi: {
         fighter = new Tenshi(setup);
         break;
     }

@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "ui/scene/TitleScene.hpp"
 #include "battle/GameMode.hpp"
 #include "ui/menu/MenuConfig.hpp"
@@ -29,34 +30,49 @@ typedef char ReplaySize[sizeof(CMenuReplay) == 0x280 ? 1 : -1];
 typedef char ResultSize[sizeof(CMenuResult) == 0x1148 ? 1 : -1];
 typedef char ProfileSize[sizeof(CProfileMenu) == 0x8EC ? 1 : -1];
 
+enum TitleMenuItem {
+    TitleStory,
+    TitleArcade,
+    TitleVsCom,
+    TitleVsPlayer,
+    TitleNetwork,
+    TitlePractice,
+    TitleReplay,
+    TitleMusicRoom,
+    TitleResult,
+    TitleProfile,
+    TitleConfig,
+    TitleExit
+};
+
 int CTitle::update()
 {
     advance_menu_item_wave();
 
     switch (g_scene_mode) {
-    case 8:
+    case SceneSelectSV:
         prepare_title_match_mode(GAME_MODE_NETWORK_SERVER, SESSION_REPLAY_RECORD);
-        return 8;
-    case 9:
+        return SceneSelectSV;
+    case SceneSelectCL:
         prepare_title_match_mode(GAME_MODE_NETWORK_CLIENT, SESSION_REPLAY_RECORD);
-        return 9;
-    case 12:
+        return SceneSelectCL;
+    case SceneLoadingWatch:
         prepare_title_match_mode(GAME_MODE_NETWORK_WATCH, SESSION_REPLAY_PLAYBACK);
-        return 12;
-    case 6:
-        if (g_next_scene_mode != 7) {
+        return SceneLoadingWatch;
+    case SceneLoading:
+        if (g_next_scene_mode != GAME_MODE_SPELL_PRACTICE) {
             if (get_player2_input()->header.game_mode == GAME_MODE_STORY)
                 prepare_title_match_mode(GAME_MODE_STORY, SESSION_REPLAY_PLAYBACK);
             else
                 prepare_title_match_mode(GAME_MODE_VS_PLAYER, SESSION_REPLAY_PLAYBACK);
         }
         fade_bgm(1000, 0);
-        return 6;
+        return SceneLoading;
     default: break;
     }
 
     if (has_menu_above_suspended())
-        return 2;
+        return SceneTitle;
 
     HoldCounters *input = get_combined_menu_hold_counters();
     if (cursor.update())
@@ -65,37 +81,37 @@ int CTitle::update()
     if (input->buttons[0] == 1) {
         dispatch_indexed_event(0x28);
         switch (cursor.selection) {
-        case 0:
+        case TitleStory:
             prepare_title_match_mode(GAME_MODE_STORY, SESSION_REPLAY_RECORD);
-            return 16;
-        case 1:
+            return SceneSelectScenario;
+        case TitleArcade:
             prepare_title_match_mode(GAME_MODE_ARCADE, SESSION_REPLAY_NONE);
-            return 3;
-        case 2:
+            return SceneSelect;
+        case TitleVsCom:
             prepare_title_match_mode(GAME_MODE_VS_COM, SESSION_REPLAY_RECORD);
-            return 3;
-        case 3:
+            return SceneSelect;
+        case TitleVsPlayer:
             prepare_title_match_mode(GAME_MODE_VS_PLAYER, SESSION_REPLAY_RECORD);
-            return 3;
-        case 4: install_menu_object(new CMenuConnect()); break;
-        case 5:
+            return SceneSelect;
+        case TitleNetwork: install_menu_object(new CMenuConnect()); break;
+        case TitlePractice:
             prepare_title_match_mode(GAME_MODE_PRACTICE, SESSION_REPLAY_NONE);
-            return 3;
-        case 6: install_menu_object(new CMenuReplay()); break;
-        case 7: install_menu_object(new CMenuMusic()); break;
-        case 8: install_menu_object(new CMenuResult()); break;
-        case 9: install_menu_object(new CProfileMenu()); break;
-        case 10: install_menu_object(new CMenuConfig()); break;
-        case 11: return -1;
+            return SceneSelect;
+        case TitleReplay: install_menu_object(new CMenuReplay()); break;
+        case TitleMusicRoom: install_menu_object(new CMenuMusic()); break;
+        case TitleResult: install_menu_object(new CMenuResult()); break;
+        case TitleProfile: install_menu_object(new CProfileMenu()); break;
+        case TitleConfig: install_menu_object(new CMenuConfig()); break;
+        case TitleExit: return SceneExit;
         default: break;
         }
     }
 
     if (input->buttons[1] == 1) {
         dispatch_indexed_event(0x29);
-        cursor.selection = 11;
+        cursor.selection = TitleExit;
     }
-    return 2;
+    return SceneTitle;
 }
 
 } // namespace th105

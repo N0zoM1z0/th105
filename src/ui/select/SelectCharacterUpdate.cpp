@@ -1,4 +1,5 @@
 // Complete native character-selection policy; canonical exact 619/619.
+#include "engine/SceneIds.hpp"
 #include "ui/select/SelectConstructor.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "audio/BgmTransition.hpp"
@@ -57,10 +58,10 @@ int CSelect::update_characters()
         if (character_confirmed[0] == 1) {
             prepare_scenario_match(0);
             fade_bgm(1000, 0);
-            return 6;
+            return SceneLoading;
         }
         if (cancelled[0])
-            return 2;
+            return SceneTitle;
     } else if (get_game_mode() == GAME_MODE_ARCADE) {
         if (character_confirmed[0] == 1) {
             if (setup->sides[0].character_key == RANDOM_CHARACTER_ID) {
@@ -74,18 +75,18 @@ int CSelect::update_characters()
             }
             prepare_match_runtime_by_mode(0);
             fade_bgm(1000, 0);
-            return 6;
+            return SceneLoading;
         }
         if (cancelled[0])
-            return 2;
+            return SceneTitle;
     } else {
         if (character_confirmed[0] == 1 && character_confirmed[1] == 1) {
             selection_page = SELECT_STAGE;
-            return 3;
+            return SceneSelect;
         }
         if (cancelled[0] || (cancelled[1] && inputs[0] != inputs[1]))
-            return 2;
+            return SceneTitle;
     }
-    return 3;
+    return SceneSelect;
 }
 } // namespace th105

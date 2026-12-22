@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "ResultMenu.hpp"
 #include "battle/GameMode.hpp"
 #include "audio/IndexedSoundEvents.hpp"
@@ -54,8 +55,8 @@ bool CMenuResult::update_active()
                 result_cursor.selection];
             get_match_setup()->sides[1].deck.push_back(*card_id);
             prepare_scenario_match(0);
-            g_scene_mode = 6;
-            g_next_scene_mode = 7;
+            g_scene_mode = SceneLoading;
+            g_next_scene_mode = GAME_MODE_SPELL_PRACTICE;
         }
     } else if (input->buttons[2] == 1) {
         dispatch_indexed_event(0x28);

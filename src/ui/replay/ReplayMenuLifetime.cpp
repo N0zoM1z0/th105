@@ -1,3 +1,5 @@
+#include "battle/GameMode.hpp"
+#include "engine/SceneIds.hpp"
 #include "ReplayMenu.hpp"
 #include "ui/design/DesignObjects.hpp"
 
@@ -34,8 +36,8 @@ CMenuReplay::CMenuReplay()
         offsetof(CMenuReplay, guides) == 0x124 &&
         offsetof(CMenuReplay, parent_row_indices) == 0x274 ? 1 : -1];
 
-    g_scene_mode = 22;
-    g_next_scene_mode = 3;
+    g_scene_mode = SceneNoRequest;
+    g_next_scene_mode = GAME_MODE_VS_PLAYER;
     design.load(menu_replay_design_path);
 
     int index = 0;
@@ -62,7 +64,7 @@ CMenuReplay::~CMenuReplay()
 
 void CMenuReplay::on_resume()
 {
-    g_scene_mode = 22;
+    g_scene_mode = SceneNoRequest;
 }
 
 } // namespace th105

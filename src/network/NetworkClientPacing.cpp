@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "NetworkOwners.hpp"
 #include "input/ReplayStorage.hpp"
 
@@ -20,7 +21,7 @@ bool CNetworkClient::advance_frame()
             unsigned int remote_count = peer->selected_slot->controls.size();
             peer->control_queue_lock.leave();
             if (local_frame - remote_count + 30 >= replay_end)
-                set_peer_scene(3);
+                set_peer_scene(SceneSelect);
         }
         ReplayStorage *peer = replay_storage;
         peer->control_queue_lock.enter();

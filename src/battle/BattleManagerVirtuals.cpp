@@ -27,14 +27,14 @@ void CBattleManager::advance_round_resolution()
             if (first->round_marks == second->round_marks) {
                 second->round_marks = 1;
                 fighters[0]->round_marks = 1;
-                enter_battle_phase(3);
+                enter_battle_phase(BattlePhaseKnockout);
                 return;
             }
             if (first->round_marks == 2)
                 second->lost_match = 1;
             else
                 first->lost_match = 1;
-            enter_battle_phase(4);
+            enter_battle_phase(BattlePhaseMatchEnd);
             return;
         }
 
@@ -42,11 +42,11 @@ void CBattleManager::advance_round_resolution()
         if (fighters[1]->round_marks == 2) {
             fighters[0]->lost_match = 1;
             round_intro_index = 2;
-            enter_battle_phase(4);
+            enter_battle_phase(BattlePhaseMatchEnd);
             return;
         }
         ++round_intro_index;
-        enter_battle_phase(3);
+        enter_battle_phase(BattlePhaseKnockout);
         return;
     }
 
@@ -55,11 +55,11 @@ void CBattleManager::advance_round_resolution()
         if (fighters[0]->round_marks == 2) {
             fighters[1]->lost_match = 1;
             round_intro_index = 2;
-            enter_battle_phase(4);
+            enter_battle_phase(BattlePhaseMatchEnd);
             return;
         }
         ++round_intro_index;
-        enter_battle_phase(3);
+        enter_battle_phase(BattlePhaseKnockout);
     }
 }
 
@@ -77,7 +77,7 @@ void CBattleManager::on_fighter_defeated(Character *fighter)
 void CBattleManager::render_battle()
 {
     CBattleManagerBase::render_battle();
-    if (battle_phase == 5 || battle_phase == 6)
+    if (battle_phase == BattlePhaseResult || battle_phase == BattlePhaseEndMenu)
         win_quote_scenario.render();
 }
 
@@ -89,9 +89,9 @@ int CBattleManager::run_pipeline_and_transition()
     finish_frame();
     if (frame_counter > 60) {
         play_bgm(0);
-        enter_battle_phase(1);
+        enter_battle_phase(BattlePhaseRoundIntro);
     }
-    return 0;
+    return BattleFrameContinue;
 }
 
 int CBattleManager::run_reset_pipeline()
@@ -103,8 +103,8 @@ int CBattleManager::run_reset_pipeline()
     run_fighter_physics_phase();
     finish_frame();
     if (round_start_request != 0)
-        enter_battle_phase(2);
-    return 0;
+        enter_battle_phase(BattlePhaseFight);
+    return BattleFrameContinue;
 }
 
 int CBattleManager::run_full_pipeline()
@@ -116,7 +116,7 @@ int CBattleManager::run_full_pipeline()
     run_fighter_physics_phase();
     finish_frame();
     advance_round_resolution();
-    return 0;
+    return BattleFrameContinue;
 }
 
 int CBattleManager::run_120_frame_pipeline()
@@ -134,8 +134,8 @@ int CBattleManager::run_120_frame_pipeline()
     }
     finish_frame();
     if (fighters[0]->phase_ready != 0 && fighters[1]->phase_ready != 0)
-        enter_battle_phase(1);
-    return 0;
+        enter_battle_phase(BattlePhaseRoundIntro);
+    return BattleFrameContinue;
 }
 
 int CBattleManager::run_180_frame_pipeline()
@@ -155,9 +155,9 @@ int CBattleManager::run_180_frame_pipeline()
         unsigned option = get_session_setup_option();
         if (option == SESSION_REPLAY_PLAYBACK)
             return option;
-        enter_battle_phase(5);
+        enter_battle_phase(BattlePhaseResult);
     }
-    return 0;
+    return BattleFrameContinue;
 }
 
 int CBattleManager::run_info_phase_pipeline()
@@ -168,12 +168,12 @@ int CBattleManager::run_info_phase_pipeline()
         g_info_manager->slide_progress += 1;
     }
     if (win_quote_scenario.update() <= 0)
-        enter_battle_phase(6);
+        enter_battle_phase(BattlePhaseEndMenu);
     run_fighter_action_phase();
     resolve_fighter_body_collision();
     run_fighter_physics_phase();
     finish_frame();
-    return 0;
+    return BattleFrameContinue;
 }
 
 } // namespace th105

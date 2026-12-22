@@ -1,6 +1,8 @@
+#include "engine/SceneIds.hpp"
+
 extern "C" {
 
-int g_scene_mode = 22;
+int g_scene_mode = th105::SceneNoRequest;
 int g_next_scene_mode = -1;
 
 extern const char title_design_path[] = "data/scene/title/title.dat";

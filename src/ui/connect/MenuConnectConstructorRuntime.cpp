@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "MenuConnect.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "MenuConnectStateRuntime.hpp"
@@ -58,7 +59,7 @@ CMenuConnect::CMenuConnect()
     guides[5].load(2);
     guides[6].load(5);
     guides[7].load(10);
-    g_scene_mode = 22;
+    g_scene_mode = SceneNoRequest;
 }
 
 } // namespace th105

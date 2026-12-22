@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "ResultMenu.hpp"
 #include "ui/design/DesignObjects.hpp"
 
@@ -17,7 +18,7 @@ namespace th105 {
 CMenuResult::CMenuResult()
     : texture(0)
 {
-    g_scene_mode = 22;
+    g_scene_mode = SceneNoRequest;
     design.load(menu_result_design_path);
     design.bind_object_alt(&selection, 100);
     selection->enabled = true;

@@ -1,3 +1,4 @@
+#include "engine/SceneIds.hpp"
 #include "ui/scene/LoadingWatch.hpp"
 #include "network/NetworkOwners.hpp"
 #include "input/ReplayStorage.hpp"
@@ -23,23 +24,23 @@ int CLoadingWatch::update()
         if (session->disconnected() ||
             is_menu_initial_press(1, false, false, false) ||
             get_combined_menu_hold_counters()->buttons[1] == 1)
-            return 2;
+            return SceneTitle;
 
         if (session->export_setup(get_match_setup())) {
             get_player2_input()->reset_slots(
                 1, static_cast<signed char>(get_game_mode()));
             get_player2_input()->configure_watch_player(0, get_match_setup());
-            start_async_engine_scene_load(3);
+            start_async_engine_scene_load(SceneLoadMatch);
             load_started = 1;
         }
-        return 12;
+        return SceneLoadingWatch;
     }
 
     if (state == 1) {
-        if (get_async_scene_load_request() == 3)
-            return 12;
+        if (get_async_scene_load_request() == SceneLoadMatch)
+            return SceneLoadingWatch;
     }
-    return 15;
+    return SceneBattleWatch;
 }
 
 } // namespace th105

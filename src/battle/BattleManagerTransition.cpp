@@ -14,7 +14,7 @@ void CBattleManager::enter_battle_phase(int phase)
 {
     battle_phase = phase;
     switch (phase) {
-    case 1:
+    case BattlePhaseRoundIntro:
         reset_fighter_round_counters(fighters[0]);
         reset_fighter_round_counters(fighters[1]);
         g_info_manager->publish_transition_effect(
@@ -24,26 +24,26 @@ void CBattleManager::enter_battle_phase(int phase)
         fighters[0]->attack_state.health = fighters[0]->attack_state.max_health;
         fighters[1]->attack_state.health = fighters[1]->attack_state.max_health;
         break;
-    case 2:
+    case BattlePhaseFight:
         fighters[0]->phase_ready = 0;
         fighters[1]->phase_ready = 0;
         break;
-    case 3:
+    case BattlePhaseKnockout:
         fighters[0]->phase_ready = fighters[0]->defeat_state == FighterDefeatNone;
         fighters[1]->phase_ready = fighters[1]->defeat_state == FighterDefeatNone;
         g_info_manager->publish_transition_effect(16);
         break;
-    case 4:
+    case BattlePhaseMatchEnd:
         if (fighters[0]->round_marks >= 2)
             fighters[0]->phase_ready = fighters[0]->defeat_state == FighterDefeatNone;
         if (fighters[1]->round_marks >= 2)
             fighters[1]->phase_ready = fighters[1]->defeat_state == FighterDefeatNone;
         g_info_manager->publish_transition_effect(17);
         break;
-    case 5:
+    case BattlePhaseResult:
         begin_win_quote();
         break;
-    case 6:
+    case BattlePhaseEndMenu:
         install_menu_object(new CMenuEnd(this));
         break;
     }

@@ -35,11 +35,11 @@ int CBattleManagerStory::run_pipeline_and_transition()
 {
     clear_fighter_input(this);
     if (!g_battle_phase_block->run_scenario_step())
-        enter_battle_phase(1);
+        enter_battle_phase(BattlePhaseRoundIntro);
     run_fighter_action_phase();
     run_fighter_physics_phase();
     finish_frame();
-    return 0;
+    return BattleFrameContinue;
 }
 
 int CBattleManagerStory::run_reset_pipeline()
@@ -53,8 +53,8 @@ int CBattleManagerStory::run_reset_pipeline()
     run_fighter_physics_phase();
     finish_frame();
     if (round_start_request != 0)
-        enter_battle_phase(2);
-    return 0;
+        enter_battle_phase(BattlePhaseFight);
+    return BattleFrameContinue;
 }
 
 int CBattleManagerStory::run_120_frame_pipeline()
@@ -93,8 +93,8 @@ int CBattleManagerStory::run_120_frame_pipeline()
 
     finish_frame();
     if ((fighters[1]->phase_ready & fighters[0]->phase_ready) != 0)
-        enter_battle_phase(2);
-    return 0;
+        enter_battle_phase(BattlePhaseFight);
+    return BattleFrameContinue;
 }
 
 int CBattleManagerStory::run_180_frame_pipeline()
@@ -118,17 +118,17 @@ int CBattleManagerStory::run_180_frame_pipeline()
                 if (phase->page_index < phase->page_count) {
                     // Both Story terminal gates are still open.
                 } else {
-                    return 2;
+                    return BattleFrameQuit;
                 }
             } else {
-                return 2;
+                return BattleFrameQuit;
             }
         }
         if (static_cast<int>(get_game_mode()) == GAME_MODE_SPELL_PRACTICE)
-            return 2;
-        enter_battle_phase(5);
+            return BattleFrameQuit;
+        enter_battle_phase(BattlePhaseResult);
     }
-    return 0;
+    return BattleFrameContinue;
 }
 
 int CBattleManagerStory::run_info_phase_pipeline()
@@ -140,11 +140,11 @@ int CBattleManagerStory::run_info_phase_pipeline()
 
     if (g_battle_phase_block->run_scenario_step() <= 0) {
         if (fighters[0]->lost_match != 0) {
-            enter_battle_phase(6);
-            return 0;
+            enter_battle_phase(BattlePhaseEndMenu);
+            return BattleFrameContinue;
         }
         if (g_battle_phase_block->page_index >= g_battle_phase_block->page_count)
-            return 3;
+            return BattleFrameEnding;
 
         StoryEventWait event;
         while (get_async_scene_load_request() != 0)
@@ -156,7 +156,7 @@ int CBattleManagerStory::run_info_phase_pipeline()
     resolve_fighter_body_collision();
     run_fighter_physics_phase();
     finish_frame();
-    return 0;
+    return BattleFrameContinue;
 }
 
 } // namespace th105
