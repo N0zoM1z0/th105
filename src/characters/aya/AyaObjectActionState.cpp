@@ -600,8 +600,8 @@ void AyaObject::update_action()
             color_alpha = static_cast<unsigned char>(current_alpha - 15);
         } break; case 2: {
             unsigned char const current_alpha = color_alpha;
-            rotation_z += work_float_0;
-            work_float_0 = static_cast<float>(work_float_0 * 0.949999988079071);
+            rotation_z += spin_0;
+            spin_0 = static_cast<float>(spin_0 * 0.949999988079071);
             scale = static_cast<float>(
                 scale_x + 0.1f);
             scale_x = scale;
@@ -869,8 +869,8 @@ void AyaObject::update_action()
             color_alpha = static_cast<unsigned char>(current_alpha - 15);
         } break; case 2: {
             unsigned char const current_alpha = color_alpha;
-            rotation_z += work_float_0;
-            work_float_0 = static_cast<float>(work_float_0 * 0.949999988079071);
+            rotation_z += spin_0;
+            spin_0 = static_cast<float>(spin_0 * 0.949999988079071);
             scale = static_cast<float>(
                 scale_x + 0.1f);
             scale_x = scale;

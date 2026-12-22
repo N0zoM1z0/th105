@@ -196,8 +196,8 @@ void RemiliaObject::update_action() {
             scale_x = 1.0f - scale_0;
             scale_0 *= AS_DOUBLE(0.85f);
             scale_y = scale_x;
-            rotation_z = angle_2 + work_float_1;
-            work_float_1 *= AS_DOUBLE(0.95f);
+            rotation_z = angle_2 + spin_1;
+            spin_1 *= AS_DOUBLE(0.95f);
             angle_2 = work_float_3 + angle_2;
             if (static_cast<double>(sequence_time) >= spawn_params[3]) {
                 owner_character->dispatch_character_wave_handle(1);
@@ -257,8 +257,8 @@ void RemiliaObject::update_action() {
         case 3:
             if (color_alpha < 5) { retire(); return; }
             scale_y = scale_x = static_cast<float>(scale_0 + scale_x);
-            rotation_z -= work_float_1;
-            work_float_1 *= AS_DOUBLE(0.9f);
+            rotation_z -= spin_1;
+            spin_1 *= AS_DOUBLE(0.9f);
             scale_0 = AS_DOUBLE(0.9f) * scale_0;
             color_alpha -= 5;
             color_green -= 5;
@@ -695,8 +695,8 @@ void RemiliaObject::update_action() {
             color_green -= 10;
             color_blue -= 10;
             scale_y = scale_x = static_cast<float>(scale_0 + scale_x);
-            rotation_z -= work_float_1;
-            work_float_1 *= AS_DOUBLE(0.9f);
+            rotation_z -= spin_1;
+            spin_1 *= AS_DOUBLE(0.9f);
             scale_0 = AS_DOUBLE(0.9f) * scale_0;
             break;
         case 1:
@@ -705,8 +705,8 @@ void RemiliaObject::update_action() {
                 color_green -= 10;
                 color_blue -= 10;
                 scale_y = scale_x = static_cast<float>(scale_0 + scale_x);
-                rotation_z -= work_float_1;
-                work_float_1 *= AS_DOUBLE(0.9f);
+                rotation_z -= spin_1;
+                spin_1 *= AS_DOUBLE(0.9f);
                 scale_0 = AS_DOUBLE(0.9f) * scale_0;
             } else {
                 retire();
@@ -828,21 +828,21 @@ void RemiliaObject::update_action() {
             break;
         case 4:
             if (color_alpha < 5) { retire(); return; }
-            scale_y = scale_x = static_cast<float>(scale_0 + scale_x);
+            scale_y = scale_x = static_cast<float>(work_float_0 + scale_x);
             color_alpha -= 5;
             color_green -= 5;
             color_blue -= 5;
-            scale_0 *= AS_DOUBLE(0.9f);
+            work_float_0 *= AS_DOUBLE(0.9f);
             break;
         case 5:
             if (color_alpha < 5) { retire(); return; }
             color_alpha -= 5;
             color_green -= 5;
             color_blue -= 5;
-            scale_y = scale_x = static_cast<float>(scale_0 + scale_x);
-            rotation_z -= work_float_1;
-            work_float_1 *= AS_DOUBLE(0.9f);
-            scale_0 = AS_DOUBLE(0.9f) * scale_0;
+            scale_y = scale_x = static_cast<float>(work_float_0 + scale_x);
+            rotation_z -= spin_1;
+            spin_1 *= AS_DOUBLE(0.9f);
+            work_float_0 = AS_DOUBLE(0.9f) * work_float_0;
             break;
         case 6:
             if (!parent_object) { retire(); return; }
@@ -851,12 +851,12 @@ void RemiliaObject::update_action() {
             break;
         case 7:
             if (color_alpha >= 5) {
-                scale_x = scale_0 + scale_x;
+                scale_x = work_float_0 + scale_x;
                 scale_y *= AS_DOUBLE(0.95f);
                 color_alpha -= 5;
                 color_green -= 5;
                 color_blue -= 5;
-                scale_0 *= AS_DOUBLE(0.9f);
+                work_float_0 *= AS_DOUBLE(0.9f);
             } else {
                 retire();
                 return;
@@ -878,8 +878,8 @@ void RemiliaObject::update_action() {
             color_green -= 10;
             color_blue -= 10;
             scale_y = scale_x = static_cast<float>(scale_0 + scale_x);
-            rotation_z -= work_float_1;
-            work_float_1 *= AS_DOUBLE(0.9f);
+            rotation_z -= spin_1;
+            spin_1 *= AS_DOUBLE(0.9f);
             scale_0 = AS_DOUBLE(0.9f) * scale_0;
             break;
         case 1:
@@ -888,8 +888,8 @@ void RemiliaObject::update_action() {
                 color_green -= 10;
                 color_blue -= 10;
                 scale_y = scale_x = static_cast<float>(scale_0 + scale_x);
-                rotation_z -= work_float_1;
-                work_float_1 *= AS_DOUBLE(0.9f);
+                rotation_z -= spin_1;
+                spin_1 *= AS_DOUBLE(0.9f);
                 scale_0 = AS_DOUBLE(0.9f) * scale_0;
             } else {
                 retire();
@@ -914,8 +914,8 @@ void RemiliaObject::update_action() {
             color_green -= 10;
             color_blue -= 10;
             scale_y = scale_x = static_cast<float>(scale_0 + scale_x);
-            rotation_z -= work_float_1;
-            work_float_1 *= AS_DOUBLE(0.9f);
+            rotation_z -= spin_1;
+            spin_1 *= AS_DOUBLE(0.9f);
             scale_0 = AS_DOUBLE(0.9f) * scale_0;
             break;
         case 1:
@@ -924,8 +924,8 @@ void RemiliaObject::update_action() {
                 color_green -= 10;
                 color_blue -= 10;
                 scale_y = scale_x = static_cast<float>(scale_0 + scale_x);
-                rotation_z -= work_float_1;
-                work_float_1 *= AS_DOUBLE(0.9f);
+                rotation_z -= spin_1;
+                spin_1 *= AS_DOUBLE(0.9f);
                 scale_0 = AS_DOUBLE(0.9f) * scale_0;
             } else {
                 retire();

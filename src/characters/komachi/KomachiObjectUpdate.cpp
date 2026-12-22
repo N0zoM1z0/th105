@@ -306,7 +306,7 @@ void KomachiObject::update_action() {
         case 3:
             spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.9f);
             MOVE();
-            if (sequence_time >= work_short_0) {
+            if (sequence_time >= delay_0) {
                 SCALE(scale_x * AS_DOUBLE(0.98f));
                 FADE_GE(5);
             }
@@ -378,7 +378,7 @@ void KomachiObject::update_action() {
         case 1:
             spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.9f);
             MOVE();
-            if (sequence_time >= work_short_0) {
+            if (sequence_time >= delay_0) {
                 SCALE(scale_x * AS_DOUBLE(0.98f));
                 FADE_GE(5);
             }
@@ -453,7 +453,7 @@ void KomachiObject::update_action() {
             if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
             position_x += facing * velocity_x;
             position_y += velocity_y * 0.25;
-            rotation_z += work_float_1;
+            rotation_z += spin_1;
             SCALE(scale_x + AS_DOUBLE(0.02f));
             if (sequence_time >= 0) FADE_GT(5);
             position_x += facing * velocity_x;
@@ -1104,7 +1104,7 @@ void KomachiObject::update_action() {
         case 1:
             spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
             MOVE();
-            if (sequence_time >= work_short_0) {
+            if (sequence_time >= delay_0) {
                 SCALE(scale_x * AS_DOUBLE(0.98f));
                 FADE_GE(5);
             }
@@ -1117,8 +1117,8 @@ void KomachiObject::update_action() {
         case 3:
             spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
             MOVE();
-            rotation_z += work_float_1;
-            work_float_1 *= AS_DOUBLE(0.95f);
+            rotation_z += spin_1;
+            spin_1 *= AS_DOUBLE(0.95f);
             SCALE(scale_x + AS_DOUBLE(0.005f));
             FADE_GE(5);
             STEP();
@@ -1365,8 +1365,8 @@ void KomachiObject::update_action() {
         case 6:
             spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
             MOVE();
-            rotation_z += work_float_1;
-            work_float_1 *= AS_DOUBLE(0.95f);
+            rotation_z += spin_1;
+            spin_1 *= AS_DOUBLE(0.95f);
             SCALE(scale_x + AS_DOUBLE(0.005f));
             FADE_GE(5);
             STEP();
@@ -1504,7 +1504,7 @@ void KomachiObject::update_action() {
         case 0: {
             count_projectile_graze(0);
             count_recoverable_clash(1);
-            if (attack_state.remaining_hits <= 0 || owner_character->attack_state.health <= 0 || sequence_time >= work_short_0) {
+            if (attack_state.remaining_hits <= 0 || owner_character->attack_state.health <= 0 || sequence_time >= delay_0) {
                 float pkt[3];
                 for (float n = 0; n < 4.0f; n += 1.0) {
                     pkt[0] = n * 90.0 + RANDOM_FLOAT(40);
@@ -1521,7 +1521,7 @@ void KomachiObject::update_action() {
         case 1:
             spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.9f);
             MOVE();
-            if (sequence_time >= work_short_0) {
+            if (sequence_time >= delay_0) {
                 SCALE(scale_x * AS_DOUBLE(0.98f));
                 FADE_GE(5);
             }

@@ -295,7 +295,7 @@ void IkuObject::update_action()
             MOVE();
             spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.9f);
             if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
-            rotation_z += work_float_1;
+            rotation_z += spin_1;
             SCALE(scale_x+AS_DOUBLE(0.02f));
             if (sequence_time >= 0) FADEGT(5, 5);
             position_x += facing*velocity_x;
@@ -328,7 +328,7 @@ void IkuObject::update_action()
             MOVE();
             spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.9f);
             if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
-            rotation_z += work_float_1;
+            rotation_z += spin_1;
             SCALE(scale_x+AS_DOUBLE(0.02f));
             if (sequence_time >= 0) FADEGT(5, 5);
             position_x += facing*velocity_x*0.25;
@@ -672,7 +672,7 @@ void IkuObject::update_action()
             MOVE();
             spawn_params[SpawnParamSpeed] -= 0.5;
             if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
-            rotation_z += work_float_1;
+            rotation_z += spin_1;
             SCALE(scale_x+AS_DOUBLE(0.02f));
             if (sequence_time >= 0) FADEGT(5, 5);
             position_x += facing*velocity_x;
@@ -819,7 +819,7 @@ void IkuObject::update_action()
             MOVE();
             spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.9f);
             if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
-            rotation_z += work_float_1;
+            rotation_z += spin_1;
             SCALE(scale_x+AS_DOUBLE(0.02f));
             if (sequence_time >= 0) FADEGT(5, 5);
             position_x += facing*velocity_x;
@@ -852,7 +852,7 @@ void IkuObject::update_action()
             MOVE();
             spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.9f);
             if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
-            rotation_z += work_float_1;
+            rotation_z += spin_1;
             SCALE(scale_x+AS_DOUBLE(0.02f));
             if (sequence_time >= 0) FADEGT(5, 5);
             position_x += facing*velocity_x*0.25;

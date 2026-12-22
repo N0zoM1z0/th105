@@ -308,8 +308,8 @@ void YuyukoObject::finalize_action() {
         if (sequence_index == 4)
             rotation_x = facing * 20;
         if (sequence_index == 10) {
-            work_float_0 = position_x - owner_character->position_x;
-            work_float_1 = position_y - owner_character->position_y;
+            offset_0 = position_x - owner_character->position_x;
+            offset_1 = position_y - owner_character->position_y;
             velocity_x = 25;
             velocity_y = -3;
         }

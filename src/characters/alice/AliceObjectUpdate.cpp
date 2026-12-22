@@ -1727,11 +1727,11 @@ case Alice::DOLL_CHAIN_PROJECTILE: {
         color_blue -= 5;
         break;
     case 2:
-        scale_x += work_float_0;
+        scale_x += growth_0;
         scale_y = scale_x;
-        work_float_0 -= static_cast<double>(0.2f);
-        if (work_float_0 < 0.05f)
-            work_float_0 = 0.05f;
+        growth_0 -= static_cast<double>(0.2f);
+        if (growth_0 < 0.05f)
+            growth_0 = 0.05f;
         if (color_alpha <= 10)
             RETIRE();
         color_alpha -= 10;

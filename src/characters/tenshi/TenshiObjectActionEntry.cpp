@@ -83,8 +83,8 @@ void TenshiObject::finalize_action() {
             scale_y = scale_x = static_cast<float>(scale + 0.5);
         }
         if (sequence_index == 4) {
-            work_float_0 = position_x - owner_character->position_x;
-            work_float_1 = position_y - owner_character->position_y;
+            offset_0 = position_x - owner_character->position_x;
+            offset_1 = position_y - owner_character->position_y;
             work_short_4 = static_cast<unsigned>(selector_random_roll(100)) <= 50;
         }
         return;
@@ -195,8 +195,8 @@ void TenshiObject::finalize_action() {
             scale_y = 0;
             if (parent_object) {
                 attack_state.remaining_hits = 1;
-                work_float_0 = position_x - parent_object->position_x;
-                work_float_1 = position_y - parent_object->position_y;
+                offset_0 = position_x - parent_object->position_x;
+                offset_1 = position_y - parent_object->position_y;
             }
         }
         if (sequence_index == 2) {
@@ -204,13 +204,13 @@ void TenshiObject::finalize_action() {
             rotation_z = spawn_params[SpawnParamHeading];
             if (parent_object) {
                 attack_state.remaining_hits = 1;
-                work_float_0 = position_x - parent_object->position_x;
-                work_float_1 = position_y - parent_object->position_y;
+                offset_0 = position_x - parent_object->position_x;
+                offset_1 = position_y - parent_object->position_y;
             }
         }
         if (sequence_index == 3) {
-            work_float_0 = position_x - owner_character->position_x;
-            work_float_1 = position_y - owner_character->position_y;
+            offset_0 = position_x - owner_character->position_x;
+            offset_1 = position_y - owner_character->position_y;
             work_float_2 = 5;
         }
         if (sequence_index == 5) {
@@ -224,8 +224,8 @@ void TenshiObject::finalize_action() {
             scale_y = 0;
             if (parent_object) {
                 attack_state.remaining_hits = 1;
-                work_float_0 = position_x - parent_object->position_x;
-                work_float_1 = position_y - parent_object->position_y;
+                offset_0 = position_x - parent_object->position_x;
+                offset_1 = position_y - parent_object->position_y;
             }
         }
         return;
@@ -467,7 +467,7 @@ void TenshiObject::finalize_action() {
         SELECT();
         if (sequence_index == 0) {
             work_short_0 = static_cast<short>(static_cast<int>(spawn_params[SpawnParamHeading]));
-            work_float_0 = 200;
+            offset_0 = 200;
             attack_state.remaining_hits = 1;
             replace_auxiliary_sprite(990);
             aux_sprite->scale_x = 4;
@@ -499,8 +499,8 @@ void TenshiObject::finalize_action() {
             scale_y = scale_x = static_cast<float>(scale + 0.5);
         }
         if (sequence_index == 8) {
-            work_float_0 = position_x - owner_character->position_x;
-            work_float_1 = position_y - owner_character->position_y;
+            offset_0 = position_x - owner_character->position_x;
+            offset_1 = position_y - owner_character->position_y;
             work_short_4 = static_cast<unsigned>(selector_random_roll(100)) <= 50;
         }
         if (sequence_index == 9) {

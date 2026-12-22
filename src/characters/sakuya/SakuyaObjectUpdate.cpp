@@ -999,7 +999,7 @@ void SakuyaObject::update_action()
              params[1] = 0.5f;
          position_x += facing * velocity_x;
          position_y += velocity_y * 0.25;
-         rotation_z += work_float_1;
+         rotation_z += spin_1;
          scale_y = scale_x = static_cast<float>(scale_x + AS_DOUBLE(0.02f));
          if (sequence_time >= 0) {
              if (color_alpha <= 5)
@@ -1710,7 +1710,7 @@ void SakuyaObject::update_action()
        velocity_x = 0;
        velocity_y = 0;
        if (owner_character->continuous_time_stop_ticks > 30) {
-        rotation_z += work_float_0;
+        rotation_z += spin_0;
         attack_state.remaining_hits = 0;
        }
        if (owner_character->continuous_time_stop_ticks == 30) {

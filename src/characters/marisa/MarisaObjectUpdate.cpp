@@ -452,9 +452,9 @@ case MarisaObjectRadialStrike: {
         MOVE();
         break;
     case 2:
-        scale_x+=work_float_0;scale_y=scale_x;
-        work_float_0-=0.2f;
-        if(work_float_0<=static_cast<double>(0.1f)) work_float_0=0.1f;
+        scale_x+=growth_0;scale_y=scale_x;
+        growth_0-=0.2f;
+        if(growth_0<=static_cast<double>(0.1f)) growth_0=0.1f;
         if(sequence_time>10) {
             if(color_alpha<=8) RETIRE();
             color_alpha-=8;color_red-=8;color_green-=8;
@@ -472,9 +472,9 @@ case MarisaObjectRadialStrike: {
         MOVE();
         break;
     case 4:
-        scale_x+=work_float_0;scale_y=scale_x;
-        work_float_0-=0.2f;
-        if(work_float_0<=static_cast<double>(0.1f)) work_float_0=0.1f;
+        scale_x+=growth_0;scale_y=scale_x;
+        growth_0-=0.2f;
+        if(growth_0<=static_cast<double>(0.1f)) growth_0=0.1f;
         if(color_alpha<=20) RETIRE();
         color_alpha-=20;color_red-=20;color_green-=20;
         break;
@@ -1953,7 +1953,7 @@ case MarisaObjectLuminousStrike: {
 
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     if(sequence_index==0) {
-        rotation_z+=angle_0;angle_0+=0.1f;
+        rotation_z+=work_float_0;work_float_0+=0.1f;
         spawn_params[SpawnParamSpeed]+=1.0;set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
         if(position_x>1380.0f || position_x<-100.0 || position_y>1060.0f || position_y<-100.0) RETIRE();
         if(sequence_time%10==0) {
@@ -1989,7 +1989,7 @@ case MarisaObjectLuminousStrike: {
     if(sequence_index==2) {
         spawn_params[SpawnParamSpeed]-=0.5;
         if(spawn_params[SpawnParamSpeed]<0.0f) spawn_params[SpawnParamSpeed]=0.0f;
-        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);rotation_z=angle_0+rotation_z;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);rotation_z=work_float_0+rotation_z;
         if(color_alpha<=10) RETIRE();scale_x+=0.005f;scale_y+=0.005f;color_alpha-=10;MOVE();
     }
     if(sequence_index==3) {
@@ -1999,7 +1999,7 @@ case MarisaObjectLuminousStrike: {
     }
     if(sequence_index==4) {
         if(!parent_object) RETIRE();attack_state.hit_stop=parent_object->attack_state.hit_stop;
-        rotation_z-=angle_0;angle_0+=0.1f;
+        rotation_z-=work_float_0;work_float_0+=0.1f;
         if(color_alpha>128) color_alpha-=20;else color_alpha=128;
         position_x=parent_object->position_x;position_y=parent_object->position_y;
         scale_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(20*sequence_time))*0.1f+1.2f);
@@ -2043,12 +2043,12 @@ case MarisaObjectUnlistedSpell210: {
         if(owner_character->current_action==FighterSpellActionFirst + 10 && owner_character->sequence_index<=1 && sequence_time<40) {
             position_x = static_cast<float>(28 * facing + owner_character->position_x);
             position_y = static_cast<float>(owner_character->position_y + 185.0);
-            work_float_0-=0.05f;if(work_float_0<0.01f) work_float_0=0.01f;
-            scale_x+=work_float_0;scale_y=scale_x;
+            growth_0-=0.05f;if(growth_0<0.01f) growth_0=0.01f;
+            scale_x+=growth_0;scale_y=scale_x;
             if(color_alpha>192) {color_alpha-=10;color_red-=10;color_green-=10;}
         } else {
-            work_float_0-=0.05f;if(work_float_0<0.01f) work_float_0=0.01f;
-            scale_x+=work_float_0;scale_y=scale_x;
+            growth_0-=0.05f;if(growth_0<0.01f) growth_0=0.01f;
+            scale_x+=growth_0;scale_y=scale_x;
             if(color_alpha>10) color_alpha-=10; else RETIRE();
         }
     }
@@ -2116,8 +2116,8 @@ case MarisaObjectUnlistedSpell212: {
         }
     }
     if(sequence_index==4) {
-        scale_x+=work_float_0;scale_y=scale_x;work_float_0-=0.15f;
-        if(work_float_0<=static_cast<double>(0.05f)) work_float_0=0.05f;
+        scale_x+=growth_0;scale_y=scale_x;growth_0-=0.15f;
+        if(growth_0<=static_cast<double>(0.05f)) growth_0=0.05f;
         if(color_alpha<5) RETIRE();color_alpha-=5;color_red-=5;color_green-=5;
     }
     if(sequence_index==5) {

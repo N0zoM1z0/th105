@@ -207,8 +207,8 @@ void PatchouliObject::finalize_action() {
         SELECT();
         if (sequence_index == 0) {
             color_alpha = 0;
-            work_float_0 = position_x - owner_character->position_x;
-            work_float_1 = position_y - owner_character->position_y;
+            offset_0 = position_x - owner_character->position_x;
+            offset_1 = position_y - owner_character->position_y;
             payload[0] = spawn_params[SpawnParamHeading];
             payload[1] = 40;
             payload[2] = 2;
@@ -216,8 +216,8 @@ void PatchouliObject::finalize_action() {
         }
         if (sequence_index == 2) {
             color_alpha = 0;
-            work_float_0 = position_x - owner_character->position_x;
-            work_float_1 = position_y - owner_character->position_y;
+            offset_0 = position_x - owner_character->position_x;
+            offset_1 = position_y - owner_character->position_y;
             attack_state.remaining_hits = 1;
         }
         return;
@@ -375,8 +375,8 @@ void PatchouliObject::finalize_action() {
         SELECT();
         if (sequence_index == 5) {
             scale_y = scale_x = 0.2f;
-            work_float_0 = position_x - owner_character->position_x;
-            work_float_1 = position_y - owner_character->position_y;
+            offset_0 = position_x - owner_character->position_x;
+            offset_1 = position_y - owner_character->position_y;
             attack_state.remaining_hits = 4;
         }
         if (sequence_index == 7 && spawn_params[1] == 1)
@@ -384,8 +384,8 @@ void PatchouliObject::finalize_action() {
         if (sequence_index == 8) {
             scale_y = scale_x = 0.2f;
             work_short_1 = 0;
-            work_float_0 = position_x - owner_character->position_x;
-            work_float_1 = position_y - owner_character->position_y;
+            offset_0 = position_x - owner_character->position_x;
+            offset_1 = position_y - owner_character->position_y;
             attack_state.remaining_hits = 0;
         }
         if (sequence_index == 9)
@@ -407,7 +407,7 @@ void PatchouliObject::finalize_action() {
         }
         if (sequence_index == 13) {
             flag_0 = 1;
-            work_float_0 = random_float(10) + 5.0;
+            offset_0 = random_float(10) + 5.0;
             rotation_x = random_float(80) + 50.0;
             rotation_y = random_float(80) - 40.0;
             rotation_z = random_float(360);

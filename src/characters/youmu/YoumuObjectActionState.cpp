@@ -367,8 +367,8 @@ void YoumuObject::update_action()
           color_alpha -= 10;
       else
           RETIRE();
-      rotation_z += work_float_0;
-      work_float_0 *= AS_DOUBLE(0.98f);
+      rotation_z += spin_0;
+      spin_0 *= AS_DOUBLE(0.98f);
       scale_x += AS_DOUBLE(0.1f);
       scale_y *= AS_DOUBLE(0.85f);
       break;
@@ -457,7 +457,7 @@ void YoumuObject::update_action()
    scale_y=scale_x=static_cast<float>(scale_x+AS_DOUBLE(0.4f));
    if(sequence_time>=5) { if(color_alpha>25) color_alpha-=25; else RETIRE(); color_green-=25; color_blue-=25; } break;
   case 1:
-   rotation_z+=work_float_0; work_float_0*=AS_DOUBLE(0.98f); if(work_float_0<=AS_DOUBLE(0.1f)) work_float_0=0.1f;
+   rotation_z+=spin_0; spin_0*=AS_DOUBLE(0.98f); if(spin_0<=AS_DOUBLE(0.1f)) spin_0=0.1f;
    scale_y=scale_x=static_cast<float>(scale_1+scale_x); scale_1*=AS_DOUBLE(0.9f);
    if(color_alpha>5) color_alpha-=5; else RETIRE(); break;
   }
@@ -495,7 +495,7 @@ void YoumuObject::update_action()
    if(sequence_time>=15) { if(color_alpha>20) color_alpha-=20; else RETIRE(); color_green-=20; color_blue-=20; }
    break;
   case 1:
-   rotation_z+=work_float_0; work_float_0*=AS_DOUBLE(0.98f); if(work_float_0<=AS_DOUBLE(0.1f)) work_float_0=0.1f;
+   rotation_z+=spin_0; spin_0*=AS_DOUBLE(0.98f); if(spin_0<=AS_DOUBLE(0.1f)) spin_0=0.1f;
    scale_y=scale_x=static_cast<float>(scale_1+scale_x); scale_1*=AS_DOUBLE(0.9f);
    if(color_alpha>5) color_alpha-=5; else RETIRE(); break;
   case 2:
@@ -574,7 +574,7 @@ void YoumuObject::update_action()
    scale_y=scale_x=static_cast<float>(scale_x+AS_DOUBLE(0.2f));
    if(color_alpha>=15) color_alpha-=15; else RETIRE(); break;
   case 4:
-   velocity_y-=AS_DOUBLE(0.4f); velocity_x*=AS_DOUBLE(0.99f); rotation_z+=work_float_0; work_float_0*=AS_DOUBLE(0.98f);
+   velocity_y-=AS_DOUBLE(0.4f); velocity_x*=AS_DOUBLE(0.99f); rotation_z+=spin_0; spin_0*=AS_DOUBLE(0.98f);
    if(sequence_time>=60) { if(color_alpha>=10) color_alpha-=10; else RETIRE(); } STEP(); break;
   }
   if(advance_frame_and_dispatch()) retire();
@@ -1059,7 +1059,7 @@ void YoumuObject::update_action()
    scale_y=scale_x=static_cast<float>(scale_x+AS_DOUBLE(0.35f));
    if(color_alpha>=15) color_alpha-=15; else if(color_alpha<15) RETIRE(); break;
   case 1:
-   velocity_y-=AS_DOUBLE(0.2f); velocity_x*=AS_DOUBLE(0.98f); rotation_z+=work_float_0; work_float_0*=AS_DOUBLE(0.95f);
+   velocity_y-=AS_DOUBLE(0.2f); velocity_x*=AS_DOUBLE(0.98f); rotation_z+=spin_0; spin_0*=AS_DOUBLE(0.95f);
    scale_y=scale_x=static_cast<float>(scale_x+AS_DOUBLE(0.001f)); if(color_alpha>=5) color_alpha-=5; else RETIRE(); STEP(); break;
   case 2:
    MOVE(); STEP(); scale_x+=AS_DOUBLE(0.1f); scale_y*=AS_DOUBLE(0.98f);
@@ -1271,7 +1271,7 @@ void YoumuObject::update_action()
    scale_y=scale_x=static_cast<float>(scale_x+AS_DOUBLE(0.2f));
    if(color_alpha>=10) color_alpha-=10; else RETIRE(); break;
   case SLASH_FLASH:
-   scale_x+=0.5; scale_y+=work_float_0; work_float_0*=AS_DOUBLE(0.95f);
+   scale_x+=0.5; scale_y+=growth_0; growth_0*=AS_DOUBLE(0.95f);
    if(color_alpha<5 || sequence_time<15) RETIRE(); color_alpha-=5; break;
   case RING_FLASH:
    scale_y=scale_x=static_cast<float>(scale_x+AS_DOUBLE(0.2f));
