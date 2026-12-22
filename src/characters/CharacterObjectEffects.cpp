@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "characters/CharacterObject.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/RosterObjectPools.hpp"
@@ -233,7 +234,7 @@ void CharacterObjectEx<FighterType, ObjectType>::update_ping_pong_motion_and_per
         copied_words[1] = 1.0f;
         copied_words[2] = 1.0f;
         spawn_unparented_related_object(
-            980,
+            FighterObjectParticle,
             position_x,
             position_y,
             static_cast<unsigned char>(facing),

@@ -73,6 +73,7 @@ enum SakuyaObjectAction {
     SakuyaObjectShot2C = 802,
     SakuyaObjectShotCB = 803,
     SakuyaObjectCloseUpMagicChild = 805,
+    SakuyaObjectUnlistedSkill = 807,
     SakuyaObjectVanishingEverythingA = 808,
     SakuyaObjectCloseUpMagic = 810,
     SakuyaObjectBounceNoBounce = 811,

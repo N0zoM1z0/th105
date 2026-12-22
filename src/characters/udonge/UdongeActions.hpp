@@ -89,6 +89,7 @@ enum UdongeObjectAction {
     UdongeObjectGasWeaveBall = 858,
     UdongeObjectKokushiMusouPill = 859,
     UdongeStoryObjectObsessioner = 900,
+    UdongeStoryObjectBluffBarrage = 910,
     UdongeStoryObjectBluffBarrageA = 911,
     UdongeStoryObjectBluffBarrageB = 912,
     UdongeStoryObjectParallelCross = 920

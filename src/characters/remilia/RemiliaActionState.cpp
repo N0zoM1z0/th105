@@ -258,9 +258,12 @@ __forceinline void Remilia::ring815(float speed, bool charged)
         p[1] = speed;
         p[2] = 0.0f;
         p[3] = static_cast<float>(n * 5.0 + 60.0);
-        spawn_offset(815, 40, 102.0, p, 4);
+        spawn_offset(RemiliaObjectServantFlier, 40, 102.0, p, 4);
     }
-        p[2] = 2.0f; spawn_offset(815, 40, 102.0, p, 3); p[2] = 3.0f; spawn_offset(815, 40, 102.0, p, 3);
+    p[2] = 2.0f;
+    spawn_offset(RemiliaObjectServantFlier, 40, 102.0, p, 3);
+    p[2] = 3.0f;
+    spawn_offset(RemiliaObjectServantFlier, 40, 102.0, p, 3);
     }
 
 __forceinline void Remilia::ground815(unsigned &control, float speed)
@@ -314,7 +317,7 @@ __forceinline void Remilia::fan817(double offset, bool charged)
             p[1] = 35.0f;
             p[2] = 0.0f;
             spawn_owned_object_via_manager(
-                817,
+                RemiliaObjectDemonsDinnerFork,
                 static_cast<float>(
                     (lookup_orientation_cosine_quantized_abs(-p[0]) * 200.0 - 120.0) * facing +
                     position_x),
@@ -328,7 +331,7 @@ __forceinline void Remilia::fan817(double offset, bool charged)
                                      : static_cast<float>(work_float_2 - n * 6.0 - offset);
                 p[1] = 35.0f;
                 p[2] = 0.0f;
-                spawn_owned_object_via_manager(817,
+                spawn_owned_object_via_manager(RemiliaObjectDemonsDinnerFork,
                     static_cast<float>((lookup_orientation_cosine_quantized_abs(-p[0]) * 200.0 - 120.0) * facing + position_x),
                     static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0]) * 200.0 + position_y + 100.0),
                     facing, 1, p, 4);
@@ -632,7 +635,7 @@ __forceinline void Remilia::ring903(float *p, int count, double step)
             p[0] = static_cast<float>(n * step + angle);
             p[1] = 0.0f;
             p[2] = 0.0f;
-            spawn_offset(903, 0, 230.0, p, 3);
+            spawn_offset(RemiliaStoryObjectRemiliaStalker, 0, 230.0, p, 3);
         }
     }
 
@@ -645,7 +648,7 @@ __forceinline void Remilia::burst903(float *p, int count, double bias)
                                       static_cast<double>(0.1f) +
                                   bias);
         p[2] = 3.0f;
-        spawn_offset(903, 0, 230.0, p, 3);
+        spawn_offset(RemiliaStoryObjectRemiliaStalker, 0, 230.0, p, 3);
     }
     }
 
@@ -653,9 +656,11 @@ void Remilia::update_action() {
 default_center_x=0;default_center_y=76;
 if(current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !work_flag_1) {
     work_flag_1=1;
-    if(current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)spawn_offset(998,35,95.0,0,0);
-    if(current_action>FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard)spawn_offset(998,55,55.0,0,0);
-    if(current_action==FighterAirGuard)spawn_offset(998,85,90.0,0,0);
+    if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)
+        spawn_offset(FighterObjectGuardBarrier, 35, 95.0, 0, 0);
+    if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard)
+        spawn_offset(FighterObjectGuardBarrier, 55, 55.0, 0, 0);
+    if(current_action==FighterAirGuard)spawn_offset(FighterObjectGuardBarrier,85,90.0,0,0);
 }
 if(attack_state.hit_stop || attack_state.opponent->time_stop)return;
 
@@ -1949,7 +1954,7 @@ case FighterSkillActionLast:
         work_short_2=static_cast<short>(mt19937_next_u32()%35u);
         float p[3]={static_cast<float>(-20-work_short_2),static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10)),0.0f};
         spawn_owned_object_via_manager(
-            807,
+            RemiliaObjectUnlistedSkill,
             static_cast<float>(20 * facing * (work_short_0 + 1) + static_cast<double>(position_x)),
             position_y, static_cast<unsigned char>(facing), 1,
             p, 3);
@@ -2691,7 +2696,13 @@ case RemiliaRemiliaStalkerFollowUp:
         }}
         if(work_short_0==1){
             float p[3];
-            if(!work_short_1){dispatch_character_wave_handle(61);p[0]=0.0f;p[1]=0.0f;p[2]=7.0f;spawn_offset(903,0,230.0,p,3);}
+            if (!work_short_1) {
+                dispatch_character_wave_handle(61);
+                p[0] = 0.0f;
+                p[1] = 0.0f;
+                p[2] = 7.0f;
+                spawn_offset(RemiliaStoryObjectRemiliaStalker, 0, 230.0, p, 3);
+            }
             if(!(sequence_time%6)){
                 p[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
                 p[1] = static_cast<float>(static_cast<double>(static_cast<float>(
@@ -2699,7 +2710,7 @@ case RemiliaRemiliaStalkerFollowUp:
                                           100.0);
                 p[2] = 5.0f;
                 spawn_owned_object_via_manager(
-                    903,
+                    RemiliaStoryObjectRemiliaStalker,
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-p[0]) * p[1] *
                                            facing +
                                        position_x),
@@ -2751,9 +2762,9 @@ case RemiliaRemiliaStalkerFollowUp:
                 publish_battle_layout_scalar(10.0f);
                 dispatch_character_wave_handle(62);
                 float flash[3] = {0.0f, 0.0f, 6.0f};
-                spawn_offset(903, 0, 230.0, flash, 3);
-                spawn_offset(903, 0, 230.0, flash, 3);
-                spawn_offset(903, 0, 230.0, flash, 3);
+                spawn_offset(RemiliaStoryObjectRemiliaStalker, 0, 230.0, flash, 3);
+                spawn_offset(RemiliaStoryObjectRemiliaStalker, 0, 230.0, flash, 3);
+                spawn_offset(RemiliaStoryObjectRemiliaStalker, 0, 230.0, flash, 3);
                 float p[3];
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:

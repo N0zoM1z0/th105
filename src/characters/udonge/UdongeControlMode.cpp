@@ -105,7 +105,7 @@ void Udonge::update_control_mode()
                                 static_cast<float>(static_cast<unsigned int>(selector_random_roll(8))) + 5.0);
                             params[2] = 4.0f;
                             spawn_owned_object_via_manager(
-                                910,
+                                UdongeStoryObjectBluffBarrage,
                                 static_cast<float>(
                                     lookup_orientation_cosine_quantized_abs(phase) * radius +
                                     attack_state.opponent->position_x),

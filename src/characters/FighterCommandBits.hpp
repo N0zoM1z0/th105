@@ -162,7 +162,16 @@ enum FighterStoryUnusedPattern {
     FighterStoryUnusedSpell4Pattern = 740,
     FighterStoryUnusedSpell5Pattern = 750
 };
-// Scenario event 8 starts it together with object 999.
+// Object actions every fighter's object set shares.
+enum FighterCommonObjectAction {
+    // Drifting particle placed relative to its fighter.
+    FighterObjectParticle = 980,
+    // Follows the fighter's guard pose and fades when the guard ends.
+    FighterObjectGuardBarrier = 998,
+    // Moves its fighter around during story entrances and exits.
+    FighterObjectStoryCarrier = 999
+};
+// Scenario event 8 starts it together with the story carrier.
 enum FighterStoryEventAction {
     FighterStoryEvent8Action = 139
 };

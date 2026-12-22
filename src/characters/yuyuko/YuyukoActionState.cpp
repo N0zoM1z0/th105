@@ -139,7 +139,7 @@ __forceinline void Yuyuko::circle801(float *p)
 
 __forceinline void Yuyuko::spread810_loop(float *p,double base,int count)
 {
-        for(int n=0;n<count;++n){p[0]=static_cast<float>(base-n*10);spawn_offset(810,38,177.0,p,3);}
+        for(int n=0;n<count;++n){p[0]=static_cast<float>(base-n*10);spawn_offset(YuyukoObjectYuukochou,38,177.0,p,3);}
     }
 
 __forceinline void Yuyuko::spread810(double base)
@@ -355,15 +355,15 @@ void Yuyuko::update_action()
         work_flag_1=1;
         if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)
             spawn_owned_object_via_manager(
-                998, static_cast<float>(57 * signed_facing() + static_cast<double>(position_x)),
+                FighterObjectGuardBarrier, static_cast<float>(57 * signed_facing() + static_cast<double>(position_x)),
                 static_cast<float>(position_y + 94.0), static_cast<unsigned char>(facing), 1, 0, 0);
         if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard)
             spawn_owned_object_via_manager(
-                998, static_cast<float>(57 * signed_facing() + static_cast<double>(position_x)),
+                FighterObjectGuardBarrier, static_cast<float>(57 * signed_facing() + static_cast<double>(position_x)),
                 static_cast<float>(position_y + 60.0), static_cast<unsigned char>(facing), 1, 0, 0);
         if (current_action == FighterAirGuard)
             spawn_owned_object_via_manager(
-                998, static_cast<float>(57 * signed_facing() + static_cast<double>(position_x)),
+                FighterObjectGuardBarrier, static_cast<float>(57 * signed_facing() + static_cast<double>(position_x)),
                 static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1, 0,
                 0);
     }
@@ -2212,7 +2212,7 @@ case FighterSkillActionLast:
         work_short_2=static_cast<short>(mt19937_next_u32()%35u);
         float p[3]={static_cast<float>(-20-work_short_2),static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10)),0.0f};
         spawn_owned_object_via_manager(
-            807,
+            YuyukoObjectUnlistedSkill,
             static_cast<float>(20 * signed_facing() * (work_short_0 + 1) +
                                static_cast<double>(position_x)),
             position_y, static_cast<unsigned char>(facing), 1,

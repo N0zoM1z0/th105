@@ -551,7 +551,7 @@ void KomachiObject::update_action() {
         FRAME_EXIT();
 
     }
-    case 821:
+    case KomachiObjectMugenNoMichi:
     {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
         switch (sequence_index) {
@@ -563,7 +563,7 @@ void KomachiObject::update_action() {
                     pkt[0] = spawn_params[0];
                     pkt[1] = 0;
                     pkt[2] = 1;
-                    SPAWN(821, 1, pkt);
+                    SPAWN(KomachiObjectMugenNoMichi, 1, pkt);
                 }
                 FADE_GE(10);
             }
@@ -581,9 +581,9 @@ void KomachiObject::update_action() {
                     pkt[0] = spawn_params[0];
                     pkt[1] = 0;
                     pkt[2] = 2;
-                    SPAWN(821, 1, pkt);
+                    SPAWN(KomachiObjectMugenNoMichi, 1, pkt);
                     pkt[2] = 3;
-                    SPAWN(821, 1, pkt);
+                    SPAWN(KomachiObjectMugenNoMichi, 1, pkt);
                 }
             } else {
                 FADE_GE(10);
@@ -1594,7 +1594,7 @@ void KomachiObject::update_action() {
         }
         FRAME_EXIT();
 
-    case 980:
+    case FighterObjectParticle:
         update_ping_pong_motion_and_periodic_spawn();
         FRAME_EXIT();
 
@@ -1604,7 +1604,7 @@ void KomachiObject::update_action() {
         if (owner_character->current_action != KomachiSpellRiverFlow || owner_character->sequence_index != 1) RETIRE();
         FRAME_EXIT();
 
-    case 999:
+    case FighterObjectStoryCarrier:
         switch (sequence_index) {
         case 0:
         case 1:

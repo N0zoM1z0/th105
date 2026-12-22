@@ -376,7 +376,7 @@ void AyaObject::update_action()
         return;
     }
 
-    case 812: {
+    case AyaObjectUnlistedSkill: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
@@ -1292,12 +1292,12 @@ void AyaObject::update_action()
         return;
     }
 
-    case 854: {
+    case AyaObjectUnlistedSpell204: {
         if (sequence_index == 0) {
             if (!(sequence_time % 2)) {
                 payload[0] = spawn_params[0]; payload[1] = 0.0f; payload[2] = 2.0f;
                 spawn_unparented_related_object(
-                    854, position_x, position_y,
+                    AyaObjectUnlistedSpell204, position_x, position_y,
                     facing, 1,
                     payload, 3);
             }
@@ -1990,13 +1990,13 @@ aya900_advance:
         break;
     }
 
-    case 980:
+    case FighterObjectParticle:
         // This ten-byte physical owner is independently shared by ReimuObject,
         // AliceObject, YoumuObject and AyaObject +0x28 roots.
         update_ping_pong_motion_and_periodic_spawn();
         break;
 
-    case 990: {
+    case AyaObjectTenguDrumEffect: {
         scale = static_cast<float>(scale_x + 0.30000001192092896);
         scale_x = scale;
         scale_y = scale;
@@ -2005,7 +2005,7 @@ aya900_advance:
         return;
     }
 
-    case 998: {
+    case FighterObjectGuardBarrier: {
         rotation_z =
             static_cast<float>(rotation_z + 15.0);
         if (sequence_index == 0) {
@@ -2052,7 +2052,7 @@ aya900_advance:
         return;
     }
 
-    case 997:
+    case AyaStoryObjectDownburst:
         if (sequence_index == 0
             && (position_x > 1480.0f
                 || position_x < -200.0f)) {

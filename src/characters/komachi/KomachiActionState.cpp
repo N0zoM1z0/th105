@@ -416,11 +416,11 @@ __forceinline void Komachi::pair821(float mode)
 {
     float p[3] = {mode, 10.0f, 0.0f};
     spawn_owned_object_via_manager(
-        821, static_cast<float>(200 * signed_facing() + static_cast<double>(position_x)),
+        KomachiObjectMugenNoMichi, static_cast<float>(200 * signed_facing() + static_cast<double>(position_x)),
         position_y, ufacing(), 1, p, 3);
     p[2] = 4.0f;
     spawn_owned_object_via_manager(
-        821, static_cast<float>(200 * signed_facing() + static_cast<double>(position_x)),
+        KomachiObjectMugenNoMichi, static_cast<float>(200 * signed_facing() + static_cast<double>(position_x)),
         position_y, ufacing(), -1, p, 3);
     skill_cost(19);
     }
@@ -2169,7 +2169,7 @@ case FighterSkillActionLast:
         work_short_2=static_cast<short>(mt19937_next_u32()%35u);
         float p[3]={static_cast<float>(-20-work_short_2),static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10)),0.0f};
         spawn_owned_object_via_manager(
-            807,
+            KomachiObjectUnlistedSkill,
             static_cast<float>(20 * signed_facing() * (work_short_0 + 1) +
                                static_cast<double>(position_x)),
             position_y, ufacing(), 1, p, 3);

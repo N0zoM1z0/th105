@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "battle/animation/AnimationSpriteState.hpp"
 #include "battle/animation/AnimationAuxiliarySprite.hpp"
@@ -64,14 +65,14 @@ void YoumuObject::finalize_action()
         return;
     }
 
-    case 801: {
+    case YoumuObjectPhantomChildA: {
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
             float payload[3] = {0.0f, 0.0f, 2.0f};
             reinterpret_cast< ::YoumuObject *>(this)->spawn_unparented_related_object(
-                801, position_x, position_y,
+                YoumuObjectPhantomChildA, position_x, position_y,
                 static_cast<unsigned char>(facing),
                 1, payload, 3);
         }
@@ -110,7 +111,7 @@ void YoumuObject::finalize_action()
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
 
-    case 813:
+    case YoumuObjectPhantomChildB:
         rotation_z = spawn_params[0];
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
@@ -146,7 +147,7 @@ void YoumuObject::finalize_action()
         return;
     }
 
-    case 818:
+    case YoumuObjectPhantomChildC:
         rotation_z = spawn_params[0];
         attack_state.skill_index = 7;
         select_sequence(static_cast<int>(spawn_params[2]));
@@ -169,7 +170,7 @@ void YoumuObject::finalize_action()
         }
         return;
 
-    case 820:
+    case YoumuObjectUnlistedSkill:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         select_sequence(static_cast<int>(spawn_params[2]));
@@ -179,7 +180,7 @@ void YoumuObject::finalize_action()
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
 
-    case 823: {
+    case YoumuObjectPhantomChildD: {
         rotation_z = spawn_params[0];
         attack_state.skill_index = 11;
         select_sequence(static_cast<int>(spawn_params[2]));
@@ -189,7 +190,7 @@ void YoumuObject::finalize_action()
             float payload[3] = {0.0f, 0.0f, 1.0f};
             attack_state.remaining_hits = 1;
             reinterpret_cast< ::YoumuObject *>(this)->spawn_unparented_related_object(
-                823, position_x, position_y,
+                YoumuObjectPhantomChildD, position_x, position_y,
                 static_cast<unsigned char>(facing),
                 1, payload, 3);
         }
@@ -485,11 +486,11 @@ void YoumuObject::finalize_action()
             work_float_0 = 0.5f;
         return;
 
-    case 980:
+    case FighterObjectParticle:
         start_common_particle();
         return;
 
-    case 999:
+    case FighterObjectStoryCarrier:
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
             velocity_x = spawn_params[0];

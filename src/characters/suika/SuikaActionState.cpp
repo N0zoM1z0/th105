@@ -204,7 +204,7 @@ __forceinline void Suika::ending_smoke999()
                                static_cast<double>(0.1f)) +
             6.0);
         p[2] = 1.0f;
-        spawn_offset(999, 0, 100.0, p, 3);
+        spawn_offset(FighterObjectStoryCarrier, 0, 100.0, p, 3);
     }
 
 __forceinline void Suika::ending_fragments811()
@@ -227,7 +227,7 @@ __forceinline void Suika::burst999()
             p[0] = static_cast<float>((n * 45.0 - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
             p[1] = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(13))) + 12.0);
             p[2] = 0.0f;
-            spawn_offset(999, 0, 100.0, p, 3);
+            spawn_offset(FighterObjectStoryCarrier, 0, 100.0, p, 3);
             n = static_cast<float>(n + 1.0);
         } while (n < 8.0f);
     }
@@ -2301,7 +2301,7 @@ case FighterSkillActionLast:
             static_cast<short>(static_cast<short>(mt19937_next_u32() % 5u) + 10));
         p[2] = 0.0f;
         spawn_owned_object_via_manager(
-            807,
+            SuikaObjectUnlistedSkill,
             static_cast<float>((work_short_0 + 1) * facing * 20 + static_cast<double>(position_x)),
             position_y, facing, 1, p, 3);
         p[0]=static_cast<float>(mt19937_next_u32()%360u);p[1]=0.0f;p[2]=1.0f;
@@ -3743,41 +3743,41 @@ case SuikaMillionOniFollowUp:
             p[0] = 0.0f;
             p[1] = 0.0f;
             p[2] = 9.0f;
-            spawn_offset(940, -10, 250.0, p, 3);
+            spawn_offset(SuikaStoryObjectMillionOni, -10, 250.0, p, 3);
             p[2] = 3.0f;
-            spawn_offset(940, -10, 250.0, p, 3);
+            spawn_offset(SuikaStoryObjectMillionOni, -10, 250.0, p, 3);
             p[2] = 18.0f;
-            spawn_offset(940, -10, 250.0, p, 3, -1);
+            spawn_offset(SuikaStoryObjectMillionOni, -10, 250.0, p, 3, -1);
             break;
         case DifficultyHard:
             p[0] = 0.0f;
             p[1] = 0.0f;
             p[2] = 8.0f;
-            spawn_offset(940, -10, 250.0, p, 3);
+            spawn_offset(SuikaStoryObjectMillionOni, -10, 250.0, p, 3);
             p[2] = 3.0f;
-            spawn_offset(940, -10, 250.0, p, 3);
+            spawn_offset(SuikaStoryObjectMillionOni, -10, 250.0, p, 3);
             p[2] = 18.0f;
-            spawn_offset(940, -10, 250.0, p, 3, -1);
+            spawn_offset(SuikaStoryObjectMillionOni, -10, 250.0, p, 3, -1);
             break;
         case DifficultyNormal:
             p[0] = 0.0f;
             p[1] = 0.0f;
             p[2] = 7.0f;
-            spawn_offset(940, -10, 250.0, p, 3);
+            spawn_offset(SuikaStoryObjectMillionOni, -10, 250.0, p, 3);
             p[2] = 3.0f;
-            spawn_offset(940, -10, 250.0, p, 3);
+            spawn_offset(SuikaStoryObjectMillionOni, -10, 250.0, p, 3);
             p[2] = 18.0f;
-            spawn_offset(940, -10, 250.0, p, 3, -1);
+            spawn_offset(SuikaStoryObjectMillionOni, -10, 250.0, p, 3, -1);
             break;
         case DifficultyEasy:
             p[0] = 0.0f;
             p[1] = 0.0f;
             p[2] = 7.0f;
-            spawn_offset(940, -10, 250.0, p, 3);
+            spawn_offset(SuikaStoryObjectMillionOni, -10, 250.0, p, 3);
             p[2] = 3.0f;
-            spawn_offset(940, -10, 250.0, p, 3);
+            spawn_offset(SuikaStoryObjectMillionOni, -10, 250.0, p, 3);
             p[2] = 18.0f;
-            spawn_offset(940, -10, 250.0, p, 3, -1);
+            spawn_offset(SuikaStoryObjectMillionOni, -10, 250.0, p, 3, -1);
             break;
         }}
     if(sequence_index==1){
@@ -3854,7 +3854,7 @@ case FighterStoryEntranceLeap:
                 p[1] = static_cast<float>(
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(13))) + 12.0);
                 p[2] = 0.0f;
-                spawn_offset(999, 0, 100.0, p, 3);
+                spawn_offset(FighterObjectStoryCarrier, 0, 100.0, p, 3);
                 n = static_cast<float>(n + 1.0);
             } while (n < 8.0f);
         }

@@ -1827,8 +1827,8 @@ void SakuyaObject::update_action()
   if(owner_character->continuous_time_stop_ticks==0)STEP();
   if((position_x>1780.0 || position_x<-500.0 || position_y>1400.0f || position_y<-560.0f))RETIRE();
   if(advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==3)--active;return;
- case 980:update_ping_pong_motion_and_periodic_spawn();FRAME_EXIT();
- case 998:
+ case FighterObjectParticle:update_ping_pong_motion_and_periodic_spawn();FRAME_EXIT();
+ case FighterObjectGuardBarrier:
      if (sequence_index == 0) {
          if (owner_character->current_action > FighterCrouchingGuardFirst - 1 && owner_character->current_action < FighterAirGuard) {
              position_x = facing * 57 + owner_character->position_x;
@@ -1855,7 +1855,7 @@ void SakuyaObject::update_action()
    RETIRE();
   }
   break;
- case 999:
+ case FighterObjectStoryCarrier:
   switch (sequence_index) {
   case 0:
   case 1:

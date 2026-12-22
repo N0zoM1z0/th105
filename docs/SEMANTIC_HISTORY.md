@@ -8383,3 +8383,10 @@ The remaining numeric fighter actions are now named from what selects them.
   not have (`FighterStoryUnusedSpell4Pattern`, `...5Pattern`).
 - **No selector:** Suika's 330 and 331 have animations but nothing starts them.
 
+### Remaining object actions
+
+With the follow-ups and story stages named, most remaining object ids have a
+named spawner, including the ones reached through spawn helpers. The ids still
+numeric are listed in [ACTION_IDS.md](ACTION_IDS.md): nothing spawns them with a
+literal id.
+

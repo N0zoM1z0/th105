@@ -117,7 +117,7 @@ void Tenshi::update_control_mode()
                 params[0]=0.0f; params[1]=0.0f; params[2]=18.0f;
                 control_phase=1; work_short_3=2;
                 melee_invulnerable_time=180; bullet_invulnerable_time=180; control_delay=180;
-                spawn_owned_object_via_manager(940,
+                spawn_owned_object_via_manager(TenshiStoryObjectScarletWeatherRhapsody,
                     position_x+static_cast<float>(facing*30),
                     static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,params,3);
             }
@@ -126,7 +126,7 @@ void Tenshi::update_control_mode()
                 params[0]=0.0f; params[1]=0.0f; params[2]=18.0f;
                 control_phase=1; work_short_3=3;
                 melee_invulnerable_time=180; bullet_invulnerable_time=180; control_delay=180;
-                spawn_owned_object_via_manager(940,
+                spawn_owned_object_via_manager(TenshiStoryObjectScarletWeatherRhapsody,
                     position_x+static_cast<float>(facing*30),
                     static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,params,3);
             }
@@ -135,7 +135,7 @@ void Tenshi::update_control_mode()
                 params[0]=0.0f; params[1]=0.0f; params[2]=18.0f;
                 control_phase=1; work_short_3=4;
                 melee_invulnerable_time=180; bullet_invulnerable_time=180; control_delay=180;
-                spawn_owned_object_via_manager(940,
+                spawn_owned_object_via_manager(TenshiStoryObjectScarletWeatherRhapsody,
                     position_x+static_cast<float>(facing*30),
                     static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,params,3);
             }

@@ -67,7 +67,9 @@ enum YuyukoStoryAction {
 enum YuyukoObjectAction {
     YuyukoObjectShotB = 800,
     YuyukoObjectShotC = 801,
+    YuyukoObjectUnlistedSkill = 807,
     YuyukoObjectKochouYumeNoMaiA = 808,
+    YuyukoObjectYuukochou = 810,
     YuyukoObjectKoushiNoRei = 811,
     YuyukoObjectSphereBloom = 812,
     YuyukoObjectMishouNoHikari = 815,

@@ -3611,7 +3611,7 @@ void UdongeObject::update_action()
             }
             { if (advance_frame_and_dispatch()) retire(); return; }
         }
-    case 910:
+    case UdongeStoryObjectBluffBarrage:
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered) {
                 retire();
@@ -3695,7 +3695,7 @@ void UdongeObject::update_action()
                             packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(15)+10));
                             packet[2] = 2.0f;
                             spawn_unparented_related_object(
-                                910, position_x, position_y, facing, 1,
+                                UdongeStoryObjectBluffBarrage, position_x, position_y, facing, 1,
                                 packet, 3);
                         }
                         {
@@ -4105,12 +4105,12 @@ void UdongeObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 16) retire();
             return;
         }
-    case 980:
+    case FighterObjectParticle:
         {
             update_ping_pong_motion_and_periodic_spawn();
             { if (advance_frame_and_dispatch()) retire(); return; }
         }
-    case 998:
+    case FighterObjectGuardBarrier:
         {
             {
                 if (owner_character->current_action > FighterCrouchingGuardFirst - 1 &&

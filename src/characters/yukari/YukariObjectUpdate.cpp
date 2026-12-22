@@ -1,5 +1,6 @@
 // Canonical exact JP1.06a 0x0058DB80 YukariObject slot +0x28 action-state update root.
 // Evidence: docs/YUKARI_OBJECT_UPDATE_2026_10_25.md.
+#include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/yukari/YukariObjectUpdate.hpp"
 #include "battle/BattleCamera.hpp"
@@ -2049,7 +2050,7 @@ void YukariObject::update_action()
         }
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 899:
+    case YukariStoryObjectEntrance:
         switch (sequence_index) {
         case 0:
             scale_x += work_float_0;
@@ -2718,7 +2719,7 @@ void YukariObject::update_action()
         }
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 980:
+    case FighterObjectParticle:
         update_ping_pong_motion_and_periodic_spawn();
         if (advance_frame_and_dispatch()) retire();
         return;
@@ -2768,7 +2769,7 @@ void YukariObject::update_action()
         }
         if (ENTRY(6)) retire();
         return;
-    case 998:
+    case FighterObjectGuardBarrier:
         rotation_z += spawn_params[0];
         if (sequence_index == 0) {
             if (owner_character->current_action > FighterCrouchingGuardFirst - 1 && owner_character->current_action < FighterAirGuard) {

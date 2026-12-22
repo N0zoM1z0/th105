@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "characters/marisa/MarisaObjectActionEntry.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
@@ -234,7 +235,7 @@ void MarisaObject::finalize_action() {
             velocity_y = 0;
         return;
     }
-    case 822: {
+    case MarisaObjectUnlistedSkillSlot3: {
         float payload[3];
         attack_state.skill_index = 10;
         SELECT();
@@ -243,7 +244,7 @@ void MarisaObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 12;
-            SPAWN(822, -1, 3);
+            SPAWN(MarisaObjectUnlistedSkillSlot3, -1, 3);
         } else {
             rotation_z = spawn_params[0];
         }
@@ -252,9 +253,9 @@ void MarisaObject::finalize_action() {
             payload[0] = spawn_params[0];
             payload[1] = 0;
             payload[2] = 7;
-            SPAWN(822, -1, 3);
+            SPAWN(MarisaObjectUnlistedSkillSlot3, -1, 3);
             payload[2] = 8;
-            SPAWN(822, -1, 3);
+            SPAWN(MarisaObjectUnlistedSkillSlot3, -1, 3);
         }
         return;
     }
@@ -326,7 +327,7 @@ void MarisaObject::finalize_action() {
         if (sequence_index == 2)
             scale_y = scale_x = 2;
         return;
-    case 851:
+    case MarisaObjectUnlistedSpell201:
         scale_x = 10;
         scale_y = 0;
         SELECT();
@@ -469,7 +470,7 @@ void MarisaObject::finalize_action() {
             work_float_0 = 5;
         return;
     }
-    case 861:
+    case MarisaObjectUnlistedSpell210:
         SELECT();
         FRAME();
         if (sequence_index < 4 && frame_index == 0) {
@@ -485,7 +486,7 @@ void MarisaObject::finalize_action() {
         if (sequence_index == 5)
             work_float_0 = 0.75f;
         return;
-    case 863: {
+    case MarisaObjectUnlistedSpell212: {
         float payload[4];
         SELECT();
         if (sequence_index == 0) {
@@ -510,7 +511,7 @@ void MarisaObject::finalize_action() {
                 else
                     work_short_0 = -1;
                 spawn_unparented_related_object(
-                    863,
+                    MarisaObjectUnlistedSpell212,
                     static_cast<float>(static_cast<int>(facing * sequence_time * 20) + position_x),
                     position_y, static_cast<unsigned char>(facing),
                     static_cast<unsigned char>(work_short_0),
@@ -760,17 +761,17 @@ void MarisaObject::finalize_action() {
             color_alpha = 0;
         return;
     }
-    case 980:
+    case FighterObjectParticle:
         start_common_particle();
         return;
     case 990:
         screen_space = 0;
         return;
-    case 998:
+    case FighterObjectGuardBarrier:
         rotation_z = 0;
         rotation_y = 60;
         return;
-    case 999:
+    case FighterObjectStoryCarrier:
         SELECT();
         if (sequence_index == 4) {
             velocity_x = spawn_params[0];

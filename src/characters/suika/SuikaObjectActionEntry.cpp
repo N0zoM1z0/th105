@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "characters/suika/SuikaObjectActionEntry.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
@@ -532,7 +533,7 @@ void SuikaObject::finalize_action() {
             color_alpha = 0;
         }
         return;
-    case 940:
+    case SuikaStoryObjectMillionOni:
         rotation_z = spawn_params[0];
         MOVE();
         SELECT();
@@ -582,14 +583,14 @@ void SuikaObject::finalize_action() {
             scale_y = 0.1f;
         }
         return;
-    case 980:
+    case FighterObjectParticle:
         start_common_particle();
         return;
-    case 998:
+    case FighterObjectGuardBarrier:
         rotation_z = 0;
         rotation_y = 60;
         return;
-    case 999:
+    case FighterObjectStoryCarrier:
         SELECT();
         if (sequence_index == 0) {
             rotation_z = random_float(360);

@@ -70,6 +70,7 @@ enum SuikaStoryAction {
 enum SuikaObjectAction {
     SuikaObjectShotB = 800,
     SuikaObjectShotC = 801,
+    SuikaObjectUnlistedSkill = 807,
     SuikaObjectSuikiA = 808,
     SuikaObjectYoukiMitsu = 810,
     SuikaObjectJireiMitsu = 811,
@@ -95,7 +96,8 @@ enum SuikaObjectAction {
     SuikaStoryObjectActiveJirei = 910,
     SuikaStoryObjectMissingPurplePowerB = 920,
     SuikaStoryObjectMissingPurplePowerC = 921,
-    SuikaStoryObjectMouMouMeiMu = 930
+    SuikaStoryObjectMouMouMeiMu = 930,
+    SuikaStoryObjectMillionOni = 940
 };
 
 // Reached from another move or a special input; no card table names them.

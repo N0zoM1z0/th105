@@ -223,13 +223,13 @@ void Tenshi::update_action()
     if(current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !work_flag_1) {
         work_flag_1=1;
         if(current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)
-            spawn_owned_object_via_manager(998,static_cast<float>(57*facing+static_cast<double>(position_x)),
+            spawn_owned_object_via_manager(FighterObjectGuardBarrier,static_cast<float>(57*facing+static_cast<double>(position_x)),
                   static_cast<float>(position_y+94.0),static_cast<unsigned char>(facing),1,0,0);
         if(current_action>FighterCrouchingGuardFirst - 1 && current_action<FighterAirGuard)
-            spawn_owned_object_via_manager(998,static_cast<float>(57*facing+static_cast<double>(position_x)),
+            spawn_owned_object_via_manager(FighterObjectGuardBarrier,static_cast<float>(57*facing+static_cast<double>(position_x)),
                   static_cast<float>(position_y+60.0),static_cast<unsigned char>(facing),1,0,0);
         if(current_action==FighterAirGuard)
-            spawn_owned_object_via_manager(998,static_cast<float>(57*facing+static_cast<double>(position_x)),
+            spawn_owned_object_via_manager(FighterObjectGuardBarrier,static_cast<float>(57*facing+static_cast<double>(position_x)),
                   static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,0,0);
     }
     if(attack_state.hit_stop || attack_state.opponent->time_stop) return;
@@ -1758,7 +1758,7 @@ case FighterSkillActionLast:
         p[1]=static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10u));p[2]=0.0f;
         int direction=static_cast<unsigned char>(facing);
         float x=static_cast<float>(20*static_cast<signed char>(direction)*(work_short_0+1)+static_cast<double>(position_x));
-        spawn_owned_object_via_manager(807,x,position_y,direction,1,p,3);
+        spawn_owned_object_via_manager(TenshiObjectUnlistedSkill,x,position_y,direction,1,p,3);
         p[0]=static_cast<float>(mt19937_next_u32()%360u);p[1]=0.0f;p[2]=1.0f;
         direction=static_cast<unsigned char>(facing);
         x=static_cast<float>(20*static_cast<signed char>(direction)*(work_short_0+1)+static_cast<double>(position_x));
@@ -2268,13 +2268,13 @@ case TenshiWorldOverlookFollowUp:
             p[2] = 0.0f;
             int direction=static_cast<unsigned char>(facing);float y=static_cast<float>(position_y+290.0);
             float x=static_cast<float>(40*static_cast<signed char>(direction)+static_cast<double>(position_x));
-            spawn_owned_object_via_manager(930,x,y,direction,1,p,3);
+            spawn_owned_object_via_manager(TenshiStoryObjectWorldOverlook,x,y,direction,1,p,3);
             p[0] = static_cast<float>(work_float_0 + 180.0);
             p[1] = static_cast<float>(
                 static_cast<float>(static_cast<unsigned>(selector_random_roll(4))) + speed);
             direction=static_cast<unsigned char>(facing);y=static_cast<float>(position_y+290.0);
             x=static_cast<float>(40*static_cast<signed char>(direction)+static_cast<double>(position_x));
-            spawn_owned_object_via_manager(930,x,y,direction,1,p,3);
+            spawn_owned_object_via_manager(TenshiStoryObjectWorldOverlook,x,y,direction,1,p,3);
         }
         if(sequence_time>=duration){next_sequence_block();return;}
     }

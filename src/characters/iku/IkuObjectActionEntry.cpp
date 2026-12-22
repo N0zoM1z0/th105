@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "IkuObjectActionEntry.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
@@ -219,7 +220,7 @@ void IkuObject::finalize_action()
         return;
     }
 
-    case 818: {
+    case IkuObjectRyuujinLightning: {
         float payload[3];
         attack_state.skill_index = 7;
         rotation_z = spawn_params[0];
@@ -230,11 +231,11 @@ void IkuObject::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 1;
-            SPAWN(818, position_x, position_y, 1);
+            SPAWN(IkuObjectRyuujinLightning, position_x, position_y, 1);
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 3;
-            UNSPAWN(818);
+            UNSPAWN(IkuObjectRyuujinLightning);
         }
         if (sequence_index == 1) {
             work_short_0 = 255;
@@ -248,7 +249,7 @@ void IkuObject::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 4;
-            UNSPAWN(818);
+            UNSPAWN(IkuObjectRyuujinLightning);
         }
         if (sequence_index == 4) {
             float scale = random_float(10)*static_cast<double>(0.01f);
@@ -431,7 +432,7 @@ void IkuObject::finalize_action()
             attack_state.remaining_hits = 1;
         return;
 
-    case 898:
+    case IkuStoryObjectSpiralDescent:
         SELECT();
         if (sequence_index == 1) {
             scale_x = 2;
@@ -543,7 +544,7 @@ void IkuObject::finalize_action()
         return;
     }
 
-    case 930:
+    case IkuStoryObjectThunderGarden:
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0)
@@ -556,7 +557,7 @@ void IkuObject::finalize_action()
         }
         return;
 
-    case 980:
+    case FighterObjectParticle:
         start_common_particle();
         return;
 
@@ -570,7 +571,7 @@ void IkuObject::finalize_action()
         }
         return;
 
-    case 998:
+    case FighterObjectGuardBarrier:
         rotation_z = random_float(360);
         rotation_y = 60;
         return;

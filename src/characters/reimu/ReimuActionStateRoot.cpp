@@ -31,19 +31,19 @@ void Reimu::update_action()
         // reads and the unsigned direction argument independently of signed X.
         if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst) {
             const int direction = static_cast<unsigned char>(facing);
-            spawn_owned_object_via_manager(998,
+            spawn_owned_object_via_manager(FighterObjectGuardBarrier,
                 static_cast<float>(static_cast<signed char>(direction) * 57) + position_x,
                 static_cast<float>(position_y + 94.0), direction, 1, 0, 0);
         }
         if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard) {
             const int direction = static_cast<unsigned char>(facing);
-            spawn_owned_object_via_manager(998,
+            spawn_owned_object_via_manager(FighterObjectGuardBarrier,
                 static_cast<float>(static_cast<signed char>(direction) * 57) + position_x,
                 static_cast<float>(position_y + 60.0), direction, 1, 0, 0);
         }
         if (current_action == FighterAirGuard) {
             const int direction = static_cast<unsigned char>(facing);
-            spawn_owned_object_via_manager(998,
+            spawn_owned_object_via_manager(FighterObjectGuardBarrier,
                 static_cast<float>(static_cast<signed char>(direction) * 57) + position_x,
                 static_cast<float>(position_y + 100.0), direction, 1, 0, 0);
         }
@@ -5221,7 +5221,7 @@ reimu_action416_gravity:
             float angle;
             angle = static_cast<float>(static_cast<double>(static_cast<float>(mt19937_next_u32() % 70U)) - 35.0);
             float parameters[3] = {angle, 0.0f, static_cast<float>(work_short_0 % 3)};
-            spawn_owned_object_via_manager(854,
+            spawn_owned_object_via_manager(ReimuObjectUnlistedSpell202,
                 static_cast<float>(static_cast<float>(facing * 18) + position_x),
                 static_cast<float>(position_y + 120.0),
                 static_cast<unsigned char>(facing), 1, parameters, 3);
@@ -5264,7 +5264,7 @@ reimu_action416_gravity:
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 8) {
             const float parameters[1] = {0.0f};
             {
-                spawn_owned_object_via_manager(851, position_x, position_y,
+                spawn_owned_object_via_manager(ReimuObjectUnlistedSpell204, position_x, position_y,
                     static_cast<unsigned char>(facing), 1, parameters, 1);
             }
             dispatch_character_wave_handle(9);
@@ -5293,10 +5293,10 @@ reimu_action416_gravity:
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 8) {
             const float parameters[1] = {0.0f};
             {
-                spawn_owned_object_via_manager(855,
+                spawn_owned_object_via_manager(ReimuObjectUnlistedSpell205,
                     static_cast<float>(static_cast<float>(facing * 75) + position_x), position_y,
                     static_cast<unsigned char>(facing), 1, parameters, 1);
-                spawn_owned_object_via_manager(855,
+                spawn_owned_object_via_manager(ReimuObjectUnlistedSpell205,
                     static_cast<float>(position_x - static_cast<float>(facing * 75)), position_y,
                     static_cast<unsigned char>(-facing), 1, parameters, 1);
             }
@@ -5617,7 +5617,7 @@ reimu_action416_gravity:
                 for (float i = 0.0f; i < 8.0f; i += 1.0f) {
                     parameters[0] = static_cast<float>(i * 45.0);
                     parameters[1] = 30.0f;
-                    spawn_owned_object_via_manager(866, position_x, stage_surface_height_at_x(this),
+                    spawn_owned_object_via_manager(ReimuObjectUnlistedSpell216, position_x, stage_surface_height_at_x(this),
                         static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 return;
@@ -5671,7 +5671,7 @@ reimu_action416_gravity:
             velocity_y = 25.0f;
             acceleration_y = 0.7f;
             const float parameters[3] = {0.0f, 0.0f, 0.0f};
-            spawn_owned_object_via_manager(866, position_x,
+            spawn_owned_object_via_manager(ReimuObjectUnlistedSpell216, position_x,
                 static_cast<float>(stage_surface_height_at_x(this) + 150.0),
                 static_cast<unsigned char>(facing), -1, parameters, 3);
             dispatch_indexed_sequence_window(0, 3, 60);

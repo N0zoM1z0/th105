@@ -2188,7 +2188,7 @@ void TenshiObject::update_action()
         STEP();
         if (advance_frame_and_dispatch()) { retire(); return; }
         return;
-    case 930:
+    case TenshiStoryObjectWorldOverlook:
         switch (sequence_index) {
         case 0:
             if (owner_character->attack_state.health <= 0) {
@@ -2199,14 +2199,14 @@ void TenshiObject::update_action()
             velocity_y -= D(0.075f);
             if (attack_state.remaining_hits <= 0 || position_y <= stage_surface_height_at_x(this)) {
                 PACKET(p504, 0, 0, 1);
-                SPAWN(930, 1, p504);
+                SPAWN(TenshiStoryObjectWorldOverlook, 1, p504);
                 p504[2] = 3;
-                SPAWN(930, 1, p504);
+                SPAWN(TenshiStoryObjectWorldOverlook, 1, p504);
                 p504[2] = 2;
                 for (int count = 0; count < 9; ++count) {
                     p504[0] = RND(360);
                     p504[1] = RND(10)+5.0;
-                    SPAWN(930, 1, p504);
+                    SPAWN(TenshiStoryObjectWorldOverlook, 1, p504);
                 }
                 {
                     retire();
@@ -2239,7 +2239,7 @@ void TenshiObject::update_action()
         STEP();
         if (advance_frame_and_dispatch()) { retire(); return; }
         return;
-    case 940:
+    case TenshiStoryObjectScarletWeatherRhapsody:
         switch (sequence_index) {
         case 0:
             if (owner_character->current_action != 750) {
@@ -2250,7 +2250,7 @@ void TenshiObject::update_action()
             if (owner_character->work_short_4 == 1 && sequence_time%2 == 0) {
                 PACKET(p72, RND(360), RND(600)+100.0, 1);
                 spawn_parented_related_object(
-                    940, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     p72, 3);
             }
             if (owner_character->work_short_4 == 2 && owner_character->work_short_1 == 0) {
@@ -2274,7 +2274,7 @@ void TenshiObject::update_action()
                     break;
                 }
                 spawn_parented_related_object(
-                    940, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     p244,
                     4);
             }
@@ -2304,7 +2304,7 @@ void TenshiObject::update_action()
                     break;
                 }
                 spawn_parented_related_object(
-                    940, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     p384,
                     5);
                 owner_character->dispatch_character_wave_handle(13);
@@ -2335,7 +2335,7 @@ void TenshiObject::update_action()
                 float half_spread = spread*0.5;
                 double heading = half_spread+spawn_params[0];
                 PACKET(p120, heading-RND(spread), RND(30)+20.0, 8);
-                SPAWN(940, 1, p120);
+                SPAWN(TenshiStoryObjectScarletWeatherRhapsody, 1, p120);
                 work_short_2 = 10;
             }
             if (owner_character->work_short_4 == 5) {
@@ -2344,7 +2344,7 @@ void TenshiObject::update_action()
                     owner_character->work_short_1 = 1;
                     sequence_time = 0;
                     PACKET(p216, spawn_params[0], 0, 13);
-                    spawn_parented_related_object(940, position_x, position_y,
+                    spawn_parented_related_object(TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y,
                                                   static_cast<unsigned char>(facing), 1,
                                                   p216,
                                                   3);
@@ -2356,7 +2356,7 @@ void TenshiObject::update_action()
                     owner_character->work_short_1 = 1;
                     sequence_time = 0;
                     PACKET(p520, spawn_params[0], 0, 13);
-                    spawn_parented_related_object(940, position_x, position_y,
+                    spawn_parented_related_object(TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y,
                                                   static_cast<unsigned char>(facing), 1,
                                                   p520,
                                                   3);
@@ -2364,7 +2364,7 @@ void TenshiObject::update_action()
                     case DifficultyHard:
                         PACKET(p520, 0, 0, 14);
                         p520[3] = 1;
-                        spawn_parented_related_object(940, position_x, position_y,
+                        spawn_parented_related_object(TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y,
                                                       static_cast<unsigned char>(facing), 1,
                                                       p520,
                                                       4);
@@ -2372,7 +2372,7 @@ void TenshiObject::update_action()
                     case DifficultyLunatic:
                         PACKET(p520, 0, 0, 14);
                         p520[3] = 2;
-                        spawn_parented_related_object(940, position_x, position_y,
+                        spawn_parented_related_object(TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y,
                                                       static_cast<unsigned char>(facing), 1,
                                                       p520,
                                                       4);
@@ -2418,14 +2418,14 @@ void TenshiObject::update_action()
                 position_y <= stage_surface_height_at_x(this) ||
                 owner_character->attack_state.health <= 0 || owner_character->work_float_4 > 0.0) {
                 PACKET(p468, 0, 0, 3);
-                SPAWN(940, 1, p468);
+                SPAWN(TenshiStoryObjectScarletWeatherRhapsody, 1, p468);
                 p468[2] = 5;
-                SPAWN(940, 1, p468);
+                SPAWN(TenshiStoryObjectScarletWeatherRhapsody, 1, p468);
                 p468[2] = 4;
                 for (int count = 0; count < 2; ++count) {
                     p468[0] = RND(360);
                     p468[1] = RND(10)+5.0;
-                    SPAWN(940, 1, p468);
+                    SPAWN(TenshiStoryObjectScarletWeatherRhapsody, 1, p468);
                 }
                 {
                     retire();
@@ -2524,7 +2524,7 @@ void TenshiObject::update_action()
                 if (sequence_time%2 == 0) {
                     double heading = spawn_params[0]+20.0;
                     PACKET(p204, heading-RND(40), RND(40)+30.0, 8);
-                    SPAWN(940, 1, p204);
+                    SPAWN(TenshiStoryObjectScarletWeatherRhapsody, 1, p204);
                 }
                 count_projectile_graze(0);
                 count_recoverable_clash(0);
@@ -2547,7 +2547,7 @@ void TenshiObject::update_action()
                 spawn_params[0] = parent_object->spawn_params[0];
                 if (parent_object->work_short_0 == 0 && sequence_time%10 == 0) {
                     PACKET(p180, spawn_params[0], 0, 12);
-                    SPAWN(940, 1, p180);
+                    SPAWN(TenshiStoryObjectScarletWeatherRhapsody, 1, p180);
                 }
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
@@ -2595,7 +2595,7 @@ void TenshiObject::update_action()
                     p156[1] = 6.0-work_float_0;
                     p156[2] = 2;
                     spawn_unparented_related_object(
-                        940,
+                        TenshiStoryObjectScarletWeatherRhapsody,
                         (lookup_orientation_cosine_quantized_abs(-work_float_1) * 100.0) * facing +
                             position_x,
                         lookup_orientation_sine_quantized_abs(-work_float_1) * 100.0 + position_y,
@@ -2634,7 +2634,7 @@ void TenshiObject::update_action()
                     for (float n = 0; n < 4.0f; n += 1.0) {
                         PACKET(p268, n*90.0-spawn_params[0], spawn_params[3], 7);
                         spawn_parented_related_object(
-                            940,
+                            TenshiStoryObjectScarletWeatherRhapsody,
                             (lookup_orientation_cosine_quantized_abs(-p268[0]) * spawn_params[3]) *
                                     facing +
                                 position_x,
@@ -2996,7 +2996,7 @@ void TenshiObject::update_action()
         }
         if (advance_frame_and_dispatch()) { retire(); return; }
         return;
-    case 980:
+    case FighterObjectParticle:
         update_ping_pong_motion_and_periodic_spawn();
         if (advance_frame_and_dispatch()) { retire(); return; }
         return;
@@ -3060,7 +3060,7 @@ void TenshiObject::update_action()
         }
         if (advance_frame_and_dispatch()) { retire(); return; }
         return;
-    case 998:
+    case FighterObjectGuardBarrier:
         if (sequence_index == 0) {
             if (owner_character->current_action > FighterCrouchingGuardFirst - 1 && owner_character->current_action < FighterAirGuard) {
                 position_x = static_cast<float>(facing*57)+owner_character->position_x;

@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "characters/remilia/RemiliaObjectActionEntry.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
@@ -74,7 +75,7 @@ void RemiliaObject::finalize_action() {
     case RemiliaObjectVampireClaw:
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
-    case 815:
+    case RemiliaObjectServantFlier:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         attack_state.skill_index = 1;
@@ -108,7 +109,7 @@ void RemiliaObject::finalize_action() {
         attack_state.skill_index = 5;
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
-    case 817:
+    case RemiliaObjectDemonsDinnerFork:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         attack_state.skill_index = 9;
@@ -368,7 +369,7 @@ void RemiliaObject::finalize_action() {
         if (sequence_index == 3)
             scale_y = scale_x = random_float(10) * 0.1f + 0.5f;
         return;
-    case 903:
+    case RemiliaStoryObjectRemiliaStalker:
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0)
             rotation_z = spawn_params[0];
@@ -394,10 +395,10 @@ void RemiliaObject::finalize_action() {
             color_alpha = 0;
         }
         return;
-    case 980:
+    case FighterObjectParticle:
         start_common_particle();
         return;
-    case 998:
+    case FighterObjectGuardBarrier:
         return;
     }
 }

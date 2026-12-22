@@ -339,9 +339,12 @@ namespace th105 {
         }
         if(current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !work_flag_1){
             work_flag_1=1;
-            if(current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)spawn_offset(998,57,94.0,0,0);
-            if(current_action>FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard)spawn_offset(998,57,60.0,0,0);
-            if(current_action==FighterAirGuard)spawn_offset(998,57,100.0,0,0);
+            if (current_action > FighterHitReactionLast &&
+                current_action < FighterCrouchingGuardFirst)
+                spawn_offset(FighterObjectGuardBarrier, 57, 94.0, 0, 0);
+            if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard)
+                spawn_offset(FighterObjectGuardBarrier, 57, 60.0, 0, 0);
+            if(current_action==FighterAirGuard)spawn_offset(FighterObjectGuardBarrier,57,100.0,0,0);
         }
         if(attack_state.hit_stop || peer()->time_stop)return;
         switch(current_action){
@@ -2305,7 +2308,7 @@ namespace th105 {
                 p[0]=-90.0f;
                 p[1]=20.0f;
                 p[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(6)));
-                spawn_offset(822,53,124.0,p,3);
+                spawn_offset(MarisaObjectUnlistedSkillSlot3,53,124.0,p,3);
             }
             return;
         case FighterSkillSlot3First + 11:
@@ -2317,7 +2320,7 @@ namespace th105 {
                 p[0]=180.0f;
                 p[1]=20.0f;
                 p[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(6)));
-                spawn_offset(822,53,124.0,p,3);
+                spawn_offset(MarisaObjectUnlistedSkillSlot3,53,124.0,p,3);
             }
             return;
         case MarisaSkillMeteonicDebris:
@@ -3039,7 +3042,7 @@ namespace th105 {
                 p[1]=static_cast<float>(static_cast<short>(static_cast<short>(mt19937_next_u32()%5u)+10));
                 p[2]=0.0f;
                 spawn_owned_object_via_manager(
-                    807,
+                    MarisaObjectUnlistedSkill,
                     static_cast<float>((work_short_0 + 1) * signed_facing() * 20 +
                                        static_cast<double>(position_x)),
                     position_y, static_cast<unsigned char>(facing), 1,
@@ -3113,12 +3116,12 @@ namespace th105 {
                 float p[3]={
                     0.0f,2.0f,0.0f
                 };
-                spawn_offset(851,25,87.0,p,3);
+                spawn_offset(MarisaObjectUnlistedSpell201,25,87.0,p,3);
                 p[1]=-2.0f;
-                spawn_offset(851,25,87.0,p,3);
+                spawn_offset(MarisaObjectUnlistedSpell201,25,87.0,p,3);
                 p[1]=0.0f;
                 p[2]=2.0f;
-                spawn_offset(851,25,87.0,p,3);
+                spawn_offset(MarisaObjectUnlistedSpell201,25,87.0,p,3);
             }
             return;
         case MarisaSpellFinalSpark:
@@ -3511,7 +3514,7 @@ namespace th105 {
                 float p[4]={
                     static_cast<float>((15*work_short_1+work_short_0)*6),10.0f,static_cast<float>(work_short_1%4),0.0f
                 };
-                spawn_offset(861,28,185.0,p,4);
+                spawn_offset(MarisaObjectUnlistedSpell210,28,185.0,p,4);
                 ++work_short_1;
                 ++work_short_0;
                 if(sequence_index==1 && sequence_time>60){
@@ -3538,10 +3541,10 @@ namespace th105 {
                 float p[4]={
                     0.0f,0.0f,4.0f,0.0f
                 };
-                spawn_offset(861,28,185.0,p,4);
+                spawn_offset(MarisaObjectUnlistedSpell210,28,185.0,p,4);
                 p[2]=5.0f;
                 p[3]=0.0f;
-                spawn_offset(861,28,185.0,p,4);
+                spawn_offset(MarisaObjectUnlistedSpell210,28,185.0,p,4);
             }
             if(sequence_index==7 && frame_index==2 && !frame_timer)work_short_0=1;
             return;
@@ -3553,7 +3556,7 @@ namespace th105 {
                     float p[4]={
                         0.0f,0.0f,0.0f,0.0f
                     };
-                    spawn_offset(863,70,165.0,p,4);
+                    spawn_offset(MarisaObjectUnlistedSpell212,70,165.0,p,4);
                     dispatch_character_wave_handle(7);
                 }
                 if(!sequence_index && frame_index==3 && !frame_timer){
@@ -3597,7 +3600,7 @@ namespace th105 {
                     float p[4]={
                         0.0f,0.0f,1.0f,0.0f
                     };
-                    spawn_offset(863,30,62.0,p,4);
+                    spawn_offset(MarisaObjectUnlistedSpell212,30,62.0,p,4);
                 }
             }
             return;

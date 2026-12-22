@@ -70,7 +70,7 @@ unsigned char Iku::handle_character_event(int event_code)
         spawn_999_words[0] = 0.0f;
         spawn_999_words[1] = 0.0f;
         spawn_999_words[2] = 0.0f;
-        spawn_owned_object_via_manager(999, position_x, position_y, 1, 1,
+        spawn_owned_object_via_manager(FighterObjectStoryCarrier, position_x, position_y, 1, 1,
             spawn_999_words, 3);
         return false;
     case 9:

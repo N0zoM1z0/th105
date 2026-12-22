@@ -12,8 +12,17 @@ Fighter action numbers follow the card tables the game loads:
 
 Object actions (800-979) take the name of the move whose action spawns them
 (`<Name>Object...`), with `Child` for an object spawned by another object and a
-letter when one move owns several. Ids spawned only from unnamed follow-up
-actions or through a variable stay numeric.
+letter when one move owns several. `Unlisted` marks an object of a skill or
+spell slot that no card teaches. Every object set shares 980, 998 and 999
+(`FighterCommonObjectAction`). A few ids keep their number because neither a
+move nor another object spawns them: Aya 803; Marisa 809, 854-856, 902, 910,
+912 and 913; Patchouli 822, 823 and 861; Reimu 804; Remilia 803; Sakuya 804;
+Tenshi 899.
+
+Fighter actions with no card are named by what selects them:
+`<Name>FollowUpAction` and `<Name>StoryStageAction` in the same headers, and
+the shared reaction, held and crush enumerations in
+`src/characters/FighterCommandBits.hpp`.
 
 The tables give the Japanese name behind each enumerator in
 `src/characters/<name>/<Name>Actions.hpp`. They come from

@@ -166,7 +166,7 @@ __forceinline void Iku::emit_object818(float *payload)
         // The target rounds each coordinate to float before passing it. Keep
         // signed facing for the offset and its raw byte for the direction.
         spawn_owned_object_via_manager(
-            818, static_cast<float>(static_cast<signed char>(facing) * 99)
+            IkuObjectRyuujinLightning, static_cast<float>(static_cast<signed char>(facing) * 99)
                      + position_x,
             static_cast<float>(position_y + 145.0),
             facing, 1, payload, 3);
@@ -482,15 +482,15 @@ void Iku::update_action()
     if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && work_flag_1 == 0) {
         work_flag_1 = 1;
         if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst) {
-            spawn_owned_object_via_manager(998, static_cast<float>(signed_facing() * 71) + position_x,
+            spawn_owned_object_via_manager(FighterObjectGuardBarrier, static_cast<float>(signed_facing() * 71) + position_x,
                 static_cast<float>(position_y + 137.0), facing, 1, 0, 0);
         }
         if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard) {
-            spawn_owned_object_via_manager(998, static_cast<float>(signed_facing() * 58) + position_x,
+            spawn_owned_object_via_manager(FighterObjectGuardBarrier, static_cast<float>(signed_facing() * 58) + position_x,
                 static_cast<float>(position_y + 87.0), facing, 1, 0, 0);
         }
         if (current_action == FighterAirGuard) {
-            spawn_owned_object_via_manager(998, static_cast<float>(signed_facing() * 43) + position_x,
+            spawn_owned_object_via_manager(FighterObjectGuardBarrier, static_cast<float>(signed_facing() * 43) + position_x,
                 static_cast<float>(position_y + 136.0), facing, 1, 0, 0);
         }
     }
@@ -2737,7 +2737,7 @@ void Iku::update_action()
             payload[0] = static_cast<float>(-20 - work_short_2);
             payload[1] = static_cast<float>(static_cast<short>(mt19937_next_u32() % 5U + 10U));
             payload[2] = 0.0f;
-            spawn_owned_object_via_manager(807,
+            spawn_owned_object_via_manager(IkuObjectUnlistedSkill,
                 static_cast<float>((work_short_0 + 1) * signed_facing() * 20) + position_x,
                 position_y, facing, 1, payload, 3);
             payload[0] = static_cast<float>(mt19937_next_u32() % 360U);
@@ -3300,11 +3300,11 @@ void Iku::update_action()
                 if (work_short_0 == 1) {
                     work_short_0 = 2;
                     float payload[3] = {0.0f, 0.0f, 0.0f};
-                    spawn_owned_object_via_manager(898, 800.0f, -100.0f, facing, 1, payload, 3);
+                    spawn_owned_object_via_manager(IkuStoryObjectSpiralDescent, 800.0f, -100.0f, facing, 1, payload, 3);
                     payload[2] = 1.0f;
-                    spawn_owned_object_via_manager(898, 800.0f, -100.0f, facing, -1, payload, 3);
+                    spawn_owned_object_via_manager(IkuStoryObjectSpiralDescent, 800.0f, -100.0f, facing, -1, payload, 3);
                     payload[2] = 2.0f;
-                    spawn_owned_object_via_manager(898, 800.0f, -100.0f, facing, 1, payload, 3);
+                    spawn_owned_object_via_manager(IkuStoryObjectSpiralDescent, 800.0f, -100.0f, facing, 1, payload, 3);
                     dispatch_character_wave_handle(23);
                 }
                 if (color_red < 240) {

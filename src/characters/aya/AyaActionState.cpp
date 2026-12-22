@@ -97,12 +97,14 @@ default_center_x=0;default_center_y=101;
 if(current_action > FighterHitReactionLast&&current_action < FighterAirGuard + 1&&!work_flag_1){
  work_flag_1=1;
  if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)
-     spawn_owned_object_via_manager(998, 57 * facing + position_x, position_y + 94.0, facing, 1, 0,
+     spawn_owned_object_via_manager(FighterObjectGuardBarrier, 57 * facing + position_x, position_y + 94.0, facing, 1, 0,
                                     0);
  if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard)
-     spawn_owned_object_via_manager(998, 57 * facing + position_x, position_y + 60.0, facing, 1, 0,
+     spawn_owned_object_via_manager(FighterObjectGuardBarrier, 57 * facing + position_x, position_y + 60.0, facing, 1, 0,
                                     0);
- if(current_action==FighterAirGuard)spawn_owned_object_via_manager(998,57*facing+position_x,position_y+100.0,facing,1,0,0);
+ if (current_action == FighterAirGuard)
+     spawn_owned_object_via_manager(FighterObjectGuardBarrier, 57 * facing + position_x,
+                                    position_y + 100.0, facing, 1, 0, 0);
 }
 if(attack_state.hit_stop||attack_state.opponent->time_stop)return;
 
@@ -253,7 +255,7 @@ case FighterLand: {
 
 case FighterGetUpForward:{
  if((!sequence_index&&frame_index<=4)||sequence_index==2)resolve_stage_surface_landing_transition();
- if(!frame_timer&&frame_index==5)spawn_owned_object_via_manager(990,position_x,position_y,facing,1,0,0);
+ if(!frame_timer&&frame_index==5)spawn_owned_object_via_manager(AyaObjectTenguDrumEffect,position_x,position_y,facing,1,0,0);
  if(sequence_index<2)velocity_y-=acceleration_y;
  if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
      sequence_index < 2) {
@@ -284,7 +286,7 @@ case FighterGetUpForward:{
 
 case FighterGetUpBack:{
  if((!sequence_index&&frame_index<=4)||sequence_index==2)resolve_stage_surface_landing_transition();
- if(!frame_timer&&frame_index==5)spawn_owned_object_via_manager(990,position_x,position_y,facing,1,0,0);
+ if(!frame_timer&&frame_index==5)spawn_owned_object_via_manager(AyaObjectTenguDrumEffect,position_x,position_y,facing,1,0,0);
  if(sequence_index<2)velocity_y-=acceleration_y;
  if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
      sequence_index < 2) {
@@ -316,7 +318,7 @@ case FighterGetUpBack:{
 case FighterGetUp:{
     resolve_stage_surface_landing_transition();
     if (!frame_timer && frame_index == 5)
-        spawn_owned_object_via_manager(990, position_x, position_y, facing, 1, 0, 0);
+        spawn_owned_object_via_manager(AyaObjectTenguDrumEffect, position_x, position_y, facing, 1, 0, 0);
     if (advance_frame_and_dispatch()) {
         if (fighter_category == FighterCategoryStoryOpponent) {
             set_action(FighterStoryIdle);
@@ -1896,14 +1898,14 @@ case FighterSkillActionFirst + 10: {
         consume_spirit(200, 120);
         charge_card_gauge(50);
         float packet[3] = {0.0f, 0.0f, 1.0f};
-        spawn_owned_object_via_manager(812, 175 * facing + position_x, position_y + 130.0, facing,
+        spawn_owned_object_via_manager(AyaObjectUnlistedSkill, 175 * facing + position_x, position_y + 130.0, facing,
                                        1, packet, 3);
         packet[1] = 150.0f;
         packet[2] = 0.0f;
         float n = 0.0f;
         do {
             packet[0] = n * 45.0;
-            spawn_owned_object_via_manager(812, 175 * facing + position_x, position_y + 130.0,
+            spawn_owned_object_via_manager(AyaObjectUnlistedSkill, 175 * facing + position_x, position_y + 130.0,
                                            facing, 1, packet,
                                            3);
             n += 1.0;
@@ -1914,10 +1916,10 @@ case FighterSkillActionFirst + 10: {
             packet[1] = 15.0f;
             packet[2] = 2.0f;
             if (packet[0] >= 0.0 && packet[0] <= 180.0)
-                spawn_owned_object_via_manager(812, 175 * facing + position_x, position_y, facing,
+                spawn_owned_object_via_manager(AyaObjectUnlistedSkill, 175 * facing + position_x, position_y, facing,
                                                1, packet, 3);
             else
-                spawn_owned_object_via_manager(812, 175 * facing + position_x, position_y, facing,
+                spawn_owned_object_via_manager(AyaObjectUnlistedSkill, 175 * facing + position_x, position_y, facing,
                                                -1, packet, 3);
             n += 1.0;
         } while (n < 6.0);
@@ -2680,7 +2682,7 @@ case AyaSkillTenguDrum:{
      velocity_x = 10.0;
      velocity_y = 25.0;
      acceleration_y = 1.25f;
-     spawn_owned_object_via_manager(990, position_x, position_y, facing, 1, 0, 0);
+     spawn_owned_object_via_manager(AyaObjectTenguDrumEffect, position_x, position_y, facing, 1, 0, 0);
      emit_effect(128, 200 * facing + position_x, position_y, facing, -1);
  }
  if(ENTRY(5)){velocity_x=-6.0;velocity_y=12.0;acceleration_y=0.5f;}
@@ -2733,7 +2735,7 @@ case AyaSkillTenguDrum + SkillStrong:{
      velocity_x = 25.0;
      velocity_y = 25.0;
      acceleration_y = 1.0f;
-     spawn_owned_object_via_manager(990, position_x, position_y, facing, 1, 0, 0);
+     spawn_owned_object_via_manager(AyaObjectTenguDrumEffect, position_x, position_y, facing, 1, 0, 0);
      emit_effect(128, 200 * facing + position_x, position_y, facing, -1);
  }
  if(ENTRY(5)){velocity_x=-6.0;velocity_y=12.0;acceleration_y=0.5f;}
@@ -2784,7 +2786,7 @@ case AyaSkillTenguDrum + SkillAirborne:{
      velocity_x = 10.0;
      velocity_y = 25.0;
      acceleration_y = 1.25f;
-     spawn_owned_object_via_manager(990, position_x, position_y, facing, 1, 0, 0);
+     spawn_owned_object_via_manager(AyaObjectTenguDrumEffect, position_x, position_y, facing, 1, 0, 0);
  }
  if(ENTRY(5)){velocity_x=-6.0;velocity_y=12.0;acceleration_y=0.5f;}
  return;
@@ -2834,7 +2836,7 @@ case AyaSkillTenguDrum + SkillAirborneStrong:{
      velocity_x = 25.0;
      velocity_y = 25.0;
      acceleration_y = 1.0f;
-     spawn_owned_object_via_manager(990, position_x, position_y, facing, 1, 0, 0);
+     spawn_owned_object_via_manager(AyaObjectTenguDrumEffect, position_x, position_y, facing, 1, 0, 0);
  }
  if(ENTRY(5)){velocity_x=-6.0;velocity_y=12.0;acceleration_y=0.5f;}
  return;
@@ -3149,39 +3151,39 @@ case FighterSpellActionFirst + 4: {
         if (work_short_0 == 1) {
             dispatch_character_wave_handle(2);
             float packet[3] = {30.0f, -4.0f, 0.0f};
-            spawn_owned_object_via_manager(854, 116 * facing + position_x, position_y + 105.0,
+            spawn_owned_object_via_manager(AyaObjectUnlistedSpell204, 116 * facing + position_x, position_y + 105.0,
                                            facing, 1, packet,
                                            3);
             packet[0] = -30.0f;
             packet[1] = 4.0f;
             packet[2] = 0.0f;
-            spawn_owned_object_via_manager(854, 116 * facing + position_x, position_y + 105.0,
+            spawn_owned_object_via_manager(AyaObjectUnlistedSpell204, 116 * facing + position_x, position_y + 105.0,
                                            facing, 1, packet,
                                            3);
         }
         if (work_short_0 == 6) {
             dispatch_character_wave_handle(2);
             float packet[3] = {45.0f, -4.0f, 0.0f};
-            spawn_owned_object_via_manager(854, 116 * facing + position_x, position_y + 105.0,
+            spawn_owned_object_via_manager(AyaObjectUnlistedSpell204, 116 * facing + position_x, position_y + 105.0,
                                            facing, 1, packet,
                                            3);
             packet[0] = -45.0f;
             packet[1] = 4.0f;
             packet[2] = 0.0f;
-            spawn_owned_object_via_manager(854, 116 * facing + position_x, position_y + 105.0,
+            spawn_owned_object_via_manager(AyaObjectUnlistedSpell204, 116 * facing + position_x, position_y + 105.0,
                                            facing, 1, packet,
                                            3);
         }
         if (work_short_0 == 11) {
             dispatch_character_wave_handle(2);
             float packet[3] = {60.0f, -4.0f, 0.0f};
-            spawn_owned_object_via_manager(854, 116 * facing + position_x, position_y + 105.0,
+            spawn_owned_object_via_manager(AyaObjectUnlistedSpell204, 116 * facing + position_x, position_y + 105.0,
                                            facing, 1, packet,
                                            3);
             packet[0] = -60.0f;
             packet[1] = 4.0f;
             packet[2] = 0.0f;
-            spawn_owned_object_via_manager(854, 116 * facing + position_x, position_y + 105.0,
+            spawn_owned_object_via_manager(AyaObjectUnlistedSpell204, 116 * facing + position_x, position_y + 105.0,
                                            facing, 1, packet,
                                            3);
         }
@@ -4059,12 +4061,12 @@ case FighterStorySpellDeclare: {
 case AyaStoryDownburst: {
     advance_frame_and_dispatch();
     if (FRAME(0, 5))
-        spawn_owned_object_via_manager(990, position_x, position_y, facing, 1, 0, 0);
+        spawn_owned_object_via_manager(AyaObjectTenguDrumEffect, position_x, position_y, facing, 1, 0, 0);
     if (ENTRY(1))
         facing = attack_state.opponent->facing;
     if (ENTRY(2)) {
         float packet[3] = {0.0f, 0.0f, 0.0f};
-        spawn_owned_object_via_manager(997, position_x, position_y, facing, 1,
+        spawn_owned_object_via_manager(AyaStoryObjectDownburst, position_x, position_y, facing, 1,
                                        packet, 3);
         for (int angle = 0; angle < 360; angle += 60) {
             packet[0] = angle + 30.0;

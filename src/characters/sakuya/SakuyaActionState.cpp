@@ -143,13 +143,13 @@ namespace th105 {
         if(current_action > FighterHitReactionLast&&current_action < FighterAirGuard + 1&&!work_flag_1) {
             work_flag_1=1;
             if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)
-                spawn_owned_object_via_manager(998, 57 * facing + position_x, position_y + 94.0,
+                spawn_owned_object_via_manager(FighterObjectGuardBarrier, 57 * facing + position_x, position_y + 94.0,
                                                static_cast<unsigned char>(facing), 1, 0, 0);
             if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard)
-                spawn_owned_object_via_manager(998, 57 * facing + position_x, position_y + 60.0,
+                spawn_owned_object_via_manager(FighterObjectGuardBarrier, 57 * facing + position_x, position_y + 60.0,
                                                static_cast<unsigned char>(facing), 1, 0, 0);
             if (current_action == FighterAirGuard)
-                spawn_owned_object_via_manager(998, 57 * facing + position_x, position_y + 100.0,
+                spawn_owned_object_via_manager(FighterObjectGuardBarrier, 57 * facing + position_x, position_y + 100.0,
                                                static_cast<unsigned char>(facing), 1, 0, 0);
         }
         // These durations are advanced even when hit stop skips the action below.
@@ -3918,7 +3918,7 @@ namespace th105 {
                     request[1]=static_cast<short>(mt19937_next_u32()%5u+10);
                     request[2]=0.0f;
                     spawn_owned_object_via_manager(
-                        807, (work_short_0 + 1) * facing * 20 + position_x, position_y,
+                        SakuyaObjectUnlistedSkill, (work_short_0 + 1) * facing * 20 + position_x, position_y,
                         static_cast<unsigned char>(facing), 1,
                         request, 3);
                     request[0]=static_cast<float>(mt19937_next_u32()%360u);

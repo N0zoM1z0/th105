@@ -66,6 +66,7 @@ enum TenshiStoryAction {
 enum TenshiObjectAction {
     TenshiObjectShotB = 800,
     TenshiObjectShotC = 801,
+    TenshiObjectUnlistedSkill = 807,
     TenshiObjectKongiNoKen = 810,
     TenshiObjectSixQuakes = 811,
     TenshiObjectPunishmentPillar = 815,
@@ -83,7 +84,9 @@ enum TenshiObjectAction {
     TenshiObjectMunenMusou = 856,
     TenshiObjectScarletWeatherRhapsody = 857,
     TenshiStoryObjectSkyStone = 900,
-    TenshiStoryObjectEarthCalmingStone = 920
+    TenshiStoryObjectEarthCalmingStone = 920,
+    TenshiStoryObjectWorldOverlook = 930,
+    TenshiStoryObjectScarletWeatherRhapsody = 940
 };
 
 // Later stages, unselected alternates and event actions of the story patterns.

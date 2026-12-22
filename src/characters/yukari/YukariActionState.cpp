@@ -827,16 +827,16 @@ default_center_x=0;default_center_y=100;
 if(current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !work_flag_1) {
     work_flag_1=1;float p[1];
     if(current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst) {
-        p[0]=10.0f;spawn_offset(998,80,130.0,p,1);
-        p[0]=-10.0f;spawn_offset(998,80,130.0,p,1);
+        p[0]=10.0f;spawn_offset(FighterObjectGuardBarrier,80,130.0,p,1);
+        p[0]=-10.0f;spawn_offset(FighterObjectGuardBarrier,80,130.0,p,1);
     }
     if(current_action>FighterCrouchingGuardFirst - 1 && current_action<FighterAirGuard) {
-        p[0]=10.0f;spawn_offset(998,60,80.0,p,1);
-        p[0]=-10.0f;spawn_offset(998,60,80.0,p,1);
+        p[0]=10.0f;spawn_offset(FighterObjectGuardBarrier,60,80.0,p,1);
+        p[0]=-10.0f;spawn_offset(FighterObjectGuardBarrier,60,80.0,p,1);
     }
     if(current_action==FighterAirGuard) {
-        p[0]=10.0f;spawn_offset(998,75,140.0,p,1);
-        p[0]=-10.0f;spawn_offset(998,75,140.0,p,1);
+        p[0]=10.0f;spawn_offset(FighterObjectGuardBarrier,75,140.0,p,1);
+        p[0]=-10.0f;spawn_offset(FighterObjectGuardBarrier,75,140.0,p,1);
     }
 }
 if(attack_state.hit_stop || attack_state.opponent->time_stop)return;
@@ -2664,21 +2664,21 @@ case YukariStoryEventVolley:
     if (!sequence_index) {
         if (!frame_timer && frame_index == 4) {
             float p[3] = {0.0f, 0.0f, 1.0f};
-            spawn_owned_object_via_manager(899, position_x, position_y, facing, -1,
+            spawn_owned_object_via_manager(YukariStoryObjectEntrance, position_x, position_y, facing, -1,
                                            p, 3);
             p[1] = 0.5f;
             p[2] = 4.0f;
-            spawn_owned_object_via_manager(899, position_x, position_y, facing, -1,
+            spawn_owned_object_via_manager(YukariStoryObjectEntrance, position_x, position_y, facing, -1,
                                            p, 3);
             p[2] = 4.0f;
             p[1] = 0.25f;
-            spawn_owned_object_via_manager(899, position_x, position_y, facing, -1,
+            spawn_owned_object_via_manager(YukariStoryObjectEntrance, position_x, position_y, facing, -1,
                                            p, 3);
             dispatch_character_wave_handle(1);
         }
         if (!frame_timer && frame_index == 6) {
             float p[3] = {0.0f, 0.0f, 5.0f};
-            spawn_owned_object_via_manager(899, position_x, position_y, facing, 1,
+            spawn_owned_object_via_manager(YukariStoryObjectEntrance, position_x, position_y, facing, 1,
                                            p, 3);
             dispatch_character_wave_handle(5);
         }

@@ -161,7 +161,7 @@ void Patchouli::update_control_mode()
                         float const x=static_cast<float>(lookup_orientation_cosine_quantized_abs(-params[0])*params[1]+work_float_0);
                         float const y=static_cast<float>(lookup_orientation_sine_quantized_abs(-params[0])*params[1]+work_float_1);
                         spawn_owned_object_via_manager(
-                            920, x, y, static_cast<unsigned char>(facing), -1,
+                            PatchouliStoryObjectSunshineReflector, x, y, static_cast<unsigned char>(facing), -1,
                             params, 4);
                         if (story_lattice_ring>=1) {
                             for (float j=0.0f;j<static_cast<float>(story_lattice_ring);j+=1.0) {
@@ -169,7 +169,7 @@ void Patchouli::update_control_mode()
                                 child[0]=static_cast<float>(params[0]-120.0);
                                 child[1]=static_cast<float>((j+1.0)*200.0);
                                 if (static_cast<float>(R(100))<=chance) params[3]=1.0f;
-                                spawn_owned_object_via_manager(920,
+                                spawn_owned_object_via_manager(PatchouliStoryObjectSunshineReflector,
                                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-child[0])*child[1]+x),
                                     static_cast<float>(lookup_orientation_sine_quantized_abs(-child[0])*child[1]+y),
                                     static_cast<unsigned char>(facing),-1,params,4);

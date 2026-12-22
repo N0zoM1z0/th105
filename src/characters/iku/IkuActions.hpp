@@ -66,6 +66,7 @@ enum IkuObjectAction {
     IkuObjectShotB = 800,
     IkuObjectShotC = 801,
     IkuObjectShot2C = 802,
+    IkuObjectUnlistedSkill = 807,
     IkuObjectRyuugyoStrike = 810,
     IkuObjectHagoromoWaterA = 811,
     IkuObjectRyuugyoWrath = 812,
@@ -73,6 +74,7 @@ enum IkuObjectAction {
     IkuObjectHagoromoWaterB = 815,
     IkuObjectHagoromoWind = 816,
     IkuObjectRyuujinWrath = 817,
+    IkuObjectRyuujinLightning = 818,
     IkuObjectDragonEye = 823,
     IkuObjectRaikoDan = 850,
     IkuObjectRyuugyoDrill = 851,
@@ -81,10 +83,12 @@ enum IkuObjectAction {
     IkuObjectThunderFishSwarm = 856,
     IkuObjectThunderThornfish = 859,
     IkuObjectRyuuguuMessengerSwarm = 860,
+    IkuStoryObjectSpiralDescent = 898,
     IkuObjectMelee = 899,
     IkuStoryObjectDragonEyes = 900,
     IkuStoryObjectKaminariHome = 910,
-    IkuStoryObjectThunderThornfish = 920
+    IkuStoryObjectThunderThornfish = 920,
+    IkuStoryObjectThunderGarden = 930
 };
 
 // Reached from another move or a special input; no card table names them.

@@ -231,7 +231,7 @@ void YuyukoObject::update_action()
         STEP();
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 810:
+    case YuyukoObjectYuukochou:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
@@ -245,7 +245,7 @@ void YuyukoObject::update_action()
                 retire();
                 for (int count = 0; count < 3; ++count) {
                     PACKET(p432, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
-                    SPAWN(810, 1, p432);
+                    SPAWN(YuyukoObjectYuukochou, 1, p432);
                 }
                 return;
             }
@@ -278,7 +278,7 @@ void YuyukoObject::update_action()
             if (sequence_time%3 == 0) {
                 PACKET(p216, 0, 0, 13);
                 spawn_unparented_related_object(
-                    810, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y,
+                    YuyukoObjectYuukochou, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y,
                     static_cast<unsigned char>(facing), -1,
                     p216,
                     3);
@@ -295,7 +295,7 @@ void YuyukoObject::update_action()
                 int offset = 0;
                 do {
                     PACKET(p408, (static_cast<float>(offset)+work_float_1)-15.0, 0, pattern);
-                    SPAWN(810, 1, p408);
+                    SPAWN(YuyukoObjectYuukochou, 1, p408);
                     offset += 15;
                 } while (offset < 45);
                 return;
@@ -2431,11 +2431,11 @@ void YuyukoObject::update_action()
         }
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 980:
+    case FighterObjectParticle:
         update_ping_pong_motion_and_periodic_spawn();
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 998:
+    case FighterObjectGuardBarrier:
         rotation_z += 5.0;
         if (sequence_index == 0) {
             if (owner_character->current_action > FighterCrouchingGuardFirst - 1 && owner_character->current_action < FighterAirGuard) {

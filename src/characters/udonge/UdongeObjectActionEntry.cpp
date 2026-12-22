@@ -1,4 +1,5 @@
 // JP1.06a 0x005DF0E0: complete source.
+#include "characters/FighterCommandBits.hpp"
 #include "UdongeObjectActionEntry.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
@@ -626,7 +627,7 @@ void UdongeObject::finalize_action()
         return;
     }
 
-    case 910: {
+    case UdongeStoryObjectBluffBarrage: {
         float payload[3];
         rotation_z = spawn_params[0];
         SELECT();
@@ -651,9 +652,9 @@ void UdongeObject::finalize_action()
             payload[1] = 0;
             payload[2] = 3;
             attack_state.remaining_hits = 0;
-            SPAWN(910, -1, 3);
+            SPAWN(UdongeStoryObjectBluffBarrage, -1, 3);
             payload[2] = 1;
-            UNSPAWN(910, -1, 3);
+            UNSPAWN(UdongeStoryObjectBluffBarrage, -1, 3);
             color_alpha = 128;
         }
         return;
@@ -722,11 +723,11 @@ void UdongeObject::finalize_action()
         return;
     }
 
-    case 980:
+    case FighterObjectParticle:
         start_common_particle();
         return;
 
-    case 998:
+    case FighterObjectGuardBarrier:
         return;
     }
 }

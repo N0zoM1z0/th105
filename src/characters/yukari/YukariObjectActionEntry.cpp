@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "characters/yukari/YukariObjectActionEntry.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
@@ -413,7 +414,7 @@ void YukariObject::finalize_action() {
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         return;
-    case 899:
+    case YukariStoryObjectEntrance:
         SELECT();
         if (sequence_index == 0) {
             scale_x = 0;
@@ -596,7 +597,7 @@ void YukariObject::finalize_action() {
             set_velocity_polar(spawn_params[0], spawn_params[1]);
         }
         return;
-    case 980:
+    case FighterObjectParticle:
         start_common_particle();
         return;
     case 981:
@@ -607,7 +608,7 @@ void YukariObject::finalize_action() {
             work_float_0 = random_float(20) - 10.0;
         }
         return;
-    case 998:
+    case FighterObjectGuardBarrier:
         rotation_x = facing * -30.0;
         rotation_y = 65;
         return;

@@ -1026,7 +1026,7 @@ void IkuObject::update_action()
         }
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 818:
+    case IkuObjectRyuujinLightning:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
@@ -1086,7 +1086,7 @@ void IkuObject::update_action()
                 position_y = RND(60)+parent_object->position_y-30.0;
                 if (sequence_time%3 == 0 && parent_object->sequence_time >= 12) {
                     PACKET(p120, RND(360), RND(7)+4.0, 2);
-                    SPAWN(818, 1, p120);
+                    SPAWN(IkuObjectRyuujinLightning, 1, p120);
                 }
             } else {
                 color_alpha = 0;
@@ -2106,7 +2106,7 @@ void IkuObject::update_action()
         if (advance_frame_and_dispatch()) retire();
         if (ENTRY(2)) retire();
         return;
-    case 898:
+    case IkuStoryObjectSpiralDescent:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             retire();
             return;
@@ -2870,7 +2870,7 @@ void IkuObject::update_action()
         if (ENTRY(1)) retire();
         if (ENTRY(9)) retire();
         return;
-    case 930:
+    case IkuStoryObjectThunderGarden:
         if (owner_character->attack_state.health <= 0 && work_short_0 == 0) work_short_0 = 1;
         switch (sequence_index) {
         case 0:
@@ -2948,7 +2948,7 @@ void IkuObject::update_action()
         if (advance_frame_and_dispatch()) retire();
         if (ENTRY(2)) retire();
         return;
-    case 980:
+    case FighterObjectParticle:
         update_ping_pong_motion_and_periodic_spawn();
         if (advance_frame_and_dispatch()) retire();
         return;
@@ -2979,7 +2979,7 @@ void IkuObject::update_action()
         }
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 998:
+    case FighterObjectGuardBarrier:
         rotation_z += 20.0;
         SCALE(scale_x+D(0.05f));
         if (owner_character->current_action > FighterCrouchingGuardFirst - 1 && owner_character->current_action < FighterAirGuard) {

@@ -89,6 +89,7 @@ enum YukariObjectAction {
     YukariObjectHikouchuuNest = 856,
     YukariObjectAddictiveBait = 857,
     YukariObjectAbandonedStation = 865,
+    YukariStoryObjectEntrance = 899,
     YukariStoryObjectDopplerEffect = 900,
     YukariStoryObjectSplitEverything = 910
 };

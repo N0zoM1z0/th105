@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/aya/AyaObject.hpp"
 #include "engine/AngleAtan2.hpp"
@@ -102,7 +103,7 @@ void AyaObject::finalize_action()
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
 
-    case 812: {
+    case AyaObjectUnlistedSkill: {
         ::Aya *const owner = owner_character;
         attack_state.skill_index = 8;
         attack_state.remaining_hits = 1;
@@ -331,7 +332,7 @@ void AyaObject::finalize_action()
         return;
     }
 
-    case 854:
+    case AyaObjectUnlistedSpell204:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         select_sequence(static_cast<int>(spawn_params[2]));
@@ -480,17 +481,17 @@ void AyaObject::finalize_action()
         return;
     }
 
-    case 980:
+    case FighterObjectParticle:
         start_common_particle();
         return;
 
-    case 990:
-    case 998:
+    case AyaObjectTenguDrumEffect:
+    case FighterObjectGuardBarrier:
         rotation_z = 0.0f;
         rotation_y = 60.0f;
         return;
 
-    case 997:
+    case AyaStoryObjectDownburst:
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
             velocity_x = 30.0f;

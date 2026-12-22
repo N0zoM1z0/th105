@@ -66,12 +66,17 @@ enum YoumuStoryAction {
 // Object actions, named after the move that spawns them.
 enum YoumuObjectAction {
     YoumuObjectShotB = 800,
+    YoumuObjectPhantomChildA = 801,
     YoumuObjectHanshaGekaiZanA = 810,
     YoumuObjectGengetsuZan = 811,
     YoumuObjectShoujiRutenZan = 812,
+    YoumuObjectPhantomChildB = 813,
     YoumuObjectKekkaFuzaZan = 815,
     YoumuObjectShinshouZan = 817,
+    YoumuObjectPhantomChildC = 818,
+    YoumuObjectUnlistedSkill = 820,
     YoumuObjectKeiganKen = 821,
+    YoumuObjectPhantomChildD = 823,
     YoumuObjectMelee = 848,
     YoumuObjectGenseiZan = 850,
     YoumuObjectMeisouZan = 851,

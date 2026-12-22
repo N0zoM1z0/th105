@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "SakuyaObjectActionEntry.hpp"
 #include "characters/RosterFighters.hpp"
@@ -354,9 +355,9 @@ void SakuyaObject::finalize_action()
         if (sequence_index==3) { ignores_time_stop=1; rotation_z=spawn_params[0]; }
         return;
     }
-    case 980: start_common_particle(); return;
-    case 998: return;
-    case 999:
+    case FighterObjectParticle: start_common_particle(); return;
+    case FighterObjectGuardBarrier: return;
+    case FighterObjectStoryCarrier:
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index==4) { velocity_x=spawn_params[0]; velocity_y=spawn_params[1]; }
         return;

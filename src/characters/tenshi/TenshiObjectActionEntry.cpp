@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "characters/tenshi/TenshiObjectActionEntry.hpp"
 #include "battle/WeatherIds.hpp"
 #include "characters/RosterObjectPools.hpp"
@@ -519,7 +520,7 @@ void TenshiObject::finalize_action() {
             color_alpha = 0;
         return;
     }
-    case 930:
+    case TenshiStoryObjectWorldOverlook:
         SELECT();
         if (sequence_index == 0) {
             MOVE();
@@ -530,7 +531,7 @@ void TenshiObject::finalize_action() {
             scale_y = scale_x = static_cast<float>(scale + 0.5);
         }
         return;
-    case 940: {
+    case TenshiStoryObjectScarletWeatherRhapsody: {
         float payload[3];
         SELECT();
         if (sequence_index == 1) {
@@ -554,7 +555,7 @@ void TenshiObject::finalize_action() {
             payload[1] = 0;
             payload[2] = 5;
             attack_state.remaining_hits = 1;
-            UNSPAWN(940, 1);
+            UNSPAWN(TenshiStoryObjectScarletWeatherRhapsody, 1);
         }
         if (sequence_index == 4)
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);
@@ -566,7 +567,7 @@ void TenshiObject::finalize_action() {
             payload[0] = spawn_params[0];
             payload[1] = 0;
             payload[2] = 6;
-            SPAWN(940, position_x, position_y, 1);
+            SPAWN(TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y, 1);
         }
         if (sequence_index == 8) {
             float scale = random_float(10) * static_cast<double>(0.1f);
@@ -583,7 +584,7 @@ void TenshiObject::finalize_action() {
             payload[0] = spawn_params[0];
             payload[1] = 0;
             payload[2] = 11;
-            SPAWN(940, position_x, position_y, 1);
+            SPAWN(TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y, 1);
         }
         if (sequence_index == 12)
             rotation_z = spawn_params[0];
@@ -593,7 +594,7 @@ void TenshiObject::finalize_action() {
             payload[0] = spawn_params[0];
             payload[1] = 180;
             payload[2] = 9;
-            SPAWN(940,
+            SPAWN(TenshiStoryObjectScarletWeatherRhapsody,
                   static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]) *
                                          100.0 * facing +
                                      position_x),
@@ -651,7 +652,7 @@ void TenshiObject::finalize_action() {
         }
         return;
     }
-    case 980:
+    case FighterObjectParticle:
         start_common_particle();
         return;
     case Tenshi::FINALE_INTRO_EFFECT:

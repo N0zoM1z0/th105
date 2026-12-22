@@ -937,7 +937,7 @@ case MarisaObjectDevildomTorchB: {
     FINISH();
 
 }
-case 822: {
+case MarisaObjectUnlistedSkillSlot3: {
 
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     switch(sequence_index) {
@@ -958,7 +958,7 @@ case 822: {
             velocity_x=15.0f;velocity_y=0.0f;
             if(work_short_1%4==0) {
                 float packet[3]={0.0f,0.0f,13.0f};
-                spawn_unparented_related_object(822, position_x, position_y,
+                spawn_unparented_related_object(MarisaObjectUnlistedSkillSlot3, position_x, position_y,
                                                 static_cast<unsigned char>(facing), -1,
                                                 packet, 3);
             }
@@ -974,7 +974,7 @@ case 822: {
             set_velocity_polar(spawn_params[0],spawn_params[1]);
             if(work_short_1%4==0) {
                 float packet[3]={0.0f,0.0f,13.0f};
-                spawn_unparented_related_object(822, position_x, position_y,
+                spawn_unparented_related_object(MarisaObjectUnlistedSkillSlot3, position_x, position_y,
                                                 static_cast<unsigned char>(facing), -1,
                                                 packet, 3);
             }
@@ -996,7 +996,7 @@ case 822: {
                     static_cast<float>((attack_state.opponent->position_x - position_x) * facing));
                 packet[1]=10.0f;packet[2]=6.0f;
                 spawn_unparented_related_object(
-                    822,
+                    MarisaObjectUnlistedSkillSlot3,
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) * 50.0 *
                                            facing +
                                        position_x),
@@ -1026,16 +1026,16 @@ case 822: {
         }
         if(attack_state.collision_result) {
             float packet[3]={0.0f,0.0f,9.0f};
-            spawn_unparented_related_object(822, position_x, position_y,
+            spawn_unparented_related_object(MarisaObjectUnlistedSkillSlot3, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
             packet[2]=11.0f;
-            spawn_unparented_related_object(822, position_x, position_y,
+            spawn_unparented_related_object(MarisaObjectUnlistedSkillSlot3, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
             for (count = 0; count < 6; ++count) {
                 packet[0]=RF(360);packet[1]=static_cast<float>(RF(15)+10.0);packet[2]=10.0f;
-                spawn_unparented_related_object(822, position_x, position_y,
+                spawn_unparented_related_object(MarisaObjectUnlistedSkillSlot3, position_x, position_y,
                                                 static_cast<unsigned char>(facing), 1,
                                                 packet, 3);
             }
@@ -1590,7 +1590,7 @@ case MarisaObjectMasterSpark: {
     FINISH();
 
 }
-case 851: {
+case MarisaObjectUnlistedSpell201: {
 
     switch(sequence_index) {
     case 0: {
@@ -1996,7 +1996,7 @@ case MarisaObjectLuminousStrike: {
     FINISH();
 
 }
-case 861: {
+case MarisaObjectUnlistedSpell210: {
 
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     if(frame_index==0 && sequence_index<4) {
@@ -2043,7 +2043,7 @@ case 861: {
     FINISH();
 
 }
-case 863: {
+case MarisaObjectUnlistedSpell212: {
 
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     if(sequence_index<=1) {
@@ -2051,7 +2051,7 @@ case 863: {
         if(position_x>1380.0 || position_x<-100.0) RETIRE();
         if(sequence_time%5==0) {
             float packet[4]={0.0f,0.0f,6.0f,0.0f};
-            spawn_parented_related_object(863, position_x, position_y,
+            spawn_parented_related_object(MarisaObjectUnlistedSpell212, position_x, position_y,
                                           static_cast<unsigned char>(facing), -1,
                                           packet, 4);
         }
@@ -2062,7 +2062,7 @@ case 863: {
             emit_effect(127,position_x,0.0f,static_cast<unsigned char>(facing),-1);
             emit_effect(127,position_x,position_y,static_cast<unsigned char>(-static_cast<unsigned char>(facing)),-1);
             float packet[4]={0.0f,0.0f,4.0f,0.0f};
-            spawn_unparented_related_object(863, position_x, position_y,
+            spawn_unparented_related_object(MarisaObjectUnlistedSpell212, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             packet, 3);
             WAVE(8);
@@ -2076,7 +2076,7 @@ case 863: {
             if(x>=-100.0 && x<=1380.0) {
                 float packet[4]={0.0f,0.0f,3.0f,0.0f};
                 spawn_unparented_related_object(
-                    863, static_cast<float>(20 * sequence_time * facing + position_x), position_y,
+                    MarisaObjectUnlistedSpell212, static_cast<float>(20 * sequence_time * facing + position_x), position_y,
                     static_cast<unsigned char>(facing), 1,
                     packet, 4);
             }
@@ -2084,7 +2084,7 @@ case 863: {
             if(x>=-100.0 && x<=1380.0) {
                 float packet[4]={0.0f,0.0f,3.0f,0.0f};
                 spawn_unparented_related_object(
-                    863, static_cast<float>(position_x - 20 * sequence_time * facing), position_y,
+                    MarisaObjectUnlistedSpell212, static_cast<float>(position_x - 20 * sequence_time * facing), position_y,
                     static_cast<unsigned char>(facing), 1,
                     packet, 4);
             }
@@ -2821,7 +2821,7 @@ case MarisaStoryObjectFruitfulMasterSparkChild: {
     MOVE();if(position_x>1380.0f || position_x<-100.0 || position_y<-200.0 || position_y>1000.0) RETIRE();FINISH();
 
 }
-case 980: {
+case FighterObjectParticle: {
 
     update_ping_pong_motion_and_periodic_spawn();FINISH();
 
@@ -2881,7 +2881,7 @@ case 990: {
 }
 
 }
-case 998: {
+case FighterObjectGuardBarrier: {
 
     rotation_z+=5.0;
     if(sequence_index==0) {
@@ -2905,7 +2905,7 @@ case 998: {
     if(sequence_index==1) {if(color_alpha>=10) color_alpha-=10; else RETIRE();}FINISH();
 
 }
-case 999: {
+case FighterObjectStoryCarrier: {
 
     switch(sequence_index){case 0:case 1: {
         owner_character->position_x=position_x;if(position_x>1480.0f || position_x<-200.0) RETIRE();

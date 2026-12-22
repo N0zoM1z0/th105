@@ -253,9 +253,12 @@ __forceinline bool Patchouli::entry(short seq)
 
 __forceinline void Patchouli::orbit900(float *p,float &angle)
 {
-        spawn_owned_object_via_manager(900,lookup_orientation_cosine_quantized_abs(-angle)*150.0*facing+position_x,
-              lookup_orientation_sine_quantized_abs(-angle)*150.0+(static_cast<double>(position_y)+100.0),
-              static_cast<unsigned char>(facing),1,p,3);
+    spawn_owned_object_via_manager(
+        PatchouliStoryObjectAkibaSummer,
+        lookup_orientation_cosine_quantized_abs(-angle) * 150.0 * facing + position_x,
+        lookup_orientation_sine_quantized_abs(-angle) * 150.0 +
+            (static_cast<double>(position_y) + 100.0),
+        static_cast<unsigned char>(facing), 1, p, 3);
     }
 
 void Patchouli::update_action()
@@ -282,15 +285,15 @@ void Patchouli::update_action()
         work_flag_1=1;
         if(current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)
             spawn_owned_object_via_manager(
-                998, static_cast<float>(57 * facing + static_cast<double>(position_x)),
+                FighterObjectGuardBarrier, static_cast<float>(57 * facing + static_cast<double>(position_x)),
                 static_cast<float>(position_y + 94.0), static_cast<unsigned char>(facing), 1, 0, 0);
         if(current_action>FighterCrouchingGuardFirst - 1 && current_action<FighterAirGuard)
             spawn_owned_object_via_manager(
-                998, static_cast<float>(57 * facing + static_cast<double>(position_x)),
+                FighterObjectGuardBarrier, static_cast<float>(57 * facing + static_cast<double>(position_x)),
                 static_cast<float>(position_y + 60.0), static_cast<unsigned char>(facing), 1, 0, 0);
         if(current_action==FighterAirGuard)
             spawn_owned_object_via_manager(
-                998, static_cast<float>(57 * facing + static_cast<double>(position_x)),
+                FighterObjectGuardBarrier, static_cast<float>(57 * facing + static_cast<double>(position_x)),
                 static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1, 0,
                 0);
     }
@@ -1731,7 +1734,7 @@ case FighterSkillSlot4First + 10:
             p[0] = static_cast<float>(
                 static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) + 15.0);
             spawn_owned_object_via_manager(
-                827,
+                PatchouliObjectUnlistedSkillSlot4,
                 static_cast<float>(
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(300))) +
                     position_x - 150.0),
@@ -1762,7 +1765,7 @@ case FighterSkillSlot4First + 11:
             p[0] = static_cast<float>(
                 static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) + 15.0);
             spawn_owned_object_via_manager(
-                827,
+                PatchouliObjectUnlistedSkillSlot4,
                 static_cast<float>(
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(300))) +
                     position_x - 150.0),
@@ -1868,7 +1871,7 @@ case FighterSkillActionLast:
         p[1]=static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10));p[2]=0.0f;
         int direction=static_cast<unsigned char>(facing);
         float x=static_cast<float>(20*static_cast<signed char>(direction)*(work_short_0+1)+static_cast<double>(position_x));
-        spawn_owned_object_via_manager(807,x,position_y,direction,1,p,3);
+        spawn_owned_object_via_manager(PatchouliObjectUnlistedSkill,x,position_y,direction,1,p,3);
         p[0]=static_cast<float>(mt19937_next_u32()%360u);p[1]=0.0f;p[2]=1.0f;
         direction = static_cast<unsigned char>(facing);
         x = static_cast<float>(20 * static_cast<signed char>(direction) * (work_short_0 + 1) +

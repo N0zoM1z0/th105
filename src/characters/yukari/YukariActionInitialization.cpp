@@ -551,7 +551,7 @@ void Yukari::finalize_action()
         payload[1] = 0;
         payload[2] = 0;
         work_short_0 = 0;
-        spawn_owned_object_via_manager(899, 360.0f, 100.0f, static_cast<unsigned char>(facing), -1,
+        spawn_owned_object_via_manager(YukariStoryObjectEntrance, 360.0f, 100.0f, static_cast<unsigned char>(facing), -1,
                                        payload, 3);
         dispatch_character_wave_handle(1);
         return;
@@ -564,7 +564,7 @@ void Yukari::finalize_action()
         payload[1] = 0;
         payload[2] = 0;
         work_short_0 = 0;
-        spawn_owned_object_via_manager(899, 920.0f, 100.0f, static_cast<unsigned char>(facing), -1,
+        spawn_owned_object_via_manager(YukariStoryObjectEntrance, 920.0f, 100.0f, static_cast<unsigned char>(facing), -1,
                                        payload, 3);
         dispatch_character_wave_handle(1);
         return;

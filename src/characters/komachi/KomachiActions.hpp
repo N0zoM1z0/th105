@@ -66,6 +66,7 @@ enum KomachiStoryAction {
 enum KomachiObjectAction {
     KomachiObjectShotB = 800,
     KomachiObjectShotC = 801,
+    KomachiObjectUnlistedSkill = 807,
     KomachiObjectLazyFuyuureiA = 808,
     KomachiObjectMayowazuIkitaHitodama = 810,
     KomachiObjectReaperScythe = 811,
@@ -73,6 +74,7 @@ enum KomachiObjectAction {
     KomachiObjectJibakurei = 815,
     KomachiObjectDakkonNoGiA = 817,
     KomachiObjectDakkonNoGiB = 820,
+    KomachiObjectMugenNoMichi = 821,
     KomachiObjectTrialWelcome = 822,
     KomachiObjectLonelyJibakureiA = 824,
     KomachiObjectLazyFuyuureiB = 825,

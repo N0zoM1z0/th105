@@ -67,9 +67,12 @@ enum RemiliaStoryAction {
 enum RemiliaObjectAction {
     RemiliaObjectShotB = 800,
     RemiliaObjectShotC = 801,
+    RemiliaObjectUnlistedSkill = 807,
     RemiliaObjectDemonLordWalkA = 810,
     RemiliaObjectVampireClaw = 811,
+    RemiliaObjectServantFlier = 815,
     RemiliaObjectChainGang = 816,
+    RemiliaObjectDemonsDinnerFork = 817,
     RemiliaObjectDashShotC = 819,
     RemiliaObjectDemonLordCradle = 820,
     RemiliaObjectDemonLordWalkB = 821,
@@ -86,7 +89,8 @@ enum RemiliaObjectAction {
     RemiliaObjectMiserableFate = 857,
     RemiliaStoryObjectMiserableFate = 900,
     RemiliaStoryObjectBombardNight = 901,
-    RemiliaStoryObjectVampireSwoop = 902
+    RemiliaStoryObjectVampireSwoop = 902,
+    RemiliaStoryObjectRemiliaStalker = 903
 };
 
 // Reached from another move or a special input; no card table names them.

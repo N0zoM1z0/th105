@@ -272,16 +272,16 @@ void Udonge::update_action() {
         p[0] = 0.0f;
         p[2] = 0.0f;
         if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst) {
-            p[1] = 0.0f; spawn_offset(998, 20, 130.0, p, 3);
-            p[1] = 1.0f; spawn_offset(998, 60, 130.0, p, 3);
+            p[1] = 0.0f; spawn_offset(FighterObjectGuardBarrier, 20, 130.0, p, 3);
+            p[1] = 1.0f; spawn_offset(FighterObjectGuardBarrier, 60, 130.0, p, 3);
         }
         if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard) {
-            p[1] = 0.0f; spawn_offset(998, 30, 80.0, p, 3);
-            p[1] = 1.0f; spawn_offset(998, 70, 80.0, p, 3);
+            p[1] = 0.0f; spawn_offset(FighterObjectGuardBarrier, 30, 80.0, p, 3);
+            p[1] = 1.0f; spawn_offset(FighterObjectGuardBarrier, 70, 80.0, p, 3);
         }
         if (current_action == FighterAirGuard) {
-            p[1] = 0.0f; spawn_offset(998, 30, 150.0, p, 3);
-            p[1] = 1.0f; spawn_offset(998, 70, 150.0, p, 3);
+            p[1] = 0.0f; spawn_offset(FighterObjectGuardBarrier, 30, 150.0, p, 3);
+            p[1] = 1.0f; spawn_offset(FighterObjectGuardBarrier, 70, 150.0, p, 3);
         }
     }
     if (self_buff_level != 0.0f) {

@@ -1,5 +1,6 @@
 // JP1.06a 0x00557690: RemiliaObject_update_action_state (slot +0x28).
 // See docs/REMILIA_OBJECT_UPDATE_2026_10_25.md.
+#include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/remilia/RemiliaObjectActionState.hpp"
 #include <math.h>
@@ -187,7 +188,7 @@ void RemiliaObject::update_action() {
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) retire();
         return;
 
-    case 815: {
+    case RemiliaObjectServantFlier: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         switch (sequence_index) {
         case 0: {
@@ -204,11 +205,11 @@ void RemiliaObject::update_action() {
                 payload[0] = 0;
                 payload[1] = 15;
                 payload[2] = 1;
-                SPAWN(815, 1, 3);
+                SPAWN(RemiliaObjectServantFlier, 1, 3);
                 payload[2] = 2;
-                SPAWN(815, 1, 3);
+                SPAWN(RemiliaObjectServantFlier, 1, 3);
                 payload[2] = 3;
-                SPAWN(815, 1, 3);
+                SPAWN(RemiliaObjectServantFlier, 1, 3);
                 retire();
                 return;
             }
@@ -358,7 +359,7 @@ void RemiliaObject::update_action() {
         return;
     }
 
-    case 817:
+    case RemiliaObjectDemonsDinnerFork:
         if (attack_state.collision_result == th105::CollisionClashOverpowered ||
             OUTSIDE(1480.0f, -200.0, 1160.0f, -400.0)) {
             retire();
@@ -380,7 +381,7 @@ void RemiliaObject::update_action() {
                 payload[0] = rotation_z;
                 payload[1] = 0;
                 payload[2] = 2;
-                SPAWN(817, 1, 3);
+                SPAWN(RemiliaObjectDemonsDinnerFork, 1, 3);
             }
             MOVE();
             position_x += facing * velocity_x;
@@ -1367,7 +1368,7 @@ void RemiliaObject::update_action() {
         if (advance_frame_and_dispatch()) retire();
         return;
 
-    case 903:
+    case RemiliaStoryObjectRemiliaStalker:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         switch (sequence_index) {
         case 0:
@@ -1383,7 +1384,7 @@ void RemiliaObject::update_action() {
                     payload[0] = spawn_params[0];
                     payload[1] = 40;
                     payload[2] = 1;
-                    SPAWN(903, 1, 3);
+                    SPAWN(RemiliaStoryObjectRemiliaStalker, 1, 3);
                 }
                 position_x = owner_character->position_x;
                 position_y = owner_character->position_y + 230.0;
@@ -1410,7 +1411,7 @@ void RemiliaObject::update_action() {
                 payload[0] = random_float(360);
                 payload[1] = random_float(11) + 4.0;
                 payload[2] = 2;
-                SPAWN(903, 1, 3);
+                SPAWN(RemiliaStoryObjectRemiliaStalker, 1, 3);
             }
             MOVE();
             if (position_x > 1380.0f || position_x < -100.0 || position_y < -200.0 || position_y > 960.0) { retire(); return; }
@@ -1496,7 +1497,7 @@ void RemiliaObject::update_action() {
         if (advance_frame_and_dispatch()) retire();
         return;
 
-    case 980:
+    case FighterObjectParticle:
         update_ping_pong_motion_and_periodic_spawn();
         if (advance_frame_and_dispatch()) retire();
         return;
@@ -1508,7 +1509,7 @@ void RemiliaObject::update_action() {
         if (advance_frame_and_dispatch()) retire();
         return;
 
-    case 998:
+    case FighterObjectGuardBarrier:
         if (sequence_index == 0) {
             if (owner_character->current_action > FighterCrouchingGuardFirst - 1 &&
                 owner_character->current_action < FighterAirGuard)

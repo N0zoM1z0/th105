@@ -67,6 +67,7 @@ enum PatchouliStoryAction {
 enum PatchouliObjectAction {
     PatchouliObjectShot4B = 800,
     PatchouliObjectShotC = 801,
+    PatchouliObjectUnlistedSkill = 807,
     PatchouliObjectSummerRed = 810,
     PatchouliObjectSummerFlame = 811,
     PatchouliObjectWinterElement = 815,
@@ -76,6 +77,7 @@ enum PatchouliObjectAction {
     PatchouliObjectFlashOfSpring = 821,
     PatchouliObjectAutumnEdge = 825,
     PatchouliObjectAutumnBlade = 826,
+    PatchouliObjectUnlistedSkillSlot4 = 827,
     PatchouliObjectDoyouSpear = 830,
     PatchouliObjectEmeraldCity = 831,
     PatchouliObjectMelee = 848,
@@ -88,7 +90,9 @@ enum PatchouliObjectAction {
     PatchouliObjectSatelliteHimawari = 857,
     PatchouliObjectPhotosynthesis = 860,
     PatchouliObjectStElmoPillarB = 890,
-    PatchouliObjectJellyfishPrincessChild = 910
+    PatchouliStoryObjectAkibaSummer = 900,
+    PatchouliObjectJellyfishPrincessChild = 910,
+    PatchouliStoryObjectSunshineReflector = 920
 };
 
 } // namespace th105

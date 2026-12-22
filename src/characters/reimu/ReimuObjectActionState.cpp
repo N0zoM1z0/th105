@@ -1768,7 +1768,7 @@ advance_and_retire_on_completion:
             return;
         }
 
-    case 851:
+    case ReimuObjectUnlistedSpell204:
         if (owner_character->current_action == 604) {
             position_x = owner_character->position_x;
             position_y = owner_character->position_y;
@@ -1784,7 +1784,7 @@ advance_and_retire_on_completion:
             if (sequence_time == 60) {
                 float copied = 2.0f;
                 reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)->spawn_owned_object_via_manager(
-                    851, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuObjectUnlistedSpell204, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     reinterpret_cast<int>(&copied), 1);
             }
             if (sequence_time > 60) {
@@ -1964,7 +1964,7 @@ advance_and_retire_on_completion:
             return;
         }
 
-    case 854:
+    case ReimuObjectUnlistedSpell202:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
@@ -2029,7 +2029,7 @@ advance_and_retire_on_completion:
             return;
         }
 
-    case 855:
+    case ReimuObjectUnlistedSpell205:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
             {
             --active;
@@ -2309,7 +2309,7 @@ advance_and_retire_on_completion:
             return;
         }
     }
-    case 866:
+    case ReimuObjectUnlistedSpell216:
         if (attack_state.collision_result != 0) {
             work_short_1 = static_cast<short>(work_short_1 + 1);
             if (work_short_1 > 15) {
@@ -2342,7 +2342,7 @@ advance_and_retire_on_completion:
                                     copied[0] = static_cast<float>(beam * 45.0);
                                     copied[1] = 30.0f;
                                     spawn_unparented_related_object(
-                                        866, position_x, stage_surface_height_at_x(this),
+                                        ReimuObjectUnlistedSpell216, position_x, stage_surface_height_at_x(this),
                                         static_cast<unsigned char>(facing), 1,
                                         copied, 3);
                                 }
@@ -4301,7 +4301,7 @@ advance_and_retire_on_completion:
             return;
         }
     }
-    case 980:
+    case FighterObjectParticle:
         update_ping_pong_motion_and_periodic_spawn();
         {
             if (advance_frame_and_dispatch())
@@ -4309,7 +4309,7 @@ advance_and_retire_on_completion:
             return;
         }
 
-    case 998:
+    case FighterObjectGuardBarrier:
         rotation_z = static_cast<float>(rotation_z + 5.0);
         if (sequence_index == 0) {
             // The owner is reread after the virtual sequence operation below.
@@ -4351,7 +4351,7 @@ advance_and_retire_on_completion:
             return;
         }
 
-    case 999:
+    case FighterObjectStoryCarrier:
         switch (sequence_index) {
         case 0: case 1: case 2: case 3:
             owner_character->position_x = position_x;

@@ -1,5 +1,6 @@
 // JP1.06a 0x0052D200: PatchouliObject primary slot +0x3C action entry initializer.
 // See docs/PATCHOULI_OBJECT_ENTRY_2026_10_24.md.
+#include "characters/FighterCommandBits.hpp"
 #include "characters/patchouli/PatchouliObjectActionEntry.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
@@ -241,7 +242,7 @@ void PatchouliObject::finalize_action() {
             rotation_z = spawn_params[0];
         return;
     }
-    case 827: {
+    case PatchouliObjectUnlistedSkillSlot4: {
         float payload[3];
         rotation_z = spawn_params[0];
         attack_state.skill_index = 13;
@@ -252,7 +253,7 @@ void PatchouliObject::finalize_action() {
             payload[1] = 0;
             payload[2] = 3;
             attack_state.remaining_hits = 1;
-            SPAWN(827, 1, 3);
+            SPAWN(PatchouliObjectUnlistedSkillSlot4, 1, 3);
             replace_auxiliary_sprite(990);
             aux_sprite->scale_x = 3;
             aux_sprite->scale_y = 2;
@@ -634,7 +635,7 @@ void PatchouliObject::finalize_action() {
     case PatchouliObjectStElmoPillarB:
         ignores_time_stop = 1;
         return;
-    case 900:
+    case PatchouliStoryObjectAkibaSummer:
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0 || sequence_index == 2) {
@@ -681,7 +682,7 @@ void PatchouliObject::finalize_action() {
             SCALE(20, 0.01f, 0.9f);
         }
         return;
-    case 920:
+    case PatchouliStoryObjectSunshineReflector:
         SELECT();
         if (sequence_index == 0)
             rotation_y = 90;
@@ -695,10 +696,10 @@ void PatchouliObject::finalize_action() {
             SCALE(6, 0.1f, 0.75);
         }
         return;
-    case 980:
+    case FighterObjectParticle:
         start_common_particle();
         return;
-    case 998:
+    case FighterObjectGuardBarrier:
         rotation_z = 0;
         rotation_y = 60;
         return;

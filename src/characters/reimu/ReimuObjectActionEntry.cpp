@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/CharacterObject.hpp"
 // Original Japanese 1.06a ReimuObject vslot+3C, 0x004A1CE0 (canonical exact).
@@ -242,7 +243,7 @@ zero_scales_angle_and_positive_sequence:
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         return;
-    case 851:
+    case ReimuObjectUnlistedSpell204:
         attack_state.remaining_hits = 99;
         if (spawn_params[0] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[0]));
@@ -263,7 +264,7 @@ zero_scales_angle_and_positive_sequence:
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         return;
-    case 854:
+    case ReimuObjectUnlistedSpell202:
         work_short_1 = 1500;
         work_short_0 = 1;
         attack_state.remaining_hits = 1;
@@ -272,7 +273,7 @@ zero_scales_angle_and_positive_sequence:
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         return;
-    case 855:
+    case ReimuObjectUnlistedSpell205:
         scale_x = 0.0f;
         scale_y = 0.0f;
         return;
@@ -309,7 +310,7 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(static_cast<int>(spawn_params[2]));
         return;
     }
-    case 866:
+    case ReimuObjectUnlistedSpell216:
         ignores_time_stop = 1;
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
@@ -552,14 +553,14 @@ zero_scales_angle_and_positive_sequence:
         center_x = -45.0f;
         center_y = 45.0f;
         return;
-    case 980:
+    case FighterObjectParticle:
         start_common_particle();
         return;
-    case 998:
+    case FighterObjectGuardBarrier:
         rotation_z = 0.0f;
         rotation_y = 60.0f;
         return;
-    case 999:
+    case FighterObjectStoryCarrier:
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 4) {
             velocity_x = spawn_params[0];

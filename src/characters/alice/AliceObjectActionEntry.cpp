@@ -1,5 +1,6 @@
 // JP1.06a AliceObject slot+3C @ 0x0050C1C0. Numeric states and offset views
 // precede naming; complete callable and emitted metadata are compared together.
+#include "characters/FighterCommandBits.hpp"
 #include "AliceObjectActionEntry.hpp"
 #include "engine/AngleAtan2.hpp"
 #include <math.h>
@@ -145,7 +146,7 @@ void AliceObject::finalize_action()
         return;
     }
 
-    case 806:
+    case AliceObjectDeployableDollChild:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         SELECT();
@@ -353,7 +354,7 @@ void AliceObject::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case 831: {
+    case AliceObjectOrbitDollActivation: {
         float payload[3];
         attack_state.skill_index = 7;
         attack_state.remaining_hits = 1;
@@ -363,7 +364,7 @@ void AliceObject::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 6;
-            SPAWN(831, 1, 3);
+            SPAWN(AliceObjectOrbitDollActivation, 1, 3);
         }
         if (sequence_index == 6) {
             attack_state.remaining_hits = 0;
@@ -373,7 +374,7 @@ void AliceObject::finalize_action()
         return;
     }
 
-    case 834: {
+    case AliceObjectOrbitDollAllActivation: {
         float payload[3];
         attack_state.remaining_hits = 1;
         attack_state.skill_index = 7;
@@ -382,7 +383,7 @@ void AliceObject::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 6;
-            SPAWN(834, 1, 3);
+            SPAWN(AliceObjectOrbitDollAllActivation, 1, 3);
         }
         if (sequence_index == 6) {
             attack_state.remaining_hits = 0;
@@ -780,15 +781,15 @@ void AliceObject::finalize_action()
         return;
     }
 
-    case 980:
+    case FighterObjectParticle:
         start_common_particle();
         return;
         // Explicit no-op state has its own observed switch-table entry.
 
-    case 998:
+    case FighterObjectGuardBarrier:
         return;
 
-    case 999:
+    case FighterObjectStoryCarrier:
         SELECT();
         if (sequence_index == 0) {
             velocity_x = spawn_params[0];

@@ -2106,7 +2106,8 @@ void Youmu::update_action()
                 object820_params[0] = 0.0;
                 object820_params[1] = work_short_0 + 30.0;
                 object820_params[2] = 0.0;
-                spawn_owned_object_via_manager(820, position_x + 170 * facing, position_y + 74.0, facing, 1, object820_params, 2);
+                spawn_owned_object_via_manager(YoumuObjectUnlistedSkill, position_x + 170 * facing,
+                                               position_y + 74.0, facing, 1, object820_params, 2);
             }
             ++work_short_0;
         }

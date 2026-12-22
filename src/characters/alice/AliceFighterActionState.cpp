@@ -71,11 +71,14 @@ void Alice::update_action()
  if(current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && work_flag_1==0) {
   work_flag_1=1;
   if(current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)
-   SPAWN(998,static_cast<float>(60*facing+position_x),static_cast<float>(position_y+110.0),static_cast<unsigned char>(facing),1,0,0);
+      SPAWN(FighterObjectGuardBarrier, static_cast<float>(60 * facing + position_x),
+            static_cast<float>(position_y + 110.0), static_cast<unsigned char>(facing), 1, 0, 0);
   if(current_action>FighterCrouchingGuardFirst - 1 && current_action<FighterAirGuard)
-   SPAWN(998,static_cast<float>(60*facing+position_x),static_cast<float>(position_y+60.0),static_cast<unsigned char>(facing),1,0,0);
+      SPAWN(FighterObjectGuardBarrier, static_cast<float>(60 * facing + position_x),
+            static_cast<float>(position_y + 60.0), static_cast<unsigned char>(facing), 1, 0, 0);
   if(current_action==FighterAirGuard)
-   SPAWN(998,static_cast<float>(60*facing+position_x),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,0,0);
+      SPAWN(FighterObjectGuardBarrier, static_cast<float>(60 * facing + position_x),
+            static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1, 0, 0);
  }
  if(attack_state.hit_stop!=0 || attack_state.opponent->time_stop!=0) return;
  switch(current_action) {

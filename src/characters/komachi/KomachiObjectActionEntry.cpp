@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "characters/komachi/KomachiObjectActionEntry.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
@@ -170,7 +171,7 @@ void KomachiObject::finalize_action() {
             velocity_y = 4;
         return;
     }
-    case 821:
+    case KomachiObjectMugenNoMichi:
         attack_state.skill_index = 6;
         SELECT();
         if (sequence_index == 1) {
@@ -433,10 +434,10 @@ void KomachiObject::finalize_action() {
             scale_y = scale_x = static_cast<float>(random_float(15) * static_cast<double>(0.1f) + 0.5);
         return;
     }
-    case 980:
+    case FighterObjectParticle:
         start_common_particle();
         return;
-    case 999:
+    case FighterObjectStoryCarrier:
         SELECT();
         if (sequence_index == 2) {
             velocity_x = spawn_params[0];

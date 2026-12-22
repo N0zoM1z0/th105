@@ -71,6 +71,7 @@ enum AyaObjectAction {
     AyaObjectShot2B = 807,
     AyaObjectShippuusen = 810,
     AyaObjectReppuusen = 811,
+    AyaObjectUnlistedSkill = 812,
     AyaObjectShissoufuubi = 815,
     AyaObjectShissouYuubi = 816,
     AyaObjectTenguNameshi = 817,
@@ -83,6 +84,7 @@ enum AyaObjectAction {
     AyaObjectTensonKourin = 851,
     AyaObjectNingenKinsei = 852,
     AyaObjectTenguMacroburst = 853,
+    AyaObjectUnlistedSpell204 = 854,
     AyaObjectTenguDouKaifuu = 855,
     AyaObjectGensouFuubi = 856,
     AyaObjectKamaitachiBailing = 861,
@@ -90,7 +92,9 @@ enum AyaObjectAction {
     AyaStoryObjectSarutahikoGuidance = 900,
     AyaStoryObjectHyouyouSen = 901,
     AyaStoryObjectToriiTsumuji = 902,
-    AyaStoryObjectGensouFuubi = 903
+    AyaStoryObjectGensouFuubi = 903,
+    AyaObjectTenguDrumEffect = 990,
+    AyaStoryObjectDownburst = 997
 };
 
 // Later stages, unselected alternates and event actions of the story patterns.

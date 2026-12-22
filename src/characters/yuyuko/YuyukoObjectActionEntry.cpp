@@ -1,5 +1,6 @@
 // JP1.06a 0x00578000: YuyukoObject primary slot +0x3C action entry initializer.
 // See docs/YUYUKO_OBJECT_ENTRY_2026_10_24.md.
+#include "characters/FighterCommandBits.hpp"
 #include "characters/yuyuko/YuyukoObjectActionEntry.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
@@ -94,7 +95,7 @@ void YuyukoObject::finalize_action() {
             attack_state.remaining_hits = 1;
         }
         return;
-    case 810: {
+    case YuyukoObjectYuukochou: {
         float payload[3];
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
@@ -104,7 +105,7 @@ void YuyukoObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = sequence_index + 8;
-            SPAWN(810, -1, 3);
+            SPAWN(YuyukoObjectYuukochou, -1, 3);
         }
         if (sequence_index >= 4 && sequence_index <= 7) {
             JITTER();
@@ -640,10 +641,10 @@ void YuyukoObject::finalize_action() {
             rotation_z = random_float(360);
         }
         return;
-    case 980:
+    case FighterObjectParticle:
         start_common_particle();
         return;
-    case 998:
+    case FighterObjectGuardBarrier:
         rotation_z = 0;
         rotation_y = 60;
         return;
