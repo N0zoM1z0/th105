@@ -1252,7 +1252,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
         return;
     }
 
-    case 310: {
+    case FighterAirDiveAttack: {
         double next_y;
 
         if (static_cast<unsigned>(attack_state.collision_result)) {

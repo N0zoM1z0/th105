@@ -1465,7 +1465,7 @@ void Youmu::update_action()
             return;
         }
         return;
-    case 310:
+    case FighterAirDiveAttack:
         if ( !sequence_time
             && !frame_timer
             && !frame_index

@@ -1239,7 +1239,7 @@ case FighterAirAttack8A:
             dispatch_indexed_event_member(29);
     }
     return;
-case 310:
+case FighterAirDiveAttack:
     if (!sequence_index) {
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {

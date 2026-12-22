@@ -84,7 +84,7 @@ void Yuyuko::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 310:
+    case FighterAirDiveAttack:
         velocity_x = 0;
         work_short_0 = 0;
         velocity_y = 0;

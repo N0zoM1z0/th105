@@ -1166,7 +1166,7 @@ namespace th105 {
                 if(!frame_timer&&frame_index==5)dispatch_indexed_event_member(29);
                 return;
             }
-            case 310:
+            case FighterAirDiveAttack:
             {
                 if(attack_state.collision_result&&++work_short_0>5) {
                     attack_state.collision_result=0;

@@ -94,7 +94,7 @@ void Reimu::finalize_action()
   work_short_0=0;attack_state.collision_result=0;orb_charge_locked=0;attack_state.remaining_hits=1;return;
  case FighterAirAttack2A:case FighterAirAttack8A:
   attack_state.collision_result=0;orb_charge_locked=0;attack_state.remaining_hits=1;return;
- case 310:
+ case FighterAirDiveAttack:
   velocity_x=15.0f;work_short_0=0;acceleration_y=0.5f;attack_state.collision_result=0;
   orb_charge_locked=0;center_x=0;attack_state.remaining_hits=3;center_y=105.0f;return;
  case FighterAttackAAAA:

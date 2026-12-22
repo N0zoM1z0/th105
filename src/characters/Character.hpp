@@ -253,6 +253,9 @@ enum FighterReactionActionRange {
     FighterAirHitLaunched = 71,
     FighterLastBeforeHitReaction = FighterHitReactionFirst - 1,
     FighterHitReactionLast = 149,
+    // CPU policies hold back while the opponent is in 96..139.
+    FighterLastBeforeDownReaction = 95,
+    FighterFirstAfterDownReaction = 140,
     FighterGroundGuardCrush = 143,
     FighterAirGuardCrush = 145,
     FighterStandingGuardFirst = 150,

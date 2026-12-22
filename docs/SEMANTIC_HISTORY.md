@@ -8347,3 +8347,10 @@ ordinary round, 17 when the match is decided, 18 for the story's shorter slow
 motion and 22 alone otherwise. The three banners each emit 22, which plays the
 knock-out sound.
 
+Two numeric actions are shared by all fifteen fighters. 310 is an airborne
+fall with repeating hits (`FighterAirDiveAttack`); no input policy selects it.
+139 is named only by its writer, scenario event 8, which starts it beside
+object 999. CPU policies hold back while the opponent is in actions 96 to 139.
+The remaining numeric fighter actions are reactions and character follow-ups
+with no table entry or shared behaviour to name them by.
+

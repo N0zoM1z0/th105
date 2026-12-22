@@ -325,8 +325,8 @@ void Alice::update_cpu_action_policy()
         if (control_step==0) control_step=static_cast<short>(selector_random_roll(100));
         if (((position_x > attack_state.opponent->position_x && facing == -1) ||
              (position_x < attack_state.opponent->position_x && facing == 1)) &&
-            (attack_state.opponent->current_action <= 95 ||
-             attack_state.opponent->current_action >= 140)) {
+            (attack_state.opponent->current_action <= FighterLastBeforeDownReaction ||
+             attack_state.opponent->current_action >= FighterFirstAfterDownReaction)) {
 #define INPUT_DONE { input_bc=2; goto policy_dispatch; }
 #define TRY(condition,limit,sequence) if ((condition) && RNG(1000)<(limit) && hand[0].record_id==(sequence)) INPUT_DONE
 #define PRESS_AND_DISPATCH(button,x,y) { (button)=2; input_vertical=(y); input_horizontal=(x); goto policy_dispatch; }

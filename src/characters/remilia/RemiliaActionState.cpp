@@ -1268,7 +1268,7 @@ case FighterAirAttack8A:
         acceleration_y = 1.5f;
     }
     return;
-case 310:
+case FighterAirDiveAttack:
     interval_clear();
     if (sequence_index == 1) {
         if (!sequence_time)

@@ -93,7 +93,7 @@ void Tenshi::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 310:
+    case FighterAirDiveAttack:
         work_short_0 = 0;
         acceleration_y = 0.5f;
         attack_state.collision_result = 0;

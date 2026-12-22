@@ -97,7 +97,7 @@ void Aya::finalize_action()
         attack_state.collision_result = 0;
         return;
 
-    case 310:
+    case FighterAirDiveAttack:
         velocity_x = 0;
         work_short_0 = 0;
         velocity_y = 0;

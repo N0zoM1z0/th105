@@ -96,7 +96,7 @@ void Youmu::finalize_action()
         pending_pose.mimic_hit_reload = 1;
         return;
 
-    case 310:
+    case FighterAirDiveAttack:
         velocity_x = 0;
         attack_state.collision_result = 0;
         velocity_y = 0;

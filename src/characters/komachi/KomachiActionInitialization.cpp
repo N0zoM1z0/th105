@@ -82,7 +82,7 @@ void Komachi::finalize_action()
         work_flag_0 = 1;
         return;
 
-    case 310:
+    case FighterAirDiveAttack:
         acceleration_y = 0.5f;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;

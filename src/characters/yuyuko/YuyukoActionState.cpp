@@ -1074,7 +1074,7 @@ case FighterAirAttack8A:
         }
         if(!frame_timer && frame_index==7)acceleration_y=0.5f;
     }return;
-case 310:
+case FighterAirDiveAttack:
     if(attack_state.collision_result && ++work_short_0>5){attack_state.collision_result=0;work_short_0=0;}
     if(sequence_index==1) {
         if(!sequence_time)velocity_x=15.0f;

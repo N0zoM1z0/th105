@@ -1262,7 +1262,7 @@ namespace th105 {
                 acceleration_y=0.85f;
             }
             return;
-        case 310:
+        case FighterAirDiveAttack:
             //4A74D4 TEST AH,5/JP rejects unordered values: clamp only ordered FX<0.
             if(sequence_index==2){
                 decelerate(1.0,false);

@@ -224,7 +224,7 @@ void Udonge::finalize_action()
             work_short_0=0; velocity_y=5.5f; return;
         }
         case FighterAirAttack8A: work_flag_0=1; attack_state.remaining_hits=1; attack_state.collision_result=0; return;
-        case 310:
+        case FighterAirDiveAttack:
             velocity_x = 0.0f;
             velocity_y = 0.0f;
             work_short_0 = 0;

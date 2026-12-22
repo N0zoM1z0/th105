@@ -66,7 +66,7 @@ unsigned char Iku::handle_character_event(int event_code)
     case 51:
         return current_action != FighterStand;
     case 8:
-        set_action(139);
+        set_action(FighterStoryEvent8Action);
         spawn_999_words[0] = 0.0f;
         spawn_999_words[1] = 0.0f;
         spawn_999_words[2] = 0.0f;

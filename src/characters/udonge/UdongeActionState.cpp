@@ -1029,7 +1029,7 @@ void Udonge::update_action() {
             float p[3] = {0.0f, 0.0f, 7.0f}; spawn_offset(UdongeObjectMeleeB, 0, 0.0, p, 3);
         }
         return;
-    case 310:
+    case FighterAirDiveAttack:
         if (entry(0)) {
             velocity_x = 0.0f;
             velocity_y = 0.0f;

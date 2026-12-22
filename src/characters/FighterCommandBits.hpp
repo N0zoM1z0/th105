@@ -82,6 +82,8 @@ enum FighterNormalAttack {
     FighterAirAttack6A = 307,
     FighterAirAttack2A = 308,
     FighterAirAttack8A = 309,
+    // Every fighter falls with repeating hits; no input policy selects it.
+    FighterAirDiveAttack = 310,
     FighterAttackAA = 320,
     FighterAttackAAA = 321,
     FighterAttackAAAA = 322,
@@ -122,6 +124,10 @@ enum FighterSkillSlotRange {
 enum { SpellAirborne = 50 };
 
 // Story-mode opponents move with these actions.
+// Scenario event 8 starts it together with object 999.
+enum FighterStoryEventAction {
+    FighterStoryEvent8Action = 139
+};
 enum FighterStoryCommonAction {
     FighterStoryIdle = 700,
     FighterStoryJump = 701,

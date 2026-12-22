@@ -1761,7 +1761,7 @@ reimu_action_300_320_event_gate:
             acceleration_y = 0.9f;
         }
         return;
-        case 310:
+        case FighterAirDiveAttack:
         if (attack_state.collision_result != 0) {
             work_short_0 = static_cast<short>(work_short_0 + 1);
             if (work_short_0 > 5) {

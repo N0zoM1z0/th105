@@ -109,7 +109,7 @@ void Alice::finalize_action()
             acceleration_y = 0.0f;
             return;
 
-            case 310:
+            case FighterAirDiveAttack:
             velocity_x = 0.0f;
             work_short_0 = 0;
             velocity_y = 0.0f;

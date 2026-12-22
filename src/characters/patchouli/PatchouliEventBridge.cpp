@@ -66,7 +66,7 @@ unsigned char Patchouli::handle_character_event(int event_code)
         return current_action != FighterStand;
 
     case 8: {
-        set_action(139);
+        set_action(FighterStoryEvent8Action);
         float copied_words[3] = {0.0f, 0.0f, 0.0f};
         spawn_owned_object_via_manager(
             999, position_x, position_y, 1, 1,

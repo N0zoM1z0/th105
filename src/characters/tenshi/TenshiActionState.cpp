@@ -1014,7 +1014,7 @@ case FighterAirAttack8A:
     if(advance_frame_and_dispatch())set_action(FighterFall);
     if(sequence_index==0 && !frame_timer && frame_index==2) {dispatch_indexed_event_member(29);velocity_y=8.5f;acceleration_y=0.5f;}
     return;
-case 310:
+case FighterAirDiveAttack:
     if(sequence_index<2) {
         velocity_y-=acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {

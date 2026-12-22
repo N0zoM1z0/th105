@@ -1048,7 +1048,7 @@ case FighterAirAttack8A: {
     return;
 }
 
-case 310:{
+case FighterAirDiveAttack:{
  if(attack_state.collision_result&&++work_short_0>5){attack_state.collision_result=0;work_short_0=0;}
  if (sequence_index == 1) {
      if (!sequence_time)

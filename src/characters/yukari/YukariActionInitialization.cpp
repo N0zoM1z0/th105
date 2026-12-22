@@ -223,7 +223,7 @@ void Yukari::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case 310:
+    case FighterAirDiveAttack:
         velocity_x = 15.0f;
         work_short_0 = 0;
         acceleration_y = 0.5f;

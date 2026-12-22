@@ -88,7 +88,7 @@ void Marisa::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case 310:
+    case FighterAirDiveAttack:
         work_short_0 = 0;
         acceleration_y = 0.5f;
         attack_state.collision_result = 0;
