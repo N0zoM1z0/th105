@@ -8253,3 +8253,12 @@ is popped once the confirm and cancel buttons are released.
 
 `IScene` slot 3 has no caller in the recovered code; CTitle and
 CSelectScenario implement it empty. It is named `uncalled_scene_hook`.
+
+### Effects keep a pointer to their emitter — 2026-12-22
+
+`EffectObjectBase+0x164` holds the `AnimationObject` that emitted the effect,
+not an `int`. `AnimationObject::emit_effect` passes `this`; battle setup calls
+`forget_effect_emitter` (manager vtable slot 8) for the second fighter, which
+clears matching pointers. The byte that `spawn_effect` calls `layer` is the
+effect's render layer (`render_layer`), so callers' trailing `1` and `-1`
+draw in front of or behind the fighters.

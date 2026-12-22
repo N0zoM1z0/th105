@@ -269,7 +269,7 @@ void EffectObject::update_action()
         else --active;
         FINISH;
     case 112: case 137: {
-        th105::Character *context=context_fighter();
+        th105::Character *context=emitter_fighter();
         if (!context) KILL;
         position_x=context->position_x;
         position_y=static_cast<float>(context->position_y+100.0);

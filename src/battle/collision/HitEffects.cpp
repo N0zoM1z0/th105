@@ -13,8 +13,7 @@ void CBattleManagerBase::emit_effect_at_collision_center(
         static_cast<float>(overlap_left + overlap_right) * 0.5,
         -static_cast<float>(overlap_top + overlap_bottom) * 0.5,
         direction,
-        1,
-        0);
+        1, 0);
 }
 
 } // namespace th105

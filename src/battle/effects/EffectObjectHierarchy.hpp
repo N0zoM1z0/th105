@@ -33,20 +33,19 @@ public:
     void emit_effect(int effect_id, float x, float y, int facing, int layer);
 
     std::map<int, th105::PatternData *> *action_tree;
-    // The object that emitted the effect, passed through the effect managers
-    // as an int; 0 once that object is released.
-    int spawn_context;
+    // The object that emitted the effect; 0 once that object is released.
+    AnimationObject *emitter;
     th105::PatternData *sequence_block;
     signed char render_layer;
 
     // The emitter for effects that only fighters emit.
-    __forceinline th105::Character *context_fighter() const
+    __forceinline th105::Character *emitter_fighter() const
     {
-        return reinterpret_cast<th105::Character *>(spawn_context);
+        return reinterpret_cast<th105::Character *>(emitter);
     }
 
     void render_if_layer(signed char layer);
-    void clear_context_if(int context);
+    void forget_emitter(AnimationObject *released);
 };
 
 class CSelectObject : public EffectObjectBase {
@@ -117,8 +116,8 @@ typedef char EffectObjectBase_handle_offset_must_be_0x15c[
     offsetof(EffectObjectBase, pool_handle) == 0x15c ? 1 : -1];
 typedef char EffectObjectBase_tree_offset[offsetof(EffectObjectBase, action_tree) == 0x160 ? 1 : -1];
 typedef char EffectObjectBase_block_offset[offsetof(EffectObjectBase, sequence_block) == 0x168 ? 1 : -1];
-typedef char EffectObjectBase_context_offset_must_be_0x164[
-    offsetof(EffectObjectBase, spawn_context) == 0x164 ? 1 : -1];
+typedef char EffectObjectBase_emitter_offset_must_be_0x164[
+    offsetof(EffectObjectBase, emitter) == 0x164 ? 1 : -1];
 typedef char EffectObjectBase_layer_offset_must_be_0x16c[
     offsetof(EffectObjectBase, render_layer) == 0x16c ? 1 : -1];
 typedef char CSelectObject_size_must_be_0x170[

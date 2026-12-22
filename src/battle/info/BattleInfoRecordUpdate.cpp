@@ -140,8 +140,7 @@ void PlayerInfoPanel::update_runtime()
                     card_charge_gauges[i]->position_x,
                     card_charge_gauges[i]->position_y,
                     direction,
-                    1,
-                    0);
+                    1, 0);
         }
     }
 }

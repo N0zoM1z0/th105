@@ -43,6 +43,8 @@ public:
 };
 
 
+class AnimationObject;
+
 template <typename ObjectType, typename BaseObjectType>
 class TObjectManagerBase {
 public:
@@ -54,7 +56,8 @@ public:
     void update_and_prune(void (BaseObjectType::*method)());
     void invoke_each(
         void (BaseObjectType::*method)(signed char), signed char value);
-    void invoke_each(void (BaseObjectType::*method)(int), int value);
+    void invoke_each(
+        void (BaseObjectType::*method)(::AnimationObject *), ::AnimationObject *value);
     void invoke_each(void (BaseObjectType::*method)());
     void invoke_each(
         void (BaseObjectType::*method)(th105::Character *, th105::Character *),

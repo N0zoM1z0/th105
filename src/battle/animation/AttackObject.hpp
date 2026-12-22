@@ -114,7 +114,7 @@ public:
     // 0x00435240: emit effect `effect_code` at (x, y) with this object as
     // its context. Fighters, their objects and effects all call it.
     void emit_effect(short effect_code, float x, float y, unsigned char direction,
-                     int trailing_value);
+                     int layer);
     // 0x004359F0: play system sound `index`; the object is not used.
     void dispatch_indexed_event_member(unsigned index);
     // True once the object is at or below the stage surface and falling.

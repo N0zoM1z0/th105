@@ -12,10 +12,10 @@ void EffectObjectBase::render_if_layer(signed char layer)
 }
 
 
-void EffectObjectBase::clear_context_if(int context)
+void EffectObjectBase::forget_emitter(AnimationObject *released)
 {
-    if (spawn_context == context)
-        spawn_context = 0;
+    if (emitter == released)
+        emitter = 0;
 }
 
 
@@ -69,10 +69,10 @@ void CEffectManager<ObjectType>::on_effect_manager_idle()
 
 
 template <typename ObjectType>
-void CEffectManager<ObjectType>::clear_effect_context(int context)
+void CEffectManager<ObjectType>::forget_effect_emitter(AnimationObject *released)
 {
     TObjectManagerBase<ObjectType, EffectObjectBase>::invoke_each(
-        &EffectObjectBase::clear_context_if, context);
+        &EffectObjectBase::forget_emitter, released);
 }
 
 
@@ -93,7 +93,7 @@ TH105_INSTANTIATE_EFFECT_LOAD(EffectObject);
     template void CEffectManager<ObjectType>::update_effects(); \
     template void CEffectManager<ObjectType>::render_effects_for_layer(signed char); \
     template void CEffectManager<ObjectType>::on_effect_manager_idle(); \
-    template void CEffectManager<ObjectType>::clear_effect_context(int)
+    template void CEffectManager<ObjectType>::forget_effect_emitter(AnimationObject *)
 
 TH105_INSTANTIATE_EFFECT_VIRTUALS(CSelectObject);
 TH105_INSTANTIATE_EFFECT_VIRTUALS(WeatherEffectObject);
@@ -107,4 +107,4 @@ template void TObjectManagerBase<CSelectObject, EffectObjectBase>::update_and_pr
 template void TObjectManagerBase<CSelectObject, EffectObjectBase>::invoke_each(
     void (EffectObjectBase::*)(signed char), signed char);
 template void TObjectManagerBase<CSelectObject, EffectObjectBase>::invoke_each(
-    void (EffectObjectBase::*)(int), int);
+    void (EffectObjectBase::*)(AnimationObject *), AnimationObject *);

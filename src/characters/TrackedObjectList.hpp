@@ -79,7 +79,7 @@ void TObjectManagerBase<ObjectType, BaseObjectType>::invoke_each(
 
 template <typename ObjectType, typename BaseObjectType>
 void TObjectManagerBase<ObjectType, BaseObjectType>::invoke_each(
-    void (BaseObjectType::*method)(int), int value)
+    void (BaseObjectType::*method)(::AnimationObject *), ::AnimationObject *value)
 {
     typedef std::list<BaseObjectType *> ObjectList;
 

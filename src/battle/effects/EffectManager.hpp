@@ -44,13 +44,13 @@ public:
         float x,
         float y,
         unsigned char facing,
-        unsigned char spawn_flag,
-        int spawn_context);
+        unsigned char layer,
+        AnimationObject *emitter);
     virtual void release_all_effects();
     virtual void update_effects();
     virtual void render_effects_for_layer(signed char layer);
     virtual void on_effect_manager_idle();
-    virtual void clear_effect_context(int context);
+    virtual void forget_effect_emitter(AnimationObject *released);
 
     // VC8 checked containers observed at +0x64, +0x74, and +0x88.
     std::vector<th105::DesignTextureHandle> texture_handles;

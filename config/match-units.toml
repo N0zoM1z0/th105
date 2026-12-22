@@ -5586,7 +5586,7 @@ notes = "TH105 1.06a InfoEffectObject effect-manager virtual methods. The curren
 
 [[units.cross-v106a-info-effect-manager.functions]]
 address = "0x0046F460"
-symbol_base = "?spawn_effect@?$CEffectManager@VInfoEffectObject@@@@UAEPAVInfoEffectObject@@FMMEEH@Z"
+symbol_base = "?spawn_effect@?$CEffectManager@VInfoEffectObject@@@@UAEPAVInfoEffectObject@@FMMEEPAVAnimationObject@@@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@QAEPAVInfoEffectObject@@XZ=0x0046F370",
 ]
@@ -6475,21 +6475,21 @@ notes = "TH105 1.06a CEffectManager<CSelectObject/WeatherEffectObject/EffectObje
 
 [[units.cross-v106a-effect-manager-spawn-family.functions]]
 address = "0x00422fb0"
-symbol_base = "?spawn_effect@?$CEffectManager@VCSelectObject@@@@UAEPAVCSelectObject@@FMMEEH@Z"
+symbol_base = "?spawn_effect@?$CEffectManager@VCSelectObject@@@@UAEPAVCSelectObject@@FMMEEPAVAnimationObject@@@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@QAEPAVCSelectObject@@XZ=0x00422EA0",
 ]
 
 [[units.cross-v106a-effect-manager-spawn-family.functions]]
 address = "0x004377c0"
-symbol_base = "?spawn_effect@?$CEffectManager@VWeatherEffectObject@@@@UAEPAVWeatherEffectObject@@FMMEEH@Z"
+symbol_base = "?spawn_effect@?$CEffectManager@VWeatherEffectObject@@@@UAEPAVWeatherEffectObject@@FMMEEPAVAnimationObject@@@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VWeatherEffectObject@@VEffectObjectBase@@@@QAEPAVWeatherEffectObject@@XZ=0x00437760",
 ]
 
 [[units.cross-v106a-effect-manager-spawn-family.functions]]
 address = "0x00437c00"
-symbol_base = "?spawn_effect@?$CEffectManager@VEffectObject@@@@UAEPAVEffectObject@@FMMEEH@Z"
+symbol_base = "?spawn_effect@?$CEffectManager@VEffectObject@@@@UAEPAVEffectObject@@FMMEEPAVAnimationObject@@@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VEffectObject@@VEffectObjectBase@@@@QAEPAVEffectObject@@XZ=0x00437BA0",
 ]
@@ -17106,7 +17106,7 @@ symbol_base = "?on_effect_manager_idle@?$CEffectManager@VCSelectObject@@@@UAEXXZ
 
 [[units.gpt-web-effect-manager-virtuals.functions]]
 address = "0x00421AC0"
-symbol_base = "?clear_context_if@EffectObjectBase@@QAEXH@Z"
+symbol_base = "?forget_emitter@EffectObjectBase@@QAEXPAVAnimationObject@@@Z"
 
 [[units.gpt-web-effect-manager-virtuals.functions]]
 address = "0x00421AE0"
@@ -17162,19 +17162,19 @@ rel32_targets = [
 
 [[units.gpt-web-effect-manager-virtuals.functions]]
 address = "0x004376F0"
-symbol_base = "?invoke_each@?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@QAEXP8EffectObjectBase@@AEXH@ZH@Z"
+symbol_base = "?invoke_each@?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@QAEXP8EffectObjectBase@@AEXPAVAnimationObject@@@Z0@Z"
 rel32_targets = [
   "_invalid_parameter_noinfo=0x0068A143",
 ]
 
 [[units.gpt-web-effect-manager-virtuals.functions]]
 address = "0x00437740"
-symbol_base = "?clear_effect_context@?$CEffectManager@VCSelectObject@@@@UAEXH@Z"
+symbol_base = "?forget_effect_emitter@?$CEffectManager@VCSelectObject@@@@UAEXPAVAnimationObject@@@Z"
 rel32_targets = [
-  "?invoke_each@?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@QAEXP8EffectObjectBase@@AEXH@ZH@Z=0x004376F0",
+  "?invoke_each@?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@QAEXP8EffectObjectBase@@AEXPAVAnimationObject@@@Z0@Z=0x004376F0",
 ]
 dir32_targets = [
-  "?clear_context_if@EffectObjectBase@@QAEXH@Z=?clear_context_if@EffectObjectBase@@QAEXH@Z",
+  "?forget_emitter@EffectObjectBase@@QAEXPAVAnimationObject@@@Z=?forget_emitter@EffectObjectBase@@QAEXPAVAnimationObject@@@Z",
 ]
 
 [[units.gpt-web-effect-manager-virtuals.functions]]

@@ -42,8 +42,8 @@ void AnimationObject::emit_effect(
     float x,
     float y,
     unsigned char direction,
-    int trailing_value)
+    int layer)
 {
     th105::g_battle_effect_pool->spawn_effect(
-        effect_code, x, y, direction, trailing_value, reinterpret_cast<int>(this));
+        effect_code, x, y, direction, layer, this);
 }
