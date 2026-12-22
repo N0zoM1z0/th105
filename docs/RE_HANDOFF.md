@@ -7,6 +7,9 @@ and rejected trials. The TH08-level readability pass is complete: every
 scanner category is zero apart from the recorded justifications. Fighter and
 projectile action numbers are named from the card tables and spawn sites
 ([ACTION_IDS.md](ACTION_IDS.md)); follow-ups with no table entry stay numeric.
+Scene, battle phase, menu, transport and scenario command values are enums.
+Character story event codes and per-file sound, effect and stage ids stay
+numeric.
 
 ## Checking a readability change
 
