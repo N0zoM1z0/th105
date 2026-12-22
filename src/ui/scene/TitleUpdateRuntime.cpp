@@ -30,21 +30,6 @@ typedef char ReplaySize[sizeof(CMenuReplay) == 0x280 ? 1 : -1];
 typedef char ResultSize[sizeof(CMenuResult) == 0x1148 ? 1 : -1];
 typedef char ProfileSize[sizeof(CProfileMenu) == 0x8EC ? 1 : -1];
 
-enum TitleMenuItem {
-    TitleStory,
-    TitleArcade,
-    TitleVsCom,
-    TitleVsPlayer,
-    TitleNetwork,
-    TitlePractice,
-    TitleReplay,
-    TitleMusicRoom,
-    TitleResult,
-    TitleProfile,
-    TitleConfig,
-    TitleExit
-};
-
 int CTitle::update()
 {
     advance_menu_item_wave();

@@ -2,7 +2,7 @@
 
 void AnimationObjectBase::reset_transform()
 {
-    color_mode = 0;
+    color_mode = ColorModeNormal;
     center_y = 0.0f;
     color = -1;
     center_x = 0.0f;

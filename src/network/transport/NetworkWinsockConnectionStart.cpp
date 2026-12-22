@@ -42,7 +42,7 @@ char CNetworkUDP::start_connection(const char *endpoint,
     if (connection_worker_active(connection_worker))
         return 0;
     NetworkReceiveLock lock(&endpoint_lock);
-    if (connection_state == 2 || connection_state == 3)
+    if (connection_state == TransportContacting || connection_state == TransportJoinPending)
         return 0;
     if (size < 0xffff) {
         if (request_data)
@@ -79,7 +79,7 @@ char CNetworkUDP::start_connection(const char *endpoint,
     previous_endpoint = connection_endpoint;
     clear_connection_endpoints(endpoints);
     endpoints.push_back(connection_endpoint);
-    connection_state = 2;
+    connection_state = TransportContacting;
     connection_worker.start(
         network_winsock_connection_thread, &handoff);
     while (handoff.copied == 0)

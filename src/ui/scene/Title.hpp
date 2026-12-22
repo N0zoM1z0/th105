@@ -16,6 +16,22 @@ namespace th105 {
 
 struct TextFontOwner;
 
+// Rows of the title menu, in cursor order.
+enum TitleMenuItem {
+    TitleStory,
+    TitleArcade,
+    TitleVsCom,
+    TitleVsPlayer,
+    TitleNetwork,
+    TitlePractice,
+    TitleReplay,
+    TitleMusicRoom,
+    TitleResult,
+    TitleProfile,
+    TitleConfig,
+    TitleExit
+};
+
 // Texture loaders return the same four-byte handle class the binder takes.
 typedef DesignTextureHandle TextureHandleResult;
 

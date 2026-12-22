@@ -64,15 +64,15 @@ int Menu::select_profile(std::string *selected, std::string *alternate)
         std::string &chosen = selected->assign(*row, 0, std::string::npos);
         alternate->assign(chosen, 0, std::string::npos);
         g_profile_ui_files.trim_item_text(alternate);
-        return 1;
+        return MenuEditConfirmed;
     }
 
     if (g_active_menu_input->hold.buttons[1] == 1 ||
         is_menu_initial_press(1, false, false, false)) {
         dispatch_indexed_event(0x29);
-        return 2;
+        return MenuEditCancelled;
     }
-    return 0;
+    return MenuEditPending;
 }
 
 } // namespace th105

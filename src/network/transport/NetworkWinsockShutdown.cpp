@@ -17,7 +17,7 @@ void __stdcall prepare_udp_shutdown(CNetworkUDP *owner)
     LeaveCriticalSection(&owner->endpoint_lock.native);
     for (unsigned int slot = 0; slot < owner->records.size(); ++slot)
         owner->remove_peer(slot);
-    owner->connection_state = 1;
+    owner->connection_state = TransportIdle;
 }
 
 void CNetworkUDP::shutdown()

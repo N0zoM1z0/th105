@@ -772,7 +772,7 @@ void YoumuObject::update_action()
    owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; owner_character->phantom_command_status=1; draw_layer=1;
    if (owner_character->current_action != YoumuSpellYuumeiNoKurin && owner_character->current_action != YoumuSpellYuumeiGumonji) {
        owner_character->phantom_command_status = 0;
-       color_mode = 0;
+       color_mode = ColorModeNormal;
        select_sequence(0);
        draw_layer = -1;
        work_short_0 = 0;
@@ -785,10 +785,10 @@ void YoumuObject::update_action()
    velocity_y=(owner_character->position_y+100.0-position_y)*D(0.1f); break;
   case 7:
    owner_character->phantom_command=Youmu::PHANTOM_NO_COMMAND; owner_character->phantom_command_status=1;
-   if(owner_character->phantom_mimic_ticks>0) { color_mode=1; apply_delayed_owner_pose(10); return; }
+   if(owner_character->phantom_mimic_ticks>0) { color_mode=ColorModeGrayscale; apply_delayed_owner_pose(10); return; }
    owner_character->phantom_command_status = 0;
    ignores_time_stop = 0;
-   color_mode = 0;
+   color_mode = ColorModeNormal;
    color_alpha = 255;
    select_sequence(0);
    work_short_0 = 0;

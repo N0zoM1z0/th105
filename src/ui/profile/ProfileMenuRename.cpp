@@ -24,13 +24,13 @@ bool CProfileMenu::update_rename()
     case PHASE_BEGIN: {
         guides[GUIDE_PROFILE_LIST].visible = true;
         switch (select_profile(&selected_filename, &selected_stem)) {
-        case 1:
+        case MenuEditConfirmed:
             g_profile_menu_controller.set_editing(1);
             g_profile_menu_controller.set_edit_text(selected_stem.c_str());
             label->enabled = true;
             phase = PHASE_EDIT_RENAME;
             return true;
-        case 2:
+        case MenuEditCancelled:
             operation = OP_ACTION_LIST;
             return true;
         }

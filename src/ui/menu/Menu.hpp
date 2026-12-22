@@ -6,6 +6,13 @@ extern "C" int g_scene_mode;
 
 namespace th105 {
 
+// What the modal editors and pickers return each frame.
+enum MenuEditResult {
+    MenuEditPending = 0,
+    MenuEditConfirmed = 1,
+    MenuEditCancelled = 2,
+};
+
 struct PlayerSlotRecord;
 
 class Menu {

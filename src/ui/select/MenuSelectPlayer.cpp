@@ -25,7 +25,7 @@ bool CMenuSelect::update_player_assignment()
     std::string selected;
     std::string alternate;
     switch (select_profile(&selected, &alternate)) {
-    case 1: {
+    case MenuEditConfirmed: {
         const char *profile = selected.c_str();
         if (get_player_slot_record(active_player)->load_profile(
                 profile)) {
@@ -46,7 +46,7 @@ bool CMenuSelect::update_player_assignment()
         }
         break;
     }
-    case 2:
+    case MenuEditCancelled:
         step = 0;
         break;
     }

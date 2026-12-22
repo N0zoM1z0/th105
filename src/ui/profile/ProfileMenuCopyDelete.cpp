@@ -14,7 +14,7 @@ bool CProfileMenu::update_copy()
     case PHASE_BEGIN:
         guides[GUIDE_PROFILE_LIST].visible = true;
         switch (select_profile(&selected_filename, &selected_stem)) {
-        case 1:
+        case MenuEditConfirmed:
             message_text.assign(
                 std::operator+(
                     selected_stem,
@@ -22,7 +22,7 @@ bool CProfileMenu::update_copy()
             show_profile_message(message_text.c_str(), 0);
             phase = PHASE_CONFIRM;
             return true;
-        case 2:
+        case MenuEditCancelled:
             operation = OP_ACTION_LIST;
             return true;
         }
@@ -57,7 +57,7 @@ bool CProfileMenu::update_delete()
     case PHASE_BEGIN:
         guides[GUIDE_PROFILE_LIST].visible = true;
         switch (select_profile(&selected_filename, &selected_stem)) {
-        case 1:
+        case MenuEditConfirmed:
             message_text.assign(
                 std::operator+(
                     selected_stem,
@@ -65,7 +65,7 @@ bool CProfileMenu::update_delete()
             show_profile_message(message_text.c_str(), 0);
             phase = PHASE_CONFIRM;
             return true;
-        case 2:
+        case MenuEditCancelled:
             operation = OP_ACTION_LIST;
             return true;
         }

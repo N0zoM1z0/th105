@@ -64,11 +64,11 @@ extern "C" unsigned long __stdcall network_udp_service_thread(void *parameter)
             probe_peer(*owner, slot, report, timer_event, wait_ms);
         }
         EnterCriticalSection(&owner->endpoint_lock.native);
-        if (owner->connection_state == 0) {
+        if (owner->connection_state == TransportConnected) {
             sendto(owner->socket, reinterpret_cast<const char *>(&report), 5, 0,
                    &owner->primary_endpoint, 16);
             if (owner->primary_missed_probes++ >= 10)
-                owner->connection_state = 6;
+                owner->connection_state = TransportFailed;
         }
         LeaveCriticalSection(&owner->endpoint_lock.native);
         WaitForSingleObject(timer_event, wait_ms);

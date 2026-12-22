@@ -10,7 +10,7 @@ namespace th105 {
 extern "C" void __stdcall render_menu_list(bool);
 void CMenuConnect::render()
 {
-    if (state == 6) {
+    if (state == ConnectProfileSelect) {
         render_menu_list(true);
     } else {
         render_menu_list(false);
@@ -20,13 +20,13 @@ void CMenuConnect::render()
     design.render();
     render_profile_menu_footer();
     switch (state) {
-        case 1: if (!substate) {
+        case ConnectHost: if (!substate) {
             float x = static_cast<float>(g_profile_message_main->position_x + 192.0);
             float y = static_cast<float>(g_profile_message_main->position_y + 32.0);
             number.render(port, x, y, 5, 0);
             column_marker.render(static_cast<float>(x - 14 * (4 - editor_cursors[0].selection)), y);
         } break;
-        case 2: if (!substate) {
+        case ConnectJoinByAddress: if (!substate) {
             float x = static_cast<float>(g_profile_message_main->position_x + 32.0);
             float y = static_cast<float>(g_profile_message_main->position_y + 32.0);
             address_frame.render(x, y);
@@ -39,7 +39,7 @@ void CMenuConnect::render()
                          (editor_cursors[0].selection >= 12);
             column_marker.render(static_cast<float>(column * 7.0 + (x + 14.0)), y);
         } break;
-        case 3: case 4: if (!substate) {
+        case ConnectJoinFromList: case ConnectJoinFromHistory: if (!substate) {
             float x = static_cast<float>(g_profile_message_main->position_x + 300.0 - 256.0);
             float y = static_cast<float>(g_profile_message_main->position_y + 40.0);
             list_tile.render(x, y, 0, list_cursor.selection);

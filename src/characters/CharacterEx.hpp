@@ -6,6 +6,28 @@
 namespace th105 {
 
 // Shared fighter state ends at +0x7A4; roster-specific state follows it.
+// Scenario script commands every fighter accepts; other values are the
+// character's own handle_character_event codes.
+enum ScenarioFighterCommand {
+    ScenarioStandAtRightEdge = 100,
+    ScenarioReturnFromRight = 150,
+    ScenarioHighLeap = 151,
+    ScenarioEndPose = 152,
+    ScenarioClearWeather = 153,
+    ScenarioFadeInBlack = 160,
+    ScenarioFadeOutBlack = 161,
+    ScenarioFadeInWhite = 162,
+    ScenarioFadeOutWhite = 163,
+    ScenarioStartSealAura = 170,
+    ScenarioStopSealAura = 171,
+    ScenarioShowStage5 = 180,
+    ScenarioShowStage10 = 181,
+    ScenarioShowStage0 = 182,
+    ScenarioWaitForDefeatPose = 200,
+    ScenarioShowDefeated = 201,
+    ScenarioWaitForStand = 202,
+};
+
 class CharacterEx : public Character {
 public:
     explicit CharacterEx(const MatchSetup::Side *setup) : Character(setup) {}

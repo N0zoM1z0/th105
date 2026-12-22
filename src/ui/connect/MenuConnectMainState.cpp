@@ -31,40 +31,40 @@ bool CMenuConnect::update_main_menu()
     if(main_cursor.update()) dispatch_indexed_event(39);
     if(input->buttons[0]==1) {
         dispatch_indexed_event(40);
-        substate=0;
+        substate=JoinChooseEndpoint;
         switch(main_cursor.selection) {
-        case 0:
+        case ConnectItemHost:
             port=config->server_port;
-            state=1;
+            state=ConnectHost;
             begin_port_edit();
             break;
-        case 1:
+        case ConnectItemAddress:
             for(int i=0;i<4;++i)
                 address[i]=config->remote_address[i];
             port=config->remote_port;
-            state=2;
+            state=ConnectJoinByAddress;
             begin_address_edit();
             break;
-        case 2:
+        case ConnectItemList:
             if(load_address_list()) {
                 show_profile_result(connect_main_select_prompt);
-                state=3;
+                state=ConnectJoinFromList;
             }
             break;
-        case 3:
+        case ConnectItemHistory:
             if(load_history_list()) {
                 show_profile_result(connect_main_select_prompt);
-                state=4;
+                state=ConnectJoinFromHistory;
             }
             break;
-        case 4: {
+        case ConnectItemClipboard: {
             char clipboard[1024];
             g_module_path_text.read_clipboard(clipboard,sizeof(clipboard));
             std::string text(clipboard);
             EndpointRegex pattern(connect_main_regex,boost::regex::normal);
             EndpointMatches matches((std::allocator<RegexSubMatch>()));
             if(boost::regex_search(text,matches,pattern,boost::match_default)) {
-                state=5;
+                state=ConnectJoinFromClipboard;
                 std::string message;
                 message=matches.str(0)+connect_main_join_suffix;
                 parse_endpoint(matches.str(0));
@@ -72,8 +72,8 @@ bool CMenuConnect::update_main_menu()
             }
             break;
         }
-        case 5:state=6;break;
-        case 6:return false;
+        case ConnectItemProfile:state=ConnectProfileSelect;break;
+        case ConnectItemBack:return false;
         }
     } else if(input->buttons[1]==1) {
         dispatch_indexed_event(41);

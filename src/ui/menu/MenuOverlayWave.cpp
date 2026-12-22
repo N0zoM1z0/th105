@@ -20,7 +20,7 @@ namespace th105 {
 extern ::CDesignObjectBase *g_profile_message_main;
 void CMenuConnect::on_resume()
 {
-    state=0;
+    state=ConnectMain;
     g_profile_message_main->enabled=false;
     g_scene_mode=SceneNoRequest;
 }
@@ -36,7 +36,7 @@ bool CMenuConnect::update()
     } while (--guide_count);
 
     ::CDesignObjectBase **item = items;
-    if (state != 6) {
+    if (state != ConnectProfileSelect) {
         int remaining = 7;
         do {
             (*item)->set_color(0xffffffffu);
@@ -55,17 +55,17 @@ bool CMenuConnect::update()
     }
 
     switch (state) {
-    case 0:
+    case ConnectMain:
         guides[0].visible = true;
         return update_main_menu();
-    case 1:
+    case ConnectHost:
         return update_host();
-    case 2:
-    case 3:
-    case 4:
-    case 5:
+    case ConnectJoinByAddress:
+    case ConnectJoinFromList:
+    case ConnectJoinFromHistory:
+    case ConnectJoinFromClipboard:
         return update_join();
-    case 6:
+    case ConnectProfileSelect:
         guides[1].visible = true;
         return update_profile_choice();
     default:

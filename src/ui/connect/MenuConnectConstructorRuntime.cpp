@@ -47,7 +47,7 @@ CMenuConnect::CMenuConnect()
     main_cursor.page_size = 0;
 
     hide_profile_message();
-    state = 0;
+    state = ConnectMain;
     initialize_profile_menu();
 
     config = get_game_config();

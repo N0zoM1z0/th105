@@ -1,6 +1,15 @@
 #pragma once
 #include "engine/Sprite.hpp"
 
+// How render_color_mode draws the sprite.
+enum AnimationColorMode {
+    ColorModeNormal = 0,
+    ColorModeGrayscale = 1,
+    ColorModeTintWithAlpha = 3,
+    ColorModeTint = 4,
+    ColorModeGrayscaleTintWithAlpha = 5,
+};
+
 // Nonpolymorphic0x12C animation state owner. Its0xE8 sprite member has its own
 // CEffectSprite vptr; the following state is not part of that RTTI class.
 // The nominal original owner name remains unknown. It has no constructor of
@@ -27,7 +36,7 @@ struct AnimationSpriteState {
             unsigned char color_alpha;
         };
     };
-    // 0 plain, 1 grayscale, 3 tint with alpha, 4 tint, 5 grayscale tint.
+    // An AnimationColorMode.
     int color_mode;
     union {
         unsigned int tint;

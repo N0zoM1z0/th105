@@ -61,13 +61,13 @@ int CMenuConnect::edit_address()
     } else if (get_combined_menu_hold_counters()->buttons[0] == 1) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(0x28);
-        return 1;
+        return MenuEditConfirmed;
     } else if (get_combined_menu_hold_counters()->buttons[1] == 1 || is_menu_initial_press(1,0,0,0)) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(0x29);
-        return 2;
+        return MenuEditCancelled;
     }
-    return 0;
+    return MenuEditPending;
 }
 int CMenuConnect::edit_port()
 {
@@ -96,13 +96,13 @@ int CMenuConnect::edit_port()
     } else if (get_combined_menu_hold_counters()->buttons[0] == 1) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(0x28);
-        return 1;
+        return MenuEditConfirmed;
     } else if (get_combined_menu_hold_counters()->buttons[1] == 1 || is_menu_initial_press(1,0,0,0)) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(0x29);
-        return 2;
+        return MenuEditCancelled;
     }
-    return 0;
+    return MenuEditPending;
 }
 
 }

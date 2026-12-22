@@ -111,18 +111,18 @@ int __cdecl seek_ogg_data_source(
     int reader_origin;
 
     switch (origin) {
-    case 0:
+    case th105::StreamSeekSet:
         position = source->position_adjustment;
-        reader_origin = 0;
+        reader_origin = th105::StreamSeekSet;
         position += static_cast<long>(offset);
         break;
-    case 1:
+    case th105::StreamSeekCurrent:
         position = static_cast<long>(offset);
-        reader_origin = 1;
+        reader_origin = th105::StreamSeekCurrent;
         break;
-    case 2:
+    case th105::StreamSeekEnd:
         position = source->position_adjustment + source->stream_size;
-        reader_origin = 0;
+        reader_origin = th105::StreamSeekSet;
         position += static_cast<long>(offset);
         break;
     default:
@@ -145,7 +145,7 @@ int __cdecl close_ogg_data_source(void *data_source)
 long __cdecl tell_ogg_data_source(void *data_source)
 {
     OggStreamSource *source = static_cast<OggStreamSource *>(data_source);
-    return source->reader->seek(0, 1) - source->position_adjustment;
+    return source->reader->seek(0, th105::StreamSeekCurrent) - source->position_adjustment;
 }
 
 bool OggStreamSource::open(const char *path)

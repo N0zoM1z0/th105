@@ -6,6 +6,12 @@
 
 namespace th105 {
 
+enum PhaseBlendMode {
+    PhaseBlendAlpha = 0,
+    PhaseBlendAdditive = 1,
+    PhaseBlendSubtract = 2,
+};
+
 struct PhaseRenderEntry {
     CSpriteEx sprite;
     signed char blend_mode;

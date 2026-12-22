@@ -1,6 +1,15 @@
 #include "ProfileMenuControllerRuntime.cpp"
 namespace th105 {
 
+// WM_IME_NOTIFY commands whose default windows the menu suppresses.
+enum {
+    ImeCloseStatusWindow = 1,
+    ImeOpenStatusWindow = 2,
+    ImeChangeCandidate = 3,
+    ImeCloseCandidate = 4,
+    ImeOpenCandidate = 5,
+};
+
 static const unsigned DefaultImeUiFlags = 0xc000000fu;
 
 void __cdecl commit_profile_ime_composition()
@@ -89,7 +98,9 @@ static bool __stdcall process_ime_window_message(
         return true;
     case WM_IME_NOTIFY:
         switch (wparam) {
-        case 1: case 2: case 3: case 4: case 5: return true;
+        case ImeCloseStatusWindow: case ImeOpenStatusWindow:
+        case ImeChangeCandidate: case ImeCloseCandidate: case ImeOpenCandidate:
+            return true;
         }
         break;
     }

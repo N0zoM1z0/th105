@@ -38,25 +38,35 @@ static long __stdcall create_file_texture(unsigned width,unsigned height,unsigne
         static_cast<unsigned char>(g_d3d_backend.caps.texture_caps));
 }
 
+static const long D3DERR_INVALIDCALL = 0x8876086c;
+enum {
+    DdsSignature = 0x20534444,  // "DDS "
+    DdsFourccDxt1 = 0x31545844,
+    DdsFourccDxt2 = 0x32545844,
+    DdsFourccDxt3 = 0x33545844,
+    DdsFourccDxt4 = 0x34545844,
+    DdsFourccDxt5 = 0x35545844,
+};
+
 long __stdcall load_dds_texture(DdsTexture9 **output,const char *path,unsigned *width_out,unsigned *height_out)
 {
     FileReaderOwner file;
-    if (!file.open(path)) return 0x8876086c;
+    if (!file.open(path)) return D3DERR_INVALIDCALL;
     CFileReader *reader=file.reader;
     unsigned signature;
     reader->read(&signature,4);
-    if (signature!=0x20534444) return 0x8876086c;
+    if (signature!=DdsSignature) return D3DERR_INVALIDCALL;
     DdsHeader header;
     reader->read(&header,sizeof(header));
-    if (header.caps2&0x200) return 0x8876086c;
+    if (header.caps2&0x200) return D3DERR_INVALIDCALL;
     unsigned format;
     switch(header.pixel_format.fourcc) {
-    case 0x31545844: format=0x31545844; break;
-    case 0x32545844: format=0x32545844; break;
-    case 0x33545844: format=0x33545844; break;
-    case 0x34545844: format=0x34545844; break;
-    case 0x35545844: format=0x35545844; break;
-    default: return 0x8876086c;
+    case DdsFourccDxt1: format=DdsFourccDxt1; break;
+    case DdsFourccDxt2: format=DdsFourccDxt2; break;
+    case DdsFourccDxt3: format=DdsFourccDxt3; break;
+    case DdsFourccDxt4: format=DdsFourccDxt4; break;
+    case DdsFourccDxt5: format=DdsFourccDxt5; break;
+    default: return D3DERR_INVALIDCALL;
     }
     unsigned width=header.width,height=header.height;
     unsigned levels=1;
@@ -66,12 +76,12 @@ long __stdcall load_dds_texture(DdsTexture9 **output,const char *path,unsigned *
     if(status<0) { printf("failed\n"); return status; }
     unsigned bytes;
     if(header.flags&8) {
-        if(format==0x31545844) bytes=8*(width/4<1?1:width/4)*(height/4<1?1:height/4);
+        if(format==DdsFourccDxt1) bytes=8*(width/4<1?1:width/4)*(height/4<1?1:height/4);
         else bytes=16*(width/4<1?1:width/4)*(height/4<1?1:height/4);
     } else bytes=(header.flags&0x80000)?header.pitch_or_linear_size:0;
     for(unsigned level=0;level<levels;++level) {
         DdsLockedRect locked;
-        if(texture->LockRect(level,&locked,0,0)!=0) return 0x8876086c;
+        if(texture->LockRect(level,&locked,0,0)!=0) return D3DERR_INVALIDCALL;
         reader->read(locked.bits,bytes);
         texture->UnlockRect(level);
         bytes=bytes/4<1?1:bytes/4;

@@ -76,7 +76,7 @@ bool CBitmapData::load_bitmap(const char *path)
     if (signature != BmpSignature)
         return load_png(path);
 
-    reader->seek(0, 0);
+    reader->seek(0, th105::StreamSeekSet);
     unsigned int file_size = reader->size();
     unsigned char *file_data = new unsigned char[file_size];
     reader->read(file_data, file_size);

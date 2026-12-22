@@ -11,6 +11,22 @@
 
 namespace th105 {
 
+// CNetworkUDP::status().
+enum TransportState {
+    TransportConnected = 0,
+    TransportIdle = 1,
+    TransportContacting = 2,
+    TransportJoinPending = 3,
+    TransportFailed = 6,
+    TransportRejected = 9,
+};
+
+// The code a rejecting host sends with TransportRejected.
+enum HostRejectCode {
+    HostRefusesWatching = 0,
+    HostAllowsWatching = 1,
+};
+
 // The 16-byte protocol identifier both peers must present.
 struct NetworkProtocolKey {
     int words[4];

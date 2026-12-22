@@ -20,6 +20,17 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...
 
 namespace th105 {
 
+// Object kinds in a design file. The four gauge kinds give the fill mode.
+enum DesignObjectKind {
+    DesignObjectSprite = 0,
+    DesignObjectAnchor = 1,
+    DesignObjectGaugeFirst = 2,
+    DesignObjectGaugeSecond = 3,
+    DesignObjectGaugeThird = 4,
+    DesignObjectGaugeFourth = 5,
+    DesignObjectNumber = 6,
+};
+
 static void __stdcall initialize_design_gage(CGage *gage,
     int mode, DesignTextureHandle handle, int width, int height)
 {
@@ -146,7 +157,7 @@ void CDesignBase::load(const char *path)
         unsigned int input_sprite_flags, input_gauge_flags;
         int input_height;
         switch (kind) {
-        case 0: {
+        case DesignObjectSprite: {
             CDesignSprite *object = new CDesignSprite;
             unsigned int texture;
             reader->read(&texture, 4);
@@ -168,7 +179,7 @@ void CDesignBase::load(const char *path)
             draw_order.push_back(entry);
             break;
         }
-        case 1: {
+        case DesignObjectAnchor: {
             CDesignObjectBase *object = new CDesignObjectBase;
             read_design_position(*reader, *object, coordinate);
             CDesignObjectBase *const entry = object;
@@ -176,7 +187,8 @@ void CDesignBase::load(const char *path)
             draw_order.push_back(entry);
             break;
         }
-        case 2: case 3: case 4: case 5: {
+        case DesignObjectGaugeFirst: case DesignObjectGaugeSecond:
+        case DesignObjectGaugeThird: case DesignObjectGaugeFourth: {
             CDesignGage *object = new CDesignGage;
             unsigned int texture;
             reader->read(&texture, 4);
@@ -192,7 +204,7 @@ void CDesignBase::load(const char *path)
             const int height = rectangle.height;
             int mode = kind;
             CGage *const gauge = &object->gauge;
-            mode -= 2;
+            mode -= DesignObjectGaugeFirst;
 #if !_HAS_ITERATOR_DEBUGGING
             initialize_design_gage(gauge, mode,
                 DesignGaugeHandleAccess::begin_storage(handles)[slot], rectangle.width, height);
@@ -209,7 +221,7 @@ void CDesignBase::load(const char *path)
             draw_order.push_back(entry);
             break;
         }
-        case 6: {
+        case DesignObjectNumber: {
             CDesignNumber *object = new CDesignNumber;
             reader->read(&input_texture, 4);
             // The original validates this index even though number dimensions

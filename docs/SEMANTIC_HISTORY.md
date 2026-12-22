@@ -8318,3 +8318,17 @@ the source keeps that.
 `MatchSetup::Side::character_key` follows the factory's roster order
 ([CharacterIds.hpp](../src/characters/CharacterIds.hpp)).
 
+### Menu, transport and file-format values — 2026-12-22
+
+The connect menu's `state` and `substate` are `ConnectMenuState`,
+`ConnectHostStep` and `ConnectJoinStep`. `CNetworkUDP::status()` returns a
+`TransportState`; after a rejection the host's code says only whether watching
+is allowed, so the same code selects different prompts for a player and a
+watcher. The modal editors and profile picker return a `MenuEditResult`.
+
+Scenario scripts send `ScenarioFighterCommand` values to every fighter; other
+numbers fall through to `handle_character_event` and stay numeric, because each
+character's script defines its own. Animation colour modes, the phase sprite
+blend, design-file object kinds, stream seek origins, DDS fourccs and the
+suppressed `WM_IME_NOTIFY` commands are named where they are decoded.
+

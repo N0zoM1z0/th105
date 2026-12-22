@@ -26,7 +26,7 @@ static bool __stdcall bind_udp_socket(CNetworkUDP *owner, int port);
 
 bool CNetworkUDP::initialize(const NetworkProtocolKey *key, int port)
 {
-    connection_state = 1;
+    connection_state = TransportIdle;
     peer_limit = 16;
     NetworkPeerRecord peer;
     peer.slot = -1;

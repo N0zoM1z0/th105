@@ -15,6 +15,48 @@ namespace th105 {
 
 struct CNetworkBase;
 
+// CMenuConnect::state: the main menu or the item running.
+enum ConnectMenuState {
+    ConnectMain = 0,
+    ConnectHost = 1,
+    ConnectJoinByAddress = 2,
+    ConnectJoinFromList = 3,
+    ConnectJoinFromHistory = 4,
+    ConnectJoinFromClipboard = 5,
+    ConnectProfileSelect = 6,
+};
+
+// Main menu rows; row n runs state n + 1.
+enum ConnectMainItem {
+    ConnectItemHost,
+    ConnectItemAddress,
+    ConnectItemList,
+    ConnectItemHistory,
+    ConnectItemClipboard,
+    ConnectItemProfile,
+    ConnectItemBack,
+};
+
+// substate while hosting.
+enum ConnectHostStep {
+    HostDone = -1,
+    HostEditPort = 0,
+    HostAskWatchers = 1,
+    HostWaiting = 2,
+};
+
+// substate while joining.
+enum ConnectJoinStep {
+    JoinDone = -1,
+    JoinChooseEndpoint = 0,
+    JoinPromptRole = 1,
+    JoinAwaitRole = 2,
+    JoinAsPlayer = 3,
+    JoinOfferWatch = 5,
+    JoinAsWatcher = 6,
+    JoinFailed = 10,
+};
+
 // The network menu. Its seven items (state 0) host a match (state 1), join
 // one at an address typed in (2), picked from address.txt (3) or from the
 // connection history (4), or read from the clipboard (5), and choose the

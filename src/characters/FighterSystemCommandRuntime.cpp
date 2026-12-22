@@ -13,11 +13,11 @@ void __cdecl start_scene_fade_out(unsigned color, int duration);
 unsigned char CharacterEx::handle_system_command(int command)
 {
     switch (command) {
-    case 100:
+    case ScenarioStandAtRightEdge:
         position_x = 1280.0f;
         set_action(FighterStoryIdle);
         return 0;
-    case 150: {
+    case ScenarioReturnFromRight: {
         g_battle_camera.force_center_x(1, 640.0f);
         float value = static_cast<float>(work_short_0);
         force_camera_center_y(1, value);
@@ -25,65 +25,65 @@ unsigned char CharacterEx::handle_system_command(int command)
         set_action(FighterStoryReturnLeft);
         return 0;
     }
-    case 151:
+    case ScenarioHighLeap:
         set_action(FighterStoryHighLeap);
         return 0;
-    case 152:
+    case ScenarioEndPose:
         story_pose_exit_requested = 1;
         return 0;
-    case 153:
+    case ScenarioClearWeather:
         announce_weather(WEATHER_NONE);
         return 0;
-    case 160:
+    case ScenarioFadeInBlack:
         start_scene_fade_in(0xff000000u, 60);
         return 0;
-    case 161:
+    case ScenarioFadeOutBlack:
         start_scene_fade_out(0xff000000u, 60);
         return 0;
-    case 162:
+    case ScenarioFadeInWhite:
         start_scene_fade_in(0xffffffffu, 60);
         return 0;
-    case 163:
+    case ScenarioFadeOutWhite:
         start_scene_fade_out(0xffffffffu, 180);
         return 0;
-    case 170:
+    case ScenarioStartSealAura:
         seal_aura_active = 1;
         seal_aura_period = 0;
         seal_aura_duration = 120;
         return 0;
-    case 171:
+    case ScenarioStopSealAura:
         seal_aura_active = 0;
         return 0;
-    case 180:
+    case ScenarioShowStage5:
         set_background_offset(0.0f, 0.0f);
         if (g_battle_stage == 6) {
             change_stage(5, 0);
             play_bgm("data/bgm/st05.ogg");
         }
         return 0;
-    case 181:
+    case ScenarioShowStage10:
         set_background_offset(0.0f, 0.0f);
         if (g_battle_stage == 6) {
             change_stage(10, 0);
             play_bgm("data/bgm/st05.ogg");
         }
         return 0;
-    case 182:
+    case ScenarioShowStage0:
         set_background_offset(0.0f, 0.0f);
         if (g_battle_stage == 6) {
             change_stage(0, 0);
             play_bgm("data/bgm/st05.ogg");
         }
         return 0;
-    case 200:
+    case ScenarioWaitForDefeatPose:
         if (current_action == FighterDefeated && sequence_index == 2)
             return 0;
         return 1;
-    case 201:
+    case ScenarioShowDefeated:
         set_action(FighterDefeated);
         select_sequence(3);
         return 0;
-    case 202:
+    case ScenarioWaitForStand:
         return current_action != FighterStand;
     default:
         return handle_character_event(command);

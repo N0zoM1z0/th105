@@ -12,6 +12,18 @@
 extern "C" th105::CInputManager *g_active_menu_input;
 
 namespace th105 {
+
+// Rows of the menu opened from character select.
+enum CharacterSelectMenuItem {
+    SelectMenuInputPlayer1,
+    SelectMenuInputPlayer2,
+    SelectMenuDeckPlayer1,
+    SelectMenuDeckPlayer2,
+    SelectMenuKeysPlayer1,
+    SelectMenuKeysPlayer2,
+    SelectMenuTitle,
+    SelectMenuClose,
+};
 void __cdecl install_menu_object(void *object);
 
 bool CMenuSelect::update_primary_selection()
@@ -35,15 +47,15 @@ bool CMenuSelect::update_primary_selection()
         unread_selection_flag = 0;
 
         switch (cursor.selection) {
-        case 0:
+        case SelectMenuInputPlayer1:
             step = 1;
             active_player = 0;
             break;
-        case 1:
+        case SelectMenuInputPlayer2:
             step = 1;
             active_player = 1;
             break;
-        case 2:
+        case SelectMenuDeckPlayer1:
         {
             Menu *menu =
                 new CProfileCharacterSelect(get_player_slot_record(0));
@@ -51,7 +63,7 @@ bool CMenuSelect::update_primary_selection()
             active_player = 0;
             break;
         }
-        case 3:
+        case SelectMenuDeckPlayer2:
         {
             Menu *menu =
                 new CProfileCharacterSelect(get_player_slot_record(1));
@@ -59,14 +71,14 @@ bool CMenuSelect::update_primary_selection()
             active_player = 1;
             break;
         }
-        case 4:
+        case SelectMenuKeysPlayer1:
         {
             Menu *menu =
                 new CProfileKeyConfig(get_player_slot_record(0), 0);
             install_menu_object(menu);
             break;
         }
-        case 5:
+        case SelectMenuKeysPlayer2:
         {
             Menu *menu;
             if (get_game_mode() == GAME_MODE_VS_PLAYER)
@@ -76,10 +88,10 @@ bool CMenuSelect::update_primary_selection()
             install_menu_object(menu);
             break;
         }
-        case 6:
+        case SelectMenuTitle:
             g_scene_mode = SceneTitle;
             break;
-        case 7:
+        case SelectMenuClose:
             return false;
         }
     } else if (input->buttons[1] == 1 ||

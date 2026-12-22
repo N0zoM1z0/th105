@@ -272,7 +272,7 @@ void __stdcall receive_rejection(CNetworkUDP *owner,
     NetworkReceiveLock lock(&owner->callback_lock);
     if (owner->callback)
         owner->callback->on_rejected(packet->code);
-    owner->connection_state = 9;
+    owner->connection_state = TransportRejected;
 }
 
 // LTCG keeps the owner in EDI and pushes the packet, which the callee loads
@@ -294,7 +294,7 @@ void __stdcall receive_endpoint_list(CNetworkUDP *owner,
     owner->endpoints.erase(owner->endpoints.begin(), owner->endpoints.end());
     for (int index = 0; index < count; ++index)
         owner->endpoints.push_back(packet->endpoints[index]);
-    owner->connection_state = 2;
+    owner->connection_state = TransportContacting;
 }
 
 void CNetworkUDP::receive_loop()
@@ -369,8 +369,8 @@ void CNetworkUDP::receive_loop()
         case TransportRouteReply:
             EnterCriticalSection(&endpoint_lock.native);
             published_endpoint = sender;
-            if (connection_state == 2)
-                connection_state = 3;
+            if (connection_state == TransportContacting)
+                connection_state = TransportJoinPending;
             LeaveCriticalSection(&endpoint_lock.native);
             break;
         case TransportJoinRequest: {
@@ -387,7 +387,7 @@ void CNetworkUDP::receive_loop()
             break;
         }
         case TransportJoinReject:
-            if (size == 4 && connection_state == 3)
+            if (size == 4 && connection_state == TransportJoinPending)
                 receive_rejection(this, reinterpret_cast<const NetworkReceiveReject *>(payload));
             break;
         case TransportJoinRedirect:

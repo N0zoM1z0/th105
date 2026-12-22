@@ -45,14 +45,14 @@ bool CPackageFileReader::read(void *destination, th105::FileSize size)
 long CPackageFileReader::seek(long offset, int origin)
 {
     switch (origin) {
-    case 0:
+    case th105::StreamSeekSet:
         position =
             SetFilePointer(file, entry_offset.value + offset, 0, 0) - entry_offset.value;
         return position;
-    case 1:
+    case th105::StreamSeekCurrent:
         position = SetFilePointer(file, offset, 0, 1) - entry_offset.value;
         return position;
-    case 2:
+    case th105::StreamSeekEnd:
         position = SetFilePointer(
                        file,
                        entry_size - offset + entry_offset.value,

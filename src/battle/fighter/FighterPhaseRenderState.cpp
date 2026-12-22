@@ -50,13 +50,13 @@ void FighterPhaseRenderState::render_afterimages()
             continue;
 
         switch (it->blend_mode) {
-        case 0:
+        case PhaseBlendAlpha:
             g_renderer.set_blend_mode(RenderBlendAlpha);
             break;
-        case 1:
+        case PhaseBlendAdditive:
             g_renderer.set_blend_mode(RenderBlendAdditive);
             break;
-        case 2:
+        case PhaseBlendSubtract:
             g_renderer.set_blend_mode(RenderBlendReverseSubtract);
             break;
         }

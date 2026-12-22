@@ -166,20 +166,20 @@ namespace th105 {
         if (continuous_time_stop_ticks > 0) {
             if (attack_state.opponent->attack_state.health <= 0 || attack_state.health <= 0) {
                 continuous_time_stop_ticks = 0;
-                attack_state.opponent->color_mode = 0;
+                attack_state.opponent->color_mode = ColorModeNormal;
             }
             if (current_action >= FighterSpellActionFirst && current_action <= FighterSpellActionLast &&
                 (current_action != SakuyaSpellSakuyasWorld || sequence_index < 4)) {
                 continuous_time_stop_ticks = 0;
-                attack_state.opponent->color_mode = 0;
+                attack_state.opponent->color_mode = ColorModeNormal;
             }
             melee_invulnerable_time = 2;
             bullet_invulnerable_time = 2;
             pending_time_stop = 2;
-            attack_state.opponent->color_mode = 1;
+            attack_state.opponent->color_mode = ColorModeGrayscale;
             --continuous_time_stop_ticks;
             if (continuous_time_stop_ticks <= 0)
-                attack_state.opponent->color_mode = 0;
+                attack_state.opponent->color_mode = ColorModeNormal;
         }
         if(attack_state.hit_stop||attack_state.opponent->time_stop)return;
         switch(current_action) {
@@ -4988,7 +4988,7 @@ namespace th105 {
                     if(sequence_time==40) {
                         dispatch_character_wave_handle(53);
                         continuous_time_stop_ticks = 60;
-                        attack_state.opponent->color_mode=1;
+                        attack_state.opponent->color_mode=ColorModeGrayscale;
                         float request[3]= {
                             0.0f,0.0f,0.0f
                         };
@@ -5119,7 +5119,7 @@ namespace th105 {
                         next_sequence_block();
                         dispatch_character_wave_handle(53);
                         continuous_time_stop_ticks = 60;
-                        attack_state.opponent->color_mode=1;
+                        attack_state.opponent->color_mode=ColorModeGrayscale;
                         float request[3]= {
                             0.0f,0.0f,0.0f
                         };

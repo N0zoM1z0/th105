@@ -37,7 +37,7 @@ CTitle::CTitle()
     cursor.selection = 0;
     cursor.window_start = 0;
     cursor.page_size = 0;
-    cursor.item_count = 12;
+    cursor.item_count = TitleExit + 1;
 
     for (int i = 0; i < 12; ++i) {
         design.find_object(&menu_items[i], i + 100);
@@ -48,18 +48,18 @@ CTitle::CTitle()
     menu_item_wave_counter = 0;
 
     if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK && get_game_mode() != GAME_MODE_NETWORK_WATCH) {
-        cursor.selection = 6;
+        cursor.selection = TitleReplay;
     } else {
         switch (get_game_mode()) {
-        case GAME_MODE_STORY: cursor.selection = 0; break;
-        case GAME_MODE_ARCADE: cursor.selection = 1; break;
-        case GAME_MODE_VS_COM: cursor.selection = 2; break;
-        case GAME_MODE_VS_PLAYER: cursor.selection = 3; break;
+        case GAME_MODE_STORY: cursor.selection = TitleStory; break;
+        case GAME_MODE_ARCADE: cursor.selection = TitleArcade; break;
+        case GAME_MODE_VS_COM: cursor.selection = TitleVsCom; break;
+        case GAME_MODE_VS_PLAYER: cursor.selection = TitleVsPlayer; break;
         case GAME_MODE_NETWORK_SERVER:
         case GAME_MODE_NETWORK_CLIENT:
-        case GAME_MODE_NETWORK_WATCH: cursor.selection = 4; break;
-        case GAME_MODE_PRACTICE: cursor.selection = 5; break;
-        case GAME_MODE_SPELL_PRACTICE: cursor.selection = 8; break;
+        case GAME_MODE_NETWORK_WATCH: cursor.selection = TitleNetwork; break;
+        case GAME_MODE_PRACTICE: cursor.selection = TitlePractice; break;
+        case GAME_MODE_SPELL_PRACTICE: cursor.selection = TitleResult; break;
         default: break;
         }
     }

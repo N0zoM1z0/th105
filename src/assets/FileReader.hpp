@@ -28,6 +28,13 @@ typedef unsigned long FileSize;
 
 class FileReaderOwner;
 
+// The origin argument of the reader and Ogg seek callbacks.
+enum StreamSeekOrigin {
+    StreamSeekSet = 0,
+    StreamSeekCurrent = 1,
+    StreamSeekEnd = 2,
+};
+
 } // namespace th105
 
 class CFileReader {

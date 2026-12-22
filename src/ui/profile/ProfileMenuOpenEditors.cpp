@@ -11,7 +11,7 @@ bool CProfileMenu::update_deck_edit()
 {
     guides[GUIDE_PROFILE_LIST].visible = true;
     switch (select_profile(&selected_filename, &selected_stem)) {
-    case 1: {
+    case MenuEditConfirmed: {
         const char *profile_path = selected_filename.c_str();
         if (profile_to_edit.load_profile(profile_path)) {
             profile_to_edit.set_name_color(160, 160, 255);
@@ -21,7 +21,7 @@ bool CProfileMenu::update_deck_edit()
         }
         return true;
     }
-    case 2:
+    case MenuEditCancelled:
         operation = OP_ACTION_LIST;
         return true;
     default:
@@ -33,7 +33,7 @@ bool CProfileMenu::update_key_config()
 {
     guides[GUIDE_PROFILE_LIST].visible = true;
     switch (select_profile(&selected_filename, &selected_stem)) {
-    case 1: {
+    case MenuEditConfirmed: {
         const char *profile_path = selected_filename.c_str();
         if (profile_to_edit.load_profile(profile_path)) {
             dispatch_indexed_event(0x28);
@@ -43,7 +43,7 @@ bool CProfileMenu::update_key_config()
         }
         return true;
     }
-    case 2:
+    case MenuEditCancelled:
         operation = OP_ACTION_LIST;
         return true;
     default:

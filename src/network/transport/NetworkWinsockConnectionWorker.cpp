@@ -87,7 +87,7 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
         published = first;
         do {
             EnterCriticalSection(&owner->endpoint_lock.native);
-            if (owner->connection_state == 2) {
+            if (owner->connection_state == TransportContacting) {
                 probe.second = published;
                 probe.claimed_endpoint = published;
                 probe.port = 0;
@@ -111,7 +111,7 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
                 if (probe_count++ > 32) {
                     ++owner->endpoint_index;
                     if (owner->endpoint_index >= owner->endpoints.size())
-                        owner->connection_state = 6;
+                        owner->connection_state = TransportFailed;
                     else {
                         const NetworkSocketAddress &next = owner->endpoints[owner->endpoint_index];
                         probe_count = 0;
@@ -119,17 +119,17 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
                     }
                 }
                 request_count = 0;
-            } else if (owner->connection_state == 3) {
+            } else if (owner->connection_state == TransportJoinPending) {
                 sendto(owner->socket, reinterpret_cast<const char *>(request_bytes),
                     request_size, 0, &published, 16);
                 if (request_count++ > 100)
-                    owner->connection_state = 6;
+                    owner->connection_state = TransportFailed;
                 probe_count = 0;
             } else {
                 running = false;
             }
             if (!owner->running)
-                owner->connection_state = 6;
+                owner->connection_state = TransportFailed;
             LeaveCriticalSection(&owner->endpoint_lock.native);
             WaitForSingleObject(pacing_handle, 128);
         } while (running);

@@ -8,14 +8,14 @@ namespace th105 {
 void __stdcall network_udp_accept(CNetworkUDP *owner,
     const NetworkSocketAddress *sender, const NetworkAcceptPacketHeader *packet)
 {
-    if (owner->connection_state == 3) {
+    if (owner->connection_state == TransportJoinPending) {
         NetworkReceiveLock endpoint_lock(&owner->endpoint_lock);
         owner->primary_endpoint = *sender;
         owner->primary_missed_probes = 0;
         NetworkReceiveLock callback_lock(&owner->callback_lock);
         if (owner->callback)
             owner->callback->on_accepted(packet->code, packet + 1, packet->payload_size);
-        owner->connection_state = 0;
+        owner->connection_state = TransportConnected;
     }
 }
 
