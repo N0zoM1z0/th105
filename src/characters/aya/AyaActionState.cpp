@@ -361,8 +361,8 @@ case FighterGroundDashForward:{
                 set_action(FighterDashHighJump);
             return;
         }
-        ++work_short_0;
-        if ((input_horizontal * facing <= 0 && work_short_0 > 5) || work_short_0 > 45) {
+        ++count_0;
+        if ((input_horizontal * facing <= 0 && count_0 > 5) || count_0 > 45) {
             set_action(FighterGroundDashForwardBrake);
             return;
         }
@@ -390,8 +390,8 @@ case FighterGroundDashBack:{
      }
  }
  if(advance_frame_and_dispatch()){set_action(FighterStand);velocity_x=0.0;return;}
- if (ENTRY(1) && !work_short_0) {
-     work_short_0 = 1;
+ if (ENTRY(1) && !flag_0) {
+     flag_0 = 1;
      velocity_x = -17.0;
      velocity_y = 3.5;
      acceleration_y = 0.75f;
@@ -592,17 +592,17 @@ case FighterFlight:{
  }
  if(sequence_index==5||sequence_index==6)velocity_y-=acceleration_y;
  if(sequence_index>0&&sequence_index<5){
-  ++work_short_3;work_short_2=static_cast<short>(work_short_1-static_cast<int>(work_float_1));
+  ++count_3;work_short_2=static_cast<short>(work_short_1-static_cast<int>(angle_1));
   if(work_short_2>180)work_short_2-=360;
   if(work_short_2<-180)work_short_2+=360;
-  if(work_short_2>0){if(weather == WEATHER_SUNNY)work_float_1+=2.0;else work_float_1+=1.0;}
-  if(work_short_2<0){if(weather == WEATHER_SUNNY)work_float_1-=2.0;else work_float_1-=1.0;}
-  velocity_x=lookup_orientation_cosine_quantized_abs(work_float_1)*work_float_0;
-  velocity_y=lookup_orientation_sine_quantized_abs(work_float_1)*work_float_0;
+  if(work_short_2>0){if(weather == WEATHER_SUNNY)angle_1+=2.0;else angle_1+=1.0;}
+  if(work_short_2<0){if(weather == WEATHER_SUNNY)angle_1-=2.0;else angle_1-=1.0;}
+  velocity_x=lookup_orientation_cosine_quantized_abs(angle_1)*work_float_0;
+  velocity_y=lookup_orientation_sine_quantized_abs(angle_1)*work_float_0;
   if(position_y>680.0&&velocity_y>0.0)velocity_y=0.0;
   work_float_0+=static_cast<double>(0.3f);if(work_float_0>12.0)work_float_0=12.0;
   if(weather == WEATHER_SUNNY)consume_spirit(5,1);else consume_spirit(10,1);
-  rotation_z=-work_float_1;if(velocity_x<0.0f)rotation_z=180.0-work_float_1;
+  rotation_z=-angle_1;if(velocity_x<0.0f)rotation_z=180.0-angle_1;
   if(velocity_x<0.0f&&sequence_index==1)select_sequence(3);
   if(velocity_x>=0.0f&&sequence_index==3)select_sequence(1);
   if(velocity_x<0.0f&&sequence_index==2)select_sequence(4);
@@ -611,13 +611,13 @@ case FighterFlight:{
       emit_effect(
           CommonEffectDashRing,
           static_cast<float>(
-              lookup_orientation_cosine_quantized_abs(work_float_1) * 100.0 * facing + position_x),
-          static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1) * 100.0 +
+              lookup_orientation_cosine_quantized_abs(angle_1) * 100.0 * facing + position_x),
+          static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1) * 100.0 +
                              position_y + 100.0),
           facing, 1);
   }
-  if((!input_d&&work_short_3>10)||spirit<=0){
-   if((!input_d&&work_short_3>10)||spirit<=0){
+  if((!input_d&&count_3>10)||spirit<=0){
+   if((!input_d&&count_3>10)||spirit<=0){
     reset_transform();
     if(sequence_index==1||sequence_index==2){
         if (facing == 1) {
@@ -750,8 +750,8 @@ case FighterGroundBorderEscapeForward:{
      if (!(sequence_time % 5)) {
          SMOKE(facing);
      }
-     ++work_short_0;
-     if ((input_horizontal * facing <= 0 && work_short_0 > 15) || work_short_0 > 45) {
+     ++count_0;
+     if ((input_horizontal * facing <= 0 && count_0 > 15) || count_0 > 45) {
          set_action(FighterGroundDashForwardBrake);
          return;
      }
@@ -779,8 +779,8 @@ case FighterGroundBorderEscapeBack:{
      }
  }
  if(advance_frame_and_dispatch()){set_action(FighterStand);velocity_x=0.0;return;}
- if (ENTRY(1) && !work_short_0) {
-     work_short_0 = 1;
+ if (ENTRY(1) && !flag_0) {
+     flag_0 = 1;
      velocity_x = -17.0;
      velocity_y = 4.0;
      acceleration_y = 0.75f;
@@ -998,9 +998,9 @@ case FighterAirAttack6A: {
     }
     ADVANCE_TO(FighterFall);
     if (frame_index > 2 && frame_index < 8) {
-        set_velocity_polar(-20.0f, work_float_0);
-        work_float_0 -= 1.5;
-        if (work_float_0 < 6.0)
+        set_velocity_polar(-20.0f, speed_0);
+        speed_0 -= 1.5;
+        if (speed_0 < 6.0)
             work_float_4 = 6.0;
     }
     if (!frame_timer) {
@@ -1057,15 +1057,15 @@ case FighterAirAttack8A: {
 }
 
 case FighterAirDiveAttack:{
- if(attack_state.collision_result&&++work_short_0>5){attack_state.collision_result=0;work_short_0=0;}
+ if(attack_state.collision_result&&++count_0>5){attack_state.collision_result=0;count_0=0;}
  if (sequence_index == 1) {
      if (!sequence_time)
          velocity_x = 15.0;
      if (!(sequence_time % 8))
          dispatch_indexed_event_member(SystemSoundSwingLight);
-     if (attack_state.collision_result && ++work_short_0 > 5) {
+     if (attack_state.collision_result && ++count_0 > 5) {
          attack_state.collision_result = 0;
-         work_short_0 = 0;
+         count_0 = 0;
      }
      if (sequence_time > 30) {
          next_sequence_block();
@@ -1686,7 +1686,7 @@ case FighterDashShotC:{
  if(sequence_index<2){
   if(!sequence_index){
    if(frame_index<3){velocity_x-=1.0;if(velocity_x<0.0)velocity_x=0.0;}
-   if(frame_index>2&&frame_index<9){set_velocity_polar(-20.0f,work_float_0);work_float_0-=1.5;if(work_float_0<6.0)work_float_4=6.0;}
+   if(frame_index>2&&frame_index<9){set_velocity_polar(-20.0f,speed_0);speed_0-=1.5;if(speed_0<6.0)work_float_4=6.0;}
    if (!frame_timer) {
        if (frame_index == 4)
            dispatch_indexed_event_member(SystemSoundSwingMedium);
@@ -2358,10 +2358,10 @@ case AyaSkillShissouYuubi + 4:{
  if(sequence_index==16||sequence_index==19)resolve_stage_surface_landing_transition();
  if(sequence_index==2||sequence_index==5||sequence_index==8||sequence_index==11||sequence_index==14){
   if(sequence_time>=20){next_sequence_block();return;}
-  if (((!work_short_4 && skill_levels[5] >= 2) || (work_short_4 == 1 && skill_levels[5] >= 4)) &&
+  if (((!count_4 && skill_levels[5] >= 2) || (count_4 == 1 && skill_levels[5] >= 4)) &&
       (input_a > 0 || input_b > 0 || input_c > 0)) {
       CHOOSE_FOLLOWUP(1);
-      ++work_short_4;
+      ++count_4;
       set_action(AyaSkillShissouYuubi + 4);
       return;
   }
@@ -2377,9 +2377,9 @@ case AyaSkillShissouYuubi + 4:{
              velocity_y *= 0.5;
          return;
      }
-     if (!work_short_4 && skill_levels[5] >= 4 && (input_a > 0 || input_b > 0 || input_c > 0)) {
+     if (!count_4 && skill_levels[5] >= 4 && (input_a > 0 || input_b > 0 || input_c > 0)) {
          CHOOSE_FOLLOWUP(1);
-         work_short_4 = 1;
+         count_4 = 1;
          set_action(AyaSkillShissouYuubi + 4);
          return;
      }
@@ -2679,8 +2679,8 @@ case AyaSkillTenguDrum:{
      return;
  }
  if(sequence_index==1||sequence_index==2){
-  if(absolute_scalar_float(position_x-attack_state.opponent->position_x)<=100.0)work_short_0=1;
-  if(work_short_0==1)velocity_x*=static_cast<double>(0.92f);
+  if(absolute_scalar_float(position_x-attack_state.opponent->position_x)<=100.0)flag_0=1;
+  if(flag_0==1)velocity_x*=static_cast<double>(0.92f);
   if(facing*input_horizontal>0)velocity_x+=(static_cast<double>(skill_levels[10])*static_cast<double>(0.1f)+0.25);
   if(facing*input_horizontal<0)velocity_x-=(static_cast<double>(skill_levels[10])*static_cast<double>(0.1f)+0.25);
   if(velocity_x>10.0)velocity_x=10.0;if(velocity_x<-12.0)velocity_x=-12.0;
@@ -2732,8 +2732,8 @@ case AyaSkillTenguDrum + SkillStrong:{
      return;
  }
  if(sequence_index==1||sequence_index==2){
-  if(absolute_scalar_float(position_x-attack_state.opponent->position_x)<=300.0)work_short_0=1;
-  if(work_short_0==1)velocity_x*=static_cast<double>(0.92f);
+  if(absolute_scalar_float(position_x-attack_state.opponent->position_x)<=300.0)flag_0=1;
+  if(flag_0==1)velocity_x*=static_cast<double>(0.92f);
   if(facing*input_horizontal>0)velocity_x+=(static_cast<double>(skill_levels[10])*static_cast<double>(0.1f)+0.25);
   if(facing*input_horizontal<0)velocity_x-=(static_cast<double>(skill_levels[10])*static_cast<double>(0.1f)+0.25);
   if(velocity_x>25.0)velocity_x=25.0;if(velocity_x<-12.0)velocity_x=-12.0;
@@ -2785,8 +2785,8 @@ case AyaSkillTenguDrum + SkillAirborne:{
      return;
  }
  if(sequence_index==1||sequence_index==2){
-  if(absolute_scalar_float(position_x-attack_state.opponent->position_x)<=100.0)work_short_0=1;
-  if(work_short_0==1)velocity_x*=static_cast<double>(0.92f);
+  if(absolute_scalar_float(position_x-attack_state.opponent->position_x)<=100.0)flag_0=1;
+  if(flag_0==1)velocity_x*=static_cast<double>(0.92f);
   if(facing*input_horizontal>0)velocity_x+=0.25;
   if(facing*input_horizontal<0)velocity_x-=0.25;
   if(velocity_x>25.0)velocity_x=25.0;if(velocity_x<-12.0)velocity_x=-12.0;
@@ -2835,8 +2835,8 @@ case AyaSkillTenguDrum + SkillAirborneStrong:{
      return;
  }
  if(sequence_index==1||sequence_index==2){
-  if(absolute_scalar_float(position_x-attack_state.opponent->position_x)<=300.0)work_short_0=1;
-  if(work_short_0==1)velocity_x*=static_cast<double>(0.92f);
+  if(absolute_scalar_float(position_x-attack_state.opponent->position_x)<=300.0)flag_0=1;
+  if(flag_0==1)velocity_x*=static_cast<double>(0.92f);
   if(facing*input_horizontal>0)velocity_x+=0.25;
   if(facing*input_horizontal<0)velocity_x-=0.25;
   if(velocity_x>25.0)velocity_x=25.0;if(velocity_x<-12.0)velocity_x=-12.0;
@@ -2917,15 +2917,15 @@ case AyaSkillTenguDrum + 4:{
  if(FRAME(0,4)){dispatch_character_wave_handle(15);set_velocity_polar(70.0f,25.0f);charge_card_gauge(25);}
  if(FRAME(3,4)){dispatch_character_wave_handle(15);charge_card_gauge(25);}
  if(FRAME(6,3)){
-     work_float_2 = -atan2_degrees(
+     angle_2 = -atan2_degrees(
          attack_state.opponent->position_y - position_y,
          static_cast<float>((static_cast<double>(attack_state.opponent->position_x) - position_x) *
                             facing));
-     if (work_float_2 > 75.0)
-         work_float_2 = 75.0;
-     if (work_float_2 < -30.0)
-         work_float_2 = -30.0;
-     float packet[3] = {work_float_2, 15.0f, 0.0f};
+     if (angle_2 > 75.0)
+         angle_2 = 75.0;
+     if (angle_2 < -30.0)
+         angle_2 = -30.0;
+     float packet[3] = {angle_2, 15.0f, 0.0f};
      spawn_owned_object_via_manager(AyaObjectTenguDrum, 47 * facing + position_x, position_y + 106.0, facing, 1,
                                     packet, 3);
      set_velocity_polar(0.0f, 25.0f);
@@ -2941,7 +2941,7 @@ case AyaSkillTenguDrum + 4:{
 
 case AyaSkillAnyaNoTsubute:{
  resolve_stage_surface_landing_transition();attack_state.skill_index=3;
- if(work_short_0==1){if(!(work_short_1%4)&&work_short_1*0.25<=skill_levels[3]+5){
+ if(flag_0==1){if(!(count_1%4)&&count_1*0.25<=skill_levels[3]+5){
          float packet[3];
          packet[0] =
              (static_cast<float>(static_cast<unsigned>(selector_random_roll(400))) + position_x) -
@@ -2953,11 +2953,11 @@ case AyaSkillAnyaNoTsubute:{
                                                                selector_random_roll(300))) +
                                                            (position_y + 300.0)),
                                         facing, 1, packet, 3);
- }++work_short_1;}
+ }++count_1;}
  ADVANCE_TO(FighterStand);
  if (FRAME(0, 1)) {
      dispatch_character_wave_handle(17);
-     work_short_0 = 1;
+     flag_0 = 1;
      attack_state.collision_result = th105::CollisionHitConfirm;
      consume_spirit(200, 120);
      charge_card_gauge(50);
@@ -2967,7 +2967,7 @@ case AyaSkillAnyaNoTsubute:{
 
 case AyaSkillAnyaNoTsubute + SkillStrong:{
  resolve_stage_surface_landing_transition();attack_state.skill_index=3;
- if(work_short_0==1){if(!(work_short_1%4)&&work_short_1*0.25<=skill_levels[3]+5){
+ if(flag_0==1){if(!(count_1%4)&&count_1*0.25<=skill_levels[3]+5){
          float packet[3];
          packet[0] = (static_cast<float>(static_cast<unsigned>(selector_random_roll(400))) +
                       attack_state.opponent->position_x) -
@@ -2979,11 +2979,11 @@ case AyaSkillAnyaNoTsubute + SkillStrong:{
                                                                selector_random_roll(300))) +
                                                            (position_y + 300.0)),
                                         facing, 1, packet, 3);
- }++work_short_1;}
+ }++count_1;}
  ADVANCE_TO(FighterStand);
  if (FRAME(0, 1)) {
      dispatch_character_wave_handle(17);
-     work_short_0 = 1;
+     flag_0 = 1;
      attack_state.collision_result = th105::CollisionHitConfirm;
      consume_spirit(200, 120);
      charge_card_gauge(50);
@@ -3178,8 +3178,8 @@ case FighterSpellActionFirst + 4: {
         set_action(FighterStand);
         return;
     }
-    if (work_short_0 > 0) {
-        if (work_short_0 == 1) {
+    if (count_0 > 0) {
+        if (count_0 == 1) {
             dispatch_character_wave_handle(2);
             float packet[3] = {30.0f, -4.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectUnlistedSpell204, 116 * facing + position_x, position_y + 105.0,
@@ -3192,7 +3192,7 @@ case FighterSpellActionFirst + 4: {
                                            facing, 1, packet,
                                            3);
         }
-        if (work_short_0 == 6) {
+        if (count_0 == 6) {
             dispatch_character_wave_handle(2);
             float packet[3] = {45.0f, -4.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectUnlistedSpell204, 116 * facing + position_x, position_y + 105.0,
@@ -3205,7 +3205,7 @@ case FighterSpellActionFirst + 4: {
                                            facing, 1, packet,
                                            3);
         }
-        if (work_short_0 == 11) {
+        if (count_0 == 11) {
             dispatch_character_wave_handle(2);
             float packet[3] = {60.0f, -4.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectUnlistedSpell204, 116 * facing + position_x, position_y + 105.0,
@@ -3218,7 +3218,7 @@ case FighterSpellActionFirst + 4: {
                                            facing, 1, packet,
                                            3);
         }
-        ++work_short_0;
+        ++count_0;
     }
     if (!sequence_index && !frame_timer) {
         if (frame_index == 2) {
@@ -3229,7 +3229,7 @@ case FighterSpellActionFirst + 4: {
             advance_secondary_event_effect_cycle();
         }
         if (!frame_timer && frame_index == 5)
-            work_short_0 = 1;
+            count_0 = 1;
     }
     return;
 }
@@ -3305,10 +3305,10 @@ case AyaSpellGensouFuubi:{
   position_x = attack_state.opponent->position_x;
   float packet[3];
   if(--work_short_0<=0){
-   if(!work_short_1&&attack_state.opponent->position_x<640.0)work_short_1=1;
+   if(!count_1&&attack_state.opponent->position_x<640.0)count_1=1;
    if(position_y<960.0){
     dispatch_character_wave_handle(22);
-    if (!(work_short_1 % 2)) {
+    if (!(count_1 % 2)) {
         packet[0] = 0.0f;
         packet[1] = 120.0f;
         packet[2] = 1.0f;
@@ -3317,8 +3317,8 @@ case AyaSpellGensouFuubi:{
             static_cast<float>((position_y + 300.0) - static_cast<float>(static_cast<unsigned>(
                                                           selector_random_roll(400)))),
             -1, 1, packet, 3);
-        ++work_short_1;
-        work_short_0 = static_cast<short>(30 - work_short_1);
+        ++count_1;
+        work_short_0 = static_cast<short>(30 - count_1);
         if (work_short_0 < 15)
             work_short_0 = 15;
     } else {
@@ -3330,17 +3330,17 @@ case AyaSpellGensouFuubi:{
             static_cast<float>((position_y + 300.0) - static_cast<float>(static_cast<unsigned>(
                                                           selector_random_roll(400)))),
             1, 1, packet, 3);
-        ++work_short_1;
-        work_short_0 = static_cast<short>(30 - work_short_1);
+        ++count_1;
+        work_short_0 = static_cast<short>(30 - count_1);
         if (work_short_0 < 10)
             work_short_0 = 10;
     }
    }
   }
   if(sequence_time>=20&&--work_short_2<=0&&position_y<960.0){
-      if (!(work_short_3 % 2)) {
+      if (!(count_3 % 2)) {
           packet[0] = 4.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(8)));
-          packet[1] = work_short_3 + 120.0;
+          packet[1] = count_3 + 120.0;
           packet[2] = 3.0f;
           spawn_owned_object_via_manager(
               AyaObjectGensouFuubi, 1380.0f,
@@ -3348,17 +3348,17 @@ case AyaSpellGensouFuubi:{
               1, packet, 3);
       } else {
           packet[0] = 4.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(8)));
-          packet[1] = work_short_3 + 120.0;
+          packet[1] = count_3 + 120.0;
           packet[2] = 3.0f;
           spawn_owned_object_via_manager(
               AyaObjectGensouFuubi, -100.0f,
               static_cast<float>(static_cast<unsigned>(selector_random_roll(200))) + position_y, 1,
               1, packet, 3);
       }
-   ++work_short_3;work_short_2=static_cast<short>(25-work_short_3);if(work_short_2<10)work_short_2=10;
+   ++count_3;work_short_2=static_cast<short>(25-count_3);if(work_short_2<10)work_short_2=10;
   }
   if(sequence_time>=100&&!(sequence_time%14)&&position_y<960.0){
-      if (!(work_short_4 % 2)) {
+      if (!(count_4 % 2)) {
           packet[0] = 4.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(8)));
           packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(50))) + 150.0;
           packet[2] = 2.0f;
@@ -3375,7 +3375,7 @@ case AyaSpellGensouFuubi:{
               static_cast<float>(static_cast<unsigned>(selector_random_roll(200))) + position_y, 1,
               1, packet, 3);
       }
-      ++work_short_4;
+      ++count_4;
   }
   if (sequence_time >= 300) {
       packet[0] = 90.0f;
@@ -3624,8 +3624,8 @@ case AyaSarutahikoGuidancePattern:{
  if(!sequence_index||sequence_index==6)resolve_stage_surface_landing_transition();
  if(sequence_index==1||sequence_index==2){
      if (work_short_0 == 1) {
-         if (work_short_2 <= 60)
-             ++work_short_2;
+         if (count_2 <= 60)
+             ++count_2;
          else {
              position_y = attack_state.opponent->position_y;
              facing = -facing;
@@ -3947,7 +3947,7 @@ case AyaToriiTsumujiPattern: {
 case AyaGensouFuubiPattern:{
  if(!sequence_index||sequence_index==5)resolve_stage_surface_landing_transition();
  if(sequence_index==1){
-  ++work_short_1;--work_short_2;
+  ++count_1;--work_short_2;
   if(work_short_2<=0){
    work_short_4-=5;if(work_short_4<10)work_short_4=10;work_short_2=work_short_4;
    float packet[3];packet[1]=RANDOM_FLOAT(30)+60.0;if(packet[1]>=90.0)packet[1]=90.0f;packet[2]=1.0f;
@@ -3964,26 +3964,26 @@ case AyaGensouFuubiPattern:{
   if(work_short_4==10){next_sequence_block();work_short_3=0;work_short_4=60;return;}
  }
  if(sequence_index==2){
-  if(!(work_short_1%60))attack_state.owner_fighter->dispatch_character_wave_handle(10);
-  ++work_short_1;--work_short_2;--work_short_3;
-  work_float_0 = -atan2_degrees(
+  if(!(count_1%60))attack_state.owner_fighter->dispatch_character_wave_handle(10);
+  ++count_1;--work_short_2;--work_short_3;
+  angle_0 = -atan2_degrees(
       attack_state.opponent->position_y - position_y,
       static_cast<float>((static_cast<double>(attack_state.opponent->position_x) - position_x) *
                          facing));
   work_float_1 += 1.0;
   switch (g_battle_difficulty) {
   case DifficultyLunatic:
-      set_velocity_polar(work_float_0, 1.5f);
+      set_velocity_polar(angle_0, 1.5f);
       break;
   case DifficultyHard:
-      set_velocity_polar(work_float_0, 1.0f);
+      set_velocity_polar(angle_0, 1.0f);
       break;
   case DifficultyNormal:
   case DifficultyEasy:
-      set_velocity_polar(work_float_0, 0.75f);
+      set_velocity_polar(angle_0, 0.75f);
       break;
   }
-  if (!(work_short_1 % 20)) {
+  if (!(count_1 % 20)) {
       float packet[3];
       JITTER_ANGLE(packet, 0);
       packet[1] = RANDOM_FLOAT(30) + 60.0;
@@ -3992,7 +3992,7 @@ case AyaGensouFuubiPattern:{
   }
   switch(g_battle_difficulty){
   case DifficultyLunatic:
-      if (!(work_short_1 % 180)) {
+      if (!(count_1 % 180)) {
           dispatch_character_wave_handle(0);
           float packet[3];
           WIDE_ANGLE(packet, 0);
@@ -4000,7 +4000,7 @@ case AyaGensouFuubiPattern:{
           packet[2] = 9.0f;
           ORBIT_SPAWN(packet, 600.0, 100, 50.0);
       }
-      if (work_short_1 % 180 == 90) {
+      if (count_1 % 180 == 90) {
           dispatch_character_wave_handle(0);
           float packet[3];
           WIDE_ANGLE(packet, 1);
@@ -4010,7 +4010,7 @@ case AyaGensouFuubiPattern:{
       }
    break;
   case DifficultyHard:
-      if (!(work_short_1 % 360)) {
+      if (!(count_1 % 360)) {
           dispatch_character_wave_handle(0);
           float packet[3];
           WIDE_ANGLE(packet, 0);
@@ -4018,7 +4018,7 @@ case AyaGensouFuubiPattern:{
           packet[2] = 9.0f;
           ORBIT_SPAWN(packet, 600.0, 100, 50.0);
       }
-      if (work_short_1 % 360 == 180) {
+      if (count_1 % 360 == 180) {
           dispatch_character_wave_handle(0);
           float packet[3];
           WIDE_ANGLE(packet, 1);

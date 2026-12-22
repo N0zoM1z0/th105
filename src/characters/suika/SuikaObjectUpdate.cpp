@@ -128,10 +128,10 @@ void SuikaObject::update_action()
             if (sequence_index == 5) {
                 scale_x += static_cast<double>(0.01f);
                 scale_y = scale_x;
-                rotation_z = work_float_0+rotation_z;
-                spawn_params[1] -= 0.5;
-                if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                set_velocity_polar(spawn_params[0], spawn_params[1]);
+                rotation_z = angle_0+rotation_z;
+                spawn_params[SpawnParamSpeed] -= 0.5;
+                if (spawn_params[SpawnParamSpeed] < 1.0f) spawn_params[SpawnParamSpeed] = 1.0f;
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 if (color_alpha <= 8) {
                     retire();
                     return;
@@ -222,8 +222,8 @@ void SuikaObject::update_action()
                     retire();
                     return;
                 }
-                if (spawn_params[1] > 2.0f) spawn_params[1] -= 1.0;
-                set_velocity_polar(spawn_params[0], spawn_params[1]);
+                if (spawn_params[SpawnParamSpeed] > 2.0f) spawn_params[SpawnParamSpeed] -= 1.0;
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 if (attack_state.remaining_hits <= 0 || sequence_time >= 60) {
                     attack_state.remaining_hits = 0;
                     scale_x *= static_cast<double>(0.85f);
@@ -246,8 +246,8 @@ void SuikaObject::update_action()
                 color_green -= 20;
             }
             if (sequence_index == 4) {
-                spawn_params[1] *= static_cast<double>(0.95f);
-                set_velocity_polar(spawn_params[0], spawn_params[1]);
+                spawn_params[SpawnParamSpeed] *= static_cast<double>(0.95f);
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 if (color_alpha <= 20) {
                     retire();
                     return;
@@ -316,9 +316,9 @@ void SuikaObject::update_action()
                 color_green -= 15;
             }
             if (sequence_index == 3) {
-                spawn_params[1] *= static_cast<double>(0.95f);
-                work_float_0 *= static_cast<double>(0.995f);
-                rotation_z = work_float_0+rotation_z;
+                spawn_params[SpawnParamSpeed] *= static_cast<double>(0.95f);
+                angle_0 *= static_cast<double>(0.995f);
+                rotation_z = angle_0+rotation_z;
                 scale_x += static_cast<double>(0.01f);
                 scale_y = scale_x;
                 if (color_alpha <= 10) {
@@ -328,7 +328,7 @@ void SuikaObject::update_action()
                 color_alpha -= 10;
                 color_blue -= 10;
                 color_green -= 10;
-                set_velocity_polar(spawn_params[0], spawn_params[1]);
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             }
             if (sequence_index == 4) {
                 if (emit_repeated_effects_for_owner_state(1, 3, 5)) {
@@ -388,8 +388,8 @@ void SuikaObject::update_action()
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
                     }
-                    if (attack_state.collision_result == th105::CollisionClashInterrupted && work_short_0 < 5) {
-                        ++work_short_0;
+                    if (attack_state.collision_result == th105::CollisionClashInterrupted && count_0 < 5) {
+                        ++count_0;
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
                     }
@@ -405,8 +405,8 @@ void SuikaObject::update_action()
                     }
                 }
                 if (sequence_index == 1) {
-                    spawn_params[1] *= static_cast<double>(0.9f);
-                    set_velocity_polar(spawn_params[0], spawn_params[1]);
+                    spawn_params[SpawnParamSpeed] *= static_cast<double>(0.9f);
+                    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                     if (color_alpha < 10) {
                         retire();
                         return;
@@ -431,8 +431,8 @@ void SuikaObject::update_action()
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
                     }
-                    if (attack_state.collision_result == th105::CollisionClashInterrupted && work_short_0 < 5) {
-                        ++work_short_0;
+                    if (attack_state.collision_result == th105::CollisionClashInterrupted && count_0 < 5) {
+                        ++count_0;
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
                     }
@@ -452,8 +452,8 @@ void SuikaObject::update_action()
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
                     }
-                    if (attack_state.collision_result == th105::CollisionClashInterrupted && work_short_0 < 5) {
-                        ++work_short_0;
+                    if (attack_state.collision_result == th105::CollisionClashInterrupted && count_0 < 5) {
+                        ++count_0;
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
                     }
@@ -687,18 +687,18 @@ void SuikaObject::update_action()
                         scale_y = scale_x;
                     }
                     if (attack_state.collision_result == th105::CollisionGrazed) {
-                        if (++work_short_0 > 4) {
+                        if (++count_0 > 4) {
                             attack_state.collision_result = 0;
                             ++attack_state.remaining_hits;
-                            work_short_0 = 0;
+                            count_0 = 0;
                         } else if (attack_state.remaining_hits > 0) {
                             attack_state.collision_result = 0;
                         }
                     }
                     if (attack_state.collision_result == th105::CollisionClashInterrupted) attack_state.collision_result = 0;
-                    if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0 && ++work_short_0 >= 10) {
+                    if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0 && ++count_0 >= 10) {
                         attack_state.collision_result = 0;
-                        work_short_0 = 0;
+                        count_0 = 0;
                     }
                     if (sequence_time%10 == 0) {
                         float packet[3] = {
@@ -897,7 +897,7 @@ void SuikaObject::update_action()
                 color_green -= 15;
                 break;
             case 4:
-                spawn_params[1] *= static_cast<double>(0.85f);
+                spawn_params[SpawnParamSpeed] *= static_cast<double>(0.85f);
                 work_float_0 *= static_cast<double>(0.995f);
                 rotation_z = work_float_0+rotation_z;
                 scale_x += static_cast<double>(0.01f);
@@ -909,10 +909,10 @@ void SuikaObject::update_action()
                 color_alpha -= 10;
                 color_blue -= 10;
                 color_green -= 10;
-                set_velocity_polar(spawn_params[0], spawn_params[1]);
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 break;
             case 5:
-                spawn_params[1] *= static_cast<double>(0.85f);
+                spawn_params[SpawnParamSpeed] *= static_cast<double>(0.85f);
                 work_float_0 *= static_cast<double>(0.995f);
                 rotation_z = work_float_0+rotation_z;
                 scale_x += static_cast<double>(0.01f);
@@ -928,10 +928,10 @@ void SuikaObject::update_action()
                 break;
             case 6:
                 {
-                    spawn_params[1] -= 0.25;
-                    if (spawn_params[1] <= 1.0f) spawn_params[1] = 1.0f;
-                    set_velocity_polar(spawn_params[0], spawn_params[1]);
-                    if (spawn_params[1] <= 6.0f) {
+                    spawn_params[SpawnParamSpeed] -= 0.25;
+                    if (spawn_params[SpawnParamSpeed] <= 1.0f) spawn_params[SpawnParamSpeed] = 1.0f;
+                    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+                    if (spawn_params[SpawnParamSpeed] <= 6.0f) {
                         if (color_green >= 15) {
                             color_green -= 15;
                             color_blue -= 15;
@@ -1141,12 +1141,12 @@ void SuikaObject::update_action()
                         retire();
                         return;
                     }
-                    spawn_params[1] *= static_cast<double>(0.9f);
-                    double x = lookup_orientation_cosine_quantized_abs(spawn_params[0]);
+                    spawn_params[SpawnParamSpeed] *= static_cast<double>(0.9f);
+                    double x = lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]);
                     spawn_params = spawn_params;
-                    position_x = static_cast<float>(x*spawn_params[1]+parent_object->position_x);
+                    position_x = static_cast<float>(x*spawn_params[SpawnParamSpeed]+parent_object->position_x);
                     position_y = static_cast<float>(
-                        lookup_orientation_sine_quantized_abs(spawn_params[0]) * spawn_params[1] +
+                        lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] +
                         parent_object->position_y);
                     if (color_green >= 20) {
                         color_green -= 20;
@@ -1167,11 +1167,11 @@ void SuikaObject::update_action()
                         retire();
                         return;
                     }
-                    set_velocity_polar(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                     work_float_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+work_float_0);
-                    work_float_1 += velocity_y;
+                    offset_1 += velocity_y;
                     position_x = parent_object->position_x+work_float_0;
-                    position_y = parent_object->position_y+work_float_1;
+                    position_y = parent_object->position_y+offset_1;
                     velocity_x = 0.0f;
                     velocity_y = 0.0f;
                     scale_x += static_cast<double>(0.1f);
@@ -1247,9 +1247,9 @@ void SuikaObject::update_action()
                 }
                 count_projectile_graze(5);
                 count_recoverable_clash(3);
-                if (work_short_0 == 0) {
+                if (flag_0 == 0) {
                     if (attack_state.collision_result != 0) {
-                        work_short_0 = 1;
+                        flag_0 = 1;
                         scale_x = 3.0f;
                         scale_y = 3.0f;
                         return;
@@ -1267,13 +1267,13 @@ void SuikaObject::update_action()
                             packet, 3);
                     }
                     if (sequence_time >= 90) {
-                        work_short_0 = 1;
+                        flag_0 = 1;
                         scale_x = 3.0f;
                         scale_y = 3.0f;
                         return;
                     }
                 }
-                if (work_short_0 == 1) {
+                if (flag_0 == 1) {
                     scale_x *= static_cast<double>(0.9f);
                     scale_y = scale_x;
                     if (color_alpha < 15) {
@@ -1282,9 +1282,9 @@ void SuikaObject::update_action()
                     }
                     color_alpha -= 15;
                 }
-                set_velocity_polar(spawn_params[0], spawn_params[1]);
-                spawn_params[1] *= static_cast<double>(0.96f);
-                if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+                spawn_params[SpawnParamSpeed] *= static_cast<double>(0.96f);
+                if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
                 MOVE();
             }
             if (sequence_index == 1) {
@@ -1300,8 +1300,8 @@ void SuikaObject::update_action()
                 position_y += velocity_y;
             }
             if (sequence_index == 2) {
-                spawn_params[1] *= static_cast<double>(0.9f);
-                set_velocity_polar(spawn_params[0], spawn_params[1]);
+                spawn_params[SpawnParamSpeed] *= static_cast<double>(0.9f);
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 if (color_alpha < 10) {
                     retire();
                     return;
@@ -1341,11 +1341,11 @@ void SuikaObject::update_action()
             case 0:
                 {
                 position_x =
-                    static_cast<float>(lookup_orientation_cosine_quantized_abs(spawn_params[0]) *
+                    static_cast<float>(lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) *
                                            owner_character->work_float_0 +
                                        owner_character->position_x);
                 position_y =
-                    static_cast<float>(lookup_orientation_sine_quantized_abs(spawn_params[0]) *
+                    static_cast<float>(lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) *
                                            owner_character->work_float_0 +
                                        owner_character->position_y + 100.0);
                 if (sequence_time % 8 == 0) {
@@ -1371,9 +1371,9 @@ void SuikaObject::update_action()
                     work_float_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
-                    spawn_params[1] -= 0.25;
-                    if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    set_velocity_polar(spawn_params[0], spawn_params[1]);
+                    spawn_params[SpawnParamSpeed] -= 0.25;
+                    if (spawn_params[SpawnParamSpeed] < 0.0f) spawn_params[SpawnParamSpeed] = 0.0f;
+                    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                     velocity_y = work_float_1+velocity_y;
                     if (sequence_time >= 2) {
                         if (color_alpha < 10) {
@@ -1391,10 +1391,10 @@ void SuikaObject::update_action()
                     retire();
                     return;
                 }
-                set_velocity_polar(spawn_params[0], spawn_params[1]);
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 {
-                    spawn_params[1] -= 0.5;
-                    if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
+                    spawn_params[SpawnParamSpeed] -= 0.5;
+                    if (spawn_params[SpawnParamSpeed] < 1.0f) spawn_params[SpawnParamSpeed] = 1.0f;
                 }
                 if (sequence_time >= 60 || attack_state.remaining_hits <= 0) {
                     retire();
@@ -1417,9 +1417,9 @@ void SuikaObject::update_action()
                     work_float_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
-                    spawn_params[1] -= 0.25;
-                    if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    set_velocity_polar(spawn_params[0], spawn_params[1]);
+                    spawn_params[SpawnParamSpeed] -= 0.25;
+                    if (spawn_params[SpawnParamSpeed] < 0.0f) spawn_params[SpawnParamSpeed] = 0.0f;
+                    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                     if (sequence_time >= 0) {
                         if (color_alpha < 8) {
                             retire();
@@ -1436,9 +1436,9 @@ void SuikaObject::update_action()
                     work_float_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
-                    spawn_params[1] -= 0.25;
-                    if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    set_velocity_polar(spawn_params[0], spawn_params[1]);
+                    spawn_params[SpawnParamSpeed] -= 0.25;
+                    if (spawn_params[SpawnParamSpeed] < 0.0f) spawn_params[SpawnParamSpeed] = 0.0f;
+                    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                     if (sequence_time <= 10) {
                         if (color_alpha <= 220) color_alpha += 30;
                         else color_alpha = 255;
@@ -1591,18 +1591,18 @@ void SuikaObject::update_action()
                         scale_y = scale_x;
                     }
                     if (attack_state.collision_result == th105::CollisionGrazed) {
-                        if (++work_short_0 > 4) {
+                        if (++count_0 > 4) {
                             attack_state.collision_result = 0;
                             ++attack_state.remaining_hits;
-                            work_short_0 = 0;
+                            count_0 = 0;
                         } else if (attack_state.remaining_hits > 0) {
                             attack_state.collision_result = 0;
                         }
                     }
                     if (attack_state.collision_result == th105::CollisionClashInterrupted) attack_state.collision_result = 0;
-                    if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0 && ++work_short_0 >= 10) {
+                    if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0 && ++count_0 >= 10) {
                         attack_state.collision_result = 0;
-                        work_short_0 = 0;
+                        count_0 = 0;
                     }
                     if (sequence_time%10 == 0) {
                         float packet[3] = {
@@ -1829,14 +1829,14 @@ void SuikaObject::update_action()
             case 4:
                 {
                     rotation_z += work_float_0;
-                    work_float_1 += static_cast<double>(0.05f);
+                    scale_1 += static_cast<double>(0.05f);
                     work_float_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
-                    spawn_params[1] -= 0.25;
-                    if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    set_velocity_polar(spawn_params[0], spawn_params[1]);
-                    velocity_y = work_float_1+velocity_y;
+                    spawn_params[SpawnParamSpeed] -= 0.25;
+                    if (spawn_params[SpawnParamSpeed] < 0.0f) spawn_params[SpawnParamSpeed] = 0.0f;
+                    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+                    velocity_y = scale_1+velocity_y;
                     if (sequence_time >= 0) {
                         if (color_alpha < 8) {
                             retire();
@@ -1853,9 +1853,9 @@ void SuikaObject::update_action()
                 scale_x += work_float_0;
                 work_float_0 -= static_cast<double>(0.2f);
                 if (work_float_0 <= 0.05f) work_float_0 = 0.05f;
-                scale_y = work_float_1+scale_y;
-                work_float_1 -= static_cast<double>(0.1f);
-                if (work_float_1 <= -0.025f) work_float_1 = -0.025f;
+                scale_y = scale_1+scale_y;
+                scale_1 -= static_cast<double>(0.1f);
+                if (scale_1 <= -0.025f) scale_1 = -0.025f;
                 if (sequence_time >= 10) {
                     if (color_alpha >= 15) {
                         color_alpha -= 15;
@@ -2114,17 +2114,17 @@ void SuikaObject::update_action()
                                         static_cast<float>(attack_state.opponent->position_y -
                                                            static_cast<double>(position_y) + 100.0),
                                         dx);
-                                    spawn_params[0] = angle;
-                                    if (angle >= 85.0f) spawn_params[0] = 85.0f;
-                                    if (spawn_params[0] <= -35.0f) spawn_params[0] = -35.0f;
-                                    spawn_params[1] = 50.0f;
+                                    spawn_params[SpawnParamHeading] = angle;
+                                    if (angle >= 85.0f) spawn_params[SpawnParamHeading] = 85.0f;
+                                    if (spawn_params[SpawnParamHeading] <= -35.0f) spawn_params[SpawnParamHeading] = -35.0f;
+                                    spawn_params[SpawnParamSpeed] = 50.0f;
                                     set_sequence_frame(1);
                                 }
                             }
                         } else work_short_0 = 2;
                     }
                     if (work_short_0 == 1) {
-                        set_velocity_polar(spawn_params[0], spawn_params[1]);
+                        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                         MOVE();
                         double currentY = position_y;
                         if (stage_surface_height_at_x(this) >= currentY || attack_state.remaining_hits <= 0) {
@@ -2153,8 +2153,8 @@ void SuikaObject::update_action()
                         if (work_short_0 == 0) {
                             double dySquared = square_float_value(position_y-parent_object->position_y);
                             if (square_float_value(position_x-parent_object->position_x)+dySquared <= 5625.0) {
-                                work_float_0 = position_x-parent_object->position_x;
-                                work_float_1 = position_y-parent_object->position_y;
+                                offset_0 = position_x-parent_object->position_x;
+                                offset_1 = position_y-parent_object->position_y;
                                 work_short_0 = 1;
                             }
                             if (sequence_time >= 60) {
@@ -2167,13 +2167,13 @@ void SuikaObject::update_action()
                             MOVE();
                         }
                         if (work_short_0 == 1) {
-                            position_x = parent_object->position_x+work_float_0;
-                            position_y = parent_object->position_y+work_float_1;
+                            position_x = parent_object->position_x+offset_0;
+                            position_y = parent_object->position_y+offset_1;
                         }
                     } else {
                         ignores_time_stop = 0;
-                        if (work_short_1 == 0) {
-                            work_short_1 = 1;
+                        if (flag_1 == 0) {
+                            flag_1 = 1;
                             float speed = static_cast<float>(RANDOM_FLOAT(200)*static_cast<double>(0.1f));
                             velocity_x = static_cast<float>(speed-10.0);
                             velocity_y = static_cast<float>(RANDOM_FLOAT(60)*static_cast<double>(0.1f)+4.0);
@@ -2361,8 +2361,8 @@ void SuikaObject::update_action()
                         if (work_short_0 == 0) {
                             double dySquared = square_float_value(position_y-parent_object->position_y);
                             if (square_float_value(position_x-parent_object->position_x)+dySquared <= 10000.0) {
-                                work_float_0 = position_x-parent_object->position_x;
-                                work_float_1 = position_y-parent_object->position_y;
+                                offset_0 = position_x-parent_object->position_x;
+                                offset_1 = position_y-parent_object->position_y;
                                 work_short_0 = 1;
                             }
                             if (sequence_time >= 60) {
@@ -2375,13 +2375,13 @@ void SuikaObject::update_action()
                             MOVE();
                         }
                         if (work_short_0 == 1) {
-                            position_x = parent_object->position_x+work_float_0;
-                            position_y = parent_object->position_y+work_float_1;
+                            position_x = parent_object->position_x+offset_0;
+                            position_y = parent_object->position_y+offset_1;
                         }
                     } else {
                         ignores_time_stop = 0;
-                        if (work_short_1 == 0) {
-                            work_short_1 = 1;
+                        if (flag_1 == 0) {
+                            flag_1 = 1;
                             float speed = static_cast<float>(RANDOM_FLOAT(200)*static_cast<double>(0.1f));
                             velocity_x = static_cast<float>(speed-10.0);
                             velocity_y = static_cast<float>(RANDOM_FLOAT(60)*static_cast<double>(0.1f)+4.0);
@@ -2459,7 +2459,7 @@ void SuikaObject::update_action()
                 break;
             case 1:
                 velocity_y -= 0.5;
-                rotation_z = work_float_0+rotation_z;
+                rotation_z = angle_0+rotation_z;
                 if (velocity_y < 0.0f) {
                     double nextY = static_cast<double>(position_y)+velocity_y;
                     if (stage_surface_height_at_x(this) >= nextY) velocity_y *= -0.75;
@@ -2476,15 +2476,15 @@ void SuikaObject::update_action()
                 break;
             case 2:
                 {
-                    spawn_params[1] *= static_cast<double>(0.95f);
-                    set_velocity_polar(spawn_params[0], spawn_params[1]);
+                    spawn_params[SpawnParamSpeed] *= static_cast<double>(0.95f);
+                    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                     if (color_alpha < 4) {
                         retire();
                         return;
                     }
                     color_alpha -= 4;
-                    rotation_z += work_float_0;
-                    work_float_0 *= static_cast<double>(0.9f);
+                    rotation_z += angle_0;
+                    angle_0 *= static_cast<double>(0.9f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
                     position_x = static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);
@@ -2550,7 +2550,7 @@ void SuikaObject::update_action()
                 color_alpha -= 6;
                 break;
             case 5:
-                set_velocity_polar(spawn_params[0], spawn_params[1]);
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 if (owner_character->attack_state.health <= 0) {
                     retire();
                     return;
@@ -2597,9 +2597,9 @@ void SuikaObject::update_action()
                 color_green -= 15;
                 break;
             case 8:
-                spawn_params[1] *= static_cast<double>(0.95f);
-                work_float_0 *= static_cast<double>(0.995f);
-                rotation_z = work_float_0+rotation_z;
+                spawn_params[SpawnParamSpeed] *= static_cast<double>(0.95f);
+                angle_0 *= static_cast<double>(0.995f);
+                rotation_z = angle_0+rotation_z;
                 scale_x += static_cast<double>(0.01f);
                 scale_y = scale_x;
                 if (color_alpha <= 10) {
@@ -2609,7 +2609,7 @@ void SuikaObject::update_action()
                 color_alpha -= 10;
                 color_blue -= 10;
                 color_green -= 10;
-                set_velocity_polar(spawn_params[0], spawn_params[1]);
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 break;
             }
             if (advance_frame_and_dispatch()) {
@@ -2639,7 +2639,7 @@ void SuikaObject::update_action()
             case 1:
                 count_recoverable_clash(0);
                 turn_heading_toward_related(0.0f, 360.0f, 100.0f);
-                set_velocity_polar(spawn_params[0], spawn_params[1]);
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 if (sequence_time >= 300) {
                     retire();
                     return;
@@ -2665,19 +2665,19 @@ void SuikaObject::update_action()
                 MOVE();
                 break;
             case 2:
-                set_velocity_polar(spawn_params[0], spawn_params[1]);
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 {
-                    spawn_params[1] -= static_cast<double>(0.1f);
-                    if (spawn_params[1] <= 0.0f) spawn_params[1] = 0.0f;
+                    spawn_params[SpawnParamSpeed] -= static_cast<double>(0.1f);
+                    if (spawn_params[SpawnParamSpeed] <= 0.0f) spawn_params[SpawnParamSpeed] = 0.0f;
                 }
-                if (work_short_0 == 0) {
+                if (flag_0 == 0) {
                     if (color_alpha <= 126) color_alpha += 2;
                     else {
                         color_alpha = 128;
-                        work_short_0 = 1;
+                        flag_0 = 1;
                     }
                 }
-                if (work_short_0 == 1) {
+                if (flag_0 == 1) {
                     if (color_alpha < 5) {
                         retire();
                         return;
@@ -2688,8 +2688,8 @@ void SuikaObject::update_action()
                 break;
             case 3:
                 {
-                    spawn_params[1] *= static_cast<double>(0.9f);
-                    set_velocity_polar(spawn_params[0], spawn_params[1]);
+                    spawn_params[SpawnParamSpeed] *= static_cast<double>(0.9f);
+                    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                     if (color_alpha < 10) {
                         retire();
                         return;
@@ -2853,14 +2853,14 @@ void SuikaObject::update_action()
             case 4:
                 {
                     rotation_z += work_float_0;
-                    work_float_1 += static_cast<double>(0.05f);
+                    scale_1 += static_cast<double>(0.05f);
                     work_float_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
-                    spawn_params[1] -= 0.25;
-                    if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    set_velocity_polar(spawn_params[0], spawn_params[1]);
-                    velocity_y = work_float_1+velocity_y;
+                    spawn_params[SpawnParamSpeed] -= 0.25;
+                    if (spawn_params[SpawnParamSpeed] < 0.0f) spawn_params[SpawnParamSpeed] = 0.0f;
+                    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+                    velocity_y = scale_1+velocity_y;
                     if (sequence_time >= 0) {
                         if (color_alpha < 8) {
                             retire();
@@ -2878,9 +2878,9 @@ void SuikaObject::update_action()
                 scale_x += work_float_0;
                 work_float_0 -= static_cast<double>(0.2f);
                 if (work_float_0 <= 0.05f) work_float_0 = 0.05f;
-                scale_y = work_float_1+scale_y;
-                work_float_1 -= static_cast<double>(0.1f);
-                if (work_float_1 <= -0.025f) work_float_1 = -0.025f;
+                scale_y = scale_1+scale_y;
+                scale_1 -= static_cast<double>(0.1f);
+                if (scale_1 <= -0.025f) scale_1 = -0.025f;
                 if (sequence_time >= 10) {
                     if (color_alpha >= 15) {
                         color_alpha -= 15;
@@ -3062,10 +3062,10 @@ void SuikaObject::update_action()
             switch (sequence_index) {
             case 0:
                 {
-                    spawn_params[1] *= static_cast<double>(0.9f);
+                    spawn_params[SpawnParamSpeed] *= static_cast<double>(0.9f);
                     rotation_z += work_float_0;
                     work_float_0 *= static_cast<double>(0.98f);
-                    set_velocity_polar(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                     if (color_alpha < 5) {
                         retire();
                         return;
@@ -3118,8 +3118,8 @@ void SuikaObject::update_action()
                     return;
                 }
                 {
-                    spawn_params[1] *= static_cast<double>(0.9f);
-                    set_velocity_polar(spawn_params[0], spawn_params[1]);
+                    spawn_params[SpawnParamSpeed] *= static_cast<double>(0.9f);
+                    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 }
                 MOVE();
                 break;
@@ -3131,7 +3131,7 @@ void SuikaObject::update_action()
                 color_alpha -= 20;
                 color_green -= 20;
                 color_blue -= 20;
-                set_velocity_polar(spawn_params[0], spawn_params[1]);
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 MOVE();
                 break;
             }
@@ -3151,8 +3151,8 @@ void SuikaObject::update_action()
                     if (owner_character->attack_state.health <= 0 ||
                         owner_character->current_action != SuikaOniDeepBreathPatternA ||
                         owner_character->sequence_index >= 2)
-                        work_short_0 = 1;
-                    if (work_short_0 == 0) {
+                        flag_0 = 1;
+                    if (flag_0 == 0) {
                         position_x = owner_character->position_x;
                         position_y = static_cast<float>(owner_character->position_y+100.0);
                         if (scale_x < 1.0f) {
@@ -3256,8 +3256,8 @@ void SuikaObject::update_action()
                             }
                         }
                         count_projectile_graze(0);
-                        if (attack_state.collision_result != 0 && ++work_short_1 >= 15) {
-                            work_short_1 = 0;
+                        if (attack_state.collision_result != 0 && ++count_1 >= 15) {
+                            count_1 = 0;
                             attack_state.remaining_hits = 1;
                             attack_state.collision_result = 0;
                         }
@@ -3314,12 +3314,12 @@ void SuikaObject::update_action()
                     {
                         if (owner_character->current_action == SuikaOniDeepBreathPatternA &&
                             owner_character->sequence_index >= 2)
-                            work_short_0 = 1;
+                            flag_0 = 1;
                     }
-                    if (work_short_0 == 1) {
-                        spawn_params[1] *= static_cast<double>(0.98f);
-                        set_velocity_polar(spawn_params[0], spawn_params[1]);
-                        if (spawn_params[1] <= 0.1f) {
+                    if (flag_0 == 1) {
+                        spawn_params[SpawnParamSpeed] *= static_cast<double>(0.98f);
+                        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+                        if (spawn_params[SpawnParamSpeed] <= 0.1f) {
                             next_sequence_block();
                             velocity_x = 0.0f;
                             velocity_y = 0.0f;
@@ -3355,8 +3355,8 @@ void SuikaObject::update_action()
                     if (owner_character->attack_state.health <= 0 ||
                         owner_character->current_action != SuikaOniDeepBreathPatternB ||
                         owner_character->sequence_index >= 2)
-                        work_short_0 = 1;
-                    if (work_short_0 == 0) {
+                        flag_0 = 1;
+                    if (flag_0 == 0) {
                         position_x = owner_character->position_x;
                         position_y = static_cast<float>(owner_character->position_y+100.0);
                         if (scale_x < 1.0f) {
@@ -3420,8 +3420,8 @@ void SuikaObject::update_action()
                             }
                         }
                         count_projectile_graze(0);
-                        if (attack_state.collision_result != 0 && ++work_short_1 >= 15) {
-                            work_short_1 = 0;
+                        if (attack_state.collision_result != 0 && ++count_1 >= 15) {
+                            count_1 = 0;
                             attack_state.remaining_hits = 1;
                             attack_state.collision_result = 0;
                         }
@@ -3668,14 +3668,14 @@ void SuikaObject::update_action()
             case 4:
                 {
                     rotation_z += work_float_0;
-                    work_float_1 += static_cast<double>(0.05f);
+                    scale_1 += static_cast<double>(0.05f);
                     work_float_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
-                    spawn_params[1] -= 0.25;
-                    if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    set_velocity_polar(spawn_params[0], spawn_params[1]);
-                    velocity_y = work_float_1+velocity_y;
+                    spawn_params[SpawnParamSpeed] -= 0.25;
+                    if (spawn_params[SpawnParamSpeed] < 0.0f) spawn_params[SpawnParamSpeed] = 0.0f;
+                    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+                    velocity_y = scale_1+velocity_y;
                     if (sequence_time >= 0) {
                         if (color_alpha < 8) {
                             retire();
@@ -3692,9 +3692,9 @@ void SuikaObject::update_action()
                 scale_x += work_float_0;
                 work_float_0 -= static_cast<double>(0.2f);
                 if (work_float_0 <= 0.05f) work_float_0 = 0.05f;
-                scale_y = work_float_1+scale_y;
-                work_float_1 -= static_cast<double>(0.1f);
-                if (work_float_1 <= -0.025f) work_float_1 = -0.025f;
+                scale_y = scale_1+scale_y;
+                scale_1 -= static_cast<double>(0.1f);
+                if (scale_1 <= -0.025f) scale_1 = -0.025f;
                 if (sequence_time >= 10) {
                     if (color_alpha >= 15) {
                         color_alpha -= 15;
@@ -3790,7 +3790,7 @@ void SuikaObject::update_action()
                     retire();
                     return;
                 }
-                set_velocity_polar(0.0f, spawn_params[1]);
+                set_velocity_polar(0.0f, spawn_params[SpawnParamSpeed]);
                 if (sequence_time%20 == 0) {
                     float packet[3];
                     switch (g_battle_difficulty) {
@@ -3860,8 +3860,8 @@ void SuikaObject::update_action()
                 break;
             case 2:
                 {
-                    spawn_params[1] *= static_cast<double>(0.95f);
-                    set_velocity_polar(spawn_params[0], spawn_params[1]);
+                    spawn_params[SpawnParamSpeed] *= static_cast<double>(0.95f);
+                    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                     if (color_alpha < 4) {
                         retire();
                         return;
@@ -3945,9 +3945,9 @@ void SuikaObject::update_action()
                 color_green -= 15;
             }
             if (sequence_index == 3) {
-                spawn_params[1] *= static_cast<double>(0.95f);
-                work_float_0 *= static_cast<double>(0.995f);
-                rotation_z = work_float_0+rotation_z;
+                spawn_params[SpawnParamSpeed] *= static_cast<double>(0.95f);
+                angle_0 *= static_cast<double>(0.995f);
+                rotation_z = angle_0+rotation_z;
                 scale_x += static_cast<double>(0.01f);
                 scale_y = scale_x;
                 if (color_alpha <= 10) {
@@ -3957,7 +3957,7 @@ void SuikaObject::update_action()
                 color_alpha -= 10;
                 color_blue -= 10;
                 color_green -= 10;
-                set_velocity_polar(spawn_params[0], spawn_params[1]);
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             }
             if (sequence_index == 4) {
                 count_projectile_graze(5);
@@ -4003,9 +4003,9 @@ void SuikaObject::update_action()
                     work_float_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
-                    spawn_params[1] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[1]);
-                    if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                    set_velocity_polar(spawn_params[0], spawn_params[1]);
+                    spawn_params[SpawnParamSpeed] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[SpawnParamSpeed]);
+                    if (spawn_params[SpawnParamSpeed] < 1.0f) spawn_params[SpawnParamSpeed] = 1.0f;
+                    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                     velocity_y = work_float_1+velocity_y;
                     if (sequence_time >= 5) {
                         if (color_alpha < 3) {
@@ -4047,9 +4047,9 @@ void SuikaObject::update_action()
                     work_float_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
-                    spawn_params[1] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[1]);
-                    if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                    set_velocity_polar(spawn_params[0], spawn_params[1]);
+                    spawn_params[SpawnParamSpeed] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[SpawnParamSpeed]);
+                    if (spawn_params[SpawnParamSpeed] < 1.0f) spawn_params[SpawnParamSpeed] = 1.0f;
+                    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                     velocity_y = work_float_1+velocity_y;
                     if (sequence_time >= 5) {
                         if (color_alpha < 3) {
@@ -4079,8 +4079,8 @@ void SuikaObject::update_action()
                         static_cast<unsigned char>(facing), 1,
                         packet, 3);
                 }
-                set_velocity_polar(spawn_params[0], spawn_params[1]);
-                spawn_params[1] *= static_cast<double>(0.96f);
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+                spawn_params[SpawnParamSpeed] *= static_cast<double>(0.96f);
                 if (sequence_time >= 45) {
                     retire();
                     return;
@@ -4105,19 +4105,19 @@ void SuikaObject::update_action()
                     } else color_alpha += 3;
                 }
                 if (work_short_0 == 1) {
-                    spawn_params[1] = 0.1f;
+                    spawn_params[SpawnParamSpeed] = 0.1f;
                     turn_heading_toward_related(0.0f, 360.0f, 100.0f);
-                    set_velocity_polar(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                     if (attack_state.collision_result != 0) {
                         scale_x *= 2.0;
                         scale_y *= 2.0;
                         work_short_0 = 2;
                         attack_state.remaining_hits = 0;
                     }
-                    ++work_short_1;
+                    ++count_1;
                     switch (g_battle_difficulty) {
                     case DifficultyLunatic:
-                        if (work_short_1 >= 300) {
+                        if (count_1 >= 300) {
                             work_short_0 = 2;
                             scale_x *= 2.0;
                             scale_y = static_cast<float>(2.0*scale_y);
@@ -4125,7 +4125,7 @@ void SuikaObject::update_action()
                         }
                         break;
                     case DifficultyHard:
-                        if (work_short_1 >= 240) {
+                        if (count_1 >= 240) {
                             work_short_0 = 2;
                             scale_x *= 2.0;
                             scale_y = static_cast<float>(2.0*scale_y);
@@ -4133,7 +4133,7 @@ void SuikaObject::update_action()
                         }
                         break;
                     case DifficultyNormal:
-                        if (work_short_1 >= 180) {
+                        if (count_1 >= 180) {
                             work_short_0 = 2;
                             scale_x *= 2.0;
                             scale_y = static_cast<float>(2.0*scale_y);
@@ -4141,7 +4141,7 @@ void SuikaObject::update_action()
                         }
                         break;
                     case DifficultyEasy:
-                        if (work_short_1 >= 120) {
+                        if (count_1 >= 120) {
                             work_short_0 = 2;
                             scale_x *= 2.0;
                             scale_y = static_cast<float>(2.0*scale_y);
@@ -4205,8 +4205,8 @@ void SuikaObject::update_action()
                             }
                             count_projectile_graze(0);
                             count_recoverable_clash(0);
-                            if (attack_state.collision_result != 0 && ++work_short_1 >= 10) {
-                                work_short_1 = 0;
+                            if (attack_state.collision_result != 0 && ++count_1 >= 10) {
+                                count_1 = 0;
                                 attack_state.remaining_hits = 1;
                                 attack_state.collision_result = 0;
                             }
@@ -4287,8 +4287,8 @@ void SuikaObject::update_action()
                             }
                             count_projectile_graze(0);
                             count_recoverable_clash(0);
-                            if (attack_state.collision_result != 0 && ++work_short_1 >= 10) {
-                                work_short_1 = 0;
+                            if (attack_state.collision_result != 0 && ++count_1 >= 10) {
+                                count_1 = 0;
                                 attack_state.remaining_hits = 1;
                                 attack_state.collision_result = 0;
                             }
@@ -4368,8 +4368,8 @@ void SuikaObject::update_action()
                             }
                             count_projectile_graze(0);
                             count_recoverable_clash(0);
-                            if (attack_state.collision_result != 0 && ++work_short_1 >= 10) {
-                                work_short_1 = 0;
+                            if (attack_state.collision_result != 0 && ++count_1 >= 10) {
+                                count_1 = 0;
                                 attack_state.remaining_hits = 1;
                                 attack_state.collision_result = 0;
                             }
@@ -4433,7 +4433,7 @@ void SuikaObject::update_action()
                     color_green -= 15;
                     break;
                 case 4:
-                    spawn_params[1] *= static_cast<double>(0.85f);
+                    spawn_params[SpawnParamSpeed] *= static_cast<double>(0.85f);
                     work_float_0 *= static_cast<double>(0.995f);
                     rotation_z = work_float_0+rotation_z;
                     scale_x += static_cast<double>(0.01f);
@@ -4445,10 +4445,10 @@ void SuikaObject::update_action()
                     color_alpha -= 10;
                     color_blue -= 10;
                     color_green -= 10;
-                    set_velocity_polar(spawn_params[0], spawn_params[1]);
+                    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                     break;
                 case 5:
-                    spawn_params[1] *= static_cast<double>(0.85f);
+                    spawn_params[SpawnParamSpeed] *= static_cast<double>(0.85f);
                     work_float_0 *= static_cast<double>(0.995f);
                     rotation_z = work_float_0+rotation_z;
                     scale_x += static_cast<double>(0.01f);
@@ -4464,10 +4464,10 @@ void SuikaObject::update_action()
                     break;
                 case 6:
                     {
-                        spawn_params[1] -= 0.25;
-                        if (spawn_params[1] <= 1.0f) spawn_params[1] = 1.0f;
-                        set_velocity_polar(spawn_params[0], spawn_params[1]);
-                        if (spawn_params[1] <= 6.0f) {
+                        spawn_params[SpawnParamSpeed] -= 0.25;
+                        if (spawn_params[SpawnParamSpeed] <= 1.0f) spawn_params[SpawnParamSpeed] = 1.0f;
+                        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+                        if (spawn_params[SpawnParamSpeed] <= 6.0f) {
                             if (color_green >= 15) {
                                 color_green -= 15;
                                 color_blue -= 15;
@@ -4714,13 +4714,13 @@ void SuikaObject::update_action()
                             retire();
                             return;
                         }
-                        spawn_params[1] *= static_cast<double>(0.9f);
-                        double x = lookup_orientation_cosine_quantized_abs(spawn_params[0]);
+                        spawn_params[SpawnParamSpeed] *= static_cast<double>(0.9f);
+                        double x = lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]);
                         spawn_params = spawn_params;
-                        position_x = static_cast<float>(x*spawn_params[1]+parent_object->position_x);
+                        position_x = static_cast<float>(x*spawn_params[SpawnParamSpeed]+parent_object->position_x);
                         position_y = static_cast<float>(
-                            lookup_orientation_sine_quantized_abs(spawn_params[0]) *
-                                spawn_params[1] +
+                            lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) *
+                                spawn_params[SpawnParamSpeed] +
                             parent_object->position_y);
                         if (color_green >= 20) {
                             color_green -= 20;
@@ -4741,11 +4741,11 @@ void SuikaObject::update_action()
                             retire();
                             return;
                         }
-                        set_velocity_polar(spawn_params[0], spawn_params[1]);
+                        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                         work_float_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+work_float_0);
-                        work_float_1 += velocity_y;
+                        offset_1 += velocity_y;
                         position_x = parent_object->position_x+work_float_0;
-                        position_y = parent_object->position_y+work_float_1;
+                        position_y = parent_object->position_y+offset_1;
                         velocity_x = 0.0f;
                         velocity_y = 0.0f;
                         scale_x += static_cast<double>(0.1f);
@@ -4807,8 +4807,8 @@ void SuikaObject::update_action()
                                                   static_cast<int>(scale_y * -130.0), 0, 0, 0);
                         count_projectile_graze(0);
                         count_recoverable_clash(0);
-                        if (attack_state.collision_result != 0 && ++work_short_1 >= 5) {
-                            work_short_1 = 0;
+                        if (attack_state.collision_result != 0 && ++count_1 >= 5) {
+                            count_1 = 0;
                             attack_state.collision_result = 0;
                             attack_state.remaining_hits = 1;
                         }
@@ -4981,9 +4981,9 @@ void SuikaObject::update_action()
                     work_float_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
-                    spawn_params[1] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[1]);
-                    if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                    set_velocity_polar(spawn_params[0], spawn_params[1]);
+                    spawn_params[SpawnParamSpeed] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[SpawnParamSpeed]);
+                    if (spawn_params[SpawnParamSpeed] < 1.0f) spawn_params[SpawnParamSpeed] = 1.0f;
+                    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                     velocity_y = work_float_1+velocity_y;
                     if (sequence_time >= 5) {
                         if (color_alpha < 3) {
@@ -5003,9 +5003,9 @@ void SuikaObject::update_action()
                     work_float_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
-                    spawn_params[1] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[1]);
-                    if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
-                    set_velocity_polar(spawn_params[0], spawn_params[1]);
+                    spawn_params[SpawnParamSpeed] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[SpawnParamSpeed]);
+                    if (spawn_params[SpawnParamSpeed] < 0.0f) spawn_params[SpawnParamSpeed] = 0.0f;
+                    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                     velocity_y = work_float_1+velocity_y;
                     if (sequence_time >= 2) {
                         if (color_alpha < 12) {

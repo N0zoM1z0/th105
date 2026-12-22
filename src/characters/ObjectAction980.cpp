@@ -14,8 +14,8 @@ __forceinline static float unsigned_random_as_float(int limit)
 template <typename FighterType, typename ObjectType>
 void CharacterObjectEx<FighterType, ObjectType>::start_common_particle()
 {
-    if (spawn_params[2] > 0.0f)
-        select_sequence(static_cast<int>(spawn_params[2]));
+    if (spawn_params[SpawnParamVariant] > 0.0f)
+        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
 
     if (sequence_index == 0) {
         work_float_0 = unsigned_random_as_float(360);
@@ -30,7 +30,7 @@ void CharacterObjectEx<FighterType, ObjectType>::start_common_particle()
     }
 
     if (sequence_index == 1) {
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         velocity_y = 1.0f;
         float const scale =
             unsigned_random_as_float(5) * 0.01f + 0.2f;

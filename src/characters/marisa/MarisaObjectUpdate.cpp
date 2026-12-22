@@ -28,10 +28,10 @@ case MarisaObjectShotB: {
     if (attack_state.collision_result == th105::CollisionClashOverpowered) RETIRE();
     if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
         attack_state.remaining_hits = 1;
-        work_short_0 = 0;
+        count_0 = 0;
     }
-    ++work_short_0;
-    set_velocity_polar(spawn_params[0], static_cast<float>(spawn_params[1] + work_short_0 * 0.2f));
+    ++count_0;
+    set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(spawn_params[SpawnParamSpeed] + count_0 * 0.2f));
     if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 || position_y < -100.0)
         RETIRE();
     switch (sequence_index) {
@@ -90,9 +90,9 @@ case MarisaObjectShotB: {
         break;
     }
     case 7:
-        set_velocity_polar(spawn_params[0],spawn_params[1]);
-        spawn_params[1] -= 0.4f;
-        if (spawn_params[1] < 0.5) spawn_params[1] = 0.5f;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+        spawn_params[SpawnParamSpeed] -= 0.4f;
+        if (spawn_params[SpawnParamSpeed] < 0.5) spawn_params[SpawnParamSpeed] = 0.5f;
         position_x = facing*velocity_x+position_x;
         position_y = velocity_y+position_y;
         scale_x *= 0.97f;
@@ -122,15 +122,15 @@ case MarisaObjectShotC: {
     switch (sequence_index) {
     case 0: {
         if (attack_state.collision_result==th105::CollisionClashOverpowered || emit_repeated_effects_for_owner_state(0,3,5)) RETIRE();
-        spawn_params[1] += 0.5;
-        set_velocity_polar(spawn_params[0],spawn_params[1]);
+        spawn_params[SpawnParamSpeed] += 0.5;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
         rotation_z += 10.0;
         const double pulse = lookup_orientation_sine_quantized_abs(static_cast<float>(10*sequence_time))*0.5;
         const double next_scale = pulse+1.0;
         float scale = static_cast<float>(next_scale);
         scale_x=scale; scale_y=scale;
         if (sequence_time%7==0) {
-            float trail[3]={spawn_params[0],0.0f,2.0f};
+            float trail[3]={spawn_params[SpawnParamHeading],0.0f,2.0f};
             spawn_unparented_related_object(MarisaObjectShotC, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             trail, 3);
@@ -167,13 +167,13 @@ case MarisaObjectShotC: {
     }
     case 1: {
         if (attack_state.collision_result==th105::CollisionClashOverpowered || emit_repeated_effects_for_owner_state(0,3,5)) RETIRE();
-        spawn_params[1] += 0.5;
-        set_velocity_polar(spawn_params[0],spawn_params[1]);
+        spawn_params[SpawnParamSpeed] += 0.5;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
         rotation_z += 10.0;
         float scale = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(10*sequence_time))*0.5+1.0);
         scale_x=scale; scale_y=scale;
         if (sequence_time%4==0) {
-            float trail[3]={spawn_params[0],0.0f,2.0f};
+            float trail[3]={spawn_params[SpawnParamHeading],0.0f,2.0f};
             spawn_unparented_related_object(MarisaObjectShotC, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,
                                             trail, 3);
@@ -224,7 +224,7 @@ case MarisaObjectShotC: {
         } else {
             if (attack_state.collision_result==th105::CollisionGrazed) { attack_state.collision_result=0; ++attack_state.remaining_hits; }
             if (attack_state.collision_result) {
-                if (++work_short_2>5) { work_short_2=0; attack_state.collision_result=0; }
+                if (++count_2>5) { count_2=0; attack_state.collision_result=0; }
             }
             scale_x=static_cast<float>((sequence_time%2)*0.1f+1.0);
             scale_y=static_cast<float>(0.1f*(sequence_time%2)+1.0);
@@ -242,7 +242,7 @@ case MarisaObjectShotC: {
         } else {
             if (attack_state.collision_result==th105::CollisionGrazed) { attack_state.collision_result=0; ++attack_state.remaining_hits; }
             if (attack_state.collision_result) {
-                if (++work_short_2>10) { work_short_2=0; attack_state.collision_result=0; }
+                if (++count_2>10) { count_2=0; attack_state.collision_result=0; }
             }
             scale_x=static_cast<float>((sequence_time%2)*0.1f+1.0);
             scale_y=static_cast<float>(0.1f*(sequence_time%2)+1.0);
@@ -250,9 +250,9 @@ case MarisaObjectShotC: {
         }
         break;
     case 5:
-        set_velocity_polar(spawn_params[0],spawn_params[1]);
-        spawn_params[1]-=0.4f;
-        if (spawn_params[1]<0.5) spawn_params[1]=0.5f;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+        spawn_params[SpawnParamSpeed]-=0.4f;
+        if (spawn_params[SpawnParamSpeed]<0.5) spawn_params[SpawnParamSpeed]=0.5f;
         MOVE();
         scale_x*=0.97f; scale_y=scale_x;
         if (color_alpha<5) RETIRE();
@@ -314,7 +314,7 @@ case MarisaObjectShot2C: {
         } else {
             if(attack_state.collision_result==th105::CollisionGrazed) {attack_state.collision_result=0;++attack_state.remaining_hits;}
             if(attack_state.collision_result) {
-                if(++work_short_2>5) {work_short_2=0;attack_state.collision_result=0;}
+                if(++count_2>5) {count_2=0;attack_state.collision_result=0;}
             }
             scale_x=static_cast<float>((sequence_time%2)*0.1f+1.0);
             scale_y=static_cast<float>(0.1f*(sequence_time%2)+1.0);
@@ -322,22 +322,22 @@ case MarisaObjectShot2C: {
         }
         break;
     case 2:
-        set_velocity_polar(spawn_params[0],spawn_params[1]);
-        spawn_params[1]-=0.75;
-        if(spawn_params[1]<0.25) spawn_params[1]=0.25f;
-        work_float_0*=0.995f;
-        rotation_z=work_float_0+rotation_z;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+        spawn_params[SpawnParamSpeed]-=0.75;
+        if(spawn_params[SpawnParamSpeed]<0.25) spawn_params[SpawnParamSpeed]=0.25f;
+        angle_0*=0.995f;
+        rotation_z=angle_0+rotation_z;
         scale_x*=1.005f;scale_y=scale_x;
         if(color_alpha<5) RETIRE();
         color_alpha-=5;
         if(color_red>=10) {color_red-=10;color_green-=10;}
         break;
     case 3:
-        set_velocity_polar(spawn_params[0],spawn_params[1]);
-        spawn_params[1]-=0.25;
-        if(spawn_params[1]<0.5) spawn_params[1]=0.5f;
-        work_float_0*=0.995f;
-        rotation_z=work_float_0+rotation_z;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+        spawn_params[SpawnParamSpeed]-=0.25;
+        if(spawn_params[SpawnParamSpeed]<0.5) spawn_params[SpawnParamSpeed]=0.5f;
+        angle_0*=0.995f;
+        rotation_z=angle_0+rotation_z;
         scale_x*=0.97f;scale_y=scale_x;
         if(color_alpha<5) RETIRE();
         color_alpha-=5;
@@ -355,7 +355,7 @@ case MarisaObjectShot2C: {
 case MarisaObjectShot6C: {
 
     if(sequence_index==0 || sequence_index==1) {
-        if(work_short_0%3==0) attack_state.collision_result=0;
+        if(count_0%3==0) attack_state.collision_result=0;
 
         if(owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) {
             for (count = 0; count < 40; ++count)
@@ -372,7 +372,7 @@ case MarisaObjectShot6C: {
             position_x=static_cast<float>(48*facing+owner_character->position_x);
             position_y=static_cast<float>(owner_character->position_y+104.0);
         } else select_sequence(2);
-        ++work_short_0;
+        ++count_0;
     }
     if(sequence_index==2) {
         attack_state.remaining_hits=0;
@@ -386,7 +386,7 @@ case MarisaObjectShot6C: {
 case MarisaObjectMeleeA: {
 
     if(sequence_index==0) {
-        set_velocity_polar(spawn_params[0],spawn_params[1]);
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
         position_x=facing*velocity_x+position_x;
         position_y+=velocity_y;
         float scale=static_cast<float>(RANDOM_FLOAT(60)*static_cast<double>(0.01f)+0.7f);
@@ -404,7 +404,7 @@ case MarisaObjectMeleeA: {
         }
     }
     if(sequence_index==1) {
-        ++work_short_0;
+        ++count_0;
         scale_x*=0.85f;scale_y=scale_x;
         if(color_alpha<10) RETIRE();
         color_alpha-=10;
@@ -415,9 +415,9 @@ case MarisaObjectMeleeA: {
 }
 case MarisaObjectWitchLeyLineA: {
 
-    set_velocity_polar(spawn_params[0],spawn_params[1]);
-    spawn_params[1]-=0.5;
-    if(spawn_params[1]<0.0) spawn_params[1]=0.0f;
+    set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+    spawn_params[SpawnParamSpeed]-=0.5;
+    if(spawn_params[SpawnParamSpeed]<0.0) spawn_params[SpawnParamSpeed]=0.0f;
     rotation_z+=8.0;
     if(color_alpha<=10) RETIRE();
     color_alpha-=10;
@@ -447,8 +447,8 @@ case MarisaObjectRadialStrike: {
         else {next_sequence_block();return;}
         break;
     case 1:
-        spawn_params[1]*=0.9f;
-        set_velocity_polar(spawn_params[0],spawn_params[1]);
+        spawn_params[SpawnParamSpeed]*=0.9f;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
         MOVE();
         break;
     case 2:
@@ -461,9 +461,9 @@ case MarisaObjectRadialStrike: {
         }
         break;
     case 3:
-        set_velocity_polar(spawn_params[0],spawn_params[1]);
-        spawn_params[1]-=0.5;
-        if(spawn_params[1]<0.0) spawn_params[1]=0.0f;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+        spawn_params[SpawnParamSpeed]-=0.5;
+        if(spawn_params[SpawnParamSpeed]<0.0) spawn_params[SpawnParamSpeed]=0.0f;
         scale_x*=0.95f;scale_y=scale_x;
         if(static_cast<double>(sequence_time)>spawn_params[3]) {
             if(color_alpha<=15) RETIRE();
@@ -479,9 +479,9 @@ case MarisaObjectRadialStrike: {
         color_alpha-=20;color_red-=20;color_green-=20;
         break;
     case 5:
-        set_velocity_polar(spawn_params[0],spawn_params[1]);
-        spawn_params[1]-=0.5;
-        if(spawn_params[1]<0.5) spawn_params[1]=0.5f;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+        spawn_params[SpawnParamSpeed]-=0.5;
+        if(spawn_params[SpawnParamSpeed]<0.5) spawn_params[SpawnParamSpeed]=0.5f;
         position_x=facing*velocity_x+position_x;
         position_y=static_cast<float>(velocity_y*0.25+position_y);
         scale_x+=0.01f;scale_y+=0.01f;
@@ -536,7 +536,7 @@ case MarisaObjectUpSweep: {
         if(attack_state.collision_result==th105::CollisionGrazed) {++attack_state.remaining_hits;attack_state.collision_result=0;}
         if(attack_state.collision_result) {
             owner_character->attack_state.collision_result=attack_state.collision_result;
-            if(++work_short_0>=10) {attack_state.collision_result=0;work_short_0=0;}
+            if(++count_0>=10) {attack_state.collision_result=0;count_0=0;}
         }
         if(owner_character->sequence_index!=1) RETIRE();
         break;
@@ -561,7 +561,7 @@ case MarisaObjectStellarMissile: {
         if(attack_state.collision_result==th105::CollisionGrazed) {attack_state.collision_result=0;++attack_state.remaining_hits;}
         if(sequence_time%3==0) {
             float trail[3];
-            trail[0]=static_cast<float>(RANDOM_FLOAT(30)-15.0+spawn_params[0]+180.0);
+            trail[0]=static_cast<float>(RANDOM_FLOAT(30)-15.0+spawn_params[SpawnParamHeading]+180.0);
             trail[1]=static_cast<float>(RANDOM_FLOAT(15)+15.0);
             trail[2]=5.0f;
             spawn_unparented_related_object(MarisaObjectStellarMissile, position_x, position_y,
@@ -569,8 +569,8 @@ case MarisaObjectStellarMissile: {
                                             trail, 3);
         }
         if(sequence_time<15 && attack_state.remaining_hits>0) {
-            spawn_params[1]*=0.9f;
-            set_velocity_polar(spawn_params[0],spawn_params[1]);
+            spawn_params[SpawnParamSpeed]*=0.9f;
+            set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
             MOVE();
             break;
         }
@@ -588,10 +588,10 @@ case MarisaObjectStellarMissile: {
             packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%360u)-180.0);
             packet[1]=static_cast<float>(static_cast<float>(mt19937_next_u32()%50u)*static_cast<double>(0.1f)+15.0);
             packet[2]=5.0f;
-            if(packet[0]<0.0) work_short_0=1;else work_short_0=-1;
+            if(packet[0]<0.0) count_0=1;else count_0=-1;
             SPAWN_OWNED(MarisaObjectGroundStardust, position_x, position_y,
                         static_cast<unsigned char>(facing),
-                        static_cast<unsigned char>(work_short_0), packet, 3);
+                        static_cast<unsigned char>(count_0), packet, 3);
         }
         RETIRE();
     }
@@ -599,7 +599,7 @@ case MarisaObjectStellarMissile: {
         if(attack_state.remaining_hits>0 && sequence_time<=20*((owner_character->skill_levels[9]>=4)+3)) {
             if(attack_state.collision_result==th105::CollisionGrazed) {attack_state.collision_result=0;++attack_state.remaining_hits;}
             if(attack_state.collision_result) {
-                if(++work_short_0>=10) {work_short_0=0;attack_state.collision_result=0;}
+                if(++count_0>=10) {count_0=0;attack_state.collision_result=0;}
             }
         } else {
             attack_state.remaining_hits=0;
@@ -615,12 +615,12 @@ case MarisaObjectStellarMissile: {
         color_alpha-=20;color_red-=20;color_green-=20;
         break;
     case 5: {
-        set_velocity_polar(spawn_params[0],spawn_params[1]);
-        spawn_params[1]-=0.5;
-        if(spawn_params[1]<0.5) spawn_params[1]=0.5f;
-        double cosine=lookup_orientation_cosine_quantized_abs(-spawn_params[0]);
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+        spawn_params[SpawnParamSpeed]-=0.5;
+        if(spawn_params[SpawnParamSpeed]<0.5) spawn_params[SpawnParamSpeed]=0.5f;
+        double cosine=lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]);
         position_x=static_cast<float>(cosine*(static_cast<double>(facing)*velocity_x)+position_x);
-        double sine=lookup_orientation_sine_quantized_abs(-spawn_params[0]);
+        double sine=lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]);
         position_y=static_cast<float>(sine*(velocity_y*0.25)+position_y);
         scale_x+=0.01f;scale_y+=0.01f;
         if(color_alpha<10) RETIRE();
@@ -813,16 +813,16 @@ case MarisaObjectGroundStardust: {
         } else {
             if(attack_state.collision_result==th105::CollisionGrazed) {attack_state.collision_result=0;++attack_state.remaining_hits;}
             if(attack_state.collision_result) {
-                if(++work_short_2>10) {work_short_2=0;attack_state.collision_result=0;}
+                if(++count_2>10) {count_2=0;attack_state.collision_result=0;}
             }
             scale_x=static_cast<float>((sequence_time%2)*0.1f+1.0);
             scale_y=static_cast<float>(1.0+0.1f*(sequence_time%2));
         }
         break;
     case 5:
-        set_velocity_polar(spawn_params[0],spawn_params[1]);
-        spawn_params[1]-=0.5;
-        if(spawn_params[1]<0.5) spawn_params[1]=0.5f;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+        spawn_params[SpawnParamSpeed]-=0.5;
+        if(spawn_params[SpawnParamSpeed]<0.5) spawn_params[SpawnParamSpeed]=0.5f;
         position_x=facing*velocity_x+position_x;
         position_y=static_cast<float>(velocity_y*0.25+position_y);
         scale_x+=0.01f;scale_y+=0.01f;
@@ -883,7 +883,7 @@ case MarisaObjectDevildomTorchB: {
         int limit=2;
         if(level>=2) limit=3;
         if(level>=4) ++limit;
-        if(sequence_time%6==0 && work_short_0<=limit) {
+        if(sequence_time%6==0 && count_0<=limit) {
             WAVE(27);
             float packet[2]={5.0f,9.0f};
             if(owner_character->skill_levels[6]>=2) packet[1]=11.0f;
@@ -893,9 +893,9 @@ case MarisaObjectDevildomTorchB: {
                 MarisaObjectDevildomTorchB, static_cast<float>(20 * sequence_time * facing + position_x), position_y,
                 static_cast<unsigned char>(facing), 1, packet,
                 2);
-            ++work_short_0;
+            ++count_0;
         }
-        if(work_short_0>limit) RETIRE();
+        if(count_0>limit) RETIRE();
     }
     if(sequence_index==5) {
         velocity_y-=0.15f;
@@ -958,41 +958,41 @@ case MarisaObjectUnlistedSkillSlot3: {
         }
         short state=work_short_0;
         if(state==0) {
-            if(work_short_1==0) WAVE(32);
+            if(count_1==0) WAVE(32);
             velocity_x=15.0f;velocity_y=0.0f;
-            if(work_short_1%4==0) {
+            if(count_1%4==0) {
                 float packet[3]={0.0f,0.0f,13.0f};
                 spawn_unparented_related_object(MarisaObjectUnlistedSkillSlot3, position_x, position_y,
                                                 static_cast<unsigned char>(facing), -1,
                                                 packet, 3);
             }
-            if(++work_short_1>=10) {
-                work_short_0=1;work_short_1=0;velocity_x=0.0f;velocity_y=0.0f;
+            if(++count_1>=10) {
+                work_short_0=1;count_1=0;velocity_x=0.0f;velocity_y=0.0f;
             }
         }
         else if(state==1) {
-            if(++work_short_1>=15) {work_short_1=0;work_short_0=2;}
+            if(++count_1>=15) {count_1=0;work_short_0=2;}
         }
         else if(state==2) {
-            if(work_short_1==0) WAVE(32);
-            set_velocity_polar(spawn_params[0],spawn_params[1]);
-            if(work_short_1%4==0) {
+            if(count_1==0) WAVE(32);
+            set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+            if(count_1%4==0) {
                 float packet[3]={0.0f,0.0f,13.0f};
                 spawn_unparented_related_object(MarisaObjectUnlistedSkillSlot3, position_x, position_y,
                                                 static_cast<unsigned char>(facing), -1,
                                                 packet, 3);
             }
-            if(++work_short_1>=10) {
-                work_short_0=3;work_short_1=0;velocity_x=0.0f;velocity_y=0.0f;
+            if(++count_1>=10) {
+                work_short_0=3;count_1=0;velocity_x=0.0f;velocity_y=0.0f;
             }
         }
         else if(state==3) {
-            if(++work_short_1>=60) {work_short_1=0;work_short_0=4;}
+            if(++count_1>=60) {count_1=0;work_short_0=4;}
         }
         else if(state==4) {
             int level=owner_character->skill_levels[10];
-            if(work_short_1%(2*(10-level))==0 && work_short_2<level+2) {
-                ++work_short_2;
+            if(count_1%(2*(10-level))==0 && count_2<level+2) {
+                ++count_2;
                 WAVE(33);
                 float packet[3];
                 packet[0] = -atan2_degrees(
@@ -1009,8 +1009,8 @@ case MarisaObjectUnlistedSkillSlot3: {
                     static_cast<unsigned char>(facing), -1,
                     packet, 3);
             }
-            if(work_short_1==120) {work_short_0=5;work_short_1=0;return;}
-            ++work_short_1;
+            if(count_1==120) {work_short_0=5;count_1=0;return;}
+            ++count_1;
         }
         else if(state==5) {
             if(color_alpha<12) RETIRE();
@@ -1047,7 +1047,7 @@ case MarisaObjectUnlistedSkillSlot3: {
             }
             RETIRE();
         }
-        set_velocity_polar(spawn_params[0],spawn_params[1]);
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
         if(position_x>1380.0f || position_x<-100.0 || position_y>1280.0 || position_y<-200.0) RETIRE();
         break;
     }
@@ -1067,8 +1067,8 @@ case MarisaObjectUnlistedSkillSlot3: {
     case 10: {
 
         scale_x*=0.95f;scale_y+=0.15f;
-        set_velocity_polar(spawn_params[0],spawn_params[1]);
-        spawn_params[1]*=0.9f;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+        spawn_params[SpawnParamSpeed]*=0.9f;
         if(color_alpha>=20) {color_alpha-=20;color_red-=20;color_green-=20;} else RETIRE();
         break;
     }
@@ -1112,8 +1112,8 @@ case MarisaObjectMeteonicDebris: {
         }
 
         rotation_z+=8.0;
-        set_velocity_polar(spawn_params[0],spawn_params[1]);
-        spawn_params[0]*=0.98f;spawn_params[1]+=0.75;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+        spawn_params[SpawnParamHeading]*=0.98f;spawn_params[SpawnParamSpeed]+=0.75;
         if(position_x>1380.0f || position_x<-100.0 || position_y>1000.0 || position_y<-100.0) RETIRE();
         if(frame_timer<=45 && attack_state.collision_result==0) {MOVE();FINISH();}
         float packet[3]={0.0f,0.0f,7.0f};
@@ -1218,8 +1218,8 @@ case MarisaObjectMeteonicDebris: {
 case MarisaObjectNarrowSpark: {
 
     if(sequence_index==0 || sequence_index==1 || sequence_index==6 || sequence_index==7) {
-        if(work_short_0%3==0) attack_state.collision_result=0;
-        if(work_short_0%6==0) {
+        if(count_0%3==0) attack_state.collision_result=0;
+        if(count_0%6==0) {
             float packet[3]={0.0f,0.0f,3.0f};
             spawn_parented_related_object(MarisaObjectNarrowSpark, position_x, position_y,
                                           static_cast<unsigned char>(facing), 1,
@@ -1249,7 +1249,7 @@ case MarisaObjectNarrowSpark: {
             if(sequence_index<2) select_sequence(2);else select_sequence(8);
             return;
         }
-        ++work_short_0;
+        ++count_0;
     }
     if(sequence_index==2 || sequence_index==8) {
         attack_state.remaining_hits=0;scale_y*=0.8f;scale_x+=0.1f;
@@ -1348,11 +1348,11 @@ case MarisaObjectGreenSpread: {
     switch(sequence_index) {
     case 0: {
         if(sequence_time==0) replace_secondary_animation(989,5.0f,30,1,2);
-        spawn_params[0]-=1.5;velocity_x=spawn_params[0];
-        double cosine=lookup_orientation_cosine_quantized_abs(work_float_0);
-        velocity_y=static_cast<float>(cosine*spawn_params[1]);
-        work_float_0+=10.0;
-        if(work_float_0>180.0) {
+        spawn_params[SpawnParamHeading]-=1.5;velocity_x=spawn_params[SpawnParamHeading];
+        double cosine=lookup_orientation_cosine_quantized_abs(angle_0);
+        velocity_y=static_cast<float>(cosine*spawn_params[SpawnParamSpeed]);
+        angle_0+=10.0;
+        if(angle_0>180.0) {
             velocity_x=0.0f;velocity_y=0.0f;color_alpha=0;
             if(!(work_float_1>=20.0)) RETIRE();
             set_secondary_animation_alpha(static_cast<unsigned char>(work_float_1));
@@ -1378,8 +1378,8 @@ case MarisaObjectGreenSpread: {
         }
         count_projectile_graze(0);
         if(attack_state.collision_result) {
-            if(work_short_0<3) ++work_short_0;
-            else {work_short_0=0;attack_state.collision_result=0;}
+            if(count_0<3) ++count_0;
+            else {count_0=0;attack_state.collision_result=0;}
         }
         if(sequence_time<45 && attack_state.remaining_hits>0) {
             float packet[3];
@@ -1400,8 +1400,8 @@ case MarisaObjectGreenSpread: {
         if(color_alpha>=20) color_alpha-=20; else RETIRE();
         break;
     case 4: {
-        work_float_0+=10.0;
-        if(work_float_0>=180.0) {
+        angle_0+=10.0;
+        if(angle_0>=180.0) {
             WAVE(35);
             float packet[3]={0.0f,0.0f,1.0f};
             spawn_unparented_related_object(MarisaObjectGreenSpread, position_x, position_y,
@@ -1420,23 +1420,23 @@ case MarisaObjectGreenSpread: {
         if (owner_character->current_action > FighterLastBeforeHitReaction &&
             owner_character->current_action < FighterStandingGuardFirst)
             RETIRE();
-        spawn_params[0]-=1.5;velocity_x=spawn_params[0];
+        spawn_params[SpawnParamHeading]-=1.5;velocity_x=spawn_params[SpawnParamHeading];
         MOVE();break;
     }
     case 5:
         scale_x*=0.99f;scale_y=scale_x;
         if(color_alpha<10) RETIRE();color_alpha-=10;
-        spawn_params[1]*=0.9f;
-        if(spawn_params[1]<0.5) spawn_params[1]=0.5f;
-        set_velocity_polar(spawn_params[0],spawn_params[1]);
+        spawn_params[SpawnParamSpeed]*=0.9f;
+        if(spawn_params[SpawnParamSpeed]<0.5) spawn_params[SpawnParamSpeed]=0.5f;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
         MOVE();break;
     case 6: {
         if(sequence_time==0) replace_secondary_animation(989,5.0f,30,1,2);
-        spawn_params[0]-=1.5;velocity_x=spawn_params[0];
-        double cosine=lookup_orientation_cosine_quantized_abs(work_float_0);
-        velocity_y=static_cast<float>(cosine*spawn_params[1]);
-        work_float_0+=10.0;
-        if(work_float_0>180.0) {
+        spawn_params[SpawnParamHeading]-=1.5;velocity_x=spawn_params[SpawnParamHeading];
+        double cosine=lookup_orientation_cosine_quantized_abs(angle_0);
+        velocity_y=static_cast<float>(cosine*spawn_params[SpawnParamSpeed]);
+        angle_0+=10.0;
+        if(angle_0>180.0) {
             velocity_x=0.0f;velocity_y=0.0f;color_alpha=0;
             if(!(work_float_1>=20.0)) RETIRE();
             set_secondary_animation_alpha(static_cast<unsigned char>(work_float_1));
@@ -1466,21 +1466,21 @@ case MarisaObjectMeleeB: {
         if(action!=FighterAttackAAAA && action!=FighterDashShotC && action!=FIGHTER_USE_GUARD_REVERSAL_CARD) RETIRE();
     } break; case 1: {
 
-        if(spawn_params[1]==0.0) {
+        if(spawn_params[SpawnParamSpeed]==0.0) {
 
             if(owner_character->current_action==FighterAirAttack6A && owner_character->frame_index>4) {
                 position_x=static_cast<float>(67*facing+owner_character->position_x);
                 position_y=static_cast<float>(owner_character->position_y+110.0);
             }
         }
-        if(spawn_params[1]==1.0) {
+        if(spawn_params[SpawnParamSpeed]==1.0) {
 
             if(owner_character->current_action==FighterAirAttack2A && owner_character->frame_index>4) {
                 position_x=static_cast<float>(30*facing+owner_character->position_x);
                 position_y=static_cast<float>(owner_character->position_y+30.0);
             }
         }
-        if(spawn_params[1]==2.0) {
+        if(spawn_params[SpawnParamSpeed]==2.0) {
 
             if(owner_character->current_action==FighterDashShotB && owner_character->sequence_index>0) {
                 position_x=static_cast<float>(106*facing+owner_character->position_x);
@@ -1488,11 +1488,11 @@ case MarisaObjectMeleeB: {
             }
         }
     } break; case 2: {
-        set_velocity_polar(spawn_params[0],spawn_params[1]);
-        spawn_params[1]-=0.5;if(spawn_params[1]<0.5) spawn_params[1]=0.5f;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+        spawn_params[SpawnParamSpeed]-=0.5;if(spawn_params[SpawnParamSpeed]<0.5) spawn_params[SpawnParamSpeed]=0.5f;
         position_x=facing*velocity_x+position_x;
         position_y=static_cast<float>(velocity_y*0.25+position_y);
-        rotation_z=work_float_1+rotation_z;
+        rotation_z=angle_1+rotation_z;
         scale_x+=0.02f;scale_y=scale_x;
         if(sequence_time>=0) {
             if(color_alpha<=5) RETIRE();color_alpha-=5;
@@ -1546,7 +1546,7 @@ case MarisaObjectWitchLeyLineB: {
         attack_state.skill_index=5;
         if(attack_state.collision_result==th105::CollisionGrazed) {++attack_state.remaining_hits;attack_state.collision_result=0;}
         if(attack_state.collision_result) {
-            if(++work_short_0>5) {attack_state.collision_result=0;work_short_0=0;}
+            if(++count_0>5) {attack_state.collision_result=0;count_0=0;}
         }
         position_relative_to_owner_offsets(38,54);
 
@@ -1607,13 +1607,13 @@ case MarisaObjectUnlistedSpell201: {
     switch(sequence_index) {
     case 0: {
         count_projectile_graze(0);
-        scale_y=static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_0));
+        scale_y=static_cast<float>(lookup_orientation_sine_quantized_abs(angle_0));
 
         rotation_z+=spawn_params[1];
         spawn_params[1]*=0.9f;
         if(spawn_params[1]>-0.3f && spawn_params[1]<0.0) spawn_params[1]=-0.3f;
         if(spawn_params[1]<0.3f && spawn_params[1]>0.0) spawn_params[1]=0.3f;
-        if(work_float_0<90.0f) work_float_0+=9.0;
+        if(angle_0<90.0f) angle_0+=9.0;
         else {
             if(sequence_time%3==0) {attack_state.remaining_hits=1;attack_state.collision_result=0;}
 
@@ -1910,9 +1910,9 @@ case MarisaObjectBlazingStar: {
         if(owner_character->sequence_index!=2) RETIRE();
     }
     if(sequence_index==5) {
-        spawn_params[1]-=0.5;
-        if(spawn_params[1]<1.0f) spawn_params[1]=1.0f;
-        set_velocity_polar(spawn_params[0],spawn_params[1]);rotation_z+=12.0;
+        spawn_params[SpawnParamSpeed]-=0.5;
+        if(spawn_params[SpawnParamSpeed]<1.0f) spawn_params[SpawnParamSpeed]=1.0f;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);rotation_z+=12.0;
         scale_x+=0.01f;scale_y=scale_x;
         if(color_alpha<=10) RETIRE();color_alpha-=10;
         if(position_x>1380.0f || position_x<-100.0 || position_y>1060.0f || position_y<-100.0) RETIRE();
@@ -1924,8 +1924,8 @@ case MarisaObjectMeteonicShower: {
 
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     if(frame_index==0 && sequence_index<4) {
-        rotation_z=work_float_0+rotation_z;spawn_params[1]+=1.0;
-        set_velocity_polar(spawn_params[0],spawn_params[1]);turn_heading_toward_related(0.0f,0.2f,100.0f);
+        rotation_z=angle_0+rotation_z;spawn_params[SpawnParamSpeed]+=1.0;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);turn_heading_toward_related(0.0f,0.2f,100.0f);
         if(position_x>1380.0f || position_x<-100.0 || position_y>1000.0 || position_y<-100.0) RETIRE();
         if(frame_timer%2==0) {
             float packet[4]={rotation_z,0.0f,static_cast<float>(sequence_index),1.0f};
@@ -1953,8 +1953,8 @@ case MarisaObjectLuminousStrike: {
 
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     if(sequence_index==0) {
-        rotation_z+=work_float_0;work_float_0+=0.1f;
-        spawn_params[1]+=1.0;set_velocity_polar(spawn_params[0],spawn_params[1]);
+        rotation_z+=angle_0;angle_0+=0.1f;
+        spawn_params[SpawnParamSpeed]+=1.0;set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
         if(position_x>1380.0f || position_x<-100.0 || position_y>1060.0f || position_y<-100.0) RETIRE();
         if(sequence_time%10==0) {
             float packet[4]={0.0f,0.0f,1.0f,0.0f};
@@ -1987,9 +1987,9 @@ case MarisaObjectLuminousStrike: {
         }
     }
     if(sequence_index==2) {
-        spawn_params[1]-=0.5;
-        if(spawn_params[1]<0.0f) spawn_params[1]=0.0f;
-        set_velocity_polar(spawn_params[0],spawn_params[1]);rotation_z=work_float_0+rotation_z;
+        spawn_params[SpawnParamSpeed]-=0.5;
+        if(spawn_params[SpawnParamSpeed]<0.0f) spawn_params[SpawnParamSpeed]=0.0f;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);rotation_z=angle_0+rotation_z;
         if(color_alpha<=10) RETIRE();scale_x+=0.005f;scale_y+=0.005f;color_alpha-=10;MOVE();
     }
     if(sequence_index==3) {
@@ -1999,7 +1999,7 @@ case MarisaObjectLuminousStrike: {
     }
     if(sequence_index==4) {
         if(!parent_object) RETIRE();attack_state.hit_stop=parent_object->attack_state.hit_stop;
-        rotation_z-=work_float_0;work_float_0+=0.1f;
+        rotation_z-=angle_0;angle_0+=0.1f;
         if(color_alpha>128) color_alpha-=20;else color_alpha=128;
         position_x=parent_object->position_x;position_y=parent_object->position_y;
         scale_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(20*sequence_time))*0.1f+1.2f);
@@ -2012,14 +2012,14 @@ case MarisaObjectUnlistedSpell210: {
 
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     if(frame_index==0 && sequence_index<4) {
-        if(work_short_0==0) {
-            rotation_z+=12.0;spawn_params[1]-=0.1f;
-            if(spawn_params[1]<=0.0f) {work_short_0=1;spawn_params[1]=0.0f;}
-            spawn_params[0]+=1.0;set_velocity_polar(spawn_params[0],spawn_params[1]);
+        if(flag_0==0) {
+            rotation_z+=12.0;spawn_params[SpawnParamSpeed]-=0.1f;
+            if(spawn_params[SpawnParamSpeed]<=0.0f) {flag_0=1;spawn_params[SpawnParamSpeed]=0.0f;}
+            spawn_params[SpawnParamHeading]+=1.0;set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
         }
-        if(work_short_0==1) {
-            rotation_z+=12.0;spawn_params[1]+=0.5;spawn_params[0]+=1.0;
-            set_velocity_polar(spawn_params[0],spawn_params[1]);
+        if(flag_0==1) {
+            rotation_z+=12.0;spawn_params[SpawnParamSpeed]+=0.5;spawn_params[SpawnParamHeading]+=1.0;
+            set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
         }
         if(position_x>1380.0f || position_x<-100.0 || position_y>1000.0 || position_y<-100.0) RETIRE();
         if(frame_timer>240 || attack_state.collision_result!=0) retire();MOVE();
@@ -2106,7 +2106,7 @@ case MarisaObjectUnlistedSpell212: {
     if(sequence_index==3) {
         if(frame_index==0) {
             if(attack_state.collision_result==th105::CollisionGrazed) {attack_state.collision_result=0;++attack_state.remaining_hits;}
-            if(attack_state.collision_result!=0) {if(++work_short_2>10) {work_short_2=0;attack_state.collision_result=0;}}
+            if(attack_state.collision_result!=0) {if(++count_2>10) {count_2=0;attack_state.collision_result=0;}}
             scale_x=static_cast<float>(0.1f*(sequence_time%2)+1.0);
             scale_y=static_cast<float>(0.1f*(sequence_time%2)+1.0);
         }
@@ -2121,8 +2121,8 @@ case MarisaObjectUnlistedSpell212: {
         if(color_alpha<5) RETIRE();color_alpha-=5;color_red-=5;color_green-=5;
     }
     if(sequence_index==5) {
-        set_velocity_polar(spawn_params[0],spawn_params[1]);
-        spawn_params[1]-=1.25;if(spawn_params[1]<0.5f) spawn_params[1]=0.5f;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+        spawn_params[SpawnParamSpeed]-=1.25;if(spawn_params[SpawnParamSpeed]<0.5f) spawn_params[SpawnParamSpeed]=0.5f;
         position_x=facing*velocity_x+position_x;position_y+=velocity_y;
         scale_x+=0.01f;scale_y+=0.01f;
         if(color_alpha<10) RETIRE();
@@ -2146,7 +2146,7 @@ case Marisa::ORBITER_OBJECT: {
 
     switch(sequence_index) {
     case 0:case 1:case 2:case 3:case 4:case 5: {
-        if(owner_character->orbit_command==Marisa::ORBIT_IDLE) {work_short_0=0;work_short_1=0;work_short_2=0;}
+        if(owner_character->orbit_command==Marisa::ORBIT_IDLE) {flag_0=0;count_1=0;work_short_2=0;}
 
         if (owner_character->attack_state.health <= 0 ||
             attack_state.opponent->attack_state.health <= 0 ||
@@ -2184,8 +2184,8 @@ case Marisa::ORBITER_OBJECT: {
                                             static_cast<unsigned char>(owner_character->facing), 1,
                                             packet, 3);
         }
-        if(owner_character->orbit_command==Marisa::FIRE_ORBITER_BEAMS && work_short_0==0) {
-            work_short_0=1;if(sequence_index==0) WAVE(4);
+        if(owner_character->orbit_command==Marisa::FIRE_ORBITER_BEAMS && flag_0==0) {
+            flag_0=1;if(sequence_index==0) WAVE(4);
             float packet[3]={0.0f,0.0f,19.0f};
             spawn_parented_related_object(Marisa::ORBITER_OBJECT, position_x, position_y,
                                           static_cast<unsigned char>(owner_character->facing), 1,
@@ -2195,12 +2195,12 @@ case Marisa::ORBITER_OBJECT: {
                                           static_cast<unsigned char>(owner_character->facing), 1,
                                           packet, 3);
         }
-        spawn_params[1]+=5.0;if(spawn_params[1]>120.0) spawn_params[1]=120.0f;
-        double cosine=lookup_orientation_cosine_quantized_abs(-spawn_params[0]-owner_character->orbit_angle);
-        position_x=static_cast<float>(cosine*spawn_params[1]*facing+owner_character->position_x);
+        spawn_params[SpawnParamSpeed]+=5.0;if(spawn_params[SpawnParamSpeed]>120.0) spawn_params[SpawnParamSpeed]=120.0f;
+        double cosine=lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]-owner_character->orbit_angle);
+        position_x=static_cast<float>(cosine*spawn_params[SpawnParamSpeed]*facing+owner_character->position_x);
         position_y = static_cast<float>(
-            lookup_orientation_sine_quantized_abs(-spawn_params[0] - owner_character->orbit_angle) *
-                spawn_params[1] +
+            lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading] - owner_character->orbit_angle) *
+                spawn_params[SpawnParamSpeed] +
             (owner_character->position_y + 100.0));
         break;
     }
@@ -2220,7 +2220,7 @@ case Marisa::ORBITER_OBJECT: {
                                             packet, 3);
             RETIRE();
         }
-        spawn_params[1]+=0.1f;set_velocity_polar(spawn_params[0],spawn_params[1]);MOVE();
+        spawn_params[SpawnParamSpeed]+=0.1f;set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);MOVE();
         if(position_x>1380.0f || position_x<-100.0 || position_y>1060.0f || position_y<-100.0) RETIRE();break;
     }
     case 6:case 9:
@@ -2233,12 +2233,12 @@ case Marisa::ORBITER_OBJECT: {
                 lookup_orientation_sine_quantized_abs(-parent_object->spawn_params[0] -
                                                       owner_character->orbit_angle) *
                 (-4.0));
-        } else {work_short_0=1;attack_state.remaining_hits=0;}
-        if(work_short_0==0) {
-            if(owner_character->orbit_attack_ticks<=0) {work_short_0=1;attack_state.remaining_hits=0;return;}
+        } else {flag_0=1;attack_state.remaining_hits=0;}
+        if(flag_0==0) {
+            if(owner_character->orbit_attack_ticks<=0) {flag_0=1;attack_state.remaining_hits=0;return;}
             scale_y+=0.1f;if(scale_y>1.0f) scale_y=1.0f;count_projectile_graze(0);
-            if (attack_state.collision_result != 0 && ++work_short_1 >= 5) {
-                work_short_1 = 0;
+            if (attack_state.collision_result != 0 && ++count_1 >= 5) {
+                count_1 = 0;
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
             }
@@ -2248,15 +2248,15 @@ case Marisa::ORBITER_OBJECT: {
         }
         break;
     case 21:
-        if(parent_object) {position_x=parent_object->position_x;position_y=parent_object->position_y;} else work_short_0=1;
-        if(work_short_0==0) {
+        if(parent_object) {position_x=parent_object->position_x;position_y=parent_object->position_y;} else flag_0=1;
+        if(flag_0==0) {
             scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(
                                              static_cast<double>(sequence_time) * 3.0)) *
                                              0.2f +
                                          1.0);
             scale_y=scale_x;
             if(color_alpha<=245) color_alpha+=10;else color_alpha=255;
-            if(owner_character->orbit_attack_ticks<=0) {work_short_0=1;attack_state.remaining_hits=0;return;}
+            if(owner_character->orbit_attack_ticks<=0) {flag_0=1;attack_state.remaining_hits=0;return;}
         } else {
             scale_y*=0.98f;if(color_alpha>10) {color_alpha-=10;color_red-=10;color_green-=10;} else RETIRE();
         }
@@ -2275,8 +2275,8 @@ case MarisaObjectFruitfulMasterSpark: {
             if(owner_character->current_action!=MarisaSpellFruitfulMasterSpark) {work_short_0=2;return;}
             if(owner_character->sequence_index>=5) {work_short_0=2;return;}
             count_projectile_graze(0);count_recoverable_clash(0);
-            if (attack_state.collision_result != 0 && ++work_short_1 >= 5) {
-                work_short_1 = 0;
+            if (attack_state.collision_result != 0 && ++count_1 >= 5) {
+                count_1 = 0;
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
             }
@@ -2306,24 +2306,24 @@ case MarisaObjectFruitfulMasterSpark: {
     }
     case 9: {
         if(work_short_0==0) {
-            work_float_0+=spawn_params[1];spawn_params[1]*=0.95f;
+            work_float_0+=spawn_params[SpawnParamSpeed];spawn_params[SpawnParamSpeed]*=0.95f;
             scale_x+=spawn_params[3];scale_y=scale_x;spawn_params[3]*=0.8f;
             if (owner_character->current_action == MarisaSpellFruitfulMasterSpark && owner_character->sequence_index == 4) {
                 spawn_params[3] = 0.75f;
-                spawn_params[1] = 7.0f;
+                spawn_params[SpawnParamSpeed] = 7.0f;
                 work_short_0 = 1;
             }
             if(owner_character->current_action!=MarisaSpellFruitfulMasterSpark) {work_short_0=2;return;}
         }
         if(work_short_0==1) {
-            work_float_0+=spawn_params[1];spawn_params[1]*=0.9f;
+            work_float_0+=spawn_params[SpawnParamSpeed];spawn_params[SpawnParamSpeed]*=0.9f;
             scale_x=spawn_params[3]+scale_x;scale_y=scale_x;spawn_params[3]=0.95f*spawn_params[3];
             if(color_alpha>5) color_alpha-=5; else RETIRE();
         }
         if(!parent_object) {work_short_0=2;return;}
-        double cosine=lookup_orientation_cosine_quantized_abs(-spawn_params[0]);
+        double cosine=lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]);
         position_x=static_cast<float>(cosine*work_float_0*facing+parent_object->position_x);
-        double sine=lookup_orientation_sine_quantized_abs(-spawn_params[0]);
+        double sine=lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]);
         position_y=static_cast<float>(sine*work_float_0+parent_object->position_y);
         if(work_short_0==2) {if(color_alpha>10) color_alpha-=10; else RETIRE();}break;
     }
@@ -2338,7 +2338,7 @@ case MarisaObjectFruitfulMasterSpark: {
             if(owner_character->current_action!=MarisaSpellFruitfulMasterSpark) {work_short_0=2;return;}
             if(owner_character->sequence_index==4) {
                 float packet[3];packet[0]=rotation_z;select_sequence(5);packet[2]=6.0f;
-                scale_x=4.0f;scale_y=2.0f;work_short_0=0;work_short_1=0;packet[1]=0.0f;
+                scale_x=4.0f;scale_y=2.0f;work_short_0=0;count_1=0;packet[1]=0.0f;
                 spawn_unparented_related_object(MarisaObjectFruitfulMasterSpark, position_x, position_y,
                                                 static_cast<unsigned char>(facing), 1,
                                                 packet, 3);
@@ -2348,8 +2348,8 @@ case MarisaObjectFruitfulMasterSpark: {
                 return;
             }
             count_projectile_graze(0);count_recoverable_clash(0);
-            if (attack_state.collision_result != 0 && ++work_short_1 >= 5) {
-                work_short_1 = 0;
+            if (attack_state.collision_result != 0 && ++count_1 >= 5) {
+                count_1 = 0;
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
             }
@@ -2381,7 +2381,7 @@ case MarisaObjectFruitfulMasterSpark: {
         break;
     }
     case 12:
-        set_velocity_polar(spawn_params[0],spawn_params[1]);spawn_params[1]*=0.95f;scale_x*=0.98f;scale_y=scale_x;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);spawn_params[SpawnParamSpeed]*=0.95f;scale_x*=0.98f;scale_y=scale_x;
         if(sequence_time>=10) {if(color_alpha<10) RETIRE();color_alpha-=10;}MOVE();break;
     }
     FINISH();
@@ -2393,7 +2393,7 @@ case MarisaStoryObjectPolarisUnique: {
     case 0:case 1:case 2:case 3: {
         if(owner_character->attack_state.health<=0) RETIRE();
         if(sequence_time%5==0) {
-            float packet[3];packet[0]=static_cast<float>(static_cast<double>(RANDOM_FLOAT(60))+(spawn_params[0]+150.0));
+            float packet[3];packet[0]=static_cast<float>(static_cast<double>(RANDOM_FLOAT(60))+(spawn_params[SpawnParamHeading]+150.0));
             packet[1]=static_cast<float>(RANDOM_FLOAT(9)+6.0);packet[2]=static_cast<float>(sequence_index+14.0);
             spawn_parented_related_object(MarisaStoryObjectPolarisUnique, position_x, position_y,
                                           static_cast<unsigned char>(facing), 1,
@@ -2405,7 +2405,7 @@ case MarisaStoryObjectPolarisUnique: {
                                           static_cast<unsigned char>(facing), 1,
                                           packet, 3);
         }
-        rotation_z=work_float_2+rotation_z;count_projectile_graze(0);
+        rotation_z=angle_2+rotation_z;count_projectile_graze(0);
         double verticalSquared=square_float_value(position_y-work_float_1);
         if(square_float_value(position_x-work_float_0)+verticalSquared<=10000.0 || attack_state.collision_result!=0) {
             WAVE(3);float packet[3]={0.0f,0.0f,12.0f};
@@ -2444,8 +2444,8 @@ case MarisaStoryObjectPolarisUnique: {
             }
             RETIRE();
         }
-        spawn_params[1]-=0.5;if(spawn_params[1]<6.0f) spawn_params[1]=6.0f;
-        set_velocity_polar(spawn_params[0],spawn_params[1]);
+        spawn_params[SpawnParamSpeed]-=0.5;if(spawn_params[SpawnParamSpeed]<6.0f) spawn_params[SpawnParamSpeed]=6.0f;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
         if(position_x>1380.0f || position_x<-100.0 || position_y>1060.0f || position_y<-100.0) RETIRE();MOVE();break;
     }
     case 4:case 5:case 6:case 7:
@@ -2461,7 +2461,7 @@ case MarisaStoryObjectPolarisUnique: {
             if(scale_x>1.0f) {scale_x=1.0f;scale_y=1.0f;work_short_0=1;attack_state.remaining_hits=1;return;}
         }
         if(work_short_0==1) {
-            count_projectile_graze(0);count_recoverable_clash(0);if(--work_short_1<=0) attack_state.remaining_hits=0;
+            count_projectile_graze(0);count_recoverable_clash(0);if(--count_1<=0) attack_state.remaining_hits=0;
             if(attack_state.remaining_hits<=0) {work_short_0=2;return;}
         }
         if(work_short_0==2) {
@@ -2471,7 +2471,7 @@ case MarisaStoryObjectPolarisUnique: {
     case 13:
         scale_x+=0.2f;scale_y=scale_x;if(color_alpha>10) color_alpha-=10; else RETIRE();break;
     case 14:case 15:case 16:case 17:
-        if(color_alpha<=10) RETIRE();color_alpha-=10;set_velocity_polar(spawn_params[0],spawn_params[1]);MOVE();break;
+        if(color_alpha<=10) RETIRE();color_alpha-=10;set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);MOVE();break;
     case 18:
         if(owner_character->attack_state.health<=0 || attack_state.remaining_hits<=0) {
             float packet[3] = {0.0f, 0.0f, 4.0f};
@@ -2486,7 +2486,7 @@ case MarisaStoryObjectPolarisUnique: {
                                           static_cast<unsigned char>(facing), 1,
                                           packet, 3);
         }
-        rotation_z+=2.0;set_velocity_polar(spawn_params[0],spawn_params[1]);
+        rotation_z+=2.0;set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
         if(position_x>1380.0f || position_x<-100.0 || position_y>1060.0f || position_y<-100.0) RETIRE();MOVE();break;
     }
     FINISH();
@@ -2509,7 +2509,7 @@ case MarisaStoryObjectOrrerysUniverse: {
             RETIRE();
         }
         if(owner_character->current_action==MarisaOrrerysUniversePattern) {
-            if(owner_character->sequence_index>=2 && owner_character->sequence_index<=4) work_short_0=0;
+            if(owner_character->sequence_index>=2 && owner_character->sequence_index<=4) count_0=0;
 
             if(owner_character->sequence_index==5 && owner_character->work_short_4==1 && owner_character->work_short_3==sequence_index+1) {
                 owner_character->work_short_3=0;WAVE(0);
@@ -2535,8 +2535,8 @@ case MarisaStoryObjectOrrerysUniverse: {
             }
 
             if(owner_character->sequence_index==6 && owner_character->work_short_4==1 && sequence_time%5==0) {
-                ++work_short_0;WAVE(0);
-                float packet[3]={spawn_params[0]+owner_character->work_float_0,4.0f,static_cast<float>((work_short_0%4)+11.0)};
+                ++count_0;WAVE(0);
+                float packet[3]={spawn_params[SpawnParamHeading]+owner_character->work_float_0,4.0f,static_cast<float>((count_0%4)+11.0)};
                 spawn_parented_related_object(MarisaStoryObjectOrrerysUniverse, position_x, position_y,
                                               static_cast<unsigned char>(facing), 1,
                                               packet, 3);
@@ -2546,9 +2546,9 @@ case MarisaStoryObjectOrrerysUniverse: {
                                                 packet, 3);
             }
 
-            if(owner_character->sequence_index==7 && owner_character->work_short_4==1 && work_short_0==0) {
-                work_short_0=1;if(sequence_index==0) WAVE(10);
-                float packet[3]={spawn_params[0]+owner_character->work_float_0,0.0f,19.0f};
+            if(owner_character->sequence_index==7 && owner_character->work_short_4==1 && count_0==0) {
+                count_0=1;if(sequence_index==0) WAVE(10);
+                float packet[3]={spawn_params[SpawnParamHeading]+owner_character->work_float_0,0.0f,19.0f};
                 spawn_parented_related_object(MarisaStoryObjectOrrerysUniverse, position_x, position_y,
                                               static_cast<unsigned char>(facing), 1,
                                               packet, 3);
@@ -2559,11 +2559,11 @@ case MarisaStoryObjectOrrerysUniverse: {
             }
         }
         position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(
-                                            -spawn_params[0] - owner_character->work_float_0) *
+                                            -spawn_params[SpawnParamHeading] - owner_character->work_float_0) *
                                             owner_character->work_float_1 * facing +
                                         owner_character->position_x);
         position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(
-                                            -spawn_params[0] - owner_character->work_float_0) *
+                                            -spawn_params[SpawnParamHeading] - owner_character->work_float_0) *
                                             owner_character->work_float_1 +
                                         (owner_character->position_y + 100.0));
         break;
@@ -2577,7 +2577,7 @@ case MarisaStoryObjectOrrerysUniverse: {
     case 8: {
         count_projectile_graze(5);
         if(owner_character->attack_state.health>0 && attack_state.remaining_hits>0) {
-            spawn_params[1]+=0.1f;set_velocity_polar(spawn_params[0],spawn_params[1]);MOVE();
+            spawn_params[SpawnParamSpeed]+=0.1f;set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);MOVE();
             if(position_x>1380.0f || position_x<-100.0 || position_y>1060.0f || position_y<-100.0) RETIRE();break;
         }
         float packet[3] = {0.0f, 0.0f, 9.0f};
@@ -2591,7 +2591,7 @@ case MarisaStoryObjectOrrerysUniverse: {
         RETIRE();
     }
     case 11:case 12:case 13:case 14:
-        rotation_z=work_float_0+rotation_z;count_projectile_graze(1);
+        rotation_z=angle_0+rotation_z;count_projectile_graze(1);
         if(owner_character->attack_state.health<=0 || attack_state.remaining_hits<=0) {
             float packet[3];packet[0]=rotation_z;packet[1]=0.0f;packet[2]=static_cast<float>(sequence_index+4.0);
             spawn_unparented_related_object(MarisaStoryObjectOrrerysUniverse, position_x, position_y,
@@ -2599,7 +2599,7 @@ case MarisaStoryObjectOrrerysUniverse: {
                                             packet, 3);
             RETIRE();
         }
-        set_velocity_polar(spawn_params[0],spawn_params[1]);MOVE();
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);MOVE();
         if(position_x>1380.0f || position_x<-100.0 || position_y>1060.0f || position_y<-100.0) RETIRE();break;
     case 15:case 16:case 17:case 18:
         scale_x+=0.2f;scale_y=scale_x;if(color_alpha>15) color_alpha-=15; else RETIRE();break;
@@ -2617,13 +2617,13 @@ case MarisaStoryObjectOrrerysUniverse: {
                     50.0 +
                 parent_object->position_y);
             rotation_z=parent_object->spawn_params[0]+owner_character->work_float_0;
-        }else {work_short_0=1;attack_state.remaining_hits=0;}
-        if(work_short_0==0) {
+        }else {count_0=1;attack_state.remaining_hits=0;}
+        if(count_0==0) {
 
-            if(owner_character->attack_state.health<=0) {work_short_0=1;attack_state.remaining_hits=0;return;}
+            if(owner_character->attack_state.health<=0) {count_0=1;attack_state.remaining_hits=0;return;}
             if (owner_character->work_short_4 == 0 || owner_character->current_action != MarisaOrrerysUniversePattern ||
                 owner_character->sequence_index != 7) {
-                work_short_0 = 1;
+                count_0 = 1;
                 attack_state.remaining_hits = 0;
                 return;
             }
@@ -2631,8 +2631,8 @@ case MarisaStoryObjectOrrerysUniverse: {
                 if(sequence_time==60) attack_state.remaining_hits=1;
             } else {
                 scale_y+=0.1f;if(scale_y>1.0f) scale_y=1.0f;count_projectile_graze(0);
-                if (attack_state.collision_result != 0 && ++work_short_1 >= 5) {
-                    work_short_1 = 0;
+                if (attack_state.collision_result != 0 && ++count_1 >= 5) {
+                    count_1 = 0;
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                 }
@@ -2643,8 +2643,8 @@ case MarisaStoryObjectOrrerysUniverse: {
         break;
     }
     case 21:
-        if(parent_object) {position_x=parent_object->position_x;position_y=parent_object->position_y;}else work_short_0=1;
-        if(work_short_0==0) {
+        if(parent_object) {position_x=parent_object->position_x;position_y=parent_object->position_y;}else count_0=1;
+        if(count_0==0) {
             scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(
                                              static_cast<double>(sequence_time) * 3.0)) *
                                              0.2f +
@@ -2654,7 +2654,7 @@ case MarisaStoryObjectOrrerysUniverse: {
 
             if (owner_character->attack_state.health <= 0 || owner_character->work_short_4 == 0 ||
                 owner_character->current_action != MarisaOrrerysUniversePattern || owner_character->sequence_index != 7) {
-                work_short_0 = 1;
+                count_0 = 1;
                 return;
             }
         } else {
@@ -2677,8 +2677,8 @@ case MarisaStoryObjectFruitfulMasterSpark: {
                 owner_character->sequence_index >= 2)
                 work_short_0 = 2;
             count_projectile_graze(0);count_recoverable_clash(0);
-            if (attack_state.collision_result != 0 && ++work_short_1 >= 5) {
-                work_short_1 = 0;
+            if (attack_state.collision_result != 0 && ++count_1 >= 5) {
+                count_1 = 0;
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
             }
@@ -2698,7 +2698,7 @@ case MarisaStoryObjectFruitfulMasterSpark: {
                                             packet, 3);
         }
         if(g_battle_difficulty==DifficultyLunatic && sequence_time%3==0) {
-            double center=spawn_params[0]+180.0+60.0;float packet[4];
+            double center=spawn_params[SpawnParamHeading]+180.0+60.0;float packet[4];
             packet[0]=static_cast<float>(center-static_cast<double>(RANDOM_FLOAT(120)));packet[1]=static_cast<float>(RANDOM_FLOAT(13)+12.0);packet[2]=RANDOM_FLOAT(4);
             packet[3]=static_cast<float>(RANDOM_FLOAT(60)*static_cast<double>(0.1f)-3.0);
             spawn_unparented_related_object(MarisaStoryObjectFruitfulMasterSparkChild, position_x, position_y,
@@ -2706,7 +2706,7 @@ case MarisaStoryObjectFruitfulMasterSpark: {
                                             packet, 4);
         }
         if(g_battle_difficulty==DifficultyHard && sequence_time%5==0) {
-            double center=spawn_params[0]+180.0+40.0;float packet[4];
+            double center=spawn_params[SpawnParamHeading]+180.0+40.0;float packet[4];
             packet[0]=static_cast<float>(center-static_cast<double>(RANDOM_FLOAT(80)));packet[1]=static_cast<float>(RANDOM_FLOAT(13)+12.0);packet[2]=RANDOM_FLOAT(4);
             packet[3]=static_cast<float>(RANDOM_FLOAT(60)*static_cast<double>(0.1f)-3.0);
             spawn_unparented_related_object(MarisaStoryObjectFruitfulMasterSparkChild, position_x, position_y,
@@ -2727,26 +2727,26 @@ case MarisaStoryObjectFruitfulMasterSpark: {
     }
     case 9: {
         if(work_short_0==0) {
-            work_float_0+=spawn_params[1];spawn_params[1]*=0.95f;
+            work_float_0+=spawn_params[SpawnParamSpeed];spawn_params[SpawnParamSpeed]*=0.95f;
             scale_x+=spawn_params[3];scale_y=scale_x;spawn_params[3]*=0.8f;
             short action=owner_character->current_action;
             if ((action == MarisaFruitfulMasterSparkFollowUpA ||
                  action == MarisaFruitfulMasterSparkFollowUpB) &&
                 owner_character->sequence_index == 1) {
                 spawn_params[3] = 0.75f;
-                spawn_params[1] = 7.0f;
+                spawn_params[SpawnParamSpeed] = 7.0f;
                 work_short_0 = 1;
             }
         }
         if(work_short_0==1) {
-            work_float_0+=spawn_params[1];spawn_params[1]*=0.9f;
+            work_float_0+=spawn_params[SpawnParamSpeed];spawn_params[SpawnParamSpeed]*=0.9f;
             scale_x=spawn_params[3]+scale_x;scale_y=scale_x;spawn_params[3]=0.95f*spawn_params[3];
             if(color_alpha>5) color_alpha-=5; else RETIRE();
         }
         if(parent_object) {
-            double cosine=lookup_orientation_cosine_quantized_abs(-spawn_params[0]);
+            double cosine=lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]);
             position_x=static_cast<float>(cosine*work_float_0*facing+parent_object->position_x);
-            double sine=lookup_orientation_sine_quantized_abs(-spawn_params[0]);
+            double sine=lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]);
             position_y=static_cast<float>(sine*work_float_0+parent_object->position_y);
         }
         if(work_short_0==2) {if(color_alpha>10) color_alpha-=10; else RETIRE();}break;
@@ -2774,7 +2774,7 @@ case MarisaStoryObjectFruitfulMasterSpark: {
                 case DifficultyNormal:select_sequence(3);packet[2]=2.0f;scale_x=10.0f;scale_y=1.0f;break;
                 case DifficultyEasy:select_sequence(1);packet[2]=2.0f;scale_x=10.0f;scale_y=1.0f;break;
                 }
-                work_short_0=0;work_short_1=0;packet[1]=0.0f;
+                work_short_0=0;count_1=0;packet[1]=0.0f;
                 spawn_unparented_related_object(MarisaStoryObjectFruitfulMasterSpark, position_x, position_y,
                                                 static_cast<unsigned char>(facing), 1,
                                                 packet, 3);
@@ -2784,8 +2784,8 @@ case MarisaStoryObjectFruitfulMasterSpark: {
                 return;
             }
             count_projectile_graze(0);count_recoverable_clash(0);
-            if (attack_state.collision_result != 0 && ++work_short_1 >= 5) {
-                work_short_1 = 0;
+            if (attack_state.collision_result != 0 && ++count_1 >= 5) {
+                count_1 = 0;
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
             }
@@ -2833,7 +2833,7 @@ case MarisaStoryObjectFruitfulMasterSpark: {
         break;
     }
     case 12:
-        set_velocity_polar(spawn_params[0],spawn_params[1]);spawn_params[1]*=0.95f;scale_x*=0.98f;scale_y=scale_x;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);spawn_params[SpawnParamSpeed]*=0.95f;scale_x*=0.98f;scale_y=scale_x;
         if(sequence_time>=10) {if(color_alpha<10) RETIRE();color_alpha-=10;}MOVE();break;
     }
     FINISH();

@@ -18,7 +18,7 @@ unsigned char Remilia::handle_character_event(int event_code)
     switch (event_code) {
     case StoryCommandOpeningCameraStart:
         work_short_0 = 640;
-        work_short_1 = 0;
+        count_1 = 0;
         g_battle_camera.force_center_x(1, 640.0f);
         force_camera_center_y(1, static_cast<float>(work_short_0));
         g_battle_camera.force_scale(1, 1.0f);
@@ -31,9 +31,9 @@ unsigned char Remilia::handle_character_event(int event_code)
         g_battle_camera.force_scale(1, 1.0f);
         work_short_0 -= 5;
         if (work_short_0 <= 0) {
-            ++work_short_1;
+            ++count_1;
             work_short_0 = 0;
-            if (work_short_1 >= 60)
+            if (count_1 >= 60)
                 return false;
         }
         return true;

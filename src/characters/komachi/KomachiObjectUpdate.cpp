@@ -13,7 +13,7 @@ namespace th105 {
 #define AS_DOUBLE(x) static_cast<double>(x)
 #define RANDOM_FLOAT(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
 #define RND_OFFSET(n, k) static_cast<float>(static_cast<unsigned>(selector_random_roll(n) - (k)))
-#define MOVE() set_velocity_polar(spawn_params[0], spawn_params[1])
+#define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed])
 #define STEP() { position_x += facing * velocity_x; position_y = velocity_y + position_y; }
 #define RETIRE() { --active; return; }
 #define FRAME_EXIT() { if (advance_frame_and_dispatch()) --active; return; }
@@ -148,8 +148,8 @@ void KomachiObject::update_action() {
             const double next_rotation = rotation_z + 2.0;
             rotation_z = static_cast<float>(next_rotation);
             if (frame_index == 0) {
-                const double next_speed = spawn_params[1] + AS_DOUBLE(0.05f);
-                spawn_params[1] = static_cast<float>(next_speed);
+                const double next_speed = spawn_params[SpawnParamSpeed] + AS_DOUBLE(0.05f);
+                spawn_params[SpawnParamSpeed] = static_cast<float>(next_speed);
                 MOVE();
                 if (attack_state.collision_result != 0) {
                     owner_character->dispatch_character_wave_handle(3);
@@ -197,8 +197,8 @@ void KomachiObject::update_action() {
             count_projectile_graze(0);
             count_recoverable_clash(3);
             if (frame_index == 0) {
-                spawn_params[1] -= AS_DOUBLE(0.1f);
-                if (spawn_params[1] < 10.0f) spawn_params[1] = 10.0f;
+                spawn_params[SpawnParamSpeed] -= AS_DOUBLE(0.1f);
+                if (spawn_params[SpawnParamSpeed] < 10.0f) spawn_params[SpawnParamSpeed] = 10.0f;
                 if (attack_state.collision_result != 0) {
                     next_sequence_frame();
                     return;
@@ -211,8 +211,8 @@ void KomachiObject::update_action() {
                 }
             }
             if (frame_index == 1) {
-                spawn_params[1] -= 0.75;
-                if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
+                spawn_params[SpawnParamSpeed] -= 0.75;
+                if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
                 SCALE(scale_x + AS_DOUBLE(0.1f));
                 FADE_GT(15);
             }
@@ -295,16 +295,16 @@ void KomachiObject::update_action() {
                 BURST(KomachiObjectMayowazuIkitaHitodama, 150, 15.0, 3);
                 RETIRE();
             }
-            spawn_params[1] = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 6)) * 3.0 + 5.0;
+            spawn_params[SpawnParamSpeed] = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 6)) * 3.0 + 5.0;
             MOVE();
             break;
         case 2:
-            spawn_params[1] *= AS_DOUBLE(0.995f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.995f);
             MOVE();
             FADE_GE(10);
             break;
         case 3:
-            spawn_params[1] *= AS_DOUBLE(0.9f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.9f);
             MOVE();
             if (sequence_time >= work_short_0) {
                 SCALE(scale_x * AS_DOUBLE(0.98f));
@@ -320,7 +320,7 @@ void KomachiObject::update_action() {
                 BURST(KomachiObjectMayowazuIkitaHitodama, 150, 15.0, 3);
                 RETIRE();
             }
-            spawn_params[1] = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 6)) * 3.0 + 5.0;
+            spawn_params[SpawnParamSpeed] = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 6)) * 3.0 + 5.0;
             MOVE();
             work_float_0 *= AS_DOUBLE(0.98f);
             velocity_x *= work_float_0;
@@ -334,7 +334,7 @@ void KomachiObject::update_action() {
                 BURST(KomachiObjectMayowazuIkitaHitodama, 150, 15.0, 3);
                 RETIRE();
             }
-            spawn_params[1] = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 6)) * 3.0 + 5.0;
+            spawn_params[SpawnParamSpeed] = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 6)) * 3.0 + 5.0;
             MOVE();
             work_float_0 *= AS_DOUBLE(0.98f);
             velocity_x *= work_float_0;
@@ -376,7 +376,7 @@ void KomachiObject::update_action() {
             MOVE();
             break;
         case 1:
-            spawn_params[1] *= AS_DOUBLE(0.9f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.9f);
             MOVE();
             if (sequence_time >= work_short_0) {
                 SCALE(scale_x * AS_DOUBLE(0.98f));
@@ -396,7 +396,7 @@ void KomachiObject::update_action() {
             break;
         case 3:
             if (color_alpha >= 6) {
-                velocity_y += work_float_0;
+                velocity_y += velocity_0;
                 color_alpha -= 6;
             } else {
                 RETIRE();
@@ -443,14 +443,14 @@ void KomachiObject::update_action() {
             SCALE(scale_x + AS_DOUBLE(0.015f));
             rotation_z -= 34.0;
             FADE_GE(10);
-            spawn_params[1] *= AS_DOUBLE(0.85f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.85f);
             MOVE();
             STEP();
             break;
         case 2:
             MOVE();
-            spawn_params[1] -= 0.5;
-            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
+            spawn_params[SpawnParamSpeed] -= 0.5;
+            if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
             position_x += facing * velocity_x;
             position_y += velocity_y * 0.25;
             rotation_z += work_float_1;
@@ -484,11 +484,11 @@ void KomachiObject::update_action() {
                     work_short_0 = 2;
                     return;
                 }
-                if (spawn_params[1] == 0.0) {
+                if (spawn_params[SpawnParamSpeed] == 0.0) {
                     position_x = owner_character->position_x;
                     position_y = owner_character->position_y + 100.0;
                 }
-                if (spawn_params[1] == 1.0) {
+                if (spawn_params[SpawnParamSpeed] == 1.0) {
                     position_x = attack_state.opponent->position_x;
                     position_y = attack_state.opponent->position_y + 100.0;
                 }
@@ -513,7 +513,7 @@ void KomachiObject::update_action() {
             break;
         case 3:
             MOVE();
-            spawn_params[1] *= AS_DOUBLE(0.9f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.9f);
             SCALE(scale_x * AS_DOUBLE(0.99f));
             FADE_GT(10);
             STEP();
@@ -594,13 +594,13 @@ void KomachiObject::update_action() {
             work_float_0 += 2.0;
             work_float_0 += (spawn_params[0] - scale_x) * 10.0;
             set_sprite_uv_size(0, work_float_0);
-            if (work_short_0 == 0 &&
+            if (flag_0 == 0 &&
                 (sequence_time >= (owner_character->skill_levels[6] + 6) * 30 ||
                  (owner_character->sequence_index == 0 && owner_character->frame_index == 0 &&
                   (owner_character->current_action == KomachiSkillMugenNoMichi ||
                    owner_character->current_action == KomachiSkillMugenNoMichi + SkillStrong))))
-                work_short_0 = 1;
-            if (work_short_0 == 1) {
+                flag_0 = 1;
+            if (flag_0 == 1) {
                 FADE_GE(5);
                 scale_x *= AS_DOUBLE(0.98f);
             } else if (fabsf(position_x - attack_state.opponent->position_x) <= scale_x * 50.0) {
@@ -611,13 +611,13 @@ void KomachiObject::update_action() {
             work_float_0 += 8.0;
             work_float_0 += (spawn_params[0] - scale_x) * 30.0;
             set_sprite_uv_size(0, work_float_0);
-            if (work_short_0 == 0 &&
+            if (flag_0 == 0 &&
                 (sequence_time >= (owner_character->skill_levels[6] + 6) * 30 ||
                  (owner_character->sequence_index == 0 && owner_character->frame_index == 0 &&
                   (owner_character->current_action == KomachiSkillMugenNoMichi ||
                    owner_character->current_action == KomachiSkillMugenNoMichi + SkillStrong))))
-                work_short_0 = 1;
-            if (work_short_0 == 1) {
+                flag_0 = 1;
+            if (flag_0 == 1) {
                 FADE_GE(5);
                 scale_x *= AS_DOUBLE(0.98f);
             }
@@ -631,24 +631,24 @@ void KomachiObject::update_action() {
     }
     case KomachiObjectTrialWelcome:
         if (sequence_index == 0) {
-            if (lookup_orientation_sine_quantized_abs(spawn_params[0]) > 0.0) draw_layer = -1;
+            if (lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) > 0.0) draw_layer = -1;
             else draw_layer = 1;
-            spawn_params[0] += work_float_0;
+            spawn_params[SpawnParamHeading] += work_float_0;
             spawn_params[1] *= AS_DOUBLE(0.95f);
             work_float_1 += work_float_2;
             work_float_2 += AS_DOUBLE(0.1f);
-            position_x = lookup_orientation_cosine_quantized_abs(spawn_params[0]) *
+            position_x = lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) *
                              (spawn_params[1] + 50.0) * facing +
                          owner_character->position_x;
             position_y = (spawn_params[1] + 50.0) *
-                             lookup_orientation_sine_quantized_abs(spawn_params[0]) * 0.25 +
+                             lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) * 0.25 +
                          owner_character->position_y + work_float_1;
-            if (work_short_0 == 0) {
+            if (flag_0 == 0) {
                 if (color_alpha <= 245) {
                     color_alpha += 10;
                 } else {
                     color_alpha = 255;
-                    work_short_0 = 1;
+                    flag_0 = 1;
                 }
             } else {
                 FADE_GE(7);
@@ -850,16 +850,16 @@ void KomachiObject::update_action() {
         case 0:
             if (owner_character->current_action != KomachiSpellFushakuShinmyou) RETIRE();
             if (work_short_0 == 0) {
-                spawn_params[0] += 2.0;
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) *
-                                 spawn_params[1] * facing +
+                spawn_params[SpawnParamHeading] += 2.0;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                                 spawn_params[SpawnParamSpeed] * facing +
                              owner_character->position_x;
                 position_y =
-                    (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] +
+                    (lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] +
                      owner_character->position_y) *
                         AS_DOUBLE(0.2f) +
                     100.0 + work_float_0;
-                if (lookup_orientation_sine_quantized_abs(spawn_params[0]) >= 0.0) draw_layer = -1;
+                if (lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
                 {
                     float *params = spawn_params;
@@ -876,42 +876,42 @@ void KomachiObject::update_action() {
                 }
             }
             if (work_short_0 == 1) {
-                spawn_params[0] += 2.0;
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) *
-                                 spawn_params[1] * facing +
+                spawn_params[SpawnParamHeading] += 2.0;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                                 spawn_params[SpawnParamSpeed] * facing +
                              owner_character->position_x;
                 position_y =
-                    (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] +
+                    (lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] +
                      owner_character->position_y) *
                         AS_DOUBLE(0.2f) +
                     100.0 + work_float_0;
-                if (lookup_orientation_sine_quantized_abs(spawn_params[0]) >= 0.0) draw_layer = -1;
+                if (lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
-                ++work_short_1;
-                if (work_short_1 >= 45) {
+                ++count_1;
+                if (count_1 >= 45) {
                     work_short_0 = 2;
-                    work_short_1 = 0;
+                    count_1 = 0;
                 }
             }
             if (work_short_0 == 2) {
-                spawn_params[1] -= 10.0;
-                if (spawn_params[1] < 0.0) spawn_params[1] = 0;
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) *
-                                 spawn_params[1] * facing +
+                spawn_params[SpawnParamSpeed] -= 10.0;
+                if (spawn_params[SpawnParamSpeed] < 0.0) spawn_params[SpawnParamSpeed] = 0;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                                 spawn_params[SpawnParamSpeed] * facing +
                              owner_character->position_x;
                 position_y =
-                    (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] +
+                    (lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] +
                      owner_character->position_y) *
                         AS_DOUBLE(0.2f) +
                     100.0 + work_float_0;
                 draw_layer = 1;
-                if (spawn_params[1] == 0.0) work_short_0 = 3;
+                if (spawn_params[SpawnParamSpeed] == 0.0) work_short_0 = 3;
             }
             if (work_short_0 == 3) {
                 float dy = attack_state.opponent->position_y + 100.0 - position_y;
                 float dx = attack_state.opponent->position_x - position_x;
-                spawn_params[0] = -atan2_degrees(dy, dx * AS_DOUBLE(facing));
-                set_velocity_polar(spawn_params[0], 20);
+                spawn_params[SpawnParamHeading] = -atan2_degrees(dy, dx * AS_DOUBLE(facing));
+                set_velocity_polar(spawn_params[SpawnParamHeading], 20);
                 if (square_float_value(dx) + square_float_value(dy) <= 100.0) {
                     position_x = attack_state.opponent->position_x;
                     position_y = attack_state.opponent->position_y + 100.0;
@@ -924,16 +924,16 @@ void KomachiObject::update_action() {
         case 1:
             if (owner_character->current_action != KomachiSpellFushakuShinmyou) RETIRE();
             if (work_short_0 == 0) {
-                spawn_params[0] -= 2.0;
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) *
-                                 spawn_params[1] * facing +
+                spawn_params[SpawnParamHeading] -= 2.0;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                                 spawn_params[SpawnParamSpeed] * facing +
                              attack_state.opponent->position_x;
                 position_y =
-                    (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] +
+                    (lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] +
                      owner_character->position_y) *
                         AS_DOUBLE(0.2f) +
                     100.0 + work_float_0;
-                if (lookup_orientation_sine_quantized_abs(spawn_params[0]) >= 0.0) draw_layer = -1;
+                if (lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
                 {
                     float *params = spawn_params;
@@ -950,43 +950,43 @@ void KomachiObject::update_action() {
                 }
             }
             if (work_short_0 == 1) {
-                spawn_params[0] -= 2.0;
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) *
-                                 spawn_params[1] * facing +
+                spawn_params[SpawnParamHeading] -= 2.0;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                                 spawn_params[SpawnParamSpeed] * facing +
                              attack_state.opponent->position_x;
                 position_y =
-                    (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] +
+                    (lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] +
                      owner_character->position_y) *
                         AS_DOUBLE(0.2f) +
                     100.0 + work_float_0;
-                if (lookup_orientation_sine_quantized_abs(spawn_params[0]) >= 0.0) draw_layer = -1;
+                if (lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
-                ++work_short_1;
-                if (work_short_1 >= 45) {
+                ++count_1;
+                if (count_1 >= 45) {
                     work_short_0 = 2;
-                    work_short_1 = 0;
+                    count_1 = 0;
                 }
             }
             if (work_short_0 == 2) {
-                spawn_params[1] -= 10.0;
-                if (spawn_params[1] < 0.0) spawn_params[1] = 0;
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) *
-                                 spawn_params[1] * facing +
+                spawn_params[SpawnParamSpeed] -= 10.0;
+                if (spawn_params[SpawnParamSpeed] < 0.0) spawn_params[SpawnParamSpeed] = 0;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                                 spawn_params[SpawnParamSpeed] * facing +
                              attack_state.opponent->position_x;
                 position_y =
-                    (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] +
+                    (lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] +
                      owner_character->position_y) *
                         AS_DOUBLE(0.2f) +
                     100.0 + work_float_0;
-                if (lookup_orientation_sine_quantized_abs(spawn_params[0]) >= 0.0) draw_layer = -1;
+                if (lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
-                if (spawn_params[1] == 0.0) work_short_0 = 3;
+                if (spawn_params[SpawnParamSpeed] == 0.0) work_short_0 = 3;
             }
             if (work_short_0 == 3) {
                 float dy = owner_character->position_y + 100.0 - position_y;
                 float dx = owner_character->position_x - position_x;
-                spawn_params[0] = -atan2_degrees(dy, dx * AS_DOUBLE(facing));
-                set_velocity_polar(spawn_params[0], 20);
+                spawn_params[SpawnParamHeading] = -atan2_degrees(dy, dx * AS_DOUBLE(facing));
+                set_velocity_polar(spawn_params[SpawnParamHeading], 20);
                 if (square_float_value(dx) + square_float_value(dy) <= 100.0) {
                     position_x = owner_character->position_x;
                     position_y = owner_character->position_y + 100.0;
@@ -1006,7 +1006,7 @@ void KomachiObject::update_action() {
         case 4:
             SCALE(scale_x * AS_DOUBLE(0.98f));
             MOVE();
-            spawn_params[1] *= AS_DOUBLE(0.95f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
             if (sequence_time >= 30) FADE_GE(15);
             STEP();
             break;
@@ -1075,7 +1075,7 @@ void KomachiObject::update_action() {
             }
             if (sequence_time % 2 == 0) {
                 float pkt[3];
-                pkt[0] = spawn_params[0];
+                pkt[0] = spawn_params[SpawnParamHeading];
                 pkt[1] = 0;
                 pkt[2] = 4;
                 SPAWN(KomachiObjectSenbetsuScythe, 1, pkt);
@@ -1102,7 +1102,7 @@ void KomachiObject::update_action() {
             RETIRE();
         }
         case 1:
-            spawn_params[1] *= AS_DOUBLE(0.95f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
             MOVE();
             if (sequence_time >= work_short_0) {
                 SCALE(scale_x * AS_DOUBLE(0.98f));
@@ -1115,7 +1115,7 @@ void KomachiObject::update_action() {
             EXPANDING_TAIL();
             break;
         case 3:
-            spawn_params[1] *= AS_DOUBLE(0.95f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
             MOVE();
             rotation_z += work_float_1;
             work_float_1 *= AS_DOUBLE(0.95f);
@@ -1170,8 +1170,8 @@ void KomachiObject::update_action() {
             work_float_0 += 2.0;
             work_float_0 += (1.0 - scale_x) * 10.0;
             set_sprite_uv_size(0, work_float_0);
-            if (sequence_time >= 480 || attack_state.opponent->attack_state.health <= 0) work_short_0 = 1;
-            if (work_short_0 == 0) {
+            if (sequence_time >= 480 || attack_state.opponent->attack_state.health <= 0) flag_0 = 1;
+            if (flag_0 == 0) {
                 if (fabsf(position_x - attack_state.opponent->position_x) <= 100.0) attack_state.opponent->horizontal_movement_scale = 0.1f;
             } else {
                 FADE_GE(5);
@@ -1220,10 +1220,10 @@ void KomachiObject::update_action() {
                 position_x = static_cast<float>(position_x + facing_value * velocity_x);
                 position_y = velocity_y + position_y;
             }
-            if (owner_character->current_action == KomachiAwakenedJibakureiPatternB && owner_character->work_short_0 == 1) work_short_0 = 1;
-            if (work_short_0 == 1) {
-                ++work_short_1;
-                if (work_short_1 >= spawn_params[1] * 2.0f) {
+            if (owner_character->current_action == KomachiAwakenedJibakureiPatternB && owner_character->work_short_0 == 1) flag_0 = 1;
+            if (flag_0 == 1) {
+                ++count_1;
+                if (count_1 >= spawn_params[SpawnParamSpeed] * 2.0f) {
                     attack_state.remaining_hits = 1;
                     select_sequence(2);
                     float pkt[3];
@@ -1246,8 +1246,8 @@ void KomachiObject::update_action() {
             break;
         }
         case 1:
-            spawn_params[1] -= 0.5;
-            if (spawn_params[1] <= AS_DOUBLE(0.2f)) spawn_params[1] = 0.2f;
+            spawn_params[SpawnParamSpeed] -= 0.5;
+            if (spawn_params[SpawnParamSpeed] <= AS_DOUBLE(0.2f)) spawn_params[SpawnParamSpeed] = 0.2f;
             MOVE();
             FADE_GE(10);
             STEP();
@@ -1269,10 +1269,10 @@ void KomachiObject::update_action() {
             work_float_0 *= AS_DOUBLE(0.7f);
             if (work_float_0 <= 0.25f) work_float_0 = 0.25f;
             turn_heading_toward_related(0, 0.5f, 100);
-            set_velocity_polar(spawn_params[0], spawn_params[1] * work_float_0);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed] * work_float_0);
             count_projectile_graze(2);
-            if (attack_state.remaining_hits <= 0 || owner_character->attack_state.health <= 0 || sequence_time >= 180) work_short_0 = 1;
-            if (work_short_0 == 1) {
+            if (attack_state.remaining_hits <= 0 || owner_character->attack_state.health <= 0 || sequence_time >= 180) flag_0 = 1;
+            if (flag_0 == 1) {
                 attack_state.remaining_hits = 0;
                 FADE_GE(10);
             }
@@ -1280,8 +1280,8 @@ void KomachiObject::update_action() {
             if (OUTSIDE(1380.0f, -100.0, 1060.0f, -200.0)) RETIRE();
             break;
         case 5:
-            spawn_params[1] -= 0.5;
-            if (spawn_params[1] <= AS_DOUBLE(0.2f)) spawn_params[1] = 0.2f;
+            spawn_params[SpawnParamSpeed] -= 0.5;
+            if (spawn_params[SpawnParamSpeed] <= AS_DOUBLE(0.2f)) spawn_params[SpawnParamSpeed] = 0.2f;
             MOVE();
             FADE_GE(10);
             STEP();
@@ -1337,8 +1337,8 @@ void KomachiObject::update_action() {
             work_float_0 += 2.0;
             work_float_0 += (2.0 - scale_x) * 10.0;
             set_sprite_uv_size(0, work_float_0);
-            if (owner_character->current_action != KomachiSenbetsuScythePattern) work_short_0 = 1;
-            if (work_short_0 == 1) {
+            if (owner_character->current_action != KomachiSenbetsuScythePattern) flag_0 = 1;
+            if (flag_0 == 1) {
                 FADE_GE(5);
                 scale_x *= AS_DOUBLE(0.98f);
             } else if (fabsf(position_x - attack_state.opponent->position_x) <= scale_x * 100.0) {
@@ -1350,8 +1350,8 @@ void KomachiObject::update_action() {
             work_float_0 += 8.0;
             work_float_0 += (2.0 - scale_x) * 30.0;
             set_sprite_uv_size(0, work_float_0);
-            if (owner_character->current_action != KomachiSenbetsuScythePattern) work_short_0 = 1;
-            if (work_short_0 == 1) {
+            if (owner_character->current_action != KomachiSenbetsuScythePattern) flag_0 = 1;
+            if (flag_0 == 1) {
                 FADE_GE(5);
                 scale_x *= AS_DOUBLE(0.98f);
             }
@@ -1363,7 +1363,7 @@ void KomachiObject::update_action() {
         case 5:
             break;
         case 6:
-            spawn_params[1] *= AS_DOUBLE(0.95f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
             MOVE();
             rotation_z += work_float_1;
             work_float_1 *= AS_DOUBLE(0.95f);
@@ -1372,9 +1372,9 @@ void KomachiObject::update_action() {
             STEP();
             break;
         case 7:
-            spawn_params[1] *= AS_DOUBLE(0.95f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
             MOVE();
-            if (sequence_time >= work_short_0) {
+            if (sequence_time >= flag_0) {
                 SCALE(scale_x * AS_DOUBLE(0.98f));
                 FADE_GE(5);
             }
@@ -1519,7 +1519,7 @@ void KomachiObject::update_action() {
             break;
         }
         case 1:
-            spawn_params[1] *= AS_DOUBLE(0.9f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.9f);
             MOVE();
             if (sequence_time >= work_short_0) {
                 SCALE(scale_x * AS_DOUBLE(0.98f));
@@ -1557,11 +1557,11 @@ void KomachiObject::update_action() {
                     work_short_0 = 2;
                     return;
                 }
-                if (spawn_params[1] == 0.0) {
+                if (spawn_params[SpawnParamSpeed] == 0.0) {
                     position_x = owner_character->position_x;
                     position_y = owner_character->position_y + 100.0;
                 }
-                if (spawn_params[1] == 1.0) {
+                if (spawn_params[SpawnParamSpeed] == 1.0) {
                     position_x = attack_state.opponent->position_x;
                     position_y = attack_state.opponent->position_y + 100.0;
                 }
@@ -1586,7 +1586,7 @@ void KomachiObject::update_action() {
             break;
         case 3:
             MOVE();
-            spawn_params[1] *= AS_DOUBLE(0.9f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.9f);
             SCALE(scale_x * AS_DOUBLE(0.99f));
             FADE_GT(10);
             STEP();

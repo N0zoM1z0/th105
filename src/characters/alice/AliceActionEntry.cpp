@@ -345,7 +345,7 @@ void Alice::finalize_action()
 
                 case AliceSuicideSquadPatternB:
                 zero_velocity_acceleration();
-                work_short_0 = 1;
+                flag_0 = 1;
                 return;
 
                 case AliceSoldierOfCrossPatternA:

@@ -147,7 +147,7 @@ void Patchouli::update_control_mode()
             if (static_cast<float>(story_lattice_tick)>=threshold && story_lattice_tick%10==0) {
                 if (static_cast<float>(story_lattice_tick)==threshold) {
                     story_lattice_ring=0;
-                    work_float_0=position_x; work_float_1=static_cast<float>(position_y+100.0);
+                    saved_x_0=position_x; work_float_1=static_cast<float>(position_y+100.0);
                 }
                 if (static_cast<float>(story_lattice_ring)<rings) {
                     dispatch_character_wave_handle(61);
@@ -158,7 +158,7 @@ void Patchouli::update_control_mode()
                         params[1]=static_cast<float>((story_lattice_ring+1)*200.0);
                         params[2]=0.0f; params[3]=0.0f;
                         if (n==selected) params[3]=1.0f;
-                        float const x=static_cast<float>(lookup_orientation_cosine_quantized_abs(-params[0])*params[1]+work_float_0);
+                        float const x=static_cast<float>(lookup_orientation_cosine_quantized_abs(-params[0])*params[1]+saved_x_0);
                         float const y=static_cast<float>(lookup_orientation_sine_quantized_abs(-params[0])*params[1]+work_float_1);
                         spawn_owned_object_via_manager(
                             PatchouliStoryObjectSunshineReflector, x, y, static_cast<unsigned char>(facing), -1,

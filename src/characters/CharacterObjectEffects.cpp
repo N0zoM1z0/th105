@@ -185,12 +185,12 @@ void CharacterObjectEx<FighterType, ObjectType>::update_ping_pong_motion_and_per
     switch (static_cast<int>(sequence_index)) {
     case 1: {
         float value;
-        if (work_short_0 == 0) {
+        if (flag_0 == 0) {
             if (color_alpha <= 250u) {
                 color_alpha += 5;
             } else {
                 color_alpha = 0xff;
-                work_short_0 = 1;
+                flag_0 = 1;
             }
         } else {
             if (color_alpha >= 4u) {

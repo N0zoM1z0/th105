@@ -14,7 +14,7 @@ using namespace th105;
 namespace th105 {
 #define AS_DOUBLE(v) static_cast<double>(v)
 #define RANDOM_FLOAT(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
-#define MOVE() set_velocity_polar(spawn_params[0],spawn_params[1])
+#define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed])
 #define STEP() do {position_x+=facing*velocity_x;position_y+=velocity_y;}while(0)
 #define SCALE(v) scale_y=scale_x=static_cast<float>(v)
 #define FADE(t,d) do {if(color_alpha>=t)color_alpha-=d;else{retire();return;}}while(0)
@@ -54,7 +54,7 @@ void YukariObject::update_action()
                     velocity_y = velocity_x = 0;
                     return;
                 }
-                rotation_z = spawn_params[0];
+                rotation_z = spawn_params[SpawnParamHeading];
                 MOVE();
             }
             if (frame_index == 1) {
@@ -79,7 +79,7 @@ void YukariObject::update_action()
                     velocity_y = velocity_x = 0;
                     return;
                 }
-                rotation_z = spawn_params[0];
+                rotation_z = spawn_params[SpawnParamHeading];
                 MOVE();
             }
             if (frame_index == 1) {
@@ -104,7 +104,7 @@ void YukariObject::update_action()
                     velocity_y = velocity_x = 0;
                     return;
                 }
-                rotation_z = spawn_params[0];
+                rotation_z = spawn_params[SpawnParamHeading];
                 MOVE();
             }
             if (frame_index == 1) {
@@ -148,8 +148,8 @@ void YukariObject::update_action()
             if (sequence_time >= spawn_params[3]) {
                 next_sequence_block();
                 SCALE(1.0);
-                spawn_params[0] -= 90.0;
-                spawn_params[1] = 10;
+                spawn_params[SpawnParamHeading] -= 90.0;
+                spawn_params[SpawnParamSpeed] = 10;
                 return;
             }
             break;
@@ -175,8 +175,8 @@ void YukariObject::update_action()
                 } while (n < 8.0f);
                 return;
             }
-            spawn_params[1] += 1.0;
-            if (spawn_params[1] > 30.0) spawn_params[1] = 30;
+            spawn_params[SpawnParamSpeed] += 1.0;
+            if (spawn_params[SpawnParamSpeed] > 30.0) spawn_params[SpawnParamSpeed] = 30;
             MOVE();
             if (OUTSIDE(1680.0, -400.0, 1400.0f, -520.0f)) {
                 retire();
@@ -201,7 +201,7 @@ void YukariObject::update_action()
             break;
         case 4:
             if (sequence_time >= 20) COLORFADE(10, 10);
-            spawn_params[1] *= AS_DOUBLE(0.9f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.9f);
             MOVE();
             break;
         case 5:
@@ -215,9 +215,9 @@ void YukariObject::update_action()
                 select_sequence(7);
                 sequence_time = 0;
                 SCALE(1.0);
-                spawn_params[0] += 90.0;
-                spawn_params[1] = 10;
-                work_short_0 = 0;
+                spawn_params[SpawnParamHeading] += 90.0;
+                spawn_params[SpawnParamSpeed] = 10;
+                count_0 = 0;
                 return;
             }
             break;
@@ -232,9 +232,9 @@ void YukariObject::update_action()
                 select_sequence(8);
                 sequence_time = 0;
                 SCALE(1.0);
-                spawn_params[0] -= 90.0;
-                spawn_params[1] = 10;
-                work_short_0 = 0;
+                spawn_params[SpawnParamHeading] -= 90.0;
+                spawn_params[SpawnParamSpeed] = 10;
+                count_0 = 0;
                 return;
             }
             break;
@@ -259,12 +259,12 @@ void YukariObject::update_action()
                 } while (n < 8.0f);
                 return;
             }
-            if (sequence_time >= spawn_params[3] && work_short_0 == 0) {
-                spawn_params[0] += 45.0;
-                ++work_short_0;
+            if (sequence_time >= spawn_params[3] && count_0 == 0) {
+                spawn_params[SpawnParamHeading] += 45.0;
+                ++count_0;
             }
-            spawn_params[1] += 1.0;
-            if (spawn_params[1] > 30.0) spawn_params[1] = 30;
+            spawn_params[SpawnParamSpeed] += 1.0;
+            if (spawn_params[SpawnParamSpeed] > 30.0) spawn_params[SpawnParamSpeed] = 30;
             MOVE();
             if (OUTSIDE(1680.0, -400.0, 1400.0f, -520.0f)) {
                 retire();
@@ -292,12 +292,12 @@ void YukariObject::update_action()
                 } while (n < 8.0f);
                 return;
             }
-            if (sequence_time >= spawn_params[3] && work_short_0 == 0) {
-                work_short_0 = 1;
-                spawn_params[0] -= 45.0;
+            if (sequence_time >= spawn_params[3] && count_0 == 0) {
+                count_0 = 1;
+                spawn_params[SpawnParamHeading] -= 45.0;
             }
-            spawn_params[1] += 1.0;
-            if (spawn_params[1] > 30.0) spawn_params[1] = 30;
+            spawn_params[SpawnParamSpeed] += 1.0;
+            if (spawn_params[SpawnParamSpeed] > 30.0) spawn_params[SpawnParamSpeed] = 30;
             MOVE();
             if (OUTSIDE(1680.0, -400.0, 1400.0f, -520.0f)) {
                 retire();
@@ -353,7 +353,7 @@ void YukariObject::update_action()
             STEP();
             break;
         case 4:
-            spawn_params[1] *= AS_DOUBLE(0.9f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.9f);
             MOVE();
             FADE(10, 10);
             position_x += facing*velocity_x;
@@ -414,9 +414,9 @@ void YukariObject::update_action()
                 if (sequence_time >= 4 && work_short_0 == 0) {
                     if (work_short_4 == 0) work_short_4 = attack_state.remaining_hits != 0 ? 2 : 1;
                     attack_state.remaining_hits = 0;
-                    spawn_params[1] *= 0.25;
-                    if (spawn_params[1] <= 0.01f) {
-                        spawn_params[1] = 0;
+                    spawn_params[SpawnParamSpeed] *= 0.25;
+                    if (spawn_params[SpawnParamSpeed] <= 0.01f) {
+                        spawn_params[SpawnParamSpeed] = 0;
                         attack_state.remaining_hits = 0;
                         work_short_0 = 1;
                         sequence_time = 0;
@@ -437,7 +437,7 @@ void YukariObject::update_action()
                     sequence_time = 0;
                 }
                 if (work_short_0 == 2) {
-                    spawn_params[1] = -40;
+                    spawn_params[SpawnParamSpeed] = -40;
                     if (sequence_time >= 10) {
                         retire();
                         return;
@@ -449,9 +449,9 @@ void YukariObject::update_action()
                         return;
                     }
                     set_velocity_polar(
-                        spawn_params[0],
+                        spawn_params[SpawnParamHeading],
                         static_cast<float>(
-                            lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 10.0 +
+                            lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * 10.0 +
                             20.0));
                     count_projectile_graze(0);
                     if (attack_state.remaining_hits <= 0) FADE(5, 5);
@@ -514,8 +514,8 @@ void YukariObject::update_action()
                     color_red = 0;
                     color_green = 0;
                 }
-                if (sequence_time == spawn_params[1]) {
-                    PACKET(miwaku_no_esa_params_3, spawn_params[0], 80, 2);
+                if (sequence_time == spawn_params[SpawnParamSpeed]) {
+                    PACKET(miwaku_no_esa_params_3, spawn_params[SpawnParamHeading], 80, 2);
                     SPAWN(YukariObjectMiwakuNoEsa, 1, miwaku_no_esa_params_3);
                 }
                 if (scale_y <= AS_DOUBLE(0.005f)) {
@@ -584,7 +584,7 @@ void YukariObject::update_action()
     case YukariObjectZenjiYouchouB:
         if (sequence_index == 0) {
             rotation_z += 20.0;
-            if (work_short_0 == 0) {
+            if (flag_0 == 0) {
                 if (owner_character->current_action == YukariSkillZenjiYouchou ||
                     owner_character->current_action == YukariSkillZenjiYouchou + SkillStrong) {
                     position_relative_to_owner_offsets(0, 135);
@@ -592,16 +592,16 @@ void YukariObject::update_action()
                          owner_character->sequence_index >= 2) ||
                         (owner_character->current_action == YukariSkillZenjiYouchou + SkillStrong &&
                          owner_character->sequence_index >= 2)) {
-                        work_short_0 = 1;
+                        flag_0 = 1;
                         return;
                     }
                 } else
-                    work_short_0 = 1;
+                    flag_0 = 1;
             } else FADE(20, 20);
         }
         if (sequence_index == 1) {
             rotation_z -= 20.0;
-            if (work_short_0 == 0) {
+            if (flag_0 == 0) {
                 if (owner_character->current_action == YukariSkillZenjiYouchou ||
                     owner_character->current_action == YukariSkillZenjiYouchou + SkillStrong) {
                     position_relative_to_owner_offsets(0, 135);
@@ -609,11 +609,11 @@ void YukariObject::update_action()
                          owner_character->sequence_index >= 2) ||
                         (owner_character->current_action == YukariSkillZenjiYouchou + SkillStrong &&
                          owner_character->sequence_index >= 2)) {
-                        work_short_0 = 1;
+                        flag_0 = 1;
                         return;
                     }
                 } else
-                    work_short_0 = 1;
+                    flag_0 = 1;
             } else FADE(20, 20);
         }
         if (advance_frame_and_dispatch()) retire();
@@ -626,8 +626,8 @@ void YukariObject::update_action()
                 next_sequence_block();
                 return;
             }
-            if (attack_state.collision_result != 0 && ++work_short_0 >= 10) {
-                work_short_0 = 0;
+            if (attack_state.collision_result != 0 && ++count_0 >= 10) {
+                count_0 = 0;
                 attack_state.collision_result = 0;
                 attack_state.remaining_hits = 1;
             }
@@ -652,20 +652,20 @@ void YukariObject::update_action()
             MOVE();
             if (attack_state.remaining_hits <= 0 || sequence_time >= 120) {
                 attack_state.remaining_hits = 0;
-                spawn_params[1] *= AS_DOUBLE(0.85f);
+                spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.85f);
                 FADE(10, 10);
             } else {
-                spawn_params[1] += 0.5;
-                if (spawn_params[1] > 15.0) spawn_params[1] = 15;
+                spawn_params[SpawnParamSpeed] += 0.5;
+                if (spawn_params[SpawnParamSpeed] > 15.0) spawn_params[SpawnParamSpeed] = 15;
             }
             count_projectile_graze(0);
             if (attack_state.collision_result != 0) {
-                if (work_short_1 == 0) {
-                    spawn_params[1] = 1;
-                    ++work_short_1;
-                } else if (++work_short_1 >= 10) {
+                if (count_1 == 0) {
+                    spawn_params[SpawnParamSpeed] = 1;
+                    ++count_1;
+                } else if (++count_1 >= 10) {
                     attack_state.collision_result = 0;
-                    work_short_1 = 0;
+                    count_1 = 0;
                 }
             }
         }
@@ -761,15 +761,15 @@ void YukariObject::update_action()
             }
             if (sequence_time == 0) replace_secondary_animation(991, 20, 10, 1, 2);
             if (work_short_0 == 0) {
-                spawn_params[1] -= 0.5;
-                if (spawn_params[1] < 0.0) {
-                    spawn_params[1] = 0;
+                spawn_params[SpawnParamSpeed] -= 0.5;
+                if (spawn_params[SpawnParamSpeed] < 0.0) {
+                    spawn_params[SpawnParamSpeed] = 0;
                     work_short_0 = 1;
                     turn_heading_toward_related(0, 180, 100);
                 }
             } else {
-                spawn_params[1] += 1.0;
-                if (spawn_params[1] > 30.0) spawn_params[1] = 30;
+                spawn_params[SpawnParamSpeed] += 1.0;
+                if (spawn_params[SpawnParamSpeed] > 30.0) spawn_params[SpawnParamSpeed] = 30;
                 turn_heading_toward_related(0, 0.5f, 100);
             }
             if (attack_state.remaining_hits == 0) {
@@ -804,8 +804,8 @@ void YukariObject::update_action()
         case 0:
             scale_x = lookup_orientation_cosine_quantized_abs(sequence_time*5.0)*0.25+0.75;
             scale_y = lookup_orientation_cosine_quantized_abs(sequence_time*5.0+135.0f)*0.25+0.75;
-            if (spawn_params[1] == 1.0) rotation_z += 0.5;
-            if (spawn_params[1] == 2.0f) rotation_z -= 0.5;
+            if (spawn_params[SpawnParamSpeed] == 1.0) rotation_z += 0.5;
+            if (spawn_params[SpawnParamSpeed] == 2.0f) rotation_z -= 0.5;
             if (sequence_time%60 == 0) {
                 PACKET(paired_orb_params, RANDOM_FLOAT(360), static_cast<float>(static_cast<unsigned>(selector_random_roll(10)-5))*AS_DOUBLE(0.2f), 4);
                 spawn_parented_related_object(
@@ -813,7 +813,7 @@ void YukariObject::update_action()
                     1, paired_orb_params,
                     3);
             }
-            if (work_short_4 == 1 && emit_repeated_effects_for_owner_state(0, 2, 4)) {
+            if (flag_4 == 1 && emit_repeated_effects_for_owner_state(0, 2, 4)) {
                 owner_character->paired_orb_count = 0;
                 {
                     retire();
@@ -830,7 +830,7 @@ void YukariObject::update_action()
                 return;
             }
             if (owner_character->paired_orb_count == 2) {
-                work_short_4 = 1;
+                flag_4 = 1;
                 if (owner_character->sequence_index == 0 && owner_character->frame_index == 0 &&
                     owner_character->current_action >= Yukari::CAST_PAIRED_ORB_B &&
                     owner_character->current_action <= YukariSkillMatterAntimatterUniverse + 4) {
@@ -838,15 +838,15 @@ void YukariObject::update_action()
                     next_sequence_block();
                     return;
                 }
-                if (spawn_params[1] == 1.0) {
-                    spawn_params[0] =
+                if (spawn_params[SpawnParamSpeed] == 1.0) {
+                    spawn_params[SpawnParamHeading] =
                         -atan2_degrees(owner_character->paired_orb_y[1] - position_y,
                                        facing * (owner_character->paired_orb_x[1] - position_x));
                     owner_character->paired_orb_x[0] = position_x;
                     owner_character->paired_orb_y[0] = position_y;
                 }
-                if (spawn_params[1] == 2.0f) {
-                    spawn_params[0] =
+                if (spawn_params[SpawnParamSpeed] == 2.0f) {
+                    spawn_params[SpawnParamHeading] =
                         -atan2_degrees(owner_character->paired_orb_y[0] - position_y,
                                        facing * (owner_character->paired_orb_x[0] - position_x));
                     owner_character->paired_orb_x[1] = position_x;
@@ -857,7 +857,7 @@ void YukariObject::update_action()
                         square_float_value(owner_character->paired_orb_x[0] -
                                            owner_character->paired_orb_x[1]) <=
                     square_int_value(10)) {
-                    if (spawn_params[1] == 2.0f) {
+                    if (spawn_params[SpawnParamSpeed] == 2.0f) {
                         PACKET(paired_orb_params_2, 0, 0, 2);
                         spawn_unparented_related_object(
                             Yukari::PAIRED_ORB,
@@ -878,16 +878,16 @@ void YukariObject::update_action()
                         return;
                     }
                 }
-                work_float_0 += AS_DOUBLE(0.3f);
+                speed_0 += AS_DOUBLE(0.3f);
                 double limit = 2.0+owner_character->skill_levels[6]*2.0;
-                if (work_float_0 >= limit) work_float_0 = static_cast<float>(limit);
-                set_velocity_polar(spawn_params[0], work_float_0);
+                if (speed_0 >= limit) speed_0 = static_cast<float>(limit);
+                set_velocity_polar(spawn_params[SpawnParamHeading], speed_0);
                 STEP();
             }
             break;
         case 1:
-            if (spawn_params[1] == 1.0) rotation_z += 10.0;
-            if (spawn_params[1] == 2.0f) rotation_z -= 10.0;
+            if (spawn_params[SpawnParamSpeed] == 1.0) rotation_z += 10.0;
+            if (spawn_params[SpawnParamSpeed] == 2.0f) rotation_z -= 10.0;
         case 3:
             scale_x *= AS_DOUBLE(0.85f);
             scale_y += AS_DOUBLE(0.1f);
@@ -898,9 +898,9 @@ void YukariObject::update_action()
             break;
         case 2:
             count_projectile_graze(0);
-            if (work_float_0 != 1.0) {
-                work_float_0 = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*15)));
-                if (work_float_0 == 1.0) {
+            if (speed_0 != 1.0) {
+                speed_0 = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*15)));
+                if (speed_0 == 1.0) {
                     attack_state.remaining_hits = 10;
                     sequence_time = 0;
                 }
@@ -909,8 +909,8 @@ void YukariObject::update_action()
                     next_sequence_block();
                     return;
                 }
-                if (attack_state.collision_result != 0 && ++work_short_0 >= 5) {
-                    work_short_0 = 0;
+                if (attack_state.collision_result != 0 && ++count_0 >= 5) {
+                    count_0 = 0;
                     attack_state.collision_result = 0;
                 }
                 if (sequence_time%3 == 0) {
@@ -925,12 +925,12 @@ void YukariObject::update_action()
                                                   3);
                 }
             }
-            scale_x = (lookup_orientation_cosine_quantized_abs(sequence_time*50.0)*0.5+1.5)*work_float_0;
-            scale_y = (lookup_orientation_cosine_quantized_abs(sequence_time*50.0+135.0f)*0.5+1.5)*work_float_0;
+            scale_x = (lookup_orientation_cosine_quantized_abs(sequence_time*50.0)*0.5+1.5)*speed_0;
+            scale_y = (lookup_orientation_cosine_quantized_abs(sequence_time*50.0+135.0f)*0.5+1.5)*speed_0;
             break;
         case 4:
             SCALE(scale_x+AS_DOUBLE(0.01f));
-            rotation_z += spawn_params[1];
+            rotation_z += spawn_params[SpawnParamSpeed];
             if (parent_object == 0) {
                 retire();
                 return;
@@ -941,16 +941,16 @@ void YukariObject::update_action()
             break;
         case 5:
             if (sequence_time >= 20) COLORFADE(10, 10);
-            spawn_params[1] *= AS_DOUBLE(0.85f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.85f);
             scale_x *= AS_DOUBLE(0.9f);
             scale_y += AS_DOUBLE(0.2f);
             MOVE();
             STEP();
             break;
         case 6:
-            SCALE(work_float_0+scale_x);
-            work_float_0 *= AS_DOUBLE(0.95f);
-            rotation_z += spawn_params[1];
+            SCALE(speed_0+scale_x);
+            speed_0 *= AS_DOUBLE(0.95f);
+            rotation_z += spawn_params[SpawnParamSpeed];
             FADEGT(10, 10);
             break;
         }
@@ -960,7 +960,7 @@ void YukariObject::update_action()
         switch (sequence_index) {
         case 0:
             {
-                if (work_short_0 == 0) {
+                if (flag_0 == 0) {
                     short owner_action = owner_character->current_action;
                     if (owner_action == YukariSkillGensouKyousouAna ||
                         owner_action == YukariSkillGensouKyousouAna + SkillStrong ||
@@ -977,9 +977,9 @@ void YukariObject::update_action()
                             return;
                         }
                     } else
-                        work_short_0 = 1;
+                        flag_0 = 1;
                 }
-                if (work_short_0 == 1) {
+                if (flag_0 == 1) {
                     scale_x *= AS_DOUBLE(0.8f);
                     if (scale_x <= 0.01f) {
                         retire();
@@ -1058,8 +1058,8 @@ void YukariObject::update_action()
             }
             break;
         case 4:
-            rotation_z += work_float_0;
-            work_float_0 *= AS_DOUBLE(0.95f);
+            rotation_z += offset_0;
+            offset_0 *= AS_DOUBLE(0.95f);
             SCALE(scale_x+spawn_params[1]);
             spawn_params[1] *= AS_DOUBLE(0.95f);
             FADE(5, 5);
@@ -1092,10 +1092,10 @@ void YukariObject::update_action()
             velocity_y -= 0.5;
             rotation_z -= 40.0;
             aux_sprite->position_y = stage_surface_height_at_x(this);
-            work_float_0 += velocity_y;
-            position_y = work_float_0+owner_character->position_y;
+            offset_0 += velocity_y;
+            position_y = offset_0+owner_character->position_y;
             owner_character->rotation_z = rotation_z;
-            if (work_float_0 >= 0.0) {
+            if (offset_0 >= 0.0) {
                 owner_character->select_sequence(2);
                 owner_character->position_x = position_x;
                 owner_character->position_y = position_y;
@@ -1107,11 +1107,11 @@ void YukariObject::update_action()
             break;
         case 10:
             position_x = owner_character->position_x;
-            position_y = owner_character->position_y+work_float_0;
+            position_y = owner_character->position_y+offset_0;
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = stage_surface_height_at_x(this);
-            work_float_0 += 20.0;
-            if (work_float_0 > -115.0) work_float_0 = -115;
+            offset_0 += 20.0;
+            if (offset_0 > -115.0) offset_0 = -115;
             if (owner_character->attack_state.hit_stop == 0) rotation_z -= 40.0;
             if (owner_character->current_action != YukariSkillNikutaiBunkaiKi + SkillStrong) {
                 retire();
@@ -1128,10 +1128,10 @@ void YukariObject::update_action()
             aux_sprite->position_y = stage_surface_height_at_x(this);
             velocity_y -= 0.5;
             rotation_z -= 40.0;
-            work_float_0 += velocity_y;
-            position_y = work_float_0+owner_character->position_y;
+            offset_0 += velocity_y;
+            position_y = offset_0+owner_character->position_y;
             owner_character->rotation_z = rotation_z;
-            if (work_float_0 >= 0.0) {
+            if (offset_0 >= 0.0) {
                 owner_character->select_sequence(2);
                 owner_character->position_x = position_x;
                 owner_character->position_y = position_y;
@@ -1236,7 +1236,7 @@ void YukariObject::update_action()
                     if (scale_x != 1.0) {
                         SCALE(lookup_orientation_sine(sequence_time*18));
                         if (scale_x == 1.0) {
-                            work_short_0 = 1;
+                            flag_0 = 1;
                             attack_state.remaining_hits = 1;
                         }
                     }
@@ -1247,8 +1247,8 @@ void YukariObject::update_action()
                     if (owner_character->frame_index <= 6) {
                         position_relative_to_owner_offsets(150, 145);
                         count_projectile_graze(0);
-                        if (attack_state.collision_result != 0 && ++work_short_1 >= 5) {
-                            work_short_1 = 0;
+                        if (attack_state.collision_result != 0 && ++count_1 >= 5) {
+                            count_1 = 0;
                             attack_state.collision_result = 0;
                             attack_state.remaining_hits = 1;
                         }
@@ -1299,11 +1299,11 @@ void YukariObject::update_action()
         }
         switch (sequence_index) {
         case 0:
-            scale_x = 1.0-work_float_0;
-            scale_y = work_float_0*2+1.0;
-            work_float_0 *= AS_DOUBLE(0.8f);
-            if (work_float_0 <= 0.005f) {
-                work_float_0 = 0;
+            scale_x = 1.0-scale_0;
+            scale_y = scale_0*2+1.0;
+            scale_0 *= AS_DOUBLE(0.8f);
+            if (scale_0 <= 0.005f) {
+                scale_0 = 0;
                 ignores_time_stop = 0;
             }
             if (owner_character->current_action == YukariSpellRanYakumo && owner_character->frame_index == 6) {
@@ -1344,8 +1344,8 @@ void YukariObject::update_action()
             position_x += facing;
             if (attack_state.remaining_hits > 0) {
                 count_projectile_graze(0);
-                if (attack_state.collision_result != 0 && ++work_short_0 >= 4) {
-                    work_short_0 = 0;
+                if (attack_state.collision_result != 0 && ++count_0 >= 4) {
+                    count_0 = 0;
                     attack_state.collision_result = 0;
                 }
             } else {
@@ -1392,73 +1392,73 @@ void YukariObject::update_action()
         case 2:
             {
                 STEP();
-                if (spawn_params[0] == 0.0) {
+                if (spawn_params[SpawnParamHeading] == 0.0) {
                     position_y = 0;
                     if (facing != 0 && position_x >= g_battle_camera.viewport_right) {
                         position_x = g_battle_camera.viewport_right;
-                        spawn_params[0] = -90;
+                        spawn_params[SpawnParamHeading] = -90;
                         attack_state.remaining_hits = 1;
                         attack_state.collision_result = 0;
-                        ++work_short_0;
+                        ++count_0;
                     }
                     if (facing == -1 && position_x <= g_battle_camera.viewport_left) {
                         position_x = g_battle_camera.viewport_left;
-                        spawn_params[0] = -90;
+                        spawn_params[SpawnParamHeading] = -90;
                         attack_state.remaining_hits = 1;
                         attack_state.collision_result = 0;
-                        ++work_short_0;
+                        ++count_0;
                     }
                 }
-                if (spawn_params[0] == -90.0f) {
+                if (spawn_params[SpawnParamHeading] == -90.0f) {
                     if (facing != 0) position_x = g_battle_camera.viewport_right;
                     if (facing == -1) position_x = g_battle_camera.viewport_left;
                     if (position_y >= g_battle_camera.viewport_top) {
                         position_y = g_battle_camera.viewport_top;
-                        spawn_params[0] = 180;
+                        spawn_params[SpawnParamHeading] = 180;
                         attack_state.remaining_hits = 1;
                         attack_state.collision_result = 0;
-                        ++work_short_0;
+                        ++count_0;
                     }
                 }
-                if (spawn_params[0] == 180.0f) {
+                if (spawn_params[SpawnParamHeading] == 180.0f) {
                     position_y = g_battle_camera.viewport_top;
                     if (facing == -1 && position_x >= g_battle_camera.viewport_right) {
                         position_x = g_battle_camera.viewport_right;
-                        spawn_params[0] = 90;
+                        spawn_params[SpawnParamHeading] = 90;
                         attack_state.remaining_hits = 1;
                         attack_state.collision_result = 0;
-                        ++work_short_0;
+                        ++count_0;
                     }
                     if (facing == 1 && position_x <= g_battle_camera.viewport_left) {
                         position_x = g_battle_camera.viewport_left;
-                        spawn_params[0] = 90;
+                        spawn_params[SpawnParamHeading] = 90;
                         attack_state.remaining_hits = 1;
                         attack_state.collision_result = 0;
-                        ++work_short_0;
+                        ++count_0;
                     }
                 }
-                if (spawn_params[0] == 90.0f) {
+                if (spawn_params[SpawnParamHeading] == 90.0f) {
                     if (facing == -1) position_x = g_battle_camera.viewport_right;
                     if (facing == 1) position_x = g_battle_camera.viewport_left;
                     if (position_y <= 0.0) {
                         position_y = 0;
-                        spawn_params[0] = 0;
+                        spawn_params[SpawnParamHeading] = 0;
                         attack_state.remaining_hits = 1;
                         attack_state.collision_result = 0;
-                        ++work_short_0;
+                        ++count_0;
                     }
                 }
-                if (sequence_index < 2 && work_short_0 >= 5) {
+                if (sequence_index < 2 && count_0 >= 5) {
                     select_sequence(2);
                     return;
                 }
                 if (sequence_index == 2) {
                     attack_state.remaining_hits = 0;
                     COLORFADE(6, 6);
-                    spawn_params[1] *= AS_DOUBLE(0.95f);
+                    spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
                 }
                 MOVE();
-                rotation_z = spawn_params[0];
+                rotation_z = spawn_params[SpawnParamHeading];
             }
             break;
         }
@@ -1501,8 +1501,8 @@ void YukariObject::update_action()
                 if (owner_character->frame_index <= 7) {
                     position_relative_to_owner_offsets(150, 145);
                     count_projectile_graze(0);
-                    if (attack_state.collision_result != 0 && ++work_short_1 >= 5) {
-                        work_short_1 = 0;
+                    if (attack_state.collision_result != 0 && ++count_1 >= 5) {
+                        count_1 = 0;
                         attack_state.collision_result = 0;
                         attack_state.remaining_hits = 1;
                     }
@@ -1572,11 +1572,11 @@ void YukariObject::update_action()
         }
         switch (sequence_index) {
         case 0:
-            scale_x = 1.0-work_float_0;
-            scale_y = work_float_0*2+1.0;
-            work_float_0 *= AS_DOUBLE(0.8f);
-            if (work_float_0 <= 0.005f) {
-                work_float_0 = 0;
+            scale_x = 1.0-scale_0;
+            scale_y = scale_0*2+1.0;
+            scale_0 *= AS_DOUBLE(0.8f);
+            if (scale_0 <= 0.005f) {
+                scale_0 = 0;
                 ignores_time_stop = 0;
             }
             if (owner_character->current_action == YukariSpellChen && owner_character->frame_index == 6) {
@@ -1664,7 +1664,7 @@ void YukariObject::update_action()
                 PACKET(kyakkan_kekkai_params, RANDOM_FLOAT(360), RANDOM_FLOAT(30)*AS_DOUBLE(0.1f)+2.0, 1);
                 SPAWN(YukariObjectKyakkanKekkai, 1, kyakkan_kekkai_params);
             }
-            if (position_x >= g_battle_camera.viewport_right && spawn_params[0] == 0.0) {
+            if (position_x >= g_battle_camera.viewport_right && spawn_params[SpawnParamHeading] == 0.0) {
                 PACKET(kyakkan_kekkai_params_2, 90, 6, 3);
                 kyakkan_kekkai_params_2[3] = 1;
                 spawn_unparented_related_object(
@@ -1681,7 +1681,7 @@ void YukariObject::update_action()
                     return;
                 }
             }
-            if (position_x <= g_battle_camera.viewport_left && spawn_params[0] == 180.0f) {
+            if (position_x <= g_battle_camera.viewport_left && spawn_params[SpawnParamHeading] == 180.0f) {
                 PACKET(kyakkan_kekkai_params_3, 90, 6, 3);
                 kyakkan_kekkai_params_3[3] = -1;
                 spawn_unparented_related_object(
@@ -1698,7 +1698,7 @@ void YukariObject::update_action()
                     return;
                 }
             }
-            if (position_y >= g_battle_camera.viewport_top && spawn_params[0] == -90.0f) {
+            if (position_y >= g_battle_camera.viewport_top && spawn_params[SpawnParamHeading] == -90.0f) {
                 PACKET(kyakkan_kekkai_params_4, 0, 6, 3);
                 kyakkan_kekkai_params_4[3] = 2;
                 spawn_unparented_related_object(
@@ -1715,7 +1715,7 @@ void YukariObject::update_action()
                     return;
                 }
             }
-            if (position_y <= 0.0 && spawn_params[0] == 90.0f) {
+            if (position_y <= 0.0 && spawn_params[SpawnParamHeading] == 90.0f) {
                 PACKET(kyakkan_kekkai_params_5, 0, 6, 3);
                 kyakkan_kekkai_params_5[3] = -2;
                 spawn_unparented_related_object(
@@ -1735,7 +1735,7 @@ void YukariObject::update_action()
             STEP();
             break;
         case 1:
-            spawn_params[1] *= AS_DOUBLE(0.98f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.98f);
             MOVE();
             SCALE(scale_x*AS_DOUBLE(0.99f));
             FADE(8, 8);
@@ -1826,10 +1826,10 @@ void YukariObject::update_action()
             scale_y *= AS_DOUBLE(0.95f);
             FADE(15, 15);
             {
-                if (spawn_params[0] == 0.0) position_y = 0;
-                if (spawn_params[0] == 180.0f) position_y = g_battle_camera.viewport_top;
-                if (spawn_params[0] == -90.0f) position_x = g_battle_camera.viewport_right;
-                if (spawn_params[0] == 90.0f) position_x = g_battle_camera.viewport_left;
+                if (spawn_params[SpawnParamHeading] == 0.0) position_y = 0;
+                if (spawn_params[SpawnParamHeading] == 180.0f) position_y = g_battle_camera.viewport_top;
+                if (spawn_params[SpawnParamHeading] == -90.0f) position_x = g_battle_camera.viewport_right;
+                if (spawn_params[SpawnParamHeading] == 90.0f) position_x = g_battle_camera.viewport_left;
             }
             break;
         }
@@ -1845,25 +1845,25 @@ void YukariObject::update_action()
                     facing = 1;
                 else
                     facing = -1;
-                if (owner_character->sequence_index == 2 && work_short_0 == 0 &&
-                    ++work_short_1 >= spawn_params[1] * 2) {
+                if (owner_character->sequence_index == 2 && flag_0 == 0 &&
+                    ++count_1 >= spawn_params[1] * 2) {
                     PACKET(hikouchuu_nest_params, RANDOM_FLOAT(14) - 7.0, RANDOM_FLOAT(15) + 60.0, 1);
                     SPAWN(YukariObjectHikouchuuNest, 1, hikouchuu_nest_params);
                     hikouchuu_nest_params[2] = 2;
                     SPAWN(YukariObjectHikouchuuNest, 1, hikouchuu_nest_params);
                     owner_character->dispatch_character_wave_handle(2);
-                    work_short_0 = 1;
+                    flag_0 = 1;
                 }
             } else
-                work_short_0 = 1;
-            if (work_short_0 == 1) {
+                flag_0 = 1;
+            if (flag_0 == 1) {
                 SCALE(scale_x * AS_DOUBLE(0.95f));
                 FADE(6, 6);
             } else {
-                scale_y = work_float_0 * (1.0 - work_float_1);
+                scale_y = scale_0 * (1.0 - work_float_1);
                 work_float_1 *= AS_DOUBLE(0.95f);
                 if (sequence_time >= 15) {
-                    scale_x = work_float_0 * (1.0 - work_float_2);
+                    scale_x = scale_0 * (1.0 - work_float_2);
                     work_float_2 *= AS_DOUBLE(0.95f);
                 }
                 }
@@ -1871,9 +1871,9 @@ void YukariObject::update_action()
             break;
         case 1:
             {
-                if (work_short_0 == 0) {
+                if (flag_0 == 0) {
                     if (sequence_time >= 20) release_auxiliary_renderer();
-                    if (owner_character->attack_state.health <= 0) work_short_0 = 1;
+                    if (owner_character->attack_state.health <= 0) flag_0 = 1;
                 } else {
                     release_auxiliary_renderer();
                     scale_y *= AS_DOUBLE(0.9f);
@@ -1889,8 +1889,8 @@ void YukariObject::update_action()
             break;
         case 2:
             {
-                SCALE(work_float_0+scale_x);
-                work_float_0 *= AS_DOUBLE(0.9f);
+                SCALE(scale_0+scale_x);
+                scale_0 *= AS_DOUBLE(0.9f);
                 FADE(10, 10);
             }
             break;
@@ -1948,8 +1948,8 @@ void YukariObject::update_action()
                     color_red = 0;
                     color_green = 0;
                 }
-                if (sequence_time == spawn_params[1]) {
-                    PACKET(addictive_bait_params_3, spawn_params[0], 80, 2);
+                if (sequence_time == spawn_params[SpawnParamSpeed]) {
+                    PACKET(addictive_bait_params_3, spawn_params[SpawnParamHeading], 80, 2);
                     SPAWN(YukariObjectAddictiveBait, 1, addictive_bait_params_3);
                 }
                 if (scale_y <= AS_DOUBLE(0.005f)) {
@@ -1990,7 +1990,7 @@ void YukariObject::update_action()
         switch (sequence_index) {
         case 0:
             {
-                if (work_short_0 == 0) {
+                if (flag_0 == 0) {
                     SCALE(work_float_0+scale_x);
                     work_float_0 *= AS_DOUBLE(0.8f);
                     if (work_float_0 <= 0.01f) work_float_0 = 0;
@@ -2032,7 +2032,7 @@ void YukariObject::update_action()
                         return;
                     }
                 }
-                if (owner_character->current_action != YukariSpellAbandonedStation || owner_character->frame_index >= 8) work_short_0 = 1;
+                if (owner_character->current_action != YukariSpellAbandonedStation || owner_character->frame_index >= 8) flag_0 = 1;
             }
             break;
         case 1:
@@ -2094,20 +2094,20 @@ void YukariObject::update_action()
         switch (sequence_index) {
         case 0:
             {
-                position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]))*spawn_params[1]+work_float_0;
-                position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]))*spawn_params[1]+work_float_1;
-                if (work_short_0 == 0) {
+                position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]))*spawn_params[1]+work_float_0;
+                position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]))*spawn_params[1]+work_float_1;
+                if (flag_0 == 0) {
                     count_projectile_graze(0);
                     count_recoverable_clash(0);
                     spawn_params[1] += work_float_2;
-                    spawn_params[0] += facing*2;
-                    if (attack_state.collision_result != 0 && ++work_short_1 >= 15) {
-                        work_short_1 = 0;
+                    spawn_params[SpawnParamHeading] += facing*2;
+                    if (attack_state.collision_result != 0 && ++count_1 >= 15) {
+                        count_1 = 0;
                         attack_state.collision_result = 0;
                         attack_state.remaining_hits = 1;
                     }
                     if (owner_character->attack_state.health <= 0 || spawn_params[1] >= 1280.0f) {
-                        work_short_0 = 1;
+                        flag_0 = 1;
                         attack_state.remaining_hits = 0;
                         SCALE(4);
                     }
@@ -2120,26 +2120,26 @@ void YukariObject::update_action()
             break;
         case 1:
             {
-                position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0]))*spawn_params[1]+work_float_0;
-                position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0]))*spawn_params[1]+work_float_1;
-                if (work_short_0 == 0) {
+                position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]))*spawn_params[1]+work_float_0;
+                position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]))*spawn_params[1]+work_float_1;
+                if (flag_0 == 0) {
                     count_projectile_graze(0);
                     count_recoverable_clash(0);
-                    spawn_params[0] += facing*2;
+                    spawn_params[SpawnParamHeading] += facing*2;
                     spawn_params[1] += work_float_2;
                     work_float_2 -= AS_DOUBLE(0.2f);
                     if (work_float_2 < 0.0) work_float_2 = 0;
-                    if (work_float_2 == 0.0 && ++work_short_3 >= 40) {
-                        work_short_3 = 0;
+                    if (work_float_2 == 0.0 && ++count_3 >= 40) {
+                        count_3 = 0;
                         work_float_2 = 10;
                     }
-                    if (attack_state.collision_result != 0 && ++work_short_1 >= 15) {
-                        work_short_1 = 0;
+                    if (attack_state.collision_result != 0 && ++count_1 >= 15) {
+                        count_1 = 0;
                         attack_state.collision_result = 0;
                         attack_state.remaining_hits = 1;
                     }
                     if (owner_character->attack_state.health <= 0 || spawn_params[1] >= 1280.0f) {
-                        work_short_0 = 1;
+                        flag_0 = 1;
                         attack_state.remaining_hits = 0;
                         SCALE(4);
                     }
@@ -2193,8 +2193,8 @@ void YukariObject::update_action()
             }
             break;
         case 4:
-            rotation_z += work_float_0;
-            work_float_0 *= AS_DOUBLE(0.95f);
+            rotation_z += offset_0;
+            offset_0 *= AS_DOUBLE(0.95f);
             SCALE(scale_x+spawn_params[1]);
             spawn_params[1] *= AS_DOUBLE(0.95f);
             FADE(5, 5);
@@ -2227,10 +2227,10 @@ void YukariObject::update_action()
             velocity_y -= AS_DOUBLE(0.3f);
             rotation_z -= 40.0;
             aux_sprite->position_y = stage_surface_height_at_x(this);
-            work_float_0 += velocity_y;
-            position_y = work_float_0+owner_character->position_y;
+            offset_0 += velocity_y;
+            position_y = offset_0+owner_character->position_y;
             owner_character->rotation_z = rotation_z;
-            if (work_float_0 >= 0.0) {
+            if (offset_0 >= 0.0) {
                 owner_character->select_sequence(2);
                 owner_character->position_x = position_x;
                 owner_character->position_y = position_y;
@@ -2244,11 +2244,11 @@ void YukariObject::update_action()
             break;
         case 10:
             position_x = owner_character->position_x;
-            position_y = owner_character->position_y+work_float_0;
+            position_y = owner_character->position_y+offset_0;
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = owner_character->position_y;
-            work_float_0 += 20.0;
-            if (work_float_0 > -115.0) work_float_0 = -115;
+            offset_0 += 20.0;
+            if (offset_0 > -115.0) offset_0 = -115;
             if (owner_character->attack_state.hit_stop == 0) rotation_z -= 40.0;
             if (owner_character->current_action != YukariSplitEverythingPatternB) {
                 retire();
@@ -2302,10 +2302,10 @@ void YukariObject::update_action()
             aux_sprite->position_x = position_x;
             velocity_y -= 0.5;
             rotation_z -= 40.0;
-            work_float_0 += velocity_y;
-            position_y = work_float_0+owner_character->position_y;
+            offset_0 += velocity_y;
+            position_y = offset_0+owner_character->position_y;
             owner_character->rotation_z = rotation_z;
-            if (work_float_0 >= 0.0) {
+            if (offset_0 >= 0.0) {
                 owner_character->select_sequence(2);
                 owner_character->position_x = position_x;
                 owner_character->position_y = position_y;
@@ -2318,12 +2318,12 @@ void YukariObject::update_action()
             }
             break;
         case 12:
-            if (work_short_0 == 0) {
+            if (flag_0 == 0) {
                 if (attack_state.collision_result != 0 ||
                     owner_character->attack_state.health <= 0 ||
                     (position_y <= 0.0 && velocity_y < 0.0)) {
                     SCALE(3);
-                    work_short_0 = 1;
+                    flag_0 = 1;
                 }
                 velocity_y -= AS_DOUBLE(0.15f);
                 STEP();
@@ -2371,10 +2371,10 @@ void YukariObject::update_action()
                     SCALE(scale_x*AS_DOUBLE(0.95f));
                     FADE(6, 6);
                 } else {
-                    scale_y = work_float_0*(1.0-work_float_1);
+                    scale_y = scale_0*(1.0-work_float_1);
                     work_float_1 *= AS_DOUBLE(0.95f);
                     if (sequence_time >= 15) {
-                        scale_x = work_float_0*(1.0-work_float_2);
+                        scale_x = scale_0*(1.0-work_float_2);
                         work_float_2 *= AS_DOUBLE(0.95f);
                     }
                 }
@@ -2382,9 +2382,9 @@ void YukariObject::update_action()
             break;
         case 1:
             {
-                if (work_short_0 == 0) {
+                if (flag_0 == 0) {
                     if (sequence_time >= 20) release_auxiliary_renderer();
-                    if (owner_character->attack_state.health <= 0) work_short_0 = 1;
+                    if (owner_character->attack_state.health <= 0) flag_0 = 1;
                 } else {
                     release_auxiliary_renderer();
                     scale_y *= AS_DOUBLE(0.9f);
@@ -2400,8 +2400,8 @@ void YukariObject::update_action()
             break;
         case 2:
             {
-                SCALE(work_float_0+scale_x);
-                work_float_0 *= AS_DOUBLE(0.9f);
+                SCALE(scale_0+scale_x);
+                scale_0 *= AS_DOUBLE(0.9f);
                 FADE(10, 10);
             }
             break;
@@ -2511,8 +2511,8 @@ void YukariObject::update_action()
                     color_red = 0;
                     color_green = 0;
                 }
-                if (sequence_time == spawn_params[1]) {
-                    PACKET(story_crossfire_params_3, spawn_params[0], 80, 2);
+                if (sequence_time == spawn_params[SpawnParamSpeed]) {
+                    PACKET(story_crossfire_params_3, spawn_params[SpawnParamHeading], 80, 2);
                     SPAWN(Yukari::STORY_CROSSFIRE, 1, story_crossfire_params_3);
                 }
                 if (scale_y <= AS_DOUBLE(0.005f)) {
@@ -2587,9 +2587,9 @@ void YukariObject::update_action()
     case Yukari::STORY_FINALE_RING:
         switch (sequence_index) {
         case 1:
-            if (work_short_0 == 0) {
+            if (flag_0 == 0) {
                 if (owner_character->attack_state.health <= 0) {
-                    work_short_0 = 1;
+                    flag_0 = 1;
                     return;
                 }
                 scale_x = (1.0-work_float_0)*15.0;
@@ -2599,7 +2599,7 @@ void YukariObject::update_action()
                 if (sequence_time >= 60) {
                     if (scale_y < 2.0f) scale_y += AS_DOUBLE(0.05f);
                     if (scale_y >= 2.0f) {
-                        work_short_0 = 0;
+                        flag_0 = 0;
                         scale_y = 2;
                         next_sequence_block();
                         attack_state.remaining_hits = 1;
@@ -2615,14 +2615,14 @@ void YukariObject::update_action()
         case 2:
             count_projectile_graze(0);
             count_recoverable_clash(0);
-            if (work_short_0 != 0) {
+            if (flag_0 != 0) {
                 attack_state.remaining_hits = 0;
                 scale_y *= AS_DOUBLE(0.9f);
                 COLORFADE(5, 5);
                 break;
             }
             if (owner_character->attack_state.health <= 0) {
-                work_short_0 = 1;
+                flag_0 = 1;
                 return;
             }
             {
@@ -2691,7 +2691,7 @@ void YukariObject::update_action()
                                 3);
                         }
                     }
-                    if (sequence_time >= 90) work_short_0 = 1;
+                    if (sequence_time >= 90) flag_0 = 1;
                 }
             }
             break;

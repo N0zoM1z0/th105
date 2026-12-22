@@ -19,7 +19,7 @@ unsigned char Suika::handle_character_event(int event_code)
     case StoryCommandOpeningCameraStart:
         position_x = 100.0f;
         work_short_0 = 640;
-        work_short_1 = 0;
+        count_1 = 0;
         g_battle_camera.force_center_x(1, 640.0f);
         force_camera_center_y(1, static_cast<float>(work_short_0));
         g_battle_camera.force_scale(1, 1.0f);
@@ -32,9 +32,9 @@ unsigned char Suika::handle_character_event(int event_code)
         g_battle_camera.force_scale(1, 1.0f);
         work_short_0 -= 5;
         if (work_short_0 <= 0) {
-            ++work_short_1;
+            ++count_1;
             work_short_0 = 0;
-            if (work_short_1 >= 60)
+            if (count_1 >= 60)
                 return false;
         }
         return true;
@@ -130,7 +130,7 @@ unsigned char Suika::handle_character_event(int event_code)
             250 * static_cast<signed char>(other->facing);
         facing = static_cast<signed char>(-other->facing);
         set_action(FighterStoryEntranceLeap);
-        work_short_2 = 0;
+        flag_2 = 0;
         return false;
     }
 
@@ -138,7 +138,7 @@ unsigned char Suika::handle_character_event(int event_code)
         return current_action != FighterStoryEntranceLeap || sequence_index != 1;
 
     case SuikaStoryCommandReleasePose:
-        work_short_2 = 1;
+        flag_2 = 1;
         return false;
 
     case StoryCommandLeave:

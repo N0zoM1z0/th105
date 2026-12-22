@@ -470,7 +470,7 @@ void Yuyuko::finalize_action()
         zero_velocity_acceleration();
         work_float_0 = 0;
         work_short_0 = 0;
-        work_float_1 = position_y;
+        saved_y_1 = position_y;
         work_float_2 = 0;
         return;
 

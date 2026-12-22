@@ -120,7 +120,7 @@ unsigned char Marisa::handle_character_event(int event_code)
     }
 
     case MarisaStoryCommandReleasePose:
-        work_short_2 = 1;
+        flag_2 = 1;
         return false;
 
     case StoryCommandLeave:

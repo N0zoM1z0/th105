@@ -15,12 +15,12 @@ unsigned char AliceObject::update_owner_tracking_and_proximity()
         static_cast<float>(owner_character->position_x - position_x)));
     work_float_2 = heading;
 
-    float speed = static_cast<float>(work_float_0 + 2.0);
-    work_float_0 = speed;
+    float speed = static_cast<float>(speed_0 + 2.0);
+    speed_0 = speed;
     if (speed > 20.0f)
-        work_float_0 = 20.0f;
+        speed_0 = 20.0f;
 
-    set_velocity_polar(heading, work_float_0);
+    set_velocity_polar(heading, speed_0);
 
     if (position_x - owner_character->position_x > 0.0f)
         facing = -1;
@@ -64,9 +64,9 @@ unsigned char AliceObject::update_from_owner_and_target(
             (parent_object->position_x - position_x) * (parent_object->position_x - position_x);
         work_float_1 =
             (parent_object->position_y - position_y) * (parent_object->position_y - position_y);
-        work_float_2 = static_cast<float>(
+        scale_2 = static_cast<float>(
             sqrt(work_float_1 + work_float_0));
-        scale_x = work_float_2 * 0.00390625;
+        scale_x = scale_2 * 0.00390625;
 
         if (parent_object->sequence_index != expected_state) {
             return 0;

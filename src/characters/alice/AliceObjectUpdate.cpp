@@ -66,7 +66,7 @@ case AliceObjectShotBChild: {
                                                 packet, 3);
                 return;
             }
-            if(is_oob()) RETIRE();set_velocity_polar(spawn_params[0],spawn_params[1]);MOVE();
+            if(is_oob()) RETIRE();set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);MOVE();
         }
         if(frame_index==1) {scale_x*=static_cast<double>(0.85f);scale_y=scale_x;if(color_alpha<=20) RETIRE();color_alpha-=20;}
     }
@@ -118,34 +118,34 @@ case AliceObjectShotBA: {
                                             owner_character->position_y);
             break;
         case 3:
-            if(sequence_time%3==0 && work_short_0<=6) {
+            if(sequence_time%3==0 && count_0<=6) {
                 owner_character->dispatch_character_wave_handle(0);
-                ++work_short_0;
+                ++count_0;
                 th105::Character *target = attack_state.opponent;
-                work_float_2 = -atan2_degrees(
+                angle_2 = -atan2_degrees(
                     static_cast<float>(target->position_y + 100.0 - position_y),
                     static_cast<float>((target->position_x - static_cast<double>(position_x)) *
                                        facing));
-                if (spawn_params[2] == 1.0f) {
-                    if (work_float_2 < 20.0f)
-                        work_float_2 = 20.0f;
-                    if (work_float_2 > 60.0f)
-                        work_float_2 = 60.0f;
+                if (spawn_params[SpawnParamVariant] == 1.0f) {
+                    if (angle_2 < 20.0f)
+                        angle_2 = 20.0f;
+                    if (angle_2 > 60.0f)
+                        angle_2 = 60.0f;
                 } else {
-                    if (work_float_2 < -20.0f)
-                        work_float_2 = -20.0f;
-                    if (work_float_2 > 20.0f)
-                        work_float_2 = 20.0f;
+                    if (angle_2 < -20.0f)
+                        angle_2 = -20.0f;
+                    if (angle_2 > 20.0f)
+                        angle_2 = 20.0f;
                 }
                 float packet[3];
-                packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + work_float_2 - 10.0);
+                packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + angle_2 - 10.0);
                 packet[1] = 12.5f;
-                packet[2] = static_cast<float>(work_short_0 % 7);
+                packet[2] = static_cast<float>(count_0 % 7);
                 spawn_unparented_related_object(
                     AliceObjectShotBChild, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                     static_cast<float>(position_y + 5.0), facing, 1,
                     packet, 3);
-                packet[2] = static_cast<float>(static_cast<double>(work_short_0 % 7) + 7.0);
+                packet[2] = static_cast<float>(static_cast<double>(count_0 % 7) + 7.0);
                 spawn_unparented_related_object(
                     AliceObjectShotBChild, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                     static_cast<float>(position_y + 5.0), facing, 1,
@@ -220,11 +220,11 @@ case AliceObjectShotBA: {
                 RETIRE();
             if (parent_object->sequence_index == 9) {
                 if (attack_state.collision_result != 0) {
-                    if (work_short_0 >= 7) {
-                        work_short_0 = 0;
+                    if (count_0 >= 7) {
+                        count_0 = 0;
                         attack_state.collision_result = 0;
                     } else
-                        ++work_short_0;
+                        ++count_0;
                 }
                 position_x = static_cast<float>(static_cast<double>(45 * facing) +
                                                 parent_object->position_x);
@@ -320,27 +320,27 @@ case AliceObjectShotBB: {
                                         owner_character->position_y);
         break;
     case 3:
-        if(sequence_time%3==0 && work_short_0<=12) {
+        if(sequence_time%3==0 && count_0<=12) {
             owner_character->dispatch_character_wave_handle(sequence_time % 3);
-            ++work_short_0;
+            ++count_0;
             th105::Character *target = owner_character->attack_state.opponent;
-            work_float_2 = -atan2_degrees(
+            angle_2 = -atan2_degrees(
                 static_cast<float>(target->position_y + 100.0 - position_y),
                 static_cast<float>((target->position_x - static_cast<double>(position_x)) *
                                    facing));
-            if (work_float_2 < -20.0f)
-                work_float_2 = -20.0f;
-            if (work_float_2 > 20.0f)
-                work_float_2 = 20.0f;
+            if (angle_2 < -20.0f)
+                angle_2 = -20.0f;
+            if (angle_2 > 20.0f)
+                angle_2 = 20.0f;
             float packet[3];
-            packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + work_float_2 - 10.0);
+            packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + angle_2 - 10.0);
             packet[1] = 17.5f;
-            packet[2] = static_cast<float>(work_short_0 % 7);
+            packet[2] = static_cast<float>(count_0 % 7);
             spawn_unparented_related_object(
                 AliceObjectShotBChild, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                 static_cast<float>(position_y + 5.0), facing, 1,
                 packet, 3);
-            packet[2] = static_cast<float>(static_cast<double>(work_short_0 % 7) + 7.0);
+            packet[2] = static_cast<float>(static_cast<double>(count_0 % 7) + 7.0);
             spawn_unparented_related_object(
                 AliceObjectShotBChild, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                 static_cast<float>(position_y + 5.0), facing, 1,
@@ -395,12 +395,12 @@ case AliceObjectShot6B: {
      }
     switch(sequence_index) {
     case 0:
-        if(sequence_time>60 || absolute_scalar_float(attack_state.opponent->position_x-position_x)<300.0f) ++work_short_1;
-        if(work_short_1>0) {velocity_x-=4.0;if(velocity_x<0.0f) {velocity_x=0.0f;next_sequence_block();return;}}MOVE();break;
+        if(sequence_time>60 || absolute_scalar_float(attack_state.opponent->position_x-position_x)<300.0f) ++count_1;
+        if(count_1>0) {velocity_x-=4.0;if(velocity_x<0.0f) {velocity_x=0.0f;next_sequence_block();return;}}MOVE();break;
     case 2:
-        if(sequence_time%3==0 && work_short_0<=7) {
+        if(sequence_time%3==0 && count_0<=7) {
             owner_character->dispatch_character_wave_handle(sequence_time % 3);
-            ++work_short_0;
+            ++count_0;
             if (work_float_2 < -20.0f)
                 work_float_2 = -20.0f;
             if (work_float_2 > 20.0f)
@@ -408,7 +408,7 @@ case AliceObjectShot6B: {
             float packet[3];
             packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(60)) - 30.0);
             packet[1] = 30.0f;
-            packet[2] = static_cast<float>(work_short_0 % 7);
+            packet[2] = static_cast<float>(count_0 % 7);
             spawn_unparented_related_object(
                 AliceObjectShot6BChild, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                 static_cast<float>(position_y + 5.0), facing, 1,
@@ -454,9 +454,9 @@ case AliceObjectShot6BChild: {
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     if(sequence_index<=6) {
         if(frame_index==0) {
-            spawn_params[1] -= 2.0;
-            if (spawn_params[1] < 0.5f)
-                spawn_params[1] = 0.5f;
+            spawn_params[SpawnParamSpeed] -= 2.0;
+            if (spawn_params[SpawnParamSpeed] < 0.5f)
+                spawn_params[SpawnParamSpeed] = 0.5f;
             if (emit_repeated_effects_for_owner_state(0, 0, 3))
                 RETIRE();
             if (sequence_time >= 30) {
@@ -465,7 +465,7 @@ case AliceObjectShot6BChild: {
             }
             if (attack_state.collision_result != 0) {
                 next_sequence_frame();
-                spawn_params[1] = 0.5f;
+                spawn_params[SpawnParamSpeed] = 0.5f;
                 for (int count = 4; count != 0; --count) {
                     float packet[3];
                     packet[0] = RANDOM_FLOAT(360);
@@ -479,14 +479,14 @@ case AliceObjectShot6BChild: {
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
                 position_y < -160.0)
                 RETIRE();
-            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             MOVE();
         }
         if (frame_index == 1) {
-            spawn_params[1] -= 2.0;
-            if (spawn_params[1] < 0.5f)
-                spawn_params[1] = 0.5f;
-            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            spawn_params[SpawnParamSpeed] -= 2.0;
+            if (spawn_params[SpawnParamSpeed] < 0.5f)
+                spawn_params[SpawnParamSpeed] = 0.5f;
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             MOVE();
             scale_x *= static_cast<double>(0.85f);
             scale_y = scale_x;
@@ -495,10 +495,10 @@ case AliceObjectShot6BChild: {
             color_alpha -= 20;
         }
     } else {
-        spawn_params[1] -= 2.0;
-        if (spawn_params[1] < 0.5f)
-            spawn_params[1] = 0.5f;
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
+        spawn_params[SpawnParamSpeed] -= 2.0;
+        if (spawn_params[SpawnParamSpeed] < 0.5f)
+            spawn_params[SpawnParamSpeed] = 0.5f;
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         MOVE();
         scale_x *= static_cast<double>(0.85f);
         scale_y = scale_x;
@@ -520,10 +520,10 @@ case Alice::DEPLOYABLE_DOLL: {
          select_sequence(6);
      switch (sequence_index) {
      case 0: {
-         set_velocity_polar(spawn_params[0], spawn_params[1]);
-         spawn_params[1] -= 2.0;
-         if (spawn_params[1] < 0.0f) {
-             spawn_params[1] = 0.0f;
+         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+         spawn_params[SpawnParamSpeed] -= 2.0;
+         if (spawn_params[SpawnParamSpeed] < 0.0f) {
+             spawn_params[SpawnParamSpeed] = 0.0f;
              next_sequence_block();
              return;
          }
@@ -542,26 +542,26 @@ case Alice::DEPLOYABLE_DOLL: {
              owner_character->current_action == FighterAirShot6C || owner_character->current_action == FighterAirShot2C) &&
             owner_character->sequence_index == 1) {
             next_sequence_block();
-            work_short_1 = 1;
+            flag_1 = 1;
             return;
         }
         break;
     }
     case 3:
-        if(work_short_1==1) {
+        if(flag_1==1) {
             if (sequence_time == 0) {
                 owner_character->dispatch_character_wave_handle(1);
-                ++work_short_0;
+                ++count_0;
                 th105::Character *target = attack_state.opponent;
-                work_float_2 = -atan2_degrees(
+                angle_2 = -atan2_degrees(
                     static_cast<float>(target->position_y + 100.0 - position_y),
                     static_cast<float>((target->position_x - static_cast<double>(position_x)) *
                                        facing));
-                if (work_float_2 < -80.0f)
-                    work_float_2 = -80.0f;
-                if (work_float_2 > 80.0f)
-                    work_float_2 = 80.0f;
-                float packet[3] = {work_float_2, 0.0f, 0.0f};
+                if (angle_2 < -80.0f)
+                    angle_2 = -80.0f;
+                if (angle_2 > 80.0f)
+                    angle_2 = 80.0f;
+                float packet[3] = {angle_2, 0.0f, 0.0f};
                 spawn_parented_related_object(
                     AliceObjectShot6BChildB, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                     static_cast<float>(position_y + 5.0), facing, 1,
@@ -569,27 +569,27 @@ case Alice::DEPLOYABLE_DOLL: {
             }
             if(sequence_time>=90) next_sequence_block();
         }else {
-            if (sequence_time % 3 == 0 && work_short_0 <= 7) {
+            if (sequence_time % 3 == 0 && count_0 <= 7) {
                 owner_character->dispatch_character_wave_handle(0);
-                ++work_short_0;
+                ++count_0;
                 th105::Character *target = attack_state.opponent;
-                work_float_2 = -atan2_degrees(
+                angle_2 = -atan2_degrees(
                     static_cast<float>(target->position_y + 100.0 - position_y),
                     static_cast<float>((target->position_x - static_cast<double>(position_x)) *
                                        facing));
-                if (work_float_2 < -80.0f)
-                    work_float_2 = -80.0f;
-                if (work_float_2 > 80.0f)
-                    work_float_2 = 80.0f;
+                if (angle_2 < -80.0f)
+                    angle_2 = -80.0f;
+                if (angle_2 > 80.0f)
+                    angle_2 = 80.0f;
                 float packet[3];
-                packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + work_float_2 - 10.0);
+                packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + angle_2 - 10.0);
                 packet[1] = 12.5f;
-                packet[2] = static_cast<float>(work_short_0 % 7);
+                packet[2] = static_cast<float>(count_0 % 7);
                 spawn_unparented_related_object(
                     AliceObjectDeployableDollChild, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                     static_cast<float>(position_y + 5.0), facing, 1,
                     packet, 3);
-                packet[2] = static_cast<float>(static_cast<double>(work_short_0 % 7) + 7.0);
+                packet[2] = static_cast<float>(static_cast<double>(count_0 % 7) + 7.0);
                 spawn_unparented_related_object(
                     AliceObjectDeployableDollChild, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                     static_cast<float>(position_y + 5.0), facing, 1,
@@ -625,7 +625,7 @@ case Alice::DEPLOYABLE_DOLL: {
                 set_action(Alice::SPELL_COMMANDED_DOLL);
                 select_sequence(4);
                 attack_state.remaining_hits = 1;
-                work_short_0 = 0;
+                count_0 = 0;
                 return;
             }
         }
@@ -659,7 +659,7 @@ case Alice::DEPLOYABLE_DOLL: {
             --owner_character->doll_counters[Alice::PLACED_DOLL_COUNT];
             set_action(Alice::SPELL_COMMANDED_DOLL);
             select_sequence(1);
-            work_short_0 = 0;
+            count_0 = 0;
             attack_state.remaining_hits = 1;
             sequence_time = 0;
             return;
@@ -705,7 +705,7 @@ case AliceObjectDeployableDollChild: {
             if ((position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
                  position_y < -160.0f))
                 RETIRE();
-            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             MOVE();
         }
         if(frame_index==1) {scale_x*=static_cast<double>(0.85f);scale_y=scale_x;if(color_alpha<=20) RETIRE();color_alpha-=20;}
@@ -738,8 +738,8 @@ case AliceObjectShot6BChildB: {
     }
     if (frame_index == 1) {
         count_projectile_graze(0);
-        if (attack_state.collision_result != 0 && ++work_short_0 >= 7) {
-            work_short_0 = 0;
+        if (attack_state.collision_result != 0 && ++count_0 >= 7) {
+            count_0 = 0;
             attack_state.collision_result = 0;
         }
     }
@@ -751,11 +751,11 @@ case AliceObjectNingyouSousou: {
 
     if(sequence_index<=2 && (emit_repeated_effects_for_owner_state(0,1,3) || attack_state.health<=-750)) select_sequence(3);
     if (sequence_index == 0) {
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
-        spawn_params[0] -= 2.0;
-        spawn_params[1] -= 1.0;
-        if (spawn_params[1] < 0.0f) {
-            spawn_params[1] = 0.0f;
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+        spawn_params[SpawnParamHeading] -= 2.0;
+        spawn_params[SpawnParamSpeed] -= 1.0;
+        if (spawn_params[SpawnParamSpeed] < 0.0f) {
+            spawn_params[SpawnParamSpeed] = 0.0f;
             next_sequence_block();
             return;
         }
@@ -776,7 +776,7 @@ case AliceObjectNingyouSousou: {
             select_sequence(3);
             return;
         }
-        if(attack_state.collision_result!=0 && ++work_short_0>=4) {work_short_0=0;attack_state.collision_result=0;}
+        if(attack_state.collision_result!=0 && ++count_0>=4) {count_0=0;attack_state.collision_result=0;}
         if (sequence_time >= 10 * (owner_character->skill_levels[0] + 8) ||
             attack_state.remaining_hits <= 0) {
             next_sequence_block();
@@ -850,15 +850,15 @@ case AliceObjectNingyouKisou: {
         }
         count_projectile_graze(0);
         if (work_short_0 == 0) {
-            spawn_params[1] -= 0.5;
-            if (spawn_params[1] < 0.0f) {
-                spawn_params[1] = 0.0f;
+            spawn_params[SpawnParamSpeed] -= 0.5;
+            if (spawn_params[SpawnParamSpeed] < 0.0f) {
+                spawn_params[SpawnParamSpeed] = 0.0f;
                 work_short_0 = 1;
             }
-            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             MOVE();
         }
-        if (work_short_0 == 1 && ++work_short_1 >= 30) {
+        if (work_short_0 == 1 && ++count_1 >= 30) {
             if (owner_character->skill_levels[4] >= 3) {
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
@@ -866,13 +866,13 @@ case AliceObjectNingyouKisou: {
             work_short_0 = 2;
         }
         if(work_short_0==2) {
-            spawn_params[0] =
+            spawn_params[SpawnParamHeading] =
                 -atan2_degrees(static_cast<float>(owner_character->position_y + 100.0 - position_y),
                                owner_character->position_x - position_x);
-            spawn_params[1] += 0.5;
+            spawn_params[SpawnParamSpeed] += 0.5;
             if (work_float_0 > 20.0f)
                 work_float_0 = 20.0f;
-            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             ::Alice *owner = owner_character;
             position_x = velocity_x + position_x;
             nextY = velocity_y + position_y;
@@ -1162,11 +1162,11 @@ case AliceObjectOoedoKarakuriDoll: {
             select_sequence(0);
             return;
         }
-        if (owner_character->skill_levels[9] >= 2 && work_short_0 == 0) {
+        if (owner_character->skill_levels[9] >= 2 && flag_0 == 0) {
             th105::Character *target = attack_state.opponent;
             double dx = (target->position_x - static_cast<double>(position_x)) * facing;
             if (dx <= 200.0 && dx >= 0.0 && target->position_y > position_y) {
-                work_short_0 = 1;
+                flag_0 = 1;
                 select_sequence(7);
                 velocity_x = 4.0f;
                 velocity_y = static_cast<float>(
@@ -1428,15 +1428,15 @@ case AliceObjectNingyouOkisou: {
     if (sequence_index == 3) {
         if (sequence_time == 0) {
             owner_character->dispatch_character_wave_handle(7);
-            spawn_params[0] = 45.0f;
-            spawn_params[1] = 55.0f;
+            spawn_params[SpawnParamHeading] = 45.0f;
+            spawn_params[SpawnParamSpeed] = 55.0f;
         }
-        spawn_params[1] -= 5.0;
-        if (spawn_params[1] < -0.5f) {
-            spawn_params[1] = -0.5f;
+        spawn_params[SpawnParamSpeed] -= 5.0;
+        if (spawn_params[SpawnParamSpeed] < -0.5f) {
+            spawn_params[SpawnParamSpeed] = -0.5f;
             attack_state.remaining_hits = 0;
         }
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         count_projectile_graze(0);
         if (attack_state.round_damage > 0) {
             select_sequence(4);
@@ -1551,11 +1551,11 @@ case Alice::COMMANDED_DOLL: {
     attack_state.skill_index=3;
     if(sequence_index<=2 && (emit_repeated_effects_for_owner_state(0,1,3) || attack_state.health<=-750)) select_sequence(3);
     if (sequence_index == 0) {
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
-        spawn_params[0] -= 2.0;
-        spawn_params[1] -= 1.0;
-        if (spawn_params[1] < 0.0f) {
-            spawn_params[1] = 0.0f;
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+        spawn_params[SpawnParamHeading] -= 2.0;
+        spawn_params[SpawnParamSpeed] -= 1.0;
+        if (spawn_params[SpawnParamSpeed] < 0.0f) {
+            spawn_params[SpawnParamSpeed] = 0.0f;
             next_sequence_block();
             return;
         }
@@ -1565,10 +1565,10 @@ case Alice::COMMANDED_DOLL: {
     }
     if(sequence_index==1) {
         th105::Character *target = attack_state.opponent;
-        work_float_2 = -atan2_degrees(
+        angle_2 = -atan2_degrees(
             static_cast<float>(target->position_y + 100.0 - position_y),
             static_cast<float>((target->position_x - static_cast<double>(position_x)) * facing));
-        set_velocity_polar(work_float_2, 2.0f);
+        set_velocity_polar(angle_2, 2.0f);
         if (sequence_time == 0) {
             float packet[3] = {0.0f, 0.0f, 5.0f};
             spawn_parented_related_object(Alice::COMMANDED_DOLL, position_x, position_y, facing, 1,
@@ -1581,7 +1581,7 @@ case Alice::COMMANDED_DOLL: {
             select_sequence(3);
             return;
         }
-        if(attack_state.collision_result!=0 && ++work_short_0>=4) {work_short_0=0;attack_state.collision_result=0;}
+        if(attack_state.collision_result!=0 && ++count_0>=4) {count_0=0;attack_state.collision_result=0;}
         if (sequence_time >= 5 * (owner_character->skill_levels[3] + 18) ||
             attack_state.remaining_hits <= 0) {
             next_sequence_block();
@@ -1680,14 +1680,14 @@ case Alice::DOLL_CHAIN_PROJECTILE: {
                 owner_character->placed_doll_consumed
                     [owner_character->doll_counters[Alice::PLACED_DOLL_COUNT] - 1] = 1;
                 if (owner_character->doll_counters[Alice::PLACED_DOLL_COUNT] == 1) {
-                    spawn_params[0] =
+                    spawn_params[SpawnParamHeading] =
                         -atan2_degrees(static_cast<float>(attack_state.opponent->position_y -
                                                           static_cast<double>(position_y) + 100.0),
                                        static_cast<float>((attack_state.opponent->position_x -
                                                            static_cast<double>(position_x)) *
                                                           facing));
                 } else {
-                    spawn_params[0] = -atan2_degrees(
+                    spawn_params[SpawnParamHeading] = -atan2_degrees(
                         owner_character->placed_doll_y
                                 [owner_character->doll_counters[Alice::PLACED_DOLL_COUNT] - 2] -
                             position_y,
@@ -1707,7 +1707,7 @@ case Alice::DOLL_CHAIN_PROJECTILE: {
                 owner_character->dispatch_character_wave_handle(13);
             }
         }
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         position_x = static_cast<float>(velocity_x * static_cast<double>(facing) + position_x);
         position_y = velocity_y + position_y;
         if (owner_character->doll_counters[Alice::PLACED_DOLL_COUNT] <= 0 &&
@@ -1768,14 +1768,14 @@ case Alice::DOLL_CHAIN_PROJECTILE: {
                 owner_character->placed_doll_consumed
                     [owner_character->doll_counters[Alice::PLACED_DOLL_COUNT] - 1] = 1;
                 if (owner_character->doll_counters[Alice::PLACED_DOLL_COUNT] == 1) {
-                    spawn_params[0] =
+                    spawn_params[SpawnParamHeading] =
                         -atan2_degrees(static_cast<float>(attack_state.opponent->position_y -
                                                           static_cast<double>(position_y) + 100.0),
                                        static_cast<float>((attack_state.opponent->position_x -
                                                            static_cast<double>(position_x)) *
                                                           facing));
                 } else {
-                    spawn_params[0] = -atan2_degrees(
+                    spawn_params[SpawnParamHeading] = -atan2_degrees(
                         owner_character->placed_doll_y
                                 [owner_character->doll_counters[Alice::PLACED_DOLL_COUNT] - 2] -
                             position_y,
@@ -1795,7 +1795,7 @@ case Alice::DOLL_CHAIN_PROJECTILE: {
                 owner_character->dispatch_character_wave_handle(13);
             }
         }
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         position_x = static_cast<float>(velocity_x * static_cast<double>(facing) + position_x);
         position_y = velocity_y + position_y;
         if (owner_character->doll_counters[Alice::PLACED_DOLL_COUNT] <= 0 &&
@@ -1878,14 +1878,14 @@ case AliceObjectOrbitDollActivation: {
         work_float_1 = static_cast<float>((owner->position_y + 115.0 - position_y) *
                                           (owner->position_y + 115.0 - position_y));
         work_float_2 = sqrt_float_value(work_float_1 + work_float_0);
-        spawn_params[0] =
+        spawn_params[SpawnParamHeading] =
             -atan2_degrees(static_cast<float>(owner->position_y + 115.0 - position_y),
                            static_cast<float>(static_cast<double>(50 * owner->facing) +
                                               owner->position_x - position_x));
-        spawn_params[1] = static_cast<float>(work_float_2 * static_cast<double>(0.2f));
-        if (spawn_params[1] > 50.0f)
-            spawn_params[1] = 50.0f;
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
+        spawn_params[SpawnParamSpeed] = static_cast<float>(work_float_2 * static_cast<double>(0.2f));
+        if (spawn_params[SpawnParamSpeed] > 50.0f)
+            spawn_params[SpawnParamSpeed] = 50.0f;
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         if (velocity_x < 0.0f)
             facing = -1;
         else
@@ -2007,8 +2007,8 @@ case AliceObjectOrbitDollActivation: {
                     work_short_0 = 2;
             }
             count_projectile_graze(0);
-            if (attack_state.collision_result != 0 && ++work_short_1 >= 3) {
-                work_short_1 = 0;
+            if (attack_state.collision_result != 0 && ++count_1 >= 3) {
+                count_1 = 0;
                 attack_state.collision_result = 0;
             }
         }
@@ -2044,12 +2044,12 @@ case AliceObjectOrbitDollAllActivation: {
         double dy = static_cast<double>(desiredY) - position_y;
         work_float_1 = static_cast<float>(dy * dy);
         work_float_2 = sqrt_float_value(work_float_1 + work_float_0);
-        spawn_params[0] =
+        spawn_params[SpawnParamHeading] =
             -atan2_degrees(desiredY - position_y, static_cast<float>(desiredX - position_x));
-        spawn_params[1] = static_cast<float>(work_float_2 * static_cast<double>(0.2f));
-        if (spawn_params[1] > 50.0f)
-            spawn_params[1] = 50.0f;
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
+        spawn_params[SpawnParamSpeed] = static_cast<float>(work_float_2 * static_cast<double>(0.2f));
+        if (spawn_params[SpawnParamSpeed] > 50.0f)
+            spawn_params[SpawnParamSpeed] = 50.0f;
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         if (velocity_x < 0.0f)
             facing = -1;
         else
@@ -2181,8 +2181,8 @@ case AliceObjectOrbitDollAllActivation: {
                     work_short_0 = 2;
             }
             count_projectile_graze(0);
-            if (attack_state.collision_result != 0 && ++work_short_1 >= 3) {
-                work_short_1 = 0;
+            if (attack_state.collision_result != 0 && ++count_1 >= 3) {
+                count_1 = 0;
                 attack_state.collision_result = 0;
             }
         }
@@ -2210,21 +2210,21 @@ case AliceObjectMelee: {
             if (velocity_y < 0.5f)
                 velocity_y = 0.5f;
             work_float_0 = facing * velocity_x + work_float_0;
-            work_float_1 += velocity_y;
+            offset_1 += velocity_y;
             position_x = static_cast<float>(static_cast<double>(30 * facing) +
                                             owner_character->position_x + work_float_0);
-            position_y = static_cast<float>(owner_character->position_y + 100.0 + work_float_1);
+            position_y = static_cast<float>(owner_character->position_y + 100.0 + offset_1);
             owner_character->attack_state.collision_result = attack_state.collision_result;
             if (sequence_index == 2 && sequence_time % 2 == 0 && frame_index >= 1) {
-                work_float_2 = static_cast<float>(static_cast<double>(RANDOM_FLOAT(90)) - 45.0);
-                float packet[3] = {work_float_2, 0.0f, 5.0f};
+                angle_2 = static_cast<float>(static_cast<double>(RANDOM_FLOAT(90)) - 45.0);
+                float packet[3] = {angle_2, 0.0f, 5.0f};
                 spawn_unparented_related_object(
                     AliceObjectMelee,
-                    static_cast<float>(lookup_orientation_cosine_quantized_abs(-work_float_2) *
+                    static_cast<float>(lookup_orientation_cosine_quantized_abs(-angle_2) *
                                            100.0 * static_cast<double>(facing) +
                                        position_x),
                     static_cast<float>(
-                        lookup_orientation_sine_quantized_abs(-work_float_2) * 100.0 + position_y),
+                        lookup_orientation_sine_quantized_abs(-angle_2) * 100.0 + position_y),
                     facing, 1, packet, 3);
             }
         }
@@ -2258,7 +2258,7 @@ case AliceObjectMelee: {
         scale_y *= static_cast<double>(0.8f);
         if (scale_y <= 0.05f)
             RETIRE();
-        set_velocity_polar(spawn_params[0], 15.0f);
+        set_velocity_polar(spawn_params[SpawnParamHeading], 15.0f);
         MOVE();
         break;
     case 6:case 7:case 8: {
@@ -2271,18 +2271,18 @@ case AliceObjectMelee: {
         if (owner_character->current_action != FighterAttack6A && sequence_index <= 7) {
             select_sequence(3);
             work_float_0 = 0.0f;
-            work_float_1 = 0.0f;
+            offset_1 = 0.0f;
             return;
         }
         if(sequence_index==6) {
             if (parent_object) {
                 position_x = static_cast<float>(static_cast<double>(facing) * work_float_0 +
                                                 parent_object->position_x);
-                position_y = parent_object->position_y + work_float_1;
+                position_y = parent_object->position_y + offset_1;
                 work_float_0 = static_cast<float>(
-                    lookup_orientation_cosine_quantized_abs(spawn_params[0]) * 5.0 + work_float_0);
-                work_float_1 = static_cast<float>(
-                    lookup_orientation_sine_quantized_abs(spawn_params[0]) * 15.0 + work_float_1);
+                    lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) * 5.0 + work_float_0);
+                offset_1 = static_cast<float>(
+                    lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) * 15.0 + offset_1);
             } else {
                 select_sequence(3);
                 if (position_x - owner_character->position_x > 0.0f)
@@ -2290,7 +2290,7 @@ case AliceObjectMelee: {
                 if (position_x - owner_character->position_x < 0.0f)
                     facing = 1;
                 work_float_0 = 0.0f;
-                work_float_1 = 0.0f;
+                offset_1 = 0.0f;
                 return;
             }
         }
@@ -2300,10 +2300,10 @@ case AliceObjectMelee: {
                 spawn_unparented_related_object(
                     AliceObjectMelee,
                     static_cast<float>(
-                        (lookup_orientation_cosine_quantized_abs(spawn_params[0]) * 5.0 + 135.0) *
+                        (lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) * 5.0 + 135.0) *
                             static_cast<double>(facing) +
                         position_x),
-                    static_cast<float>(lookup_orientation_sine_quantized_abs(spawn_params[0]) *
+                    static_cast<float>(lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) *
                                            15.0 +
                                        position_y + 3.0),
                     facing, 1, packet, 3);
@@ -2311,7 +2311,7 @@ case AliceObjectMelee: {
             if (parent_object) {
                 position_x = static_cast<float>(work_float_0 * static_cast<double>(facing) +
                                                 parent_object->position_x);
-                position_y = parent_object->position_y + work_float_1;
+                position_y = parent_object->position_y + offset_1;
             } else {
                 select_sequence(3);
                 if (position_x - owner_character->position_x > 0.0f)
@@ -2319,7 +2319,7 @@ case AliceObjectMelee: {
                 if (position_x - owner_character->position_x < 0.0f)
                     facing = 1;
                 work_float_0 = 0.0f;
-                work_float_1 = 0.0f;
+                offset_1 = 0.0f;
                 return;
             }
         }
@@ -2341,10 +2341,10 @@ case AliceObjectMelee: {
             if (velocity_x <= 0.5f)
                 velocity_x = 0.5f;
             work_float_0 = facing * velocity_x + work_float_0;
-            work_float_1 = velocity_y + work_float_1;
+            offset_1 = velocity_y + offset_1;
             position_x = static_cast<float>(static_cast<double>(110 * facing) +
                                             owner_character->position_x + work_float_0);
-            position_y = static_cast<float>(owner_character->position_y + 105.0 + work_float_1);
+            position_y = static_cast<float>(owner_character->position_y + 105.0 + offset_1);
             owner_character->attack_state.collision_result = attack_state.collision_result;
             if (frame_index == 2 && frame_timer == 10)
                 RETIRE();
@@ -2371,18 +2371,18 @@ case AliceObjectMelee: {
             select_sequence(3);
             rotation_z = 0.0f;
             work_float_0 = 0.0f;
-            work_float_1 = 0.0f;
+            offset_1 = 0.0f;
             return;
         }
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
-        spawn_params[1] -= 4.0;
-        if (spawn_params[1] <= 1.0f)
-            spawn_params[1] = 1.0f;
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+        spawn_params[SpawnParamSpeed] -= 4.0;
+        if (spawn_params[SpawnParamSpeed] <= 1.0f)
+            spawn_params[SpawnParamSpeed] = 1.0f;
         work_float_0 = static_cast<float>(velocity_x * static_cast<double>(facing) + work_float_0);
-        work_float_1 = velocity_y + work_float_1;
+        offset_1 = velocity_y + offset_1;
         position_x = static_cast<float>(static_cast<double>(30 * facing) +
                                         owner_character->position_x + work_float_0);
-        position_y = static_cast<float>(owner_character->position_y + 100.0 + work_float_1);
+        position_y = static_cast<float>(owner_character->position_y + 100.0 + offset_1);
         int collision = attack_state.collision_result;
         if (collision != 0)
             owner_character->attack_state.collision_result = collision;
@@ -2393,7 +2393,7 @@ case AliceObjectMelee: {
                 select_sequence(3);
                 rotation_z = 0.0f;
                 work_float_0 = 0.0f;
-                work_float_1 = 0.0f;
+                offset_1 = 0.0f;
                 return;
             }
         }
@@ -2405,7 +2405,7 @@ case AliceObjectMelee: {
         if (color_alpha < 15)
             RETIRE();
         color_alpha -= 15;
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         MOVE();
         break;
     case 14:case 15:case 16: {
@@ -2418,18 +2418,18 @@ case AliceObjectMelee: {
         if (owner_character->current_action != FighterAirAttack6A && sequence_index <= 15) {
             select_sequence(3);
             work_float_0 = 0.0f;
-            work_float_1 = 0.0f;
+            offset_1 = 0.0f;
             return;
         }
         if(sequence_index==14) {
             if (parent_object) {
                 position_x = static_cast<float>(static_cast<double>(facing) * work_float_0 +
                                                 parent_object->position_x);
-                position_y = parent_object->position_y + work_float_1;
+                position_y = parent_object->position_y + offset_1;
                 work_float_0 = static_cast<float>(
-                    lookup_orientation_cosine_quantized_abs(spawn_params[0]) * 5.0 + work_float_0);
-                work_float_1 = static_cast<float>(
-                    lookup_orientation_sine_quantized_abs(spawn_params[0]) * 15.0 + work_float_1);
+                    lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) * 5.0 + work_float_0);
+                offset_1 = static_cast<float>(
+                    lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) * 15.0 + offset_1);
             } else {
                 select_sequence(3);
                 if (position_x - owner_character->position_x > 0.0f)
@@ -2437,7 +2437,7 @@ case AliceObjectMelee: {
                 if (position_x - owner_character->position_x < 0.0f)
                     facing = 1;
                 work_float_0 = 0.0f;
-                work_float_1 = 0.0f;
+                offset_1 = 0.0f;
                 return;
             }
         }
@@ -2447,10 +2447,10 @@ case AliceObjectMelee: {
                 spawn_unparented_related_object(
                     AliceObjectMelee,
                     static_cast<float>(
-                        (lookup_orientation_cosine_quantized_abs(spawn_params[0]) * 5.0 + 135.0) *
+                        (lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) * 5.0 + 135.0) *
                             static_cast<double>(facing) +
                         position_x),
-                    static_cast<float>(lookup_orientation_sine_quantized_abs(spawn_params[0]) *
+                    static_cast<float>(lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) *
                                            15.0 +
                                        position_y + 3.0),
                     facing, 1, packet, 3);
@@ -2458,7 +2458,7 @@ case AliceObjectMelee: {
             if (parent_object) {
                 position_x = static_cast<float>(work_float_0 * static_cast<double>(facing) +
                                                 parent_object->position_x);
-                position_y = parent_object->position_y + work_float_1;
+                position_y = parent_object->position_y + offset_1;
             } else {
                 select_sequence(3);
                 if (position_x - owner_character->position_x > 0.0f)
@@ -2466,7 +2466,7 @@ case AliceObjectMelee: {
                 if (position_x - owner_character->position_x < 0.0f)
                     facing = 1;
                 work_float_0 = 0.0f;
-                work_float_1 = 0.0f;
+                offset_1 = 0.0f;
                 return;
             }
         }
@@ -2488,10 +2488,10 @@ case AliceObjectMelee: {
             if (velocity_x <= 0.5f)
                 velocity_x = 0.5f;
             work_float_0 = facing * velocity_x + work_float_0;
-            work_float_1 = velocity_y + work_float_1;
+            offset_1 = velocity_y + offset_1;
             position_x = static_cast<float>(static_cast<double>(50 * facing) +
                                             owner_character->position_x + work_float_0);
-            position_y = static_cast<float>(owner_character->position_y + 140.0 + work_float_1);
+            position_y = static_cast<float>(owner_character->position_y + 140.0 + offset_1);
             owner_character->attack_state.collision_result = attack_state.collision_result;
             if (frame_index == 2 && frame_timer == 10)
                 RETIRE();
@@ -2507,7 +2507,7 @@ case AliceObjectMelee: {
         if (owner_character->current_action != FighterAirAttack2A && sequence_index <= 18) {
             select_sequence(3);
             work_float_0 = 0.0f;
-            work_float_1 = 0.0f;
+            offset_1 = 0.0f;
             return;
         }
         if (sequence_index == 17) {
@@ -2517,34 +2517,34 @@ case AliceObjectMelee: {
             }
             position_x = static_cast<float>((work_float_0 + 25.0) * static_cast<double>(facing) +
                                             owner_character->position_x);
-            position_y = static_cast<float>(owner_character->position_y + 95.0 + work_float_1);
-            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            position_y = static_cast<float>(owner_character->position_y + 95.0 + offset_1);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             work_float_0 = velocity_x + work_float_0;
-            work_float_1 = velocity_y + work_float_1;
+            offset_1 = velocity_y + offset_1;
         }
         if (sequence_index == 18) {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
                 float packet[3] = {45.0f, 2.0f, 13.0f};
                 spawn_unparented_related_object(AliceObjectMelee, position_x, position_y, facing, 1,
                                                 packet, 3);
-                spawn_params[0] = 45.0f;
-                spawn_params[1] = 30.0f;
+                spawn_params[SpawnParamHeading] = 45.0f;
+                spawn_params[SpawnParamSpeed] = 30.0f;
             }
             position_x = static_cast<float>((work_float_0 + 25.0) * static_cast<double>(facing) +
                                             owner_character->position_x);
-            position_y = static_cast<float>(owner_character->position_y + 95.0 + work_float_1);
-            set_velocity_polar(spawn_params[0], spawn_params[1]);
-            spawn_params[1] -= 3.0;
-            if (spawn_params[1] < 0.5f)
-                spawn_params[1] = 0.5f;
+            position_y = static_cast<float>(owner_character->position_y + 95.0 + offset_1);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            spawn_params[SpawnParamSpeed] -= 3.0;
+            if (spawn_params[SpawnParamSpeed] < 0.5f)
+                spawn_params[SpawnParamSpeed] = 0.5f;
             if (sequence_time >= 8)
                 attack_state.remaining_hits = 0;
             work_float_0 = velocity_x + work_float_0;
-            work_float_1 = velocity_y + work_float_1;
+            offset_1 = velocity_y + offset_1;
             if (sequence_time >= 26) {
                 select_sequence(3);
                 work_float_0 = 0.0f;
-                work_float_1 = 0.0f;
+                offset_1 = 0.0f;
                 return;
             }
         }
@@ -2574,21 +2574,21 @@ case AliceObjectMelee: {
             if (velocity_y < 0.5f)
                 velocity_y = 0.5f;
             work_float_0 = facing * velocity_x + work_float_0;
-            work_float_1 += velocity_y;
+            offset_1 += velocity_y;
             position_x = static_cast<float>(static_cast<double>(30 * facing) +
                                             owner_character->position_x + work_float_0);
-            position_y = static_cast<float>(owner_character->position_y + 100.0 + work_float_1);
+            position_y = static_cast<float>(owner_character->position_y + 100.0 + offset_1);
             owner_character->attack_state.collision_result = attack_state.collision_result;
             if (sequence_index == 20 && sequence_time % 2 == 0 && frame_index >= 1) {
-                work_float_2 = static_cast<float>(static_cast<double>(RANDOM_FLOAT(90)) - 45.0);
-                float packet[3] = {work_float_2, 0.0f, 5.0f};
+                angle_2 = static_cast<float>(static_cast<double>(RANDOM_FLOAT(90)) - 45.0);
+                float packet[3] = {angle_2, 0.0f, 5.0f};
                 spawn_unparented_related_object(
                     AliceObjectMelee,
-                    static_cast<float>(lookup_orientation_cosine_quantized_abs(-work_float_2) *
+                    static_cast<float>(lookup_orientation_cosine_quantized_abs(-angle_2) *
                                            100.0 * static_cast<double>(facing) +
                                        position_x),
                     static_cast<float>(
-                        lookup_orientation_sine_quantized_abs(-work_float_2) * 100.0 + position_y),
+                        lookup_orientation_sine_quantized_abs(-angle_2) * 100.0 + position_y),
                     facing, 1, packet, 3);
             }
         }
@@ -2709,7 +2709,7 @@ case AliceObjectMelee: {
         if (owner_character->current_action != FighterAirAttack8A && sequence_index <= 24) {
             select_sequence(3);
             work_float_0 = 0.0f;
-            work_float_1 = 0.0f;
+            offset_1 = 0.0f;
             return;
         }
         if (sequence_index == 24) {
@@ -2719,34 +2719,34 @@ case AliceObjectMelee: {
             }
             position_x = static_cast<float>((work_float_0 + 25.0) * static_cast<double>(facing) +
                                             owner_character->position_x);
-            position_y = static_cast<float>(owner_character->position_y + 95.0 + work_float_1);
-            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            position_y = static_cast<float>(owner_character->position_y + 95.0 + offset_1);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             work_float_0 = velocity_x + work_float_0;
-            work_float_1 = velocity_y + work_float_1;
+            offset_1 = velocity_y + offset_1;
         }
         if (sequence_index == 25) {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
                 float packet[3] = {-45.0f, 2.0f, 13.0f};
                 spawn_unparented_related_object(AliceObjectMelee, position_x, position_y, facing, 1,
                                                 packet, 3);
-                spawn_params[0] = -45.0f;
-                spawn_params[1] = 30.0f;
+                spawn_params[SpawnParamHeading] = -45.0f;
+                spawn_params[SpawnParamSpeed] = 30.0f;
             }
             position_x = static_cast<float>((work_float_0 + 30.0) * static_cast<double>(facing) +
                                             owner_character->position_x);
-            position_y = static_cast<float>(owner_character->position_y + 120.0 + work_float_1);
-            set_velocity_polar(spawn_params[0], spawn_params[1]);
-            spawn_params[1] -= 3.0;
-            if (spawn_params[1] < 0.5f)
-                spawn_params[1] = 0.5f;
+            position_y = static_cast<float>(owner_character->position_y + 120.0 + offset_1);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            spawn_params[SpawnParamSpeed] -= 3.0;
+            if (spawn_params[SpawnParamSpeed] < 0.5f)
+                spawn_params[SpawnParamSpeed] = 0.5f;
             if (sequence_time >= 8)
                 attack_state.remaining_hits = 0;
             work_float_0 = velocity_x + work_float_0;
-            work_float_1 = velocity_y + work_float_1;
+            offset_1 = velocity_y + offset_1;
             if (sequence_time >= 18) {
                 select_sequence(3);
                 work_float_0 = 0.0f;
-                work_float_1 = 0.0f;
+                offset_1 = 0.0f;
                 return;
             }
         }
@@ -2780,7 +2780,7 @@ case AliceObjectMelee: {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 &&
                 sequence_index == 12) {
                 owner_character->dispatch_indexed_event_member(SystemSoundSwingLight);
-                float packet[3] = {spawn_params[0], 3.0f, 13.0f};
+                float packet[3] = {spawn_params[SpawnParamHeading], 3.0f, 13.0f};
                 spawn_unparented_related_object(AliceObjectMelee, position_x, position_y, facing, 1,
                                                 packet, 3);
             }
@@ -2864,10 +2864,10 @@ case AliceObjectArtfulSacrifice: {
     if (sequence_index == 5) {
         scale_x += static_cast<double>(0.01f);
         scale_y = scale_x;
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
-        spawn_params[1] -= 1.5;
-        if (spawn_params[1] < 0.5f)
-            spawn_params[1] = 0.5f;
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+        spawn_params[SpawnParamSpeed] -= 1.5;
+        if (spawn_params[SpawnParamSpeed] < 0.5f)
+            spawn_params[SpawnParamSpeed] = 0.5f;
         position_x = static_cast<float>(static_cast<double>(facing) * velocity_x + position_x);
         position_y = static_cast<float>(velocity_y * static_cast<double>(0.2f) + position_y);
         if (color_alpha >= 5)
@@ -2916,8 +2916,8 @@ case AliceObjectLittleLegion: {
                                           packet, 4);
         }
         count_projectile_graze(0);
-        if (attack_state.collision_result != 0 && ++work_short_2 >= 30) {
-            work_short_2 = 0;
+        if (attack_state.collision_result != 0 && ++count_2 >= 30) {
+            count_2 = 0;
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
         }
@@ -2999,14 +2999,14 @@ case AliceObjectShanghaiDoll: {
         work_float_1 = static_cast<float>((owner->position_y + 115.0 - position_y) *
                                           (owner->position_y + 115.0 - position_y));
         work_float_2 = sqrt_float_value(work_float_1 + work_float_0);
-        spawn_params[0] =
+        spawn_params[SpawnParamHeading] =
             -atan2_degrees(static_cast<float>(owner->position_y + 115.0 - position_y),
                            static_cast<float>(static_cast<double>(50 * owner->facing) +
                                               owner->position_x - position_x));
-        spawn_params[1] = static_cast<float>(work_float_2 * static_cast<double>(0.2f));
-        if (spawn_params[1] > 50.0f)
-            spawn_params[1] = 50.0f;
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
+        spawn_params[SpawnParamSpeed] = static_cast<float>(work_float_2 * static_cast<double>(0.2f));
+        if (spawn_params[SpawnParamSpeed] > 50.0f)
+            spawn_params[SpawnParamSpeed] = 50.0f;
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         if (velocity_x < 0.0f)
             facing = -1;
         else
@@ -3122,8 +3122,8 @@ case AliceObjectShanghaiDoll: {
                     work_short_0 = 2;
             }
             count_projectile_graze(0);
-            if (attack_state.collision_result != 0 && ++work_short_1 >= 3) {
-                work_short_1 = 0;
+            if (attack_state.collision_result != 0 && ++count_1 >= 3) {
+                count_1 = 0;
                 attack_state.collision_result = 0;
             }
         }
@@ -3216,10 +3216,10 @@ case AliceObjectReturnInanimateness: {
     if (sequence_index == 5) {
         scale_x += static_cast<double>(0.01f);
         scale_y = scale_x;
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
-        spawn_params[1] -= 1.5;
-        if (spawn_params[1] < 0.5f) {
-            spawn_params[1] = 0.5f;
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+        spawn_params[SpawnParamSpeed] -= 1.5;
+        if (spawn_params[SpawnParamSpeed] < 0.5f) {
+            spawn_params[SpawnParamSpeed] = 0.5f;
             if (color_alpha < 5)
                 RETIRE();
             color_alpha -= 5;
@@ -3295,8 +3295,8 @@ case AliceObjectDollsWar: {
                                           packet, 4);
         }
         count_projectile_graze(0);
-        if (attack_state.collision_result != 0 && ++work_short_2 >= 30) {
-            work_short_2 = 0;
+        if (attack_state.collision_result != 0 && ++count_2 >= 30) {
+            count_2 = 0;
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
         }
@@ -3389,12 +3389,12 @@ case AliceObjectHouraiDoll: {
         double dy = static_cast<double>(desiredY) - position_y;
         work_float_1 = static_cast<float>(dy * dy);
         work_float_2 = sqrt_float_value(work_float_1 + work_float_0);
-        spawn_params[0] = -atan2_degrees(static_cast<float>(desiredY - position_y),
+        spawn_params[SpawnParamHeading] = -atan2_degrees(static_cast<float>(desiredY - position_y),
                                          static_cast<float>(desiredX - position_x));
-        spawn_params[1] = static_cast<float>(work_float_2 * static_cast<double>(0.2f));
-        if (spawn_params[1] > 50.0f)
-            spawn_params[1] = 50.0f;
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
+        spawn_params[SpawnParamSpeed] = static_cast<float>(work_float_2 * static_cast<double>(0.2f));
+        if (spawn_params[SpawnParamSpeed] > 50.0f)
+            spawn_params[SpawnParamSpeed] = 50.0f;
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         if (velocity_x < 0.0f)
             facing = -1;
         else
@@ -3515,8 +3515,8 @@ case AliceObjectHouraiDoll: {
                     work_short_0 = 2;
             }
             count_projectile_graze(0);
-            if (attack_state.collision_result != 0 && ++work_short_1 >= 3) {
-                work_short_1 = 0;
+            if (attack_state.collision_result != 0 && ++count_1 >= 3) {
+                count_1 = 0;
                 attack_state.collision_result = 0;
             }
         }
@@ -3531,10 +3531,10 @@ case AliceObjectSeekerDolls: {
          owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 5)
          select_sequence(6);
      if (sequence_index == 0) {
-         set_velocity_polar(spawn_params[0], spawn_params[1]);
-         spawn_params[1] -= 1.0;
-         if (spawn_params[1] <= 0.0f) {
-             spawn_params[1] = 0.0f;
+         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+         spawn_params[SpawnParamSpeed] -= 1.0;
+         if (spawn_params[SpawnParamSpeed] <= 0.0f) {
+             spawn_params[SpawnParamSpeed] = 0.0f;
              next_sequence_block();
              return;
          }
@@ -3607,8 +3607,8 @@ case AliceObjectSeekerDolls: {
             scale_y = static_cast<float>(
                 static_cast<double>(sequence_time & 2) * static_cast<double>(0.2f) + 2.0);
             count_projectile_graze(0);
-            if (attack_state.collision_result != 0 && ++work_short_0 >= 7) {
-                work_short_0 = 0;
+            if (attack_state.collision_result != 0 && ++count_0 >= 7) {
+                count_0 = 0;
                 attack_state.collision_result = 0;
             }
         }
@@ -3617,14 +3617,14 @@ case AliceObjectSeekerDolls: {
     if (sequence_index == 9) {
         if (!parent_object)
             RETIRE();
-        if (work_short_0 == 0) {
+        if (count_0 == 0) {
             scale_x = static_cast<float>(
                 static_cast<double>(sequence_time % 2) * static_cast<double>(0.2f) + 1.0);
             scale_y = scale_x;
             if (parent_object->frame_index == 2)
-                work_short_0 = 1;
+                count_0 = 1;
         }
-        if (work_short_0 == 1) {
+        if (count_0 == 1) {
             scale_y *= static_cast<double>(0.9f);
             if (frame_timer >= 60)
                 RETIRE();
@@ -3643,12 +3643,12 @@ case AliceObjectHollandDoll: {
 
     if(sequence_index==0 || sequence_index==1) {
         if(owner_character->attack_state.health<=0) {select_sequence(5);return;}
-        if(sequence_index==0) {spawn_params[1]-=2.0;if(spawn_params[1]<0.0f) {spawn_params[1]=0.0f;next_sequence_block();return;}}
+        if(sequence_index==0) {spawn_params[SpawnParamSpeed]-=2.0;if(spawn_params[SpawnParamSpeed]<0.0f) {spawn_params[SpawnParamSpeed]=0.0f;next_sequence_block();return;}}
         if(sequence_index==1) {
             if (sequence_time == 10) {
                 owner_character->dispatch_character_wave_handle(30);
                 th105::Character *target = attack_state.opponent;
-                work_float_0 = -atan2_degrees(
+                angle_0 = -atan2_degrees(
                     static_cast<float>(target->position_y + 100.0 - position_y),
                     static_cast<float>((target->position_x - static_cast<double>(position_x)) *
                                        facing));
@@ -3657,7 +3657,7 @@ case AliceObjectHollandDoll: {
                     AliceObjectHollandDoll, static_cast<float>(static_cast<double>(40 * facing) + position_x),
                     static_cast<float>(position_y + 5.0), facing, 1,
                     packet, 3);
-                packet[0] = work_float_0;
+                packet[0] = angle_0;
                 packet[1] = 0.0f;
                 packet[2] = 2.0f;
                 spawn_parented_related_object(
@@ -3667,7 +3667,7 @@ case AliceObjectHollandDoll: {
             }
             if (sequence_time == 20) {
                 owner_character->dispatch_character_wave_handle(30);
-                float packet[3] = {static_cast<float>(work_float_0 - 90.0), 0.0f, 2.0f};
+                float packet[3] = {static_cast<float>(angle_0 - 90.0), 0.0f, 2.0f};
                 spawn_parented_related_object(
                     AliceObjectHollandDoll, static_cast<float>(static_cast<double>(40 * facing) + position_x),
                     static_cast<float>(position_y + 5.0), facing, -1,
@@ -3675,7 +3675,7 @@ case AliceObjectHollandDoll: {
             }
             if (sequence_time == 30) {
                 owner_character->dispatch_character_wave_handle(30);
-                float packet[3] = {static_cast<float>(work_float_0 - 180.0), 0.0f, 2.0f};
+                float packet[3] = {static_cast<float>(angle_0 - 180.0), 0.0f, 2.0f};
                 spawn_parented_related_object(
                     AliceObjectHollandDoll, static_cast<float>(static_cast<double>(40 * facing) + position_x),
                     static_cast<float>(position_y + 5.0), facing, -1,
@@ -3683,14 +3683,14 @@ case AliceObjectHollandDoll: {
             }
             if (sequence_time == 40) {
                 owner_character->dispatch_character_wave_handle(30);
-                float packet[3] = {static_cast<float>(work_float_0 - 270.0), 0.0f, 2.0f};
+                float packet[3] = {static_cast<float>(angle_0 - 270.0), 0.0f, 2.0f};
                 spawn_parented_related_object(
                     AliceObjectHollandDoll, static_cast<float>(static_cast<double>(40 * facing) + position_x),
                     static_cast<float>(position_y + 5.0), facing, -1,
                     packet, 3);
             }
-            if(sequence_time>=150) {select_sequence(8);work_float_0=0.0f;return;}
-        }set_velocity_polar(spawn_params[0],spawn_params[1]);MOVE();
+            if(sequence_time>=150) {select_sequence(8);angle_0=0.0f;return;}
+        }set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);MOVE();
     }
     if(sequence_index==2) {
         if(!parent_object) RETIRE();
@@ -3713,10 +3713,10 @@ case AliceObjectHollandDoll: {
         }
         if (work_short_0 == 1) {
             count_projectile_graze(0);
-            if (attack_state.collision_result != 0 && ++work_short_1 >= 5) {
+            if (attack_state.collision_result != 0 && ++count_1 >= 5) {
                 attack_state.collision_result = 0;
                 attack_state.remaining_hits = 1;
-                work_short_1 = 0;
+                count_1 = 0;
             }
             if (!parent_object || parent_object->sequence_index != 1)
                 work_short_0 = 2;
@@ -3733,16 +3733,16 @@ case AliceObjectHollandDoll: {
     }
     if(sequence_index==3) {
         if(work_short_0==0) {
-            scale_x=static_cast<float>((1.0-work_float_0)*0.75+0.25);scale_y=scale_x;work_float_0*=static_cast<double>(0.95f);
-            if (work_float_0 <= 0.75f) {
+            scale_x=static_cast<float>((1.0-angle_0)*0.75+0.25);scale_y=scale_x;angle_0*=static_cast<double>(0.95f);
+            if (angle_0 <= 0.75f) {
                 if (attack_state.collision_result == 0)
                     attack_state.remaining_hits = 1;
                 count_projectile_graze(0);
                 count_recoverable_clash(0);
-                if (attack_state.collision_result != 0 && ++work_short_1 >= 5) {
+                if (attack_state.collision_result != 0 && ++count_1 >= 5) {
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 1;
-                    work_short_1 = 0;
+                    count_1 = 0;
                 }
             }
             if (sequence_time % 15 == 0) {
@@ -3888,35 +3888,35 @@ case AliceObjectFutureBunraku: {
         if(sequence_index==0 && velocity_x>5.0f) select_sequence(1);if(sequence_index==1 && velocity_x<5.0f) select_sequence(0);
         if(owner_character->input_a>0 && owner_character->input_a<4) {
             if (owner_character->input_horizontal == 0 && owner_character->input_vertical == 0) {
-                work_short_0 = 0;
+                count_0 = 0;
                 attack_state.remaining_hits = 1;
                 select_sequence(2);
                 return;
             }
             if (owner_character->input_horizontal * facing > 0 &&
                 owner_character->input_vertical == 0) {
-                work_short_0 = 0;
+                count_0 = 0;
                 attack_state.remaining_hits = 1;
                 select_sequence(3);
                 return;
             }
             if (owner_character->input_horizontal * facing > 0 &&
                 owner_character->input_vertical > 0) {
-                work_short_0 = 0;
+                count_0 = 0;
                 attack_state.remaining_hits = 1;
                 select_sequence(6);
                 return;
             }
             if (owner_character->input_horizontal * facing == 0 &&
                 owner_character->input_vertical > 0) {
-                work_short_0 = 0;
+                count_0 = 0;
                 attack_state.remaining_hits = 1;
                 select_sequence(6);
                 return;
             }
             if (owner_character->input_horizontal * facing == 0 &&
                 owner_character->input_vertical < 0) {
-                work_short_0 = 0;
+                count_0 = 0;
                 attack_state.remaining_hits = 4;
                 velocity_x = 0.0f;
                 velocity_y = 0.0f;
@@ -3925,13 +3925,13 @@ case AliceObjectFutureBunraku: {
             }
         }
         if (owner_character->input_b > 0 && owner_character->input_b < 4) {
-            work_short_0 = 0;
+            count_0 = 0;
             attack_state.remaining_hits = 0;
             select_sequence(11);
             return;
         }
         if (owner_character->input_c > 0 && owner_character->input_c < 4) {
-            work_short_0 = 0;
+            count_0 = 0;
             attack_state.remaining_hits = 0;
             select_sequence(13);
             return;
@@ -3958,14 +3958,14 @@ case AliceObjectFutureBunraku: {
         if (velocity_y < 0.5f)
             velocity_y = 0.5f;
         if (frame_index >= 2 && sequence_time % 2 == 0 && frame_index >= 1) {
-            work_float_2 = static_cast<float>(static_cast<double>(RANDOM_FLOAT(90)) - 45.0);
-            float packet[3] = {work_float_2, 0.0f, 21.0f};
+            angle_2 = static_cast<float>(static_cast<double>(RANDOM_FLOAT(90)) - 45.0);
+            float packet[3] = {angle_2, 0.0f, 21.0f};
             spawn_unparented_related_object(
                 AliceObjectFutureBunraku,
-                static_cast<float>(lookup_orientation_cosine_quantized_abs(-work_float_2) * 100.0 *
+                static_cast<float>(lookup_orientation_cosine_quantized_abs(-angle_2) * 100.0 *
                                        static_cast<double>(facing) +
                                    position_x),
-                static_cast<float>(lookup_orientation_sine_quantized_abs(-work_float_2) * 100.0 +
+                static_cast<float>(lookup_orientation_sine_quantized_abs(-angle_2) * 100.0 +
                                    position_y),
                 facing, 1, packet, 3);
         }
@@ -3973,28 +3973,28 @@ case AliceObjectFutureBunraku: {
             attack_state.collision_result != 0) {
             if (owner_character->input_horizontal * facing > 0 &&
                 owner_character->input_vertical == 0) {
-                work_short_0 = 0;
+                count_0 = 0;
                 attack_state.remaining_hits = 1;
                 select_sequence(3);
                 return;
             }
             if (owner_character->input_horizontal * facing > 0 &&
                 owner_character->input_vertical > 0) {
-                work_short_0 = 0;
+                count_0 = 0;
                 attack_state.remaining_hits = 1;
                 select_sequence(6);
                 return;
             }
             if (owner_character->input_horizontal * facing == 0 &&
                 owner_character->input_vertical > 0) {
-                work_short_0 = 0;
+                count_0 = 0;
                 attack_state.remaining_hits = 1;
                 select_sequence(6);
                 return;
             }
             if (owner_character->input_horizontal * facing == 0 &&
                 owner_character->input_vertical < 0) {
-                work_short_0 = 0;
+                count_0 = 0;
                 attack_state.remaining_hits = 4;
                 velocity_x = 0.0f;
                 velocity_y = 0.0f;
@@ -4004,14 +4004,14 @@ case AliceObjectFutureBunraku: {
         }
         if (owner_character->input_b > 0 && owner_character->input_b < 4 &&
             attack_state.collision_result != 0) {
-            work_short_0 = 0;
+            count_0 = 0;
             attack_state.remaining_hits = 0;
             select_sequence(11);
             return;
         }
         if (owner_character->input_c > 0 && owner_character->input_c < 4 &&
             attack_state.collision_result != 0) {
-            work_short_0 = 0;
+            count_0 = 0;
             attack_state.remaining_hits = 0;
             select_sequence(13);
             return;
@@ -4038,14 +4038,14 @@ case AliceObjectFutureBunraku: {
         }
         if (owner_character->input_b > 0 && owner_character->input_b < 4 &&
             attack_state.collision_result != 0) {
-            work_short_0 = 0;
+            count_0 = 0;
             attack_state.remaining_hits = 0;
             select_sequence(11);
             return;
         }
         if (owner_character->input_c > 0 && owner_character->input_c < 4 &&
             attack_state.collision_result != 0) {
-            work_short_0 = 0;
+            count_0 = 0;
             attack_state.remaining_hits = 0;
             select_sequence(13);
             return;
@@ -4083,8 +4083,8 @@ case AliceObjectFutureBunraku: {
                 AliceObjectFutureBunraku, static_cast<float>(static_cast<double>(105 * facing) + position_x),
                 static_cast<float>(position_y - 105.0), facing, 1,
                 packet, 3);
-            spawn_params[0] = 45.0f;
-            spawn_params[1] = 35.0f;
+            spawn_params[SpawnParamHeading] = 45.0f;
+            spawn_params[SpawnParamSpeed] = 35.0f;
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
             return;
@@ -4099,26 +4099,26 @@ case AliceObjectFutureBunraku: {
             position_x = 20.0f;
         break;
     case 7: {
-        spawn_params[1] -= 2.0;
-        if (spawn_params[1] < -0.5f) {
-            spawn_params[1] = -0.5f;
+        spawn_params[SpawnParamSpeed] -= 2.0;
+        if (spawn_params[SpawnParamSpeed] < -0.5f) {
+            spawn_params[SpawnParamSpeed] = -0.5f;
             attack_state.remaining_hits = 0;
         }
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         if (sequence_time >= 20) {
             next_sequence_block();
             return;
         }
         if (owner_character->input_b > 0 && owner_character->input_b < 4 &&
             attack_state.collision_result != 0) {
-            work_short_0 = 0;
+            count_0 = 0;
             attack_state.remaining_hits = 0;
             select_sequence(11);
             return;
         }
         if (owner_character->input_c > 0 && owner_character->input_c < 4 &&
             attack_state.collision_result != 0) {
-            work_short_0 = 0;
+            count_0 = 0;
             attack_state.remaining_hits = 0;
             select_sequence(13);
             return;
@@ -4134,26 +4134,26 @@ case AliceObjectFutureBunraku: {
         break;
     }
     case 8: {
-        spawn_params[1] -= 5.0;
-        if (spawn_params[1] < -0.5f) {
-            spawn_params[1] = -0.5f;
+        spawn_params[SpawnParamSpeed] -= 5.0;
+        if (spawn_params[SpawnParamSpeed] < -0.5f) {
+            spawn_params[SpawnParamSpeed] = -0.5f;
             attack_state.remaining_hits = 0;
         }
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         if (sequence_time >= 30) {
             select_sequence(0);
             return;
         }
         if (owner_character->input_b > 0 && owner_character->input_b < 4 &&
             attack_state.collision_result != 0) {
-            work_short_0 = 0;
+            count_0 = 0;
             attack_state.remaining_hits = 0;
             select_sequence(11);
             return;
         }
         if (owner_character->input_c > 0 && owner_character->input_c < 4 &&
             attack_state.collision_result != 0) {
-            work_short_0 = 0;
+            count_0 = 0;
             attack_state.remaining_hits = 0;
             select_sequence(13);
             return;
@@ -4198,8 +4198,8 @@ case AliceObjectFutureBunraku: {
         }
         if (sequence_time % 15 == 0)
             owner_character->dispatch_character_wave_handle(4);
-        if (attack_state.collision_result != 0 && ++work_short_0 >= 4) {
-            work_short_0 = 0;
+        if (attack_state.collision_result != 0 && ++count_0 >= 4) {
+            count_0 = 0;
             attack_state.collision_result = 0;
         }
         if (sequence_time >= 45) {
@@ -4213,14 +4213,14 @@ case AliceObjectFutureBunraku: {
         velocity_y *= static_cast<double>(0.95f);
         if (owner_character->input_b > 0 && owner_character->input_b < 4 &&
             attack_state.collision_result != 0) {
-            work_short_0 = 0;
+            count_0 = 0;
             attack_state.remaining_hits = 0;
             select_sequence(11);
             return;
         }
         if (owner_character->input_c > 0 && owner_character->input_c < 4 &&
             attack_state.collision_result != 0) {
-            work_short_0 = 0;
+            count_0 = 0;
             attack_state.remaining_hits = 0;
             select_sequence(13);
             return;
@@ -4235,29 +4235,29 @@ case AliceObjectFutureBunraku: {
             position_x = 20.0f;
         break;
     }
-    case 11:velocity_x=0.0f;velocity_y=0.0f;work_short_0=0;break;
+    case 11:velocity_x=0.0f;velocity_y=0.0f;count_0=0;break;
     case 12:
-        if (sequence_time % 3 == 0 && work_short_0 <= 6) {
+        if (sequence_time % 3 == 0 && count_0 <= 6) {
             owner_character->dispatch_character_wave_handle(0);
-            ++work_short_0;
+            ++count_0;
             th105::Character *target = attack_state.opponent;
-            work_float_2 = -atan2_degrees(
+            angle_2 = -atan2_degrees(
                 static_cast<float>(target->position_y + 100.0 - position_y),
                 static_cast<float>((target->position_x - static_cast<double>(position_x)) *
                                    facing));
-            if (work_float_2 < -30.0f)
-                work_float_2 = -30.0f;
-            if (work_float_2 > 30.0f)
-                work_float_2 = 30.0f;
+            if (angle_2 < -30.0f)
+                angle_2 = -30.0f;
+            if (angle_2 > 30.0f)
+                angle_2 = 30.0f;
             float packet[3];
-            packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + work_float_2 - 10.0);
+            packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + angle_2 - 10.0);
             packet[1] = 12.5f;
-            packet[2] = static_cast<float>(static_cast<double>(work_short_0 % 7) + 26.0);
+            packet[2] = static_cast<float>(static_cast<double>(count_0 % 7) + 26.0);
             spawn_unparented_related_object(
                 AliceObjectFutureBunraku, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                 static_cast<float>(position_y + 5.0), facing, 1,
                 packet, 3);
-            packet[2] = static_cast<float>(static_cast<double>(work_short_0 % 7) + 7.0);
+            packet[2] = static_cast<float>(static_cast<double>(count_0 % 7) + 7.0);
             spawn_unparented_related_object(
                 AliceObjectShotBChild, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                 static_cast<float>(position_y + 5.0), facing, 1,
@@ -4265,7 +4265,7 @@ case AliceObjectFutureBunraku: {
             owner_character->dispatch_character_wave_handle(0);
         }
         if (sequence_time >= 18 && owner_character->input_c > 0 && owner_character->input_c < 4) {
-            work_short_0 = 0;
+            count_0 = 0;
             attack_state.remaining_hits = 0;
             select_sequence(13);
             return;
@@ -4274,7 +4274,7 @@ case AliceObjectFutureBunraku: {
             select_sequence(0);
         break;
     case 13: {
-        work_short_0 = 0;
+        count_0 = 0;
         if (owner_character->input_horizontal * facing > 0) {
             velocity_x += 1.0;
             if (velocity_x > 2.0f)
@@ -4358,7 +4358,7 @@ case AliceObjectFutureBunraku: {
         scale_y *= static_cast<double>(0.8f);
         if (scale_y <= 0.05f)
             RETIRE();
-        set_velocity_polar(spawn_params[0], 15.0f);
+        set_velocity_polar(spawn_params[SpawnParamHeading], 15.0f);
         position_x = facing * velocity_x + position_x;
         position_y = velocity_y + position_y;
         break;
@@ -4418,16 +4418,16 @@ case AliceObjectFutureBunraku: {
             if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
                 position_y < -160.0f)
                 RETIRE();
-            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             position_x = facing * velocity_x + position_x;
             position_y = velocity_y + position_y;
         }
         if(frame_index==1) {scale_x*=static_cast<double>(0.85f);scale_y=scale_x;if(color_alpha<=20) RETIRE();color_alpha-=20;}break;
     case 33:
         if (parent_object) {
-            if (work_short_0 == 0) {
+            if (count_0 == 0) {
                 if (parent_object->sequence_index != 14)
-                    work_short_0 = 1;
+                    count_0 = 1;
                 if (sequence_time < 45) {
                     position_x = static_cast<float>(static_cast<double>(60 * facing) +
                                                     parent_object->position_x);
@@ -4436,41 +4436,41 @@ case AliceObjectFutureBunraku: {
                         static_cast<double>(sequence_time & 2) * static_cast<double>(0.2f) + 1.0);
                     scale_y = scale_x;
                 } else
-                    work_short_0 = 1;
+                    count_0 = 1;
                 if (owner_character->current_action > FighterLastBeforeHitReaction &&
                     owner_character->current_action < FighterStandingGuardFirst)
                     RETIRE();
             }
         } else
-            work_short_0 = 1;
-        if(work_short_0==1) {scale_x*=static_cast<double>(0.85f);scale_y=scale_x;if(scale_x<0.02f) RETIRE();}break;
+            count_0 = 1;
+        if(count_0==1) {scale_x*=static_cast<double>(0.85f);scale_y=scale_x;if(scale_x<0.02f) RETIRE();}break;
     case 34:
         if(parent_object) {
-            if(work_short_0<=1 && parent_object->work_short_0==1) work_short_0=2;
-            if (work_short_0 == 0) {
+            if(count_0<=1 && parent_object->work_short_0==1) count_0=2;
+            if (count_0 == 0) {
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
                 scale_y += static_cast<double>(0.1f);
                 if (scale_y > 0.75f) {
                     scale_y = 0.75f;
-                    work_short_0 = 1;
+                    count_0 = 1;
                     attack_state.remaining_hits = 10;
                     return;
                 }
             }
-            if (work_short_0 == 1) {
+            if (count_0 == 1) {
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
                 if (parent_object->work_short_0 == 1)
-                    work_short_0 = 2;
+                    count_0 = 2;
                 count_projectile_graze(0);
-                if (attack_state.collision_result != 0 && ++work_short_1 >= 3) {
-                    work_short_1 = 0;
+                if (attack_state.collision_result != 0 && ++count_1 >= 3) {
+                    count_1 = 0;
                     attack_state.collision_result = 0;
                 }
             }
-        }else work_short_0=2;
-        if(work_short_0==2) {attack_state.remaining_hits=0;scale_y*=static_cast<double>(0.85f);if(scale_y<=0.01f) RETIRE();}break;
+        }else count_0=2;
+        if(count_0==2) {attack_state.remaining_hits=0;scale_y*=static_cast<double>(0.85f);if(scale_y<=0.01f) RETIRE();}break;
     }
     advance_frame_and_dispatch();
     if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==3) {select_sequence(0);return;}
@@ -4487,7 +4487,7 @@ case AliceObjectFutureBunraku: {
     }
     if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==6) {select_sequence(0);return;}
     if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==9) {select_sequence(0);return;}
-    if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==10) {velocity_y=15.0f;work_short_0=0;}
+    if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==10) {velocity_y=15.0f;count_0=0;}
     if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==11) {select_sequence(0);return;}
     if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==13) {select_sequence(0);return;}
     if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==15) {select_sequence(0);return;}
@@ -4497,10 +4497,10 @@ case AliceObjectFutureBunraku: {
                 return;
             attack_state.remaining_hits = 1;
             if (attack_state.collision_result != 0)
-                work_short_0 = 1;
+                count_0 = 1;
             attack_state.collision_result = 0;
         }
-        if (frame_timer == 0 && frame_index == 8 && work_short_0 > 0)
+        if (frame_timer == 0 && frame_index == 8 && count_0 > 0)
             attack_state.collision_result = th105::CollisionHitConfirm;
     }
     return;
@@ -4519,8 +4519,8 @@ case Alice::SPELL_COMMANDED_DOLL: {
         if (entryPhase == 2) {
             count_projectile_graze(0);
             count_recoverable_clash(0);
-            if (attack_state.collision_result != 0 && ++work_short_0 > 4) {
-                work_short_0 = 0;
+            if (attack_state.collision_result != 0 && ++count_0 > 4) {
+                count_0 = 0;
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
             }
@@ -4563,20 +4563,20 @@ case Alice::SPELL_COMMANDED_DOLL: {
                                   static_cast<short>(static_cast<int>(rotation_z)), 0, 0);
         if (update_from_owner_and_target(6))
             return;
-        if (attack_state.collision_result != 0 && ++work_short_0 > 4) {
-            work_short_0 = 0;
+        if (attack_state.collision_result != 0 && ++count_0 > 4) {
+            count_0 = 0;
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
         }
         break;
     }
     case 5:
-        if (work_short_0 == 0) {
+        if (count_0 == 0) {
             if (parent_object && parent_object->sequence_index == 2) {
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
             } else
-                work_short_0 = 1;
+                count_0 = 1;
         } else {
             scale_x *= static_cast<double>(0.98f);
             scale_y = scale_x;
@@ -4588,8 +4588,8 @@ case Alice::SPELL_COMMANDED_DOLL: {
         }
         break;
     case 6:
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
-        spawn_params[1] *= static_cast<double>(0.95f);
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+        spawn_params[SpawnParamSpeed] *= static_cast<double>(0.95f);
         scale_x *= static_cast<double>(0.99f);
         scale_y = scale_x;
         if (color_alpha < 6)
@@ -4625,12 +4625,12 @@ case AliceStoryObjectSuicideSquad: {
                 atan2_degrees(static_cast<float>(target->position_y + 100.0 - position_y),
                               static_cast<float>(
                                   (target->position_x - static_cast<double>(position_x)) * facing));
-            spawn_params[0] = static_cast<float>(15.0 - aim - static_cast<double>(RANDOM_FLOAT(30)));
-            spawn_params[1] = 0.0f;
-            if (spawn_params[0] > 60.0f)
-                spawn_params[0] = 60.0f;
-            if (spawn_params[0] < -60.0f)
-                spawn_params[0] = -60.0f;
+            spawn_params[SpawnParamHeading] = static_cast<float>(15.0 - aim - static_cast<double>(RANDOM_FLOAT(30)));
+            spawn_params[SpawnParamSpeed] = 0.0f;
+            if (spawn_params[SpawnParamHeading] > 60.0f)
+                spawn_params[SpawnParamHeading] = 60.0f;
+            if (spawn_params[SpawnParamHeading] < -60.0f)
+                spawn_params[SpawnParamHeading] = -60.0f;
             return;
         }
         velocity_y *= static_cast<double>(0.9f);
@@ -4665,50 +4665,50 @@ case AliceStoryObjectSuicideSquad: {
         switch(g_battle_difficulty) {
         case DifficultyLunatic: {
             turn_heading_toward_related(0.0f, 1.5f, 100.0f);
-            spawn_params[1] += 0.5;
-            if (spawn_params[0] > 90.0f)
-                spawn_params[0] = 90.0f;
-            if (spawn_params[0] < -90.0f)
-                spawn_params[0] = -90.0f;
-            if (spawn_params[1] >= 30.0f)
-                spawn_params[1] = 30.0f;
+            spawn_params[SpawnParamSpeed] += 0.5;
+            if (spawn_params[SpawnParamHeading] > 90.0f)
+                spawn_params[SpawnParamHeading] = 90.0f;
+            if (spawn_params[SpawnParamHeading] < -90.0f)
+                spawn_params[SpawnParamHeading] = -90.0f;
+            if (spawn_params[SpawnParamSpeed] >= 30.0f)
+                spawn_params[SpawnParamSpeed] = 30.0f;
             break;
         }
         case DifficultyHard: {
             turn_heading_toward_related(0.0f, 1.0f, 100.0f);
-            spawn_params[1] += static_cast<double>(0.4f);
-            if (spawn_params[0] > 90.0f)
-                spawn_params[0] = 90.0f;
-            if (spawn_params[0] < -90.0f)
-                spawn_params[0] = -90.0f;
-            if (spawn_params[1] >= 25.0f)
-                spawn_params[1] = 25.0f;
+            spawn_params[SpawnParamSpeed] += static_cast<double>(0.4f);
+            if (spawn_params[SpawnParamHeading] > 90.0f)
+                spawn_params[SpawnParamHeading] = 90.0f;
+            if (spawn_params[SpawnParamHeading] < -90.0f)
+                spawn_params[SpawnParamHeading] = -90.0f;
+            if (spawn_params[SpawnParamSpeed] >= 25.0f)
+                spawn_params[SpawnParamSpeed] = 25.0f;
             break;
         }
         case DifficultyNormal: {
             turn_heading_toward_related(0.0f, 0.5f, 100.0f);
-            spawn_params[1] += static_cast<double>(0.3f);
-            if (spawn_params[0] > 90.0f)
-                spawn_params[0] = 90.0f;
-            if (spawn_params[0] < -90.0f)
-                spawn_params[0] = -90.0f;
-            if (spawn_params[1] >= 20.0f)
-                spawn_params[1] = 20.0f;
+            spawn_params[SpawnParamSpeed] += static_cast<double>(0.3f);
+            if (spawn_params[SpawnParamHeading] > 90.0f)
+                spawn_params[SpawnParamHeading] = 90.0f;
+            if (spawn_params[SpawnParamHeading] < -90.0f)
+                spawn_params[SpawnParamHeading] = -90.0f;
+            if (spawn_params[SpawnParamSpeed] >= 20.0f)
+                spawn_params[SpawnParamSpeed] = 20.0f;
             break;
         }
         case DifficultyEasy: {
             turn_heading_toward_related(0.0f, 0.25f, 100.0f);
-            spawn_params[1] += static_cast<double>(0.3f);
-            if (spawn_params[0] > 90.0f)
-                spawn_params[0] = 90.0f;
-            if (spawn_params[0] < -90.0f)
-                spawn_params[0] = -90.0f;
-            if (spawn_params[1] >= 15.0f)
-                spawn_params[1] = 15.0f;
+            spawn_params[SpawnParamSpeed] += static_cast<double>(0.3f);
+            if (spawn_params[SpawnParamHeading] > 90.0f)
+                spawn_params[SpawnParamHeading] = 90.0f;
+            if (spawn_params[SpawnParamHeading] < -90.0f)
+                spawn_params[SpawnParamHeading] = -90.0f;
+            if (spawn_params[SpawnParamSpeed] >= 15.0f)
+                spawn_params[SpawnParamSpeed] = 15.0f;
             break;
         }
         }
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         position_x = static_cast<float>(static_cast<double>(facing) * velocity_x + position_x);
         position_y += velocity_y;
         break;
@@ -4779,37 +4779,37 @@ case AliceStoryObjectSoldierOfCross: {
                                           packet, 3);
         }
         count_projectile_graze(0);
-        if (attack_state.collision_result != 0 && ++work_short_2 >= 3) {
-            work_short_2 = 0;
+        if (attack_state.collision_result != 0 && ++count_2 >= 3) {
+            count_2 = 0;
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
         }
         if (work_short_0 == 0) {
-            spawn_params[1] -= static_cast<double>(0.1f);
-            if (spawn_params[1] < 1.0f) {
-                spawn_params[1] = 1.0f;
+            spawn_params[SpawnParamSpeed] -= static_cast<double>(0.1f);
+            if (spawn_params[SpawnParamSpeed] < 1.0f) {
+                spawn_params[SpawnParamSpeed] = 1.0f;
                 work_short_0 = 1;
             }
-            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             MOVE();
         }
         if (work_short_0 == 1) {
-            if (++work_short_1 >= 30) {
+            if (++count_1 >= 30) {
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
                 work_short_0 = 2;
             }
-            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             MOVE();
         }
         if (work_short_0 == 2) {
-            spawn_params[0] =
+            spawn_params[SpawnParamHeading] =
                 -atan2_degrees(static_cast<float>(owner_character->position_y + 100.0 - position_y),
                                owner_character->position_x - position_x);
-            spawn_params[1] += 0.25;
+            spawn_params[SpawnParamSpeed] += 0.25;
             if (work_float_0 > 6.0f)
                 work_float_0 = 6.0f;
-            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             position_x = velocity_x + position_x;
             position_y = velocity_y + position_y;
             double dySquared = square_float_value(
@@ -4873,8 +4873,8 @@ case AliceStoryObjectSoullessFolkDance: {
     switch(phase) {
     case 0:
     case 1: {
-        spawn_params[1] *= static_cast<double>(0.9f);
-        set_velocity_polar(spawn_params[0], spawn_params[1]);
+        spawn_params[SpawnParamSpeed] *= static_cast<double>(0.9f);
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         rotation_z += 25.0;
         position_x = velocity_x + position_x;
         position_y = velocity_y + position_y;
@@ -4888,104 +4888,104 @@ case AliceStoryObjectSoullessFolkDance: {
         velocity_x = static_cast<float>((dx - dy * static_cast<double>(facing) * 3.0) / radius);
         velocity_y = static_cast<float>((dy - dx * static_cast<double>(facing) * -3.0) / radius);
         float angle = static_cast<float>(90.0 - atan2_degrees(velocity_y, facing * velocity_x));
-        spawn_params[0] = angle;
+        spawn_params[SpawnParamHeading] = angle;
         rotation_z = angle;
         if (sequence_time % 2 == 0) {
-            work_float_2 = static_cast<float>(static_cast<double>(RANDOM_FLOAT(90)) + spawn_params[0] - 45.0);
-            float packet[3] = {work_float_2, 0.0f, 5.0f};
+            angle_2 = static_cast<float>(static_cast<double>(RANDOM_FLOAT(90)) + spawn_params[SpawnParamHeading] - 45.0);
+            float packet[3] = {angle_2, 0.0f, 5.0f};
             spawn_unparented_related_object(
                 AliceStoryObjectSoullessFolkDance,
-                static_cast<float>(lookup_orientation_cosine_quantized_abs(-work_float_2) * 100.0 *
+                static_cast<float>(lookup_orientation_cosine_quantized_abs(-angle_2) * 100.0 *
                                        static_cast<double>(facing) +
                                    position_x),
-                static_cast<float>(lookup_orientation_sine_quantized_abs(-work_float_2) * 100.0 +
+                static_cast<float>(lookup_orientation_sine_quantized_abs(-angle_2) * 100.0 +
                                    position_y),
                 facing, 1, packet, 3);
         }
         switch(g_battle_difficulty) {
         case DifficultyLunatic:
             if (sequence_time % 6 == 0) {
-                work_float_2 =
-                    static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + spawn_params[0] - 10.0);
+                angle_2 =
+                    static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + spawn_params[SpawnParamHeading] - 10.0);
                 float packet[3];
-                packet[0] = work_float_2;
+                packet[0] = angle_2;
                 packet[1] = static_cast<float>(RANDOM_FLOAT(60) * static_cast<double>(0.1f) + 7.0);
-                packet[2] = static_cast<float>(work_short_2 % 7);
+                packet[2] = static_cast<float>(count_2 % 7);
                 spawn_unparented_related_object(
                     AliceStoryObjectSoullessFolkDanceChild,
-                    static_cast<float>(lookup_orientation_cosine_quantized_abs(-work_float_2) *
+                    static_cast<float>(lookup_orientation_cosine_quantized_abs(-angle_2) *
                                            50.0 * static_cast<double>(facing) +
                                        position_x),
-                    static_cast<float>(lookup_orientation_sine_quantized_abs(-work_float_2) * 50.0 +
+                    static_cast<float>(lookup_orientation_sine_quantized_abs(-angle_2) * 50.0 +
                                        position_y),
                     facing, 1, packet, 3);
-                ++work_short_2;
+                ++count_2;
                 owner_character->dispatch_character_wave_handle(0);
             }
             break;
         case DifficultyHard:
             if (sequence_time % 6 == 0) {
-                work_float_2 =
-                    static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + spawn_params[0] - 10.0);
+                angle_2 =
+                    static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + spawn_params[SpawnParamHeading] - 10.0);
                 float packet[3];
-                packet[0] = work_float_2;
+                packet[0] = angle_2;
                 packet[1] = static_cast<float>(RANDOM_FLOAT(60) * static_cast<double>(0.1f) + 7.0);
-                packet[2] = static_cast<float>(work_short_2 % 7);
+                packet[2] = static_cast<float>(count_2 % 7);
                 spawn_unparented_related_object(
                     AliceStoryObjectSoullessFolkDanceChild,
-                    static_cast<float>(lookup_orientation_cosine_quantized_abs(-work_float_2) *
+                    static_cast<float>(lookup_orientation_cosine_quantized_abs(-angle_2) *
                                            50.0 * static_cast<double>(facing) +
                                        position_x),
-                    static_cast<float>(lookup_orientation_sine_quantized_abs(-work_float_2) * 50.0 +
+                    static_cast<float>(lookup_orientation_sine_quantized_abs(-angle_2) * 50.0 +
                                        position_y),
                     facing, 1, packet, 3);
-                ++work_short_2;
+                ++count_2;
                 owner_character->dispatch_character_wave_handle(0);
             }
             break;
         case DifficultyNormal:
             if (sequence_time % 6 == 0) {
-                work_float_2 =
-                    static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + spawn_params[0] - 10.0);
+                angle_2 =
+                    static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + spawn_params[SpawnParamHeading] - 10.0);
                 float packet[3];
-                packet[0] = work_float_2;
+                packet[0] = angle_2;
                 packet[1] = static_cast<float>(RANDOM_FLOAT(60) * static_cast<double>(0.1f) + 7.0);
-                packet[2] = static_cast<float>(work_short_2 % 7);
+                packet[2] = static_cast<float>(count_2 % 7);
                 spawn_unparented_related_object(
                     AliceStoryObjectSoullessFolkDanceChild,
-                    static_cast<float>(lookup_orientation_cosine_quantized_abs(-work_float_2) *
+                    static_cast<float>(lookup_orientation_cosine_quantized_abs(-angle_2) *
                                            50.0 * static_cast<double>(facing) +
                                        position_x),
-                    static_cast<float>(lookup_orientation_sine_quantized_abs(-work_float_2) * 50.0 +
+                    static_cast<float>(lookup_orientation_sine_quantized_abs(-angle_2) * 50.0 +
                                        position_y),
                     facing, 1, packet, 3);
-                ++work_short_2;
+                ++count_2;
                 owner_character->dispatch_character_wave_handle(0);
             }
             break;
         case DifficultyEasy:
             if (sequence_time % 6 == 0) {
-                work_float_2 =
-                    static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + spawn_params[0] - 10.0);
+                angle_2 =
+                    static_cast<float>(static_cast<double>(RANDOM_FLOAT(20)) + spawn_params[SpawnParamHeading] - 10.0);
                 float packet[3];
-                packet[0] = work_float_2;
+                packet[0] = angle_2;
                 packet[1] = static_cast<float>(RANDOM_FLOAT(60) * static_cast<double>(0.1f) + 7.0);
-                packet[2] = static_cast<float>(work_short_2 % 7);
+                packet[2] = static_cast<float>(count_2 % 7);
                 spawn_unparented_related_object(
                     AliceStoryObjectSoullessFolkDanceChild,
-                    static_cast<float>(lookup_orientation_cosine_quantized_abs(-work_float_2) *
+                    static_cast<float>(lookup_orientation_cosine_quantized_abs(-angle_2) *
                                            50.0 * static_cast<double>(facing) +
                                        position_x),
-                    static_cast<float>(lookup_orientation_sine_quantized_abs(-work_float_2) * 50.0 +
+                    static_cast<float>(lookup_orientation_sine_quantized_abs(-angle_2) * 50.0 +
                                        position_y),
                     facing, 1, packet, 3);
-                ++work_short_2;
+                ++count_2;
                 owner_character->dispatch_character_wave_handle(0);
             }
             break;
         }
-        if (attack_state.collision_result != 0 && ++work_short_0 >= 5) {
-            work_short_0 = 0;
+        if (attack_state.collision_result != 0 && ++count_0 >= 5) {
+            count_0 = 0;
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
         }
@@ -5000,7 +5000,7 @@ case AliceStoryObjectSoullessFolkDance: {
         velocity_x = static_cast<float>((dx - dy * static_cast<double>(facing) * 3.0) / radius);
         velocity_y = static_cast<float>((dy - dx * static_cast<double>(facing) * -3.0) / radius);
         float angle = static_cast<float>(90.0 - atan2_degrees(velocity_y, facing * velocity_x));
-        spawn_params[0] = angle;
+        spawn_params[SpawnParamHeading] = angle;
         rotation_z = angle;
         if (color_alpha >= 5)
             color_alpha -= 5;
@@ -5030,7 +5030,7 @@ case AliceStoryObjectSoullessFolkDance: {
         scale_y *= static_cast<double>(0.8f);
         if (scale_y <= 0.05f)
             RETIRE();
-        set_velocity_polar(spawn_params[0], 15.0f);
+        set_velocity_polar(spawn_params[SpawnParamHeading], 15.0f);
         MOVE();
         break;
     }FINISH();
@@ -5049,7 +5049,7 @@ case AliceStoryObjectSoullessFolkDanceChild: {
             if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
                 position_y < -160.0f)
                 RETIRE();
-            set_velocity_polar(spawn_params[0], spawn_params[1]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             MOVE();
         }
         if (frame_index == 1) {

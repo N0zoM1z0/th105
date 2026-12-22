@@ -19,7 +19,7 @@ namespace th105 {
 
 #define AS_DOUBLE(v) static_cast<double>(v)
 #define RANDOM_FLOAT(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
-#define MOVE() set_velocity_polar(spawn_params[0], spawn_params[1])
+#define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed])
 #define STEP() do { position_x += facing * velocity_x; position_y += velocity_y; } while (0)
 #define SCALE(v) scale_y = scale_x = static_cast<float>(v)
 #define FADE(t, d) do { if (color_alpha >= (t)) color_alpha -= (d); else { retire(); return; } } while (0)
@@ -56,7 +56,7 @@ void TenshiObject::update_action()
                 return;
             }
             MOVE();
-            rotation_z = spawn_params[0];
+            rotation_z = spawn_params[SpawnParamHeading];
             if (attack_state.collision_result != 0) {
                 next_sequence_block();
                 float vx = RANDOM_FLOAT(50)*AS_DOUBLE(0.1f);
@@ -82,9 +82,9 @@ void TenshiObject::update_action()
             }
             break;
         case 3:
-            work_float_0 += 6.0;
-            if (work_float_0 > 90.0f) work_float_0 = 90;
-            SCALE((lookup_orientation_cosine_quantized_abs(work_float_0)*AS_DOUBLE(0.2f)+AS_DOUBLE(0.01f))+scale_x);
+            angle_0 += 6.0;
+            if (angle_0 > 90.0f) angle_0 = 90;
+            SCALE((lookup_orientation_cosine_quantized_abs(angle_0)*AS_DOUBLE(0.2f)+AS_DOUBLE(0.01f))+scale_x);
             FADEGT(10, 10);
             color_red -= 10;
             color_green -= 10;
@@ -95,15 +95,15 @@ void TenshiObject::update_action()
                 return;
             }
             MOVE();
-            spawn_params[1] += 2.0;
-            if (spawn_params[1] >= 17.5f) spawn_params[1] = 17.5f;
-            rotation_z = spawn_params[0];
+            spawn_params[SpawnParamSpeed] += 2.0;
+            if (spawn_params[SpawnParamSpeed] >= 17.5f) spawn_params[SpawnParamSpeed] = 17.5f;
+            rotation_z = spawn_params[SpawnParamHeading];
             if (attack_state.collision_result != 0) {
                 count_projectile_graze(15);
                 if (attack_state.remaining_hits > 0) {
-                    spawn_params[1] = 3;
-                    if (work_short_0 >= 5) {
-                        work_short_0 = 0;
+                    spawn_params[SpawnParamSpeed] = 3;
+                    if (count_0 >= 5) {
+                        count_0 = 0;
                         attack_state.collision_result = 0;
                         if (attack_state.remaining_hits <= 3) {
                             short frame = frame_index;
@@ -112,10 +112,10 @@ void TenshiObject::update_action()
                             return;
                         }
                     }
-                    ++work_short_0;
+                    ++count_0;
                 } else {
                     if (color_alpha >= 10) {
-                        spawn_params[1] = 1;
+                        spawn_params[SpawnParamSpeed] = 1;
                         color_alpha -= 10;
                     } else {
                         retire();
@@ -131,21 +131,21 @@ void TenshiObject::update_action()
                 return;
             }
             MOVE();
-            spawn_params[1] += 2.0;
-            if (spawn_params[1] >= 17.5f) spawn_params[1] = 17.5f;
-            rotation_z = spawn_params[0];
+            spawn_params[SpawnParamSpeed] += 2.0;
+            if (spawn_params[SpawnParamSpeed] >= 17.5f) spawn_params[SpawnParamSpeed] = 17.5f;
+            rotation_z = spawn_params[SpawnParamHeading];
             if (attack_state.collision_result != 0) {
                 count_projectile_graze(15);
                 if (attack_state.remaining_hits > 0) {
-                    spawn_params[1] = 3;
-                    if (work_short_0 >= 5) {
-                        work_short_0 = 0;
+                    spawn_params[SpawnParamSpeed] = 3;
+                    if (count_0 >= 5) {
+                        count_0 = 0;
                         attack_state.collision_result = 0;
                     }
-                    ++work_short_0;
+                    ++count_0;
                 } else {
                     if (color_alpha >= 10) {
-                        spawn_params[1] = 1;
+                        spawn_params[SpawnParamSpeed] = 1;
                         color_alpha -= 10;
                     } else {
                         retire();
@@ -204,7 +204,7 @@ void TenshiObject::update_action()
             color_blue -= 15;
             break;
         case 3:
-            spawn_params[1] *= AS_DOUBLE(0.95f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
             MOVE();
             if (sequence_time >= 20) {
                 FADE(10, 10);
@@ -221,9 +221,9 @@ void TenshiObject::update_action()
                     return;
                 }
                 MOVE();
-                spawn_params[1] -= 3.0;
-                if (spawn_params[1] < 0.0) {
-                    spawn_params[1] = 0;
+                spawn_params[SpawnParamSpeed] -= 3.0;
+                if (spawn_params[SpawnParamSpeed] < 0.0) {
+                    spawn_params[SpawnParamSpeed] = 0;
                     work_short_0 = 1;
                     for (float n = 0; n < 10.0f; n += 1.0) {
                         shot_c_params_2[3] = n*36.0+18.0;
@@ -278,10 +278,10 @@ void TenshiObject::update_action()
                     owner_character->dispatch_character_wave_handle(1);
                     return;
                 }
-                work_float_0 += facing*velocity_x;
-                work_float_1 += velocity_y;
-                position_x = owner_character->position_x+work_float_0;
-                position_y = owner_character->position_y+work_float_1;
+                offset_0 += facing*velocity_x;
+                offset_1 += velocity_y;
+                position_x = owner_character->position_x+offset_0;
+                position_y = owner_character->position_y+offset_1;
             }
             if (work_short_0 == 1) {
                 short owner_action = owner_character->current_action;
@@ -290,8 +290,8 @@ void TenshiObject::update_action()
                     work_short_0 = 2;
                     return;
                 }
-                position_x = owner_character->position_x+work_float_0;
-                position_y = owner_character->position_y+work_float_1;
+                position_x = owner_character->position_x+offset_0;
+                position_y = owner_character->position_y+offset_1;
                 velocity_y = velocity_x = 0;
                 if ((owner_character->current_action == FighterShotC ||
                      owner_character->current_action == FighterShot6C ||
@@ -393,8 +393,8 @@ void TenshiObject::update_action()
             break;
         case 5:
             MOVE();
-            spawn_params[1] -= 0.5;
-            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
+            spawn_params[SpawnParamSpeed] -= 0.5;
+            if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
             position_x += facing*velocity_x;
             position_y += velocity_y*0.25;
             rotation_z += work_float_1;
@@ -436,8 +436,8 @@ void TenshiObject::update_action()
             break;
         case 5:
             MOVE();
-            spawn_params[1] -= 0.5;
-            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
+            spawn_params[SpawnParamSpeed] -= 0.5;
+            if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
             position_x += facing*velocity_x;
             position_y += velocity_y*0.25;
             rotation_z += work_float_1;
@@ -506,8 +506,8 @@ void TenshiObject::update_action()
             break;
         case 4:
             MOVE();
-            spawn_params[1] -= 0.5;
-            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
+            spawn_params[SpawnParamSpeed] -= 0.5;
+            if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
             position_x += facing*velocity_x;
             position_y += velocity_y*0.25;
             rotation_z += work_float_1;
@@ -552,9 +552,9 @@ void TenshiObject::update_action()
             if (owner_character->orbiter_window_ticks <= 0 ||
                 attack_state.opponent->attack_state.health <= 0 ||
                 emit_repeated_effects_for_owner_state(0, 0, 0))
-                work_short_0 = 1;
-            spawn_params[0] -= 3.0;
-            if (work_short_0 == 0) {
+                flag_0 = 1;
+            spawn_params[SpawnParamHeading] -= 3.0;
+            if (flag_0 == 0) {
                 if (color_alpha <= 245)
                     color_alpha += 10;
                 else {
@@ -564,15 +564,15 @@ void TenshiObject::update_action()
                 if (attack_state.collision_result != 0)
                     attack_state.collision_result = 0;
                 position_x =
-                    (lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1]) *
+                    (lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed]) *
                         facing +
                     owner_character->position_x;
-                position_y = ((lookup_orientation_sine_quantized_abs(-spawn_params[0]) *
-                                   spawn_params[1] * work_float_0 +
+                position_y = ((lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                                   spawn_params[SpawnParamSpeed] * work_float_0 +
                                100.0) -
                               work_float_1) +
                              owner_character->position_y;
-                if (static_cast<int>(spawn_params[0]) % 360 >= -180)
+                if (static_cast<int>(spawn_params[SpawnParamHeading]) % 360 >= -180)
                     draw_layer = -1;
                 else
                     draw_layer = 1;
@@ -588,12 +588,12 @@ void TenshiObject::update_action()
                     float direction =
                         -atan2_degrees((attack_state.opponent->position_y + 100.0) - position_y,
                                        facing * (attack_state.opponent->position_x - position_x));
-                    spawn_params[0] = direction;
-                    if (spawn_params[0] >= 45.0f)
-                        spawn_params[0] = 45;
-                    if (spawn_params[0] <= -45.0f)
-                        spawn_params[0] = -45;
-                    spawn_params[1] = 15;
+                    spawn_params[SpawnParamHeading] = direction;
+                    if (spawn_params[SpawnParamHeading] >= 45.0f)
+                        spawn_params[SpawnParamHeading] = 45;
+                    if (spawn_params[SpawnParamHeading] <= -45.0f)
+                        spawn_params[SpawnParamHeading] = -45;
+                    spawn_params[SpawnParamSpeed] = 15;
                     color_alpha = 255;
                     draw_layer = 1;
                     --owner_character->held_orbiter_count;
@@ -662,7 +662,7 @@ void TenshiObject::update_action()
                     retire();
                     return;
                 }
-                spawn_params[0] -= 10.0;
+                spawn_params[SpawnParamHeading] -= 10.0;
                 count_projectile_graze(0);
                 if (attack_state.collision_result != 0) {
                     for (int count = 0; count < 3; ++count) {
@@ -683,8 +683,8 @@ void TenshiObject::update_action()
                 work_float_3 += velocity_y;
                 work_float_1 *= AS_DOUBLE(0.9f);
                 work_float_0 = (1.0-work_float_1)*0.75+0.25;
-                position_x = (lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1])*facing+work_float_2;
-                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]*work_float_0+work_float_3;
+                position_x = (lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamSpeed])*facing+work_float_2;
+                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamSpeed]*work_float_0+work_float_3;
                 if (OUTSIDE(1580.0f, -300.0f, 1200.0f, -300.0f)) {
                     retire();
                     return;
@@ -750,14 +750,14 @@ void TenshiObject::update_action()
         case 1:
         case 5:
             if (parent_object != 0) {
-                position_x = parent_object->position_x+work_float_0;
-                position_y = parent_object->position_y+work_float_1;
+                position_x = parent_object->position_x+offset_0;
+                position_y = parent_object->position_y+offset_1;
                 if (frame_index == 0) {
                     work_float_2 += AS_DOUBLE(0.1f);
-                    scale_y = work_float_2*work_float_3;
+                    scale_y = work_float_2*scale_3;
                     if (work_float_2 >= 1.0) {
                         work_float_2 = 1;
-                        scale_y = work_float_3;
+                        scale_y = scale_3;
                         next_sequence_frame();
                         attack_state.remaining_hits = 1;
                         return;
@@ -810,16 +810,16 @@ void TenshiObject::update_action()
                     return;
                 }
                 MOVE();
-                spawn_params[1] -= 3.0;
-                if (spawn_params[1] < 0.0) {
-                    spawn_params[1] = 0;
+                spawn_params[SpawnParamSpeed] -= 3.0;
+                if (spawn_params[SpawnParamSpeed] < 0.0) {
+                    spawn_params[SpawnParamSpeed] = 0;
                     work_short_0 = 1;
                     return;
                 }
-                work_float_0 += facing*velocity_x;
-                work_float_1 += velocity_y;
-                position_x = owner_character->position_x+work_float_0;
-                position_y = owner_character->position_y+work_float_1;
+                offset_0 += facing*velocity_x;
+                offset_1 += velocity_y;
+                position_x = owner_character->position_x+offset_0;
+                position_y = owner_character->position_y+offset_1;
             }
             if (work_short_0 == 1) {
                 if (owner_character->current_action != TenshiSkillHisouNoIkou &&
@@ -828,8 +828,8 @@ void TenshiObject::update_action()
                     work_short_0 = 2;
                     return;
                 }
-                position_x = owner_character->position_x+work_float_0;
-                position_y = owner_character->position_y+work_float_1;
+                position_x = owner_character->position_x+offset_0;
+                position_y = owner_character->position_y+offset_1;
                 if (sequence_time%2 == 0 && work_float_2 < 180.0f) {
                     PACKET(hisou_no_ikou_params_2, lookup_orientation_sine_quantized_abs(work_float_2)*(-3.0), 0, 1);
                     if (owner_character->skill_levels[2] >= 4) hisou_no_ikou_params_2[2] = 5;
@@ -926,19 +926,19 @@ void TenshiObject::update_action()
                     { double t = work_float_0; work_float_0 = static_cast<float>(t + work_float_1); }
                     work_float_1 *= AS_DOUBLE(0.85f);
                     if (work_float_1 < 2.0f) work_float_1 = 2;
-                    position_y = (work_float_0+100.0)*spawn_params[1]+(owner_character->position_y+100.0);
+                    position_y = (work_float_0+100.0)*spawn_params[SpawnParamSpeed]+(owner_character->position_y+100.0);
                 }
                 if (owner_character->sequence_index == 2) {
                     work_float_0 = owner_character->position_x;
                     float delta = position_y-(owner_character->position_y+100.0);
                     work_float_1 = static_cast<float>(fabs(delta));
                     color_alpha = 255;
-                    if (spawn_params[1] == 1.0) {
+                    if (spawn_params[SpawnParamSpeed] == 1.0) {
                         select_sequence(2);
-                        work_float_2 = -90;
+                        angle_2 = -90;
                     } else {
                         select_sequence(3);
-                        work_float_2 = 90;
+                        angle_2 = 90;
                     }
                     return;
                 }
@@ -965,8 +965,8 @@ void TenshiObject::update_action()
                         return;
                     }
                 }
-                position_x = (lookup_orientation_cosine_quantized_abs(-work_float_2)*work_float_1)*facing+owner_character->position_x;
-                position_y = lookup_orientation_sine_quantized_abs(-work_float_2)*work_float_1+(owner_character->position_y+100.0);
+                position_x = (lookup_orientation_cosine_quantized_abs(-angle_2)*work_float_1)*facing+owner_character->position_x;
+                position_y = lookup_orientation_sine_quantized_abs(-angle_2)*work_float_1+(owner_character->position_y+100.0);
                 float delta = (owner_character->position_y+100.0)-position_y;
                 if (fabs(delta) <= 50.0) {
                     for (int count = 0; count < 4; ++count) {
@@ -981,7 +981,7 @@ void TenshiObject::update_action()
                         PACKET(heaven_earth_press_params_3, RANDOM_FLOAT(360), RANDOM_FLOAT(10)+4.0, 6);
                         SPAWN(TenshiObjectHeavenEarthPress, 1, heaven_earth_press_params_3);
                     }
-                    if (spawn_params[1] == 1.0) {
+                    if (spawn_params[SpawnParamSpeed] == 1.0) {
                         owner_character->publish_battle_layout_scalar(10);
                         owner_character->dispatch_character_wave_handle(15);
                         for (int count = 0; count < 8; ++count) {
@@ -1005,7 +1005,7 @@ void TenshiObject::update_action()
                     }
                 }
                 count_projectile_graze(0);
-                work_float_2 *= 0.75;
+                angle_2 *= 0.75;
                 break;
             }
         case 4:
@@ -1039,7 +1039,7 @@ void TenshiObject::update_action()
             return;
         }
         if (sequence_index == 0) {
-            spawn_params[1] *= AS_DOUBLE(0.98f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.98f);
             MOVE();
             SCALE(scale_x+AS_DOUBLE(0.005f));
             FADE(8, 8);
@@ -1056,10 +1056,10 @@ void TenshiObject::update_action()
                 return;
             }
             if (owner_character->attack_state.hit_stop == 0) {
-                work_float_0 += 15.0;
-                if (work_float_0 >= 360.0f) work_float_0 = 0;
+                angle_0 += 15.0;
+                if (angle_0 >= 360.0f) angle_0 = 0;
             }
-            if (!(work_float_0 >= 0.0) || !(work_float_0 <= 180.0f)) draw_layer = 1;
+            if (!(angle_0 >= 0.0) || !(angle_0 <= 180.0f)) draw_layer = 1;
             else draw_layer = -1;
             if (owner_character->frame_index >= 7) {
                 scale_x *= AS_DOUBLE(0.85f);
@@ -1069,16 +1069,16 @@ void TenshiObject::update_action()
                     return;
                 }
             } else {
-                position_x = (lookup_orientation_cosine_quantized_abs(work_float_0)*spawn_params[1])*facing+owner_character->position_x;
-                double y = lookup_orientation_sine_quantized_abs(work_float_0)*(spawn_params[1]*0.5)+(owner_character->position_y+100.0);
-                position_y = lookup_orientation_cosine_quantized_abs(work_float_0)*spawn_params[1]*0.25+y;
+                position_x = (lookup_orientation_cosine_quantized_abs(angle_0)*spawn_params[SpawnParamSpeed])*facing+owner_character->position_x;
+                double y = lookup_orientation_sine_quantized_abs(angle_0)*(spawn_params[SpawnParamSpeed]*0.5)+(owner_character->position_y+100.0);
+                position_y = lookup_orientation_cosine_quantized_abs(angle_0)*spawn_params[SpawnParamSpeed]*0.25+y;
             }
             break;
         case 1:
         case 3:
             MOVE();
-            spawn_params[1] -= 0.5;
-            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
+            spawn_params[SpawnParamSpeed] -= 0.5;
+            if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
             position_x += facing*velocity_x;
             position_y += velocity_y*AS_DOUBLE(0.15f);
             rotation_z += work_float_1;
@@ -1086,28 +1086,28 @@ void TenshiObject::update_action()
             if (sequence_time >= 0) FADEGT(5, 5);
             break;
         case 2:
-            if (work_short_0 == 0) {
-                if (work_float_0 != 0.0) {
-                    work_float_0 *= AS_DOUBLE(0.85f);
-                    if (work_float_0 <= 0.01f) work_float_0 = 0;
+            if (flag_0 == 0) {
+                if (angle_0 != 0.0) {
+                    angle_0 *= AS_DOUBLE(0.85f);
+                    if (angle_0 <= 0.01f) angle_0 = 0;
                 }
-                SCALE(1.0-work_float_0);
+                SCALE(1.0-angle_0);
                 if (owner_character->current_action ==
                         TenshiSkillHeavenEarthPress + SkillAirborne ||
                     owner_character->current_action ==
                         TenshiSkillHeavenEarthPress + SkillAirborneStrong) {
                     position_relative_to_owner_offsets(0, 0);
-                    if (owner_character->sequence_index == 3 && owner_character->frame_index >= 2) work_short_0 = 1;
+                    if (owner_character->sequence_index == 3 && owner_character->frame_index >= 2) flag_0 = 1;
                 } else if (owner_character->current_action == FighterAirShotC ||
                            owner_character->current_action == FighterAirShot6C) {
                     position_relative_to_owner_offsets(0, 0);
-                    if (owner_character->sequence_index == 3 && owner_character->frame_index >= 2) work_short_0 = 1;
+                    if (owner_character->sequence_index == 3 && owner_character->frame_index >= 2) flag_0 = 1;
                 } else if (owner_character->current_action == FighterAirShotB ||
                            owner_character->current_action == FighterAirShot2B) {
                     position_relative_to_owner_offsets(0, 0);
-                    if (owner_character->sequence_index == 0 && owner_character->frame_index >= 15) work_short_0 = 1;
+                    if (owner_character->sequence_index == 0 && owner_character->frame_index >= 15) flag_0 = 1;
                 } else
-                    work_short_0 = 1;
+                    flag_0 = 1;
             } else {
                 scale_x += AS_DOUBLE(0.1f);
                 scale_y *= AS_DOUBLE(0.95f);
@@ -1199,8 +1199,8 @@ void TenshiObject::update_action()
             break;
         case 5:
             MOVE();
-            spawn_params[1] -= 0.5;
-            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
+            spawn_params[SpawnParamSpeed] -= 0.5;
+            if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
             position_x += facing*velocity_x;
             position_y += velocity_y*0.25;
             rotation_z += work_float_1;
@@ -1231,14 +1231,14 @@ void TenshiObject::update_action()
         switch (sequence_index) {
         case 0:
             SCALE(scale_x-AS_DOUBLE(0.005f));
-            spawn_params[1] *= AS_DOUBLE(0.85f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.85f);
             FADE(5, 5);
             color_green -= 5;
             color_blue -= 5;
-            if (spawn_params[1] <= AS_DOUBLE(0.1f)) spawn_params[1] = 0;
+            if (spawn_params[SpawnParamSpeed] <= AS_DOUBLE(0.1f)) spawn_params[SpawnParamSpeed] = 0;
             if (sequence_time == 5) {
-                if (spawn_params[1] != 0.0) {
-                    PACKET(hisou_hi_hisou_no_ken_params, 0, spawn_params[1], 0);
+                if (spawn_params[SpawnParamSpeed] != 0.0) {
+                    PACKET(hisou_hi_hisou_no_ken_params, 0, spawn_params[SpawnParamSpeed], 0);
                     spawn_unparented_related_object(
                         TenshiObjectHisouHiHisouNoKen, position_x, position_y, 1, 1,
                         hisou_hi_hisou_no_ken_params,
@@ -1297,7 +1297,7 @@ void TenshiObject::update_action()
             color_blue -= 10;
             break;
         case 5:
-            spawn_params[1] *= AS_DOUBLE(0.95f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
             MOVE();
             if (sequence_time >= 20) {
                 FADE(10, 10);
@@ -1316,8 +1316,8 @@ void TenshiObject::update_action()
         switch (sequence_index) {
         case 1:
             MOVE();
-            spawn_params[1] -= 0.5;
-            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
+            spawn_params[SpawnParamSpeed] -= 0.5;
+            if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
             position_x += facing*velocity_x;
             position_y += velocity_y*0.25;
             rotation_z += work_float_1;
@@ -1326,7 +1326,7 @@ void TenshiObject::update_action()
             break;
         case 2:
             MOVE();
-            spawn_params[1] *= AS_DOUBLE(0.98f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.98f);
             rotation_z += work_float_0;
             work_float_0 *= AS_DOUBLE(0.98f);
             SCALE(scale_x+AS_DOUBLE(0.02f));
@@ -1334,9 +1334,9 @@ void TenshiObject::update_action()
             STEP();
             break;
         case 3:
-            SCALE(spawn_params[1]+scale_x);
-            spawn_params[1] *= AS_DOUBLE(0.92f);
-            if (spawn_params[1] < AS_DOUBLE(0.05f)) spawn_params[1] = 0.05f;
+            SCALE(spawn_params[SpawnParamSpeed]+scale_x);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.92f);
+            if (spawn_params[SpawnParamSpeed] < AS_DOUBLE(0.05f)) spawn_params[SpawnParamSpeed] = 0.05f;
             FADEGT(6, 6);
             break;
         case 4:
@@ -1478,8 +1478,8 @@ void TenshiObject::update_action()
             break;
         case 5:
             MOVE();
-            spawn_params[1] -= 0.5;
-            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
+            spawn_params[SpawnParamSpeed] -= 0.5;
+            if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
             position_x += facing*velocity_x;
             position_y += velocity_y*0.25;
             rotation_z += work_float_1;
@@ -1511,13 +1511,13 @@ void TenshiObject::update_action()
             count_recoverable_clash(10);
             MOVE();
             if (sequence_time%5 == 0) {
-                PACKET(tenkei_kishou_no_ken_params, spawn_params[0], 0, 2);
+                PACKET(tenkei_kishou_no_ken_params, spawn_params[SpawnParamHeading], 0, 2);
                 SPAWN(TenshiObjectTenkeiKishouNoKen, 1, tenkei_kishou_no_ken_params);
             }
             if (attack_state.collision_result != 0) {
                 work_float_0 = 0.1f;
-                if (++work_short_0 >= 5) {
-                    work_short_0 = 0;
+                if (++count_0 >= 5) {
+                    count_0 = 0;
                     attack_state.collision_result = 0;
                 }
             } else {
@@ -1557,16 +1557,16 @@ void TenshiObject::update_action()
             {
                 rotation_z += work_float_1;
                 work_float_1 *= AS_DOUBLE(0.99f);
-                position_x = (lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1])*facing+owner_character->position_x;
-                position_y = (owner_character->position_y+100.0)+lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1];
-                spawn_params[1] *= AS_DOUBLE(0.95f);
-                if (work_short_0 == 0) {
+                position_x = (lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamSpeed])*facing+owner_character->position_x;
+                position_y = (owner_character->position_y+100.0)+lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamSpeed];
+                spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
+                if (count_0 == 0) {
                     if (color_alpha <= 245) color_alpha += 10;
                     else {
                         color_alpha = 255;
-                        work_short_0 = 1;
+                        count_0 = 1;
                     }
-                } else if (spawn_params[1] <= 75.0f) {
+                } else if (spawn_params[SpawnParamSpeed] <= 75.0f) {
                     FADE(15, 15);
                     color_blue -= 15;
                     color_green -= 15;
@@ -1575,15 +1575,15 @@ void TenshiObject::update_action()
             }
         case 4:
             MOVE();
-            spawn_params[1] *= AS_DOUBLE(0.9f);
-            if (spawn_params[1] < AS_DOUBLE(0.1f)) spawn_params[1] = 0.1f;
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.9f);
+            if (spawn_params[SpawnParamSpeed] < AS_DOUBLE(0.1f)) spawn_params[SpawnParamSpeed] = 0.1f;
             STEP();
             if (sequence_time >= 10) FADEGT(10, 10);
             break;
         case 5:
             MOVE();
-            spawn_params[1] *= AS_DOUBLE(0.9f);
-            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.9f);
+            if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
             position_x += facing*velocity_x*AS_DOUBLE(0.15f);
             position_y += velocity_y;
             rotation_z += work_float_1;
@@ -1596,13 +1596,13 @@ void TenshiObject::update_action()
             count_recoverable_clash(0);
             MOVE();
             if (sequence_time%2 == 0) {
-                PACKET(tenkei_kishou_no_ken_params_3, spawn_params[0], 0, 2);
+                PACKET(tenkei_kishou_no_ken_params_3, spawn_params[SpawnParamHeading], 0, 2);
                 SPAWN(TenshiObjectTenkeiKishouNoKen, 1, tenkei_kishou_no_ken_params_3);
             }
             if (attack_state.collision_result != 0) {
                 work_float_0 = 0.1f;
-                if (++work_short_0 >= 5) {
-                    work_short_0 = 0;
+                if (++count_0 >= 5) {
+                    count_0 = 0;
                     attack_state.collision_result = 0;
                 }
             } else {
@@ -1630,16 +1630,16 @@ void TenshiObject::update_action()
             break;
         case 7:
             MOVE();
-            spawn_params[1] *= AS_DOUBLE(0.9f);
-            if (spawn_params[1] < AS_DOUBLE(0.1f)) spawn_params[1] = 0.1f;
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.9f);
+            if (spawn_params[SpawnParamSpeed] < AS_DOUBLE(0.1f)) spawn_params[SpawnParamSpeed] = 0.1f;
             scale_x -= AS_DOUBLE(0.01f);
             STEP();
             if (sequence_time >= 2) FADEGT(10, 10);
             break;
         case 8:
             MOVE();
-            spawn_params[1] *= AS_DOUBLE(0.8f);
-            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.8f);
+            if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
             STEP();
             rotation_z += work_float_1;
             SCALE(scale_x+AS_DOUBLE(0.02f));
@@ -1722,8 +1722,8 @@ void TenshiObject::update_action()
             break;
         case 1:
             MOVE();
-            spawn_params[1] -= 0.5;
-            if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
+            spawn_params[SpawnParamSpeed] -= 0.5;
+            if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
             position_x += facing*velocity_x;
             position_y += velocity_y*0.25;
             rotation_z += work_float_1;
@@ -1751,7 +1751,7 @@ void TenshiObject::update_action()
             rotation_z += work_float_1;
             work_float_1 *= AS_DOUBLE(0.99f);
             MOVE();
-            spawn_params[1] *= AS_DOUBLE(0.98f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.98f);
             if (sequence_time >= 15) FADE(10, 10);
             if (OUTSIDE(1380.0f, -100.0, 1080.0f, -280.0f)) {
                 retire();
@@ -1760,30 +1760,30 @@ void TenshiObject::update_action()
             break;
         case 3:
         case 4:
-            if (work_short_0 == 0) {
-                rotation_z = spawn_params[0];
+            if (flag_0 == 0) {
+                rotation_z = spawn_params[SpawnParamHeading];
                 position_x = static_cast<float>(facing*90)+owner_character->position_x;
                 position_y = owner_character->position_y+130.0;
                 if ((owner_character->current_action != TenshiSpellScarletWeatherRhapsody &&
                      owner_character->current_action != TenshiSpellScarletWeatherRhapsody + SpellAirborne) ||
                     owner_character->sequence_index >= 2) {
-                    work_short_0 = 1;
+                    flag_0 = 1;
                     return;
                 }
                 if (sequence_time%2 == 0) {
-                    double heading = spawn_params[0]+30.0;
+                    double heading = spawn_params[SpawnParamHeading]+30.0;
                     PACKET(scarlet_weather_rhapsody_params, heading-RANDOM_FLOAT(60), RANDOM_FLOAT(40)+30.0, 1);
                     SPAWN(TenshiObjectScarletWeatherRhapsody, 1, scarlet_weather_rhapsody_params);
                 }
                 count_projectile_graze(0);
                 count_recoverable_clash(0);
-                if (attack_state.collision_result != 0 && ++work_short_1 >= 4) {
-                    work_short_1 = 0;
+                if (attack_state.collision_result != 0 && ++count_1 >= 4) {
+                    count_1 = 0;
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 1;
                 }
             }
-            if (work_short_0 == 1) {
+            if (flag_0 == 1) {
                 attack_state.remaining_hits = 0;
                 scale_y *= AS_DOUBLE(0.97f);
                 FADE(10, 10);
@@ -1793,21 +1793,21 @@ void TenshiObject::update_action()
             break;
         case 5:
             if (parent_object != 0) {
-                spawn_params[0] = parent_object->spawn_params[0];
+                spawn_params[SpawnParamHeading] = parent_object->spawn_params[0];
                 if (parent_object->work_short_0 == 0) {
                     if (sequence_time%10 == 0) {
-                        PACKET(scarlet_weather_rhapsody_params_2, spawn_params[0], 0, 6);
+                        PACKET(scarlet_weather_rhapsody_params_2, spawn_params[SpawnParamHeading], 0, 6);
                         SPAWN(TenshiObjectScarletWeatherRhapsody, 1, scarlet_weather_rhapsody_params_2);
                     }
-                } else work_short_0 = 1;
+                } else flag_0 = 1;
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
-                if (work_short_0 == 0 && parent_object->work_short_0 == 1) {
-                    work_short_0 = 1;
+                if (flag_0 == 0 && parent_object->work_short_0 == 1) {
+                    flag_0 = 1;
                     return;
                 }
-            } else work_short_0 = 1;
-            if (work_short_0 == 1) {
+            } else flag_0 = 1;
+            if (flag_0 == 1) {
                 SCALE(scale_x*AS_DOUBLE(0.98f));
                 FADE(10, 10);
                 color_blue -= 10;
@@ -1827,7 +1827,7 @@ void TenshiObject::update_action()
     case TenshiStoryObjectSkyStone:
         switch (sequence_index) {
         case 0:
-            if (work_short_2 < 3 && owner_character->attack_state.health <= 0) work_short_0 = 3;
+            if (count_2 < 3 && owner_character->attack_state.health <= 0) work_short_0 = 3;
             if (work_short_0 == 0) {
                 if (color_alpha > 215) color_alpha = 255;
                 else color_alpha += 40;
@@ -1872,9 +1872,9 @@ void TenshiObject::update_action()
                             3);
                     }
                 } else attack_state.remaining_hits = 0;
-                if (velocity_x <= 0.0 && velocity_y <= 0.0 && ++work_short_1 >= 45) {
+                if (velocity_x <= 0.0 && velocity_y <= 0.0 && ++count_1 >= 45) {
                     work_short_0 = 2;
-                    work_short_1 = 0;
+                    count_1 = 0;
                 }
                 STEP();
             }
@@ -1906,7 +1906,7 @@ void TenshiObject::update_action()
                     lifetime = 60;
                     break;
                 }
-                if (sequence_time%interval == 0 && g_battle_difficulty != DifficultyEasy && work_short_2 < max_bursts) {
+                if (sequence_time%interval == 0 && g_battle_difficulty != DifficultyEasy && count_2 < max_bursts) {
                     float n = 0;
                     if (0.0 < burst_count) {
                         do {
@@ -1918,7 +1918,7 @@ void TenshiObject::update_action()
                     PACKET(story_sky_stone_params_2, 0, 0, 2);
                     SPAWN(TenshiStoryObjectSkyStone, 1, story_sky_stone_params_2);
                     owner_character->dispatch_character_wave_handle(1);
-                    ++work_short_2;
+                    ++count_2;
                 }
                 if (sequence_time >= lifetime) work_short_0 = 3;
             }
@@ -1962,13 +1962,13 @@ void TenshiObject::update_action()
     case TenshiStoryObjectEarthCalmingStone:
         switch (sequence_index) {
         case 0:
-            position_y = stage_surface_height_at_x(this)-work_float_0;
-            work_float_0 *= AS_DOUBLE(0.9f);
-            if (work_float_0 <= AS_DOUBLE(0.05f) && work_float_0 > 0.0) {
-                work_float_0 = 0;
+            position_y = stage_surface_height_at_x(this)-offset_0;
+            offset_0 *= AS_DOUBLE(0.9f);
+            if (offset_0 <= AS_DOUBLE(0.05f) && offset_0 > 0.0) {
+                offset_0 = 0;
                 sequence_time = 0;
             }
-            if (work_float_0 == 0.0 && sequence_time >= 30) {
+            if (offset_0 == 0.0 && sequence_time >= 30) {
                 next_sequence_block();
                 velocity_y = RANDOM_FLOAT(70)+10.0;
                 sequence_time = 0;
@@ -2057,7 +2057,7 @@ void TenshiObject::update_action()
             color_blue -= 10;
             break;
         case 6:
-            spawn_params[1] *= AS_DOUBLE(0.95f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
             MOVE();
             if (sequence_time >= 5) {
                 FADE(10, 10);
@@ -2080,16 +2080,16 @@ void TenshiObject::update_action()
                     return;
                 }
                 MOVE();
-                spawn_params[1] -= 3.0;
-                if (spawn_params[1] < 0.0) {
-                    spawn_params[1] = 0;
+                spawn_params[SpawnParamSpeed] -= 3.0;
+                if (spawn_params[SpawnParamSpeed] < 0.0) {
+                    spawn_params[SpawnParamSpeed] = 0;
                     next_sequence_frame();
                     return;
                 }
-                work_float_0 += facing*velocity_x;
-                work_float_1 += velocity_y;
-                position_x = owner_character->position_x+work_float_0;
-                position_y = owner_character->position_y+work_float_1;
+                offset_0 += facing*velocity_x;
+                offset_1 += velocity_y;
+                position_x = owner_character->position_x+offset_0;
+                position_y = owner_character->position_y+offset_1;
             }
             if (frame_index == 1) {
                 if (owner_character->attack_state.health <= 0 ||
@@ -2098,8 +2098,8 @@ void TenshiObject::update_action()
                     set_sequence_frame(2);
                     return;
                 }
-                position_x = owner_character->position_x+work_float_0;
-                position_y = owner_character->position_y+work_float_1;
+                position_x = owner_character->position_x+offset_0;
+                position_y = owner_character->position_y+offset_1;
                 int interval;
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:
@@ -2221,7 +2221,7 @@ void TenshiObject::update_action()
             color_blue -= 5;
             break;
         case 2:
-            spawn_params[1] *= AS_DOUBLE(0.95f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
             MOVE();
             if (sequence_time >= 20) {
                 FADE(10, 10);
@@ -2256,7 +2256,7 @@ void TenshiObject::update_action()
             if (owner_character->work_short_4 == 2 && owner_character->work_short_1 == 0) {
                 owner_character->work_short_1 = 1;
                 sequence_time = 0;
-                work_short_0 = 0;
+                flag_0 = 0;
                 work_float_0 = 0;
                 PACKET(story_scarlet_weather_rhapsody_params_7, 0, 0, 14);
                 switch (g_battle_difficulty) {
@@ -2281,7 +2281,7 @@ void TenshiObject::update_action()
             if (owner_character->work_short_4 == 3 && owner_character->work_short_1 == 0) {
                 owner_character->work_short_1 = 1;
                 sequence_time = 0;
-                work_short_0 = 0;
+                flag_0 = 0;
                 work_float_0 = 0;
                 story_scarlet_weather_rhapsody_params_9[0] = 0;
                 if (static_cast<unsigned>(selector_random_roll(100)) <= 50) story_scarlet_weather_rhapsody_params_9[0] = 45;
@@ -2324,16 +2324,16 @@ void TenshiObject::update_action()
                 if (owner_character->work_short_1 == 0) {
                     owner_character->work_short_1 = 1;
                     sequence_time = 0;
-                    work_short_0 = 0;
-                    work_float_1 = work_float_0 = 0;
+                    flag_0 = 0;
+                    angle_1 = work_float_0 = 0;
                     work_short_2 = 360;
-                    spawn_params[0] =
+                    spawn_params[SpawnParamHeading] =
                         -atan2_degrees((attack_state.opponent->position_y + 100.0) - position_y,
                                        facing * (attack_state.opponent->position_x - position_x));
                 }
                 int spread = work_short_2;
                 float half_spread = spread*0.5;
-                double heading = half_spread+spawn_params[0];
+                double heading = half_spread+spawn_params[SpawnParamHeading];
                 PACKET(story_scarlet_weather_rhapsody_params_2, heading-RANDOM_FLOAT(spread), RANDOM_FLOAT(30)+20.0, 8);
                 SPAWN(TenshiStoryObjectScarletWeatherRhapsody, 1, story_scarlet_weather_rhapsody_params_2);
                 work_short_2 = 10;
@@ -2343,7 +2343,7 @@ void TenshiObject::update_action()
                 if (owner_character->work_short_1 == 0) {
                     owner_character->work_short_1 = 1;
                     sequence_time = 0;
-                    PACKET(story_scarlet_weather_rhapsody_params_6, spawn_params[0], 0, 13);
+                    PACKET(story_scarlet_weather_rhapsody_params_6, spawn_params[SpawnParamHeading], 0, 13);
                     spawn_parented_related_object(TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y,
                                                   static_cast<unsigned char>(facing), 1,
                                                   story_scarlet_weather_rhapsody_params_6,
@@ -2355,7 +2355,7 @@ void TenshiObject::update_action()
                 if (owner_character->work_short_1 == 0) {
                     owner_character->work_short_1 = 1;
                     sequence_time = 0;
-                    PACKET(story_scarlet_weather_rhapsody_params_11, spawn_params[0], 0, 13);
+                    PACKET(story_scarlet_weather_rhapsody_params_11, spawn_params[SpawnParamHeading], 0, 13);
                     spawn_parented_related_object(TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y,
                                                   static_cast<unsigned char>(facing), 1,
                                                   story_scarlet_weather_rhapsody_params_11,
@@ -2384,22 +2384,22 @@ void TenshiObject::update_action()
             break;
         case 1:
             {
-                rotation_z += work_float_1;
-                work_float_1 *= AS_DOUBLE(0.99f);
+                rotation_z += angle_1;
+                angle_1 *= AS_DOUBLE(0.99f);
                 if (parent_object != 0) {
-                    position_x = (lookup_orientation_cosine_quantized_abs(-spawn_params[0]) *
-                                  spawn_params[1]) *
+                    position_x = (lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                                  spawn_params[SpawnParamSpeed]) *
                                      facing +
                                  parent_object->position_x;
-                    position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]+parent_object->position_y;
-                    spawn_params[1] *= AS_DOUBLE(0.95f);
-                    if (work_short_0 == 0) {
+                    position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamSpeed]+parent_object->position_y;
+                    spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
+                    if (flag_0 == 0) {
                         if (color_alpha <= 245) color_alpha += 10;
                         else {
                             color_alpha = 255;
-                            work_short_0 = 1;
+                            flag_0 = 1;
                         }
-                    } else if (spawn_params[1] <= 75.0f) {
+                    } else if (spawn_params[SpawnParamSpeed] <= 75.0f) {
                         FADE(15, 15);
                         color_blue -= 15;
                         color_green -= 15;
@@ -2444,7 +2444,7 @@ void TenshiObject::update_action()
             color_blue -= 5;
             break;
         case 4:
-            spawn_params[1] *= AS_DOUBLE(0.95f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
             MOVE();
             if (sequence_time >= 20) {
                 FADE(10, 10);
@@ -2497,10 +2497,10 @@ void TenshiObject::update_action()
             }
             break;
         case 8:
-            rotation_z += work_float_1;
-            work_float_1 *= AS_DOUBLE(0.99f);
+            rotation_z += angle_1;
+            angle_1 *= AS_DOUBLE(0.99f);
             MOVE();
-            spawn_params[1] *= AS_DOUBLE(0.98f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.98f);
             if (sequence_time >= 15) FADE(10, 10);
             if (OUTSIDE(1380.0f, -100.0, 1080.0f, -280.0f)) {
                 retire();
@@ -2510,31 +2510,31 @@ void TenshiObject::update_action()
         case 9:
         case 10:
             if (parent_object != 0) {
-                rotation_z = spawn_params[0];
-                position_x = (lookup_orientation_cosine_quantized_abs(-spawn_params[0])*100.0)*facing+parent_object->position_x;
-                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*100.0+parent_object->position_y;
+                rotation_z = spawn_params[SpawnParamHeading];
+                position_x = (lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading])*100.0)*facing+parent_object->position_x;
+                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading])*100.0+parent_object->position_y;
             }
-            if (work_short_0 == 0) {
+            if (flag_0 == 0) {
                 if (owner_character->attack_state.health <= 0 ||
                     owner_character->work_float_4 > 0.0 ||
-                    static_cast<double>(sequence_time) > spawn_params[1]) {
-                    work_short_0 = 1;
+                    static_cast<double>(sequence_time) > spawn_params[SpawnParamSpeed]) {
+                    flag_0 = 1;
                     return;
                 }
                 if (sequence_time%2 == 0) {
-                    double heading = spawn_params[0]+20.0;
+                    double heading = spawn_params[SpawnParamHeading]+20.0;
                     PACKET(story_scarlet_weather_rhapsody_params_5, heading-RANDOM_FLOAT(40), RANDOM_FLOAT(40)+30.0, 8);
                     SPAWN(TenshiStoryObjectScarletWeatherRhapsody, 1, story_scarlet_weather_rhapsody_params_5);
                 }
                 count_projectile_graze(0);
                 count_recoverable_clash(0);
-                if (attack_state.collision_result != 0 && ++work_short_1 >= 4) {
-                    work_short_1 = 0;
+                if (attack_state.collision_result != 0 && ++count_1 >= 4) {
+                    count_1 = 0;
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 1;
                 }
             }
-            if (work_short_0 == 1) {
+            if (flag_0 == 1) {
                 attack_state.remaining_hits = 0;
                 scale_y *= AS_DOUBLE(0.97f);
                 FADE(10, 10);
@@ -2544,19 +2544,19 @@ void TenshiObject::update_action()
             break;
         case 11:
             if (parent_object != 0) {
-                spawn_params[0] = parent_object->spawn_params[0];
+                spawn_params[SpawnParamHeading] = parent_object->spawn_params[0];
                 if (parent_object->work_short_0 == 0 && sequence_time%10 == 0) {
-                    PACKET(story_scarlet_weather_rhapsody_params_4, spawn_params[0], 0, 12);
+                    PACKET(story_scarlet_weather_rhapsody_params_4, spawn_params[SpawnParamHeading], 0, 12);
                     SPAWN(TenshiStoryObjectScarletWeatherRhapsody, 1, story_scarlet_weather_rhapsody_params_4);
                 }
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
-                if (work_short_0 == 0 && parent_object->work_short_0 == 1) {
-                    work_short_0 = 1;
+                if (flag_0 == 0 && parent_object->work_short_0 == 1) {
+                    flag_0 = 1;
                     return;
                 }
-            } else work_short_0 = 1;
-            if (work_short_0 == 1) {
+            } else flag_0 = 1;
+            if (flag_0 == 1) {
                 SCALE(scale_x*AS_DOUBLE(0.95f));
                 FADE(10, 10);
                 color_blue -= 10;
@@ -2590,15 +2590,15 @@ void TenshiObject::update_action()
                 }
                 owner_character->dispatch_character_wave_handle(1);
                 for (float n = 0; n < 16.0f; n += 1.0) {
-                    work_float_1 = n*22.5-work_float_0*3.0;
-                    story_scarlet_weather_rhapsody_params_3[0] = work_float_1+45.0;
+                    angle_1 = n*22.5-work_float_0*3.0;
+                    story_scarlet_weather_rhapsody_params_3[0] = angle_1+45.0;
                     story_scarlet_weather_rhapsody_params_3[1] = 6.0-work_float_0;
                     story_scarlet_weather_rhapsody_params_3[2] = 2;
                     spawn_unparented_related_object(
                         TenshiStoryObjectScarletWeatherRhapsody,
-                        (lookup_orientation_cosine_quantized_abs(-work_float_1) * 100.0) * facing +
+                        (lookup_orientation_cosine_quantized_abs(-angle_1) * 100.0) * facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(-work_float_1) * 100.0 + position_y,
+                        lookup_orientation_sine_quantized_abs(-angle_1) * 100.0 + position_y,
                         static_cast<unsigned char>(facing), 1,
                         story_scarlet_weather_rhapsody_params_3,
                         3);
@@ -2632,7 +2632,7 @@ void TenshiObject::update_action()
                 }
                 if (sequence_time%interval == 0) {
                     for (float n = 0; n < 4.0f; n += 1.0) {
-                        PACKET(story_scarlet_weather_rhapsody_params_8, n*90.0-spawn_params[0], spawn_params[3], 7);
+                        PACKET(story_scarlet_weather_rhapsody_params_8, n*90.0-spawn_params[SpawnParamHeading], spawn_params[3], 7);
                         spawn_parented_related_object(
                             TenshiStoryObjectScarletWeatherRhapsody,
                             (lookup_orientation_cosine_quantized_abs(-story_scarlet_weather_rhapsody_params_8[0]) * spawn_params[3]) *
@@ -2644,7 +2644,7 @@ void TenshiObject::update_action()
                             story_scarlet_weather_rhapsody_params_8,
                             3);
                     }
-                    spawn_params[0] += spawn_params[1];
+                    spawn_params[SpawnParamHeading] += spawn_params[SpawnParamSpeed];
                     spawn_params[3] += 6.0;
                 }
                 break;
@@ -2684,7 +2684,7 @@ void TenshiObject::update_action()
                 color_red = 128;
                 color_green = 128;
             }
-            if (work_short_4 == 0) {
+            if (flag_4 == 0) {
                 if (owner_character->terrain_targets_active == 0) {
                     if (sequence_time%8 == 0) {
                         punishment_pillar_params[1] = 20;
@@ -2710,7 +2710,7 @@ void TenshiObject::update_action()
                         if (owner_character->hand_count == 1) {
                             if (owner_character->hand[0].record_id >= 16 &&
                                 owner_character->hand[0].record_id <= 19 && g_battle_stage == 5) {
-                                work_short_4 = 1;
+                                flag_4 = 1;
                                 return;
                             }
                             {
@@ -2727,10 +2727,10 @@ void TenshiObject::update_action()
                 } else {
                     aux_sprite->position_y = -owner_character->terrain_backdrop_shift;
                     if (position_y < owner_character->terrain_segment_heights[sequence_index]) {
-                        if (work_short_0 == 0) {
+                        if (flag_0 == 0) {
                             attack_state.collision_result = 0;
                             attack_state.remaining_hits = 1;
-                            work_short_0 = 1;
+                            flag_0 = 1;
                             punishment_pillar_params_8[1] = 20;
                             punishment_pillar_params_8[2] = 4;
                             for (float n = 0; n < 8.0f; n += 1.0) {
@@ -2754,13 +2754,13 @@ void TenshiObject::update_action()
                         if (velocity_y < 1.0) {
                             attack_state.remaining_hits = 0;
                             velocity_y = 0;
-                            work_short_0 = 0;
+                            flag_0 = 0;
                             position_y = owner_character->terrain_segment_heights[sequence_index];
                         }
                     } else if (position_y > owner_character->terrain_segment_heights[sequence_index]) {
-                        if (work_short_0 == 0) {
+                        if (flag_0 == 0) {
                             attack_state.remaining_hits = 0;
-                            work_short_0 = 1;
+                            flag_0 = 1;
                             punishment_pillar_params_5[1] = 20;
                             punishment_pillar_params_5[2] = 4;
                             for (float n = 0; n < 8.0f; n += 1.0) {
@@ -2783,7 +2783,7 @@ void TenshiObject::update_action()
                         if (velocity_y < -60.0) velocity_y = -60;
                         if (velocity_y > -1.0f) {
                             velocity_y = 0;
-                            work_short_0 = 0;
+                            flag_0 = 0;
                             position_y = owner_character->terrain_segment_heights[sequence_index];
                         }
                     }
@@ -2792,7 +2792,7 @@ void TenshiObject::update_action()
                     fill_stage_surface_range(fill_x, 159.0+fill_x, position_y);
                 }
             }
-            if (work_short_4 == 1) {
+            if (flag_4 == 1) {
                 velocity_x = 0;
                 if (owner_character->current_action == FighterDefeated && owner_character->sequence_index >= 5) {
                     retire();
@@ -2865,10 +2865,10 @@ void TenshiObject::update_action()
                 owner_character->terrain_segment_heights[sequence_index] = position_y;
             } else {
                 if (position_y < owner_character->terrain_segment_heights[sequence_index]) {
-                    if (work_short_0 == 0) {
+                    if (flag_0 == 0) {
                         attack_state.collision_result = 0;
                         attack_state.remaining_hits = 1;
-                        work_short_0 = 1;
+                        flag_0 = 1;
                         punishment_pillar_params_3[1] = 20;
                         punishment_pillar_params_3[2] = 4;
                         for (float n = 0; n < 8.0f; n += 1.0) {
@@ -2892,13 +2892,13 @@ void TenshiObject::update_action()
                     if (velocity_y < 1.0) {
                         attack_state.remaining_hits = 0;
                         velocity_y = 0;
-                        work_short_0 = 0;
+                        flag_0 = 0;
                         position_y = owner_character->terrain_segment_heights[sequence_index];
                     }
                 } else if (position_y > owner_character->terrain_segment_heights[sequence_index]) {
-                    if (work_short_0 == 0) {
+                    if (flag_0 == 0) {
                         attack_state.remaining_hits = 1;
-                        work_short_0 = 1;
+                        flag_0 = 1;
                         punishment_pillar_params_7[1] = 20;
                         punishment_pillar_params_7[2] = 4;
                         for (float n = 0; n < 8.0f; n += 1.0) {
@@ -2922,7 +2922,7 @@ void TenshiObject::update_action()
                     if (velocity_y > -1.0f) {
                         attack_state.remaining_hits = 0;
                         velocity_y = 0;
-                        work_short_0 = 0;
+                        flag_0 = 0;
                         position_y = owner_character->terrain_segment_heights[sequence_index];
                     }
                 }
@@ -2971,7 +2971,7 @@ void TenshiObject::update_action()
                 fill_x = static_cast<float>(sequence_index*160);
                 fill_stage_surface_range(fill_x, 159.0+fill_x, position_y);
             }
-            if (work_short_1 == 0) {
+            if (flag_1 == 0) {
                 if (owner_character->current_action == FighterDefeated && owner_character->work_short_0 == 0 && sequence_time%8 == 0) {
                     punishment_pillar_params_6[1] = 20;
                     punishment_pillar_params_6[2] = 4;
@@ -2988,7 +2988,7 @@ void TenshiObject::update_action()
                             3);
                 }
                 if (owner_character->current_action != FighterDefeated) {
-                    work_short_1 = 1;
+                    flag_1 = 1;
                     release_auxiliary_renderer();
                 }
             }
@@ -3036,7 +3036,7 @@ void TenshiObject::update_action()
             rotation_z += work_float_1;
             work_float_1 *= AS_DOUBLE(0.99f);
             MOVE();
-            spawn_params[1] *= AS_DOUBLE(0.98f);
+            spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.98f);
             if (sequence_time >= 15) FADE(10, 10);
             STEP();
             if (OUTSIDE(1380.0f, -100.0, 1080.0f, -280.0f)) {

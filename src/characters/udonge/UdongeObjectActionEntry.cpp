@@ -8,8 +8,8 @@
 using namespace th105;
 
 namespace th105 {
-#define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
-#define MOVE() set_velocity_polar(spawn_params[0],spawn_params[1])
+#define SELECT() select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]))
+#define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed])
 #define SPAWN(a, l, c)                                                                           \
     spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
                                   l, payload, c)
@@ -47,7 +47,7 @@ void UdongeObject::finalize_action()
     switch (current_action) {
     case UdongeObjectShotB: {
         float payload[3];
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index == 0) {
             payload[0] = rotation_z;
@@ -84,7 +84,7 @@ void UdongeObject::finalize_action()
     }
 
     case UdongeObjectShotC:
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index == 0 || sequence_index == 7)
             attack_state.remaining_hits = 1;
@@ -115,7 +115,7 @@ void UdongeObject::finalize_action()
         SELECT();
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
-            rotation_z = spawn_params[0];
+            rotation_z = spawn_params[SpawnParamHeading];
         }
         if (sequence_index == 1)
             scale_y = scale_x = 0.2f;
@@ -128,7 +128,7 @@ void UdongeObject::finalize_action()
         }
         if (sequence_index == 4) {
             SCALE(40, 0.01f, 0.8f);
-            rotation_x = spawn_params[0];
+            rotation_x = spawn_params[SpawnParamHeading];
             rotation_y = static_cast<float>(static_cast<unsigned>(selector_random_roll(30) + 45));
             rotation_z = random_float(360);
         }
@@ -150,13 +150,13 @@ void UdongeObject::finalize_action()
         SELECT();
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
-            rotation_z = spawn_params[0];
+            rotation_z = spawn_params[SpawnParamHeading];
         }
         if (sequence_index == 1 || sequence_index == 6)
             attack_state.remaining_hits = 1;
         if (sequence_index == 3) {
             SCALE(40, 0.01f, 0.8f);
-            rotation_x = spawn_params[0];
+            rotation_x = spawn_params[SpawnParamHeading];
             rotation_y = static_cast<float>(static_cast<unsigned>(selector_random_roll(30) + 45));
             rotation_z = random_float(360);
         }
@@ -173,7 +173,7 @@ void UdongeObject::finalize_action()
 
     case UdongeObjectMindDropping:
         attack_state.skill_index = 8;
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
@@ -188,7 +188,7 @@ void UdongeObject::finalize_action()
             attack_state.remaining_hits = 1;
         if (sequence_index == 4) {
             SCALE(40, 0.01f, 0.8f);
-            rotation_x = spawn_params[0];
+            rotation_x = spawn_params[SpawnParamHeading];
             rotation_y = static_cast<float>(static_cast<unsigned>(selector_random_roll(30) + 45));
             rotation_z = random_float(360);
         }
@@ -204,7 +204,7 @@ void UdongeObject::finalize_action()
         float payload[3];
         attack_state.skill_index = 1;
         attack_state.remaining_hits = 10;
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index == 0) {
             scale_x = 4;
@@ -219,7 +219,7 @@ void UdongeObject::finalize_action()
 
     case UdongeObjectEyesightCleaning:
         attack_state.skill_index = 5;
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index == 0 || sequence_index == 4)
             scale_x = 35;
@@ -283,7 +283,7 @@ void UdongeObject::finalize_action()
     case UdongeObjectDisbeliefAspect: {
         float payload[3];
         attack_state.skill_index = 3;
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         acceleration_y = 0;
         work_short_4 = owner_character->skill_levels[3];
         SELECT();
@@ -318,7 +318,7 @@ void UdongeObject::finalize_action()
         }
         if (sequence_index == 5)
             work_float_0 = 0.71f;
-        rotation_z = -spawn_params[0]*static_cast<signed char>(facing);
+        rotation_z = -spawn_params[SpawnParamHeading]*static_cast<signed char>(facing);
         return;
 
     case UdongeObjectMeleeA:
@@ -363,7 +363,7 @@ void UdongeObject::finalize_action()
         SELECT();
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
-            rotation_z = spawn_params[0];
+            rotation_z = spawn_params[SpawnParamHeading];
         }
         if (sequence_index == 1)
             scale_y = scale_x = 0.2f;
@@ -376,7 +376,7 @@ void UdongeObject::finalize_action()
         }
         if (sequence_index == 4) {
             SCALE(40, 0.01f, 0.8f);
-            rotation_x = spawn_params[0];
+            rotation_x = spawn_params[SpawnParamHeading];
             rotation_y = static_cast<float>(static_cast<unsigned>(selector_random_roll(30) + 45));
             rotation_z = random_float(360);
         }
@@ -478,13 +478,13 @@ void UdongeObject::finalize_action()
         if (sequence_index == 9)
             attack_state.remaining_hits = 1;
         if (sequence_index == 10) {
-            rotation_z = spawn_params[0];
+            rotation_z = spawn_params[SpawnParamHeading];
             rotation_y = 75;
         }
         if (sequence_index == 11)
             rotation_z = random_float(360);
         if (sequence_index == 12) {
-            rotation_z = spawn_params[0];
+            rotation_z = spawn_params[SpawnParamHeading];
             float const product1 = random_float(5)*static_cast<double>(0.1f);
             scale_x = product1 + 1.0;
             float const product2 = random_float(10)*static_cast<double>(0.1f);
@@ -588,7 +588,7 @@ void UdongeObject::finalize_action()
         SELECT();
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
-            rotation_z = spawn_params[0];
+            rotation_z = spawn_params[SpawnParamHeading];
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 5;
@@ -605,7 +605,7 @@ void UdongeObject::finalize_action()
         }
         if (sequence_index == 4) {
             SCALE(40, 0.01f, 0.8f);
-            rotation_x = spawn_params[0];
+            rotation_x = spawn_params[SpawnParamHeading];
             rotation_y = static_cast<float>(static_cast<unsigned>(selector_random_roll(30) + 45));
             rotation_z = random_float(360);
         }
@@ -629,7 +629,7 @@ void UdongeObject::finalize_action()
 
     case UdongeStoryObjectBluffBarrage: {
         float payload[3];
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index == 1) {
             owner_character->dispatch_character_wave_handle(2);
@@ -663,7 +663,7 @@ void UdongeObject::finalize_action()
     case UdongeStoryObjectBluffBarrageA:
         SELECT();
         if (sequence_index == 0) {
-            work_float_1 = -atan2_degrees(
+            angle_1 = -atan2_degrees(
                 static_cast<float>(attack_state.opponent->position_y + 100.0 - position_y),
                 static_cast<float>((attack_state.opponent->position_x - position_x) *
                                    static_cast<signed char>(facing)));
@@ -678,7 +678,7 @@ void UdongeObject::finalize_action()
         return;
 
     case UdongeStoryObjectBluffBarrageB:
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index == 0 || sequence_index == 4)
             scale_x = 35;
@@ -693,7 +693,7 @@ void UdongeObject::finalize_action()
         }
         if (sequence_index == 14) {
             owner_character->dispatch_character_wave_handle(2);
-            rotation_z = spawn_params[0];
+            rotation_z = spawn_params[SpawnParamHeading];
             MOVE();
             payload[0] = rotation_z;
             payload[1] = 0;

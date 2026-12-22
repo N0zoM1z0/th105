@@ -134,19 +134,19 @@ __forceinline void Remilia::packet_melee(float mode)
 
 __forceinline void Remilia::interval_clear()
 {
-        if (attack_state.collision_result && ++work_short_0 > 5) { attack_state.collision_result = 0; work_short_0 = 0; }
+        if (attack_state.collision_result && ++count_0 > 5) { attack_state.collision_result = 0; count_0 = 0; }
     }
 
 __forceinline void Remilia::aim_shot_b(float low, float high)
 {
-    work_float_2 =
+    angle_2 =
         -atan2_degrees(attack_state.opponent->position_y - position_y,
                        static_cast<float>((attack_state.opponent->position_x - position_x) *
                                           static_cast<double>(facing)));
-    if (work_float_2 < static_cast<double>(low))
-        work_float_2 = low;
-    if (work_float_2 > high)
-        work_float_2 = high;
+    if (angle_2 < static_cast<double>(low))
+        angle_2 = low;
+    if (angle_2 > high)
+        angle_2 = high;
     }
 
 __forceinline void Remilia::charge(int xoff, double y)
@@ -474,15 +474,15 @@ __forceinline void Remilia::hover(double height)
 
 __forceinline void Remilia::contact_interval()
 {
-    if (attack_state.collision_result && attack_state.remaining_hits > 0 && ++work_short_1 >= 3) {
-        work_short_1 = 0;
+    if (attack_state.collision_result && attack_state.remaining_hits > 0 && ++count_1 >= 3) {
+        count_1 = 0;
         attack_state.collision_result = 0;
     }
     }
 
 __forceinline void Remilia::aim_unbounded()
 {
-    work_float_2 =
+    angle_2 =
         -atan2_degrees(attack_state.opponent->position_y - position_y,
                        static_cast<float>((attack_state.opponent->position_x - position_x) *
                                           static_cast<double>(facing)));
@@ -906,14 +906,14 @@ case FighterFlight:
         else
             consume_spirit(200, 45);
         dispatch_indexed_event_member(SystemSoundDash);
-        work_short_2 = static_cast<short>(work_short_1 - static_cast<int>(work_float_1));
-        velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1) *
+        work_short_2 = static_cast<short>(work_short_1 - static_cast<int>(angle_1));
+        velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1) *
                                         work_float_0);
         velocity_y =
-            static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1) * work_float_0);
-        rotation_z = -work_float_1;
+            static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1) * work_float_0);
+        rotation_z = -angle_1;
         if (velocity_x < 0.0f)
-            rotation_z = static_cast<float>(180.0 - work_float_1);
+            rotation_z = static_cast<float>(180.0 - angle_1);
         if (velocity_x < 0.0f && sequence_index == 1)
             select_sequence(2);
         return;
@@ -921,8 +921,8 @@ case FighterFlight:
     if ((sequence_index == 1 || sequence_index == 2) && !frame_timer && frame_index == 7) {
         reset_transform();
         velocity_x =
-            static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1) * 4.0);
-        velocity_y = static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1) * 4.0);
+            static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1) * 4.0);
+        velocity_y = static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1) * 4.0);
         face_opponent_and_flip_horizontal_velocity();
     }
     if(entry(2)){reset_transform();select_sequence(3);}else if(entry(3))reset_transform();return;
@@ -995,12 +995,12 @@ case FighterBorderEscapeJumpBack:
     return;
 case FighterGroundBorderEscapeForward:
     resolve_stage_surface_landing_transition();carry_dash_momentum=1;if(advance_frame_and_dispatch())set_action(FighterStand);
-    if(entry(1) && !work_short_0){velocity_x=8.0f;dash_effects(false,80.0,true);}
+    if(entry(1) && !count_0){velocity_x=8.0f;dash_effects(false,80.0,true);}
     if (sequence_index == 1) {
         if (sequence_time % 5 == 0)
             dash_dust(false);
-        ++work_short_0;
-        if ((input_horizontal * facing <= 0 && work_short_0 > 15) || work_short_0 > 45) {
+        ++count_0;
+        if ((input_horizontal * facing <= 0 && count_0 > 15) || count_0 > 45) {
             next_sequence_block();
             return;
         }
@@ -1021,8 +1021,8 @@ case FighterGroundBorderEscapeBack:
         }
     }
     if(advance_frame_and_dispatch()){set_action(FighterStand);velocity_x=0.0f;acceleration_y=0.0f;return;}
-    if (entry(1) && !work_short_0) {
-        work_short_0 = 1;
+    if (entry(1) && !flag_0) {
+        flag_0 = 1;
         velocity_x = -15.0f;
         velocity_y = 4.5f;
         acceleration_y = 0.5f;
@@ -1784,8 +1784,8 @@ case RemiliaSkillDemonLordCradle:
     }
     if ((sequence_index == 2 || sequence_index == 3) && attack_state.remaining_hits > 0 &&
         attack_state.collision_result) {
-        if (++work_short_0 >= 4) {
-            work_short_0 = 0;
+        if (++count_0 >= 4) {
+            count_0 = 0;
             attack_state.collision_result = 0;
         }
     }
@@ -1815,8 +1815,8 @@ case RemiliaSkillDemonLordCradle + SkillStrong:
     }
     if ((sequence_index == 2 || sequence_index == 3) && attack_state.remaining_hits > 0 &&
         attack_state.collision_result) {
-        if (++work_short_0 >= 4) {
-            work_short_0 = 0;
+        if (++count_0 >= 4) {
+            count_0 = 0;
             attack_state.collision_result = 0;
         }
     }
@@ -1887,7 +1887,7 @@ case RemiliaSkillDemonLordArrow + SkillStrong:
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
-        work_short_0 = 1;
+        flag_0 = 1;
         consume_spirit(200, 120);
         velocity_x = -25.0f;
         velocity_y = 15.0f;
@@ -1896,11 +1896,11 @@ case RemiliaSkillDemonLordArrow + SkillStrong:
     }
     if(entry(4)){
         aim_shot_b(10.0f, 70.0f);
-        set_velocity_polar(work_float_2, 50.0f);
+        set_velocity_polar(angle_2, 50.0f);
         charge_card_gauge(50);
         center_x = 0.0f;
         center_y = 80.0f;
-        rotation_z = work_float_2;
+        rotation_z = angle_2;
         dispatch_character_wave_handle(14);
         float p[3] = {rotation_z, 0.0f, 0.0f};
         spawn_owned_object_via_manager(RemiliaObjectDemonLordArrow, position_x, position_y,
@@ -1960,23 +1960,23 @@ case RemiliaSkillSealingFear:diving_sealing_fear(20.0f);return;
 case RemiliaSkillSealingFear + SkillStrong:diving_sealing_fear(40.0f);return;
 
 case FighterSkillActionLast:
-    if(work_short_0>0 && frame_index<7 && work_short_0<12){
+    if(count_0>0 && frame_index<7 && count_0<12){
         work_short_2=static_cast<short>(mt19937_next_u32()%35u);
         float p[3]={static_cast<float>(-20-work_short_2),static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10)),0.0f};
         spawn_owned_object_via_manager(
             RemiliaObjectUnlistedSkill,
-            static_cast<float>(20 * facing * (work_short_0 + 1) + static_cast<double>(position_x)),
+            static_cast<float>(20 * facing * (count_0 + 1) + static_cast<double>(position_x)),
             position_y, static_cast<unsigned char>(facing), 1,
             p, 3);
         p[0]=static_cast<float>(mt19937_next_u32()%360u);p[1]=0.0f;p[2]=1.0f;
         spawn_owned_object_via_manager(
             RemiliaObjectShotC,
-            static_cast<float>(20 * facing * (work_short_0 + 1) + static_cast<double>(position_x)),
+            static_cast<float>(20 * facing * (count_0 + 1) + static_cast<double>(position_x)),
             position_y, static_cast<unsigned char>(facing), 1,
             p, 3);
-        if(work_short_0==1){dispatch_character_wave_handle(0);consume_spirit(200,120);}++work_short_0;
+        if(count_0==1){dispatch_character_wave_handle(0);consume_spirit(200,120);}++count_0;
     }
-    if(advance_frame_and_dispatch())set_action(FighterStand);if(!frame_timer && frame_index==5)work_short_0=1;return;
+    if(advance_frame_and_dispatch())set_action(FighterStand);if(!frame_timer && frame_index==5)count_0=1;return;
 case RemiliaSpellRedNightlessCastle:
     if(entry(0))spell_flash(0,200.0,3);
     if(sequence_index==6)resolve_stage_surface_landing_transition();publish_texture_state(6,2);
@@ -2021,7 +2021,7 @@ case RemiliaSpellDemonKingCradle:
     if(!sequence_index || sequence_index==6)resolve_stage_surface_landing_transition();
     if (sequence_index <= 3) {
         publish_texture_state(6, 2);
-        if (sequence_index == 3 && ++work_short_0 >= 30) {
+        if (sequence_index == 3 && ++count_0 >= 30) {
             acceleration_y = 0.5f;
             next_sequence_block();
             velocity_y = static_cast<float>(velocity_y * 0.5);
@@ -2112,7 +2112,7 @@ case RemiliaSpellDraculaCradle:
     if(!sequence_index || sequence_index==4)resolve_stage_surface_landing_transition();
     if (sequence_index <= 1) {
         publish_texture_state(6, 2);
-        if (sequence_index == 1 && ++work_short_0 >= 45) {
+        if (sequence_index == 1 && ++count_0 >= 45) {
             acceleration_y = 0.5f;
             next_sequence_block();
             velocity_y = static_cast<float>(velocity_y * 0.5);
@@ -2150,7 +2150,7 @@ case RemiliaSpellDraculaCradle:
 case RemiliaSpellBadLadyScramble:
     if(sequence_index>3 || (sequence_index==3 && frame_index>=3))publish_texture_state(6,2);
     if(sequence_index==5)resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(FighterStand);
-    if(entry(1)){work_short_0=1;velocity_x=-25.0f;velocity_y=25.0f;acceleration_y=0.3f;dispatch_character_wave_handle(13);}
+    if(entry(1)){flag_0=1;velocity_x=-25.0f;velocity_y=25.0f;acceleration_y=0.3f;dispatch_character_wave_handle(13);}
     if (entry(4)) {
         velocity_x = 50.0f;
         velocity_y = static_cast<float>(velocity_y - 25.0);
@@ -2265,7 +2265,7 @@ case FighterStoryLand:
         velocity_x = static_cast<float>(velocity_x - 0.75);
         if (velocity_x <= 0.0f) {
             velocity_x = 0.0f;
-            if (++work_short_0 >= 2) {
+            if (++count_0 >= 2) {
                 next_sequence_block();
                 velocity_x = -5.0f;
                 velocity_y = 5.0f;
@@ -2390,50 +2390,50 @@ case RemiliaBombardNightPatternA:
         case DifficultyLunatic:
             if (sequence_time == 45) {
                 position_x = attack_state.opponent->position_x;
-                work_float_0 = position_x;
+                saved_x_0 = position_x;
                 float p[3] = {0.0f, 0.0f, 6.0f};
                 spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, 0.0f,
                                                static_cast<unsigned char>(facing), -1,
                                                p, 3);
             }
             if (sequence_time >= 120)
-                position_x = work_float_0;
+                position_x = saved_x_0;
             break;
         case DifficultyHard:
             if (sequence_time == 30) {
                 position_x = attack_state.opponent->position_x;
-                work_float_0 = position_x;
+                saved_x_0 = position_x;
                 float p[3] = {0.0f, 0.0f, 6.0f};
                 spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, 0.0f,
                                                static_cast<unsigned char>(facing), -1,
                                                p, 3);
             }
             if (sequence_time >= 100)
-                position_x = work_float_0;
+                position_x = saved_x_0;
             break;
         case DifficultyNormal:
             if (sequence_time == 15) {
                 position_x = attack_state.opponent->position_x;
-                work_float_0 = position_x;
+                saved_x_0 = position_x;
                 float p[3] = {0.0f, 0.0f, 6.0f};
                 spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, 0.0f,
                                                static_cast<unsigned char>(facing), -1,
                                                p, 3);
             }
             if (sequence_time >= 80)
-                position_x = work_float_0;
+                position_x = saved_x_0;
             break;
         case DifficultyEasy:
             if (!sequence_time) {
                 position_x = attack_state.opponent->position_x;
-                work_float_0 = position_x;
+                saved_x_0 = position_x;
                 float p[3] = {0.0f, 0.0f, 6.0f};
                 spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, 0.0f,
                                                static_cast<unsigned char>(facing), -1,
                                                p, 3);
             }
             if (sequence_time >= 60)
-                position_x = work_float_0;
+                position_x = saved_x_0;
             break;
         }
         if (sequence_time >= 60) {
@@ -2446,7 +2446,7 @@ case RemiliaBombardNightPatternA:
         }
     }
     if(sequence_index==3){
-        position_x = work_float_0;
+        position_x = saved_x_0;
         float trail[3] = {0.0f, 0.0f, 3.0f};
         spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, static_cast<float>(position_y + 100.0),
                                        static_cast<unsigned char>(facing), -1,
@@ -2550,7 +2550,7 @@ case RemiliaBombardNightPatternA:
 case RemiliaBombardNightPatternB:
     if(sequence_index==7)resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
     if (entry(1)) {
-        work_short_0 = 1;
+        flag_0 = 1;
         velocity_x = -30.0f;
         velocity_y = static_cast<float>(static_cast<double>(static_cast<float>(
                                             static_cast<unsigned>(selector_random_roll(12)))) +
@@ -2560,11 +2560,11 @@ case RemiliaBombardNightPatternB:
     }
     if (entry(4)) {
         aim_shot_b(10.0f, 70.0f);
-        work_float_2 = 0.0f;
+        angle_2 = 0.0f;
         set_velocity_polar(0.0f, 50.0f);
         center_x = 0.0f;
         center_y = 80.0f;
-        rotation_z = work_float_2;
+        rotation_z = angle_2;
         dispatch_character_wave_handle(14);
         float p[3] = {rotation_z, 0.0f, 9.0f};
         spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
@@ -2699,14 +2699,14 @@ case RemiliaRemiliaStalkerFollowUp:
     }
     if(sequence_index==2){
         if(!work_short_0){switch(g_battle_difficulty){
-            case DifficultyLunatic:if(work_short_1>=60){work_short_1=0;work_short_0=1;}else ++work_short_1;break;
-            case DifficultyHard:if(work_short_1>=60){work_short_1=0;work_short_0=1;}else ++work_short_1;break;
-            case DifficultyNormal:if(work_short_1>=60){work_short_1=0;work_short_0=1;}else ++work_short_1;break;
-            case DifficultyEasy:if(work_short_1>=60){work_short_1=0;work_short_0=1;}else ++work_short_1;break;
+            case DifficultyLunatic:if(count_1>=60){count_1=0;work_short_0=1;}else ++count_1;break;
+            case DifficultyHard:if(count_1>=60){count_1=0;work_short_0=1;}else ++count_1;break;
+            case DifficultyNormal:if(count_1>=60){count_1=0;work_short_0=1;}else ++count_1;break;
+            case DifficultyEasy:if(count_1>=60){count_1=0;work_short_0=1;}else ++count_1;break;
         }}
         if(work_short_0==1){
             float p[3];
-            if (!work_short_1) {
+            if (!count_1) {
                 dispatch_character_wave_handle(61);
                 p[0] = 0.0f;
                 p[1] = 0.0f;
@@ -2730,45 +2730,45 @@ case RemiliaRemiliaStalkerFollowUp:
             }
             switch(g_battle_difficulty){
             case DifficultyLunatic:
-                if (!work_short_1)
+                if (!count_1)
                     ring_story_remilia_stalker(p, 12, 30.0);
-                if (work_short_1 >= 90) {
-                    work_short_1 = 0;
+                if (count_1 >= 90) {
+                    count_1 = 0;
                     work_short_0 = 2;
                 } else
-                    ++work_short_1;
+                    ++count_1;
                 break;
             case DifficultyHard:
-                if (!work_short_1)
+                if (!count_1)
                     ring_story_remilia_stalker(p, 10, 36.0);
-                if (work_short_1 >= 90) {
-                    work_short_1 = 0;
+                if (count_1 >= 90) {
+                    count_1 = 0;
                     work_short_0 = 2;
                 } else
-                    ++work_short_1;
+                    ++count_1;
                 break;
             case DifficultyNormal:
-                if (!work_short_1)
+                if (!count_1)
                     ring_story_remilia_stalker(p, 8, 45.0);
-                if (work_short_1 >= 90) {
-                    work_short_1 = 0;
+                if (count_1 >= 90) {
+                    count_1 = 0;
                     work_short_0 = 2;
                 } else
-                    ++work_short_1;
+                    ++count_1;
                 break;
             case DifficultyEasy:
-                if (!work_short_1)
+                if (!count_1)
                     ring_story_remilia_stalker(p, 6, 60.0);
-                if (work_short_1 >= 90) {
-                    work_short_1 = 0;
+                if (count_1 >= 90) {
+                    count_1 = 0;
                     work_short_0 = 2;
                 } else
-                    ++work_short_1;
+                    ++count_1;
                 break;
             }
         }
         if(work_short_0==2){
-            if (!work_short_1) {
+            if (!count_1) {
                 publish_battle_layout_scalar(10.0f);
                 dispatch_character_wave_handle(62);
                 float flash[3] = {0.0f, 0.0f, 6.0f};
@@ -2791,7 +2791,7 @@ case RemiliaRemiliaStalkerFollowUp:
                     break;
                 }
             }
-            if(work_short_1>=30){work_short_1=0;work_short_0=0;}else ++work_short_1;
+            if(count_1>=30){count_1=0;work_short_0=0;}else ++count_1;
         }
     }
     if (advance_frame_and_dispatch()) {

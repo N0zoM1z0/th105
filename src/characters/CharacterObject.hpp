@@ -66,6 +66,12 @@ public:
 
     th105::SecondaryAnimation *secondary_renderer;
     signed char draw_layer;
+    // The spawner's parameter words. Most objects read them in this order.
+    enum SpawnParam {
+        SpawnParamHeading = 0,
+        SpawnParamSpeed = 1,
+        SpawnParamVariant = 2
+    };
     float *spawn_params;
     short ignores_time_stop;
     short unused_constructor_word;

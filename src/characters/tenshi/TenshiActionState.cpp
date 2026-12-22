@@ -71,9 +71,9 @@ __forceinline void Tenshi::recover_air_sequence()
 __forceinline void Tenshi::aim(float low,float high)
 {
         float dx=static_cast<float>((attack_state.opponent->position_x-position_x)*static_cast<double>(facing));
-        work_float_2=-atan2_degrees(attack_state.opponent->position_y-position_y,dx);
-        if(work_float_2<low)work_float_2=low;
-        if(work_float_2>high)work_float_2=high;
+        angle_2=-atan2_degrees(attack_state.opponent->position_y-position_y,dx);
+        if(angle_2<low)angle_2=low;
+        if(angle_2>high)angle_2=high;
     }
 
 __forceinline void Tenshi::spawn_object_ring(double height)
@@ -320,9 +320,9 @@ case FighterDefeated:
         if(color_alpha>3) color_alpha-=3;else color_alpha=0;
     }
     if (sequence_index == 4 && finale_intro_state == FINALE_INTRO_LANDED) {
-        if(++work_short_0==300) {
+        if(++count_0==300) {
             start_scene_fade_in(0xffffffffu,20);publish_battle_layout_scalar(10.0f);dispatch_character_wave_handle(54);
-            work_short_0=0;
+            count_0=0;
             float payload[3]={0.0f,0.0f,0.0f};
             for(float n=0.0f;n<8.0f;n=static_cast<float>(n+1.0)) {
                 payload[2]=n;
@@ -330,20 +330,20 @@ case FighterDefeated:
                                                static_cast<float>(n * 160.0 + 80.0), 0.0f, 1, -1,
                                                payload, 3);
             }
-            next_sequence_block();work_short_0=0;
+            next_sequence_block();count_0=0;
         }
-        if(work_short_0>=280) {work_short_1=3;dispatch_character_wave_handle(56);}
-        else if(work_short_0>=180) {
-            if(work_short_0%10==0) {dispatch_character_wave_handle(18);publish_battle_layout_scalar(4.0f);}
+        if(count_0>=280) {work_short_1=3;dispatch_character_wave_handle(56);}
+        else if(count_0>=180) {
+            if(count_0%10==0) {dispatch_character_wave_handle(18);publish_battle_layout_scalar(4.0f);}
             work_short_1=2;
-        } else if(work_short_0>=60) {
-            if(work_short_0%10==0) {dispatch_character_wave_handle(18);publish_battle_layout_scalar(2.0f);}
+        } else if(count_0>=60) {
+            if(count_0%10==0) {dispatch_character_wave_handle(18);publish_battle_layout_scalar(2.0f);}
             work_short_1=1;
         }
     }
     if(sequence_index==5) {
-        if(work_short_0%10==0) publish_battle_layout_scalar(10.0f);
-        ++work_short_0;
+        if(count_0%10==0) publish_battle_layout_scalar(10.0f);
+        ++count_0;
         int i=0;
         float *position=&terrain_segment_heights[0];
         for(;i<8;++i,++position) {
@@ -433,8 +433,8 @@ case FighterGroundDashForward:
         if(input_vertical<0) {
             if(input_horizontal*facing>0)set_action(FighterDashHighJumpForward);else set_action(FighterDashHighJump);return;
         }
-        ++work_short_0;
-        if((input_horizontal*facing<=0 && work_short_0>5) || work_short_0>45) {
+        ++count_0;
+        if((input_horizontal*facing<=0 && count_0>5) || count_0>45) {
             set_action(FighterGroundDashForwardBrake);return;
         }
     }
@@ -636,42 +636,42 @@ case FighterDashHighJumpForward: {
                 }
                 if (sequence_index == 5 || sequence_index == 6)                 velocity_y -= acceleration_y;
                 if (sequence_index > 0 && sequence_index < 5) {
-                    ++work_short_3;
-                    work_short_2 = static_cast<short>(work_short_1 - static_cast<short>(static_cast<int>(work_float_1)));
+                    ++count_3;
+                    work_short_2 = static_cast<short>(work_short_1 - static_cast<short>(static_cast<int>(angle_1)));
                     if (work_short_2 > 180) work_short_2 -= 360;
                     if (work_short_2 < -180) work_short_2 += 360;
                     if (work_short_2 > 0) {
-                        if (weather == WEATHER_SUNNY) work_float_1 = static_cast<float>(work_float_1 + 1.5);
-                        else work_float_1 = static_cast<float>(work_float_1 + 0.5);
+                        if (weather == WEATHER_SUNNY) angle_1 = static_cast<float>(angle_1 + 1.5);
+                        else angle_1 = static_cast<float>(angle_1 + 0.5);
                     }
                     if (work_short_2 < 0) {
-                        if (weather == WEATHER_SUNNY) work_float_1 = static_cast<float>(work_float_1 - 1.5);
-                        else work_float_1 = static_cast<float>(work_float_1 - 0.5);
+                        if (weather == WEATHER_SUNNY) angle_1 = static_cast<float>(angle_1 - 1.5);
+                        else angle_1 = static_cast<float>(angle_1 - 0.5);
                     }
-                    velocity_x = lookup_orientation_cosine_quantized_abs(work_float_1) * work_float_0;
-                    velocity_y = lookup_orientation_sine_quantized_abs(work_float_1) * work_float_0;
+                    velocity_x = lookup_orientation_cosine_quantized_abs(angle_1) * work_float_0;
+                    velocity_y = lookup_orientation_sine_quantized_abs(angle_1) * work_float_0;
                     if (position_y > 680.0 && velocity_y > 0.0) velocity_y = 0.0f;
                     work_float_0 = static_cast<float>(work_float_0 + static_cast<double>(0.3f));
                     if (work_float_0 > 12.0f) work_float_0 = 12.0f;
                     if (weather == WEATHER_SUNNY) consume_spirit(5, 1);
                     else consume_spirit(10, 1);
-                    rotation_z = -work_float_1;
-                    if (velocity_x < 0.0) rotation_z = 180.0 - work_float_1;
+                    rotation_z = -angle_1;
+                    if (velocity_x < 0.0) rotation_z = 180.0 - angle_1;
                     if (velocity_x < 0.0 && sequence_index == 1) select_sequence(3);
                     if (velocity_x >= 0.0 && sequence_index == 3) select_sequence(1);
                     if (velocity_x < 0.0 && sequence_index == 2) select_sequence(4);
                     if (velocity_x >= 0.0 && sequence_index == 4) select_sequence(2);
                     if (sequence_time % 5 == 1) {
                         emit_effect(CommonEffectDashRing,
-                                    lookup_orientation_cosine_quantized_abs(work_float_1) * 100.0 *
+                                    lookup_orientation_cosine_quantized_abs(angle_1) * 100.0 *
                                             facing +
                                         position_x,
-                                    lookup_orientation_sine_quantized_abs(work_float_1) * 100.0 +
+                                    lookup_orientation_sine_quantized_abs(angle_1) * 100.0 +
                                         position_y + 100.0,
                                     facing, 1);
                     }
-                    if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
-                        if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
+                    if ((input_d == 0 && count_3 > 10) || spirit <= 0) {
+                        if ((input_d == 0 && count_3 > 10) || spirit <= 0) {
                             reset_transform();
                             if (sequence_index == 1 || sequence_index == 2) {
                                 if (facing == 1) {
@@ -804,8 +804,8 @@ case FighterGroundBorderEscapeForward:
     resolve_stage_surface_landing_transition();carry_dash_momentum=1;advance_frame_and_dispatch();
     if(sequence_index==1) {
         if(sequence_time%5==0)dash_dust(false);
-        ++work_short_0;
-        if((input_horizontal*facing<=0 && work_short_0>11) || work_short_0>45) {set_action(FighterGroundDashForwardBrake);return;}
+        ++count_0;
+        if((input_horizontal*facing<=0 && count_0>11) || count_0>45) {set_action(FighterGroundDashForwardBrake);return;}
     }
     if(sequence_index==0 && frame_index==5 && !frame_timer) {
         velocity_x=5.5f;dash_effects(false,80.0,true);
@@ -962,7 +962,7 @@ case FighterAirAttack6A:
     }
     if(sequence_index==0 && frame_index>=3) {
         velocity_x=static_cast<float>(velocity_x-0.5);if(velocity_x<2.0f)velocity_x=2.0f;
-        if(frame_index<=6 && work_short_0>0) {if(work_short_0%10==1)dispatch_indexed_event_member(SystemSoundSwingHeavy);++work_short_0;}
+        if(frame_index<=6 && count_0>0) {if(count_0%10==1)dispatch_indexed_event_member(SystemSoundSwingHeavy);++count_0;}
         if(frame_index<=8 && velocity_y<=-3.0f)velocity_y=-3.0f;
     }
     if(advance_frame_and_dispatch())set_action(FighterFall);
@@ -980,7 +980,7 @@ case FighterAirAttack6A:
         spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y,
                                        static_cast<unsigned char>(facing), 1,
                                        payload, 4);
-        velocity_x=15.0f;velocity_y=8.0f;acceleration_y=0.5f;work_short_0=1;
+        velocity_x=15.0f;velocity_y=8.0f;acceleration_y=0.5f;count_0=1;
     }
     return;
 case FighterAirAttack2A:
@@ -1066,7 +1066,7 @@ case FighterShotB:
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(ENTRY(1)){set_action(FighterStand);return;}
     if(!sequence_index && !frame_timer && frame_index==6) {
-        aim(-20.0f,20.0f);work_short_0=1;
+        aim(-20.0f,20.0f);flag_0=1;
         float p[3]={work_float_2,17.5f,4.0f};
         int direction=static_cast<unsigned char>(facing);
         float y=static_cast<float>(position_y+110.0);
@@ -1084,7 +1084,7 @@ case FighterShot6B:
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(ENTRY(1)){set_action(FighterStand);return;}
     if(!sequence_index && !frame_timer && frame_index==6) {
-        aim(-20.0f,20.0f);work_short_0=1;
+        aim(-20.0f,20.0f);flag_0=1;
         float p[3]={work_float_2,17.5f,4.0f};
         int direction=static_cast<unsigned char>(facing);
         float y=static_cast<float>(position_y+110.0);
@@ -1101,7 +1101,7 @@ case FighterShot2B:
     resolve_stage_surface_landing_transition();if(!input_b)work_flag_0=0;
     if(advance_frame_and_dispatch())set_action(FighterCrouch);
     if(!frame_timer && frame_index==3) {
-        attack_state.collision_result=th105::CollisionHitConfirm;aim(-70.0f,-45.0f);work_short_0=1;
+        attack_state.collision_result=th105::CollisionHitConfirm;aim(-70.0f,-45.0f);flag_0=1;
         float p[3]={work_float_2,17.5f,4.0f};
         int direction=static_cast<unsigned char>(facing);
         float y=static_cast<float>(position_y+50.0);
@@ -1199,7 +1199,7 @@ case FighterDashShotB:
     if (sequence_index == 1 || sequence_index == 2) {
         if (sequence_time % 14 == 0)
             dispatch_indexed_event_member(SystemSoundSwingMedium);
-        ++work_short_0;
+        ++count_0;
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if((sequence_index==1 || sequence_index==2) &&
@@ -1746,7 +1746,7 @@ case TenshiSkillScarletThoughtSword + SkillAirborne:
         consume_spirit(200, 60);
         charge_card_gauge(50);
         float p[3]={0.0f,0.0f,0.0f};
-        if(work_short_4==1)
+        if(flag_4==1)
             spawn_owned_object_via_manager(TenshiObjectScarletThoughtSword, 48 * facing + position_x, position_y + 104.0,
                                            static_cast<unsigned char>(facing), 1,
                                            p, 3);
@@ -1769,23 +1769,23 @@ case TenshiSkillScarletThoughtSword + SkillAirborne:
     return;
 
 case FighterSkillActionLast:
-    if(work_short_0>0 && frame_index<7 && work_short_0<12) {
+    if(count_0>0 && frame_index<7 && count_0<12) {
         work_short_2=static_cast<short>(mt19937_next_u32()%35u);
         float p[3];
         p[0]=static_cast<float>(-20-work_short_2);
         p[1]=static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10u));p[2]=0.0f;
         int direction=static_cast<unsigned char>(facing);
-        float x=static_cast<float>(20*static_cast<signed char>(direction)*(work_short_0+1)+static_cast<double>(position_x));
+        float x=static_cast<float>(20*static_cast<signed char>(direction)*(count_0+1)+static_cast<double>(position_x));
         spawn_owned_object_via_manager(TenshiObjectUnlistedSkill,x,position_y,direction,1,p,3);
         p[0]=static_cast<float>(mt19937_next_u32()%360u);p[1]=0.0f;p[2]=1.0f;
         direction=static_cast<unsigned char>(facing);
-        x=static_cast<float>(20*static_cast<signed char>(direction)*(work_short_0+1)+static_cast<double>(position_x));
+        x=static_cast<float>(20*static_cast<signed char>(direction)*(count_0+1)+static_cast<double>(position_x));
         spawn_owned_object_via_manager(TenshiObjectShotC,x,position_y,direction,1,p,3);
-        if(work_short_0==1){dispatch_character_wave_handle(0);consume_spirit(200,120);}
-        ++work_short_0;
+        if(count_0==1){dispatch_character_wave_handle(0);consume_spirit(200,120);}
+        ++count_0;
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);
-    if(!frame_timer && frame_index==5)work_short_0=1;
+    if(!frame_timer && frame_index==5)count_0=1;
     return;
 case TenshiSpellFujouDojouNoKen:
     resolve_stage_surface_landing_transition();publish_texture_state(2,2);if(advance_frame_and_dispatch())set_action(FighterStand);
@@ -1886,7 +1886,7 @@ case TenshiSpellSenyuuKourakuNoKen:
     }return;
 case TenshiSpellTenkeiKishouNoKen:
     resolve_stage_surface_landing_transition();publish_texture_state(2,2);
-    if(work_short_0==1) {
+    if(flag_0==1) {
         work_float_0=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
         float p[3]={static_cast<float>(work_float_0+180.0),300.0f,3.0f};
         spawn_owned_object_via_manager(TenshiObjectTenkeiKishouNoKen, position_x, static_cast<float>(position_y + 100.0),
@@ -1896,9 +1896,9 @@ case TenshiSpellTenkeiKishouNoKen:
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(ENTRY(1))set_action(FighterStand);
     if(!sequence_index) {
-        if(!frame_timer && frame_index==3){spell_flash(50,110.0,4);work_short_0=1;}
+        if(!frame_timer && frame_index==3){spell_flash(50,110.0,4);flag_0=1;}
         if(!frame_timer) {
-            if(frame_index==4)work_short_0=0;
+            if(frame_index==4)flag_0=0;
             if(!frame_timer && frame_index==6) {
                 if(g_weather==WEATHER_NONE) {
                     float p[3]={0.0f,40.0f,0.0f};
@@ -1935,7 +1935,7 @@ case TenshiSpellKanameishiPress:
     if((!sequence_index && frame_index<=3) || sequence_index==6)resolve_stage_surface_landing_transition();
     publish_texture_state(2,2);
     if((sequence_index==0 || sequence_index==1) && attack_state.collision_result) {
-        if(++work_short_0>=6){work_short_0=0;attack_state.collision_result=0;}
+        if(++count_0>=6){count_0=0;attack_state.collision_result=0;}
     }
     if(sequence_index==1 && sequence_time>=20){next_sequence_block();velocity_y=0.0f;acceleration_y=1.0f;return;}
     if(sequence_index==2 && sequence_time>=30) {
@@ -2107,7 +2107,7 @@ case TenshiMotherEarthPattern:
     case 3:
         velocity_y=-40.0f;
         if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            work_short_1=1;work_short_2=static_cast<short>(static_cast<int>(position_x/160.0));
+            count_1=1;work_short_2=static_cast<short>(static_cast<int>(position_x/160.0));
             if(!terrain_targets_active) {
                 terrain_targets_active=1;float p[3]={0.0f,0.0f,0.0f};
                 for(float n=0.0f;n<8.0f;n=static_cast<float>(n+1.0)) {
@@ -2124,7 +2124,7 @@ case TenshiMotherEarthPattern:
         break;
     case 4:position_y=stage_surface_height_at_x(this);break;
     }
-    if(work_short_1>=1) {
+    if(count_1>=1) {
         // Native difficulty dispatch has no fallback definition. Domain audit pending.
         int budget,spread;
         switch(g_battle_difficulty) {
@@ -2133,20 +2133,20 @@ case TenshiMotherEarthPattern:
         case DifficultyNormal:budget=250;spread=6;break;
         case DifficultyEasy:budget=150;spread=2;break;
         }
-        if(work_short_1%10==1 && work_short_3<=spread) {
+        if(count_1%10==1 && count_3<=spread) {
             dispatch_character_wave_handle(10);publish_battle_layout_scalar(4.0f);
-            if(work_short_3==0) terrain_segment_heights[work_short_2]=0.0f;
+            if(count_3==0) terrain_segment_heights[work_short_2]=0.0f;
             else {
-                if (work_short_2 + work_short_3 <= 7)
-                    terrain_segment_heights[work_short_2 + work_short_3] =
+                if (work_short_2 + count_3 <= 7)
+                    terrain_segment_heights[work_short_2 + count_3] =
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(budget)));
-                if (work_short_2 - work_short_3 >= 0)
-                    terrain_segment_heights[work_short_2 - work_short_3] =
+                if (work_short_2 - count_3 >= 0)
+                    terrain_segment_heights[work_short_2 - count_3] =
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(budget)));
             }
-            ++work_short_3;
+            ++count_3;
         }
-        ++work_short_1;
+        ++count_1;
     }
     if(advance_frame_and_dispatch()) {
         face_opponent_and_flip_horizontal_velocity();
@@ -2169,7 +2169,7 @@ case TenshiMotherEarthPattern:
     return;
 case TenshiEarthCalmingStoneAlternatePattern:
     if(sequence_index==1) {
-        if(work_short_0%5==0 && work_float_0<=5.0f) {
+        if(count_0%5==0 && work_float_0<=5.0f) {
             float p[3]={work_float_0,0.0f,0.0f};
             spawn_owned_object_via_manager(TenshiStoryObjectEarthCalmingStone,
                                            (static_cast<double>(static_cast<float>(
@@ -2190,8 +2190,8 @@ case TenshiEarthCalmingStoneAlternatePattern:
                 p, 3);
             work_float_0 = static_cast<float>(work_float_0 + 1.0);
         }
-        if(work_short_0>=120){next_sequence_block();return;}
-        ++work_short_0;
+        if(count_0>=120){next_sequence_block();return;}
+        ++count_0;
     }
     if(advance_frame_and_dispatch())set_action(TenshiEarthCalmingStonePattern);
     return;
@@ -2298,7 +2298,7 @@ case TenshiWorldOverlookFollowUp:
     }
     if(sequence_index==2 && sequence_time>=30){next_sequence_block();return;}
     if(advance_frame_and_dispatch()){set_action(FighterStoryIdle);face_opponent_and_flip_horizontal_velocity();}
-    if(ENTRY(1) && !work_short_0){work_short_0=1;sequence_time=0;}
+    if(ENTRY(1) && !flag_0){flag_0=1;sequence_time=0;}
     return;
 case TenshiScarletWeatherRhapsodyTerrainStage:
     if(work_short_4==5 && sequence_time%5==0)publish_battle_layout_scalar(5.0f);
@@ -2312,7 +2312,7 @@ case TenshiScarletWeatherRhapsodyTerrainStage:
             }
         }
         position_y=static_cast<float>(stage_surface_height_at_x(this)+200.0);position_x=800.0f;
-        if(++work_short_0>=120) {
+        if(++count_0>=120) {
             terrain_segment_heights[0] = static_cast<float>(terrain_segment_heights[0] - 1.0);
             terrain_segment_heights[1] = static_cast<float>(terrain_segment_heights[1] - 1.0);
             terrain_segment_heights[2] = static_cast<float>(terrain_segment_heights[2] - 1.0);
@@ -2332,10 +2332,10 @@ case TenshiScarletWeatherRhapsodyTerrainStage:
                 terrain_segment_heights[5] = 0.0f;
                 terrain_segment_heights[6] = 0.0f;
                 terrain_segment_heights[7] = 0.0f;
-                next_sequence_block();terrain_backdrop_shift=0.0f;set_background_offset(0.0f,-0.0f);work_short_0=0;return;
+                next_sequence_block();terrain_backdrop_shift=0.0f;set_background_offset(0.0f,-0.0f);count_0=0;return;
             }
         }
-        if (work_short_0 == 120) {
+        if (count_0 == 120) {
             start_scene_fade_out(0xffffffffu, 90);
             play_bgm("data/bgm/st06.ogg");
             g_info_manager->show_bgm_banner(480.0f);
@@ -2352,7 +2352,7 @@ case TenshiScarletWeatherRhapsodyTerrainStage:
             control_delay = 120;
             cpu_combo_roll = 0;
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
-            work_short_3 = 1;
+            flag_3 = 1;
         }
         position_y=static_cast<float>(stage_surface_height_at_x(this)+200.0);position_x=800.0f;
     }

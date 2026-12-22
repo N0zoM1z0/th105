@@ -1097,25 +1097,25 @@ void Reimu::update_action()
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
         if (sequence_index > 0 && sequence_index < 5) {
             work_short_3 = static_cast<short>(work_short_3 + 1);
-            work_short_2 = static_cast<short>(work_short_1 - static_cast<short>(static_cast<int>(work_float_1)));
+            work_short_2 = static_cast<short>(work_short_1 - static_cast<short>(static_cast<int>(angle_1)));
             if (work_short_2 > 180)
                 work_short_2 = static_cast<short>(work_short_2 - 360);
             if (work_short_2 < -180)
                 work_short_2 = static_cast<short>(work_short_2 + 360);
             if (work_short_2 > 0) {
                 if (weather == WEATHER_SUNNY)
-                    work_float_1 = static_cast<float>(work_float_1 + 3.0);
+                    angle_1 = static_cast<float>(angle_1 + 3.0);
                 else
-                    work_float_1 = static_cast<float>(work_float_1 + 1.0);
+                    angle_1 = static_cast<float>(angle_1 + 1.0);
             }
             if (work_short_2 < 0) {
                 if (weather == WEATHER_SUNNY)
-                    work_float_1 = static_cast<float>(work_float_1 - 3.0);
+                    angle_1 = static_cast<float>(angle_1 - 3.0);
                 else
-                    work_float_1 = static_cast<float>(work_float_1 - 1.0);
+                    angle_1 = static_cast<float>(angle_1 - 1.0);
             }
-            velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1) * work_float_0);
-            velocity_y = static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_1) * work_float_0);
+            velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1) * work_float_0);
+            velocity_y = static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1) * work_float_0);
             if (position_y > 680.0f && velocity_y > 0.0f)
                 velocity_y = 0.0f;
             work_float_0 = static_cast<float>(work_float_0 + static_cast<double>(0.3f));
@@ -1125,9 +1125,9 @@ void Reimu::update_action()
                 consume_spirit(5, 1);
             else
                 consume_spirit(10, 1);
-            rotation_z = -work_float_1;
+            rotation_z = -angle_1;
             if (velocity_x < 0.0f)
-                rotation_z = static_cast<float>(180.0 - work_float_1);
+                rotation_z = static_cast<float>(180.0 - angle_1);
             if (velocity_x < 0.0f && sequence_index == 1)
                 select_sequence(3);
             if (velocity_x >= 0.0f && sequence_index == 3)
@@ -1138,8 +1138,8 @@ void Reimu::update_action()
                 select_sequence(2);
             if (sequence_time % 5 == 1) {
                 emit_effect(CommonEffectDashRing,
-                    static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_1) * 100.0 * facing + position_x),
-                    static_cast<float>((lookup_orientation_sine_quantized_abs(work_float_1) * 100.0 + position_y) + 100.0),
+                    static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1) * 100.0 * facing + position_x),
+                    static_cast<float>((lookup_orientation_sine_quantized_abs(angle_1) * 100.0 + position_y) + 100.0),
                     static_cast<unsigned char>(facing), 1);
             }
             if ((input_d == 0 && work_short_3 > 10) || spirit <= 0) {
@@ -1382,8 +1382,8 @@ void Reimu::update_action()
             return;
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0
-                && sequence_index == 1 && work_short_0 == 0) {
-            work_short_0 = 1;
+                && sequence_index == 1 && flag_0 == 0) {
+            flag_0 = 1;
             velocity_x = -14.0f;
             velocity_y = 4.0f;
             const float effect_y = static_cast<float>(position_y + 80.0);
@@ -5415,7 +5415,7 @@ reimu_air_shot_2c_gravity:
         case ReimuSpellOnmyouHougyoku:
         resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
-        if ((sequence_index == 1 && (sequence_time > 40 || work_short_4 == 1))
+        if ((sequence_index == 1 && (sequence_time > 40 || flag_4 == 1))
                 || (sequence_index == 2 && sequence_time > 24)) {
             next_sequence_block();
             return;
@@ -6280,7 +6280,7 @@ reimu_finish_grounded:
         }
         if (sequence_index == 3) {
             if (sequence_time == 90) {
-                work_short_0 = 1;
+                flag_0 = 1;
                 dispatch_character_wave_handle(8);
             }
             if (sequence_time == 120) {

@@ -9,8 +9,8 @@ using namespace th105;
 // JP1.06a 0x0063B310, exact.
 namespace th105 {
 #define SKILL (owner_character->skill_levels[11])
-#define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
-#define MOVE() set_velocity_polar(spawn_params[0],spawn_params[1])
+#define SELECT() select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]))
+#define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed])
 #define SPAWN(a, x, y, layer)                                                         \
     spawn_parented_related_object(a, x, y, static_cast<unsigned char>(facing), layer, \
                                   payload, 3)
@@ -40,14 +40,14 @@ void IkuObject::finalize_action()
     switch (current_action) {
     case IkuObjectShotB:
         attack_state.remaining_hits = 1;
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         return;
 
     case IkuObjectShotC: {
         float payload[3];
         attack_state.remaining_hits = 1;
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index == 0)
             attack_state.remaining_hits = 3;
@@ -82,23 +82,23 @@ void IkuObject::finalize_action()
             SPAWN(IkuObjectShot2C, position_x, position_y, 1);
         }
         if (sequence_index == 2) {
-            rotation_z = spawn_params[0];
+            rotation_z = spawn_params[SpawnParamHeading];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
                 work_float_1 = 1;
             else
                 work_float_1 = -1;
         }
         if (sequence_index == 3) {
-            rotation_x = static_cast<signed char>(facing)*spawn_params[0];
+            rotation_x = static_cast<signed char>(facing)*spawn_params[SpawnParamHeading];
             rotation_y = 70;
         }
         if (sequence_index == 4) {
             rotation_y = 70;
-            rotation_z = spawn_params[0];
+            rotation_z = spawn_params[SpawnParamHeading];
             rotation_x = static_cast<signed char>(facing)*-20.0;
         }
         if (sequence_index == 5) {
-            rotation_z = spawn_params[0];
+            rotation_z = spawn_params[SpawnParamHeading];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
                 work_float_1 = 1;
             else
@@ -114,14 +114,14 @@ void IkuObject::finalize_action()
         return;
 
     case IkuObjectHagoromoWaterA:
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index == 0)
             ignores_time_stop = 1;
         return;
 
     case IkuObjectRyuugyoWrath:
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         attack_state.remaining_hits = 3;
         attack_state.skill_index = 2;
         SELECT();
@@ -132,7 +132,7 @@ void IkuObject::finalize_action()
 
     case IkuObjectStaticHomingBullet: {
         float payload[3];
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         attack_state.remaining_hits = 1;
         attack_state.skill_index = 3;
         SELECT();
@@ -153,7 +153,7 @@ void IkuObject::finalize_action()
         if (sequence_index == 1 || sequence_index == 4)
             attack_state.remaining_hits = 5;
         if (sequence_index == 2) {
-            rotation_z = spawn_params[0];
+            rotation_z = spawn_params[SpawnParamHeading];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
                 work_float_1 = 1;
             else
@@ -173,7 +173,7 @@ void IkuObject::finalize_action()
             SPAWN(IkuObjectHagoromoWind, position_x, position_y, 1);
         }
         if (sequence_index == 2) {
-            rotation_z = spawn_params[0];
+            rotation_z = spawn_params[SpawnParamHeading];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
                 work_float_1 = 1;
             else
@@ -183,11 +183,11 @@ void IkuObject::finalize_action()
             rotation_y = 70;
         if (sequence_index == 4) {
             rotation_y = 70;
-            rotation_z = spawn_params[0];
+            rotation_z = spawn_params[SpawnParamHeading];
             velocity_x = -4;
         }
         if (sequence_index == 5) {
-            rotation_z = spawn_params[0];
+            rotation_z = spawn_params[SpawnParamHeading];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
                 work_float_1 = 1;
             else
@@ -223,10 +223,10 @@ void IkuObject::finalize_action()
     case IkuObjectRyuujinLightning: {
         float payload[3];
         attack_state.skill_index = 7;
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index == 0) {
-            velocity_x = spawn_params[0];
+            velocity_x = spawn_params[SpawnParamHeading];
             velocity_y = spawn_params[1];
             payload[0] = 0;
             payload[1] = 0;
@@ -262,7 +262,7 @@ void IkuObject::finalize_action()
 
     case IkuObjectDragonEye: {
         float payload[3];
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         attack_state.skill_index = 11;
         SELECT();
         if (sequence_index == 2) {
@@ -290,13 +290,13 @@ void IkuObject::finalize_action()
 
     case IkuObjectRaikoDan:
         attack_state.remaining_hits = 1;
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index == 0)
             attack_state.remaining_hits = 3;
         if (sequence_index == 1) {
             work_float_0 = position_x;
-            work_float_1 = position_y;
+            saved_y_1 = position_y;
             work_float_2 = 1;
         }
         if (sequence_index == 3) {
@@ -333,7 +333,7 @@ void IkuObject::finalize_action()
     }
 
     case IkuObjectKouryuuBreath:
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index == 0) {
             scale_x = 0;
@@ -349,7 +349,7 @@ void IkuObject::finalize_action()
 
     case IkuObjectThunderFishSwarm: {
         float payload[3];
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
@@ -409,13 +409,13 @@ void IkuObject::finalize_action()
     }
 
     case IkuObjectRyuuguuMessengerSwarm:
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index == 0) {
-            work_float_0 = position_x;
-            work_float_1 = position_y;
+            saved_x_0 = position_x;
+            saved_y_1 = position_y;
             work_float_2 = 45;
-            work_float_3 = spawn_params[0];
+            work_float_3 = spawn_params[SpawnParamHeading];
             MOVE();
         }
         if (sequence_index == 2)
@@ -441,14 +441,14 @@ void IkuObject::finalize_action()
         return;
 
     case IkuObjectMelee:
-        rotation_z = spawn_params[0];
-        if (spawn_params[2]>0.0f)
+        rotation_z = spawn_params[SpawnParamHeading];
+        if (spawn_params[SpawnParamVariant]>0.0f)
             SELECT();
         return;
 
     case IkuStoryObjectDragonEyes: {
         float payload[3];
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index == 2) {
             scale_x = 0;
@@ -545,7 +545,7 @@ void IkuObject::finalize_action()
     }
 
     case IkuStoryObjectThunderGarden:
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index == 0)
             attack_state.remaining_hits = 1;
@@ -563,7 +563,7 @@ void IkuObject::finalize_action()
 
     case Iku::STORY_REVEAL_SCREEN_EFFECT:
         screen_space = 1;
-        if (spawn_params[2]>0.0f)
+        if (spawn_params[SpawnParamVariant]>0.0f)
             SELECT();
         if (sequence_index == 1) {
             float scale = random_float(10)*static_cast<double>(0.1f);

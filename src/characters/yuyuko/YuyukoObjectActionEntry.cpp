@@ -10,8 +10,8 @@ using namespace th105;
 
 namespace th105 {
 
-#define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
-#define MOVE() set_velocity_polar(spawn_params[0], spawn_params[1])
+#define SELECT() select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]))
+#define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed])
 #define SPAWN(a, l, c)                                                                           \
     spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
                                   l, payload, c)
@@ -54,7 +54,7 @@ void YuyukoObject::finalize_action() {
     case YuyukoObjectShotB: {
         float payload[3];
         attack_state.remaining_hits = 1;
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index >= 0 && sequence_index <= 3) {
             scale_y = scale_x = 0.1f;
@@ -98,7 +98,7 @@ void YuyukoObject::finalize_action() {
     case YuyukoObjectYuukochou: {
         float payload[3];
         attack_state.remaining_hits = 1;
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         attack_state.skill_index = 0;
         SELECT();
         if (sequence_index >= 0 && sequence_index <= 3) {
@@ -119,7 +119,7 @@ void YuyukoObject::finalize_action() {
     }
     case YuyukoObjectKoushiNoRei: {
         float payload[3];
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         attack_state.skill_index = 4;
         SELECT();
         if (sequence_index >= 0 && sequence_index <= 3) {
@@ -136,8 +136,8 @@ void YuyukoObject::finalize_action() {
         }
         if (sequence_index >= 8 && sequence_index <= 11) {
             attack_state.remaining_hits = 1;
-            work_float_0 = position_x;
-            work_float_1 = position_y;
+            saved_x_0 = position_x;
+            saved_y_1 = position_y;
             scale_x = 0;
             scale_y = 2;
         }
@@ -146,7 +146,7 @@ void YuyukoObject::finalize_action() {
         if (sequence_index == 14) {
             if (owner_character->skill_levels[4] <= 1) {
                 for (float n = 0; n < 3; n += 1.0) {
-                    payload[0] = n * 15.0 - spawn_params[0];
+                    payload[0] = n * 15.0 - spawn_params[SpawnParamHeading];
                     payload[1] = 20;
                     payload[2] = n;
                     SPAWN(YuyukoObjectKoushiNoRei, 1, 3);
@@ -154,7 +154,7 @@ void YuyukoObject::finalize_action() {
                 work_short_4 = 3;
             } else if (owner_character->skill_levels[4] <= 3) {
                 for (float n = 0; n < 4; n += 1.0) {
-                    payload[0] = n * 15.0 - spawn_params[0];
+                    payload[0] = n * 15.0 - spawn_params[SpawnParamHeading];
                     payload[1] = 20;
                     payload[2] = n;
                     SPAWN(YuyukoObjectKoushiNoRei, 1, 3);
@@ -162,7 +162,7 @@ void YuyukoObject::finalize_action() {
                 work_short_4 = 4;
             } else {
                 for (float n = 0; n < 5; n += 1.0) {
-                    payload[0] = n * 15.0 - spawn_params[0];
+                    payload[0] = n * 15.0 - spawn_params[SpawnParamHeading];
                     payload[1] = 20;
                     payload[2] = static_cast<int>(n) % 4;
                     SPAWN(YuyukoObjectKoushiNoRei, 1, 3);
@@ -173,7 +173,7 @@ void YuyukoObject::finalize_action() {
         return;
     }
     case YuyukoObjectSphereBloom:
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         attack_state.skill_index = 8;
         SELECT();
         if (sequence_index == 1 || sequence_index == 4 || sequence_index == 5)
@@ -200,7 +200,7 @@ void YuyukoObject::finalize_action() {
         float payload[3];
         attack_state.remaining_hits = 1;
         attack_state.skill_index = 5;
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index >= 0 && sequence_index <= 3) {
             SCALE(4, 0.1f, 0.8f);
@@ -226,11 +226,11 @@ void YuyukoObject::finalize_action() {
             UNSPAWN(YuyukoObjectAgehaYari, 1, 3);
         }
         if (sequence_index == 15)
-            scale_y = scale_x = spawn_params[1];
+            scale_y = scale_x = spawn_params[SpawnParamSpeed];
         if (sequence_index == 16) {
             color_alpha = 0;
             attack_state.remaining_hits = 0;
-            rotation_z = spawn_params[0] + 180.0;
+            rotation_z = spawn_params[SpawnParamHeading] + 180.0;
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 8;
@@ -259,8 +259,8 @@ void YuyukoObject::finalize_action() {
             MOVE();
         }
         if (sequence_index == 3) {
-            position_x = lookup_orientation_cosine_quantized_abs(spawn_params[0]) * spawn_params[1] + parent_object->position_x;
-            position_y = lookup_orientation_sine_quantized_abs(spawn_params[0]) * spawn_params[1] + parent_object->position_y;
+            position_x = lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] + parent_object->position_x;
+            position_y = lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] + parent_object->position_y;
             ROUND_SCALE(10, 0.1f, 0.5);
         }
         return;
@@ -280,7 +280,7 @@ void YuyukoObject::finalize_action() {
         return;
     case YuyukoObjectSakasaByoubu: {
         float payload[3];
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         attack_state.skill_index = 7;
         SELECT();
         if (sequence_index == 0) {
@@ -301,7 +301,7 @@ void YuyukoObject::finalize_action() {
         return;
     }
     case YuyukoObjectMelee:
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index == 3)
             rotation_x = facing * 60;
@@ -328,7 +328,7 @@ void YuyukoObject::finalize_action() {
             payload[1] = 0;
             payload[2] = sequence_index + 8;
             SPAWN(YuyukoObjectGhastlyDream, 1, 3);
-            spawn_params[0] = spawn_params[0] + 30.0;
+            spawn_params[SpawnParamHeading] = spawn_params[SpawnParamHeading] + 30.0;
             work_float_0 = 2;
         }
         if (sequence_index >= 4 && sequence_index <= 7) {
@@ -337,7 +337,7 @@ void YuyukoObject::finalize_action() {
             MOVE();
             SCALE(10, 0.1f, 0.5);
         }
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         return;
     }
     case YuyukoObjectYomotsuHirasaka:
@@ -393,7 +393,7 @@ void YuyukoObject::finalize_action() {
             payload[1] = 0;
             payload[2] = sequence_index + 8;
             SPAWN(YuyukoObjectKashoNoEimin, 1, 3);
-            spawn_params[0] = spawn_params[0] + 30.0;
+            spawn_params[SpawnParamHeading] = spawn_params[SpawnParamHeading] + 30.0;
             work_float_0 = 2;
         }
         if (sequence_index >= 4 && sequence_index <= 7) {
@@ -402,7 +402,7 @@ void YuyukoObject::finalize_action() {
             MOVE();
             SCALE(10, 0.1f, 0.5);
         }
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         return;
     }
     case YuyukoObjectGensoukyouYomigaeri:
@@ -411,7 +411,7 @@ void YuyukoObject::finalize_action() {
             float const width = random_float(10) + 10.0;
             int const divisions = selector_random_roll(10) + 5;
             replace_secondary_animation(990, width, divisions, 1, 2);
-            velocity_y = spawn_params[1];
+            velocity_y = spawn_params[SpawnParamSpeed];
             attack_state.remaining_hits = 1;
             sequence_time = static_cast<short>(selector_random_roll(360));
             ROUND_SCALE(100, 0.01f, 1.0);
@@ -488,7 +488,7 @@ void YuyukoObject::finalize_action() {
     case YuyukoObjectChouNoHane: {
         float payload[3];
         attack_state.remaining_hits = 1;
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index >= 0 && sequence_index <= 3) {
             payload[0] = 0;
@@ -509,7 +509,7 @@ void YuyukoObject::finalize_action() {
     case YuyukoObjectAgehaShisou: {
         float payload[3];
         attack_state.remaining_hits = 1;
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index >= 0 && sequence_index <= 3) {
             SCALE(4, 0.1f, 0.8f);
@@ -528,7 +528,7 @@ void YuyukoObject::finalize_action() {
             MOVE();
             for (float n = 0; n < 6; n += 1.0) {
                 payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(20))) +
-                             static_cast<double>(spawn_params[0]) - 10.0;
+                             static_cast<double>(spawn_params[SpawnParamHeading]) - 10.0;
                 payload[1] = random_float(20) + 10.0;
                 payload[2] = 0;
                 UNSPAWN(YuyukoObjectAgehaShisou, -1, 3);
@@ -552,14 +552,14 @@ void YuyukoObject::finalize_action() {
         SELECT();
         if (sequence_index == 1) {
             work_float_2 = 1;
-            work_float_0 = position_x;
-            work_float_1 = position_y;
+            saved_x_0 = position_x;
+            saved_y_1 = position_y;
             attack_state.remaining_hits = 1;
             position_x =
-                lookup_orientation_cosine_quantized_abs(spawn_params[0] + work_short_4 * 4) *
+                lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading] + work_short_4 * 4) *
                     spawn_params[1] * facing +
-                work_float_0;
-            position_y = lookup_orientation_sine_quantized_abs(spawn_params[0] + work_short_4 * 4) * spawn_params[1] + work_float_1;
+                saved_x_0;
+            position_y = lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading] + work_short_4 * 4) * spawn_params[1] + saved_y_1;
         }
         if (sequence_index == 3) {
             velocity_y = 5;
@@ -583,7 +583,7 @@ void YuyukoObject::finalize_action() {
         return;
     case YuyukoStoryObjectChouNoHane:
         attack_state.remaining_hits = 1;
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index == 3)
             velocity_y = 5;
@@ -592,7 +592,7 @@ void YuyukoObject::finalize_action() {
         return;
     case YuyukoStoryObjectChouNoHaneChild: {
         float payload[3];
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index >= 0 && sequence_index <= 3) {
             payload[0] = 0;
@@ -610,13 +610,13 @@ void YuyukoObject::finalize_action() {
         return;
     }
     case Yuyuko::STORY_SPIRAL_EMITTER:
-        rotation_z = spawn_params[0];
+        rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index == 0) {
-            work_float_0 = position_x;
-            work_float_1 = position_y;
-            position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + work_float_0;
-            position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + work_float_1;
+            saved_x_0 = position_x;
+            saved_y_1 = position_y;
+            position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[1] * facing + saved_x_0;
+            position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[1] + saved_y_1;
             color_alpha = 0;
         }
         return;
