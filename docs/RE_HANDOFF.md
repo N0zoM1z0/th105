@@ -3,7 +3,16 @@
 This checkout targets the original Japanese TH10.5 v1.06a `resources/th105.exe`.
 Start with [AGENTS.md](../AGENTS.md). The [semantic index](SEMANTIC_INDEX.md)
 locates code and owners; the [history](SEMANTIC_HISTORY.md) records evidence
-and rejected trials. The TH08-level readability review is still open.
+and rejected trials. The TH08-level readability pass is complete: every
+scanner category is zero apart from the recorded justifications. Character,
+object, skill and spell action numbers stay numeric because each family
+numbers its own PAT keys; the shared stance, hit reaction, guard and range
+boundaries are named.
+
+## Checking a readability change
+
+Replay the affected units, relink with `scripts/probe-game-link.py` (no exact
+unit compiles some sources), then run `scripts/semantic/gate.sh`.
 
 ## Resume from the checkout
 
