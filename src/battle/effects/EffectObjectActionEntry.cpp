@@ -49,10 +49,10 @@ void EffectObject::initialize_effect_action()
         scale_x = 3.0f; scale_y = 3.0f;
         rotation_z = static_cast<float>(R(360)); break;
     case CommonEffectDashRing:
-        if (emitter_fighter()->current_action == 214) {
+        if (emitter_fighter()->current_action == FighterFlight) {
             if (emitter_fighter()->sequence_index == 1 || emitter_fighter()->sequence_index == 2)
                 rotation_z = emitter_fighter()->rotation_z;
-            if (emitter_fighter()->current_action == 214) {
+            if (emitter_fighter()->current_action == FighterFlight) {
                 if (emitter_fighter()->sequence_index == 3 || emitter_fighter()->sequence_index == 4)
                     rotation_z = static_cast<float>(emitter_fighter()->rotation_z + 180.0);
             }

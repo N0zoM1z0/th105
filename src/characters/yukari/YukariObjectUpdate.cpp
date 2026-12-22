@@ -2065,7 +2065,7 @@ void YukariObject::update_action()
             break;
         case 2:
             position_x = owner_character->position_x;
-            if (owner_character->current_action != 794 || owner_character->sequence_index == 1) {
+            if (owner_character->current_action != YukariStoryEventVolley || owner_character->sequence_index == 1) {
                 next_sequence_block();
                 return;
             }
@@ -2798,7 +2798,7 @@ void YukariObject::update_action()
         if (sequence_index < 3) position_x = owner_character->position_x;
         owner_character->recovery_effect_spawned = 1;
         if (owner_character->sequence_index == 0 && owner_character->frame_index == 0 &&
-            ((owner_character->current_action >= 70 && owner_character->current_action <= 88) ||
+            ((owner_character->current_action >= FighterAirHit && owner_character->current_action <= FighterAirHitBlownBackGroundBounce) ||
              owner_character->current_action == FighterAirRecoverBackward || owner_character->current_action == FighterAirRecoverForward ||
              owner_character->current_action == FighterAirGuardCrush)) {
             retire();
@@ -2806,13 +2806,13 @@ void YukariObject::update_action()
             return;
         }
         if (owner_character->sequence_index == 0 && owner_character->frame_index == 0 &&
-            owner_character->current_action >= 100 && owner_character->current_action <= 111) {
+            owner_character->current_action >= FighterHeldDazed && owner_character->current_action <= FighterHeldRangeEnd - 1) {
             retire();
             owner_character->recovery_effect_spawned = 0;
             return;
         }
         if (sequence_index == 0 &&
-            (owner_character->current_action == 96 || owner_character->current_action == 97) &&
+            (owner_character->current_action == FighterGroundImpact - 1 || owner_character->current_action == FighterGroundImpact) &&
             owner_character->sequence_index == 3) {
             next_sequence_block();
             rotation_z = 0;

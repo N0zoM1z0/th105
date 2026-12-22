@@ -1034,15 +1034,18 @@ void RemiliaObject::update_action() {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
         switch (sequence_index) {
         case 0:
-            if ((owner_character->current_action != RemiliaMiserableFatePattern && owner_character->current_action != 711) ||
-                (owner_character->current_action == RemiliaMiserableFatePattern && owner_character->sequence_index >= 2) ||
-                (owner_character->current_action == 711 && owner_character->sequence_index >= 3)) {
+            if ((owner_character->current_action != RemiliaMiserableFatePattern &&
+                 owner_character->current_action != RemiliaMiserableFatePatternB) ||
+                (owner_character->current_action == RemiliaMiserableFatePattern &&
+                 owner_character->sequence_index >= 2) ||
+                (owner_character->current_action == RemiliaMiserableFatePatternB &&
+                 owner_character->sequence_index >= 3)) {
                 scale_y = scale_x = static_cast<float>(scale_x * D(0.9f));
                 if (color_alpha >= 30) color_alpha -= 30;
                 else { retire(); return; }
             } else {
                 if (owner_character->current_action == RemiliaMiserableFatePattern) position_relative_to_owner_offsets(20, 100);
-                if (owner_character->current_action == 711) position_relative_to_owner_offsets(0, 200);
+                if (owner_character->current_action == RemiliaMiserableFatePatternB) position_relative_to_owner_offsets(0, 200);
             }
             break;
         case 1:
@@ -1050,7 +1053,7 @@ void RemiliaObject::update_action() {
             if (owner_character->attack_state.health <= 0) { retire(); return; }
             if (sequence_time == 1 &&
                 ((owner_character->current_action == RemiliaMiserableFatePattern && owner_character->sequence_index <= 1) ||
-                 (owner_character->current_action == 711 && owner_character->sequence_index <= 2))) {
+                 (owner_character->current_action == RemiliaMiserableFatePatternB && owner_character->sequence_index <= 2))) {
                 work_float_2 = spawn_params[0];
                 float const wanted = -atan2_degrees(
                     static_cast<float>(attack_state.opponent->position_y + 100.0 - position_y),
@@ -1453,7 +1456,7 @@ void RemiliaObject::update_action() {
                     (owner_character->position_y + 230.0);
                 spawn_params[1] *= D(0.9f);
                 scale_y = scale_x = static_cast<float>(scale_x * D(0.99f));
-                if (owner_character->current_action != 741) work_short_0 = 1;
+                if (owner_character->current_action != RemiliaRemiliaStalkerFollowUp) work_short_0 = 1;
                 if (sequence_time >= 20) {
                     if (color_alpha < 5) { retire(); return; }
                     color_alpha -= 5;
@@ -1480,7 +1483,7 @@ void RemiliaObject::update_action() {
         case 7:
             scale_y = scale_x = static_cast<float>(1.0f - work_float_0);
             work_float_0 *= D(0.95f);
-            if (owner_character->work_short_0 != 1 || owner_character->current_action != 741) work_short_0 = 1;
+            if (owner_character->work_short_0 != 1 || owner_character->current_action != RemiliaRemiliaStalkerFollowUp) work_short_0 = 1;
             if (work_short_0 == 0) {
                 if (color_alpha <= 235) color_alpha += 20;
                 else color_alpha = 255;

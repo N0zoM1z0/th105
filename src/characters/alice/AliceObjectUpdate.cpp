@@ -81,7 +81,7 @@ case AliceObjectShotBA: {
             owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 5)
             select_sequence(6);
 
-        if (owner_character->current_action <= 399 || owner_character->current_action >= FighterShotC) {
+        if (owner_character->current_action <= FighterShotB - 1 || owner_character->current_action >= FighterShotC) {
             if (sequence_index <= 4) {
                 select_sequence(5);
                 TURN_TO_OWNER();
@@ -278,7 +278,7 @@ case AliceObjectShotBB: {
      if (owner_character->current_action > FighterLastBeforeHitReaction &&
          owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 5)
          select_sequence(6);
-     if ((owner_character->current_action <= 399 ||
+     if ((owner_character->current_action <= FighterShotB - 1 ||
           owner_character->current_action >= FighterShotC) &&
          sequence_index <= 4) {
          select_sequence(5);
@@ -387,7 +387,7 @@ case AliceObjectShot6B: {
      if (owner_character->current_action > FighterLastBeforeHitReaction &&
          owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 4)
          select_sequence(5);
-     if ((owner_character->current_action <= 399 ||
+     if ((owner_character->current_action <= FighterShotB - 1 ||
           owner_character->current_action >= FighterShotC) &&
          sequence_index <= 3) {
          select_sequence(4);

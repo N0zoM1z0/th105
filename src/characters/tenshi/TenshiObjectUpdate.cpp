@@ -1990,7 +1990,7 @@ void TenshiObject::update_action()
         case 2:
             owner_character->pillar_x[work_short_0] = position_x;
             owner_character->pillar_y[work_short_0] = position_y;
-            if ((owner_character->current_action == 730 && owner_character->sequence_index == 0) ||
+            if ((owner_character->current_action == TenshiEarthCalmingStoneAlternatePattern && owner_character->sequence_index == 0) ||
                 owner_character->attack_state.health <= 0 || sequence_time >= 150) {
                 next_sequence_block();
                 owner_character->pillar_x[work_short_0] = -1;
@@ -2242,7 +2242,7 @@ void TenshiObject::update_action()
     case TenshiStoryObjectScarletWeatherRhapsody:
         switch (sequence_index) {
         case 0:
-            if (owner_character->current_action != 750) {
+            if (owner_character->current_action != TenshiScarletWeatherRhapsodyTerrainStage) {
                 retire();
                 return;
             }
@@ -3018,7 +3018,7 @@ void TenshiObject::update_action()
             break;
         case 2:
             position_y = stage_surface_height_at_x(this);
-            if (owner_character->current_action == 750) {
+            if (owner_character->current_action == TenshiScarletWeatherRhapsodyTerrainStage) {
                 retire();
                 return;
             }
@@ -3052,7 +3052,7 @@ void TenshiObject::update_action()
             }
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
-            if (owner_character->current_action == 750) {
+            if (owner_character->current_action == TenshiScarletWeatherRhapsodyTerrainStage) {
                 retire();
                 return;
             }

@@ -479,7 +479,7 @@ void KomachiObject::update_action() {
                 SCALE(scale_x + D(0.005f));
                 if ((owner_character->current_action <= FighterSkillSlot3First - 1 ||
                      (owner_character->current_action >= KomachiSkillMugenNoMichi &&
-                      owner_character->current_action != 731)) ||
+                      owner_character->current_action != KomachiSoulGamePatternA + 1)) ||
                     owner_character->work_short_4 == 1) {
                     work_short_0 = 2;
                     return;

@@ -1,3 +1,4 @@
+#include "characters/CharacterIds.hpp"
 #include "ui/scene/SceneTransitionState.hpp"
 #include "battle/BattleManagerArcade.hpp"
 #include "battle/CardRewards.hpp"
@@ -30,7 +31,7 @@ void CBattleManagerArcade::preload_next_opponent()
         setup->sides[1].palette = 0;
 
     if ((get_score_data()->story_progress_flags & ScoreData::FINAL_STORY_ROUTE_CLEARED) != 0) {
-        if (setup->sides[0].character_key == 6)
+        if (setup->sides[0].character_key == CharacterRemilia)
             setup->stage = selector_random_roll(2) ? 14 : 16;
         else
             setup->stage = get_stage_for_character(character);
@@ -68,8 +69,8 @@ void CBattleManagerArcade::preload_next_opponent()
             break;
         }
 
-        if (setup->sides[0].character_key == 6 ||
-            setup->sides[1].character_key == 6)
+        if (setup->sides[0].character_key == CharacterRemilia ||
+            setup->sides[1].character_key == CharacterRemilia)
             setup->stage = 16;
     }
 
@@ -111,7 +112,7 @@ void CBattleManagerArcade::prepare_battle_setup(MatchSetup *setup)
         &setup->sides[1].deck, setup->sides[1].character_key);
 
     if ((get_score_data()->story_progress_flags & ScoreData::FINAL_STORY_ROUTE_CLEARED) != 0) {
-        if (setup->sides[0].character_key == 6) {
+        if (setup->sides[0].character_key == CharacterRemilia) {
             setup->stage = static_cast<signed char>(
                 selector_random_roll(2) ? 14 : 16);
         } else {
@@ -123,8 +124,8 @@ void CBattleManagerArcade::prepare_battle_setup(MatchSetup *setup)
     } else {
         setup->stage = 0;
         setup->bgm_id = 0;
-        if (setup->sides[0].character_key == 6 ||
-            setup->sides[1].character_key == 6) {
+        if (setup->sides[0].character_key == CharacterRemilia ||
+            setup->sides[1].character_key == CharacterRemilia) {
             setup->stage = 16;
         }
     }

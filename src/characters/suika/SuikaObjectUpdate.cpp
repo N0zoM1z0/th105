@@ -2331,7 +2331,7 @@ void SuikaObject::update_action()
                         attack_state.opponent->bullet_invulnerable_time = 2;
                         position_x = attack_state.opponent->position_x;
                         position_y = static_cast<float>(attack_state.opponent->position_y+100.0);
-                        if (attack_state.opponent->current_action != 88) {
+                        if (attack_state.opponent->current_action != FighterAirHitBlownBackGroundBounce) {
                             if (ownerMode == WEATHER_DRIZZLE && owner_character->weather_seal_time == 0)
                                 forward_hit_quantity(6250, 700, 1, 1);
                             else
@@ -4485,7 +4485,7 @@ void SuikaObject::update_action()
                     }
                 case 7:
                     {
-                        if (owner_character->attack_state.health <= 0 || owner_character->current_action != 751) {
+                        if (owner_character->attack_state.health <= 0 || owner_character->current_action != SuikaMillionOniFollowUp) {
                             retire();
                             return;
                         }
@@ -4580,7 +4580,7 @@ void SuikaObject::update_action()
                     }
                 case 8:
                     {
-                        if (owner_character->attack_state.health <= 0 || owner_character->current_action != 751) {
+                        if (owner_character->attack_state.health <= 0 || owner_character->current_action != SuikaMillionOniFollowUp) {
                             retire();
                             return;
                         }
@@ -4645,7 +4645,7 @@ void SuikaObject::update_action()
                     }
                 case 9:
                     {
-                        if (owner_character->attack_state.health <= 0 || owner_character->current_action != 751) {
+                        if (owner_character->attack_state.health <= 0 || owner_character->current_action != SuikaMillionOniFollowUp) {
                             retire();
                             return;
                         }
@@ -4884,7 +4884,9 @@ void SuikaObject::update_action()
                 case 18:
                     rotation_z -= 20.0;
                     if (work_short_0 == 0) {
-                        if (owner_character->attack_state.health <= 0 || owner_character->current_action != 751) work_short_0 = 2;
+                        if (owner_character->attack_state.health <= 0 ||
+                            owner_character->current_action != SuikaMillionOniFollowUp)
+                            work_short_0 = 2;
                         scale_x += static_cast<double>(0.1f);
                         if (scale_x >= 1.0f) scale_x = 1.0f;
                         scale_y = scale_x;

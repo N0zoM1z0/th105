@@ -12,8 +12,8 @@ void Alice::finalize_action()
 {
     int action = static_cast<short>(current_action);
 
-    if (action <= 500) {
-        if (action != 500) {
+    if (action <= FighterSkillActionFirst) {
+        if (action != FighterSkillActionFirst) {
             switch (current_action) {
             case FighterWalkForward:
                 velocity_x = 6.0f;

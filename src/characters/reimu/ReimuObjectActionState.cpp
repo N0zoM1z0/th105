@@ -1769,7 +1769,7 @@ advance_and_retire_on_completion:
         }
 
     case ReimuObjectUnlistedSpell204:
-        if (owner_character->current_action == 604) {
+        if (owner_character->current_action == FighterSpellActionFirst + 4) {
             position_x = owner_character->position_x;
             position_y = owner_character->position_y;
         }
@@ -2321,7 +2321,7 @@ advance_and_retire_on_completion:
             switch (work_short_0) {
             case 0: {
                 const Reimu *const owner = owner_character;
-                if (owner->current_action == 616) {
+                if (owner->current_action == FighterSpellActionFirst + 16) {
                     if (owner->sequence_index <= 2) {
                         position_x = owner->position_x;
                     } else if (owner->sequence_index >= 3 && owner->sequence_index <= 5) {
@@ -4254,7 +4254,7 @@ advance_and_retire_on_completion:
         owner_character->knockdown_effect_spawned = 1;
         const Reimu *const owner = owner_character;
         if (owner->sequence_index == 0 && owner->frame_index == 0 &&
-                ((owner->current_action >= 70 && owner->current_action <= 88) ||
+                ((owner->current_action >= FighterAirHit && owner->current_action <= FighterAirHitBlownBackGroundBounce) ||
                 owner->current_action == FighterAirRecoverBackward ||
                 owner->current_action == FighterAirRecoverForward ||
                 owner->current_action == FighterAirGuardCrush)) {
@@ -4263,13 +4263,15 @@ advance_and_retire_on_completion:
             return;
         }
         if (owner->sequence_index == 0 && owner->frame_index == 0 &&
-                owner->current_action >= 100 && owner->current_action <= 111) {
+                owner->current_action >= FighterHeldDazed && owner->current_action <= FighterHeldRangeEnd - 1) {
             --active;
             owner_character->knockdown_effect_spawned = 0;
             return;
         }
         if (sequence_index == Reimu::EFFECT_FOLLOW_TUMBLE &&
-                (owner->current_action == 96 || owner->current_action == 97) && owner->sequence_index == 3) {
+            (owner->current_action == FighterGroundImpact - 1 ||
+             owner->current_action == FighterGroundImpact) &&
+            owner->sequence_index == 3) {
             next_sequence_block();
             rotation_z = 0.0f;
             return;
@@ -4277,7 +4279,7 @@ advance_and_retire_on_completion:
         if (sequence_index == Reimu::EFFECT_WAIT_ON_STAGE &&
             (owner->current_action == FighterGetUp || owner->current_action == FighterGetUpBack ||
              owner->current_action == FighterGetUpForward ||
-             owner->current_action == FighterStoryReturnRight || owner->current_action == 771) &&
+             owner->current_action == FighterStoryReturnRight || owner->current_action == FighterStorySpellDeclare + 1) &&
             owner->sequence_index == 0 && owner->frame_index == 3) {
             next_sequence_block();
             return;

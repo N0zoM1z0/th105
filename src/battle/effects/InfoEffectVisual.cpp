@@ -20,9 +20,9 @@ void InfoEffectObject::prepare_render_transform()
 }
 void InfoEffectObject::initialize_effect_action()
 {
-    if (current_action >= 900) slide_factor=0.0f;
-    else if (current_action >= 100) slide_factor=-1.0f;
-    else if (current_action < 30 && current_action >= 10) slide_factor=0.0f;
+    if (current_action >= FirstBgmBannerAction) slide_factor=0.0f;
+    else if (current_action >= WeatherDisplayFirst) slide_factor=-1.0f;
+    else if (current_action < CardAuraLarge && current_action >= FirstRoundIntro) slide_factor=0.0f;
     else slide_factor=1.0f;
     screen_space=1;
     switch(current_action) {

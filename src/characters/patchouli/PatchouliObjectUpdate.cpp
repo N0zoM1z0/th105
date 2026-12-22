@@ -3897,7 +3897,7 @@ void PatchouliObject::update_action()
                     }
                     ::Patchouli *owner = owner_character;
                     if (owner->attack_state.health <= 0 || work_short_1 >= 480 ||
-                        (owner->current_action >= FighterSpellActionFirst && owner->current_action <= 699 &&
+                        (owner->current_action >= FighterSpellActionFirst && owner->current_action <= FighterStoryIdle - 1 &&
                          (owner->current_action != PatchouliSpellPhotosynthesis || owner->sequence_index == 0))) {
                         work_short_0 = 2;
                         return;

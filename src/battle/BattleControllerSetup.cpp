@@ -1,3 +1,4 @@
+#include "characters/CharacterIds.hpp"
 #include "BattleController.hpp"
 #include "battle/CardRewards.hpp"
 #include "battle/SharedBattleRuntime.hpp"
@@ -113,7 +114,7 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
     if (g_battle_phase_block != 0) {
         g_battle_phase_block->load_next_story_page();
     } else {
-        if (setup->sides[0].character_key == 6) {
+        if (setup->sides[0].character_key == CharacterRemilia) {
             setup->stage = 16;
         } else {
             setup->stage = get_stage_for_character(

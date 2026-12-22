@@ -1,3 +1,4 @@
+#include "characters/CharacterIds.hpp"
 #include "config/ScoreData.hpp"
 #include "battle/GameMode.hpp"
 #include "input/InputSelection.hpp"
@@ -75,12 +76,12 @@ void ScoreData::record_story_clear(
         return;
 
     story_progress_flags |= 1u << difficulty;
-    if (scenario_id == 14)
+    if (scenario_id == CharacterTenshi)
         story_progress_flags |= FINAL_STORY_ROUTE_CLEARED;
     story_clear_difficulty_bits[scenario_id] |=
         static_cast<unsigned char>(1u << difficulty);
-    arcade_reward_available[13] = 1;
-    arcade_reward_available[14] = 1;
+    arcade_reward_available[CharacterIku] = 1;
+    arcade_reward_available[CharacterTenshi] = 1;
     refresh_story_progress();
     save();
 }

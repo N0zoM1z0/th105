@@ -1,3 +1,4 @@
+#include "ui/select/SelectConstructor.hpp"
 #include "SelectScenario.hpp"
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
@@ -14,7 +15,7 @@ void CSelectScenario::apply_scenario(int scenario_id)
     unsigned int height;
 
     g_title_resource_manager.release_texture(stand_texture);
-    if (scenario_id == 15)
+    if (scenario_id == CSelect::RANDOM_CHARACTER_ID)
         return;
 
     wsprintfA(
