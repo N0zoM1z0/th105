@@ -21,7 +21,7 @@ namespace th105 {
 #define PACKET(p,a,b,c) do{p[0]=a;p[1]=b;p[2]=c;}while(0)
 #define SPAWN(a, l, p)                                                                             \
     spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
-                                    l, reinterpret_cast<const unsigned *>(p), 3)
+                                    l, p, 3)
 } // namespace th105
 
 void YuyukoObject::update_action()
@@ -177,7 +177,7 @@ void YuyukoObject::update_action()
                 spawn_unparented_related_object(
                     801, (RND(70) - 35.0) + position_x, (RND(70) - 35.0) + position_y,
                     static_cast<unsigned char>(facing), -1,
-                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p120)),
+                    p120,
                     3);
             }
             if (work_short_0 == 0) {
@@ -279,7 +279,7 @@ void YuyukoObject::update_action()
                 spawn_unparented_related_object(
                     810, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y,
                     static_cast<unsigned char>(facing), -1,
-                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p216)),
+                    p216,
                     3);
             }
             if (position_x >= g_battle_camera.viewport_right ||
@@ -401,7 +401,7 @@ void YuyukoObject::update_action()
                 spawn_unparented_related_object(
                     811, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y,
                     static_cast<unsigned char>(facing), -1,
-                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p192)),
+                    p192,
                     3);
             }
             if (!(position_x >= g_battle_camera.viewport_right ||
@@ -698,15 +698,13 @@ void YuyukoObject::update_action()
                         spawn_unparented_related_object(
                             816, facing * (scale_x * 100.0) + position_x, position_y,
                             static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(
-                                reinterpret_cast<const unsigned *>(p552)),
+                            p552,
                             3);
                         PACKET(p552, lookup_orientation_sine_quantized_abs(sequence_time*27.0+180.0)*45.0+180.0, 4, 16);
                         spawn_unparented_related_object(
                             816, facing * (scale_x * 100.0) + position_x, position_y,
                             static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(
-                                reinterpret_cast<const unsigned *>(p552)),
+                            p552,
                             3);
                     }
                 } else if (owner_character->skill_levels[5] <= 3) {
@@ -715,15 +713,13 @@ void YuyukoObject::update_action()
                         spawn_unparented_related_object(
                             816, facing * (scale_x * 100.0) + position_x, position_y,
                             static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(
-                                reinterpret_cast<const unsigned *>(p552)),
+                            p552,
                             3);
                         PACKET(p552, lookup_orientation_sine_quantized_abs(sequence_time*27.0+180.0)*45.0+180.0, 7, 16);
                         spawn_unparented_related_object(
                             816, facing * (scale_x * 100.0) + position_x, position_y,
                             static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(
-                                reinterpret_cast<const unsigned *>(p552)),
+                            p552,
                             3);
                     }
                 } else {
@@ -731,15 +727,13 @@ void YuyukoObject::update_action()
                     spawn_unparented_related_object(816, facing * (scale_x * 100.0) + position_x,
                                                     position_y, static_cast<unsigned char>(facing),
                                                     1,
-                                                    reinterpret_cast<const unsigned *>(
-                                                        reinterpret_cast<const unsigned *>(p552)),
+                                                    p552,
                                                     3);
                     PACKET(p552, lookup_orientation_sine_quantized_abs(sequence_time*27.0+180.0)*45.0+180.0, 10, 16);
                     spawn_unparented_related_object(816, facing * (scale_x * 100.0) + position_x,
                                                     position_y, static_cast<unsigned char>(facing),
                                                     1,
-                                                    reinterpret_cast<const unsigned *>(
-                                                        reinterpret_cast<const unsigned *>(p552)),
+                                                    p552,
                                                     3);
                 }
             }
@@ -847,7 +841,7 @@ void YuyukoObject::update_action()
                 spawn_unparented_related_object(
                     820, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y,
                     static_cast<unsigned char>(facing), -1,
-                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p336)),
+                    p336,
                     3);
             }
             count_projectile_graze(0);
@@ -918,7 +912,7 @@ void YuyukoObject::update_action()
                 spawn_unparented_related_object(
                     820, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y,
                     static_cast<unsigned char>(facing), -1,
-                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p168)),
+                    p168,
                     3);
             }
             count_projectile_graze(0);
@@ -955,8 +949,7 @@ void YuyukoObject::update_action()
                     PACKET(p312, RND(360), RND(125) + 50.0, 3);
                     spawn_parented_related_object(821, position_x, position_y,
                                                   static_cast<unsigned char>(facing), 1,
-                                                  reinterpret_cast<const unsigned *>(
-                                                      reinterpret_cast<const unsigned *>(p312)),
+                                                  p312,
                                                   3);
                 }
                 if (sequence_time % 6 == 0 && work_float_0 < 5.0f) {
@@ -964,7 +957,7 @@ void YuyukoObject::update_action()
                     spawn_parented_related_object(
                         821, owner_character->facing * 55 + owner_character->position_x,
                         owner_character->position_y + 180.0, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p48)),
+                        p48,
                         3);
                     work_float_0 += 1.0;
                 }
@@ -1241,8 +1234,7 @@ void YuyukoObject::update_action()
                     spawn_unparented_related_object(848, (RND(60) + position_x) - 30.0,
                                                     (RND(60) + position_y) - 30.0,
                                                     static_cast<unsigned char>(facing), 1,
-                                                    reinterpret_cast<const unsigned *>(
-                                                        reinterpret_cast<const unsigned *>(p480)),
+                                                    p480,
                                                     3);
                 }
                 facing = static_cast<unsigned char>(owner_character->facing);
@@ -1498,8 +1490,7 @@ void YuyukoObject::update_action()
                     PACKET(p444, RND(175)+100.0, RND(150)+50.0, 3);
                     spawn_parented_related_object(852, position_x, position_y,
                                                   static_cast<unsigned char>(facing), 1,
-                                                  reinterpret_cast<const unsigned *>(
-                                                      reinterpret_cast<const unsigned *>(p444)),
+                                                  p444,
                                                   3);
                 }
             }
@@ -1635,8 +1626,7 @@ void YuyukoObject::update_action()
                     spawn_unparented_related_object(854, (position_x + 100.0) - RND(200),
                                                     position_y, static_cast<unsigned char>(facing),
                                                     1,
-                                                    reinterpret_cast<const unsigned *>(
-                                                        reinterpret_cast<const unsigned *>(p516)),
+                                                    p516,
                                                     3);
                     PACKET(p516, static_cast<float>(static_cast<unsigned>(selector_random_roll(6)+sequence_time*5)), 25, 3);
                     if (p516[0] >= 0.0 && p516[0] <= 180.0f) SPAWN(854, 1, p516);
@@ -1681,8 +1671,7 @@ void YuyukoObject::update_action()
                     PACKET(p348, n*45.0, n*40.0+40.0, 3);
                     spawn_parented_related_object(855, position_x, position_y,
                                                   static_cast<unsigned char>(facing), 1,
-                                                  reinterpret_cast<const unsigned *>(
-                                                      reinterpret_cast<const unsigned *>(p348)),
+                                                  p348,
                                                   3);
                     n += 1.0;
                 } while (n < 8.0f);
@@ -1870,7 +1859,7 @@ void YuyukoObject::update_action()
                 spawn_unparented_related_object(
                     856, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y,
                     static_cast<unsigned char>(facing), -1,
-                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p276)),
+                    p276,
                     3);
             }
             if (position_x >= g_battle_camera.viewport_right ||
@@ -2033,8 +2022,7 @@ void YuyukoObject::update_action()
                     spawn_unparented_related_object(858, (RND(50) - 25.0) + position_x,
                                                     (RND(50) - 25.0) + position_y,
                                                     static_cast<unsigned char>(facing), -1,
-                                                    reinterpret_cast<const unsigned *>(
-                                                        reinterpret_cast<const unsigned *>(p204)),
+                                                    p204,
                                                     3);
                 }
                 if (attack_state.collision_result != 0 && ++work_short_1 >= 10) {
@@ -2116,8 +2104,7 @@ void YuyukoObject::update_action()
                     spawn_unparented_related_object(900, (RND(50) - 25.0) + position_x,
                                                     (RND(50) - 25.0) + position_y,
                                                     static_cast<unsigned char>(facing), -1,
-                                                    reinterpret_cast<const unsigned *>(
-                                                        reinterpret_cast<const unsigned *>(p180)),
+                                                    p180,
                                                     3);
                 }
                 break;
@@ -2152,8 +2139,7 @@ void YuyukoObject::update_action()
                     spawn_unparented_related_object(900, (RND(50) - 25.0) + position_x,
                                                     (RND(50) - 25.0) + position_y,
                                                     static_cast<unsigned char>(facing), -1,
-                                                    reinterpret_cast<const unsigned *>(
-                                                        reinterpret_cast<const unsigned *>(p156)),
+                                                    p156,
                                                     3);
                 }
                 break;
@@ -2208,7 +2194,7 @@ void YuyukoObject::update_action()
                 spawn_unparented_related_object(
                     901, (RND(50) - 25.0) + position_x, (RND(50) - 25.0) + position_y,
                     static_cast<unsigned char>(facing), -1,
-                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p132)),
+                    p132,
                     3);
             }
             if (position_x >= g_battle_camera.viewport_right ||

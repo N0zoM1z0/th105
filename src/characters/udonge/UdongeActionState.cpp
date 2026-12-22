@@ -26,7 +26,7 @@ __forceinline void Udonge::spawn_offset(int object, int xoff, double height, flo
                                : static_cast<float>(position_y + height),
             facing,
             layer,
-            reinterpret_cast<const unsigned *>(p),
+            p,
             count);
     }
 
@@ -144,7 +144,7 @@ __forceinline void Udonge::spawn_at_peer(int object, float *p)
 {
     spawn_owned_object_via_manager(object, attack_state.opponent->position_x,
                                    static_cast<float>(attack_state.opponent->position_y + 100.0),
-                                   facing, 1, reinterpret_cast<const unsigned *>(p), 3);
+                                   facing, 1, p, 3);
     }
 
 __forceinline bool Udonge::peer_in_cone()
@@ -174,11 +174,11 @@ __forceinline bool Udonge::peer_in_cone()
 
 __forceinline void Udonge::beam_pair826(float *p)
 {
-        spawn_owned_object_via_manager(826, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(p), 3);
+        spawn_owned_object_via_manager(826, position_x, position_y, facing, 1, p, 3);
         spawn_owned_object_via_manager(
             826, position_x, position_y,
             static_cast<unsigned char>(-static_cast<signed char>(facing)), 1,
-            reinterpret_cast<const unsigned *>(p), 3);
+            p, 3);
     }
 
 __forceinline void Udonge::begin_beams826(bool diagonal)
@@ -198,7 +198,7 @@ __forceinline void Udonge::begin_beams826(bool diagonal)
                 spawn_owned_object_via_manager(
                     826, position_x, position_y,
                     static_cast<unsigned char>(-static_cast<signed char>(facing)), 1,
-                    reinterpret_cast<const unsigned *>(p), 3);
+                    p, 3);
             }
         } else {
             p[0] = 0.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair826(p);
@@ -231,7 +231,7 @@ __forceinline void Udonge::orbit900(float *p)
             static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0]) * 100.0 + position_y + 85.0),
             facing,
             1,
-            reinterpret_cast<const unsigned *>(p),
+            p,
             3);
     }
 
@@ -243,7 +243,7 @@ __forceinline void Udonge::orbit852(float *p)
             static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0]) * 100.0 + (position_y + 130.0)),
             facing,
             1,
-            reinterpret_cast<const unsigned *>(p),
+            p,
             4);
     }
 
@@ -299,14 +299,14 @@ void Udonge::update_action() {
             spawn_owned_object_via_manager(859,
                   static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(200))) + position_x - 100.0),
                   static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(100))) + position_y - 50.0),
-                  facing, 1, reinterpret_cast<const unsigned *>(p), 3);
+                  facing, 1, p, 3);
         }
         if (self_buff_level > 2.0f && self_buff_ticks % 40 == 0) {
             float p[3] = {0.0f, 0.0f, 5.0f};
             spawn_owned_object_via_manager(859,
                   static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(200))) + position_x - 100.0),
                   static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(100))) + position_y - 50.0),
-                  facing, 1, reinterpret_cast<const unsigned *>(p), 3);
+                  facing, 1, p, 3);
         }
         ++self_buff_ticks;
     } else {
@@ -1915,7 +1915,7 @@ void Udonge::update_action() {
             spawn_owned_object_via_manager(
                 820, attack_state.opponent->position_x,
                 static_cast<float>(attack_state.opponent->position_y + 120.0), facing, 1,
-                reinterpret_cast<const unsigned *>(p), 3);
+                p, 3);
         }
         if (sequence_index == 2 && sequence_time >= 12) next_sequence_block();
         if (entry(5)) { dispatch_character_wave_handle(8); attack_state.collision_result = th105::CollisionHitConfirm; }
@@ -1960,7 +1960,7 @@ void Udonge::update_action() {
             spawn_owned_object_via_manager(
                 821, attack_state.opponent->position_x,
                 static_cast<float>(attack_state.opponent->position_y + 120.0), facing, 1,
-                reinterpret_cast<const unsigned *>(p), 3);
+                p, 3);
         }
         if (sequence_index == 2 && sequence_time >= 12) next_sequence_block();
         if (entry(5)) { dispatch_character_wave_handle(8); attack_state.collision_result = th105::CollisionHitConfirm; }
@@ -2573,11 +2573,11 @@ void Udonge::update_action() {
                 if (work_short_1 == work_short_0) p[3] = 1.0f;
                 if (work_short_0 % 2 == 0)
                     spawn_owned_object_via_manager(920, position_x, position_y, facing, 1,
-                                                   reinterpret_cast<const unsigned *>(p), 4);
+                                                   p, 4);
                 else
                     spawn_owned_object_via_manager(920, position_x, position_y,
                                                    static_cast<unsigned char>(-facing), 1,
-                                                   reinterpret_cast<const unsigned *>(p), 4);
+                                                   p, 4);
                 ++work_short_0;
             }
         }

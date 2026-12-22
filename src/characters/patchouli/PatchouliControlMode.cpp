@@ -43,7 +43,7 @@ void Patchouli::update_control_mode()
                 params[0]=0.0f; params[1]=0.0f; params[2]=0.0f;
                 story_target_respawn_ticks=-1;
                 spawn_owned_object_via_manager(910,position_x,
-                    static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
+                    static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,params,3);
                 dispatch_character_wave_handle(12);
             }
             --story_ring_cooldown_ticks;
@@ -59,7 +59,7 @@ void Patchouli::update_control_mode()
                         spawn_owned_object_via_manager(
                             910, position_x, static_cast<float>(position_y + 100.0),
                             static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(params), 3);
+                            params, 3);
                     }
                     break;
                 case 2:
@@ -70,7 +70,7 @@ void Patchouli::update_control_mode()
                         spawn_owned_object_via_manager(
                             910, position_x, static_cast<float>(position_y + 100.0),
                             static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(params), 3);
+                            params, 3);
                     }
                     break;
                 case 1:
@@ -81,7 +81,7 @@ void Patchouli::update_control_mode()
                         spawn_owned_object_via_manager(
                             910, position_x, static_cast<float>(position_y + 100.0),
                             static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(params), 3);
+                            params, 3);
                     }
                     break;
                 case 0:
@@ -92,7 +92,7 @@ void Patchouli::update_control_mode()
                         spawn_owned_object_via_manager(
                             910, position_x, static_cast<float>(position_y + 100.0),
                             static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(params), 3);
+                            params, 3);
                     }
                     break;
                 }
@@ -142,7 +142,7 @@ void Patchouli::update_control_mode()
                         float const y=static_cast<float>(lookup_orientation_sine_quantized_abs(-params[0])*params[1]+work_float_1);
                         spawn_owned_object_via_manager(
                             920, x, y, static_cast<unsigned char>(facing), -1,
-                            reinterpret_cast<const unsigned *>(params), 4);
+                            params, 4);
                         if (story_lattice_ring>=1) {
                             for (float j=0.0f;j<static_cast<float>(story_lattice_ring);j+=1.0) {
                                 float child[4];
@@ -152,7 +152,7 @@ void Patchouli::update_control_mode()
                                 spawn_owned_object_via_manager(920,
                                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-child[0])*child[1]+x),
                                     static_cast<float>(lookup_orientation_sine_quantized_abs(-child[0])*child[1]+y),
-                                    static_cast<unsigned char>(facing),-1,reinterpret_cast<const unsigned *>(params),4);
+                                    static_cast<unsigned char>(facing),-1,params,4);
                             }
                         }
                     }

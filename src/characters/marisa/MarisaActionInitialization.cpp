@@ -460,7 +460,7 @@ void Marisa::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 10.0f;
-            spawn_owned_object_via_manager(853, position_x, position_y, facing, -1, reinterpret_cast<const unsigned *>(payload), 3);
+            spawn_owned_object_via_manager(853, position_x, position_y, facing, -1, payload, 3);
         }
         return;
     }

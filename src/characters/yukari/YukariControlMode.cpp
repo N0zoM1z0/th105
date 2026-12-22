@@ -123,7 +123,7 @@ void Yukari::update_control_mode()
                     static_cast<float>((position_y + 300.0) - static_cast<float>(R(400))),
                     static_cast<unsigned char>(facing),
                     -1,
-                    reinterpret_cast<const unsigned *>(params),
+                    params,
                     3);
             }
             --story_ambush_ticks;
@@ -254,7 +254,7 @@ void Yukari::update_control_mode()
                     static_cast<float>(attack_state.opponent->position_y + 100.0),
                     static_cast<unsigned char>(facing),
                     1,
-                    reinterpret_cast<const unsigned *>(params),
+                    params,
                     3);
             }
             --story_crossfire_cooldown;
@@ -273,7 +273,7 @@ void Yukari::update_control_mode()
                         static_cast<float>(position_y + 100.0),
                         static_cast<unsigned char>(facing),
                         1,
-                        reinterpret_cast<const unsigned *>(burst),
+                        burst,
                         3);
                 } else {
                     double off = story_edge_barrage_row * 75.0;
@@ -283,7 +283,7 @@ void Yukari::update_control_mode()
                         static_cast<float>(off + (position_y + 100.0)),
                         static_cast<unsigned char>(facing),
                         1,
-                        reinterpret_cast<const unsigned *>(burst),
+                        burst,
                         3);
                     spawn_owned_object_via_manager(
                         STORY_CROSSFIRE,
@@ -291,7 +291,7 @@ void Yukari::update_control_mode()
                         static_cast<float>((position_y + 100.0) - story_edge_barrage_row * 75.0),
                         static_cast<unsigned char>(facing),
                         1,
-                        reinterpret_cast<const unsigned *>(burst),
+                        burst,
                         3);
                 }
                 ++story_edge_barrage_row;
@@ -406,7 +406,7 @@ void Yukari::update_control_mode()
                         static_cast<float>(position_y + 100.0),
                         static_cast<unsigned char>(facing),
                         1,
-                        reinterpret_cast<const unsigned *>(params),
+                        params,
                         3);
                 }
                 params[2] = 5.0f;
@@ -416,7 +416,7 @@ void Yukari::update_control_mode()
                     static_cast<float>(position_y + 100.0),
                     static_cast<unsigned char>(facing),
                     1,
-                    reinterpret_cast<const unsigned *>(params),
+                    params,
                     3);
                 dispatch_character_wave_handle(53);
             }

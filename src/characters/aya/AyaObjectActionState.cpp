@@ -15,7 +15,7 @@ class AyaObjectSpawnWordCallView {
 public:
     void *spawn_unparented_related_object(
         int action_id, float x, float y, int facing,
-        int draw_layer, const unsigned *copied_words,
+        int draw_layer, const float *copied_words,
         int copied_word_count);
 };
 
@@ -82,7 +82,7 @@ void AyaObject::update_action()
                 spawn_unparented_related_object(
                     801, position_x, position_y,
                     facing, 1,
-                    reinterpret_cast<const unsigned *>(payload), 3);
+                    payload, 3);
             }
             if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 5) {
                 ++attack_state.remaining_hits;
@@ -191,7 +191,7 @@ void AyaObject::update_action()
                     ->spawn_owned_object_via_manager(
                         807, position_x, position_y,
                         facing, 1,
-                        reinterpret_cast<const unsigned *>(payload), 3);
+                        payload, 3);
             }
         }
         if (sequence_index == 1) {
@@ -285,7 +285,7 @@ void AyaObject::update_action()
                 spawn_unparented_related_object(
                     810, position_x, position_y,
                     facing, 1,
-                    reinterpret_cast<const unsigned *>(payload), 3);
+                    payload, 3);
             }
             if (position_x > 1380.0f
                 || position_x < -100.0f
@@ -329,7 +329,7 @@ void AyaObject::update_action()
                 reinterpret_cast<AyaObjectSpawnWordCallView *>(this)->spawn_unparented_related_object(
                     811, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(payload), 3);
+                    payload, 3);
             }
             if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 15) {
                 ++attack_state.remaining_hits;
@@ -560,7 +560,7 @@ void AyaObject::update_action()
                 spawn_unparented_related_object(
                     817, position_x, position_y,
                     facing, 1,
-                    reinterpret_cast<const unsigned *>(payload), 3);
+                    payload, 3);
             }
             if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 10) {
                 ++attack_state.remaining_hits;
@@ -640,7 +640,7 @@ void AyaObject::update_action()
                 spawn_unparented_related_object(
                     820, position_x, position_y,
                     facing, 1,
-                    reinterpret_cast<const unsigned *>(payload), 3);
+                    payload, 3);
             }
             ::Aya *const current_owner = owner_character;
             if (current_owner->current_action != 540
@@ -824,7 +824,7 @@ void AyaObject::update_action()
                 spawn_unparented_related_object(
                     822, position_x, position_y,
                     facing, 1,
-                    reinterpret_cast<const unsigned *>(payload), 3);
+                    payload, 3);
             }
             if (attack_state.collision_result == th105::CollisionGrazed) {
                 ++graze_count;
@@ -978,7 +978,7 @@ void AyaObject::update_action()
                 spawn_unparented_related_object(
                     861, position_x, position_y,
                     facing, 1,
-                    reinterpret_cast<const unsigned *>(payload), 3);
+                    payload, 3);
             }
             if (attack_state.collision_result == th105::CollisionGrazed) {
                 if (++graze_count >= 5) { retire(); return; }
@@ -1107,13 +1107,13 @@ void AyaObject::update_action()
                     spawn_unparented_related_object(
                         852, -100.0f,
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(640))),
-                        1, 1, reinterpret_cast<const unsigned *>(payload), 3);
+                        1, 1, payload, 3);
                 } else {
                     spawn_unparented_related_object(
                         852, 1380.0f,
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(640))),
                         facing,
-                        1, reinterpret_cast<const unsigned *>(payload), 3);
+                        1, payload, 3);
                 }
             }
             if (!(sequence_time % 40)) {
@@ -1124,13 +1124,13 @@ void AyaObject::update_action()
                     spawn_unparented_related_object(
                         852, -100.0f,
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(640))),
-                        1, 1, reinterpret_cast<const unsigned *>(payload), 3);
+                        1, 1, payload, 3);
                 } else {
                     spawn_unparented_related_object(
                         852, 1380.0f,
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(640))),
                         facing,
-                        1, reinterpret_cast<const unsigned *>(payload), 3);
+                        1, payload, 3);
                 }
             }
             if (!(sequence_time % 15)) {
@@ -1141,13 +1141,13 @@ void AyaObject::update_action()
                     spawn_unparented_related_object(
                         852, static_cast<float>(-400.0f - static_cast<unsigned>(selector_random_roll(128))),
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(640)) - 180u),
-                        1, 1, reinterpret_cast<const unsigned *>(payload), 3);
+                        1, 1, payload, 3);
                 } else {
                     spawn_unparented_related_object(
                         852, static_cast<float>(static_cast<unsigned>(selector_random_roll(128)) + 1680.0f),
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(640)) - 180u),
                         facing,
-                        1, reinterpret_cast<const unsigned *>(payload), 3);
+                        1, payload, 3);
                 }
             }
             if (sequence_time < 240) {
@@ -1198,7 +1198,7 @@ void AyaObject::update_action()
             position_y = owner->position_y;
             if (!(sequence_time % 5)) {
                 payload[0] = 0.0f; payload[1] = 0.0f; payload[2] = static_cast<float>((mt19937_next_u32() & 1u) + 2.0f);
-                spawn_unparented_related_object(853, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
+                spawn_unparented_related_object(853, position_x, position_y, facing, 1, payload, 3);
             }
             ::Aya *const current_owner = owner_character;
             if (current_owner->current_action != 603
@@ -1297,7 +1297,7 @@ void AyaObject::update_action()
                 spawn_unparented_related_object(
                     854, position_x, position_y,
                     facing, 1,
-                    reinterpret_cast<const unsigned *>(payload), 3);
+                    payload, 3);
             }
             if (attack_state.collision_result == th105::CollisionGrazed) {
                 ++attack_state.remaining_hits;
@@ -1506,7 +1506,7 @@ void AyaObject::update_action()
                 spawn_unparented_related_object(
                     861, position_x, position_y,
                     facing, 1,
-                    reinterpret_cast<const unsigned *>(payload), 3);
+                    payload, 3);
             }
             if (attack_state.collision_result) {
                 if (++work_short_0 >= 6) {
@@ -1591,7 +1591,7 @@ void AyaObject::update_action()
                     payload[2] = 3.0f;
                     spawn_unparented_related_object(
                         900, position_x, static_cast<float>(position_y + 100.0), facing, 1,
-                        reinterpret_cast<const unsigned *>(payload), 3);
+                        payload, 3);
                     i += 1.0f;
                 } while (i < 6.0f);
                 break;
@@ -1604,7 +1604,7 @@ void AyaObject::update_action()
                     payload[2] = 3.0f;
                     spawn_unparented_related_object(
                         900, position_x, static_cast<float>(position_y + 100.0), facing, 1,
-                        reinterpret_cast<const unsigned *>(payload), 3);
+                        payload, 3);
                     i += 1.0f;
                 } while (i < 5.0f);
                 break;
@@ -1617,7 +1617,7 @@ void AyaObject::update_action()
                     payload[2] = 3.0f;
                     spawn_unparented_related_object(
                         900, position_x, static_cast<float>(position_y + 100.0), facing, 1,
-                        reinterpret_cast<const unsigned *>(payload), 3);
+                        payload, 3);
                     i += 1.0f;
                 } while (i < 4.0f);
                 break;
@@ -1630,7 +1630,7 @@ void AyaObject::update_action()
                     payload[2] = 3.0f;
                     spawn_unparented_related_object(
                         900, position_x, static_cast<float>(position_y + 100.0), facing, 1,
-                        reinterpret_cast<const unsigned *>(payload), 3);
+                        payload, 3);
                     i += 1.0f;
                 } while (i < 2.0f);
                 break;
@@ -1704,7 +1704,7 @@ aya900_advance:
         case 0:
             if (!(sequence_time % 10)) {
                 payload[0] = spawn_params[0]; payload[1] = 0.0f; payload[2] = 1.0f;
-                spawn_unparented_related_object(901, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
+                spawn_unparented_related_object(901, position_x, position_y, facing, 1, payload, 3);
             }
             spawn_params[0] = static_cast<float>(work_float_0 + work_float_1 - 90.0);
             work_float_1 = static_cast<float>(work_float_1 - 2.0);
@@ -1741,7 +1741,7 @@ aya900_advance:
         case 3:
             if (!(sequence_time % 10)) {
                 payload[0] = spawn_params[0]; payload[1] = 0.0f; payload[2] = 1.0f;
-                spawn_unparented_related_object(901, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
+                spawn_unparented_related_object(901, position_x, position_y, facing, 1, payload, 3);
             }
             if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 20) {
                 ++attack_state.remaining_hits;
@@ -1777,10 +1777,10 @@ aya900_advance:
                 if (work_float_0 <= -180.0f) work_float_0 = static_cast<float>(work_float_0 + 360.0);
                 payload[0] = work_float_0; payload[1] = 15.0f; payload[2] = 1.0f;
                 if (payload[0] >= 0.0f && payload[0] <= 180.0f)
-                    spawn_unparented_related_object(821, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
+                    spawn_unparented_related_object(821, position_x, position_y, facing, 1, payload, 3);
                 else
                     spawn_unparented_related_object(821, position_x, position_y, facing, -1,
-                                                    reinterpret_cast<const unsigned *>(payload), 3);
+                                                    payload, 3);
             }
         } else {
             velocity_x = static_cast<float>(velocity_x - 0.2f);
@@ -1974,7 +1974,7 @@ aya900_advance:
                 payload[1] = static_cast<float>(
                     static_cast<unsigned>(selector_random_roll(60)) * 0.1f + 4.0);
                 payload[2] = 7.0f;
-                spawn_unparented_related_object(903, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(payload), 3);
+                spawn_unparented_related_object(903, position_x, position_y, facing, 1, payload, 3);
             }
             if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
                 position_y < -160.0f || sequence_time >= 60) {

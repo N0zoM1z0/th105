@@ -48,7 +48,7 @@ __forceinline void Suika::spawn_offset(int object, int xoff, double height, floa
                                    height == 0.0  ? position_y
                                    : height < 0.0 ? static_cast<float>(position_y - (-height))
                                                   : static_cast<float>(position_y + height),
-                                   facing, layer, reinterpret_cast<const unsigned *>(p), count);
+                                   facing, layer, p, count);
     }
 
 __forceinline void Suika::idle_motion()
@@ -129,7 +129,7 @@ __forceinline void Suika::mist817()
             static_cast<float>(static_cast<double>(static_cast<float>(
                                    static_cast<unsigned>(selector_random_roll(60)))) +
                                position_y + 30.0),
-            facing, 1, reinterpret_cast<const unsigned *>(p), 3);
+            facing, 1, p, 3);
     }
 
 __forceinline void Suika::steer_cloud(double rate)
@@ -239,7 +239,7 @@ __forceinline void Suika::orbit_particle930()
     spawn_owned_object_via_manager(
         930, static_cast<float>(lookup_orientation_cosine_quantized_abs(-p[0]) * p[1] + position_x),
         static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0]) * p[1] + position_y),
-        facing, 1, reinterpret_cast<const unsigned *>(p), 3);
+        facing, 1, p, 3);
     }
 
 __forceinline void Suika::shot_particle930()
@@ -249,7 +249,7 @@ __forceinline void Suika::shot_particle930()
         spawn_owned_object_via_manager(930,
             static_cast<float>(lookup_orientation_cosine_quantized_abs(-p[0]) * radius + position_x),
             static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0]) * radius + position_y),
-            facing, 1, reinterpret_cast<const unsigned *>(p), 3);
+            facing, 1, p, 3);
     }
 
 __forceinline void Suika::moving_grab_pose(float rotation, double xoff, double height)
@@ -2264,12 +2264,12 @@ case 599:
         spawn_owned_object_via_manager(
             807,
             static_cast<float>((work_short_0 + 1) * facing * 20 + static_cast<double>(position_x)),
-            position_y, facing, 1, reinterpret_cast<const unsigned *>(p), 3);
+            position_y, facing, 1, p, 3);
         p[0]=static_cast<float>(mt19937_next_u32()%360u);p[1]=0.0f;p[2]=1.0f;
         spawn_owned_object_via_manager(
             801,
             static_cast<float>((work_short_0 + 1) * facing * 20 + static_cast<double>(position_x)),
-            position_y, facing, 1, reinterpret_cast<const unsigned *>(p), 3);
+            position_y, facing, 1, p, 3);
         if(work_short_0==1){dispatch_character_wave_handle(0);consume_spirit(200,120);}++work_short_0;
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);if(!frame_timer && frame_index==5)work_short_0=1;return;
@@ -2500,7 +2500,7 @@ case SPIRIT_DRAIN_GRAB:
             spawn_owned_object_via_manager(
                 854, attack_state.opponent->position_x,
                 static_cast<float>(attack_state.opponent->position_y + 100.0), facing, 1,
-                reinterpret_cast<const unsigned *>(p), 3);
+                p, 3);
         }
         if(!frame_timer && frame_index==3)attack_state.opponent->position_x=static_cast<float>(450*facing+position_x);
         if(!frame_timer && frame_index==4)attack_state.opponent->position_x=static_cast<float>(400*facing+position_x);
@@ -3209,7 +3209,7 @@ case 720:
             spawn_offset(910, 100, 0.0, p, 3);
             spawn_owned_object_via_manager(910, static_cast<float>(100 * facing + position_x),
                                            position_y, static_cast<signed char>(-facing), 1,
-                                           reinterpret_cast<const unsigned *>(p), 3);
+                                           p, 3);
             emit_effect(127, position_x, position_y, facing, -1);
             break;
         case 2:
@@ -3219,7 +3219,7 @@ case 720:
             spawn_offset(910, 100, 0.0, p, 3);
             spawn_owned_object_via_manager(910, static_cast<float>(100 * facing + position_x),
                                            position_y, static_cast<signed char>(-facing), 1,
-                                           reinterpret_cast<const unsigned *>(p), 3);
+                                           p, 3);
             emit_effect(127, position_x, position_y, facing, -1);
             break;
         case 1:p[0]=81.0f;p[1]=8.0f;p[2]=9.0f;spawn_offset(910,100,0.0,p,3);emit_effect(127,position_x,position_y,facing,-1);break;

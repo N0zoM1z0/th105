@@ -160,7 +160,7 @@ void AyaObject::finalize_action()
                 position_y,
                 static_cast<unsigned char>(facing),
                 1,
-                reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned int *>(payload)),
+                payload,
                 3);
             return;
         }
@@ -248,7 +248,7 @@ void AyaObject::finalize_action()
                 position_y,
                 static_cast<unsigned char>(facing),
                 1,
-                reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned int *>(payload)),
+                payload,
                 3);
             return;
         }
@@ -408,7 +408,7 @@ void AyaObject::finalize_action()
                 position_y + 100.0f,
                 static_cast<unsigned char>(facing),
                 1,
-                reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned int *>(payload)),
+                payload,
                 3);
             attack_state.remaining_hits = 1;
         }

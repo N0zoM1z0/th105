@@ -145,7 +145,7 @@ void Tenshi::finalize_action()
         payload404[2] = 2;
         spawn_owned_object_via_manager(848, position_x, position_y,
                                        static_cast<unsigned char>(facing), -1,
-                                       reinterpret_cast<const unsigned *>(payload404), 3);
+                                       payload404, 3);
         return;
     }
 
@@ -164,7 +164,7 @@ void Tenshi::finalize_action()
         payload[2] = 2;
         spawn_owned_object_via_manager(848, position_x, position_y,
                                        static_cast<unsigned char>(facing), -1,
-                                       reinterpret_cast<const unsigned *>(payload), 3);
+                                       payload, 3);
         return;
     }
 
@@ -209,7 +209,7 @@ void Tenshi::finalize_action()
         payload[2] = 2;
         spawn_owned_object_via_manager(848, position_x, position_y,
                                        static_cast<unsigned char>(facing), -1,
-                                       reinterpret_cast<const unsigned *>(payload), 3);
+                                       payload, 3);
         return;
     }
 
@@ -225,7 +225,7 @@ void Tenshi::finalize_action()
         payload[2] = 2;
         spawn_owned_object_via_manager(848, position_x, position_y,
                                        static_cast<unsigned char>(facing), -1,
-                                       reinterpret_cast<const unsigned *>(payload), 3);
+                                       payload, 3);
         return;
     }
 
@@ -319,7 +319,7 @@ void Tenshi::finalize_action()
             payload[2] = 2;
             spawn_owned_object_via_manager(848, position_x, position_y,
                                            static_cast<unsigned char>(facing), -1,
-                                           reinterpret_cast<const unsigned *>(payload), 3);
+                                           payload, 3);
         }
         return;
     }
@@ -445,7 +445,7 @@ void Tenshi::finalize_action()
         spawn_owned_object_via_manager(940, static_cast<float>(position_x + facing * 30),
                                        static_cast<float>(position_y + 120.0),
                                        static_cast<unsigned char>(facing), 1,
-                                       reinterpret_cast<const unsigned *>(payload), 3);
+                                       payload, 3);
         return;
     }
 

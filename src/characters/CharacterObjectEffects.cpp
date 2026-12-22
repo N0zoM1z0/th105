@@ -23,7 +23,7 @@ typedef void *(__thiscall *SpawnOwnedObject)(
     float y,
     signed char facing_value,
     signed char draw_layer,
-    const unsigned *copied_words,
+    const float *copied_words,
     int copied_word_count);
 
 } // namespace
@@ -41,12 +41,12 @@ unsigned char KomachiObject::spawn_burst_if_ordered()
         owner_character->object_manager->spawn_object(
             0, attack_state.credited_fighter, Komachi::BURSTABLE_ORB,
             position_x, position_y, facing, 1,
-            reinterpret_cast<const unsigned *>(payload), 3);
+            payload, 3);
         payload[2] = Komachi::ORB_BURST_FLASH;
         owner_character->object_manager->spawn_object(
             0, attack_state.credited_fighter, Komachi::BURSTABLE_ORB,
             position_x, position_y, facing, 1,
-            reinterpret_cast<const unsigned *>(payload), 3);
+            payload, 3);
         return 1;
     }
     return 0;
@@ -118,7 +118,7 @@ void *CharacterObjectEx<FighterType, ObjectType>::spawn_unparented_related_objec
     float y,
     signed char facing_value,
     signed char draw_layer,
-    const unsigned *copied_words,
+    const float *copied_words,
     int copied_word_count)
 {
     void *manager = owner_character->object_manager;
@@ -145,7 +145,7 @@ void *CharacterObjectEx<FighterType, ObjectType>::spawn_parented_related_object(
     float y,
     signed char facing_value,
     signed char draw_layer,
-    const unsigned *copied_words,
+    const float *copied_words,
     int copied_word_count)
 {
     void *manager = owner_character->object_manager;
@@ -238,7 +238,7 @@ void CharacterObjectEx<FighterType, ObjectType>::update_ping_pong_motion_and_per
             position_y,
             static_cast<unsigned char>(facing),
             draw_layer,
-            reinterpret_cast<const unsigned *>(copied_words),
+            copied_words,
             3);
     }
 }
@@ -297,9 +297,9 @@ unsigned char CharacterObjectEx<FighterType, ObjectType>::emit_repeated_effects_
 
 #define TH105_OBJECT_HELPERS(Fighter)                                                      \
     template void *CharacterObjectEx<Fighter, Fighter##Object>::spawn_unparented_related_object( \
-        int, float, float, signed char, signed char, const unsigned *, int);                               \
+        int, float, float, signed char, signed char, const float *, int);                               \
     template void *CharacterObjectEx<Fighter, Fighter##Object>::spawn_parented_related_object(   \
-        int, float, float, signed char, signed char, const unsigned *, int);                               \
+        int, float, float, signed char, signed char, const float *, int);                               \
     template th105::Character *                                                             \
         CharacterObjectEx<Fighter, Fighter##Object>::position_relative_to_owner_offsets(int, int); \
     template void                                                                           \

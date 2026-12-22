@@ -104,7 +104,7 @@ zero_scales_angle_and_positive_sequence:
             reinterpret_cast< ::ReimuObject *>(this)->spawn_parented_related_object(
                 811, position_x, position_y,
                 static_cast<unsigned char>(facing),
-                1, reinterpret_cast<const unsigned *>(payload), 3);
+                1, payload, 3);
         }
         if (sequence_index == 4) {
             scale_x = unsigned_random_as_float(20) * 0.01f + 1.0f;
@@ -161,7 +161,7 @@ zero_scales_angle_and_positive_sequence:
             reinterpret_cast< ::ReimuObject *>(this)->spawn_parented_related_object(
                 817, position_x, position_y,
                 static_cast<unsigned char>(facing),
-                1, reinterpret_cast<const unsigned *>(payload), 3);
+                1, payload, 3);
         }
         if (sequence_index == 3)
             work_float_0 = 255.0f;
@@ -186,7 +186,7 @@ zero_scales_angle_and_positive_sequence:
             reinterpret_cast< ::ReimuObject *>(this)->spawn_parented_related_object(
                 817, position_x, position_y,
                 static_cast<unsigned char>(facing),
-                1, reinterpret_cast<const unsigned *>(payload), 3);
+                1, payload, 3);
         }
         return;
     case 821:
@@ -355,7 +355,7 @@ zero_scales_angle_and_positive_sequence:
             reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                 900, position_x, position_y,
                 static_cast<unsigned char>(facing),
-                1, reinterpret_cast<const unsigned *>(payload), 3);
+                1, payload, 3);
             break;
         }
         }
@@ -401,7 +401,7 @@ zero_scales_angle_and_positive_sequence:
             reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
                 Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y,
                 static_cast<unsigned char>(facing),
-                1, reinterpret_cast<const unsigned *>(payload), 3);
+                1, payload, 3);
             break;
         }
         }

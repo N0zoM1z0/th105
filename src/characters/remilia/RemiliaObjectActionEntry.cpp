@@ -40,7 +40,7 @@ void RemiliaObject::finalize_action() {
             payload[1] = 0.0f;
             payload[2] = 1.0f;
             spawn_parented_related_object(800, position_x, position_y, facing, -1,
-                           reinterpret_cast<const unsigned *>(payload), 3);
+                           payload, 3);
         }
         if (sequence_index == 1)
             rotation_z = spawn_params[0];
@@ -237,7 +237,7 @@ void RemiliaObject::finalize_action() {
             payload[1] = 0.0f;
             payload[2] = 6.0f;
             spawn_parented_related_object(854, position_x, position_y, facing, 1,
-                           reinterpret_cast<const unsigned *>(payload), 3);
+                           payload, 3);
         }
         if (sequence_index == 3)
             rotation_z = spawn_params[0];

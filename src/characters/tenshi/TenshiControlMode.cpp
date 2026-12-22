@@ -71,7 +71,7 @@ void Tenshi::update_control_mode()
             params[1]=6.0f; params[2]=9.0f;
             spawn_owned_object_via_manager(920,
                 static_cast<float>(static_cast<float>(R(1000))+120.0),900.0f,
-                static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
+                static_cast<unsigned char>(facing),1,params,3);
         }
         if (current_action == FighterStand || current_action == 700) {
             set_action(731);
@@ -108,7 +108,7 @@ void Tenshi::update_control_mode()
                 melee_invulnerable_time=180; bullet_invulnerable_time=180; control_delay=180;
                 spawn_owned_object_via_manager(940,
                     position_x+static_cast<float>(facing*30),
-                    static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
+                    static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,params,3);
             }
             if (work_short_3==2 && attack_state.health<=5000) {
                 work_float_4=2.0f;
@@ -117,7 +117,7 @@ void Tenshi::update_control_mode()
                 melee_invulnerable_time=180; bullet_invulnerable_time=180; control_delay=180;
                 spawn_owned_object_via_manager(940,
                     position_x+static_cast<float>(facing*30),
-                    static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
+                    static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,params,3);
             }
             if (work_short_3==3 && attack_state.health<=2500) {
                 work_float_4=2.0f;
@@ -126,7 +126,7 @@ void Tenshi::update_control_mode()
                 melee_invulnerable_time=180; bullet_invulnerable_time=180; control_delay=180;
                 spawn_owned_object_via_manager(940,
                     position_x+static_cast<float>(facing*30),
-                    static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
+                    static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,params,3);
             }
         }
         if (control_phase==0) { work_short_4=0; control_delay=240; }

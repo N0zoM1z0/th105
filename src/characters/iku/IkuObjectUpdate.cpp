@@ -17,7 +17,7 @@ namespace th105 {
 #define ENTRY(p) (sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==p)
 #define SPAWN(a, l, p)                                                                             \
     spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
-                                    l, reinterpret_cast<const unsigned *>(p), 3)
+                                    l, p, 3)
 #define PACKET(p,a,b,c) do {p[0]=a;p[1]=b;p[2]=c;} while(0)
 #define FADE(t,d) do {if(color_alpha>=t)color_alpha-=d;else{retire();return;}} while(0)
 #define FADEGT(t,d) do {if(color_alpha>t)color_alpha-=d;else{retire();return;}} while(0)
@@ -264,15 +264,13 @@ void IkuObject::update_action()
                                 spawn_unparented_related_object(
                                     802, position_x, stage_surface_height_at_x(this),
                                     static_cast<unsigned char>(facing), 1,
-                                    reinterpret_cast<const unsigned *>(
-                                        reinterpret_cast<const unsigned *>(p468)),
+                                    p468,
                                     3);
                             } else {
                                 spawn_unparented_related_object(
                                     802, position_x, stage_surface_height_at_x(this),
                                     static_cast<unsigned char>(facing), -1,
-                                    reinterpret_cast<const unsigned *>(
-                                        reinterpret_cast<const unsigned *>(p468)),
+                                    p468,
                                     3);
                             }
                         }
@@ -787,15 +785,13 @@ void IkuObject::update_action()
                                 spawn_unparented_related_object(
                                     816, position_x, stage_surface_height_at_x(this),
                                     static_cast<unsigned char>(facing), 1,
-                                    reinterpret_cast<const unsigned *>(
-                                        reinterpret_cast<const unsigned *>(p504)),
+                                    p504,
                                     3);
                             } else {
                                 spawn_unparented_related_object(
                                     816, position_x, stage_surface_height_at_x(this),
                                     static_cast<unsigned char>(facing), -1,
-                                    reinterpret_cast<const unsigned *>(
-                                        reinterpret_cast<const unsigned *>(p504)),
+                                    p504,
                                     3);
                             }
                         }
@@ -947,17 +943,17 @@ void IkuObject::update_action()
                 PACKET(p568, 0, 0, 2);
                 spawn_unparented_related_object(
                     817, position_x, 0, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p568)),
+                    p568,
                     3);
                 p568[2] = 3;
                 spawn_unparented_related_object(
                     817, position_x, 0, static_cast<unsigned char>(facing), -1,
-                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p568)),
+                    p568,
                     3);
                 p568[2] = 7;
                 spawn_unparented_related_object(
                     817, position_x, 0, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p568)),
+                    p568,
                     3);
                 for (int angle = 0; angle < 360; angle += 45) {
                     PACKET(p568, angle+22.5+work_float_0, 30, 4);
@@ -999,14 +995,12 @@ void IkuObject::update_action()
                 if (spawn_params[1] == 0.0) {
                     spawn_unparented_related_object(817, attack_state.opponent->position_x, 640,
                                                     static_cast<unsigned char>(facing), 1,
-                                                    reinterpret_cast<const unsigned *>(
-                                                        reinterpret_cast<const unsigned *>(p444)),
+                                                    p444,
                                                     3);
                 } else {
                     spawn_unparented_related_object(817, owner_character->position_x, 640,
                                                     static_cast<unsigned char>(facing), 1,
-                                                    reinterpret_cast<const unsigned *>(
-                                                        reinterpret_cast<const unsigned *>(p444)),
+                                                    p444,
                                                     3);
                 }
                 {
@@ -1170,8 +1164,7 @@ void IkuObject::update_action()
                         PACKET(p216, 0, 0, 1);
                         spawn_parented_related_object(823, position_x, position_y,
                                                       static_cast<unsigned char>(facing), 1,
-                                                      reinterpret_cast<const unsigned *>(
-                                                          reinterpret_cast<const unsigned *>(p216)),
+                                                      p216,
                                                       3);
                     }
                     position_x =
@@ -1532,8 +1525,7 @@ void IkuObject::update_action()
                     PACKET(p540, 0, 0, 2);
                     spawn_parented_related_object(853, position_x, position_y,
                                                   static_cast<unsigned char>(facing), 1,
-                                                  reinterpret_cast<const unsigned *>(
-                                                      reinterpret_cast<const unsigned *>(p540)),
+                                                  p540,
                                                   3);
                     p540[2] = 1;
                     SPAWN(853, 1, p540);
@@ -1754,15 +1746,13 @@ void IkuObject::update_action()
                             spawn_unparented_related_object(
                                 Iku::MELEE_WARD_AURA, position_x, position_y + 100.0,
                                 static_cast<unsigned char>(facing), 1,
-                                reinterpret_cast<const unsigned *>(
-                                    reinterpret_cast<const unsigned *>(p432)),
+                                p432,
                                 3);
                         } else {
                             spawn_unparented_related_object(
                                 Iku::MELEE_WARD_AURA, position_x, position_y + 100.0,
                                 static_cast<unsigned char>(-facing), 1,
-                                reinterpret_cast<const unsigned *>(
-                                    reinterpret_cast<const unsigned *>(p432)),
+                                p432,
                                 3);
                         }
                     }
@@ -1865,20 +1855,17 @@ void IkuObject::update_action()
                     PACKET(p516, 0, 0, 6);
                     spawn_parented_related_object(859, position_x, position_y,
                                                   static_cast<unsigned char>(facing), 1,
-                                                  reinterpret_cast<const unsigned *>(
-                                                      reinterpret_cast<const unsigned *>(p516)),
+                                                  p516,
                                                   3);
                     p516[2] = 5;
                     spawn_parented_related_object(859, position_x, position_y,
                                                   static_cast<unsigned char>(facing), 1,
-                                                  reinterpret_cast<const unsigned *>(
-                                                      reinterpret_cast<const unsigned *>(p516)),
+                                                  p516,
                                                   3);
                     p516[2] = 9;
                     spawn_parented_related_object(859, position_x, position_y,
                                                   static_cast<unsigned char>(facing), -1,
-                                                  reinterpret_cast<const unsigned *>(
-                                                      reinterpret_cast<const unsigned *>(p516)),
+                                                  p516,
                                                   3);
                     return;
                 }
@@ -2237,8 +2224,7 @@ void IkuObject::update_action()
                         PACKET(p156, 0, 0, 1);
                         spawn_parented_related_object(900, position_x, position_y,
                                                       static_cast<unsigned char>(facing), 1,
-                                                      reinterpret_cast<const unsigned *>(
-                                                          reinterpret_cast<const unsigned *>(p156)),
+                                                      p156,
                                                       3);
                     }
                     position_x =
@@ -2475,7 +2461,7 @@ void IkuObject::update_action()
                         static_cast<unsigned char>(
                             1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) > 50)),
                         1,
-                        reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p84)),
+                        p84,
                         3);
                 }
             }
@@ -2511,7 +2497,7 @@ void IkuObject::update_action()
                         static_cast<unsigned char>(
                             1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) > 50)),
                         1,
-                        reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p60)),
+                        p60,
                         3);
                 }
             }
@@ -2547,7 +2533,7 @@ void IkuObject::update_action()
                         static_cast<unsigned char>(
                             1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) > 50)),
                         1,
-                        reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p36)),
+                        p36,
                         3);
                 }
             }
@@ -2606,17 +2592,17 @@ void IkuObject::update_action()
                 PACKET(p580, 0, 0, 5);
                 spawn_unparented_related_object(
                     910, position_x, 0, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p580)),
+                    p580,
                     3);
                 p580[2] = 1;
                 spawn_unparented_related_object(
                     910, position_x, 0, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p580)),
+                    p580,
                     3);
                 p580[2] = 2;
                 spawn_unparented_related_object(
                     910, position_x, 0, static_cast<unsigned char>(facing), -1,
-                    reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned *>(p580)),
+                    p580,
                     3);
                 for (int angle = 0; angle < 360; angle += 45) {
                     PACKET(p580, angle+22.5+work_float_0, 30, 3);

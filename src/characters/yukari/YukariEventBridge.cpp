@@ -63,7 +63,7 @@ unsigned char Yukari::handle_character_event(int event_code)
         float copied_words[3] = {0.0f, 0.0f, 0.0f};
         spawn_owned_object_via_manager(
             RECOVERY_EFFECT, position_x, position_y, 1, 1,
-            reinterpret_cast<const unsigned *>(copied_words), 3);
+            copied_words, 3);
         return false;
     }
     case 9:

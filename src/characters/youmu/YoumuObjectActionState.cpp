@@ -14,10 +14,10 @@ namespace th105 {
 #define RETIRE() do { retire(); return; } while(0)
 #define SPAWN(a, l, c)                                                                             \
     spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
-                                    l, reinterpret_cast<const unsigned *>(payload), c)
+                                    l, payload, c)
 #define SPAWN_AT(a, x, y, l, c)                                                     \
     spawn_unparented_related_object(a, x, y, static_cast<unsigned char>(facing), l, \
-                                    reinterpret_cast<const unsigned *>(payload), c)
+                                    payload, c)
 #define OUTSIDE(xhi,xlo,yhi,ylo) (position_x>xhi || position_x<xlo || position_y>yhi || position_y<ylo)
 #define random_float(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
 extern int g_battle_difficulty;
@@ -69,7 +69,7 @@ extern int g_battle_difficulty;
                 fragments[2] = 1;                                                                  \
                 spawn_unparented_related_object(901, position_x, position_y,                       \
                                                 static_cast<unsigned char>(facing), 1,             \
-                                                reinterpret_cast<const unsigned *>(fragments), 3); \
+                                                fragments, 3); \
             }                                                                                      \
             payload[1] = 0.5f;                                                                     \
             payload[2] = final_kind;                                                               \
@@ -83,7 +83,7 @@ extern int g_battle_difficulty;
                     fragments[2] = 7;                                                              \
                     spawn_unparented_related_object(                                               \
                         901, position_x, position_y, static_cast<unsigned char>(facing), 1,        \
-                        reinterpret_cast<const unsigned *>(fragments), 3);                         \
+                        fragments, 3);                         \
                 }                                                                                  \
             }                                                                                      \
             owner_character->dispatch_character_wave_handle(4);                                    \

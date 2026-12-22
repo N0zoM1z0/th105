@@ -513,7 +513,7 @@ void Suika::finalize_action()
             payload[1] = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(12))) + 16.0);
             payload[2] = 0;
             spawn_owned_object_via_manager(999, position_x, static_cast<float>(position_y + 100.0),
-                                           facing, 1, reinterpret_cast<const unsigned *>(payload),
+                                           facing, 1, payload,
                                            3);
         }
         return;

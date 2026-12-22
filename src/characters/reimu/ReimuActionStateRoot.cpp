@@ -1621,7 +1621,7 @@ reimu_action_300_320_event_gate:
                 spawn_owned_object_via_manager(848,
                     static_cast<float>(static_cast<float>(facing * 130) + position_x),
                     static_cast<float>(position_y + 80.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
             }
         }
         if (sequence_index == 1 && frame_timer == 0) {
@@ -1633,7 +1633,7 @@ reimu_action_300_320_event_gate:
                 spawn_owned_object_via_manager(848,
                     static_cast<float>(static_cast<float>(facing * 130) + position_x),
                     static_cast<float>(position_y + 80.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
             }
         }
         return;
@@ -1771,7 +1771,7 @@ reimu_action_300_320_event_gate:
             spawn_owned_object_via_manager(848,
                 static_cast<float>(static_cast<float>(facing * 150) + position_x),
                 static_cast<float>(position_y + 65.0),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
         }
         if (306 == 307 && frame_timer == 0 && frame_index == 2) {
             dispatch_indexed_event_member(29);
@@ -1784,7 +1784,7 @@ reimu_action_300_320_event_gate:
                 dispatch_indexed_event_member(29);
                 const float parameters[3] = {0.0f, 0.0f, 5.0f};
                 spawn_owned_object_via_manager(848, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
             }
             if (sequence_index == 1 && sequence_time > 10)
                 next_sequence_block();
@@ -1820,7 +1820,7 @@ reimu_action_300_320_event_gate:
             spawn_owned_object_via_manager(848,
                 static_cast<float>(static_cast<float>(facing * 150) + position_x),
                 static_cast<float>(position_y + 65.0),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
         }
         if (307 == 307 && frame_timer == 0 && frame_index == 2) {
             dispatch_indexed_event_member(29);
@@ -1833,7 +1833,7 @@ reimu_action_300_320_event_gate:
                 dispatch_indexed_event_member(29);
                 const float parameters[3] = {0.0f, 0.0f, 5.0f};
                 spawn_owned_object_via_manager(848, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
             }
             if (sequence_index == 1 && sequence_time > 10)
                 next_sequence_block();
@@ -1869,7 +1869,7 @@ reimu_action_300_320_event_gate:
             spawn_owned_object_via_manager(848,
                 static_cast<float>(static_cast<float>(facing * 150) + position_x),
                 static_cast<float>(position_y + 65.0),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
         }
         if (308 == 307 && frame_timer == 0 && frame_index == 2) {
             dispatch_indexed_event_member(29);
@@ -1882,7 +1882,7 @@ reimu_action_300_320_event_gate:
                 dispatch_indexed_event_member(29);
                 const float parameters[3] = {0.0f, 0.0f, 5.0f};
                 spawn_owned_object_via_manager(848, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
             }
             if (sequence_index == 1 && sequence_time > 10)
                 next_sequence_block();
@@ -1918,7 +1918,7 @@ reimu_action_300_320_event_gate:
             spawn_owned_object_via_manager(848,
                 static_cast<float>(static_cast<float>(facing * 150) + position_x),
                 static_cast<float>(position_y + 65.0),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
         }
         if (309 == 307 && frame_timer == 0 && frame_index == 2) {
             dispatch_indexed_event_member(29);
@@ -1931,7 +1931,7 @@ reimu_action_300_320_event_gate:
                 dispatch_indexed_event_member(29);
                 const float parameters[3] = {0.0f, 0.0f, 5.0f};
                 spawn_owned_object_via_manager(848, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
             }
             if (sequence_index == 1 && sequence_time > 10)
                 next_sequence_block();
@@ -2068,7 +2068,7 @@ reimu_action_320_advance:
                     spawn_owned_object_via_manager(800,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     dispatch_character_wave_handle(0);
                     work_short_1 = static_cast<short>(work_short_1 + 1);
                 }
@@ -2097,7 +2097,7 @@ reimu_action_320_advance:
                         spawn_owned_object_via_manager(800,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     } while (++count < 2); }
                     dispatch_character_wave_handle(0);
                     work_short_1 = static_cast<short>(work_short_1 + 1);
@@ -2209,7 +2209,7 @@ reimu_action_320_advance:
                     spawn_owned_object_via_manager(800,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     dispatch_character_wave_handle(0);
                     work_short_1 = static_cast<short>(work_short_1 + 1);
                 }
@@ -2238,7 +2238,7 @@ reimu_action_320_advance:
                         spawn_owned_object_via_manager(800,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     } while (++count < 2); }
                     dispatch_character_wave_handle(0);
                     work_short_1 = static_cast<short>(work_short_1 + 1);
@@ -2330,11 +2330,11 @@ reimu_action_320_advance:
             float parameters[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(807,
                 static_cast<float>(static_cast<float>(facing * 94) + position_x),
-                position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                position_y, static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[2] = 1.0f;
             spawn_owned_object_via_manager(807,
                 static_cast<float>(static_cast<float>(facing * 94) + position_x),
-                position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                position_y, static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(1);
             consume_spirit(200, 45);
         }
@@ -2382,7 +2382,7 @@ reimu_action_320_advance:
                     spawn_owned_object_via_manager(800,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     dispatch_character_wave_handle(0);
                     work_short_1 = static_cast<short>(work_short_1 + 1);
                 }
@@ -2411,7 +2411,7 @@ reimu_action_320_advance:
                         spawn_owned_object_via_manager(800,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     } while (++count < 2); }
                     dispatch_character_wave_handle(0);
                     work_short_1 = static_cast<short>(work_short_1 + 1);
@@ -2523,7 +2523,7 @@ reimu_action_320_advance:
                     spawn_owned_object_via_manager(800,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     dispatch_character_wave_handle(0);
                     work_short_1 = static_cast<short>(work_short_1 + 1);
                 }
@@ -2552,7 +2552,7 @@ reimu_action_320_advance:
                         spawn_owned_object_via_manager(800,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     } while (++count < 2); }
                     dispatch_character_wave_handle(0);
                     work_short_1 = static_cast<short>(work_short_1 + 1);
@@ -2732,7 +2732,7 @@ reimu_action410_frame3_done:
                 spawn_owned_object_via_manager(801,
                     static_cast<float>(static_cast<float>(facing * (aerial ? 62 : 48)) + position_x),
                     static_cast<float>(position_y + (aerial ? 108.0 : 100.0)),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 4);
+                    static_cast<unsigned char>(facing), 1, parameters, 4);
         }
 reimu_action410_after_frame_gates:
         if (sequence_index == 1 && sequence_time >= 25) {
@@ -2761,7 +2761,7 @@ reimu_action410_after_frame_gates:
             spawn_owned_object_via_manager(801,
                 static_cast<float>(static_cast<float>(facing * (aerial ? 62 : 48)) + position_x),
                 static_cast<float>(position_y + (aerial ? 108.0 : 100.0)),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 4);
+                static_cast<unsigned char>(facing), 1, parameters, 4);
         }
         return;
     }
@@ -2783,10 +2783,10 @@ reimu_action410_after_frame_gates:
             dispatch_character_wave_handle(3);
             float parameters[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(808, position_x, position_y,
-                static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), -1, parameters, 3);
             parameters[2] = 1.0f;
             spawn_owned_object_via_manager(808, position_x, position_y,
-                static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), -1, parameters, 3);
         }
         if (sequence_index == 1 && sequence_time > 20)
             next_sequence_block();
@@ -2853,7 +2853,7 @@ reimu_action414_set_action9_exit:
                 spawn_owned_object_via_manager(801,
                     static_cast<float>(static_cast<float>(facing * (aerial ? 62 : 48)) + position_x),
                     static_cast<float>(position_y + (aerial ? 108.0 : 100.0)),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), frame_threshold);
+                    static_cast<unsigned char>(facing), 1, parameters, frame_threshold);
             }
         }
         if (sequence_index == 1 && sequence_time >= 25) {
@@ -2882,7 +2882,7 @@ reimu_action414_set_action9_exit:
             spawn_owned_object_via_manager(801,
                 static_cast<float>(static_cast<float>(facing * (aerial ? 62 : 48)) + position_x),
                 static_cast<float>(position_y + (aerial ? 108.0 : 100.0)),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), frame_threshold);
+                static_cast<unsigned char>(facing), 1, parameters, frame_threshold);
         }
         return;
     }
@@ -2934,7 +2934,7 @@ reimu_action416_frame_threshold_check:
             spawn_owned_object_via_manager(801,
                 static_cast<float>(static_cast<float>(facing * 55) + position_x),
                 static_cast<float>(position_y + 80.0),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), frame_threshold);
+                static_cast<unsigned char>(facing), 1, parameters, frame_threshold);
         }
 reimu_action416_after_frame_threshold:
         if (sequence_index == 1 && sequence_time >= 25) {
@@ -2954,7 +2954,7 @@ reimu_action416_after_frame_threshold:
             spawn_owned_object_via_manager(801,
                 static_cast<float>(static_cast<float>(facing * 55) + position_x),
                 static_cast<float>(position_y + 80.0),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), frame_threshold);
+                static_cast<unsigned char>(facing), 1, parameters, frame_threshold);
         }
         return;
 reimu_action416_gravity_frame_threshold:
@@ -3035,84 +3035,84 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {45.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -45.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {60.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -60.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             } else if (!alternate) {
                 if (work_short_3 == 0) {
@@ -3120,14 +3120,14 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     for (int angle = 20; angle < 60; angle += 20) {
@@ -3135,14 +3135,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -60; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
                 if (work_short_3 == 2) {
@@ -3151,14 +3151,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -80; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
             } else {
@@ -3167,66 +3167,66 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 23.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {15.0f, 25.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {20.0f, 26.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 29.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f; parameters[1] = 26.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             }
         }
@@ -3299,84 +3299,84 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {45.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -45.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {60.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -60.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             } else if (!alternate) {
                 if (work_short_3 == 0) {
@@ -3384,14 +3384,14 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     for (int angle = 20; angle < 60; angle += 20) {
@@ -3399,14 +3399,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -60; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
                 if (work_short_3 == 2) {
@@ -3415,14 +3415,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -80; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
             } else {
@@ -3431,66 +3431,66 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 23.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {15.0f, 25.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {20.0f, 26.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 29.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f; parameters[1] = 26.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             }
         }
@@ -3563,84 +3563,84 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {45.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -45.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {60.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -60.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             } else if (!alternate) {
                 if (work_short_3 == 0) {
@@ -3648,14 +3648,14 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     for (int angle = 20; angle < 60; angle += 20) {
@@ -3663,14 +3663,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -60; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
                 if (work_short_3 == 2) {
@@ -3679,14 +3679,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -80; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
             } else {
@@ -3695,66 +3695,66 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 23.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {15.0f, 25.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {20.0f, 26.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 29.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f; parameters[1] = 26.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             }
         }
@@ -3827,84 +3827,84 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {45.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -45.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {60.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -60.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             } else if (!alternate) {
                 if (work_short_3 == 0) {
@@ -3912,14 +3912,14 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     for (int angle = 20; angle < 60; angle += 20) {
@@ -3927,14 +3927,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -60; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
                 if (work_short_3 == 2) {
@@ -3943,14 +3943,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -80; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
             } else {
@@ -3959,66 +3959,66 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 23.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {15.0f, 25.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {20.0f, 26.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 29.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f; parameters[1] = 26.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             }
         }
@@ -4091,84 +4091,84 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {45.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -45.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {60.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -60.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             } else if (!alternate) {
                 if (work_short_3 == 0) {
@@ -4176,14 +4176,14 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     for (int angle = 20; angle < 60; angle += 20) {
@@ -4191,14 +4191,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -60; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
                 if (work_short_3 == 2) {
@@ -4207,14 +4207,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -80; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
             } else {
@@ -4223,66 +4223,66 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 23.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {15.0f, 25.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {20.0f, 26.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 29.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f; parameters[1] = 26.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             }
         }
@@ -4355,84 +4355,84 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {45.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -45.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {60.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -60.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             } else if (!alternate) {
                 if (work_short_3 == 0) {
@@ -4440,14 +4440,14 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     for (int angle = 20; angle < 60; angle += 20) {
@@ -4455,14 +4455,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -60; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
                 if (work_short_3 == 2) {
@@ -4471,14 +4471,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -80; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
             } else {
@@ -4487,66 +4487,66 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 23.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {15.0f, 25.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {20.0f, 26.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 29.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f; parameters[1] = 26.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             }
         }
@@ -4621,84 +4621,84 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {45.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -45.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {60.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -60.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             } else if (!alternate) {
                 if (work_short_3 == 0) {
@@ -4706,14 +4706,14 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     for (int angle = 20; angle < 60; angle += 20) {
@@ -4721,14 +4721,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -60; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
                 if (work_short_3 == 2) {
@@ -4737,14 +4737,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -80; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
             } else {
@@ -4753,66 +4753,66 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 23.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {15.0f, 25.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {20.0f, 26.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 29.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f; parameters[1] = 26.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             }
         }
@@ -4887,84 +4887,84 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {45.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -45.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {60.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -60.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             } else if (!alternate) {
                 if (work_short_3 == 0) {
@@ -4972,14 +4972,14 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     for (int angle = 20; angle < 60; angle += 20) {
@@ -4987,14 +4987,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -60; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
                 if (work_short_3 == 2) {
@@ -5003,14 +5003,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -80; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
             } else {
@@ -5019,66 +5019,66 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 23.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {15.0f, 25.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {20.0f, 26.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 29.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f; parameters[1] = 26.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             }
         }
@@ -5151,84 +5151,84 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {45.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -45.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {60.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -60.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             } else if (!alternate) {
                 if (work_short_3 == 0) {
@@ -5236,14 +5236,14 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     for (int angle = 20; angle < 60; angle += 20) {
@@ -5251,14 +5251,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -60; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
                 if (work_short_3 == 2) {
@@ -5267,14 +5267,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -80; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
             } else {
@@ -5283,66 +5283,66 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 23.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {15.0f, 25.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {20.0f, 26.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 29.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f; parameters[1] = 26.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             }
         }
@@ -5415,84 +5415,84 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {45.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -45.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {60.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -60.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             } else if (!alternate) {
                 if (work_short_3 == 0) {
@@ -5500,14 +5500,14 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     for (int angle = 20; angle < 60; angle += 20) {
@@ -5515,14 +5515,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -60; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
                 if (work_short_3 == 2) {
@@ -5531,14 +5531,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -80; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
             } else {
@@ -5547,66 +5547,66 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 23.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {15.0f, 25.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {20.0f, 26.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 29.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f; parameters[1] = 26.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             }
         }
@@ -5681,84 +5681,84 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {45.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -45.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {60.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -60.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             } else if (!alternate) {
                 if (work_short_3 == 0) {
@@ -5766,14 +5766,14 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     for (int angle = 20; angle < 60; angle += 20) {
@@ -5781,14 +5781,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -60; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
                 if (work_short_3 == 2) {
@@ -5797,14 +5797,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -80; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
             } else {
@@ -5813,66 +5813,66 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 23.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {15.0f, 25.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {20.0f, 26.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 29.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f; parameters[1] = 26.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             }
         }
@@ -5947,84 +5947,84 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {45.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -45.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {60.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -60.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(812,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             } else if (!alternate) {
                 if (work_short_3 == 0) {
@@ -6032,14 +6032,14 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(810,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     for (int angle = 20; angle < 60; angle += 20) {
@@ -6047,14 +6047,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -60; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
                 if (work_short_3 == 2) {
@@ -6063,14 +6063,14 @@ reimu_action416_gravity:
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -80; angle -= 20) {
                         float parameters[3] = {static_cast<float>(angle), 15.0f, 0.0f};
                         spawn_owned_object_via_manager(810,
                             static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                             static_cast<float>(position_y + y_offset),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                 }
             } else {
@@ -6079,66 +6079,66 @@ reimu_action416_gravity:
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 23.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 1) {
                     float parameters[3] = {15.0f, 25.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -5.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -15.0f; parameters[1] = 25.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (work_short_3 == 2) {
                     float parameters[3] = {20.0f, 26.0f, 0.0f};
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = 0.0f; parameters[1] = 29.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -10.0f; parameters[1] = 27.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                     parameters[0] = -20.0f; parameters[1] = 26.0f; parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(811,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             }
         }
@@ -6199,7 +6199,7 @@ reimu_action416_gravity:
             spawn_owned_object_via_manager(815,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(135.0f, fast ? 330.0f : 135.0f);
             float shot_speed = static_cast<float>(sqrt_float_value(fast ? 128500.0f : 37825.0f) / 15.0);
             parameters[1] = shot_speed;
@@ -6207,26 +6207,26 @@ reimu_action416_gravity:
             spawn_owned_object_via_manager(815,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(-135.0f, fast ? 330.0f : 135.0f);
             parameters[1] = shot_speed;
             spawn_owned_object_via_manager(815,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(-115.0f, fast ? 420.0f : 225.0f);
             shot_speed = static_cast<float>(sqrt_float_value(fast ? 190800.0f : 65025.0f) / 15.0);
             parameters[1] = shot_speed;
             spawn_owned_object_via_manager(815,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(115.0f, fast ? 420.0f : 225.0f);
             parameters[1] = shot_speed;
             spawn_owned_object_via_manager(815,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(21);
         }
         if (advance_frame_and_dispatch())
@@ -6268,7 +6268,7 @@ reimu_action416_gravity:
             spawn_owned_object_via_manager(815,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(135.0f, fast ? 330.0f : 135.0f);
             float shot_speed = static_cast<float>(sqrt_float_value(fast ? 128500.0f : 37825.0f) / 15.0);
             parameters[1] = shot_speed;
@@ -6276,26 +6276,26 @@ reimu_action416_gravity:
             spawn_owned_object_via_manager(815,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(-135.0f, fast ? 330.0f : 135.0f);
             parameters[1] = shot_speed;
             spawn_owned_object_via_manager(815,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(-115.0f, fast ? 420.0f : 225.0f);
             shot_speed = static_cast<float>(sqrt_float_value(fast ? 190800.0f : 65025.0f) / 15.0);
             parameters[1] = shot_speed;
             spawn_owned_object_via_manager(815,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(115.0f, fast ? 420.0f : 225.0f);
             parameters[1] = shot_speed;
             spawn_owned_object_via_manager(815,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(21);
         }
         if (advance_frame_and_dispatch())
@@ -6337,7 +6337,7 @@ reimu_action416_gravity:
             spawn_owned_object_via_manager(815,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(135.0f, fast ? 330.0f : 135.0f);
             float shot_speed = static_cast<float>(sqrt_float_value(fast ? 128500.0f : 37825.0f) / 15.0);
             parameters[1] = shot_speed;
@@ -6345,26 +6345,26 @@ reimu_action416_gravity:
             spawn_owned_object_via_manager(815,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(-135.0f, fast ? 330.0f : 135.0f);
             parameters[1] = shot_speed;
             spawn_owned_object_via_manager(815,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(-115.0f, fast ? 420.0f : 225.0f);
             shot_speed = static_cast<float>(sqrt_float_value(fast ? 190800.0f : 65025.0f) / 15.0);
             parameters[1] = shot_speed;
             spawn_owned_object_via_manager(815,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(115.0f, fast ? 420.0f : 225.0f);
             parameters[1] = shot_speed;
             spawn_owned_object_via_manager(815,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(21);
         }
         if (advance_frame_and_dispatch())
@@ -6406,7 +6406,7 @@ reimu_action416_gravity:
             spawn_owned_object_via_manager(815,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(135.0f, fast ? 330.0f : 135.0f);
             float shot_speed = static_cast<float>(sqrt_float_value(fast ? 128500.0f : 37825.0f) / 15.0);
             parameters[1] = shot_speed;
@@ -6414,26 +6414,26 @@ reimu_action416_gravity:
             spawn_owned_object_via_manager(815,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(-135.0f, fast ? 330.0f : 135.0f);
             parameters[1] = shot_speed;
             spawn_owned_object_via_manager(815,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(-115.0f, fast ? 420.0f : 225.0f);
             shot_speed = static_cast<float>(sqrt_float_value(fast ? 190800.0f : 65025.0f) / 15.0);
             parameters[1] = shot_speed;
             spawn_owned_object_via_manager(815,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             parameters[0] = atan2_degrees(115.0f, fast ? 420.0f : 225.0f);
             parameters[1] = shot_speed;
             spawn_owned_object_via_manager(815,
                 static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                 static_cast<float>(position_y + y_offset),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(21);
         }
         if (advance_frame_and_dispatch())
@@ -6469,11 +6469,11 @@ reimu_action416_gravity:
                 spawn_owned_object_via_manager(816,
                     static_cast<float>(attack_state.opponent->position_x - static_cast<float>(facing * 50)),
                     static_cast<float>(attack_state.opponent->position_y + 125.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
                 spawn_owned_object_via_manager(816,
                     static_cast<float>(static_cast<float>(facing * 50) + attack_state.opponent->position_x),
                     static_cast<float>(attack_state.opponent->position_y + 125.0),
-                    static_cast<unsigned char>(-facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(-facing), 1, parameters, 3);
             }
             if (525 == 526 || skill_levels[5] >= 4) {
                 parameters[0] = 90.0f;
@@ -6481,11 +6481,11 @@ reimu_action416_gravity:
                 parameters[2] = 4.0f;
                 spawn_owned_object_via_manager(816, attack_state.opponent->position_x,
                     static_cast<float>(attack_state.opponent->position_y + 50.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
                 parameters[0] = -90.0f;
                 spawn_owned_object_via_manager(816, attack_state.opponent->position_x,
                     static_cast<float>(attack_state.opponent->position_y + 150.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
             }
             if (525 == 526 && skill_levels[5] >= 4) {
                 parameters[0] = 0.0f;
@@ -6494,11 +6494,11 @@ reimu_action416_gravity:
                 spawn_owned_object_via_manager(816,
                     static_cast<float>(attack_state.opponent->position_x - static_cast<float>(facing * 50)),
                     static_cast<float>(attack_state.opponent->position_y + 125.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
                 spawn_owned_object_via_manager(816,
                     static_cast<float>(static_cast<float>(facing * 50) + attack_state.opponent->position_x),
                     static_cast<float>(attack_state.opponent->position_y + 125.0),
-                    static_cast<unsigned char>(-facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(-facing), 1, parameters, 3);
             }
             dispatch_character_wave_handle(5);
         }
@@ -6525,11 +6525,11 @@ reimu_action416_gravity:
                 spawn_owned_object_via_manager(816,
                     static_cast<float>(attack_state.opponent->position_x - static_cast<float>(facing * 50)),
                     static_cast<float>(attack_state.opponent->position_y + 125.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
                 spawn_owned_object_via_manager(816,
                     static_cast<float>(static_cast<float>(facing * 50) + attack_state.opponent->position_x),
                     static_cast<float>(attack_state.opponent->position_y + 125.0),
-                    static_cast<unsigned char>(-facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(-facing), 1, parameters, 3);
             }
             if (526 == 526 || skill_levels[5] >= 4) {
                 parameters[0] = 90.0f;
@@ -6537,11 +6537,11 @@ reimu_action416_gravity:
                 parameters[2] = 4.0f;
                 spawn_owned_object_via_manager(816, attack_state.opponent->position_x,
                     static_cast<float>(attack_state.opponent->position_y + 50.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
                 parameters[0] = -90.0f;
                 spawn_owned_object_via_manager(816, attack_state.opponent->position_x,
                     static_cast<float>(attack_state.opponent->position_y + 150.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
             }
             if (526 == 526 && skill_levels[5] >= 4) {
                 parameters[0] = 0.0f;
@@ -6550,11 +6550,11 @@ reimu_action416_gravity:
                 spawn_owned_object_via_manager(816,
                     static_cast<float>(attack_state.opponent->position_x - static_cast<float>(facing * 50)),
                     static_cast<float>(attack_state.opponent->position_y + 125.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
                 spawn_owned_object_via_manager(816,
                     static_cast<float>(static_cast<float>(facing * 50) + attack_state.opponent->position_x),
                     static_cast<float>(attack_state.opponent->position_y + 125.0),
-                    static_cast<unsigned char>(-facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(-facing), 1, parameters, 3);
             }
             dispatch_character_wave_handle(5);
         }
@@ -6578,7 +6578,7 @@ reimu_action416_gravity:
             spawn_owned_object_via_manager(817,
                 static_cast<float>(static_cast<float>(facing * (530 == 530 ? 10 : 50)) + position_x),
                 static_cast<float>(position_y - 10.0),
-                static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), -1, parameters, 3);
             dispatch_character_wave_handle(15);
         }
         return;
@@ -6603,7 +6603,7 @@ reimu_action416_gravity:
             spawn_owned_object_via_manager(817,
                 static_cast<float>(static_cast<float>(facing * (531 == 530 ? 10 : 50)) + position_x),
                 static_cast<float>(position_y - 10.0),
-                static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), -1, parameters, 3);
             dispatch_character_wave_handle(15);
         }
         return;
@@ -6755,7 +6755,7 @@ reimu_action416_gravity:
                 dispatch_character_wave_handle(6);
                 const float parameters[3] = {0.0f, 0.0f, 3.0f};
                 spawn_owned_object_via_manager(821, position_x, static_cast<float>(position_y + 100.0),
-                    static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), -1, parameters, 3);
             }
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 3) {
@@ -6772,7 +6772,7 @@ reimu_action416_gravity:
                                 * static_cast<float>(facing * 50) + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                 * 50.0 + position_y + 100.0),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     parameters[0] = static_cast<float>(540 == 546 ? 40.0 - i * 9.0 : i * 9.0 + 30.0);
                     parameters[1] = 25.0f;
@@ -6782,13 +6782,13 @@ reimu_action416_gravity:
                             * static_cast<float>(facing * 50) + position_x),
                         static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                             * 50.0 + position_y + 100.0),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 parameters[2] = 4.0f;
                 spawn_owned_object_via_manager(821, position_x, static_cast<float>(position_y + 100.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
             }
             if (sequence_time == 0 && frame_timer == 0
@@ -6948,7 +6948,7 @@ reimu_action416_gravity:
                 dispatch_character_wave_handle(6);
                 const float parameters[3] = {0.0f, 0.0f, 3.0f};
                 spawn_owned_object_via_manager(821, position_x, static_cast<float>(position_y + 100.0),
-                    static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), -1, parameters, 3);
             }
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 3) {
@@ -6965,7 +6965,7 @@ reimu_action416_gravity:
                                 * static_cast<float>(facing * 50) + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                 * 50.0 + position_y + 100.0),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     parameters[0] = static_cast<float>(541 == 546 ? 40.0 - i * 9.0 : i * 9.0 + 30.0);
                     parameters[1] = 25.0f;
@@ -6975,13 +6975,13 @@ reimu_action416_gravity:
                             * static_cast<float>(facing * 50) + position_x),
                         static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                             * 50.0 + position_y + 100.0),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 parameters[2] = 4.0f;
                 spawn_owned_object_via_manager(821, position_x, static_cast<float>(position_y + 100.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
             }
             if (sequence_time == 0 && frame_timer == 0
@@ -7141,7 +7141,7 @@ reimu_action416_gravity:
                 dispatch_character_wave_handle(6);
                 const float parameters[3] = {0.0f, 0.0f, 3.0f};
                 spawn_owned_object_via_manager(821, position_x, static_cast<float>(position_y + 100.0),
-                    static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), -1, parameters, 3);
             }
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 3) {
@@ -7158,7 +7158,7 @@ reimu_action416_gravity:
                                 * static_cast<float>(facing * 50) + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                 * 50.0 + position_y + 100.0),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     parameters[0] = static_cast<float>(545 == 546 ? 40.0 - i * 9.0 : i * 9.0 + 30.0);
                     parameters[1] = 25.0f;
@@ -7168,13 +7168,13 @@ reimu_action416_gravity:
                             * static_cast<float>(facing * 50) + position_x),
                         static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                             * 50.0 + position_y + 100.0),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 parameters[2] = 4.0f;
                 spawn_owned_object_via_manager(821, position_x, static_cast<float>(position_y + 100.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
             }
             if (sequence_time == 0 && frame_timer == 0
@@ -7334,7 +7334,7 @@ reimu_action416_gravity:
                 dispatch_character_wave_handle(6);
                 const float parameters[3] = {0.0f, 0.0f, 3.0f};
                 spawn_owned_object_via_manager(821, position_x, static_cast<float>(position_y + 100.0),
-                    static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), -1, parameters, 3);
             }
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 3) {
@@ -7351,7 +7351,7 @@ reimu_action416_gravity:
                                 * static_cast<float>(facing * 50) + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                 * 50.0 + position_y + 100.0),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     parameters[0] = static_cast<float>(546 == 546 ? 40.0 - i * 9.0 : i * 9.0 + 30.0);
                     parameters[1] = 25.0f;
@@ -7361,13 +7361,13 @@ reimu_action416_gravity:
                             * static_cast<float>(facing * 50) + position_x),
                         static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                             * 50.0 + position_y + 100.0),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 parameters[2] = 4.0f;
                 spawn_owned_object_via_manager(821, position_x, static_cast<float>(position_y + 100.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
             }
             if (sequence_time == 0 && frame_timer == 0
@@ -7414,7 +7414,7 @@ reimu_action416_gravity:
                                 * static_cast<float>(frame_timer * 20) * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(parameters[0])
                                 * static_cast<float>(frame_timer * 20) + position_y + 100.0),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 4);
+                            static_cast<unsigned char>(facing), 1, parameters, 4);
                     }
                 }
                 if (frame_timer == 0) {
@@ -7430,7 +7430,7 @@ reimu_action416_gravity:
                                     * 250.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(90.0 - sector * 72.0))
                                     * 250.0 + position_y + 100.0),
-                                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 4);
+                                static_cast<unsigned char>(facing), 1, parameters, 4);
                         }
                     }
                 }
@@ -7489,7 +7489,7 @@ reimu_action416_gravity:
         if (frame_timer == 0 && frame_index == 3 && sequence_index == 0) {
             const float parameters[3] = {0.0f, 12.0f, 0.0f};
             spawn_owned_object_via_manager(825, position_x, position_y,
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(7);
         }
         if (sequence_time == 0 && frame_timer == 0
@@ -7521,7 +7521,7 @@ reimu_action416_gravity:
         if (frame_timer == 0 && frame_index == 3 && sequence_index == 0) {
             const float parameters[3] = {0.0f, 12.0f, 0.0f};
             spawn_owned_object_via_manager(825, position_x, position_y,
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(7);
         }
         if (sequence_time == 0 && frame_timer == 0
@@ -7607,7 +7607,7 @@ reimu_action416_gravity:
             spawn_owned_object_via_manager(825,
                 static_cast<float>(static_cast<float>(facing * 85) + position_x),
                 static_cast<float>(position_y + 117.0),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(10);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
@@ -7617,7 +7617,7 @@ reimu_action416_gravity:
             acceleration_y = 0.5f;
             const float parameters[3] = {0.0f, 12.0f, 0.0f};
             spawn_owned_object_via_manager(825, position_x, position_y,
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(7);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 7)
@@ -7698,7 +7698,7 @@ reimu_action416_gravity:
             spawn_owned_object_via_manager(825,
                 static_cast<float>(static_cast<float>(facing * 85) + position_x),
                 static_cast<float>(position_y + 117.0),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(10);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
@@ -7708,7 +7708,7 @@ reimu_action416_gravity:
             acceleration_y = 0.5f;
             const float parameters[3] = {0.0f, 12.0f, 0.0f};
             spawn_owned_object_via_manager(825, position_x, position_y,
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(7);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 7)
@@ -7740,14 +7740,14 @@ reimu_action416_gravity:
             spawn_owned_object_via_manager(600 == 600 ? 850 : 600 == 601 ? 853 : 854,
                 static_cast<float>(static_cast<float>(facing * 18) + position_x),
                 static_cast<float>(position_y + 120.0),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             if (600 == 601) {
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 spawn_owned_object_via_manager(860,
                     static_cast<float>(static_cast<float>(facing * 18) + position_x),
                     static_cast<float>(position_y + 120.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
             }
             work_short_0 = static_cast<short>(work_short_0 + 1);
         }
@@ -7793,14 +7793,14 @@ reimu_action416_gravity:
             spawn_owned_object_via_manager(601 == 600 ? 850 : 601 == 601 ? 853 : 854,
                 static_cast<float>(static_cast<float>(facing * 18) + position_x),
                 static_cast<float>(position_y + 120.0),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             if (601 == 601) {
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 spawn_owned_object_via_manager(860,
                     static_cast<float>(static_cast<float>(facing * 18) + position_x),
                     static_cast<float>(position_y + 120.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
             }
             work_short_0 = static_cast<short>(work_short_0 + 1);
         }
@@ -7846,14 +7846,14 @@ reimu_action416_gravity:
             spawn_owned_object_via_manager(602 == 600 ? 850 : 602 == 601 ? 853 : 854,
                 static_cast<float>(static_cast<float>(facing * 18) + position_x),
                 static_cast<float>(position_y + 120.0),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             if (602 == 601) {
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 spawn_owned_object_via_manager(860,
                     static_cast<float>(static_cast<float>(facing * 18) + position_x),
                     static_cast<float>(position_y + 120.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
             }
             work_short_0 = static_cast<short>(work_short_0 + 1);
         }
@@ -7899,13 +7899,13 @@ reimu_action416_gravity:
             if (604 == 605) {
                 spawn_owned_object_via_manager(855,
                     static_cast<float>(static_cast<float>(facing * 75) + position_x), position_y,
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 1);
+                    static_cast<unsigned char>(facing), 1, parameters, 1);
                 spawn_owned_object_via_manager(855,
                     static_cast<float>(position_x - static_cast<float>(facing * 75)), position_y,
-                    static_cast<unsigned char>(-facing), 1, reinterpret_cast<const unsigned *>(parameters), 1);
+                    static_cast<unsigned char>(-facing), 1, parameters, 1);
             } else {
                 spawn_owned_object_via_manager(604 == 604 ? 851 : 856, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 1);
+                    static_cast<unsigned char>(facing), 1, parameters, 1);
             }
             dispatch_character_wave_handle(9);
         }
@@ -7937,13 +7937,13 @@ reimu_action416_gravity:
             if (605 == 605) {
                 spawn_owned_object_via_manager(855,
                     static_cast<float>(static_cast<float>(facing * 75) + position_x), position_y,
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 1);
+                    static_cast<unsigned char>(facing), 1, parameters, 1);
                 spawn_owned_object_via_manager(855,
                     static_cast<float>(position_x - static_cast<float>(facing * 75)), position_y,
-                    static_cast<unsigned char>(-facing), 1, reinterpret_cast<const unsigned *>(parameters), 1);
+                    static_cast<unsigned char>(-facing), 1, parameters, 1);
             } else {
                 spawn_owned_object_via_manager(605 == 604 ? 851 : 856, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 1);
+                    static_cast<unsigned char>(facing), 1, parameters, 1);
             }
             dispatch_character_wave_handle(9);
         }
@@ -7975,13 +7975,13 @@ reimu_action416_gravity:
             if (606 == 605) {
                 spawn_owned_object_via_manager(855,
                     static_cast<float>(static_cast<float>(facing * 75) + position_x), position_y,
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 1);
+                    static_cast<unsigned char>(facing), 1, parameters, 1);
                 spawn_owned_object_via_manager(855,
                     static_cast<float>(position_x - static_cast<float>(facing * 75)), position_y,
-                    static_cast<unsigned char>(-facing), 1, reinterpret_cast<const unsigned *>(parameters), 1);
+                    static_cast<unsigned char>(-facing), 1, parameters, 1);
             } else {
                 spawn_owned_object_via_manager(606 == 604 ? 851 : 856, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 1);
+                    static_cast<unsigned char>(facing), 1, parameters, 1);
             }
             dispatch_character_wave_handle(9);
         }
@@ -8037,14 +8037,14 @@ reimu_action416_gravity:
                 spawn_owned_object_via_manager(858,
                     static_cast<float>(static_cast<float>(facing * 78) + position_x),
                     static_cast<float>(position_y + 120.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 parameters[2] = 2.0f;
                 spawn_owned_object_via_manager(858,
                     static_cast<float>(static_cast<float>(facing * 78) + position_x),
                     static_cast<float>(position_y + 120.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
                 dispatch_character_wave_handle(11);
                 work_short_1 = 6;
                 work_short_2 = static_cast<short>(work_short_2 + 1);
@@ -8066,7 +8066,7 @@ reimu_action416_gravity:
             spawn_owned_object_via_manager(852,
                 static_cast<float>(static_cast<float>(facing * 228) + position_x),
                 static_cast<float>(position_y + 93.0),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(12);
         }
         return;
@@ -8193,7 +8193,7 @@ reimu_action416_gravity:
             if (frame_timer == 0 && frame_index == 3) {
                 const float parameters[3] = {0.0f, 12.0f, 0.0f};
                 spawn_owned_object_via_manager(825, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
                 dispatch_character_wave_handle(7);
             }
         }
@@ -8212,13 +8212,13 @@ reimu_action416_gravity:
             frame_index = 3;
             const float parameters[3] = {0.0f, 12.0f, 0.0f};
             spawn_owned_object_via_manager(825, position_x, position_y,
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(7);
         }
         if (sequence_index == 4 && frame_timer == 0 && frame_index == 2) {
             const float parameters[3] = {0.0f, 12.0f, 0.0f};
             spawn_owned_object_via_manager(825, position_x, position_y,
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(7);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
@@ -8236,7 +8236,7 @@ reimu_action416_gravity:
                 spawn_owned_object_via_manager(825,
                     static_cast<float>(static_cast<float>(facing * 85) + position_x),
                     static_cast<float>(position_y + 117.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
                 dispatch_character_wave_handle(10);
             }
             if (frame_timer == 0 && frame_index == 6) {
@@ -8271,7 +8271,7 @@ reimu_action416_gravity:
                     parameters[0] = static_cast<float>(i * 45.0);
                     parameters[1] = 30.0f;
                     spawn_owned_object_via_manager(866, position_x, stage_surface_height_at_x(this),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 return;
             }
@@ -8326,7 +8326,7 @@ reimu_action416_gravity:
             const float parameters[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(866, position_x,
                 static_cast<float>(stage_surface_height_at_x(this) + 150.0),
-                static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), -1, parameters, 3);
             dispatch_indexed_sequence_window(0, 3, 60);
             advance_secondary_event_effect_cycle();
             request_time_stop(120);
@@ -8370,11 +8370,11 @@ reimu_finish_grounded:
                     if (lookup_orientation_sine_quantized_abs(parameters[0]) > 0.0f) {
                         spawn_owned_object_via_manager(SEVEN_ORB_OBJECT, position_x,
                             static_cast<float>(stage_surface_height_at_x(this) + 150.0),
-                            static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(parameters), 4);
+                            static_cast<unsigned char>(facing), -1, parameters, 4);
                     } else {
                         spawn_owned_object_via_manager(SEVEN_ORB_OBJECT, position_x,
                             static_cast<float>(stage_surface_height_at_x(this) + 150.0),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 4);
+                            static_cast<unsigned char>(facing), 1, parameters, 4);
                     }
                 }
                 orb_charge_ticks = 900;
@@ -8412,14 +8412,14 @@ reimu_finish_grounded:
             spawn_owned_object_via_manager(650 == 650 ? 850 : 853,
                 static_cast<float>(static_cast<float>(facing * 18) + position_x),
                 static_cast<float>(position_y + 120.0),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             if (650 == 651) {
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 spawn_owned_object_via_manager(860,
                     static_cast<float>(static_cast<float>(facing * 18) + position_x),
                     static_cast<float>(position_y + 120.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
             }
             work_short_0 = static_cast<short>(work_short_0 + 1);
         }
@@ -8472,14 +8472,14 @@ reimu_finish_grounded:
             spawn_owned_object_via_manager(651 == 650 ? 850 : 853,
                 static_cast<float>(static_cast<float>(facing * 18) + position_x),
                 static_cast<float>(position_y + 120.0),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                static_cast<unsigned char>(facing), 1, parameters, 3);
             if (651 == 651) {
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 spawn_owned_object_via_manager(860,
                     static_cast<float>(static_cast<float>(facing * 18) + position_x),
                     static_cast<float>(position_y + 120.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
             }
             work_short_0 = static_cast<short>(work_short_0 + 1);
         }
@@ -8552,14 +8552,14 @@ reimu_finish_grounded:
                 spawn_owned_object_via_manager(858,
                     static_cast<float>(static_cast<float>(facing * 78) + position_x),
                     static_cast<float>(position_y + 120.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 parameters[2] = 2.0f;
                 spawn_owned_object_via_manager(858,
                     static_cast<float>(static_cast<float>(facing * 78) + position_x),
                     static_cast<float>(position_y + 120.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
                 dispatch_character_wave_handle(11);
                 work_short_1 = 6;
                 work_short_2 = static_cast<short>(work_short_2 + 1);
@@ -8586,7 +8586,7 @@ reimu_finish_grounded:
                                 * 80.0 * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                 * 80.0 + (static_cast<double>(position_y) + 100.0)),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     for (float i = 0.0f; i < 4.0f; i += 1.0f) {
                         parameters[0] = static_cast<float>(i * 90.0 - work_float_0);
@@ -8597,20 +8597,20 @@ reimu_finish_grounded:
                                 * 80.0 * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                 * 80.0 + (static_cast<double>(position_y) + 100.0)),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     work_float_0 = static_cast<float>(work_float_0 + 4.0);
                 }
                 if (sequence_time % 8 == 0) {
                     const float parameters[3] = {0.0f, 0.0f, 4.0f};
                     spawn_owned_object_via_manager(SEVEN_ORB_OBJECT, position_x, static_cast<float>(position_y + 100.0),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
                 if (sequence_time % 10 == 0) {
                     const float parameters[3] = {
                         static_cast<float>(static_cast<unsigned int>(selector_random_roll(360))), 0.0f, 5.0f};
                     spawn_owned_object_via_manager(SEVEN_ORB_OBJECT, position_x, static_cast<float>(position_y + 100.0),
-                        static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        static_cast<unsigned char>(facing), 1, parameters, 3);
                 }
             }
         }
@@ -8721,7 +8721,7 @@ reimu_finish_grounded:
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                     * 100.0 + position_y + 100.0),
-                                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                                static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
                     case 2:
@@ -8737,7 +8737,7 @@ reimu_finish_grounded:
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                     * 100.0 + position_y + 100.0),
-                                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                                static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
                     case 1:
@@ -8753,7 +8753,7 @@ reimu_finish_grounded:
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                     * 100.0 + position_y + 100.0),
-                                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                                static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
                     case 0:
@@ -8769,7 +8769,7 @@ reimu_finish_grounded:
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                     * 100.0 + position_y + 100.0),
-                                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                                static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
                     default:
@@ -8797,7 +8797,7 @@ reimu_finish_grounded:
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                     * 100.0 + position_y + 100.0),
-                                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                                static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
                     case 2:
@@ -8820,7 +8820,7 @@ reimu_finish_grounded:
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                     * 100.0 + position_y + 100.0),
-                                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                                static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
                     case 1:
@@ -8843,7 +8843,7 @@ reimu_finish_grounded:
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                     * 100.0 + position_y + 100.0),
-                                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                                static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
                     case 0:
@@ -8866,7 +8866,7 @@ reimu_finish_grounded:
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                     * 100.0 + position_y + 100.0),
-                                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                                static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
                     default:
@@ -8927,7 +8927,7 @@ reimu_finish_grounded:
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                     * 100.0 + position_y + 100.0),
-                                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                                static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
                     case 2:
@@ -8943,7 +8943,7 @@ reimu_finish_grounded:
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                     * 100.0 + position_y + 100.0),
-                                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                                static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
                     case 1:
@@ -8959,7 +8959,7 @@ reimu_finish_grounded:
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                     * 100.0 + position_y + 100.0),
-                                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                                static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
                     case 0:
@@ -8975,7 +8975,7 @@ reimu_finish_grounded:
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                     * 100.0 + position_y + 100.0),
-                                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                                static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
                     default:
@@ -9003,7 +9003,7 @@ reimu_finish_grounded:
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                     * 100.0 + position_y + 100.0),
-                                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                                static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
                     case 2:
@@ -9026,7 +9026,7 @@ reimu_finish_grounded:
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                     * 100.0 + position_y + 100.0),
-                                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                                static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
                     case 1:
@@ -9049,7 +9049,7 @@ reimu_finish_grounded:
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                     * 100.0 + position_y + 100.0),
-                                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                                static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
                     case 0:
@@ -9072,7 +9072,7 @@ reimu_finish_grounded:
                                     * 100.0 * facing + position_x),
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                     * 100.0 + position_y + 100.0),
-                                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                                static_cast<unsigned char>(facing), 1, parameters, 3);
                         }
                         break;
                     default:
@@ -9150,7 +9150,7 @@ reimu_finish_grounded:
                         parameters[2] = 0.0f;
                         parameters[3] = 3.0f;
                         spawn_owned_object_via_manager(901, position_x, static_cast<float>(position_y + 100.0),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 4);
+                            static_cast<unsigned char>(facing), 1, parameters, 4);
                     }
                     break;
                 }
@@ -9162,7 +9162,7 @@ reimu_finish_grounded:
                         parameters[2] = 0.0f;
                         parameters[3] = 2.0f;
                         spawn_owned_object_via_manager(901, position_x, static_cast<float>(position_y + 100.0),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 4);
+                            static_cast<unsigned char>(facing), 1, parameters, 4);
                     }
                     break;
                 }
@@ -9174,7 +9174,7 @@ reimu_finish_grounded:
                         parameters[2] = 0.0f;
                         parameters[3] = 2.0f;
                         spawn_owned_object_via_manager(901, position_x, static_cast<float>(position_y + 100.0),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 4);
+                            static_cast<unsigned char>(facing), 1, parameters, 4);
                     }
                     break;
                 }
@@ -9186,7 +9186,7 @@ reimu_finish_grounded:
                         parameters[2] = 0.0f;
                         parameters[3] = 1.0f;
                         spawn_owned_object_via_manager(901, position_x, static_cast<float>(position_y + 100.0),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 4);
+                            static_cast<unsigned char>(facing), 1, parameters, 4);
                     }
                     break;
                 }
@@ -9210,27 +9210,27 @@ reimu_finish_grounded:
             if (730 == 730) {
                 float parameters[3] = {0.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN, position_x, static_cast<float>(position_y + 100.0),
-                    1, 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    1, 1, parameters, 3);
                 if (g_battle_difficulty == 2 || g_battle_difficulty == 3) {
                     parameters[0] = 0.0f;
                     parameters[1] = 0.0f;
                     parameters[2] = 1.0f;
                     spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN, position_x, static_cast<float>(position_y + 100.0),
-                        -1, 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        -1, 1, parameters, 3);
                 }
             } else {
                 float parameters[3] = {0.0f, 1.0f, 0.0f};
                 spawn_owned_object_via_manager(905, position_x, static_cast<float>(position_y + 100.0),
-                    1, 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    1, 1, parameters, 3);
                 parameters[0] = 0.0f; parameters[1] = -1.5f; parameters[2] = 0.0f;
                 spawn_owned_object_via_manager(906, position_x, static_cast<float>(position_y + 100.0),
-                    1, 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    1, 1, parameters, 3);
                 parameters[0] = 0.0f; parameters[1] = 2.0f; parameters[2] = 0.0f;
                 spawn_owned_object_via_manager(907, position_x, static_cast<float>(position_y + 100.0),
-                    1, 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    1, 1, parameters, 3);
                 parameters[0] = 0.0f; parameters[1] = -2.5f; parameters[2] = 0.0f;
                 spawn_owned_object_via_manager(908, position_x, static_cast<float>(position_y + 100.0),
-                    1, 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    1, 1, parameters, 3);
             }
         }
         if (sequence_index == 4 && sequence_time >= 60) {
@@ -9256,7 +9256,7 @@ reimu_finish_grounded:
                                 * 100.0 * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                 * 100.0 + position_y + 100.0),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     break;
                 case 1:
@@ -9269,7 +9269,7 @@ reimu_finish_grounded:
                                 * 100.0 * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                 * 100.0 + position_y + 100.0),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     break;
                 case 2:
@@ -9283,7 +9283,7 @@ reimu_finish_grounded:
                                 * 100.0 * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                 * 100.0 + position_y + 100.0),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     break;
                 case 3:
@@ -9298,7 +9298,7 @@ reimu_finish_grounded:
                                 * 100.0 * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                 * 100.0 + position_y + 100.0),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     break;
                 }
@@ -9362,7 +9362,7 @@ reimu_finish_grounded:
                 spawn_owned_object_via_manager(903,
                     static_cast<float>(static_cast<float>(facing * 18) + position_x),
                     static_cast<float>(position_y + 120.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    static_cast<unsigned char>(facing), 1, parameters, 3);
                 work_short_0 = static_cast<short>(work_short_0 + 1);
             }
             if (sequence_time > duration) {
@@ -9405,27 +9405,27 @@ reimu_finish_grounded:
             if (760 == 730) {
                 float parameters[3] = {0.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN, position_x, static_cast<float>(position_y + 100.0),
-                    1, 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    1, 1, parameters, 3);
                 if (g_battle_difficulty == 2 || g_battle_difficulty == 3) {
                     parameters[0] = 0.0f;
                     parameters[1] = 0.0f;
                     parameters[2] = 1.0f;
                     spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN, position_x, static_cast<float>(position_y + 100.0),
-                        -1, 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                        -1, 1, parameters, 3);
                 }
             } else {
                 float parameters[3] = {0.0f, 1.0f, 0.0f};
                 spawn_owned_object_via_manager(905, position_x, static_cast<float>(position_y + 100.0),
-                    1, 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    1, 1, parameters, 3);
                 parameters[0] = 0.0f; parameters[1] = -1.5f; parameters[2] = 0.0f;
                 spawn_owned_object_via_manager(906, position_x, static_cast<float>(position_y + 100.0),
-                    1, 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    1, 1, parameters, 3);
                 parameters[0] = 0.0f; parameters[1] = 2.0f; parameters[2] = 0.0f;
                 spawn_owned_object_via_manager(907, position_x, static_cast<float>(position_y + 100.0),
-                    1, 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    1, 1, parameters, 3);
                 parameters[0] = 0.0f; parameters[1] = -2.5f; parameters[2] = 0.0f;
                 spawn_owned_object_via_manager(908, position_x, static_cast<float>(position_y + 100.0),
-                    1, 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                    1, 1, parameters, 3);
             }
         }
         if (sequence_index == 4 && sequence_time >= 60) {
@@ -9451,7 +9451,7 @@ reimu_finish_grounded:
                                 * 100.0 * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                 * 100.0 + position_y + 100.0),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     break;
                 case 1:
@@ -9464,7 +9464,7 @@ reimu_finish_grounded:
                                 * 100.0 * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                 * 100.0 + position_y + 100.0),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     break;
                 case 2:
@@ -9478,7 +9478,7 @@ reimu_finish_grounded:
                                 * 100.0 * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                 * 100.0 + position_y + 100.0),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     break;
                 case 3:
@@ -9493,7 +9493,7 @@ reimu_finish_grounded:
                                 * 100.0 * facing + position_x),
                             static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0])
                                 * 100.0 + position_y + 100.0),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(parameters), 3);
+                            static_cast<unsigned char>(facing), 1, parameters, 3);
                     }
                     break;
                 }

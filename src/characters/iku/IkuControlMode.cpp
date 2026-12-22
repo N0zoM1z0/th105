@@ -118,7 +118,7 @@ void Iku::update_control_mode()
                 params[0]=static_cast<float>(n*(360.0/count)+phase);
                 params[1]=4.0f; params[2]=0.0f;
                 spawn_owned_object_via_manager(930,position_x,
-                    static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
+                    static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,params,3);
             }
             if (g_battle_difficulty==3) {
                 for (float n=0.0f;n<count;n+=1.0) {
@@ -127,7 +127,7 @@ void Iku::update_control_mode()
                     spawn_owned_object_via_manager(930, position_x,
                                                    static_cast<float>(position_y + 100.0),
                                                    static_cast<unsigned char>(facing), 1,
-                                                   reinterpret_cast<const unsigned *>(params), 3);
+                                                   params, 3);
                 }
             }
         }
@@ -138,7 +138,7 @@ void Iku::update_control_mode()
             storm_burst_next_shot = 1;
             storm_burst_tick = 0;
             spawn_owned_object_via_manager(930,position_x,
-                static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
+                static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,params,3);
         }
         if (storm_burst_next_shot>0) {
             float limit;
@@ -155,7 +155,7 @@ void Iku::update_control_mode()
                 spawn_owned_object_via_manager(930,
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-params[0])*params[1]*static_cast<float>(facing)+position_x),
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-params[0])*params[1]+position_y+100.0),
-                    static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(params),3);
+                    static_cast<unsigned char>(facing),1,params,3);
                 ++storm_burst_next_shot;
             }
             if (static_cast<float>(storm_burst_next_shot - 1) > limit)

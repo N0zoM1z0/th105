@@ -69,7 +69,7 @@ __forceinline void Marisa::spawn_offset(int object,int xoff,double height,float 
         height == 0.0  ? position_y
         : height < 0.0 ? static_cast<float>(position_y - (-height))
                        : static_cast<float>(position_y + height),
-        facing, 1, reinterpret_cast<const unsigned *>(p), count);
+        facing, 1, p, count);
         }
 
 __forceinline void Marisa::aimed900(int xoff,double height)
@@ -1319,7 +1319,7 @@ namespace th105 {
                     };
                     spawn_owned_object_via_manager(848, position_x, position_y,
                                                    static_cast<unsigned char>(facing), 1,
-                                                   reinterpret_cast<const unsigned *>(p), 3);
+                                                   p, 3);
                 }
                 if(!frame_timer && frame_index==5){
                     dispatch_indexed_event_member(29);
@@ -2537,13 +2537,13 @@ namespace th105 {
                             826,
                             static_cast<float>((44) * static_cast<signed char>(direction) +
                                                position_x),
-                            y, direction, 1, reinterpret_cast<const unsigned *>(p), 3);
+                            y, direction, 1, p, 3);
                     else
                         spawn_owned_object_via_manager(
                             826,
                             static_cast<float>((44) * static_cast<signed char>(direction) +
                                                position_x),
-                            y, direction, 1, reinterpret_cast<const unsigned *>(p), 3);
+                            y, direction, 1, p, 3);
                 }
                 if(advance_frame_and_dispatch())set_action(FighterStand);
                 if(entry(1)){
@@ -2583,13 +2583,13 @@ namespace th105 {
                             826,
                             static_cast<float>((44) * static_cast<signed char>(direction) +
                                                position_x),
-                            y, direction, 1, reinterpret_cast<const unsigned *>(p), 3);
+                            y, direction, 1, p, 3);
                     else
                         spawn_owned_object_via_manager(
                             826,
                             static_cast<float>((44) * static_cast<signed char>(direction) +
                                                position_x),
-                            y, direction, 1, reinterpret_cast<const unsigned *>(p), 3);
+                            y, direction, 1, p, 3);
                 }
                 if(advance_frame_and_dispatch())set_action(FighterStand);
                 if(entry(1)){
@@ -2638,13 +2638,13 @@ namespace th105 {
                             826,
                             static_cast<float>((48) * static_cast<signed char>(direction) +
                                                position_x),
-                            y, direction, 1, reinterpret_cast<const unsigned *>(p), 3);
+                            y, direction, 1, p, 3);
                     else
                         spawn_owned_object_via_manager(
                             826,
                             static_cast<float>((48) * static_cast<signed char>(direction) +
                                                position_x),
-                            y, direction, 1, reinterpret_cast<const unsigned *>(p), 3);
+                            y, direction, 1, p, 3);
                 }
                 if(advance_frame_and_dispatch())set_action(FighterStand);
                 if(entry(1)){
@@ -2698,13 +2698,13 @@ namespace th105 {
                             826,
                             static_cast<float>((48) * static_cast<signed char>(direction) +
                                                position_x),
-                            y, direction, 1, reinterpret_cast<const unsigned *>(p), 3);
+                            y, direction, 1, p, 3);
                     else
                         spawn_owned_object_via_manager(
                             826,
                             static_cast<float>((48) * static_cast<signed char>(direction) +
                                                position_x),
-                            y, direction, 1, reinterpret_cast<const unsigned *>(p), 3);
+                            y, direction, 1, p, 3);
                 }
                 if(advance_frame_and_dispatch())set_action(FighterStand);
                 if(entry(1)){
@@ -3040,7 +3040,7 @@ namespace th105 {
                     static_cast<float>((work_short_0 + 1) * signed_facing() * 20 +
                                        static_cast<double>(position_x)),
                     position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(p), 3);
+                    p, 3);
                 p[0]=static_cast<float>(mt19937_next_u32()%360u);
                 p[1]=0.0f;
                 p[2]=1.0f;
@@ -3049,7 +3049,7 @@ namespace th105 {
                     static_cast<float>((work_short_0 + 1) * signed_facing() * 20 +
                                        static_cast<double>(position_x)),
                     position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(p), 3);
+                    p, 3);
                 if(work_short_0==1){
                     dispatch_character_wave_handle(0);
                     consume_spirit(200,120);
@@ -3260,7 +3260,7 @@ namespace th105 {
                 spawn_owned_object_via_manager(
                     810, static_cast<float>(position_x - static_cast<float>(90 * signed_facing())),
                     static_cast<float>(position_y + 95.0), static_cast<unsigned char>(-facing), 1,
-                    reinterpret_cast<const unsigned *>(p), 3);
+                    p, 3);
             }
             if(sequence_index==2 || sequence_index==3){
                 velocity_y-=acceleration_y;
@@ -3616,7 +3616,7 @@ namespace th105 {
                         spawn_owned_object_via_manager(ORBITER_OBJECT, position_x,
                                                        static_cast<float>(position_y + 100.0),
                                                        static_cast<unsigned char>(facing), -1,
-                                                       reinterpret_cast<const unsigned *>(p), 3);
+                                                       p, 3);
                         n=static_cast<float>(n+1.0);
                     }
                     while(n<4.0f);
@@ -3629,9 +3629,9 @@ namespace th105 {
                         p[2]=2.0f;
                         if (p[0] >= 0.0f && p[0] <= 180.0f)
                             spawn_owned_object_via_manager(848, position_x, position_y, facing, 1,
-                                                           reinterpret_cast<const unsigned *>(p),
+                                                           p,
                                                            3);
-                        else spawn_owned_object_via_manager(848,position_x,position_y,facing,-1,reinterpret_cast<const unsigned *>(p),3);
+                        else spawn_owned_object_via_manager(848,position_x,position_y,facing,-1,p,3);
                     }
                 }
                 if(!sequence_index && frame_index==3 && !frame_timer)spell_flash(-36,83.0,2);

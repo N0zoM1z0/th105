@@ -26,13 +26,13 @@ namespace th105 {
      attack_state.collision_result == th105::CollisionHitBelowReactionThreshold || \
      attack_state.collision_result == th105::CollisionGrazed ||                    \
      attack_state.collision_result == th105::CollisionClashResisted)
-#define WORDS(a) reinterpret_cast<const unsigned *>(a)
+#define WORDS(a) a
 #define SPAWN(a, l, c)                                                                             \
     spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
-                                    l, reinterpret_cast<const unsigned *>(WORDS(payload)), c)
+                                    l, WORDS(payload), c)
 #define PARENTED(a, l, c)                                                                        \
     spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
-                                  l, reinterpret_cast<const unsigned *>(WORDS(payload)), c)
+                                  l, WORDS(payload), c)
 #define random_float(limit) static_cast<float>(static_cast<unsigned>(selector_random_roll(limit)))
 
 typedef char CheckSakuyaOwnerHealth[offsetof(Character, attack_state.health) == 0x174 ? 1 : -1];
@@ -70,7 +70,7 @@ static __forceinline void spawn_805_child(
 {
  object.owner_character->spawn_owned_object_via_manager(
      805, object.position_x, object.position_y, static_cast<unsigned char>(object.facing),
-     -1, reinterpret_cast<const unsigned *>(parameters), 3);
+     -1, parameters, 3);
 }
 
 static __forceinline void spawn_853_child(
@@ -78,7 +78,7 @@ static __forceinline void spawn_853_child(
 {
  object.spawn_unparented_related_object(853, object.position_x, object.position_y,
                          static_cast<unsigned char>(object.facing), 1,
-                         reinterpret_cast<const unsigned *>(parameters), 4);
+                         parameters, 4);
 }
 
 static __forceinline void advance_fade_scale(SakuyaObject &object)
@@ -377,7 +377,7 @@ void SakuyaObject::update_action()
    if (frame_index == 1) {
     float payload[3] = {spawn_params[0], 0, 2};
     owner_character->spawn_owned_object_via_manager(804, position_x, position_y, static_cast<unsigned char>(facing),
-                           -1, reinterpret_cast<const unsigned *>(payload), 3);
+                           -1, payload, 3);
    }
   }
 
@@ -689,12 +689,12 @@ void SakuyaObject::update_action()
                float child[3] = {0, 0, 1};
                spawn_parented_related_object(815, position_x, position_y,
                                              static_cast<unsigned char>(facing), 1,
-                                             reinterpret_cast<const unsigned *>(WORDS(child)), 3);
+                                             WORDS(child), 3);
                child[1] = -15;
                child[2] = 4;
                spawn_unparented_related_object(815, position_x, position_y,
                                                static_cast<unsigned char>(facing), 1,
-                                               reinterpret_cast<const unsigned *>(WORDS(child)), 3);
+                                               WORDS(child), 3);
            }
            if (CONTACT24768) {
                set_sequence_frame(3);
@@ -1028,10 +1028,10 @@ void SakuyaObject::update_action()
 
     float children[4] = {spawn_params[0], 0, 4, 0};
     spawn_parented_related_object(850, position_x, position_y, static_cast<unsigned char>(facing),
-                                  -1, reinterpret_cast<const unsigned *>(WORDS(children)), 4);
+                                  -1, WORDS(children), 4);
     children[2] = 5;
     spawn_parented_related_object(850, position_x, position_y, static_cast<unsigned char>(facing),
-                                  -1, reinterpret_cast<const unsigned *>(WORDS(children)), 4);
+                                  -1, WORDS(children), 4);
     spawn_params[1] = 35.0f;
     return;
    }
@@ -1312,7 +1312,7 @@ void SakuyaObject::update_action()
            float child[4] = {0, 0, 2, 0};
            spawn_unparented_related_object(858, 1280.0f, position_y,
                                            static_cast<unsigned char>(facing), 1,
-                                           reinterpret_cast<const unsigned *>(WORDS(child)), 4);
+                                           WORDS(child), 4);
            owner_character->dispatch_character_wave_handle(7);
            velocity_x = -velocity_x;
            attack_state.collision_result = 0;
@@ -1323,7 +1323,7 @@ void SakuyaObject::update_action()
            sequence_time <= 150) {
            float child[4] = {0, 0, 2, 0};
            spawn_unparented_related_object(858, 0, position_y, static_cast<unsigned char>(facing),
-                                           1, reinterpret_cast<const unsigned *>(WORDS(child)), 4);
+                                           1, WORDS(child), 4);
            owner_character->dispatch_character_wave_handle(7);
            velocity_x = -velocity_x;
            attack_state.collision_result = 0;
@@ -1334,7 +1334,7 @@ void SakuyaObject::update_action()
            float child[4] = {0, 0, 2, 0};
            spawn_unparented_related_object(858, position_x, position_y,
                                            static_cast<unsigned char>(facing), 1,
-                                           reinterpret_cast<const unsigned *>(WORDS(child)), 4);
+                                           WORDS(child), 4);
            owner_character->dispatch_character_wave_handle(7);
            velocity_y = -velocity_y;
            attack_state.collision_result = 0;
@@ -1345,7 +1345,7 @@ void SakuyaObject::update_action()
            float child[4] = {0, 0, 2, 0};
            spawn_unparented_related_object(858, position_x, position_y,
                                            static_cast<unsigned char>(facing), 1,
-                                           reinterpret_cast<const unsigned *>(WORDS(child)), 4);
+                                           WORDS(child), 4);
            owner_character->dispatch_character_wave_handle(7);
            velocity_y = -velocity_y;
            attack_state.collision_result = 0;

@@ -10,7 +10,7 @@ void Youmu::finalize_action()
         float payload[3] = {0, 0, 0};
         spawn_owned_object_via_manager(PHANTOM_OBJECT, static_cast<float>(position_x - facing * 600),
                            static_cast<float>(position_y + 100.0),
-                           static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(payload), 3);
+                           static_cast<unsigned char>(facing), -1, payload, 3);
         phantom_spawn_requested = 1;
     }
 

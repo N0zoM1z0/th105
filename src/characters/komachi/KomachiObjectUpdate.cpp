@@ -18,7 +18,7 @@ namespace th105 {
 #define FADE_GE(step) { if (color_alpha >= (step)) color_alpha -= (step); else RETIRE(); }
 #define FADE_GT(step) { if (color_alpha > (step)) color_alpha -= (step); else RETIRE(); }
 #define SCALE(expr) { scale_y = scale_x = static_cast<float>(expr); }
-#define SPAWN(a, l, p) spawn_unparented_related_object((a), position_x, position_y, facing, (l), reinterpret_cast<const unsigned *>(p), 3)
+#define SPAWN(a, l, p) spawn_unparented_related_object((a), position_x, position_y, facing, (l), p, 3)
 #define BURST(a, r, base, kind) \
     { \
         for (float n = 0; n < 8.0f; n += 1.0) { \
@@ -47,7 +47,7 @@ namespace th105 {
         pkt[1] = RND(20) * D(0.1f);                                                                \
         pkt[2] = (kind);                                                                           \
         spawn_unparented_related_object((a), RND_OFFSET(100, 50) + position_x, position_y, facing, \
-                                        1, reinterpret_cast<const unsigned *>(pkt), 3);            \
+                                        1, pkt, 3);            \
     }
 #define TRAIL_Y(a, kind)                                                                         \
     {                                                                                            \
@@ -57,7 +57,7 @@ namespace th105 {
         pkt[2] = (kind);                                                                         \
         spawn_unparented_related_object((a), RND_OFFSET(100, 50) + position_x,                   \
                                         static_cast<float>(position_y + 25.0 - RND(50)), facing, \
-                                        1, reinterpret_cast<const unsigned *>(pkt), 3);          \
+                                        1, pkt, 3);          \
     }
 #define OUTSIDE(xh, xl, yh, yl) (position_x > (xh) || position_x < (xl) || position_y > (yh) || position_y < (yl))
 #define RETURN_ON_ENTRY_PHASE(p) (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == (p))
@@ -546,7 +546,7 @@ void KomachiObject::update_action() {
                 pkt[2] = 5;
                 spawn_unparented_related_object(820, (RND(50) - 25.0) + position_x,
                                                 (RND(50) - 25.0) + position_y, facing, -1,
-                                                reinterpret_cast<const unsigned *>(pkt), 3);
+                                                pkt, 3);
             }
             if (emit_repeated_effects_for_owner_state(0, 1, 1)) {
                 BURST(815, 50, 5.0, 2);
@@ -843,7 +843,7 @@ void KomachiObject::update_action() {
                 pkt[2] = 1;
                 spawn_unparented_related_object(853, (RND(50) - 25.0) + position_x,
                                                 (RND(50) - 25.0) + position_y, facing, -1,
-                                                reinterpret_cast<const unsigned *>(pkt), 3);
+                                                pkt, 3);
             }
             break;
         }
@@ -1091,7 +1091,7 @@ void KomachiObject::update_action() {
                 pkt[2] = 1;
                 spawn_unparented_related_object(856, (30.0 + position_x) - RND(60),
                                                 (position_y + 30.0) - RND(60), facing, 1,
-                                                reinterpret_cast<const unsigned *>(pkt), 3);
+                                                pkt, 3);
             }
             if (sequence_time % 2 == 0) {
                 float pkt[3];

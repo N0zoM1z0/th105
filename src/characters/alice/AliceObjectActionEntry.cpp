@@ -13,10 +13,10 @@ namespace th105 {
 #define MOVE() set_velocity_polar(spawn_params[0],spawn_params[1])
 #define SPAWN(a, l, c)                                                                           \
     spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
-                                  l, reinterpret_cast<const unsigned *>(payload), c)
+                                  l, payload, c)
 #define UNSPAWN(a, l, c)                                                                           \
     spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
-                                    l, reinterpret_cast<const unsigned *>(payload), c)
+                                    l, payload, c)
 #define AIM()                                                                                    \
     {                                                                                            \
         rotation_z = -atan2_degrees(                                                             \
@@ -307,7 +307,7 @@ void AliceObject::finalize_action()
             spawn_unparented_related_object(
                 821, static_cast<float>(position_x - static_cast<signed char>(facing) * 140),
                 position_y, static_cast<unsigned char>(facing), 1,
-                reinterpret_cast<const unsigned *>(payload), 3);
+                payload, 3);
         }
         return;
     }

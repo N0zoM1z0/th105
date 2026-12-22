@@ -57,7 +57,7 @@ namespace th105 {
 #define ADJUST(x,y) consume_spirit(x,y)
 #define SCALE(x) charge_card_gauge(x)
 #define EFFECT(n,x,y,d,z) emit_effect(n,x,y,d,z)
-#define SPAWN(n,x,y,d,z,p,c) spawn_owned_object_via_manager(n,x,y,d,z,reinterpret_cast<const unsigned *>(p),c)
+#define SPAWN(n,x,y,d,z,p,c) spawn_owned_object_via_manager(n,x,y,d,z,p,c)
 } // namespace th105
 
 void Alice::update_action()
@@ -991,7 +991,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 static_cast<float>(position_y + 100.0),
                 facing_value,
                 1,
-                reinterpret_cast<const unsigned *>(spawn_payload),
+                spawn_payload,
                 3);
         }
         return;
@@ -1025,7 +1025,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 static_cast<float>(position_y + 105.0),
                 facing_value,
                 1,
-                reinterpret_cast<const unsigned *>(spawn_payload),
+                spawn_payload,
                 3);
         }
         return;
@@ -1079,7 +1079,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                     static_cast<float>(position_y + 100.0),
                     facing_value,
                     1,
-                    reinterpret_cast<const unsigned *>(spawn_payload),
+                    spawn_payload,
                     3);
                 ++work_short_1;
             }
@@ -1148,7 +1148,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 static_cast<float>(position_y + 140.0),
                 facing_value,
                 1,
-                reinterpret_cast<const unsigned *>(spawn_payload),
+                spawn_payload,
                 3);
         }
         return;
@@ -1187,7 +1187,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                         static_cast<float>(position_y + 95.0),
                         static_cast<unsigned char>(facing),
                         1,
-                        reinterpret_cast<const unsigned *>(spawn_payload),
+                        spawn_payload,
                         3);
                     ++work_short_1;
                 }
@@ -1236,7 +1236,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                     static_cast<float>(position_y + 120.0),
                     static_cast<unsigned char>(facing),
                     1,
-                    reinterpret_cast<const unsigned *>(spawn_payload),
+                    spawn_payload,
                     3);
                 ++work_short_1;
             }
@@ -1419,7 +1419,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             spawn_owned_object_via_manager(803,
                 position_x - static_cast<float>(74 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 104.0),
-                facing_value, 1, reinterpret_cast<const unsigned *>(spawn_payload), 3);
+                facing_value, 1, spawn_payload, 3);
             dispatch_character_wave_handle(2);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 45);
@@ -1456,7 +1456,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             spawn_owned_object_via_manager(801,
                 position_x + static_cast<float>(20 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 90.0),
-                facing_value, 1, reinterpret_cast<const unsigned *>(spawn_payload), 3);
+                facing_value, 1, spawn_payload, 3);
             dispatch_character_wave_handle(2);
             consume_spirit(200, 45);
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1554,7 +1554,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 static_cast<float>(position_y + 100.0),
                 facing_value,
                 1,
-                reinterpret_cast<const unsigned *>(spawn_payload),
+                spawn_payload,
                 3);
         }
         return;
@@ -1592,7 +1592,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             spawn_owned_object_via_manager(DEPLOYABLE_DOLL,
                 position_x + static_cast<float>(5 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 108.0),
-                facing_value, 1, reinterpret_cast<const unsigned *>(spawn_payload), 3);
+                facing_value, 1, spawn_payload, 3);
             dispatch_character_wave_handle(2);
             consume_spirit(200, 60);
             charge_card_gauge(30);
@@ -1638,7 +1638,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 static_cast<float>(position_y + 108.0),
                 facing_value,
                 1,
-                reinterpret_cast<const unsigned *>(spawn_payload),
+                spawn_payload,
                 3);
             dispatch_character_wave_handle(2);
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1691,7 +1691,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                     static_cast<float>(position_y + 108.0),
                     facing_value,
                     1,
-                    reinterpret_cast<const unsigned *>(spawn_payload),
+                    spawn_payload,
                     3);
                 dispatch_character_wave_handle(2);
                 attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1846,7 +1846,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             spawn_owned_object_via_manager(810,
                 position_x + static_cast<float>(8 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 100.0),
-                facing_value, 1, reinterpret_cast<const unsigned *>(spawn_payload), 3);
+                facing_value, 1, spawn_payload, 3);
             dispatch_character_wave_handle(3);
             consume_spirit(200, 120);
             charge_card_gauge(30);
@@ -1871,7 +1871,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             spawn_owned_object_via_manager(810,
                 position_x + static_cast<float>(8 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 100.0),
-                facing_value, 1, reinterpret_cast<const unsigned *>(spawn_payload), 3);
+                facing_value, 1, spawn_payload, 3);
             dispatch_character_wave_handle(3);
             consume_spirit(200, 120);
             charge_card_gauge(30);
@@ -1896,7 +1896,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             spawn_owned_object_via_manager(811,
                 position_x + static_cast<float>(8 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 100.0),
-                facing_value, 1, reinterpret_cast<const unsigned *>(spawn_payload), 3);
+                facing_value, 1, spawn_payload, 3);
             dispatch_character_wave_handle(10);
             consume_spirit(200, 120);
             charge_card_gauge(30);
@@ -1921,7 +1921,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             spawn_owned_object_via_manager(811,
                 position_x + static_cast<float>(8 * static_cast<signed char>(facing_value)),
                 static_cast<float>(position_y + 100.0),
-                facing_value, 1, reinterpret_cast<const unsigned *>(spawn_payload), 3);
+                facing_value, 1, spawn_payload, 3);
             dispatch_character_wave_handle(10);
             consume_spirit(200, 120);
             charge_card_gauge(30);
@@ -1961,7 +1961,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 spawn_owned_object_via_manager(811,
                     position_x + static_cast<float>(17 * static_cast<signed char>(facing_value)),
                     static_cast<float>(position_y + 104.0),
-                    facing_value, 1, reinterpret_cast<const unsigned *>(spawn_payload), 3);
+                    facing_value, 1, spawn_payload, 3);
                 dispatch_character_wave_handle(10);
                 consume_spirit(200, 120);
                 charge_card_gauge(30);
@@ -2007,7 +2007,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 spawn_owned_object_via_manager(811,
                     position_x + static_cast<float>(17 * static_cast<signed char>(facing_value)),
                     static_cast<float>(position_y + 104.0),
-                    facing_value, 1, reinterpret_cast<const unsigned *>(spawn_payload), 3);
+                    facing_value, 1, spawn_payload, 3);
                 dispatch_character_wave_handle(10);
                 consume_spirit(200, 120);
                 charge_card_gauge(30);

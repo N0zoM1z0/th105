@@ -69,7 +69,7 @@ unsigned char Iku::handle_character_event(int event_code)
         spawn_999_words[1] = 0.0f;
         spawn_999_words[2] = 0.0f;
         spawn_owned_object_via_manager(999, position_x, position_y, 1, 1,
-            reinterpret_cast<const unsigned *>(spawn_999_words), 3);
+            spawn_999_words, 3);
         return false;
     case 9:
         position_x = 100.0f;
@@ -146,7 +146,7 @@ unsigned char Iku::handle_character_event(int event_code)
         spawn_995_words[2] = 0.0f;
         story_reveal_tint = 32;
         spawn_owned_object_via_manager(STORY_REVEAL_SCREEN_EFFECT, 0.0f, 0.0f, 1, 1,
-            reinterpret_cast<const unsigned *>(spawn_995_words), 3);
+            spawn_995_words, 3);
         return false;
     case 135:
         set_action(STORY_REVEAL);

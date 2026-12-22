@@ -819,11 +819,11 @@ LINK_ALIASES = (
      '?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z'),  # 0x00404C90; hidden result spelled out
     # Spawn forwarding preserves all seven dword argument slots; the manager
     # consumes facing and layer as bytes.
-    *((view, '?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z') for view in (  # 0x00465190
+    *((view, '?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBMH@Z') for view in (  # 0x00465190
         '?spawn_owned_object_via_manager@ReimuObjectOwnerSpawnView@th105@@QAEHHMMHHHH@Z',
     )),
-    *((view, object_helper('spawn_unparented_related_object', 'QAEPAXHMMCCPBIH@Z', view)) for view in (  # 0x0064CCB0
-        '?spawn_unparented_related_object@AyaObjectSpawnWordCallView@th105@@QAEPAXHMMHHPBIH@Z',
+    *((view, object_helper('spawn_unparented_related_object', 'QAEPAXHMMCCPBMH@Z', view)) for view in (  # 0x0064CCB0
+        '?spawn_unparented_related_object@AyaObjectSpawnWordCallView@th105@@QAEPAXHMMHHPBMH@Z',
     )),
     # Concrete fighter and pooled object slots, followed by each manager's
     # secondary-base preallocation and primary spawn slot. All use ECX

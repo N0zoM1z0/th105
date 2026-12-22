@@ -151,7 +151,7 @@ void ReimuObject::update_action()
                     float copied[3] = {rotation_z, 0.0f, 3.0f};
                     spawn_unparented_related_object(801, position_x, position_y,
                             static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(copied), 3);
+                            copied, 3);
                 }
             } else {
                 turn_heading_toward_related(0.0f, 0.5f, 100.0f);
@@ -357,11 +357,11 @@ advance_and_retire_on_completion:
                 float copied[3] = {0.0f, 0.0f, 0.0f};
                 spawn_unparented_related_object(808, position_x, static_cast<float>(position_y + 80.0),
                         static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
                 copied[2] = 1.0f;
                 spawn_unparented_related_object(808, position_x, static_cast<float>(position_y + 80.0),
                         static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
             }
             if (sequence_time > 10) {
                 if (color_alpha > 15) {
@@ -447,7 +447,7 @@ advance_and_retire_on_completion:
                 float copied[3] = {rotation_z, 0.0f, 4.0f};
                 spawn_unparented_related_object(810, position_x, position_y,
                         static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
             }
             set_velocity_polar(spawn_params[0], spawn_params[1]);
             if (attack_state.collision_result != 0) {
@@ -528,7 +528,7 @@ advance_and_retire_on_completion:
                         static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(32))) + position_x - 16.0),
                         static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(32))) + position_y - 16.0),
                         static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
             }
             if (attack_state.remaining_hits == 0) {
                 release_secondary_animation_renderer();
@@ -537,17 +537,17 @@ advance_and_retire_on_completion:
                 float copied[3] = {0.0f, 0.0f, 3.0f};
                 spawn_unparented_related_object(811, position_x, position_y,
                         static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
                 copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                 copied[2] = 4.0f;
                 spawn_unparented_related_object(811, position_x, position_y,
                         static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
                 copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                 copied[2] = 4.0f;
                 spawn_unparented_related_object(811, position_x, position_y,
                         static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
                 return;
             }
             position_x += static_cast<float>(facing) * velocity_x;
@@ -667,7 +667,7 @@ advance_and_retire_on_completion:
                     float copied[3] = {rotation_z, 0.0f, 3.0f};
                     spawn_unparented_related_object(812, position_x, position_y,
                             static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(copied), 3);
+                            copied, 3);
                 }
                 if (work_short_0 > 3) {
                     float copied[4];
@@ -676,7 +676,7 @@ advance_and_retire_on_completion:
                     copied[2] = 3.0f;
                     spawn_unparented_related_object(812, position_x, position_y,
                             static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(copied), 3);
+                            copied, 3);
                     for (float sector = 0.0f; sector < 8.0f; sector = static_cast<float>(sector + 1.0)) {
                         copied[0] = spawn_params[0];
                         copied[1] = 0.0f;
@@ -684,7 +684,7 @@ advance_and_retire_on_completion:
                         copied[3] = static_cast<float>(sector * 45.0 + copied[0]);
                         spawn_unparented_related_object(812, position_x, position_y,
                                 static_cast<unsigned char>(facing), 1,
-                                reinterpret_cast<const unsigned *>(copied), 4);
+                                copied, 4);
                     }
                     --active;
                     return;
@@ -706,7 +706,7 @@ advance_and_retire_on_completion:
                 float copied[3] = {rotation_z, 0.0f, 4.0f};
                 spawn_unparented_related_object(812, position_x, position_y,
                         static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
             }
             set_velocity_polar(spawn_params[0], spawn_params[1]);
             velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(spawn_params[3]) *
@@ -849,7 +849,7 @@ advance_and_retire_on_completion:
                     float copied[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
                         816, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
                 }
                 if (velocity_x > -1.0f)
                     velocity_x = -1.0f;
@@ -880,7 +880,7 @@ advance_and_retire_on_completion:
                     float copied[3] = {0.0f, 0.0f, 2.0f};
                     spawn_unparented_related_object(
                         816, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
                 }
                 if (color_alpha < 40)
                     {
@@ -912,7 +912,7 @@ advance_and_retire_on_completion:
                     float copied[3] = {-rotation_z, 0.0f, 7.0f};
                     spawn_unparented_related_object(
                         816, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
                 }
                 if (color_alpha <= 235) color_alpha = static_cast<unsigned char>(color_alpha + 20); else color_alpha = 255;
                 if (color_alpha == 255) {
@@ -948,7 +948,7 @@ advance_and_retire_on_completion:
                     float copied[3] = {-rotation_z, 0.0f, 6.0f};
                     spawn_unparented_related_object(
                         816, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
                 }
                 if (color_alpha < 40)
                     {
@@ -1009,7 +1009,7 @@ advance_and_retire_on_completion:
                     float copied[3] = {0.0f, 0.0f, 4.0f};
                     spawn_parented_related_object(
                         817, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
                     int remaining = 14;
                     do {
                         copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
@@ -1017,7 +1017,7 @@ advance_and_retire_on_completion:
                         copied[2] = 8.0f;
                         spawn_parented_related_object(
                             817, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(copied), 3);
+                            copied, 3);
                     } while (--remaining != 0);
                     return;
                 }
@@ -1193,7 +1193,7 @@ advance_and_retire_on_completion:
                     float copied[3] = {0.0f, 0.0f, 4.0f};
                     spawn_parented_related_object(
                         817, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
                     int remaining = 14;
                     do {
                         copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
@@ -1201,7 +1201,7 @@ advance_and_retire_on_completion:
                         copied[2] = 8.0f;
                         spawn_parented_related_object(
                             817, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(copied), 3);
+                            copied, 3);
                     } while (--remaining != 0);
                     return;
                 }
@@ -1278,7 +1278,7 @@ advance_and_retire_on_completion:
                 float copied[3] = {-rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
                     821, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(copied), 3);
+                    copied, 3);
                 release_secondary_animation_renderer();
                 next_sequence_block();
                 velocity_x = static_cast<float>(-velocity_x * 0.5);
@@ -1292,7 +1292,7 @@ advance_and_retire_on_completion:
                 float copied[3] = {-rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
                     821, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(copied), 3);
+                    copied, 3);
                 release_secondary_animation_renderer();
                 next_sequence_block();
                 velocity_x = static_cast<float>(velocity_x * 0.25);
@@ -1383,12 +1383,12 @@ advance_and_retire_on_completion:
                 packet_822_health[3] = 0.0f;
                 spawn_unparented_related_object(
                     822, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(packet_822_health), 4);
+                    packet_822_health, 4);
                 packet_822_health[2] = 3.0f;
                 spawn_unparented_related_object(
                     822, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(packet_822_health), 4);
+                    packet_822_health, 4);
                 --active;
                 return;
             }
@@ -1413,7 +1413,7 @@ advance_and_retire_on_completion:
                     float copied[4] = {heading, 0.0f, 1.0f, 0.0f};
                     spawn_parented_related_object(
                         822, position_x, position_y, static_cast<unsigned char>(facing), -1,
-                        reinterpret_cast<const unsigned *>(copied), 4);
+                        copied, 4);
                     return;
                 }
                 set_velocity_polar(spawn_params[0], spawn_params[1]);
@@ -1428,12 +1428,12 @@ advance_and_retire_on_completion:
                     packet_822_phase[3] = 0.0f;
                     spawn_unparented_related_object(
                         822, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(packet_822_phase), 4);
+                        packet_822_phase, 4);
                     packet_822_phase[2] = 3.0f;
                     spawn_unparented_related_object(
                         822, position_x, position_y,
                         static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(packet_822_phase), 4);
+                        packet_822_phase, 4);
                     --active;
                     return;
                 }
@@ -1508,7 +1508,7 @@ advance_and_retire_on_completion:
                     static_cast<float>(origin_x - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)))),
                     static_cast<float>(origin_y - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)))),
                     static_cast<char>(1 - 2 * (static_cast<unsigned int>(selector_random_roll(100)) > 50u)),
-                    1, reinterpret_cast<const unsigned *>(copied), 4);
+                    1, copied, 4);
             }
             if (this->work_float_0 > 0.0f) {
                 this->work_float_0 = static_cast<float>(this->work_float_0 - static_cast<double>(0.1f));
@@ -1622,7 +1622,7 @@ advance_and_retire_on_completion:
                     float copied[3] = {rotation_z, 0.0f, 4.0f};
                     spawn_unparented_related_object(
                         848, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
                 }
                 if (owner_character->current_action != 306) {
                     work_short_0 = 1;
@@ -1705,12 +1705,12 @@ advance_and_retire_on_completion:
             float copied[3] = {0.0f, 0.0f, static_cast<float>(sequence_index)};
             spawn_unparented_related_object(
                 860, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                reinterpret_cast<const unsigned *>(copied), 3);
+                copied, 3);
             for (int remaining = 4; remaining != 0; --remaining) {
                 copied[0] = static_cast<float>(mt19937_next_u32() % 360u);
                 spawn_unparented_related_object(
                     861, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(copied), 3);
+                    copied, 3);
             }
             return;
         }
@@ -1831,7 +1831,7 @@ advance_and_retire_on_completion:
                 float copied[3] = {0.0f, 0.0f, 3.0f};
                 spawn_unparented_related_object(
                     852, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(copied), 3);
+                    copied, 3);
             }
         }
         rotation_z = static_cast<float>(rotation_z - 2.0);
@@ -1899,12 +1899,12 @@ advance_and_retire_on_completion:
             float copied[3] = {0.0f, 0.0f, static_cast<float>(sequence_index)};
             spawn_unparented_related_object(
                 860, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                reinterpret_cast<const unsigned *>(copied), 3);
+                copied, 3);
             for (int remaining = 4; remaining != 0; --remaining) {
                 copied[0] = static_cast<float>(mt19937_next_u32() % 360u);
                 spawn_unparented_related_object(
                     861, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(copied), 3);
+                    copied, 3);
             }
             return;
         }
@@ -2339,7 +2339,7 @@ advance_and_retire_on_completion:
                                     spawn_unparented_related_object(
                                         866, position_x, stage_surface_height_at_x(this),
                                         static_cast<unsigned char>(facing), 1,
-                                        reinterpret_cast<const unsigned *>(copied), 3);
+                                        copied, 3);
                                 }
                             }
                             attack_state.remaining_hits = 99;
@@ -2426,7 +2426,7 @@ advance_and_retire_on_completion:
                     spawn_unparented_related_object(
                         Reimu::SEVEN_ORB_OBJECT, position_x, position_y,
                         static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(packet_869_sequence), 3);
+                        packet_869_sequence, 3);
                     --active;
                     return;
                 }
@@ -2456,11 +2456,11 @@ advance_and_retire_on_completion:
                 float copied[3] = {0.0f, 0.0f, 1.0f};
                 spawn_parented_related_object(
                     Reimu::SEVEN_ORB_OBJECT, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(copied), 3);
+                    copied, 3);
                 copied[2] = 2.0f;
                 spawn_unparented_related_object(
                     Reimu::SEVEN_ORB_OBJECT, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(copied), 3);
+                    copied, 3);
                 owner_character->dispatch_character_wave_handle(23);
             }
             if (owner_character->orb_charge_ticks <= 0 &&
@@ -2471,7 +2471,7 @@ advance_and_retire_on_completion:
                 spawn_unparented_related_object(
                     Reimu::SEVEN_ORB_OBJECT, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(packet_869_owner), 3);
+                    packet_869_owner, 3);
                 --active;
                 return;
             }
@@ -2556,7 +2556,7 @@ advance_and_retire_on_completion:
                 spawn_unparented_related_object(
                     900, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(dead_sequence_zero), 3);
+                    dead_sequence_zero, 3);
                 --active;
                 return;
             }
@@ -2579,7 +2579,7 @@ advance_and_retire_on_completion:
                 spawn_unparented_related_object(
                     900, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(completed_sequence_zero), 4);
+                    completed_sequence_zero, 4);
                 --active;
                 return;
             }
@@ -2592,7 +2592,7 @@ advance_and_retire_on_completion:
                 spawn_unparented_related_object(
                     900, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(dead_sequence_one), 3);
+                    dead_sequence_one, 3);
                 --active;
                 return;
             }
@@ -2630,7 +2630,7 @@ advance_and_retire_on_completion:
                 if (this->work_float_0 == 0.0f) {
                     spawn_unparented_related_object(
                         900, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
                 } else {
                     spawn_unparented_related_object(
                         900, static_cast<float>(lookup_orientation_cosine_quantized_abs(
@@ -2638,14 +2638,14 @@ advance_and_retire_on_completion:
                         static_cast<float>(lookup_orientation_sine_quantized_abs(
                             static_cast<float>(90.0 - copied[0])) * radius + position_y),
                         static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
                     spawn_unparented_related_object(
                         900, static_cast<float>(lookup_orientation_cosine_quantized_abs(
                             static_cast<float>(-copied[0] - 90.0)) * radius * static_cast<float>(facing) + position_x),
                         static_cast<float>(lookup_orientation_sine_quantized_abs(
                             static_cast<float>(-copied[0] - 90.0)) * radius + position_y),
                         static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
                 }
                 this->work_float_0 = static_cast<float>(this->work_float_0 + 1.0);
                 owner_character->dispatch_character_wave_handle(0);
@@ -2682,19 +2682,19 @@ advance_and_retire_on_completion:
                 float copied[3] = {0.0f, 0.0f, 4.0f};
                 spawn_unparented_related_object(
                     901, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(copied), 3);
+                    copied, 3);
                 copied[1] = 0.75f;
                 copied[2] = 3.0f;
                 spawn_unparented_related_object(
                     901, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(copied), 3);
+                    copied, 3);
                 for (int particle = 0; particle < 8; ++particle) {
                     copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                     copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(20))) + 5.0);
                     copied[2] = 5.0f;
                     spawn_unparented_related_object(
                         901, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
                 }
                 --active;
                 return;
@@ -2712,14 +2712,14 @@ advance_and_retire_on_completion:
                 copied[3] = 0.0f;
                 spawn_unparented_related_object(
                     901, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(copied), 3);
+                    copied, 3);
                 copied[0] = spawn_params[0];
                 copied[1] = static_cast<float>(attack_state.health * 0.25);
                 copied[2] = 1.0f;
                 copied[3] = spawn_params[3];
                 spawn_unparented_related_object(
                     901, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(copied), 4);
+                    copied, 4);
                 --active;
                 return;
             }
@@ -2746,21 +2746,21 @@ advance_and_retire_on_completion:
                 health_packet[2] = 4.0f;
                 spawn_unparented_related_object(
                     901, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(health_packet), 3);
+                    health_packet, 3);
                 for (int particle = 0; particle < 8; ++particle) {
                     health_packet[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                     health_packet[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(20))) + 5.0);
                     health_packet[2] = 5.0f;
                     spawn_unparented_related_object(
                         901, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(health_packet), 3);
+                        health_packet, 3);
                 }
                 health_packet[1] = 0.75f;
                 health_packet[2] = 3.0f;
                 spawn_unparented_related_object(
                     901, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(health_packet), 3);
+                    health_packet, 3);
                 --active;
                 return;
             }
@@ -2781,7 +2781,7 @@ advance_and_retire_on_completion:
                     spawn_unparented_related_object(
                         901, position_x, stage_surface_height_at_x(this),
                         static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
                 } else {
                     float exhausted_packet[3];
                     exhausted_packet[0] = 0.0f;
@@ -2789,7 +2789,7 @@ advance_and_retire_on_completion:
                     exhausted_packet[2] = 4.0f;
                     spawn_unparented_related_object(
                         901, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(exhausted_packet), 3);
+                        exhausted_packet, 3);
                     for (int particle = 0; particle < 8; ++particle) {
                         exhausted_packet[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                         exhausted_packet[1] =
@@ -2799,14 +2799,14 @@ advance_and_retire_on_completion:
                         exhausted_packet[2] = 5.0f;
                         spawn_unparented_related_object(
                             901, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(exhausted_packet), 3);
+                            exhausted_packet, 3);
                     }
                     exhausted_packet[2] = 3.0f;
                     exhausted_packet[1] = 0.75f;
                     spawn_unparented_related_object(
                         901, position_x, position_y,
                         static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(exhausted_packet), 3);
+                        exhausted_packet, 3);
                     --active;
                     return;
                 }
@@ -2946,7 +2946,7 @@ advance_and_retire_on_completion:
                 spawn_unparented_related_object(
                     Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(retirement_flash), 3);
+                    retirement_flash, 3);
                 --active;
                 return;
             }
@@ -2960,24 +2960,24 @@ advance_and_retire_on_completion:
                     float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(flash), 3);
+                        flash, 3);
                     position_y = owner_character->inner_boundary_min_y;
                     work_short_0 = 1;
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(flash), 3);
+                        flash, 3);
                 }
                 if (velocity_y < 0.0 && position_y < owner_character->inner_boundary_min_y) {
                     velocity_y = -velocity_y;
                     float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(flash), 3);
+                        flash, 3);
                     position_y = owner_character->inner_boundary_max_y;
                     work_short_0 = 1;
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(flash), 3);
+                        flash, 3);
                 }
                 double directed_x_inner_right = facing;
                 directed_x_inner_right *= velocity_x;
@@ -2986,12 +2986,12 @@ advance_and_retire_on_completion:
                     float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(flash), 3);
+                        flash, 3);
                     position_x = owner_character->inner_boundary_min_x;
                     work_short_0 = 1;
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(flash), 3);
+                        flash, 3);
                 }
                 double directed_x_inner_left = facing;
                 directed_x_inner_left *= velocity_x;
@@ -3000,12 +3000,12 @@ advance_and_retire_on_completion:
                     float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(flash), 3);
+                        flash, 3);
                     position_x = owner_character->inner_boundary_max_x;
                     work_short_0 = 1;
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(flash), 3);
+                        flash, 3);
                 }
             }
             if ((g_battle_difficulty == 3 || g_battle_difficulty == 2) && work_short_0 == 1) {
@@ -3014,24 +3014,24 @@ advance_and_retire_on_completion:
                     float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(flash), 3);
+                        flash, 3);
                     position_y = owner_character->outer_boundary_min_y;
                     work_short_0 = 2;
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(flash), 3);
+                        flash, 3);
                 }
                 if (velocity_y < 0.0 && position_y < owner_character->outer_boundary_min_y) {
                     velocity_y = -velocity_y;
                     float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(flash), 3);
+                        flash, 3);
                     position_y = owner_character->outer_boundary_max_y;
                     work_short_0 = 2;
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(flash), 3);
+                        flash, 3);
                 }
                 double directed_x_outer_right = facing;
                 directed_x_outer_right *= velocity_x;
@@ -3040,12 +3040,12 @@ advance_and_retire_on_completion:
                     float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(flash), 3);
+                        flash, 3);
                     position_x = owner_character->outer_boundary_min_x;
                     work_short_0 = 2;
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(flash), 3);
+                        flash, 3);
                 }
                 double directed_x_outer_left = facing;
                 directed_x_outer_left *= velocity_x;
@@ -3054,12 +3054,12 @@ advance_and_retire_on_completion:
                     float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(flash), 3);
+                        flash, 3);
                     position_x = owner_character->outer_boundary_max_x;
                     work_short_0 = 2;
                     spawn_unparented_related_object(
                         Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(flash), 3);
+                        flash, 3);
                 }
             }
             if (position_x > 1380.0 || position_x < -100.0 || position_y < -200.0 || position_y > 900.0)
@@ -3110,7 +3110,7 @@ advance_and_retire_on_completion:
                 spawn_unparented_related_object(
                     903, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(packet_903_health), 3);
+                    packet_903_health, 3);
                 --active;
                 return;
             }
@@ -3135,7 +3135,7 @@ advance_and_retire_on_completion:
                     copied[2] = static_cast<float>(sequence_index + 3.0);
                     spawn_unparented_related_object(
                         903, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
                 }
             }
             if (work_short_0 == 1 && owner_character->current_action == 740 &&
@@ -3155,7 +3155,7 @@ advance_and_retire_on_completion:
                         packet_903_burst[2] = static_cast<float>(sequence_index);
                         spawn_unparented_related_object(
                             904, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(packet_903_burst), 3);
+                            packet_903_burst, 3);
                     }
                     break;
                 case 2:
@@ -3165,7 +3165,7 @@ advance_and_retire_on_completion:
                         packet_903_burst[2] = static_cast<float>(sequence_index);
                         spawn_unparented_related_object(
                             904, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(packet_903_burst), 3);
+                            packet_903_burst, 3);
                     }
                     break;
                 case 3:
@@ -3175,7 +3175,7 @@ advance_and_retire_on_completion:
                         packet_903_burst[2] = static_cast<float>(sequence_index);
                         spawn_unparented_related_object(
                             904, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(packet_903_burst), 3);
+                            packet_903_burst, 3);
                     }
                     break;
                 }
@@ -3185,7 +3185,7 @@ advance_and_retire_on_completion:
                 spawn_unparented_related_object(
                     903, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(packet_903_burst), 3);
+                    packet_903_burst, 3);
                 --active;
                 return;
             }
@@ -3250,7 +3250,7 @@ advance_and_retire_on_completion:
                     copied[2] = static_cast<float>(sequence_index + 3.0);
                     spawn_unparented_related_object(
                         904, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(copied), 3);
+                        copied, 3);
                 }
                 {
             --active;
@@ -3269,7 +3269,7 @@ advance_and_retire_on_completion:
                 copied[2] = static_cast<float>(sequence_index + 3.0);
                 spawn_unparented_related_object(
                     903, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(copied), 3);
+                    copied, 3);
             }
             break;
         case 3: case 4: case 5:
@@ -3306,11 +3306,11 @@ advance_and_retire_on_completion:
                 float copied[3] = {rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
                     905, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(copied), 3);
+                    copied, 3);
                 copied[2] = 3.0f;
                 spawn_unparented_related_object(
                     905, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(copied), 3);
+                    copied, 3);
                 owner_character->dispatch_indexed_event_member(38);
             }
             if (work_short_0 == 0) {
@@ -3336,11 +3336,11 @@ advance_and_retire_on_completion:
                         mode3_packet[2] = 4.0f;
                         spawn_unparented_related_object(
                             905, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(mode3_packet), 3);
+                            mode3_packet, 3);
                         mode3_packet[2] = 5.0f;
                         spawn_unparented_related_object(
                             905, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(mode3_packet), 3);
+                            mode3_packet, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     break;
@@ -3351,11 +3351,11 @@ advance_and_retire_on_completion:
                         mode2_packet[2] = 4.0f;
                         spawn_unparented_related_object(
                             905, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(mode2_packet), 3);
+                            mode2_packet, 3);
                         mode2_packet[2] = 5.0f;
                         spawn_unparented_related_object(
                             905, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(mode2_packet), 3);
+                            mode2_packet, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     break;
@@ -3366,11 +3366,11 @@ advance_and_retire_on_completion:
                         mode1_packet[2] = 4.0f;
                         spawn_unparented_related_object(
                             905, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(mode1_packet), 3);
+                            mode1_packet, 3);
                         mode1_packet[2] = 5.0f;
                         spawn_unparented_related_object(
                             905, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(mode1_packet), 3);
+                            mode1_packet, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     break;
@@ -3381,11 +3381,11 @@ advance_and_retire_on_completion:
                         mode0_packet[2] = 4.0f;
                         spawn_unparented_related_object(
                             905, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(mode0_packet), 3);
+                            mode0_packet, 3);
                         mode0_packet[2] = 5.0f;
                         spawn_unparented_related_object(
                             905, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(mode0_packet), 3);
+                            mode0_packet, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     break;
@@ -3487,11 +3487,11 @@ advance_and_retire_on_completion:
                 float copied[3] = {rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
                     906, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(copied), 3);
+                    copied, 3);
                 copied[2] = 3.0f;
                 spawn_unparented_related_object(
                     906, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(copied), 3);
+                    copied, 3);
                 owner_character->dispatch_indexed_event_member(38);
             }
             if (work_short_0 == 0) {
@@ -3516,13 +3516,13 @@ advance_and_retire_on_completion:
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
                                 906, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                                reinterpret_cast<const unsigned *>(copied), 3);
+                                copied, 3);
                         }
                         copied[0] = rotation_z;
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
                             906, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(copied), 3);
+                            copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     break;
@@ -3535,13 +3535,13 @@ advance_and_retire_on_completion:
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
                                 906, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                                reinterpret_cast<const unsigned *>(copied), 3);
+                                copied, 3);
                         }
                         copied[0] = rotation_z;
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
                             906, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(copied), 3);
+                            copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     break;
@@ -3554,13 +3554,13 @@ advance_and_retire_on_completion:
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
                                 906, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                                reinterpret_cast<const unsigned *>(copied), 3);
+                                copied, 3);
                         }
                         copied[0] = rotation_z;
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
                             906, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(copied), 3);
+                            copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     break;
@@ -3573,13 +3573,13 @@ advance_and_retire_on_completion:
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
                                 906, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                                reinterpret_cast<const unsigned *>(copied), 3);
+                                copied, 3);
                         }
                         copied[0] = rotation_z;
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
                             906, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(copied), 3);
+                            copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     break;
@@ -3692,11 +3692,11 @@ advance_and_retire_on_completion:
                 float copied[3] = {rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
                     907, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(copied), 3);
+                    copied, 3);
                 copied[2] = 3.0f;
                 spawn_unparented_related_object(
                     907, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(copied), 3);
+                    copied, 3);
                 owner_character->dispatch_indexed_event_member(38);
             }
             if (work_short_0 == 0) {
@@ -3725,7 +3725,7 @@ advance_and_retire_on_completion:
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
                                 907, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                                reinterpret_cast<const unsigned *>(copied), 3);
+                                copied, 3);
                         }
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -3743,7 +3743,7 @@ advance_and_retire_on_completion:
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
                                 907, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                                reinterpret_cast<const unsigned *>(copied), 3);
+                                copied, 3);
                         }
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -3761,7 +3761,7 @@ advance_and_retire_on_completion:
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
                                 907, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                                reinterpret_cast<const unsigned *>(copied), 3);
+                                copied, 3);
                         }
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -3779,7 +3779,7 @@ advance_and_retire_on_completion:
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
                                 907, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                                reinterpret_cast<const unsigned *>(copied), 3);
+                                copied, 3);
                         }
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -3927,11 +3927,11 @@ advance_and_retire_on_completion:
                 float copied[3] = {rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
                     908, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(copied), 3);
+                    copied, 3);
                 copied[2] = 3.0f;
                 spawn_unparented_related_object(
                     908, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(copied), 3);
+                    copied, 3);
                 owner_character->dispatch_indexed_event_member(38);
             }
             if (work_short_0 == 0) {
@@ -3951,7 +3951,7 @@ advance_and_retire_on_completion:
                         float copied[3] = {this->work_float_1, 4.0f, 6.0f};
                         spawn_unparented_related_object(
                             908, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(copied), 3);
+                            copied, 3);
                         owner_character->dispatch_character_wave_handle(1);
                         this->work_float_1 += work_short_1;
                     }
@@ -3962,7 +3962,7 @@ advance_and_retire_on_completion:
                         float copied[3] = {this->work_float_2, 4.0f, 7.0f};
                         spawn_unparented_related_object(
                             908, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(copied), 3);
+                            copied, 3);
                         this->work_float_2 -= work_short_2;
                     }
                     work_short_2 = static_cast<short>(work_short_2 - 1);
@@ -3977,7 +3977,7 @@ advance_and_retire_on_completion:
                         copied[2] = 4.0f;
                         spawn_unparented_related_object(
                             908, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(copied), 3);
+                            copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     if (sequence_time % 240 == 70 || sequence_time % 240 == 90 ||
@@ -3988,7 +3988,7 @@ advance_and_retire_on_completion:
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
                             908, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(copied), 3);
+                            copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     if (sequence_time % 150 == 0) {
@@ -4006,7 +4006,7 @@ advance_and_retire_on_completion:
                         copied[2] = 4.0f;
                         spawn_unparented_related_object(
                             908, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(copied), 3);
+                            copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     if (sequence_time % 240 == 70 || sequence_time % 240 == 90 || sequence_time % 240 == 110) {
@@ -4016,7 +4016,7 @@ advance_and_retire_on_completion:
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
                             908, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(copied), 3);
+                            copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     if (sequence_time % 150 == 0) {
@@ -4032,7 +4032,7 @@ advance_and_retire_on_completion:
                         copied[2] = 4.0f;
                         spawn_unparented_related_object(
                             908, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(copied), 3);
+                            copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     if (sequence_time % 240 == 70 || sequence_time % 240 == 90) {
@@ -4042,7 +4042,7 @@ advance_and_retire_on_completion:
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
                             908, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(copied), 3);
+                            copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     if (sequence_time % 240 == 0) {
@@ -4058,7 +4058,7 @@ advance_and_retire_on_completion:
                         copied[2] = 4.0f;
                         spawn_unparented_related_object(
                             908, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(copied), 3);
+                            copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     if (sequence_time % 240 == 70 || sequence_time % 240 == 90) {
@@ -4068,7 +4068,7 @@ advance_and_retire_on_completion:
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
                             908, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                            reinterpret_cast<const unsigned *>(copied), 3);
+                            copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     break;
@@ -4171,7 +4171,7 @@ advance_and_retire_on_completion:
                 spawn_unparented_related_object(
                     908, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(packet_908_sequence_6), 3);
+                    packet_908_sequence_6, 3);
                 --active;
                 return;
             }
@@ -4196,7 +4196,7 @@ advance_and_retire_on_completion:
                 spawn_unparented_related_object(
                     908, position_x, position_y,
                     static_cast<unsigned char>(facing), 1,
-                    reinterpret_cast<const unsigned *>(packet_908_sequence_7), 3);
+                    packet_908_sequence_7, 3);
                 --active;
                 return;
             }

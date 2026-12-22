@@ -12,8 +12,8 @@ namespace th105 {
 
 #define D(v) static_cast<double>(v)
 #define MOVE() set_velocity_polar(spawn_params[0], spawn_params[1])
-#define SPAWN(a, l, c) spawn_unparented_related_object(a, position_x, position_y, facing, l, reinterpret_cast<const unsigned *>(payload), c)
-#define SPAWN_AT(a, x, y, l, c) spawn_unparented_related_object(a, x, y, facing, l, reinterpret_cast<const unsigned *>(payload), c)
+#define SPAWN(a, l, c) spawn_unparented_related_object(a, position_x, position_y, facing, l, payload, c)
+#define SPAWN_AT(a, x, y, l, c) spawn_unparented_related_object(a, x, y, facing, l, payload, c)
 #define OUTSIDE(xhi, xlo, yhi, ylo) (position_x > xhi || position_x < xlo || position_y > yhi || position_y < ylo)
 
 #define ACTIVE_821(period)                                                          \
@@ -795,7 +795,7 @@ void RemiliaObject::update_action() {
                         ground_payload[2] = 7;
                         spawn_unparented_related_object(
                             854, position_x, stage_surface_height_at_x(this), facing, 1,
-                            reinterpret_cast<const unsigned *>(ground_payload), 3);
+                            ground_payload, 3);
                     }
                 }
             }

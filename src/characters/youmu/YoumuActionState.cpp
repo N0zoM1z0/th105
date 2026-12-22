@@ -1155,7 +1155,7 @@ void Youmu::update_action()
                     position_y,
                     facing,
                     1,
-                    reinterpret_cast<const unsigned *>(third_object848_params),
+                    third_object848_params,
                     3);
             }
             if ( frame_index >= 5 )
@@ -1180,7 +1180,7 @@ void Youmu::update_action()
                 position_y,
                 facing,
                 1,
-                reinterpret_cast<const unsigned *>(object848_params),
+                object848_params,
                 3);
         }
         if ( frame_index >= 2 )
@@ -1260,7 +1260,7 @@ void Youmu::update_action()
                     position_y,
                     facing,
                     1,
-                    reinterpret_cast<const unsigned *>(fourth_object848_params),
+                    fourth_object848_params,
                     3);
             }
             if ( frame_index >= 5 )
@@ -1288,7 +1288,7 @@ void Youmu::update_action()
                 position_y,
                 facing,
                 1,
-                reinterpret_cast<const unsigned *>(second_object848_params),
+                second_object848_params,
                 3);
         }
         if ( frame_index >= 2 )
@@ -1660,7 +1660,7 @@ void Youmu::update_action()
             fourth_object800_params[2] = 0.0;
             fourth_object800_params[3] = 5.0;
             fourth_object800_params[4] = 0.0;
-            spawn_owned_object_via_manager(800, (position_x - 80 * facing), position_y + 210.0, facing, 1, reinterpret_cast<const unsigned *>(fourth_object800_params), 5);
+            spawn_owned_object_via_manager(800, (position_x - 80 * facing), position_y + 210.0, facing, 1, fourth_object800_params, 5);
         }
         return;
     case 401:
@@ -1688,7 +1688,7 @@ void Youmu::update_action()
             object800_params[2] = 0.0;
             object800_params[3] = 5.0;
             object800_params[4] = 0.0;
-            spawn_owned_object_via_manager(800, (position_x - 150 * facing), position_y + 25.0, facing, 1, reinterpret_cast<const unsigned *>(object800_params), 5);
+            spawn_owned_object_via_manager(800, (position_x - 150 * facing), position_y + 25.0, facing, 1, object800_params, 5);
         }
         return;
     case 402:
@@ -1716,7 +1716,7 @@ void Youmu::update_action()
             second_object800_params[2] = 0.0;
             second_object800_params[3] = 5.0;
             second_object800_params[4] = -25.0;
-            spawn_owned_object_via_manager(800, position_x + 170 * facing, position_y + 25.0, facing, 1, reinterpret_cast<const unsigned *>(second_object800_params), 5);
+            spawn_owned_object_via_manager(800, position_x + 170 * facing, position_y + 25.0, facing, 1, second_object800_params, 5);
         }
         return;
     case 404:
@@ -1752,7 +1752,7 @@ void Youmu::update_action()
             third_object800_params[2] = 0.0;
             third_object800_params[3] = 5.0;
             third_object800_params[4] = 10.0;
-            spawn_owned_object_via_manager(800, (position_x - 45 * facing), position_y + 225.0, facing, 1, reinterpret_cast<const unsigned *>(third_object800_params), 5);
+            spawn_owned_object_via_manager(800, (position_x - 45 * facing), position_y + 225.0, facing, 1, third_object800_params, 5);
         }
         return;
     case 406:
@@ -1790,7 +1790,7 @@ void Youmu::update_action()
             fifth_object800_params[2] = 0.0;
             fifth_object800_params[3] = 5.0;
             fifth_object800_params[4] = 60.0;
-            spawn_owned_object_via_manager(800, (position_x - 45 * facing), position_y + 225.0, facing, 1, reinterpret_cast<const unsigned *>(fifth_object800_params), 5);
+            spawn_owned_object_via_manager(800, (position_x - 45 * facing), position_y + 225.0, facing, 1, fifth_object800_params, 5);
         }
         return;
     case 408:
@@ -2005,7 +2005,7 @@ void Youmu::update_action()
         if ( frame_timer || frame_index != 3 )
             return;
         single_param = 0.0;
-        spawn_owned_object_via_manager(810, position_x + 30 * facing, position_y + 150.0, facing, 1, reinterpret_cast<const unsigned *>(&single_param), 1);
+        spawn_owned_object_via_manager(810, position_x + 30 * facing, position_y + 150.0, facing, 1, &single_param, 1);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(3);
         emit_effect(127,
@@ -2025,7 +2025,7 @@ void Youmu::update_action()
             return;
         second_single_param = 0.0;
         side = (unsigned char)facing;
-        spawn_owned_object_via_manager(810, (((double)(30 * (char)side) + position_x)), (position_y + 150.0), side, 1, reinterpret_cast<const unsigned *>(&second_single_param), 1);
+        spawn_owned_object_via_manager(810, (((double)(30 * (char)side) + position_x)), (position_y + 150.0), side, 1, &second_single_param, 1);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(3);
         emit_effect(127,
@@ -2048,7 +2048,7 @@ void Youmu::update_action()
         object815_params[2] = 0.0;
         if ( skill_levels[4] >= 2 )
             object815_params[2] = 3.0;
-        spawn_owned_object_via_manager(815, position_x + 80 * facing, position_y, facing, 1, reinterpret_cast<const unsigned *>((int *)object815_params), 3);
+        spawn_owned_object_via_manager(815, position_x + 80 * facing, position_y, facing, 1, object815_params, 3);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(7);
         emit_effect(127,
@@ -2071,7 +2071,7 @@ void Youmu::update_action()
         second_object815_params[2] = 0.0;
         if ( skill_levels[4] >= 2 )
             second_object815_params[2] = 3.0;
-        spawn_owned_object_via_manager(815, position_x + 80 * facing, position_y, facing, 1, reinterpret_cast<const unsigned *>((int *)second_object815_params), 3);
+        spawn_owned_object_via_manager(815, position_x + 80 * facing, position_y, facing, 1, second_object815_params, 3);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(7);
         emit_effect(127,
@@ -2096,7 +2096,7 @@ void Youmu::update_action()
                 object820_params[0] = 0.0;
                 object820_params[1] = work_short_0 + 30.0;
                 object820_params[2] = 0.0;
-                spawn_owned_object_via_manager(820, position_x + 170 * facing, position_y + 74.0, facing, 1, reinterpret_cast<const unsigned *>(object820_params), 2);
+                spawn_owned_object_via_manager(820, position_x + 170 * facing, position_y + 74.0, facing, 1, object820_params, 2);
             }
             ++work_short_0;
         }
@@ -2144,7 +2144,7 @@ void Youmu::update_action()
                 position_y,
                 facing,
                 1,
-                reinterpret_cast<const unsigned *>(second_object811_params),
+                second_object811_params,
                 3);
         }
         if ( sequence_entry(1) )
@@ -2216,7 +2216,7 @@ void Youmu::update_action()
                         position_y,
                         facing,
                         1,
-                        reinterpret_cast<const unsigned *>(third_object811_params),
+                        third_object811_params,
                         3);
                 }
                 if ( !frame_timer && frame_index == 14 )
@@ -2229,7 +2229,7 @@ void Youmu::update_action()
                         position_y,
                         facing,
                         1,
-                        reinterpret_cast<const unsigned *>(object811_params),
+                        object811_params,
                         3);
                 }
             }
@@ -2545,7 +2545,7 @@ void Youmu::update_action()
                         third_object821_params[0] = 60.0;
                         third_object821_params[1] = 0.0;
                         third_object821_params[2] = 0.0;
-                        spawn_owned_object_via_manager(821, position_x + 150 * facing, position_y + 115.0, facing, 1, reinterpret_cast<const unsigned *>(third_object821_params), 3);
+                        spawn_owned_object_via_manager(821, position_x + 150 * facing, position_y + 115.0, facing, 1, third_object821_params, 3);
                     }
                 }
             }
@@ -2578,7 +2578,7 @@ void Youmu::update_action()
                     consume_spirit(200, 120);
                     charge_card_gauge(25);
                     params[0] = 0.0f; params[1] = 0.0f; params[2] = 0.0f;
-                    spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(params), 3);
+                    spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, params, 3);
                     velocity_x = 12.5f;
                     emit_effect(128,
                         (100 * facing) + position_x, position_y, facing, -1);
@@ -2590,7 +2590,7 @@ void Youmu::update_action()
                 if (velocity_x < 0.0f) velocity_x = 0.0f;
                 if (!frame_timer && frame_index == 3) {
                     object812_params[0] = 0.0f; object812_params[1] = 0.0f; object812_params[2] = 1.0f;
-                    spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(object812_params), 3);
+                    spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, object812_params, 3);
                     velocity_x = 12.5f;
                     emit_effect(127, position_x, position_y, facing, -1);
                     charge_card_gauge(25);
@@ -2614,7 +2614,7 @@ void Youmu::update_action()
                         dispatch_character_wave_handle(6);
                         charge_card_gauge(25);
                         second_object812_params[0] = 0.0f; second_object812_params[1] = 0.0f; second_object812_params[2] = 2.0f;
-                        spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(second_object812_params), 3);
+                        spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, second_object812_params, 3);
                     }
                 }
             }
@@ -2636,7 +2636,7 @@ void Youmu::update_action()
                         dispatch_character_wave_handle(6);
                         charge_card_gauge(25);
                         third_object812_params[0] = 0.0f; third_object812_params[1] = 0.0f; third_object812_params[2] = 2.0f;
-                        spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(third_object812_params), 3);
+                        spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, third_object812_params, 3);
                     }
                 }
             }
@@ -2683,7 +2683,7 @@ void Youmu::update_action()
                         position_y,
                         facing,
                         1,
-                        reinterpret_cast<const unsigned *>(object817_params),
+                        object817_params,
                         4);
                 }
                 if ( !frame_timer && frame_index == 7 )
@@ -2741,7 +2741,7 @@ void Youmu::update_action()
                         position_y,
                         facing,
                         1,
-                        reinterpret_cast<const unsigned *>(second_object817_params),
+                        second_object817_params,
                         4);
                 }
                 if ( !frame_timer && frame_index == 7 )
@@ -2820,7 +2820,7 @@ void Youmu::update_action()
                 (position_y + 100.0),
                 facing,
                 1,
-                reinterpret_cast<const unsigned *>(object850_params),
+                object850_params,
                 3);
             dispatch_character_wave_handle(0x33u);
         }
@@ -2927,7 +2927,7 @@ void Youmu::update_action()
                         position_y,
                         facing,
                         1,
-                        reinterpret_cast<const unsigned *>(object851_params),
+                        object851_params,
                         3);
                 }
                 if ( !frame_timer )
@@ -2949,14 +2949,14 @@ void Youmu::update_action()
                                 spawn_owned_object_via_manager(821,
                                     (float)position_x + 175 * facing,
                                     position_y,
-                                    facing, -1, reinterpret_cast<const unsigned *>(object821_params), 3);
+                                    facing, -1, object821_params, 3);
                             }
                             else
                             {
                                 spawn_owned_object_via_manager(821,
                                     (float)position_x + 150 * facing,
                                     position_y,
-                                    facing, 1, reinterpret_cast<const unsigned *>(object821_params), 3);
+                                    facing, 1, object821_params, 3);
                             }
                             ray = ray + 1.0;
                         }
@@ -3001,7 +3001,7 @@ void Youmu::update_action()
                     (position_y + 100.0),
                     facing,
                     1,
-                    reinterpret_cast<const unsigned *>(params),
+                    params,
                     3);
                 // Target converts each roll as unsigned before the float payload store.
                 params[0] = (float)(unsigned int)selector_random_roll(0x168u);
@@ -3011,7 +3011,7 @@ void Youmu::update_action()
                     (position_y + 100.0),
                     facing,
                     1,
-                    reinterpret_cast<const unsigned *>(params),
+                    params,
                     3);
                 params[0] = (float)(unsigned int)selector_random_roll(0x168u);
                 spawn_owned_object_via_manager(852,
@@ -3019,7 +3019,7 @@ void Youmu::update_action()
                     (position_y + 100.0),
                     (unsigned char)-facing,
                     1,
-                    reinterpret_cast<const unsigned *>(params),
+                    params,
                     3);
                 // Target keeps one rounded float counter through this six-step loop.
                 sweep = 0.0;
@@ -3035,7 +3035,7 @@ void Youmu::update_action()
                         position_y,
                         facing,
                         -1,
-                        reinterpret_cast<const unsigned *>(params),
+                        params,
                         3);
                     else
                         spawn_owned_object_via_manager(821,
@@ -3043,7 +3043,7 @@ void Youmu::update_action()
                         position_y,
                         facing,
                         1,
-                        reinterpret_cast<const unsigned *>(params),
+                        params,
                         3);
                     sweep = sweep + 1.0;
                 }
@@ -3072,7 +3072,7 @@ void Youmu::update_action()
                         (position_y + 100.0),
                         facing,
                         1,
-                        reinterpret_cast<const unsigned *>(second_object812_params),
+                        second_object812_params,
                         3);
                     zero_velocity_acceleration();
                     next_sequence_block();
@@ -3157,7 +3157,7 @@ void Youmu::update_action()
                             (attack_state.opponent->position_y + 100.0),
                             facing,
                             1,
-                            reinterpret_cast<const unsigned *>(params),
+                            params,
                             3);
                         params[2] = 1.0;
                         heading_step = work_short_0;
@@ -3192,7 +3192,7 @@ void Youmu::update_action()
                             (orbit_x - lookup_orientation_cosine_quantized_abs(-params[0]) * 150.0) * facing
                             + attack_state.opponent->position_x,
                             orbit_y - lookup_orientation_sine_quantized_abs(-params[0]) * 150.0,
-                            facing, 1, reinterpret_cast<const unsigned *>(params), 3);
+                            facing, 1, params, 3);
                         params[2] = 3.0;
                         // Target computes these coordinates within the spawn argument schedule.
                         spawn_owned_object_via_manager(853,
@@ -3200,7 +3200,7 @@ void Youmu::update_action()
                             + attack_state.opponent->position_x,
                             lookup_orientation_sine_quantized_abs((float)(90.0 - params[0])) * 250.0
                             + (attack_state.opponent->position_y + 100.0),
-                            facing, 1, reinterpret_cast<const unsigned *>(params), 3);
+                            facing, 1, params, 3);
                         ++work_short_0;
                     }
                 }
@@ -3225,7 +3225,7 @@ void Youmu::update_action()
                         (position_y + 100.0),
                         facing,
                         1,
-                        reinterpret_cast<const unsigned *>(object812_params),
+                        object812_params,
                         3);
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 0;
@@ -3279,7 +3279,7 @@ void Youmu::update_action()
                         position_y,
                         facing,
                         1,
-                        reinterpret_cast<const unsigned *>(second_object812_params),
+                        second_object812_params,
                         3);
                 }
                 if ( !frame_timer )
@@ -3303,7 +3303,7 @@ void Youmu::update_action()
                                     position_y,
                                     facing,
                                     -1,
-                                    reinterpret_cast<const unsigned *>(second_object821_params),
+                                    second_object821_params,
                                     3);
                             }
                             else
@@ -3313,7 +3313,7 @@ void Youmu::update_action()
                                     position_y,
                                     facing,
                                     1,
-                                    reinterpret_cast<const unsigned *>(second_object821_params),
+                                    second_object821_params,
                                     3);
                             }
                             second_ray = second_ray + 1.0;
@@ -3359,7 +3359,7 @@ void Youmu::update_action()
                             (position_y + 100.0),
                             facing,
                             1,
-                            reinterpret_cast<const unsigned *>(object855_params),
+                            object855_params,
                             3);
                         object855_params[0] = (float)(unsigned int)selector_random_roll(0x258u);
                         object855_params[2] = 1.0;
@@ -3368,7 +3368,7 @@ void Youmu::update_action()
                             (position_y + 100.0),
                             facing,
                             1,
-                            reinterpret_cast<const unsigned *>(object855_params),
+                            object855_params,
                             3);
                         object855_params[0] = (float)(unsigned int)selector_random_roll(0x168u);
                         spawn_owned_object_via_manager(855,
@@ -3376,7 +3376,7 @@ void Youmu::update_action()
                             (position_y + 100.0),
                             (unsigned char)-facing,
                             1,
-                            reinterpret_cast<const unsigned *>(object855_params),
+                            object855_params,
                             3);
                         second_sweep = 0.0;
                         do
@@ -3389,7 +3389,7 @@ void Youmu::update_action()
                                 (position_y + 100.0),
                                 facing,
                                 1,
-                                reinterpret_cast<const unsigned *>(object855_params),
+                                object855_params,
                                 3);
                             second_sweep = second_sweep + 1.0;
                         }
@@ -3416,7 +3416,7 @@ void Youmu::update_action()
                     work_float_0,
                     facing,
                     (unsigned char)(2 * (position_y >= work_float_0) - 1),
-                    reinterpret_cast<const unsigned *>(object856_params), 3);
+                    object856_params, 3);
                 object856_params[0] = 0.0;
                 object856_params[1] = work_short_0 * 0.0 + 45.0;
                 object856_params[2] = 5.0;
@@ -3425,7 +3425,7 @@ void Youmu::update_action()
                     position_y,
                     facing,
                     1,
-                    reinterpret_cast<const unsigned *>(object856_params),
+                    object856_params,
                     3);
             }
             ++work_short_0;
@@ -3510,7 +3510,7 @@ void Youmu::update_action()
                 object857_params[0] = 0.0;
                 object857_params[1] = 0.0;
                 object857_params[2] = 0.0;
-                spawn_owned_object_via_manager(857, position_x + 50 * facing, (position_y - 20.0), facing, 1, reinterpret_cast<const unsigned *>(object857_params), 3);
+                spawn_owned_object_via_manager(857, position_x + 50 * facing, (position_y - 20.0), facing, 1, object857_params, 3);
                 dispatch_character_wave_handle(0x37u);
                 publish_battle_layout_scalar(10.0);
             }
@@ -3568,14 +3568,14 @@ void Youmu::update_action()
                 object900_params[2] = 0.0f;
                 spawn_owned_object_via_manager(900,
                     (140 * facing) + position_x,
-                    position_y + 20.0, facing, 1, reinterpret_cast<const unsigned *>(object900_params), 3);
+                    position_y + 20.0, facing, 1, object900_params, 3);
                 if (g_battle_difficulty == 3) {
                     object900_params[0] = -95.0f;
                     object900_params[1] = 0.0f;
                     object900_params[2] = 0.0f;
                     spawn_owned_object_via_manager(900,
                         (140 * facing) + position_x,
-                        position_y + 20.0, facing, 1, reinterpret_cast<const unsigned *>(object900_params), 3);
+                        position_y + 20.0, facing, 1, object900_params, 3);
                 }
                 dispatch_character_wave_handle(12);
                 for (float ray = 0.0f; ray < 8.0f; ray += 1.0f) {
@@ -3585,11 +3585,11 @@ void Youmu::update_action()
                     if (object900_params[0] >= 0.0f && object900_params[0] <= 180.0f) {
                         spawn_owned_object_via_manager(900,
                             (140 * facing) + position_x,
-                            position_y, facing, 1, reinterpret_cast<const unsigned *>(object900_params), 3);
+                            position_y, facing, 1, object900_params, 3);
                     } else {
                         spawn_owned_object_via_manager(900,
                             (140 * facing) + position_x,
-                            position_y, facing, -1, reinterpret_cast<const unsigned *>(object900_params), 3);
+                            position_y, facing, -1, object900_params, 3);
                     }
                 }
             }
@@ -3602,9 +3602,9 @@ void Youmu::update_action()
                     second_object812_params[1] = 20.0f;
                     second_object812_params[2] = 5.0f;
                     if (second_object812_params[0] >= 0.0f && second_object812_params[0] <= 180.0f)
-                        spawn_owned_object_via_manager(900, position_x, position_y, facing, 1, reinterpret_cast<const unsigned *>(second_object812_params), 3);
+                        spawn_owned_object_via_manager(900, position_x, position_y, facing, 1, second_object812_params, 3);
                     else
-                        spawn_owned_object_via_manager(900, position_x, position_y, facing, -1, reinterpret_cast<const unsigned *>(second_object812_params), 3);
+                        spawn_owned_object_via_manager(900, position_x, position_y, facing, -1, second_object812_params, 3);
                 }
             }
             return;
@@ -3626,7 +3626,7 @@ void Youmu::update_action()
                     (attack_state.opponent->position_y + 100.0),
                     facing,
                     1,
-                    reinterpret_cast<const unsigned *>(object901_params),
+                    object901_params,
                     3);
             }
             velocity_x = velocity_x - 1.0;
@@ -3656,7 +3656,7 @@ void Youmu::update_action()
                     (float)(unsigned int)selector_random_roll(0x280u) + 100.0,
                     facing,
                     1,
-                    reinterpret_cast<const unsigned *>(second_object901_params),
+                    second_object901_params,
                     3);
                 ++work_short_0;
             }
@@ -3781,7 +3781,7 @@ void Youmu::update_action()
                 position_y,
                 facing_value,
                 1,
-                reinterpret_cast<const unsigned *>(object902_params),
+                object902_params,
                 3);
             dispatch_character_wave_handle(0x34u);
             goto LABEL_1593;
@@ -3796,7 +3796,7 @@ void Youmu::update_action()
             second_object902_params[0] = 0.0;
             second_object902_params[1] = 120.0;
             second_object902_params[2] = 6.0;
-            spawn_owned_object_via_manager(902, position_x + 100 * facing, (position_y - 20.0), facing, 1, reinterpret_cast<const unsigned *>(second_object902_params), 3);
+            spawn_owned_object_via_manager(902, position_x + 100 * facing, (position_y - 20.0), facing, 1, second_object902_params, 3);
             dispatch_character_wave_handle(0x37u);
         LABEL_1593:
             publish_battle_layout_scalar(10.0);

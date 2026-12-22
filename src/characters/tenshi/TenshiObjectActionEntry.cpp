@@ -13,10 +13,10 @@ namespace th105 {
 #define MOVE() set_velocity_polar(spawn_params[0], spawn_params[1])
 #define SPAWN(a, x, y, l)                                                         \
     spawn_parented_related_object(a, x, y, static_cast<unsigned char>(facing), l, \
-                                  reinterpret_cast<const unsigned *>(payload), 3)
+                                  payload, 3)
 #define UNSPAWN(a, l)                                                                              \
     spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
-                                    l, reinterpret_cast<const unsigned *>(payload), 3)
+                                    l, payload, 3)
 
 __forceinline static float random_float(int n) {
     return static_cast<float>(static_cast<unsigned>(selector_random_roll(n)));
@@ -640,12 +640,12 @@ void TenshiObject::finalize_action() {
                     spawn_unparented_related_object(815, position_x,
                                                     stage_surface_height_at_x(this),
                                                     static_cast<unsigned char>(facing), 1,
-                                                    reinterpret_cast<const unsigned *>(payload), 3);
+                                                    payload, 3);
                 else
                     spawn_unparented_related_object(815, position_x,
                                                     stage_surface_height_at_x(this),
                                                     static_cast<unsigned char>(facing), -1,
-                                                    reinterpret_cast<const unsigned *>(payload), 3);
+                                                    payload, 3);
             }
         }
         return;

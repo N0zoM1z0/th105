@@ -12,7 +12,7 @@ public:
     virtual CharacterObject *spawn_object(
         CharacterObject *parent, th105::Character *credited_fighter, int action,
         float x, float y, signed char facing, unsigned char group,
-        const unsigned *words, int word_count) = 0;
+        const float *words, int word_count) = 0;
     virtual void release_all() = 0;
     virtual void invoke_slot_40_each() = 0;
     virtual void update_objects() = 0;
@@ -34,7 +34,7 @@ public:
     virtual CharacterObject *spawn_object(
         CharacterObject *parent, th105::Character *credited_fighter, int action,
         float x, float y, signed char facing, unsigned char group,
-        const unsigned *words, int word_count);
+        const float *words, int word_count);
     virtual void release_all();
     virtual void invoke_slot_40_each();
     virtual void update_objects();

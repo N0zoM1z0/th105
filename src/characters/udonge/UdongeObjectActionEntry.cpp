@@ -10,10 +10,10 @@ namespace th105 {
 #define MOVE() set_velocity_polar(spawn_params[0],spawn_params[1])
 #define SPAWN(a, l, c)                                                                           \
     spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
-                                  l, reinterpret_cast<const unsigned *>(payload), c)
+                                  l, payload, c)
 #define UNSPAWN(a, l, c)                                                                           \
     spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
-                                    l, reinterpret_cast<const unsigned *>(payload), c)
+                                    l, payload, c)
 #define SCALE(n,factor,base) scale_y=scale_x=static_cast<float>(random_float(n)*static_cast<double>(factor)+static_cast<double>(base))
 #define ROUND_SCALE(n, factor, base)                                                 \
     {                                                                                \

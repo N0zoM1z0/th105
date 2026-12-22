@@ -10,7 +10,7 @@ template <typename FighterType, typename ObjectType>
 CharacterObject *CharacterObjectManager<FighterType, ObjectType>::spawn_object(
     CharacterObject *parent, th105::Character *credited_fighter, int action_id,
     float x, float y, signed char facing, unsigned char draw_layer,
-    const unsigned *copied_words, int copied_word_count)
+    const float *copied_words, int copied_word_count)
 {
     ObjectType *object = this->acquire_and_link_object();
 

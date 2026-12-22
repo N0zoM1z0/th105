@@ -227,7 +227,7 @@ void Udonge::finalize_action()
             work_flag_0=1; attack_state.remaining_hits=1; attack_state.collision_result=0; opacity=0;
             spawn_owned_object_via_manager(848, position_x, position_y,
                                            static_cast<unsigned char>(facing), 1,
-                                           reinterpret_cast<const unsigned *>(payload), 3);
+                                           payload, 3);
             work_short_0=0; velocity_y=5.5f; return;
         }
         case 309: work_flag_0=1; attack_state.remaining_hits=1; attack_state.collision_result=0; return;

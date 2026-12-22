@@ -171,7 +171,7 @@ void Udonge::dispatch_input()
                     float parameters[3] = {0.0f, static_cast<float>(frame_index), 2.0f};
                     spawn_owned_object_via_manager(
                         848, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(parameters), 3);
+                        parameters, 3);
                     set_action(322);
                     reinterpret_cast<Character *>(this)->reset_input_snapshot();
                     opacity = 0;
@@ -181,7 +181,7 @@ void Udonge::dispatch_input()
                     float parameters[3] = {0.0f, static_cast<float>(frame_index), 1.0f};
                     spawn_owned_object_via_manager(
                         848, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                        reinterpret_cast<const unsigned *>(parameters), 3);
+                        parameters, 3);
                     set_action(321);
                     reinterpret_cast<Character *>(this)->reset_input_snapshot();
                     opacity = 0;

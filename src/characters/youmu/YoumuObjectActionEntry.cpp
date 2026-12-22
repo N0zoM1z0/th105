@@ -72,7 +72,7 @@ void YoumuObject::finalize_action()
             reinterpret_cast< ::YoumuObject *>(this)->spawn_unparented_related_object(
                 801, position_x, position_y,
                 static_cast<unsigned char>(facing),
-                1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned int *>(payload)), 3);
+                1, payload, 3);
         }
         return;
     }
@@ -190,7 +190,7 @@ void YoumuObject::finalize_action()
             reinterpret_cast< ::YoumuObject *>(this)->spawn_unparented_related_object(
                 823, position_x, position_y,
                 static_cast<unsigned char>(facing),
-                1, reinterpret_cast<const unsigned *>(reinterpret_cast<const unsigned int *>(payload)), 3);
+                1, payload, 3);
         }
         if (sequence_index == 1)
             work_float_0 = 0.25f;

@@ -84,7 +84,7 @@ __forceinline void Yukari::spawn_offset(int object, int xoff, double height, flo
 {
         spawn_owned_object_via_manager(object,
             xoff == 0 ? position_x : static_cast<float>(xoff * facing + static_cast<double>(position_x)),
-            static_cast<float>(position_y + height), facing, 1, reinterpret_cast<const unsigned *>(p), count);
+            static_cast<float>(position_y + height), facing, 1, p, count);
     }
 
 __forceinline void Yukari::ensure_recovery_object()
@@ -130,17 +130,17 @@ __forceinline void Yukari::packet981(float mode)
 {
     float p[3] = {0.0f, 0.0f, mode};
     spawn_owned_object_via_manager(981, position_x, position_y, facing, -1,
-                                   reinterpret_cast<const unsigned *>(p), 3);
+                                   p, 3);
     }
 
 __forceinline void Yukari::packet981_pair()
 {
     float p[3] = {0.0f, 0.0f, 0.0f};
     spawn_owned_object_via_manager(981, position_x, position_y, facing, -1,
-                                   reinterpret_cast<const unsigned *>(p), 3);
+                                   p, 3);
     p[2] = 6.0f;
     spawn_owned_object_via_manager(981, position_x, position_y, facing, -1,
-                                   reinterpret_cast<const unsigned *>(p), 3);
+                                   p, 3);
     }
 
 __forceinline bool Yukari::recover_action()
@@ -165,7 +165,7 @@ __forceinline void Yukari::packet848(float mode, int layer)
 {
     float p[3] = {0.0f, 0.0f, mode};
     spawn_owned_object_via_manager(848, position_x, position_y, facing, layer,
-                                   reinterpret_cast<const unsigned *>(p), 3);
+                                   p, 3);
     }
 
 __forceinline void Yukari::aim800(float cap)
@@ -287,7 +287,7 @@ __forceinline void Yukari::ground810(unsigned &control, int frame, int x)
             float p[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(
                 810, static_cast<float>(x * facing + static_cast<double>(position_x)), 0.0f, facing,
-                1, reinterpret_cast<const unsigned *>(p), 3);
+                1, p, 3);
             dispatch_character_wave_handle(10);
         }
     }
@@ -304,7 +304,7 @@ __forceinline void Yukari::air810(unsigned &control, int x)
                 float p[3] = {0.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(
                     810, static_cast<float>(x * facing + static_cast<double>(position_x)), 640.0f,
-                    facing, 1, reinterpret_cast<const unsigned *>(p), 3);
+                    facing, 1, p, 3);
                 dispatch_character_wave_handle(10);
             }
             if (!frame_timer && frame_index == 7)
@@ -504,7 +504,7 @@ __forceinline void Yukari::opening825()
     dispatch_character_wave_handle(15);
     float p[3] = {0.0f, 0.0f, 0.0f};
     spawn_owned_object_via_manager(825, position_x, static_cast<float>(position_y + 100.0), facing,
-                                   -1, reinterpret_cast<const unsigned *>(p), 3);
+                                   -1, p, 3);
     }
 
 __forceinline void Yukari::ground825()
@@ -537,7 +537,7 @@ __forceinline void Yukari::ground825()
                 spawn_owned_object_via_manager(
                     825, static_cast<float>(70 * facing + static_cast<double>(position_x)),
                     static_cast<float>(position_y + 100.0), facing, -1,
-                    reinterpret_cast<const unsigned *>(p), 3);
+                    p, 3);
                 sequence_time = 0;
                 scale_x = 1.0f;
                 velocity_x = 20.0f;
@@ -592,7 +592,7 @@ __forceinline void Yukari::diving825()
                 dispatch_character_wave_handle(16);
                 float p[3] = {0.0f, 0.0f, 2.0f};
                 spawn_owned_object_via_manager(825, position_x, position_y, facing, -1,
-                                               reinterpret_cast<const unsigned *>(p), 3);
+                                               p, 3);
                 sequence_time = 0;
                 scale_x = 1.0f;
                 velocity_x = 0.0f;
@@ -611,15 +611,15 @@ __forceinline void Yukari::opening826()
     center_y = 135.0f;
     float p[3] = {0.0f, 0.0f, 1.0f};
     spawn_owned_object_via_manager(826, position_x, position_y, facing, -1,
-                                   reinterpret_cast<const unsigned *>(p), 3);
+                                   p, 3);
     p[1] = 0.5f;
     p[2] = 4.0f;
     spawn_owned_object_via_manager(826, position_x, position_y, facing, -1,
-                                   reinterpret_cast<const unsigned *>(p), 3);
+                                   p, 3);
     p[2] = 4.0f;
     p[1] = 0.25f;
     spawn_owned_object_via_manager(826, position_x, position_y, facing, -1,
-                                   reinterpret_cast<const unsigned *>(p), 3);
+                                   p, 3);
     dispatch_character_wave_handle(1);
     consume_spirit(200, 120);
     charge_card_gauge(50);
@@ -629,7 +629,7 @@ __forceinline void Yukari::packet826(float mode)
 {
     float p[3] = {0.0f, 0.0f, mode};
     spawn_owned_object_via_manager(826, position_x, position_y, facing, 1,
-                                   reinterpret_cast<const unsigned *>(p), 3);
+                                   p, 3);
     }
 
 __forceinline void Yukari::launch826(float mode)
@@ -637,14 +637,14 @@ __forceinline void Yukari::launch826(float mode)
     velocity_x = 6.0f;
     float p[3] = {0.0f, 0.5f, 4.0f};
     spawn_owned_object_via_manager(826, position_x, position_y, facing, -1,
-                                   reinterpret_cast<const unsigned *>(p), 3);
+                                   p, 3);
     p[2] = 4.0f;
     p[1] = 0.25f;
     spawn_owned_object_via_manager(826, position_x, position_y, facing, -1,
-                                   reinterpret_cast<const unsigned *>(p), 3);
+                                   p, 3);
     p[2] = mode;
     spawn_owned_object_via_manager(826, position_x, static_cast<float>(position_y - 250.0), facing,
-                                   1, reinterpret_cast<const unsigned *>(p), 3);
+                                   1, p, 3);
     dispatch_character_wave_handle(1);
     }
 
@@ -710,7 +710,7 @@ __forceinline void Yukari::shower856()
                     position_x),
                 static_cast<float>(base_y - static_cast<double>(static_cast<float>(
                                                 static_cast<unsigned>(selector_random_roll(400))))),
-                facing, -1, reinterpret_cast<const unsigned *>(p), 3);
+                facing, -1, p, 3);
             work_float_0 = static_cast<float>(work_float_0 + 1.0);
         }
         ++work_short_0;
@@ -724,11 +724,11 @@ __forceinline void Yukari::difficulty900(int period, int extra_modulus)
             if (work_short_2 % 2 == 0)
                 spawn_owned_object_via_manager(900, position_x,
                                                static_cast<float>(100.0 + position_y), facing, 1,
-                                               reinterpret_cast<const unsigned *>(p), 3);
+                                               p, 3);
             else
                 spawn_owned_object_via_manager(
                     900, position_x, static_cast<float>(100.0 + position_y),
-                    static_cast<signed char>(-facing), 1, reinterpret_cast<const unsigned *>(p), 3);
+                    static_cast<signed char>(-facing), 1, p, 3);
         }
         if (extra_modulus && work_short_2 % extra_modulus == 0) {
             p[2] = 1.0f;
@@ -737,12 +737,12 @@ __forceinline void Yukari::difficulty900(int period, int extra_modulus)
                 if (work_short_2 % 4 == 0)
                     spawn_owned_object_via_manager(900, position_x,
                                                    static_cast<float>(position_y + 100.0), facing,
-                                                   1, reinterpret_cast<const unsigned *>(p), 3);
+                                                   1, p, 3);
                 else
                     spawn_owned_object_via_manager(900, position_x,
                                                    static_cast<float>(position_y + 100.0),
                                                    static_cast<signed char>(-facing), 1,
-                                                   reinterpret_cast<const unsigned *>(p), 3);
+                                                   p, 3);
             }
         }
         ++work_short_2;
@@ -754,15 +754,15 @@ __forceinline void Yukari::opening910()
     center_y = 135.0f;
     float p[3] = {0.0f, 0.0f, 1.0f};
     spawn_owned_object_via_manager(910, position_x, position_y, facing, -1,
-                                   reinterpret_cast<const unsigned *>(p), 3);
+                                   p, 3);
     p[1] = 0.5f;
     p[2] = 4.0f;
     spawn_owned_object_via_manager(910, position_x, position_y, facing, -1,
-                                   reinterpret_cast<const unsigned *>(p), 3);
+                                   p, 3);
     p[2] = 4.0f;
     p[1] = 0.25f;
     spawn_owned_object_via_manager(910, position_x, position_y, facing, -1,
-                                   reinterpret_cast<const unsigned *>(p), 3);
+                                   p, 3);
     dispatch_character_wave_handle(1);
     }
 
@@ -770,7 +770,7 @@ __forceinline void Yukari::packet910(float mode)
 {
     float p[3] = {0.0f, 0.0f, mode};
     spawn_owned_object_via_manager(910, position_x, position_y, facing, 1,
-                                   reinterpret_cast<const unsigned *>(p), 3);
+                                   p, 3);
     }
 
 __forceinline void Yukari::launch910(float mode, float vx)
@@ -778,14 +778,14 @@ __forceinline void Yukari::launch910(float mode, float vx)
     velocity_x = vx;
     float p[3] = {0.0f, 0.5f, 4.0f};
     spawn_owned_object_via_manager(910, position_x, position_y, facing, -1,
-                                   reinterpret_cast<const unsigned *>(p), 3);
+                                   p, 3);
     p[2] = 4.0f;
     p[1] = 0.25f;
     spawn_owned_object_via_manager(910, position_x, position_y, facing, -1,
-                                   reinterpret_cast<const unsigned *>(p), 3);
+                                   p, 3);
     p[2] = mode;
     spawn_owned_object_via_manager(910, position_x, static_cast<float>(position_y - 250.0), facing,
-                                   1, reinterpret_cast<const unsigned *>(p), 3);
+                                   1, p, 3);
     dispatch_character_wave_handle(1);
     }
 
@@ -805,7 +805,7 @@ __forceinline void Yukari::burst910(float *p, int count, double angle, int range
                 static_cast<float>(
                     base - static_cast<float>(static_cast<unsigned>(selector_random_roll(200)))),
                 attack_state.owner_fighter->position_y, facing, 1,
-                reinterpret_cast<const unsigned *>(p), 3);
+                p, 3);
         }
     }
 
@@ -1092,7 +1092,7 @@ case 201:
             spawn_owned_object_via_manager(
                 849, static_cast<float>(200 * facing + static_cast<double>(position_x)),
                 static_cast<float>(position_y + 70.0), static_cast<signed char>(-facing), -1,
-                reinterpret_cast<const unsigned *>(p), 3);
+                p, 3);
         }
     }
     if(advance_frame_and_dispatch()){set_action(FighterStand);velocity_x=0.0f;return;}
@@ -1105,7 +1105,7 @@ case 201:
             dispatch_character_wave_handle(5);
         float p[3] = {0.0f, 0.0f, 0.0f};
         spawn_owned_object_via_manager(849, position_x, position_y, facing, -1,
-                                       reinterpret_cast<const unsigned *>(p), 3);
+                                       p, 3);
     }
     return;
 case 202:
@@ -1716,7 +1716,7 @@ case 402:
     if (entry(0)) {
         float p[3] = {0.0f, 0.0f, 3.0f};
         spawn_owned_object_via_manager(800, position_x, position_y, facing, -1,
-                                       reinterpret_cast<const unsigned *>(p), 3);
+                                       p, 3);
     }
     if (work_short_0 == 1) {
         if (!sequence_index && work_short_1 % 3 == 0 && work_float_1 < 5.0f) {
@@ -1730,7 +1730,7 @@ case 402:
                 spawn_owned_object_via_manager(
                     800, static_cast<float>((20.0 + work_float_1 * 15.0) * facing + position_x),
                     static_cast<float>(position_y - 20.0), facing, 1,
-                    reinterpret_cast<const unsigned *>(p), 3);
+                    p, 3);
             }
             charge_card_gauge(10);
             dispatch_character_wave_handle(2);
@@ -1790,7 +1790,7 @@ case 406:
     if (entry(0)) {
         float p[3] = {0.0f, 0.0f, 3.0f};
         spawn_owned_object_via_manager(800, position_x, static_cast<float>(position_y + 30.0),
-                                       facing, -1, reinterpret_cast<const unsigned *>(p), 3);
+                                       facing, -1, p, 3);
     }
     if(!input_b)work_flag_0=0;
     if (work_short_0 == 1) {
@@ -1806,7 +1806,7 @@ case 406:
                 spawn_owned_object_via_manager(
                     800, static_cast<float>((work_float_1 * 15.0 + 20.0) * facing + position_x),
                     static_cast<float>(position_y + 40.0), facing, 1,
-                    reinterpret_cast<const unsigned *>(p), 3);
+                    p, 3);
             }
             charge_card_gauge(10);
             dispatch_character_wave_handle(2);
@@ -2167,14 +2167,14 @@ case 602:
         if (!frame_timer && frame_index == 6) {
             float p[3] = {0.0f, 14.0f, 0.0f};
             spawn_owned_object_via_manager(852, position_x, 0.0f, facing, 1,
-                                           reinterpret_cast<const unsigned *>(p), 3);
+                                           p, 3);
             dispatch_character_wave_handle(56);
         }
     }
     if (sequence_index == 1 && !frame_timer && frame_index == 2) {
         float p[3] = {0.0f, 14.0f, 0.0f};
         spawn_owned_object_via_manager(852, position_x, 0.0f, static_cast<signed char>(-facing), 1,
-                                       reinterpret_cast<const unsigned *>(p), 3);
+                                       p, 3);
         dispatch_character_wave_handle(56);
     }
     return;
@@ -2194,22 +2194,22 @@ case 605:
             float p[3] = {0.0f, 20.0f, 0.0f};
             spawn_owned_object_via_manager(
                 855, static_cast<float>(100 * facing + static_cast<double>(position_x)),
-                static_cast<float>(position_y + 115.0), 1, 1, reinterpret_cast<const unsigned *>(p),
+                static_cast<float>(position_y + 115.0), 1, 1, p,
                 3);
             p[0] = 90.0f;
             spawn_owned_object_via_manager(
                 855, static_cast<float>(100 * facing + static_cast<double>(position_x)),
-                static_cast<float>(position_y + 115.0), 1, 1, reinterpret_cast<const unsigned *>(p),
+                static_cast<float>(position_y + 115.0), 1, 1, p,
                 3);
             p[0] = -90.0f;
             spawn_owned_object_via_manager(
                 855, static_cast<float>(100 * facing + static_cast<double>(position_x)),
-                static_cast<float>(position_y + 115.0), 1, 1, reinterpret_cast<const unsigned *>(p),
+                static_cast<float>(position_y + 115.0), 1, 1, p,
                 3);
             p[0] = 180.0f;
             spawn_owned_object_via_manager(
                 855, static_cast<float>(100 * facing + static_cast<double>(position_x)),
-                static_cast<float>(position_y + 115.0), 1, 1, reinterpret_cast<const unsigned *>(p),
+                static_cast<float>(position_y + 115.0), 1, 1, p,
                 3);
             dispatch_character_wave_handle(56);
         }
@@ -2257,7 +2257,7 @@ case 607:
                     spawn_owned_object_via_manager(
                         857, attack_state.opponent->position_x,
                         static_cast<float>(attack_state.opponent->position_y + 100.0), facing, 1,
-                        reinterpret_cast<const unsigned *>(p), 3);
+                        p, 3);
                 else {
                     float x = static_cast<float>(
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(640))) +
@@ -2274,7 +2274,7 @@ case 607:
                     else if (y > 680.0f)
                         y = 680.0f;
                     spawn_owned_object_via_manager(857, x, y, facing, 1,
-                                                   reinterpret_cast<const unsigned *>(p), 3);
+                                                   p, 3);
                 }
             }
             ++work_short_2;
@@ -2291,7 +2291,7 @@ case 615:
             float p[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(865, static_cast<float>(position_x - 150 * facing),
                                            200.0f, facing, -2,
-                                           reinterpret_cast<const unsigned *>(p), 3);
+                                           p, 3);
             dispatch_character_wave_handle(53);
         }
     }
@@ -2531,7 +2531,7 @@ case 740:
                     spawn_owned_object_via_manager(
                         STORY_CROSSFIRE, attack_state.opponent->position_x,
                         static_cast<float>(attack_state.opponent->position_y + 100.0), facing, 1,
-                        reinterpret_cast<const unsigned *>(p), 3);
+                        p, 3);
                 else {
                     float x = static_cast<float>(
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(640))) +
@@ -2548,7 +2548,7 @@ case 740:
                     else if (y > 680.0f)
                         y = 680.0f;
                     spawn_owned_object_via_manager(STORY_CROSSFIRE, x, y, facing, 1,
-                                                   reinterpret_cast<const unsigned *>(p), 3);
+                                                   p, 3);
                 }
             }
             ++work_short_2;
@@ -2617,21 +2617,21 @@ case 794:
         if (!frame_timer && frame_index == 4) {
             float p[3] = {0.0f, 0.0f, 1.0f};
             spawn_owned_object_via_manager(899, position_x, position_y, facing, -1,
-                                           reinterpret_cast<const unsigned *>(p), 3);
+                                           p, 3);
             p[1] = 0.5f;
             p[2] = 4.0f;
             spawn_owned_object_via_manager(899, position_x, position_y, facing, -1,
-                                           reinterpret_cast<const unsigned *>(p), 3);
+                                           p, 3);
             p[2] = 4.0f;
             p[1] = 0.25f;
             spawn_owned_object_via_manager(899, position_x, position_y, facing, -1,
-                                           reinterpret_cast<const unsigned *>(p), 3);
+                                           p, 3);
             dispatch_character_wave_handle(1);
         }
         if (!frame_timer && frame_index == 6) {
             float p[3] = {0.0f, 0.0f, 5.0f};
             spawn_owned_object_via_manager(899, position_x, position_y, facing, 1,
-                                           reinterpret_cast<const unsigned *>(p), 3);
+                                           p, 3);
             dispatch_character_wave_handle(5);
         }
     }

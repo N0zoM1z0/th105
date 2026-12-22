@@ -77,7 +77,7 @@ __forceinline void Yuyuko::spawn_offset(int object,int xoff,double yoff,float *p
         float x=xoff==0?position_x:(xoff<0?
             static_cast<float>(position_x-static_cast<float>(-xoff*static_cast<signed char>(direction))):
             static_cast<float>(xoff*static_cast<signed char>(direction)+static_cast<double>(position_x)));
-        spawn_owned_object_via_manager(object,x,y,direction,1,reinterpret_cast<const unsigned *>(p),count);
+        spawn_owned_object_via_manager(object,x,y,direction,1,p,count);
     }
 
 __forceinline Character * Yuyuko::peer()
@@ -128,7 +128,7 @@ __forceinline void Yuyuko::circle801(float *p)
 {
         spawn_owned_object_via_manager(801,static_cast<float>(lookup_orientation_cosine_quantized_abs(-p[0])*100.0*facing+position_x),
               static_cast<float>(lookup_orientation_sine_quantized_abs(p[0])*100.0+position_y+100.0),
-              static_cast<unsigned char>(facing),1,reinterpret_cast<const unsigned *>(p),3);
+              static_cast<unsigned char>(facing),1,p,3);
     }
 
 __forceinline void Yuyuko::spread810_loop(float *p,double base,int count)
@@ -165,7 +165,7 @@ __forceinline void Yuyuko::arc812_emit(float limit,double angle_scale,double spe
                                    position_x),
                 static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0]) * 40.0 +
                                    (static_cast<double>(position_y) + 120.0)),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(p), 4);
+                static_cast<unsigned char>(facing), 1, p, 4);
         }
         work_float_1=static_cast<float>(work_float_1+1.0);
     }
@@ -208,7 +208,7 @@ __forceinline void Yuyuko::ring820(float mode)
                                    static_cast<float>(static_cast<float>(n) - 6.0)) *
                                    300.0 +
                                (position_y + 170.0)),
-            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(p), 3);
+            static_cast<unsigned char>(facing), 1, p, 3);
     }
     }
 
@@ -235,7 +235,7 @@ __forceinline void Yuyuko::orbit_spell(int object,float *p,bool reverse)
                                    lookup_orientation_cosine_quantized_abs(-p[0]) * 100.0 * facing),
                 static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0]) * 100.0 +
                                    position_y + 100.0),
-                static_cast<unsigned char>(-facing), 1, reinterpret_cast<const unsigned *>(p), 3);
+                static_cast<unsigned char>(-facing), 1, p, 3);
         } else {
             spawn_owned_object_via_manager(
                 object,
@@ -243,7 +243,7 @@ __forceinline void Yuyuko::orbit_spell(int object,float *p,bool reverse)
                                    position_x),
                 static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0]) * 100.0 +
                                    position_y + 100.0),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(p), 3);
+                static_cast<unsigned char>(facing), 1, p, 3);
         }
     }
 
@@ -271,11 +271,11 @@ __forceinline void Yuyuko::pair857(bool air)
         spawn_owned_object_via_manager(
             857, static_cast<float>(signed_facing() * static_cast<double>(radius) + position_x),
             air ? static_cast<float>(position_y + height) : height,
-            static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(p), 3);
+            static_cast<unsigned char>(facing), -1, p, 3);
         spawn_owned_object_via_manager(
             857, static_cast<float>(position_x - signed_facing() * static_cast<double>(radius)),
             air ? static_cast<float>(position_y + height) : height,
-            static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(p), 3);
+            static_cast<unsigned char>(facing), 1, p, 3);
         dispatch_character_wave_handle(16);++work_short_0;
     }
 
@@ -298,7 +298,7 @@ __forceinline void Yuyuko::difficulty900(float *p,bool every_wave)
                                        static_cast<float>(static_cast<float>(n) - 6.0)) *
                                        300.0 +
                                    (position_y + 170.0)),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(p), 3);
+                static_cast<unsigned char>(facing), 1, p, 3);
         }
     }
 
@@ -1168,7 +1168,7 @@ case 402:
                                            static_cast<float>(20 * work_short_2)) *
                                            150.0 +
                                        position_y + 50.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(p),
+                    static_cast<unsigned char>(facing), 1, p,
                     3);
             }
             for (n = 4; n; --n) {
@@ -1184,7 +1184,7 @@ case 402:
                                            static_cast<float>(20 * work_short_2)) *
                                            150.0 +
                                        position_y + 50.0),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(p),
+                    static_cast<unsigned char>(facing), 1, p,
                     3);
             }
             ++work_short_2;
@@ -1951,7 +1951,7 @@ case 560:{
                     static_cast<float>(
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(200))) +
                         position_y),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(p),
+                    static_cast<unsigned char>(facing), 1, p,
                     3);
             }
         }
@@ -1995,7 +1995,7 @@ case 561:{
                     static_cast<float>(
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(200))) +
                         position_y),
-                    static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(p),
+                    static_cast<unsigned char>(facing), 1, p,
                     3);
             }
         }
@@ -2150,14 +2150,14 @@ case 599:
             static_cast<float>(20 * signed_facing() * (work_short_0 + 1) +
                                static_cast<double>(position_x)),
             position_y, static_cast<unsigned char>(facing), 1,
-            reinterpret_cast<const unsigned *>(p), 3);
+            p, 3);
         p[0]=static_cast<float>(mt19937_next_u32()%360u);p[1]=0.0f;p[2]=1.0f;
         spawn_owned_object_via_manager(
             801,
             static_cast<float>(20 * signed_facing() * (work_short_0 + 1) +
                                static_cast<double>(position_x)),
             position_y, static_cast<unsigned char>(facing), 1,
-            reinterpret_cast<const unsigned *>(p), 3);
+            p, 3);
         if(work_short_0==1){dispatch_character_wave_handle(0);consume_spirit(200,120);}++work_short_0;
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);if(!frame_timer && frame_index==5)work_short_0=1;return;
@@ -2262,7 +2262,7 @@ case 604:
         float p[3] = {0.0f, 0.0f, 4.0f};
         spawn_owned_object_via_manager(854, peer()->position_x, 0.0f,
                                        static_cast<unsigned char>(facing), 1,
-                                       reinterpret_cast<const unsigned *>(p), 3);
+                                       p, 3);
         dispatch_character_wave_handle(54);
     }
     if(!sequence_index && !frame_timer && frame_index==1)spell_flash(10,130.0,5);return;
@@ -2311,7 +2311,7 @@ case 607:
         float p[3] = {0.0f, 0.0f, 14.0f};
         spawn_owned_object_via_manager(857, static_cast<float>(position_x - 20 * signed_facing()),
                                        position_y, static_cast<unsigned char>(facing), -1,
-                                       reinterpret_cast<const unsigned *>(p), 3);
+                                       p, 3);
     }
     return;
 case 657:
@@ -2333,7 +2333,7 @@ case 657:
         float p[3] = {0.0f, 0.0f, 14.0f};
         spawn_owned_object_via_manager(857, static_cast<float>(position_x - 20 * signed_facing()),
                                        position_y, static_cast<unsigned char>(facing), -1,
-                                       reinterpret_cast<const unsigned *>(p), 3);
+                                       p, 3);
     }
     if(sequence_index==3 && !frame_timer && frame_index==2)acceleration_y=0.25f;return;
 
@@ -2355,7 +2355,7 @@ case 608:
             p[2] = 1.0f;
             spawn_owned_object_via_manager(
                 858, peer()->position_x, static_cast<float>(peer()->position_y + 100.0),
-                static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned *>(p), 3);
+                static_cast<unsigned char>(facing), 1, p, 3);
         }
     }
     if(!sequence_index && !frame_timer && frame_index==4)spell_flash(0,150.0,3);return;
@@ -2577,7 +2577,7 @@ case STORY_HOVER:
             static_cast<float>(lookup_orientation_cosine_quantized_abs(-payload[0]) * payload[1] * facing + position_x),
             static_cast<float>(lookup_orientation_cosine_quantized_abs(-payload[0]) * payload[1] +
                                (static_cast<double>(position_y) + 100.0)),
-            static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned *>(payload), 3);
+            static_cast<unsigned char>(facing), -1, payload, 3);
     }
     if (sequence_index == STORY_HOVER_WINDUP && sequence_time >= 120) {
         next_sequence_block();
@@ -2598,14 +2598,14 @@ case STORY_HOVER:
         spawn_offset(STORY_HOVER_AURA, 0, 100.0, payload, 3);
         payload[2] = 0.0f;
         spawn_owned_object_via_manager(STORY_HOVER_AURA, position_x, position_y, static_cast<unsigned char>(facing),
-                                       -1, reinterpret_cast<const unsigned *>(payload), 3);
+                                       -1, payload, 3);
         dispatch_character_wave_handle(17);
     }
     if (sequence_index == STORY_HOVER_APPEARANCE && !frame_timer && frame_index == 2) {
         float payload[3] = {0.0f, 0.0f, 2.0f};
         spawn_owned_object_via_manager(STORY_HOVER_AURA, position_x, static_cast<float>(position_y + 100.0),
                                        static_cast<unsigned char>(facing), -1,
-                                       reinterpret_cast<const unsigned *>(payload), 3);
+                                       payload, 3);
         dispatch_character_wave_handle(18);
     }
     return;

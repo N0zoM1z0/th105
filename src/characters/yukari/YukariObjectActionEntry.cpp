@@ -12,10 +12,10 @@ namespace th105 {
 #define MAYSELECT() if (spawn_params[2] != 0.0f) SELECT()
 #define SPAWN(a, x, y, layer, count)                                                  \
     spawn_parented_related_object(a, x, y, static_cast<unsigned char>(facing), layer, \
-                                  reinterpret_cast<const unsigned *>(payload), count)
+                                  payload, count)
 #define UNSPAWN(a, x, y, layer, count)                                                  \
     spawn_unparented_related_object(a, x, y, static_cast<unsigned char>(facing), layer, \
-                                    reinterpret_cast<const unsigned *>(payload), count)
+                                    payload, count)
 
 __forceinline static float random_float(int n) {
     return static_cast<float>(static_cast<unsigned>(selector_random_roll(n)));

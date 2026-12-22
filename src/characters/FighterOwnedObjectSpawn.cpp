@@ -11,7 +11,7 @@ CharacterObject *Character::spawn_owned_object_via_manager(
     float y,
     signed char facing,
     signed char group,
-    const unsigned *words,
+    const float *words,
     int word_count)
 {
     return object_manager->spawn_object(

@@ -122,7 +122,7 @@ void CharacterEx::update_shared_state()
                 static_cast<unsigned char>(facing),
                 static_cast<unsigned char>(
                     1 - 2 * (vertical_offset >= 0.0f)),
-                reinterpret_cast<const unsigned *>(parameters),
+                parameters,
                 3);
             zero = 0.0f;
                 } else {

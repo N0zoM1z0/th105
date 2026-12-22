@@ -100,7 +100,7 @@ void Yuyuko::update_control_mode()
                             spawn_owned_object_via_manager(
                                 STORY_SPIRAL_EMITTER, center_x, center_y,
                                 static_cast<unsigned char>(facing), 1,
-                                reinterpret_cast<const unsigned *>(payload), 3);
+                                payload, 3);
                         }
                         ++spiral_waves_emitted;
                         dispatch_character_wave_handle(13);

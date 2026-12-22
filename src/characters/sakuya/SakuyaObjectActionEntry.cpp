@@ -19,7 +19,7 @@ __forceinline static void spawn_entry_child(::SakuyaObject *entry, int action,
 {
     entry->spawn_parented_related_object(
         action, entry->position_x, entry->position_y, entry->facing, -1,
-        reinterpret_cast<const unsigned *>(payload), count);
+        payload, count);
 }
 
 __forceinline static float random_float(int n) { return static_cast<float>(static_cast<unsigned>(selector_random_roll(n))); }
@@ -237,7 +237,7 @@ void SakuyaObject::finalize_action()
             payload[0]=0.0f; payload[1]=0.0f; payload[2]=3.0f; payload[3]=0.0f;
             spawn_unparented_related_object(
                 858, position_x, position_y, static_cast<unsigned char>(facing), 1,
-                reinterpret_cast<const unsigned *>(payload), 4);
+                payload, 4);
         }
         return;
     }
@@ -249,15 +249,15 @@ void SakuyaObject::finalize_action()
             payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=1.0f;
             spawn_parented_related_object(
                 859, position_x, position_y, 1, -1,
-                reinterpret_cast<const unsigned *>(payload), 3);
+                payload, 3);
             payload[2] = 2.0f;
             spawn_parented_related_object(
                 859, position_x, position_y, 1, -1,
-                reinterpret_cast<const unsigned *>(payload), 3);
+                payload, 3);
             payload[2] = 3.0f;
             spawn_parented_related_object(
                 859, position_x, position_y, 1, -1,
-                reinterpret_cast<const unsigned *>(payload), 3);
+                payload, 3);
             set_velocity_polar(spawn_params[0], spawn_params[1]);
         }
         if (sequence_index==1) { scale_x=0.0f; scale_y=0.0f; }
@@ -286,15 +286,15 @@ void SakuyaObject::finalize_action()
             payload[0]=spawn_params[0]; payload[1]=0.0f; payload[2]=1.0f;
             spawn_parented_related_object(
                 901, position_x, position_y, 1, -1,
-                reinterpret_cast<const unsigned *>(payload), 3);
+                payload, 3);
             payload[2] = 2.0f;
             spawn_parented_related_object(
                 901, position_x, position_y, 1, -1,
-                reinterpret_cast<const unsigned *>(payload), 3);
+                payload, 3);
             payload[2] = 3.0f;
             spawn_parented_related_object(
                 901, position_x, position_y, 1, -1,
-                reinterpret_cast<const unsigned *>(payload), 3);
+                payload, 3);
             set_velocity_polar(spawn_params[0], spawn_params[1]);
         }
         if (sequence_index==1) { scale_x=0.0f; scale_y=0.0f; }

@@ -8200,3 +8200,15 @@ Object actions keep their numbers: each object family numbers its own PAT keys.
 `FighterCommonActionState.cpp` lost its decompiler temporaries. Each fold was
 accepted only when the unit still matched. The object action headers dropped comments about call views that no longer
 exist.
+
+### Spawn parameters are floats; Youmu action-state locals — 2026-12-22
+
+The spawn family (`spawn_owned_object_via_manager`, the manager's
+`spawn_object` and both related-object helpers) takes `const float *`: the
+words are copied into `spawn_params`, a float array. The copy is a `memcpy`,
+so code generation is unchanged, and about 2,300 `reinterpret_cast`s went away.
+
+`YoumuActionState.cpp` no longer has `vNNN` locals. Spawn parameter arrays are
+named after the object they feed (`object815_params`). Moving them into their
+`case` blocks changes the stack layout for most of them, so they stay at
+function scope.
