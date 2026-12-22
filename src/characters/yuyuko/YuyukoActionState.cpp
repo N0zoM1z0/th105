@@ -726,16 +726,16 @@ case FighterFlight: {
     if(sequence_index==9 || sequence_index==10 || sequence_index==11)velocity_y-=acceleration_y;
     if(sequence_index>0 && sequence_index<9) {
         ++count_3;
-        work_short_2=static_cast<short>(work_short_1-static_cast<int>(angle_1));
-        if(work_short_2>180)work_short_2-=360;
-        if(work_short_2<-180)work_short_2+=360;
+        turn_2=static_cast<short>(work_short_1-static_cast<int>(angle_1));
+        if(turn_2>180)turn_2-=360;
+        if(turn_2<-180)turn_2+=360;
         if(angle_1>180.0f)angle_1=static_cast<float>(angle_1-360.0);
         if(angle_1<-180.0f)angle_1=static_cast<float>(angle_1+360.0);
-        if(work_short_2>0) {
+        if(turn_2>0) {
             if(weather == WEATHER_SUNNY)angle_1=static_cast<float>(angle_1+6.0);
             else angle_1=static_cast<float>(angle_1+5.0);
         }
-        if(work_short_2<0) {
+        if(turn_2<0) {
             if(weather == WEATHER_SUNNY)angle_1=static_cast<float>(angle_1-6.0);
             else angle_1=static_cast<float>(angle_1-5.0);
         }

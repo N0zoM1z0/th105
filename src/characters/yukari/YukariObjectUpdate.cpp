@@ -715,34 +715,34 @@ void YukariObject::update_action()
             }
             break;
         case Yukari::RELEASE_GAP:
-            if (work_short_0 <= 1 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 8)) {
+            if (state_0 <= 1 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 8)) {
                 owner_character->stored_shot_count = 0;
                 {
                     retire();
                     return;
                 }
             }
-            if (work_short_0 == 0) {
+            if (state_0 == 0) {
                 scale_x += AS_DOUBLE(0.1f);
                 if (scale_x >= 1.0) {
                     scale_x = 1;
-                    work_short_0 = 1;
+                    state_0 = 1;
                     sequence_time = 0;
                     return;
                 }
             }
-            if (work_short_0 == 1 && sequence_time%5 == 0) {
+            if (state_0 == 1 && sequence_time%5 == 0) {
                 if (owner_character->stored_shot_count >= 1) {
                     owner_character->dispatch_character_wave_handle(1);
                     PACKET(shot_stockpile_gap_params, RANDOM_FLOAT(360), 12, Yukari::RELEASED_SHOT);
                     SPAWN(Yukari::SHOT_STOCKPILE_GAP, 1, shot_stockpile_gap_params);
                     --owner_character->stored_shot_count;
                 } else {
-                    work_short_0 = 2;
+                    state_0 = 2;
                     return;
                 }
             }
-            if (work_short_0 == 2) {
+            if (state_0 == 2) {
                 scale_x *= AS_DOUBLE(0.85f);
                 if (scale_x <= 0.01f) {
                     retire();
@@ -760,11 +760,11 @@ void YukariObject::update_action()
                 return;
             }
             if (sequence_time == 0) replace_secondary_animation(991, 20, 10, 1, 2);
-            if (work_short_0 == 0) {
+            if (state_0 == 0) {
                 spawn_params[SpawnParamSpeed] -= 0.5;
                 if (spawn_params[SpawnParamSpeed] < 0.0) {
                     spawn_params[SpawnParamSpeed] = 0;
-                    work_short_0 = 1;
+                    state_0 = 1;
                     turn_heading_toward_related(0, 180, 100);
                 }
             } else {

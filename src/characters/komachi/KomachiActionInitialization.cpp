@@ -410,7 +410,7 @@ void Komachi::finalize_action()
 
     case KomachiAwakenedJibakureiPatternB:
         zero_velocity_acceleration();
-        work_short_0 = 0;
+        flag_0 = 0;
         count_1 = 0;
         return;
 

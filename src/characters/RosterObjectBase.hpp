@@ -33,8 +33,8 @@ public:
     // Work slots: each action of the object gives them its own meaning. Where
     // one action uses a slot in a single role, it uses the alias naming that role.
     union { short work_short_0; short count_0; short degrees_0; short delay_0; short flag_0; short random_0; short state_0; };
-    union { short work_short_1; short count_1; short flag_1; short random_1; };
-    union { short work_short_2; short count_2; short flag_2; short random_2; };
+    union { short work_short_1; short count_1; short flag_1; short limit_1; short random_1; };
+    union { short work_short_2; short count_2; short flag_2; short limit_2; short random_2; short turn_2; };
     union { short work_short_3; short count_3; short delay_3; short flag_3; short step_3; };
     union { short work_short_4; short count_4; short flag_4; short state_4; short step_4; };
     union { float work_float_0; float angle_0; float counter_0; float factor_0; float growth_0; float offset_0; float rate_0; float roll_0; float saved_x_0; float scale_0; float speed_0; float spin_0; float target_x_0; float velocity_0; };

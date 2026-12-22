@@ -3693,8 +3693,8 @@ advance_and_retire_on_completion:
         switch (sequence_index) {
         case 0:
             rotation_z += spawn_params[1];
-            if (owner_character->attack_state.health <= 2500 && work_short_0 != 2) {
-                work_short_0 = 2;
+            if (owner_character->attack_state.health <= 2500 && state_0 != 2) {
+                state_0 = 2;
                 float copied[3] = {rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
                     ReimuStoryObjectKyoukaiMikoC, position_x, position_y, static_cast<unsigned char>(facing), 1,
@@ -3705,7 +3705,7 @@ advance_and_retire_on_completion:
                     copied, 3);
                 owner_character->dispatch_indexed_event_member(th105::SystemSoundBorderCrash);
             }
-            if (work_short_0 == 0) {
+            if (state_0 == 0) {
                 this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
                     static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.2f) + 1.0);
                 scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
@@ -3713,10 +3713,10 @@ advance_and_retire_on_completion:
                 this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
                 if (owner_character->work_short_3 == 0) {
                     sequence_time = 0;
-                    work_short_0 = 1;
+                    state_0 = 1;
                 }
             }
-            if (work_short_0 == 1 && owner_character->work_short_4 == 2) {
+            if (state_0 == 1 && owner_character->work_short_4 == 2) {
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:
                     if (sequence_time % 170 == 0) {
@@ -3792,7 +3792,7 @@ advance_and_retire_on_completion:
                     break;
                 }
             }
-            if (work_short_0 == 2) {
+            if (state_0 == 2) {
                 scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
                 scale_y = scale_x;
                 if (color_alpha >= 10) {
@@ -3827,20 +3827,20 @@ advance_and_retire_on_completion:
             break;
         case 4:
             rotation_z = static_cast<float>(rotation_z + 8.0);
-            if (work_short_0 <= 1 && owner_character->attack_state.health <= 2500) {
-                work_short_0 = 2;
+            if (state_0 <= 1 && owner_character->attack_state.health <= 2500) {
+                state_0 = 2;
                 attack_state.remaining_hits = 0;
             }
-            if (work_short_0 == 0) {
+            if (state_0 == 0) {
                 if (color_alpha <= 245)
                     color_alpha = static_cast<unsigned char>(color_alpha + 10);
                 else {
                     color_alpha = 255;
                     attack_state.remaining_hits = 1;
-                    work_short_0 = 1;
+                    state_0 = 1;
                 }
             }
-            if (work_short_0 == 1) {
+            if (state_0 == 1) {
                 count_projectile_graze(0);
                 if (static_cast<float>(facing) * velocity_x < 0.0 && position_x < 0.0) {
                     velocity_x = -velocity_x;
@@ -3871,7 +3871,7 @@ advance_and_retire_on_completion:
                     return;
                 }
             }
-            if (work_short_0 == 2) {
+            if (state_0 == 2) {
                 if (color_alpha >= 10) {
                     color_alpha = static_cast<unsigned char>(color_alpha - 10);
                 } else {
@@ -3882,22 +3882,22 @@ advance_and_retire_on_completion:
             break;
         case 5:
             rotation_z = static_cast<float>(rotation_z - 8.0);
-            if (work_short_0 <= 1 && owner_character->attack_state.health <= 2500) {
-                work_short_0 = 2;
+            if (state_0 <= 1 && owner_character->attack_state.health <= 2500) {
+                state_0 = 2;
                 attack_state.remaining_hits = 0;
             }
-            if (work_short_0 == 0) {
+            if (state_0 == 0) {
                 if (color_alpha <= 245)
                     color_alpha = static_cast<unsigned char>(color_alpha + 10);
                 else {
                     color_alpha = 255;
                     attack_state.remaining_hits = 1;
-                    work_short_0 = 1;
+                    state_0 = 1;
                 }
             }
-            if (work_short_0 == 1)
+            if (state_0 == 1)
                 count_projectile_graze(0);
-            if (work_short_0 == 2) {
+            if (state_0 == 2) {
                 if (color_alpha >= 10) {
                     color_alpha = static_cast<unsigned char>(color_alpha - 10);
                 } else {

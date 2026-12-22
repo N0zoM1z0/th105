@@ -734,14 +734,14 @@ void Youmu::update_action()
                 velocity_y -= acceleration_y;
             if (sequence_index > 0 && sequence_index < 5) {
                 ++count_3;
-                work_short_2 = (work_short_1 - (static_cast<int>(angle_1)));
-                if (work_short_2 > 180) work_short_2 -= 360;
-                if (work_short_2 < -180) work_short_2 += 360;
-                if (work_short_2 > 0) {
+                turn_2 = (work_short_1 - (static_cast<int>(angle_1)));
+                if (turn_2 > 180) turn_2 -= 360;
+                if (turn_2 < -180) turn_2 += 360;
+                if (turn_2 > 0) {
                     if (weather == WEATHER_SUNNY) angle_1 = (angle_1 + 1.0);
                     else angle_1 = (angle_1 + 0.25);
                 }
-                if (work_short_2 < 0) {
+                if (turn_2 < 0) {
                     if (weather == WEATHER_SUNNY) angle_1 = (angle_1 - 1.0);
                     else angle_1 = (angle_1 - 0.25);
                 }
@@ -3674,7 +3674,7 @@ void Youmu::update_action()
             // The target consumes +0x730/+0x734 as signed words (JGE at 0x538AD1).
             if ( charge_time >= 60
                 && !(charge_time % work_short_1)
-                && count_0 < work_short_2 )
+                && count_0 < limit_2 )
             {
                 second_hansha_gekai_zan_b_params[0] = (float)(unsigned int)selector_random_roll(360);
                 second_hansha_gekai_zan_b_params[1] = 20.0;
@@ -3713,25 +3713,25 @@ void Youmu::update_action()
             {
             case DifficultyLunatic:
                 work_short_1 = 10;
-                work_short_2 = 20;
+                limit_2 = 20;
                 break;
             case DifficultyHard:
                 work_short_1 = 13;
-                work_short_2 = 15;
+                limit_2 = 15;
                 break;
             case DifficultyNormal:
                 work_short_1 = 16;
-                work_short_2 = 12;
+                limit_2 = 12;
                 break;
             case DifficultyEasy:
                 work_short_1 = 20;
-                work_short_2 = 10;
+                limit_2 = 10;
                 break;
             default:
                 break;
             }
             work_short_1 = 10;
-            work_short_2 = 20;
+            limit_2 = 20;
             select_sequence(2);
             return;
         }

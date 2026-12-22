@@ -1012,15 +1012,15 @@ case FighterFlight:
     }
     if(sequence_index==5 || sequence_index==6)velocity_y-=acceleration_y;
     if(sequence_index>0 && sequence_index<5){
-        ++count_3;work_short_2=static_cast<short>(work_short_1-static_cast<int>(angle_1));
-        if(work_short_2>180)work_short_2-=360;if(work_short_2<-180)work_short_2+=360;
-        if (work_short_2 > 0) {
+        ++count_3;turn_2=static_cast<short>(work_short_1-static_cast<int>(angle_1));
+        if(turn_2>180)turn_2-=360;if(turn_2<-180)turn_2+=360;
+        if (turn_2 > 0) {
             if (weather == WEATHER_SUNNY)
                 angle_1 = static_cast<float>(angle_1 + 1.5);
             else
                 angle_1 = static_cast<float>(angle_1 + 0.5);
         }
-        if (work_short_2 < 0) {
+        if (turn_2 < 0) {
             if (weather == WEATHER_SUNNY)
                 angle_1 = static_cast<float>(angle_1 - 1.5);
             else
@@ -2543,8 +2543,8 @@ case KomachiAwakenedJibakureiPatternA:
     }
     return;
 case KomachiAwakenedJibakureiPatternB:
-    if(work_short_0>0)++count_1;if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
-    if(!frame_timer && frame_index==10){dispatch_character_wave_handle(18);work_short_0=1;float p[3];ring_dakkon_no_gi_a_at(p,112);
+    if(flag_0>0)++count_1;if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
+    if(!frame_timer && frame_index==10){dispatch_character_wave_handle(18);flag_0=1;float p[3];ring_dakkon_no_gi_a_at(p,112);
         p[2] = 6.0f;
         spawn_owned_object_via_manager(
             KomachiStoryObjectAwakenedJibakurei, static_cast<float>(112 * signed_facing() + static_cast<double>(position_x)),

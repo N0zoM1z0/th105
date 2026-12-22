@@ -568,14 +568,14 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                 if (sequence_index == 5 || sequence_index == 6)                 velocity_y -= acceleration_y;
                 if (sequence_index > 0 && sequence_index < 5) {
                     ++count_3;
-                    work_short_2 = static_cast<short>(work_short_1 - static_cast<short>(static_cast<int>(angle_1)));
-                    if (work_short_2 > 180) work_short_2 -= 360;
-                    if (work_short_2 < -180) work_short_2 += 360;
-                    if (work_short_2 > 0) {
+                    turn_2 = static_cast<short>(work_short_1 - static_cast<short>(static_cast<int>(angle_1)));
+                    if (turn_2 > 180) turn_2 -= 360;
+                    if (turn_2 < -180) turn_2 += 360;
+                    if (turn_2 > 0) {
                         if (weather == WEATHER_SUNNY) angle_1 = static_cast<float>(angle_1 + 1.5);
                         else angle_1 = static_cast<float>(angle_1 + 0.5);
                     }
-                    if (work_short_2 < 0) {
+                    if (turn_2 < 0) {
                         if (weather == WEATHER_SUNNY) angle_1 = static_cast<float>(angle_1 - 1.5);
                         else angle_1 = static_cast<float>(angle_1 - 0.5);
                     }
@@ -2036,8 +2036,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_index==0 || sequence_index==4 || sequence_index==8) RESOLVE();
   if(input_b==0) work_flag_0=0;
   if((sequence_index==2 || sequence_index==3) && sequence_time>=0) {
-   switch(skill_levels[AliceLevelNingyouMusou]) { case 0: work_short_1=3; break; case 1: case 2: work_short_1=4; break; case 3: case 4: work_short_1=5; break; }
-   if(sequence_time%6==0 && count_0<work_short_1) {
+   switch(skill_levels[AliceLevelNingyouMusou]) { case 0: limit_1=3; break; case 1: case 2: limit_1=4; break; case 3: case 4: limit_1=5; break; }
+   if(sequence_time%6==0 && count_0<limit_1) {
     attack_state.collision_result=th105::CollisionHitConfirm; SCALE(10); ++count_0;
     float packet[3]; packet[0]=static_cast<float>(-25*count_0+70); packet[1]=15; packet[2]=0;
     SPAWN(AliceObjectNingyouMusou, static_cast<float>(14 * facing + position_x),
@@ -2046,8 +2046,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    }
   }
   if((sequence_index==6 || sequence_index==7) && sequence_time>=0) {
-   switch(skill_levels[AliceLevelNingyouMusou]) { case 0: work_short_1=5; break; case 1: case 2: work_short_1=6; break; case 3: case 4: work_short_1=7; break; }
-   if(sequence_time%3==0 && count_0<work_short_1) {
+   switch(skill_levels[AliceLevelNingyouMusou]) { case 0: limit_1=5; break; case 1: case 2: limit_1=6; break; case 3: case 4: limit_1=7; break; }
+   if(sequence_time%3==0 && count_0<limit_1) {
     attack_state.collision_result=th105::CollisionHitConfirm; ++count_0; SCALE(10);
     float packet[3]; packet[0]=static_cast<float>((5-count_0)*15); packet[1]=15; packet[2]=0;
     SPAWN(AliceObjectNingyouMusou, static_cast<float>(14 * facing + position_x),
@@ -2074,8 +2074,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_index==0 || sequence_index==4 || sequence_index==8) RESOLVE();
   if(input_b==0) work_flag_0=0;
   if((sequence_index==2 || sequence_index==3) && sequence_time>=0) {
-   switch(skill_levels[AliceLevelNingyouMusou]) { case 0: work_short_1=3; break; case 1: case 2: work_short_1=4; break; case 3: case 4: work_short_1=5; break; }
-   if(sequence_time%6==0 && count_0<work_short_1) {
+   switch(skill_levels[AliceLevelNingyouMusou]) { case 0: limit_1=3; break; case 1: case 2: limit_1=4; break; case 3: case 4: limit_1=5; break; }
+   if(sequence_time%6==0 && count_0<limit_1) {
     attack_state.collision_result=th105::CollisionHitConfirm; SCALE(10); ++count_0;
     float packet[3]; packet[0]=static_cast<float>(-25*count_0+40); packet[1]=15; packet[2]=0;
     SPAWN(AliceObjectNingyouMusou, static_cast<float>(14 * facing + position_x),
@@ -2084,8 +2084,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    }
   }
   if((sequence_index==6 || sequence_index==7) && sequence_time>=0) {
-   switch(skill_levels[AliceLevelNingyouMusou]) { case 0: work_short_1=5; break; case 1: case 2: work_short_1=6; break; case 3: case 4: work_short_1=7; break; }
-   if(sequence_time%3==0 && count_0<work_short_1) {
+   switch(skill_levels[AliceLevelNingyouMusou]) { case 0: limit_1=5; break; case 1: case 2: limit_1=6; break; case 3: case 4: limit_1=7; break; }
+   if(sequence_time%3==0 && count_0<limit_1) {
     attack_state.collision_result=th105::CollisionHitConfirm; ++count_0; SCALE(10);
     float packet[3]; packet[0]=static_cast<float>((5-count_0)*15); packet[1]=15; packet[2]=0;
     SPAWN(AliceObjectNingyouMusou, static_cast<float>(14 * facing + position_x),
@@ -2112,8 +2112,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_index==8) RESOLVE();
   if(input_b==0) work_flag_0=0;
   if((sequence_index==2 || sequence_index==3) && sequence_time>=0) {
-   switch(skill_levels[AliceLevelNingyouMusou]) { case 0: work_short_1=3; break; case 1: case 2: work_short_1=4; break; case 3: case 4: work_short_1=5; break; }
-   if(sequence_time%6==0 && count_0<work_short_1) {
+   switch(skill_levels[AliceLevelNingyouMusou]) { case 0: limit_1=3; break; case 1: case 2: limit_1=4; break; case 3: case 4: limit_1=5; break; }
+   if(sequence_time%6==0 && count_0<limit_1) {
     attack_state.collision_result=th105::CollisionHitConfirm; SCALE(10); ++count_0;
     float packet[3]; packet[0]=static_cast<float>(-25*count_0+70); packet[1]=15; packet[2]=0;
     SPAWN(AliceObjectNingyouMusou, static_cast<float>(14 * facing + position_x),
@@ -2122,8 +2122,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    }
   }
   if((sequence_index==6 || sequence_index==7) && sequence_time>=0) {
-   switch(skill_levels[AliceLevelNingyouMusou]) { case 0: work_short_1=5; break; case 1: case 2: work_short_1=6; break; case 3: case 4: work_short_1=7; break; }
-   if(sequence_time%3==0 && count_0<work_short_1) {
+   switch(skill_levels[AliceLevelNingyouMusou]) { case 0: limit_1=5; break; case 1: case 2: limit_1=6; break; case 3: case 4: limit_1=7; break; }
+   if(sequence_time%3==0 && count_0<limit_1) {
     attack_state.collision_result=th105::CollisionHitConfirm; ++count_0; SCALE(10);
     float packet[3]; packet[0]=static_cast<float>((5-count_0)*15); packet[1]=15; packet[2]=0;
     SPAWN(AliceObjectNingyouMusou, static_cast<float>(14 * facing + position_x),
@@ -2150,8 +2150,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_index==8) RESOLVE();
   if(input_b==0) work_flag_0=0;
   if((sequence_index==2 || sequence_index==3) && sequence_time>=0) {
-   switch(skill_levels[AliceLevelNingyouMusou]) { case 0: work_short_1=3; break; case 1: case 2: work_short_1=4; break; case 3: case 4: work_short_1=5; break; }
-   if(sequence_time%6==0 && count_0<work_short_1) {
+   switch(skill_levels[AliceLevelNingyouMusou]) { case 0: limit_1=3; break; case 1: case 2: limit_1=4; break; case 3: case 4: limit_1=5; break; }
+   if(sequence_time%6==0 && count_0<limit_1) {
     attack_state.collision_result=th105::CollisionHitConfirm; SCALE(10); ++count_0;
     float packet[3]; packet[0]=static_cast<float>(-25*count_0+40); packet[1]=15; packet[2]=0;
     SPAWN(AliceObjectNingyouMusou, static_cast<float>(14 * facing + position_x),
@@ -2160,8 +2160,8 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    }
   }
   if((sequence_index==6 || sequence_index==7) && sequence_time>=0) {
-   switch(skill_levels[AliceLevelNingyouMusou]) { case 0: work_short_1=5; break; case 1: case 2: work_short_1=6; break; case 3: case 4: work_short_1=7; break; }
-   if(sequence_time%3==0 && count_0<work_short_1) {
+   switch(skill_levels[AliceLevelNingyouMusou]) { case 0: limit_1=5; break; case 1: case 2: limit_1=6; break; case 3: case 4: limit_1=7; break; }
+   if(sequence_time%3==0 && count_0<limit_1) {
     attack_state.collision_result=th105::CollisionHitConfirm; ++count_0; SCALE(10);
     float packet[3]; packet[0]=static_cast<float>((5-count_0)*15); packet[1]=15; packet[2]=0;
     SPAWN(AliceObjectNingyouMusou, static_cast<float>(14 * facing + position_x),

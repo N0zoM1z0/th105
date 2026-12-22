@@ -645,16 +645,16 @@ case FighterFlight: {
     if(sequence_index==9 || sequence_index==10 || sequence_index==11)velocity_y-=acceleration_y;
     if(sequence_index>0 && sequence_index<9) {
         ++count_3;
-        work_short_2=static_cast<short>(work_short_1-static_cast<int>(angle_1));
-        if(work_short_2>180)work_short_2-=360;
-        if(work_short_2<-180)work_short_2+=360;
+        turn_2=static_cast<short>(work_short_1-static_cast<int>(angle_1));
+        if(turn_2>180)turn_2-=360;
+        if(turn_2<-180)turn_2+=360;
         if(angle_1>180.0f)angle_1=static_cast<float>(angle_1-360.0);
         if(angle_1<-180.0f)angle_1=static_cast<float>(angle_1+360.0);
-        if(work_short_2>0) {
+        if(turn_2>0) {
             if(weather == WEATHER_SUNNY)angle_1=static_cast<float>(angle_1+5.0);
             else angle_1=static_cast<float>(angle_1+4.0);
         }
-        if(work_short_2<0) {
+        if(turn_2<0) {
             if(weather == WEATHER_SUNNY)angle_1=static_cast<float>(angle_1-5.0);
             else angle_1=static_cast<float>(angle_1-4.0);
         }
@@ -1144,8 +1144,8 @@ case FighterAirShot2B:
     return;
 case FighterShot4B:
     resolve_stage_surface_landing_transition();if(!input_b)work_flag_0=0;
-    if(work_short_0>0) {
-        work_short_0=0;
+    if(flag_0>0) {
+        flag_0=0;
         if(!sequence_index) {
             float p[3];float n=0.0f;attack_state.collision_result=th105::CollisionHitConfirm;
             for(;n<4.0f;n=static_cast<float>(n+1.0)) {
@@ -1162,10 +1162,10 @@ case FighterShot4B:
     if(entry(1)){set_action(FighterStand);return;}
     if(!sequence_index && !frame_timer && frame_index==4) {
         if(work_flag_0==1){charge_effect(-12,100.0);return;}
-        aim(-10.0f,10.0f);work_short_0=1;dispatch_character_wave_handle(0);consume_spirit(200,40);charge_card_gauge(30);
+        aim(-10.0f,10.0f);flag_0=1;dispatch_character_wave_handle(0);consume_spirit(200,40);charge_card_gauge(30);
     }
     if(sequence_index==1 && !frame_timer && frame_index==1) {
-        aim(-10.0f,10.0f);work_short_0=1;dispatch_character_wave_handle(0);consume_spirit(200,40);charge_card_gauge(30);
+        aim(-10.0f,10.0f);flag_0=1;dispatch_character_wave_handle(0);consume_spirit(200,40);charge_card_gauge(30);
     }
     return;
 case FighterDashShotB:

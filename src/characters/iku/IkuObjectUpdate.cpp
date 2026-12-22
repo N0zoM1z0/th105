@@ -2158,7 +2158,7 @@ void IkuObject::update_action()
         switch (sequence_index) {
         case 4:
             {
-                if (work_short_0 == 0) {
+                if (flag_0 == 0) {
                     position_x = facing*166+owner_character->position_x;
                     position_y = owner_character->position_y+137.0;
                     if (owner_character->current_action != FighterDashShotB) {
@@ -2166,12 +2166,12 @@ void IkuObject::update_action()
                         return;
                     }
                     if (owner_character->frame_index >= 8) {
-                        work_short_0 = 1;
+                        flag_0 = 1;
                         SCALE(1.5);
                         return;
                     }
                 }
-                if (work_short_0 > 0) {
+                if (flag_0 > 0) {
                     SCALE(scale_x*AS_DOUBLE(0.85f));
                     if (scale_x <= 0.01) {
                         retire();
@@ -2199,10 +2199,10 @@ void IkuObject::update_action()
             break;
         case 6:
             {
-                if (work_short_0 == 1) {
+                if (flag_0 == 1) {
                     position_x = facing*96+owner_character->position_x;
                     position_y = owner_character->position_y+129.0;
-                    if (owner_character->current_action != FighterAttackA || owner_character->frame_index >= 6) work_short_0 = 1;
+                    if (owner_character->current_action != FighterAttackA || owner_character->frame_index >= 6) flag_0 = 1;
                 } else {
                     SCALE(scale_x*AS_DOUBLE(0.95f));
                     if (color_alpha >= 15) {

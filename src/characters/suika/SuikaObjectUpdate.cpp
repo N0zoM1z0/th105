@@ -600,7 +600,7 @@ void SuikaObject::update_action()
                 if (sequence_time >= 40) {
                     velocity_x = 0.0f;
                     velocity_y = 0.0f;
-                    work_short_1 = static_cast<short>(20*(owner_character->skill_levels[SuikaLevelSuiki]+3));
+                    limit_1 = static_cast<short>(20*(owner_character->skill_levels[SuikaLevelSuiki]+3));
                     next_sequence_block();
                     owner_character->dispatch_character_wave_handle(15);
                     scale_x = 0.0f;
@@ -611,11 +611,11 @@ void SuikaObject::update_action()
                 short action = owner_character->current_action;
                 if ((action == SuikaSkillSuiki || action == SuikaSkillSuiki + SkillStrong) &&
                     owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
-                    sequence_time = work_short_1+1;
+                    sequence_time = limit_1+1;
                     return;
                 }
                 rotation_z += 40.0;
-                if (sequence_time <= work_short_1) {
+                if (sequence_time <= limit_1) {
                     if (scale_x < 1.0f) {
                         scale_x += static_cast<double>(0.1f);
                         scale_y = scale_x;

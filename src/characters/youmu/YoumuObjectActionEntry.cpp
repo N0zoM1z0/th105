@@ -390,19 +390,19 @@ void YoumuObject::finalize_action()
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
                 work_short_1 = 15;
-                work_short_2 = 12;
+                limit_2 = 12;
                 break;
             case DifficultyHard:
                 work_short_1 = 20;
-                work_short_2 = 10;
+                limit_2 = 10;
                 break;
             case DifficultyNormal:
                 work_short_1 = 25;
-                work_short_2 = 7;
+                limit_2 = 7;
                 break;
             case DifficultyEasy:
                 work_short_1 = 30;
-                work_short_2 = 4;
+                limit_2 = 4;
                 break;
             default:
                 break;

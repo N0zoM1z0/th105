@@ -1070,9 +1070,9 @@ void YoumuObject::update_action()
   case 5: RADIAL_HANSHA_GEKAI_ZAN_B(3,0); break;
   case 6:
    if(owner_character->attack_state.health<=0) RETIRE();
-   if(sequence_time%work_short_1==0 && count_0<work_short_2) {
+   if(sequence_time%work_short_1==0 && count_0<limit_2) {
     payload[0]=random_float(360); payload[1]=20; payload[2]=5; SPAWN(YoumuObjectHanshaGekaiZanB,1,3);
-    ++count_0; if(count_0>=work_short_2) RETIRE();
+    ++count_0; if(count_0>=limit_2) RETIRE();
    }
    turn_heading_toward_related(0,360,100); MOVE(); STEP(); break;
   case 7:

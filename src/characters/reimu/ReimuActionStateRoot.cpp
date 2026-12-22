@@ -1097,18 +1097,18 @@ void Reimu::update_action()
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
         if (sequence_index > 0 && sequence_index < 5) {
             count_3 = static_cast<short>(count_3 + 1);
-            work_short_2 = static_cast<short>(work_short_1 - static_cast<short>(static_cast<int>(angle_1)));
-            if (work_short_2 > 180)
-                work_short_2 = static_cast<short>(work_short_2 - 360);
-            if (work_short_2 < -180)
-                work_short_2 = static_cast<short>(work_short_2 + 360);
-            if (work_short_2 > 0) {
+            turn_2 = static_cast<short>(work_short_1 - static_cast<short>(static_cast<int>(angle_1)));
+            if (turn_2 > 180)
+                turn_2 = static_cast<short>(turn_2 - 360);
+            if (turn_2 < -180)
+                turn_2 = static_cast<short>(turn_2 + 360);
+            if (turn_2 > 0) {
                 if (weather == WEATHER_SUNNY)
                     angle_1 = static_cast<float>(angle_1 + 3.0);
                 else
                     angle_1 = static_cast<float>(angle_1 + 1.0);
             }
-            if (work_short_2 < 0) {
+            if (turn_2 < 0) {
                 if (weather == WEATHER_SUNNY)
                     angle_1 = static_cast<float>(angle_1 - 3.0);
                 else
@@ -5387,11 +5387,11 @@ reimu_air_shot_2c_gravity:
                 acceleration_y = 0.3f;
             }
             if (frame_timer == 0 && frame_index == 10)
-                work_short_0 = 1;
+                flag_0 = 1;
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
             set_action(FighterFall);
-        if (work_short_0 > 0) {
+        if (flag_0 > 0) {
             work_short_1 = static_cast<short>(work_short_1 - 1);
             if (work_short_1 <= 0 && count_2 < 3) {
                 float parameters[3] = {static_cast<float>(count_2 * 10.0 - 80.0), 0.0f, 0.0f};
@@ -5877,11 +5877,11 @@ reimu_finish_grounded:
                 acceleration_y = 0.3f;
             }
             if (frame_timer == 0 && frame_index == 10)
-                work_short_0 = 1;
+                flag_0 = 1;
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
             set_action(FighterFall);
-        if (work_short_0 > 0) {
+        if (flag_0 > 0) {
             work_short_1 = static_cast<short>(work_short_1 - 1);
             if (work_short_1 <= 0 && count_2 < 3) {
                 float parameters[3] = {static_cast<float>(count_2 * 10.0 - 80.0), 0.0f, 0.0f};

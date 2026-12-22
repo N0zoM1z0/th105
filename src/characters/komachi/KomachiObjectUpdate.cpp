@@ -467,21 +467,21 @@ void KomachiObject::update_action() {
         switch (sequence_index) {
         case 0:
             rotation_z += 2.0;
-            if (work_short_0 == 0) {
+            if (state_0 == 0) {
                 if (color_alpha <= 235) {
                     color_alpha += 20;
                 } else {
                     color_alpha = 255;
-                    work_short_0 = 1;
+                    state_0 = 1;
                 }
             }
-            if (work_short_0 <= 1) {
+            if (state_0 <= 1) {
                 SCALE(scale_x + AS_DOUBLE(0.005f));
                 if ((owner_character->current_action <= FighterSkillSlot3First - 1 ||
                      (owner_character->current_action >= KomachiSkillMugenNoMichi &&
                       owner_character->current_action != KomachiSoulGamePatternA + 1)) ||
                     owner_character->work_short_4 == 1) {
-                    work_short_0 = 2;
+                    state_0 = 2;
                     return;
                 }
                 if (spawn_params[SpawnParamSpeed] == 0.0) {
@@ -493,7 +493,7 @@ void KomachiObject::update_action() {
                     position_y = attack_state.opponent->position_y + 100.0;
                 }
             }
-            if (work_short_0 == 2) {
+            if (state_0 == 2) {
                 SCALE(scale_x + AS_DOUBLE(0.05f));
                 FADE_GE(10);
             }
@@ -1543,18 +1543,18 @@ void KomachiObject::update_action() {
         switch (sequence_index) {
         case 0:
             rotation_z += 2.0;
-            if (work_short_0 == 0) {
+            if (state_0 == 0) {
                 if (color_alpha <= 235) {
                     color_alpha += 20;
                 } else {
                     color_alpha = 255;
-                    work_short_0 = 1;
+                    state_0 = 1;
                 }
             }
-            if (work_short_0 <= 1) {
+            if (state_0 <= 1) {
                 SCALE(scale_x + AS_DOUBLE(0.005f));
                 if (owner_character->current_action != KomachiSoulGamePatternB || owner_character->work_short_4 == 1) {
-                    work_short_0 = 2;
+                    state_0 = 2;
                     return;
                 }
                 if (spawn_params[SpawnParamSpeed] == 0.0) {
@@ -1566,7 +1566,7 @@ void KomachiObject::update_action() {
                     position_y = attack_state.opponent->position_y + 100.0;
                 }
             }
-            if (work_short_0 == 2) {
+            if (state_0 == 2) {
                 SCALE(scale_x + AS_DOUBLE(0.05f));
                 FADE_GE(10);
             }

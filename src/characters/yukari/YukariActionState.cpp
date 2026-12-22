@@ -1290,15 +1290,15 @@ case FighterFlight: {
     }
     if(sequence_index==5 || sequence_index==6)velocity_y-=acceleration_y;
     if(sequence_index>0 && sequence_index<5) {
-        ++count_3;work_short_2=static_cast<short>(work_short_1-static_cast<int>(angle_1));
-        if(work_short_2>180)work_short_2-=360;if(work_short_2<-180)work_short_2+=360;
-        if (work_short_2 > 0) {
+        ++count_3;turn_2=static_cast<short>(work_short_1-static_cast<int>(angle_1));
+        if(turn_2>180)turn_2-=360;if(turn_2<-180)turn_2+=360;
+        if (turn_2 > 0) {
             if (weather == WEATHER_SUNNY)
                 angle_1 = static_cast<float>(angle_1 + 3.0);
             else
                 angle_1 = static_cast<float>(angle_1 + 1.0);
         }
-        if (work_short_2 < 0) {
+        if (turn_2 < 0) {
             if (weather == WEATHER_SUNNY)
                 angle_1 = static_cast<float>(angle_1 - 3.0);
             else
