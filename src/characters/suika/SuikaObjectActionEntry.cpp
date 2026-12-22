@@ -318,15 +318,15 @@ void SuikaObject::finalize_action() {
         if (sequence_index == 1) {
             rotation_z = random_float(360);
             scale_y = scale_x = static_cast<float>(random_float(15) * static_cast<double>(0.1f) + 1.0);
-            work_float_0 = random_float(10);
+            rate_0 = random_float(10);
             if (static_cast<unsigned>(selector_random_roll(100)) <= 50)
-                work_float_0 = work_float_0 * -1.0;
+                rate_0 = rate_0 * -1.0;
             delay_0 = selector_random_roll(35) + 45;
             MOVE();
         }
         if (sequence_index == 2) {
             rotation_z = random_float(360);
-            work_float_0 = random_float(10) - 5.0;
+            rate_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 3) {
             attack_state.remaining_hits = 1;
@@ -349,7 +349,7 @@ void SuikaObject::finalize_action() {
         }
         if (sequence_index == 8) {
             float product = random_float(100) * static_cast<double>(0.1f);
-            work_float_0 = product - 5.0;
+            rate_0 = product - 5.0;
             rotation_z = random_float(360);
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 1.0);
         }

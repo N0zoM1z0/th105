@@ -322,8 +322,8 @@ void KomachiObject::update_action() {
             }
             spawn_params[SpawnParamSpeed] = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 6)) * 3.0 + 5.0;
             MOVE();
-            work_float_0 *= AS_DOUBLE(0.98f);
-            velocity_x *= work_float_0;
+            factor_0 *= AS_DOUBLE(0.98f);
+            velocity_x *= factor_0;
             break;
         case 5:
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 2)) RETIRE();
@@ -336,8 +336,8 @@ void KomachiObject::update_action() {
             }
             spawn_params[SpawnParamSpeed] = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 6)) * 3.0 + 5.0;
             MOVE();
-            work_float_0 *= AS_DOUBLE(0.98f);
-            velocity_x *= work_float_0;
+            factor_0 *= AS_DOUBLE(0.98f);
+            velocity_x *= factor_0;
             break;
         }
         if (OUTSIDE(1680.0, -400.0, 1360.0f, -400.0)) RETIRE();
@@ -633,7 +633,7 @@ void KomachiObject::update_action() {
         if (sequence_index == 0) {
             if (lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) > 0.0) draw_layer = -1;
             else draw_layer = 1;
-            spawn_params[SpawnParamHeading] += work_float_0;
+            spawn_params[SpawnParamHeading] += roll_0;
             spawn_params[1] *= AS_DOUBLE(0.95f);
             work_float_1 += work_float_2;
             work_float_2 += AS_DOUBLE(0.1f);

@@ -712,21 +712,21 @@ case FighterFlight: {
     if((!sequence_time && !frame_timer && !frame_index && sequence_index==10)){set_action(FighterFall);return;}
     if((!sequence_time && !frame_timer && !frame_index && sequence_index==11)){set_action(FighterFall);return;}
     if(input_vertical>0) {
-        if(input_horizontal*facing>0)work_short_1=-45;
-        else if(input_horizontal*facing<0)work_short_1=-135;
-        else work_short_1=-90;
+        if(input_horizontal*facing>0)heading_1=-45;
+        else if(input_horizontal*facing<0)heading_1=-135;
+        else heading_1=-90;
     } else if(input_vertical<0) {
-        if(input_horizontal*facing>0)work_short_1=45;
-        else if(input_horizontal*facing<0)work_short_1=135;
-        else work_short_1=90;
+        if(input_horizontal*facing>0)heading_1=45;
+        else if(input_horizontal*facing<0)heading_1=135;
+        else heading_1=90;
     } else {
-        if(input_horizontal*facing>0)work_short_1=0;
-        else if(input_horizontal*facing<0)work_short_1=180;
+        if(input_horizontal*facing>0)heading_1=0;
+        else if(input_horizontal*facing<0)heading_1=180;
     }
     if(sequence_index==9 || sequence_index==10 || sequence_index==11)velocity_y-=acceleration_y;
     if(sequence_index>0 && sequence_index<9) {
         ++count_3;
-        turn_2=static_cast<short>(work_short_1-static_cast<int>(angle_1));
+        turn_2=static_cast<short>(heading_1-static_cast<int>(angle_1));
         if(turn_2>180)turn_2-=360;
         if(turn_2<-180)turn_2+=360;
         if(angle_1>180.0f)angle_1=static_cast<float>(angle_1-360.0);

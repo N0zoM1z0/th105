@@ -728,23 +728,23 @@ namespace th105 {
                     return;
                 }
                 if (input_vertical > 0) {
-                    if (facing * input_horizontal > 0) work_short_1 = -45;
-                    else if (facing * input_horizontal < 0) work_short_1 = -135;
-                    else work_short_1 = -90;
+                    if (facing * input_horizontal > 0) heading_1 = -45;
+                    else if (facing * input_horizontal < 0) heading_1 = -135;
+                    else heading_1 = -90;
                 }
                 else if (input_vertical < 0) {
-                    if (facing * input_horizontal > 0) work_short_1 = 45;
-                    else if (facing * input_horizontal < 0) work_short_1 = 135;
-                    else work_short_1 = 90;
+                    if (facing * input_horizontal > 0) heading_1 = 45;
+                    else if (facing * input_horizontal < 0) heading_1 = 135;
+                    else heading_1 = 90;
                 }
                 else {
-                    if (facing * input_horizontal > 0) work_short_1 = 0;
-                    else if (facing * input_horizontal < 0) work_short_1 = 180;
+                    if (facing * input_horizontal > 0) heading_1 = 0;
+                    else if (facing * input_horizontal < 0) heading_1 = 180;
                 }
                 if (sequence_index == 5 || sequence_index == 6)                 velocity_y -= acceleration_y;
                 if (sequence_index > 0 && sequence_index < 5) {
                     ++count_3;
-                    turn_2 = static_cast<short>(work_short_1 - static_cast<short>(static_cast<int>(angle_1)));
+                    turn_2 = static_cast<short>(heading_1 - static_cast<short>(static_cast<int>(angle_1)));
                     if (turn_2 > 180) turn_2 -= 360;
                     if (turn_2 < -180) turn_2 += 360;
                     if (turn_2 > 0) {
@@ -3805,12 +3805,12 @@ namespace th105 {
             }
             if(entry(2)){
                 if (position_x < 640.0f)
-                    work_float_4 =
+                    target_x_4 =
                         static_cast<float>(static_cast<double>(static_cast<float>(
                                                static_cast<unsigned>(selector_random_roll(360)))) +
                                            700.0);
                 else
-                    work_float_4 = static_cast<float>(
+                    target_x_4 = static_cast<float>(
                         580.0 - static_cast<double>(static_cast<float>(
                                     static_cast<unsigned>(selector_random_roll(360)))));
                 target_y_3 =
@@ -3823,10 +3823,10 @@ namespace th105 {
             if(sequence_index==3){
                 work_short_3=0;
                 flag_4=0;
-                velocity_x=static_cast<float>((work_float_4-position_x)*static_cast<double>(0.05f)*signed_facing());
+                velocity_x=static_cast<float>((target_x_4-position_x)*static_cast<double>(0.05f)*signed_facing());
                 velocity_y=static_cast<float>((target_y_3-position_y)*static_cast<double>(0.05f));
                 double dy=square_float_value(target_y_3-position_y);
-                if(square_float_value(work_float_4-position_x)+dy<=900.0){
+                if(square_float_value(target_x_4-position_x)+dy<=900.0){
                     next_sequence_block();
                     return;
                 }

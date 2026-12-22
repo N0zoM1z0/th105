@@ -1748,8 +1748,8 @@ case MarisaObjectDragonMeteor: {
         rotation_z+=2.0;
         if(owner_character->current_action!=MarisaSpellDragonMeteor) RETIRE();
         if(owner_character->sequence_index==0) {
-            scale_x=static_cast<float>(1.0-work_float_0);scale_y=scale_x;
-            work_float_0*=0.8f;
+            scale_x=static_cast<float>(1.0-ease_0);scale_y=scale_x;
+            ease_0*=0.8f;
             float packet[3]={rotation_z,scale_x,11.0f};
             spawn_unparented_related_object(MarisaObjectDragonMeteor, position_x, position_y,
                                             static_cast<unsigned char>(facing), -1,
@@ -2455,16 +2455,16 @@ case MarisaStoryObjectPolarisUnique: {
         scale_x+=0.05f;scale_y=scale_x;if(color_alpha>10) color_alpha-=10; else RETIRE();break;
     }
     case 12:
-        if(work_short_0<=1 && owner_character->attack_state.health<=0) {work_short_0=2;attack_state.remaining_hits=0;return;}
-        if(work_short_0==0) {
+        if(state_0<=1 && owner_character->attack_state.health<=0) {state_0=2;attack_state.remaining_hits=0;return;}
+        if(state_0==0) {
             scale_x+=0.15f;scale_y=scale_x;
-            if(scale_x>1.0f) {scale_x=1.0f;scale_y=1.0f;work_short_0=1;attack_state.remaining_hits=1;return;}
+            if(scale_x>1.0f) {scale_x=1.0f;scale_y=1.0f;state_0=1;attack_state.remaining_hits=1;return;}
         }
-        if(work_short_0==1) {
+        if(state_0==1) {
             count_projectile_graze(0);count_recoverable_clash(0);if(--count_1<=0) attack_state.remaining_hits=0;
-            if(attack_state.remaining_hits<=0) {work_short_0=2;return;}
+            if(attack_state.remaining_hits<=0) {state_0=2;return;}
         }
-        if(work_short_0==2) {
+        if(state_0==2) {
             scale_x*=0.99f;scale_y=scale_x;if(color_alpha>=5) {color_alpha-=5;color_red-=5;color_green-=5;} else RETIRE();
         }
         break;

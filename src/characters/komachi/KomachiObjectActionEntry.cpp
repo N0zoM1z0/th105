@@ -72,7 +72,7 @@ void KomachiObject::finalize_action() {
             attack_state.remaining_hits = 1;
         if (sequence_index == 1 || sequence_index == 4 || sequence_index == 5) {
             attack_state.remaining_hits = 1;
-            work_float_0 = 2;
+            factor_0 = 2;
         }
         if (sequence_index == 2) {
             float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
@@ -187,7 +187,7 @@ void KomachiObject::finalize_action() {
         attack_state.skill_index = 10;
         SELECT();
         if (sequence_index == 0) {
-            work_float_0 = static_cast<float>(10.0 - random_float(20));
+            roll_0 = static_cast<float>(10.0 - random_float(20));
             rotation_z = random_float(360);
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);
             color_alpha = 0;

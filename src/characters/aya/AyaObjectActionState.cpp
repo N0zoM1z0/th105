@@ -998,11 +998,11 @@ void AyaObject::update_action()
             double const owner_y = owner->position_y;
             color_alpha -= 10;
             position_y = static_cast<float>(owner_y + 100.0);
-            scale_x = static_cast<float>(scale_x + work_float_0);
+            scale_x = static_cast<float>(scale_x + rate_0);
             scale_y = scale_x;
             rotation_z = static_cast<float>(rotation_z + 20.0);
-            work_float_0 = static_cast<float>(work_float_0 - 0.03f);
-            if (work_float_0 < 0.0099999998f) work_float_0 = 0.0099999998f;
+            rate_0 = static_cast<float>(rate_0 - 0.03f);
+            if (rate_0 < 0.0099999998f) rate_0 = 0.0099999998f;
         }
         if (advance_frame_and_dispatch())
             retire();
@@ -1524,12 +1524,12 @@ void AyaObject::update_action()
             double const owner_y = owner->position_y;
             color_alpha -= 10;
             position_y = static_cast<float>(owner_y + 100.0);
-            scale_x = static_cast<float>(scale_x + work_float_0);
+            scale_x = static_cast<float>(scale_x + rate_0);
             scale_y = scale_x;
             rotation_z = static_cast<float>(rotation_z + 20.0);
-            work_float_0 = static_cast<float>(work_float_0 - 0.03f);
-            if (work_float_0 < 0.0099999998f)
-                work_float_0 = 0.0099999998f;
+            rate_0 = static_cast<float>(rate_0 - 0.03f);
+            if (rate_0 < 0.0099999998f)
+                rate_0 = 0.0099999998f;
         }
         if (advance_frame_and_dispatch())
             retire();

@@ -427,14 +427,14 @@ void PatchouliObject::finalize_action() {
             rotation_z = spawn_params[SpawnParamHeading];
         }
         if (sequence_index == 3)
-            work_float_0 = 0.5f;
+            rate_0 = 0.5f;
         if (sequence_index == 4) {
             ROUND_SCALE(10, 0.1f, 0.25);
             delay_0 = selector_random_roll(40);
         }
         if (sequence_index == 5) {
             MOVE();
-            work_float_0 = random_float(10) - 5.0;
+            rate_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 6) {
             ROUND_SCALE(10, 0.1f, 0.75);
@@ -474,13 +474,13 @@ void PatchouliObject::finalize_action() {
                 angle_2 = 2;
                 float product = random_float(5) * static_cast<double>(0.1f);
                 work_float_0 = product + 0.5;
-                work_float_1 = 1;
+                ease_1 = 1;
             }
             if (spawn_params[1] == 1) {
                 angle_2 = -4;
                 float product = random_float(2) * static_cast<double>(0.1f);
                 work_float_0 = product + static_cast<double>(0.2f);
-                work_float_1 = 1;
+                ease_1 = 1;
             }
         }
         if (sequence_index == 6)

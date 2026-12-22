@@ -2459,7 +2459,7 @@ void SuikaObject::update_action()
                 break;
             case 1:
                 velocity_y -= 0.5;
-                rotation_z = work_float_0+rotation_z;
+                rotation_z = rate_0+rotation_z;
                 if (velocity_y < 0.0f) {
                     double nextY = static_cast<double>(position_y)+velocity_y;
                     if (stage_surface_height_at_x(this) >= nextY) velocity_y *= -0.75;
@@ -2483,8 +2483,8 @@ void SuikaObject::update_action()
                         return;
                     }
                     color_alpha -= 4;
-                    rotation_z += work_float_0;
-                    work_float_0 *= static_cast<double>(0.9f);
+                    rotation_z += rate_0;
+                    rate_0 *= static_cast<double>(0.9f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
                     position_x = static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);
@@ -2598,8 +2598,8 @@ void SuikaObject::update_action()
                 break;
             case 8:
                 spawn_params[SpawnParamSpeed] *= static_cast<double>(0.95f);
-                work_float_0 *= static_cast<double>(0.995f);
-                rotation_z = work_float_0+rotation_z;
+                rate_0 *= static_cast<double>(0.995f);
+                rotation_z = rate_0+rotation_z;
                 scale_x += static_cast<double>(0.01f);
                 scale_y = scale_x;
                 if (color_alpha <= 10) {
@@ -2650,14 +2650,14 @@ void SuikaObject::update_action()
                     float speed = static_cast<float>(RANDOM_FLOAT(60)*static_cast<double>(0.1f));
                     packet[1] = static_cast<float>(speed+0.5);
                     packet[2] = 2.0f;
-                    work_float_0 = static_cast<float>(static_cast<double>(RANDOM_FLOAT(50))+25.0);
+                    roll_0 = static_cast<float>(static_cast<double>(RANDOM_FLOAT(50))+25.0);
                     spawn_unparented_related_object(
                         SuikaObjectUnshuuMusan,
                         static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) *
-                                               work_float_0 * static_cast<double>(facing) +
+                                               roll_0 * static_cast<double>(facing) +
                                            position_x),
                         static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0]) *
-                                               work_float_0 +
+                                               roll_0 +
                                            position_y),
                         static_cast<unsigned char>(facing), 1,
                         packet, 3);
@@ -3999,14 +3999,14 @@ void SuikaObject::update_action()
             case 0:
                 {
                     rotation_z += spin_0;
-                    work_float_1 += static_cast<double>(0.1f);
+                    rate_1 += static_cast<double>(0.1f);
                     spin_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
                     spawn_params[SpawnParamSpeed] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[SpawnParamSpeed]);
                     if (spawn_params[SpawnParamSpeed] < 1.0f) spawn_params[SpawnParamSpeed] = 1.0f;
                     set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                    velocity_y = work_float_1+velocity_y;
+                    velocity_y = rate_1+velocity_y;
                     if (sequence_time >= 5) {
                         if (color_alpha < 3) {
                             retire();
@@ -4019,14 +4019,14 @@ void SuikaObject::update_action()
                     break;
                 }
             case 1:
-                if (work_short_0 == 0) {
+                if (state_0 == 0) {
                     if (color_alpha <= 220) color_alpha += 35;
                     else {
                         color_alpha = 255;
-                        work_short_0 = 1;
+                        state_0 = 1;
                     }
                 }
-                if (work_short_0 >= 1) {
+                if (state_0 >= 1) {
                     if (color_alpha < 4) {
                         retire();
                         return;
@@ -4043,14 +4043,14 @@ void SuikaObject::update_action()
             case 2:
                 {
                     rotation_z += spin_0;
-                    work_float_1 += static_cast<double>(0.1f);
+                    rate_1 += static_cast<double>(0.1f);
                     spin_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
                     spawn_params[SpawnParamSpeed] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[SpawnParamSpeed]);
                     if (spawn_params[SpawnParamSpeed] < 1.0f) spawn_params[SpawnParamSpeed] = 1.0f;
                     set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                    velocity_y = work_float_1+velocity_y;
+                    velocity_y = rate_1+velocity_y;
                     if (sequence_time >= 5) {
                         if (color_alpha < 3) {
                             retire();
@@ -4088,37 +4088,37 @@ void SuikaObject::update_action()
                 MOVE();
                 break;
             case 4:
-                if (work_short_0 <= 1 && owner_character->attack_state.health <= 0) {
+                if (state_0 <= 1 && owner_character->attack_state.health <= 0) {
                     scale_x *= 2.0;
                     scale_y = static_cast<float>(2.0*scale_y);
-                    work_short_0 = 2;
+                    state_0 = 2;
                     color_alpha = 255;
                     attack_state.remaining_hits = 0;
                 }
-                if (work_short_0 == 0) {
+                if (state_0 == 0) {
                     scale_x -= static_cast<double>(0.02f);
                     scale_y = scale_x;
                     if (color_alpha >= 252) {
                         color_alpha = 255;
-                        work_short_0 = 1;
+                        state_0 = 1;
                         attack_state.remaining_hits = 1;
                     } else color_alpha += 3;
                 }
-                if (work_short_0 == 1) {
+                if (state_0 == 1) {
                     spawn_params[SpawnParamSpeed] = 0.1f;
                     turn_heading_toward_related(0.0f, 360.0f, 100.0f);
                     set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                     if (attack_state.collision_result != 0) {
                         scale_x *= 2.0;
                         scale_y *= 2.0;
-                        work_short_0 = 2;
+                        state_0 = 2;
                         attack_state.remaining_hits = 0;
                     }
                     ++count_1;
                     switch (g_battle_difficulty) {
                     case DifficultyLunatic:
                         if (count_1 >= 300) {
-                            work_short_0 = 2;
+                            state_0 = 2;
                             scale_x *= 2.0;
                             scale_y = static_cast<float>(2.0*scale_y);
                             attack_state.remaining_hits = 0;
@@ -4126,7 +4126,7 @@ void SuikaObject::update_action()
                         break;
                     case DifficultyHard:
                         if (count_1 >= 240) {
-                            work_short_0 = 2;
+                            state_0 = 2;
                             scale_x *= 2.0;
                             scale_y = static_cast<float>(2.0*scale_y);
                             attack_state.remaining_hits = 0;
@@ -4134,7 +4134,7 @@ void SuikaObject::update_action()
                         break;
                     case DifficultyNormal:
                         if (count_1 >= 180) {
-                            work_short_0 = 2;
+                            state_0 = 2;
                             scale_x *= 2.0;
                             scale_y = static_cast<float>(2.0*scale_y);
                             attack_state.remaining_hits = 0;
@@ -4142,7 +4142,7 @@ void SuikaObject::update_action()
                         break;
                     case DifficultyEasy:
                         if (count_1 >= 120) {
-                            work_short_0 = 2;
+                            state_0 = 2;
                             scale_x *= 2.0;
                             scale_y = static_cast<float>(2.0*scale_y);
                             attack_state.remaining_hits = 0;
@@ -4150,7 +4150,7 @@ void SuikaObject::update_action()
                         break;
                     }
                 }
-                if (work_short_0 == 2) {
+                if (state_0 == 2) {
                     scale_x *= static_cast<double>(0.9f);
                     scale_y = scale_x;
                     if (color_alpha < 10) {

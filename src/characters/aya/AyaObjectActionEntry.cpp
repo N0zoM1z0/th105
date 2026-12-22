@@ -379,7 +379,7 @@ void AyaObject::finalize_action()
     case AyaObjectKamaitachiBailing:
         attack_state.remaining_hits = 10;
     kamaitachi_objects_shared: {
-        work_float_0 = 0.3f;
+        rate_0 = 0.3f;
         scale_x = 0.25f;
         scale_y = 0.25f;
         select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));

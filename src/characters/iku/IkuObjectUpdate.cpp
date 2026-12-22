@@ -1332,8 +1332,8 @@ void IkuObject::update_action()
         case 1:
             {
                 if (spawn_params[SpawnParamSpeed] < 1.0f) spawn_params[SpawnParamSpeed] = 1;
-                spawn_params[SpawnParamSpeed] = (1.0-work_float_2)*250.0;
-                work_float_2 *= AS_DOUBLE(0.96f);
+                spawn_params[SpawnParamSpeed] = (1.0-ease_2)*250.0;
+                ease_2 *= AS_DOUBLE(0.96f);
                 spawn_params[SpawnParamHeading] += 4.0;
                 count_projectile_graze(0);
                 count_recoverable_clash(2);

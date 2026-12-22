@@ -552,23 +552,23 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             if (sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==6) { ACTION(FighterFall); return; }
         }
                 if (input_vertical > 0) {
-                    if (facing * input_horizontal > 0) work_short_1 = -45;
-                    else if (facing * input_horizontal < 0) work_short_1 = -135;
-                    else work_short_1 = -90;
+                    if (facing * input_horizontal > 0) heading_1 = -45;
+                    else if (facing * input_horizontal < 0) heading_1 = -135;
+                    else heading_1 = -90;
                 }
                 else if (input_vertical < 0) {
-                    if (facing * input_horizontal > 0) work_short_1 = 45;
-                    else if (facing * input_horizontal < 0) work_short_1 = 135;
-                    else work_short_1 = 90;
+                    if (facing * input_horizontal > 0) heading_1 = 45;
+                    else if (facing * input_horizontal < 0) heading_1 = 135;
+                    else heading_1 = 90;
                 }
                 else {
-                    if (facing * input_horizontal > 0) work_short_1 = 0;
-                    else if (facing * input_horizontal < 0) work_short_1 = 180;
+                    if (facing * input_horizontal > 0) heading_1 = 0;
+                    else if (facing * input_horizontal < 0) heading_1 = 180;
                 }
                 if (sequence_index == 5 || sequence_index == 6)                 velocity_y -= acceleration_y;
                 if (sequence_index > 0 && sequence_index < 5) {
                     ++count_3;
-                    turn_2 = static_cast<short>(work_short_1 - static_cast<short>(static_cast<int>(angle_1)));
+                    turn_2 = static_cast<short>(heading_1 - static_cast<short>(static_cast<int>(angle_1)));
                     if (turn_2 > 180) turn_2 -= 360;
                     if (turn_2 < -180) turn_2 += 360;
                     if (turn_2 > 0) {

@@ -8458,6 +8458,14 @@ union: `count`, `flag`, `state`, `delay`, `degrees`, `angle`, `speed`,
 `saved_y`. Spawn parameters 0 to 2 are `SpawnParamHeading`, `SpawnParamSpeed`
 and `SpawnParamVariant` where the object reads them that way.
 
+A second pass names structural roles where every use in the action fits one:
+`rate` is added to a transform field, `ease` decays from one and is read as
+`1.0 - x`, `factor` multiplies and is never a term of a sum, `speed` multiplies
+the heading cosine and sine, `counter` increments by one, `target_x`/`target_y`
+hold a coordinate, `alpha` feeds the colour alpha, `roll`/`random` hold a random
+value, `step` is the integer rate, `limit` bounds a counter, and `heading`/`turn`
+are the flight target direction and the remaining turn.
+
 Unresolved: the slots still spelled `work_*` are used in more than one role
 inside one handler, are plain accumulators or random seeds with no single
 reading, or are only cleared on entry. Naming them needs the individual action

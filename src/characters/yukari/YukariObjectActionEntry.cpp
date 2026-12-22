@@ -62,7 +62,7 @@ void YukariObject::finalize_action() {
     case YukariObjectShotC:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
-        work_float_0 = 255;
+        alpha_0 = 255;
         SELECT();
         if (sequence_index == 4)
             scale_y = scale_x = static_cast<float>(selector_random_range(5, 15) * static_cast<double>(0.1f));
@@ -353,8 +353,8 @@ void YukariObject::finalize_action() {
             ignores_time_stop = 1;
             scale_y = 0;
             scale_0 = random_float(75) * static_cast<double>(0.01f) + 0.75;
-            work_float_1 = 1;
-            work_float_2 = 1;
+            ease_1 = 1;
+            ease_2 = 1;
         }
         if (sequence_index == 1) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -537,8 +537,8 @@ void YukariObject::finalize_action() {
             scale_x = 0;
             scale_y = 0;
             scale_0 = random_float(75) * static_cast<double>(0.01f) + 0.75;
-            work_float_1 = 1;
-            work_float_2 = 1;
+            ease_1 = 1;
+            ease_2 = 1;
         }
         if (sequence_index == 1) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -587,8 +587,8 @@ void YukariObject::finalize_action() {
         rotation_z = spawn_params[SpawnParamHeading];
         SELECT();
         if (sequence_index == 1) {
-            work_float_0 = 1;
-            work_float_1 = 1;
+            ease_0 = 1;
+            ease_1 = 1;
             scale_x = 0;
             scale_y = 0.1f;
         }

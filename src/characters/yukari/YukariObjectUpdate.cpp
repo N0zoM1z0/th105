@@ -189,9 +189,9 @@ void YukariObject::update_action()
                 release_secondary_animation_renderer();
                 COLORFADE(15, 15);
             } else {
-                work_float_0 -= 25.0;
-                if (work_float_0 <= 0.0) work_float_0 = 0;
-                set_secondary_animation_alpha(static_cast<unsigned char>(work_float_0));
+                alpha_0 -= 25.0;
+                if (alpha_0 <= 0.0) alpha_0 = 0;
+                set_secondary_animation_alpha(static_cast<unsigned char>(alpha_0));
             }
             break;
         case 3:
@@ -1860,11 +1860,11 @@ void YukariObject::update_action()
                 SCALE(scale_x * AS_DOUBLE(0.95f));
                 FADE(6, 6);
             } else {
-                scale_y = scale_0 * (1.0 - work_float_1);
-                work_float_1 *= AS_DOUBLE(0.95f);
+                scale_y = scale_0 * (1.0 - ease_1);
+                ease_1 *= AS_DOUBLE(0.95f);
                 if (sequence_time >= 15) {
-                    scale_x = scale_0 * (1.0 - work_float_2);
-                    work_float_2 *= AS_DOUBLE(0.95f);
+                    scale_x = scale_0 * (1.0 - ease_2);
+                    ease_2 *= AS_DOUBLE(0.95f);
                 }
                 }
             }
@@ -2371,11 +2371,11 @@ void YukariObject::update_action()
                     SCALE(scale_x*AS_DOUBLE(0.95f));
                     FADE(6, 6);
                 } else {
-                    scale_y = scale_0*(1.0-work_float_1);
-                    work_float_1 *= AS_DOUBLE(0.95f);
+                    scale_y = scale_0*(1.0-ease_1);
+                    ease_1 *= AS_DOUBLE(0.95f);
                     if (sequence_time >= 15) {
-                        scale_x = scale_0*(1.0-work_float_2);
-                        work_float_2 *= AS_DOUBLE(0.95f);
+                        scale_x = scale_0*(1.0-ease_2);
+                        ease_2 *= AS_DOUBLE(0.95f);
                     }
                 }
             }
@@ -2592,10 +2592,10 @@ void YukariObject::update_action()
                     flag_0 = 1;
                     return;
                 }
-                scale_x = (1.0-work_float_0)*15.0;
-                work_float_0 *= AS_DOUBLE(0.95f);
-                rotation_z = (1.0-work_float_1)*360.0+spawn_params[0];
-                work_float_1 *= AS_DOUBLE(0.92f);
+                scale_x = (1.0-ease_0)*15.0;
+                ease_0 *= AS_DOUBLE(0.95f);
+                rotation_z = (1.0-ease_1)*360.0+spawn_params[0];
+                ease_1 *= AS_DOUBLE(0.92f);
                 if (sequence_time >= 60) {
                     if (scale_y < 2.0f) scale_y += AS_DOUBLE(0.05f);
                     if (scale_y >= 2.0f) {

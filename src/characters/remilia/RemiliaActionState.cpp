@@ -906,7 +906,7 @@ case FighterFlight:
         else
             consume_spirit(200, 45);
         dispatch_indexed_event_member(SystemSoundDash);
-        work_short_2 = static_cast<short>(work_short_1 - static_cast<int>(angle_1));
+        work_short_2 = static_cast<short>(heading_1 - static_cast<int>(angle_1));
         velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1) *
                                         speed_0);
         velocity_y =

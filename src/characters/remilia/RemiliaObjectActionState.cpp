@@ -738,8 +738,8 @@ void RemiliaObject::update_action() {
             position_y = stage_surface_height_at_x(this);
         }
         if (sequence_index == 4) {
-            scale_y = scale_x = static_cast<float>(1.0f - work_float_0);
-            work_float_0 *= AS_DOUBLE(0.85f);
+            scale_y = scale_x = static_cast<float>(1.0f - ease_0);
+            ease_0 *= AS_DOUBLE(0.85f);
             if (count_0 == 0) {
                 if (owner_character->current_action == RemiliaSpellScarletDevil &&
                     owner_character->sequence_index < 3)
@@ -1326,8 +1326,8 @@ void RemiliaObject::update_action() {
             }
             break;
         case 2:
-            scale_y = scale_x = static_cast<float>((1.0f - work_float_0) * 4.0);
-            work_float_0 *= AS_DOUBLE(0.95f);
+            scale_y = scale_x = static_cast<float>((1.0f - ease_0) * 4.0);
+            ease_0 *= AS_DOUBLE(0.95f);
             if (sequence_time >= 15) {
                 if (color_alpha >= 5) color_alpha -= 5;
                 else { retire(); return; }
@@ -1378,8 +1378,8 @@ void RemiliaObject::update_action() {
             if (flag_0 == 0) {
                 scale_x = static_cast<float>(scale_x + AS_DOUBLE(0.3f));
                 if (scale_x >= 10.0f) scale_x = 10;
-                scale_y = (1.0f - work_float_0) * AS_DOUBLE(0.8f) + AS_DOUBLE(0.2f);
-                work_float_0 *= AS_DOUBLE(0.95f);
+                scale_y = (1.0f - ease_0) * AS_DOUBLE(0.8f) + AS_DOUBLE(0.2f);
+                ease_0 *= AS_DOUBLE(0.95f);
                 if (owner_character->attack_state.health <= 0) flag_0 = 1;
                 if (owner_character->work_short_0 == 2) {
                     flag_0 = 1;
@@ -1473,16 +1473,16 @@ void RemiliaObject::update_action() {
             }
             break;
         case 6:
-            scale_y = scale_x = static_cast<float>((1.0f - work_float_0) * 4.0);
-            work_float_0 *= AS_DOUBLE(0.95f);
+            scale_y = scale_x = static_cast<float>((1.0f - ease_0) * 4.0);
+            ease_0 *= AS_DOUBLE(0.95f);
             if (sequence_time >= 15) {
                 if (color_alpha >= 5) color_alpha -= 5;
                 else { retire(); return; }
             }
             break;
         case 7:
-            scale_y = scale_x = static_cast<float>(1.0f - work_float_0);
-            work_float_0 *= AS_DOUBLE(0.95f);
+            scale_y = scale_x = static_cast<float>(1.0f - ease_0);
+            ease_0 *= AS_DOUBLE(0.95f);
             if (owner_character->work_short_0 != 1 || owner_character->current_action != RemiliaRemiliaStalkerFollowUp) flag_0 = 1;
             if (flag_0 == 0) {
                 if (color_alpha <= 235) color_alpha += 20;

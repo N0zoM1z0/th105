@@ -214,7 +214,7 @@ void RemiliaObject::finalize_action() {
         if (spawn_params[SpawnParamVariant] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
         if (sequence_index == 4)
-            work_float_0 = 1.0f;
+            ease_0 = 1.0f;
         if (sequence_index == 6) {
             scale_x = static_cast<float>(random_float(100) * 0.01f) + 0.25f;
             replace_auxiliary_sprite(990);
@@ -361,7 +361,7 @@ void RemiliaObject::finalize_action() {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         if (sequence_index == 2) {
-            work_float_0 = 1.0f;
+            ease_0 = 1.0f;
             rotation_z = random_float(360);
             rotation_x = random_float(140) - 70.0f;
             rotation_y = random_float(140) - 70.0f;
@@ -385,13 +385,13 @@ void RemiliaObject::finalize_action() {
         if (sequence_index == 5)
             scale_y = scale_x = random_float(15) * 0.1f + 0.25f;
         if (sequence_index == 6) {
-            work_float_0 = 1.0f;
+            ease_0 = 1.0f;
             rotation_z = random_float(360);
             rotation_x = random_float(140) - 70.0f;
             rotation_y = random_float(140) - 70.0f;
         }
         if (sequence_index == 7) {
-            work_float_0 = 1.0f;
+            ease_0 = 1.0f;
             color_alpha = 0;
         }
         return;

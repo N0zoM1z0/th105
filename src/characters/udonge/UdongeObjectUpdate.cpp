@@ -790,8 +790,8 @@ void UdongeObject::update_action()
                 }
                 break;
             case 6:
-                rotation_z = work_float_0+rotation_z;
-                work_float_0 *= 0.9f;
+                rotation_z = rate_0+rotation_z;
+                rate_0 *= 0.9f;
                 scale_x += growth_1;
                 scale_y = scale_x;
                 growth_1 *= 0.95f;
@@ -803,8 +803,8 @@ void UdongeObject::update_action()
                 }
                 break;
             case 7:
-                rotation_z -= work_float_0;
-                work_float_0 *= 0.95f;
+                rotation_z -= rate_0;
+                rate_0 *= 0.95f;
                 scale_x += growth_1;
                 scale_y = scale_x;
                 growth_1 *= 0.85f;
@@ -3566,8 +3566,8 @@ void UdongeObject::update_action()
                 }
                 break;
             case 6:
-                rotation_z = work_float_0+rotation_z;
-                work_float_0 *= 0.9f;
+                rotation_z = rate_0+rotation_z;
+                rate_0 *= 0.9f;
                 scale_x += growth_1;
                 scale_y = scale_x;
                 growth_1 *= 0.95f;
@@ -3579,8 +3579,8 @@ void UdongeObject::update_action()
                 }
                 break;
             case 7:
-                rotation_z -= work_float_0;
-                work_float_0 *= 0.95f;
+                rotation_z -= rate_0;
+                rate_0 *= 0.95f;
                 scale_x += growth_1;
                 scale_y = scale_x;
                 growth_1 *= 0.85f;
@@ -3601,8 +3601,8 @@ void UdongeObject::update_action()
                         retire();
                         return;
                     }
-                    rotation_z = work_float_0+rotation_z;
-                    work_float_0 *= 0.9f;
+                    rotation_z = rate_0+rotation_z;
+                    rate_0 *= 0.9f;
                     scale_x += 0.005f;
                     scale_y = scale_x;
                     position_x = facing*velocity_x+position_x;
@@ -3969,7 +3969,7 @@ void UdongeObject::update_action()
                         if (sequence_index == 13) {
                             if (sequence_time%5 == 0) {
                                 float packet[3] = {
-                                    work_float_1+work_float_0, 15.0f, 14.0f
+                                    work_float_1+roll_0, 15.0f, 14.0f
                                 }
                                 ;
                                 spawn_unparented_related_object(
@@ -4099,7 +4099,7 @@ void UdongeObject::update_action()
                 return;
             }
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 13) {
-                work_float_0 = static_cast<float>(50.0-RANDOM_FLOAT(50));
+                roll_0 = static_cast<float>(50.0-RANDOM_FLOAT(50));
                 if (g_battle_difficulty == DifficultyHard || g_battle_difficulty == DifficultyLunatic) work_float_1 = -30.0f;
                 else work_float_1 = 0.0f;
             }

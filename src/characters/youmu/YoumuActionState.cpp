@@ -719,22 +719,22 @@ void Youmu::update_action()
                 }
             }
             if (input_vertical > 0) {
-                if (facing * input_horizontal > 0) work_short_1 = -45;
-                else if (facing * input_horizontal < 0) work_short_1 = -135;
-                else work_short_1 = -90;
+                if (facing * input_horizontal > 0) heading_1 = -45;
+                else if (facing * input_horizontal < 0) heading_1 = -135;
+                else heading_1 = -90;
             } else if (input_vertical < 0) {
-                if (facing * input_horizontal > 0) work_short_1 = 45;
-                else if (facing * input_horizontal < 0) work_short_1 = 135;
-                else work_short_1 = 90;
+                if (facing * input_horizontal > 0) heading_1 = 45;
+                else if (facing * input_horizontal < 0) heading_1 = 135;
+                else heading_1 = 90;
             } else {
-                if (facing * input_horizontal > 0) work_short_1 = 0;
-                else if (facing * input_horizontal < 0) work_short_1 = 180;
+                if (facing * input_horizontal > 0) heading_1 = 0;
+                else if (facing * input_horizontal < 0) heading_1 = 180;
             }
             if (sequence_index == 5 || sequence_index == 6)
                 velocity_y -= acceleration_y;
             if (sequence_index > 0 && sequence_index < 5) {
                 ++count_3;
-                turn_2 = (work_short_1 - (static_cast<int>(angle_1)));
+                turn_2 = (heading_1 - (static_cast<int>(angle_1)));
                 if (turn_2 > 180) turn_2 -= 360;
                 if (turn_2 < -180) turn_2 += 360;
                 if (turn_2 > 0) {
@@ -3431,12 +3431,12 @@ void Youmu::update_action()
                 ouka_sen_sen_params[0] = 10.0 - (float)(unsigned int)selector_random_roll(45);
                 ouka_sen_sen_params[1] = 0.0;
                 ouka_sen_sen_params[2] = 2.0;
-                work_float_0 = (position_y + 20.0) - (float)(unsigned int)selector_random_roll(40);
+                roll_0 = (position_y + 20.0) - (float)(unsigned int)selector_random_roll(40);
                 spawn_owned_object_via_manager(YoumuObjectOukaSenSen,
                     (float)(unsigned int)selector_random_roll(100) + position_x - 50.0,
-                    work_float_0,
+                    roll_0,
                     facing,
-                    (unsigned char)(2 * (position_y >= work_float_0) - 1),
+                    (unsigned char)(2 * (position_y >= roll_0) - 1),
                     ouka_sen_sen_params, 3);
                 ouka_sen_sen_params[0] = 0.0;
                 ouka_sen_sen_params[1] = count_0 * 0.0 + 45.0;

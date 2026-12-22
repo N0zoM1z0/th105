@@ -458,7 +458,7 @@ void YuyukoObject::finalize_action() {
             ROUND_SCALE(50, 0.01f, 1.0);
         }
         if (sequence_index == 3) {
-            work_float_0 = random_float(360);
+            rate_0 = random_float(360);
             float const product = random_float(20) * static_cast<double>(0.1f);
             velocity_1 = product + 1.0;
             work_float_2 = 200;

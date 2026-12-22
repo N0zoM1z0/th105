@@ -297,7 +297,7 @@ void IkuObject::finalize_action()
         if (sequence_index == 1) {
             work_float_0 = position_x;
             saved_y_1 = position_y;
-            work_float_2 = 1;
+            ease_2 = 1;
         }
         if (sequence_index == 3) {
             float scale = random_float(10)*static_cast<double>(0.1f);

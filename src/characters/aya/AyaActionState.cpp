@@ -579,20 +579,20 @@ case FighterFlight:{
  if(ENTRY(6)){set_action(FighterFall);return;}
  if(ENTRY(1))dispatch_indexed_event_member(SystemSoundDash);
  if(input_vertical>0){
-  if(input_horizontal*facing>0)work_short_1=-45;
-  else if(input_horizontal*facing<0)work_short_1=-135;
-  else work_short_1=-90;
+  if(input_horizontal*facing>0)heading_1=-45;
+  else if(input_horizontal*facing<0)heading_1=-135;
+  else heading_1=-90;
  }else if(input_vertical<0){
-  if(input_horizontal*facing>0)work_short_1=45;
-  else if(input_horizontal*facing<0)work_short_1=135;
-  else work_short_1=90;
+  if(input_horizontal*facing>0)heading_1=45;
+  else if(input_horizontal*facing<0)heading_1=135;
+  else heading_1=90;
  }else{
-  if(input_horizontal*facing>0)work_short_1=0;
-  else if(input_horizontal*facing<0)work_short_1=180;
+  if(input_horizontal*facing>0)heading_1=0;
+  else if(input_horizontal*facing<0)heading_1=180;
  }
  if(sequence_index==5||sequence_index==6)velocity_y-=acceleration_y;
  if(sequence_index>0&&sequence_index<5){
-  ++count_3;turn_2=static_cast<short>(work_short_1-static_cast<int>(angle_1));
+  ++count_3;turn_2=static_cast<short>(heading_1-static_cast<int>(angle_1));
   if(turn_2>180)turn_2-=360;
   if(turn_2<-180)turn_2+=360;
   if(turn_2>0){if(weather == WEATHER_SUNNY)angle_1+=2.0;else angle_1+=1.0;}
@@ -3970,7 +3970,7 @@ case AyaGensouFuubiPattern:{
       attack_state.opponent->position_y - position_y,
       static_cast<float>((static_cast<double>(attack_state.opponent->position_x) - position_x) *
                          facing));
-  work_float_1 += 1.0;
+  counter_1 += 1.0;
   switch (g_battle_difficulty) {
   case DifficultyLunatic:
       set_velocity_polar(angle_0, 1.5f);
@@ -4056,7 +4056,7 @@ case AyaGensouFuubiPattern:{
      work_short_2 = 60;
      work_short_3 = 60;
      work_short_4 = 60;
-     work_float_1 = 0.0;
+     counter_1 = 0.0;
      float packet[3] = {0.0f, 0.0f, 0.0f};
      spawn_owned_object_via_manager(AyaStoryObjectGensouFuubi, position_x, position_y, facing, 1,
                                     packet, 3);

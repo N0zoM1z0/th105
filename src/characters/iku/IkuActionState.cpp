@@ -909,23 +909,23 @@ void Iku::update_action()
         if (sequence_entry(10)) { set_action(FighterFall); return; }
         if (sequence_entry(11)) { set_action(FighterFall); return; }
         if (input_vertical > 0) {
-            if (signed_facing() * input_horizontal > 0) work_short_1 = -45;
-            else if (signed_facing() * input_horizontal < 0) work_short_1 = -135;
-            else work_short_1 = -90;
+            if (signed_facing() * input_horizontal > 0) heading_1 = -45;
+            else if (signed_facing() * input_horizontal < 0) heading_1 = -135;
+            else heading_1 = -90;
         } else if (input_vertical < 0) {
-            if (signed_facing() * input_horizontal > 0) work_short_1 = 45;
-            else if (signed_facing() * input_horizontal < 0) work_short_1 = 135;
-            else work_short_1 = 90;
+            if (signed_facing() * input_horizontal > 0) heading_1 = 45;
+            else if (signed_facing() * input_horizontal < 0) heading_1 = 135;
+            else heading_1 = 90;
         } else {
-            if (signed_facing() * input_horizontal > 0) work_short_1 = 0;
-            else if (signed_facing() * input_horizontal < 0) work_short_1 = 180;
+            if (signed_facing() * input_horizontal > 0) heading_1 = 0;
+            else if (signed_facing() * input_horizontal < 0) heading_1 = 180;
         }
         if (sequence_index == 9 || sequence_index == 10 || sequence_index == 11)
             velocity_y -= acceleration_y;
         else if (melee_ward_ticks > 0) melee_invulnerable_time = 2;
         if (sequence_index > 0 && sequence_index < 9) {
             ++count_3;
-            turn_2 = static_cast<short>(work_short_1 - static_cast<short>(static_cast<int>(angle_1)));
+            turn_2 = static_cast<short>(heading_1 - static_cast<short>(static_cast<int>(angle_1)));
             if (turn_2 > 180) turn_2 -= 360;
             if (turn_2 < -180) turn_2 += 360;
             if (angle_1 > 180.0f) angle_1 = static_cast<float>(angle_1 - 360.0);
@@ -3284,7 +3284,7 @@ void Iku::update_action()
                 work_short_1 += 2;
                 position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(
                     static_cast<float>(work_short_1)) * 20.0 + static_cast<float>(work_short_4 + 100));
-            } else if (work_short_0 < 3) {
+            } else if (state_0 < 3) {
                 work_short_1 += 2;
                 position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(
                     static_cast<float>(work_short_1)) * 20.0 + 100.0);
@@ -3312,9 +3312,9 @@ void Iku::update_action()
                 int direction = signed_facing();
                 if (direction * sine < 0.0) { select_sequence(0); return; }
             }
-            if (work_short_0 > 0) {
-                if (work_short_0 == 1) {
-                    work_short_0 = 2;
+            if (state_0 > 0) {
+                if (state_0 == 1) {
+                    state_0 = 2;
                     float payload[3] = {0.0f, 0.0f, 0.0f};
                     spawn_owned_object_via_manager(IkuStoryObjectSpiralDescent, 800.0f, -100.0f, facing, 1, payload, 3);
                     payload[2] = 1.0f;
@@ -3332,7 +3332,7 @@ void Iku::update_action()
                     color_green = 255;
                     color_blue = 255;
                 }
-                if (work_short_0 == 3) {
+                if (state_0 == 3) {
                     float adjusted = static_cast<float>(work_float_1 - 2.0);
                     work_float_1 = adjusted;
                     if (adjusted < 0.0f) work_float_1 = 0.0f;

@@ -373,7 +373,7 @@ void MarisaObject::finalize_action() {
         }
         if (sequence_index == 10) {
             ignores_time_stop = 1;
-            work_float_0 = 1;
+            ease_0 = 1;
             scale_x = 0;
             scale_y = 0;
             rotation_x = 75;

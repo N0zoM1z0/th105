@@ -621,23 +621,23 @@ case FighterDashHighJumpForward: {
             if (sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==6) { set_action(FighterFall); return; }
         }
                 if (input_vertical > 0) {
-                    if (facing * input_horizontal > 0) work_short_1 = -45;
-                    else if (facing * input_horizontal < 0) work_short_1 = -135;
-                    else work_short_1 = -90;
+                    if (facing * input_horizontal > 0) heading_1 = -45;
+                    else if (facing * input_horizontal < 0) heading_1 = -135;
+                    else heading_1 = -90;
                 }
                 else if (input_vertical < 0) {
-                    if (facing * input_horizontal > 0) work_short_1 = 45;
-                    else if (facing * input_horizontal < 0) work_short_1 = 135;
-                    else work_short_1 = 90;
+                    if (facing * input_horizontal > 0) heading_1 = 45;
+                    else if (facing * input_horizontal < 0) heading_1 = 135;
+                    else heading_1 = 90;
                 }
                 else {
-                    if (facing * input_horizontal > 0) work_short_1 = 0;
-                    else if (facing * input_horizontal < 0) work_short_1 = 180;
+                    if (facing * input_horizontal > 0) heading_1 = 0;
+                    else if (facing * input_horizontal < 0) heading_1 = 180;
                 }
                 if (sequence_index == 5 || sequence_index == 6)                 velocity_y -= acceleration_y;
                 if (sequence_index > 0 && sequence_index < 5) {
                     ++count_3;
-                    turn_2 = static_cast<short>(work_short_1 - static_cast<short>(static_cast<int>(angle_1)));
+                    turn_2 = static_cast<short>(heading_1 - static_cast<short>(static_cast<int>(angle_1)));
                     if (turn_2 > 180) turn_2 -= 360;
                     if (turn_2 < -180) turn_2 += 360;
                     if (turn_2 > 0) {
@@ -1887,8 +1887,8 @@ case TenshiSpellSenyuuKourakuNoKen:
 case TenshiSpellTenkeiKishouNoKen:
     resolve_stage_surface_landing_transition();publish_texture_state(2,2);
     if(flag_0==1) {
-        work_float_0=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
-        float p[3]={static_cast<float>(work_float_0+180.0),300.0f,3.0f};
+        roll_0=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
+        float p[3]={static_cast<float>(roll_0+180.0),300.0f,3.0f};
         spawn_owned_object_via_manager(TenshiObjectTenkeiKishouNoKen, position_x, static_cast<float>(position_y + 100.0),
                                        static_cast<unsigned char>(facing), 1,
                                        p, 3);

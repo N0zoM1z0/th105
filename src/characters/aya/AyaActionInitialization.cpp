@@ -440,7 +440,7 @@ void Aya::finalize_action()
     case AyaGensouFuubiPattern:
         angle_0 = 0;
         work_short_0 = 0;
-        work_float_1 = 0;
+        counter_1 = 0;
         count_1 = 0;
         work_float_2 = 0;
         work_short_2 = 0;
