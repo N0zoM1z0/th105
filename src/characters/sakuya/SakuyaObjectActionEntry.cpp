@@ -64,7 +64,7 @@ void SakuyaObject::finalize_action()
         float payload[4];
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
-        work_float_1 = 255.0f;
+        alpha_1 = 255.0f;
         select_requested_sequence(this);
         if (sequence_index == 0 || sequence_index == 3) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -101,11 +101,11 @@ void SakuyaObject::finalize_action()
         work_float_0=1.0f; attack_state.skill_index=3; ignores_time_stop=1; select_requested_sequence(this);
         if (sequence_index<=5) {
             rotation_z=random_float(90)-45.0;
-            work_short_0=static_cast<short>(selector_random_roll(11));
-            work_short_1=static_cast<short>(selector_random_roll(11));
-            work_short_2=static_cast<short>(selector_random_roll(11));
-            work_short_3=static_cast<short>(selector_random_roll(5));
-            work_short_4=static_cast<short>(selector_random_roll(5));
+            random_0=static_cast<short>(selector_random_roll(11));
+            random_1=static_cast<short>(selector_random_roll(11));
+            random_2=static_cast<short>(selector_random_roll(11));
+            step_3=static_cast<short>(selector_random_roll(5));
+            step_4=static_cast<short>(selector_random_roll(5));
             velocity_x=random_float(9)-4.0;
             velocity_y=-random_float(10)*static_cast<double>(0.1f);
         }
@@ -128,7 +128,7 @@ void SakuyaObject::finalize_action()
         if (owner_character->skill_levels[SakuyaLevelSquareRicochet]==4) {
             attack_state.remaining_hits=6; if (spawn_params[3]==1.0f) attack_state.remaining_hits=7;
         } else { attack_state.remaining_hits=5; if (spawn_params[3]==1.0f) attack_state.remaining_hits=6; }
-        work_float_1=255.0f; select_requested_sequence(this);
+        alpha_1=255.0f; select_requested_sequence(this);
         if (sequence_index==0) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = -atan2_degrees(velocity_y, velocity_x);

@@ -331,12 +331,12 @@ void PatchouliObject::finalize_action() {
         if (sequence_index == 1) {
             rotation_z = random_float(360);
             ROUND_SCALE(60, 0.01f, 0.7f);
-            work_float_0 = random_float(10) - 5.0;
+            rate_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 2) {
             rotation_z = random_float(360);
             ROUND_SCALE(60, 0.01f, 0.7f);
-            work_float_0 = random_float(10) - 5.0;
+            rate_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 3) {
             attack_state.remaining_hits = 1;
@@ -448,7 +448,7 @@ void PatchouliObject::finalize_action() {
         if (sequence_index == 1)
             MOVE();
         if (sequence_index == 3) {
-            work_float_0 = 0.5f;
+            rate_0 = 0.5f;
             MOVE();
             ROUND_SCALE(50, 0.01f, 1.0);
         }

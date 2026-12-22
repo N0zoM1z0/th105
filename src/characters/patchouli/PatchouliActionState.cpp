@@ -658,8 +658,8 @@ case FighterFlight: {
             if(weather == WEATHER_SUNNY)angle_1=static_cast<float>(angle_1-5.0);
             else angle_1=static_cast<float>(angle_1-4.0);
         }
-        velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1)*work_float_0);
-        velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1)*work_float_0);
+        velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1)*speed_0);
+        velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1)*speed_0);
         if(position_y>680.0f && velocity_y>0.0f)velocity_y=0.0f;
         if(weather == WEATHER_SUNNY)consume_spirit(4,1);else consume_spirit(8,1);
         if((sequence_index==1 || sequence_index==2) && (angle_1>60.0f || angle_1<-60.0f)){select_sequence(3);return;}
@@ -1872,8 +1872,8 @@ case PatchouliSkillEmeraldCity + SkillStrong:
     return;
 case FighterSkillActionLast:
     if(count_0>0 && frame_index<7 && count_0<12) {
-        work_short_2=static_cast<short>(mt19937_next_u32()%35u);
-        float p[3];p[0]=static_cast<float>(-20-work_short_2);
+        random_2=static_cast<short>(mt19937_next_u32()%35u);
+        float p[3];p[0]=static_cast<float>(-20-random_2);
         p[1]=static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10));p[2]=0.0f;
         int direction=static_cast<unsigned char>(facing);
         float x=static_cast<float>(20*static_cast<signed char>(direction)*(count_0+1)+static_cast<double>(position_x));
@@ -2152,18 +2152,18 @@ case PatchouliJellyfishPrincessPatternB:
     if(sequence_index<=1) {
         if(entry(0)) {
             if (position_x < 640.0f)
-                work_float_4 = static_cast<float>(
+                target_x_4 = static_cast<float>(
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(360))) + 700.0);
-            else work_float_4=static_cast<float>(580.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(360))));
-            work_float_3=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(260)))+60.0);
+            else target_x_4=static_cast<float>(580.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(360))));
+            target_y_3=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(260)))+60.0);
             if(position_x>work_float_4)facing=-1;else facing=1;
         }
-        velocity_x=static_cast<float>((work_float_4-position_x)*static_cast<double>(0.02f)*facing);
-        velocity_y=static_cast<float>(static_cast<double>(0.02f)*(work_float_3-position_y));
+        velocity_x=static_cast<float>((target_x_4-position_x)*static_cast<double>(0.02f)*facing);
+        velocity_y=static_cast<float>(static_cast<double>(0.02f)*(target_y_3-position_y));
         if(velocity_x>6.0f)velocity_x=6.0f;
         if(velocity_y>6.0f)velocity_y=6.0f;
-        float dy=work_float_3-position_y;double vertical_square=square_float_value(dy);
-        float dx=work_float_4-position_x;
+        float dy=target_y_3-position_y;double vertical_square=square_float_value(dy);
+        float dx=target_x_4-position_x;
         if(square_float_value(dx)+vertical_square<=900.0){next_sequence_block();return;}
     }
     if(sequence_index==2) {

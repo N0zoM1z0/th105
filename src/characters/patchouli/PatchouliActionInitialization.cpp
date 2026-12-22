@@ -36,7 +36,7 @@ void Patchouli::finalize_action()
         count_3 = 0;
         velocity_y = 0;
         acceleration_y = 0.6f;
-        work_float_0 = 9.0f;
+        speed_0 = 9.0f;
         work_float_4 = 0;
         return;
 

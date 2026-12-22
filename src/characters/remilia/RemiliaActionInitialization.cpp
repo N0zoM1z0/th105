@@ -24,7 +24,7 @@ void Remilia::finalize_action()
         acceleration_y = 0.6f;
         center_x = 0;
         center_y = 75.0f;
-        work_float_0 = 25.0f;
+        speed_0 = 25.0f;
         work_float_4 = 0;
         return;
 

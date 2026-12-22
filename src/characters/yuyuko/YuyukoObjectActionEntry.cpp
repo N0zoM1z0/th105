@@ -243,7 +243,7 @@ void YuyukoObject::finalize_action() {
         attack_state.remaining_hits = 3;
         work_float_0 = owner_character->position_x + facing * 50;
         work_float_1 = owner_character->position_y + 170.0;
-        work_float_2 = 1;
+        factor_2 = 1;
         SELECT();
         if (sequence_index == 3)
             velocity_y = 5;
@@ -348,7 +348,7 @@ void YuyukoObject::finalize_action() {
             attack_state.remaining_hits = 1;
             sequence_time = static_cast<short>(selector_random_roll(360));
             ROUND_SCALE(50, 0.01f, 1.0);
-            work_float_1 = random_float(5) + 3.0;
+            roll_1 = random_float(5) + 3.0;
         }
         if (sequence_index == 2) {
             rotation_z = random_float(360);

@@ -2851,10 +2851,10 @@ void UdongeObject::update_action()
                 }
                 break;
             case 2:
-                scale_x += work_float_0;
+                scale_x += rate_0;
                 scale_y = scale_x;
-                work_float_0 *= 0.85f;
-                if (work_float_0 <= 0.01f) work_float_0 = 0.01f;
+                rate_0 *= 0.85f;
+                if (rate_0 <= 0.01f) rate_0 = 0.01f;
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
                     color_green -= 5;
@@ -2868,8 +2868,8 @@ void UdongeObject::update_action()
             case 4:
             case 5:
             case 6:
-                rotation_z = work_float_0+rotation_z;
-                work_float_0 *= 0.97f;
+                rotation_z = rate_0+rotation_z;
+                rate_0 *= 0.97f;
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
                     color_green -= 5;
@@ -2974,10 +2974,10 @@ void UdongeObject::update_action()
                 }
                 break;
             case 2:
-                scale_x += work_float_0;
+                scale_x += rate_0;
                 scale_y = scale_x;
-                work_float_0 *= 0.85f;
-                if (work_float_0 <= 0.01f) work_float_0 = 0.01f;
+                rate_0 *= 0.85f;
+                if (rate_0 <= 0.01f) rate_0 = 0.01f;
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
                     color_green -= 5;
@@ -2991,8 +2991,8 @@ void UdongeObject::update_action()
             case 4:
             case 5:
             case 6:
-                rotation_z = work_float_0+rotation_z;
-                work_float_0 *= 0.97f;
+                rotation_z = rate_0+rotation_z;
+                rate_0 *= 0.97f;
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
                     color_green -= 5;

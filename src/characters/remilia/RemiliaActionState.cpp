@@ -908,9 +908,9 @@ case FighterFlight:
         dispatch_indexed_event_member(SystemSoundDash);
         work_short_2 = static_cast<short>(work_short_1 - static_cast<int>(angle_1));
         velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1) *
-                                        work_float_0);
+                                        speed_0);
         velocity_y =
-            static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1) * work_float_0);
+            static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1) * speed_0);
         rotation_z = -angle_1;
         if (velocity_x < 0.0f)
             rotation_z = static_cast<float>(180.0 - angle_1);
@@ -1961,8 +1961,8 @@ case RemiliaSkillSealingFear + SkillStrong:diving_sealing_fear(40.0f);return;
 
 case FighterSkillActionLast:
     if(count_0>0 && frame_index<7 && count_0<12){
-        work_short_2=static_cast<short>(mt19937_next_u32()%35u);
-        float p[3]={static_cast<float>(-20-work_short_2),static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10)),0.0f};
+        random_2=static_cast<short>(mt19937_next_u32()%35u);
+        float p[3]={static_cast<float>(-20-random_2),static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10)),0.0f};
         spawn_owned_object_via_manager(
             RemiliaObjectUnlistedSkill,
             static_cast<float>(20 * facing * (count_0 + 1) + static_cast<double>(position_x)),
@@ -2190,15 +2190,15 @@ case RemiliaSpellBadLadyScramble:
     if(sequence_index==5)decelerate(5.0,false);return;
 case RemiliaSpellMiserableFate:
     if(sequence_index==1){if(sequence_time>=120){next_sequence_block();return;}
-        if (!(sequence_time % 15) && work_float_0 < 4.0f) {
-            float p[4] = {static_cast<float>(work_float_0 * 90.0 + work_float_2), 0.0f, 1.0f, 0.0f};
+        if (!(sequence_time % 15) && counter_0 < 4.0f) {
+            float p[4] = {static_cast<float>(counter_0 * 90.0 + work_float_2), 0.0f, 1.0f, 0.0f};
             spawn_offset(RemiliaObjectMiserableFate, 20, 100.0, p, 4);
-            if (work_float_0 == 0.0f) {
+            if (counter_0 == 0.0f) {
                 p[2] = 0.0f;
                 spawn_offset(RemiliaObjectMiserableFate, 20, 100.0, p, 4);
             }
             attack_state.owner_fighter->dispatch_character_wave_handle(16);
-            work_float_0 = static_cast<float>(work_float_0 + 1.0);
+            counter_0 = static_cast<float>(counter_0 + 1.0);
         }
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1))aim_unbounded();
@@ -2288,57 +2288,57 @@ case RemiliaMiserableFatePattern:{
     if(sequence_index==1){if(sequence_time>=120){next_sequence_block();return;}if(!(sequence_time%15)){
         switch(g_battle_difficulty){
         case DifficultyLunatic:
-            if (work_float_0 < 4.0f) {
-                p[0] = static_cast<float>(work_float_0 * 90.0 + work_float_2);
+            if (counter_0 < 4.0f) {
+                p[0] = static_cast<float>(counter_0 * 90.0 + work_float_2);
                 p[1] = 0.0f;
                 p[2] = 1.0f;
                 p[3] = 0.0f;
                 spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, p, 4);
-                if (work_float_0 == 0.0f) {
+                if (counter_0 == 0.0f) {
                     p[2] = 0.0f;
                     spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, p, 4);
                 }
                 attack_state.owner_fighter->dispatch_character_wave_handle(16);
-                work_float_0 = static_cast<float>(work_float_0 + 1.0);
+                counter_0 = static_cast<float>(counter_0 + 1.0);
             }
             break;
         case DifficultyHard:
-            if (work_float_0 < 3.0f) {
-                p[0] = static_cast<float>(work_float_0 * 120.0 + work_float_2);
+            if (counter_0 < 3.0f) {
+                p[0] = static_cast<float>(counter_0 * 120.0 + work_float_2);
                 p[1] = 0.0f;
                 p[2] = 1.0f;
                 p[3] = 0.0f;
                 spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, p, 4);
                 p[0] = 0.0f;
-                if (work_float_0 == 0.0f) {
+                if (counter_0 == 0.0f) {
                     p[2] = 0.0f;
                     spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, p, 4);
                 }
                 attack_state.owner_fighter->dispatch_character_wave_handle(16);
-                work_float_0 = static_cast<float>(work_float_0 + 1.0);
+                counter_0 = static_cast<float>(counter_0 + 1.0);
             }
             break;
         case DifficultyNormal:
             if(work_float_2>=90.0f)work_float_2=90.0f;if(work_float_2<=-90.0f)work_float_2=-90.0f;
-            if (work_float_0 < 2.0f) {
-                double step = work_float_0 * 90.0;
+            if (counter_0 < 2.0f) {
+                double step = counter_0 * 90.0;
                 p[0] = static_cast<float>(step + (work_float_2 - 45.0));
                 p[1] = 0.0f;
                 p[2] = 1.0f;
                 p[3] = 0.0f;
                 spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, p, 4);
-                p[0] = static_cast<float>(work_float_0 * 90.0 + work_float_2);
-                if (work_float_0 == 0.0f) {
+                p[0] = static_cast<float>(counter_0 * 90.0 + work_float_2);
+                if (counter_0 == 0.0f) {
                     p[2] = 0.0f;
                     spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, p, 4);
                 }
                 attack_state.owner_fighter->dispatch_character_wave_handle(16);
-                work_float_0 = static_cast<float>(work_float_0 + 1.0);
+                counter_0 = static_cast<float>(counter_0 + 1.0);
             }
             break;
         case DifficultyEasy:
             if(work_float_2>=90.0f)work_float_2=90.0f;if(work_float_2<=-90.0f)work_float_2=-90.0f;
-            if (work_float_0 == 0.0f) {
+            if (counter_0 == 0.0f) {
                 p[0] = work_float_2;
                 p[1] = 0.0f;
                 p[2] = 1.0f;
@@ -2347,7 +2347,7 @@ case RemiliaMiserableFatePattern:{
                 p[2] = 0.0f;
                 spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, p, 4);
                 attack_state.owner_fighter->dispatch_character_wave_handle(16);
-                work_float_0 = static_cast<float>(work_float_0 + 1.0);
+                counter_0 = static_cast<float>(counter_0 + 1.0);
             }
             break;
         }

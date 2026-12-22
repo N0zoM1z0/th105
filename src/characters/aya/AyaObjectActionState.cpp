@@ -746,7 +746,7 @@ void AyaObject::update_action()
             position_x +=
                 static_cast<float>(facing) * velocity_x;
             position_y = static_cast<float>(position_y + velocity_y * 0.25);
-            rotation_z = static_cast<float>(rotation_z + work_float_1);
+            rotation_z = static_cast<float>(rotation_z + rate_1);
             scale = static_cast<float>(scale_x + 0.02f);
             scale_x = scale; scale_y = scale;
             if (!negative_counter) { if (color_alpha <= 5) { retire(); return; } color_alpha -= 5; }
@@ -1178,11 +1178,11 @@ void AyaObject::update_action()
             if ((facing == 1 && position_x > 1880.0f) || (facing == -1 && position_x < -600.0f)) { retire(); return; }
         }
         if (sequence_index == 2) {
-            rotation_z = static_cast<float>(rotation_z + work_float_0);
+            rotation_z = static_cast<float>(rotation_z + rate_0);
             if (sequence_time == 120) { retire(); return; }
         }
         if (sequence_index == 3) {
-            rotation_z = static_cast<float>(rotation_z + work_float_0);
+            rotation_z = static_cast<float>(rotation_z + rate_0);
             if (sequence_time == 120) { retire(); return; }
         }
         position_x +=
@@ -1217,9 +1217,9 @@ void AyaObject::update_action()
         }
         if (sequence_index == 2 || sequence_index == 3) {
             rotation_z = static_cast<float>(rotation_z + 30.0);
-            scale_x = static_cast<float>(scale_x + work_float_0);
-            work_float_0 = static_cast<float>(work_float_0 - 0.05000000074505806);
-            if (work_float_0 < 0.0099999998f) work_float_0 = 0.0099999998f;
+            scale_x = static_cast<float>(scale_x + rate_0);
+            rate_0 = static_cast<float>(rate_0 - 0.05000000074505806);
+            if (rate_0 < 0.0099999998f) rate_0 = 0.0099999998f;
             unsigned char const current_alpha = color_alpha;
             scale_y = scale_x;
             if (current_alpha <= 15) { retire(); return; }

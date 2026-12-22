@@ -1967,8 +1967,8 @@ void PatchouliObject::update_action()
                     count_projectile_graze(0);
                     count_recoverable_clash(0);
                     if (sequence_time >= 50) {
-                        rotation_z -= work_float_0;
-                        work_float_0 += static_cast<double>(0.01f);
+                        rotation_z -= rate_0;
+                        rate_0 += static_cast<double>(0.01f);
                         velocity_y -= static_cast<double>(0.05f);
                         if (color_alpha >= 5) {
                             color_alpha -= 5;
@@ -1987,7 +1987,7 @@ void PatchouliObject::update_action()
                     if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
                     position_x = static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);
                     position_y = static_cast<float>(velocity_y*0.25+position_y);
-                    rotation_z = work_float_0+rotation_z;
+                    rotation_z = rate_0+rotation_z;
                     scale_x += static_cast<double>(0.02f);
                     scale_y = scale_x;
                     if (sequence_time >= 0) {
@@ -2004,7 +2004,7 @@ void PatchouliObject::update_action()
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 spawn_params[SpawnParamSpeed] *= static_cast<double>(0.995f);
                 MOVE();
-                rotation_z = work_float_0+rotation_z;
+                rotation_z = rate_0+rotation_z;
                 scale_x += static_cast<double>(0.001f);
                 scale_y = scale_x;
                 if (sequence_time >= 0) {
@@ -2037,8 +2037,8 @@ void PatchouliObject::update_action()
                     count_projectile_graze(0);
                     count_recoverable_clash(0);
                     if (sequence_time >= 50) {
-                        rotation_z -= work_float_0;
-                        work_float_0 += static_cast<double>(0.01f);
+                        rotation_z -= rate_0;
+                        rate_0 += static_cast<double>(0.01f);
                         velocity_y -= static_cast<double>(0.05f);
                         if (color_alpha >= 5) {
                             color_alpha -= 5;
@@ -2484,11 +2484,11 @@ void PatchouliObject::update_action()
                     break;
                 case 3:
                     {
-                        scale_x = work_float_0+scale_x;
+                        scale_x = rate_0+scale_x;
                         scale_y = scale_x;
                         velocity_y -= static_cast<double>(0.3f);
-                        work_float_0 -= static_cast<double>(0.3f);
-                        if (work_float_0 < 0.05f) work_float_0 = 0.05f;
+                        rate_0 -= static_cast<double>(0.3f);
+                        if (rate_0 < 0.05f) rate_0 = 0.05f;
                         if (sequence_time >= 10) {
                             if (color_alpha >= 15) {
                                 color_alpha -= 15;

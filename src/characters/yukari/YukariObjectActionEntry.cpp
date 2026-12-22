@@ -418,7 +418,7 @@ void YukariObject::finalize_action() {
         SELECT();
         if (sequence_index == 0) {
             scale_x = 0;
-            work_float_0 = 0.1f;
+            rate_0 = 0.1f;
             owner_character->replace_auxiliary_sprite(993);
             owner_character->aux_sprite->position_x = position_x;
             owner_character->aux_sprite->position_y = position_y;
@@ -429,7 +429,7 @@ void YukariObject::finalize_action() {
         if (sequence_index == 4) {
             rotation_x = 85;
             rotation_z = random_float(360);
-            work_float_0 = random_float(20) - 10.0;
+            rate_0 = random_float(20) - 10.0;
         }
         if (sequence_index == 5) {
             replace_auxiliary_sprite(992);

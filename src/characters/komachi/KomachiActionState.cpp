@@ -1026,10 +1026,10 @@ case FighterFlight:
             else
                 angle_1 = static_cast<float>(angle_1 - 0.5);
         }
-        velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1)*work_float_0);
-        velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1)*work_float_0);
+        velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1)*speed_0);
+        velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1)*speed_0);
         if(position_y>680.0f && velocity_y>0.0f)velocity_y=0.0f;
-        work_float_0=static_cast<float>(work_float_0+static_cast<double>(0.3f));if(work_float_0>12.0f)work_float_0=12.0f;
+        speed_0=static_cast<float>(speed_0+static_cast<double>(0.3f));if(speed_0>12.0f)speed_0=12.0f;
         if(weather == WEATHER_SUNNY)consume_spirit(5,1);else consume_spirit(10,1);
         rotation_z=-angle_1;if(velocity_x<0.0f)rotation_z=static_cast<float>(180.0-angle_1);
         if(velocity_x<0.0f && sequence_index==1)select_sequence(3);
@@ -2213,8 +2213,8 @@ case KomachiSkillLonelyJibakurei + SkillAirborne:{
 
 case FighterSkillActionLast:
     if(count_0>0 && frame_index<7 && count_0<12){
-        work_short_2=static_cast<short>(mt19937_next_u32()%35u);
-        float p[3]={static_cast<float>(-20-work_short_2),static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10)),0.0f};
+        random_2=static_cast<short>(mt19937_next_u32()%35u);
+        float p[3]={static_cast<float>(-20-random_2),static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10)),0.0f};
         spawn_owned_object_via_manager(
             KomachiObjectUnlistedSkill,
             static_cast<float>(20 * signed_facing() * (count_0 + 1) +
@@ -2510,16 +2510,16 @@ case KomachiAwakenedJibakureiPatternA:
         if(sequence_time>=120)next_sequence_block();
         if(!(sequence_time%work_short_3)){
             dispatch_character_wave_handle(1);float p[3]={0.0f,static_cast<float>(static_cast<double>(count_0)+count_0),0.0f};
-            work_float_2=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(150))))+50.0);
+            roll_2=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(150))))+50.0);
             double x_offset = lookup_orientation_cosine_quantized_abs(static_cast<float>(
                                   static_cast<unsigned>(selector_random_roll(360)))) *
-                              work_float_2;
+                              roll_2;
             work_float_0=static_cast<float>(x_offset+peer()->position_x);
             if(work_float_0<-50.0f)work_float_0=-50.0f;
             if(work_float_1<-150.0f)work_float_1=-150.0f;
             double y_offset = lookup_orientation_sine_quantized_abs(static_cast<float>(
                                   static_cast<unsigned>(selector_random_roll(360)))) *
-                              work_float_2;
+                              roll_2;
             work_float_1=static_cast<float>(y_offset+peer()->position_y);
             spawn_owned_object_via_manager(KomachiStoryObjectAwakenedJibakurei, work_float_0, work_float_1, ufacing(), 1,
                                            p, 3);

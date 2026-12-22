@@ -71,7 +71,7 @@ void Reimu::finalize_action()
   velocity_x=-10.0f;velocity_y=14.0f;acceleration_y=0.5f;work_short_0=7;rotation_z=0;return;
  case FighterFlight:
   velocity_x=0;count_3=0;velocity_y=0;acceleration_y=0.6f;center_x=0;
-  center_y=95.0f;work_float_0=10.0f;work_float_4=0;return;
+  center_y=95.0f;speed_0=10.0f;work_float_4=0;return;
  case FighterAttackA:
   if(static_cast<unsigned char>(carry_dash_momentum)==0)zero_velocity_acceleration();
   attack_state.collision_result=0;orb_charge_locked=0;attack_state.remaining_hits=1;return;

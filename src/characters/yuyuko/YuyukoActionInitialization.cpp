@@ -24,7 +24,7 @@ void Yuyuko::finalize_action()
         acceleration_y = 0.6f;
         center_x = 0;
         center_y = 95.0f;
-        work_float_0 = 9.0f;
+        speed_0 = 9.0f;
         work_float_4 = 0;
         return;
 

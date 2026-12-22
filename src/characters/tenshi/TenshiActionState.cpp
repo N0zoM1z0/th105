@@ -648,11 +648,11 @@ case FighterDashHighJumpForward: {
                         if (weather == WEATHER_SUNNY) angle_1 = static_cast<float>(angle_1 - 1.5);
                         else angle_1 = static_cast<float>(angle_1 - 0.5);
                     }
-                    velocity_x = lookup_orientation_cosine_quantized_abs(angle_1) * work_float_0;
-                    velocity_y = lookup_orientation_sine_quantized_abs(angle_1) * work_float_0;
+                    velocity_x = lookup_orientation_cosine_quantized_abs(angle_1) * speed_0;
+                    velocity_y = lookup_orientation_sine_quantized_abs(angle_1) * speed_0;
                     if (position_y > 680.0 && velocity_y > 0.0) velocity_y = 0.0f;
-                    work_float_0 = static_cast<float>(work_float_0 + static_cast<double>(0.3f));
-                    if (work_float_0 > 12.0f) work_float_0 = 12.0f;
+                    speed_0 = static_cast<float>(speed_0 + static_cast<double>(0.3f));
+                    if (speed_0 > 12.0f) speed_0 = 12.0f;
                     if (weather == WEATHER_SUNNY) consume_spirit(5, 1);
                     else consume_spirit(10, 1);
                     rotation_z = -angle_1;
@@ -1770,9 +1770,9 @@ case TenshiSkillScarletThoughtSword + SkillAirborne:
 
 case FighterSkillActionLast:
     if(count_0>0 && frame_index<7 && count_0<12) {
-        work_short_2=static_cast<short>(mt19937_next_u32()%35u);
+        random_2=static_cast<short>(mt19937_next_u32()%35u);
         float p[3];
-        p[0]=static_cast<float>(-20-work_short_2);
+        p[0]=static_cast<float>(-20-random_2);
         p[1]=static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10u));p[2]=0.0f;
         int direction=static_cast<unsigned char>(facing);
         float x=static_cast<float>(20*static_cast<signed char>(direction)*(count_0+1)+static_cast<double>(position_x));

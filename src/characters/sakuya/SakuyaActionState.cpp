@@ -656,11 +656,11 @@ namespace th105 {
                         if (weather == WEATHER_SUNNY) angle_1 = static_cast<float>(angle_1 - 1.0);
                         else angle_1 = static_cast<float>(angle_1 - 0.5);
                     }
-                    velocity_x = lookup_orientation_cosine_quantized_abs(angle_1) * work_float_0;
-                    velocity_y = lookup_orientation_sine_quantized_abs(angle_1) * work_float_0;
+                    velocity_x = lookup_orientation_cosine_quantized_abs(angle_1) * speed_0;
+                    velocity_y = lookup_orientation_sine_quantized_abs(angle_1) * speed_0;
                     if (position_y > 680.0 && velocity_y > 0.0) velocity_y = 0.0f;
-                    work_float_0 = static_cast<float>(work_float_0 + static_cast<double>(0.3f));
-                    if (work_float_0 > 12.0f) work_float_0 = 12.0f;
+                    speed_0 = static_cast<float>(speed_0 + static_cast<double>(0.3f));
+                    if (speed_0 > 12.0f) speed_0 = 12.0f;
                     if (weather == WEATHER_SUNNY) consume_spirit(5, 1);
                     else consume_spirit(10, 1);
                     rotation_z = -angle_1;
@@ -2570,11 +2570,11 @@ namespace th105 {
                     attack_state.collision_result=th105::CollisionHitConfirm;
                     float request[3];
                     request[2]=0.0f;
-                    if(skill_levels[SakuyaLevelMagicStarSword]>=4)work_float_0=1.15f;
-                    else work_float_0=1.0f;
+                    if(skill_levels[SakuyaLevelMagicStarSword]>=4)factor_0=1.15f;
+                    else factor_0=1.0f;
                     {
                         request[0]=2.0f;
-                        request[1]=work_float_0*30.0;
+                        request[1]=factor_0*30.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2587,7 +2587,7 @@ namespace th105 {
                     }
                     {
                         request[0]=5.0f;
-                        request[1]=work_float_0*27.0;
+                        request[1]=factor_0*27.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2600,7 +2600,7 @@ namespace th105 {
                     }
                     {
                         request[0]=5.5f;
-                        request[1]=work_float_0*24.0;
+                        request[1]=factor_0*24.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2613,7 +2613,7 @@ namespace th105 {
                     }
                     {
                         request[0]=4.0f;
-                        request[1]=work_float_0*21.0;
+                        request[1]=factor_0*21.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2626,7 +2626,7 @@ namespace th105 {
                     }
                     {
                         request[0]=-2.0f;
-                        request[1]=work_float_0*30.0;
+                        request[1]=factor_0*30.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2639,7 +2639,7 @@ namespace th105 {
                     }
                     {
                         request[0]=-5.0f;
-                        request[1]=work_float_0*27.0;
+                        request[1]=factor_0*27.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2652,7 +2652,7 @@ namespace th105 {
                     }
                     {
                         request[0]=-5.5f;
-                        request[1]=work_float_0*24.0;
+                        request[1]=factor_0*24.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2665,7 +2665,7 @@ namespace th105 {
                     }
                     {
                         request[0]=-4.0f;
-                        request[1]=work_float_0*21.0;
+                        request[1]=factor_0*21.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2700,11 +2700,11 @@ namespace th105 {
                     attack_state.collision_result=th105::CollisionHitConfirm;
                     float request[3];
                     request[2]=0.0f;
-                    if(skill_levels[SakuyaLevelMagicStarSword]>=4)work_float_0=1.15f;
-                    else work_float_0=1.0f;
+                    if(skill_levels[SakuyaLevelMagicStarSword]>=4)factor_0=1.15f;
+                    else factor_0=1.0f;
                     {
                         request[0]=3.0f;
-                        request[1]=work_float_0*30.0;
+                        request[1]=factor_0*30.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2717,7 +2717,7 @@ namespace th105 {
                     }
                     {
                         request[0]=8.0f;
-                        request[1]=work_float_0*27.0;
+                        request[1]=factor_0*27.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2730,7 +2730,7 @@ namespace th105 {
                     }
                     {
                         request[0]=10.0f;
-                        request[1]=work_float_0*24.0;
+                        request[1]=factor_0*24.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2743,7 +2743,7 @@ namespace th105 {
                     }
                     {
                         request[0]=11.0f;
-                        request[1]=work_float_0*21.0;
+                        request[1]=factor_0*21.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2756,7 +2756,7 @@ namespace th105 {
                     }
                     {
                         request[0]=-3.0f;
-                        request[1]=work_float_0*30.0;
+                        request[1]=factor_0*30.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2769,7 +2769,7 @@ namespace th105 {
                     }
                     {
                         request[0]=-8.0f;
-                        request[1]=work_float_0*27.0;
+                        request[1]=factor_0*27.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2782,7 +2782,7 @@ namespace th105 {
                     }
                     {
                         request[0]=-10.0f;
-                        request[1]=work_float_0*24.0;
+                        request[1]=factor_0*24.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2795,7 +2795,7 @@ namespace th105 {
                     }
                     {
                         request[0]=-11.0f;
-                        request[1]=work_float_0*21.0;
+                        request[1]=factor_0*21.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2838,11 +2838,11 @@ namespace th105 {
                     attack_state.collision_result=th105::CollisionHitConfirm;
                     float request[3];
                     request[2]=0.0f;
-                    if(skill_levels[SakuyaLevelMagicStarSword]>=4)work_float_0=1.15f;
-                    else work_float_0=1.0f;
+                    if(skill_levels[SakuyaLevelMagicStarSword]>=4)factor_0=1.15f;
+                    else factor_0=1.0f;
                     {
                         request[0]=2.0f;
-                        request[1]=work_float_0*30.0;
+                        request[1]=factor_0*30.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2855,7 +2855,7 @@ namespace th105 {
                     }
                     {
                         request[0]=5.0f;
-                        request[1]=work_float_0*27.0;
+                        request[1]=factor_0*27.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2868,7 +2868,7 @@ namespace th105 {
                     }
                     {
                         request[0]=5.5f;
-                        request[1]=work_float_0*24.0;
+                        request[1]=factor_0*24.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2881,7 +2881,7 @@ namespace th105 {
                     }
                     {
                         request[0]=4.0f;
-                        request[1]=work_float_0*21.0;
+                        request[1]=factor_0*21.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2894,7 +2894,7 @@ namespace th105 {
                     }
                     {
                         request[0]=-2.0f;
-                        request[1]=work_float_0*30.0;
+                        request[1]=factor_0*30.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2907,7 +2907,7 @@ namespace th105 {
                     }
                     {
                         request[0]=-5.0f;
-                        request[1]=work_float_0*27.0;
+                        request[1]=factor_0*27.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2920,7 +2920,7 @@ namespace th105 {
                     }
                     {
                         request[0]=-5.5f;
-                        request[1]=work_float_0*24.0;
+                        request[1]=factor_0*24.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2933,7 +2933,7 @@ namespace th105 {
                     }
                     {
                         request[0]=-4.0f;
-                        request[1]=work_float_0*21.0;
+                        request[1]=factor_0*21.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2973,11 +2973,11 @@ namespace th105 {
                     attack_state.collision_result=th105::CollisionHitConfirm;
                     float request[3];
                     request[2]=0.0f;
-                    if(skill_levels[SakuyaLevelMagicStarSword]>=4)work_float_0=1.15f;
-                    else work_float_0=1.0f;
+                    if(skill_levels[SakuyaLevelMagicStarSword]>=4)factor_0=1.15f;
+                    else factor_0=1.0f;
                     {
                         request[0]=3.0f;
-                        request[1]=work_float_0*30.0;
+                        request[1]=factor_0*30.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -2990,7 +2990,7 @@ namespace th105 {
                     }
                     {
                         request[0]=8.0f;
-                        request[1]=work_float_0*27.0;
+                        request[1]=factor_0*27.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -3003,7 +3003,7 @@ namespace th105 {
                     }
                     {
                         request[0]=10.0f;
-                        request[1]=work_float_0*24.0;
+                        request[1]=factor_0*24.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -3016,7 +3016,7 @@ namespace th105 {
                     }
                     {
                         request[0]=11.0f;
-                        request[1]=work_float_0*21.0;
+                        request[1]=factor_0*21.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -3029,7 +3029,7 @@ namespace th105 {
                     }
                     {
                         request[0]=-3.0f;
-                        request[1]=work_float_0*30.0;
+                        request[1]=factor_0*30.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -3042,7 +3042,7 @@ namespace th105 {
                     }
                     {
                         request[0]=-8.0f;
-                        request[1]=work_float_0*27.0;
+                        request[1]=factor_0*27.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -3055,7 +3055,7 @@ namespace th105 {
                     }
                     {
                         request[0]=-10.0f;
-                        request[1]=work_float_0*24.0;
+                        request[1]=factor_0*24.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -3068,7 +3068,7 @@ namespace th105 {
                     }
                     {
                         request[0]=-11.0f;
-                        request[1]=work_float_0*21.0;
+                        request[1]=factor_0*21.0;
                         spawn_owned_object_via_manager(
                             SakuyaObjectMagicStarSword,
                             (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
@@ -3928,9 +3928,9 @@ namespace th105 {
             case FighterSkillActionLast:
             {
                 if(count_0>0&&frame_index<7&&count_0<12) {
-                    work_short_2=static_cast<short>(mt19937_next_u32()%35u);
+                    random_2=static_cast<short>(mt19937_next_u32()%35u);
                     float request[3];
-                    request[0]=-20-work_short_2;
+                    request[0]=-20-random_2;
                     request[1]=static_cast<short>(mt19937_next_u32()%5u+10);
                     request[2]=0.0f;
                     spawn_owned_object_via_manager(
@@ -5150,7 +5150,7 @@ namespace th105 {
                 }
                 if(sequence_index==3) {
                     if(sequence_time>=60)next_sequence_block();
-                    if(!(sequence_time%2)&&work_float_0<20.0f) {
+                    if(!(sequence_time%2)&&counter_0<20.0f) {
                         float mode;
                         switch(g_battle_difficulty) {
                             case DifficultyLunatic:
@@ -5167,7 +5167,7 @@ namespace th105 {
                             break;
                         }
                         float request[3];
-                        request[0]=work_float_0*18.0;
+                        request[0]=counter_0*18.0;
                         request[1]=3.0f;
                         request[2]=mode;
                         {
@@ -5186,7 +5186,7 @@ namespace th105 {
                             case DifficultyHard:
                             case DifficultyLunatic:
                             {
-                                request[0]=work_float_0*18.0+9.0;
+                                request[0]=counter_0*18.0+9.0;
                                 request[1]=3.0f;
                                 request[2]=mode;
                                 spawn_owned_object_via_manager(
@@ -5202,7 +5202,7 @@ namespace th105 {
                                 break;
                             }
                         }
-                        work_float_0+=1.0;
+                        counter_0+=1.0;
                     }
                 }
                 if(sequence_index==4&&sequence_time>=8)next_sequence_block();

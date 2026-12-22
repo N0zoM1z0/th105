@@ -419,10 +419,10 @@ void UdongeObject::finalize_action()
             UNSPAWN(UdongeObjectDemotivation, 1, 3);
         }
         if (sequence_index == 2)
-            work_float_0 = 0.3f;
+            rate_0 = 0.3f;
         if (sequence_index >= 3 && sequence_index <= 6) {
             rotation_z = random_float(360);
-            work_float_0 = 3.0-random_float(6);
+            rate_0 = 3.0-random_float(6);
             ROUND_SCALE(10, 0.1f, 0.5);
             MOVE();
         }
@@ -457,10 +457,10 @@ void UdongeObject::finalize_action()
             }
         }
         if (sequence_index == 2)
-            work_float_0 = 0.4f;
+            rate_0 = 0.4f;
         if (sequence_index >= 3 && sequence_index <= 6) {
             rotation_z = random_float(360);
-            work_float_0 = 3.0-random_float(6);
+            rate_0 = 3.0-random_float(6);
             ROUND_SCALE(10, 0.1f, 0.5);
             MOVE();
         }

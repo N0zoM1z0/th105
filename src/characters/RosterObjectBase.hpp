@@ -32,16 +32,16 @@ public:
     std::deque<ObjectType *> child_objects;       // Borrowed entries; pool owns the objects.
     // Work slots: each action of the object gives them its own meaning. Where
     // one action uses a slot in a single role, it uses the alias naming that role.
-    union { short work_short_0; short count_0; short degrees_0; short delay_0; short flag_0; short state_0; };
-    union { short work_short_1; short count_1; short flag_1; };
-    union { short work_short_2; short count_2; short flag_2; };
-    union { short work_short_3; short count_3; short delay_3; short flag_3; };
-    union { short work_short_4; short count_4; short flag_4; short state_4; };
-    union { float work_float_0; float angle_0; float growth_0; float offset_0; float saved_x_0; float scale_0; float speed_0; float spin_0; float velocity_0; };
-    union { float work_float_1; float angle_1; float growth_1; float offset_1; float saved_y_1; float scale_1; float speed_1; float spin_1; float velocity_1; };
-    union { float work_float_2; float angle_2; float scale_2; };
-    union { float work_float_3; float angle_3; float scale_3; float velocity_3; };
-    union { float work_float_4; float speed_4; float velocity_4; };
+    union { short work_short_0; short count_0; short degrees_0; short delay_0; short flag_0; short random_0; short state_0; };
+    union { short work_short_1; short count_1; short flag_1; short random_1; };
+    union { short work_short_2; short count_2; short flag_2; short random_2; };
+    union { short work_short_3; short count_3; short delay_3; short flag_3; short step_3; };
+    union { short work_short_4; short count_4; short flag_4; short state_4; short step_4; };
+    union { float work_float_0; float angle_0; float counter_0; float factor_0; float growth_0; float offset_0; float rate_0; float roll_0; float saved_x_0; float scale_0; float speed_0; float spin_0; float target_x_0; float velocity_0; };
+    union { float work_float_1; float alpha_1; float angle_1; float growth_1; float offset_1; float rate_1; float roll_1; float saved_y_1; float scale_1; float speed_1; float spin_1; float velocity_1; };
+    union { float work_float_2; float angle_2; float factor_2; float roll_2; float scale_2; };
+    union { float work_float_3; float angle_3; float scale_3; float target_y_3; float velocity_3; };
+    union { float work_float_4; float speed_4; float target_x_4; float velocity_4; };
     short graze_count;
     short clash_count;
 

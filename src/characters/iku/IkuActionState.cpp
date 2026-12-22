@@ -938,8 +938,8 @@ void Iku::update_action()
                 if (weather == WEATHER_SUNNY) angle_1 = static_cast<float>(angle_1 - 3.0);
                 else angle_1 = static_cast<float>(angle_1 - 2.5);
             }
-            velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1) * work_float_0);
-            velocity_y = static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1) * work_float_0);
+            velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1) * speed_0);
+            velocity_y = static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1) * speed_0);
             if (position_y > 680.0f && velocity_y > 0.0f) velocity_y = 0.0f;
             if (weather == WEATHER_SUNNY) consume_spirit(4, 1);
             else consume_spirit(8, 1);
@@ -2748,9 +2748,9 @@ void Iku::update_action()
 
     case FighterSkillActionLast: {
         if (count_0 > 0 && frame_index < 7 && count_0 < 12) {
-            work_short_2 = static_cast<short>(mt19937_next_u32() % 35U);
+            random_2 = static_cast<short>(mt19937_next_u32() % 35U);
             float payload[3];
-            payload[0] = static_cast<float>(-20 - work_short_2);
+            payload[0] = static_cast<float>(-20 - random_2);
             payload[1] = static_cast<float>(static_cast<short>(mt19937_next_u32() % 5U + 10U));
             payload[2] = 0.0f;
             spawn_owned_object_via_manager(IkuObjectUnlistedSkill,

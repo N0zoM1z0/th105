@@ -662,10 +662,10 @@ case FighterFlight: {
             if(weather == WEATHER_SUNNY)angle_1=static_cast<float>(angle_1-1.5);
             else angle_1=static_cast<float>(angle_1-0.5);
         }
-        velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1)*work_float_0);
-        velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1)*work_float_0);
+        velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1)*speed_0);
+        velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1)*speed_0);
         if(position_y>680.0f && velocity_y>0.0f)velocity_y=0.0f;
-        work_float_0=static_cast<float>(work_float_0+static_cast<double>(0.3f));if(work_float_0>12.0f)work_float_0=12.0f;
+        speed_0=static_cast<float>(speed_0+static_cast<double>(0.3f));if(speed_0>12.0f)speed_0=12.0f;
         if(weather == WEATHER_SUNNY)consume_spirit(5,1);else consume_spirit(10,1);
         rotation_z=-angle_1;if(velocity_x<0.0f)rotation_z=static_cast<float>(180.0-angle_1);
         if(velocity_x<0.0f && sequence_index==1)select_sequence(3);
@@ -2115,14 +2115,14 @@ case SuikaSkillEnmu + SkillStrong:
     if(!sequence_index && !frame_timer && frame_index==3){
         charge_card_gauge(50);
         consume_spirit(200, 120);
-        work_float_2 = static_cast<float>(static_cast<unsigned>(selector_random_roll(45)));
+        roll_2 = static_cast<float>(static_cast<unsigned>(selector_random_roll(45)));
         work_float_0 = 10.0f;
         work_float_1 = 15.0f;
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(19);
         float n = 0.0f;
         do {
-            float p[3] = {static_cast<float>(n * 45.0 + work_float_2), 0.0f, 0.0f};
+            float p[3] = {static_cast<float>(n * 45.0 + roll_2), 0.0f, 0.0f};
             spawn_offset(SuikaObjectEnmu, 0, 100.0, p, 3);
             n = static_cast<float>(n + 1.0);
         } while (n < 8.0f);
@@ -2316,9 +2316,9 @@ case SuikaSkillSoki + SkillStrong:
     return;
 case FighterSkillActionLast:
     if(count_0>0 && frame_index<7 && count_0<12){
-        work_short_2=static_cast<short>(mt19937_next_u32()%35u);
+        random_2=static_cast<short>(mt19937_next_u32()%35u);
         float p[3];
-        p[0] = static_cast<float>(-20 - work_short_2);
+        p[0] = static_cast<float>(-20 - random_2);
         p[1] = static_cast<float>(
             static_cast<short>(static_cast<short>(mt19937_next_u32() % 5u) + 10));
         p[2] = 0.0f;

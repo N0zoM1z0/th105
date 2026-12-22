@@ -739,8 +739,8 @@ case FighterFlight: {
             if(weather == WEATHER_SUNNY)angle_1=static_cast<float>(angle_1-6.0);
             else angle_1=static_cast<float>(angle_1-5.0);
         }
-        velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1)*work_float_0);
-        velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1)*work_float_0);
+        velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1)*speed_0);
+        velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1)*speed_0);
         if(position_y>680.0f && velocity_y>0.0f)velocity_y=0.0f;
         if(weather == WEATHER_SUNNY)consume_spirit(4,1);else consume_spirit(8,1);
         if((sequence_index==1 || sequence_index==2) && (angle_1>60.0f || angle_1<-60.0f)){select_sequence(3);return;}
@@ -2217,8 +2217,8 @@ case YuyukoSkillSakasaByoubu + SkillAirborne:
     if(sequence_index==1 && sequence_time>=50)set_action(FighterFall);return;
 case FighterSkillActionLast:
     if(count_0>0 && frame_index<7 && count_0<12) {
-        work_short_2=static_cast<short>(mt19937_next_u32()%35u);
-        float p[3]={static_cast<float>(-20-work_short_2),static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10)),0.0f};
+        random_2=static_cast<short>(mt19937_next_u32()%35u);
+        float p[3]={static_cast<float>(-20-random_2),static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10)),0.0f};
         spawn_owned_object_via_manager(
             YuyukoObjectUnlistedSkill,
             static_cast<float>(20 * signed_facing() * (count_0 + 1) +

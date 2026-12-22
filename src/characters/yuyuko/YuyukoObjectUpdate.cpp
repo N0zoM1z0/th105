@@ -833,9 +833,9 @@ void YuyukoObject::update_action()
                     return;
                 }
             }
-            work_float_2 *= AS_DOUBLE(0.94f);
-            work_float_0 += facing*(work_float_2*7.5);
-            work_float_1 += work_float_2*15.0;
+            factor_2 *= AS_DOUBLE(0.94f);
+            work_float_0 += facing*(factor_2*7.5);
+            work_float_1 += factor_2*15.0;
             ++count_4;
             position_x = lookup_orientation_cosine_quantized_abs(
                              static_cast<float>(count_4 * 4) + spawn_params[0]) *
@@ -1360,7 +1360,7 @@ void YuyukoObject::update_action()
                     velocity_x += AS_DOUBLE(0.05f);
                     velocity_y = lookup_orientation_sine_quantized_abs(
                                      static_cast<float>(sequence_time * 3)) *
-                                     AS_DOUBLE(work_float_1) +
+                                     AS_DOUBLE(roll_1) +
                                  lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * 5.0;
                 }
                 count_projectile_graze(10);

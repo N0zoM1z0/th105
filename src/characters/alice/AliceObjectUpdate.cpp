@@ -502,9 +502,9 @@ case AliceObjectShot6BChild: {
         MOVE();
         scale_x *= static_cast<double>(0.85f);
         scale_y = scale_x;
-        if (color_alpha <= work_short_0)
+        if (color_alpha <= random_0)
             RETIRE();
-        color_alpha -= static_cast<unsigned char>(work_short_0);
+        color_alpha -= static_cast<unsigned char>(random_0);
     }
     FINISH();
 

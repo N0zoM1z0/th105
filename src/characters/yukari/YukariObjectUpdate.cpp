@@ -2053,8 +2053,8 @@ void YukariObject::update_action()
     case YukariStoryObjectEntrance:
         switch (sequence_index) {
         case 0:
-            scale_x += work_float_0;
-            work_float_0 *= AS_DOUBLE(0.9f);
+            scale_x += rate_0;
+            rate_0 *= AS_DOUBLE(0.9f);
             if (sequence_time >= 60) {
                 owner_character->release_auxiliary_renderer();
                 FADE(5, 5);
@@ -2071,8 +2071,8 @@ void YukariObject::update_action()
             }
             break;
         case 4:
-            rotation_z += work_float_0;
-            work_float_0 *= AS_DOUBLE(0.95f);
+            rotation_z += rate_0;
+            rate_0 *= AS_DOUBLE(0.95f);
             SCALE(scale_x+spawn_params[1]);
             spawn_params[1] *= AS_DOUBLE(0.95f);
             FADE(5, 5);

@@ -579,11 +579,11 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
                         if (weather == WEATHER_SUNNY) angle_1 = static_cast<float>(angle_1 - 1.5);
                         else angle_1 = static_cast<float>(angle_1 - 0.5);
                     }
-                    velocity_x = lookup_orientation_cosine_quantized_abs(angle_1) * work_float_0;
-                    velocity_y = lookup_orientation_sine_quantized_abs(angle_1) * work_float_0;
+                    velocity_x = lookup_orientation_cosine_quantized_abs(angle_1) * speed_0;
+                    velocity_y = lookup_orientation_sine_quantized_abs(angle_1) * speed_0;
                     if (position_y > 680.0 && velocity_y > 0.0) velocity_y = 0.0f;
-                    work_float_0 = static_cast<float>(work_float_0 + static_cast<double>(0.3f));
-                    if (work_float_0 > 12.0f) work_float_0 = 12.0f;
+                    speed_0 = static_cast<float>(speed_0 + static_cast<double>(0.3f));
+                    if (speed_0 > 12.0f) speed_0 = 12.0f;
                     if (weather == WEATHER_SUNNY) consume_spirit(5, 1);
                     else consume_spirit(10, 1);
                     rotation_z = -angle_1;
@@ -2814,11 +2814,11 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   RESOLVE(); if(sequence_index==1 && sequence_time>=120) { BLOCK(); return; }
   if(FRAME()) ACTION(FighterStoryIdle);
   if(sequence_time!=0 || frame_timer!=0 || frame_index!=0 || sequence_index!=1) return;
-  work_float_0=static_cast<float>(static_cast<unsigned>(selector_random_roll(30)));
+  roll_0=static_cast<float>(static_cast<unsigned>(selector_random_roll(30)));
   switch(g_battle_difficulty) {
   case DifficultyLunatic:
    for(float n=0;n<12;n+=1.0) {
-    float packet[4]; packet[0]=n*30.0+work_float_0; packet[1]=15; packet[2]=0; packet[3]=0;
+    float packet[4]; packet[0]=n*30.0+roll_0; packet[1]=15; packet[2]=0; packet[3]=0;
     SPAWN(AliceStoryObjectSoldierOfCross, position_x, static_cast<float>(position_y + 105.0),
           static_cast<unsigned char>(facing), -1, packet, 4);
     WAVE(32);
@@ -2826,7 +2826,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    return;
   case DifficultyHard:
    for(float n=0;n<9;n+=1.0) {
-    float packet[4]; packet[0]=n*40.0+work_float_0; packet[1]=15; packet[2]=0; packet[3]=0;
+    float packet[4]; packet[0]=n*40.0+roll_0; packet[1]=15; packet[2]=0; packet[3]=0;
     SPAWN(AliceStoryObjectSoldierOfCross, position_x, static_cast<float>(position_y + 105.0),
           static_cast<unsigned char>(facing), -1, packet, 4);
     WAVE(32);
@@ -2834,7 +2834,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    return;
   case DifficultyNormal:
    for(float n=0;n<6;n+=1.0) {
-    float packet[4]; packet[0]=n*60.0+work_float_0; packet[1]=15; packet[2]=0; packet[3]=0;
+    float packet[4]; packet[0]=n*60.0+roll_0; packet[1]=15; packet[2]=0; packet[3]=0;
     SPAWN(AliceStoryObjectSoldierOfCross, position_x, static_cast<float>(position_y + 105.0),
           static_cast<unsigned char>(facing), -1, packet, 4);
     WAVE(32);
@@ -2842,7 +2842,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    return;
   case DifficultyEasy:
    for(float n=0;n<4;n+=1.0) {
-    float packet[4]; packet[0]=n*90.0+work_float_0; packet[1]=15; packet[2]=0; packet[3]=0;
+    float packet[4]; packet[0]=n*90.0+roll_0; packet[1]=15; packet[2]=0; packet[3]=0;
     SPAWN(AliceStoryObjectSoldierOfCross, position_x, static_cast<float>(position_y + 105.0),
           static_cast<unsigned char>(facing), -1, packet, 4);
     WAVE(32);

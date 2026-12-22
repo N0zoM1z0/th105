@@ -1354,9 +1354,9 @@ case MarisaObjectGreenSpread: {
         angle_0+=10.0;
         if(angle_0>180.0) {
             velocity_x=0.0f;velocity_y=0.0f;color_alpha=0;
-            if(!(work_float_1>=20.0)) RETIRE();
-            set_secondary_animation_alpha(static_cast<unsigned char>(work_float_1));
-            work_float_1-=20.0;
+            if(!(alpha_1>=20.0)) RETIRE();
+            set_secondary_animation_alpha(static_cast<unsigned char>(alpha_1));
+            alpha_1-=20.0;
         } else {
             if (owner_character->current_action > FighterLastBeforeHitReaction &&
                 owner_character->current_action < FighterStandingGuardFirst) {
@@ -1438,9 +1438,9 @@ case MarisaObjectGreenSpread: {
         angle_0+=10.0;
         if(angle_0>180.0) {
             velocity_x=0.0f;velocity_y=0.0f;color_alpha=0;
-            if(!(work_float_1>=20.0)) RETIRE();
-            set_secondary_animation_alpha(static_cast<unsigned char>(work_float_1));
-            work_float_1-=20.0;
+            if(!(alpha_1>=20.0)) RETIRE();
+            set_secondary_animation_alpha(static_cast<unsigned char>(alpha_1));
+            alpha_1-=20.0;
         } else {
             if (owner_character->current_action > FighterLastBeforeHitReaction &&
                 owner_character->current_action < FighterStandingGuardFirst) {
@@ -1953,7 +1953,7 @@ case MarisaObjectLuminousStrike: {
 
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     if(sequence_index==0) {
-        rotation_z+=work_float_0;work_float_0+=0.1f;
+        rotation_z+=rate_0;rate_0+=0.1f;
         spawn_params[SpawnParamSpeed]+=1.0;set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
         if(position_x>1380.0f || position_x<-100.0 || position_y>1060.0f || position_y<-100.0) RETIRE();
         if(sequence_time%10==0) {
@@ -1989,7 +1989,7 @@ case MarisaObjectLuminousStrike: {
     if(sequence_index==2) {
         spawn_params[SpawnParamSpeed]-=0.5;
         if(spawn_params[SpawnParamSpeed]<0.0f) spawn_params[SpawnParamSpeed]=0.0f;
-        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);rotation_z=work_float_0+rotation_z;
+        set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);rotation_z=rate_0+rotation_z;
         if(color_alpha<=10) RETIRE();scale_x+=0.005f;scale_y+=0.005f;color_alpha-=10;MOVE();
     }
     if(sequence_index==3) {
@@ -1999,7 +1999,7 @@ case MarisaObjectLuminousStrike: {
     }
     if(sequence_index==4) {
         if(!parent_object) RETIRE();attack_state.hit_stop=parent_object->attack_state.hit_stop;
-        rotation_z-=work_float_0;work_float_0+=0.1f;
+        rotation_z-=rate_0;rate_0+=0.1f;
         if(color_alpha>128) color_alpha-=20;else color_alpha=128;
         position_x=parent_object->position_x;position_y=parent_object->position_y;
         scale_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(20*sequence_time))*0.1f+1.2f);
@@ -2407,7 +2407,7 @@ case MarisaStoryObjectPolarisUnique: {
         }
         rotation_z=angle_2+rotation_z;count_projectile_graze(0);
         double verticalSquared=square_float_value(position_y-work_float_1);
-        if(square_float_value(position_x-work_float_0)+verticalSquared<=10000.0 || attack_state.collision_result!=0) {
+        if(square_float_value(position_x-target_x_0)+verticalSquared<=10000.0 || attack_state.collision_result!=0) {
             WAVE(3);float packet[3]={0.0f,0.0f,12.0f};
             spawn_unparented_related_object(MarisaStoryObjectPolarisUnique, position_x, position_y,
                                             static_cast<unsigned char>(facing), 1,

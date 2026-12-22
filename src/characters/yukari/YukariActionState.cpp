@@ -1304,10 +1304,10 @@ case FighterFlight: {
             else
                 angle_1 = static_cast<float>(angle_1 - 1.0);
         }
-        velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1)*work_float_0);
-        velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1)*work_float_0);
+        velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1)*speed_0);
+        velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1)*speed_0);
         if(position_y>680.0f && velocity_y>0.0f)velocity_y=0.0f;
-        work_float_0=static_cast<float>(work_float_0+static_cast<double>(0.3f));if(work_float_0>10.0f)work_float_0=10.0f;
+        speed_0=static_cast<float>(speed_0+static_cast<double>(0.3f));if(speed_0>10.0f)speed_0=10.0f;
         if(weather == WEATHER_SUNNY)consume_spirit(5,1);else consume_spirit(10,1);
         rotation_z=-angle_1;if(velocity_x<0.0f)rotation_z=static_cast<float>(180.0-angle_1);
         if(velocity_x<0.0f && sequence_index==1)select_sequence(3);

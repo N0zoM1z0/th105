@@ -20,8 +20,8 @@ Categories:
   numbered-member    generic storage nouns distinguished only by an index
   link-binding       /ALTERNATENAME bindings the game link still needs (LINK_ALIASES)
 
-Numeric case labels of the protocol dispatchers are checked separately by
-scripts/semantic/apply_protocols.py --check.
+It does not judge whether a name is meaningful, or find numbers passed where
+an enum already exists; review those by domain.
 
 usage: scripts/repo-python scripts/report-semantic-debt.py [--category C] [--path P]
        [--top N] [--details] [--json] [--fail]

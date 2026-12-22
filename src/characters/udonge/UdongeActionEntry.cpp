@@ -201,7 +201,7 @@ void Udonge::finalize_action()
             velocity_x=-10.0f; velocity_y=14.0f; acceleration_y=0.5f; reset_action_visual_state(); return;
         case FighterFlight:
             velocity_x=0.0f; count_3=0; velocity_y=0.0f; acceleration_y=0.6f;
-            center_x=0.0f; center_y=95.0f; work_float_0=9.0f; work_float_4=0.0f; return;
+            center_x=0.0f; center_y=95.0f; speed_0=9.0f; work_float_4=0.0f; return;
         case FighterAttackA: case FighterAttackFarA:
             if (!static_cast<unsigned char>(carry_dash_momentum))
                 zero_velocity_acceleration();

@@ -195,7 +195,7 @@ void YoumuObject::finalize_action()
                 1, payload, 3);
         }
         if (sequence_index == 1)
-            work_float_0 = 0.25f;
+            rate_0 = 0.25f;
         if (sequence_index == 3) {
             float const scale = unsigned_random_as_float(10) * 0.1f + 0.25f;
             scale_x = scale;
@@ -278,11 +278,11 @@ void YoumuObject::finalize_action()
             scale_y = scale;
             set_velocity_polar(
                 spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            work_float_0 = 3.0f - unsigned_random_as_float(6);
+            rate_0 = 3.0f - unsigned_random_as_float(6);
         }
         if (sequence_index == 2) {
             rotation_z = spawn_params[SpawnParamHeading];
-            work_float_0 = 0.2f;
+            rate_0 = 0.2f;
             float const scaled_x = unsigned_random_as_float(15) * 0.1f;
             scale_x = scaled_x + 0.5f;
             float const scaled_y = unsigned_random_as_float(5) * 0.1f;

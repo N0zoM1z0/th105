@@ -597,10 +597,10 @@ case FighterFlight:{
   if(work_short_2<-180)work_short_2+=360;
   if(work_short_2>0){if(weather == WEATHER_SUNNY)angle_1+=2.0;else angle_1+=1.0;}
   if(work_short_2<0){if(weather == WEATHER_SUNNY)angle_1-=2.0;else angle_1-=1.0;}
-  velocity_x=lookup_orientation_cosine_quantized_abs(angle_1)*work_float_0;
-  velocity_y=lookup_orientation_sine_quantized_abs(angle_1)*work_float_0;
+  velocity_x=lookup_orientation_cosine_quantized_abs(angle_1)*speed_0;
+  velocity_y=lookup_orientation_sine_quantized_abs(angle_1)*speed_0;
   if(position_y>680.0&&velocity_y>0.0)velocity_y=0.0;
-  work_float_0+=static_cast<double>(0.3f);if(work_float_0>12.0)work_float_0=12.0;
+  speed_0+=static_cast<double>(0.3f);if(speed_0>12.0)speed_0=12.0;
   if(weather == WEATHER_SUNNY)consume_spirit(5,1);else consume_spirit(10,1);
   rotation_z=-angle_1;if(velocity_x<0.0f)rotation_z=180.0-angle_1;
   if(velocity_x<0.0f&&sequence_index==1)select_sequence(3);

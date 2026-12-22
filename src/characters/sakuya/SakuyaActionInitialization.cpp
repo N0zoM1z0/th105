@@ -23,7 +23,7 @@ void Sakuya::finalize_action()
         acceleration_y = 0.6f;
         center_x = 0;
         center_y = 75.0f;
-        work_float_0 = 10.5f;
+        speed_0 = 10.5f;
         work_float_4 = 0;
         return;
 
@@ -466,7 +466,7 @@ void Sakuya::finalize_action()
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
-        work_float_0 = 0;
+        counter_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
         return;

@@ -283,7 +283,7 @@ void MarisaObject::finalize_action() {
         }
         return;
     case MarisaObjectGreenSpread:
-        work_float_1 = 255;
+        alpha_1 = 255;
         attack_state.skill_index = 11;
         SELECT();
         attack_state.collision_result = 0;
@@ -445,7 +445,7 @@ void MarisaObject::finalize_action() {
         SELECT();
         FRAME();
         if (sequence_index == 0) {
-            work_float_0 = 5;
+            rate_0 = 5;
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 3;
@@ -463,11 +463,11 @@ void MarisaObject::finalize_action() {
             spawn_params[0] = static_cast<float>(heading);
             unsigned const magnitude = selector_random_roll(30) + 10;
             spawn_params[1] = static_cast<float>(magnitude);
-            work_float_0 = static_cast<float>(random_float(20) - 10.0);
+            rate_0 = static_cast<float>(random_float(20) - 10.0);
             work_float_1 = static_cast<float>(random_float(20) + 5.0);
         }
         if (sequence_index == 4)
-            work_float_0 = 5;
+            rate_0 = 5;
         return;
     }
     case MarisaObjectUnlistedSpell210:
@@ -583,7 +583,7 @@ void MarisaObject::finalize_action() {
         if (sequence_index <= 3) {
             rotation_z = random_float(360);
             attack_state.remaining_hits = 1;
-            work_float_0 = attack_state.opponent->position_x;
+            target_x_0 = attack_state.opponent->position_x;
             work_float_1 = static_cast<float>(attack_state.opponent->position_y + 100.0);
             replace_secondary_animation(sequence_index + 991, 30, 10, 1, 2);
             payload[0] = 0;

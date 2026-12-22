@@ -133,9 +133,9 @@ void SuikaObject::finalize_action() {
             velocity_x = spawn_params[SpawnParamHeading];
             velocity_y = spawn_params[SpawnParamSpeed];
             if (velocity_y > 0)
-                work_float_0 = -0.1f;
+                rate_0 = -0.1f;
             else
-                work_float_0 = 0.1f;
+                rate_0 = 0.1f;
         }
         if (sequence_index == 2)
             MOVE();
@@ -248,17 +248,17 @@ void SuikaObject::finalize_action() {
             rotation_z = spawn_params[SpawnParamHeading];
             float product = random_float(25) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(product + 1.0);
-            work_float_0 = 0.2f;
+            rate_0 = 0.2f;
         }
         if (sequence_index == 4) {
             rotation_z = spawn_params[SpawnParamHeading];
             float product = random_float(25) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(product + 1.0);
-            work_float_0 = random_float(10) - 5.0;
+            rate_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 5 || sequence_index == 8) {
-            work_float_0 = 0.2f;
-            work_float_1 = 0.4f;
+            rate_0 = 0.2f;
+            rate_1 = 0.4f;
         }
         if (sequence_index == 6) {
             attack_state.remaining_hits = 1;
@@ -389,17 +389,17 @@ void SuikaObject::finalize_action() {
             rotation_z = spawn_params[SpawnParamHeading];
             float product = random_float(25) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(product + 1.0);
-            work_float_0 = 0.2f;
+            rate_0 = 0.2f;
         }
         if (sequence_index == 4) {
             rotation_z = spawn_params[SpawnParamHeading];
             float product = random_float(25) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(product + 1.0);
-            work_float_0 = random_float(10) - 5.0;
+            rate_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 5 || sequence_index == 8 || sequence_index == 10) {
-            work_float_0 = 0.2f;
-            work_float_1 = 0.4f;
+            rate_0 = 0.2f;
+            rate_1 = 0.4f;
         }
         if (sequence_index == 6) {
             attack_state.remaining_hits = 1;
@@ -460,17 +460,17 @@ void SuikaObject::finalize_action() {
             rotation_z = spawn_params[SpawnParamHeading];
             float product = random_float(25) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(product + 1.0);
-            work_float_0 = 0.2f;
+            rate_0 = 0.2f;
         }
         if (sequence_index == 4) {
             rotation_z = spawn_params[SpawnParamHeading];
             float product = random_float(25) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(product + 1.0);
-            work_float_0 = random_float(10) - 5.0;
+            rate_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 5 || sequence_index == 8) {
-            work_float_0 = 0.2f;
-            work_float_1 = 0.4f;
+            rate_0 = 0.2f;
+            rate_1 = 0.4f;
         }
         if (sequence_index == 6) {
             attack_state.remaining_hits = 1;

@@ -123,7 +123,7 @@ void AliceObject::finalize_action()
         attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index >= 7) {
-            work_short_0 = selector_random_roll(15) + 5;
+            random_0 = selector_random_roll(15) + 5;
             float product = random_float(15)*static_cast<double>(0.1f);
             scale_y = scale_x = static_cast<float>(product + 0.5);
         }

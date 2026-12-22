@@ -234,10 +234,10 @@ void SakuyaObject::update_action()
            return;
        }
     if (attack_state.remaining_hits <= 0) {
-     work_float_1 -= 20.0;
-     color_alpha = static_cast<unsigned char>(work_float_1);
-     if (work_float_1 < 0) RETIRE();
-     set_secondary_animation_alpha(static_cast<unsigned char>(work_float_1));
+     alpha_1 -= 20.0;
+     color_alpha = static_cast<unsigned char>(alpha_1);
+     if (alpha_1 < 0) RETIRE();
+     set_secondary_animation_alpha(static_cast<unsigned char>(alpha_1));
     } else if (sequence_index == 0 && velocity_y < 0 &&
                position_y <= stage_surface_height_at_x(this)) {
         owner_character->dispatch_character_wave_handle(3);
@@ -285,10 +285,10 @@ void SakuyaObject::update_action()
            return;
        }
     if (attack_state.remaining_hits <= 0) {
-     work_float_1 -= 20.0;
-     color_alpha = static_cast<unsigned char>(work_float_1);
-     if (work_float_1 < 0) RETIRE();
-     set_secondary_animation_alpha(static_cast<unsigned char>(work_float_1));
+     alpha_1 -= 20.0;
+     color_alpha = static_cast<unsigned char>(alpha_1);
+     if (alpha_1 < 0) RETIRE();
+     set_secondary_animation_alpha(static_cast<unsigned char>(alpha_1));
     }
     else if(sequence_index==3) {
         if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
@@ -529,7 +529,7 @@ void SakuyaObject::update_action()
            velocity_y = static_cast<float>(random_float(40) * AS_DOUBLE(0.1f) + 6.0);
            return;
        }
-    if(attack_state.remaining_hits<=0){work_float_1-=20.0;color_alpha=static_cast<unsigned char>(work_float_1);if(work_float_1<0)RETIRE();}
+    if(attack_state.remaining_hits<=0){alpha_1-=20.0;color_alpha=static_cast<unsigned char>(alpha_1);if(alpha_1<0)RETIRE();}
     else if(sequence_index<2) {
         if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
             velocity_x = -velocity_x;
@@ -628,12 +628,12 @@ void SakuyaObject::update_action()
    velocity_y -= AS_DOUBLE(0.1f);
    position_y += velocity_y;
    position_x += facing * velocity_x;
-   if (work_short_0 < 5) rotation_z += work_short_3;
-   if (work_short_0 > 4) rotation_z -= work_short_3;
-   if (work_short_1 < 5) rotation_x += work_short_4;
-   if (work_short_1 > 4) rotation_x -= work_short_4;
-   if (work_short_2 < 5) rotation_y += work_short_4;
-   if (work_short_2 > 4) rotation_y -= work_short_4;
+   if (random_0 < 5) rotation_z += step_3;
+   if (random_0 > 4) rotation_z -= step_3;
+   if (random_1 < 5) rotation_x += step_4;
+   if (random_1 > 4) rotation_x -= step_4;
+   if (random_2 < 5) rotation_y += step_4;
+   if (random_2 > 4) rotation_y -= step_4;
    if (color_alpha <= 8) RETIRE();
    color_alpha -= 8;
   }
@@ -797,10 +797,10 @@ void SakuyaObject::update_action()
     }
 
     if (attack_state.remaining_hits <= 0 || OUTSIDE(1380.0f, -100.0, 900.0, -200.0)) {
-     work_float_1 -= 20.0;
-     color_alpha = static_cast<unsigned char>(work_float_1);
-     if (work_float_1 < 0) RETIRE();
-     set_secondary_animation_alpha(static_cast<unsigned char>(work_float_1));
+     alpha_1 -= 20.0;
+     color_alpha = static_cast<unsigned char>(alpha_1);
+     if (alpha_1 < 0) RETIRE();
+     set_secondary_animation_alpha(static_cast<unsigned char>(alpha_1));
     } else if (sequence_index <= 2 && attack_state.remaining_hits > 1) {
      if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
       owner_character->dispatch_character_wave_handle(3);
@@ -1206,7 +1206,7 @@ void SakuyaObject::update_action()
            velocity_y = static_cast<float>(random_float(40) * AS_DOUBLE(0.1f) + 6.0);
            return;
        }
-    if(attack_state.remaining_hits<=0){work_float_1-=20.0;color_alpha=static_cast<unsigned char>(work_float_1);if(work_float_1<0)RETIRE();}
+    if(attack_state.remaining_hits<=0){alpha_1-=20.0;color_alpha=static_cast<unsigned char>(alpha_1);if(alpha_1<0)RETIRE();}
     else if(sequence_index<1){
         if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
             velocity_x = -velocity_x;
@@ -1478,7 +1478,7 @@ void SakuyaObject::update_action()
      velocity_y = static_cast<float>(random_float(40) * AS_DOUBLE(0.1f) + 6.0);
      return;
     }
-    if(attack_state.remaining_hits<=0){work_float_1-=20.0;color_alpha=static_cast<unsigned char>(work_float_1);if(work_float_1<0)RETIRE();}
+    if(attack_state.remaining_hits<=0){alpha_1-=20.0;color_alpha=static_cast<unsigned char>(alpha_1);if(alpha_1<0)RETIRE();}
     else if(sequence_index==0 || (sequence_index==1 && (g_battle_difficulty==DifficultyLunatic || g_battle_difficulty==DifficultyHard))){
         if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
             velocity_x = -velocity_x;

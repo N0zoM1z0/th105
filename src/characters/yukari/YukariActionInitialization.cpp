@@ -146,7 +146,7 @@ void Yukari::finalize_action()
         acceleration_y = 0.6f;
         center_x = 0;
         center_y = 115.0f;
-        work_float_0 = 10.0f;
+        speed_0 = 10.0f;
         work_float_4 = 0;
         return;
 

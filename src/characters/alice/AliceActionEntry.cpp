@@ -41,7 +41,7 @@ void Alice::finalize_action()
             acceleration_y = 0.6000000238418579f;
             center_x = 0.0f;
             center_y = 95.0f;
-            work_float_0 = 12.0f;
+            speed_0 = 12.0f;
             work_float_4 = 0.0f;
             return;
 

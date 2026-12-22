@@ -202,9 +202,9 @@ void AyaObject::finalize_action()
         }
         if (sequence_index == 1) {
             if (static_cast<unsigned int>(selector_random_roll(100)) <= 49u)
-                work_float_1 = 1.0f;
+                rate_1 = 1.0f;
             else
-                work_float_1 = -1.0f;
+                rate_1 = -1.0f;
         }
         if (sequence_index == 3) {
             float *const heading = spawn_params;
@@ -302,14 +302,14 @@ void AyaObject::finalize_action()
         if (sequence_index > 1)
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         if (sequence_index == 2)
-            work_float_0 = unsigned_random_as_float(20) - 10.0f;
+            rate_0 = unsigned_random_as_float(20) - 10.0f;
         if (sequence_index == 3)
-            work_float_0 = unsigned_random_as_float(14) - 7.0f;
+            rate_0 = unsigned_random_as_float(14) - 7.0f;
         return;
     }
 
     case AyaObjectTenguMacroburst: {
-        work_float_0 = 0.5f;
+        rate_0 = 0.5f;
         select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
         if (sequence_index == 0)
             ignores_time_stop = 1;

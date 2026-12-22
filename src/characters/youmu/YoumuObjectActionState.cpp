@@ -427,8 +427,8 @@ void YoumuObject::update_action()
    scale_y=scale_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(sequence_time*6.0))*AS_DOUBLE(0.2f)+AS_DOUBLE(0.8f));
    MOVE(); STEP(); break;
   case 1:
-   work_float_0*=AS_DOUBLE(0.9f); if(work_float_0<=0.02f) work_float_0=0.02f;
-   scale_y=scale_x=static_cast<float>(scale_x+work_float_0);
+   rate_0*=AS_DOUBLE(0.9f); if(rate_0<=0.02f) rate_0=0.02f;
+   scale_y=scale_x=static_cast<float>(scale_x+rate_0);
    if(sequence_time>=2) { if(color_alpha>=15) { color_green-=15; color_alpha-=15; color_red-=15; } else RETIRE(); }
    break;
   case 2:
@@ -510,11 +510,11 @@ void YoumuObject::update_action()
    scale_y=scale_x=static_cast<float>(scale_x+AS_DOUBLE(0.2f));
    if(frame_index>=1) { if(color_alpha>=15) color_alpha-=15; else RETIRE(); } break;
   case 1:
-   velocity_y-=AS_DOUBLE(0.2f); velocity_x*=AS_DOUBLE(0.98f); rotation_z+=work_float_0; work_float_0*=AS_DOUBLE(0.95f);
+   velocity_y-=AS_DOUBLE(0.2f); velocity_x*=AS_DOUBLE(0.98f); rotation_z+=rate_0; rate_0*=AS_DOUBLE(0.95f);
    scale_y=scale_x=static_cast<float>(scale_x+AS_DOUBLE(0.001f));
    if(color_alpha>=5) { STEP(); color_alpha-=5; } else RETIRE(); break;
   case 2:
-   scale_y+=work_float_0; work_float_0*=AS_DOUBLE(0.95f); scale_x*=AS_DOUBLE(0.9f);
+   scale_y+=rate_0; rate_0*=AS_DOUBLE(0.95f); scale_x*=AS_DOUBLE(0.9f);
    if(sequence_time>=5) { if(color_alpha>=15) color_alpha-=15; else RETIRE(); } break;
   case 4:
    count_projectile_graze(0); scale_y=scale_x=static_cast<float>(scale_x+AS_DOUBLE(0.2f));

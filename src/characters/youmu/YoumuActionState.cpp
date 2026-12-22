@@ -745,8 +745,8 @@ void Youmu::update_action()
                     if (weather == WEATHER_SUNNY) angle_1 = (angle_1 - 1.0);
                     else angle_1 = (angle_1 - 0.25);
                 }
-                velocity_x = lookup_orientation_cosine_quantized_abs(angle_1) * work_float_0;
-                velocity_y = lookup_orientation_sine_quantized_abs(angle_1) * work_float_0;
+                velocity_x = lookup_orientation_cosine_quantized_abs(angle_1) * speed_0;
+                velocity_y = lookup_orientation_sine_quantized_abs(angle_1) * speed_0;
                 if (position_y > 680.0 && velocity_y > 0.0) velocity_y = 0.0f;
                 if (weather == WEATHER_SUNNY) consume_spirit(6, 1);
                 else consume_spirit(12, 1);
