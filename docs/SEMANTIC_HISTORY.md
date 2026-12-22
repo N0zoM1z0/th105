@@ -8443,6 +8443,8 @@ The remaining literals are not protocol names waiting to be recovered:
 - Object actions that only spawn themselves or nothing ([ACTION_IDS.md](ACTION_IDS.md)
   lists them), secondary animation ids 989 and 990, HUD effect ids 900-922,
   effect ids 301-309 and weather ids 133 and 170.
+- UI layout object ids bound from each screen's design file, and menu cursor
+  rows and columns.
 - Indices used as plain arithmetic, such as the generic skill card handler,
   which reaches the other forms of a command at `+4`, `+8` and `+12`.
 
@@ -8477,3 +8479,23 @@ Sources that declare imports themselves take Win32 and Winsock values from
 `input/DirectInputScanCodes.hpp`, and vertex formats and primitive types from
 `engine/D3DRenderStates.hpp`. The SDK's `CLSCTX_ALL` is 7 in these units, so
 DirectInput's `0x17` is written with `CLSCTX_REMOTE_SERVER` added.
+
+### Numbers where an enum already existed
+
+Scanning every field and argument position that takes an enumerator somewhere
+found literals the earlier scanners did not look for: the reaction, guard and
+cancel-only action boundaries, spell card record ranges, the story records that
+run no pattern, scene, roster, difficulty, transport, route-result and contact
+values, and the flag that says which owner reaction scatters a summoned object.
+Contact results copied into a local had also kept `5` and `6`.
+
+Two forms change the object code and are written otherwise: `difficulty <=
+DifficultyLunatic` compiles differently from the target's `< 4`, so the bound is
+`DifficultyLunatic + 1`, and a signed `state > 299` stays a strict comparison
+against `FighterHitCancelOnlyFirst - 1`. Scene 4 stays numeric: the factory
+builds nothing for it.
+
+`BattleThreadHandleRuntime.cpp` includes other sources inside a namespace, and
+two files have their includes inside an `#ifdef`; put new includes above both.
+No exact unit compiles `MatchModePreparation.cpp`, so only the link probe
+catches an error there.
