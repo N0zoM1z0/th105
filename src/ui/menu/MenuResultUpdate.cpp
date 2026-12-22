@@ -28,20 +28,20 @@ bool CMenuResult::update_active()
     HoldCounters *input = &g_active_menu_input->hold;
 
     if (character_cursor.update()) {
-        dispatch_indexed_event(0x27);
+        dispatch_indexed_event(SystemSoundCursor);
         selected_character =
             reinterpret_cast<std::vector<int> &>(available_characters)[
                 character_cursor.selection];
         refresh_selected_character();
     } else if (result_cursor.update()) {
-        dispatch_indexed_event(0x27);
+        dispatch_indexed_event(SystemSoundCursor);
     }
 
     if (input->buttons[0] == 1) {
         short *card_id = &results[selected_character].practice_card_ids[
             result_cursor.selection];
         if (*card_id >= 0) {
-            dispatch_indexed_event(0x28);
+            dispatch_indexed_event(SystemSoundConfirm);
             prepare_title_match_mode(GAME_MODE_SPELL_PRACTICE, SESSION_REPLAY_NONE);
             get_match_setup()->sides[0].character_key = selected_character;
             get_match_setup()->difficulty =
@@ -59,13 +59,13 @@ bool CMenuResult::update_active()
             g_next_scene_mode = GAME_MODE_SPELL_PRACTICE;
         }
     } else if (input->buttons[2] == 1) {
-        dispatch_indexed_event(0x28);
+        dispatch_indexed_event(SystemSoundConfirm);
         CProfileMenu *menu;
         menu = new CProfileMenu;
         install_menu_object(menu);
     } else if (input->buttons[1] == 1 ||
                is_menu_initial_press(1, 0, 0, 0)) {
-        dispatch_indexed_event(0x29);
+        dispatch_indexed_event(SystemSoundCancel);
         return false;
     }
     return true;

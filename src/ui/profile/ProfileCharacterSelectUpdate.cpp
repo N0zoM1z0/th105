@@ -23,7 +23,7 @@ bool CProfileCharacterSelect::update()
 
     CInputManager *input = g_active_menu_input;
     if (input->hold.buttons[0] == 1) {
-        dispatch_indexed_event(0x28);
+        dispatch_indexed_event(SystemSoundConfirm);
         if (roster_cursors[ROW_CURSOR].selection < back_row) {
             CProfileDeckEdit *menu = new CProfileDeckEdit(
                 edited_profile, character_id, &character_stand);
@@ -34,7 +34,7 @@ bool CProfileCharacterSelect::update()
     } else if (
         input->hold.buttons[1] == 1 ||
         is_menu_initial_press(1, false, false, false)) {
-        dispatch_indexed_event(0x29);
+        dispatch_indexed_event(SystemSoundCancel);
         return false;
     }
 
@@ -42,7 +42,7 @@ bool CProfileCharacterSelect::update()
     unsigned char changed = static_cast<unsigned char>(2 * cursor[ROW_CURSOR].update());
     changed = static_cast<unsigned char>(changed | cursor[COLUMN_CURSOR].update());
     if (changed != 0) {
-        dispatch_indexed_event(0x27);
+        dispatch_indexed_event(SystemSoundCursor);
         int const last_row = back_row;
         int const row = roster_cursors[ROW_CURSOR].selection;
         if (row >= last_row - 1)

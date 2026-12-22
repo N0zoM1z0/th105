@@ -30,9 +30,9 @@ bool CMenuBattle::update()
     switch (pause_state) {
     case SELECT_ENTRY:
         if (entry_cursor.update())
-            dispatch_indexed_event(39);
+            dispatch_indexed_event(SystemSoundCursor);
         if (input->buttons[0] == 1) {
-            dispatch_indexed_event(40);
+            dispatch_indexed_event(SystemSoundConfirm);
             switch (menu_entries[entry_cursor.selection]) {
             case RESUME_BATTLE:
                 return false;
@@ -69,7 +69,7 @@ bool CMenuBattle::update()
                 return true;
             }
         } else if (input->buttons[1] == 1 || is_menu_initial_press(1, false, false, false)) {
-            dispatch_indexed_event(41);
+            dispatch_indexed_event(SystemSoundCancel);
             return false;
         }
         break;

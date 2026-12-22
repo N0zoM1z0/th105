@@ -48,17 +48,17 @@ int Menu::select_profile(std::string *selected, std::string *alternate)
 {
     int const horizontal = g_active_menu_input->hold.horizontal;
     if (horizontal == 1) {
-        dispatch_indexed_event(0x27);
+        dispatch_indexed_event(SystemSoundCursor);
         g_profile_global_cursor.move_page_forward();
     } else if (horizontal == -1) {
-        dispatch_indexed_event(0x27);
+        dispatch_indexed_event(SystemSoundCursor);
         g_profile_global_cursor.move_page_backward();
     } else if (g_profile_global_cursor.update()) {
-        dispatch_indexed_event(0x27);
+        dispatch_indexed_event(SystemSoundCursor);
     }
 
     if (g_active_menu_input->hold.buttons[0] == 1) {
-        dispatch_indexed_event(0x28);
+        dispatch_indexed_event(SystemSoundConfirm);
         const std::string *row =
             g_profile_ui_files.row_at(g_profile_global_cursor.selection);
         std::string &chosen = selected->assign(*row, 0, std::string::npos);
@@ -69,7 +69,7 @@ int Menu::select_profile(std::string *selected, std::string *alternate)
 
     if (g_active_menu_input->hold.buttons[1] == 1 ||
         is_menu_initial_press(1, false, false, false)) {
-        dispatch_indexed_event(0x29);
+        dispatch_indexed_event(SystemSoundCancel);
         return MenuEditCancelled;
     }
     return MenuEditPending;

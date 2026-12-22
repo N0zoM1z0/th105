@@ -49,14 +49,14 @@ bool CProfileDeckEdit::update()
         static_cast<short>(static_cast<unsigned short>(filtered_cards[card_list_cursor.selection]->first)));
     if (g_active_menu_input->hold.buttons[0] == 1) {
         if (available_count_for_index(card_list_cursor.selection)) {
-            dispatch_indexed_event(40);
+            dispatch_indexed_event(SystemSoundConfirm);
             editing_card_count = !editing_card_count;
         } else if (count != draft_counts.end() && count->second) {
-            dispatch_indexed_event(40);
+            dispatch_indexed_event(SystemSoundConfirm);
             editing_card_count = !editing_card_count;
         }
     } else if (g_active_menu_input->hold.buttons[1] == 1 || is_menu_initial_press(1, 0, 0, 0)) {
-        dispatch_indexed_event(41);
+        dispatch_indexed_event(SystemSoundCancel);
         if (editing_card_count)
             editing_card_count = 0;
         else {
@@ -70,7 +70,7 @@ bool CProfileDeckEdit::update()
     if (editing_card_count) {
         guides[1].visible = true;
         if (g_active_menu_input->hold.horizontal == 1 || g_active_menu_input->hold.vertical == -1) {
-            dispatch_indexed_event(39);
+            dispatch_indexed_event(SystemSoundCursor);
             if (count == draft_counts.end()) {
                 draft_counts.insert(std::make_pair(
                     static_cast<short>(filtered_cards[card_list_cursor.selection]->first), static_cast<signed char>(0)));
@@ -82,7 +82,7 @@ bool CProfileDeckEdit::update()
                 ++draft_card_count;
             }
         } else if (g_active_menu_input->hold.horizontal == -1 || g_active_menu_input->hold.vertical == 1) {
-            dispatch_indexed_event(39);
+            dispatch_indexed_event(SystemSoundCursor);
             if (count != draft_counts.end() && count->second > 0) {
                 --count->second;
                 --draft_card_count;
@@ -93,7 +93,7 @@ bool CProfileDeckEdit::update()
             for (ProfileDeckCountMap::iterator item = draft_counts.begin(); item != draft_counts.end(); ++item)
                 item->second = 0;
             draft_card_count = 0;
-            dispatch_indexed_event(41);
+            dispatch_indexed_event(SystemSoundCancel);
         }
         guides[0].visible = true;
         if (card_list_cursor.update()) {
@@ -109,12 +109,12 @@ bool CProfileDeckEdit::update()
                 objects[15]->enabled = false;
                 objects[16]->enabled = false;
             }
-            dispatch_indexed_event(39);
+            dispatch_indexed_event(SystemSoundCursor);
         }
         if (filter_cursor.update()) {
             select_filter(static_cast<signed char>(filter_cursor.selection));
             filter_cursor.selection = filter_page;
-            dispatch_indexed_event(39);
+            dispatch_indexed_event(SystemSoundCursor);
         }
     }
     return true;

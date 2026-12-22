@@ -58,7 +58,7 @@ int CSelectScenario::update()
         return g_scene_mode == SceneTitle ? SceneTitle : SceneSelectScenario;
 
     if (scenario_input != 0 && scenario_input->hold.buttons[2] == 1) {
-        dispatch_indexed_event(0x28);
+        dispatch_indexed_event(SystemSoundConfirm);
         install_menu_object(new CMenuSelect);
         return SceneSelectScenario;
     }
@@ -111,7 +111,7 @@ int CSelectScenario::update_selection()
     }
 
     if (difficulty_cursor.update()) {
-        dispatch_indexed_event(0x27);
+        dispatch_indexed_event(SystemSoundCursor);
         match_setup->difficulty = difficulty_cursor.selection;
         difficulty_indicators[0]->enabled = match_setup->difficulty == 0;
         difficulty_indicators[1]->enabled = match_setup->difficulty == one;
@@ -120,7 +120,7 @@ int CSelectScenario::update_selection()
     }
 
     if (scenario_cursor.update()) {
-        dispatch_indexed_event(0x27);
+        dispatch_indexed_event(SystemSoundCursor);
         unsigned int index = scenario_cursor.selection;
         match_setup->sides[0].character_key =
             scenario_ids[index];
@@ -135,12 +135,12 @@ int CSelectScenario::update_selection()
             list_scroll_start_offset = list_row_offset;
         }
     } else if (scenario_input->hold.buttons[0] == one) {
-        dispatch_indexed_event(0x28);
+        dispatch_indexed_event(SystemSoundConfirm);
         prepare_scenario_match(0);
         fade_bgm(1000, 0);
         return SceneLoading;
     } else if (scenario_input->hold.buttons[1] == one) {
-        dispatch_indexed_event(0x29);
+        dispatch_indexed_event(SystemSoundCancel);
         return SceneTitle;
     }
     return SceneSelectScenario;

@@ -123,13 +123,13 @@ bool CProfileKeyConfig::update()
     guides[1].update();
 
     if (is_menu_initial_press(1, false, false, false)) {
-        dispatch_indexed_event(0x29);
+        dispatch_indexed_event(SystemSoundCancel);
         return false;
     }
 
     if (!capture_binding()) {
         if (std::abs(g_active_menu_input->hold.horizontal) == 1) {
-            dispatch_indexed_event(0x27);
+            dispatch_indexed_event(SystemSoundCursor);
             direct_combo_buttons = 1 - direct_combo_buttons;
             if (direct_combo_buttons) {
                 objects[2]->set_color(0xff808080u);
@@ -143,7 +143,7 @@ bool CProfileKeyConfig::update()
         if (g_active_menu_input->hold.buttons[0] == 1) {
             guides[0].visible = false;
             guides[1].visible = true;
-            dispatch_indexed_event(0x28);
+            dispatch_indexed_event(SystemSoundConfirm);
 
             if (draft.source_id == -1)
                 memcpy(&edited_profile->primary, &draft, sizeof(edited_profile->primary));

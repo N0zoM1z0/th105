@@ -21,7 +21,7 @@ int CMenuConnect::edit_address()
         part = 4;
     }
     if (changed & 1) {
-        dispatch_indexed_event(0x27);
+        dispatch_indexed_event(SystemSoundCursor);
         if (editing_address) {
             int power = 1;
             for (int i=0; i<digit; ++i) power *= 10;
@@ -32,7 +32,7 @@ int CMenuConnect::edit_address()
             editor_cursors[1].selection = 9 - port / power % 10;
         }
     } else if (changed & 2) {
-        dispatch_indexed_event(0x27);
+        dispatch_indexed_event(SystemSoundCursor);
         if (editing_address) {
             unsigned value = address[part];
             address[part] = 0;
@@ -60,11 +60,11 @@ int CMenuConnect::edit_address()
         }
     } else if (get_combined_menu_hold_counters()->buttons[0] == 1) {
         g_profile_message_main->enabled = false;
-        dispatch_indexed_event(0x28);
+        dispatch_indexed_event(SystemSoundConfirm);
         return MenuEditConfirmed;
     } else if (get_combined_menu_hold_counters()->buttons[1] == 1 || is_menu_initial_press(1,0,0,0)) {
         g_profile_message_main->enabled = false;
-        dispatch_indexed_event(0x29);
+        dispatch_indexed_event(SystemSoundCancel);
         return MenuEditCancelled;
     }
     return MenuEditPending;
@@ -75,12 +75,12 @@ int CMenuConnect::edit_port()
     unsigned char changed = static_cast<unsigned char>(
         cursor[0].update() | (cursor[1].update() * 2));
     if (changed & 1) {
-        dispatch_indexed_event(0x27);
+        dispatch_indexed_event(SystemSoundCursor);
         int power = 1;
         for (int i=0; i<4-editor_cursors[0].selection; ++i) power *= 10;
         editor_cursors[1].selection = 9 - port / power % 10;
     } else if (changed & 2) {
-        dispatch_indexed_event(0x27);
+        dispatch_indexed_event(SystemSoundCursor);
         unsigned value = port;
         int digit = 4-editor_cursors[0].selection;
         port = 0;
@@ -95,11 +95,11 @@ int CMenuConnect::edit_port()
         }
     } else if (get_combined_menu_hold_counters()->buttons[0] == 1) {
         g_profile_message_main->enabled = false;
-        dispatch_indexed_event(0x28);
+        dispatch_indexed_event(SystemSoundConfirm);
         return MenuEditConfirmed;
     } else if (get_combined_menu_hold_counters()->buttons[1] == 1 || is_menu_initial_press(1,0,0,0)) {
         g_profile_message_main->enabled = false;
-        dispatch_indexed_event(0x29);
+        dispatch_indexed_event(SystemSoundCancel);
         return MenuEditCancelled;
     }
     return MenuEditPending;

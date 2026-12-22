@@ -19,10 +19,10 @@ bool CMenuConfig::update()
     HoldCounters *input = &g_active_menu_input->hold;
 
     if (setting_cursor.update()) {
-        dispatch_indexed_event(0x27);
+        dispatch_indexed_event(SystemSoundCursor);
         refresh_setting_value(setting_cursor.selection);
     } else if (value_cursor.update() && input->vertical == 0) {
-        dispatch_indexed_event(0x27);
+        dispatch_indexed_event(SystemSoundCursor);
         switch (setting_cursor.selection) {
         case DIFFICULTY_ROW:
             config->difficulty = value_cursor.selection;
@@ -57,13 +57,13 @@ bool CMenuConfig::update()
         }
     } else {
         if (input->buttons[0] == 1 && setting_cursor.selection == EXIT_ROW) {
-            dispatch_indexed_event(0x28);
+            dispatch_indexed_event(SystemSoundConfirm);
             close_config_menu();
             return false;
         }
         if (input->buttons[1] == 1 ||
             is_menu_initial_press(1, false, false, false)) {
-            dispatch_indexed_event(0x29);
+            dispatch_indexed_event(SystemSoundCancel);
             close_config_menu();
             return false;
         }

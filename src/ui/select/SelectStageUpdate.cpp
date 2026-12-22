@@ -17,12 +17,12 @@ int CSelect::update_stage()
     if (alternate_bgm_ids[stage_cursor.selection] >= 0) {
         stage_controls[ALTERNATE_BGM_CONTROL]->enabled = true;
         if (bgm_cursor.update())
-            dispatch_indexed_event(39);
+            dispatch_indexed_event(SystemSoundCursor);
     } else {
         stage_controls[ALTERNATE_BGM_CONTROL]->enabled = false;
     }
     if (stage_cursor.update()) {
-        dispatch_indexed_event(39);
+        dispatch_indexed_event(SystemSoundCursor);
         bgm_cursor.selection = 0;
         stage_scroll_ticks = 10;
         if (stage_input.hold.vertical > 0) {
@@ -72,13 +72,13 @@ int CSelect::update_stage()
                     setup->stage = 16;
             }
         }
-        dispatch_indexed_event(40);
+        dispatch_indexed_event(SystemSoundConfirm);
         prepare_match_runtime_by_mode(0);
         fade_bgm(1000, 0);
         return SceneLoading;
     }
     if (stage_input.hold.buttons[1] == 1) {
-        dispatch_indexed_event(41);
+        dispatch_indexed_event(SystemSoundCancel);
         selection_page = SELECT_CHARACTERS;
         character_confirmed[1] = 0;
         character_confirmed[0] = 0;

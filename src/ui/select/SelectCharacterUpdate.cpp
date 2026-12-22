@@ -19,7 +19,7 @@ int CSelect::update_characters()
         if (inputs[i]) {
             if (character_confirmed[i] == 1) {
                 if (inputs[i]->hold.buttons[1] == 1) {
-                    dispatch_indexed_event(41);
+                    dispatch_indexed_event(SystemSoundCancel);
                     character_confirmed[i] = 0;
                 }
             } else {
@@ -33,7 +33,7 @@ int CSelect::update_characters()
                             character_cursors[i].advance();
                         }
                     }
-                    dispatch_indexed_event(39);
+                    dispatch_indexed_event(SystemSoundCursor);
                     signed char selected = static_cast<signed char>(
                         character_cursors[i].horizontal.selection +
                         4 * character_cursors[i].vertical.selection);
@@ -43,12 +43,12 @@ int CSelect::update_characters()
                         setup->sides[i].character_key = select_character_grid_ids[selected];
                     bind_character(i, setup->sides[i].character_key);
                 } else if (inputs[i]->hold.buttons[0] == 1) {
-                    dispatch_indexed_event(40);
+                    dispatch_indexed_event(SystemSoundConfirm);
                     setup->sides[i].palette =
                         static_cast<unsigned>(inputs[i]->hold.buttons[3]) > 0u;
                     character_confirmed[i] = 1;
                 } else if (inputs[i]->hold.buttons[1] == 1) {
-                    dispatch_indexed_event(41);
+                    dispatch_indexed_event(SystemSoundCancel);
                     cancelled[i] = true;
                 }
             }

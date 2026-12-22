@@ -36,7 +36,7 @@ bool CProfileMenu::update_key_config()
     case MenuEditConfirmed: {
         const char *profile_path = selected_filename.c_str();
         if (profile_to_edit.load_profile(profile_path)) {
-            dispatch_indexed_event(0x28);
+            dispatch_indexed_event(SystemSoundConfirm);
             profile_to_edit.set_name_color(160, 160, 255);
             CProfileKeyConfig *menu = new CProfileKeyConfig(&profile_to_edit, -1);
             install_menu_object(menu);

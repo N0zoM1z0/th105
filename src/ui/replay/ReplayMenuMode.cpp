@@ -11,10 +11,10 @@ bool CMenuReplay::update_mode_state()
 {
     HoldCounters *input = &g_active_menu_input->hold;
     if (action_cursor.update())
-        dispatch_indexed_event(0x27);
+        dispatch_indexed_event(SystemSoundCursor);
 
     if (input->buttons[0] == 1) {
-        dispatch_indexed_event(0x28);
+        dispatch_indexed_event(SystemSoundConfirm);
         switch (action_cursor.selection) {
         case PLAY_REPLAY:
             if (replay_list.item_count()) {
@@ -35,7 +35,7 @@ bool CMenuReplay::update_mode_state()
             return 0;
         }
     } else if (input->buttons[1] == 1) {
-        dispatch_indexed_event(0x29);
+        dispatch_indexed_event(SystemSoundCancel);
         return 0;
     }
     return 1;

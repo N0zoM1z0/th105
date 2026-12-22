@@ -1,3 +1,4 @@
+#include "audio/IndexedSoundEvents.hpp"
 #include "BattleController.hpp"
 #include "battle/GameMode.hpp"
 #include "ui/menu/BattleMenu.hpp"
@@ -30,7 +31,7 @@ void CBattleManagerStory::update_battle_input()
         do {
             PlayerInputLink *link = (*fighter)->input_binding;
             if (link && link->manager->hold.buttons[InputButtonStart] == 1) {
-                dispatch_indexed_event(0x29);
+                dispatch_indexed_event(SystemSoundCancel);
                 CMenuBattle *transition = new CMenuBattle(this);
                 install_menu_object(transition);
             }

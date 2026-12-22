@@ -61,10 +61,10 @@ int CTitle::update()
 
     HoldCounters *input = get_combined_menu_hold_counters();
     if (cursor.update())
-        dispatch_indexed_event(0x27);
+        dispatch_indexed_event(SystemSoundCursor);
 
     if (input->buttons[0] == 1) {
-        dispatch_indexed_event(0x28);
+        dispatch_indexed_event(SystemSoundConfirm);
         switch (cursor.selection) {
         case TitleStory:
             prepare_title_match_mode(GAME_MODE_STORY, SESSION_REPLAY_RECORD);
@@ -93,7 +93,7 @@ int CTitle::update()
     }
 
     if (input->buttons[1] == 1) {
-        dispatch_indexed_event(0x29);
+        dispatch_indexed_event(SystemSoundCancel);
         cursor.selection = TitleExit;
     }
     return SceneTitle;

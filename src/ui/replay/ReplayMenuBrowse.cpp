@@ -13,14 +13,14 @@ bool CMenuReplay::update_browse_state()
 {
     HoldCounters *input=&g_active_menu_input->hold;
     if(input->horizontal==1) {
-        dispatch_indexed_event(39);
+        dispatch_indexed_event(SystemSoundCursor);
         file_cursor.move_page_forward();
     } else if(input->horizontal==-1) {
-        dispatch_indexed_event(39);
+        dispatch_indexed_event(SystemSoundCursor);
         file_cursor.move_page_backward();
-    } else if(file_cursor.update()) dispatch_indexed_event(39);
+    } else if(file_cursor.update()) dispatch_indexed_event(SystemSoundCursor);
     if(input->buttons[0]==1) {
-        dispatch_indexed_event(40);
+        dispatch_indexed_event(SystemSoundConfirm);
         if(replay_list.row_is_directory(file_cursor.selection)) {
             parent_row_indices.push_back(file_cursor.selection);
             replay_list.enter_directory(file_cursor.selection);
@@ -34,7 +34,7 @@ bool CMenuReplay::update_browse_state()
         }
         return 1;
     } else if(input->buttons[1]==1) {
-        dispatch_indexed_event(41);
+        dispatch_indexed_event(SystemSoundCancel);
         if(replay_list.go_parent_directory()) {
             view = CHOOSE_ACTION;
             action_rows[REMOVE_REPLAY]->set_color(0xffffffffu);

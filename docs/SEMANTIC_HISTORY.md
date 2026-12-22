@@ -8332,3 +8332,8 @@ character's script defines its own. Animation colour modes, the phase sprite
 blend, design-file object kinds, stream seek origins, DDS fourccs and the
 suppressed `WM_IME_NOTIFY` commands are named where they are decoded.
 
+The shared sounds played through `dispatch_indexed_event` have names only where
+every caller agrees: cursor (39), confirm (40), cancel (41), weather change (53)
+and peer joined (57). The rest are attack and movement sounds whose identity
+would need listening, so their indices stay numeric.
+

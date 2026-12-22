@@ -18,7 +18,7 @@ static void hide_message()
 int Menu::update_profile_message()
 {
     if (g_profile_message_cursor.update()) {
-        dispatch_indexed_event(0x27);
+        dispatch_indexed_event(SystemSoundCursor);
         if (g_profile_message_cursor.selection == 0) {
             g_profile_message_choice_b->enabled = false;
             g_profile_message_choice_c->enabled = false;
@@ -31,12 +31,12 @@ int Menu::update_profile_message()
             g_profile_message_choice_d->enabled = false;
         }
     } else if (g_active_menu_input->hold.buttons[0] == 1) {
-        dispatch_indexed_event(0x28);
+        dispatch_indexed_event(SystemSoundConfirm);
         hide_message();
         return (g_profile_message_cursor.selection != 0) + MESSAGE_FIRST_CHOICE;
     } else if (g_active_menu_input->hold.buttons[1] == 1 ||
         is_menu_initial_press(1, false, false, false)) {
-        dispatch_indexed_event(0x29);
+        dispatch_indexed_event(SystemSoundCancel);
         hide_message();
         return MESSAGE_CANCELLED;
     }

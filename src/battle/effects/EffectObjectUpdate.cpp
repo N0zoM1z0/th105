@@ -1,3 +1,4 @@
+#include "audio/IndexedSoundEvents.hpp"
 #include "characters/Character.hpp"
 #include "battle/WeatherIds.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
@@ -210,7 +211,7 @@ void EffectObject::update_action()
         break;
     }
     case 70: {
-        if (sequence_time==0) dispatch_indexed_event_member(53);
+        if (sequence_time==0) dispatch_indexed_event_member(SystemSoundWeatherChange);
         unsigned char alpha=color_alpha;
         scale_x+=0.3f; scale_y+=0.3f;
         if (alpha<=15) KILL;

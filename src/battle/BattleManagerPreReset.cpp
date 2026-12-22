@@ -1,3 +1,4 @@
+#include "audio/IndexedSoundEvents.hpp"
 #include "battle/BattleManagerVirtuals.hpp"
 #include "ui/menu/BattleMenu.hpp"
 #include "battle/SharedBattleRuntime.hpp"
@@ -25,7 +26,7 @@ void CBattleManager::update_battle_input()
             PlayerInputLink *link=(*fighter)->input_binding;
             // Pressing start (button 6) opens the pause menu.
             if(link && link->manager->hold.buttons[InputButtonStart]==1) {
-                dispatch_indexed_event(0x29);
+                dispatch_indexed_event(SystemSoundCancel);
                 void *menu;
                 if(get_game_mode()==GAME_MODE_PRACTICE)
                     menu=new CMenuPractice(this);

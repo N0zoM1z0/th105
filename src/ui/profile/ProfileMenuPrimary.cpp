@@ -16,10 +16,10 @@ bool CProfileMenu::update_primary()
     guides[GUIDE_ACTION_LIST].visible = true;
 
     if (cursor.update())
-        dispatch_indexed_event(0x27);
+        dispatch_indexed_event(SystemSoundCursor);
 
     if (input->buttons[0] == 1) {
-        dispatch_indexed_event(0x28);
+        dispatch_indexed_event(SystemSoundConfirm);
         phase = PHASE_BEGIN;
         switch (cursor.selection) {
         case ROW_EDIT_DECK:
@@ -46,7 +46,7 @@ bool CProfileMenu::update_primary()
             return false;
         }
     } else if (input->buttons[1] == 1 || is_menu_initial_press(1, 0, 0, 0)) {
-        dispatch_indexed_event(0x29);
+        dispatch_indexed_event(SystemSoundCancel);
         return false;
     }
     return true;

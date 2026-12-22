@@ -28,9 +28,9 @@ typedef char CheckMatchesSize[sizeof(EndpointMatches)==56?1:-1];
 bool CMenuConnect::update_main_menu()
 {
     HoldCounters *input=&g_active_menu_input->hold;
-    if(main_cursor.update()) dispatch_indexed_event(39);
+    if(main_cursor.update()) dispatch_indexed_event(SystemSoundCursor);
     if(input->buttons[0]==1) {
-        dispatch_indexed_event(40);
+        dispatch_indexed_event(SystemSoundConfirm);
         substate=JoinChooseEndpoint;
         switch(main_cursor.selection) {
         case ConnectItemHost:
@@ -76,11 +76,11 @@ bool CMenuConnect::update_main_menu()
         case ConnectItemBack:return false;
         }
     } else if(input->buttons[1]==1) {
-        dispatch_indexed_event(41);
+        dispatch_indexed_event(SystemSoundCancel);
         return false;
     }
     if(is_menu_initial_press(1,false,false,false)) {
-        dispatch_indexed_event(41);
+        dispatch_indexed_event(SystemSoundCancel);
         return false;
     }
     return true;

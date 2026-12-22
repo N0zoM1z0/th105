@@ -1,4 +1,5 @@
 // JP1.06a connect-menu middle states, exact.
+#include "audio/IndexedSoundEvents.hpp"
 #include "battle/GameMode.hpp"
 #include "engine/SceneIds.hpp"
 #include "ui/connect/MenuConnectStateRuntime.hpp"
@@ -47,12 +48,12 @@ bool CMenuConnect::update_join()
    break;
   case TransportFailed:substate=JoinFailed;show_profile_result(connect_failed_message);break;
   case TransportConnected:
-   dispatch_indexed_event(0x28);g_scene_mode=SceneSelectCL;g_next_scene_mode=GAME_MODE_NETWORK_CLIENT;
+   dispatch_indexed_event(SystemSoundConfirm);g_scene_mode=SceneSelectCL;g_next_scene_mode=GAME_MODE_NETWORK_CLIENT;
    remember_endpoint();substate=JoinDone;return true;
   default:break;
   }
   if(g_active_menu_input->hold.buttons[1]==1 || is_menu_initial_press(1,0,0,0)) {
-   dispatch_indexed_event(0x29);state=ConnectMain;hide_profile_message();
+   dispatch_indexed_event(SystemSoundCancel);state=ConnectMain;hide_profile_message();
    clear_network_session();network=0;
   }
   break;
@@ -82,12 +83,12 @@ bool CMenuConnect::update_join()
    break;
   case TransportFailed:substate=JoinFailed;show_profile_result(connect_failed_message);break;
   case TransportConnected:
-   dispatch_indexed_event(0x28);g_scene_mode=SceneLoadingWatch;g_next_scene_mode=GAME_MODE_NETWORK_WATCH;
+   dispatch_indexed_event(SystemSoundConfirm);g_scene_mode=SceneLoadingWatch;g_next_scene_mode=GAME_MODE_NETWORK_WATCH;
    remember_endpoint();substate=JoinDone;return true;
   default:break;
   }
   if(g_active_menu_input->hold.buttons[1]==1 || is_menu_initial_press(1,0,0,0)) {
-   dispatch_indexed_event(0x29);state=ConnectMain;hide_profile_message();
+   dispatch_indexed_event(SystemSoundCancel);state=ConnectMain;hide_profile_message();
    clear_network_session();network=0;
   }
   break;

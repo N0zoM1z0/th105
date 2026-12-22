@@ -23,7 +23,7 @@ bool CProfileKeyConfig::capture_binding()
                 if (!duplicate) {
                     draft.codes[next_binding_row] = key;
                     ++next_binding_row;
-                    dispatch_indexed_event(40);
+                    dispatch_indexed_event(SystemSoundConfirm);
                 }
             }
         }
@@ -39,7 +39,7 @@ bool CProfileKeyConfig::capture_binding()
                             for (int i = 0; i < CAPTURE_ROWS; ++i) draft.codes[i] = -1;
                             draft.source_id = static_cast<signed char>(pad);
                             next_binding_row = DIRECTION_ROWS;
-                            dispatch_indexed_event(40);
+                            dispatch_indexed_event(SystemSoundConfirm);
                             break;
                         }
                         bool duplicate = false;
@@ -48,7 +48,7 @@ bool CProfileKeyConfig::capture_binding()
                         if (!duplicate) {
                             draft.codes[next_binding_row] = button;
                             ++next_binding_row;
-                            dispatch_indexed_event(40);
+                            dispatch_indexed_event(SystemSoundConfirm);
                             if (next_binding_row - DIRECTION_ROWS >= g_direct_input_backend.get_gamepad_button_count(pad))
                                 next_binding_row = CAPTURE_ROWS;
                         }
@@ -60,7 +60,7 @@ bool CProfileKeyConfig::capture_binding()
             if (held_input_ticks == 0 && (draft.source_id < 0 || next_binding_row < DIRECTION_ROWS)) {
                 draft.source_id = static_cast<signed char>(pad);
                 next_binding_row = DIRECTION_ROWS;
-                dispatch_indexed_event(40);
+                dispatch_indexed_event(SystemSoundConfirm);
                 for (int i = DIRECTION_ROWS; i < CAPTURE_ROWS; ++i) draft.codes[i] = -1;
             }
         }

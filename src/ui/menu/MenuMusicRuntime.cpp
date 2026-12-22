@@ -62,7 +62,7 @@ bool CMenuMusic::update_primary()
     if (static_cast<unsigned char>(cursor[0].update()) | row_change) {
         if (cursors[1].selection == 15)
             cursors[0].selection = zero;
-        dispatch_indexed_event(0x27);
+        dispatch_indexed_event(SystemSoundCursor);
     }
 
     if (input->buttons[0] == 1) {
@@ -72,11 +72,11 @@ bool CMenuMusic::update_primary()
         if (get_score_data()->contains_bgm_path(path.c_str()))
             play_bgm(music_list.paths[index].c_str());
     } else if (input->buttons[2] == 1) {
-        dispatch_indexed_event(0x28);
+        dispatch_indexed_event(SystemSoundConfirm);
         install_menu_object(new CProfileMenu());
     } else if (input->buttons[1] == 1 ||
                is_menu_initial_press(1, false, false, false)) {
-        dispatch_indexed_event(0x29);
+        dispatch_indexed_event(SystemSoundCancel);
         play_bgm(title_bgm_path);
         return false;
     }

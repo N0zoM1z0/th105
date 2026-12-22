@@ -18,7 +18,7 @@ bool CProfileMenu::update_create()
         guides[GUIDE_EDIT_NAME].visible = true;
         signed char result = editor.update_selection();
         if (result > 0) {
-            dispatch_indexed_event(0x28);
+            dispatch_indexed_event(SystemSoundConfirm);
             label->enabled = false;
             editor.read_profile_name(&entered_stem);
             if (!(entered_stem == profile_name_empty)) {
@@ -37,7 +37,7 @@ bool CProfileMenu::update_create()
                 return true;
             }
         } else if (result < 0) {
-            dispatch_indexed_event(0x29);
+            dispatch_indexed_event(SystemSoundCancel);
             label->enabled = false;
             operation = OP_ACTION_LIST;
             return true;

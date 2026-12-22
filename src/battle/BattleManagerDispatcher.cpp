@@ -22,11 +22,11 @@ int CBattleManager::update_frame()
 
     if (get_network_session() != 0) {
         if (is_menu_initial_press(1, false, false, false)) {
-            dispatch_indexed_event(0x29);
+            dispatch_indexed_event(SystemSoundCancel);
             return BattleFrameLeave;
         }
     } else if (is_menu_initial_press(1, false, false, false)) {
-        dispatch_indexed_event(0x29);
+        dispatch_indexed_event(SystemSoundCancel);
         if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK)
             return BattleFrameQuit;
 

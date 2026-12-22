@@ -22,7 +22,7 @@ void Environment::set_weather(int mode, unsigned char publish)
         announce_weather(mode);
 
     if (mode != WEATHER_NONE) {
-        dispatch_indexed_event(0x35);
+        dispatch_indexed_event(SystemSoundWeatherChange);
         g_info_manager->emit_effect(
             lookup_event_effect_record(mode) + 2,
             320.0f,
