@@ -713,10 +713,10 @@ advance_and_retire_on_completion:
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(spawn_params[3]) *
-                this->work_float_0 + velocity_x);
+                this->speed_0 + velocity_x);
             velocity_y = static_cast<float>(lookup_orientation_sine_quantized_abs(spawn_params[3]) *
-                this->work_float_0 + velocity_y);
-            this->work_float_0 = static_cast<float>(this->work_float_0 - 0.25);
+                this->speed_0 + velocity_y);
+            this->speed_0 = static_cast<float>(this->speed_0 - 0.25);
             if (this->work_float_0 < 0.0f)
                 this->work_float_0 = 0.0f;
             count_projectile_graze(3);
@@ -1096,13 +1096,13 @@ advance_and_retire_on_completion:
                 static_cast<unsigned int>(selector_random_roll(360)) - 180u);
             spawn_params[SpawnParamSpeed] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(60)) + 40u);
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            set_secondary_animation_alpha(static_cast<unsigned char>(this->work_float_0));
-            if (!(this->work_float_0 >= 5.0f))
+            set_secondary_animation_alpha(static_cast<unsigned char>(this->alpha_0));
+            if (!(this->alpha_0 >= 5.0f))
                 {
             --active;
             return;
         }
-            this->work_float_0 = static_cast<float>(this->work_float_0 - 5.0);
+            this->alpha_0 = static_cast<float>(this->alpha_0 - 5.0);
             position_x += static_cast<float>(facing) * velocity_x;
             position_y += velocity_y;
             break;
@@ -1129,8 +1129,8 @@ advance_and_retire_on_completion:
             } else {
                 attack_state.remaining_hits = static_cast<unsigned char>(0);
                 scale_x = static_cast<float>(scale_x * static_cast<double>(0.9f));
-                scale_y += this->work_float_0;
-                this->work_float_0 = static_cast<float>(this->work_float_0 - static_cast<double>(0.1f));
+                scale_y += this->growth_0;
+                this->growth_0 = static_cast<float>(this->growth_0 - static_cast<double>(0.1f));
                 if (this->work_float_0 < 0.0f)
                     this->work_float_0 = 0.0f;
                 if (color_alpha >= 10) color_alpha = static_cast<unsigned char>(color_alpha - 10); else color_alpha = 0;
@@ -1166,13 +1166,13 @@ advance_and_retire_on_completion:
         }
         case 8: {
             spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] * static_cast<double>(0.9f));
-            rotation_z = this->work_float_1 + rotation_z;
-            this->work_float_1 = static_cast<float>(this->work_float_1 * static_cast<double>(0.98f));
+            rotation_z = this->spin_1 + rotation_z;
+            this->spin_1 = static_cast<float>(this->spin_1 * static_cast<double>(0.98f));
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            const signed char decrement = static_cast<signed char>(this->work_float_0);
+            const signed char decrement = static_cast<signed char>(this->fade_0);
             if (color_red >= decrement) {
                 color_green = static_cast<unsigned char>(color_green - decrement);
-                color_red = static_cast<unsigned char>(color_red - static_cast<unsigned char>(this->work_float_0));
+                color_red = static_cast<unsigned char>(color_red - static_cast<unsigned char>(this->fade_0));
             } else {
                 if (color_alpha < decrement)
                     {
@@ -1498,7 +1498,7 @@ advance_and_retire_on_completion:
         case 4:
             scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
             scale_y = scale_x;
-            rotation_z += this->work_float_0;
+            rotation_z += this->spin_0;
             if (frame_timer == 0) {
                 // Target publishes the last packet word after the first RNG call.
                 float copied[4];
@@ -1516,15 +1516,15 @@ advance_and_retire_on_completion:
                     static_cast<char>(1 - 2 * (static_cast<unsigned int>(selector_random_roll(100)) > 50u)),
                     1, copied, 4);
             }
-            if (this->work_float_0 > 0.0f) {
-                this->work_float_0 = static_cast<float>(this->work_float_0 - static_cast<double>(0.1f));
-                if (this->work_float_0 < static_cast<double>(0.1f))
-                    this->work_float_0 = 0.1f;
+            if (this->spin_0 > 0.0f) {
+                this->spin_0 = static_cast<float>(this->spin_0 - static_cast<double>(0.1f));
+                if (this->spin_0 < static_cast<double>(0.1f))
+                    this->spin_0 = 0.1f;
             }
-            if (this->work_float_0 < 0.0f) {
-                this->work_float_0 = static_cast<float>(this->work_float_0 + static_cast<double>(0.1f));
-                if (this->work_float_0 > static_cast<double>(-0.1f))
-                    this->work_float_0 = -0.1f;
+            if (this->spin_0 < 0.0f) {
+                this->spin_0 = static_cast<float>(this->spin_0 + static_cast<double>(0.1f));
+                if (this->spin_0 > static_cast<double>(-0.1f))
+                    this->spin_0 = -0.1f;
             }
             if (color_red < 15) {
                 --active;
@@ -1722,10 +1722,10 @@ advance_and_retire_on_completion:
         }
         if (frame_index == 0) {
             turn_heading_toward_related(
-                0.0f, static_cast<float>(this->work_float_0 + 1.0), 100.0f);
-            this->work_float_0 = static_cast<float>(this->work_float_0 + static_cast<double>(0.05f));
-            if (this->work_float_0 >= 2.5f)
-                this->work_float_0 = 2.5f;
+                0.0f, static_cast<float>(this->turn_0 + 1.0), 100.0f);
+            this->turn_0 = static_cast<float>(this->turn_0 + static_cast<double>(0.05f));
+            if (this->turn_0 >= 2.5f)
+                this->turn_0 = 2.5f;
             pace_1 = static_cast<short>(pace_1 + 15);
             scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
             scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
@@ -2409,21 +2409,21 @@ advance_and_retire_on_completion:
         switch (sequence_index) {
         case 0:
             if (owner_character->current_action == Reimu::RELEASE_SEVEN_ORB_SPELL) {
-                this->work_float_3 = static_cast<float>(this->work_float_3 - 0.5);
-                if (this->work_float_3 <= -15.0)
-                    this->work_float_3 = -15.0f;
+                this->spin_3 = static_cast<float>(this->spin_3 - 0.5);
+                if (this->spin_3 <= -15.0)
+                    this->spin_3 = -15.0f;
                 spawn_params[SpawnParamHeading] =
-                    spawn_params[SpawnParamHeading] + this->work_float_3;
-                this->work_float_0 = static_cast<float>(this->work_float_0 + static_cast<double>(0.05f));
-                if (this->work_float_0 >= 1.0f)
-                    this->work_float_0 = 1.0f;
+                    spawn_params[SpawnParamHeading] + this->spin_3;
+                this->aspect_0 = static_cast<float>(this->aspect_0 + static_cast<double>(0.05f));
+                if (this->aspect_0 >= 1.0f)
+                    this->aspect_0 = 1.0f;
                 rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(
-                    static_cast<float>(sequence_time * 4.0)) * this->work_float_1);
+                    static_cast<float>(sequence_time * 4.0)) * this->amplitude_1);
                 position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[1] +
                     owner_character->position_x);
                 position_y =
                     static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                           spawn_params[1] * this->work_float_0 +
+                                           spawn_params[1] * this->aspect_0 +
                                        (owner_character->position_y + 100.0));
                 if (owner_character->sequence_index >= 2) {
                     seven_orb_sequence_packet[0] = 0.0f;
@@ -2437,23 +2437,23 @@ advance_and_retire_on_completion:
                     return;
                 }
             } else {
-                this->work_float_3 = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time)) * 10.0);
+                this->spin_3 = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time)) * 10.0);
                 spawn_params[SpawnParamHeading] =
-                    spawn_params[SpawnParamHeading] + this->work_float_3;
+                    spawn_params[SpawnParamHeading] + this->spin_3;
                 rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(
-                    static_cast<float>(sequence_time * 4.0)) * this->work_float_1);
+                    static_cast<float>(sequence_time * 4.0)) * this->amplitude_1);
                 position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[1] +
                     owner_character->position_x);
                 position_y =
                     static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                           spawn_params[1] * this->work_float_0 +
+                                           spawn_params[1] * this->aspect_0 +
                                        (owner_character->position_y + 100.0));
                 if (lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) < 0.0)
                     draw_layer = -1;
                 else
                     draw_layer = 1;
-                spawn_params[1] += this->work_float_2;
-                this->work_float_2 = static_cast<float>(this->work_float_2 - static_cast<double>(0.4f));
+                spawn_params[1] += this->speed_2;
+                this->speed_2 = static_cast<float>(this->speed_2 - static_cast<double>(0.4f));
                 if (this->work_float_2 < 0.0f)
                     this->work_float_2 = 0.0f;
             }
@@ -2529,8 +2529,8 @@ advance_and_retire_on_completion:
             }
             break;
         case 5:
-            rotation_z += this->work_float_0;
-            this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
+            rotation_z += this->aspect_0;
+            this->aspect_0 = static_cast<float>(this->aspect_0 * static_cast<double>(0.95f));
             scale_x = static_cast<float>(scale_x + static_cast<double>(0.15f));
             scale_y = static_cast<float>(scale_y * static_cast<double>(0.97f));
             if (sequence_time < 15 || color_alpha < 15)
@@ -2632,8 +2632,8 @@ advance_and_retire_on_completion:
         }
             if (sequence_time % 6 == 0) {
                 float copied[3] = {spawn_params[SpawnParamHeading], 0.0f, 1.0f};
-                const float radius = static_cast<float>(this->work_float_0 * 40.0);
-                if (this->work_float_0 == 0.0f) {
+                const float radius = static_cast<float>(this->counter_0 * 40.0);
+                if (this->counter_0 == 0.0f) {
                     spawn_unparented_related_object(
                         ReimuStoryObjectYakuyokeKigan, position_x, position_y, static_cast<unsigned char>(facing), 1,
                         copied, 3);
@@ -2653,10 +2653,10 @@ advance_and_retire_on_completion:
                         static_cast<unsigned char>(facing), 1,
                         copied, 3);
                 }
-                this->work_float_0 = static_cast<float>(this->work_float_0 + 1.0);
+                this->counter_0 = static_cast<float>(this->counter_0 + 1.0);
                 owner_character->dispatch_character_wave_handle(0);
             }
-            if (this->work_float_0 >= spawn_params[3])
+            if (this->counter_0 >= spawn_params[3])
                 {
             --active;
             return;
@@ -2678,8 +2678,8 @@ advance_and_retire_on_completion:
         case 0: {
             float *params = spawn_params;
             params[0] = static_cast<float>(params[0] + 3.0);
-            params[1] += this->work_float_0;
-            this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.9f));
+            params[1] += this->speed_0;
+            this->speed_0 = static_cast<float>(this->speed_0 * static_cast<double>(0.9f));
             if (lookup_orientation_sine_quantized_abs(-params[0]) > 0.0)
                 draw_layer = -1;
             else
@@ -2770,7 +2770,7 @@ advance_and_retire_on_completion:
                 --active;
                 return;
             }
-            rotation_z += this->work_float_0;
+            rotation_z += this->speed_0;
             if ((static_cast<float>(facing) * velocity_x > 0.0 && position_x > 1240.0f) ||
                     (static_cast<float>(facing) * velocity_x < 0.0 && position_x < 40.0f))
                 facing = static_cast<signed char>(-facing);
@@ -2894,11 +2894,11 @@ advance_and_retire_on_completion:
             if (owner_character->attack_state.health <= 0)
                 state_0 = 2;
             if (state_0 == 0) {
-                this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
+                this->pulse_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
                     static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.2f) + 5.0);
-                scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
+                scale_x = static_cast<float>((1.0 - this->ease_0) * this->pulse_1);
                 scale_y = scale_x;
-                this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
+                this->ease_0 = static_cast<float>(this->ease_0 * static_cast<double>(0.95f));
                 owner_character->inner_boundary_min_x = static_cast<float>(position_x - scale_x * 45.0);
                 owner_character->inner_boundary_max_x = static_cast<float>(scale_x * 45.0 + position_x);
                 owner_character->inner_boundary_max_y = static_cast<float>(scale_x * 45.0 + position_y);
@@ -2921,11 +2921,11 @@ advance_and_retire_on_completion:
             if (owner_character->attack_state.health <= 0)
                 state_0 = 2;
             if (state_0 == 0) {
-                this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
+                this->pulse_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
                     static_cast<float>(sequence_time * 2.0)) * 0.5 + 10.0);
-                scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
+                scale_x = static_cast<float>((1.0 - this->ease_0) * this->pulse_1);
                 scale_y = scale_x;
-                this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
+                this->ease_0 = static_cast<float>(this->ease_0 * static_cast<double>(0.95f));
                 owner_character->outer_boundary_min_x = static_cast<float>(position_x - scale_x * 45.0);
                 owner_character->outer_boundary_max_x = static_cast<float>(scale_x * 45.0 + position_x);
                 owner_character->outer_boundary_max_y = static_cast<float>(scale_x * 45.0 + position_y);
@@ -3320,11 +3320,11 @@ advance_and_retire_on_completion:
                 owner_character->dispatch_indexed_event_member(th105::SystemSoundBorderCrash);
             }
             if (state_0 == 0) {
-                this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
+                this->pulse_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
                     static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.2f) + 1.0);
-                scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
+                scale_x = static_cast<float>((1.0 - this->ease_0) * this->pulse_1);
                 scale_y = scale_x;
-                this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
+                this->ease_0 = static_cast<float>(this->ease_0 * static_cast<double>(0.95f));
                 if (owner_character->delay_3 == 0) {
                     sequence_time = 0;
                     state_0 = 1;
@@ -3501,11 +3501,11 @@ advance_and_retire_on_completion:
                 owner_character->dispatch_indexed_event_member(th105::SystemSoundBorderCrash);
             }
             if (state_0 == 0) {
-                this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
+                this->pulse_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
                     static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.2f) + 1.0);
-                scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
+                scale_x = static_cast<float>((1.0 - this->ease_0) * this->pulse_1);
                 scale_y = scale_x;
-                this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
+                this->ease_0 = static_cast<float>(this->ease_0 * static_cast<double>(0.95f));
                 if (owner_character->delay_3 == 0) {
                     sequence_time = 0;
                     state_0 = 1;
@@ -3706,11 +3706,11 @@ advance_and_retire_on_completion:
                 owner_character->dispatch_indexed_event_member(th105::SystemSoundBorderCrash);
             }
             if (state_0 == 0) {
-                this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
+                this->pulse_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
                     static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.2f) + 1.0);
-                scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
+                scale_x = static_cast<float>((1.0 - this->ease_0) * this->pulse_1);
                 scale_y = scale_x;
-                this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
+                this->ease_0 = static_cast<float>(this->ease_0 * static_cast<double>(0.95f));
                 if (owner_character->delay_3 == 0) {
                     sequence_time = 0;
                     state_0 = 1;
@@ -3941,11 +3941,11 @@ advance_and_retire_on_completion:
                 owner_character->dispatch_indexed_event_member(th105::SystemSoundBorderCrash);
             }
             if (state_0 == 0) {
-                this->work_float_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
+                this->pulse_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
                     static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.2f) + 1.0);
-                scale_x = static_cast<float>((1.0 - this->work_float_0) * this->work_float_1);
+                scale_x = static_cast<float>((1.0 - this->ease_0) * this->pulse_1);
                 scale_y = scale_x;
-                this->work_float_0 = static_cast<float>(this->work_float_0 * static_cast<double>(0.95f));
+                this->ease_0 = static_cast<float>(this->ease_0 * static_cast<double>(0.95f));
                 if (owner_character->delay_3 == 0) {
                     sequence_time = 0;
                     state_0 = 1;
@@ -3954,22 +3954,22 @@ advance_and_retire_on_completion:
             if (state_0 == 1 && owner_character->state_4 == 3) {
                 if (shake_1 > 0) {
                     if (shake_1 % 2 == 0) {
-                        float copied[3] = {this->work_float_1, 4.0f, 6.0f};
+                        float copied[3] = {this->pulse_1, 4.0f, 6.0f};
                         spawn_unparented_related_object(
                             ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(1);
-                        this->work_float_1 += shake_1;
+                        this->aim_1 += shake_1;
                     }
                     shake_1 = static_cast<short>(shake_1 - 1);
                 }
                 if (shake_2 > 0) {
                     if (shake_2 % 2 == 1) {
-                        float copied[3] = {this->work_float_2, 4.0f, 7.0f};
+                        float copied[3] = {this->aim_2, 4.0f, 7.0f};
                         spawn_unparented_related_object(
                             ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             copied, 3);
-                        this->work_float_2 -= shake_2;
+                        this->aim_2 -= shake_2;
                     }
                     shake_2 = static_cast<short>(shake_2 - 1);
                 }
@@ -4000,8 +4000,8 @@ advance_and_retire_on_completion:
                     if (sequence_time % 150 == 0) {
                         shake_1 = 60;
                         shake_2 = 60;
-                        this->work_float_1 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                        this->work_float_2 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                        this->aim_1 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                        this->aim_2 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                     }
                     break;
                 case DifficultyHard:
@@ -4027,7 +4027,7 @@ advance_and_retire_on_completion:
                     }
                     if (sequence_time % 150 == 0) {
                         shake_1 = 60;
-                        this->work_float_1 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                        this->aim_1 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                     }
                     break;
                 case DifficultyNormal:
@@ -4053,7 +4053,7 @@ advance_and_retire_on_completion:
                     }
                     if (sequence_time % 240 == 0) {
                         shake_1 = 60;
-                        this->work_float_1 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                        this->aim_1 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
                     }
                     break;
                 case DifficultyEasy:

@@ -217,7 +217,7 @@ void YukariObject::finalize_action() {
         if (sequence_index == 4) {
             rotation_x = 85;
             rotation_z = random_float(360);
-            work_float_0 = random_float(20) - 10.0;
+            spin_0 = random_float(20) - 10.0;
         }
         if (sequence_index == 5) {
             replace_auxiliary_sprite(992);
@@ -233,7 +233,7 @@ void YukariObject::finalize_action() {
             attack_state.remaining_hits = 1;
             velocity_x = 6;
             velocity_y = 30;
-            work_float_0 = -230;
+            offset_0 = -230;
             replace_auxiliary_sprite(992);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = owner_character->position_y;
@@ -249,7 +249,7 @@ void YukariObject::finalize_action() {
             center_x = 0;
             center_y = 135;
             attack_state.remaining_hits = 1;
-            work_float_0 = -250;
+            offset_0 = -250;
             replace_auxiliary_sprite(992);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = owner_character->position_y;
@@ -469,7 +469,7 @@ void YukariObject::finalize_action() {
         if (sequence_index == 4) {
             rotation_x = 85;
             rotation_z = random_float(360);
-            work_float_0 = random_float(20) - 10.0;
+            spin_0 = random_float(20) - 10.0;
         }
         if (sequence_index == 5) {
             replace_auxiliary_sprite(992);
@@ -485,7 +485,7 @@ void YukariObject::finalize_action() {
             center_y = 135;
             velocity_x = 0;
             velocity_y = 20;
-            work_float_0 = -230;
+            offset_0 = -230;
             replace_auxiliary_sprite(992);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = owner_character->position_y;
@@ -501,7 +501,7 @@ void YukariObject::finalize_action() {
             center_x = 0;
             attack_state.remaining_hits = 1;
             center_y = 135;
-            work_float_0 = -250;
+            offset_0 = -250;
             replace_auxiliary_sprite(992);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = owner_character->position_y;

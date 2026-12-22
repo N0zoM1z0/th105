@@ -408,7 +408,7 @@ void AyaObject::update_action()
             position_y = static_cast<float>(
                 position_y + velocity_y * 0.25);
             rotation_z = static_cast<float>(
-                rotation_z + work_float_1);
+                rotation_z + spin_1);
             scale = static_cast<float>(
                 scale_x + 0.02f);
             scale_x = scale;
@@ -434,19 +434,19 @@ void AyaObject::update_action()
             if (degrees_0 > 90)
                 degrees_0 = 90;
             spawn_params[SpawnParamHeading] = static_cast<float>(spawn_params[SpawnParamHeading] + 5.0);
-            work_float_2 = static_cast<float>(
+            radius_2 = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(static_cast<float>(degrees_0))
                 * spawn_params[SpawnParamSpeed]);
             position_x = static_cast<float>(
                 lookup_orientation_cosine_quantized_abs(static_cast<float>(
                     static_cast<double>(spawn_params[SpawnParamHeading])
                     * static_cast<signed char>(facing)))
-                * work_float_2 + anchor_x_0);
+                * radius_2 + anchor_x_0);
             position_y = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(static_cast<float>(
                     static_cast<double>(spawn_params[SpawnParamHeading])
                     * static_cast<signed char>(facing)))
-                * work_float_2 + work_float_1);
+                * radius_2 + anchor_y_1);
             rotation_z = static_cast<float>(
                 -spawn_params[SpawnParamHeading]
                 - 90 * static_cast<signed char>(facing));

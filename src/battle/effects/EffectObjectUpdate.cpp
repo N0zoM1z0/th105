@@ -392,8 +392,8 @@ void EffectObject::update_action()
         FINISH;
     case CommonEffectSpiritualStrikeRing: {
         unsigned char alpha=color_alpha;
-        scale_x=static_cast<float>(work_float_0*0.5+scale_x);
-        work_float_0*=0.94f; scale_y=scale_x;
+        scale_x=static_cast<float>(growth_0*0.5+scale_x);
+        growth_0*=0.94f; scale_y=scale_x;
         if (alpha<5) KILL;
         color_alpha=alpha-5; color_red-=5; color_green-=5;
         FINISH;
@@ -441,9 +441,9 @@ void EffectObject::update_action()
         FINISH;
     }
     case CommonEffectPowerAuraGreen: case CommonEffectGaugeCardAura: case CommonEffectRepairCardAura:
-        if (work_float_0==0.0) {
+        if (phase_0==0.0) {
             if (color_alpha<240) color_alpha+=15;
-            else { color_alpha=255; work_float_0=1.0f; }
+            else { color_alpha=255; phase_0=1.0f; }
         } else {
             if (color_alpha<15) KILL;
             color_alpha-=15;
@@ -467,11 +467,11 @@ void EffectObject::update_action()
         color_alpha-=15; velocity_y-=0.005f; position_y=velocity_y+position_y;
         FINISH;
     case CommonEffectCardCrash3: case CommonEffectCardCrash4: case CommonEffectCardCrash5: {
-        signed char decay=static_cast<signed char>(static_cast<int>(work_float_0));
+        signed char decay=static_cast<signed char>(static_cast<int>(fade_0));
         unsigned char alpha=color_alpha;
         if (alpha<decay) KILL;
         color_alpha=static_cast<unsigned char>(alpha-decay);
-        rotation_z=work_float_1+rotation_z;
+        rotation_z=spin_1+rotation_z;
         velocity_y-=0.3f; velocity_x*=0.92f;
         if (position_y+velocity_y<=0.0 && velocity_y<0.0) velocity_y=-velocity_y;
         position_x=velocity_x*facing+position_x; position_y=velocity_y+position_y;

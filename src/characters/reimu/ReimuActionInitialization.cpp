@@ -20,12 +20,12 @@ void Reimu::finalize_action()
   rotation_z=0;return;
  case FighterAirHitLaunched:
   velocity_x=-attack_state.hit_velocity_x;velocity_y=attack_state.hit_velocity_y;acceleration_y=0.5f;
-  work_short_0=7;rotation_z=0;return;
+  recoil_0=7;rotation_z=0;return;
  case FighterAirHitHeavyFall:
   velocity_x=-attack_state.hit_velocity_x;velocity_y=attack_state.hit_velocity_y;acceleration_y=1.3f;rotation_z=0;return;
  case FighterAirHitBlownBack:case FighterAirHitBlownBackGroundBounce:
   velocity_x=-attack_state.hit_velocity_x;velocity_y=attack_state.hit_velocity_y;acceleration_y=0.8f;
-  work_short_0=7;rotation_z=0;return;
+  recoil_0=7;rotation_z=0;return;
  case FighterAirHitLaunchedWallBounce:case FighterAirHitBlownBackWallBounce:
   velocity_x=-attack_state.hit_velocity_x;velocity_y=attack_state.hit_velocity_y;acceleration_y=0.8f;rotation_z=0;return;
  case FighterWallSlam:
@@ -68,7 +68,7 @@ void Reimu::finalize_action()
   }
   emit_effect(CommonEffectGroundBound,position_x,0,static_cast<unsigned char>(facing),-1);rotation_z=0;return;
  case FighterAirGuardCrush:
-  velocity_x=-10.0f;velocity_y=14.0f;acceleration_y=0.5f;work_short_0=7;rotation_z=0;return;
+  velocity_x=-10.0f;velocity_y=14.0f;acceleration_y=0.5f;recoil_0=7;rotation_z=0;return;
  case FighterFlight:
   velocity_x=0;count_3=0;velocity_y=0;acceleration_y=0.6f;center_x=0;
   center_y=95.0f;speed_0=10.0f;work_float_4=0;return;
@@ -126,7 +126,7 @@ void Reimu::finalize_action()
   orb_charge_locked = 0;
   return;
  case FighterShotB:case FighterShot6B:case FighterShotC:case FighterShot2C:
-  attack_state.collision_result=0;zero_velocity_acceleration();work_short_3=work_short_1=work_short_0=work_short_4=0;
+  attack_state.collision_result=0;zero_velocity_acceleration();work_short_3=count_1=timer_0=work_short_4=0;
   work_flag_0=1;orb_charge_locked=1;return;
  case FighterShot2B:
      attack_state.collision_result = 0;
@@ -170,7 +170,7 @@ void Reimu::finalize_action()
      attack_state.skill_index = 0;
      attack_state.collision_result = 0;
      zero_velocity_acceleration();
-     work_short_3 = work_short_1 = work_short_0 = 0;
+     state_3 = work_short_1 = work_short_0 = 0;
      work_flag_0 = 1;
      orb_charge_locked = 1;
      return;
@@ -182,7 +182,7 @@ void Reimu::finalize_action()
      attack_state.collision_result = 0;
      velocity_x *= 0.25;
      velocity_y *= 0.25;
-     work_short_3 = work_short_1 = work_short_0 = 0;
+     state_3 = work_short_1 = work_short_0 = 0;
      work_flag_0 = 1;
      orb_charge_locked = 1;
      return;
@@ -190,18 +190,18 @@ void Reimu::finalize_action()
      attack_state.skill_index = 4;
      attack_state.collision_result = 0;
      zero_velocity_acceleration();
-     work_short_3 = work_short_1 = work_short_0 = 0;
+     state_3 = work_short_1 = work_short_0 = 0;
      work_flag_0 = 1;
      orb_charge_locked = 1;
      return;
  case ReimuSkillYoukaiBuster + SkillAirborne:case ReimuSkillYoukaiBuster + SkillAirborneStrong:
   attack_state.skill_index=4;attack_state.collision_result=0;velocity_x*=0.25;velocity_y*=0.25;
-  work_short_3=work_short_1=work_short_0=0;work_flag_0=1;orb_charge_locked=1;return;
+  state_3=work_short_1=work_short_0=0;work_flag_0=1;orb_charge_locked=1;return;
  case ReimuSkillSpreadAmulet:case ReimuSkillSpreadAmulet + SkillStrong:
      attack_state.skill_index = 8;
      attack_state.collision_result = 0;
      zero_velocity_acceleration();
-     work_short_3 = work_short_1 = work_short_0 = 0;
+     state_3 = work_short_1 = work_short_0 = 0;
      work_flag_0 = 1;
      orb_charge_locked = 1;
      return;
@@ -270,13 +270,13 @@ void Reimu::finalize_action()
      orb_charge_locked = 1;
      return;
  case ReimuSpellMeijuAntou:case ReimuSpellMeijuAntou + SpellAirborne:
-     work_short_1 = work_short_0 = work_short_2 = 0;
+     delay_1 = flag_0 = work_short_2 = 0;
      attack_state.collision_result = th105::CollisionHitConfirm;
      zero_velocity_acceleration();
      orb_charge_locked = 1;
      return;
  case ReimuSpellOnmyouHougyoku:
-  work_short_4=work_short_1=work_short_0=0;attack_state.collision_result=th105::CollisionHitConfirm;zero_velocity_acceleration();
+  flag_4=work_short_1=work_short_0=0;attack_state.collision_result=th105::CollisionHitConfirm;zero_velocity_acceleration();
   dispatch_indexed_sequence_window(0, 2, 60);
   advance_secondary_event_effect_cycle();
   pending_time_stop = 40;

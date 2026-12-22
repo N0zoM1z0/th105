@@ -93,7 +93,7 @@ void Udonge::finalize_action()
             velocity_x = -attack_state.hit_velocity_x;
             velocity_y = attack_state.hit_velocity_y;
             acceleration_y = 0.5f;
-            work_short_0 = 7;
+            recoil_0 = 7;
             rotation_z = 0.0f;
             reset_action_visual_state();
             return;
@@ -108,7 +108,7 @@ void Udonge::finalize_action()
             velocity_x = -attack_state.hit_velocity_x;
             velocity_y = attack_state.hit_velocity_y;
             acceleration_y = 0.8f;
-            work_short_0 = 7;
+            recoil_0 = 7;
             rotation_z = 0.0f;
             reset_action_visual_state();
             return;

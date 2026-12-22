@@ -118,9 +118,9 @@ void SakuyaObject::finalize_action()
         origin_x_0=static_cast<short>(static_cast<int>(position_x));
         origin_y_1=static_cast<short>(static_cast<int>(position_y));
         attack_state.remaining_hits=1; attack_state.collision_result=0; rotation_z=spawn_params[SpawnParamHeading]; select_requested_sequence(this);
-        if (sequence_index==2) work_float_0=0.5f;
-        if (sequence_index==3) work_float_0=0.5f;
-        if (sequence_index==4) work_float_0=0.6f;
+        if (sequence_index==2) radius_0=0.5f;
+        if (sequence_index==3) radius_0=0.5f;
+        if (sequence_index==4) radius_0=0.6f;
         return;
     case SakuyaObjectSquareRicochet: {
         float payload[4];
@@ -265,9 +265,9 @@ void SakuyaObject::finalize_action()
         if (sequence_index==1) { scale_x=0.0f; scale_y=0.0f; }
         if (sequence_index==2) { rotation_z=random_float(360); scale_x=0.0f; scale_y=0.0f; }
         if (sequence_index==3) { rotation_z=random_float(360); scale_x=0.0f; scale_y=0.0f; }
-        if (sequence_index==4) work_float_0=0.75f;
-        if (sequence_index==5) work_float_0=0.75f;
-        if (sequence_index==6) work_float_0=0.9f;
+        if (sequence_index==4) growth_0=0.75f;
+        if (sequence_index==5) growth_0=0.75f;
+        if (sequence_index==6) growth_0=0.9f;
         return;
     }
     case SakuyaStoryObjectSilverBound: {
@@ -302,9 +302,9 @@ void SakuyaObject::finalize_action()
         if (sequence_index==1) { scale_x=0.0f; scale_y=0.0f; }
         if (sequence_index==2) { rotation_z=random_float(360); scale_x=0.0f; scale_y=0.0f; }
         if (sequence_index==3) { rotation_z=random_float(360); scale_x=0.0f; scale_y=0.0f; }
-        if (sequence_index==4) work_float_0=0.75f;
-        if (sequence_index==5) work_float_0=0.75f;
-        if (sequence_index==6) work_float_0=0.9f;
+        if (sequence_index==4) growth_0=0.75f;
+        if (sequence_index==5) growth_0=0.75f;
+        if (sequence_index==6) growth_0=0.9f;
         if (sequence_index==7) {
             double const heading=spawn_params[SpawnParamHeading]; attack_state.remaining_hits=1; rotation_z=heading;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);

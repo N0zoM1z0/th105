@@ -2156,7 +2156,7 @@ case PatchouliJellyfishPrincessPatternB:
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(360))) + 700.0);
             else target_x_4=static_cast<float>(580.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(360))));
             target_y_3=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(260)))+60.0);
-            if(position_x>work_float_4)facing=-1;else facing=1;
+            if(position_x>target_x_4)facing=-1;else facing=1;
         }
         velocity_x=static_cast<float>((target_x_4-position_x)*static_cast<double>(0.02f)*facing);
         velocity_y=static_cast<float>(static_cast<double>(0.02f)*(target_y_3-position_y));

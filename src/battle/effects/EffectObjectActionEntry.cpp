@@ -66,7 +66,7 @@ void EffectObject::initialize_effect_action()
         color_alpha = 0;
         break;
     case CommonEffectSpiritualStrikeRing:
-        work_float_0 = 1.0f;
+        growth_0 = 1.0f;
         rotation_z = static_cast<float>(RANDOM_FLOAT(360));
         rotation_x = static_cast<float>(RANDOM_FLOAT(140) - 70.0);
         rotation_y = static_cast<float>(RANDOM_FLOAT(140) - 70.0);
@@ -96,8 +96,8 @@ void EffectObject::initialize_effect_action()
     case CommonEffectCardCrash3: case CommonEffectCardCrash4: case CommonEffectCardCrash5:
         rotation_z = static_cast<float>(RANDOM_FLOAT(360));
         scale_x = static_cast<float>(RANDOM_FLOAT(60) * 0.01f + 0.7f);
-        work_float_0 = static_cast<float>(RANDOM_FLOAT(6) + 4.0);
-        work_float_1 = static_cast<float>(7.0 - RANDOM_FLOAT(14));
+        fade_0 = static_cast<float>(RANDOM_FLOAT(6) + 4.0);
+        spin_1 = static_cast<float>(7.0 - RANDOM_FLOAT(14));
         scale_y = scale_x;
         velocity_y = static_cast<float>(RANDOM_FLOAT(120) * 0.1f + 2.0);
         velocity_x = static_cast<float>(RANDOM_FLOAT(300) * 0.1f + 20.0);

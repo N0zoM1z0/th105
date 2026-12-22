@@ -59,7 +59,7 @@ void IkuObject::finalize_action()
             SPAWN(IkuObjectShotC, position_x, position_y, 1);
         }
         if (sequence_index == 4) {
-            work_short_0 = 255;
+            opacity_0 = 255;
             replace_secondary_animation(991, 32, 30, 1, 2);
         }
         if (sequence_index == 5) {
@@ -295,7 +295,7 @@ void IkuObject::finalize_action()
         if (sequence_index == 0)
             attack_state.remaining_hits = 3;
         if (sequence_index == 1) {
-            work_float_0 = position_x;
+            saved_x_0 = position_x;
             saved_y_1 = position_y;
             ease_2 = 1;
         }
@@ -304,7 +304,7 @@ void IkuObject::finalize_action()
             scale_y = scale_x = static_cast<float>(scale + 0.5);
         }
         if (sequence_index == 4)
-            work_float_0 = 1;
+            growth_0 = 1;
         if (sequence_index == 5) {
             rotation_z = random_float(360);
             scale_y = scale_x = static_cast<float>(random_float(60)*static_cast<double>(0.01f) + 1.0);

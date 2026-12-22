@@ -81,10 +81,10 @@ static __forceinline void spawn_night_mist_murderer_child(
 
 static __forceinline void advance_fade_scale(SakuyaObject &object)
 {
- double const delta = object.work_float_0;
+ double const delta = object.growth_0;
  object.scale_x = static_cast<float>(delta + object.scale_x);
- object.work_float_0 -= static_cast<double>(0.1f);
- if (object.work_float_0 <= 0.02f) object.work_float_0 = 0.02f;
+ object.growth_0 -= static_cast<double>(0.1f);
+ if (object.growth_0 <= 0.02f) object.growth_0 = 0.02f;
 }
 
 } // namespace th105
@@ -674,17 +674,17 @@ void SakuyaObject::update_action()
    if(emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,1,2))RETIRE();rotation_z+=20.0;
    if (frame_index <= 1) {
        params = spawn_params;
-       work_float_0 += params[1];
+       radius_0 += params[1];
        params[1] -= 0.5;
        if (params[1] <= AS_DOUBLE(0.1f))
            params[1] = 0.1f;
        angle_1 += facing * 6;
        position_x =
            origin_x_0 +
-           lookup_orientation_cosine_quantized_abs(angle_1 + spawn_params[SpawnParamHeading]) * work_float_0;
+           lookup_orientation_cosine_quantized_abs(angle_1 + spawn_params[SpawnParamHeading]) * radius_0;
        position_y =
            origin_y_1 +
-           lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading] + angle_1) * work_float_0;
+           lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading] + angle_1) * radius_0;
        if (frame_index == 1) {
            if (frame_timer == 0) {
                float child[3] = {0, 0, 1};
@@ -728,7 +728,7 @@ void SakuyaObject::update_action()
    break;
   case 1:
       rotation_z -= 20.0;
-      work_float_0 += 15.0;
+      radius_0 += 15.0;
       if (!parent_object)
           RETIRE();
       facing = parent_object->facing;

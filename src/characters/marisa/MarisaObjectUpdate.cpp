@@ -945,18 +945,18 @@ case MarisaObjectUnlistedSkillSlot3: {
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     switch(sequence_index) {
     case 0:case 1:case 2:case 3:case 4:case 5: {
-        if(work_short_0<=4) {
+        if(state_0<=4) {
             if (owner_character->current_action > FighterLastBeforeHitReaction &&
                 owner_character->current_action < FighterStandingGuardFirst)
-                work_short_0 = 5;
+                state_0 = 5;
             if (owner_character->current_action == FighterSkillSlot3First + 10 ||
                 owner_character->current_action == FighterSkillSlot3First + 11) {
-                if(owner_character->frame_index==0) work_short_0=5;
+                if(owner_character->frame_index==0) state_0=5;
             } else if (owner_character->current_action >= FighterSkillActionFirst &&
                        owner_character->current_action <= FighterStoryReturnLeft)
-                work_short_0 = 5;
+                state_0 = 5;
         }
-        short state=work_short_0;
+        short state=state_0;
         if(state==0) {
             if(count_1==0) WAVE(32);
             velocity_x=15.0f;velocity_y=0.0f;
@@ -967,11 +967,11 @@ case MarisaObjectUnlistedSkillSlot3: {
                                                 packet, 3);
             }
             if(++count_1>=10) {
-                work_short_0=1;count_1=0;velocity_x=0.0f;velocity_y=0.0f;
+                state_0=1;count_1=0;velocity_x=0.0f;velocity_y=0.0f;
             }
         }
         else if(state==1) {
-            if(++count_1>=15) {count_1=0;work_short_0=2;}
+            if(++count_1>=15) {count_1=0;state_0=2;}
         }
         else if(state==2) {
             if(count_1==0) WAVE(32);
@@ -983,11 +983,11 @@ case MarisaObjectUnlistedSkillSlot3: {
                                                 packet, 3);
             }
             if(++count_1>=10) {
-                work_short_0=3;count_1=0;velocity_x=0.0f;velocity_y=0.0f;
+                state_0=3;count_1=0;velocity_x=0.0f;velocity_y=0.0f;
             }
         }
         else if(state==3) {
-            if(++count_1>=60) {count_1=0;work_short_0=4;}
+            if(++count_1>=60) {count_1=0;state_0=4;}
         }
         else if(state==4) {
             int level=owner_character->skill_levels[MarisaLevelSlot2Form2];
@@ -1009,7 +1009,7 @@ case MarisaObjectUnlistedSkillSlot3: {
                     static_cast<unsigned char>(facing), -1,
                     packet, 3);
             }
-            if(count_1==120) {work_short_0=5;count_1=0;return;}
+            if(count_1==120) {state_0=5;count_1=0;return;}
             ++count_1;
         }
         else if(state==5) {

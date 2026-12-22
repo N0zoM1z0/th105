@@ -858,7 +858,7 @@ void KomachiObject::update_action() {
                     (lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] +
                      owner_character->position_y) *
                         AS_DOUBLE(0.2f) +
-                    100.0 + work_float_0;
+                    100.0 + offset_0;
                 if (lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
                 {
@@ -866,7 +866,7 @@ void KomachiObject::update_action() {
                     params[1] += speed_1;
                 }
                 speed_1 *= AS_DOUBLE(0.95f);
-                work_float_0 = velocity_y + work_float_0;
+                offset_0 = velocity_y + offset_0;
                 if (position_y >= 150.0f) {
                     velocity_y -= 0.5;
                     if (velocity_y < 0.0) {
@@ -884,7 +884,7 @@ void KomachiObject::update_action() {
                     (lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] +
                      owner_character->position_y) *
                         AS_DOUBLE(0.2f) +
-                    100.0 + work_float_0;
+                    100.0 + offset_0;
                 if (lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
                 ++count_1;
@@ -903,7 +903,7 @@ void KomachiObject::update_action() {
                     (lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] +
                      owner_character->position_y) *
                         AS_DOUBLE(0.2f) +
-                    100.0 + work_float_0;
+                    100.0 + offset_0;
                 draw_layer = 1;
                 if (spawn_params[SpawnParamSpeed] == 0.0) state_0 = 3;
             }
@@ -932,7 +932,7 @@ void KomachiObject::update_action() {
                     (lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] +
                      owner_character->position_y) *
                         AS_DOUBLE(0.2f) +
-                    100.0 + work_float_0;
+                    100.0 + offset_0;
                 if (lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
                 {
@@ -940,7 +940,7 @@ void KomachiObject::update_action() {
                     params[1] += speed_1;
                 }
                 speed_1 *= AS_DOUBLE(0.95f);
-                work_float_0 = velocity_y + work_float_0;
+                offset_0 = velocity_y + offset_0;
                 if (position_y >= 150.0f) {
                     velocity_y -= 0.5;
                     if (velocity_y < 0.0) {
@@ -958,7 +958,7 @@ void KomachiObject::update_action() {
                     (lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] +
                      owner_character->position_y) *
                         AS_DOUBLE(0.2f) +
-                    100.0 + work_float_0;
+                    100.0 + offset_0;
                 if (lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
                 ++count_1;
@@ -977,7 +977,7 @@ void KomachiObject::update_action() {
                     (lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] +
                      owner_character->position_y) *
                         AS_DOUBLE(0.2f) +
-                    100.0 + work_float_0;
+                    100.0 + offset_0;
                 if (lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
                 if (spawn_params[SpawnParamSpeed] == 0.0) state_0 = 3;
@@ -1374,7 +1374,7 @@ void KomachiObject::update_action() {
         case 7:
             spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
             MOVE();
-            if (sequence_time >= flag_0) {
+            if (sequence_time >= work_short_0) {
                 SCALE(scale_x * AS_DOUBLE(0.98f));
                 FADE_GE(5);
             }

@@ -166,17 +166,17 @@ zero_scales_angle_and_positive_sequence:
                 1, payload, 3);
         }
         if (sequence_index == 3)
-            work_float_0 = 255.0f;
+            alpha_0 = 255.0f;
         if (sequence_index == 4) {
             attack_state.collision_result = 0;
-            work_float_0 = 1.0f;
+            growth_0 = 1.0f;
             attack_state.remaining_hits = 5;
         }
         if (sequence_index == 8) {
             float const scale = unsigned_random_as_float(5) * 0.1f + 0.5f;
             scale_x = scale;
             scale_y = scale;
-            work_float_0 = unsigned_random_as_float(10) + 5.0f;
+            fade_0 = unsigned_random_as_float(10) + 5.0f;
             roll_1 = unsigned_random_as_float(5) + 4.0f;
             if (static_cast<unsigned int>(selector_random_roll(100)) <= 50)
                 roll_1 = -roll_1;
@@ -326,8 +326,8 @@ zero_scales_angle_and_positive_sequence:
         ignores_time_stop = 1;
         switch (sequence_index) {
         case 0:
-            work_float_0 = 0.2f;
-            work_float_1 = 360.0f;
+            aspect_0 = 0.2f;
+            amplitude_1 = 360.0f;
             spread_2 = 10.0f;
             break;
         case 2:
@@ -339,7 +339,7 @@ zero_scales_angle_and_positive_sequence:
             attack_state.remaining_hits = 1;
             break;
         case 5:
-            work_float_0 = 10.0f - unsigned_random_as_float(20);
+            spin_0 = 10.0f - unsigned_random_as_float(20);
             // The target writes +120 twice, with an RNG call between them.
             scale_y = unsigned_random_as_float(10) * 0.1f + 0.5f;
             scale_y = unsigned_random_as_float(10) * 0.1f + 0.5f;
@@ -367,7 +367,7 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
         switch (sequence_index) {
         case 0:
-            work_float_0 = 15.0f;
+            speed_0 = 15.0f;
             break;
         case 1: {
             velocity_y = 15.0f;
@@ -376,7 +376,7 @@ zero_scales_angle_and_positive_sequence:
                 lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * 5.0);
             velocity_y = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * 2.0 + velocity_y);
-            work_float_0 = unsigned_random_as_float(40) * 0.1f - 2.0f;
+            speed_0 = unsigned_random_as_float(40) * 0.1f - 2.0f;
             attack_state.health = static_cast<short>(spawn_params[1]);
             break;
         }
@@ -393,7 +393,7 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
         switch (sequence_index) {
         case Reimu::INNER_BOUNDARY: case Reimu::OUTER_BOUNDARY:
-            work_float_0 = 1.0f;
+            ease_0 = 1.0f;
             break;
         case Reimu::CROSSING_SHOT: {
             rotation_z = spawn_params[SpawnParamHeading];
@@ -449,7 +449,7 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
         switch (sequence_index) {
         case 0:
-            work_float_0 = 1.0f;
+            ease_0 = 1.0f;
             break;
         case 2:
             rotation_z = spawn_params[SpawnParamHeading];
@@ -475,7 +475,7 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
         switch (sequence_index) {
         case 0:
-            work_float_0 = 1.0f;
+            ease_0 = 1.0f;
             break;
         case 2:
             rotation_z = spawn_params[SpawnParamHeading];
@@ -497,7 +497,7 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
         switch (sequence_index) {
         case 0:
-            work_float_0 = 1.0f;
+            ease_0 = 1.0f;
             break;
         case 2:
             rotation_z = spawn_params[SpawnParamHeading];
@@ -517,7 +517,7 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
         switch (sequence_index) {
         case 0:
-            work_float_0 = 1.0f;
+            ease_0 = 1.0f;
             break;
         case 2:
             rotation_z = spawn_params[SpawnParamHeading];

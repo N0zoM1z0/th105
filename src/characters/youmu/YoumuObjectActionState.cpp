@@ -1070,7 +1070,7 @@ void YoumuObject::update_action()
   case 5: RADIAL_HANSHA_GEKAI_ZAN_B(3,0); break;
   case 6:
    if(owner_character->attack_state.health<=0) RETIRE();
-   if(sequence_time%work_short_1==0 && count_0<limit_2) {
+   if(sequence_time%interval_1==0 && count_0<limit_2) {
     payload[0]=random_float(360); payload[1]=20; payload[2]=5; SPAWN(YoumuObjectHanshaGekaiZanB,1,3);
     ++count_0; if(count_0>=limit_2) RETIRE();
    }
@@ -1099,7 +1099,7 @@ void YoumuObject::update_action()
    scale_y=scale_x=static_cast<float>(scale_x+AS_DOUBLE(0.001f));
    if(sequence_time>=120 || attack_state.remaining_hits<=0) { if(color_alpha>=5) color_alpha-=5; else RETIRE(); } STEP(); break;
   case 2:
-   scale_y+=spin_0; spin_0*=AS_DOUBLE(0.95f); scale_x*=AS_DOUBLE(0.98f);
+   scale_y+=growth_0; growth_0*=AS_DOUBLE(0.95f); scale_x*=AS_DOUBLE(0.98f);
    if(sequence_time>=5) { if(color_alpha>=5) color_alpha-=5; else RETIRE(); } break;
   case 3:
    scale_x+=spawn_params[SpawnParamSpeed]; spawn_params[SpawnParamSpeed]*=AS_DOUBLE(0.95f); scale_y*=AS_DOUBLE(0.99f);

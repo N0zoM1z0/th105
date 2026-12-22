@@ -111,7 +111,7 @@ __forceinline void Yukari::recovery_slide(double step, bool counter_velocity)
         if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
             velocity_x = static_cast<float>(velocity_x + step);
             if (velocity_x > 0.0f) velocity_x = 0.0f;
-            if (contact_was_nonprojectile) outgoing_push_x = counter_velocity ? static_cast<float>(count_0 * -2.0) : velocity_x;
+            if (contact_was_nonprojectile) outgoing_push_x = counter_velocity ? static_cast<float>(recoil_0 * -2.0) : velocity_x;
         }
     }
 
@@ -896,7 +896,7 @@ case FighterAirHitLaunched:
         dispatch_indexed_event_member(SystemSoundImpact);
         return;
     }
-    if(count_0>0)--count_0;recovery_slide(1.0,true);advance_frame_and_dispatch();return;
+    if(recoil_0>0)--recoil_0;recovery_slide(1.0,true);advance_frame_and_dispatch();return;
 case FighterAirHitHeavyFall:
     if(sequence_index==1 && velocity_y<2.0f){next_sequence_block();return;}
     if(entry(1))ensure_recovery_object();velocity_y-=acceleration_y;
@@ -915,7 +915,7 @@ case FighterAirHitBlownBack:
         return;
     }
     advance_frame_and_dispatch();if(recovery_entry_sequence())return;
-    if(--count_0<0)count_0=0;recovery_slide(2.5,true);return;
+    if(--recoil_0<0)recoil_0=0;recovery_slide(2.5,true);return;
 case FighterAirHitLaunchedWallBounce:
     if(entry(1))ensure_recovery_object();
     if(sequence_index==1 && velocity_y<2.0f){next_sequence_block();return;}
@@ -995,7 +995,7 @@ case FighterAirHitBlownBackGroundBounce:
         return;
     }
     advance_frame_and_dispatch();if(recovery_entry_sequence())return;
-    if(--count_0<0)count_0=0;recovery_slide(2.5,true);return;
+    if(--recoil_0<0)recoil_0=0;recovery_slide(2.5,true);return;
 case FighterGroundBounce:
     if (sequence_index > 0) {
         rotation_z = static_cast<float>(rotation_z - 40.0);
@@ -1030,7 +1030,7 @@ case FighterAirGuardCrush:
         dispatch_indexed_event_member(SystemSoundImpact);
         return;
     }
-    if(count_0>0)--count_0;recovery_slide(1.0,true);advance_frame_and_dispatch();return;
+    if(recoil_0>0)--recoil_0;recovery_slide(1.0,true);advance_frame_and_dispatch();return;
 case FighterGetUpForward:
     if(!frame_timer && !frame_index)packet_recovery_pair();
     if(!frame_index || frame_index>=22)resolve_stage_surface_landing_transition();

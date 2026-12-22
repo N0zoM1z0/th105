@@ -3951,21 +3951,21 @@ case AyaGensouFuubiPattern:{
   if(delay_2<=0){
    interval_4-=5;if(interval_4<10)interval_4=10;delay_2=interval_4;
    float packet[3];packet[1]=RANDOM_FLOAT(30)+60.0;if(packet[1]>=90.0)packet[1]=90.0f;packet[2]=1.0f;
-   dispatch_character_wave_handle(22);++phase_3;
-   if(!(phase_3%2)){JITTER_ANGLE(packet,0);ORBIT_SPAWN(packet,1680.0,100,50.0);}
+   dispatch_character_wave_handle(22);++count_3;
+   if(!(count_3%2)){JITTER_ANGLE(packet,0);ORBIT_SPAWN(packet,1680.0,100,50.0);}
    else{JITTER_ANGLE(packet,1);ORBIT_SPAWN(packet,1680.0,100,50.0);}
-   if(!(phase_3%3)){
+   if(!(count_3%3)){
     packet[1]=static_cast<double>(interval_4)+static_cast<double>(interval_4)+100.0;if(packet[1]>=100.0)packet[1]=100.0f;packet[2]=2.0f;
     if(static_cast<unsigned>(selector_random_roll(100))<50){JITTER_ANGLE(packet,0);ORBIT_SPAWN(packet,1680.0,300,150.0);}
     else{JITTER_ANGLE(packet,1);ORBIT_SPAWN(packet,1680.0,300,150.0);}
    }
   }
   if(!flag_0){velocity_x=(640.0-position_x)*static_cast<double>(0.2f)*facing;velocity_y=(250.0-position_y)*static_cast<double>(0.2f);}
-  if(interval_4==10){next_sequence_block();phase_3=0;interval_4=60;return;}
+  if(interval_4==10){next_sequence_block();count_3=0;interval_4=60;return;}
  }
  if(sequence_index==2){
   if(!(count_1%60))attack_state.owner_fighter->dispatch_character_wave_handle(10);
-  ++count_1;--delay_2;--phase_3;
+  ++count_1;--delay_2;--delay_3;
   angle_0 = -atan2_degrees(
       attack_state.opponent->position_y - position_y,
       static_cast<float>((static_cast<double>(attack_state.opponent->position_x) - position_x) *
@@ -4032,11 +4032,11 @@ case AyaGensouFuubiPattern:{
    if(static_cast<unsigned>(selector_random_roll(100))<50){JITTER_ANGLE(packet,0);ORBIT_SPAWN(packet,1680.0,300,150.0);}
    else{JITTER_ANGLE(packet,1);ORBIT_SPAWN(packet,1680.0,300,150.0);}
   }
-  if (!phase_3) {
+  if (!delay_3) {
       interval_4 -= 10;
       if (interval_4 < 5)
           interval_4 = 5;
-      phase_3 = interval_4;
+      delay_3 = interval_4;
       float packet[3];
       packet[1] = static_cast<double>(interval_4) + static_cast<double>(interval_4) + 100.0;
       if (packet[1] >= 180.0)
@@ -4054,7 +4054,7 @@ case AyaGensouFuubiPattern:{
  ADVANCE_TO(FighterStand);
  if (ENTRY(1)) {
      delay_2 = 60;
-     phase_3 = 60;
+     delay_3 = 60;
      interval_4 = 60;
      counter_1 = 0.0;
      float packet[3] = {0.0f, 0.0f, 0.0f};

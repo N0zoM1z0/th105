@@ -344,8 +344,8 @@ void YuyukoObject::update_action()
                 }
                 MOVE();
             } else {
-            if (count_1 == 0) {
-                count_1 = 1;
+            if (flag_1 == 0) {
+                flag_1 = 1;
                 ++parent_object->work_short_1;
                 for (int count = 0; count < 8; ++count) {
                     PACKET(koushi_no_rei_params_4, RANDOM_FLOAT(360), RANDOM_FLOAT(50)*AS_DOUBLE(0.1f)+5.0, static_cast<float>(sequence_index+4));
@@ -1047,9 +1047,9 @@ void YuyukoObject::update_action()
                     }
                     velocity_x *= AS_DOUBLE(0.98f);
                     velocity_y *= AS_DOUBLE(0.98f);
-                    counter_0 -= 25.0;
-                    if (counter_0 < 0.0) counter_0 = 0;
-                    set_secondary_animation_alpha(static_cast<unsigned char>(counter_0));
+                    alpha_0 -= 25.0;
+                    if (alpha_0 < 0.0) alpha_0 = 0;
+                    set_secondary_animation_alpha(static_cast<unsigned char>(alpha_0));
                 } else if (parent_object != 0) {
                     if (facing*(position_x-parent_object->position_x) < 0.0) {
                         velocity_x += AS_DOUBLE(0.2f);
@@ -1449,34 +1449,34 @@ void YuyukoObject::update_action()
         case 1:
             FADE(13, 13);
             MOVE();
-            work_float_0 += AS_DOUBLE(0.2f);
+            rate_0 += AS_DOUBLE(0.2f);
             velocity_y += velocity_1;
             break;
         case 2:
             FADE(13, 13);
             MOVE();
-            velocity_y += work_float_0;
-            work_float_0 += AS_DOUBLE(0.2f);
+            velocity_y += rate_0;
+            rate_0 += AS_DOUBLE(0.2f);
             break;
         case 3:
-            work_float_0 += velocity_1;
+            angle_0 += velocity_1;
             if (parent_object != 0) {
-                position_x = lookup_orientation_cosine_quantized_abs(-work_float_0) *
+                position_x = lookup_orientation_cosine_quantized_abs(-angle_0) *
                                  spawn_params[SpawnParamHeading] * facing +
                              attack_state.opponent->position_x;
-                position_y = (lookup_orientation_sine_quantized_abs(-work_float_0) *
+                position_y = (lookup_orientation_sine_quantized_abs(-rate_0) *
                                   spawn_params[SpawnParamHeading] * AS_DOUBLE(0.2f) +
                               attack_state.opponent->position_y) +
                              spawn_params[SpawnParamSpeed];
-                if (work_float_0 >= 0.0) {
-                    int angle = static_cast<int>(work_float_0)%360;
+                if (angle_0 >= 0.0) {
+                    int angle = static_cast<int>(angle_0)%360;
                     if (angle >= 180) draw_layer = -1;
                     else if (angle >= 0) draw_layer = 1;
                 } else {
-                    int angle = static_cast<int>(work_float_0)%360;
+                    int angle = static_cast<int>(angle_0)%360;
                     draw_layer = angle < -180 ? 1 : -1;
                 }
-                if (sequence_time < flag_0 && parent_object->work_short_0 != 1) {
+                if (sequence_time < duration_0 && parent_object->flag_0 != 1) {
                     if (color_alpha <= 245) color_alpha += 10;
                     else color_alpha = 255;
                 } else FADE(5, 5);

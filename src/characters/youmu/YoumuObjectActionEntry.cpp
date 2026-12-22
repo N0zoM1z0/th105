@@ -389,19 +389,19 @@ void YoumuObject::finalize_action()
         if (sequence_index == 6) {
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
-                work_short_1 = 15;
+                interval_1 = 15;
                 limit_2 = 12;
                 break;
             case DifficultyHard:
-                work_short_1 = 20;
+                interval_1 = 20;
                 limit_2 = 10;
                 break;
             case DifficultyNormal:
-                work_short_1 = 25;
+                interval_1 = 25;
                 limit_2 = 7;
                 break;
             case DifficultyEasy:
-                work_short_1 = 30;
+                interval_1 = 30;
                 limit_2 = 4;
                 break;
             default:
@@ -431,7 +431,7 @@ void YoumuObject::finalize_action()
         }
         if (sequence_index == 2) {
             rotation_z = spawn_params[SpawnParamHeading];
-            spin_0 = 0.2f;
+            growth_0 = 0.2f;
             float const scaled_x = unsigned_random_as_float(15) * 0.1f;
             scale_x = scaled_x + 0.5f;
             float const scaled_y = unsigned_random_as_float(5) * 0.1f;

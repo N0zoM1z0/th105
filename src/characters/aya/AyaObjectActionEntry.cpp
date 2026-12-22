@@ -108,7 +108,7 @@ void AyaObject::finalize_action()
         attack_state.skill_index = 8;
         attack_state.remaining_hits = 1;
         anchor_x_0 = static_cast<float>(175 * facing) + owner->position_x;
-        work_float_1 = owner->position_y + 130.0f;
+        anchor_y_1 = owner->position_y + 130.0f;
         select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
         int const sequence = sequence_index;
         switch (sequence) {
@@ -118,7 +118,7 @@ void AyaObject::finalize_action()
             return;
         case 2:
             rotation_z = unsigned_random_as_float(360);
-            work_float_1 = unsigned_random_as_float(20) * 0.1f - 1.0f;
+            spin_1 = unsigned_random_as_float(20) * 0.1f - 1.0f;
             return;
         }
         return;

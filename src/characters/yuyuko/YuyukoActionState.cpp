@@ -2319,9 +2319,9 @@ case YuyukoSpellKashoNoEimin:
         return;
     }
     if (flag_0 == 1) {
-        if (count_1 % 30 == 0 && work_float_1 < 6.0f) {
+        if (count_1 % 30 == 0 && counter_1 < 6.0f) {
             ring_spell(YuyukoObjectKashoNoEimin, true);
-            work_float_1 = static_cast<float>(work_float_1 + 5.0);
+            counter_1 = static_cast<float>(counter_1 + 5.0);
         }
         ++count_1;
     }
@@ -2386,7 +2386,7 @@ case YuyukoSpellChouNoHane:
     return;
 case YuyukoSpellAgehaShisou:
     resolve_stage_surface_landing_transition();publish_texture_state(2,2);
-    if(sequence_index==1){if(sequence_time%15==0 && work_short_0<=3)pair_ageha_shisou(false);if(sequence_time>=60){next_sequence_block();return;}}
+    if(sequence_index==1){if(sequence_time%15==0 && count_0<=3)pair_ageha_shisou(false);if(sequence_time>=60){next_sequence_block();return;}}
     if(sequence_index==2 && sequence_time>=0){next_sequence_block();return;}
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
@@ -2411,7 +2411,7 @@ case YuyukoSpellAgehaShisou + SpellAirborne:
             return;
         }
     }
-    if(sequence_index==1){if(sequence_time%15==0 && work_short_0<=3)pair_ageha_shisou(true);if(sequence_time>=60){next_sequence_block();return;}}
+    if(sequence_index==1){if(sequence_time%15==0 && count_0<=3)pair_ageha_shisou(true);if(sequence_time>=60){next_sequence_block();return;}}
     if(sequence_index==2 && sequence_time>=0){next_sequence_block();return;}
     if (advance_frame_and_dispatch())
         set_action(FighterStand);

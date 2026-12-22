@@ -1893,9 +1893,9 @@ void UdongeObject::update_action()
                                         if (owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
                                             if (owner_character->current_action == UdongeSkillDisbeliefAspect ||
                                                 owner_character->current_action == UdongeSkillDisbeliefAspect + SkillStrong)
-                                                count_0 = 1;
+                                                flag_0 = 1;
                     }
-                    if (count_0 == 0) {
+                    if (flag_0 == 0) {
                         if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                             retire();
                             return;
@@ -1926,9 +1926,9 @@ void UdongeObject::update_action()
                                         if (owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
                                             if (owner_character->current_action == UdongeSkillDisbeliefAspect ||
                                                 owner_character->current_action == UdongeSkillDisbeliefAspect + SkillStrong)
-                                                count_0 = 1;
+                                                flag_0 = 1;
                     }
-                    if (count_0 == 0) {
+                    if (flag_0 == 0) {
                         if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                             retire();
                             return;
@@ -1960,15 +1960,15 @@ void UdongeObject::update_action()
                                         if (owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
                                             if (owner_character->current_action == UdongeSkillDisbeliefAspect ||
                                                 owner_character->current_action == UdongeSkillDisbeliefAspect + SkillStrong)
-                                                count_0 = 1;
+                                                flag_0 = 1;
                     }
-                    if (count_0 == 0) {
+                    if (flag_0 == 0) {
                         if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                             retire();
                             return;
                         }
                         if (sequence_index == 5) {
-                            if (level_4 == 3 || (level_4 >= 4 && count_1 >= 1)) count_0 = 1;
+                            if (level_4 == 3 || (level_4 >= 4 && count_1 >= 1)) flag_0 = 1;
                         }
                         position_x = facing*velocity_x+position_x;
                         position_y = velocity_y+position_y;
@@ -1988,15 +1988,15 @@ void UdongeObject::update_action()
                                         if (owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
                                             if (owner_character->current_action == UdongeSkillDisbeliefAspect ||
                                                 owner_character->current_action == UdongeSkillDisbeliefAspect + SkillStrong)
-                                                count_0 = 1;
+                                                flag_0 = 1;
                     }
-                    if (count_0 == 0) {
+                    if (flag_0 == 0) {
                         if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                             retire();
                             return;
                         }
                         if (sequence_index == 7) {
-                            if (level_4 == 3 || (level_4 >= 4 && count_1 >= 1)) count_0 = 1;
+                            if (level_4 == 3 || (level_4 >= 4 && count_1 >= 1)) flag_0 = 1;
                         }
                         velocity_y -= acceleration_y;
                         position_x = facing*velocity_x+position_x;

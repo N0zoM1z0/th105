@@ -1058,8 +1058,8 @@ void YukariObject::update_action()
             }
             break;
         case 4:
-            rotation_z += work_float_0;
-            work_float_0 *= AS_DOUBLE(0.95f);
+            rotation_z += spin_0;
+            spin_0 *= AS_DOUBLE(0.95f);
             SCALE(scale_x+spawn_params[1]);
             spawn_params[1] *= AS_DOUBLE(0.95f);
             FADE(5, 5);
@@ -1092,10 +1092,10 @@ void YukariObject::update_action()
             velocity_y -= 0.5;
             rotation_z -= 40.0;
             aux_sprite->position_y = stage_surface_height_at_x(this);
-            work_float_0 += velocity_y;
-            position_y = work_float_0+owner_character->position_y;
+            offset_0 += velocity_y;
+            position_y = offset_0+owner_character->position_y;
             owner_character->rotation_z = rotation_z;
-            if (work_float_0 >= 0.0) {
+            if (offset_0 >= 0.0) {
                 owner_character->select_sequence(2);
                 owner_character->position_x = position_x;
                 owner_character->position_y = position_y;
@@ -1107,11 +1107,11 @@ void YukariObject::update_action()
             break;
         case 10:
             position_x = owner_character->position_x;
-            position_y = owner_character->position_y+work_float_0;
+            position_y = owner_character->position_y+offset_0;
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = stage_surface_height_at_x(this);
-            work_float_0 += 20.0;
-            if (work_float_0 > -115.0) work_float_0 = -115;
+            offset_0 += 20.0;
+            if (offset_0 > -115.0) offset_0 = -115;
             if (owner_character->attack_state.hit_stop == 0) rotation_z -= 40.0;
             if (owner_character->current_action != YukariSkillNikutaiBunkaiKi + SkillStrong) {
                 retire();
@@ -1128,10 +1128,10 @@ void YukariObject::update_action()
             aux_sprite->position_y = stage_surface_height_at_x(this);
             velocity_y -= 0.5;
             rotation_z -= 40.0;
-            work_float_0 += velocity_y;
-            position_y = work_float_0+owner_character->position_y;
+            offset_0 += velocity_y;
+            position_y = offset_0+owner_character->position_y;
             owner_character->rotation_z = rotation_z;
-            if (work_float_0 >= 0.0) {
+            if (offset_0 >= 0.0) {
                 owner_character->select_sequence(2);
                 owner_character->position_x = position_x;
                 owner_character->position_y = position_y;
@@ -2193,8 +2193,8 @@ void YukariObject::update_action()
             }
             break;
         case 4:
-            rotation_z += work_float_0;
-            work_float_0 *= AS_DOUBLE(0.95f);
+            rotation_z += spin_0;
+            spin_0 *= AS_DOUBLE(0.95f);
             SCALE(scale_x+spawn_params[1]);
             spawn_params[1] *= AS_DOUBLE(0.95f);
             FADE(5, 5);
@@ -2227,10 +2227,10 @@ void YukariObject::update_action()
             velocity_y -= AS_DOUBLE(0.3f);
             rotation_z -= 40.0;
             aux_sprite->position_y = stage_surface_height_at_x(this);
-            work_float_0 += velocity_y;
-            position_y = work_float_0+owner_character->position_y;
+            offset_0 += velocity_y;
+            position_y = offset_0+owner_character->position_y;
             owner_character->rotation_z = rotation_z;
-            if (work_float_0 >= 0.0) {
+            if (offset_0 >= 0.0) {
                 owner_character->select_sequence(2);
                 owner_character->position_x = position_x;
                 owner_character->position_y = position_y;
@@ -2244,11 +2244,11 @@ void YukariObject::update_action()
             break;
         case 10:
             position_x = owner_character->position_x;
-            position_y = owner_character->position_y+work_float_0;
+            position_y = owner_character->position_y+offset_0;
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = owner_character->position_y;
-            work_float_0 += 20.0;
-            if (work_float_0 > -115.0) work_float_0 = -115;
+            offset_0 += 20.0;
+            if (offset_0 > -115.0) offset_0 = -115;
             if (owner_character->attack_state.hit_stop == 0) rotation_z -= 40.0;
             if (owner_character->current_action != YukariSplitEverythingPatternB) {
                 retire();
@@ -2302,10 +2302,10 @@ void YukariObject::update_action()
             aux_sprite->position_x = position_x;
             velocity_y -= 0.5;
             rotation_z -= 40.0;
-            work_float_0 += velocity_y;
-            position_y = work_float_0+owner_character->position_y;
+            offset_0 += velocity_y;
+            position_y = offset_0+owner_character->position_y;
             owner_character->rotation_z = rotation_z;
-            if (work_float_0 >= 0.0) {
+            if (offset_0 >= 0.0) {
                 owner_character->select_sequence(2);
                 owner_character->position_x = position_x;
                 owner_character->position_y = position_y;

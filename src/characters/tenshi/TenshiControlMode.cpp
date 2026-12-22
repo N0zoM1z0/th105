@@ -113,7 +113,7 @@ void Tenshi::update_control_mode()
         float params[3];
         if (current_action==TenshiScarletWeatherRhapsodyTerrainStage && sequence_index==1) {
             if (state_3==1 && attack_state.health<=7500) {
-                work_float_4=2.0f;
+                remaining_4=2.0f;
                 params[0]=0.0f; params[1]=0.0f; params[2]=18.0f;
                 control_phase=1; state_3=2;
                 melee_invulnerable_time=180; bullet_invulnerable_time=180; control_delay=180;
@@ -122,7 +122,7 @@ void Tenshi::update_control_mode()
                     static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,params,3);
             }
             if (state_3==2 && attack_state.health<=5000) {
-                work_float_4=2.0f;
+                remaining_4=2.0f;
                 params[0]=0.0f; params[1]=0.0f; params[2]=18.0f;
                 control_phase=1; state_3=3;
                 melee_invulnerable_time=180; bullet_invulnerable_time=180; control_delay=180;
@@ -131,7 +131,7 @@ void Tenshi::update_control_mode()
                     static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,params,3);
             }
             if (state_3==3 && attack_state.health<=2500) {
-                work_float_4=2.0f;
+                remaining_4=2.0f;
                 params[0]=0.0f; params[1]=0.0f; params[2]=18.0f;
                 control_phase=1; state_3=4;
                 melee_invulnerable_time=180; bullet_invulnerable_time=180; control_delay=180;

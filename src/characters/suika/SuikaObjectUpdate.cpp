@@ -898,8 +898,8 @@ void SuikaObject::update_action()
                 break;
             case 4:
                 spawn_params[SpawnParamSpeed] *= static_cast<double>(0.85f);
-                work_float_0 *= static_cast<double>(0.995f);
-                rotation_z = work_float_0+rotation_z;
+                spin_0 *= static_cast<double>(0.995f);
+                rotation_z = spin_0+rotation_z;
                 scale_x += static_cast<double>(0.01f);
                 scale_y = scale_x;
                 if (color_alpha <= 10) {
@@ -913,8 +913,8 @@ void SuikaObject::update_action()
                 break;
             case 5:
                 spawn_params[SpawnParamSpeed] *= static_cast<double>(0.85f);
-                work_float_0 *= static_cast<double>(0.995f);
-                rotation_z = work_float_0+rotation_z;
+                spin_0 *= static_cast<double>(0.995f);
+                rotation_z = spin_0+rotation_z;
                 scale_x += static_cast<double>(0.01f);
                 scale_y = scale_x;
                 if (color_alpha <= 10) {
@@ -1168,9 +1168,9 @@ void SuikaObject::update_action()
                         return;
                     }
                     set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                    work_float_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+work_float_0);
+                    offset_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+offset_0);
                     offset_1 += velocity_y;
-                    position_x = parent_object->position_x+work_float_0;
+                    position_x = parent_object->position_x+offset_0;
                     position_y = parent_object->position_y+offset_1;
                     velocity_x = 0.0f;
                     velocity_y = 0.0f;
@@ -4434,8 +4434,8 @@ void SuikaObject::update_action()
                     break;
                 case 4:
                     spawn_params[SpawnParamSpeed] *= static_cast<double>(0.85f);
-                    work_float_0 *= static_cast<double>(0.995f);
-                    rotation_z = work_float_0+rotation_z;
+                    spin_0 *= static_cast<double>(0.995f);
+                    rotation_z = spin_0+rotation_z;
                     scale_x += static_cast<double>(0.01f);
                     scale_y = scale_x;
                     if (color_alpha <= 10) {
@@ -4449,8 +4449,8 @@ void SuikaObject::update_action()
                     break;
                 case 5:
                     spawn_params[SpawnParamSpeed] *= static_cast<double>(0.85f);
-                    work_float_0 *= static_cast<double>(0.995f);
-                    rotation_z = work_float_0+rotation_z;
+                    spin_0 *= static_cast<double>(0.995f);
+                    rotation_z = spin_0+rotation_z;
                     scale_x += static_cast<double>(0.01f);
                     scale_y = scale_x;
                     if (color_alpha <= 10) {
@@ -4507,7 +4507,7 @@ void SuikaObject::update_action()
                             if (sequence_time%4 == 0) {
                                 float packet[3];
                                 for (float index = 0.0f;index < 3.0f;index += 1.0) {
-                                    packet[0] = static_cast<float>(index*120.0+work_float_0);
+                                    packet[0] = static_cast<float>(index*120.0+spin_0);
                                     packet[1] = 30.0f;
                                     packet[2] = 17.0f;
                                     spawn_parented_related_object(
@@ -4525,14 +4525,14 @@ void SuikaObject::update_action()
                                         static_cast<unsigned char>(facing), 1,
                                         packet, 3);
                                 }
-                                work_float_0 += 3.0;
+                                spin_0 += 3.0;
                             }
                             break;
                         case DifficultyNormal:
                             if (sequence_time%4 == 0) {
                                 float packet[3];
                                 for (float index = 0.0f;index < 4.0f;index += 1.0) {
-                                    packet[0] = static_cast<float>(index*90.0+work_float_0);
+                                    packet[0] = static_cast<float>(index*90.0+spin_0);
                                     packet[1] = 30.0f;
                                     packet[2] = 17.0f;
                                     spawn_parented_related_object(
@@ -4550,7 +4550,7 @@ void SuikaObject::update_action()
                                         static_cast<unsigned char>(facing), 1,
                                         packet, 3);
                                 }
-                                work_float_0 += 3.0;
+                                spin_0 += 3.0;
                             }
                             break;
                         }
@@ -4600,7 +4600,7 @@ void SuikaObject::update_action()
                         if (sequence_time%4 == 0) {
                             float packet[3];
                             for (float index = 0.0f;index < 5.0f;index += 1.0) {
-                                packet[0] = static_cast<float>(index*72.0+work_float_0);
+                                packet[0] = static_cast<float>(index*72.0+spin_0);
                                 packet[1] = 30.0f;
                                 packet[2] = 17.0f;
                                 spawn_parented_related_object(
@@ -4617,7 +4617,7 @@ void SuikaObject::update_action()
                                     static_cast<unsigned char>(facing), 1,
                                     packet, 3);
                             }
-                            work_float_0 += 3.0;
+                            spin_0 += 3.0;
                         }
                         if (sequence_time%8 == 0) {
                             float packet[3] = {
@@ -4665,7 +4665,7 @@ void SuikaObject::update_action()
                         if (sequence_time%4 == 0) {
                             float packet[3];
                             for (float index = 0.0f;index < 6.0f;index += 1.0) {
-                                packet[0] = static_cast<float>(index*60.0+work_float_0);
+                                packet[0] = static_cast<float>(index*60.0+spin_0);
                                 packet[1] = 30.0f;
                                 packet[2] = 17.0f;
                                 spawn_parented_related_object(
@@ -4682,7 +4682,7 @@ void SuikaObject::update_action()
                                     static_cast<unsigned char>(facing), 1,
                                     packet, 3);
                             }
-                            work_float_0 += 3.0;
+                            spin_0 += 3.0;
                         }
                         if (sequence_time%8 == 0) {
                             float packet[3] = {
@@ -4742,9 +4742,9 @@ void SuikaObject::update_action()
                             return;
                         }
                         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                        work_float_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+work_float_0);
+                        offset_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+offset_0);
                         offset_1 += velocity_y;
-                        position_x = parent_object->position_x+work_float_0;
+                        position_x = parent_object->position_x+offset_0;
                         position_y = parent_object->position_y+offset_1;
                         velocity_x = 0.0f;
                         velocity_y = 0.0f;
@@ -4798,9 +4798,9 @@ void SuikaObject::update_action()
                     if (owner_character->attack_state.health <= 0) state_0 = 1;
                     if (state_0 == 0) {
                         if (velocity_y > 0.0f) velocity_y = 0.0f;
-                        scale_x = static_cast<float>(work_float_0+static_cast<double>(0.005f)+scale_x);
+                        scale_x = static_cast<float>(growth_0+static_cast<double>(0.005f)+scale_x);
                         scale_y = scale_x;
-                        work_float_0 *= static_cast<double>(0.85f);
+                        growth_0 *= static_cast<double>(0.85f);
                         publish_bounds_descriptor(static_cast<int>(-130.0 * scale_x),
                                                   static_cast<int>(130.0 * scale_y),
                                                   static_cast<int>(scale_x * 130.0),
@@ -4839,9 +4839,9 @@ void SuikaObject::update_action()
                     break;
                 case 16:
                     if (state_0 == 0) {
-                        scale_x += work_float_0;
+                        scale_x += growth_0;
                         scale_y = scale_x;
-                        work_float_0 *= static_cast<double>(0.9f);
+                        growth_0 *= static_cast<double>(0.9f);
                         if (color_alpha >= 245) color_alpha += 10;
                         else {
                             color_alpha = 255;

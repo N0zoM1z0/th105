@@ -923,13 +923,13 @@ void TenshiObject::update_action()
                 else color_alpha = 255;
                 if (owner_character->sequence_index <= 1) {
                     position_x = owner_character->position_x;
-                    { double t = work_float_0; work_float_0 = static_cast<float>(t + spin_1); }
+                    { double t = height_0; height_0 = static_cast<float>(t + spin_1); }
                     spin_1 *= AS_DOUBLE(0.85f);
                     if (spin_1 < 2.0f) spin_1 = 2;
-                    position_y = (work_float_0+100.0)*spawn_params[SpawnParamSpeed]+(owner_character->position_y+100.0);
+                    position_y = (height_0+100.0)*spawn_params[SpawnParamSpeed]+(owner_character->position_y+100.0);
                 }
                 if (owner_character->sequence_index == 2) {
-                    work_float_0 = owner_character->position_x;
+                    anchor_x_0 = owner_character->position_x;
                     float delta = position_y-(owner_character->position_y+100.0);
                     spin_1 = static_cast<float>(fabs(delta));
                     color_alpha = 255;
@@ -2135,14 +2135,14 @@ void TenshiObject::update_action()
             }
             break;
         case 9:
-            if (pillar_0 != 2 && owner_character->attack_state.health <= 0) pillar_0 = 2;
-            if (pillar_0 == 0) {
+            if (state_0 != 2 && owner_character->attack_state.health <= 0) state_0 = 2;
+            if (state_0 == 0) {
                 velocity_x *= AS_DOUBLE(0.99f);
                 aux_sprite->position_x = position_x;
                 if (velocity_y+position_y <= stage_surface_height_at_x(this)) {
                     owner_character->dispatch_character_wave_handle(2);
                     position_y = stage_surface_height_at_x(this);
-                    pillar_0 = 2;
+                    state_0 = 2;
                     velocity_y = velocity_x = 0;
                     PACKET(story_earth_calming_stone_params, owner_character->next_rain_pillar_slot, RANDOM_FLOAT(70)+10.0, 1);
                     SPAWN(TenshiStoryObjectEarthCalmingStone, 1, story_earth_calming_stone_params);
@@ -2153,7 +2153,7 @@ void TenshiObject::update_action()
                     return;
                 }
             }
-            if (pillar_0 == 2) {
+            if (state_0 == 2) {
                 velocity_x *= AS_DOUBLE(0.98f);
                 velocity_y *= AS_DOUBLE(0.98f);
                 SCALE(scale_x*AS_DOUBLE(0.99f));
@@ -2161,7 +2161,7 @@ void TenshiObject::update_action()
             }
             break;
         case 10:
-            if (pillar_0 == 0) {
+            if (state_0 == 0) {
                 if (parent_object != 0) {
                     position_x = parent_object->position_x;
                     position_y = stage_surface_height_at_x(this);
@@ -2170,8 +2170,8 @@ void TenshiObject::update_action()
                     } else {
                         color_alpha = static_cast<unsigned char>(static_cast<int>(255.0-parent_object->position_y));
                         SCALE(((255.0-parent_object->position_y)*0.5)/255.0+1.0);
-                        if (parent_object->work_short_0 == 2) {
-                            pillar_0 = 1;
+                        if (parent_object->state_0 == 2) {
+                            state_0 = 1;
                             break;
                         }
                     }

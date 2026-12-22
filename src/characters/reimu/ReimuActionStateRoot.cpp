@@ -289,7 +289,7 @@ void Reimu::update_action()
                 velocity_y = static_cast<float>(velocity_y - acceleration_y);
 
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
+                momentum_x_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
                 momentum_y_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -298,14 +298,14 @@ void Reimu::update_action()
                 dispatch_indexed_event_member(SystemSoundImpact);
                 return;
             }
-            if (work_short_0 > 0)
-                --work_short_0;
+            if (recoil_0 > 0)
+                --recoil_0;
             if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
                 velocity_x = static_cast<float>(velocity_x + 1.0);
                 if (velocity_x > 0.0f)
                     velocity_x = 0.0f;
                 if (contact_was_nonprojectile)
-                    outgoing_push_x = static_cast<float>(work_short_0 * -2.0);
+                    outgoing_push_x = static_cast<float>(recoil_0 * -2.0);
             }
             advance_frame_and_dispatch();
             return;
@@ -461,7 +461,7 @@ void Reimu::update_action()
 
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 dispatch_indexed_event_member(SystemSoundImpact);
-                work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
+                momentum_x_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
                 momentum_y_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -517,7 +517,7 @@ void Reimu::update_action()
 
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 dispatch_indexed_event_member(SystemSoundImpact);
-                work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
+                momentum_x_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
                 momentum_y_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -624,7 +624,7 @@ void Reimu::update_action()
         if (velocity_y > 0.0f)
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
+            momentum_x_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
             momentum_y_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
@@ -633,14 +633,14 @@ void Reimu::update_action()
             dispatch_indexed_event_member(SystemSoundImpact);
             return;
         }
-        if (work_short_0 > 0)
-            --work_short_0;
+        if (recoil_0 > 0)
+            --recoil_0;
         if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
             velocity_x = static_cast<float>(velocity_x + 1.0);
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
             if (contact_was_nonprojectile)
-                outgoing_push_x = static_cast<float>(work_short_0 * -2.0);
+                outgoing_push_x = static_cast<float>(recoil_0 * -2.0);
         }
         advance_frame_and_dispatch();
         return;

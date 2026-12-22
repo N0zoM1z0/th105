@@ -254,7 +254,7 @@ void YuyukoObject::finalize_action() {
         if (sequence_index == 0)
             MOVE();
         if (sequence_index == 1) {
-            counter_0 = 255;
+            alpha_0 = 255;
             attack_state.remaining_hits = 1;
             MOVE();
         }
@@ -373,8 +373,8 @@ void YuyukoObject::finalize_action() {
         }
         if (sequence_index == 3) {
             ROUND_SCALE(100, 0.01f, 1.0);
-            work_short_0 = selector_random_roll(180) + 60;
-            work_float_0 = random_float(360);
+            duration_0 = selector_random_roll(180) + 60;
+            angle_0 = random_float(360);
             float const product = random_float(20) * static_cast<double>(0.1f);
             velocity_1 = product + 1.0;
             if (static_cast<unsigned>(selector_random_roll(100)) < 50)

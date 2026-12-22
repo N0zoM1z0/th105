@@ -23,9 +23,9 @@ void CharacterObjectEx<FighterType, ObjectType>::start_common_particle()
         speed_1 = scaled_random + 2.0f;
 
         th105::Character *const owner = owner_character;
-        work_short_0 = static_cast<short>(
+        relative_x_0 = static_cast<short>(
             static_cast<int>(position_x - owner->position_x));
-        work_short_1 = static_cast<short>(
+        relative_y_1 = static_cast<short>(
             static_cast<int>(position_y - owner->position_y));
     }
 

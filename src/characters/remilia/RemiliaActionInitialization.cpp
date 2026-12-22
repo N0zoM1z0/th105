@@ -314,7 +314,7 @@ void Remilia::finalize_action()
         return;
 
     case RemiliaSpellRedNightlessCastle:
-        work_float_0 = 240.0f;
+        offset_0 = 240.0f;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
@@ -336,7 +336,7 @@ void Remilia::finalize_action()
 
     case RemiliaSpellScarletDevil:
         attack_state.collision_result = th105::CollisionHitConfirm;
-        work_float_0 = 320.0f;
+        offset_0 = 320.0f;
         zero_velocity_acceleration();
         return;
 

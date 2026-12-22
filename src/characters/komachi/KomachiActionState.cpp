@@ -2302,7 +2302,7 @@ case KomachiSpellWanderingFuyuurei:
             aim(-10.0f, 10.0f);
             dispatch_character_wave_handle(14);
             if (count_2 < 5) {
-                float p[3] = {static_cast<float>(work_float_2 -
+                float p[3] = {static_cast<float>(aim_2 -
                                                  static_cast<double>(count_2) * 18.0 + 25.0),
                               7.0f, 0.0f};
                 spawn_offset(KomachiObjectWanderingFuyuurei, 90, 180.0, p, 3);

@@ -870,8 +870,8 @@ case AliceObjectNingyouKisou: {
                 -atan2_degrees(static_cast<float>(owner_character->position_y + 100.0 - position_y),
                                owner_character->position_x - position_x);
             spawn_params[SpawnParamSpeed] += 0.5;
-            if (work_float_0 > 20.0f)
-                work_float_0 = 20.0f;
+            if (dx_squared_0 > 20.0f)
+                dx_squared_0 = 20.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             ::Alice *owner = owner_character;
             position_x = velocity_x + position_x;
@@ -2880,7 +2880,7 @@ case AliceObjectArtfulSacrifice: {
 case AliceObjectLittleLegion: {
 
     if(sequence_index<=1) {
-        work_float_0 = facing * speed_2 + work_float_0;
+        offset_0 = facing * speed_2 + offset_0;
         speed_2 -= 1.0;
         if (speed_2 < 1.0f)
             speed_2 = 1.0f;
@@ -2892,7 +2892,7 @@ case AliceObjectLittleLegion: {
         double orbitX = lookup_orientation_cosine_quantized_abs(
             static_cast<float>(spawn_params[3] + static_cast<double>(degrees_3)));
         double elevationX = lookup_orientation_sine_quantized_abs(static_cast<float>(degrees_4));
-        position_x = static_cast<float>(elevationX * radius_3 * orbitX + work_float_0);
+        position_x = static_cast<float>(elevationX * radius_3 * orbitX + offset_0);
         double orbitY = lookup_orientation_sine_quantized_abs(
             static_cast<float>(spawn_params[3] + static_cast<double>(degrees_3)));
         position_y = static_cast<float>(
@@ -3237,7 +3237,7 @@ case AliceObjectDollsWar: {
 
     if(sequence_index<=1) {
         if(spawn_params[3]<=359.0f) {
-            work_float_0 = facing * speed_2 + work_float_0;
+            offset_0 = facing * speed_2 + offset_0;
             speed_2 -= 2.0;
             if (speed_2 < 2.0f)
                 speed_2 = 2.0f;
@@ -3249,7 +3249,7 @@ case AliceObjectDollsWar: {
                 static_cast<float>(spawn_params[3] + static_cast<double>(degrees_3)));
             double elevationX =
                 lookup_orientation_sine_quantized_abs(static_cast<float>(degrees_4));
-            position_x = static_cast<float>(elevationX * 100.0 * orbitX + work_float_0);
+            position_x = static_cast<float>(elevationX * 100.0 * orbitX + offset_0);
             position_y = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(
                     static_cast<float>(spawn_params[3] + static_cast<double>(degrees_3))) *
@@ -3258,7 +3258,7 @@ case AliceObjectDollsWar: {
                 saved_y_1);
         }
         else {
-            work_float_0 = facing * speed_2 + work_float_0;
+            offset_0 = facing * speed_2 + offset_0;
             speed_2 -= 2.0;
             if (speed_2 < 2.0f)
                 speed_2 = 2.0f;
@@ -3270,7 +3270,7 @@ case AliceObjectDollsWar: {
                 static_cast<float>(spawn_params[3] + static_cast<double>(degrees_3)));
             double elevationX =
                 lookup_orientation_sine_quantized_abs(static_cast<float>(degrees_4));
-            position_x = static_cast<float>(elevationX * 200.0 * orbitX + work_float_0);
+            position_x = static_cast<float>(elevationX * 200.0 * orbitX + offset_0);
             position_y = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(
                     static_cast<float>(spawn_params[3] + static_cast<double>(degrees_3))) *
@@ -4807,8 +4807,8 @@ case AliceStoryObjectSoldierOfCross: {
                 -atan2_degrees(static_cast<float>(owner_character->position_y + 100.0 - position_y),
                                owner_character->position_x - position_x);
             spawn_params[SpawnParamSpeed] += 0.25;
-            if (work_float_0 > 6.0f)
-                work_float_0 = 6.0f;
+            if (dx_squared_0 > 6.0f)
+                dx_squared_0 = 6.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             position_x = velocity_x + position_x;
             position_y = velocity_y + position_y;

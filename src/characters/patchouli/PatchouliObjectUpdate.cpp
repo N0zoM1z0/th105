@@ -1475,7 +1475,7 @@ void PatchouliObject::update_action()
                         state_0 = 2;
                     if (state_0 <= 1) {
                         position_x = owner_character->position_x+offset_0;
-                        position_y = owner_character->position_y+work_float_1;
+                        position_y = owner_character->position_y+distance_1;
                     }
                     if (state_0 == 0) {
                         if (color_alpha <= 235) color_alpha += 20;
@@ -1535,7 +1535,7 @@ void PatchouliObject::update_action()
                     } else state_0 = 2;
                     if (state_0 <= 1) {
                         position_x = owner_character->position_x+offset_0;
-                        position_y = owner_character->position_y+work_float_1;
+                        position_y = owner_character->position_y+distance_1;
                     }
                     if (state_0 == 0) {
                         if (color_alpha <= 235) color_alpha += 20;
@@ -1625,8 +1625,8 @@ void PatchouliObject::update_action()
             case 5:
                 if (frame_index == 0) rotation_z += 35.0;
                 else {
-                    set_velocity_polar(angle_2, work_float_1);
-                    work_float_1 += 2.0;
+                    set_velocity_polar(angle_2, distance_1);
+                    distance_1 += 2.0;
                     float packet[3] = {
                         angle_2, 0.0f, 4.0f
                     }
@@ -1650,7 +1650,7 @@ void PatchouliObject::update_action()
                 float dx = static_cast<float>((attack_state.opponent->position_x-static_cast<double>(position_x))*facing);
                 angle_2 = -atan2_degrees(static_cast<float>(attack_state.opponent->position_y+100.0-position_y), dx);
                 rotation_z = angle_2;
-                work_float_1 = 20.0f;
+                distance_1 = 20.0f;
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
             }
@@ -2106,9 +2106,9 @@ void PatchouliObject::update_action()
                         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                         spawn_params[SpawnParamSpeed] -= 3.0;
                         if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
-                        work_float_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+work_float_0);
+                        offset_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+offset_0);
                         offset_1 = velocity_y+offset_1;
-                        position_x = owner_character->position_x+work_float_0;
+                        position_x = owner_character->position_x+offset_0;
                         position_y = owner_character->position_y+offset_1;
                         break;
                     }
@@ -2167,9 +2167,9 @@ void PatchouliObject::update_action()
                         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                         spawn_params[SpawnParamSpeed] -= 3.0;
                         if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
-                        work_float_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+work_float_0);
+                        offset_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+offset_0);
                         offset_1 = velocity_y+offset_1;
-                        position_x = owner_character->position_x+work_float_0;
+                        position_x = owner_character->position_x+offset_0;
                         position_y = owner_character->position_y+offset_1;
                         if (owner_character->attack_state.hit_stop > 0) return;
                         break;
@@ -2240,17 +2240,17 @@ void PatchouliObject::update_action()
                             }
                         }
                         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                        work_float_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+work_float_0);
+                        offset_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+offset_0);
                         offset_1 = velocity_y+offset_1;
                         spawn_params[SpawnParamSpeed] *= static_cast<double>(0.6f);
-                        position_relative_to_owner_offsets(static_cast<int>(work_float_0)+34, static_cast<int>(offset_1)+122);
+                        position_relative_to_owner_offsets(static_cast<int>(offset_0)+34, static_cast<int>(offset_1)+122);
                         break;
                     }
                 case 13:
                     velocity_x = 0.0f;
                     velocity_y = 0.0f;
-                    if (work_float_0 < 0.5f) work_float_0 = 0.5f;
-                    rotation_z = work_float_0+rotation_z;
+                    if (offset_0 < 0.5f) offset_0 = 0.5f;
+                    rotation_z = offset_0+rotation_z;
                     scale_x += static_cast<double>(0.03f);
                     scale_y = scale_x;
                     if (color_alpha > 10) {
@@ -3467,12 +3467,12 @@ void PatchouliObject::update_action()
                             scale_x =
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(
                                                        static_cast<float>(sequence_time * 12.0)) *
-                                                       work_float_0 +
+                                                       amplitude_0 +
                                                    1.0);
                             scale_y = static_cast<float>(
                                 lookup_orientation_sine_quantized_abs(
                                     static_cast<float>(sequence_time * 12.0 + 90.0)) *
-                                    work_float_0 +
+                                    amplitude_0 +
                                 1.0);
                             scale_x =
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(
@@ -3484,13 +3484,13 @@ void PatchouliObject::update_action()
                                     static_cast<float>(sequence_time * 3.0 + 90.0)) *
                                     static_cast<double>(0.1f) +
                                 scale_y);
-                            if (work_float_0 > 0.0f) {
-                                work_float_0 -= static_cast<double>(0.025f);
-                                if (work_float_0 < 0.0f) work_float_0 = 0.0f;
+                            if (amplitude_0 > 0.0f) {
+                                amplitude_0 -= static_cast<double>(0.025f);
+                                if (amplitude_0 < 0.0f) work_float_0 = 0.0f;
                             }
                             if (health_1 != attack_state.health) {
                                 health_1 = attack_state.health;
-                                work_float_0 = 0.3f;
+                                amplitude_0 = 0.3f;
                             }
                             if (static_cast<double>(attack_state.health) < -3000.0) {
                                 owner_character->dispatch_character_wave_handle(13);
@@ -3729,7 +3729,7 @@ void PatchouliObject::update_action()
                 position_x =
                     static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
                                            spawn_params[SpawnParamSpeed] * static_cast<double>(facing) +
-                                       work_float_0);
+                                       saved_x_0);
                 position_y =
                     static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
                                            (spawn_params[SpawnParamSpeed] * static_cast<double>(0.15f)) +
@@ -3796,9 +3796,9 @@ void PatchouliObject::update_action()
                     position_x = parent_object->position_x;
                     position_y = parent_object->position_y;
                 }
-                scale_x = static_cast<float>(2.0-work_float_0);
+                scale_x = static_cast<float>(2.0-ease_0);
                 scale_y = scale_x;
-                work_float_0 *= static_cast<double>(0.98f);
+                ease_0 *= static_cast<double>(0.98f);
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
                 } else {
@@ -3848,9 +3848,9 @@ void PatchouliObject::update_action()
                 break;
             case 8:
             case 9:
-                scale_x = static_cast<float>(2.5-work_float_0*1.5);
+                scale_x = static_cast<float>(2.5-ease_0*1.5);
                 scale_y = scale_x;
-                work_float_0 *= static_cast<double>(0.94f);
+                ease_0 *= static_cast<double>(0.94f);
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
                 } else {
@@ -4197,12 +4197,12 @@ void PatchouliObject::update_action()
                     if (frame_index == 1) {
                         scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(
                                                          static_cast<float>(sequence_time * 12.0)) *
-                                                         work_float_0 +
+                                                         amplitude_0 +
                                                      1.0);
                         scale_y = static_cast<float>(
                             lookup_orientation_sine_quantized_abs(
                                 static_cast<float>(sequence_time * 12.0 + 90.0)) *
-                                work_float_0 +
+                                amplitude_0 +
                             1.0);
                         scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(
                                                          static_cast<float>(sequence_time * 3.0)) *
@@ -4213,13 +4213,13 @@ void PatchouliObject::update_action()
                                                    static_cast<float>(sequence_time * 3.0 + 90.0)) *
                                                    static_cast<double>(0.1f) +
                                                scale_y);
-                        if (work_float_0 > 0.0f) {
-                            work_float_0 -= static_cast<double>(0.025f);
-                            if (work_float_0 < 0.0f) work_float_0 = 0.0f;
+                        if (amplitude_0 > 0.0f) {
+                            amplitude_0 -= static_cast<double>(0.025f);
+                            if (amplitude_0 < 0.0f) work_float_0 = 0.0f;
                         }
                         if (health_1 != attack_state.health) {
                             health_1 = attack_state.health;
-                            work_float_0 = 0.3f;
+                            amplitude_0 = 0.3f;
                         }
                         int count;
                         float threshold;

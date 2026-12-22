@@ -76,17 +76,17 @@ void CharacterEx::update_common_action_state()
       case FighterAlternateStandingHitFirst + 3:
       case FighterCrouchingHitFirst + 3:
         resolve_stage_surface_landing_transition();
-        if (velocity_x < 0.0 && work_short_1 == 0) {
+        if (velocity_x < 0.0 && flag_1 == 0) {
           if ((velocity_x = (velocity_x + 1.5)) > 0.0)
             velocity_x = 0.0f;
         }
-        if (velocity_x > 0.0 && work_short_1 == 1) {
+        if (velocity_x > 0.0 && flag_1 == 1) {
           if ((velocity_x = (velocity_x - 0.75)) < 0.0)
             velocity_x = 0.0f;
         }
         if (classify_fighter_x_boundary() && velocity_x < -8.0f) {
           velocity_x = -velocity_x;
-          work_short_1 = 1;
+          flag_1 = 1;
           publish_battle_layout_scalar(2.0f);
           dispatch_indexed_event_member(SystemSoundImpact);
         }
@@ -183,7 +183,7 @@ void CharacterEx::update_common_action_state()
         break;
 
       case FighterAirHit: {
-        const short direction = work_short_0;
+        const short direction = side_0;
         if (direction > 0) {
           if (velocity_x > 2.0f)
             velocity_x = (velocity_x - 0.5);
@@ -224,8 +224,8 @@ void CharacterEx::update_common_action_state()
         if (velocity_y > 0.0)
           velocity_y = velocity_y - acceleration_y;
         if ((unsigned char)has_crossed_stage_surface_while_descending()) {
-          work_short_0 = 100 * (int)velocity_x;
-          work_short_1 = 100 * (int)velocity_y;
+          momentum_x_0 = 100 * (int)velocity_x;
+          momentum_y_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0;
           set_action(FighterGroundImpact);
@@ -233,13 +233,13 @@ void CharacterEx::update_common_action_state()
           dispatch_indexed_event_member(SystemSoundImpact);
           break;
         }
-        if (work_short_0 > 0)
-          --work_short_0;
+        if (recoil_0 > 0)
+          --recoil_0;
         if (classify_fighter_x_boundary() && velocity_x < 0.0) {
           if ((velocity_x = (velocity_x + 1.0)) > 0.0f)
             velocity_x = 0.0f;
           if (contact_was_nonprojectile)
-            outgoing_push_x = (work_short_0 * -2.0);
+            outgoing_push_x = (recoil_0 * -2.0);
         }
         advance_frame_and_dispatch();
         return;
@@ -251,8 +251,8 @@ void CharacterEx::update_common_action_state()
         }
         velocity_y -= acceleration_y;
         if ((unsigned char)has_crossed_stage_surface_while_descending()) {
-          work_short_0 = 100 * (int)velocity_x;
-          work_short_1 = 100 * (int)velocity_y;
+          momentum_x_0 = 100 * (int)velocity_x;
+          momentum_y_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0;
           set_action(FighterGroundImpact);
@@ -271,8 +271,8 @@ void CharacterEx::update_common_action_state()
 
       case FighterAirHitBlownBack:
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-          work_short_0 = 100 * (int)velocity_x;
-          work_short_1 = 100 * (int)velocity_y;
+          momentum_x_0 = 100 * (int)velocity_x;
+          momentum_y_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0;
           set_action(FighterGroundImpact);
@@ -294,7 +294,7 @@ void CharacterEx::update_common_action_state()
           if ((velocity_x = (velocity_x + 2.5)) > 0.0f)
             velocity_x = 0.0f;
           if (contact_was_nonprojectile)
-            outgoing_push_x = (work_short_0 * -2.0);
+            outgoing_push_x = (recoil_0 * -2.0);
         }
         return;
 
@@ -313,8 +313,8 @@ void CharacterEx::update_common_action_state()
         }
         velocity_y -= acceleration_y;
         if ((unsigned char)has_crossed_stage_surface_while_descending()) {
-          work_short_0 = 100 * (int)velocity_x;
-          work_short_1 = 100 * (int)velocity_y;
+          momentum_x_0 = 100 * (int)velocity_x;
+          momentum_y_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0;
           set_action(FighterGroundImpact);
@@ -327,8 +327,8 @@ void CharacterEx::update_common_action_state()
 
       case FighterAirHitBlownBackWallBounce:
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-          work_short_0 = 100 * (int)velocity_x;
-          work_short_1 = 100 * (int)velocity_y;
+          momentum_x_0 = 100 * (int)velocity_x;
+          momentum_y_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0;
           set_action(FighterGroundImpact);
@@ -369,8 +369,8 @@ finish_common_action:
         velocity_y -= acceleration_y;
         if ((unsigned char)has_crossed_stage_surface_while_descending()) {
           dispatch_indexed_event_member(SystemSoundImpact);
-          work_short_0 = 100 * (int)velocity_x;
-          work_short_1 = 100 * (int)velocity_y;
+          momentum_x_0 = 100 * (int)velocity_x;
+          momentum_y_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0;
           set_action(FighterGroundImpact);
@@ -393,8 +393,8 @@ finish_common_action:
         velocity_y -= acceleration_y;
         if ((unsigned char)has_crossed_stage_surface_while_descending()) {
           dispatch_indexed_event_member(SystemSoundImpact);
-          work_short_0 = 100 * (int)velocity_x;
-          work_short_1 = 100 * (int)velocity_y;
+          momentum_x_0 = 100 * (int)velocity_x;
+          momentum_y_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0;
           set_action(FighterGroundImpact);
@@ -410,8 +410,8 @@ finish_common_action:
         velocity_y -= acceleration_y;
         if ((unsigned char)has_crossed_stage_surface_while_descending()) {
           dispatch_indexed_event_member(SystemSoundImpact);
-          work_short_0 = 100 * (int)velocity_x;
-          work_short_1 = 100 * (int)velocity_y;
+          momentum_x_0 = 100 * (int)velocity_x;
+          momentum_y_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0;
           set_action(FighterGroundImpact);
@@ -429,8 +429,8 @@ finish_common_action:
 
       case FighterAirHitBlownBackGroundBounce:
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-          work_short_0 = 100 * (int)velocity_x;
-          work_short_1 = 100 * (int)velocity_y;
+          momentum_x_0 = 100 * (int)velocity_x;
+          momentum_y_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0;
           set_action(FighterGroundBounce);
@@ -452,7 +452,7 @@ finish_common_action:
           if ((velocity_x = (velocity_x + 2.5)) > 0.0f)
             velocity_x = 0.0f;
           if (contact_was_nonprojectile)
-            outgoing_push_x = (work_short_0 * -2.0);
+            outgoing_push_x = (recoil_0 * -2.0);
         }
         return;
       case FighterGroundBounce:
@@ -461,8 +461,8 @@ finish_common_action:
               velocity_y = velocity_y - acceleration_y,
               (unsigned char)has_crossed_stage_surface_while_descending()) )
         {
-          work_short_0 = 100 * (int)velocity_x;
-          work_short_1 = 100 * (int)velocity_y;
+          momentum_x_0 = 100 * (int)velocity_x;
+          momentum_y_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();position_y = 0.0;
           set_action(FighterGroundImpact);
           rotation_z = 0.0;
@@ -475,8 +475,8 @@ finish_common_action:
           advance_frame_and_dispatch();
           if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )
           {
-            velocity_x = work_short_0 * 0.0025f;
-            velocity_y = 0.0025f * -work_short_1;
+            velocity_x = momentum_x_0 * 0.0025f;
+            velocity_y = 0.0025f * -momentum_y_1;
             acceleration_y = 0.25;
             center_x = (float)default_center_x;
             center_y = (float)default_center_y;
@@ -494,7 +494,7 @@ finish_common_action:
             || static_cast<unsigned>(input_c) > 0
             || static_cast<unsigned>(input_d) > 0) )
         {
-          work_short_0 = 1;
+          recovery_0 = 1;
         }
         if ( (input_horizontal * facing) < 0
           && (static_cast<unsigned>(input_a) > 0
@@ -502,7 +502,7 @@ finish_common_action:
             || static_cast<unsigned>(input_c) > 0
             || static_cast<unsigned>(input_d) > 0) )
         {
-          work_short_0 = 2;
+          recovery_0 = 2;
         }
         if ( (sequence_index == 1 || sequence_index == 2)
           && (velocity_y = velocity_y - acceleration_y, (unsigned char)has_crossed_stage_surface_while_descending()) )
@@ -521,8 +521,8 @@ finish_common_action:
           }
           if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )
           {
-            velocity_x = work_short_0 * 0.005f;
-            velocity_y = 0.005f * -work_short_1;
+            velocity_x = momentum_x_0 * 0.005f;
+            velocity_y = 0.005f * -momentum_y_1;
             acceleration_y = 2.0;
           }
         }
@@ -535,7 +535,7 @@ finish_common_action:
             || static_cast<unsigned>(input_c) > 0
             || static_cast<unsigned>(input_d) > 0) )
         {
-          work_short_0 = 1;
+          recovery_0 = 1;
         }
         if ( (input_horizontal * facing) < 0
           && (static_cast<unsigned>(input_a) > 0
@@ -543,14 +543,14 @@ finish_common_action:
             || static_cast<unsigned>(input_c) > 0
             || static_cast<unsigned>(input_d) > 0) )
         {
-          work_short_0 = 2;
+          recovery_0 = 2;
         }
         if (advance_frame_and_dispatch())
         {
           set_action(FighterGetUp);
-          if ( work_short_0 == 1 )
+          if ( recovery_0 == 1 )
             set_action(FighterGetUpForward);
-          if ( work_short_0 == 2 )
+          if ( recovery_0 == 2 )
             set_action(FighterGetUpBack);
         }
         return;
@@ -628,8 +628,8 @@ finish_common_action:
         }
         velocity_y = velocity_y - acceleration_y;
         if ((unsigned char)has_crossed_stage_surface_while_descending()) {
-          work_short_0 = 100 * (int)velocity_x;
-          work_short_1 = 100 * (int)velocity_y;
+          momentum_x_0 = 100 * (int)velocity_x;
+          momentum_y_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0f;
           set_action(FighterGroundImpact);
@@ -645,8 +645,8 @@ finish_common_action:
         }
         velocity_y = velocity_y - acceleration_y;
         if ((unsigned char)has_crossed_stage_surface_while_descending()) {
-          work_short_0 = 100 * (int)velocity_x;
-          work_short_1 = 100 * (int)velocity_y;
+          momentum_x_0 = 100 * (int)velocity_x;
+          momentum_y_1 = 100 * (int)velocity_y;
           zero_velocity_acceleration();
           position_y = 0.0f;
           set_action(FighterGroundImpact);
@@ -768,15 +768,15 @@ finish_common_action:
           zero_velocity_acceleration();
           return;
         }
-        if ( work_short_0 > 0 )
-          work_short_0 = work_short_0 - 1;
+        if ( recoil_0 > 0 )
+          recoil_0 = recoil_0 - 1;
         if ( classify_fighter_x_boundary() && velocity_x < 0.0 )
         {
           velocity_x = velocity_x + 1.0;
           if ( velocity_x > 0.0 )
             velocity_x = 0.0;
           if ( contact_was_nonprojectile )
-            outgoing_push_x = work_short_0 * -2.0;
+            outgoing_push_x = recoil_0 * -2.0;
         }
         if (advance_frame_and_dispatch())
           set_action(FighterFall);
@@ -886,15 +886,15 @@ finish_common_action:
           zero_velocity_acceleration();
           return;
         }
-        if ( work_short_0 > 0 )
-          work_short_0 = work_short_0 - 1;
+        if ( recoil_0 > 0 )
+          recoil_0 = recoil_0 - 1;
         if ( classify_fighter_x_boundary() && velocity_x < 0.0 )
         {
           velocity_x = velocity_x + 1.0;
           if ( velocity_x > 0.0 )
             velocity_x = 0.0;
           if ( contact_was_nonprojectile )
-            outgoing_push_x = work_short_0 * -2.0;
+            outgoing_push_x = recoil_0 * -2.0;
         }
         if (advance_frame_and_dispatch())
           set_action(FighterFall);
@@ -1119,7 +1119,7 @@ advance_spirit_repair:
             velocity_y = 0.0;
             position_y = 1580.0;
           }
-          if ( work_short_0 == 1 )
+          if ( flag_0 == 1 )
           {facing = 1;
             next_sequence_block();
           }
@@ -1164,8 +1164,8 @@ advance_spirit_repair:
         else if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )
         {
           carry_dash_momentum = 0;
-          work_float_0 = (800.0 - position_x);
-          velocity_x = work_float_0 / 90.0 * facing;
+          distance_0 = (800.0 - position_x);
+          velocity_x = distance_0 / 90.0 * facing;
           velocity_y = 11.5;
           acceleration_y = 0.25555557;
         }
@@ -1188,8 +1188,8 @@ advance_spirit_repair:
         else if ( !sequence_time && !frame_timer && !frame_index && sequence_index == 1 )
         {
           carry_dash_momentum = 0;
-          work_float_0 = (480.0 - position_x);
-          velocity_x = work_float_0 / 90.0 * facing;
+          distance_0 = (480.0 - position_x);
+          velocity_x = distance_0 / 90.0 * facing;
           velocity_y = 11.5;
           acceleration_y = 0.25555557;
         }

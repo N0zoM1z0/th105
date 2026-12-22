@@ -1711,7 +1711,7 @@ void Udonge::update_action() {
             p[1] = 1.0f;
             p[2] = 0.0f;
             spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, p, 3);
-            cone_half_angle = 0.0f; work_float_0 = 1.2f;
+            cone_half_angle = 0.0f; growth_0 = 1.2f;
         }
         return;
     case UdongeSkillEyesightCleaning + SkillStrong:
@@ -1742,7 +1742,7 @@ void Udonge::update_action() {
             p[1] = 1.0f;
             p[2] = 0.0f;
             spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, p, 3);
-            cone_half_angle = 0.0f; work_float_0 = 1.2f;
+            cone_half_angle = 0.0f; growth_0 = 1.2f;
         }
         return;
     case UdongeSkillEyesightCleaning + SkillAirborne:
@@ -1781,7 +1781,7 @@ void Udonge::update_action() {
             p[1] = 1.0f;
             p[2] = 0.0f;
             spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, p, 3);
-            cone_half_angle = 0.0f; work_float_0 = 1.2f;
+            cone_half_angle = 0.0f; growth_0 = 1.2f;
         }
         return;
     case UdongeSkillEyesightCleaning + SkillAirborneStrong:
@@ -1820,7 +1820,7 @@ void Udonge::update_action() {
             p[1] = 1.0f;
             p[2] = 0.0f;
             spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, p, 3);
-            cone_half_angle = 0.0f; work_float_0 = 1.2f;
+            cone_half_angle = 0.0f; growth_0 = 1.2f;
         }
         return;
     case UdongeSkillEyesightCleaning + 4:
@@ -2336,7 +2336,7 @@ void Udonge::update_action() {
         else {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
+                momentum_x_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
                 momentum_y_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
                 zero_velocity_acceleration();
                 position_y = 0.0f;
@@ -2348,7 +2348,7 @@ void Udonge::update_action() {
         }
         if (sequence_index > 0 || (!sequence_index && frame_index >= 7)) publish_texture_state(0, 2);
         if (sequence_index == 1 && sequence_time >= 45) {
-            if (work_short_0 == 1) {
+            if (flag_0 == 1) {
                 self_buff_level = 0.0f;
                 publish_battle_layout_scalar(10.0f);
                 float p[3] = {0.0f, 0.0f, 6.0f};
@@ -2367,7 +2367,7 @@ void Udonge::update_action() {
         if (!sequence_time) {
             if (!frame_timer && !frame_index && sequence_index == 1) {
                 if (self_buff_level <= 2.0f) self_buff_level = static_cast<float>(self_buff_level + 1.0);
-                else work_short_0 = 1;
+                else flag_0 = 1;
                 dispatch_character_wave_handle(54);
                 float p[3] = {0.0f, 0.0f, 0.0f};
                 spawn_offset(UdongeObjectKokushiMusouPill, 0, 100.0, p, 3);
@@ -2581,10 +2581,10 @@ void Udonge::update_action() {
             flag_0 = 1; float p[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(UdongeStoryObjectBluffBarrageB, 50, 110.0, p, 3);
             p[1] = 1.0f; p[2] = 0.0f; spawn_offset(UdongeStoryObjectBluffBarrageB, 50, 110.0, p, 3); cone_half_angle = 0.0f;
             switch (g_battle_difficulty) {
-            case DifficultyLunatic: work_float_0 = 1.5f; return;
-            case DifficultyHard: work_float_0 = 1.2f; return;
-            case DifficultyNormal: work_float_0 = 0.8f; return;
-            case DifficultyEasy: work_float_0 = 0.6f; return;
+            case DifficultyLunatic: growth_0 = 1.5f; return;
+            case DifficultyHard: growth_0 = 1.2f; return;
+            case DifficultyNormal: growth_0 = 0.8f; return;
+            case DifficultyEasy: growth_0 = 0.6f; return;
             }
         }
         return;

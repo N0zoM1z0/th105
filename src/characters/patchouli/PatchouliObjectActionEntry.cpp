@@ -599,19 +599,19 @@ void PatchouliObject::finalize_action() {
     case PatchouliObjectSatelliteHimawari:
         SELECT();
         if (sequence_index == 0 || sequence_index == 1) {
-            work_float_0 = position_x;
+            saved_x_0 = position_x;
             saved_y_1 = position_y;
             speed_2 = 8;
             replace_secondary_animation(static_cast<unsigned short>(992 + (sequence_index == 1)), 20, 20, 1, 2);
         }
         if (sequence_index == 2 || sequence_index == 3)
-            work_float_0 = 1;
+            ease_0 = 1;
         if (sequence_index == 4 || sequence_index == 5)
             attack_state.remaining_hits = 1;
         if (sequence_index == 6 || sequence_index == 7)
             ROUND_SCALE(5, 0.1f, 1.0);
         if (sequence_index == 8 || sequence_index == 9)
-            work_float_0 = 1;
+            ease_0 = 1;
         if (sequence_index == 10 || sequence_index == 11)
             ROUND_SCALE(10, 0.1f, 0.5);
         return;

@@ -3817,7 +3817,7 @@ namespace th105 {
                     static_cast<float>(static_cast<double>(static_cast<float>(
                                            static_cast<unsigned>(selector_random_roll(260)))) +
                                        60.0);
-                if(position_x>work_float_4)facing=-1;
+                if(position_x>target_x_4)facing=-1;
                 else facing=1;
             }
             if(sequence_index==3){

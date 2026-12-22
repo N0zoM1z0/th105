@@ -287,7 +287,7 @@ void KomachiObject::finalize_action() {
         }
         if (sequence_index == 2 || sequence_index == 3) {
             rotation_z = random_float(360);
-            work_float_0 = 0.5f;
+            offset_0 = 0.5f;
             MOVE();
             float scale = static_cast<float>(random_float(10) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
@@ -375,14 +375,14 @@ void KomachiObject::finalize_action() {
         if (sequence_index == 6) {
             float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
-            work_short_0 = static_cast<short>(selector_random_roll(20) + 10);
+            random_0 = static_cast<short>(selector_random_roll(20) + 10);
             rotation_z = random_float(360);
             spin_1 = static_cast<float>(random_float(8) - 4.0);
         }
         if (sequence_index == 7) {
             float scale = static_cast<float>(random_float(25) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
-            work_short_0 = static_cast<short>(selector_random_roll(20) + 10);
+            random_0 = static_cast<short>(selector_random_roll(20) + 10);
             rotation_z = random_float(360);
         }
         if (sequence_index >= 10 && sequence_index <= 13) {

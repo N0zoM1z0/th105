@@ -89,7 +89,7 @@ void IkuObject::update_action()
                 velocity_y = velocity_x = 0;
                 return;
             }
-            if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0 && ++work_short_0 >= 15) {
+            if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0 && ++timer_0 >= 15) {
                 attack_state.collision_result = 0;
                 work_short_0 = 0;
             }
@@ -169,8 +169,8 @@ void IkuObject::update_action()
                 position_y = RANDOM_FLOAT(40)+parent_object->position_y-20.0;
             } else {
                 color_alpha = 0;
-                work_short_0 -= 5;
-                if (work_short_0 <= 0) {
+                opacity_0 -= 5;
+                if (opacity_0 <= 0) {
                     work_short_0 = 0;
                     {
                         retire();
@@ -178,7 +178,7 @@ void IkuObject::update_action()
                     }
                 }
                 set_secondary_animation_sampling(0, 1);
-                set_secondary_animation_alpha(static_cast<unsigned char>(work_short_0));
+                set_secondary_animation_alpha(static_cast<unsigned char>(opacity_0));
             }
             break;
         case 5:
@@ -197,7 +197,7 @@ void IkuObject::update_action()
                         retire();
                         return;
                     }
-                    if (++work_short_0 >= 4) {
+                    if (++timer_0 >= 4) {
                         work_short_0 = 0;
                         attack_state.collision_result = 0;
                     }
@@ -1337,7 +1337,7 @@ void IkuObject::update_action()
                 spawn_params[SpawnParamHeading] += 4.0;
                 count_projectile_graze(0);
                 count_recoverable_clash(2);
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamSpeed]*facing+work_float_0;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamSpeed]*facing+growth_0;
                 position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamSpeed]+saved_y_1;
                 if (sequence_time < 60 && attack_state.remaining_hits > 0) break;
                 select_sequence(2);
@@ -1369,9 +1369,9 @@ void IkuObject::update_action()
         case 4:
             {
                 double scale = scale_x;
-                SCALE(scale+work_float_0);
+                SCALE(scale+growth_0);
             }
-            work_float_0 *= AS_DOUBLE(0.9f);
+            growth_0 *= AS_DOUBLE(0.9f);
             if (sequence_time >= 15) {
                 if (color_alpha >= 10) {
                     color_alpha -= 10;

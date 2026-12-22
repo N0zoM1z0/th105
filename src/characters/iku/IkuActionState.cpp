@@ -3170,7 +3170,7 @@ void Iku::update_action()
             // would incorrectly select sequence7 for a NaN velocity.
             if (velocity_x > 0.0f) { select_sequence(7); return; }
         }
-        if (work_short_2 >= 360 && sequence_index <= 10) {
+        if (count_2 >= 360 && sequence_index <= 10) {
             set_action(FighterStoryFall);
             acceleration_y = 0.2f;
             return;
@@ -3301,7 +3301,7 @@ void Iku::update_action()
             }
             angle_0 = static_cast<float>(angle_0 + 2.0);
             position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_0)
-                * work_float_1 + 800.0);
+                * amplitude_1 + 800.0);
             if (sequence_index == 1) {
                 double sine = lookup_orientation_sine_quantized_abs(angle_0);
                 int direction = signed_facing();
@@ -3333,8 +3333,8 @@ void Iku::update_action()
                     color_blue = 255;
                 }
                 if (state_0 == 3) {
-                    float adjusted = static_cast<float>(work_float_1 - 2.0);
-                    work_float_1 = adjusted;
+                    float adjusted = static_cast<float>(amplitude_1 - 2.0);
+                    amplitude_1 = adjusted;
                     if (adjusted < 0.0f) work_float_1 = 0.0f;
                 }
             }

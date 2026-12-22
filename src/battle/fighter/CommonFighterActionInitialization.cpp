@@ -134,9 +134,9 @@ void CharacterEx::initialize_common_action_entry()
         velocity_y = attack_state.hit_velocity_y;
         acceleration_y = 0.8f;
         if (velocity_x>0)
-            work_short_0 = 1;
+            side_0 = 1;
         if (velocity_x < 0)
-            work_short_0 = -1;
+            side_0 = -1;
         rotation_z = 0;
         return;
 
@@ -144,7 +144,7 @@ void CharacterEx::initialize_common_action_entry()
         velocity_x = -attack_state.hit_velocity_x;
         velocity_y = attack_state.hit_velocity_y;
         acceleration_y = 0.5f;
-        work_short_0 = 7;
+        recoil_0 = 7;
         rotation_z = 0;
         return;
 
@@ -160,7 +160,7 @@ void CharacterEx::initialize_common_action_entry()
         velocity_x = -attack_state.hit_velocity_x;
         velocity_y = attack_state.hit_velocity_y;
         acceleration_y = 0.8f;
-        work_short_0 = 7;
+        recoil_0 = 7;
         rotation_z = 0;
         return;
 
@@ -313,7 +313,7 @@ void CharacterEx::initialize_common_action_entry()
 
     case FighterAirGuard:
         velocity_x = -6.0f;
-        work_short_0 = 7;
+        recoil_0 = 7;
         velocity_y = 14.0f;
         work_short_1 = 0;
         acceleration_y = 0.75f;
@@ -353,7 +353,7 @@ void CharacterEx::initialize_common_action_entry()
 
     case FighterAirGuardShallow:
         velocity_x = -6.0f;
-        work_short_0 = 7;
+        recoil_0 = 7;
         velocity_y = 8.0f;
         acceleration_y = 0.75f;
         return;
@@ -443,12 +443,12 @@ void CharacterEx::initialize_common_action_entry()
         work_short_0 = 0;
         work_short_1 = 0;
         if (hand_count>0) {
-            work_short_4 = hand[0].record_id;
+            card_4 = hand[0].record_id;
             attack_state.collision_result = CollisionHitConfirm;
             zero_velocity_acceleration();
             // Skill card N raises the form at index N and locks (-1) the other
             // forms of the same command, which sit 4, 8 and 12 entries apart.
-            switch (work_short_4) {
+            switch (card_4) {
             case SKILL_CARD_FIRST_ID:
                 if (++learned_skill_levels[0] == 0)
                     learned_skill_levels[0] = 1;
@@ -610,7 +610,7 @@ void CharacterEx::initialize_common_action_entry()
                 break;
             }
         }
-        emit_effect(skill_card_activation_effect(work_short_4), position_x, position_y, 1, 1);
+        emit_effect(skill_card_activation_effect(card_4), position_x, position_y, 1, 1);
         dispatch_indexed_sequence_window(0, 1, 60);
         return;
     }

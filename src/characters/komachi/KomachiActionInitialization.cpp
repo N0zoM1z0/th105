@@ -302,7 +302,7 @@ void Komachi::finalize_action()
 
     case KomachiSkillTrialWelcome + SkillStrong:
         attack_state.remaining_hits = 1;
-        work_float_0 = 1;
+        push_0 = 1;
         attack_state.skill_index = 10;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();

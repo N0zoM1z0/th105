@@ -161,14 +161,14 @@ void SuikaObject::finalize_action() {
             scale_y = scale_x = spawn_params[3];
         if (sequence_index == 4) {
             float product = random_float(100) * static_cast<double>(0.1f);
-            work_float_0 = product - 5.0;
+            spin_0 = product - 5.0;
             rotation_z = random_float(360);
             double const delta = random_float(10) * static_cast<double>(0.1f);
             scale_y = scale_x = static_cast<float>(delta + spawn_params[3]);
         }
         if (sequence_index == 5) {
             float product = random_float(100) * static_cast<double>(0.1f);
-            work_float_0 = product - 5.0;
+            spin_0 = product - 5.0;
             rotation_z = random_float(360);
             double const delta = random_float(10) * static_cast<double>(0.1f);
             scale_y = scale_x = static_cast<float>(delta + spawn_params[3]);
@@ -541,14 +541,14 @@ void SuikaObject::finalize_action() {
             attack_state.remaining_hits = 1;
         if (sequence_index == 4) {
             float product = random_float(100) * static_cast<double>(0.1f);
-            work_float_0 = product - 5.0;
+            spin_0 = product - 5.0;
             rotation_z = random_float(360);
             double const delta = random_float(10) * static_cast<double>(0.1f);
             scale_y = scale_x = static_cast<float>(delta + spawn_params[3]);
         }
         if (sequence_index == 5) {
             float product = random_float(100) * static_cast<double>(0.1f);
-            work_float_0 = product - 5.0;
+            spin_0 = product - 5.0;
             rotation_z = random_float(360);
             double const delta = random_float(10) * static_cast<double>(0.1f);
             scale_y = scale_x = static_cast<float>(delta + spawn_params[3]);
@@ -564,13 +564,13 @@ void SuikaObject::finalize_action() {
         }
         if (sequence_index == 14) {
             attack_state.remaining_hits = 1;
-            work_float_0 = 0.55f;
+            growth_0 = 0.55f;
             scale_x = 0.1f;
             scale_y = 0.1f;
         }
         if (sequence_index == 16) {
             color_alpha = 0;
-            work_float_0 = 0.4f;
+            growth_0 = 0.4f;
             scale_x = 0.1f;
             scale_y = 0.1f;
         }
