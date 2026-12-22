@@ -154,7 +154,7 @@ __forceinline void Patchouli::air_fan_motion()
         }
     }
 
-__forceinline void Patchouli::burst_shot_4b(int xoff,double height)
+__forceinline void Patchouli::burst_back_shot_b(int xoff,double height)
 {
         if(work_short_0>0) {
         work_short_0=0;
@@ -1186,7 +1186,7 @@ case FighterDashShotB:
     }
     return;
 case FighterAirShot4B:
-    air_fan_motion();burst_shot_4b(70,115.0);
+    air_fan_motion();burst_back_shot_b(70,115.0);
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(entry(1)){set_action(FighterFall);return;}
     if(entry(2)){set_action(FighterFall);return;}

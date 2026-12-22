@@ -37,7 +37,7 @@ public:
     __forceinline void aim(float low,float high);
     __forceinline void air_fan_motion();
     __forceinline void air_fan_tick(int xoff,double height);
-    __forceinline void burst_shot_4b(int xoff,double height);
+    __forceinline void burst_back_shot_b(int xoff,double height);
     __forceinline void charge_effect(int xoff,double height);
     __forceinline void circle_shot_c();
     __forceinline void dash_dust(bool reverse);

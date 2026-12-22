@@ -3,13 +3,14 @@
 This checkout targets the original Japanese TH10.5 v1.06a `resources/th105.exe`.
 Start with [AGENTS.md](../AGENTS.md). The [semantic index](SEMANTIC_INDEX.md)
 locates code and owners; the [history](SEMANTIC_HISTORY.md) records evidence
-and rejected trials. The TH08-level readability pass is complete: every
-scanner category is zero apart from the recorded justifications. Fighter and
-projectile action numbers are named from the card tables and spawn sites
-([ACTION_IDS.md](ACTION_IDS.md)); reactions, story commands, shared sounds and
-the common, weather and HUD effect ids are named from their callers and texture
-names. Numbers that stay numeric are listed under "What stays numeric" in
-[SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md).
+and rejected trials. Every
+`report-semantic-debt.py` category is zero apart from the recorded
+justifications. That report does not judge names, so it is not the completion
+test for readability: action, object, effect, sound, skill and platform values
+are named ([ACTION_IDS.md](ACTION_IDS.md), "What stays numeric" in
+[SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md)), while many work slots remain
+neutral because their role is not established
+([details](SEMANTIC_HISTORY.md#work-slots-and-spawn-parameters)).
 
 ## Checking a readability change
 

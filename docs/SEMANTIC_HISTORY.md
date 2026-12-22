@@ -8409,11 +8409,15 @@ some fighters implement are `<Name>StoryCommand` in their action headers.
 
 ### Shared sounds by role
 
-Seventeen more shared sound indices have one role across their callers and are
-`SystemSound` values: guard and wrong-stance guard, hard impact, spell
+The shared sound indices the code plays are `SystemSound` values. Most have one
+role across their callers: guard and wrong-stance guard, hard impact, spell
 declaration, light, medium and heavy swings, landing, dash, the knockout burst,
-orb restoration, the card effects and four weather loops. The remaining indices
-have one or two unrelated callers and stay numeric.
+orb restoration, the card effects and four weather loops. The last eleven (1,
+25, 26, 35, 37, 38, 43, 45, 50, 54 and 58) take the name of the effect that
+goes with them: 1 is played by an Alice object with hit effect A, 43 by the
+recover and super jump effects, 38 by the border crash effect and Reimu's
+Kyoukai Miko objects, and each of the others by one shared effect. Calls through the fighter's `dispatch_indexed_event_member` use the same
+values; an earlier pass had missed them.
 
 ### Common, weather and HUD effect ids
 
@@ -8433,12 +8437,43 @@ emitter in the reconstructed code and stay numeric.
 The remaining literals are not protocol names waiting to be recovered:
 
 - Quantities: frame and sequence indices, timers, phase and step counters,
-  skill levels, card costs, arcade match numbers and menu grid positions.
+  skill level values, card costs, arcade match numbers and menu grid positions.
 - Resource numbers the target itself formats into paths, such as stage and BGM
   numbers (`BG%02d`, `st%02d.ogg`), and per-character sound and animation ids.
 - Object actions that only spawn themselves or nothing ([ACTION_IDS.md](ACTION_IDS.md)
-  lists them), secondary animation ids 989 and 990, effect ids 301-309 and
-  weather ids 133 and 170.
-- Shared sounds 1, 25, 26, 35, 37, 38, 43, 45, 50, 54 and 58, each with a few
-  unrelated callers.
+  lists them), secondary animation ids 989 and 990, HUD effect ids 900-922,
+  effect ids 301-309 and weather ids 133 and 170.
+- Indices used as plain arithmetic, such as the generic skill card handler,
+  which reaches the other forms of a command at `+4`, `+8` and `+12`.
 
+### Work slots and spawn parameters
+
+`work_short_N`, `work_float_N` and the spawn parameter words are scratch storage
+whose meaning belongs to the running action. Where every use inside one action's
+handlers agrees, the slot is spelled with a role alias from the same anonymous
+union: `count`, `flag`, `state`, `delay`, `degrees`, `angle`, `speed`,
+`velocity`, `scale`, `growth`, `spin`, `drift`, `offset`, `saved_x` and
+`saved_y`. Spawn parameters 0 to 2 are `SpawnParamHeading`, `SpawnParamSpeed`
+and `SpawnParamVariant` where the object reads them that way.
+
+Unresolved: the slots still spelled `work_*` are used in more than one role
+inside one handler, are plain accumulators or random seeds with no single
+reading, or are only cleared on entry. Naming them needs the individual action
+read through; do not propagate a neighbouring action's role. Two source forms
+were rejected because they change the object code: a local reference alias moves
+the stack frame, and an array instead of separate members reorders x87 operands.
+
+### Skill levels
+
+`skill_levels[i]` is indexed by command slot plus the slot count times the form
+(five slots for Patchouli, four for the others). Of 145 reads inside skill
+actions, 144 read the action's own level under this formula; Komachi's Dakkon no
+Gi also reads Muken no Michi. `<Name>SkillLevel` names the indices.
+
+### Platform values
+
+Sources that declare imports themselves take Win32 and Winsock values from
+`platform/Win32Constants.hpp`, keyboard scan codes from
+`input/DirectInputScanCodes.hpp`, and vertex formats and primitive types from
+`engine/D3DRenderStates.hpp`. The SDK's `CLSCTX_ALL` is 7 in these units, so
+DirectInput's `0x17` is written with `CLSCTX_REMOTE_SERVER` added.

@@ -40,8 +40,8 @@ void TenshiObject::update_action()
     float tenkei_kishou_no_ken_params[3], tenkei_kishou_no_ken_params_2[3], senyuu_kouraku_no_ken_params[3], story_sky_stone_params[3], senyuu_kouraku_no_ken_params_2[3], story_scarlet_weather_rhapsody_params[3], hisou_hi_hisou_no_ken_params[3], scarlet_weather_rhapsody_params[3], finale_intro_effect_params[3], story_scarlet_weather_rhapsody_params_2[3], finale_intro_effect_params_2[3],
         story_earth_calming_stone_params[3], story_scarlet_weather_rhapsody_params_3[3], hisou_no_ikou_params[3], story_scarlet_weather_rhapsody_params_4[3], tenkei_kishou_no_ken_params_3[3], story_scarlet_weather_rhapsody_params_5[3], story_scarlet_weather_rhapsody_params_6[3], scarlet_weather_rhapsody_params_2[3], story_scarlet_weather_rhapsody_params_7[4], punishment_pillar_params[3],
         story_scarlet_weather_rhapsody_params_8[3], punishment_pillar_params_2[3], story_earth_calming_stone_params_2[3], punishment_pillar_params_3[3], punishment_pillar_params_4[3], punishment_pillar_params_5[3], punishment_pillar_params_6[3], punishment_pillar_params_7[3], punishment_pillar_params_8[3], story_scarlet_weather_rhapsody_params_9[5],
-        skill_orbiter_params[3], skill_orbiter_params_2[3], tenkei_kishou_no_ken_params_4[3], story_sky_stone_params_2[3], skill_orbiter_params_3[3], shot_c_params[3], story_scarlet_weather_rhapsody_params_10[3], story_earth_calming_stone_params_3[3], story_earth_calming_stone_params_4[3], story_world_overlook_params[3],
-        story_scarlet_weather_rhapsody_params_11[4], heaven_earth_press_params[3], hisou_no_ikou_params_2[3], heaven_earth_press_params_2[3], kanameishi_press_params[3], shot_c_params_2[4], hisou_hi_hisou_no_ken_params_2[3], senyuu_kouraku_no_ken_params_3[3], fujou_dojou_no_ken_params[3], senyuu_kouraku_no_ken_params_4[3],
+        skill_orbiter_params[3], skill_orbiter_params_2[3], tenkei_kishou_no_ken_params_4[3], story_sky_stone_params_2[3], skill_orbiter_params_3[3], shot_c_params[3], story_scarlet_weather_rhapsody_params_burst[3], story_earth_calming_stone_params_3[3], story_earth_calming_stone_params_4[3], story_world_overlook_params[3],
+        story_scarlet_weather_rhapsody_params_orbit_end[4], heaven_earth_press_params[3], hisou_no_ikou_params_2[3], heaven_earth_press_params_2[3], kanameishi_press_params[3], shot_c_params_2[4], hisou_hi_hisou_no_ken_params_2[3], senyuu_kouraku_no_ken_params_3[3], fujou_dojou_no_ken_params[3], senyuu_kouraku_no_ken_params_4[3],
         kongi_no_ken_params[3], heaven_earth_press_params_3[3];
     switch (current_action) {
     case TenshiObjectShotB:
@@ -2355,26 +2355,26 @@ void TenshiObject::update_action()
                 if (owner_character->work_short_1 == 0) {
                     owner_character->work_short_1 = 1;
                     sequence_time = 0;
-                    PACKET(story_scarlet_weather_rhapsody_params_11, spawn_params[SpawnParamHeading], 0, 13);
+                    PACKET(story_scarlet_weather_rhapsody_params_orbit_end, spawn_params[SpawnParamHeading], 0, 13);
                     spawn_parented_related_object(TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y,
                                                   static_cast<unsigned char>(facing), 1,
-                                                  story_scarlet_weather_rhapsody_params_11,
+                                                  story_scarlet_weather_rhapsody_params_orbit_end,
                                                   3);
                     switch (g_battle_difficulty) {
                     case DifficultyHard:
-                        PACKET(story_scarlet_weather_rhapsody_params_11, 0, 0, 14);
-                        story_scarlet_weather_rhapsody_params_11[3] = 1;
+                        PACKET(story_scarlet_weather_rhapsody_params_orbit_end, 0, 0, 14);
+                        story_scarlet_weather_rhapsody_params_orbit_end[3] = 1;
                         spawn_parented_related_object(TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y,
                                                       static_cast<unsigned char>(facing), 1,
-                                                      story_scarlet_weather_rhapsody_params_11,
+                                                      story_scarlet_weather_rhapsody_params_orbit_end,
                                                       4);
                         break;
                     case DifficultyLunatic:
-                        PACKET(story_scarlet_weather_rhapsody_params_11, 0, 0, 14);
-                        story_scarlet_weather_rhapsody_params_11[3] = 2;
+                        PACKET(story_scarlet_weather_rhapsody_params_orbit_end, 0, 0, 14);
+                        story_scarlet_weather_rhapsody_params_orbit_end[3] = 2;
                         spawn_parented_related_object(TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y,
                                                       static_cast<unsigned char>(facing), 1,
-                                                      story_scarlet_weather_rhapsody_params_11,
+                                                      story_scarlet_weather_rhapsody_params_orbit_end,
                                                       4);
                         break;
                     }
@@ -2417,15 +2417,15 @@ void TenshiObject::update_action()
             if (attack_state.collision_result != 0 ||
                 position_y <= stage_surface_height_at_x(this) ||
                 owner_character->attack_state.health <= 0 || owner_character->work_float_4 > 0.0) {
-                PACKET(story_scarlet_weather_rhapsody_params_10, 0, 0, 3);
-                SPAWN(TenshiStoryObjectScarletWeatherRhapsody, 1, story_scarlet_weather_rhapsody_params_10);
-                story_scarlet_weather_rhapsody_params_10[2] = 5;
-                SPAWN(TenshiStoryObjectScarletWeatherRhapsody, 1, story_scarlet_weather_rhapsody_params_10);
-                story_scarlet_weather_rhapsody_params_10[2] = 4;
+                PACKET(story_scarlet_weather_rhapsody_params_burst, 0, 0, 3);
+                SPAWN(TenshiStoryObjectScarletWeatherRhapsody, 1, story_scarlet_weather_rhapsody_params_burst);
+                story_scarlet_weather_rhapsody_params_burst[2] = 5;
+                SPAWN(TenshiStoryObjectScarletWeatherRhapsody, 1, story_scarlet_weather_rhapsody_params_burst);
+                story_scarlet_weather_rhapsody_params_burst[2] = 4;
                 for (int count = 0; count < 2; ++count) {
-                    story_scarlet_weather_rhapsody_params_10[0] = RANDOM_FLOAT(360);
-                    story_scarlet_weather_rhapsody_params_10[1] = RANDOM_FLOAT(10)+5.0;
-                    SPAWN(TenshiStoryObjectScarletWeatherRhapsody, 1, story_scarlet_weather_rhapsody_params_10);
+                    story_scarlet_weather_rhapsody_params_burst[0] = RANDOM_FLOAT(360);
+                    story_scarlet_weather_rhapsody_params_burst[1] = RANDOM_FLOAT(10)+5.0;
+                    SPAWN(TenshiStoryObjectScarletWeatherRhapsody, 1, story_scarlet_weather_rhapsody_params_burst);
                 }
                 {
                     retire();

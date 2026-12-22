@@ -63,7 +63,9 @@ PATTERNS = {
                              r"|reinterpret_cast\s*<\s*(?:const\s+)?(?:std::)?u?int8_t\s*\*\s*>\s*\(\s*&[^;]*?\)\s*\+\s*\d+"
                              # an offset-taking accessor macro
                              r"|#[ \t]*define[ \t]+\w+\([^)]*\)[^\n]*reinterpret_cast\s*<[^>]*char\s*\*\s*>[^\n]*\+"
-                             r"|reinterpret_cast\s*<[^>;]*\(\s*\*\s*\)\s*\[",
+                             r"|reinterpret_cast\s*<[^>;]*\(\s*\*\s*\)\s*\["
+                             # a byte view of an object indexed by a constant offset
+                             r"|reinterpret_cast\s*<[^>;]*char\s*\*\s*>\s*\([^;()]*\)\s*\[\s*0x[0-9a-f]+\s*\]",
                              re.IGNORECASE),
     "placeholder-bits": re.compile(r"\b(?:lower|upper|low|middle|high|rest|remaining\w*|reserved\w*|other|spare|padding"
                                    r"|\w+_and_\w+_bits|bits_(?:below|above)\w*)\s*:\s*\d+\s*[,;]"),

@@ -446,6 +446,8 @@ void CharacterEx::initialize_common_action_entry()
             work_short_4 = hand[0].record_id;
             attack_state.collision_result = CollisionHitConfirm;
             zero_velocity_acceleration();
+            // Skill card N raises the form at index N and locks (-1) the other
+            // forms of the same command, which sit 4, 8 and 12 entries apart.
             switch (work_short_4) {
             case SKILL_CARD_FIRST_ID:
                 if (++learned_skill_levels[0] == 0)
