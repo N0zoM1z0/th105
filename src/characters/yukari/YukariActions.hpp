@@ -91,7 +91,8 @@ enum YukariObjectAction {
     YukariObjectAbandonedStation = 865,
     YukariStoryObjectEntrance = 899,
     YukariStoryObjectDopplerEffect = 900,
-    YukariStoryObjectSplitEverything = 910
+    YukariStoryObjectSplitEverything = 910,
+    YukariObjectRecovery = 981
 };
 
 // Later stages, unselected alternates and event actions of the story patterns.

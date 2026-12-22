@@ -600,7 +600,7 @@ void YukariObject::finalize_action() {
     case FighterObjectParticle:
         start_common_particle();
         return;
-    case 981:
+    case YukariObjectRecovery:
         SELECT();
         if (sequence_index == 6) {
             rotation_x = 85;

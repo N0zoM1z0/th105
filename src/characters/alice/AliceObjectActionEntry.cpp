@@ -152,7 +152,7 @@ void AliceObject::finalize_action()
         SELECT();
         return;
 
-    case 807:
+    case AliceObjectShot6BChildB:
         scale_x = 4;
         scale_y = 0.1f;
         rotation_z = spawn_params[0];

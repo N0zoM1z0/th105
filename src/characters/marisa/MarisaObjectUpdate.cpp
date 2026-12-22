@@ -2893,7 +2893,7 @@ case 989: {
 }
 
 }
-case 990: {
+case MarisaObjectSparkCharge: {
  {
     position_x=static_cast<float>(owner_character->position_x-82*facing);position_y=static_cast<float>(owner_character->position_y+132.0);
     if((owner_character->current_action==MarisaSpellMasterSpark && owner_character->sequence_index==1)

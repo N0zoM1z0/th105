@@ -74,6 +74,7 @@ enum AliceObjectAction {
     AliceObjectShot6B = 803,
     AliceObjectShot6BChild = 804,
     AliceObjectDeployableDollChild = 806,
+    AliceObjectShot6BChildB = 807,
     AliceObjectNingyouSousou = 810,
     AliceObjectNingyouKisou = 811,
     AliceObjectNingyouMusou = 815,

@@ -6,10 +6,10 @@ locates code and owners; the [history](SEMANTIC_HISTORY.md) records evidence
 and rejected trials. The TH08-level readability pass is complete: every
 scanner category is zero apart from the recorded justifications. Fighter and
 projectile action numbers are named from the card tables and spawn sites
-([ACTION_IDS.md](ACTION_IDS.md)); follow-ups with no table entry stay numeric.
-Scene, battle phase, menu, transport and scenario command values are enums.
-Character story event codes and per-file sound, effect and stage ids stay
-numeric.
+([ACTION_IDS.md](ACTION_IDS.md)); reactions, story commands, shared sounds and
+the common, weather and HUD effect ids are named from their callers and texture
+names. Numbers that stay numeric are listed under "What stays numeric" in
+[SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md).
 
 ## Checking a readability change
 

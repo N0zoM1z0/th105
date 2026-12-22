@@ -3087,7 +3087,7 @@ namespace th105 {
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(!sequence_index && frame_index==2 && !frame_timer)spell_flash(-23,94.0,3);
             if(entry(1)){
-                spawn_offset(990,-80,130.0,0,0);
+                spawn_offset(MarisaObjectSparkCharge,-80,130.0,0,0);
                 dispatch_character_wave_handle(10);
                 float p[3]={
                     0.0f,0.0f,0.0f
@@ -3116,7 +3116,7 @@ namespace th105 {
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(!sequence_index && frame_index==2 && !frame_timer)spell_flash(-23,94.0,3);
             if(entry(1)){
-                spawn_offset(990,-80,130.0,0,0);
+                spawn_offset(MarisaObjectSparkCharge,-80,130.0,0,0);
                 dispatch_character_wave_handle(10);
                 float p[3]={
                     0.0f,2.0f,0.0f
@@ -3151,7 +3151,7 @@ namespace th105 {
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(!sequence_index && frame_index==3 && !frame_timer)spell_flash(18,83.0,5);
             if(entry(1)){
-                spawn_offset(990,-80,130.0,0,0);
+                spawn_offset(MarisaObjectSparkCharge,-80,130.0,0,0);
                 dispatch_character_wave_handle(11);
                 float p[3]={
                     0.0f,0.0f,0.0f
@@ -3658,7 +3658,7 @@ namespace th105 {
                 return;
             }
             if(advance_frame_and_dispatch())set_action(FighterStand);
-            if(entry(4))spawn_offset(990,-80,130.0,0,0);
+            if(entry(4))spawn_offset(MarisaObjectSparkCharge,-80,130.0,0,0);
             if(!sequence_index && !frame_timer){
                 if(frame_index==3)spell_flash(-16,100.0,5);
                 if(!frame_timer && frame_index==5){
@@ -3966,7 +3966,7 @@ namespace th105 {
                     (peer()->position_x < position_x && peer()->facing == -1))
                     outgoing_push_x = work_float_0;
                 if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
-                if(entry(1))spawn_offset(990,-80,130.0,0,0);
+                if(entry(1))spawn_offset(MarisaObjectSparkCharge,-80,130.0,0,0);
             }
             return;
         case MarisaFruitfulMasterSparkPatternB:
@@ -4037,7 +4037,7 @@ namespace th105 {
                     (peer()->position_x < position_x && peer()->facing == -1))
                     outgoing_push_x = work_float_0;
                 if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
-                if(entry(1))spawn_offset(990,-80,130.0,0,0);
+                if(entry(1))spawn_offset(MarisaObjectSparkCharge,-80,130.0,0,0);
             }
             return;
         case FighterStorySpellDeclare:

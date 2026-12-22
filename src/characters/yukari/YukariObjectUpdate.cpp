@@ -2723,7 +2723,7 @@ void YukariObject::update_action()
         update_ping_pong_motion_and_periodic_spawn();
         if (advance_frame_and_dispatch()) retire();
         return;
-    case 981:
+    case YukariObjectRecovery:
         if (sequence_index == 0 || sequence_index == 1) {
             short owner_action = owner_character->current_action;
             if ((owner_action == FighterGetUp || owner_action == FighterGetUpBack ||

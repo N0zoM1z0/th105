@@ -102,7 +102,8 @@ enum MarisaObjectAction {
     MarisaStoryObjectPolarisUnique = 900,
     MarisaStoryObjectOrrerysUniverse = 901,
     MarisaStoryObjectFruitfulMasterSpark = 920,
-    MarisaStoryObjectFruitfulMasterSparkChild = 921
+    MarisaStoryObjectFruitfulMasterSparkChild = 921,
+    MarisaObjectSparkCharge = 990
 };
 
 // Reached from another move or a special input; no card table names them.

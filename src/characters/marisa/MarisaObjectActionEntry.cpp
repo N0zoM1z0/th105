@@ -764,7 +764,7 @@ void MarisaObject::finalize_action() {
     case FighterObjectParticle:
         start_common_particle();
         return;
-    case 990:
+    case MarisaObjectSparkCharge:
         screen_space = 0;
         return;
     case FighterObjectGuardBarrier:

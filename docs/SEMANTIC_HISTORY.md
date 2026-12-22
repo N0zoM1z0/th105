@@ -8299,8 +8299,8 @@ The names and their Japanese originals are in [ACTION_IDS.md](ACTION_IDS.md).
 The same pass found that the input policies' `UP` macro tests
 `input_vertical > 0`, which is down (2A, not 8A); it is now `DOWN`.
 
-Unnamed follow-up actions, reactions 72-149 and a few object ids stay numeric:
-no table or caller says what they are.
+Follow-up actions, reactions 72-149 and a few object ids were still numeric at
+this point; later sections name those with a table entry or caller behaviour.
 
 ### Scene ids, battle phases and frame results — 2026-12-22
 
@@ -8327,15 +8327,16 @@ is allowed, so the same code selects different prompts for a player and a
 watcher. The modal editors and profile picker return a `MenuEditResult`.
 
 Scenario scripts send `ScenarioFighterCommand` values to every fighter; other
-numbers fall through to `handle_character_event` and stay numeric, because each
-character's script defines its own. Animation colour modes, the phase sprite
+numbers fall through to `handle_character_event`, where each character's script
+defines its own ("Story command codes" below names them). Animation colour modes, the phase sprite
 blend, design-file object kinds, stream seek origins, DDS fourccs and the
 suppressed `WM_IME_NOTIFY` commands are named where they are decoded.
 
 The shared sounds played through `dispatch_indexed_event` have names only where
 every caller agrees: cursor (39), confirm (40), cancel (41), weather change (53)
 and peer joined (57). The rest are attack and movement sounds whose identity
-would need listening, so their indices stay numeric.
+would need listening, so their indices stayed numeric until "Shared sounds by
+role" below.
 
 Story action policies that branch on `g_battle_difficulty` now compare it with
 `DifficultyEasy` through `DifficultyLunatic`. Scenario events 50 and 101 place
@@ -8426,4 +8427,18 @@ the numbering (`100 + 10 * weather + part`). The former `category` local is the
 stage's weather style: stages 4, 6, 14 and 16 show none and stage 05 shows its
 own sky. Effect ids 301-309 and weather ids 133 and 170 have handlers but no
 emitter in the reconstructed code and stay numeric.
+
+### What stays numeric
+
+The remaining literals are not protocol names waiting to be recovered:
+
+- Quantities: frame and sequence indices, timers, phase and step counters,
+  skill levels, card costs, arcade match numbers and menu grid positions.
+- Resource numbers the target itself formats into paths, such as stage and BGM
+  numbers (`BG%02d`, `st%02d.ogg`), and per-character sound and animation ids.
+- Object actions that only spawn themselves or nothing ([ACTION_IDS.md](ACTION_IDS.md)
+  lists them), secondary animation ids 989 and 990, effect ids 301-309 and
+  weather ids 133 and 170.
+- Shared sounds 1, 25, 26, 35, 37, 38, 43, 45, 50, 54 and 58, each with a few
+  unrelated callers.
 

@@ -563,7 +563,7 @@ case Alice::DEPLOYABLE_DOLL: {
                     work_float_2 = 80.0f;
                 float packet[3] = {work_float_2, 0.0f, 0.0f};
                 spawn_parented_related_object(
-                    807, static_cast<float>(static_cast<double>(20 * facing) + position_x),
+                    AliceObjectShot6BChildB, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                     static_cast<float>(position_y + 5.0), facing, 1,
                     packet, 3);
             }
@@ -712,7 +712,7 @@ case AliceObjectDeployableDollChild: {
     }else {scale_x+=static_cast<double>(0.02f);scale_y=scale_x;if(color_alpha<=10) RETIRE();color_alpha-=10;}FINISH();
 
 }
-case 807: {
+case AliceObjectShot6BChildB: {
  {
     if(attack_state.collision_result==th105::CollisionClashOverpowered) RETIRE();
     if (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst &&

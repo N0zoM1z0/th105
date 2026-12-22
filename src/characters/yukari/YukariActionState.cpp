@@ -133,17 +133,17 @@ __forceinline bool Yukari::recovery_entry_sequence()
 __forceinline void Yukari::packet981(float mode)
 {
     float p[3] = {0.0f, 0.0f, mode};
-    spawn_owned_object_via_manager(981, position_x, position_y, facing, -1,
+    spawn_owned_object_via_manager(YukariObjectRecovery, position_x, position_y, facing, -1,
                                    p, 3);
     }
 
 __forceinline void Yukari::packet981_pair()
 {
     float p[3] = {0.0f, 0.0f, 0.0f};
-    spawn_owned_object_via_manager(981, position_x, position_y, facing, -1,
+    spawn_owned_object_via_manager(YukariObjectRecovery, position_x, position_y, facing, -1,
                                    p, 3);
     p[2] = 6.0f;
-    spawn_owned_object_via_manager(981, position_x, position_y, facing, -1,
+    spawn_owned_object_via_manager(YukariObjectRecovery, position_x, position_y, facing, -1,
                                    p, 3);
     }
 
