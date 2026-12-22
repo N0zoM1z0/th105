@@ -124,6 +124,38 @@ enum FighterSkillSlotRange {
 enum { SpellAirborne = 50 };
 
 // Story-mode opponents move with these actions.
+// Reactions beyond the plain hit bases. Attack data picks the airborne ones;
+// the common action code moves between them on wall and floor contact.
+enum FighterHitAction {
+    FighterAirHitHeavyFall = 72,
+    FighterAirHitBlownBack = 73,
+    // Counter-hit forms of 71 and 73, plus 75 from attack data.
+    FighterAirHitLaunchedWallBounce = 74,
+    FighterAirHitBlownBackWallBounce = 75,
+    FighterWallSlam = 76,
+    FighterAirHitSpinning = 77,
+    FighterWallBounce = 78,
+    FighterAirHitBlownBackGroundBounce = 88,
+    FighterGroundBounce = 89,
+    FighterGroundImpact = 97
+};
+// Single-pose actions a grabbing attack gives its victim.
+enum FighterHeldAction {
+    FighterHeldDazed = 100,
+    FighterHeldDoubledOver = 102,
+    FighterHeldDoubledOverAlternate = 103,
+    FighterHeldArmsOut = 107,
+    FighterHeldLaidBack = 109,
+    FighterHeldRangeEnd = 112
+};
+// Variants of the guard crush and air guard motions. Only the story card
+// crush has a selector in code; no attack data names the others.
+enum FighterCrushVariantAction {
+    FighterGroundStagger = 140,
+    FighterGroundGuardCrushAlternate = 144,
+    FighterStoryCardCrush = 149,
+    FighterAirGuardShallow = 167
+};
 // Scenario event 8 starts it together with object 999.
 enum FighterStoryEventAction {
     FighterStoryEvent8Action = 139

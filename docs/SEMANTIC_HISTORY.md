@@ -8354,3 +8354,14 @@ object 999. CPU policies hold back while the opponent is in actions 96 to 139.
 The remaining numeric fighter actions are reactions and character follow-ups
 with no table entry or shared behaviour to name them by.
 
+### Reaction, held and crush actions
+
+The reactions above the plain hit bases are named from three sources: the
+common action code (gravity, wall and floor transitions), the hit-action
+fields of the fifteen fighter PAT files, and the rendered Reimu poses. Attack
+data selects 72 to 75, 77 and 88. The counter-hit path turns 71 into 74 and 73
+into 88. Actions 100 to 109 are single poses that Suika's and Komachi's grabs
+give the opponent; River Mist skips that range. Actions 140, 144 and 167 have
+animations but no selector in code or attack data, and 149 is selected only
+when a story card breaks in Komachi's fight.
+

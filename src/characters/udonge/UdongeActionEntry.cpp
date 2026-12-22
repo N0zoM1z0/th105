@@ -95,14 +95,14 @@ void Udonge::finalize_action()
             rotation_z = 0.0f;
             reset_action_visual_state();
             return;
-        case 72:
+        case FighterAirHitHeavyFall:
             velocity_x = -attack_state.hit_velocity_x;
             velocity_y = attack_state.hit_velocity_y;
             acceleration_y = 1.3f;
             rotation_z = 0.0f;
             reset_action_visual_state();
             return;
-        case 73: case 88:
+        case FighterAirHitBlownBack: case FighterAirHitBlownBackGroundBounce:
             velocity_x = -attack_state.hit_velocity_x;
             velocity_y = attack_state.hit_velocity_y;
             acceleration_y = 0.8f;
@@ -110,14 +110,14 @@ void Udonge::finalize_action()
             rotation_z = 0.0f;
             reset_action_visual_state();
             return;
-        case 74: case 75:
+        case FighterAirHitLaunchedWallBounce: case FighterAirHitBlownBackWallBounce:
             velocity_x = -attack_state.hit_velocity_x;
             velocity_y = attack_state.hit_velocity_y;
             acceleration_y = 0.8f;
             rotation_z = 0.0f;
             reset_action_visual_state();
             return;
-        case 76: {
+        case FighterWallSlam: {
             advance_secondary_event_effect_cycle();
             int n=5;
             do { emit_effect(201,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1); } while (--n);
@@ -130,14 +130,14 @@ void Udonge::finalize_action()
             velocity_x=0.0f; velocity_y=0.0f; acceleration_y=0.0f;
             publish_battle_layout_scalar(2.0f); dispatch_indexed_event_member(22); rotation_z=0.0f; reset_action_visual_state(); return;
         }
-        case 77:
+        case FighterAirHitSpinning:
             velocity_x=-attack_state.hit_velocity_x; velocity_y=attack_state.hit_velocity_y; acceleration_y=0.8f;
             center_x = static_cast<float>(default_center_x);
             center_y = static_cast<float>(default_center_y);
             rotation_z = 0.0f;
             reset_action_visual_state();
             return;
-        case 78: {
+        case FighterWallBounce: {
             advance_secondary_event_effect_cycle();
             int n=5;
             do { emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1); } while (--n);
@@ -147,13 +147,13 @@ void Udonge::finalize_action()
             emit_effect(59,position_x-facing*50,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
             rotation_z=0.0f; reset_action_visual_state(); return;
         }
-        case 89: {
+        case FighterGroundBounce: {
             advance_secondary_event_effect_cycle(); emit_effect(58,position_x,0.0f,static_cast<unsigned char>(facing),-1);
             int n=5;
             do { emit_effect(201,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1); } while (--n);
             rotation_z=0.0f; reset_action_visual_state(); return;
         }
-        case 97: {
+        case FighterGroundImpact: {
             advance_secondary_event_effect_cycle(); emit_effect(58,position_x,0.0f,static_cast<unsigned char>(facing),-1);
             int n=5;
             do { emit_effect(201,position_x,position_y,static_cast<unsigned char>(facing),1); } while (--n);
@@ -165,13 +165,13 @@ void Udonge::finalize_action()
             zero_velocity_acceleration(); work_float_0=0.0f; work_float_1=0.0f; work_float_2=0.0f;
             air_action_count=0; work_float_3=0.0f; work_short_0=0; work_short_1=0; work_float_4=0.0f;
             work_short_2=0; work_short_3=0; work_short_4=0; return;
-        case 140:
+        case FighterGroundStagger:
             velocity_x=-11.0f; work_short_0=0; velocity_y=0.0f; rotation_z=0.0f; reset_action_visual_state(); return;
-        case FighterGroundGuardCrush: case 144:
+        case FighterGroundGuardCrush: case FighterGroundGuardCrushAlternate:
             velocity_x=-12.0f; work_short_0=0; velocity_y=0.0f; rotation_z=0.0f; reset_action_visual_state(); return;
         case FighterAirGuardCrush:
             velocity_x=-10.0f; velocity_y=14.0f; acceleration_y=0.5f; rotation_z=0.0f; reset_action_visual_state(); return;
-        case 149:
+        case FighterStoryCardCrush:
             velocity_x=-10.0f; velocity_y=14.0f; acceleration_y=0.5f; reset_action_visual_state(); return;
         case FighterFlight:
             velocity_x=0.0f; work_short_3=0; velocity_y=0.0f; acceleration_y=0.6f;

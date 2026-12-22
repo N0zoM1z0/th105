@@ -2334,7 +2334,7 @@ void Udonge::update_action() {
                 work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
                 zero_velocity_acceleration();
                 position_y = 0.0f;
-                set_action(97);
+                set_action(FighterGroundImpact);
                 publish_battle_layout_scalar(5.0f);
                 dispatch_indexed_event_member(22);
                 return;

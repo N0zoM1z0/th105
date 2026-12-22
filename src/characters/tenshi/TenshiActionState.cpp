@@ -1788,7 +1788,7 @@ case TenshiSpellFujouDojouNoKen:
 case TenshiSpellHisouHiHisouNoKen:
     resolve_stage_surface_landing_transition();publish_texture_state(2,2);
     if(!sequence_index && attack_state.collision_result==th105::CollisionHitConfirm) {
-        attack_state.opponent->set_action(102);attack_state.opponent->zero_velocity_acceleration();next_sequence_block();
+        attack_state.opponent->set_action(FighterHeldDoubledOver);attack_state.opponent->zero_velocity_acceleration();next_sequence_block();
         float p[3]={0.0f,4.0f,0.0f};
         float y=static_cast<float>(attack_state.opponent->position_y+100.0);
         spawn_owned_object_via_manager(TenshiObjectHisouHiHisouNoKen, attack_state.opponent->position_x, y, 1, 1,
@@ -1808,7 +1808,7 @@ case TenshiSpellHisouHiHisouNoKen:
         forward_hit_quantity(1750, 800, 1, 1);
         attack_state.opponent->attack_state.hit_velocity_x = 24.0f;
         attack_state.opponent->attack_state.hit_velocity_y = 15.0f;
-        attack_state.opponent->set_action(74);
+        attack_state.opponent->set_action(FighterAirHitLaunchedWallBounce);
         dispatch_character_wave_handle(52);
         publish_battle_layout_scalar(10.0f);
         attack_state.opponent->weather_seal_time = 900;

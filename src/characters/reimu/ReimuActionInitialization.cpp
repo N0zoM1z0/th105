@@ -19,14 +19,14 @@ void Reimu::finalize_action()
  case FighterAirHitLaunched:
   velocity_x=-attack_state.hit_velocity_x;velocity_y=attack_state.hit_velocity_y;acceleration_y=0.5f;
   work_short_0=7;rotation_z=0;return;
- case 72:
+ case FighterAirHitHeavyFall:
   velocity_x=-attack_state.hit_velocity_x;velocity_y=attack_state.hit_velocity_y;acceleration_y=1.3f;rotation_z=0;return;
- case 73:case 88:
+ case FighterAirHitBlownBack:case FighterAirHitBlownBackGroundBounce:
   velocity_x=-attack_state.hit_velocity_x;velocity_y=attack_state.hit_velocity_y;acceleration_y=0.8f;
   work_short_0=7;rotation_z=0;return;
- case 74:case 75:
+ case FighterAirHitLaunchedWallBounce:case FighterAirHitBlownBackWallBounce:
   velocity_x=-attack_state.hit_velocity_x;velocity_y=attack_state.hit_velocity_y;acceleration_y=0.8f;rotation_z=0;return;
- case 76:
+ case FighterWallSlam:
   advance_secondary_event_effect_cycle();
   for(int i=0;i<5;++i)emit_effect(201,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
   ++work_short_0;attack_state.hit_stop=5;default_center_x=0;default_center_y=85;
@@ -35,10 +35,10 @@ void Reimu::finalize_action()
   center_x=default_center_x;center_y=default_center_y;
   acceleration_y=velocity_y=velocity_x=0;
   publish_battle_layout_scalar(6.0f);dispatch_indexed_event_member(22);rotation_z=0;return;
- case 77:
+ case FighterAirHitSpinning:
   default_center_x=0;velocity_x=-attack_state.hit_velocity_x;default_center_y=85;
   velocity_y=attack_state.hit_velocity_y;acceleration_y=0.8f;center_x=0;center_y=85.0f;rotation_z=0;return;
- case 78:
+ case FighterWallBounce:
   advance_secondary_event_effect_cycle();
   for(int i=0;i<5;++i)emit_effect(201,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
   ++work_short_0;acceleration_y=velocity_y=velocity_x=0;
@@ -46,7 +46,7 @@ void Reimu::finalize_action()
   emit_effect(38,static_cast<float>(position_x-facing*50),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
   emit_effect(59,static_cast<float>(position_x-facing*50),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
   rotation_z=0;return;
- case 89:
+ case FighterGroundBounce:
   advance_secondary_event_effect_cycle();
   for(int i=0;i<5;++i)emit_effect(201,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
   if (knockdown_effect_spawned == 0) {

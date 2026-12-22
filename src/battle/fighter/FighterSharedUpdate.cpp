@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "battle/collision/Collision.hpp"
 #include "battle/WeatherIds.hpp"
 #include <math.h>
@@ -207,7 +208,7 @@ void CharacterEx::update_shared_state()
 
     case WEATHER_RIVER_MIST:
         if (current_action <= FighterSkillActionLast &&
-            (current_action <= 99 || current_action >= 112)) {
+            (current_action <= FighterHeldDazed - 1 || current_action >= FighterHeldRangeEnd)) {
             th105::Character *const peer = attack_state.opponent;
             const float delta_x = peer->position_x - position_x;
             const float absolute_delta_x = static_cast<float>(fabs(delta_x));

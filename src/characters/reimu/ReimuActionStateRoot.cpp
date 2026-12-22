@@ -291,7 +291,7 @@ void Reimu::update_action()
                 work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
-                set_action(97);
+                set_action(FighterGroundImpact);
                 publish_battle_layout_scalar(2.0f);
                 dispatch_indexed_event_member(22);
                 return;
@@ -309,7 +309,7 @@ void Reimu::update_action()
             return;
         }
 
-        case 72: {
+        case FighterAirHitHeavyFall: {
             if (sequence_index == 1 && velocity_y < 2.0f) {
                 next_sequence_block();
                 return;
@@ -321,7 +321,7 @@ void Reimu::update_action()
                 work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
-                set_action(97);
+                set_action(FighterGroundImpact);
                 publish_battle_layout_scalar(2.0f);
                 dispatch_indexed_event_member(22);
                 return;
@@ -337,13 +337,13 @@ void Reimu::update_action()
             return;
         }
 
-        case 73: {
+        case FighterAirHitBlownBack: {
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
                 work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
-                set_action(97);
+                set_action(FighterGroundImpact);
                 publish_battle_layout_scalar(5.0f);
                 dispatch_indexed_event_member(22);
                 return;
@@ -378,7 +378,7 @@ void Reimu::update_action()
             return;
         }
 
-        case 74: {
+        case FighterAirHitLaunchedWallBounce: {
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
                 knockdown_effect_spawned = 1;
@@ -390,11 +390,11 @@ void Reimu::update_action()
                 return;
             }
             if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
-                set_action(76);
+                set_action(FighterWallSlam);
                 return;
             }
             if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
-                set_action(78);
+                set_action(FighterWallBounce);
                 return;
             }
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
@@ -404,7 +404,7 @@ void Reimu::update_action()
                 work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
-                set_action(97);
+                set_action(FighterGroundImpact);
                 publish_battle_layout_scalar(2.0f);
                 dispatch_indexed_event_member(22);
                 return;
@@ -413,23 +413,23 @@ void Reimu::update_action()
             return;
         }
 
-        case 75: {
+        case FighterAirHitBlownBackWallBounce: {
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
                 work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
-                set_action(97);
+                set_action(FighterGroundImpact);
                 publish_battle_layout_scalar(5.0f);
                 dispatch_indexed_event_member(22);
                 return;
             }
             if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
-                set_action(76);
+                set_action(FighterWallSlam);
                 return;
             }
             if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
-                set_action(78);
+                set_action(FighterWallBounce);
                 return;
             }
             advance_frame_and_dispatch();
@@ -452,7 +452,7 @@ void Reimu::update_action()
             return;
         }
 
-        case 76: {
+        case FighterWallSlam: {
             if (sequence_index > 0)
                 rotation_z = static_cast<float>(rotation_z - 30.0);
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
@@ -463,7 +463,7 @@ void Reimu::update_action()
                 work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
-                set_action(97);
+                set_action(FighterGroundImpact);
                 rotation_z = 0.0f;
                 publish_battle_layout_scalar(4.0f);
                 reset_transform();
@@ -485,7 +485,7 @@ void Reimu::update_action()
             return;
         }
 
-        case 77: {
+        case FighterAirHitSpinning: {
             rotation_z = static_cast<float>(rotation_z - 30.0);
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -494,7 +494,7 @@ void Reimu::update_action()
                 work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
-                set_action(97);
+                set_action(FighterGroundImpact);
                 rotation_z = 0.0f;
                 publish_battle_layout_scalar(2.0f);
                 reset_transform();
@@ -510,7 +510,7 @@ void Reimu::update_action()
             return;
         }
 
-        case 78: {
+        case FighterWallBounce: {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
 
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -519,7 +519,7 @@ void Reimu::update_action()
                 work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
-                set_action(97);
+                set_action(FighterGroundImpact);
                 publish_battle_layout_scalar(2.0f);
                 return;
             }
@@ -539,13 +539,13 @@ void Reimu::update_action()
             return;
         }
 
-        case 88:
+        case FighterAirHitBlownBackGroundBounce:
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             work_short_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
             work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
-            set_action(89);
+            set_action(FighterGroundBounce);
             publish_battle_layout_scalar(5.0f);
             dispatch_indexed_event_member(22);
             return;
@@ -578,7 +578,7 @@ void Reimu::update_action()
                 outgoing_push_x = static_cast<float>(work_short_0 * -2.0);
         }
         return;
-        case 89:
+        case FighterGroundBounce:
         if (sequence_index > 0) {
             rotation_z = static_cast<float>(rotation_z - 40.0);
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
@@ -587,7 +587,7 @@ void Reimu::update_action()
                 work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
-                set_action(97);
+                set_action(FighterGroundImpact);
                 rotation_z = 0.0f;
                 publish_battle_layout_scalar(2.0f);
                 reset_transform();
@@ -626,7 +626,7 @@ void Reimu::update_action()
             work_short_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
-            set_action(97);
+            set_action(FighterGroundImpact);
             publish_battle_layout_scalar(2.0f);
             dispatch_indexed_event_member(22);
             return;

@@ -106,7 +106,7 @@ __forceinline void Komachi::check_story_card_damage_expiry()
         if ((facing == 1 && position_x > peer()->position_x) ||
             (facing == -1 && position_x < peer()->position_x))
             facing = static_cast<signed char>(-facing);
-        set_action(149);
+        set_action(FighterStoryCardCrush);
         work_flag_2 = 0;
         unread_story_flag = 0;
         emit_effect(68, position_x, static_cast<float>(position_y + 100.0), ufacing(), 1);
@@ -651,7 +651,7 @@ __forceinline void Komachi::spell_ground_particles(int object,int random_range,d
     }
 
 __forceinline void Komachi::grab_peer()
-{peer()->set_action(102);peer()->zero_velocity_acceleration();next_sequence_block();}
+{peer()->set_action(FighterHeldDoubledOver);peer()->zero_velocity_acceleration();next_sequence_block();}
 
 __forceinline void Komachi::spawn_ring817(float *p,int xoff)
 {
@@ -2243,7 +2243,7 @@ case KomachiSpellShortLife:
             forward_hit_quantity(static_cast<int>(work_float_0), 850, 1, 0);
             peer()->attack_state.hit_velocity_x = 24.0f;
             peer()->attack_state.hit_velocity_y = 15.0f;
-            peer()->set_action(74);
+            peer()->set_action(FighterAirHitLaunchedWallBounce);
             dispatch_character_wave_handle(52);publish_battle_layout_scalar(10.0f);float p[3];ring817_at(p,120);
         }
     }return;

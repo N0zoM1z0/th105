@@ -1,3 +1,4 @@
+#include "characters/FighterCommandBits.hpp"
 #include "battle/collision/Collision.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/SharedBattleRuntime.hpp"
@@ -84,8 +85,8 @@ threshold_done:
             unsigned short action = frame->ground_hit_action_override;
             if (action != 0) {
                 if (boosted_path) {
-                    if (action == FighterAirHitLaunched) selected_action = 74;
-                    else if (action == 73) selected_action = 88;
+                    if (action == FighterAirHitLaunched) selected_action = FighterAirHitLaunchedWallBounce;
+                    else if (action == FighterAirHitBlownBack) selected_action = FighterAirHitBlownBackGroundBounce;
                     else selected_action = action;
                 } else {
                     selected_action = action;
@@ -103,8 +104,8 @@ threshold_done:
             unsigned short action = frame->airborne_hit_action;
             if (action != 0) {
                 if (boosted_path) {
-                    if (action == FighterAirHitLaunched) selected_action = 74;
-                    else if (action == 73) selected_action = 88;
+                    if (action == FighterAirHitLaunched) selected_action = FighterAirHitLaunchedWallBounce;
+                    else if (action == FighterAirHitBlownBack) selected_action = FighterAirHitBlownBackGroundBounce;
                     else selected_action = action;
                 } else selected_action = action;
             } else selected_action = FighterAirHit;

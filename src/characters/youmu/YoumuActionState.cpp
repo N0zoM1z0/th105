@@ -2304,7 +2304,7 @@ void Youmu::update_action()
             if ( attack_state.collision_result == th105::CollisionHitConfirm )
             {
                 next_sequence_block();
-                attack_state.opponent->set_action(100);
+                attack_state.opponent->set_action(FighterHeldDazed);
                 attack_state.opponent->zero_velocity_acceleration();
                 attack_state.opponent->facing = -facing;
                 attack_state.opponent->position_x = (position_x + 95 * facing);
@@ -2315,7 +2315,7 @@ void Youmu::update_action()
         {
             if ( frame_index == 1 )
             {
-                attack_state.opponent->set_action(102);
+                attack_state.opponent->set_action(FighterHeldDoubledOver);
                 attack_state.opponent->position_x = (position_x + 55 * facing);
             }
             if ( !frame_timer )
@@ -2334,7 +2334,7 @@ void Youmu::update_action()
                     {
                         if ( frame_index == 4 )
                         {
-                            attack_state.opponent->set_action(100);
+                            attack_state.opponent->set_action(FighterHeldDazed);
                             attack_state.opponent->position_x = (position_x + 25 * facing);
                         }
                         if ( !frame_timer )
@@ -2351,7 +2351,7 @@ void Youmu::update_action()
                                 }
                                 else
                                 {
-                                    attack_state.opponent->set_action(53);
+                                    attack_state.opponent->set_action(FighterStandingHitFirst + 3);
                                     attack_state.opponent->position_x = (position_x + 45 * facing);
                                 }
                             }
@@ -2402,7 +2402,7 @@ void Youmu::update_action()
             if ( attack_state.collision_result == th105::CollisionHitConfirm )
             {
                 next_sequence_block();
-                attack_state.opponent->set_action(100);
+                attack_state.opponent->set_action(FighterHeldDazed);
                 attack_state.opponent->zero_velocity_acceleration();
                 attack_state.opponent->facing = -facing;
                 attack_state.opponent->position_x = (position_x + 95 * facing);
@@ -2413,7 +2413,7 @@ void Youmu::update_action()
         {
             if ( frame_index == 1 )
             {
-                attack_state.opponent->set_action(102);
+                attack_state.opponent->set_action(FighterHeldDoubledOver);
                 attack_state.opponent->position_x = (position_x + 55 * facing);
             }
             if ( !frame_timer )
@@ -2450,7 +2450,7 @@ void Youmu::update_action()
                                 }
                                 else
                                 {
-                                    attack_state.opponent->set_action(53);
+                                    attack_state.opponent->set_action(FighterStandingHitFirst + 3);
                                     attack_state.opponent->position_x = (position_x - (25 * facing));
                                 }
                             }

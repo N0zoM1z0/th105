@@ -39,15 +39,15 @@ void Yukari::finalize_action()
         rotation_z = 0;
         return;
 
-    case 72:
+    case FighterAirHitHeavyFall:
         velocity_x = -attack_state.hit_velocity_x;
         velocity_y = attack_state.hit_velocity_y;
         acceleration_y = 1.3f;
         rotation_z = 0;
         return;
 
-    case 73:
-    case 88:
+    case FighterAirHitBlownBack:
+    case FighterAirHitBlownBackGroundBounce:
         velocity_x = -attack_state.hit_velocity_x;
         velocity_y = attack_state.hit_velocity_y;
         acceleration_y = 0.8f;
@@ -55,15 +55,15 @@ void Yukari::finalize_action()
         rotation_z = 0;
         return;
 
-    case 74:
-    case 75:
+    case FighterAirHitLaunchedWallBounce:
+    case FighterAirHitBlownBackWallBounce:
         velocity_x = -attack_state.hit_velocity_x;
         velocity_y = attack_state.hit_velocity_y;
         acceleration_y = 0.8f;
         rotation_z = 0;
         return;
 
-    case 76:
+    case FighterWallSlam:
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i) {
             emit_effect(201, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
@@ -86,7 +86,7 @@ void Yukari::finalize_action()
         rotation_z = 0;
         return;
 
-    case 77:
+    case FighterAirHitSpinning:
         default_center_x = 0;
         velocity_x = -attack_state.hit_velocity_x;
         default_center_y = 85;
@@ -97,7 +97,7 @@ void Yukari::finalize_action()
         rotation_z = 0;
         return;
 
-    case 78:
+    case FighterWallBounce:
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i) {
             emit_effect(201, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
@@ -115,7 +115,7 @@ void Yukari::finalize_action()
         rotation_z = 0;
         return;
 
-    case 89:
+    case FighterGroundBounce:
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i) {
             emit_effect(201, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);

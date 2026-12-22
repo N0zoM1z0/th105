@@ -146,15 +146,15 @@ void CharacterEx::initialize_common_action_entry()
         rotation_z = 0;
         return;
 
-    case 72:
+    case FighterAirHitHeavyFall:
         velocity_x = -attack_state.hit_velocity_x;
         velocity_y = attack_state.hit_velocity_y;
         acceleration_y = 1.3f;
         rotation_z = 0;
         return;
 
-    case 73:
-    case 88:
+    case FighterAirHitBlownBack:
+    case FighterAirHitBlownBackGroundBounce:
         velocity_x = -attack_state.hit_velocity_x;
         velocity_y = attack_state.hit_velocity_y;
         acceleration_y = 0.8f;
@@ -162,15 +162,15 @@ void CharacterEx::initialize_common_action_entry()
         rotation_z = 0;
         return;
 
-    case 74:
-    case 75:
+    case FighterAirHitLaunchedWallBounce:
+    case FighterAirHitBlownBackWallBounce:
         velocity_x = -attack_state.hit_velocity_x;
         velocity_y = attack_state.hit_velocity_y;
         acceleration_y = 0.8f;
         rotation_z = 0;
         return;
 
-    case 76:
+    case FighterWallSlam:
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i)
             emit_effect(201, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
@@ -188,7 +188,7 @@ void CharacterEx::initialize_common_action_entry()
         rotation_z = 0;
         return;
 
-    case 77:
+    case FighterAirHitSpinning:
         velocity_x = -attack_state.hit_velocity_x;
         velocity_y = attack_state.hit_velocity_y;
         acceleration_y = 0.8f;
@@ -197,7 +197,7 @@ void CharacterEx::initialize_common_action_entry()
         rotation_z = 0;
         return;
 
-    case 78:
+    case FighterWallBounce:
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i)
             emit_effect(201, position_x, position_y, DIR, 1);
@@ -212,7 +212,7 @@ void CharacterEx::initialize_common_action_entry()
         rotation_z = 0;
         return;
 
-    case 89:
+    case FighterGroundBounce:
         advance_secondary_event_effect_cycle();
         emit_effect(58, position_x, position_y, DIR, -1);
         for (int i = 0; i < 5; ++i)
@@ -220,7 +220,7 @@ void CharacterEx::initialize_common_action_entry()
         rotation_z = 0;
         return;
 
-    case 97:
+    case FighterGroundImpact:
         advance_secondary_event_effect_cycle();
         emit_effect(58, position_x, position_y, DIR, -1);
         for (int i = 0; i < 5; ++i)
@@ -249,7 +249,7 @@ void CharacterEx::initialize_common_action_entry()
         work_short_4 = 0;
         return;
 
-    case 140:
+    case FighterGroundStagger:
         velocity_x = -11.0f;
         work_short_0 = 0;
         velocity_y = 0;
@@ -257,7 +257,7 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case FighterGroundGuardCrush:
-    case 144:
+    case FighterGroundGuardCrushAlternate:
         velocity_x = -12.0f;
         work_short_0 = 0;
         velocity_y = 0;
@@ -271,7 +271,7 @@ void CharacterEx::initialize_common_action_entry()
         rotation_z = 0;
         return;
 
-    case 149:
+    case FighterStoryCardCrush:
         velocity_x = -10.0f;
         velocity_y = 14.0f;
         acceleration_y = 0.5f;
@@ -349,7 +349,7 @@ void CharacterEx::initialize_common_action_entry()
         attack_state.collision_result = 0;
         return;
 
-    case 167:
+    case FighterAirGuardShallow:
         velocity_x = -6.0f;
         work_short_0 = 7;
         velocity_y = 8.0f;

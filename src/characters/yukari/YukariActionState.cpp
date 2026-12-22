@@ -895,7 +895,7 @@ case FighterAirHitLaunched:
         return;
     }
     if(work_short_0>0)--work_short_0;recovery_slide(1.0,true);advance_frame_and_dispatch();return;
-case 72:
+case FighterAirHitHeavyFall:
     if(sequence_index==1 && velocity_y<2.0f){next_sequence_block();return;}
     if(entry(1))ensure_recovery_object();velocity_y-=acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -905,7 +905,7 @@ case 72:
         return;
     }
     recovery_slide(1.0,false);advance_frame_and_dispatch();return;
-case 73:
+case FighterAirHitBlownBack:
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         recovery_land(97);
         publish_battle_layout_scalar(5.0f);
@@ -914,11 +914,11 @@ case 73:
     }
     advance_frame_and_dispatch();if(recovery_entry_sequence())return;
     if(--work_short_0<0)work_short_0=0;recovery_slide(2.5,true);return;
-case 74:
+case FighterAirHitLaunchedWallBounce:
     if(entry(1))ensure_recovery_object();
     if(sequence_index==1 && velocity_y<2.0f){next_sequence_block();return;}
-    if(classify_fighter_x_boundary() && velocity_x<=-25.0f){set_action(76);return;}
-    if(classify_fighter_x_boundary() && velocity_x<=-15.0f){set_action(78);return;}
+    if(classify_fighter_x_boundary() && velocity_x<=-25.0f){set_action(FighterWallSlam);return;}
+    if(classify_fighter_x_boundary() && velocity_x<=-15.0f){set_action(FighterWallBounce);return;}
     velocity_y-=acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         recovery_land(97);
@@ -927,17 +927,17 @@ case 74:
         return;
     }
     advance_frame_and_dispatch();return;
-case 75:
+case FighterAirHitBlownBackWallBounce:
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         recovery_land(97);
         publish_battle_layout_scalar(5.0f);
         dispatch_indexed_event_member(22);
         return;
     }
-    if(classify_fighter_x_boundary() && velocity_x<=-25.0f){set_action(76);return;}
-    if(classify_fighter_x_boundary() && velocity_x<=-15.0f){set_action(78);return;}
+    if(classify_fighter_x_boundary() && velocity_x<=-25.0f){set_action(FighterWallSlam);return;}
+    if(classify_fighter_x_boundary() && velocity_x<=-15.0f){set_action(FighterWallBounce);return;}
     advance_frame_and_dispatch();recovery_entry_sequence();return;
-case 76:
+case FighterWallSlam:
     if(sequence_index>0)rotation_z=static_cast<float>(rotation_z-30.0);
     velocity_y-=acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -957,7 +957,7 @@ case 76:
         ensure_recovery_object();
     }
     return;
-case 77:
+case FighterAirHitSpinning:
     rotation_z=static_cast<float>(rotation_z-30.0);velocity_y-=acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         dispatch_indexed_event_member(22);
@@ -968,7 +968,7 @@ case 77:
         return;
     }
     if(entry(1))ensure_recovery_object();advance_frame_and_dispatch();return;
-case 78:
+case FighterWallBounce:
     velocity_y-=acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         dispatch_indexed_event_member(22);
@@ -985,7 +985,7 @@ case 78:
         ensure_recovery_object();
     }
     return;
-case 88:
+case FighterAirHitBlownBackGroundBounce:
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         recovery_land(89);
         publish_battle_layout_scalar(5.0f);
@@ -994,7 +994,7 @@ case 88:
     }
     advance_frame_and_dispatch();if(recovery_entry_sequence())return;
     if(--work_short_0<0)work_short_0=0;recovery_slide(2.5,true);return;
-case 89:
+case FighterGroundBounce:
     if (sequence_index > 0) {
         rotation_z = static_cast<float>(rotation_z - 40.0);
         velocity_y -= acceleration_y;

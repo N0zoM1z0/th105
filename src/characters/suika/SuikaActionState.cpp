@@ -268,7 +268,7 @@ __forceinline void Suika::moving_grab_vertical()
         double offset = velocity_x * (-30.0);
         attack_state.opponent->position_x = static_cast<float>(offset * facing + position_x);
         attack_state.opponent->position_y = static_cast<float>(position_y + 110.0 + velocity_y);
-        attack_state.opponent->set_action(107);
+        attack_state.opponent->set_action(FighterHeldArmsOut);
     }
 
 __forceinline void Suika::grab_impact_effect(int object, int xoff)
@@ -2348,7 +2348,7 @@ case SuikaSpellKibakuNoJutsu:
         if(attack_state.collision_result==th105::CollisionHitConfirm){
             if(position_x>750.0f && facing==1)position_x=750.0f;
             if(position_x<550.0f && facing==-1)position_x=550.0f;
-            next_sequence_block();attack_state.opponent->set_action(102);
+            next_sequence_block();attack_state.opponent->set_action(FighterHeldDoubledOver);
             attack_state.opponent->position_x = static_cast<float>(510 * facing + position_x);
             attack_state.opponent->position_y = position_y;
             attack_state.opponent->zero_velocity_acceleration();
@@ -2357,7 +2357,7 @@ case SuikaSpellKibakuNoJutsu:
         if (resolve_stage_surface_landing_transition()) {
             attack_state.opponent->attack_state.hit_velocity_x = 0.0f;
             attack_state.opponent->attack_state.hit_velocity_y = 0.0f;
-            attack_state.opponent->set_action(53);
+            attack_state.opponent->set_action(FighterStandingHitFirst + 3);
         }
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(3))set_action(FighterStand);
@@ -2374,11 +2374,13 @@ case SuikaSpellKibakuNoJutsu:
         if(!frame_timer && frame_index==4)attack_state.opponent->position_x=static_cast<float>(400*facing+position_x);
         if(!frame_timer && frame_index==5)attack_state.opponent->position_x=static_cast<float>(330*facing+position_x);
         if(!frame_timer && frame_index==6){attack_state.opponent->crush_spirit_orbs(1);
-            if(attack_state.opponent->attack_state.health>0){attack_state.opponent->set_action(53);attack_state.opponent->facing=facing;
+            if(attack_state.opponent->attack_state.health>0){
+                attack_state.opponent->set_action(FighterStandingHitFirst + 3);
+                attack_state.opponent->facing=facing;
             } else {
                 attack_state.opponent->attack_state.hit_velocity_x = -5.0f;
                 attack_state.opponent->attack_state.hit_velocity_y = 12.0f;
-                attack_state.opponent->set_action(77);
+                attack_state.opponent->set_action(FighterAirHitSpinning);
                 attack_state.opponent->facing = -facing;
             }
         }
@@ -2429,7 +2431,7 @@ case SuikaSpellTajikaraNage:
             zero_velocity_acceleration();
             next_sequence_block();
             attack_state.opponent->zero_velocity_acceleration();
-            attack_state.opponent->set_action(107);
+            attack_state.opponent->set_action(FighterHeldArmsOut);
             sync_grab_peer();
             return;
         }
@@ -2491,7 +2493,7 @@ case SuikaSpellTajikaraNage:
                 attack_state.opponent->facing = -facing;
                 attack_state.opponent->attack_state.hit_velocity_x = 36.0f;
                 attack_state.opponent->attack_state.hit_velocity_y = -18.0f;
-                attack_state.opponent->set_action(88);
+                attack_state.opponent->set_action(FighterAirHitBlownBackGroundBounce);
                 velocity_y = 6.0f;
                 velocity_x = -6.0f;
                 acceleration_y = 0.75f;
@@ -2515,13 +2517,13 @@ case SPIRIT_DRAIN_GRAB:
             attack_state.opponent->position_x = static_cast<float>(510 * facing + position_x);
             attack_state.opponent->position_y = position_y;
             attack_state.opponent->zero_velocity_acceleration();
-            attack_state.opponent->set_action(102);
+            attack_state.opponent->set_action(FighterHeldDoubledOver);
             return;
         }
         if (resolve_stage_surface_landing_transition()) {
             attack_state.opponent->attack_state.hit_velocity_x = 0.0f;
             attack_state.opponent->attack_state.hit_velocity_y = 0.0f;
-            attack_state.opponent->set_action(53);
+            attack_state.opponent->set_action(FighterStandingHitFirst + 3);
         }
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(3))set_action(FighterStand);
@@ -2545,11 +2547,13 @@ case SPIRIT_DRAIN_GRAB:
         if(!frame_timer && frame_index==4)attack_state.opponent->position_x=static_cast<float>(400*facing+position_x);
         if(!frame_timer && frame_index==5)attack_state.opponent->position_x=static_cast<float>(330*facing+position_x);
         if(!frame_timer && frame_index==6){spirit_drain_ticks=600;
-            if(attack_state.opponent->attack_state.health>0){attack_state.opponent->set_action(53);attack_state.opponent->facing=facing;
+            if(attack_state.opponent->attack_state.health>0){
+                attack_state.opponent->set_action(FighterStandingHitFirst + 3);
+                attack_state.opponent->facing=facing;
             } else {
                 attack_state.opponent->attack_state.hit_velocity_x = -5.0f;
                 attack_state.opponent->attack_state.hit_velocity_y = 12.0f;
-                attack_state.opponent->set_action(77);
+                attack_state.opponent->set_action(FighterAirHitSpinning);
                 attack_state.opponent->facing = -facing;
             }
         }
@@ -2937,7 +2941,7 @@ case SuikaSpellOoeyamaMinagoroshi:
             select_sequence(2);
             attack_state.opponent->zero_velocity_acceleration();
             moving_grab_pose(0.0f, 70.0, 0.0);
-            attack_state.opponent->set_action(100);
+            attack_state.opponent->set_action(FighterHeldDazed);
             return;
         }
         break;
@@ -2950,7 +2954,7 @@ case SuikaSpellOoeyamaMinagoroshi:
             publish_battle_layout_scalar(10.0f);
             position_y = stage_surface_height_at_x(this);
             moving_grab_pose(0.0f, 10.0, 120.0);
-            attack_state.opponent->set_action(109);
+            attack_state.opponent->set_action(FighterHeldLaidBack);
             return;
         }
         break;
@@ -2963,7 +2967,7 @@ case SuikaSpellOoeyamaMinagoroshi:
             publish_battle_layout_scalar(10.0f);
             position_y = stage_surface_height_at_x(this);
             moving_grab_pose(0.0f, 10.0, 120.0);
-            attack_state.opponent->set_action(109);
+            attack_state.opponent->set_action(FighterHeldLaidBack);
             return;
         }
         break;
@@ -2973,7 +2977,7 @@ case SuikaSpellOoeyamaMinagoroshi:
             zero_velocity_acceleration();
             select_sequence(11);
             position_y = stage_surface_height_at_x(this);
-            attack_state.opponent->set_action(107);
+            attack_state.opponent->set_action(FighterHeldArmsOut);
             moving_grab_pose(180.0f, 21.0, 140.0);
             return;
         }
@@ -3003,8 +3007,8 @@ case SuikaSpellOoeyamaMinagoroshi:
     }
     if(sequence_index==2){
         switch(frame_index){
-        case 0:moving_grab_pose(0.0f,70.0,0.0);attack_state.opponent->set_action(100);break;
-        case 1:moving_grab_pose(0.0f,48.0,120.0);attack_state.opponent->set_action(107);break;
+        case 0:moving_grab_pose(0.0f,70.0,0.0);attack_state.opponent->set_action(FighterHeldDazed);break;
+        case 1:moving_grab_pose(0.0f,48.0,120.0);attack_state.opponent->set_action(FighterHeldArmsOut);break;
         }
     }
     if(sequence_index==3){
@@ -3014,26 +3018,26 @@ case SuikaSpellOoeyamaMinagoroshi:
             attack_state.opponent->position_x =
                 static_cast<float>(facing * (velocity_x - 25.0) + position_x);
             attack_state.opponent->position_y = static_cast<float>(position_y + 143.0 + velocity_y);
-            attack_state.opponent->set_action(107);
+            attack_state.opponent->set_action(FighterHeldArmsOut);
             break;
         case 1:
             attack_state.opponent->rotation_z = 0.0f;
             attack_state.opponent->position_x =
                 static_cast<float>(facing * (velocity_x - 35.0) + position_x);
             attack_state.opponent->position_y = static_cast<float>(position_y + 140.0 + velocity_y);
-            attack_state.opponent->set_action(107);
+            attack_state.opponent->set_action(FighterHeldArmsOut);
             break;
         }
     }
     if(sequence_index==4 && !frame_index)moving_grab_vertical();
     if(sequence_index==5){
         switch(frame_index){
-        case 0:moving_grab_pose(0.0f,10.0,120.0);attack_state.opponent->set_action(109);break;
-        case 1:moving_grab_pose(-45.0f,55.0,117.0);attack_state.opponent->set_action(109);break;
+        case 0:moving_grab_pose(0.0f,10.0,120.0);attack_state.opponent->set_action(FighterHeldLaidBack);break;
+        case 1:moving_grab_pose(-45.0f,55.0,117.0);attack_state.opponent->set_action(FighterHeldLaidBack);break;
         case 2:
             moving_grab_pose(0.0f, 83.0, 0.0);
             attack_state.opponent->attack_state.hit_stop = 20;
-            attack_state.opponent->set_action(97);
+            attack_state.opponent->set_action(FighterGroundImpact);
             attack_state.opponent->select_sequence(3);
             attack_state.opponent->zero_velocity_acceleration();
             if (!frame_timer) {
@@ -3045,8 +3049,8 @@ case SuikaSpellOoeyamaMinagoroshi:
                 dispatch_character_wave_handle(5);
             }
             break;
-        case 4:moving_grab_pose(0.0f,60.0,55.0);attack_state.opponent->set_action(103);break;
-        case 5:moving_grab_pose(0.0f,48.0,120.0);attack_state.opponent->set_action(103);break;
+        case 4:moving_grab_pose(0.0f,60.0,55.0);attack_state.opponent->set_action(FighterHeldDoubledOverAlternate);break;
+        case 5:moving_grab_pose(0.0f,48.0,120.0);attack_state.opponent->set_action(FighterHeldDoubledOverAlternate);break;
         }
     }
     if(sequence_index==6){
@@ -3056,26 +3060,26 @@ case SuikaSpellOoeyamaMinagoroshi:
             attack_state.opponent->position_x =
                 static_cast<float>(facing * (velocity_x - 25.0) + position_x);
             attack_state.opponent->position_y = static_cast<float>(position_y + 143.0 + velocity_y);
-            attack_state.opponent->set_action(107);
+            attack_state.opponent->set_action(FighterHeldArmsOut);
             break;
         case 1:
             attack_state.opponent->rotation_z = 0.0f;
             attack_state.opponent->position_x =
                 static_cast<float>(facing * (velocity_x - 35.0) + position_x);
             attack_state.opponent->position_y = static_cast<float>(position_y + 140.0 + velocity_y);
-            attack_state.opponent->set_action(107);
+            attack_state.opponent->set_action(FighterHeldArmsOut);
             break;
         }
     }
     if(sequence_index==7 && !frame_index)moving_grab_vertical();
     if(sequence_index==8){
         switch(frame_index){
-        case 0:moving_grab_pose(0.0f,10.0,120.0);attack_state.opponent->set_action(109);break;
-        case 1:moving_grab_pose(-45.0f,55.0,117.0);attack_state.opponent->set_action(109);break;
+        case 0:moving_grab_pose(0.0f,10.0,120.0);attack_state.opponent->set_action(FighterHeldLaidBack);break;
+        case 1:moving_grab_pose(-45.0f,55.0,117.0);attack_state.opponent->set_action(FighterHeldLaidBack);break;
         case 2:
             moving_grab_pose(0.0f, 83.0, 0.0);
             attack_state.opponent->attack_state.hit_stop = 20;
-            attack_state.opponent->set_action(97);
+            attack_state.opponent->set_action(FighterGroundImpact);
             attack_state.opponent->select_sequence(3);
             attack_state.opponent->zero_velocity_acceleration();
             if(!frame_timer){
@@ -3099,8 +3103,8 @@ case SuikaSpellOoeyamaMinagoroshi:
                     n = static_cast<float>(n + 1.0);
                 } while (n < 10.0f);
             }break;
-        case 4:moving_grab_pose(0.0f,60.0,55.0);attack_state.opponent->set_action(103);break;
-        case 5:moving_grab_pose(0.0f,48.0,120.0);attack_state.opponent->set_action(103);break;
+        case 4:moving_grab_pose(0.0f,60.0,55.0);attack_state.opponent->set_action(FighterHeldDoubledOverAlternate);break;
+        case 5:moving_grab_pose(0.0f,48.0,120.0);attack_state.opponent->set_action(FighterHeldDoubledOverAlternate);break;
         }
     }
     if(sequence_index==9){
@@ -3108,7 +3112,7 @@ case SuikaSpellOoeyamaMinagoroshi:
         attack_state.opponent->position_x =
             static_cast<float>(facing * (velocity_x + 45.0) + position_x);
         attack_state.opponent->position_y = static_cast<float>(position_y + 120.0 + velocity_y);
-        attack_state.opponent->set_action(107);
+        attack_state.opponent->set_action(FighterHeldArmsOut);
     }
     if(sequence_index==10){
         switch(frame_index){
@@ -3126,7 +3130,7 @@ case SuikaSpellOoeyamaMinagoroshi:
             attack_state.opponent->facing = -facing;
             attack_state.opponent->velocity_x = 0.0f;
             attack_state.opponent->velocity_y = 0.0f;
-            attack_state.opponent->set_action(89);
+            attack_state.opponent->set_action(FighterGroundBounce);
             dispatch_character_wave_handle(51);
             publish_battle_layout_scalar(20.0f);
             dispatch_character_wave_handle(12);
@@ -3167,8 +3171,10 @@ case SuikaSpellOoeyamaMinagoroshi:
             spawn_offset(SuikaObjectOoeyamaMinagoroshi, 37, 0.0, p, 3, -1);
         }
         switch(frame_index){
-        case 0:attack_state.opponent->set_action(107);moving_grab_pose(180.0f,21.0,140.0);break;
-        case 1:attack_state.opponent->set_action(107);moving_grab_pose(120.0f,85.0,85.0);attack_state.opponent->facing=-facing;break;
+        case 0:attack_state.opponent->set_action(FighterHeldArmsOut);moving_grab_pose(180.0f,21.0,140.0);break;
+        case 1:attack_state.opponent->set_action(FighterHeldArmsOut);
+            moving_grab_pose(120.0f,85.0,85.0);
+            attack_state.opponent->facing=-facing;break;
         }
     }
     if(entry(3)){velocity_x=2.0f;velocity_y=11.0f;acceleration_y=0.75f;}
