@@ -966,7 +966,7 @@ origin = "compiler_generated"
 subsystem = "ui"
 disposition = "exclude"
 confidence = "observed"
-evidence = "SHA-pinned VC8 SP1 rebuild of already-exact src/ui/select/UiSelectionState.cpp regenerates 2 standard-library COMDAT fingerprints whose complete current-inventory hit sets contain exactly 2 review candidates / 73 bytes; target/compiler hashes, relocation forms, non-relocation coverage, bounded CC tails and clone equivalence groups are replayed fail-closed"
+evidence = "SHA-pinned VC8 SP1 rebuild of already-exact src/ui/select/UiMenuStackControl.cpp regenerates 2 standard-library COMDAT fingerprints whose complete current-inventory hit sets contain exactly 2 review candidates / 73 bytes; target/compiler hashes, relocation forms, non-relocation coverage, bounded CC tails and clone equivalence groups are replayed fail-closed"
 
 [[rules]]
 id = "vc8-generated-fighter-input-phase-std-comdats-106a"

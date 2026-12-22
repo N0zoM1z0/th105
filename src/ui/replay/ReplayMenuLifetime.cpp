@@ -60,7 +60,7 @@ CMenuReplay::~CMenuReplay()
     design.virtual_cleanup();
 }
 
-void CMenuReplay::unknown_menu_method()
+void CMenuReplay::on_resume()
 {
     g_scene_mode = 22;
 }

@@ -23,7 +23,7 @@ class CMenuConnect : public Menu {
 public:
     CMenuConnect();
     virtual ~CMenuConnect();
-    virtual void unknown_menu_method();
+    virtual void on_resume();
     virtual bool update();
     virtual void render();
 

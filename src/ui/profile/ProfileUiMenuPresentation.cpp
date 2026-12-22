@@ -5,7 +5,7 @@
 #include "ProfileUiInfrastructure.hpp"
 #include "ui/replay/FileList.hpp"
 #include "ui/design/DesignBaseLifetime.hpp"
-#include "ui/select/UiSelectionState.hpp"
+#include "ui/select/UiMenuStackControl.hpp"
 
 namespace th105 {
 

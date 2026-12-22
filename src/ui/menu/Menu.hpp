@@ -13,7 +13,7 @@ public:
     Menu() { g_scene_mode = 22; }
     virtual ~Menu() { g_scene_mode = 22; }
 
-    virtual void unknown_menu_method();
+    virtual void on_resume();
     virtual bool update() = 0;
     virtual void render() = 0;
 

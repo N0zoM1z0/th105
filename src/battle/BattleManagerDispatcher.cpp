@@ -2,7 +2,7 @@
 #include "audio/IndexedSoundEvents.hpp"
 #include "BattleController.hpp"
 #include "GameMode.hpp"
-#include "ui/select/UiSelectionState.hpp"
+#include "ui/select/UiMenuStackControl.hpp"
 #include "ui/menu/BattleMenu.hpp"
 #include "ui/menu/MenuPractice.hpp"
 
@@ -17,7 +17,7 @@ CNetworkBase *get_network_session();
 void __cdecl install_menu_object(void *object);
 int CBattleManager::update_frame()
 {
-    if (has_ui_selection_state_changed())
+    if (has_menu_above_suspended())
         return scene_result;
 
     if (get_network_session() != 0) {

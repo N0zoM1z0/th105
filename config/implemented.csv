@@ -254,8 +254,8 @@ BattleCamera_snap_to_target
 Environment_set_background_offset
 force_camera_center_y
 character_key_to_name
-has_ui_selection_state_changed
-set_ui_selection_state_tracking
+has_menu_above_suspended
+set_menu_stack_suspended
 Menu_render_cursor
 is_menu_initial_press
 set_menu_input_state
@@ -446,7 +446,7 @@ CFileList_row_is_directory
 CFileList_enter_directory
 CFileList_format_item
 CMenuReplay_dtor
-CMenuReplay_unknown_menu_method
+CMenuReplay_on_resume
 CReplayList_format_item
 CFileList_populate
 CMenuReplay_render
@@ -801,7 +801,7 @@ CMenuMusic_dtor
 CMenuMusic_ctor
 CMenuMusic_update_primary
 trim_profile_ui_menu_stack
-update_profile_ui_selection
+update_ui_menu_stack
 save_recorded_replay
 CMenuContinue_update
 CMenuContinue_render
@@ -1144,7 +1144,7 @@ RosterObjectManagerBase_release_all_tracked_objects
 get_current_replay_header_code
 BattleThreadHandle_ctor
 trim_profile_ui_menu_stack_facade
-set_ui_selection_state_tracking_facade
+set_menu_stack_suspended_facade
 InfoComboResourceSubobject_release_combo_resources_46a610
 CNetworkUDP_status
 ReplayStorageSlot_clear_controls
@@ -1153,7 +1153,7 @@ get_active_input_source
 push_ui_selection_menu_facade
 PlayerSlotRecord_release_name_texture
 CInputManager_ctor
-push_ui_selection_menu
+push_ui_menu
 BgmService_allocate_handle
 EventEffectState_dispatch_emitter_state
 MenuCursorState_update

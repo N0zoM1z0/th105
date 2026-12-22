@@ -6,7 +6,7 @@
 #include "ui/profile/ProfileMenu.hpp"
 #include "ui/replay/ReplayMenu.hpp"
 #include "ui/menu/ResultMenu.hpp"
-#include "ui/select/UiSelectionState.hpp"
+#include "ui/select/UiMenuStackControl.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "audio/BgmTransition.hpp"
 #include "input/MenuInputRuntime.hpp"
@@ -55,7 +55,7 @@ int CTitle::update()
     default: break;
     }
 
-    if (has_ui_selection_state_changed())
+    if (has_menu_above_suspended())
         return 2;
 
     HoldCounters *input = get_combined_menu_hold_counters();

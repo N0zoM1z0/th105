@@ -4,7 +4,7 @@ extern "C" void __cdecl clear_menu_objects();
 
 namespace th105 {
 
-void CSelectScenario::unknown_scene_method()
+void CSelectScenario::uncalled_scene_hook()
 {
 }
 

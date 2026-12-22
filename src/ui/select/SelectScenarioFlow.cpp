@@ -2,7 +2,7 @@
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
-#include "UiSelectionState.hpp"
+#include "UiMenuStackControl.hpp"
 #include "MenuSelect.hpp"
 #include "audio/BgmTransition.hpp"
 
@@ -53,7 +53,7 @@ extern MatchSetup *get_match_setup();
 
 int CSelectScenario::update()
 {
-    if (has_ui_selection_state_changed())
+    if (has_menu_above_suspended())
         return g_scene_mode == 2 ? 2 : 16;
 
     if (scenario_input != 0 && scenario_input->hold.buttons[2] == 1) {

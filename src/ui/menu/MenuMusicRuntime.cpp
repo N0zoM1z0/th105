@@ -2,7 +2,7 @@
 #include "ui/design/DesignObjects.hpp"
 
 #include "ui/profile/ProfileMenu.hpp"
-#include "ui/select/UiSelectionState.hpp"
+#include "ui/select/UiMenuStackControl.hpp"
 #include "audio/BgmPlayback.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "config/ScoreData.hpp"

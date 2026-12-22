@@ -2,7 +2,7 @@
 #include "input/MenuInputRuntime.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 
-#include "ui/select/UiSelectionState.hpp"
+#include "ui/select/UiMenuStackControl.hpp"
 
 #include "engine/CCriticalSection.hpp"
 #include "battle/spell/SpellData.hpp"

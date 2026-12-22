@@ -279,8 +279,8 @@ BattleCamera_snap_to_target,0x004272F0,function
 Environment_set_background_offset,0x00434E10,function
 force_camera_center_y,0x00476AD0,function
 character_key_to_name,0x0043BF80,function
-has_ui_selection_state_changed,0x0043B6E0,function
-set_ui_selection_state_tracking,0x0043FFB0,function
+has_menu_above_suspended,0x0043B6E0,function
+set_menu_stack_suspended,0x0043FFB0,function
 Menu_render_cursor,0x0043F9D0,function
 is_menu_initial_press,0x0043ABD0,function
 set_menu_input_state,0x0043ABF0,function
@@ -547,7 +547,7 @@ CFileList_enter_directory,0x00439A80,function
 CFileList_format_item,0x00439B20,function
 CMenuReplay_dtor,0x00446D20,function
 CMenuReplay_scalar_deleting_destructor,0x00446F40,function
-CMenuReplay_unknown_menu_method,0x00446F60,function
+CMenuReplay_on_resume,0x00446F60,function
 CReplayList_format_item,0x0042A150,function
 CFileList_populate,0x0043A150,function
 CMenuReplay_render,0x00446650,function
@@ -945,7 +945,7 @@ CMenuMusic_ctor,0x004456D0,function
 CMenuMusic_scalar_deleting_destructor,0x00445810,function
 CMenuMusic_update_primary,0x00445360,function
 trim_profile_ui_menu_stack,0x00440010,function
-update_profile_ui_selection,0x004400D0,function
+update_ui_menu_stack,0x004400D0,function
 save_recorded_replay,0x0043BAF0,function
 CMenuContinue_update,0x00444C70,function
 CMenuContinue_render,0x00444E60,function
@@ -1326,7 +1326,7 @@ RosterObjectManagerBase_release_all_tracked_objects,0x0056DA90,function
 get_current_replay_header_code,0x0043AA40,function
 BattleThreadHandle_ctor,0x0040CF10,function
 trim_profile_ui_menu_stack_facade,0x0043B100,function
-set_ui_selection_state_tracking_facade,0x0043B110,function
+set_menu_stack_suspended_facade,0x0043B110,function
 InfoComboResourceSubobject_release_combo_resources_46a610,0x0046A610,function
 CNetworkUDP_status,0x00415D50,function
 ReplayStorageSlot_clear_controls,0x00428B70,function
@@ -1335,7 +1335,7 @@ get_active_input_source,0x0043B050,function
 push_ui_selection_menu_facade,0x0043B0F0,function
 PlayerSlotRecord_release_name_texture,0x00431390,function
 CInputManager_ctor,0x00409CF0,function
-push_ui_selection_menu,0x004406F0,function
+push_ui_menu,0x004406F0,function
 BgmService_allocate_handle,0x004036C0,function
 EventEffectState_dispatch_emitter_state,0x004695F0,function
 MenuCursorState_update,0x0041FA20,function

@@ -1,5 +1,5 @@
 #include "ui/menu/MenuConfig.hpp"
-#include "ui/select/UiSelectionState.hpp"
+#include "ui/select/UiMenuStackControl.hpp"
 #include "config/GameConfig.hpp"
 #include "input/InputManager.hpp"
 #include "engine/MinMax.hpp"

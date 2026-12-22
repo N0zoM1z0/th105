@@ -87,7 +87,7 @@ JUSTIFIED = {
 # Any other binding is counted.
 JUSTIFIED_BINDINGS = (
     "?run_full_pipeline@CBattleManagerStory@", "?constant_one@CBattleManagerStory@",
-    "?unknown_menu_method@CMenuResult@", "?on_scene_exit@Ending@",
+    "?on_resume@CMenuResult@", "?on_scene_exit@Ending@",
     "?load_texture@TitleResourceManager@", "?emit_effect@EffectObjectBase@",
     "?spawn_owned_object_via_manager@ReimuObjectOwnerSpawnView@",
     "?spawn_unparented_related_object@AyaObjectSpawnWordCallView@",

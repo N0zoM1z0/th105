@@ -14,7 +14,7 @@ class CMenuReplay : public Menu {
 public:
     CMenuReplay();
     virtual ~CMenuReplay();
-    virtual void unknown_menu_method();
+    virtual void on_resume();
     virtual bool update();
     virtual void render();
 

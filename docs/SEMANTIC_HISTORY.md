@@ -8241,3 +8241,15 @@ frame differs.
 The native link had been broken since `f9b1ba46` renamed the background list
 without updating two sources outside every exact unit; the type-name commit
 `3edd7c5f` fixed it. Relink after header changes: exact replay does not compile these.
+
+### The overlay menu stack and the uncalled scene hook — 2026-12-22
+
+The "UI selection" state is the stack of menus drawn over a scene.
+`set_menu_stack_suspended(1)` records the current depth as suspended, so only
+menus pushed later are shown; `(0)` restores them and calls the top menu's
+`on_resume` (vtable slot 1), which returns `g_scene_mode` to 22.
+`g_ui_menu_close_pending` is set when a menu's `update` returns false; the menu
+is popped once the confirm and cancel buttons are released.
+
+`IScene` slot 3 has no caller in the recovered code; CTitle and
+CSelectScenario implement it empty. It is named `uncalled_scene_hook`.

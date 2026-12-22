@@ -3,7 +3,7 @@
 #include "audio/BgmTransition.hpp"
 #include "battle/BattlePhaseBlock.hpp"
 #include "input/MenuInputRuntime.hpp"
-#include "ui/select/UiSelectionState.hpp"
+#include "ui/select/UiMenuStackControl.hpp"
 
 namespace th105 {
 
@@ -14,7 +14,7 @@ int Ending::update()
     if (cluster.ending_fade_out_requested && cluster.ending_alpha < 0xff)
         cluster.ending_alpha += 15;
 
-    if (has_ui_selection_state_changed())
+    if (has_menu_above_suspended())
         return g_scene_mode == 22 ? 20 : 2;
 
     if (cluster.ending_script_active) {

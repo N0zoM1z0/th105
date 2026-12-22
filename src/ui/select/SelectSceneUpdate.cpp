@@ -2,7 +2,7 @@
 #include "audio/IndexedSoundEvents.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #include "ui/select/MenuSelect.hpp"
-#include "ui/select/UiSelectionState.hpp"
+#include "ui/select/UiMenuStackControl.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "battle/GameMode.hpp"
 
@@ -15,7 +15,7 @@ void __cdecl rebind_selected_input(int slot,signed char distinct);
 extern "C" int g_scene_mode;
 int CSelect::update()
 {
-    if(has_ui_selection_state_changed())return g_scene_mode==2?2:3;
+    if(has_menu_above_suspended())return g_scene_mode==2?2:3;
     for(int i=0;i<2;++i) {
         if(inputs[i] && inputs[i]->hold.buttons[2]==1) {
             dispatch_indexed_event(40);

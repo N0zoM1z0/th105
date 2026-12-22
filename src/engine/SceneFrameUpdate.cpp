@@ -2,7 +2,7 @@
 #include "ui/scene/SceneTransitionState.hpp"
 
 namespace th105 {
-void __cdecl update_profile_ui_selection();
+void __cdecl update_ui_menu_stack();
 
 void __cdecl update_scene_runtime()
 {
@@ -21,6 +21,6 @@ void __cdecl update_scene_runtime()
             g_scene_fade_delta = 0.0f;
         }
     }
-    update_profile_ui_selection();
+    update_ui_menu_stack();
 }
 }

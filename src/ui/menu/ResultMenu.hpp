@@ -35,7 +35,7 @@ public:
     CMenuResult();
     virtual ~CMenuResult();
     // 1.06a shares CMenuReplay's slot +0x04 body at 0x00446F60.
-    virtual void unknown_menu_method();
+    virtual void on_resume();
     virtual bool update();
     virtual void render();
 

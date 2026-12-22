@@ -20,7 +20,7 @@ public:
     virtual ~CSelectScenario();
     virtual int update();
     virtual bool render();
-    virtual void unknown_scene_method();
+    virtual void uncalled_scene_hook();
     virtual void on_scene_enter(int previous_scene);
     virtual void on_scene_exit(int next_scene);
     virtual int update_selection();

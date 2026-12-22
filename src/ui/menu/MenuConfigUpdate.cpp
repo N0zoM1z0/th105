@@ -1,7 +1,7 @@
 #include "MenuConfig.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "ConfigAudioHelpers.hpp"
-#include "ui/select/UiSelectionState.hpp"
+#include "ui/select/UiMenuStackControl.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "config/GameConfig.hpp"
 #include "engine/D3DBackend.hpp"

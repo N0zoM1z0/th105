@@ -17,7 +17,7 @@ extern "C" th105::CInputManager *g_active_menu_input;
 namespace th105 {
 
 extern ::CDesignObjectBase *g_profile_message_main;
-void CMenuConnect::unknown_menu_method()
+void CMenuConnect::on_resume()
 {
     state=0;
     g_profile_message_main->enabled=false;

@@ -1,7 +1,7 @@
 #include "engine/Sprite.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "ProfileUiInfrastructure.hpp"
-#include "ui/select/UiSelectionState.hpp"
+#include "ui/select/UiMenuStackControl.hpp"
 #include "ui/design/DesignBaseLifetime.hpp"
 #include "ui/menu/Menu.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"
@@ -34,18 +34,18 @@ static CSprite *player_name_sprite(PlayerSlotRecord *player)
 
 bool __cdecl render_profile_ui_frame()
 {
-    if (g_ui_selection_fade &&
-        (g_ui_selection_snapshot < g_ui_selection_menu_stack.size() ||
-         g_ui_selection_snapshot <= 0)) {
+    if (g_ui_menu_fade &&
+        (g_ui_suspended_menu_count < g_ui_menu_stack.size() ||
+         g_ui_suspended_menu_count <= 0)) {
         bool result = g_renderer.begin_frame();
         if (!result)
             return result;
 
         g_renderer.set_blend_mode(RenderBlendAlpha);
         unsigned int color =
-            (static_cast<unsigned int>(g_ui_selection_fade) << 24) |
+            (static_cast<unsigned int>(g_ui_menu_fade) << 24) |
             0x00ffffffu;
-        draw_profile_overlay(g_ui_selection_fade);
+        draw_profile_overlay(g_ui_menu_fade);
         g_profile_menu_background.CDesignBase::set_color(color);
         g_profile_menu_background.CDesignBase::render();
 
@@ -70,8 +70,8 @@ bool __cdecl render_profile_ui_frame()
             ++index;
         } while (index < 2);
 
-        if (g_ui_selection_menu_stack.size() != 0)
-            g_ui_selection_menu_stack.back()->render();
+        if (g_ui_menu_stack.size() != 0)
+            g_ui_menu_stack.back()->render();
         g_renderer.finish_frame();
     }
     return true;
@@ -79,7 +79,7 @@ bool __cdecl render_profile_ui_frame()
 
 unsigned char __cdecl shutdown_profile_ui()
 {
-    g_ui_selection_snapshot = 0;
+    g_ui_suspended_menu_count = 0;
     trim_profile_ui_menu_stack();
     g_profile_ui_files.CFileList::shutdown();
     g_profile_overlay_list.CDesignBase::virtual_cleanup();

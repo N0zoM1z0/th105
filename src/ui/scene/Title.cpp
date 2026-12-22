@@ -1,5 +1,5 @@
 #include "TitleScene.hpp"
-#include "ui/select/UiSelectionState.hpp"
+#include "ui/select/UiMenuStackControl.hpp"
 #include "LoadingWatch.hpp"
 
 extern "C" void __cdecl play_bgm(const char *path);
@@ -12,7 +12,7 @@ namespace th105 {
 
 float __cdecl lookup_orientation_cosine(int angle);
 
-void CTitle::unknown_scene_method()
+void CTitle::uncalled_scene_hook()
 {
 }
 
@@ -53,13 +53,13 @@ void CTitle::on_scene_enter(int previous_scene)
         play_bgm(title_bgm_path);
 
     clear_network_session();
-    set_ui_selection_state_tracking_facade(0);
+    set_menu_stack_suspended_facade(0);
 }
 
 void CTitle::on_scene_exit(int)
 {
-    if (has_ui_selection_state_changed())
-        set_ui_selection_state_tracking_facade(1);
+    if (has_menu_above_suspended())
+        set_menu_stack_suspended_facade(1);
 }
 
 void CLoadingWatch::on_scene_enter(int previous_scene)

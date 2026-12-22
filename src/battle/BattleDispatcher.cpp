@@ -10,7 +10,7 @@ namespace th105 {
 
 int CBattleManagerStory::update_frame()
 {
-    if (has_ui_selection_state_changed()) {
+    if (has_menu_above_suspended()) {
         return scene_result;
     }
 

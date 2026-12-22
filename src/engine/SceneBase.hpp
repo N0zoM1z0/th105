@@ -9,7 +9,7 @@ struct IScene {
 
     virtual int update() = 0;
     virtual bool render() = 0;
-    virtual void unknown_scene_method() {}
+    virtual void uncalled_scene_hook() {}
     virtual void on_scene_enter(int previous_scene) {}
     virtual void on_scene_exit(int next_scene) {}
 };

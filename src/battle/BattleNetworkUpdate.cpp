@@ -3,7 +3,7 @@
 #include "input/InputSelection.hpp"
 #include "input/InputCluster.hpp"
 #include "input/InputManager.hpp"
-#include "ui/select/UiSelectionState.hpp"
+#include "ui/select/UiMenuStackControl.hpp"
 #include "network/NetworkOwners.hpp"
 
 namespace th105 {
@@ -12,7 +12,7 @@ int CBattleSV::update()
 {
     CNetworkBase *session=get_network_session();
     if(session->disconnected())return 2;
-    if(!has_ui_selection_state_changed() && g_scene_renderer->battle_phase!=5) {
+    if(!has_menu_above_suspended() && g_scene_renderer->battle_phase!=5) {
         local_input->update_player_input_counters_from_raw();
         session->publish_input();
         if(session->peer_scene()!=3) {
@@ -41,7 +41,7 @@ int CBattleCL::update()
 {
     CNetworkBase *session=get_network_session();
     if(session->disconnected())return 2;
-    if(!has_ui_selection_state_changed() && g_scene_renderer->battle_phase!=5) {
+    if(!has_menu_above_suspended() && g_scene_renderer->battle_phase!=5) {
         local_input->update_player_input_counters_from_raw();
         session->publish_input();
         if(session->peer_scene()!=3) {

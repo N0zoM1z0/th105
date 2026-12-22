@@ -411,12 +411,12 @@ ui/profile/ProfileDeckLifetime.cpp
 ui/profile/ProfileDeckRender.cpp
 ui/profile/ProfileDeckUpdate.cpp
 ui/menu/Menu.cpp
-ui/select/UiSelectionState.cpp
-ui/select/UiSelectionMenuStack.cpp
+ui/select/UiMenuStackControl.cpp
+ui/select/UiMenuStack.cpp
 ui/scene/UiSceneStateFacades.cpp
 ui/profile/ProfileUiTrim.cpp
 ui/profile/ProfileUiPop.cpp
-ui/profile/ProfileUiSelectionUpdate.cpp
+ui/profile/UiMenuStackUpdate.cpp
 ui/profile/ProfileUiStorage.cpp
 ui/profile/ProfileUiInit.cpp
 ui/profile/ProfileUiLifecycle.cpp
@@ -808,8 +808,8 @@ LINK_ALIASES = (
     ('?constant_one@CBattleManagerStory@th105@@UAEHXZ',
      '?constant_one@CBattleManager@th105@@UAEHXZ'),  # 0x00471920
     # The menu and scene vtables reuse these unadjusted entries.
-    ('?unknown_menu_method@CMenuResult@th105@@UAEXXZ',
-     '?unknown_menu_method@CMenuReplay@th105@@UAEXXZ'),  # 0x00446F60
+    ('?on_resume@CMenuResult@th105@@UAEXXZ',
+     '?on_resume@CMenuReplay@th105@@UAEXXZ'),  # 0x00446F60
     ('?on_scene_exit@Ending@th105@@UAEXH@Z',
      '?on_scene_exit@CSelectScenario@th105@@UAEXH@Z'),  # 0x0041FB70
     # Shared helper calls reached from the exact fighter and object roots.
