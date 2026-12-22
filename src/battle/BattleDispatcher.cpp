@@ -6,6 +6,7 @@
 
 #include <new>
 #include "input/ReplayStorage.hpp"
+#include "input/DirectInputScanCodes.hpp"
 
 namespace th105 {
 
@@ -15,7 +16,7 @@ int CBattleManagerStory::update_frame()
         return scene_result;
     }
 
-    if (is_menu_initial_press(1, 0, 0, 0)) {
+    if (is_menu_initial_press(ScanEscape, 0, 0, 0)) {
         if (get_session_setup_option() != SESSION_REPLAY_PLAYBACK) {
             dispatch_indexed_event(SystemSoundCancel);
             CMenuBattle *transition = new CMenuBattle(this);

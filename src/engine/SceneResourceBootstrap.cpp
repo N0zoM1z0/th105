@@ -17,6 +17,7 @@
 #include "ui/CommonSpellResources.hpp"
 #include "ui/profile/ProfileUiInfrastructure.hpp"
 #include "audio/BgmService.hpp"
+#include "input/DirectInputScanCodes.hpp"
 
 namespace th105 {
 
@@ -98,19 +99,19 @@ void __cdecl initialize_scene_resources()
     g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_NONE, 270));
 
     g_frame_input_state.reset_input_state_table();
-    g_frame_input_state.add_tracked_key(1);
-    g_frame_input_state.add_tracked_key(59);
-    g_frame_input_state.add_tracked_key(60);
-    g_frame_input_state.add_tracked_key(61);
-    g_frame_input_state.add_tracked_key(62);
-    g_frame_input_state.add_tracked_key(63);
-    g_frame_input_state.add_tracked_key(64);
-    g_frame_input_state.add_tracked_key(65);
-    g_frame_input_state.add_tracked_key(66);
-    g_frame_input_state.add_tracked_key(67);
-    g_frame_input_state.add_tracked_key(68);
-    g_frame_input_state.add_tracked_key(87);
-    g_frame_input_state.add_tracked_key(88);
+    g_frame_input_state.add_tracked_key(ScanEscape);
+    g_frame_input_state.add_tracked_key(ScanF1);
+    g_frame_input_state.add_tracked_key(ScanF2);
+    g_frame_input_state.add_tracked_key(ScanF3);
+    g_frame_input_state.add_tracked_key(ScanF4);
+    g_frame_input_state.add_tracked_key(ScanF5);
+    g_frame_input_state.add_tracked_key(ScanF6);
+    g_frame_input_state.add_tracked_key(ScanF7);
+    g_frame_input_state.add_tracked_key(ScanF8);
+    g_frame_input_state.add_tracked_key(ScanF9);
+    g_frame_input_state.add_tracked_key(ScanF10);
+    g_frame_input_state.add_tracked_key(ScanF11);
+    g_frame_input_state.add_tracked_key(ScanF12);
 
     InputBindings bindings;
     std::memset(&bindings, 0, sizeof(bindings));

@@ -7,6 +7,7 @@
 #include "audio/IndexedSoundEvents.hpp"
 #include "config/ScoreData.hpp"
 #include "input/MenuInputRuntime.hpp"
+#include "input/DirectInputScanCodes.hpp"
 
 extern "C" const char menu_music_design_path[] = "data/menu/musicroom/musicroom.dat";
 extern "C" const char title_bgm_path[];
@@ -75,7 +76,7 @@ bool CMenuMusic::update_primary()
         dispatch_indexed_event(SystemSoundConfirm);
         install_menu_object(new CProfileMenu());
     } else if (input->buttons[1] == 1 ||
-               is_menu_initial_press(1, false, false, false)) {
+               is_menu_initial_press(ScanEscape, false, false, false)) {
         dispatch_indexed_event(SystemSoundCancel);
         play_bgm(title_bgm_path);
         return false;

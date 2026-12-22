@@ -6,6 +6,7 @@
 #include <deque>
 #include <stdlib.h>
 #include <stddef.h>
+#include "platform/Win32Constants.hpp"
 
 namespace th105 {
 // Focused linked units bind these literals to the canonical PE addresses.
@@ -53,9 +54,9 @@ bool CNetworkUDP::initialize(const NetworkProtocolKey *key, int port)
     running = 1;
     pending_tokens.clear();
     send_worker.start(network_winsock_send_thread, this);
-    SetThreadPriority(send_worker.native_handle(), 15);
+    SetThreadPriority(send_worker.native_handle(), Win32ThreadPriorityTimeCritical);
     receive_worker.start(network_winsock_receive_thread, this);
-    SetThreadPriority(receive_worker.native_handle(), 15);
+    SetThreadPriority(receive_worker.native_handle(), Win32ThreadPriorityTimeCritical);
     probe_worker.start(network_udp_service_thread, this);
     return true;
 }

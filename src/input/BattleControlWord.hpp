@@ -31,13 +31,4 @@ enum BattleControlBits {
     REPLAY_CONTROL_F1 = 0x8000
 };
 
-enum ReplayMenuScanCode {
-    REPLAY_SCAN_F1 = 59,
-    REPLAY_SCAN_F2 = 60,
-    REPLAY_SCAN_F3 = 61,
-    REPLAY_SCAN_F5 = 63,
-    REPLAY_SCAN_F6 = 64,
-    REPLAY_SCAN_F7 = 65
-};
-
 } // namespace th105

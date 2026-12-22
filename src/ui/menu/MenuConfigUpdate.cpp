@@ -8,6 +8,7 @@
 #include "input/MenuInputRuntime.hpp"
 
 #include <windows.h>
+#include "input/DirectInputScanCodes.hpp"
 
 namespace th105 {
 
@@ -62,7 +63,7 @@ bool CMenuConfig::update()
             return false;
         }
         if (input->buttons[1] == 1 ||
-            is_menu_initial_press(1, false, false, false)) {
+            is_menu_initial_press(ScanEscape, false, false, false)) {
             dispatch_indexed_event(SystemSoundCancel);
             close_config_menu();
             return false;

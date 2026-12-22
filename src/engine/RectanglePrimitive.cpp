@@ -1,5 +1,6 @@
 #include "engine/CRenderer.hpp"
 #include "ui/scene/Title.hpp"
+#include "engine/D3DRenderStates.hpp"
 
 namespace th105 {
 struct RectangleColorVertex {
@@ -50,8 +51,8 @@ int CRenderer::draw_rect(
     vertices[0].rhw = vertices[1].rhw = vertices[2].rhw = vertices[3].rhw = 1.0f;
     vertices[0].color = vertices[1].color = vertices[2].color = vertices[3].color = color;
     g_title_resource_manager.bind_texture(DesignTextureHandle(), 0);
-    device->SetFVF(0x44);
-    return device->DrawPrimitiveUP(5, 2,
+    device->SetFVF(D3DVertexScreenColor);
+    return device->DrawPrimitiveUP(D3DPrimitiveTriangleStrip, 2,
         vertex_stream_data(RectangleStrip(vertices)), sizeof(vertices[0]));
 }
 #pragma fenv_access(off)

@@ -73,6 +73,17 @@ enum D3DClearMask {
     D3DClearStencil = 4
 };
 
+enum D3DPrimitiveType {
+    D3DPrimitiveLineList = 2,
+    D3DPrimitiveTriangleStrip = 5
+};
+
+// Flexible vertex formats: screen-space position and color, then textures.
+enum D3DVertexFormat {
+    D3DVertexScreenColor = 0x44,
+    D3DVertexScreenColorTexture = 0x144
+};
+
 enum { D3DStencilReplace = 3, D3DTextureStageAlphaOp = 4, D3DTextureOpModulate = 4 };
 
 } // namespace th105

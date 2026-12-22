@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <string>
 #include <vector>
+#include "platform/Win32Constants.hpp"
 
 namespace th105 {
 void __cdecl mt19937_seed_u32(unsigned int seed);
@@ -17,7 +18,7 @@ void __stdcall register_package_file_entry(
 // let VC8 generate this boundary without a custom register convention.
 static bool load_package_archive_impl(const char *path)
 {
-    FileHandle file = CreateFileA(path, 0x80000000u, 1, 0, 3, 0x80, 0);
+    FileHandle file = CreateFileA(path, Win32GenericRead, Win32FileShareRead, 0, Win32OpenExisting, Win32FileAttributeNormal, 0);
     if (file == reinterpret_cast<FileHandle>(-1))
         return false;
 

@@ -1,5 +1,6 @@
 #include "ReplayMenu.hpp"
 #include "input/MenuInputRuntime.hpp"
+#include "input/DirectInputScanCodes.hpp"
 
 namespace th105 {
 
@@ -16,7 +17,7 @@ bool CMenuReplay::update()
         guides[BROWSE_GUIDE].visible = true;
     }
 
-    if (is_menu_initial_press(1, 0, 0, 0))
+    if (is_menu_initial_press(ScanEscape, 0, 0, 0))
         return false;
 
     switch (view) {

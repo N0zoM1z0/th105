@@ -1,6 +1,7 @@
 #include "NetworkWinsockStorage.hpp"
 #include <winsock2.h>
 #include <windows.h>
+#include "platform/Win32Constants.hpp"
 
 namespace th105 {
 extern "C" WSADATA g_winsock_data;
@@ -16,8 +17,8 @@ extern "C" bool network_winsock_acquire()
 {
     EnterCriticalSection(&g_winsock_runtime_lock.native);
     if (g_winsock_refcount == 0) {
-        WSAStartup(2, &g_winsock_data);
-        int error = WSAStartup(2, &g_winsock_data);
+        WSAStartup(WinsockVersion2, &g_winsock_data);
+        int error = WSAStartup(WinsockVersion2, &g_winsock_data);
         if (error != 0) {
             switch (error) {
             case WSASYSNOTREADY: show_winsock_error("WSASYSNOTREADY"); break;

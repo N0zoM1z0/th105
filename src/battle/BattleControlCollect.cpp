@@ -2,6 +2,7 @@
 #include "input/InputSelection.hpp"
 #include "input/ReplayStorage.hpp"
 #include "input/MenuInputRuntime.hpp"
+#include "input/DirectInputScanCodes.hpp"
 
 namespace th105 {
 
@@ -12,17 +13,17 @@ void ReplayStorage::collect_control_words()
     unsigned short packed_control_bits = 0;
 
     if (!get_network_session()) {
-        if (is_menu_initial_press(REPLAY_SCAN_F1, 0, 0, 0))
+        if (is_menu_initial_press(ScanF1, 0, 0, 0))
             packed_control_bits = REPLAY_CONTROL_F1;
-        if (is_menu_initial_press(REPLAY_SCAN_F2, 0, 0, 0))
+        if (is_menu_initial_press(ScanF2, 0, 0, 0))
             packed_control_bits |= REPLAY_CONTROL_F2;
-        if (is_menu_initial_press(REPLAY_SCAN_F3, 0, 0, 0))
+        if (is_menu_initial_press(ScanF3, 0, 0, 0))
             packed_control_bits |= REPLAY_CONTROL_F3;
-        if (is_menu_initial_press(REPLAY_SCAN_F5, 0, 0, 0))
+        if (is_menu_initial_press(ScanF5, 0, 0, 0))
             packed_control_bits |= REPLAY_CONTROL_F5;
-        if (is_menu_initial_press(REPLAY_SCAN_F6, 0, 0, 0))
+        if (is_menu_initial_press(ScanF6, 0, 0, 0))
             packed_control_bits |= REPLAY_CONTROL_F6;
-        if (is_menu_initial_press(REPLAY_SCAN_F7, 0, 0, 0))
+        if (is_menu_initial_press(ScanF7, 0, 0, 0))
             packed_control_bits |= REPLAY_CONTROL_F7;
     }
 

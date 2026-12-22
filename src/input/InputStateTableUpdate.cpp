@@ -1,16 +1,9 @@
 #include "InputCluster.hpp"
+#include "input/DirectInputScanCodes.hpp"
 
 namespace th105 {
 
 namespace {
-enum DirectInputModifierScanCode {
-    ScanLeftShift = 0x2a,
-    ScanRightShift = 0x36,
-    ScanLeftAlt = 0x38,
-    ScanRightAlt = 0xb8,
-    ScanLeftControl = 0x1d,
-    ScanRightControl = 0x9d
-};
 const unsigned char KeyboardDownBit = 0x80;
 } // namespace
 

@@ -2,6 +2,7 @@
 #include "network/transport/NetworkUdpPacketPool.hpp"
 #include "network/transport/NetworkWinsockConnection.hpp"
 #include <string.h>
+#include "platform/Win32Constants.hpp"
 
 namespace th105 {
 extern "C" int __stdcall sendto(unsigned int socket, const char *buffer, int size,
@@ -71,9 +72,9 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
     local.address = htonl(0);
     local.port = htons(static_cast<unsigned short>(timeGetTime()) % 1000 + 11000);
     bool auxiliary_bound = false;
-    unsigned int auxiliary = socket(2, 2, 0);
+    unsigned int auxiliary = socket(WinsockInternetFamily, WinsockDatagramSocket, 0);
     if (auxiliary != 0xffffffffU) {
-        if (bind(auxiliary, &local, 16) >= 0)
+        if (bind(auxiliary, &local, sizeof(NetworkSocketAddress)) >= 0)
             auxiliary_bound = true;
         else
             closesocket(auxiliary);
@@ -92,21 +93,21 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
                 probe.claimed_endpoint = published;
                 probe.port = 0;
                 sendto(owner->socket, reinterpret_cast<const char *>(&probe),
-                    37, 0, &published, 16);
+                    sizeof(NetworkConnectionProbe), 0, &published, sizeof(NetworkSocketAddress));
                 if (auxiliary_bound)
                     sendto(auxiliary, reinterpret_cast<const char *>(&probe),
-                        37, 0, &published, 16);
+                        sizeof(NetworkConnectionProbe), 0, &published, sizeof(NetworkSocketAddress));
                 probe.claimed_endpoint = owner->previous_endpoint;
                 probe.port = static_cast<unsigned short>(probe_count);
                 sendto(owner->socket, reinterpret_cast<const char *>(&probe),
-                    37, 0, &owner->previous_endpoint, 16);
+                    sizeof(NetworkConnectionProbe), 0, &owner->previous_endpoint, sizeof(NetworkSocketAddress));
                 probe.port = owner->local_port + probe_count;
                 sendto(owner->socket, reinterpret_cast<const char *>(&probe),
-                    37, 0, &owner->previous_endpoint, 16);
+                    sizeof(NetworkConnectionProbe), 0, &owner->previous_endpoint, sizeof(NetworkSocketAddress));
                 if (auxiliary_bound) {
                     probe.port = ntohs(local.port) + probe_count;
                     sendto(owner->socket, reinterpret_cast<const char *>(&probe),
-                        37, 0, &owner->previous_endpoint, 16);
+                        sizeof(NetworkConnectionProbe), 0, &owner->previous_endpoint, sizeof(NetworkSocketAddress));
                 }
                 if (probe_count++ > 32) {
                     ++owner->endpoint_index;
@@ -121,7 +122,7 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
                 request_count = 0;
             } else if (owner->connection_state == TransportJoinPending) {
                 sendto(owner->socket, reinterpret_cast<const char *>(request_bytes),
-                    request_size, 0, &published, 16);
+                    request_size, 0, &published, sizeof(NetworkSocketAddress));
                 if (request_count++ > 100)
                     owner->connection_state = TransportFailed;
                 probe_count = 0;

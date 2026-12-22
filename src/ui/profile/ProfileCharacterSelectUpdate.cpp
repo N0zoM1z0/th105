@@ -8,6 +8,7 @@
 #include "input/InputManager.hpp"
 
 #include <stddef.h>
+#include "input/DirectInputScanCodes.hpp"
 
 extern "C" th105::CInputManager *g_active_menu_input;
 
@@ -33,7 +34,7 @@ bool CProfileCharacterSelect::update()
         return false;
     } else if (
         input->hold.buttons[1] == 1 ||
-        is_menu_initial_press(1, false, false, false)) {
+        is_menu_initial_press(ScanEscape, false, false, false)) {
         dispatch_indexed_event(SystemSoundCancel);
         return false;
     }

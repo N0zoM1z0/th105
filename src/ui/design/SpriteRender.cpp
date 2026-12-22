@@ -3,6 +3,7 @@
 #include "battle/animation/EffectSprite.hpp"
 
 #include <stddef.h>
+#include "engine/D3DRenderStates.hpp"
 
 namespace th105 {
 
@@ -72,7 +73,7 @@ static __forceinline void submit_sprite(CSprite &sprite, float x, float y, unsig
     }
     g_renderer.device->SetFVF(fvf);
     g_renderer.device->DrawPrimitiveUP(
-        5, 2, sprite.vertices, sizeof(SpriteVertex));
+        th105::D3DPrimitiveTriangleStrip, 2, sprite.vertices, sizeof(SpriteVertex));
 }
 
 void CSprite::render(float x, float y)

@@ -3,6 +3,7 @@
 #include "battle/BattleCamera.hpp"
 #include "battle/animation/EffectSprite.hpp"
 #include "engine/CRenderer.hpp"
+#include "engine/D3DRenderStates.hpp"
 
 namespace th105 {
 
@@ -31,7 +32,7 @@ void EventEffectStateData::render_background_effects()
 {
     g_renderer.set_blend_mode(RenderBlendAlpha);
     g_renderer.set_sampler_filter(D3DFilterLinear);
-    g_renderer.set_sampler_state(0, 2, 3);
+    g_renderer.set_sampler_state(0, D3DSamplerAddressV, D3DAddressClamp);
 
     for (std::deque<BackgroundRenderEntry>::iterator it =
              sky_layers.begin();
@@ -54,7 +55,7 @@ void EventEffectStateData::render_background_effects()
         }
     }
 
-    g_renderer.set_sampler_state(0, 2, 1);
+    g_renderer.set_sampler_state(0, D3DSamplerAddressV, D3DAddressWrap);
     g_renderer.set_sampler_filter(D3DFilterPoint);
 }
 

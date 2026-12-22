@@ -4,6 +4,7 @@
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include <stddef.h>
+#include "input/DirectInputScanCodes.hpp"
 namespace th105 {
 // The address editor: twelve address digits, then five port digits.
 int CMenuConnect::edit_address()
@@ -62,7 +63,7 @@ int CMenuConnect::edit_address()
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(SystemSoundConfirm);
         return MenuEditConfirmed;
-    } else if (get_combined_menu_hold_counters()->buttons[1] == 1 || is_menu_initial_press(1,0,0,0)) {
+    } else if (get_combined_menu_hold_counters()->buttons[1] == 1 || is_menu_initial_press(ScanEscape,0,0,0)) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(SystemSoundCancel);
         return MenuEditCancelled;
@@ -97,7 +98,7 @@ int CMenuConnect::edit_port()
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(SystemSoundConfirm);
         return MenuEditConfirmed;
-    } else if (get_combined_menu_hold_counters()->buttons[1] == 1 || is_menu_initial_press(1,0,0,0)) {
+    } else if (get_combined_menu_hold_counters()->buttons[1] == 1 || is_menu_initial_press(ScanEscape,0,0,0)) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(SystemSoundCancel);
         return MenuEditCancelled;

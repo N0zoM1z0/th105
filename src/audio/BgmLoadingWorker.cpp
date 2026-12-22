@@ -9,6 +9,7 @@
 #undef TH105_BGM_PLAY_LOCAL_OPTIMIZATION
 #undef TH105_BGM_SEPARATE_BUFFER_VOLUME
 #include "audio/BgmStreamRelease.cpp"
+#include "platform/Win32Constants.hpp"
 #endif
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
     void *, unsigned long);
@@ -21,7 +22,7 @@ void run_bgm_loading_worker()
     std::list<BgmHandleResult> &active = g_bgm_service.active_handles;
     std::list<BgmHandleResult> &pending = g_bgm_service.pending_load_handles;
     while (g_bgm_service.running) {
-        WaitForSingleObject(g_bgm_service.loading_event, 0xffffffffUL);
+        WaitForSingleObject(g_bgm_service.loading_event, Win32Infinite);
         while (!pending.empty()) {
             WaitForSingleObject(g_bgm_service.loading_event, 1);
             BgmStreamRuntime *stream = g_bgm_service.manager.lookup(

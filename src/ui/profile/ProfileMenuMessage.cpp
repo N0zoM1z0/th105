@@ -4,6 +4,7 @@
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "ui/menu/Menu.hpp"
+#include "input/DirectInputScanCodes.hpp"
 
 namespace th105 {
 
@@ -16,7 +17,7 @@ int Menu::update_profile_confirmation()
         return MESSAGE_ACKNOWLEDGED;
     }
     if (input->hold.buttons[1] == 1 ||
-        is_menu_initial_press(1, false, false, false)) {
+        is_menu_initial_press(ScanEscape, false, false, false)) {
         dispatch_indexed_event(SystemSoundCancel);
         th105::g_profile_message_main->enabled = false;
         return MESSAGE_CANCELLED;

@@ -5,6 +5,7 @@
 #include "ui/scene/Title.hpp"
 
 #include <stddef.h>
+#include "engine/D3DRenderStates.hpp"
 
 namespace th105 {
 
@@ -305,11 +306,11 @@ void SecondaryAnimation::render_secondary()
     g_renderer.set_sampler_filter(D3DFilterLinear);
     g_renderer.submit_textured_primitive(
         texture_handle,
-        5,
+        D3DPrimitiveTriangleStrip,
         point_count - 2,
         vertices,
         sizeof(SpriteVertex),
-        0x144);
+        D3DVertexScreenColorTexture);
     g_renderer.set_sampler_filter(D3DFilterPoint);
 }
 

@@ -4,6 +4,7 @@
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "ui/menu/Menu.hpp"
+#include "input/DirectInputScanCodes.hpp"
 
 namespace th105 {
 
@@ -35,7 +36,7 @@ int Menu::update_profile_message()
         hide_message();
         return (g_profile_message_cursor.selection != 0) + MESSAGE_FIRST_CHOICE;
     } else if (g_active_menu_input->hold.buttons[1] == 1 ||
-        is_menu_initial_press(1, false, false, false)) {
+        is_menu_initial_press(ScanEscape, false, false, false)) {
         dispatch_indexed_event(SystemSoundCancel);
         hide_message();
         return MESSAGE_CANCELLED;

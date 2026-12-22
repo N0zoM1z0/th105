@@ -1,5 +1,6 @@
 #include "input/ReplayStorage.hpp"
 #include "input/BattleControlWord.hpp"
+#include "input/DirectInputScanCodes.hpp"
 
 template __declspec(noinline) unsigned short &std::deque<unsigned short>::front();
 
@@ -29,12 +30,12 @@ void ReplayStorage::publish_control_words()
         control_queue_lock.leave();
         injected[0].injected_mask =
             static_cast<unsigned short>(control_word & BATTLE_PLAYER_INPUT_MASK);
-        set_menu_input_state(REPLAY_SCAN_F1, (control_word & REPLAY_CONTROL_F1) > 0);
-        set_menu_input_state(REPLAY_SCAN_F2, (control_word & REPLAY_CONTROL_F2) > 0);
-        set_menu_input_state(REPLAY_SCAN_F3, (control_word & REPLAY_CONTROL_F3) > 0);
-        set_menu_input_state(REPLAY_SCAN_F5, (control_word & REPLAY_CONTROL_F5) > 0);
-        set_menu_input_state(REPLAY_SCAN_F6, (control_word & REPLAY_CONTROL_F6) > 0);
-        set_menu_input_state(REPLAY_SCAN_F7, (control_word & REPLAY_CONTROL_F7) > 0);
+        set_menu_input_state(ScanF1, (control_word & REPLAY_CONTROL_F1) > 0);
+        set_menu_input_state(ScanF2, (control_word & REPLAY_CONTROL_F2) > 0);
+        set_menu_input_state(ScanF3, (control_word & REPLAY_CONTROL_F3) > 0);
+        set_menu_input_state(ScanF5, (control_word & REPLAY_CONTROL_F5) > 0);
+        set_menu_input_state(ScanF6, (control_word & REPLAY_CONTROL_F6) > 0);
+        set_menu_input_state(ScanF7, (control_word & REPLAY_CONTROL_F7) > 0);
     }
     if ((header.link_mask & 2) != 0) {
         control_queue_lock.enter();

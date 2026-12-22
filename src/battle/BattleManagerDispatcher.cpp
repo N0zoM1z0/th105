@@ -8,6 +8,7 @@
 
 #include <new>
 #include "input/ReplayStorage.hpp"
+#include "input/DirectInputScanCodes.hpp"
 
 namespace th105 {
 
@@ -21,11 +22,11 @@ int CBattleManager::update_frame()
         return scene_result;
 
     if (get_network_session() != 0) {
-        if (is_menu_initial_press(1, false, false, false)) {
+        if (is_menu_initial_press(ScanEscape, false, false, false)) {
             dispatch_indexed_event(SystemSoundCancel);
             return BattleFrameLeave;
         }
-    } else if (is_menu_initial_press(1, false, false, false)) {
+    } else if (is_menu_initial_press(ScanEscape, false, false, false)) {
         dispatch_indexed_event(SystemSoundCancel);
         if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK)
             return BattleFrameQuit;
@@ -43,7 +44,7 @@ int CBattleManager::update_frame()
         ReplayStorage *input = get_player2_input();
         if (input->playback_finished())
             return BattleFrameQuit;
-        if (is_menu_initial_press(1, false, false, false))
+        if (is_menu_initial_press(ScanEscape, false, false, false))
             return BattleFrameQuit;
     }
 

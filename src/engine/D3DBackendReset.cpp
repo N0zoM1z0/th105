@@ -1,4 +1,5 @@
 #include "engine/CRenderer.hpp"
+#include "platform/Win32Constants.hpp"
 namespace th105 {
 extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int index);
 extern "C" __declspec(dllimport) int __stdcall SetWindowPos(void *,void *,int,int,int,int,unsigned);
@@ -39,21 +40,23 @@ void toggle_application_window_mode()
     }
     if (g_d3d_backend.presentation.windowed) {
         int width = static_cast<int>(g_d3d_backend.presentation.back_buffer_width)
-            + GetSystemMetrics(5) + GetSystemMetrics(7) + GetSystemMetrics(45);
+            + GetSystemMetrics(Win32BorderWidth) + GetSystemMetrics(Win32DialogFrameWidth) + GetSystemMetrics(Win32EdgeWidth);
         int height = static_cast<int>(g_d3d_backend.presentation.back_buffer_height)
-            + GetSystemMetrics(4) + GetSystemMetrics(6) + GetSystemMetrics(8) + GetSystemMetrics(46);
-        int x = (GetSystemMetrics(0) - width) / 2;
-        int y = (GetSystemMetrics(1) - height) / 2;
+            + GetSystemMetrics(Win32CaptionHeight) + GetSystemMetrics(Win32BorderHeight) + GetSystemMetrics(Win32DialogFrameHeight) + GetSystemMetrics(Win32EdgeHeight);
+        int x = (GetSystemMetrics(Win32ScreenWidth) - width) / 2;
+        int y = (GetSystemMetrics(Win32ScreenHeight) - height) / 2;
         SetWindowPos(g_d3d_backend.presentation.device_window,
-            reinterpret_cast<void *>(-2),x,y,width,height,0x20);
+            reinterpret_cast<void *>(Win32InsertNotTopmost),
+            x,y,width,height,Win32SetPosFrameChanged);
     } else {
         // The native fullscreen branch performs these seven API calls before
         // recomputing its offsets; their return values are discarded.
-        GetSystemMetrics(45); GetSystemMetrics(7); GetSystemMetrics(5);
-        GetSystemMetrics(46); GetSystemMetrics(8); GetSystemMetrics(6); GetSystemMetrics(4);
-        int x = -(GetSystemMetrics(5) + GetSystemMetrics(7) + GetSystemMetrics(45)) / 2;
-        int y = -(GetSystemMetrics(6) + GetSystemMetrics(8) + GetSystemMetrics(46)) / 2 - GetSystemMetrics(4);
-        SetWindowPos(g_d3d_backend.presentation.device_window,0,x,y,0,0,0x21);
+        GetSystemMetrics(Win32EdgeWidth); GetSystemMetrics(Win32DialogFrameWidth); GetSystemMetrics(Win32BorderWidth);
+        GetSystemMetrics(Win32EdgeHeight); GetSystemMetrics(Win32DialogFrameHeight); GetSystemMetrics(Win32BorderHeight); GetSystemMetrics(Win32CaptionHeight);
+        int x = -(GetSystemMetrics(Win32BorderWidth) + GetSystemMetrics(Win32DialogFrameWidth) + GetSystemMetrics(Win32EdgeWidth)) / 2;
+        int y = -(GetSystemMetrics(Win32BorderHeight) + GetSystemMetrics(Win32DialogFrameHeight) + GetSystemMetrics(Win32EdgeHeight)) / 2 - GetSystemMetrics(Win32CaptionHeight);
+        SetWindowPos(g_d3d_backend.presentation.device_window,0,x,y,0,0,
+            Win32SetPosNoSize | Win32SetPosFrameChanged);
     }
 }
 }

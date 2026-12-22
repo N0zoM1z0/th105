@@ -8,6 +8,7 @@
 #include "battle/GameMode.hpp"
 #include "input/InputManager.hpp"
 #include "input/InputSelection.hpp"
+#include "input/DirectInputScanCodes.hpp"
 
 extern "C" th105::CInputManager *g_active_menu_input;
 
@@ -95,7 +96,7 @@ bool CMenuSelect::update_primary_selection()
             return false;
         }
     } else if (input->buttons[1] == 1 ||
-               is_menu_initial_press(1, 0, 0, 0)) {
+               is_menu_initial_press(ScanEscape, 0, 0, 0)) {
         dispatch_indexed_event(SystemSoundCancel);
         return false;
     }

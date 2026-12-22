@@ -10,6 +10,7 @@
 #include <new>
 #include <stdlib.h>
 #include <stddef.h>
+#include "platform/Win32Constants.hpp"
 
 namespace th105 {
 extern "C" int __stdcall recvfrom(unsigned int socket, char *buffer, int size,
@@ -31,6 +32,8 @@ struct NetworkReceiveRoute {
     NetworkSocketAddress second;
     unsigned int port;
 };
+// Opcode, the sender address and four unwritten bytes.
+enum { RouteForwardPacketSize = 21 };
 struct NetworkReceiveEndpointList {
     int count;
     NetworkSocketAddress endpoints[4];
@@ -206,7 +209,7 @@ void __stdcall network_udp_receive_request(CNetworkUDP *owner,
                 }
             }
             reply.redirect.count = count;
-            sendto(state.socket, reinterpret_cast<const char *>(&reply), 69, 0, sender, 16);
+            sendto(state.socket, reinterpret_cast<const char *>(&reply), sizeof(NetworkRequestRedirect), 0, sender, sizeof(NetworkSocketAddress));
             return;
         }
         for (unsigned int slot = 0; slot < state.records.size(); ++slot) {
@@ -237,7 +240,7 @@ void __stdcall network_udp_receive_request(CNetworkUDP *owner,
                 if (result == 9) {
                     reply.rejected.opcode = TransportJoinReject;
                     reply.rejected.code = response_code;
-                    sendto(state.socket, reinterpret_cast<const char *>(&reply), 5, 0, sender, 16);
+                    sendto(state.socket, reinterpret_cast<const char *>(&reply), sizeof(NetworkRequestReject), 0, sender, sizeof(NetworkSocketAddress));
                     return;
                 }
             }
@@ -258,7 +261,7 @@ void __stdcall network_udp_receive_request(CNetworkUDP *owner,
     if (reply_data != 0)
         memcpy(reply.accepted.payload, reply_data, reply_size);
     sendto(state.socket, reinterpret_cast<const char *>(&reply),
-           admission.packet_size, 0, &peer->endpoint, 16);
+           admission.packet_size, 0, &peer->endpoint, sizeof(NetworkSocketAddress));
 }
 
 typedef char RequestHeaderSize[sizeof(NetworkReceiveRequest) == 24 ? 1 : -1];
@@ -336,13 +339,13 @@ void CNetworkUDP::receive_loop()
             }
             break;
         case TransportRouteProbe:
-            if (size == 36) {
+            if (size == sizeof(NetworkReceiveRoute)) {
                 const NetworkReceiveRoute *route =
                     reinterpret_cast<const NetworkReceiveRoute *>(payload);
                 if (route->second.address == route->claimed_endpoint.address
                     && route->second.port == route->claimed_endpoint.port) {
                     reply[0] = TransportRouteReply;
-                    sendto(socket, reinterpret_cast<const char *>(reply), 1, 0, &sender, 16);
+                    sendto(socket, reinterpret_cast<const char *>(reply), sizeof(reply[0]), 0, &sender, sizeof(NetworkSocketAddress));
                 } else {
                     NetworkReceiveForwardReply &forward =
                         *reinterpret_cast<NetworkReceiveForwardReply *>(reply);
@@ -355,15 +358,15 @@ void CNetworkUDP::receive_loop()
                     } else {
                         forward.sender.port = htons(static_cast<unsigned short>(port));
                     }
-                    sendto(socket, reinterpret_cast<const char *>(reply), 21, 0,
-                           &route->second, 16);
+                    sendto(socket, reinterpret_cast<const char *>(reply), RouteForwardPacketSize, 0,
+                           &route->second, sizeof(NetworkSocketAddress));
                 }
             }
             break;
         case TransportRouteForward:
-            if (size == 20) {
+            if (size == RouteForwardPacketSize - 1) {
                 reply[0] = TransportRouteReply;
-                sendto(socket, reinterpret_cast<const char *>(reply), 1, 0, payload, 16);
+                sendto(socket, reinterpret_cast<const char *>(reply), sizeof(reply[0]), 0, payload, sizeof(NetworkSocketAddress));
             }
             break;
         case TransportRouteReply:

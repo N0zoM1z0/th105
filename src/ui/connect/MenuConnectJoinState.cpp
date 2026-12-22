@@ -3,6 +3,7 @@
 #include "battle/GameMode.hpp"
 #include "engine/SceneIds.hpp"
 #include "ui/connect/MenuConnectStateRuntime.hpp"
+#include "input/DirectInputScanCodes.hpp"
 namespace th105 {
 extern "C" const char connect_play_prompt[],connect_connecting_message[],connect_watch_instead_prompt[],
  connect_failed_message[],connect_match_in_progress_message[],connect_no_match_message[],connect_watching_refused_message[];
@@ -52,7 +53,7 @@ bool CMenuConnect::update_join()
    remember_endpoint();substate=JoinDone;return true;
   default:break;
   }
-  if(g_active_menu_input->hold.buttons[1]==1 || is_menu_initial_press(1,0,0,0)) {
+  if(g_active_menu_input->hold.buttons[1]==1 || is_menu_initial_press(ScanEscape,0,0,0)) {
    dispatch_indexed_event(SystemSoundCancel);state=ConnectMain;hide_profile_message();
    clear_network_session();network=0;
   }
@@ -87,7 +88,7 @@ bool CMenuConnect::update_join()
    remember_endpoint();substate=JoinDone;return true;
   default:break;
   }
-  if(g_active_menu_input->hold.buttons[1]==1 || is_menu_initial_press(1,0,0,0)) {
+  if(g_active_menu_input->hold.buttons[1]==1 || is_menu_initial_press(ScanEscape,0,0,0)) {
    dispatch_indexed_event(SystemSoundCancel);state=ConnectMain;hide_profile_message();
    clear_network_session();network=0;
   }

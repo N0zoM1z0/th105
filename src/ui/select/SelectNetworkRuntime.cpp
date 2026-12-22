@@ -4,6 +4,7 @@
 #include "input/MenuInputRuntime.hpp"
 #include "ui/select/SelectNetworkScenes.hpp"
 #include "network/NetworkOwners.hpp"
+#include "input/DirectInputScanCodes.hpp"
 
 namespace th105 {
 extern "C" __declspec(dllimport) void *__stdcall CreateEventA(void *,int,int,const char *);
@@ -43,7 +44,7 @@ void CSelectCL::on_scene_enter(int previous_scene)
 int CSelectSV::update()
 {
     CNetworkBase *session=get_network_session();
-    if(session->disconnected() || is_menu_initial_press(1,false,false,false))
+    if(session->disconnected() || is_menu_initial_press(ScanEscape,false,false,false))
         return SceneTitle;
     if(pending) {
         if(session->finish_session()) {
@@ -69,10 +70,10 @@ int CSelectCL::update()
 {
     CNetworkBase *session=get_network_session();
     if(get_game_mode()!=GAME_MODE_NETWORK_CLIENT ||
-       is_menu_initial_press(1,false,false,false) || session->disconnected())
+       is_menu_initial_press(ScanEscape,false,false,false) || session->disconnected())
         return SceneTitle;
-    if(g_direct_input_backend.is_raw_key_down(0x2a) ||
-       g_direct_input_backend.is_raw_key_down(0x36)) {
+    if(g_direct_input_backend.is_raw_key_down(ScanLeftShift) ||
+       g_direct_input_backend.is_raw_key_down(ScanRightShift)) {
         for(int i=0;i<9;++i) {
             if(g_direct_input_backend.is_raw_key_down(static_cast<unsigned char>(i)+2))
                 session->update_delay(i);

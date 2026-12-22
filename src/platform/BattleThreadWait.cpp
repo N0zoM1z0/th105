@@ -1,4 +1,5 @@
 #include "platform/BattleThreadHandle.hpp"
+#include "platform/Win32Constants.hpp"
 
 namespace th105 {
 
@@ -11,7 +12,7 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *handle);
 void BattleThreadHandle::wait_for_exit()
 {
     if (handle_ != 0) {
-        SetThreadPriority(handle_, 15);
+        SetThreadPriority(handle_, Win32ThreadPriorityTimeCritical);
         unsigned long exit_code = 259;
         while (exit_code == 259)
             GetExitCodeThread(handle_, &exit_code);

@@ -61,7 +61,7 @@ unsigned char __stdcall initialize_direct_input(HWND window, HINSTANCE instance)
     if (CoCreateInstance(
             CLSID_DirectInput8,
             0,
-            0x17,
+            CLSCTX_ALL | CLSCTX_REMOTE_SERVER,
             IID_IDirectInput8A,
             &g_direct_input_backend.direct_input) < 0) {
         MessageBoxA(

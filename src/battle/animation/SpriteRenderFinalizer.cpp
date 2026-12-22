@@ -1,6 +1,7 @@
 #include "EffectSprite.hpp"
 #include "engine/CRenderer.hpp"
 #include "ui/scene/Title.hpp"
+#include "engine/D3DRenderStates.hpp"
 
 #pragma float_control(except, off, push)
 void CSpriteEx::finalize_render()
@@ -23,8 +24,8 @@ void CSpriteEx::finalize_render()
 
     th105::DesignTextureHandle texture = texture_handle;
     th105::g_title_resource_manager.bind_texture(texture, 0);
-    th105::g_renderer.device->SetFVF(0x144);
+    th105::g_renderer.device->SetFVF(th105::D3DVertexScreenColorTexture);
     th105::g_renderer.device->DrawPrimitiveUP(
-        5, 2, vertices, sizeof(SpriteVertex));
+        th105::D3DPrimitiveTriangleStrip, 2, vertices, sizeof(SpriteVertex));
 }
 #pragma float_control(pop)

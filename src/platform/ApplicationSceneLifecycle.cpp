@@ -2,6 +2,7 @@
 // Reproduce with cross-v106a-application-scene-lifecycle (VC8 LTCG).
 #include "engine/SceneBase.hpp"
 #include "platform/ApplicationState.hpp"
+#include "platform/Win32Constants.hpp"
 
 namespace th105 {
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);
@@ -38,7 +39,7 @@ extern "C" unsigned long __stdcall bootstrap_scene_thread(void *)
     if (CoInitialize(0) >= 0) {
         self.scene_disposal_event = CreateEventA(0, 0, 0, 0);
         while (self.running) {
-            WaitForSingleObject(self.scene_disposal_event, 0xffffffffu);
+            WaitForSingleObject(self.scene_disposal_event, Win32Infinite);
             while (!self.retired_scenes.empty()) {
                 if (self.retired_scenes.front()) {
                     delete self.retired_scenes.front();

@@ -2,6 +2,7 @@
 #include "engine/CRenderer.hpp"
 #include "ui/scene/Title.hpp"
 #include "battle/animation/D3DXEffectInterface.hpp"
+#include "engine/D3DRenderStates.hpp"
 
 namespace th105 {
 
@@ -73,7 +74,7 @@ void BattleObjectManager::render_tail()
     service->Begin(0, 0);
     service->BeginPass(0);
     g_renderer.submit_primitive(
-        5, 2, overlay_quad, sizeof(BattleOverlayVertex), BATTLE_OVERLAY_FVF);
+        D3DPrimitiveTriangleStrip, 2, overlay_quad, sizeof(BattleOverlayVertex), BATTLE_OVERLAY_FVF);
     service->EndPass();
     service->End();
 }

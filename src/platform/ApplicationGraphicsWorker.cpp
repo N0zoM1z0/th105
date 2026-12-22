@@ -4,6 +4,7 @@
 #include "engine/CRenderer.hpp"
 #include "engine/SceneBase.hpp"
 #include "ui/scene/Fade.hpp"
+#include "platform/Win32Constants.hpp"
 
 namespace th105 {
 extern "C" __declspec(dllimport) void *__stdcall CreateEventA(void *, int, int, const char *);
@@ -41,7 +42,7 @@ extern "C" void __cdecl application_graphics_worker()
             }
         } else {
             void *pause_event = CreateEventA(0, 0, 0, 0);
-            WaitForSingleObject(self.graphics_wake_event, 0xffffffffu);
+            WaitForSingleObject(self.graphics_wake_event, Win32Infinite);
             while (self.running) {
                 for (int attempt = 0; attempt < 16; ++attempt) {
                     if (g_renderer.frame_pending_present
@@ -58,7 +59,7 @@ extern "C" void __cdecl application_graphics_worker()
                     unsigned long (__stdcall &wait)(void *, unsigned long) = WaitForSingleObject;
                     wait(pause_event, 1);
                 }
-                WaitForSingleObject(self.graphics_wake_event, 0xffffffffu);
+                WaitForSingleObject(self.graphics_wake_event, Win32Infinite);
             }
             CloseHandle(pause_event);
         }

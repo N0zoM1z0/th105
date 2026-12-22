@@ -5,6 +5,7 @@
 #include "input/InputCluster.hpp"
 #include <deque>
 #include <string>
+#include "input/DirectInputScanCodes.hpp"
 namespace th105 {
 extern "C" const char connect_endpoint_edit_prompt[];
 void CMenuConnect::begin_address_edit()
@@ -36,7 +37,7 @@ int CMenuConnect::select_list_entry()
         dispatch_indexed_event(SystemSoundConfirm);
         parse_endpoint(list_rows[list_cursor.selection]);
         return MenuEditConfirmed;
-    } else if (get_combined_menu_hold_counters()->buttons[1] == 1 || is_menu_initial_press(1,0,0,0)) {
+    } else if (get_combined_menu_hold_counters()->buttons[1] == 1 || is_menu_initial_press(ScanEscape,0,0,0)) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(SystemSoundCancel);
         return MenuEditCancelled;

@@ -7,6 +7,7 @@
 #include "ui/select/UiMenuStackControl.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
+#include "input/DirectInputScanCodes.hpp"
 
 namespace th105 {
 
@@ -68,7 +69,7 @@ int Menu::select_profile(std::string *selected, std::string *alternate)
     }
 
     if (g_active_menu_input->hold.buttons[1] == 1 ||
-        is_menu_initial_press(1, false, false, false)) {
+        is_menu_initial_press(ScanEscape, false, false, false)) {
         dispatch_indexed_event(SystemSoundCancel);
         return MenuEditCancelled;
     }

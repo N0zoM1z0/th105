@@ -1,4 +1,5 @@
 #include "AudioSchedulerRuntime.hpp"
+#include "platform/Win32Constants.hpp"
 
 namespace th105 {
 
@@ -60,7 +61,7 @@ int __stdcall wait_audio_scheduler_listener_event(void *handle)
         }
         LeaveCriticalSection(&g_audio_scheduler_state.listener_lock.native);
         if (it != end)
-            WaitForSingleObject(*it, 0xFFFFFFFFu);
+            WaitForSingleObject(*it, Win32Infinite);
     }
     return 0;
 }

@@ -4,6 +4,7 @@
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "input/InputManager.hpp"
+#include "input/DirectInputScanCodes.hpp"
 extern "C" th105::CInputManager *g_active_menu_input;
 namespace th105 {
 bool CMenuPractice::update()
@@ -29,7 +30,7 @@ bool CMenuPractice::update()
             battle->scene_result = BattleFrameQuit;
         else
             return false;
-    } else if (input->buttons[1] == 1 || is_menu_initial_press(1, 0, 0, 0)) {
+    } else if (input->buttons[1] == 1 || is_menu_initial_press(ScanEscape, 0, 0, 0)) {
         dispatch_indexed_event(SystemSoundCancel);
         return false;
     }

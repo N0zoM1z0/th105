@@ -6,6 +6,7 @@
 #include "ui/select/UiMenuStackControl.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "battle/GameMode.hpp"
+#include "input/DirectInputScanCodes.hpp"
 
 namespace th105 {
 
@@ -24,7 +25,7 @@ int CSelect::update()
             return SceneSelect;
         }
     }
-    if(is_menu_initial_press(1,false,false,false))return SceneTitle;
+    if(is_menu_initial_press(ScanEscape,false,false,false))return SceneTitle;
     if(get_game_mode()!=GAME_MODE_VS_PLAYER) {
         if(character_confirmed[1]==0)inputs[0]=get_selected_input(0);
         else inputs[0]=0;

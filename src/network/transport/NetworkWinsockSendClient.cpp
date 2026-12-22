@@ -2,6 +2,7 @@
 #include "NetworkWinsockOwner.hpp"
 #include "assets/ResourceHandleManager.hpp"
 #include <string.h>
+#include "platform/Win32Constants.hpp"
 
 extern template void std::deque<unsigned int>::push_back(const unsigned int &);
 
@@ -91,7 +92,7 @@ void CNetworkUDP::send_loop()
 {
     send_ready_event = CreateEventA(0, 0, 0, 0);
     while (running) {
-        WaitForSingleObject(send_ready_event, 0xffffffffUL);
+        WaitForSingleObject(send_ready_event, Win32Infinite);
         while (running) {
             unsigned int token;
             EnterCriticalSection(&send_queue_lock.native);
@@ -110,10 +111,10 @@ void CNetworkUDP::send_loop()
                 if (packet->timeout_ms != 0) {
                     if (timeGetTime() - packet->timestamp < packet->timeout_ms)
                         sendto(socket, reinterpret_cast<const char *>(packet->payload),
-                            packet->size, 0, packet->endpoint, 16);
+                            packet->size, 0, packet->endpoint, sizeof(NetworkSocketAddress));
                 } else {
                     sendto(socket, reinterpret_cast<const char *>(packet->payload),
-                        packet->size, 0, packet->endpoint, 16);
+                        packet->size, 0, packet->endpoint, sizeof(NetworkSocketAddress));
                 }
                 pool->release(token);
             }

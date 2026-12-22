@@ -9,6 +9,7 @@
 
 #include <string.h>
 #include <cstdlib>
+#include "input/DirectInputScanCodes.hpp"
 
 namespace th105 {
 
@@ -122,7 +123,7 @@ bool CProfileKeyConfig::update()
     guides[0].update();
     guides[1].update();
 
-    if (is_menu_initial_press(1, false, false, false)) {
+    if (is_menu_initial_press(ScanEscape, false, false, false)) {
         dispatch_indexed_event(SystemSoundCancel);
         return false;
     }

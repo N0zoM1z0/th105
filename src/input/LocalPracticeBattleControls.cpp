@@ -6,6 +6,7 @@
 #include "battle/PairEmbeddedMode.hpp"
 #include "battle/SharedBattleRuntime.hpp"
 #include "input/BattleControlWord.hpp"
+#include "input/DirectInputScanCodes.hpp"
 
 namespace th105 {
 struct CNetworkBase;
@@ -16,12 +17,12 @@ extern int g_weather;
 
 namespace {
 enum TrainingScanCode {
-    ToggleRefillKey = REPLAY_SCAN_F1,
-    FillHandsKey = REPLAY_SCAN_F2,
-    CycleHandsKey = REPLAY_SCAN_F3,
-    NextWeatherKey = REPLAY_SCAN_F5,
-    PreviousWeatherKey = REPLAY_SCAN_F6,
-    ClearWeatherKey = REPLAY_SCAN_F7
+    ToggleRefillKey = ScanF1,
+    FillHandsKey = ScanF2,
+    CycleHandsKey = ScanF3,
+    NextWeatherKey = ScanF5,
+    PreviousWeatherKey = ScanF6,
+    ClearWeatherKey = ScanF7
 };
 } // namespace
 

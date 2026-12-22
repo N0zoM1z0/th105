@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "input/InputManager.hpp"
+#include "input/DirectInputScanCodes.hpp"
 
 extern "C" th105::CInputManager *g_active_menu_input;
 extern "C" int g_next_scene_mode;
@@ -64,7 +65,7 @@ bool CMenuResult::update_active()
         menu = new CProfileMenu;
         install_menu_object(menu);
     } else if (input->buttons[1] == 1 ||
-               is_menu_initial_press(1, 0, 0, 0)) {
+               is_menu_initial_press(ScanEscape, 0, 0, 0)) {
         dispatch_indexed_event(SystemSoundCancel);
         return false;
     }

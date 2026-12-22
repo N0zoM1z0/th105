@@ -2,10 +2,11 @@
 #include "battle/animation/AnimationRenderVirtuals.hpp"
 #include "battle/BattleCamera.hpp"
 #include "engine/CRenderer.hpp"
+#include "engine/D3DRenderStates.hpp"
 namespace th105 {
 void BackgroundBase::render_base_sprites() {
  g_renderer.set_blend_mode(RenderBlendAlpha); g_renderer.set_sampler_filter(D3DFilterPoint);
- g_renderer.set_sampler_state(0,1,3); g_renderer.set_sampler_state(0,2,3);
+ g_renderer.set_sampler_state(0, D3DSamplerAddressU, D3DAddressClamp); g_renderer.set_sampler_state(0, D3DSamplerAddressV, D3DAddressClamp);
  int i=0; do {
   if(tile_texture_handles[i]!=0) {
    CSpriteEx &sprite=tile_sprites[i];
@@ -21,6 +22,6 @@ void BackgroundBase::render_base_sprites() {
   }
   ++i;
  } while(i<30);
- g_renderer.set_sampler_state(0,1,1); g_renderer.set_sampler_state(0,2,1);
+ g_renderer.set_sampler_state(0, D3DSamplerAddressU, D3DAddressWrap); g_renderer.set_sampler_state(0, D3DSamplerAddressV, D3DAddressWrap);
 }
 }

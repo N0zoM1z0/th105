@@ -11,6 +11,7 @@
 #include "input/InputSelection.hpp"
 
 #include <new>
+#include "input/DirectInputScanCodes.hpp"
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer, const char *format, ...);
@@ -106,7 +107,7 @@ bool CMenuEnd::update()
     case WAIT_DISMISSAL:
         if (get_combined_menu_hold_counters()->buttons[0] != 1 &&
             get_combined_menu_hold_counters()->buttons[1] != 1 &&
-            !is_menu_initial_press(1, 0, 0, 0))
+            !is_menu_initial_press(ScanEscape, 0, 0, 0))
             return true;
         dispatch_indexed_event(SystemSoundConfirm);
         if (get_session_setup_option() != SESSION_REPLAY_RECORD)

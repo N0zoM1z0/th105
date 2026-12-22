@@ -1,6 +1,7 @@
 #include "battle/background/BackgroundDerived.hpp"
 #include "battle/BattleCamera.hpp"
 #include "engine/CRenderer.hpp"
+#include "engine/D3DRenderStates.hpp"
 
 namespace th105 {
 extern float __cdecl lookup_orientation_sine(int angle);
@@ -9,7 +10,7 @@ void BG16::render_front()
 {
     g_renderer.set_depth_state(1, 0);
     g_renderer.set_depth_compare(D3DCompareGreater);
-    g_renderer.set_sampler_state(0, 1, 3);
+    g_renderer.set_sampler_state(0, D3DSamplerAddressU, D3DAddressClamp);
     g_renderer.set_sampler_filter(D3DFilterLinear);
     g_renderer.set_blend_mode(RenderBlendAdditive);
 
@@ -39,7 +40,7 @@ void BG16::render_front()
     g_battle_camera.place_background_sprite(&detail_sprites[2], 1.0f, 1.0f);
     detail_sprites[2].finalize_render();
 
-    g_renderer.set_sampler_state(0, 1, 1);
+    g_renderer.set_sampler_state(0, D3DSamplerAddressU, D3DAddressWrap);
     g_renderer.set_sampler_filter(D3DFilterPoint);
     g_renderer.set_blend_mode(RenderBlendAlpha);
     g_renderer.set_depth_compare(D3DCompareAlways);

@@ -5,6 +5,7 @@
 #include "ProfileDeckEdit.hpp"
 #include "input/InputManager.hpp"
 #include <map>
+#include "input/DirectInputScanCodes.hpp"
 
 extern "C" th105::CInputManager *g_active_menu_input;
 
@@ -55,7 +56,7 @@ bool CProfileDeckEdit::update()
             dispatch_indexed_event(SystemSoundConfirm);
             editing_card_count = !editing_card_count;
         }
-    } else if (g_active_menu_input->hold.buttons[1] == 1 || is_menu_initial_press(1, 0, 0, 0)) {
+    } else if (g_active_menu_input->hold.buttons[1] == 1 || is_menu_initial_press(ScanEscape, 0, 0, 0)) {
         dispatch_indexed_event(SystemSoundCancel);
         if (editing_card_count)
             editing_card_count = 0;

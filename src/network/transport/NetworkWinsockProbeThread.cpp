@@ -4,6 +4,7 @@
 #include "network/transport/NetworkWinsockOwner.hpp"
 #include <vector>
 #include <string.h>
+#include "platform/Win32Constants.hpp"
 
 namespace th105 {
 extern "C" __declspec(dllimport) void *__stdcall CreateEventA(
@@ -27,8 +28,8 @@ static __forceinline void probe_peer(CNetworkUDP &state, unsigned int slot,
     CNetworkUDP *const owner = &state;
     EnterCriticalSection(&owner->peer_lock.native);
     if (owner->records[slot].slot != -1) {
-        sendto(owner->socket, reinterpret_cast<const char *>(&report), 5, 0,
-               &owner->records[slot].endpoint, 16);
+        sendto(owner->socket, reinterpret_cast<const char *>(&report), sizeof(NetworkProbeReport), 0,
+               &owner->records[slot].endpoint, sizeof(NetworkSocketAddress));
         if (owner->records[slot].missed_probes++ >= 10)
             owner->remove_peer(slot);
         LeaveCriticalSection(&owner->peer_lock.native);
@@ -65,8 +66,8 @@ extern "C" unsigned long __stdcall network_udp_service_thread(void *parameter)
         }
         EnterCriticalSection(&owner->endpoint_lock.native);
         if (owner->connection_state == TransportConnected) {
-            sendto(owner->socket, reinterpret_cast<const char *>(&report), 5, 0,
-                   &owner->primary_endpoint, 16);
+            sendto(owner->socket, reinterpret_cast<const char *>(&report), sizeof(NetworkProbeReport), 0,
+                   &owner->primary_endpoint, sizeof(NetworkSocketAddress));
             if (owner->primary_missed_probes++ >= 10)
                 owner->connection_state = TransportFailed;
         }

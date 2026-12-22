@@ -11,6 +11,7 @@
 #include "input/Input.hpp"
 #include "input/InputSelection.hpp"
 #include "ui/scene/SceneTransitionState.hpp"
+#include "input/DirectInputScanCodes.hpp"
 
 namespace th105 {
 
@@ -104,7 +105,7 @@ int CBattleWatch::update()
 {
     CNetworkClient *session = static_cast<CNetworkClient *>(get_network_session());
     if (session->disconnected() ||
-        is_menu_initial_press(1, false, false, false) ||
+        is_menu_initial_press(ScanEscape, false, false, false) ||
         get_combined_menu_hold_counters()->buttons[1] == 1)
         return SceneTitle;
 

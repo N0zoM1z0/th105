@@ -3,6 +3,7 @@
 #include "ui/scene/Title.hpp"
 
 #include <stddef.h>
+#include "engine/D3DRenderStates.hpp"
 
 namespace th105 {
 
@@ -79,9 +80,9 @@ void CTile::render(float x, float y, int column, int row)
         g_d3d_backend.device->SetTexture(0, *texture);
         g_title_resource_manager.cached_handles[0] = handle;
     }
-    g_renderer.device->SetFVF(0x144);
+    g_renderer.device->SetFVF(D3DVertexScreenColorTexture);
     g_renderer.device->DrawPrimitiveUP(
-        5, 2, vertices, sizeof(SpriteVertex));
+        D3DPrimitiveTriangleStrip, 2, vertices, sizeof(SpriteVertex));
 }
 #pragma float_control(pop)
 

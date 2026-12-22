@@ -3,6 +3,7 @@
 #include "ui/scene/Title.hpp"
 #include <stddef.h>
 #include "Gage.hpp"
+#include "engine/D3DRenderStates.hpp"
 
 namespace th105 {
 float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
@@ -107,9 +108,9 @@ void CGage::render(float x, float y)
     }
 
     g_title_resource_manager.bind_texture(texture_handle, 0);
-    g_renderer.device->SetFVF(0x144);
+    g_renderer.device->SetFVF(D3DVertexScreenColorTexture);
     g_renderer.device->DrawPrimitiveUP(
-        5, 2, vertices, sizeof(SpriteVertex));
+        D3DPrimitiveTriangleStrip, 2, vertices, sizeof(SpriteVertex));
 }
 #pragma float_control(pop)
 

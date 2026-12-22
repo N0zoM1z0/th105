@@ -12,6 +12,7 @@
 #include "ui/design/Tile.hpp"
 #include "battle/animation/EffectSprite.hpp"
 #include "battle/spell/SpellData.hpp"
+#include "input/DirectInputScanCodes.hpp"
 
 namespace th105 {
 
@@ -45,7 +46,7 @@ private:
         REQUIRED_DECK_CARDS = 20,
         MAX_COPIES_PER_CARD = 4,
         CARD_LIST_PAGE_ROWS = 15,
-        CLEAR_DRAFT_SCAN_CODE = 0x3b // DIK_F1
+        CLEAR_DRAFT_SCAN_CODE = ScanF1
     };
 
     void select_filter(signed char page);

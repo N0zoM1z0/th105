@@ -2,6 +2,7 @@
 #include "battle/GameMode.hpp"
 #include "engine/SceneIds.hpp"
 #include "MenuConnectStateRuntime.hpp"
+#include "input/DirectInputScanCodes.hpp"
 
 namespace th105 {
 
@@ -58,7 +59,7 @@ bool CMenuConnect::update_host()
             return true;
         }
         if (g_active_menu_input->hold.buttons[1] == 1 ||
-            is_menu_initial_press(1, 0, 0, 0)) {
+            is_menu_initial_press(ScanEscape, 0, 0, 0)) {
             dispatch_indexed_event(SystemSoundCancel);
             hide_profile_message();
             clear_network_session();

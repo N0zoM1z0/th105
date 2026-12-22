@@ -2,7 +2,7 @@ schema_version = 1
 target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e"
 unit = "exact-first-bgm-service-lifetime"
 [source_pins]
-"src/assets/FileReader.hpp" = "476e59b5c51f8a249f9853d17865f465686db656406e0293ec9493b770783eae"
+"src/assets/FileReader.hpp" = "5ef6b8b22dfb1c55a0951380d0e7d84dc9943e85327af74fccbdc7f131a14409"
 "src/assets/PackageExtentValues.hpp" = "99b5e3188eec35cc2ce2a956594b84cd62b08b897810b01ac2398b9780cc8143"
 "src/assets/ResourceHandleManager.hpp" = "1006eacfdf4e9319b0841b7942effb79d050336ced6265fa43e0a78ae82adaef"
 "src/audio/BgmBufferRuntime.hpp" = "f96568f5d190a207b5b1abe484a948851817b691131a926d07fd6dfa55e0305b"
@@ -28,7 +28,7 @@ unit = "exact-first-bgm-service-lifetime"
 "src/platform/BattleThreadHandle.hpp" = "4b3230d84be5e0f3c761a330f7b0dca06884d76e125836627ce7a29e0e91440a"
 "src/platform/BattleThreadHandleRuntime.cpp" = "fb294fc10ab8411dee788cb27b0d9f624a00f777f8a6aa5804c1f98209b5d518"
 "src/platform/BattleThreadStart.cpp" = "2abe2e409f99a4ce48dc608e56bef115be828971e1797e8b69025aa6a5a11052"
-"src/platform/BattleThreadWait.cpp" = "c1988b606af2cdb723e74bc6e12435de6489c86871482aae5dda55597c19aac6"
+"src/platform/BattleThreadWait.cpp" = "26ec3fcaac90be7a6d5d90c116cf6a325554f269c15cdb2553a0026cda01cdd0"
 
 [[anchors]]
 address = "0x00402700"

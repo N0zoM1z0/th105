@@ -1,6 +1,7 @@
 #pragma once
 
 #include "PackageExtentValues.hpp"
+#include "platform/Win32Constants.hpp"
 
 struct _SECURITY_ATTRIBUTES;
 struct _OVERLAPPED;
@@ -42,7 +43,7 @@ public:
     CFileReader() : file(0) {}
     explicit CFileReader(const char *path)
     {
-        file = CreateFileA(path, 1, 1, 0, 3, 0x80, 0);
+        file = CreateFileA(path, th105::Win32FileReadData, th105::Win32FileShareRead, 0, th105::Win32OpenExisting, th105::Win32FileAttributeNormal, 0);
         if (file == reinterpret_cast<th105::FileHandle>(-1))
             file = 0;
     }
@@ -72,7 +73,7 @@ class CFileWriter {
 public:
     explicit CFileWriter(const char *path)
     {
-        file = CreateFileA(path, 0x40000000u, 0, 0, 2, 0x80, 0);
+        file = CreateFileA(path, th105::Win32GenericWrite, 0, 0, th105::Win32CreateAlways, th105::Win32FileAttributeNormal, 0);
         if (file == reinterpret_cast<th105::FileHandle>(-1))
             file = 0;
     }

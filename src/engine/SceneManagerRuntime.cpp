@@ -3,6 +3,7 @@
 #include "ui/scene/SceneTransitionState.hpp"
 #include "audio/BgmService.hpp"
 #include "audio/WaveService.hpp"
+#include "engine/D3DRenderStates.hpp"
 
 namespace th105 {
 
@@ -39,10 +40,10 @@ void CSceneManager::initialize()
     g_renderer.set_depth_state(0, 0);
     g_renderer.set_alpha_state(1, 1);
     g_renderer.set_blend_mode(RenderBlendAlpha);
-    g_renderer.set_sampler_state(0, 1, 1);
-    g_renderer.set_sampler_state(0, 2, 1);
-    g_renderer.set_sampler_state(1, 1, 1);
-    g_renderer.set_sampler_state(1, 2, 1);
+    g_renderer.set_sampler_state(0, D3DSamplerAddressU, D3DAddressWrap);
+    g_renderer.set_sampler_state(0, D3DSamplerAddressV, D3DAddressWrap);
+    g_renderer.set_sampler_state(1, D3DSamplerAddressU, D3DAddressWrap);
+    g_renderer.set_sampler_state(1, D3DSamplerAddressV, D3DAddressWrap);
 
     g_bgm_service.initialize();
     g_wave_service_lifetime.initialize();

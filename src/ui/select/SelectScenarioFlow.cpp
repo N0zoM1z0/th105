@@ -9,6 +9,7 @@
 #include "audio/BgmTransition.hpp"
 
 #include "input/InputSelection.hpp"
+#include "input/DirectInputScanCodes.hpp"
 
 extern "C" void __cdecl play_bgm(const char *path);
 extern "C" const char title_bgm_path[];
@@ -64,7 +65,7 @@ int CSelectScenario::update()
         return SceneSelectScenario;
     }
 
-    if (is_menu_initial_press(1, 0, 0, 0))
+    if (is_menu_initial_press(ScanEscape, 0, 0, 0))
         return SceneTitle;
     return update_selection();
 }
