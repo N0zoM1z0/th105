@@ -153,6 +153,13 @@ the rotation, and moves the retry to EDX. See `owner-keep/`,
   body. Many rotate the retry correctly only by changing the checked
   prefix or another live instruction.
 
+- Five further walk forms, tried 2026-12-23 against the current member names,
+  do not match. A force-inlined chain search and a `for` walk with a `found`
+  label give 330 and 327 bytes. Rereading the name at the end of the loop keeps
+  the 356-byte body and the same residual. Assigning the successor inside the
+  condition, or comparing through a helper that takes the name by reference,
+  changes the control flow.
+
 `build/gpt-6.2-sol-package-opener/probe.py` regenerates scratch variants by
 name from the selected source and the configured link's metadata. Build
 that unit first if its inputs are missing. `caller-context-audit.py` checks
