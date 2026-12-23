@@ -12,7 +12,7 @@ std::deque<short> *PlayerSlotRecord::load_default_deck(std::deque<short> *deck,i
  CsvContext reader;
  reader.load(path.c_str());
  deck->clear();
- for(int i=0;i<20;++i)deck->push_back(static_cast<short>(reader.next_int()));
+ for(int i=0;i<20;++i)deck->push_back(reader.next_int());
  return deck;
 }
 }

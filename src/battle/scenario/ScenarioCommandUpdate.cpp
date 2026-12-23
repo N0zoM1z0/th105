@@ -93,7 +93,7 @@ static __forceinline void scenario_pop_inline()
         const ScenarioControlDeque &read_queue = queue;
         const ScenarioControlDeque::const_iterator first = read_queue.begin();
         // Keep the checked read before mutation; this caller discards the word.
-        static_cast<void>(*first);
+        *first;
         queue.pop_front();
     }
     input->control_queue_lock.leave();
@@ -285,7 +285,7 @@ signed char CScenarioData::update()
                 }
             character_slot_ready:
                 if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
-                    const unsigned short word = static_cast<unsigned short>(g_pair_state);
+                    const unsigned short word = g_pair_state;
                     get_player2_input()->queue_control_word(word);
                 }
                 const signed char command_slot = scenario_text_entry(it).fighter_slot;
@@ -310,7 +310,7 @@ signed char CScenarioData::update()
             CInputManager *input = scenario.input;
             if (input->hold.buttons[InputButtonA] == 1 || input->hold.buttons[InputButtonC] != 0) {
                 if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
-                    const unsigned short word = static_cast<unsigned short>(g_pair_state);
+                    const unsigned short word = g_pair_state;
                     get_player2_input()->queue_control_word(word);
                 }
                 scenario.story_result.begin_dismissal();
@@ -357,7 +357,7 @@ signed char CScenarioData::update()
             if (input->hold.buttons[InputButtonA] != 1 && input->hold.buttons[InputButtonC] == 0)
                 goto keep_running;
             if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
-                const unsigned short word = static_cast<unsigned short>(g_pair_state);
+                const unsigned short word = g_pair_state;
                 get_player2_input()->queue_control_word(word);
             }
         }
@@ -442,7 +442,7 @@ signed char CScenarioData::update()
                     entry.resource_handle = g_title_resource_manager.load_texture(scenario_string_data(path.text), &width, &height);
                     entry.sprite.set_texture_options(
                         entry.resource_handle, 0, 0, width, height, width >> 1, height);
-                    entry.sprite.set_scale(static_cast<float>(entry.facing), 1.0f);
+                    entry.sprite.set_scale(entry.facing, 1.0f);
                     entry.show_requested = 1;
                 } else {
                     entry.show_requested = 0;
@@ -478,7 +478,7 @@ signed char CScenarioData::update()
             typedef TCommand4<std::string, int, float, float> Effect;
             Effect *character_command = static_cast<Effect *>(command);
             scenario.system_effects.spawn(scenario_string_data(character_command->arg0),
-                static_cast<unsigned short>(character_command->arg1), character_command->arg2, character_command->arg3);
+                character_command->arg1, character_command->arg2, character_command->arg3);
             break;
         }
         case ScenarioStage: {
@@ -617,9 +617,9 @@ signed char CScenarioData::update()
                               unsigned char> Color;
             Color *character_command = static_cast<Color *>(command);
             if (character_command->arg0)
-                scenario.dialogue_window_argb = (static_cast<unsigned>(character_command->arg0) << 24) |
-                    (static_cast<unsigned>(character_command->arg1) << 16) |
-                    (static_cast<unsigned>(character_command->arg2) << 8) | character_command->arg3;
+                scenario.dialogue_window_argb = (character_command->arg0 << 24) |
+                    (character_command->arg1 << 16) |
+                    (character_command->arg2 << 8) | character_command->arg3;
             else
                 scenario.dialogue_window_argb = 0;
             break;

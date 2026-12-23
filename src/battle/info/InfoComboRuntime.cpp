@@ -11,7 +11,7 @@ void ComboDisplay::render_combo(
 {
     damage = fighter->combo_damage;
     hits = fighter->combo_hits > 99 ? 99 : fighter->combo_hits;
-    rate_percent = static_cast<float>(fighter->combo_rate * 100.0);
+    rate_percent = fighter->combo_rate * 100.0;
     limit = fighter->combo_limit;
 
     float item_y = 0.0f;

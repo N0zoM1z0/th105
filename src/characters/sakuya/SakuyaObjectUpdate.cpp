@@ -11,7 +11,7 @@
 using namespace th105;
 
 namespace th105 {
-#define AS_DOUBLE(x) static_cast<double>(x)
+#define AS_DOUBLE(x) x
 #define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed])
 #define STEP() { position_x+=facing*velocity_x;position_y+=velocity_y; }
 #define RETIRE() {--active;return;}
@@ -29,7 +29,7 @@ namespace th105 {
      attack_state.collision_result == th105::CollisionGrazed ||                    \
      attack_state.collision_result == th105::CollisionClashResisted)
 #define PARENTED(a, l, c)                                                                        \
-    spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+    spawn_parented_related_object(a, position_x, position_y, facing, \
                                   l, payload, c)
 #define random_float(limit) static_cast<float>(static_cast<unsigned>(selector_random_roll(limit)))
 
@@ -46,13 +46,11 @@ __forceinline void SakuyaObject::advance_orbit()
  if (spawn_params[SpawnParamHeading] > 360.0f) spawn_params[SpawnParamHeading] -= 360.0;
 
  double facing_value = facing;
- position_x = static_cast<float>(
-     lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) * radius_0 * facing_value +
-     (facing_value * owner_character->velocity_x + owner_character->position_x));
+ position_x = lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) * radius_0 * facing_value +
+     (facing_value * owner_character->velocity_x + owner_character->position_x);
 
- position_y = static_cast<float>(
-     lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) * radius_0 * 0.25 +
-     (owner_character->position_y + 125.0 + owner_character->velocity_y));
+ position_y = lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) * radius_0 * 0.25 +
+     (owner_character->position_y + 125.0 + owner_character->velocity_y);
 
  if (spawn_params[SpawnParamHeading] >= 0.0f && spawn_params[SpawnParamHeading] <= 180.0f) {
   draw_layer = -1;
@@ -67,7 +65,7 @@ static __forceinline void spawn_close_up_magic_child(
     SakuyaObject &object, const float (&parameters)[3])
 {
  object.owner_character->spawn_owned_object_via_manager(
-     SakuyaObjectCloseUpMagicChild, object.position_x, object.position_y, static_cast<unsigned char>(object.facing),
+     SakuyaObjectCloseUpMagicChild, object.position_x, object.position_y, object.facing,
      -1, parameters, 3);
 }
 
@@ -75,15 +73,15 @@ static __forceinline void spawn_night_mist_murderer_child(
     SakuyaObject &object, const float (&parameters)[4])
 {
  object.spawn_unparented_related_object(SakuyaObjectNightMistMurderer, object.position_x, object.position_y,
-                         static_cast<unsigned char>(object.facing), 1,
+                         object.facing, 1,
                          parameters, 4);
 }
 
 static __forceinline void advance_fade_scale(SakuyaObject &object)
 {
  double const delta = object.growth_0;
- object.scale_x = static_cast<float>(delta + object.scale_x);
- object.growth_0 -= static_cast<double>(0.1f);
+ object.scale_x = delta + object.scale_x;
+ object.growth_0 -= 0.1f;
  if (object.growth_0 <= 0.02f) object.growth_0 = 0.02f;
 }
 
@@ -194,7 +192,7 @@ void SakuyaObject::update_action()
         velocity_y = static_cast<float>(random_float(30) * AS_DOUBLE(0.05f)) + 5.0;
     }
     if(frame_index==0 || frame_index==2)MOVE();
-    if(frame_index==1)set_velocity_polar(spawn_params[SpawnParamHeading],static_cast<float>(spawn_params[SpawnParamSpeed]*AS_DOUBLE(0.05f)));
+    if(frame_index==1)set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]*AS_DOUBLE(0.05f));
    }
    if(frame_index==4) {rotation_z-=30.0;velocity_y-=0.5;if (color_alpha <= 10) RETIRE();color_alpha-=10;}
   } break; case 3: {
@@ -230,14 +228,14 @@ void SakuyaObject::update_action()
            owner_character->dispatch_character_wave_handle(3);
            sequence_time = 0;
            velocity_x = -velocity_x;
-           velocity_y = static_cast<float>(random_float(40) * AS_DOUBLE(0.1f) + 6.0);
+           velocity_y = random_float(40) * AS_DOUBLE(0.1f) + 6.0;
            return;
        }
     if (attack_state.remaining_hits <= 0) {
      alpha_1 -= 20.0;
-     color_alpha = static_cast<unsigned char>(alpha_1);
+     color_alpha = alpha_1;
      if (alpha_1 < 0) RETIRE();
-     set_secondary_animation_alpha(static_cast<unsigned char>(alpha_1));
+     set_secondary_animation_alpha(alpha_1);
     } else if (sequence_index == 0 && velocity_y < 0 &&
                position_y <= stage_surface_height_at_x(this)) {
         owner_character->dispatch_character_wave_handle(3);
@@ -281,14 +279,14 @@ void SakuyaObject::update_action()
            owner_character->dispatch_character_wave_handle(3);
            sequence_time = 0;
            velocity_x = -velocity_x;
-           velocity_y = static_cast<float>(random_float(40) * AS_DOUBLE(0.1f) + 6.0);
+           velocity_y = random_float(40) * AS_DOUBLE(0.1f) + 6.0;
            return;
        }
     if (attack_state.remaining_hits <= 0) {
      alpha_1 -= 20.0;
-     color_alpha = static_cast<unsigned char>(alpha_1);
+     color_alpha = alpha_1;
      if (alpha_1 < 0) RETIRE();
-     set_secondary_animation_alpha(static_cast<unsigned char>(alpha_1));
+     set_secondary_animation_alpha(alpha_1);
     }
     else if(sequence_index==3) {
         if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
@@ -374,7 +372,7 @@ void SakuyaObject::update_action()
    position_y += velocity_y;
    if (frame_index == 1) {
     float payload[3] = {spawn_params[SpawnParamHeading], 0, 2};
-    owner_character->spawn_owned_object_via_manager(804, position_x, position_y, static_cast<unsigned char>(facing),
+    owner_character->spawn_owned_object_via_manager(804, position_x, position_y, facing,
                            -1, payload, 3);
    }
   }
@@ -526,10 +524,10 @@ void SakuyaObject::update_action()
            owner_character->dispatch_character_wave_handle(3);
            sequence_time = 0;
            velocity_x = -velocity_x * 0.5;
-           velocity_y = static_cast<float>(random_float(40) * AS_DOUBLE(0.1f) + 6.0);
+           velocity_y = random_float(40) * AS_DOUBLE(0.1f) + 6.0;
            return;
        }
-    if(attack_state.remaining_hits<=0){alpha_1-=20.0;color_alpha=static_cast<unsigned char>(alpha_1);if(alpha_1<0)RETIRE();}
+    if(attack_state.remaining_hits<=0){alpha_1-=20.0;color_alpha=alpha_1;if(alpha_1<0)RETIRE();}
     else if(sequence_index<2) {
         if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
             velocity_x = -velocity_x;
@@ -600,7 +598,7 @@ void SakuyaObject::update_action()
               owner_character->dispatch_character_wave_handle(3);
               sequence_time = 0;
               velocity_x = -velocity_x * 0.25;
-              velocity_y = static_cast<float>(random_float(40) * AS_DOUBLE(0.1f) + 6.0);
+              velocity_y = random_float(40) * AS_DOUBLE(0.1f) + 6.0;
               return;
           }
       } else {
@@ -652,7 +650,7 @@ void SakuyaObject::update_action()
       if (fade_0 < 0.001f)
           fade_0 = 0.01f;
       double const delta = fade_0;
-      scale_y = scale_x = static_cast<float>(delta + scale_x);
+      scale_y = scale_x = delta + scale_x;
       if (sequence_time >= 5) {
           if (color_alpha <= 10)
               RETIRE();
@@ -689,20 +687,20 @@ void SakuyaObject::update_action()
            if (frame_timer == 0) {
                float child[3] = {0, 0, 1};
                spawn_parented_related_object(SakuyaObjectPropellingSilver, position_x, position_y,
-                                             static_cast<unsigned char>(facing), 1,
+                                             facing, 1,
                                              child, 3);
                child[1] = -15;
                child[2] = 4;
                spawn_unparented_related_object(SakuyaObjectPropellingSilver, position_x, position_y,
-                                               static_cast<unsigned char>(facing), 1,
+                                               facing, 1,
                                                child, 3);
            }
            if (CONTACT24768) {
                set_sequence_frame(3);
                owner_character->dispatch_character_wave_handle(3);
                sequence_time = 0;
-               velocity_x = static_cast<float>(static_cast<unsigned>(selector_random_roll(16) - 8));
-               velocity_y = static_cast<float>(random_float(40) * AS_DOUBLE(0.1f) + 6.0);
+               velocity_x = static_cast<unsigned>(selector_random_roll(16) - 8);
+               velocity_y = random_float(40) * AS_DOUBLE(0.1f) + 6.0;
                return;
            }
            if (attack_state.remaining_hits <= 0) {
@@ -713,8 +711,8 @@ void SakuyaObject::update_action()
    }
    if (frame_index == 2 || frame_index == 3) {
        if (frame_timer == 0 && frame_index == 2) {
-           velocity_x = static_cast<float>(static_cast<unsigned>(selector_random_roll(16) - 8));
-           velocity_y = static_cast<float>(random_float(40) * AS_DOUBLE(0.1f) + 6.0);
+           velocity_x = static_cast<unsigned>(selector_random_roll(16) - 8);
+           velocity_y = random_float(40) * AS_DOUBLE(0.1f) + 6.0;
        }
        velocity_y -= AS_DOUBLE(0.35f);
        rotation_z += 10.0;
@@ -792,15 +790,15 @@ void SakuyaObject::update_action()
      release_secondary_animation_renderer();
      sequence_time = 0;
      velocity_x = -velocity_x;
-     velocity_y = static_cast<float>(random_float(40) * AS_DOUBLE(0.1f) + 6.0);
+     velocity_y = random_float(40) * AS_DOUBLE(0.1f) + 6.0;
      return;
     }
 
     if (attack_state.remaining_hits <= 0 || OUTSIDE(1380.0f, -100.0, 900.0, -200.0)) {
      alpha_1 -= 20.0;
-     color_alpha = static_cast<unsigned char>(alpha_1);
+     color_alpha = alpha_1;
      if (alpha_1 < 0) RETIRE();
-     set_secondary_animation_alpha(static_cast<unsigned char>(alpha_1));
+     set_secondary_animation_alpha(alpha_1);
     } else if (sequence_index <= 2 && attack_state.remaining_hits > 1) {
      if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
       owner_character->dispatch_character_wave_handle(3);
@@ -1000,7 +998,7 @@ void SakuyaObject::update_action()
          position_x += facing * velocity_x;
          position_y += velocity_y * 0.25;
          rotation_z += spin_1;
-         scale_y = scale_x = static_cast<float>(scale_x + AS_DOUBLE(0.02f));
+         scale_y = scale_x = scale_x + AS_DOUBLE(0.02f);
          if (sequence_time >= 0) {
              if (color_alpha <= 5)
                  RETIRE();
@@ -1022,16 +1020,16 @@ void SakuyaObject::update_action()
    if (sequence_time >= spawn_params[SpawnParamDuration3]) {
     next_sequence_block();
     const float heading = -atan2_degrees(
-        static_cast<float>(attack_state.opponent->position_y + 100.0 - position_y),
-        static_cast<float>(facing * (attack_state.opponent->position_x - position_x)));
+        attack_state.opponent->position_y + 100.0 - position_y,
+        facing * (attack_state.opponent->position_x - position_x));
     spawn_params[SpawnParamHeading] = heading;
     rotation_z = heading;
 
     float children[4] = {spawn_params[SpawnParamHeading], 0, 4, 0};
-    spawn_parented_related_object(SakuyaObjectKillingDoll, position_x, position_y, static_cast<unsigned char>(facing),
+    spawn_parented_related_object(SakuyaObjectKillingDoll, position_x, position_y, facing,
                                   -1, children, 4);
     children[2] = 5;
-    spawn_parented_related_object(SakuyaObjectKillingDoll, position_x, position_y, static_cast<unsigned char>(facing),
+    spawn_parented_related_object(SakuyaObjectKillingDoll, position_x, position_y, facing,
                                   -1, children, 4);
     spawn_params[SpawnParamSpeed] = 35.0f;
     return;
@@ -1118,8 +1116,8 @@ void SakuyaObject::update_action()
     next_sequence_block();
     float *parameters = spawn_params;
     parameters[0] = -atan2_degrees(
-        static_cast<float>(attack_state.opponent->position_y + 100.0 - position_y),
-        static_cast<float>(facing * (attack_state.opponent->position_x - position_x)));
+        attack_state.opponent->position_y + 100.0 - position_y,
+        facing * (attack_state.opponent->position_x - position_x));
     parameters[1] = 80.0f;
     rotation_z = parameters[0];
     return;
@@ -1146,7 +1144,7 @@ void SakuyaObject::update_action()
    if (parent_object->frame_index > 0) RETIRE();
   }
   if (sequence_index == 6) {
-   scale_y = scale_x = static_cast<float>(scale_x - AS_DOUBLE(0.01f));
+   scale_y = scale_x = scale_x - AS_DOUBLE(0.01f);
    if (color_alpha <= 20) {
     --active;
     return;
@@ -1156,7 +1154,7 @@ void SakuyaObject::update_action()
    color_green -= 20;
   }
   if (sequence_index == 7) {
-   scale_y = scale_x = static_cast<float>(scale_x + AS_DOUBLE(0.2f));
+   scale_y = scale_x = scale_x + AS_DOUBLE(0.2f);
    if (color_alpha <= 30) RETIRE();
    color_alpha -= 30;
    color_blue -= 30;
@@ -1203,10 +1201,10 @@ void SakuyaObject::update_action()
            owner_character->dispatch_character_wave_handle(3);
            sequence_time = 0;
            velocity_x = -velocity_x * 0.5;
-           velocity_y = static_cast<float>(random_float(40) * AS_DOUBLE(0.1f) + 6.0);
+           velocity_y = random_float(40) * AS_DOUBLE(0.1f) + 6.0;
            return;
        }
-    if(attack_state.remaining_hits<=0){alpha_1-=20.0;color_alpha=static_cast<unsigned char>(alpha_1);if(alpha_1<0)RETIRE();}
+    if(attack_state.remaining_hits<=0){alpha_1-=20.0;color_alpha=alpha_1;if(alpha_1<0)RETIRE();}
     else if(sequence_index<1){
         if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
             velocity_x = -velocity_x;
@@ -1312,7 +1310,7 @@ void SakuyaObject::update_action()
            sequence_time <= 150) {
            float child[4] = {0, 0, 2, 0};
            spawn_unparented_related_object(SakuyaObjectLuminesRicochet, 1280.0f, position_y,
-                                           static_cast<unsigned char>(facing), 1,
+                                           facing, 1,
                                            child, 4);
            owner_character->dispatch_character_wave_handle(7);
            velocity_x = -velocity_x;
@@ -1323,7 +1321,7 @@ void SakuyaObject::update_action()
        if (facing * velocity_x < 0 && position_x <= g_battle_camera.viewport_left &&
            sequence_time <= 150) {
            float child[4] = {0, 0, 2, 0};
-           spawn_unparented_related_object(SakuyaObjectLuminesRicochet, 0, position_y, static_cast<unsigned char>(facing),
+           spawn_unparented_related_object(SakuyaObjectLuminesRicochet, 0, position_y, facing,
                                            1, child, 4);
            owner_character->dispatch_character_wave_handle(7);
            velocity_x = -velocity_x;
@@ -1334,7 +1332,7 @@ void SakuyaObject::update_action()
        if (velocity_y > 0 && position_y >= g_battle_camera.viewport_top && sequence_time <= 150) {
            float child[4] = {0, 0, 2, 0};
            spawn_unparented_related_object(SakuyaObjectLuminesRicochet, position_x, position_y,
-                                           static_cast<unsigned char>(facing), 1,
+                                           facing, 1,
                                            child, 4);
            owner_character->dispatch_character_wave_handle(7);
            velocity_y = -velocity_y;
@@ -1345,7 +1343,7 @@ void SakuyaObject::update_action()
        if (velocity_y < 0 && position_y <= 0 && sequence_time <= 150) {
            float child[4] = {0, 0, 2, 0};
            spawn_unparented_related_object(SakuyaObjectLuminesRicochet, position_x, position_y,
-                                           static_cast<unsigned char>(facing), 1,
+                                           facing, 1,
                                            child, 4);
            owner_character->dispatch_character_wave_handle(7);
            velocity_y = -velocity_y;
@@ -1378,8 +1376,8 @@ void SakuyaObject::update_action()
       if (parent_object->frame_index > 0)
           RETIRE();
   }
-  if(sequence_index==2){scale_y=scale_x=static_cast<float>(scale_x-AS_DOUBLE(0.01f));if(color_alpha<=20)RETIRE();color_alpha-=20;}
-  if(sequence_index==3){scale_y=scale_x=static_cast<float>(scale_x+AS_DOUBLE(0.1f));if(color_alpha<=30)RETIRE();color_alpha-=30;}
+  if(sequence_index==2){scale_y=scale_x=scale_x-AS_DOUBLE(0.01f);if(color_alpha<=20)RETIRE();color_alpha-=20;}
+  if(sequence_index==3){scale_y=scale_x=scale_x+AS_DOUBLE(0.1f);if(color_alpha<=30)RETIRE();color_alpha-=30;}
   STEP();FRAME_EXIT();
  case SakuyaObjectStopwatch:
   if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
@@ -1391,15 +1389,14 @@ void SakuyaObject::update_action()
        ++count_1;
        if (count_1 >= 300)
            state_0 = 2;
-       float radius = static_cast<float>(scale_x * 90.0);
+       float radius = scale_x * 90.0;
        double y_square = square_float_value(
-           static_cast<float>(attack_state.opponent->position_y + 100.0 - position_y));
-       if (sqrt_float_value(static_cast<float>(
-               square_float_value(attack_state.opponent->position_x - position_x) + y_square)) <
+           attack_state.opponent->position_y + 100.0 - position_y);
+       if (sqrt_float_value(square_float_value(attack_state.opponent->position_x - position_x) + y_square) <
            radius)
            attack_state.opponent->attack_state.hit_stop = 2;
    }
-   if(state_0==2){scale_y=scale_x=static_cast<float>(scale_x-AS_DOUBLE(0.025f));if(color_alpha <= 10)RETIRE();color_alpha-=10;}
+   if(state_0==2){scale_y=scale_x=scale_x-AS_DOUBLE(0.025f);if(color_alpha <= 10)RETIRE();color_alpha-=10;}
    MOVE();spawn_params[SpawnParamSpeed]*=AS_DOUBLE(0.9f);if(spawn_params[SpawnParamSpeed]<1)spawn_params[SpawnParamSpeed]=1;STEP();if(OUTSIDE(1480.0f,-200.0,1000.0,-260.0f))RETIRE();break;
   }
   case 1:
@@ -1475,10 +1472,10 @@ void SakuyaObject::update_action()
      owner_character->dispatch_character_wave_handle(3);
      sequence_time = 0;
      velocity_x = -velocity_x * 0.5;
-     velocity_y = static_cast<float>(random_float(40) * AS_DOUBLE(0.1f) + 6.0);
+     velocity_y = random_float(40) * AS_DOUBLE(0.1f) + 6.0;
      return;
     }
-    if(attack_state.remaining_hits<=0){alpha_1-=20.0;color_alpha=static_cast<unsigned char>(alpha_1);if(alpha_1<0)RETIRE();}
+    if(attack_state.remaining_hits<=0){alpha_1-=20.0;color_alpha=alpha_1;if(alpha_1<0)RETIRE();}
     else if(sequence_index==0 || (sequence_index==1 && (g_battle_difficulty==DifficultyLunatic || g_battle_difficulty==DifficultyHard))){
         if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
             velocity_x = -velocity_x;
@@ -1564,17 +1561,16 @@ void SakuyaObject::update_action()
        ++count_1;
        if (count_1 >= 600 || count_2 > 180)
            state_0 = 2;
-       float radius = static_cast<float>(scale_x * 90.0);
+       float radius = scale_x * 90.0;
        double y_square = square_float_value(
-           static_cast<float>(attack_state.opponent->position_y + 100.0 - position_y));
-       if (sqrt_float_value(static_cast<float>(
-               square_float_value(attack_state.opponent->position_x - position_x) + y_square)) <
+           attack_state.opponent->position_y + 100.0 - position_y);
+       if (sqrt_float_value(square_float_value(attack_state.opponent->position_x - position_x) + y_square) <
            radius) {
            ++count_2;
            attack_state.opponent->attack_state.hit_stop = 2;
        }
    }
-   if(state_0==2){scale_y=scale_x=static_cast<float>(scale_x-AS_DOUBLE(0.025f));if(color_alpha <= 10)RETIRE();color_alpha-=10;}
+   if(state_0==2){scale_y=scale_x=scale_x-AS_DOUBLE(0.025f);if(color_alpha <= 10)RETIRE();color_alpha-=10;}
    MOVE();
    spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.9f);
    if (spawn_params[SpawnParamSpeed] < 1.5f)
@@ -1720,7 +1716,7 @@ void SakuyaObject::update_action()
         turn_heading_toward_related(0, 360.0f, 100.0f);
         spawn_params[SpawnParamHeading] = (random_float(30) - 15.0) + spawn_params[SpawnParamHeading];
         rotation_z = spawn_params[SpawnParamHeading];
-        spawn_params[SpawnParamSpeed] = static_cast<float>(random_float(30) * AS_DOUBLE(0.1f) + 3.0);
+        spawn_params[SpawnParamSpeed] = random_float(30) * AS_DOUBLE(0.1f) + 3.0;
         return;
        }
       } else {
@@ -1865,7 +1861,7 @@ void SakuyaObject::update_action()
    break;
   case 4: {
    velocity_y -= AS_DOUBLE(0.35f);
-   const double next_y = static_cast<double>(velocity_y) + position_y;
+   const double next_y = velocity_y + position_y;
    if (next_y <= stage_surface_height_at_x(this)) {
     owner_character->story_effect_phase_done = 1;
     position_y = stage_surface_height_at_x(this);

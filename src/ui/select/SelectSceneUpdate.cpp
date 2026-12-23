@@ -32,7 +32,7 @@ int CSelect::update()
         else inputs[0]=0;
         if(static_cast<signed char>(character_confirmed[0])>0)inputs[1]=get_selected_input(0);
         else inputs[1]=0;
-        if(static_cast<signed char>(character_confirmed[0])==0 && character_confirmed[1]==1) {
+        if(character_confirmed[0]==0 && character_confirmed[1]==1) {
             inputs[0]=get_selected_input(0);
             inputs[1]=0;
             character_confirmed[1]=0;

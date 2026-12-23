@@ -23,7 +23,7 @@ void EventEffectStateData::refresh_stage_sky(signed char stage_id)
         BackgroundRenderEntry entry;
         entry.alpha = 0xff;
         if (sky_id >= 0)
-            entry.sprite = &sprites[static_cast<unsigned>(sky_id)];
+            entry.sprite = &sprites[sky_id];
         else
             entry.sprite = 0;
         sky_layers.push_front(entry);

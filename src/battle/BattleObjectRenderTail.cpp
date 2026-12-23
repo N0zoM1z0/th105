@@ -25,11 +25,11 @@ void BattleObjectManager::render_tail()
     overlay_quad[0].u0 = overlay_u0_scroll;
     const float top = overlay_v0_scroll;
     overlay_quad[0].v0 = top;
-    const float right = static_cast<float>(640.0 / static_cast<float>(width) + overlay_u0_scroll);
+    const float right = 640.0 / static_cast<float>(width) + overlay_u0_scroll;
     overlay_quad[1].u0 = right;
     overlay_quad[1].v0 = top;
     overlay_quad[2].u0 = overlay_quad[0].u0;
-    const float bottom = static_cast<float>(480.0 / static_cast<float>(height) + overlay_v0_scroll);
+    const float bottom = 480.0 / static_cast<float>(height) + overlay_v0_scroll;
     overlay_quad[2].v0 = bottom;
     overlay_quad[3].v0 = bottom;
     overlay_quad[3].u0 = right;
@@ -38,7 +38,7 @@ void BattleObjectManager::render_tail()
         overlay_texture_handles[1] = overlay_texture_handles[0];
     g_title_resource_manager.get_texture_size(overlay_texture_handles[1], &width, &height);
 
-    const float u_right = static_cast<float>(640.0 / static_cast<float>(width) + overlay_u1_scroll);
+    const float u_right = 640.0 / static_cast<float>(width) + overlay_u1_scroll;
     overlay_quad[0].u1 = u_right;
     const float v_top = overlay_v1_scroll;
     overlay_quad[0].v1 = v_top;
@@ -46,7 +46,7 @@ void BattleObjectManager::render_tail()
     overlay_quad[1].u1 = u_left;
     overlay_quad[1].v1 = v_top;
     overlay_quad[2].u1 = u_right;
-    const float v_bottom = static_cast<float>(480.0 / static_cast<float>(height) + overlay_v1_scroll);
+    const float v_bottom = 480.0 / static_cast<float>(height) + overlay_v1_scroll;
     overlay_quad[2].v1 = v_bottom;
     overlay_quad[3].v1 = v_bottom;
     overlay_quad[3].u1 = u_left;
@@ -57,11 +57,11 @@ void BattleObjectManager::render_tail()
     float arg0[4] = {0.5f, 0.5f, 1.0f, 1.0f};
     D3DXEffectInterface *service = effect.effect();
     float arg1[4];
-    int alpha = 3 * (255 - static_cast<int>(overlay_transparency));
+    int alpha = 3 * (255 - overlay_transparency);
     alpha >>= 2;
     arg1[2] = 1.0f;
     arg1[3] = 1.0f;
-    const unsigned color = (static_cast<unsigned>(alpha) << 24) | 0x00ffffffu;
+    const unsigned color = (alpha << 24) | 0x00ffffffu;
     arg1[0] = 0.5f;
     arg1[1] = 0.5f;
     overlay_quad[3].diffuse_argb = color;

@@ -86,7 +86,7 @@ void Alice::update_control_mode()
             face_opponent_and_flip_horizontal_velocity(); control_phase=2; set_action(AliceSoullessFolkDancePattern); return;
         }
         if (control_phase==2 && READY) {
-            control_step=static_cast<short>(selector_random_roll(3));
+            control_step=selector_random_roll(3);
             if (control_step==0) {
                 policy_x=-static_cast<float>(RANDOM_BELOW(8))-10.0;
                 policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
@@ -115,7 +115,7 @@ void Alice::update_control_mode()
             face_opponent_and_flip_horizontal_velocity(); control_phase=4; set_action(AliceSoullessFolkDancePattern); return;
         }
         if (control_phase==4 && READY) {
-            control_step=static_cast<short>(selector_random_roll(3));
+            control_step=selector_random_roll(3);
             if (control_step==0) {
                 policy_x=-static_cast<float>(RANDOM_BELOW(8))-10.0;
                 policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;

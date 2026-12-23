@@ -120,9 +120,8 @@ void Marisa::update_control_mode()
         }
         if (control_phase == 3 && current_action == MarisaOrrerysUniversePattern && sequence_index == 4 &&
             control_delay <= 0) {
-            control_phase = static_cast<short>(
-                static_cast<float>(
-                    static_cast<unsigned int>(selector_random_roll(3))) + 4.0);
+            control_phase = static_cast<float>(
+                    static_cast<unsigned int>(selector_random_roll(3))) + 4.0;
             select_sequence(control_phase + 1);
             if (control_phase == 4)
                 control_delay = 80;

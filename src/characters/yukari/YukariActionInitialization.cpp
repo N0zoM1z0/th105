@@ -68,16 +68,16 @@ void Yukari::finalize_action()
     case FighterWallSlam:
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i) {
-            emit_effect(CommonEffectSmallOrb, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+            emit_effect(CommonEffectSmallOrb, position_x, position_y + 100.0, facing, 1);
         }
         ++recoil_0;
         attack_state.hit_stop = 5;
         default_center_x = 0;
         default_center_y = 85;
-        emit_effect(CommonEffectWallImpact, static_cast<float>(position_x - facing * 50),
-                    static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
-        emit_effect(CommonEffectWallBound, static_cast<float>(position_x - facing * 50),
-                    static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+        emit_effect(CommonEffectWallImpact, position_x - facing * 50,
+                    position_y + 100.0, facing, 1);
+        emit_effect(CommonEffectWallBound, position_x - facing * 50,
+                    position_y + 100.0, facing, 1);
         center_x = default_center_x;
         center_y = default_center_y;
         velocity_x = 0;
@@ -102,7 +102,7 @@ void Yukari::finalize_action()
     case FighterWallBounce:
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i) {
-            emit_effect(CommonEffectSmallOrb, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+            emit_effect(CommonEffectSmallOrb, position_x, position_y + 100.0, facing, 1);
         }
         ++recoil_0;
         velocity_x = 0;
@@ -110,23 +110,23 @@ void Yukari::finalize_action()
         acceleration_y = 0;
         publish_battle_layout_scalar(4.0f);
         dispatch_indexed_event_member(SystemSoundImpact);
-        emit_effect(CommonEffectWallImpact, static_cast<float>(position_x - facing * 50),
-                    static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
-        emit_effect(CommonEffectWallBound, static_cast<float>(position_x - facing * 50),
-                    static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+        emit_effect(CommonEffectWallImpact, position_x - facing * 50,
+                    position_y + 100.0, facing, 1);
+        emit_effect(CommonEffectWallBound, position_x - facing * 50,
+                    position_y + 100.0, facing, 1);
         rotation_z = 0;
         return;
 
     case FighterGroundBounce:
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i) {
-            emit_effect(CommonEffectSmallOrb, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+            emit_effect(CommonEffectSmallOrb, position_x, position_y + 100.0, facing, 1);
         }
         if (recovery_effect_spawned == 0) {
             recovery_effect_spawned = 1;
-            spawn_owned_object_via_manager(RECOVERY_EFFECT, position_x, position_y, static_cast<unsigned char>(facing), 1, 0, 0);
+            spawn_owned_object_via_manager(RECOVERY_EFFECT, position_x, position_y, facing, 1, 0, 0);
         }
-        emit_effect(CommonEffectGroundBound, position_x, 0, static_cast<unsigned char>(facing), -1);
+        emit_effect(CommonEffectGroundBound, position_x, 0, facing, -1);
         rotation_z = 0;
         return;
 
@@ -159,7 +159,7 @@ void Yukari::finalize_action()
             attack_state.collision_result = 0;
         }
         if (carry_dash_momentum != 0) {
-            velocity_x = static_cast<float>(velocity_x - 0.5);
+            velocity_x = velocity_x - 0.5;
             if (velocity_x < 0) {
                 velocity_x = 0;
                 carry_dash_momentum = 0;
@@ -553,7 +553,7 @@ void Yukari::finalize_action()
         payload[1] = 0;
         payload[2] = 0;
         work_short_0 = 0;
-        spawn_owned_object_via_manager(YukariStoryObjectEntrance, 360.0f, 100.0f, static_cast<unsigned char>(facing), -1,
+        spawn_owned_object_via_manager(YukariStoryObjectEntrance, 360.0f, 100.0f, facing, -1,
                                        payload, 3);
         dispatch_character_wave_handle(1);
         return;
@@ -566,7 +566,7 @@ void Yukari::finalize_action()
         payload[1] = 0;
         payload[2] = 0;
         work_short_0 = 0;
-        spawn_owned_object_via_manager(YukariStoryObjectEntrance, 920.0f, 100.0f, static_cast<unsigned char>(facing), -1,
+        spawn_owned_object_via_manager(YukariStoryObjectEntrance, 920.0f, 100.0f, facing, -1,
                                        payload, 3);
         dispatch_character_wave_handle(1);
         return;

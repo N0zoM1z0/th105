@@ -15,7 +15,7 @@ using namespace th105;
 void InfoEffectObject::prepare_render_transform()
 {
     AnimationObject::prepare_render_transform();
-    float shift = static_cast<float>((1.0-lookup_orientation_cosine(3*g_info_manager->slide_progress))*200.0*slide_factor);
+    float shift = (1.0-lookup_orientation_cosine(3*g_info_manager->slide_progress))*200.0*slide_factor;
     sprite.translate(0.0f, shift, 0.0f);
 }
 void InfoEffectObject::initialize_effect_action()

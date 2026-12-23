@@ -35,8 +35,8 @@ SystemEffectObject *CHandleManagerEx<SystemEffectObject>::acquire(unsigned *hand
         slot = slots.size();
         if (++generation_counter > 0xffff)
             generation_counter = 1;
-        handle->slot = static_cast<unsigned short>(slot);
-        handle->generation = static_cast<unsigned short>(generation_counter);
+        handle->slot = slot;
+        handle->generation = generation_counter;
 
         SystemEffectObject *object = new SystemEffectObject;
         slots.push_back(object);
@@ -45,8 +45,8 @@ SystemEffectObject *CHandleManagerEx<SystemEffectObject>::acquire(unsigned *hand
         slot = free_slots.back();
         if (++generation_counter > 0xffff)
             generation_counter = 1;
-        handle->slot = static_cast<unsigned short>(slot);
-        handle->generation = static_cast<unsigned short>(generation_counter);
+        handle->slot = slot;
+        handle->generation = generation_counter;
 
         free_slots.erase(--free_slots.end());
         unsigned generation = handle->generation;

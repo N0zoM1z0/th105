@@ -28,14 +28,10 @@ void CSpriteBase::multiply_color(unsigned int color)
     SpritePackedColor result;
     current.value = vertices[0].color;
     input.value = color;
-    result.component[0] = static_cast<unsigned char>(
-        current.component[0] * input.component[0] / 255);
-    result.component[1] = static_cast<unsigned char>(
-        current.component[1] * input.component[1] / 255);
-    result.component[2] = static_cast<unsigned char>(
-        current.component[2] * input.component[2] / 255);
-    result.component[3] = static_cast<unsigned char>(
-        current.component[3] * input.component[3] / 255);
+    result.component[0] = current.component[0] * input.component[0] / 255;
+    result.component[1] = current.component[1] * input.component[1] / 255;
+    result.component[2] = current.component[2] * input.component[2] / 255;
+    result.component[3] = current.component[3] * input.component[3] / 255;
     vertices[3].color = result.value;
     vertices[2].color = result.value;
     vertices[1].color = result.value;

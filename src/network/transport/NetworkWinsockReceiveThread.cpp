@@ -254,7 +254,7 @@ void __stdcall network_udp_receive_request(CNetworkUDP *owner,
         return;
     reply.accepted.header.opcode = TransportJoinAccept;
     admission.packet_size = reply_size + sizeof(NetworkRequestAcceptHeader);
-    reply.accepted.header.slot = static_cast<unsigned char>((*it).second->slot);
+    reply.accepted.header.slot = (*it).second->slot;
     reply.accepted.header.local_port = state.local_port;
     reply.accepted.header.code = (*it).second->admission_code;
     reply.accepted.header.payload_size = reply_size;
@@ -353,10 +353,9 @@ void CNetworkUDP::receive_loop()
                     forward.sender = sender;
                     const unsigned port = route->port;
                     if (static_cast<unsigned short>(port) < 1024) {
-                        forward.sender.port = htons(static_cast<unsigned short>(
-                            ntohs(sender.port) + route->port));
+                        forward.sender.port = htons(ntohs(sender.port) + route->port);
                     } else {
-                        forward.sender.port = htons(static_cast<unsigned short>(port));
+                        forward.sender.port = htons(port);
                     }
                     sendto(socket, reinterpret_cast<const char *>(reply), RouteForwardPacketSize, 0,
                            &route->second, sizeof(NetworkSocketAddress));
@@ -426,7 +425,7 @@ void CNetworkUDP::receive_loop()
                 NetworkReceiveLock callback_scope(&callback_lock);
                 if (callback)
                     callback->on_primary_data(payload,
-                        static_cast<int>((packet + received) - payload));
+                        (packet + received) - payload);
             }
             break;
         case TransportPeerData: {
@@ -442,7 +441,7 @@ void CNetworkUDP::receive_loop()
             NetworkReceiveLock callback_scope(&callback_lock);
             if (callback)
                 callback->on_peer_data(slot, payload,
-                    static_cast<int>((packet + received) - payload));
+                    (packet + received) - payload);
             break;
         }
         }

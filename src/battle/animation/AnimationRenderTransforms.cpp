@@ -10,12 +10,12 @@ void AnimationObject::prepare_render_transform()
     const float &pivot_y = static_cast<short>(render_frame->pivot_y_bits);
 
     sprite.reset_transform();
-    sprite.scale_x(static_cast<float>(facing));
+    sprite.scale_x(facing);
 
     sprite.scale_x(
         scale_x,
         (center_x + pivot_x) *
-            static_cast<float>(facing));
+            facing);
 
     sprite.scale_y(
         scale_y,
@@ -24,14 +24,14 @@ void AnimationObject::prepare_render_transform()
     sprite.rotate_xyz(
         rotation_x,
         rotation_y,
-        static_cast<float>(facing) * rotation_z,
+        facing * rotation_z,
         (center_x + pivot_x) *
-            static_cast<float>(facing),
+            facing,
         pivot_y - center_y,
         0.0f);
 
     sprite.translate(
-        static_cast<float>(-facing) * pivot_x,
+        (-facing) * pivot_x,
         -pivot_y,
         0.0f);
 
@@ -52,12 +52,12 @@ void AnimationObject::render_stage_projection()
     const float &pivot_y = static_cast<short>(render_frame->pivot_y_bits);
 
     sprite.reset_transform();
-    sprite.scale_x(static_cast<float>(facing));
+    sprite.scale_x(facing);
 
     sprite.scale_x(
         scale_x,
         (center_x + pivot_x) *
-            static_cast<float>(facing));
+            facing);
 
     sprite.scale_y(
         scale_y,
@@ -66,14 +66,14 @@ void AnimationObject::render_stage_projection()
     sprite.rotate_xyz(
         rotation_x,
         rotation_y,
-        static_cast<float>(facing) * rotation_z,
+        facing * rotation_z,
         (center_x + pivot_x) *
-            static_cast<float>(facing),
+            facing,
         pivot_y - center_y,
         0.0f);
 
     sprite.translate(
-        static_cast<float>(-facing) * pivot_x,
+        (-facing) * pivot_x,
         -pivot_y,
         0.0f);
     sprite.translate(

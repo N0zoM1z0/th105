@@ -71,7 +71,7 @@ void PlayerInfoPanel::update_runtime()
     Character *panel_fighter = fighter;
     const int held_cards = panel_fighter->hand_count;
     const int total_cards_left = held_cards +
-        static_cast<int>(panel_fighter->spell_deck.draw_queue.size());
+        panel_fighter->spell_deck.draw_queue.size();
 
     if (panel_fighter->hide_card_hand != 0) {
 #define HIDE_HAND_SLOT(I)                                                 \
@@ -133,8 +133,7 @@ void PlayerInfoPanel::update_runtime()
 
     for (int i = 0; i < cost_cutoff; ++i) {
         if (card_ready_glows[i] == 0) {
-            const unsigned short effect_id = static_cast<unsigned short>(
-                (i > 0) + InfoEffectObject::FirstCardReadyGlow);
+            const unsigned short effect_id = (i > 0) + InfoEffectObject::FirstCardReadyGlow;
             card_ready_glows[i] = effects->spawn_effect(
                     effect_id,
                     card_charge_gauges[i]->position_x,

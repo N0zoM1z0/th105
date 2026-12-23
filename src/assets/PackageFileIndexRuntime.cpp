@@ -32,7 +32,7 @@ void __stdcall register_package_file_entry(
 {
     unsigned int hash = case_insensitive_crc32(
         reinterpret_cast<const unsigned char *>(path),
-        static_cast<int>(strlen(path)));
+        strlen(path));
     const PackagePath source = {path};
     PackageEntryMap::iterator entry = g_package_archive_store.entries.find(hash);
     if (entry == g_package_archive_store.entries.end()) {

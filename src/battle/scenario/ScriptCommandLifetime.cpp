@@ -19,11 +19,11 @@ namespace {
 inline char script_hex_nibble(char value)
 {
     if (static_cast<unsigned char>(value - '0') <= 9)
-        return static_cast<char>(value - '0');
+        return value - '0';
     if (static_cast<unsigned char>(value - 'a') <= 5)
-        return static_cast<char>(value - 'W');
+        return value - 'W';
     if (static_cast<unsigned char>(value - 'A') <= 5)
-        return static_cast<char>(value - '7');
+        return value - '7';
     return 0;
 }
 
@@ -46,8 +46,6 @@ void CComCharacter::parse(char *string)
 
     color[0] = static_cast<unsigned char>(
         (script_hex_nibble(token[0]) << 4) | script_hex_nibble(token[1]));
-    color[1] = static_cast<unsigned char>(
-        (script_hex_nibble(token[2]) << 4) | script_hex_nibble(token[3]));
-    color[2] = static_cast<unsigned char>(
-        (script_hex_nibble(token[4]) << 4) | script_hex_nibble(token[5]));
+    color[1] = (script_hex_nibble(token[2]) << 4) | script_hex_nibble(token[3]);
+    color[2] = (script_hex_nibble(token[4]) << 4) | script_hex_nibble(token[5]);
 }

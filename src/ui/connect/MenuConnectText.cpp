@@ -3,7 +3,7 @@
 namespace th105 {
 // The network protocol identifier is copied by the connection setup getter.
 extern const NetworkProtocolKey g_connect_key = {{
-    0x5ff7108f, 0x45a6cebf, static_cast<int>(0xdc74b791u), static_cast<int>(0x967dfd28u),
+    0x5ff7108f, 0x45a6cebf, 0xdc74b791u, 0x967dfd28u,
 }};
 }
 

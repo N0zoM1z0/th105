@@ -22,7 +22,7 @@ bool CBattleManagerBase::try_damage_object(
     dispatch_indexed_event(source->attack_state.prepared_frame->indexed_event);
     emit_effect_at_collision_center(
         source->attack_state.prepared_frame->effect,
-        static_cast<unsigned char>(source->facing));
+        source->facing);
     reset_collision_extents();
     return true;
 }

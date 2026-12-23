@@ -57,7 +57,7 @@ template<> void TrackedKeys::_Insert_n(iterator where, size_type count, const va
         _Myend = allocation + available;
         _Mylast = allocation + count;
         _Myfirst = allocation;
-    } else if (static_cast<size_type>(_Mylast - _VEC_ITER_BASE(insertion)) < count) {
+    } else if ((_Mylast - _VEC_ITER_BASE(insertion)) < count) {
         _Umove(_VEC_ITER_BASE(insertion), _Mylast, _VEC_ITER_BASE(insertion) + count);
         _TRY_BEGIN
         _Ufill(_Mylast, count - (_Mylast - _VEC_ITER_BASE(insertion)), saved);

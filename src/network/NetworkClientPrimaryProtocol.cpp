@@ -41,10 +41,10 @@ unsigned char CNetworkClient::finish_session()
 
 void CNetworkClient::update_delay(int value)
 {
-    delay = static_cast<signed char>(value);
+    delay = value;
     CDPP_DELAY packet;
     CDPP_DELAY *request = &packet;
-    request->delay = static_cast<unsigned char>(value);
+    request->delay = value;
     transport.send_client(
         packet_buffer, request->serialize(packet_buffer), 0, 0);
 }

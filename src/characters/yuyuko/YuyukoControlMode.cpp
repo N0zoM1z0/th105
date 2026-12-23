@@ -99,9 +99,9 @@ void Yuyuko::update_control_mode()
                 case DifficultyEasy: wave_limit = 1.0f; break;
                 }
                 if (spiral_wave_ticks % 30 == 0) {
-                    if (wave_limit > static_cast<float>(spiral_waves_emitted)) {
-                        float const center_x = static_cast<float>(static_cast<float>(RANDOM_BELOW(800)) + 240.0);
-                        float const center_y = static_cast<float>(static_cast<float>(RANDOM_BELOW(400)) + 100.0);
+                    if (wave_limit > spiral_waves_emitted) {
+                        float const center_x = static_cast<float>(RANDOM_BELOW(800)) + 240.0;
+                        float const center_y = static_cast<float>(RANDOM_BELOW(400)) + 100.0;
                         float payload[3];
                         payload[1] = static_cast<float>(RANDOM_BELOW(100)) + 650.0;
                         for (float index = 0.0f; index < 12.0f; index += 1.0) {
@@ -109,7 +109,7 @@ void Yuyuko::update_control_mode()
                             payload[2] = 0.0f;
                             spawn_owned_object_via_manager(
                                 STORY_SPIRAL_EMITTER, center_x, center_y,
-                                static_cast<unsigned char>(facing), 1,
+                                facing, 1,
                                 payload, 3);
                         }
                         ++spiral_waves_emitted;

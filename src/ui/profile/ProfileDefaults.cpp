@@ -41,7 +41,7 @@ void PlayerSlotRecord::initialize_defaults()
     secondary.buttons[InputButtonStart] = 6;
 
     input_link.direct_combo_buttons = 0;
-    requested_input_source = static_cast<unsigned char>(InputSourceKeyboard);
+    requested_input_source = InputSourceKeyboard;
 
     for (int i = 0; i < SAVED_DECK_SLOTS; ++i)
         decks[i].clear();

@@ -64,7 +64,7 @@ bool CNetworkUDP::initialize(const NetworkProtocolKey *key, int port)
 static bool __stdcall bind_udp_socket(CNetworkUDP *owner, int port)
 {
     owner->local_endpoint.family = AF_INET;
-    owner->local_endpoint.port = htons(static_cast<unsigned short>(port));
+    owner->local_endpoint.port = htons(port);
     owner->local_endpoint.address = INADDR_ANY;
     if (bind(owner->socket, reinterpret_cast<const sockaddr *>(&owner->local_endpoint),
              sizeof(owner->local_endpoint)) == SOCKET_ERROR) {

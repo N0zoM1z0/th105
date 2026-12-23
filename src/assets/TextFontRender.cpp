@@ -132,9 +132,9 @@ static void __stdcall draw_text_accent_dot(TextFontOwner *font, int center_x, in
     if (bytes == 0xffffffffu)
         return;
     // The incoming Y is now held in row_y; reuse its slot for the measured height.
-    top_y = static_cast<int>(metrics.gmBlackBoxY);
+    top_y = metrics.gmBlackBoxY;
     const int &height = top_y;
-    const int width = static_cast<int>(metrics.gmBlackBoxX);
+    const int width = metrics.gmBlackBoxX;
     const unsigned stride = (bytes / metrics.gmBlackBoxY) & ~3u;
     const int bearing_top = font->font_ascent - metrics.gmptGlyphOrigin.y;
     if (height + bearing_top + row_y >= static_cast<int>(font->surface_height) ||
@@ -148,7 +148,7 @@ static void __stdcall draw_text_accent_dot(TextFontOwner *font, int center_x, in
     int &vertical = row_y;
     vertical = ((vertical - metrics.gmptGlyphOrigin.y) + font->font_ascent) *
         font->surface_pitch_dwords;
-    vertical -= static_cast<int>(metrics.gmBlackBoxX >> 1);
+    vertical -= metrics.gmBlackBoxX >> 1;
     vertical += center_x;
     unsigned *destination = font->draw_pixels + vertical;
     if (font->active_color_rows) {
@@ -184,8 +184,8 @@ static void __stdcall draw_font_glyph(TextFontOwner *font,
     if (bytes == 0xffffffffu)
         return;
     const unsigned stride = (bytes / metrics.gmBlackBoxY) & ~3u;
-    const int width = static_cast<int>(metrics.gmBlackBoxX);
-    const int height = static_cast<int>(metrics.gmBlackBoxY);
+    const int width = metrics.gmBlackBoxX;
+    const int height = metrics.gmBlackBoxY;
     const int right = font->pen_position.x + metrics.gmptGlyphOrigin.x + width;
     const int bottom = font->font_ascent - metrics.gmptGlyphOrigin.y + font->pen_position.y + height;
     if (bottom >= static_cast<int>(font->surface_height))
@@ -233,11 +233,11 @@ static void __stdcall draw_font_glyph(TextFontOwner *font,
             font->pen_position.y - font->config.height);
     font->pen_position.x += metrics.gmCellIncX + font->config.spacing_x;
     if (width_out) {
-        const unsigned extent = static_cast<unsigned>(right);
+        const unsigned extent = right;
         *width_out = *width_out > extent ? *width_out : extent;
     }
     if (height_out) {
-        const unsigned extent = static_cast<unsigned>(bottom);
+        const unsigned extent = bottom;
         *height_out = *height_out > extent ? *height_out : extent;
     }
 }
@@ -329,9 +329,9 @@ static int __stdcall parse_text_markup(
 #ifdef TH105_FONT_MARKUP_PROVIDER
         const char *after_close = close + 1;
 #endif
-        const int length = static_cast<int>(close - cursor);
+        const int length = close - cursor;
 #ifdef TH105_FONT_MARKUP_PROVIDER
-        const int capacity = static_cast<int>(after_close - cursor);
+        const int capacity = after_close - cursor;
 #else
         const int capacity = length + 1;
 #endif
@@ -380,12 +380,12 @@ static int __stdcall parse_text_markup(
                         font->surface_width, rows);
                     const int span = font->pen_position.x - font->config.spacing_x - font->ruby_start.x;
                     if (span > 0) {
-                        const int length = static_cast<int>(font->ruby_annotation.size());
+                        const int length = font->ruby_annotation.size();
                         const char *const text = font->ruby_annotation.c_str();
                         int offset = 0;
                         int characters = 0;
                         while (offset < length) {
-                            const unsigned char lead = static_cast<unsigned char>(text[offset]);
+                            const unsigned char lead = text[offset];
                             if (lead < ShiftJisFirstLead || (lead >= ShiftJisFirstKana && lead < ShiftJisSecondLead)) {
                             single_byte:
                                 ++offset;
@@ -432,9 +432,9 @@ static int __stdcall parse_text_markup(
             reset_markup_color(font);
         }
         // The caller resumes at the character after the closing delimiter.
-        return static_cast<int>((close + 1) - cursor);
+        return (close + 1) - cursor;
     }
-    return static_cast<int>(strlen(cursor));
+    return strlen(cursor);
 }
 #endif
 
@@ -447,7 +447,7 @@ void TextFontOwner::render_text(const char *text, unsigned *width_out, unsigned 
         int length;
         unsigned *outline_scratch;
     };
-    RenderState state = {static_cast<int>(strlen(text)), 0};
+    RenderState state = {strlen(text), 0};
     if (config.outline != 0) {
         state.outline_scratch = new unsigned[surface_height * surface_pitch_dwords];
         memset(state.outline_scratch, 0, 4 * surface_height * surface_pitch_dwords);
@@ -460,19 +460,19 @@ void TextFontOwner::render_text(const char *text, unsigned *width_out, unsigned 
     start_text_render(this);
 
     while (state.length > offset) {
-        const unsigned char lead = static_cast<unsigned char>(text[offset]);
+        const unsigned char lead = text[offset];
         unsigned character;
         unsigned char consumed;
         if (lead < ShiftJisFirstLead || (lead >= ShiftJisFirstKana && lead < ShiftJisSecondLead)) {
         single_byte:
-            character = static_cast<unsigned>(static_cast<int>(static_cast<signed char>(lead)));
+            character = static_cast<signed char>(lead);
             consumed = 1;
         } else if (lead < ShiftJisFirstKana || (lead >= ShiftJisSecondLead && lead < ShiftJisLeadEnd)) {
             // JP1.06a reads a DWORD before exchanging its low two bytes.
             unsigned packed;
             memcpy(&packed, text + offset, sizeof(packed));
             character = static_cast<unsigned char>(packed >> 8)
-                | (static_cast<unsigned>(static_cast<unsigned char>(packed)) << 8);
+                | ((static_cast<unsigned char>(packed)) << 8);
             consumed = 2;
         } else {
             goto single_byte;
@@ -507,11 +507,11 @@ void TextFontOwner::render_text(const char *text, unsigned *width_out, unsigned 
 static unsigned char __cdecl decode_markup_hex(unsigned char value)
 {
     if (static_cast<unsigned char>(value - '0') <= 9)
-        return static_cast<unsigned char>(value - '0');
+        return value - '0';
     if (static_cast<unsigned char>(value - 'a') <= 5)
-        return static_cast<unsigned char>(value - 'a' + 10);
+        return value - 'a' + 10;
     if (static_cast<unsigned char>(value - 'A') <= 5)
-        return static_cast<unsigned char>(value - 'A' + 10);
+        return value - 'A' + 10;
     return 0;
 }
 
@@ -534,8 +534,8 @@ static void __stdcall set_font_surface(TextFontOwner *font,
 static unsigned char *__stdcall blend_font_surface(TextFontOwner *font,
     const unsigned *source, unsigned *destination)
 {
-    const int height = static_cast<int>(font->surface_height);
-    const int width = static_cast<int>(font->surface_width);
+    const int height = font->surface_height;
+    const int width = font->surface_width;
     const int pitch = font->surface_pitch_dwords;
     const int byte_pitch = pitch * 4;
     const unsigned char *from = reinterpret_cast<const unsigned char *>(source) + byte_pitch;
@@ -550,9 +550,9 @@ static unsigned char *__stdcall blend_font_surface(TextFontOwner *font,
                 if (scale >= 256)
                     scale = 256;
                 to[3] = 255;
-                to[0] = static_cast<unsigned char>((from[0] * scale) >> 8);
-                to[1] = static_cast<unsigned char>((from[1] * scale) >> 8);
-                to[2] = static_cast<unsigned char>((from[2] * scale) >> 8);
+                to[0] = (from[0] * scale) >> 8;
+                to[1] = (from[1] * scale) >> 8;
+                to[2] = (from[2] * scale) >> 8;
             } else {
                 to[3] = from[-1];
                 to[3] = to[3] > from[7] ? to[3] : from[7];

@@ -13,10 +13,10 @@ void CTile::set_texture_options(
     int anchor_x,
     int anchor_y)
 {
-    texture_width = static_cast<float>(width);
-    texture_height = static_cast<float>(height);
-    pivot_x = static_cast<float>(anchor_x);
-    pivot_y = static_cast<float>(anchor_y);
+    texture_width = width;
+    texture_height = height;
+    pivot_x = anchor_x;
+    pivot_y = anchor_y;
     texture_handle = handle;
 
     g_title_resource_manager.get_texture_size(

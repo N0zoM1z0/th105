@@ -31,13 +31,13 @@ void Reimu::finalize_action()
  case FighterWallSlam:
   advance_secondary_event_effect_cycle();
   for (int i = 0; i < 5; ++i)
-      emit_effect(CommonEffectSmallOrb, position_x, static_cast<float>(position_y + 100.0),
-                  static_cast<unsigned char>(facing), 1);
+      emit_effect(CommonEffectSmallOrb, position_x, position_y + 100.0,
+                  facing, 1);
   ++recoil_0;attack_state.hit_stop=5;default_center_x=0;default_center_y=85;
-  emit_effect(CommonEffectWallImpact, static_cast<float>(position_x - facing * 50),
-              static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
-  emit_effect(CommonEffectWallBound, static_cast<float>(position_x - facing * 50),
-              static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+  emit_effect(CommonEffectWallImpact, position_x - facing * 50,
+              position_y + 100.0, facing, 1);
+  emit_effect(CommonEffectWallBound, position_x - facing * 50,
+              position_y + 100.0, facing, 1);
   center_x=default_center_x;center_y=default_center_y;
   acceleration_y=velocity_y=velocity_x=0;
   publish_battle_layout_scalar(6.0f);dispatch_indexed_event_member(SystemSoundImpact);rotation_z=0;return;
@@ -47,42 +47,42 @@ void Reimu::finalize_action()
  case FighterWallBounce:
   advance_secondary_event_effect_cycle();
   for (int i = 0; i < 5; ++i)
-      emit_effect(CommonEffectSmallOrb, position_x, static_cast<float>(position_y + 100.0),
-                  static_cast<unsigned char>(facing), 1);
+      emit_effect(CommonEffectSmallOrb, position_x, position_y + 100.0,
+                  facing, 1);
   ++recoil_0;acceleration_y=velocity_y=velocity_x=0;
   publish_battle_layout_scalar(4.0f);dispatch_indexed_event_member(SystemSoundImpact);
-  emit_effect(CommonEffectWallImpact, static_cast<float>(position_x - facing * 50),
-              static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
-  emit_effect(CommonEffectWallBound, static_cast<float>(position_x - facing * 50),
-              static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+  emit_effect(CommonEffectWallImpact, position_x - facing * 50,
+              position_y + 100.0, facing, 1);
+  emit_effect(CommonEffectWallBound, position_x - facing * 50,
+              position_y + 100.0, facing, 1);
   rotation_z=0;return;
  case FighterGroundBounce:
   advance_secondary_event_effect_cycle();
   for (int i = 0; i < 5; ++i)
-      emit_effect(CommonEffectSmallOrb, position_x, static_cast<float>(position_y + 100.0),
-                  static_cast<unsigned char>(facing), 1);
+      emit_effect(CommonEffectSmallOrb, position_x, position_y + 100.0,
+                  facing, 1);
   if (knockdown_effect_spawned == 0) {
    knockdown_effect_spawned = 1;
    spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-       static_cast<unsigned char>(facing), 1, 0, 0);
+       facing, 1, 0, 0);
   }
-  emit_effect(CommonEffectGroundBound,position_x,0,static_cast<unsigned char>(facing),-1);rotation_z=0;return;
+  emit_effect(CommonEffectGroundBound,position_x,0,facing,-1);rotation_z=0;return;
  case FighterAirGuardCrush:
   velocity_x=-10.0f;velocity_y=14.0f;acceleration_y=0.5f;recoil_0=7;rotation_z=0;return;
  case FighterFlight:
   velocity_x=0;count_3=0;velocity_y=0;acceleration_y=0.6f;center_x=0;
   center_y=95.0f;speed_0=10.0f;work_float_4=0;return;
  case FighterAttackA:
-  if(static_cast<unsigned char>(carry_dash_momentum)==0)zero_velocity_acceleration();
+  if(carry_dash_momentum==0)zero_velocity_acceleration();
   attack_state.collision_result=0;orb_charge_locked=0;attack_state.remaining_hits=1;return;
  case FighterAttackFarA:case FighterAttackAA:
-  if(static_cast<unsigned char>(carry_dash_momentum)==0)zero_velocity_acceleration();
+  if(carry_dash_momentum==0)zero_velocity_acceleration();
   attack_state.collision_result=0;orb_charge_locked=0;attack_state.remaining_hits=1;return;
  case FighterAttack6A:
-  if(static_cast<unsigned char>(carry_dash_momentum)==0)zero_velocity_acceleration();
+  if(carry_dash_momentum==0)zero_velocity_acceleration();
   button_held=1;attack_state.remaining_hits=1;carry_dash_momentum=0;attack_state.collision_result=0;orb_charge_locked=0;return;
  case FighterAttack2A:
-  if(static_cast<unsigned char>(carry_dash_momentum)==0)zero_velocity_acceleration();
+  if(carry_dash_momentum==0)zero_velocity_acceleration();
   attack_state.collision_result=0;orb_charge_locked=0;attack_state.remaining_hits=6;return;
  case FighterAttack3A:
      zero_velocity_acceleration();
@@ -110,7 +110,7 @@ void Reimu::finalize_action()
   velocity_x=15.0f;count_0=0;acceleration_y=0.5f;attack_state.collision_result=0;
   orb_charge_locked=0;center_x=0;attack_state.remaining_hits=3;center_y=105.0f;return;
  case FighterAttackAAAA:
-  if (static_cast<unsigned char>(carry_dash_momentum) == 0) {
+  if (carry_dash_momentum == 0) {
    zero_velocity_acceleration();
    work_short_4 = 0;
    attack_state.remaining_hits = 1;
@@ -281,8 +281,8 @@ void Reimu::finalize_action()
   advance_secondary_event_effect_cycle();
   pending_time_stop = 40;
   dispatch_indexed_event_member(SystemSoundSpellDeclare);
-  emit_effect(CommonEffectSpellCall, static_cast<float>(facing * 24 + position_x),
-              static_cast<float>(position_y + 144.0), static_cast<unsigned char>(facing), 1);
+  emit_effect(CommonEffectSpellCall, facing * 24 + position_x,
+              position_y + 144.0, facing, 1);
   orb_charge_locked=1;return;
  case ReimuSpellOnmyouKishinGyoku:
   work_short_1=work_short_0=0;attack_state.collision_result=th105::CollisionHitConfirm;zero_velocity_acceleration();
@@ -290,8 +290,8 @@ void Reimu::finalize_action()
   advance_secondary_event_effect_cycle();
   pending_time_stop = 40;
   dispatch_indexed_event_member(SystemSoundSpellDeclare);
-  emit_effect(CommonEffectSpellCall, static_cast<float>(facing * 24 + position_x),
-              static_cast<float>(position_y + 144.0), static_cast<unsigned char>(facing), 1);
+  emit_effect(CommonEffectSpellCall, facing * 24 + position_x,
+              position_y + 144.0, facing, 1);
   orb_charge_locked=1;return;
  case FighterSpellActionFirst + 12:
      zero_velocity_acceleration();
@@ -342,7 +342,7 @@ void Reimu::finalize_action()
      return;
  case FIGHTER_USE_GUARD_REVERSAL_CARD:
   attack_state.remaining_hits=1;attack_state.collision_result=0;carry_dash_momentum=0;zero_velocity_acceleration();
-  emit_effect(CommonEffectGuardCancel,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+  emit_effect(CommonEffectGuardCancel,position_x,position_y+100.0,facing,1);
   pending_time_stop=15;dispatch_indexed_sequence_window(0,1,60);orb_charge_locked=0;return;
  case ReimuYakuyokeKiganPatternA:
  case ReimuYakuyokeKiganPatternB:

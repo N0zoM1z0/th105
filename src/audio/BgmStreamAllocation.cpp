@@ -25,16 +25,16 @@ BgmStreamRuntime *BgmStreamManager::acquire(BgmHandleResult &result)
         slot = streams.size();
         if (++last_generation > 0xffff)
             last_generation = 1;
-        token.slot = static_cast<unsigned short>(slot);
-        token.generation = static_cast<unsigned short>(last_generation);
+        token.slot = slot;
+        token.generation = last_generation;
         streams.push_back(new BgmStreamRuntime);
         generations.push_back(token.generation);
     } else {
         slot = free.back();
         if (++last_generation > 0xffff)
             last_generation = 1;
-        token.slot = static_cast<unsigned short>(slot);
-        token.generation = static_cast<unsigned short>(last_generation);
+        token.slot = slot;
+        token.generation = last_generation;
         free.pop_back();
         const unsigned generation = token.generation;
         generations[slot] = generation;

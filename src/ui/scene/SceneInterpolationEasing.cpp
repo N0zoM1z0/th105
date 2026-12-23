@@ -14,11 +14,11 @@ float SceneRenderCluster::apply_easing(int mode, float value)
     case 0:
         return value;
     case 1: {
-        float angle = static_cast<float>(static_cast<double>(value) * 90.0);
-        return static_cast<float>(1.0f - lookup_orientation_cosine_quantized_abs(angle));
+        float angle = value * 90.0;
+        return 1.0f - lookup_orientation_cosine_quantized_abs(angle);
     }
     case 2: {
-        float angle = static_cast<float>(static_cast<double>(value) * 90.0);
+        float angle = value * 90.0;
         return lookup_orientation_sine_quantized_abs(angle);
     }
     default:

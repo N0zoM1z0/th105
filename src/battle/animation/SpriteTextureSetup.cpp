@@ -19,8 +19,8 @@ void CSpriteEx::set_texture_options(unsigned handle, int x, int y,
         unsigned atlas_height;
         th105::g_title_resource_manager.get_texture_size(
             handle, &atlas_width, &atlas_height);
-        texture_width = static_cast<float>(atlas_width);
-        texture_height = static_cast<float>(atlas_height);
+        texture_width = atlas_width;
+        texture_height = atlas_height;
     } else {
         texture_width = texture_height = 0.0f;
     }
@@ -28,9 +28,9 @@ void CSpriteEx::set_texture_options(unsigned handle, int x, int y,
         source_quad[2].z = source_quad[3].z = 0.0f;
     vertices[0].color = vertices[1].color =
         vertices[2].color = vertices[3].color = ~0u;
-    th105::initialize_texture_rectangle(this, static_cast<float>(x), static_cast<float>(y),
-        static_cast<float>(width), static_cast<float>(height),
-        static_cast<float>(pivot_x), static_cast<float>(pivot_y));
+    th105::initialize_texture_rectangle(this, x, y,
+        width, height,
+        pivot_x, pivot_y);
 }
 
 namespace th105 {

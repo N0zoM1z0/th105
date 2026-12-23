@@ -35,7 +35,7 @@ static inline long create_file_texture_with_caps(
 static long __stdcall create_file_texture(unsigned width,unsigned height,unsigned levels,unsigned format,DdsTexture9 **texture)
 {
     return create_file_texture_with_caps(width,height,levels,format,texture,
-        static_cast<unsigned char>(g_d3d_backend.caps.texture_caps));
+        g_d3d_backend.caps.texture_caps);
 }
 
 static const long D3DERR_INVALIDCALL = 0x8876086c;

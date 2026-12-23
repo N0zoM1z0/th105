@@ -7,7 +7,7 @@ CharacterObjectEx<FighterType, ObjectType>::~CharacterObjectEx()
         typename std::deque<ObjectType *>::iterator it =
             parent_object->child_objects.begin();
         for (; it != parent_object->child_objects.end(); ++it) {
-            if (*it == static_cast<ObjectType *>(this)) {
+            if (*it == this) {
                 parent_object->child_objects.erase(it);
                 break;
             }

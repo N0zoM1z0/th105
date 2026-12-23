@@ -17,11 +17,11 @@ using namespace th105;
 
 namespace th105 {
 
-#define AS_DOUBLE(v) static_cast<double>(v)
+#define AS_DOUBLE(v) v
 #define RANDOM_FLOAT(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
 #define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed])
 #define STEP() do { position_x += facing * velocity_x; position_y += velocity_y; } while (0)
-#define SCALE(v) scale_y = scale_x = static_cast<float>(v)
+#define SCALE(v) scale_y = scale_x = v
 #define FADE(t, d) do { if (color_alpha >= (t)) color_alpha -= (d); else { retire(); return; } } while (0)
 #define FADEGT(t, d) do { if (color_alpha > (t)) color_alpha -= (d); else { retire(); return; } } while (0)
 #define ENTRY(n) (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == (n))
@@ -29,7 +29,7 @@ namespace th105 {
 #define PACKET(packet, a, b, c) do { (packet)[0] = (a); (packet)[1] = (b); (packet)[2] = (c); } while (0)
 #define SPAWN(a, l, p)                                                       \
     spawn_unparented_related_object((a), position_x, position_y,             \
-                                    static_cast<unsigned char>(facing), (l), \
+                                    facing, (l), \
                                     p, 3)
 
 } // namespace th105
@@ -238,7 +238,7 @@ void TenshiObject::update_action()
                                         facing +
                                     position_x,
                                 lookup_orientation_sine_quantized_abs(-shot_c_params_2[3]) * 45.0 + position_y,
-                                static_cast<unsigned char>(facing), 1,
+                                facing, 1,
                                 shot_c_params_2,
                                 3);
                         } else {
@@ -248,7 +248,7 @@ void TenshiObject::update_action()
                                         facing +
                                     position_x,
                                 lookup_orientation_sine_quantized_abs(-shot_c_params_2[3]) * 45.0 + position_y,
-                                static_cast<unsigned char>(facing), -1,
+                                facing, -1,
                                 shot_c_params_2,
                                 3);
                         }
@@ -260,7 +260,7 @@ void TenshiObject::update_action()
                                         facing +
                                     position_x,
                                 lookup_orientation_sine_quantized_abs(-shot_c_params_2[3]) * 45.0 + position_y,
-                                static_cast<unsigned char>(facing), 1,
+                                facing, 1,
                                 shot_c_params_2,
                                 3);
                         } else {
@@ -270,7 +270,7 @@ void TenshiObject::update_action()
                                         facing +
                                     position_x,
                                 lookup_orientation_sine_quantized_abs(-shot_c_params_2[3]) * 45.0 + position_y,
-                                static_cast<unsigned char>(facing), -1,
+                                facing, -1,
                                 shot_c_params_2,
                                 3);
                         }
@@ -331,14 +331,14 @@ void TenshiObject::update_action()
                     double surface = stage_surface_height_at_x(this);
                     spawn_unparented_related_object(TenshiObjectKongiNoKen, RANDOM_FLOAT(40) + position_x,
                                                     (surface - RANDOM_FLOAT(50)) - 25.0,
-                                                    static_cast<unsigned char>(facing), 1,
+                                                    facing, 1,
                                                     kongi_no_ken_params,
                                                     3);
                     owner_character->dispatch_character_wave_handle(10);
                     kongi_no_ken_params[2] = 6;
                     spawn_unparented_related_object(TenshiObjectKongiNoKen, position_x,
                                                     stage_surface_height_at_x(this),
-                                                    static_cast<unsigned char>(facing), 1,
+                                                    facing, 1,
                                                     kongi_no_ken_params,
                                                     3);
                     kongi_no_ken_params[1] = 20;
@@ -348,13 +348,13 @@ void TenshiObject::update_action()
                         if (kongi_no_ken_params[0] >= 0.0 && kongi_no_ken_params[0] <= 180.0f)
                             spawn_unparented_related_object(
                                 TenshiObjectKongiNoKen, position_x, stage_surface_height_at_x(this),
-                                static_cast<unsigned char>(facing), 1,
+                                facing, 1,
                                 kongi_no_ken_params,
                                 3);
                         else
                             spawn_unparented_related_object(
                                 TenshiObjectKongiNoKen, position_x, stage_surface_height_at_x(this),
-                                static_cast<unsigned char>(facing), -1,
+                                facing, -1,
                                 kongi_no_ken_params,
                                 3);
                     }
@@ -362,7 +362,7 @@ void TenshiObject::update_action()
                         PACKET(kongi_no_ken_params, -RANDOM_FLOAT(90)-45.0, RANDOM_FLOAT(10)+8.0, RANDOM_FLOAT(3)+2.0);
                         spawn_unparented_related_object(
                             TenshiObjectKongiNoKen, position_x, stage_surface_height_at_x(this),
-                            static_cast<unsigned char>(facing), -1,
+                            facing, -1,
                             kongi_no_ken_params,
                             3);
                     }
@@ -479,13 +479,13 @@ void TenshiObject::update_action()
                         if (punishment_pillar_params_4[0] >= 0.0 && punishment_pillar_params_4[0] <= 180.0f)
                             spawn_unparented_related_object(
                                 TenshiObjectPunishmentPillar, position_x, stage_surface_height_at_x(this),
-                                static_cast<unsigned char>(facing), 1,
+                                facing, 1,
                                 punishment_pillar_params_4,
                                 3);
                         else
                             spawn_unparented_related_object(
                                 TenshiObjectPunishmentPillar, position_x, stage_surface_height_at_x(this),
-                                static_cast<unsigned char>(facing), -1,
+                                facing, -1,
                                 punishment_pillar_params_4,
                                 3);
                     }
@@ -580,7 +580,7 @@ void TenshiObject::update_action()
                 if (offset_1 <= 0.01f)
                     offset_1 = 0;
                 if (owner_character->orbiter_release_command == Tenshi::ORBITER_RELEASE_AIMED) {
-                    facing = static_cast<unsigned char>(owner_character->facing);
+                    facing = owner_character->facing;
                     owner_character->orbiter_release_command = Tenshi::ORBITER_HOLD;
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
@@ -600,7 +600,7 @@ void TenshiObject::update_action()
                     return;
                 }
                 if (owner_character->orbiter_release_command == Tenshi::ORBITER_RELEASE_GROUP) {
-                    facing = static_cast<unsigned char>(owner_character->facing);
+                    facing = owner_character->facing;
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                     select_sequence(Tenshi::ORBITER_TRAVELING_ORBIT);
@@ -733,8 +733,8 @@ void TenshiObject::update_action()
                     if (sequence_time%20 == 0) {
                         PACKET(hisou_no_ikou_params, rotation_z, 0, 2);
                         spawn_parented_related_object(TenshiObjectHisouNoIkou, position_x, position_y,
-                                                      static_cast<unsigned char>(facing),
-                                                      static_cast<unsigned char>(draw_layer),
+                                                      facing,
+                                                      draw_layer,
                                                       hisou_no_ikou_params,
                                                       3);
                     }
@@ -840,7 +840,7 @@ void TenshiObject::update_action()
                                     facing +
                                 position_x,
                             lookup_orientation_sine_quantized_abs(angle_2) * 60.0 + position_y,
-                            static_cast<unsigned char>(facing), -1,
+                            facing, -1,
                             hisou_no_ikou_params_2,
                             3);
                     } else {
@@ -850,7 +850,7 @@ void TenshiObject::update_action()
                                     facing +
                                 position_x,
                             lookup_orientation_sine_quantized_abs(angle_2) * 60.0 + position_y,
-                            static_cast<unsigned char>(facing), 1,
+                            facing, 1,
                             hisou_no_ikou_params_2,
                             3);
                     }
@@ -864,7 +864,7 @@ void TenshiObject::update_action()
                                 position_x,
                             lookup_orientation_sine_quantized_abs(angle_2 + 180.0) * 60.0 +
                                 position_y,
-                            static_cast<unsigned char>(facing), -1,
+                            facing, -1,
                             hisou_no_ikou_params_2,
                             3);
                     } else {
@@ -875,7 +875,7 @@ void TenshiObject::update_action()
                                 position_x,
                             lookup_orientation_sine_quantized_abs(angle_2 + 180.0) * 60.0 +
                                 position_y,
-                            static_cast<unsigned char>(facing), 1,
+                            facing, 1,
                             hisou_no_ikou_params_2,
                             3);
                     }
@@ -923,7 +923,7 @@ void TenshiObject::update_action()
                 else color_alpha = 255;
                 if (owner_character->sequence_index <= 1) {
                     position_x = owner_character->position_x;
-                    { double previous_height = height_0; height_0 = static_cast<float>(previous_height + speed_1); }
+                    { double previous_height = height_0; height_0 = previous_height + speed_1; }
                     speed_1 *= AS_DOUBLE(0.85f);
                     if (speed_1 < 2.0f) speed_1 = 2;
                     position_y = (height_0+100.0)*spawn_params[SpawnParamSpeed]+(owner_character->position_y+100.0);
@@ -931,7 +931,7 @@ void TenshiObject::update_action()
                 if (owner_character->sequence_index == 2) {
                     unread_float_0 = owner_character->position_x;
                     float delta = position_y-(owner_character->position_y+100.0);
-                    distance_1 = static_cast<float>(fabs(delta));
+                    distance_1 = fabs(delta);
                     color_alpha = 255;
                     if (spawn_params[SpawnParamSpeed] == 1.0) {
                         select_sequence(2);
@@ -988,14 +988,14 @@ void TenshiObject::update_action()
                             PACKET(heaven_earth_press_params_3, RANDOM_FLOAT(360), RANDOM_FLOAT(10)+4.0, 8);
                             spawn_unparented_related_object(
                                 TenshiObjectHeavenEarthPress, position_x, owner_character->position_y + 100.0,
-                                static_cast<unsigned char>(facing), 1,
+                                facing, 1,
                                 heaven_earth_press_params_3,
                                 3);
                         }
                         heaven_earth_press_params_3[2] = 7;
                         spawn_unparented_related_object(
                             TenshiObjectHeavenEarthPress, position_x, owner_character->position_y + 100.0,
-                            static_cast<unsigned char>(facing), 1,
+                            facing, 1,
                             heaven_earth_press_params_3,
                             3);
                     }
@@ -1137,14 +1137,14 @@ void TenshiObject::update_action()
                     double surface = stage_surface_height_at_x(this);
                     spawn_unparented_related_object(TenshiObjectFujouDojouNoKen, RANDOM_FLOAT(10) + position_x,
                                                     (surface - RANDOM_FLOAT(50)) - 25.0,
-                                                    static_cast<unsigned char>(facing), 1,
+                                                    facing, 1,
                                                     fujou_dojou_no_ken_params,
                                                     3);
                     owner_character->dispatch_character_wave_handle(10);
                     fujou_dojou_no_ken_params[2] = 6;
                     spawn_unparented_related_object(
-                        TenshiObjectFujouDojouNoKen, static_cast<float>(facing * 100) + position_x,
-                        stage_surface_height_at_x(this), static_cast<unsigned char>(facing), 1,
+                        TenshiObjectFujouDojouNoKen, (facing * 100) + position_x,
+                        stage_surface_height_at_x(this), facing, 1,
                         fujou_dojou_no_ken_params,
                         3);
                     fujou_dojou_no_ken_params[1] = 20;
@@ -1154,13 +1154,13 @@ void TenshiObject::update_action()
                         if (fujou_dojou_no_ken_params[0] >= 0.0 && fujou_dojou_no_ken_params[0] <= 180.0f)
                             spawn_unparented_related_object(
                                 TenshiObjectFujouDojouNoKen, position_x, stage_surface_height_at_x(this),
-                                static_cast<unsigned char>(facing), 1,
+                                facing, 1,
                                 fujou_dojou_no_ken_params,
                                 3);
                         else
                             spawn_unparented_related_object(
                                 TenshiObjectFujouDojouNoKen, position_x, stage_surface_height_at_x(this),
-                                static_cast<unsigned char>(facing), -1,
+                                facing, -1,
                                 fujou_dojou_no_ken_params,
                                 3);
                     }
@@ -1168,7 +1168,7 @@ void TenshiObject::update_action()
                         PACKET(fujou_dojou_no_ken_params, -RANDOM_FLOAT(90)-45.0, RANDOM_FLOAT(10)+8.0, RANDOM_FLOAT(3)+2.0);
                         spawn_unparented_related_object(
                             TenshiObjectFujouDojouNoKen, position_x, stage_surface_height_at_x(this),
-                            static_cast<unsigned char>(facing), -1,
+                            facing, -1,
                             fujou_dojou_no_ken_params,
                             3);
                     }
@@ -1380,7 +1380,7 @@ void TenshiObject::update_action()
                     PACKET(senyuu_kouraku_no_ken_params_2, 0, 0, 6);
                     spawn_unparented_related_object(
                         TenshiObjectSenyuuKourakuNoKen, attack_state.opponent->position_x, 0,
-                        static_cast<unsigned char>(facing), 1,
+                        facing, 1,
                         senyuu_kouraku_no_ken_params_2,
                         3);
                 }
@@ -1389,28 +1389,28 @@ void TenshiObject::update_action()
                 for (float n = 0; n < 22.0f; n += 1.0) {
                     PACKET(senyuu_kouraku_no_ken_params_3, RANDOM_FLOAT(360), 20, 5);
                     spawn_unparented_related_object(TenshiObjectSenyuuKourakuNoKen, n * 60.0 + RANDOM_FLOAT(40), 20.0 - RANDOM_FLOAT(40),
-                                                    static_cast<unsigned char>(facing), 1,
+                                                    facing, 1,
                                                     senyuu_kouraku_no_ken_params_3,
                                                     3);
                 }
                 for (float n = 0; n < 14.0; n += 1.0) {
                     PACKET(senyuu_kouraku_no_ken_params_3, -RANDOM_FLOAT(90)-45.0, RANDOM_FLOAT(10)+5.0, 2);
                     spawn_unparented_related_object(TenshiObjectSenyuuKourakuNoKen, n * 90.0 + RANDOM_FLOAT(60), 20.0 - RANDOM_FLOAT(40),
-                                                    static_cast<unsigned char>(facing), 1,
+                                                    facing, 1,
                                                     senyuu_kouraku_no_ken_params_3,
                                                     3);
                 }
                 for (float n = 0; n < 10.0f; n += 1.0) {
                     PACKET(senyuu_kouraku_no_ken_params_3, -RANDOM_FLOAT(90)-45.0, RANDOM_FLOAT(8)+4.0, 3);
                     spawn_unparented_related_object(TenshiObjectSenyuuKourakuNoKen, n * 120.0 + RANDOM_FLOAT(100), 20.0 - RANDOM_FLOAT(40),
-                                                    static_cast<unsigned char>(facing), 1,
+                                                    facing, 1,
                                                     senyuu_kouraku_no_ken_params_3,
                                                     3);
                 }
                 for (float n = 0; n < 8.0f; n += 1.0) {
                     PACKET(senyuu_kouraku_no_ken_params_3, -RANDOM_FLOAT(90)-45.0, RANDOM_FLOAT(6)+3.0, 4);
                     spawn_unparented_related_object(TenshiObjectSenyuuKourakuNoKen, n * 160.0 + RANDOM_FLOAT(120), 20.0 - RANDOM_FLOAT(40),
-                                                    static_cast<unsigned char>(facing), 1,
+                                                    facing, 1,
                                                     senyuu_kouraku_no_ken_params_3,
                                                     3);
                 }
@@ -1423,28 +1423,28 @@ void TenshiObject::update_action()
                     PACKET(senyuu_kouraku_no_ken_params, 0, 0, 7);
                     spawn_unparented_related_object(
                         TenshiObjectSenyuuKourakuNoKen, attack_state.opponent->position_x, 0,
-                        static_cast<unsigned char>(facing), 1,
+                        facing, 1,
                         senyuu_kouraku_no_ken_params,
                         3);
                 }
                 for (float n = 0; n < 22.0f; n += 1.0) {
                     PACKET(senyuu_kouraku_no_ken_params_4, RANDOM_FLOAT(360), 20, 5);
                     spawn_unparented_related_object(TenshiObjectSenyuuKourakuNoKen, n * 60.0 + RANDOM_FLOAT(40), 20.0 - RANDOM_FLOAT(40),
-                                                    static_cast<unsigned char>(facing), 1,
+                                                    facing, 1,
                                                     senyuu_kouraku_no_ken_params_4,
                                                     3);
                 }
                 for (float n = 0; n < 14.0; n += 1.0) {
                     PACKET(senyuu_kouraku_no_ken_params_4, -RANDOM_FLOAT(90)-45.0, RANDOM_FLOAT(10)+5.0, 2);
                     spawn_unparented_related_object(TenshiObjectSenyuuKourakuNoKen, n * 90.0 + RANDOM_FLOAT(60), 20.0 - RANDOM_FLOAT(40),
-                                                    static_cast<unsigned char>(facing), 1,
+                                                    facing, 1,
                                                     senyuu_kouraku_no_ken_params_4,
                                                     3);
                 }
                 for (float n = 0; n < 10.0f; n += 1.0) {
                     PACKET(senyuu_kouraku_no_ken_params_4, -RANDOM_FLOAT(90)-45.0, RANDOM_FLOAT(8)+4.0, 3);
                     spawn_unparented_related_object(TenshiObjectSenyuuKourakuNoKen, n * 120.0 + RANDOM_FLOAT(100), 20.0 - RANDOM_FLOAT(40),
-                                                    static_cast<unsigned char>(facing), 1,
+                                                    facing, 1,
                                                     senyuu_kouraku_no_ken_params_4,
                                                     3);
                 }
@@ -1454,7 +1454,7 @@ void TenshiObject::update_action()
                     float y = 20.0-RANDOM_FLOAT(40);
                     owner_character->object_manager->spawn_object(
                         0, attack_state.credited_fighter, 853, x, y,
-                        static_cast<unsigned char>(facing), 1,
+                        facing, 1,
                         senyuu_kouraku_no_ken_params_4, 3);
                 }
                 owner_character->dispatch_character_wave_handle(54);
@@ -1528,7 +1528,7 @@ void TenshiObject::update_action()
                 PACKET(tenkei_kishou_no_ken_params_2, RANDOM_FLOAT(360), RANDOM_FLOAT(75)*AS_DOUBLE(0.1f)+5.0, 4);
                 double x = position_x+100.0;
                 spawn_unparented_related_object(
-                    TenshiObjectTenkeiKishouNoKen, x - RANDOM_FLOAT(200), position_y, static_cast<unsigned char>(facing), 1,
+                    TenshiObjectTenkeiKishouNoKen, x - RANDOM_FLOAT(200), position_y, facing, 1,
                     tenkei_kishou_no_ken_params_2, 3);
             }
             position_x += facing*velocity_x*growth_0;
@@ -1613,15 +1613,15 @@ void TenshiObject::update_action()
                 PACKET(tenkei_kishou_no_ken_params_4, RANDOM_FLOAT(360), RANDOM_FLOAT(75)*AS_DOUBLE(0.1f)+5.0, 4);
                 double x = position_x+100.0;
                 spawn_unparented_related_object(
-                    TenshiObjectTenkeiKishouNoKen, x - RANDOM_FLOAT(200), position_y, static_cast<unsigned char>(facing), 1,
+                    TenshiObjectTenkeiKishouNoKen, x - RANDOM_FLOAT(200), position_y, facing, 1,
                     tenkei_kishou_no_ken_params_4,
                     3);
             }
             {
-                PACKET(tenkei_kishou_no_ken_params_4, static_cast<float>(static_cast<unsigned>(selector_random_roll(90)+135)), RANDOM_FLOAT(75)*AS_DOUBLE(0.1f)+5.0, 8);
+                PACKET(tenkei_kishou_no_ken_params_4, static_cast<unsigned>(selector_random_roll(90)+135), RANDOM_FLOAT(75)*AS_DOUBLE(0.1f)+5.0, 8);
                 double x = position_x+100.0;
                 spawn_unparented_related_object(
-                    TenshiObjectTenkeiKishouNoKen, x - RANDOM_FLOAT(200), position_y, static_cast<unsigned char>(facing), 1,
+                    TenshiObjectTenkeiKishouNoKen, x - RANDOM_FLOAT(200), position_y, facing, 1,
                     tenkei_kishou_no_ken_params_4,
                     3);
             }
@@ -1762,7 +1762,7 @@ void TenshiObject::update_action()
         case 4:
             if (flag_0 == 0) {
                 rotation_z = spawn_params[SpawnParamHeading];
-                position_x = static_cast<float>(facing*90)+owner_character->position_x;
+                position_x = (facing*90)+owner_character->position_x;
                 position_y = owner_character->position_y+130.0;
                 if ((owner_character->current_action != TenshiSpellScarletWeatherRhapsody &&
                      owner_character->current_action != TenshiSpellScarletWeatherRhapsody + SpellAirborne) ||
@@ -1867,7 +1867,7 @@ void TenshiObject::update_action()
                         double y = position_y+20.0;
                         double x = 20.0+position_x;
                         spawn_unparented_related_object(
-                            TenshiStoryObjectSkyStone, x - RANDOM_FLOAT(40), y - RANDOM_FLOAT(40), static_cast<unsigned char>(facing), -1,
+                            TenshiStoryObjectSkyStone, x - RANDOM_FLOAT(40), y - RANDOM_FLOAT(40), facing, -1,
                             story_sky_stone_params,
                             3);
                     }
@@ -2123,7 +2123,7 @@ void TenshiObject::update_action()
                         (lookup_orientation_cosine_quantized_abs(-story_earth_calming_stone_params_2[0]) * 50.0) * facing +
                             position_x,
                         lookup_orientation_sine_quantized_abs(-story_earth_calming_stone_params_2[0]) * 50.0 + position_y,
-                        static_cast<unsigned char>(facing), 1,
+                        facing, 1,
                         story_earth_calming_stone_params_2,
                         3);
                     unread_float_2 += 4.0;
@@ -2168,7 +2168,7 @@ void TenshiObject::update_action()
                     if (parent_object->position_y >= 255.0) {
                         color_alpha = 0;
                     } else {
-                        color_alpha = static_cast<unsigned char>(static_cast<int>(255.0-parent_object->position_y));
+                        color_alpha = 255.0-parent_object->position_y;
                         SCALE(((255.0-parent_object->position_y)*0.5)/255.0+1.0);
                         if (parent_object->state_0 == 2) {
                             state_0 = 1;
@@ -2250,7 +2250,7 @@ void TenshiObject::update_action()
             if (owner_character->state_4 == 1 && sequence_time%2 == 0) {
                 PACKET(story_scarlet_weather_rhapsody_params, RANDOM_FLOAT(360), RANDOM_FLOAT(600)+100.0, 1);
                 spawn_parented_related_object(
-                    TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y, facing, 1,
                     story_scarlet_weather_rhapsody_params, 3);
             }
             if (owner_character->state_4 == 2 && owner_character->flag_1 == 0) {
@@ -2274,7 +2274,7 @@ void TenshiObject::update_action()
                     break;
                 }
                 spawn_parented_related_object(
-                    TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y, facing, 1,
                     story_scarlet_weather_rhapsody_params_7,
                     4);
             }
@@ -2304,7 +2304,7 @@ void TenshiObject::update_action()
                     break;
                 }
                 spawn_parented_related_object(
-                    TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y, facing, 1,
                     story_scarlet_weather_rhapsody_params_9,
                     5);
                 owner_character->dispatch_character_wave_handle(13);
@@ -2345,7 +2345,7 @@ void TenshiObject::update_action()
                     sequence_time = 0;
                     PACKET(story_scarlet_weather_rhapsody_params_6, spawn_params[SpawnParamHeading], 0, 13);
                     spawn_parented_related_object(TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y,
-                                                  static_cast<unsigned char>(facing), 1,
+                                                  facing, 1,
                                                   story_scarlet_weather_rhapsody_params_6,
                                                   3);
                 }
@@ -2357,7 +2357,7 @@ void TenshiObject::update_action()
                     sequence_time = 0;
                     PACKET(story_scarlet_weather_rhapsody_params_orbit_end, spawn_params[SpawnParamHeading], 0, 13);
                     spawn_parented_related_object(TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y,
-                                                  static_cast<unsigned char>(facing), 1,
+                                                  facing, 1,
                                                   story_scarlet_weather_rhapsody_params_orbit_end,
                                                   3);
                     switch (g_battle_difficulty) {
@@ -2365,7 +2365,7 @@ void TenshiObject::update_action()
                         PACKET(story_scarlet_weather_rhapsody_params_orbit_end, 0, 0, 14);
                         story_scarlet_weather_rhapsody_params_orbit_end[3] = 1;
                         spawn_parented_related_object(TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y,
-                                                      static_cast<unsigned char>(facing), 1,
+                                                      facing, 1,
                                                       story_scarlet_weather_rhapsody_params_orbit_end,
                                                       4);
                         break;
@@ -2373,7 +2373,7 @@ void TenshiObject::update_action()
                         PACKET(story_scarlet_weather_rhapsody_params_orbit_end, 0, 0, 14);
                         story_scarlet_weather_rhapsody_params_orbit_end[3] = 2;
                         spawn_parented_related_object(TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y,
-                                                      static_cast<unsigned char>(facing), 1,
+                                                      facing, 1,
                                                       story_scarlet_weather_rhapsody_params_orbit_end,
                                                       4);
                         break;
@@ -2517,7 +2517,7 @@ void TenshiObject::update_action()
             if (flag_0 == 0) {
                 if (owner_character->attack_state.health <= 0 ||
                     owner_character->remaining_4 > 0.0 ||
-                    static_cast<double>(sequence_time) > spawn_params[SpawnParamSpeed]) {
+                    sequence_time > spawn_params[SpawnParamSpeed]) {
                     flag_0 = 1;
                     return;
                 }
@@ -2599,7 +2599,7 @@ void TenshiObject::update_action()
                         (lookup_orientation_cosine_quantized_abs(-angle_1) * 100.0) * facing +
                             position_x,
                         lookup_orientation_sine_quantized_abs(-angle_1) * 100.0 + position_y,
-                        static_cast<unsigned char>(facing), 1,
+                        facing, 1,
                         story_scarlet_weather_rhapsody_params_3,
                         3);
                 }
@@ -2609,7 +2609,7 @@ void TenshiObject::update_action()
         case 15:
             {
             if (owner_character->attack_state.health <= 0 ||
-                static_cast<double>(sequence_time) >= spawn_params[SpawnParamDuration4] || parent_object == 0) {
+                sequence_time >= spawn_params[SpawnParamDuration4] || parent_object == 0) {
                 retire();
                 return;
             }
@@ -2640,7 +2640,7 @@ void TenshiObject::update_action()
                                 position_x,
                             lookup_orientation_sine_quantized_abs(-story_scarlet_weather_rhapsody_params_8[0]) * spawn_params[SpawnParamLimit3] +
                                 position_y,
-                            static_cast<unsigned char>(facing), 1,
+                            facing, 1,
                             story_scarlet_weather_rhapsody_params_8,
                             3);
                     }
@@ -2692,19 +2692,19 @@ void TenshiObject::update_action()
                         punishment_pillar_params[0] = RANDOM_FLOAT(360);
                         if (punishment_pillar_params[0] >= 0.0 && punishment_pillar_params[0] <= 180.0f)
                             spawn_unparented_related_object(
-                                TenshiObjectPunishmentPillar, position_x, 0, static_cast<unsigned char>(facing), 1,
+                                TenshiObjectPunishmentPillar, position_x, 0, facing, 1,
                                 punishment_pillar_params,
                                 3);
                         else
                             spawn_unparented_related_object(
-                                TenshiObjectPunishmentPillar, position_x, 0, static_cast<unsigned char>(facing), -1,
+                                TenshiObjectPunishmentPillar, position_x, 0, facing, -1,
                                 punishment_pillar_params,
                                 3);
                     }
                     if (velocity_y > 0.0) velocity_y = 0;
                     velocity_y -= 0.25;
                     if (position_y <= 0.0) {
-                        fill_x = static_cast<float>(sequence_index*160);
+                        fill_x = sequence_index*160;
                         fill_stage_surface_range(fill_x, 159.0+fill_x, 0);
                         velocity_y = position_y = 0;
                         if (owner_character->hand_count == 1) {
@@ -2720,7 +2720,7 @@ void TenshiObject::update_action()
                         }
                     }
                     {
-                        fill_x = static_cast<float>(sequence_index*160);
+                        fill_x = sequence_index*160;
                         fill_stage_surface_range(fill_x, 159.0+fill_x, position_y);
                     }
                     owner_character->terrain_segment_heights[sequence_index] = position_y;
@@ -2738,13 +2738,13 @@ void TenshiObject::update_action()
                                 if (punishment_pillar_params_8[0] >= 0.0 && punishment_pillar_params_8[0] <= 180.0f)
                                     spawn_unparented_related_object(
                                         TenshiObjectPunishmentPillar, position_x, stage_surface_height_at_x(this),
-                                        static_cast<unsigned char>(facing), 1,
+                                        facing, 1,
                                         punishment_pillar_params_8,
                                         3);
                                 else
                                     spawn_unparented_related_object(
                                         TenshiObjectPunishmentPillar, position_x, stage_surface_height_at_x(this),
-                                        static_cast<unsigned char>(facing), -1,
+                                        facing, -1,
                                         punishment_pillar_params_8,
                                         3);
                             }
@@ -2768,13 +2768,13 @@ void TenshiObject::update_action()
                                 if (punishment_pillar_params_5[0] >= 0.0 && punishment_pillar_params_5[0] <= 180.0f)
                                     spawn_unparented_related_object(
                                         TenshiObjectPunishmentPillar, position_x, stage_surface_height_at_x(this),
-                                        static_cast<unsigned char>(facing), 1,
+                                        facing, 1,
                                         punishment_pillar_params_5,
                                         3);
                                 else
                                     spawn_unparented_related_object(
                                         TenshiObjectPunishmentPillar, position_x, stage_surface_height_at_x(this),
-                                        static_cast<unsigned char>(facing), -1,
+                                        facing, -1,
                                         punishment_pillar_params_5,
                                         3);
                             }
@@ -2787,8 +2787,8 @@ void TenshiObject::update_action()
                             position_y = owner_character->terrain_segment_heights[sequence_index];
                         }
                     }
-                    position_x = static_cast<float>(sequence_index*160)+80.0;
-                    fill_x = static_cast<float>(sequence_index*160);
+                    position_x = (sequence_index*160)+80.0;
+                    fill_x = sequence_index*160;
                     fill_stage_surface_range(fill_x, 159.0+fill_x, position_y);
                 }
             }
@@ -2839,19 +2839,19 @@ void TenshiObject::update_action()
                     punishment_pillar_params_2[0] = RANDOM_FLOAT(360);
                     if (punishment_pillar_params_2[0] >= 0.0 && punishment_pillar_params_2[0] <= 180.0f)
                         spawn_unparented_related_object(
-                            TenshiObjectPunishmentPillar, position_x, 0, static_cast<unsigned char>(facing), 1,
+                            TenshiObjectPunishmentPillar, position_x, 0, facing, 1,
                             punishment_pillar_params_2,
                             3);
                     else
                         spawn_unparented_related_object(
-                            TenshiObjectPunishmentPillar, position_x, 0, static_cast<unsigned char>(facing), -1,
+                            TenshiObjectPunishmentPillar, position_x, 0, facing, -1,
                             punishment_pillar_params_2,
                             3);
                 }
                 if (velocity_y > 0.0) velocity_y = 0;
                 velocity_y -= 0.25;
                 if (position_y <= 0.0) {
-                    fill_x = static_cast<float>(sequence_index*160);
+                    fill_x = sequence_index*160;
                     fill_stage_surface_range(fill_x, 159.0+fill_x, 0);
                     {
                         retire();
@@ -2859,7 +2859,7 @@ void TenshiObject::update_action()
                     }
                 }
                 {
-                    fill_x = static_cast<float>(sequence_index*160);
+                    fill_x = sequence_index*160;
                     fill_stage_surface_range(fill_x, 159.0+fill_x, position_y);
                 }
                 owner_character->terrain_segment_heights[sequence_index] = position_y;
@@ -2876,13 +2876,13 @@ void TenshiObject::update_action()
                             if (punishment_pillar_params_3[0] >= 0.0 && punishment_pillar_params_3[0] <= 180.0f)
                                 spawn_unparented_related_object(
                                     TenshiObjectPunishmentPillar, position_x, stage_surface_height_at_x(this),
-                                    static_cast<unsigned char>(facing), 1,
+                                    facing, 1,
                                     punishment_pillar_params_3,
                                     3);
                             else
                                 spawn_unparented_related_object(
                                     TenshiObjectPunishmentPillar, position_x, stage_surface_height_at_x(this),
-                                    static_cast<unsigned char>(facing), -1,
+                                    facing, -1,
                                     punishment_pillar_params_3,
                                     3);
                         }
@@ -2906,13 +2906,13 @@ void TenshiObject::update_action()
                             if (punishment_pillar_params_7[0] >= 0.0 && punishment_pillar_params_7[0] <= 180.0f)
                                 spawn_unparented_related_object(
                                     TenshiObjectPunishmentPillar, position_x, stage_surface_height_at_x(this),
-                                    static_cast<unsigned char>(facing), 1,
+                                    facing, 1,
                                     punishment_pillar_params_7,
                                     3);
                             else
                                 spawn_unparented_related_object(
                                     TenshiObjectPunishmentPillar, position_x, stage_surface_height_at_x(this),
-                                    static_cast<unsigned char>(facing), -1,
+                                    facing, -1,
                                     punishment_pillar_params_7,
                                     3);
                         }
@@ -2928,8 +2928,8 @@ void TenshiObject::update_action()
                 }
                 if (position_y == 0.0) color_alpha = 0;
                 else color_alpha = 255;
-                position_x = static_cast<float>(sequence_index*160)+80.0;
-                fill_x = static_cast<float>(sequence_index*160);
+                position_x = (sequence_index*160)+80.0;
+                fill_x = sequence_index*160;
                 fill_stage_surface_range(fill_x, 159.0+fill_x, position_y);
             }
             break;
@@ -2966,9 +2966,9 @@ void TenshiObject::update_action()
                 color_green = 255;
             }
             position_y = owner_character->terrain_segment_heights[sequence_index];
-            position_x = static_cast<float>(sequence_index*160)+80.0;
+            position_x = (sequence_index*160)+80.0;
             {
-                fill_x = static_cast<float>(sequence_index*160);
+                fill_x = sequence_index*160;
                 fill_stage_surface_range(fill_x, 159.0+fill_x, position_y);
             }
             if (flag_1 == 0) {
@@ -2978,12 +2978,12 @@ void TenshiObject::update_action()
                     punishment_pillar_params_6[0] = RANDOM_FLOAT(360);
                     if (punishment_pillar_params_6[0] >= 0.0 && punishment_pillar_params_6[0] <= 180.0f)
                         spawn_unparented_related_object(
-                            TenshiObjectPunishmentPillar, position_x, 0, static_cast<unsigned char>(facing), 1,
+                            TenshiObjectPunishmentPillar, position_x, 0, facing, 1,
                             punishment_pillar_params_6,
                             3);
                     else
                         spawn_unparented_related_object(
-                            TenshiObjectPunishmentPillar, position_x, 0, static_cast<unsigned char>(facing), -1,
+                            TenshiObjectPunishmentPillar, position_x, 0, facing, -1,
                             punishment_pillar_params_6,
                             3);
                 }
@@ -3025,7 +3025,7 @@ void TenshiObject::update_action()
             if (owner_character->state_1 == 3 && flag_0 == 0) {
                 PACKET(finale_intro_effect_params_2, -90, 0, 4);
                 spawn_parented_related_object(Tenshi::FINALE_INTRO_EFFECT, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1, finale_intro_effect_params_2, 3);
+                    facing, 1, finale_intro_effect_params_2, 3);
             }
             if (owner_character->state_1 == 2 && sequence_time%2 == 0) {
                 PACKET(finale_intro_effect_params, -75.0-RANDOM_FLOAT(30), RANDOM_FLOAT(30)+20.0, 3);
@@ -3063,15 +3063,15 @@ void TenshiObject::update_action()
     case FighterObjectGuardBarrier:
         if (sequence_index == 0) {
             if (owner_character->current_action > FighterCrouchingGuardFirst - 1 && owner_character->current_action < FighterAirGuard) {
-                position_x = static_cast<float>(facing*57)+owner_character->position_x;
+                position_x = (facing*57)+owner_character->position_x;
                 position_y = owner_character->position_y+60.0;
             }
             if (owner_character->current_action > FighterHitReactionLast && owner_character->current_action < FighterCrouchingGuardFirst) {
-                position_x = static_cast<float>(facing*57)+owner_character->position_x;
+                position_x = (facing*57)+owner_character->position_x;
                 position_y = owner_character->position_y+94.0;
             }
             if (owner_character->current_action == FighterAirGuard) {
-                position_x = static_cast<float>(facing*57)+owner_character->position_x;
+                position_x = (facing*57)+owner_character->position_x;
                 position_y = owner_character->position_y+100.0;
             }
             if (owner_character->current_action < FighterStandingGuardFirst || owner_character->current_action > FighterAirGuard) {

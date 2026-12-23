@@ -35,9 +35,8 @@ int CSelect::update_characters()
                         }
                     }
                     dispatch_indexed_event(SystemSoundCursor);
-                    signed char selected = static_cast<signed char>(
-                        character_cursors[i].horizontal.selection +
-                        4 * character_cursors[i].vertical.selection);
+                    signed char selected = character_cursors[i].horizontal.selection +
+                        4 * character_cursors[i].vertical.selection;
                     if (selected >= FULL_ROSTER_SIZE)
                         setup->sides[i].character_key = RANDOM_CHARACTER_ID;
                     else
@@ -46,7 +45,7 @@ int CSelect::update_characters()
                 } else if (inputs[i]->hold.buttons[InputButtonA] == 1) {
                     dispatch_indexed_event(SystemSoundConfirm);
                     setup->sides[i].palette =
-                        static_cast<unsigned>(inputs[i]->hold.buttons[InputButtonD]) > 0u;
+                        inputs[i]->hold.buttons[InputButtonD] > 0u;
                     character_confirmed[i] = 1;
                 } else if (inputs[i]->hold.buttons[InputButtonB] == 1) {
                     dispatch_indexed_event(SystemSoundCancel);
@@ -55,7 +54,7 @@ int CSelect::update_characters()
             }
         }
     }
-    if (static_cast<int>(get_game_mode()) == GAME_MODE_STORY) {
+    if (get_game_mode() == GAME_MODE_STORY) {
         if (character_confirmed[0] == 1) {
             prepare_scenario_match(0);
             fade_bgm(1000, 0);

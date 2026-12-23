@@ -23,7 +23,7 @@ void draw_profile_overlay(unsigned char alpha)
     g_renderer.draw_rect(0.0f, 0.0f, 640.0f, 480.0f,
                                     (3 * alpha / 4) << 24, 1);
     g_profile_overlay_list.CDesignBase::set_color(
-        (static_cast<unsigned int>(alpha) << 24) | 0x00ffffffu);
+        (alpha << 24) | 0x00ffffffu);
     g_profile_overlay_list.CDesignBase::render();
 }
 
@@ -43,7 +43,7 @@ bool __cdecl render_profile_ui_frame()
 
         g_renderer.set_blend_mode(RenderBlendAlpha);
         unsigned int color =
-            (static_cast<unsigned int>(g_ui_menu_fade) << 24) |
+            (g_ui_menu_fade << 24) |
             0x00ffffffu;
         draw_profile_overlay(g_ui_menu_fade);
         g_profile_menu_background.CDesignBase::set_color(color);
@@ -64,8 +64,8 @@ bool __cdecl render_profile_ui_frame()
             player->set_color(color);
             ::CDesignObjectBase *anchor = g_profile_player_buttons[index];
             player->render(
-                static_cast<float>(anchor->position_x + 88.0),
-                static_cast<float>(anchor->position_y + 10.0));
+                anchor->position_x + 88.0,
+                anchor->position_y + 10.0);
             player->set_color(0xffffffffu);
             ++index;
         } while (index < 2);

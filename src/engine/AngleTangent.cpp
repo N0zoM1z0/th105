@@ -11,10 +11,10 @@ float __cdecl lookup_orientation_cosine_quantized_abs(float);
 
 float __cdecl lookup_orientation_tangent(float phase)
 {
-    float cosine = static_cast<float>(lookup_orientation_cosine_quantized_abs(phase));
+    float cosine = lookup_orientation_cosine_quantized_abs(phase);
     if (cosine == 0.0f)
         return 0.0f;
-    return static_cast<float>(lookup_orientation_sine_quantized_abs(phase) / cosine);
+    return lookup_orientation_sine_quantized_abs(phase) / cosine;
 }
 
 } // namespace th105

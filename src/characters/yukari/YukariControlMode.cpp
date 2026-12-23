@@ -117,9 +117,9 @@ void Yukari::update_control_mode()
                 params[2] = 0.0f;
                 spawn_owned_object_via_manager(
                     STORY_AMBUSH_GAP,
-                    static_cast<float>(position_x + (100.0 - static_cast<float>(RANDOM_BELOW(300))) * static_cast<float>(facing)),
-                    static_cast<float>((position_y + 300.0) - static_cast<float>(RANDOM_BELOW(400))),
-                    static_cast<unsigned char>(facing),
+                    position_x + (100.0 - static_cast<float>(RANDOM_BELOW(300))) * facing,
+                    (position_y + 300.0) - static_cast<float>(RANDOM_BELOW(400)),
+                    facing,
                     -1,
                     params,
                     3);
@@ -138,18 +138,18 @@ void Yukari::update_control_mode()
                     if (position_x < 180.0f) {
                         set_action(FighterStoryWalkForward);
                         motion_x = 5.0f;
-                        control_delay = static_cast<short>(selector_random_roll(30) + 30);
+                        control_delay = selector_random_roll(30) + 30;
                         return;
                     } else {
                         if (RANDOM_BELOW(100) > 50) {
                             set_action(FighterStoryWalkForward);
                             motion_x = 4.0f;
-                            control_delay = static_cast<short>(selector_random_roll(30) + 30);
+                            control_delay = selector_random_roll(30) + 30;
                             return;
                         } else {
                             set_action(FighterStoryWalkBackward);
                             motion_y = -4.0f;
-                            control_delay = static_cast<short>(selector_random_roll(30) + 30);
+                            control_delay = selector_random_roll(30) + 30;
                             return;
                         }
                     }
@@ -157,18 +157,18 @@ void Yukari::update_control_mode()
                     if (position_x > 1100.0f) {
                         set_action(FighterStoryWalkForward);
                         motion_x = 5.0f;
-                        control_delay = static_cast<short>(selector_random_roll(30) + 30);
+                        control_delay = selector_random_roll(30) + 30;
                         return;
                     } else {
                         if (RANDOM_BELOW(100) > 50) {
                             set_action(FighterStoryWalkForward);
                             motion_x = 4.0f;
-                            control_delay = static_cast<short>(selector_random_roll(30) + 30);
+                            control_delay = selector_random_roll(30) + 30;
                             return;
                         } else {
                             set_action(FighterStoryWalkBackward);
                             motion_y = -4.0f;
-                            control_delay = static_cast<short>(selector_random_roll(30) + 30);
+                            control_delay = selector_random_roll(30) + 30;
                             return;
                         }
                     }
@@ -183,7 +183,7 @@ void Yukari::update_control_mode()
         }
         if (control_phase == 2 && READY) {
             face_opponent_and_flip_horizontal_velocity();
-            control_step = static_cast<short>(selector_random_roll(3));
+            control_step = selector_random_roll(3);
             if (control_step == 0) {
                 if ((position_x >= 640.0f && facing == 1) || (position_x <= 640.0f && facing == -1)) {
                     policy_x = -static_cast<float>(RANDOM_BELOW(3)) - 6.0;
@@ -233,7 +233,7 @@ void Yukari::update_control_mode()
 
     case YukariStoryFrenziedFlyer + DifficultyEasy: case YukariStoryFrenziedFlyer + DifficultyNormal:
     case YukariStoryFrenziedFlyer + DifficultyHard: case YukariStoryFrenziedFlyer + DifficultyLunatic:
-        if (attack_state.health <= attack_state.max_health * static_cast<double>(0.33f)) {
+        if (attack_state.health <= attack_state.max_health * 0.33f) {
             if (story_crossfire_cooldown <= 0) {
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic: story_crossfire_cooldown = 60; break;
@@ -247,8 +247,8 @@ void Yukari::update_control_mode()
                 spawn_owned_object_via_manager(
                     STORY_CROSSFIRE,
                     attack_state.opponent->position_x,
-                    static_cast<float>(attack_state.opponent->position_y + 100.0),
-                    static_cast<unsigned char>(facing),
+                    attack_state.opponent->position_y + 100.0,
+                    facing,
                     1,
                     params,
                     3);
@@ -265,9 +265,9 @@ void Yukari::update_control_mode()
                 if (story_edge_barrage_row == 0) {
                     spawn_owned_object_via_manager(
                         STORY_CROSSFIRE,
-                        static_cast<float>((facing == -1) * 1280.0),
-                        static_cast<float>(position_y + 100.0),
-                        static_cast<unsigned char>(facing),
+                        (facing == -1) * 1280.0,
+                        position_y + 100.0,
+                        facing,
                         1,
                         burst,
                         3);
@@ -275,17 +275,17 @@ void Yukari::update_control_mode()
                     double off = story_edge_barrage_row * 75.0;
                     spawn_owned_object_via_manager(
                         STORY_CROSSFIRE,
-                        static_cast<float>((facing == -1) * 1280.0),
-                        static_cast<float>(off + (position_y + 100.0)),
-                        static_cast<unsigned char>(facing),
+                        (facing == -1) * 1280.0,
+                        off + (position_y + 100.0),
+                        facing,
                         1,
                         burst,
                         3);
                     spawn_owned_object_via_manager(
                         STORY_CROSSFIRE,
-                        static_cast<float>((facing == -1) * 1280.0),
-                        static_cast<float>((position_y + 100.0) - story_edge_barrage_row * 75.0),
-                        static_cast<unsigned char>(facing),
+                        (facing == -1) * 1280.0,
+                        (position_y + 100.0) - story_edge_barrage_row * 75.0,
+                        facing,
                         1,
                         burst,
                         3);
@@ -301,7 +301,7 @@ void Yukari::update_control_mode()
         }
         if (control_phase == 1 && READY) {
             face_opponent_and_flip_horizontal_velocity();
-            if (attack_state.health <= attack_state.max_health * static_cast<double>(0.33f)) {
+            if (attack_state.health <= attack_state.max_health * 0.33f) {
                 ++control_count;
                 control_phase = 2;
                 set_action(CAST_STORY_EDGE_BARRAGE);
@@ -320,7 +320,7 @@ void Yukari::update_control_mode()
         }
         if (control_phase == 2 && READY) {
             face_opponent_and_flip_horizontal_velocity();
-            control_step = static_cast<short>(selector_random_roll(3));
+            control_step = selector_random_roll(3);
             if (control_step == 0) {
                 if ((position_x >= 640.0f && facing == 1) || (position_x <= 640.0f && facing == -1)) {
                     policy_x = -static_cast<float>(RANDOM_BELOW(3)) - 6.0;
@@ -389,16 +389,16 @@ void Yukari::update_control_mode()
                 case DifficultyNormal: count = 6.0f; break;
                 case DifficultyEasy: count = 6.0f; break;
                 }
-                float const phase = static_cast<float>(RANDOM_BELOW(360));
+                float const phase = RANDOM_BELOW(360);
                 for (float n = 0.0f; n < count; n += 1.0) {
-                    params[0] = static_cast<float>(n * (360.0 / count) + phase);
-                    params[1] = static_cast<float>(360.0 / count);
+                    params[0] = n * (360.0 / count) + phase;
+                    params[1] = 360.0 / count;
                     params[2] = 1.0f;
                     spawn_owned_object_via_manager(
                         STORY_FINALE_RING,
                         position_x,
-                        static_cast<float>(position_y + 100.0),
-                        static_cast<unsigned char>(facing),
+                        position_y + 100.0,
+                        facing,
                         1,
                         params,
                         3);
@@ -407,8 +407,8 @@ void Yukari::update_control_mode()
                 spawn_owned_object_via_manager(
                     STORY_FINALE_RING,
                     position_x,
-                    static_cast<float>(position_y + 100.0),
-                    static_cast<unsigned char>(facing),
+                    position_y + 100.0,
+                    facing,
                     1,
                     params,
                     3);

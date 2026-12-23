@@ -52,9 +52,9 @@ ObjectType *CHandleManagerEx<ObjectType>::acquire(unsigned *handle_token)    \
         slot = slots.size();                                              \
         if (++generation_counter > 0xffff)                                \
             generation_counter = 1;                                      \
-        handle->slot = static_cast<unsigned short>(slot);                    \
+        handle->slot = slot;                    \
         handle->generation =                                                 \
-            static_cast<unsigned short>(generation_counter);              \
+            generation_counter;              \
                                                                              \
         ObjectType *object = new ObjectType;                                 \
         slots.push_back(object);                                          \
@@ -63,9 +63,9 @@ ObjectType *CHandleManagerEx<ObjectType>::acquire(unsigned *handle_token)    \
         slot = free_slots.back();                                         \
         if (++generation_counter > 0xffff)                                \
             generation_counter = 1;                                      \
-        handle->slot = static_cast<unsigned short>(slot);                    \
+        handle->slot = slot;                    \
         handle->generation =                                                 \
-            static_cast<unsigned short>(generation_counter);              \
+            generation_counter;              \
                                                                              \
         free_slots.erase(--free_slots.end());                          \
         unsigned generation = handle->generation;                            \

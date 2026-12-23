@@ -65,12 +65,12 @@ void CharacterObject::turn_heading_toward_related(
     float max_step,
     float y_offset)
 {
-    y_offset = static_cast<float>(-static_cast<double>(atan2_degrees(
+    y_offset = -static_cast<double>(atan2_degrees(
         attack_state.opponent->position_y + y_offset - position_y,
-        (attack_state.opponent->position_x - position_x) * static_cast<float>(facing))));
+        (attack_state.opponent->position_x - position_x) * facing));
     double const desired_heading = y_offset + heading_bias;
-    float delta = static_cast<float>(desired_heading - *spawn_params);
-    delta = static_cast<float>(static_cast<int>(delta) % 360);
+    float delta = desired_heading - *spawn_params;
+    delta = static_cast<int>(delta) % 360;
 
     if (delta > 180.0f) {
         delta -= 360.0f;
@@ -79,7 +79,7 @@ void CharacterObject::turn_heading_toward_related(
         delta += 360.0f;
     }
 
-    float const absolute_delta = static_cast<float>(fabs(delta));
+    float const absolute_delta = fabs(delta);
     if (absolute_delta <= max_step) {
         *spawn_params = desired_heading;
     } else if (delta < 0.0f) {
@@ -93,7 +93,7 @@ void CharacterObject::set_secondary_animation_alpha(unsigned char alpha)
 {
     if (secondary_renderer)
         secondary_renderer->set_vertex_color(
-            (static_cast<unsigned int>(alpha) << 24) | 0x00ffffffu);
+            (alpha << 24) | 0x00ffffffu);
 }
 
 void CharacterObject::set_secondary_animation_sampling(
@@ -172,7 +172,7 @@ th105::Character *CharacterObjectEx<FighterType, ObjectType>::position_relative_
     th105::Character *const owner = owner_character;
     facing = owner->facing;
     position_x = (velocity_x + x_offset) *
-        static_cast<signed char>(owner->facing) + owner->position_x;
+        owner->facing + owner->position_x;
     position_y = owner->position_y + y_offset + velocity_y;
     return owner;
 }
@@ -182,7 +182,7 @@ void CharacterObjectEx<FighterType, ObjectType>::update_ping_pong_motion_and_per
 {
     float copied_words[3];
 
-    switch (static_cast<int>(sequence_index)) {
+    switch (sequence_index) {
     case 1: {
         float value;
         if (flag_0 == 0) {
@@ -211,7 +211,7 @@ void CharacterObjectEx<FighterType, ObjectType>::update_ping_pong_motion_and_per
         }
         *spawn_params += 3.0f;
         offset_0 += 0.05f;
-        position_x += static_cast<float>(facing) * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
         return;
 
@@ -225,7 +225,7 @@ void CharacterObjectEx<FighterType, ObjectType>::update_ping_pong_motion_and_per
         return;
     }
 
-    float time = static_cast<float>(sequence_time);
+    float time = sequence_time;
     if (time >= spawn_params[SpawnParamDuration1]) {
         --active;
         return;
@@ -238,7 +238,7 @@ void CharacterObjectEx<FighterType, ObjectType>::update_ping_pong_motion_and_per
             FighterObjectParticle,
             position_x,
             position_y,
-            static_cast<unsigned char>(facing),
+            facing,
             draw_layer,
             copied_words,
             3);
@@ -279,7 +279,7 @@ unsigned char CharacterObjectEx<FighterType, ObjectType>::emit_repeated_effects_
                 CommonEffectBigOrb,
                 position_x,
                 position_y,
-                static_cast<unsigned char>(facing),
+                facing,
                 1);
         } while (--count != 0);
     }
@@ -290,7 +290,7 @@ unsigned char CharacterObjectEx<FighterType, ObjectType>::emit_repeated_effects_
                 CommonEffectSmallOrb,
                 position_x,
                 position_y,
-                static_cast<unsigned char>(facing),
+                facing,
                 1);
         } while (--count != 0);
     }

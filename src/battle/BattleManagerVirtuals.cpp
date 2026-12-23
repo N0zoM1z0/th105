@@ -122,7 +122,7 @@ int CBattleManager::run_full_pipeline()
 int CBattleManager::run_120_frame_pipeline()
 {
     unsigned frame = frame_counter;
-    if (frame > 120 || (static_cast<unsigned char>(frame) & 3) == 0) {
+    if (frame > 120 || (frame & 3) == 0) {
         update_battle_input();
         if (frame_counter > 120)
             clear_fighter_attack_input(this);
@@ -141,7 +141,7 @@ int CBattleManager::run_120_frame_pipeline()
 int CBattleManager::run_180_frame_pipeline()
 {
     unsigned frame = frame_counter;
-    if (frame > 180 || (static_cast<unsigned char>(frame) & 3) == 0) {
+    if (frame > 180 || (frame & 3) == 0) {
         update_battle_input();
         if (frame_counter >= 180)
             clear_fighter_input(this);

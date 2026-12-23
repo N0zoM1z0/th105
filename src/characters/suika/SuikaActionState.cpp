@@ -22,8 +22,8 @@ __forceinline bool Suika::entry(short seq)
 __forceinline void Suika::dash_dust(bool reverse)
 {
         emit_effect(CommonEffectDashLineAlternate,
-            static_cast<float>(position_x + 50.0 - static_cast<float>(mt19937_next_u32() % 100u)),
-            static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y),
+            position_x + 50.0 - static_cast<float>(mt19937_next_u32() % 100u),
+            (mt19937_next_u32() % 200u) + position_y,
             reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing), 1);
     }
 
@@ -31,16 +31,16 @@ __forceinline void Suika::dash_effects(bool reverse, double height, bool ahead)
 {
         emit_effect(CommonEffectDashRing,
             ahead ? static_cast<float>(80 * facing + position_x) : position_x,
-            static_cast<float>(position_y + height),
+            position_y + height,
             reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing), 1);
-        emit_effect(CommonEffectDashBurst, position_x, static_cast<float>(position_y + height),
+        emit_effect(CommonEffectDashBurst, position_x, position_y + height,
             reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing), 1);
         dispatch_indexed_event_member(SystemSoundDash);
     }
 
 __forceinline void Suika::decelerate(double step, bool clear)
 {
-        velocity_x = static_cast<float>(velocity_x - step);
+        velocity_x = velocity_x - step;
         if (velocity_x < 0.0f) { velocity_x = 0.0f; if (clear) carry_dash_momentum = 0; }
     }
 
@@ -62,11 +62,11 @@ __forceinline void Suika::idle_motion()
             zero_velocity_acceleration();
         } else {
             if (velocity_x > 0.0f) {
-                velocity_x = static_cast<float>(velocity_x - 0.5);
+                velocity_x = velocity_x - 0.5;
                 if (velocity_x < 0.0f) { zero_velocity_acceleration(); carry_dash_momentum = 0; }
             }
             if (velocity_x < 0.0f) {
-                velocity_x = static_cast<float>(velocity_x + 0.5);
+                velocity_x = velocity_x + 0.5;
                 if (velocity_x > 0.0f) { zero_velocity_acceleration(); carry_dash_momentum = 0; }
             }
         }
@@ -80,16 +80,15 @@ __forceinline void Suika::ground_face()
 
 __forceinline void Suika::aim_short(short low, short high)
 {
-        float dx = static_cast<float>((attack_state.opponent->position_x - position_x) * facing);
-        tilt_2 = static_cast<short>(-static_cast<short>(
-            static_cast<int>(atan2_degrees(attack_state.opponent->position_y - position_y, dx))));
+        float dx = (attack_state.opponent->position_x - position_x) * facing;
+        tilt_2 = -(static_cast<int>(atan2_degrees(attack_state.opponent->position_y - position_y, dx)));
         if (tilt_2 < low) tilt_2 = low;
         if (tilt_2 > high) tilt_2 = high;
     }
 
 __forceinline void Suika::aim_float(float minimum, float maximum)
 {
-        float dx = static_cast<float>((attack_state.opponent->position_x - position_x) * facing);
+        float dx = (attack_state.opponent->position_x - position_x) * facing;
         angle_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx);
         if (angle_2 < minimum) angle_2 = minimum;
         if (angle_2 > maximum) angle_2 = maximum;
@@ -99,11 +98,11 @@ __forceinline void Suika::release_fragments_jirei_mitsu()
 {
         flag_1 = 1; float packet[3]; packet[2] = 1.0f; float n = 0.0f;
         do {
-            packet[0] = static_cast<float>((n * 60.0 - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
-            packet[1] = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0);
+            packet[0] = (n * 60.0 - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40)));
+            packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0;
             if (packet[0] < 0.0f || packet[0] > 180.0f) side_0 = -1; else side_0 = 1;
-            spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, packet, 3, static_cast<unsigned char>(side_0));
-            n = static_cast<float>(n + 1.0);
+            spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, packet, 3, side_0);
+            n = n + 1.0;
         } while (n < 6.0f);
     }
 
@@ -112,35 +111,33 @@ __forceinline void Suika::impact_fragments_jirei_mitsu()
         float packet[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, packet, 3);
         packet[2] = 2.0f; spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, packet, 3, -1); packet[2] = 1.0f; float n = 0.0f;
         do {
-            packet[0] = static_cast<float>((n * 60.0 - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
-            packet[1] = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0);
+            packet[0] = (n * 60.0 - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40)));
+            packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0;
             if (packet[0] < 0.0f || packet[0] > 180.0f) side_0 = -1; else side_0 = 1;
-            spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, packet, 3, static_cast<unsigned char>(side_0));
-            n = static_cast<float>(n + 1.0);
+            spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, packet, 3, side_0);
+            n = n + 1.0;
         } while (n < 6.0f);
     }
 
 __forceinline void Suika::mist_enmu()
 {
         float packet[3];
-        packet[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
-        packet[1] = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(5))) + 5.0);
+        packet[0] = static_cast<unsigned>(selector_random_roll(360));
+        packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(5))) + 5.0;
         packet[2] = 5.0f;
         spawn_owned_object_via_manager(
             SuikaObjectEnmu,
-            static_cast<float>(static_cast<double>(static_cast<float>(
-                                   static_cast<unsigned>(selector_random_roll(60)))) +
-                               position_x - 30.0),
-            static_cast<float>(static_cast<double>(static_cast<float>(
-                                   static_cast<unsigned>(selector_random_roll(60)))) +
-                               position_y + 30.0),
+            (static_cast<unsigned>(selector_random_roll(60))) +
+                               position_x - 30.0,
+            (static_cast<unsigned>(selector_random_roll(60))) +
+                               position_y + 30.0,
             facing, 1, packet, 3);
     }
 
 __forceinline void Suika::steer_cloud(double rate)
 {
-        velocity_x = static_cast<float>(velocity_x + facing * (input_horizontal * rate));
-        velocity_y = static_cast<float>(velocity_y - input_vertical * rate);
+        velocity_x = velocity_x + facing * (input_horizontal * rate);
+        velocity_y = velocity_y - input_vertical * rate;
         if (velocity_x > 10.0f) velocity_x = 10.0f;
         if (velocity_x < -10.0f) velocity_x = -10.0f;
         if (velocity_y > 10.0f) velocity_y = 10.0f;
@@ -157,16 +154,16 @@ __forceinline void Suika::suiki_a_burst(bool air, bool phase)
                 if (air ? flag_4 == 1 : button_held == 1) {
                     double base = tilt_2 + 30.0;
                     float packet[3];
-                    packet[0] = static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 60u));
+                    packet[0] = base - static_cast<float>(mt19937_next_u32() % 60u);
                     packet[1] = 15.0f;
-                    packet[2] = static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
+                    packet[2] = static_cast<unsigned>(selector_random_roll(4));
                     spawn_offset(SuikaObjectSuikiA, 44, 85.0, packet, 3);
                 } else {
                     double base = tilt_2 + 30.0;
                     float packet[3];
-                    packet[0] = static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 60u));
+                    packet[0] = base - static_cast<float>(mt19937_next_u32() % 60u);
                     packet[1] = 15.0f;
-                    packet[2] = static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
+                    packet[2] = static_cast<unsigned>(selector_random_roll(4));
                     spawn_offset(SuikaObjectSuikiA, 44, 85.0, packet, 3);
                 }
             }
@@ -180,32 +177,31 @@ __forceinline void Suika::spell_flash(int xoff, double height, int window)
         emit_effect(CommonEffectSpellCall,
             xoff < 0 ? static_cast<float>(position_x - (-xoff * facing))
                 : xoff ? static_cast<float>(xoff * facing + position_x) : position_x,
-            static_cast<float>(position_y + height), facing, 1);
+            position_y + height, facing, 1);
         dispatch_indexed_sequence_window(0, window, 60); advance_secondary_event_effect_cycle();
     }
 
 __forceinline void Suika::sync_grab_peer()
 {
-        attack_state.opponent->position_x = static_cast<float>(facing * (velocity_x + 45.0) + position_x);
-        attack_state.opponent->position_y = static_cast<float>(position_y + 120.0 + velocity_y);
+        attack_state.opponent->position_x = facing * (velocity_x + 45.0) + position_x;
+        attack_state.opponent->position_y = position_y + 120.0 + velocity_y;
     }
 
 __forceinline void Suika::pose_grab_peer(float rotation, int xoff, double height)
 {
         attack_state.opponent->rotation_z = rotation;
         attack_state.opponent->position_x = xoff < 0
-                                                ? static_cast<float>(position_x - (-xoff * facing))
-                                                : static_cast<float>(xoff * facing + position_x);
-        attack_state.opponent->position_y = static_cast<float>(position_y + height);
+                                                ? (position_x - (-xoff * facing))
+                                                : (xoff * facing + position_x);
+        attack_state.opponent->position_y = position_y + height;
     }
 
 __forceinline void Suika::ending_smoke_story_carrier()
 {
-        float packet[3]; packet[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
-        packet[1] = static_cast<float>(
-            static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(50))) *
-                               static_cast<double>(0.1f)) +
-            6.0);
+        float packet[3]; packet[0] = static_cast<unsigned>(selector_random_roll(360));
+        packet[1] = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(50))) *
+                               0.1f) +
+            6.0;
         packet[2] = 1.0f;
         spawn_offset(FighterObjectStoryCarrier, 0, 100.0, packet, 3);
     }
@@ -214,12 +210,12 @@ __forceinline void Suika::ending_fragments_jirei_mitsu()
 {
         float packet[3]; float n = 0.0f;
         do {
-            packet[0] = static_cast<float>((n * 36.0 - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
-            packet[1] = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0);
+            packet[0] = (n * 36.0 - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40)));
+            packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0;
             packet[2] = 1.0f;
             if (packet[0] < 0.0f || packet[0] > 180.0f) side_0 = -1; else side_0 = 1;
-            spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, packet, 3, static_cast<unsigned char>(side_0));
-            n = static_cast<float>(n + 1.0);
+            spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, packet, 3, side_0);
+            n = n + 1.0;
         } while (n < 10.0f);
     }
 
@@ -227,67 +223,67 @@ __forceinline void Suika::burst_story_carrier()
 {
         float n = 0.0f; float packet[3];
         do {
-            packet[0] = static_cast<float>((n * 45.0 - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
-            packet[1] = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(13))) + 12.0);
+            packet[0] = (n * 45.0 - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40)));
+            packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(13))) + 12.0;
             packet[2] = 0.0f;
             spawn_offset(FighterObjectStoryCarrier, 0, 100.0, packet, 3);
-            n = static_cast<float>(n + 1.0);
+            n = n + 1.0;
         } while (n < 8.0f);
     }
 
 __forceinline void Suika::orbit_particle_story_mou_mou_mei_mu()
 {
     float packet[3];
-    packet[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
-    packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(120)));
+    packet[0] = static_cast<unsigned>(selector_random_roll(360));
+    packet[1] = static_cast<unsigned>(selector_random_roll(120));
     packet[2] = 1.0f;
     spawn_owned_object_via_manager(
-        SuikaStoryObjectMouMouMeiMu, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) * packet[1] + position_x),
-        static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0]) * packet[1] + position_y),
+        SuikaStoryObjectMouMouMeiMu, lookup_orientation_cosine_quantized_abs(-packet[0]) * packet[1] + position_x,
+        lookup_orientation_sine_quantized_abs(-packet[0]) * packet[1] + position_y,
         facing, 1, packet, 3);
     }
 
 __forceinline void Suika::shot_particle_story_mou_mou_mei_mu()
 {
-        float packet[3]; packet[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360))); packet[1] = 0.0f; packet[2] = 4.0f;
-        float radius = static_cast<float>(static_cast<unsigned>(selector_random_roll(120)));
+        float packet[3]; packet[0] = static_cast<unsigned>(selector_random_roll(360)); packet[1] = 0.0f; packet[2] = 4.0f;
+        float radius = static_cast<unsigned>(selector_random_roll(120));
         spawn_owned_object_via_manager(SuikaStoryObjectMouMouMeiMu,
-            static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) * radius + position_x),
-            static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0]) * radius + position_y),
+            lookup_orientation_cosine_quantized_abs(-packet[0]) * radius + position_x,
+            lookup_orientation_sine_quantized_abs(-packet[0]) * radius + position_y,
             facing, 1, packet, 3);
     }
 
 __forceinline void Suika::moving_grab_pose(float rotation, double xoff, double height)
 {
         attack_state.opponent->rotation_z = rotation;
-        attack_state.opponent->position_x = static_cast<float>(facing * (velocity_x + xoff) + position_x);
-        if (height == 0.0) attack_state.opponent->position_y = static_cast<float>(velocity_y + position_y);
-        else attack_state.opponent->position_y = static_cast<float>((position_y + height) + velocity_y);
+        attack_state.opponent->position_x = facing * (velocity_x + xoff) + position_x;
+        if (height == 0.0) attack_state.opponent->position_y = velocity_y + position_y;
+        else attack_state.opponent->position_y = (position_y + height) + velocity_y;
     }
 
 __forceinline void Suika::moving_grab_vertical()
 {
         attack_state.opponent->rotation_z = 0.0f;
         double offset = velocity_x * (-30.0);
-        attack_state.opponent->position_x = static_cast<float>(offset * facing + position_x);
-        attack_state.opponent->position_y = static_cast<float>(position_y + 110.0 + velocity_y);
+        attack_state.opponent->position_x = offset * facing + position_x;
+        attack_state.opponent->position_y = position_y + 110.0 + velocity_y;
         attack_state.opponent->set_action(FighterHeldArmsOut);
     }
 
 __forceinline void Suika::grab_impact_effect(int object, int xoff)
 {
-        emit_effect(object, static_cast<float>(xoff * facing + position_x), static_cast<float>(position_y + 10.0), facing, 1);
+        emit_effect(object, xoff * facing + position_x, position_y + 10.0, facing, 1);
     }
 
 __forceinline void Suika::giant_ring_story_missing_purple_power_a(float *packet, float count, double spacing, float speed, int xoff)
 {
         float n = 0.0f;
         do {
-            packet[0] = static_cast<float>((n * spacing - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
+            packet[0] = (n * spacing - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40)));
             packet[1] = speed; packet[2] = 2.0f;
             if (packet[0] < 0.0f || packet[0] > 180.0f) side_0 = -1; else side_0 = 1;
             spawn_offset(SuikaStoryObjectMissingPurplePowerA, xoff, 0.0, packet, 3, static_cast<unsigned char>(side_0));
-            n = static_cast<float>(n + 1.0);
+            n = n + 1.0;
         } while (n < count);
     }
 
@@ -295,11 +291,11 @@ __forceinline void Suika::giant_ring_story_missing_purple_power_b(int object, fl
 {
         float n = 0.0f;
         do {
-            packet[0] = static_cast<float>((n * spacing - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
+            packet[0] = (n * spacing - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40)));
             packet[1] = speed; packet[2] = 2.0f;
             if (packet[0] < 0.0f || packet[0] > 180.0f) side_0 = -1; else side_0 = 1;
             spawn_offset(object, xoff, 0.0, packet, 3, static_cast<unsigned char>(side_0));
-            n = static_cast<float>(n + 1.0);
+            n = n + 1.0;
         } while (n < count);
     }
 
@@ -320,7 +316,7 @@ void Suika::update_action() {
         --giant_form_ticks;
         if (attack_state.opponent->attack_state.health <= 0 || attack_state.health <= 0)
             giant_form_ticks = 0;
-        damage_taken_multiplier = static_cast<float>(damage_taken_multiplier * 0.5);
+        damage_taken_multiplier = damage_taken_multiplier * 0.5;
     }
     if(attack_state.hit_stop || attack_state.opponent->time_stop)return;
     switch(current_action){
@@ -520,7 +516,7 @@ case FighterGroundDashForwardBrake:
     return;
 case SuikaDashSlide:
     resolve_stage_surface_landing_transition();
-    velocity_x = static_cast<float>(velocity_x + 0.5);
+    velocity_x = velocity_x + 0.5;
     if (velocity_x > 0.0f) {
         velocity_x = 0.0f;
         carry_dash_momentum = 0;
@@ -651,32 +647,32 @@ case FighterFlight: {
     if(sequence_index==5 || sequence_index==6)velocity_y-=acceleration_y;
     if(sequence_index>0 && sequence_index<5){
         ++count_3;
-        turn_2=static_cast<short>(heading_1-static_cast<short>(static_cast<int>(angle_1)));
-        if(turn_2>180)turn_2=static_cast<short>(turn_2-360);
-        if(turn_2<-180)turn_2=static_cast<short>(turn_2+360);
+        turn_2=heading_1-(static_cast<int>(angle_1));
+        if(turn_2>180)turn_2=turn_2-360;
+        if(turn_2<-180)turn_2=turn_2+360;
         // Native flight rates are 1.5 / 0.5, with distinct arithmetic branches.
         if(turn_2>0){
-            if(weather == WEATHER_SUNNY)angle_1=static_cast<float>(angle_1+1.5);
-            else angle_1=static_cast<float>(angle_1+0.5);
+            if(weather == WEATHER_SUNNY)angle_1=angle_1+1.5;
+            else angle_1=angle_1+0.5;
         }
         if(turn_2<0){
-            if(weather == WEATHER_SUNNY)angle_1=static_cast<float>(angle_1-1.5);
-            else angle_1=static_cast<float>(angle_1-0.5);
+            if(weather == WEATHER_SUNNY)angle_1=angle_1-1.5;
+            else angle_1=angle_1-0.5;
         }
-        velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1)*speed_0);
-        velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1)*speed_0);
+        velocity_x=lookup_orientation_cosine_quantized_abs(angle_1)*speed_0;
+        velocity_y=lookup_orientation_sine_quantized_abs(angle_1)*speed_0;
         if(position_y>680.0f && velocity_y>0.0f)velocity_y=0.0f;
-        speed_0=static_cast<float>(speed_0+static_cast<double>(0.3f));if(speed_0>12.0f)speed_0=12.0f;
+        speed_0=speed_0+0.3f;if(speed_0>12.0f)speed_0=12.0f;
         if(weather == WEATHER_SUNNY)consume_spirit(5,1);else consume_spirit(10,1);
-        rotation_z=-angle_1;if(velocity_x<0.0f)rotation_z=static_cast<float>(180.0-angle_1);
+        rotation_z=-angle_1;if(velocity_x<0.0f)rotation_z=180.0-angle_1;
         if(velocity_x<0.0f && sequence_index==1)select_sequence(3);
         if(velocity_x>=0.0f && sequence_index==3)select_sequence(1);
         if(velocity_x<0.0f && sequence_index==2)select_sequence(4);
         if(velocity_x>=0.0f && sequence_index==4)select_sequence(2);
         if(sequence_time%5==1){
             emit_effect(CommonEffectDashRing,
-                static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1)*100.0*facing+position_x),
-                static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1)*100.0+position_y+100.0),
+                lookup_orientation_cosine_quantized_abs(angle_1)*100.0*facing+position_x,
+                lookup_orientation_sine_quantized_abs(angle_1)*100.0+position_y+100.0,
                 facing,1);
         }
         // Native duplicates this gate without an intervening write/call.
@@ -713,8 +709,8 @@ case FighterFlight: {
 }
 case FighterFlightLanding:
     resolve_stage_surface_landing_transition();
-    if(velocity_x>0.0f){velocity_x=static_cast<float>(velocity_x-0.75);if(velocity_x<0.0f)velocity_x=0.0f;}
-    if(velocity_x<0.0f){velocity_x=static_cast<float>(velocity_x+0.75);if(velocity_x>0.0f)velocity_x=0.0f;}
+    if(velocity_x>0.0f){velocity_x=velocity_x-0.75;if(velocity_x<0.0f)velocity_x=0.0f;}
+    if(velocity_x<0.0f){velocity_x=velocity_x+0.75;if(velocity_x>0.0f)velocity_x=0.0f;}
     if(advance_frame_and_dispatch())set_action(FighterStand);return;
 case FighterBorderEscapeJump:if(!sequence_index)resolve_stage_surface_landing_transition();
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -845,8 +841,8 @@ case FighterAttackFarA:
     if(!sequence_index){
         if (!frame_timer && frame_index == 3 && button_held) {
             next_sequence_block();
-            emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 43 * facing),
-                        static_cast<float>(position_y + 150.0), facing, 1);
+            emit_effect(CommonEffectShockwave, position_x - 43 * facing,
+                        position_y + 150.0, facing, 1);
             return;
         }
         if(!frame_timer && frame_index==6){dispatch_indexed_event_member(SystemSoundSwingHeavy);carry_dash_momentum=0;}
@@ -861,8 +857,8 @@ case FighterAttack6A:
     if(!sequence_index){
         if (!frame_timer && frame_index == 3 && button_held) {
             next_sequence_block();
-            emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 16 * facing),
-                        static_cast<float>(position_y + 135.0), facing, 1);
+            emit_effect(CommonEffectShockwave, position_x - 16 * facing,
+                        position_y + 135.0, facing, 1);
             return;
         }
         if (!frame_timer && frame_index == 6) {
@@ -884,11 +880,11 @@ case FighterAttack2A:
     if (!input_a)
         button_held = 0;
     if (carry_dash_momentum > 0)
-        decelerate(static_cast<double>(0.6f), true);
+        decelerate(0.6f, true);
     if(advance_frame_and_dispatch())set_action(FighterCrouch);if(entry(1)){set_action(FighterCrouch);return;}
     if(!sequence_index){
         if(!frame_timer && frame_index==3){dispatch_indexed_event_member(SystemSoundSwingMedium);velocity_x=8.0f;carry_dash_momentum=0;}
-        if(frame_index>=3)decelerate(static_cast<double>(0.8f),false);
+        if(frame_index>=3)decelerate(0.8f,false);
     }
     if(sequence_index==1){
         if(!frame_timer && frame_index==2){
@@ -907,15 +903,15 @@ case FighterAttack3A:
     if (!input_a)
         button_held = 0;
     if (carry_dash_momentum > 0)
-        decelerate(static_cast<double>(0.6f), true);
+        decelerate(0.6f, true);
     if(advance_frame_and_dispatch())set_action(FighterCrouch);if(entry(1)){set_action(FighterCrouch);return;}
     if(!sequence_index){
         if(frame_index>=6)decelerate(0.5,false);
         if(!frame_timer && frame_index==4){
             if (button_held) {
                 next_sequence_block();
-                emit_effect(CommonEffectShockwave, static_cast<float>(34 * facing + position_x),
-                            static_cast<float>(position_y + 40.0), facing, 1);
+                emit_effect(CommonEffectShockwave, 34 * facing + position_x,
+                            position_y + 40.0, facing, 1);
                 return;
             }
             velocity_x=15.0f;carry_dash_momentum=0;dispatch_indexed_event_member(SystemSoundSwingHeavy);
@@ -936,7 +932,7 @@ case FighterDashAttackA:
     if (try_directional_high_jump(0))
         return;
     if (frame_index > 16)
-        decelerate(static_cast<double>(0.6f), false);
+        decelerate(0.6f, false);
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!frame_timer && frame_index==5)dispatch_indexed_event_member(SystemSoundSwingMedium);
     if(!frame_timer && frame_index==16){dispatch_indexed_event_member(SystemSoundSwingHeavy);attack_state.collision_result=0;}return;
@@ -964,7 +960,7 @@ case FighterAirAttack6A:
         velocity_y = 0.0f;
         return;
     }
-    if(frame_index>=3){velocity_x=static_cast<float>(velocity_x+static_cast<double>(0.2f));if(velocity_x>-2.0f)velocity_x=-2.0f;}
+    if(frame_index>=3){velocity_x=velocity_x+0.2f;if(velocity_x>-2.0f)velocity_x=-2.0f;}
     if(advance_frame_and_dispatch())set_action(FighterFall);
     if(!sequence_index && !frame_timer && frame_index==3){
         dispatch_character_wave_handle(1);
@@ -1024,7 +1020,7 @@ case FighterAirDiveAttack:
     if(sequence_index==1){
         if(!sequence_time)velocity_x=15.0f;if(sequence_time%8==0)dispatch_indexed_event_member(SystemSoundSwingLight);
         if(attack_state.collision_result){++count_0;if(count_0>5){attack_state.collision_result=0;count_0=0;}}
-        if(sequence_time>30){next_sequence_block();velocity_y=6.0f;velocity_x=static_cast<float>(velocity_x*0.5);}
+        if(sequence_time>30){next_sequence_block();velocity_y=6.0f;velocity_x=velocity_x*0.5;}
     }
     if (sequence_index == 2) {
         velocity_y -= acceleration_y;
@@ -1062,11 +1058,11 @@ case FighterAttackAAAA:
             position_y = stage_surface_height_at_x(this);
         }
     }
-    if(sequence_index==3)decelerate(static_cast<double>(0.8f),true);
+    if(sequence_index==3)decelerate(0.8f,true);
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(entry(1)){dispatch_indexed_event_member(SystemSoundSwingHeavy);velocity_x=15.0f;velocity_y=6.0f;acceleration_y=0.9f;}return;
 case SuikaLeapAttack:
-    if(frame_index>=7)velocity_y-=acceleration_y;else velocity_y=static_cast<float>(velocity_y-0.5);
+    if(frame_index>=7)velocity_y-=acceleration_y;else velocity_y=velocity_y-0.5;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         set_action(FighterLand);
         position_y = stage_surface_height_at_x(this);
@@ -1122,8 +1118,8 @@ case FighterShotB:
     if(!sequence_index){
         if (!frame_timer && frame_index == 4 && button_held) {
             next_sequence_block();
-            emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 40 * facing),
-                        static_cast<float>(position_y + 70.0), facing, 1);
+            emit_effect(CommonEffectShockwave, position_x - 40 * facing,
+                        position_y + 70.0, facing, 1);
             return;
         }
         if (!frame_timer && frame_index == 6) {
@@ -1170,9 +1166,9 @@ case FighterShot6B:
         aim_float(-20.0f, 20.0f);
         float packet[3] = {angle_2, 30.0f, 3.0f};
         spawn_offset(SuikaObjectShotB, 85, 100.0, packet, 3);
-        packet[0] = static_cast<float>(angle_2 + 10.0);
+        packet[0] = angle_2 + 10.0;
         spawn_offset(SuikaObjectShotB, 85, 100.0, packet, 3);
-        packet[0] = static_cast<float>(angle_2 - 10.0);
+        packet[0] = angle_2 - 10.0;
         spawn_offset(SuikaObjectShotB, 85, 100.0, packet, 3);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(3);
@@ -1183,13 +1179,13 @@ case FighterShot2B:
     if (!input_b)
         button_held = 0;
     if (carry_dash_momentum > 0)
-        decelerate(static_cast<double>(0.6f), true);
+        decelerate(0.6f, true);
     if(advance_frame_and_dispatch())set_action(FighterCrouch);if(entry(1)){set_action(FighterCrouch);return;}
     if(!sequence_index){
         if (!frame_timer && frame_index == 2 && button_held) {
             next_sequence_block();
-            emit_effect(CommonEffectShockwave, static_cast<float>(28 * facing + position_x),
-                        static_cast<float>(position_y + 57.0), facing, 1);
+            emit_effect(CommonEffectShockwave, 28 * facing + position_x,
+                        position_y + 57.0, facing, 1);
             return;
         }
         if(!frame_timer && frame_index==3){dispatch_indexed_event_member(SystemSoundSwingHeavy);carry_dash_momentum=0;}
@@ -1197,7 +1193,7 @@ case FighterShot2B:
             consume_spirit(200, 45);
             charge_card_gauge(30);
             dispatch_character_wave_handle(1);
-            emit_effect(CommonEffectGroundBound, static_cast<float>(198 * facing + position_x), 0.0f, facing, -1);
+            emit_effect(CommonEffectGroundBound, 198 * facing + position_x, 0.0f, facing, -1);
             publish_battle_layout_scalar(4.0f);
         }
     }
@@ -1209,25 +1205,23 @@ case FighterShot2B:
             dispatch_character_wave_handle(1);
             consume_spirit(200, 45);
             charge_card_gauge(30);
-            emit_effect(CommonEffectGroundBound, static_cast<float>(198 * facing + position_x), 0.0f, facing, -1);
+            emit_effect(CommonEffectGroundBound, 198 * facing + position_x, 0.0f, facing, -1);
             publish_battle_layout_scalar(7.0f);
             float packet[3]={0.0f,0.0f,7.0f};spawn_offset(SuikaObjectShotB,210,0.0,packet,3);float n=0.0f;
             do {
-                packet[0] = static_cast<float>(
-                    (n * 60.0 - 20.0) +
-                    static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
-                packet[1] = static_cast<float>(
-                    static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0);
+                packet[0] = (n * 60.0 - 20.0) +
+                    static_cast<float>(static_cast<unsigned>(selector_random_roll(40)));
+                packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0;
                 packet[2] = 1.0f;
                 if (packet[0] < 0.0f || packet[0] > 180.0f)
                     side_0 = -1;
                 else
                     side_0 = 1;
-                spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, packet, 3, static_cast<unsigned char>(side_0));
-                n = static_cast<float>(n + 1.0);
+                spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, packet, 3, side_0);
+                n = n + 1.0;
             } while (n < 6.0f);
         }
-        decelerate(static_cast<double>(0.7f),false);
+        decelerate(0.7f,false);
     }return;
 case FighterAirShotB:
     if(sequence_index==2)resolve_stage_surface_landing_transition();if(sequence_index<2 && !input_b)button_held=0;
@@ -1253,8 +1247,8 @@ case FighterAirShotB:
     if(!sequence_index){
         if (!frame_timer && frame_index == 4 && button_held) {
             next_sequence_block();
-            emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 35 * facing),
-                        static_cast<float>(position_y + 80.0), facing, 1);
+            emit_effect(CommonEffectShockwave, position_x - 35 * facing,
+                        position_y + 80.0, facing, 1);
             return;
         }
         if (!frame_timer && frame_index == 6) {
@@ -1311,9 +1305,9 @@ case FighterAirShot6B:
             aim_float(-20.0f, 20.0f);
             float packet[3] = {angle_2, 30.0f, 3.0f};
             spawn_offset(SuikaObjectShotB, 50, 100.0, packet, 3);
-            packet[0] = static_cast<float>(angle_2 + 10.0);
+            packet[0] = angle_2 + 10.0;
             spawn_offset(SuikaObjectShotB, 50, 100.0, packet, 3);
-            packet[0] = static_cast<float>(angle_2 - 10.0);
+            packet[0] = angle_2 - 10.0;
             spawn_offset(SuikaObjectShotB, 50, 100.0, packet, 3);
             attack_state.collision_result = th105::CollisionHitConfirm;
             dispatch_character_wave_handle(3);
@@ -1335,8 +1329,8 @@ case FighterAirShot2B:
     if(!sequence_index){
         if (!frame_timer && frame_index == 4 && button_held) {
             next_sequence_block();
-            emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 40 * facing),
-                        static_cast<float>(position_y + 70.0), facing, 1);
+            emit_effect(CommonEffectShockwave, position_x - 40 * facing,
+                        position_y + 70.0, facing, 1);
             return;
         }
         if (!frame_timer && frame_index == 6) {
@@ -1364,8 +1358,8 @@ case FighterAirShot2B:
     }return;
 case FighterDashShotB:
     resolve_stage_surface_landing_transition();
-    if(frame_index>=9)velocity_x=static_cast<float>(velocity_x-static_cast<double>(0.7f));
-    else{velocity_x=static_cast<float>(velocity_x-0.5);if(velocity_x<10.0f)velocity_x=10.0f;}
+    if(frame_index>=9)velocity_x=velocity_x-0.7f;
+    else{velocity_x=velocity_x-0.5;if(velocity_x<10.0f)velocity_x=10.0f;}
     if(velocity_x<0.0f)velocity_x=0.0f;
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if (!frame_timer) {
@@ -1586,8 +1580,8 @@ case FighterDashShotC:
         }
     }
     if(sequence_index==5){
-        if(velocity_x>0.0f){velocity_x=static_cast<float>(velocity_x-1.0);if(velocity_x<0.0f)velocity_x=0.0f;}
-        if(velocity_x<0.0f){velocity_x=static_cast<float>(velocity_x+1.0);if(velocity_x>0.0f)velocity_x=0.0f;}
+        if(velocity_x>0.0f){velocity_x=velocity_x-1.0;if(velocity_x<0.0f)velocity_x=0.0f;}
+        if(velocity_x<0.0f){velocity_x=velocity_x+1.0;if(velocity_x>0.0f)velocity_x=0.0f;}
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1)){velocity_x=12.0f;velocity_y=9.0f;acceleration_y=0.5f;}return;
 case SuikaSkillYoukiMitsu:
@@ -1605,23 +1599,23 @@ case SuikaSkillYoukiMitsu:
             if(skill_levels[SuikaLevelYoukiMitsu]>=4){select_sequence(4);return;}
         }
         if (count_0 == 30) {
-            emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 5 * facing),
-                        static_cast<float>(position_y + 90.0), facing, 1);
+            emit_effect(CommonEffectShockwave, position_x - 5 * facing,
+                        position_y + 90.0, facing, 1);
             flag_1 = 1;
         }
         ++count_0;
     }
     if((sequence_index==2 || sequence_index==3 || sequence_index==4) && !frame_timer && frame_index==2){
         if(flag_1==1){float packet[4]={0.0f,25.0f,0.0f,120.0f};spawn_offset(SuikaObjectYoukiMitsu,140,70.0,packet,4);
-            emit_effect(CommonEffectSmokeA, static_cast<float>(200 * facing + position_x), position_y, facing, -1);
+            emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
             consume_spirit(200, 120);
             charge_card_gauge(50);
             dispatch_character_wave_handle(10);
             publish_battle_layout_scalar(12.0f);
         } else {
-            float packet[4] = {0.0f, 8.0f, 0.0f, static_cast<float>(skill_levels[SuikaLevelYoukiMitsu] * 5.0 + 15.0)};
+            float packet[4] = {0.0f, 8.0f, 0.0f, skill_levels[SuikaLevelYoukiMitsu] * 5.0 + 15.0};
             spawn_offset(SuikaObjectYoukiMitsu, 140, 70.0, packet, 4);
-            emit_effect(CommonEffectSmokeA, static_cast<float>(200 * facing + position_x), position_y, facing, -1);
+            emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
             consume_spirit(200, 120);
             charge_card_gauge(50);
             dispatch_character_wave_handle(10);
@@ -1644,23 +1638,23 @@ case SuikaSkillYoukiMitsu + SkillStrong:
             if(skill_levels[SuikaLevelYoukiMitsu]>=4){select_sequence(4);return;}
         }
         if (count_0 == 30) {
-            emit_effect(CommonEffectShockwave, static_cast<float>(13 * facing + position_x),
-                        static_cast<float>(position_y + 142.0), facing, 1);
+            emit_effect(CommonEffectShockwave, 13 * facing + position_x,
+                        position_y + 142.0, facing, 1);
             flag_1 = 1;
         }
         ++count_0;
     }
     if((sequence_index==2 || sequence_index==3 || sequence_index==4) && !frame_timer && frame_index==4){
         if(flag_1==1){float packet[4]={-60.0f,25.0f,4.0f,120.0f};spawn_offset(SuikaObjectYoukiMitsu,80,166.0,packet,4);
-            emit_effect(CommonEffectSmokeA, static_cast<float>(200 * facing + position_x), position_y, facing, -1);
+            emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
             consume_spirit(200, 120);
             charge_card_gauge(50);
             dispatch_character_wave_handle(10);
             publish_battle_layout_scalar(12.0f);
         } else {
-            float packet[4] = {-60.0f, 8.0f, 4.0f, static_cast<float>(skill_levels[SuikaLevelYoukiMitsu] * 5.0 + 15.0)};
+            float packet[4] = {-60.0f, 8.0f, 4.0f, skill_levels[SuikaLevelYoukiMitsu] * 5.0 + 15.0};
             spawn_offset(SuikaObjectYoukiMitsu, 80, 166.0, packet, 4);
-            emit_effect(CommonEffectSmokeA, static_cast<float>(200 * facing + position_x), position_y, facing, -1);
+            emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
             consume_spirit(200, 120);
             charge_card_gauge(50);
             dispatch_character_wave_handle(10);
@@ -1736,7 +1730,7 @@ case SuikaSkillGanKiDama + SkillAirborneStrong:
 case SuikaSkillJireiMitsu:
     if(!sequence_index || sequence_index==6)resolve_stage_surface_landing_transition();attack_state.skill_index=1;
     velocity_y-=acceleration_y;
-    if(sequence_index==4 || sequence_index==5){velocity_x=static_cast<float>(velocity_x+0.5);if(velocity_x>-5.0f)velocity_x=-5.0f;}
+    if(sequence_index==4 || sequence_index==5){velocity_x=velocity_x+0.5;if(velocity_x>-5.0f)velocity_x=-5.0f;}
     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){
         if (sequence_index == 3) {
             dispatch_character_wave_handle(12);
@@ -1769,7 +1763,7 @@ case SuikaSkillJireiMitsu:
 case SuikaSkillJireiMitsu + SkillStrong:
     if(!sequence_index || sequence_index==6)resolve_stage_surface_landing_transition();attack_state.skill_index=1;
     velocity_y-=acceleration_y;
-    if(sequence_index==4 || sequence_index==5){velocity_x=static_cast<float>(velocity_x+0.5);if(velocity_x>-5.0f)velocity_x=-5.0f;}
+    if(sequence_index==4 || sequence_index==5){velocity_x=velocity_x+0.5;if(velocity_x>-5.0f)velocity_x=-5.0f;}
     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){
         if (sequence_index == 3) {
             dispatch_character_wave_handle(12);
@@ -1802,7 +1796,7 @@ case SuikaSkillJireiMitsu + SkillStrong:
 case SuikaSkillJireiMitsu + SkillAirborne:
     if(sequence_index==5)resolve_stage_surface_landing_transition();attack_state.skill_index=1;
     velocity_y-=acceleration_y;
-    if(sequence_index==3 || sequence_index==4){velocity_x=static_cast<float>(velocity_x+0.5);if(velocity_x>-5.0f)velocity_x=-5.0f;}
+    if(sequence_index==3 || sequence_index==4){velocity_x=velocity_x+0.5;if(velocity_x>-5.0f)velocity_x=-5.0f;}
     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){
         if (sequence_index == 2) {
             dispatch_character_wave_handle(12);
@@ -1834,7 +1828,7 @@ case SuikaSkillJireiMitsu + SkillAirborne:
 case SuikaSkillJireiMitsu + SkillAirborneStrong:
     if(sequence_index==5)resolve_stage_surface_landing_transition();attack_state.skill_index=1;
     velocity_y-=acceleration_y;
-    if(sequence_index==3 || sequence_index==4){velocity_x=static_cast<float>(velocity_x+0.5);if(velocity_x>-5.0f)velocity_x=-5.0f;}
+    if(sequence_index==3 || sequence_index==4){velocity_x=velocity_x+0.5;if(velocity_x>-5.0f)velocity_x=-5.0f;}
     if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){
         if (sequence_index == 2) {
             dispatch_character_wave_handle(12);
@@ -1868,31 +1862,28 @@ case SuikaSkillJireiSo:
     if(!frame_timer && frame_index==6){
         publish_battle_layout_scalar(8.0f);float packet[3];packet[2]=2.0f;float n=0.0f;
         do {
-            packet[0] = static_cast<float>((n * 60.0 - 20.0) + static_cast<float>(static_cast<unsigned>(
-                                                              selector_random_roll(40))));
-            packet[1] = static_cast<float>(
-                static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0);
+            packet[0] = (n * 60.0 - 20.0) + static_cast<float>(static_cast<unsigned>(
+                                                              selector_random_roll(40)));
+            packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0;
             if (packet[0] < 0.0f || packet[0] > 180.0f)
                 side_0 = -1;
             else
                 side_0 = 1;
-            spawn_offset(SuikaObjectJireiSo, 103, 0.0, packet, 3, static_cast<unsigned char>(side_0));
-            n = static_cast<float>(n + 1.0);
+            spawn_offset(SuikaObjectJireiSo, 103, 0.0, packet, 3, side_0);
+            n = n + 1.0;
         } while (n < 6.0f);
         packet[2]=3.0f;spawn_offset(SuikaObjectJireiSo,103,0.0,packet,3,-1);packet[2]=0.0f;
-        float limit=static_cast<float>(skill_levels[SuikaLevelJireiSo]+5.0);float fired=0.0f;double count=limit;
+        float limit=skill_levels[SuikaLevelJireiSo]+5.0;float fired=0.0f;double count=limit;
         if (0.0 < limit) {
             do {
-                packet[0] = static_cast<float>(
-                    -static_cast<float>(static_cast<unsigned>(selector_random_roll(80))) - 20.0);
-                packet[1] = static_cast<float>(
-                    static_cast<float>(static_cast<unsigned>(selector_random_roll(18))) + 7.0);
+                packet[0] = -static_cast<float>(static_cast<unsigned>(selector_random_roll(80))) - 20.0;
+                packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(18))) + 7.0;
                 if (packet[0] < 0.0f || packet[0] > 180.0f)
                     side_0 = -1;
                 else
                     side_0 = 1;
                 spawn_offset(SuikaObjectJireiSo, 103, 0.0, packet, 3);
-                fired = static_cast<float>(fired + 1.0);
+                fired = fired + 1.0;
             } while (fired < count);
         }
         emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
@@ -1905,31 +1896,28 @@ case SuikaSkillJireiSo + SkillStrong:
     if(!frame_timer && frame_index==6){
         publish_battle_layout_scalar(8.0f);float packet[3];packet[2]=2.0f;float n=0.0f;
         do {
-            packet[0] = static_cast<float>((n * 60.0 - 20.0) + static_cast<float>(static_cast<unsigned>(
-                                                              selector_random_roll(40))));
-            packet[1] = static_cast<float>(
-                static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0);
+            packet[0] = (n * 60.0 - 20.0) + static_cast<float>(static_cast<unsigned>(
+                                                              selector_random_roll(40)));
+            packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0;
             if (packet[0] < 0.0f || packet[0] > 180.0f)
                 side_0 = -1;
             else
                 side_0 = 1;
-            spawn_offset(SuikaObjectJireiSo, 103, 0.0, packet, 3, static_cast<unsigned char>(side_0));
-            n = static_cast<float>(n + 1.0);
+            spawn_offset(SuikaObjectJireiSo, 103, 0.0, packet, 3, side_0);
+            n = n + 1.0;
         } while (n < 6.0f);
         packet[2]=3.0f;spawn_offset(SuikaObjectJireiSo,103,0.0,packet,3,-1);packet[2]=0.0f;
-        float limit=static_cast<float>(skill_levels[SuikaLevelJireiSo]+7.0);float fired=0.0f;double count=limit;
+        float limit=skill_levels[SuikaLevelJireiSo]+7.0;float fired=0.0f;double count=limit;
         if (0.0 < limit) {
             do {
-                packet[0] = static_cast<float>(
-                    -static_cast<float>(static_cast<unsigned>(selector_random_roll(80))) - 20.0);
-                packet[1] = static_cast<float>(
-                    static_cast<float>(static_cast<unsigned>(selector_random_roll(20))) + 10.0);
+                packet[0] = -static_cast<float>(static_cast<unsigned>(selector_random_roll(80))) - 20.0;
+                packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(20))) + 10.0;
                 if (packet[0] < 0.0f || packet[0] > 180.0f)
                     side_0 = -1;
                 else
                     side_0 = 1;
                 spawn_offset(SuikaObjectJireiSo, 103, 0.0, packet, 3);
-                fired = static_cast<float>(fired + 1.0);
+                fired = fired + 1.0;
             } while (fired < count);
         }
         emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
@@ -1995,11 +1983,11 @@ case SuikaSkillYoukiSo:
     if(!sequence_index && !frame_timer && frame_index==6){
         charge_card_gauge(50);consume_spirit(200,120);attack_state.collision_result=th105::CollisionHitConfirm;float packet[3];packet[2]=0.0f;
         for(int n=0;n<skill_levels[SuikaLevelYoukiSo]+6;++n){
-            packet[0] = static_cast<float>(static_cast<float>(static_cast<float>(static_cast<unsigned>(
+            packet[0] = static_cast<float>(static_cast<float>(static_cast<unsigned>(
                                                              selector_random_roll(50))) *
-                                                         static_cast<double>(0.1f)) +
-                                      5.0);
-            packet[1]=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(14)))-7.0);
+                                                         0.1f) +
+                                      5.0;
+            packet[1]=static_cast<float>(static_cast<unsigned>(selector_random_roll(14)))-7.0;
             spawn_offset(SuikaObjectYoukiSo,43,116.0,packet,3);
         }dispatch_character_wave_handle(13);
     }return;
@@ -2017,9 +2005,8 @@ case SuikaSkillYoukiSo + SkillStrong:
     if(!sequence_index && !frame_timer && frame_index==6){
         charge_card_gauge(50);consume_spirit(200,120);attack_state.collision_result=th105::CollisionHitConfirm;float packet[3];packet[2]=2.0f;
         for(int n=0;n<skill_levels[SuikaLevelYoukiSo]+6;++n){
-            packet[0] = static_cast<float>(
-                -static_cast<float>(static_cast<unsigned>(selector_random_roll(45))) - 10.0);
-            packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(6)) + 6u);
+            packet[0] = -static_cast<float>(static_cast<unsigned>(selector_random_roll(45))) - 10.0;
+            packet[1] = selector_random_roll(6) + 6u;
             spawn_offset(SuikaObjectYoukiSo,43,116.0,packet,3);
         }dispatch_character_wave_handle(13);
     }return;
@@ -2039,7 +2026,7 @@ case SuikaSkillEnmu:
         if (!frame_timer && frame_index == 3) {
             charge_card_gauge(50);
             consume_spirit(200, 120);
-            roll_2 = static_cast<float>(static_cast<unsigned>(selector_random_roll(45)));
+            roll_2 = static_cast<unsigned>(selector_random_roll(45));
             distance_0 = 10.0f;
             speed_1 = 15.0f;
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -2051,39 +2038,39 @@ case SuikaSkillEnmu:
         if(sequence_time%2==0)mist_enmu();
         if (!flag_0) {
             distance_0 += speed_1;
-            speed_1 = static_cast<float>(speed_1 - 0.75);
+            speed_1 = speed_1 - 0.75;
             if (speed_1 <= 0.0f) {
                 speed_1 = 0.0f;
                 flag_0 = 1;
             }
         }
         if(flag_0==1){
-            speed_1=static_cast<float>(speed_1+static_cast<double>(0.15f));distance_0-=speed_1;
+            speed_1=speed_1+0.15f;distance_0-=speed_1;
             if(distance_0<=0.0f){
                 color_alpha = 255;
                 dispatch_character_wave_handle(20);
                 distance_0 = 0.0f;
                 next_sequence_block();
-                velocity_x = static_cast<float>(velocity_x * static_cast<double>(0.3f));
+                velocity_x = velocity_x * 0.3f;
                 velocity_y = 12.0f;
                 acceleration_y = 0.5f;
                 if(skill_levels[SuikaLevelEnmu]>=4){
                     float packet[3];
                     float n = 0.0f;
                     do {
-                        packet[0] = static_cast<float>(n * 60.0);
+                        packet[0] = n * 60.0;
                         packet[1] = 15.0f;
                         packet[2] = 3.0f;
                         spawn_offset(SuikaObjectEnmu, 0, 100.0, packet, 3);
-                        n = static_cast<float>(n + 1.0);
+                        n = n + 1.0;
                     } while (n < 6.0f);
                     n = 0.0f;
                     do {
-                        packet[0] = static_cast<float>(n * 60.0 + 30.0);
+                        packet[0] = n * 60.0 + 30.0;
                         packet[1] = 17.5f;
                         packet[2] = 3.0f;
                         spawn_offset(SuikaObjectEnmu, 0, 100.0, packet, 3);
-                        n = static_cast<float>(n + 1.0);
+                        n = n + 1.0;
                     } while (n < 6.0f);
                     return;
                 }
@@ -2091,15 +2078,15 @@ case SuikaSkillEnmu:
                 float packet[3];
                 float n = 0.0f;
                 do {
-                    packet[0] = static_cast<float>(n * 60.0);
+                    packet[0] = n * 60.0;
                     packet[1] = 15.0f;
                     packet[2] = 3.0f;
                     spawn_offset(SuikaObjectEnmu, 0, 100.0, packet, 3);
-                    n = static_cast<float>(n + 1.0);
+                    n = n + 1.0;
                 } while (n < 6.0f);
                 return;
             }
-        }steer_cloud(static_cast<double>(0.05f));
+        }steer_cloud(0.05f);
     }return;
 case SuikaSkillEnmu + SkillStrong:
     attack_state.skill_index=6;if(!input_b)button_held=0;
@@ -2116,45 +2103,45 @@ case SuikaSkillEnmu + SkillStrong:
     if(!sequence_index && !frame_timer && frame_index==3){
         charge_card_gauge(50);
         consume_spirit(200, 120);
-        roll_2 = static_cast<float>(static_cast<unsigned>(selector_random_roll(45)));
+        roll_2 = static_cast<unsigned>(selector_random_roll(45));
         distance_0 = 10.0f;
         speed_1 = 15.0f;
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(19);
         float n = 0.0f;
         do {
-            float packet[3] = {static_cast<float>(n * 45.0 + roll_2), 0.0f, 0.0f};
+            float packet[3] = {n * 45.0 + roll_2, 0.0f, 0.0f};
             spawn_offset(SuikaObjectEnmu, 0, 100.0, packet, 3);
-            n = static_cast<float>(n + 1.0);
+            n = n + 1.0;
         } while (n < 8.0f);
     }
     if(sequence_index==1){
         if (!flag_0) {
             distance_0 += speed_1;
-            speed_1 = static_cast<float>(speed_1 - 0.75);
+            speed_1 = speed_1 - 0.75;
             if (speed_1 <= 0.0f) {
                 speed_1 = 0.0f;
                 flag_0 = 1;
             }
         }
-        if(flag_0==1){speed_1=static_cast<float>(speed_1+static_cast<double>(0.1f));distance_0-=speed_1;
+        if(flag_0==1){speed_1=speed_1+0.1f;distance_0-=speed_1;
             if(distance_0<=0.0f){dispatch_character_wave_handle(20);distance_0=0.0f;next_sequence_block();zero_velocity_acceleration();
                 float n = 0.0f;
                 do {
-                    float packet[3] = {static_cast<float>(n * 45.0), 15.0f, 3.0f};
+                    float packet[3] = {n * 45.0, 15.0f, 3.0f};
                     spawn_offset(SuikaObjectEnmu, 0, 100.0, packet, 3);
-                    n = static_cast<float>(n + 1.0);
+                    n = n + 1.0;
                 } while (n < 8.0f);
                 return;
             }
-        }steer_cloud(static_cast<double>(0.1f));
+        }steer_cloud(0.1f);
     }
     if(sequence_index==2 && !frame_timer && frame_index==6)acceleration_y=0.5f;return;
 case SuikaSkillEnmu + SkillAirborne:
     if(sequence_index==2)resolve_stage_surface_landing_transition();attack_state.skill_index=2;
     if (sequence_index < 2) {
         velocity_y -= acceleration_y;
-        double predicted = static_cast<double>(velocity_y) + position_y;
+        double predicted = velocity_y + position_y;
         if (stage_surface_height_at_x(this) >= predicted && velocity_y < 0.0f) {
             zero_velocity_acceleration();
             select_sequence(2);
@@ -2239,7 +2226,7 @@ case SuikaSkillSuiki + SkillAirborne:
     if(sequence_index==5)resolve_stage_surface_landing_transition();attack_state.skill_index=3;
     velocity_y-=acceleration_y;
     {
-        double predicted = static_cast<double>(velocity_y) + position_y;
+        double predicted = velocity_y + position_y;
         if (stage_surface_height_at_x(this) >= predicted && velocity_y < 0.0f &&
             sequence_index < 5) {
             select_sequence(5);
@@ -2255,8 +2242,8 @@ case SuikaSkillSuiki + SkillAirborne:
     if(sequence_index==1 && sequence_time>4 && (!button_held || sequence_time>25))next_sequence_block();
     if (entry(1)) {
         if (button_held == 1)
-            emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 23 * facing),
-                        static_cast<float>(position_y + 107.0), facing, 1);
+            emit_effect(CommonEffectShockwave, position_x - 23 * facing,
+                        position_y + 107.0, facing, 1);
         float packet[3] = {0.0f, 0.0f, 4.0f};
         spawn_offset(SuikaObjectSuikiA, -23, 107.0, packet, 3);
     }
@@ -2317,20 +2304,19 @@ case SuikaSkillSoki + SkillStrong:
     return;
 case FighterSkillActionLast:
     if(count_0>0 && frame_index<7 && count_0<12){
-        random_2=static_cast<short>(mt19937_next_u32()%35u);
+        random_2=mt19937_next_u32()%35u;
         float packet[3];
-        packet[0] = static_cast<float>(-20 - random_2);
-        packet[1] = static_cast<float>(
-            static_cast<short>(static_cast<short>(mt19937_next_u32() % 5u) + 10));
+        packet[0] = -20 - random_2;
+        packet[1] = static_cast<short>((mt19937_next_u32() % 5u) + 10);
         packet[2] = 0.0f;
         spawn_owned_object_via_manager(
             SuikaObjectUnlistedSkill,
-            static_cast<float>((count_0 + 1) * facing * 20 + static_cast<double>(position_x)),
+            (count_0 + 1) * facing * 20 + position_x,
             position_y, facing, 1, packet, 3);
-        packet[0]=static_cast<float>(mt19937_next_u32()%360u);packet[1]=0.0f;packet[2]=1.0f;
+        packet[0]=mt19937_next_u32()%360u;packet[1]=0.0f;packet[2]=1.0f;
         spawn_owned_object_via_manager(
             SuikaObjectShotC,
-            static_cast<float>((count_0 + 1) * facing * 20 + static_cast<double>(position_x)),
+            (count_0 + 1) * facing * 20 + position_x,
             position_y, facing, 1, packet, 3);
         if(count_0==1){dispatch_character_wave_handle(0);consume_spirit(200,120);}++count_0;
     }
@@ -2338,7 +2324,7 @@ case FighterSkillActionLast:
 case SuikaSpellTogakushiyamaNage:
     if(!sequence_index || sequence_index==5)resolve_stage_surface_landing_transition();publish_texture_state(5,2);
     if (sequence_index == 2) {
-        velocity_y = static_cast<float>(velocity_y - static_cast<double>(0.4f));
+        velocity_y = velocity_y - 0.4f;
         if (velocity_y < 1.0f)
             velocity_y = 1.0f;
         ++count_0;
@@ -2372,7 +2358,7 @@ case SuikaSpellKibakuNoJutsu:
             if(position_x>750.0f && facing==1)position_x=750.0f;
             if(position_x<550.0f && facing==-1)position_x=550.0f;
             next_sequence_block();attack_state.opponent->set_action(FighterHeldDoubledOver);
-            attack_state.opponent->position_x = static_cast<float>(510 * facing + position_x);
+            attack_state.opponent->position_x = 510 * facing + position_x;
             attack_state.opponent->position_y = position_y;
             attack_state.opponent->zero_velocity_acceleration();
             return;
@@ -2388,14 +2374,14 @@ case SuikaSpellKibakuNoJutsu:
     if(sequence_index==3 && !frame_timer){
         if (frame_index == 2) {
             publish_battle_layout_scalar(5.0f);
-            attack_state.opponent->position_x = static_cast<float>(470 * facing + position_x);
+            attack_state.opponent->position_x = 470 * facing + position_x;
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(SuikaObjectKibakuNoJutsu, 0, 0.0, packet, 3);
             dispatch_character_wave_handle(55);
         }
-        if(!frame_timer && frame_index==3)attack_state.opponent->position_x=static_cast<float>(450*facing+position_x);
-        if(!frame_timer && frame_index==4)attack_state.opponent->position_x=static_cast<float>(400*facing+position_x);
-        if(!frame_timer && frame_index==5)attack_state.opponent->position_x=static_cast<float>(330*facing+position_x);
+        if(!frame_timer && frame_index==3)attack_state.opponent->position_x=450*facing+position_x;
+        if(!frame_timer && frame_index==4)attack_state.opponent->position_x=400*facing+position_x;
+        if(!frame_timer && frame_index==5)attack_state.opponent->position_x=330*facing+position_x;
         if(!frame_timer && frame_index==6){attack_state.opponent->crush_spirit_orbs(1);
             if(attack_state.opponent->attack_state.health>0){
                 attack_state.opponent->set_action(FighterStandingHitFirst + 3);
@@ -2413,25 +2399,25 @@ case SuikaSpellMissingPower:
     if (frame_index >= 6 && frame_index <= 17) {
         center_x = 0.0f;
         center_y = 0.0f;
-        scale_x = static_cast<float>(2.0 - ease_0);
+        scale_x = 2.0 - ease_0;
         scale_y = scale_x;
-        ease_0 = static_cast<float>(ease_0 * 0.75);
+        ease_0 = ease_0 * 0.75;
     }
-    if(frame_index==18){scale_x=static_cast<float>(scale_x-static_cast<double>(0.1f));if(scale_x<1.0f)scale_x=1.0f;scale_y=scale_x;}
+    if(frame_index==18){scale_x=scale_x-0.1f;if(scale_x<1.0f)scale_x=1.0f;scale_y=scale_x;}
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!frame_timer && frame_index==6){
         float packet[3]={0.0f,0.0f,0.0f};spawn_offset(SuikaObjectMissingPower,0,0.0,packet,3,-1);float n=0.0f;
         do {
-            packet[0] = static_cast<float>((n * 45.0 - 20.0) + static_cast<float>(static_cast<unsigned>(
-                                                              selector_random_roll(40))));
+            packet[0] = (n * 45.0 - 20.0) + static_cast<float>(static_cast<unsigned>(
+                                                              selector_random_roll(40)));
             packet[1] = 30.0f;
             packet[2] = 1.0f;
             if (packet[0] < 0.0f || packet[0] > 180.0f)
                 side_0 = -1;
             else
                 side_0 = 1;
-            spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, packet, 3, static_cast<unsigned char>(side_0));
-            n = static_cast<float>(n + 1.0);
+            spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, packet, 3, side_0);
+            n = n + 1.0;
         } while (n < 8.0f);
         dispatch_character_wave_handle(53);
     }
@@ -2537,7 +2523,7 @@ case SPIRIT_DRAIN_GRAB:
         if(attack_state.collision_result==th105::CollisionHitConfirm){
             if(position_x>750.0f && facing==1)position_x=750.0f;if(position_x<550.0f && facing==-1)position_x=550.0f;
             next_sequence_block();
-            attack_state.opponent->position_x = static_cast<float>(510 * facing + position_x);
+            attack_state.opponent->position_x = 510 * facing + position_x;
             attack_state.opponent->position_y = position_y;
             attack_state.opponent->zero_velocity_acceleration();
             attack_state.opponent->set_action(FighterHeldDoubledOver);
@@ -2554,7 +2540,7 @@ case SPIRIT_DRAIN_GRAB:
     if(sequence_index==3){
         if (!frame_timer && frame_index == 2) {
             publish_battle_layout_scalar(5.0f);
-            attack_state.opponent->position_x = static_cast<float>(470 * facing + position_x);
+            attack_state.opponent->position_x = 470 * facing + position_x;
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(SuikaObjectSpiritDrainGrab, 0, 0.0, packet, 3);
             dispatch_character_wave_handle(55);
@@ -2563,12 +2549,12 @@ case SPIRIT_DRAIN_GRAB:
             float packet[3] = {0.0f, 0.0f, 1.0f};
             spawn_owned_object_via_manager(
                 SuikaObjectSpiritDrainGrab, attack_state.opponent->position_x,
-                static_cast<float>(attack_state.opponent->position_y + 100.0), facing, 1,
+                attack_state.opponent->position_y + 100.0, facing, 1,
                 packet, 3);
         }
-        if(!frame_timer && frame_index==3)attack_state.opponent->position_x=static_cast<float>(450*facing+position_x);
-        if(!frame_timer && frame_index==4)attack_state.opponent->position_x=static_cast<float>(400*facing+position_x);
-        if(!frame_timer && frame_index==5)attack_state.opponent->position_x=static_cast<float>(330*facing+position_x);
+        if(!frame_timer && frame_index==3)attack_state.opponent->position_x=450*facing+position_x;
+        if(!frame_timer && frame_index==4)attack_state.opponent->position_x=400*facing+position_x;
+        if(!frame_timer && frame_index==5)attack_state.opponent->position_x=330*facing+position_x;
         if(!frame_timer && frame_index==6){spirit_drain_ticks=600;
             if(attack_state.opponent->attack_state.health>0){
                 attack_state.opponent->set_action(FighterStandingHitFirst + 3);
@@ -2588,22 +2574,22 @@ case GIANT_FORM:
         if (entry(0)) {
             request_time_stop(40);
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
-            emit_effect(CommonEffectSpellCall, static_cast<float>(20 * facing + static_cast<double>(position_x)),
-                        static_cast<float>(position_y + 50.0), facing, 1);
+            emit_effect(CommonEffectSpellCall, 20 * facing + position_x,
+                        position_y + 50.0, facing, 1);
             advance_secondary_event_effect_cycle();
             dispatch_indexed_sequence_window(0, 4, 60);
         }
         if (frame_index >= 6 && frame_index <= 15) {
             center_x = 0.0f;
             center_y = 0.0f;
-            scale_x = static_cast<float>(3.0 - ease_0);
+            scale_x = 3.0 - ease_0;
             scale_y = scale_x;
-            ease_0 = static_cast<float>(ease_0 * 0.75);
+            ease_0 = ease_0 * 0.75;
         }
         if(frame_index==3 && !frame_timer){attack_state.remaining_hits=1;attack_state.collision_result=0;}break;
     case 1:
         velocity_x = 0.0f;
-        if (static_cast<double>(position_y) >= stage_surface_height_at_x(this) + 10.0) {
+        if (position_y >= stage_surface_height_at_x(this) + 10.0) {
             zero_velocity_acceleration();
             select_sequence(5);
             return;
@@ -2645,7 +2631,7 @@ case GIANT_FORM:
         break;
     case 2:
         velocity_x = 0.0f;
-        if (static_cast<double>(position_y) >= stage_surface_height_at_x(this) + 10.0) {
+        if (position_y >= stage_surface_height_at_x(this) + 10.0) {
             velocity_y = 0.0f;
             select_sequence(5);
             return;
@@ -2726,28 +2712,28 @@ case GIANT_FORM:
         }
         break;
     case 6:
-        if (static_cast<double>(position_y) >= stage_surface_height_at_x(this) + 10.0) {
+        if (position_y >= stage_surface_height_at_x(this) + 10.0) {
             zero_velocity_acceleration();
             select_sequence(5);
             return;
         }
         break;
     case 7:
-        if (static_cast<double>(position_y) >= stage_surface_height_at_x(this) + 10.0) {
+        if (position_y >= stage_surface_height_at_x(this) + 10.0) {
             zero_velocity_acceleration();
             select_sequence(5);
             return;
         }
         break;
     case 8:
-        if (static_cast<double>(position_y) >= stage_surface_height_at_x(this) + 10.0) {
+        if (position_y >= stage_surface_height_at_x(this) + 10.0) {
             zero_velocity_acceleration();
             select_sequence(5);
             return;
         }
         break;
     case 9:
-        if (static_cast<double>(position_y) >= stage_surface_height_at_x(this) + 10.0) {
+        if (position_y >= stage_surface_height_at_x(this) + 10.0) {
             zero_velocity_acceleration();
             select_sequence(5);
             return;
@@ -2763,7 +2749,7 @@ case GIANT_FORM:
         }
         break;
     case 11:
-        if (static_cast<double>(position_y) >= stage_surface_height_at_x(this) + 10.0) {
+        if (position_y >= stage_surface_height_at_x(this) + 10.0) {
             zero_velocity_acceleration();
             select_sequence(5);
             return;
@@ -2784,7 +2770,7 @@ case GIANT_FORM:
         }
         break;
     case 13:
-        if (static_cast<double>(position_y) >= stage_surface_height_at_x(this) + 10.0) {
+        if (position_y >= stage_surface_height_at_x(this) + 10.0) {
             zero_velocity_acceleration();
             select_sequence(5);
             return;
@@ -2792,7 +2778,7 @@ case GIANT_FORM:
         break;
     case GIANT_FORM_SHRINK:
         if (!frame_index) {
-            scale_x = static_cast<float>(scale_x - static_cast<double>(0.03f));
+            scale_x = scale_x - 0.03f;
             if (scale_x < 0.333f) {
                 scale_x = 0.333f;
                 scale_y = 0.333f;
@@ -2808,7 +2794,7 @@ case GIANT_FORM:
     if (entry(4)) {
         velocity_y = 10.0f;
         acceleration_y = 0.3f;
-        velocity_x = static_cast<float>(velocity_0 * 5.0);
+        velocity_x = velocity_0 * 5.0;
         float packet[3];
         giant_ring_story_missing_purple_power_a(packet, 8.0f, 45.0, 30.0f, 0);
     }
@@ -2903,7 +2889,7 @@ case GIANT_FORM:
             attack_state.collision_result = 0;
             velocity_y = 12.0f;
             acceleration_y = 0.3f;
-            velocity_x = static_cast<float>(velocity_x + 4.0);
+            velocity_x = velocity_x + 4.0;
             if (velocity_x > 5.0f)
                 velocity_x = 5.0f;
             dispatch_character_wave_handle(57);
@@ -2918,14 +2904,14 @@ case SuikaSpellUnshuuMusan:
             float packet[3]={0.0f,0.0f,0.0f};spawn_offset(SuikaObjectUnshuuMusan,140,70.0,packet,3);dispatch_character_wave_handle(19);
             packet[0]=0.0f;packet[1]=2.0f;packet[2]=1.0f;spawn_offset(SuikaObjectUnshuuMusan,140,70.0,packet,3);packet[2]=3.0f;float n=0.0f;
             do {
-                packet[0] = static_cast<float>(n * 45.0 - 20.0);
+                packet[0] = n * 45.0 - 20.0;
                 packet[1] = 30.0f;
                 if (packet[0] < 90.0f || packet[0] > 270.0f)
                     side_0 = -1;
                 else
                     side_0 = 1;
-                spawn_offset(SuikaObjectUnshuuMusan, 140, 70.0, packet, 3, static_cast<unsigned char>(side_0));
-                n = static_cast<float>(n + 1.0);
+                spawn_offset(SuikaObjectUnshuuMusan, 140, 70.0, packet, 3, side_0);
+                n = n + 1.0;
             } while (n < 8.0f);
         }
     }return;
@@ -2941,16 +2927,14 @@ case SuikaSpellRinkaJutsu:
             dispatch_character_wave_handle(59);
             packet[2]=1.0f;float n=0.0f;
             do {
-                packet[0] = static_cast<float>(
-                    n * 36.0 + static_cast<float>(static_cast<unsigned>(selector_random_roll(20))));
-                packet[1] = static_cast<float>(
-                    static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0);
+                packet[0] = n * 36.0 + static_cast<float>(static_cast<unsigned>(selector_random_roll(20)));
+                packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0;
                 if (packet[0] < 0.0f || packet[0] > 180.0f)
                     side_0 = -1;
                 else
                     side_0 = 1;
-                spawn_offset(SuikaObjectJireiMitsu, 100, 0.0, packet, 3, static_cast<unsigned char>(side_0));
-                n = static_cast<float>(n + 1.0);
+                spawn_offset(SuikaObjectJireiMitsu, 100, 0.0, packet, 3, side_0);
+                n = n + 1.0;
             } while (n < 10.0f);
         }
     }return;
@@ -3039,15 +3023,15 @@ case SuikaSpellOoeyamaMinagoroshi:
         case 0:
             attack_state.opponent->rotation_z = 0.0f;
             attack_state.opponent->position_x =
-                static_cast<float>(facing * (velocity_x - 25.0) + position_x);
-            attack_state.opponent->position_y = static_cast<float>(position_y + 143.0 + velocity_y);
+                facing * (velocity_x - 25.0) + position_x;
+            attack_state.opponent->position_y = position_y + 143.0 + velocity_y;
             attack_state.opponent->set_action(FighterHeldArmsOut);
             break;
         case 1:
             attack_state.opponent->rotation_z = 0.0f;
             attack_state.opponent->position_x =
-                static_cast<float>(facing * (velocity_x - 35.0) + position_x);
-            attack_state.opponent->position_y = static_cast<float>(position_y + 140.0 + velocity_y);
+                facing * (velocity_x - 35.0) + position_x;
+            attack_state.opponent->position_y = position_y + 140.0 + velocity_y;
             attack_state.opponent->set_action(FighterHeldArmsOut);
             break;
         }
@@ -3081,15 +3065,15 @@ case SuikaSpellOoeyamaMinagoroshi:
         case 0:
             attack_state.opponent->rotation_z = 0.0f;
             attack_state.opponent->position_x =
-                static_cast<float>(facing * (velocity_x - 25.0) + position_x);
-            attack_state.opponent->position_y = static_cast<float>(position_y + 143.0 + velocity_y);
+                facing * (velocity_x - 25.0) + position_x;
+            attack_state.opponent->position_y = position_y + 143.0 + velocity_y;
             attack_state.opponent->set_action(FighterHeldArmsOut);
             break;
         case 1:
             attack_state.opponent->rotation_z = 0.0f;
             attack_state.opponent->position_x =
-                static_cast<float>(facing * (velocity_x - 35.0) + position_x);
-            attack_state.opponent->position_y = static_cast<float>(position_y + 140.0 + velocity_y);
+                facing * (velocity_x - 35.0) + position_x;
+            attack_state.opponent->position_y = position_y + 140.0 + velocity_y;
             attack_state.opponent->set_action(FighterHeldArmsOut);
             break;
         }
@@ -3114,16 +3098,15 @@ case SuikaSpellOoeyamaMinagoroshi:
                 dispatch_character_wave_handle(5);
                 float packet[3];packet[2]=1.0f;float n=0.0f;
                 do {
-                    packet[0] = static_cast<float>(n * 36.0 + static_cast<float>(static_cast<unsigned>(
-                                                             selector_random_roll(20))));
-                    packet[1] = static_cast<float>(
-                        static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0);
+                    packet[0] = n * 36.0 + static_cast<float>(static_cast<unsigned>(
+                                                             selector_random_roll(20)));
+                    packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0;
                     if (packet[0] < 0.0f || packet[0] > 180.0f)
                         side_0 = -1;
                     else
                         side_0 = 1;
-                    spawn_offset(SuikaObjectJireiMitsu, 95, 0.0, packet, 3, static_cast<unsigned char>(side_0));
-                    n = static_cast<float>(n + 1.0);
+                    spawn_offset(SuikaObjectJireiMitsu, 95, 0.0, packet, 3, side_0);
+                    n = n + 1.0;
                 } while (n < 10.0f);
             }break;
         case 4:moving_grab_pose(0.0f,60.0,55.0);attack_state.opponent->set_action(FighterHeldDoubledOverAlternate);break;
@@ -3133,8 +3116,8 @@ case SuikaSpellOoeyamaMinagoroshi:
     if(sequence_index==9){
         attack_state.opponent->facing=facing;force_camera_center_x(1,position_x);force_camera_center_y(1,position_y);
         attack_state.opponent->position_x =
-            static_cast<float>(facing * (velocity_x + 45.0) + position_x);
-        attack_state.opponent->position_y = static_cast<float>(position_y + 120.0 + velocity_y);
+            facing * (velocity_x + 45.0) + position_x;
+        attack_state.opponent->position_y = position_y + 120.0 + velocity_y;
         attack_state.opponent->set_action(FighterHeldArmsOut);
     }
     if(sequence_index==10){
@@ -3157,7 +3140,7 @@ case SuikaSpellOoeyamaMinagoroshi:
             dispatch_character_wave_handle(51);
             publish_battle_layout_scalar(20.0f);
             dispatch_character_wave_handle(12);
-            attack_state.opponent->position_x = static_cast<float>(60 * facing + position_x);
+            attack_state.opponent->position_x = 60 * facing + position_x;
             attack_state.opponent->position_y = stage_surface_height_at_x(attack_state.opponent);
             if (!weather_seal_time && weather == WEATHER_DRIZZLE)
                 forward_hit_quantity(6875, 980, 1, 1);
@@ -3168,25 +3151,22 @@ case SuikaSpellOoeyamaMinagoroshi:
             attack_state.opponent->attack_state.hit_stop = 44;
             float packet[3];packet[2]=0.0f;float n=0.0f;
             do {
-                packet[0] = static_cast<float>(
-                    n * 36.0 + static_cast<float>(static_cast<unsigned>(selector_random_roll(20))));
-                packet[1] = static_cast<float>(
-                    static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 45.0);
+                packet[0] = n * 36.0 + static_cast<float>(static_cast<unsigned>(selector_random_roll(20)));
+                packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 45.0;
                 if (packet[0] < 0.0f || packet[0] > 180.0f)
                     side_0 = -1;
                 else
                     side_0 = 1;
-                spawn_offset(SuikaObjectOoeyamaMinagoroshi, 37, 0.0, packet, 3, static_cast<unsigned char>(side_0));
-                n = static_cast<float>(n + 1.0);
+                spawn_offset(SuikaObjectOoeyamaMinagoroshi, 37, 0.0, packet, 3, side_0);
+                n = n + 1.0;
             } while (n < 10.0f);
             packet[2]=3.0f;n=0.0f;
             do {
-                packet[0] = static_cast<float>(n * (-36.0) - static_cast<float>(static_cast<unsigned>(
-                                                            selector_random_roll(20))));
-                packet[1] = static_cast<float>(
-                    static_cast<float>(static_cast<unsigned>(selector_random_roll(25))) + 60.0);
+                packet[0] = n * (-36.0) - static_cast<float>(static_cast<unsigned>(
+                                                            selector_random_roll(20)));
+                packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(25))) + 60.0;
                 spawn_offset(SuikaObjectOoeyamaMinagoroshi, 37, 0.0, packet, 3);
-                n = static_cast<float>(n + 1.0);
+                n = n + 1.0;
             } while (n < 5.0f);
             packet[2] = 1.0f;
             spawn_offset(SuikaObjectOoeyamaMinagoroshi, 37, 0.0, packet, 3);
@@ -3225,11 +3205,11 @@ case SuikaSpellTogakushiyamaNage + SpellAirborne:
 case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
     resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!sequence_index && !frame_timer && frame_index==4){dispatch_indexed_event_member(SystemSoundSpiritualStrike);
-        emit_effect(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),facing,1);
-        emit_effect(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),facing,1);
-        emit_effect(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),facing,1);
+        emit_effect(CommonEffectSpiritualStrikeRing,position_x,position_y+100.0,facing,1);
+        emit_effect(CommonEffectSpiritualStrikeRing,position_x,position_y+100.0,facing,1);
+        emit_effect(CommonEffectSpiritualStrikeRing,position_x,position_y+100.0,facing,1);
         emit_effect(CommonEffectSpiritualStrikeAura, position_x,
-                    static_cast<float>(position_y + 100.0), facing, -1);
+                    position_y + 100.0, facing, -1);
         emit_effect(CommonEffectSpiritualStrikeBanner, position_x, position_y, facing, -1);
     }return;
 case FIGHTER_USE_GUARD_REVERSAL_CARD:
@@ -3240,16 +3220,16 @@ case FIGHTER_USE_GUARD_REVERSAL_CARD:
     }
     return;
 case FighterStoryDashForward:
-    if(velocity_x>12.0f){velocity_x=static_cast<float>(velocity_x-0.5);if(velocity_x<12.0f)velocity_x=12.0f;}
+    if(velocity_x>12.0f){velocity_x=velocity_x-0.5;if(velocity_x<12.0f)velocity_x=12.0f;}
     if(advance_frame_and_dispatch()){set_action(FighterStoryIdle);return;}
     if(!sequence_index && !frame_timer && frame_index==3){velocity_x=15.0f;dash_effects(false,80.0,true);}
     if(sequence_index==1){if(sequence_time%5==0)dash_dust(false);if(sequence_time>30){next_sequence_block();return;}}
     if(sequence_index==2)decelerate(0.5,false);return;
 case FighterStoryDashBack:
-    if(sequence_index==2){velocity_x=static_cast<float>(velocity_x+2.0);if(velocity_x>0.0f)velocity_x=0.0f;}
+    if(sequence_index==2){velocity_x=velocity_x+2.0;if(velocity_x>0.0f)velocity_x=0.0f;}
     if(!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))){
         if(sequence_time%5==0)dash_dust(true);
-        velocity_y=static_cast<float>(velocity_y-0.5);double predicted=static_cast<double>(velocity_y)+position_y;
+        velocity_y=velocity_y-0.5;double predicted=velocity_y+position_y;
         if (stage_surface_height_at_x(this) >= predicted && velocity_y < 0.0f) {
             velocity_y = 0.0f;
             position_y = stage_surface_height_at_x(this);
@@ -3300,8 +3280,8 @@ case SuikaActiveJireiPattern:
             packet[1] = 8.0f;
             packet[2] = 9.0f;
             spawn_offset(SuikaStoryObjectActiveJirei, 100, 0.0, packet, 3);
-            spawn_owned_object_via_manager(SuikaStoryObjectActiveJirei, static_cast<float>(100 * facing + position_x),
-                                           position_y, static_cast<signed char>(-facing), 1,
+            spawn_owned_object_via_manager(SuikaStoryObjectActiveJirei, 100 * facing + position_x,
+                                           position_y, -facing, 1,
                                            packet, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             break;
@@ -3310,8 +3290,8 @@ case SuikaActiveJireiPattern:
             packet[1] = 8.0f;
             packet[2] = 9.0f;
             spawn_offset(SuikaStoryObjectActiveJirei, 100, 0.0, packet, 3);
-            spawn_owned_object_via_manager(SuikaStoryObjectActiveJirei, static_cast<float>(100 * facing + position_x),
-                                           position_y, static_cast<signed char>(-facing), 1,
+            spawn_owned_object_via_manager(SuikaStoryObjectActiveJirei, 100 * facing + position_x,
+                                           position_y, -facing, 1,
                                            packet, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             break;
@@ -3337,14 +3317,14 @@ case SuikaMissingPurplePowerPattern:
         if (frame_index >= 6 && frame_index <= 15) {
             center_x = 0.0f;
             center_y = 0.0f;
-            scale_x = static_cast<float>(3.0 - ease_0);
+            scale_x = 3.0 - ease_0;
             scale_y = scale_x;
-            ease_0 = static_cast<float>(ease_0 * 0.75);
+            ease_0 = ease_0 * 0.75;
         }
         break;
     case 1:
         velocity_x = 0.0f;
-        if (static_cast<double>(position_y) >= stage_surface_height_at_x(this) + 10.0) {
+        if (position_y >= stage_surface_height_at_x(this) + 10.0) {
             zero_velocity_acceleration();
             select_sequence(5);
             return;
@@ -3400,28 +3380,28 @@ case SuikaMissingPurplePowerPattern:
         }
         break;
     case 6:
-        if (static_cast<double>(position_y) >= stage_surface_height_at_x(this) + 10.0) {
+        if (position_y >= stage_surface_height_at_x(this) + 10.0) {
             zero_velocity_acceleration();
             select_sequence(5);
             return;
         }
         break;
     case 7:
-        if (static_cast<double>(position_y) >= stage_surface_height_at_x(this) + 10.0) {
+        if (position_y >= stage_surface_height_at_x(this) + 10.0) {
             zero_velocity_acceleration();
             select_sequence(5);
             return;
         }
         break;
     case 8:
-        if (static_cast<double>(position_y) >= stage_surface_height_at_x(this) + 10.0) {
+        if (position_y >= stage_surface_height_at_x(this) + 10.0) {
             zero_velocity_acceleration();
             select_sequence(5);
             return;
         }
         break;
     case 9:
-        if (static_cast<double>(position_y) >= stage_surface_height_at_x(this) + 10.0) {
+        if (position_y >= stage_surface_height_at_x(this) + 10.0) {
             zero_velocity_acceleration();
             select_sequence(5);
             return;
@@ -3437,7 +3417,7 @@ case SuikaMissingPurplePowerPattern:
         }
         break;
     case 11:
-        if (static_cast<double>(position_y) >= stage_surface_height_at_x(this) + 10.0) {
+        if (position_y >= stage_surface_height_at_x(this) + 10.0) {
             zero_velocity_acceleration();
             select_sequence(5);
             return;
@@ -3458,7 +3438,7 @@ case SuikaMissingPurplePowerPattern:
         }
         break;
     case 13:
-        if (static_cast<double>(position_y) >= stage_surface_height_at_x(this) + 10.0) {
+        if (position_y >= stage_surface_height_at_x(this) + 10.0) {
             zero_velocity_acceleration();
             select_sequence(5);
             return;
@@ -3466,7 +3446,7 @@ case SuikaMissingPurplePowerPattern:
         break;
     case 14:
         if (!frame_index) {
-            scale_x = static_cast<float>(scale_x - static_cast<double>(0.03f));
+            scale_x = scale_x - 0.03f;
             if (scale_x < 0.333f) {
                 scale_x = 0.333f;
                 scale_y = 0.333f;
@@ -3480,7 +3460,7 @@ case SuikaMissingPurplePowerPattern:
     if(advance_frame_and_dispatch()){set_action(FighterStoryIdle);scale_x=1.0f;scale_y=1.0f;}
     if(entry(1)){scale_x=1.0f;scale_y=1.0f;}
     if(entry(4)){
-        velocity_y=15.0f;acceleration_y=0.5f;velocity_x=static_cast<float>(facing*(attack_state.opponent->position_x-position_x)/60.0);
+        velocity_y=15.0f;acceleration_y=0.5f;velocity_x=facing*(attack_state.opponent->position_x-position_x)/60.0;
         if(velocity_x<0.0f)velocity_x=0.0f;
         switch (g_battle_difficulty) {
         case DifficultyLunatic:
@@ -3556,12 +3536,10 @@ case SuikaMissingPurplePowerPattern:
             case DifficultyHard:{
                 packet[0]=0.0f;packet[1]=20.0f;packet[2]=0.0f;packet[3]=180.0f;spawn_offset(SuikaStoryObjectMissingPurplePowerC,420,200.0,packet,4);int n=10;
                 do {
-                    packet[0] = static_cast<float>(
-                        15.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(30))));
-                    packet[1] = static_cast<float>(
-                        static_cast<float>(static_cast<unsigned>(selector_random_roll(60))) *
-                            static_cast<double>(0.1f) +
-                        6.0);
+                    packet[0] = 15.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(30)));
+                    packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(60))) *
+                            0.1f +
+                        6.0;
                     packet[2] = 4.0f;
                     packet[3] = 0.0f;
                     spawn_offset(SuikaStoryObjectMissingPurplePowerC, 420, 200.0, packet, 4);
@@ -3572,12 +3550,10 @@ case SuikaMissingPurplePowerPattern:
             case DifficultyLunatic:{
                 packet[0]=0.0f;packet[1]=20.0f;packet[2]=0.0f;packet[3]=180.0f;spawn_offset(SuikaStoryObjectMissingPurplePowerC,420,200.0,packet,4);int n=20;
                 do {
-                    packet[0] = static_cast<float>(
-                        35.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(70))));
-                    packet[1] = static_cast<float>(
-                        static_cast<float>(static_cast<unsigned>(selector_random_roll(60))) *
-                            static_cast<double>(0.1f) +
-                        6.0);
+                    packet[0] = 35.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(70)));
+                    packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(60))) *
+                            0.1f +
+                        6.0;
                     packet[2] = 4.0f;
                     packet[3] = 0.0f;
                     spawn_offset(SuikaStoryObjectMissingPurplePowerC, 420, 200.0, packet, 4);
@@ -3618,12 +3594,10 @@ case SuikaMissingPurplePowerPattern:
             case DifficultyHard:{
                 packet[0]=-65.0f;packet[1]=20.0f;packet[2]=0.0f;packet[3]=180.0f;spawn_offset(SuikaStoryObjectMissingPurplePowerC,420,200.0,packet,4);int n=10;
                 do {
-                    packet[0] = static_cast<float>(
-                        static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) - 80.0);
-                    packet[1] = static_cast<float>(
-                        static_cast<float>(static_cast<unsigned>(selector_random_roll(60))) *
-                            static_cast<double>(0.1f) +
-                        6.0);
+                    packet[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) - 80.0;
+                    packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(60))) *
+                            0.1f +
+                        6.0;
                     packet[2] = 4.0f;
                     packet[3] = 0.0f;
                     spawn_offset(SuikaStoryObjectMissingPurplePowerC, 420, 200.0, packet, 4);
@@ -3634,13 +3608,11 @@ case SuikaMissingPurplePowerPattern:
             case DifficultyLunatic:{
                 packet[0]=-65.0f;packet[1]=20.0f;packet[2]=0.0f;packet[3]=180.0f;spawn_offset(SuikaStoryObjectMissingPurplePowerC,420,200.0,packet,4);int n=20;
                 do {
-                    packet[0] = static_cast<float>(
-                        static_cast<float>(static_cast<unsigned>(selector_random_roll(70))) -
-                        100.0);
-                    packet[1] = static_cast<float>(
-                        static_cast<float>(static_cast<unsigned>(selector_random_roll(60))) *
-                            static_cast<double>(0.1f) +
-                        6.0);
+                    packet[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(70))) -
+                        100.0;
+                    packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(60))) *
+                            0.1f +
+                        6.0;
                     packet[2] = 4.0f;
                     packet[3] = 0.0f;
                     spawn_offset(SuikaStoryObjectMissingPurplePowerC, 420, 200.0, packet, 4);
@@ -3673,8 +3645,8 @@ case SuikaMouMouMeiMuPattern:
         damage_taken_multiplier=0.2f;if(sequence_time%6==0)orbit_particle_story_mou_mou_mei_mu();
         if (velocity_0 > 0.0f) {
             velocity_y = velocity_0;
-            velocity_0 = static_cast<float>(velocity_0 * static_cast<double>(0.95f));
-            if (velocity_0 <= static_cast<double>(0.1f)) {
+            velocity_0 = velocity_0 * 0.95f;
+            if (velocity_0 <= 0.1f) {
                 velocity_0 = 0.0f;
                 velocity_y = 0.0f;
             }
@@ -3685,7 +3657,7 @@ case SuikaMouMouMeiMuPattern:
                 velocity_0 = -1.0f;
                 attack_state.remaining_hits = 1;
                 float dx =
-                    static_cast<float>((attack_state.opponent->position_x - position_x) * facing);
+                    (attack_state.opponent->position_x - position_x) * facing;
                 angle_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx);
                 count_0 = 0;
             }
@@ -3703,15 +3675,15 @@ case SuikaMouMouMeiMuPattern:
                     }
                 }
                 float dx =
-                    static_cast<float>((attack_state.opponent->position_x - position_x) * facing);
+                    (attack_state.opponent->position_x - position_x) * facing;
                 float desired = -atan2_degrees(attack_state.opponent->position_y - position_y, dx);
                 float delta = desired - angle_2;
                 if (lookup_orientation_cosine_quantized_abs(delta) <= 0.0) {
-                    speed_1 = static_cast<float>(speed_1 - static_cast<double>(0.05f));
+                    speed_1 = speed_1 - 0.05f;
                     if (speed_1 < 0.0f)
                         speed_1 = 0.0f;
                 } else
-                    speed_1 = static_cast<float>(speed_1 + 0.25);
+                    speed_1 = speed_1 + 0.25;
                 // No native initialized fallback is established outside difficulty0..3.
                 float turn;int period;
                 switch(g_battle_difficulty){
@@ -3720,18 +3692,18 @@ case SuikaMouMouMeiMuPattern:
                 case DifficultyNormal:turn=1.0f;period=7;if(speed_1>=7.0)speed_1=7.0f;break;
                 case DifficultyEasy:turn=0.8f;period=10;if(speed_1>=6.0f)speed_1=6.0f;break;
                 }
-                float wrapped = static_cast<float>(static_cast<int>(delta) % 360);
+                float wrapped = static_cast<int>(delta) % 360;
                 if (wrapped > 180.0f)
-                    wrapped = static_cast<float>(wrapped - 360.0);
+                    wrapped = wrapped - 360.0;
                 if (wrapped < -180.0f)
-                    wrapped = static_cast<float>(wrapped + 360.0);
+                    wrapped = wrapped + 360.0;
                 if(absolute_scalar_float(wrapped)<=turn)angle_2=desired;
                 else{if(wrapped<0.0f)angle_2-=turn;else if(wrapped>0.0f)angle_2+=turn;}
                 if(sequence_time%period==0){dispatch_character_wave_handle(60);shot_particle_story_mou_mou_mei_mu();}
             } else {
                 attack_state.remaining_hits = 0;
-                speed_1 = static_cast<float>(speed_1 - static_cast<double>(0.2f));
-                accel_3 = static_cast<float>(accel_3 + static_cast<double>(0.05f));
+                speed_1 = speed_1 - 0.2f;
+                accel_3 = accel_3 + 0.05f;
                 if (speed_1 < 0.0f)
                     speed_1 = 0.0f;
                 if(count_0>=690){burst_story_carrier();color_alpha=255;velocity_y=15.0f;acceleration_y=0.2f;next_sequence_block();return;}
@@ -3811,7 +3783,7 @@ case SuikaMillionOniFollowUp:
         }}
     if(sequence_index==1){
         publish_battle_layout_scalar(2.0f);
-        ramp_0 = static_cast<float>(ramp_0 + static_cast<double>(0.1f));
+        ramp_0 = ramp_0 + 0.1f;
         switch (g_battle_difficulty) {
         case DifficultyLunatic:if(ramp_0>=6.0f)ramp_0=6.0f;break;
         case DifficultyHard:if(ramp_0>=5.0f)ramp_0=5.0f;break;
@@ -3861,14 +3833,14 @@ case FighterStorySpellDeclare:
 case FighterStoryEntranceLeap:
     if(!sequence_index){
         if(sequence_time%4==0)ending_smoke_story_carrier();
-        velocity_y = static_cast<float>(-position_y * static_cast<double>(0.1f));
+        velocity_y = -position_y * 0.1f;
         if (velocity_y < -12.0f)
             velocity_y = -12.0f;
         if (velocity_y > -2.0f)
             velocity_y = -2.0f;
         velocity_y = -4.0f;
         position_x = lookup_orientation_sine(sequence_time * 3) * amplitude_0 + anchor_x_1;
-        amplitude_0 = static_cast<float>(amplitude_0 * static_cast<double>(0.9f));
+        amplitude_0 = amplitude_0 * 0.9f;
         double y=position_y;if(stage_surface_height_at_x(this)>=y){
             position_y = stage_surface_height_at_x(this);
             next_sequence_block();
@@ -3877,14 +3849,12 @@ case FighterStoryEntranceLeap:
             float n = 0.0f;
             float packet[3];
             do {
-                packet[0] = static_cast<float>(
-                    (n * 45.0 - 20.0) +
-                    static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
-                packet[1] = static_cast<float>(
-                    static_cast<float>(static_cast<unsigned>(selector_random_roll(13))) + 12.0);
+                packet[0] = (n * 45.0 - 20.0) +
+                    static_cast<float>(static_cast<unsigned>(selector_random_roll(40)));
+                packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(13))) + 12.0;
                 packet[2] = 0.0f;
                 spawn_offset(FighterObjectStoryCarrier, 0, 100.0, packet, 3);
-                n = static_cast<float>(n + 1.0);
+                n = n + 1.0;
             } while (n < 8.0f);
         }
     }

@@ -13,7 +13,7 @@ namespace th105 {
 __forceinline static void select_requested_sequence(::SakuyaObject *entry)
 {
     if (entry->spawn_params[CharacterObject::SpawnParamVariant] > 0.0f)
-        entry->select_sequence(static_cast<int>(entry->spawn_params[CharacterObject::SpawnParamVariant]));
+        entry->select_sequence(entry->spawn_params[CharacterObject::SpawnParamVariant]);
 }
 
 __forceinline static void spawn_entry_child(::SakuyaObject *entry, int action,
@@ -24,7 +24,7 @@ __forceinline static void spawn_entry_child(::SakuyaObject *entry, int action,
         payload, count);
 }
 
-__forceinline static float random_float(int n) { return static_cast<float>(static_cast<unsigned>(selector_random_roll(n))); }
+__forceinline static float random_float(int n) { return static_cast<unsigned>(selector_random_roll(n)); }
 } // namespace th105
 
 void SakuyaObject::finalize_action()
@@ -101,13 +101,13 @@ void SakuyaObject::finalize_action()
         fade_0=1.0f; attack_state.skill_index=3; ignores_time_stop=1; select_requested_sequence(this);
         if (sequence_index<=5) {
             rotation_z=random_float(90)-45.0;
-            random_0=static_cast<short>(selector_random_roll(11));
-            random_1=static_cast<short>(selector_random_roll(11));
-            random_2=static_cast<short>(selector_random_roll(11));
-            step_3=static_cast<short>(selector_random_roll(5));
-            step_4=static_cast<short>(selector_random_roll(5));
+            random_0=selector_random_roll(11);
+            random_1=selector_random_roll(11);
+            random_2=selector_random_roll(11);
+            step_3=selector_random_roll(5);
+            step_4=selector_random_roll(5);
             velocity_x=random_float(9)-4.0;
-            velocity_y=-random_float(10)*static_cast<double>(0.1f);
+            velocity_y=-random_float(10)*0.1f;
         }
         if (sequence_index==6 || sequence_index==7 || sequence_index==9 || sequence_index==10) {
             velocity_y=spawn_params[SpawnParamVelocityY1]; velocity_x=spawn_params[SpawnParamVelocityX0];
@@ -115,8 +115,8 @@ void SakuyaObject::finalize_action()
         return;
     case SakuyaObjectPropellingSilver:
         rotation_x=0.0f; attack_state.skill_index=4; rotation_y=0.0f;
-        origin_x_0=static_cast<short>(static_cast<int>(position_x));
-        origin_y_1=static_cast<short>(static_cast<int>(position_y));
+        origin_x_0=position_x;
+        origin_y_1=position_y;
         attack_state.remaining_hits=1; attack_state.collision_result=0; rotation_z=spawn_params[SpawnParamHeading]; select_requested_sequence(this);
         if (sequence_index==2) radius_0=0.5f;
         if (sequence_index==3) radius_0=0.5f;
@@ -158,14 +158,14 @@ void SakuyaObject::finalize_action()
         attack_state.remaining_hits=1; rotation_z=spawn_params[SpawnParamHeading]; select_requested_sequence(this); return;
     case Sakuya::ALTERNATING_STOP_SCREEN_EFFECT: ignores_time_stop=1; color_alpha=0; select_requested_sequence(this); return;
     case SakuyaObjectInscribeRedSoul: {
-        scale_y=scale_x=static_cast<float>(random_float(7)*static_cast<double>(0.1f)+1.0);
+        scale_y=scale_x=random_float(7)*0.1f+1.0;
         rotation_x=static_cast<unsigned>(selector_random_roll(50))+30.0f+(static_cast<unsigned>(selector_random_roll(100))<50)*180;
         rotation_z=random_float(60); rotation_y=random_float(90)-25.0;
         select_requested_sequence(this);
         if (sequence_index==0) velocity_x=random_float(12);
         if (sequence_index==1) {
             attack_state.remaining_hits=1;
-            set_velocity_polar(static_cast<float>(random_float(90)-45.0),20.0f);
+            set_velocity_polar(random_float(90)-45.0,20.0f);
         }
         return;
     }
@@ -183,7 +183,7 @@ void SakuyaObject::finalize_action()
         select_requested_sequence(this);
         if (sequence_index==0) {
             velocity_x=random_float(12);
-            scale_y=scale_x=static_cast<float>(random_float(9)*static_cast<double>(0.1f)+static_cast<double>(1.7f));
+            scale_y=scale_x=random_float(9)*0.1f+1.7f;
             rotation_x=static_cast<unsigned>(selector_random_roll(50))+30.0f+(static_cast<unsigned>(selector_random_roll(100))<50)*180;
             rotation_z=random_float(60); rotation_y=random_float(90)-25.0;
         }
@@ -195,7 +195,7 @@ void SakuyaObject::finalize_action()
         }
         if (sequence_index==2) {
             attack_state.remaining_hits=1;
-            set_velocity_polar(static_cast<float>(random_float(80)-40.0),60.0f);
+            set_velocity_polar(random_float(80)-40.0,60.0f);
         }
         return;
     case SakuyaObjectSilverBound: {
@@ -238,7 +238,7 @@ void SakuyaObject::finalize_action()
         if (sequence_index==2) {
             payload[0]=0.0f; payload[1]=0.0f; payload[2]=3.0f; payload[3]=0.0f;
             spawn_unparented_related_object(
-                SakuyaObjectLuminesRicochet, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                SakuyaObjectLuminesRicochet, position_x, position_y, facing, 1,
                 payload, 4);
         }
         return;
@@ -358,7 +358,7 @@ void SakuyaObject::finalize_action()
     case FighterObjectParticle: start_common_particle(); return;
     case FighterObjectGuardBarrier: return;
     case FighterObjectStoryCarrier:
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index==4) { velocity_x=spawn_params[SpawnParamVelocityX0]; velocity_y=spawn_params[SpawnParamVelocityY1]; }
         return;
     }

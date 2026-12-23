@@ -14,18 +14,18 @@ void CScenarioData::update_list(std::list<ScenarioRenderEntry> *entries)
                 else it->alpha+=it->delta;
             }
             if(it->resource_handle!=0)
-                it->sprite.set_color((static_cast<unsigned>(it->alpha)<<24)|0x00ffffffu);
+                it->sprite.set_color((it->alpha<<24)|0x00ffffffu);
             else
-                it->sprite.set_color(static_cast<unsigned>(it->alpha)<<24);
+                it->sprite.set_color(it->alpha<<24);
             ++it;
         } else if(it->alpha < -it->delta) {
             it=entries->erase(it);
         } else {
             it->alpha+=it->delta;
             if(it->resource_handle!=0)
-                it->sprite.set_color((static_cast<unsigned>(it->alpha)<<24)|0x00ffffffu);
+                it->sprite.set_color((it->alpha<<24)|0x00ffffffu);
             else
-                it->sprite.set_color(static_cast<unsigned>(it->alpha)<<24);
+                it->sprite.set_color(it->alpha<<24);
             ++it;
         }
     }

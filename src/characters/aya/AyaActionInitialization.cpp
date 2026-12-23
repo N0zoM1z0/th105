@@ -158,7 +158,7 @@ void Aya::finalize_action()
             velocity_y = 0;
             attack_state.collision_result = 0;
         }
-        float speed = static_cast<float>(velocity_x - 0.5);
+        float speed = velocity_x - 0.5;
         velocity_x = speed;
         if (speed < 0) {
             velocity_x = 0;

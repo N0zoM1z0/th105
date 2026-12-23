@@ -76,7 +76,7 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
 {
     char path[260];
 
-    if (static_cast<int>(get_game_mode()) == GAME_MODE_STORY &&
+    if (get_game_mode() == GAME_MODE_STORY &&
         get_session_setup_option() == SESSION_REPLAY_NONE) {
         set_session_setup_option(SESSION_REPLAY_RECORD);
     }
@@ -98,7 +98,7 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
     if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
         signed char slot_count = g_battle_phase_block->page_count;
         get_player2_input()->reset_slots(
-            slot_count, static_cast<int>(get_game_mode()));
+            slot_count, get_game_mode());
         get_player2_input()->save_setup_slot(0, setup);
     }
 

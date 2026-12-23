@@ -10,8 +10,8 @@ void **TextureTokenManager::acquire(ResourceHandleToken &token)
         slot = cells.size();
         if (++last_generation > 0xffff)
             last_generation = 1;
-        token.slot = static_cast<unsigned short>(slot);
-        token.generation = static_cast<unsigned short>(last_generation);
+        token.slot = slot;
+        token.generation = last_generation;
         void *cell = 0;
         cells.push_back(cell);
         slots.push_back(&cells.back());
@@ -20,8 +20,8 @@ void **TextureTokenManager::acquire(ResourceHandleToken &token)
         slot = free_slots.back();
         if (++last_generation > 0xffff)
             last_generation = 1;
-        token.slot = static_cast<unsigned short>(slot);
-        token.generation = static_cast<unsigned short>(last_generation);
+        token.slot = slot;
+        token.generation = last_generation;
         free_slots.pop_back();
         const unsigned generation = token.generation;
         generations[slot] = generation;

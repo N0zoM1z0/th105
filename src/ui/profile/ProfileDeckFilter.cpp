@@ -58,10 +58,10 @@ void CProfileDeckEdit::select_filter(signed char page)
         }
         filtered_cards.clear();
         for (SpellRecordMap::iterator it = common_tree->begin(); it != common_tree->end(); ++it)
-            if (draft_counts.find(static_cast<short>(it->first)) != draft_counts.end())
+            if (draft_counts.find(it->first) != draft_counts.end())
                 filtered_cards.push_back(it);
         for (SpellRecordMap::iterator it = local_tree->begin(); it != local_tree->end(); ++it)
-            if (draft_counts.find(static_cast<short>(it->first)) != draft_counts.end())
+            if (draft_counts.find(it->first) != draft_counts.end())
                 filtered_cards.push_back(it);
         break;
     }

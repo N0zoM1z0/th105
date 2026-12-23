@@ -31,7 +31,7 @@ void SpellCutIn::update()
         else
             state = -1;
         sprite.set_color(
-            (static_cast<unsigned>(alpha) << 24) | 0x00ffffffu);
+            (alpha << 24) | 0x00ffffffu);
         break;
     }
 

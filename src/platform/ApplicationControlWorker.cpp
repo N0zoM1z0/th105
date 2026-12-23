@@ -106,10 +106,10 @@ extern "C" void __cdecl application_control_worker()
                     g_renderer.frame_pending_present = 0;
                     LeaveCriticalSection(&g_d3d_backend.native.native);
                     IScene *const scene = self.active_scene;
-                    ready = scene ? static_cast<unsigned char>(scene->render()) & 1 : 0;
+                    ready = scene ? scene->render() & 1 : 0;
                     ready &= self.manager->render();
                     if (self.fade)
-                        ready &= static_cast<unsigned char>(self.fade->render());
+                        ready &= self.fade->render();
                     if (ready) {
                         EnterCriticalSection(&g_d3d_backend.native.native);
                         g_renderer.frame_pending_present = 1;

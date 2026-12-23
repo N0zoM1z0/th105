@@ -102,8 +102,8 @@ unsigned char Yuyuko::handle_character_event(int event_code)
     case StoryCommandAppearBehindOpponent: {
         Character *const other = attack_state.opponent;
         position_y = 960.0f;
-        position_x = other->position_x + 250 * static_cast<signed char>(other->facing);
-        facing = static_cast<signed char>(-other->facing);
+        position_x = other->position_x + 250 * other->facing;
+        facing = -other->facing;
         set_action(FighterStoryEntranceLeap);
         result = 0;
         break;

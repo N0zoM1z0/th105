@@ -52,7 +52,7 @@ bool FileBufferContext::load_encoded(const char *path)
   unsigned char key=0x8b,delta=0x71;
   unsigned char *cursor=data;
   for(unsigned i=0;i<size;++i,++cursor){
-   *cursor^=key;key=static_cast<unsigned char>(key+delta);delta=static_cast<unsigned char>(delta-107);
+   *cursor^=key;key=key+delta;delta=delta-107;
   }
  }
  return true;

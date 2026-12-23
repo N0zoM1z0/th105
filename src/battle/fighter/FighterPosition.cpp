@@ -10,13 +10,13 @@ void __fastcall integrate_and_clamp_fighter_position(Character *fighter)
     }
 
     const float delta_x =
-        static_cast<float>(static_cast<signed char>(fighter->facing)) *
+        (fighter->facing) *
         (fighter->body_overlap_x + fighter->velocity_x +
          fighter->attack_state.opponent->outgoing_push_x) *
         fighter->horizontal_movement_scale;
 
     const signed char edge = fighter->classify_fighter_x_boundary();
-    if (0.0 <= delta_x * static_cast<float>(edge) &&
+    if (0.0 <= delta_x * edge &&
         static_cast<char>(
             fighter->stage_surface_blocks_x_move(delta_x)) == 0) {
         fighter->position_x += delta_x;

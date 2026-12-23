@@ -7,22 +7,22 @@ int Character::charge_card_gauge(int base_charge)
 {
     // Unlike collision awards, action gain uses fixed counts and does not cap the meter.
     if (hand_count >= 4) {
-        double scaled = static_cast<double>(base_charge);
+        double scaled = base_charge;
         scaled *= 0.5;
         scaled *= card_gain_multiplier;
-        int const gained = static_cast<int>(scaled);
+        int const gained = scaled;
         card_gauge += gained;
         return gained;
     }
     if (hand_count >= 3) {
-        double scaled = static_cast<double>(base_charge);
-        scaled *= static_cast<double>(0.66f);
+        double scaled = base_charge;
+        scaled *= 0.66f;
         scaled *= card_gain_multiplier;
-        int const gained = static_cast<int>(scaled);
+        int const gained = scaled;
         card_gauge += gained;
         return gained;
     }
-    int const gained = static_cast<int>(card_gain_multiplier * base_charge);
+    int const gained = card_gain_multiplier * base_charge;
     card_gauge += gained;
     return gained;
 }

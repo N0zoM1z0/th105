@@ -54,7 +54,7 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
     request.opcode = TransportJoinRequest;
     memcpy(request.key, &owner->outbound_protocol, 16);
     request.local_port = owner->local_port;
-    request.peer_limit = static_cast<unsigned char>(owner->peer_limit);
+    request.peer_limit = owner->peer_limit;
     const unsigned short &supplied_size = handoff->size;
     request.payload_size = supplied_size;
     unsigned short payload_size = request.payload_size;
@@ -98,7 +98,7 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
                     sendto(auxiliary, reinterpret_cast<const char *>(&probe),
                         sizeof(NetworkConnectionProbe), 0, &published, sizeof(NetworkSocketAddress));
                 probe.claimed_endpoint = owner->previous_endpoint;
-                probe.port = static_cast<unsigned short>(probe_count);
+                probe.port = probe_count;
                 sendto(owner->socket, reinterpret_cast<const char *>(&probe),
                     sizeof(NetworkConnectionProbe), 0, &owner->previous_endpoint, sizeof(NetworkSocketAddress));
                 probe.port = owner->local_port + probe_count;

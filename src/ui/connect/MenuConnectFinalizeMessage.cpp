@@ -25,7 +25,7 @@ char CMenuConnect::start_joining()
         strcpy_s(request.name, 0x20,
             get_player_slot_record(0)->display_name.c_str());
         request.name_length =
-            static_cast<unsigned char>(strlen(request.name));
+            strlen(request.name);
     } else {
         request.as_player = 0;
         request.name_length = 0;
@@ -33,7 +33,7 @@ char CMenuConnect::start_joining()
 
     return network->transport.start_connection(
         host.c_str(),
-        static_cast<unsigned short>(port),
+        port,
         &request,
         sizeof(request));
 }

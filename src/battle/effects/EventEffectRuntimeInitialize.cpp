@@ -42,11 +42,11 @@ void EventEffectStateData::initialize_effect_runtime()
     reader.load("data/csv/background/sky.csv");
     // Advance while the row remains alive; native cleanup follows that call.
     for (;;) {
-        signed char key = static_cast<signed char>(reader.next_int());
+        signed char key = reader.next_int();
         std::vector<unsigned char> row;
         row.assign(17, 0);
         for (int i = 0; i <= 16; ++i)
-            row[i] = static_cast<unsigned char>(reader.next_int());
+            row[i] = reader.next_int();
         sky_ids_by_stage.insert(
             std::pair<signed char, std::vector<unsigned char> >(key, row));
         if (!reader.advance_row())

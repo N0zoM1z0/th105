@@ -54,12 +54,10 @@ void Remilia::update_control_mode()
             if (control_phase == 1 && attack_state.opponent->attack_state.health > 0) {
                 if (current_action == FighterStoryIdle || current_action == FighterStand) {
                     face_opponent_and_flip_horizontal_velocity();
-                    policy_x = static_cast<float>(
-                        15.0 - static_cast<float>(
-                            static_cast<unsigned int>(selector_random_roll(30))));
+                    policy_x = 15.0 - static_cast<float>(
+                            static_cast<unsigned int>(selector_random_roll(30)));
                     policy_y = static_cast<float>(
-                        static_cast<float>(
-                            static_cast<unsigned int>(selector_random_roll(4))) + 15.0);
+                            static_cast<unsigned int>(selector_random_roll(4))) + 15.0;
                     policy_scale = 0.75f;
                     set_action(FighterStoryJump);
                     control_phase = 2;
@@ -99,12 +97,10 @@ void Remilia::update_control_mode()
             if (control_phase == 2 && attack_state.opponent->attack_state.health > 0) {
                 if (current_action == FighterStoryIdle || current_action == FighterStand) {
                     face_opponent_and_flip_horizontal_velocity();
-                    policy_x = static_cast<float>(
-                        15.0 - static_cast<float>(
-                            static_cast<unsigned int>(selector_random_roll(30))));
+                    policy_x = 15.0 - static_cast<float>(
+                            static_cast<unsigned int>(selector_random_roll(30)));
                     policy_y = static_cast<float>(
-                        static_cast<float>(
-                            static_cast<unsigned int>(selector_random_roll(4))) + 15.0);
+                            static_cast<unsigned int>(selector_random_roll(4))) + 15.0;
                     policy_scale = 0.75f;
                     set_action(FighterStoryJump);
                     control_phase = 3;

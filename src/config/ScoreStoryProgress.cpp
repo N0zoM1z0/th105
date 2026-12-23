@@ -79,7 +79,7 @@ void ScoreData::record_story_clear(
     if (scenario_id == CharacterTenshi)
         story_progress_flags |= FINAL_STORY_ROUTE_CLEARED;
     story_clear_difficulty_bits[scenario_id] |=
-        static_cast<unsigned char>(1u << difficulty);
+        (1u << difficulty);
     arcade_reward_available[CharacterIku] = 1;
     arcade_reward_available[CharacterTenshi] = 1;
     refresh_story_progress();

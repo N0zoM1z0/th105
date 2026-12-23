@@ -78,16 +78,14 @@ CProfileKeyConfig::CProfileKeyConfig(PlayerSlotRecord *player, int input_slot)
 
 void CProfileKeyConfig::render()
 {
-    float cursor_index = static_cast<float>(next_binding_row);
-    float cursor_y = static_cast<float>(
-        objects[1]->position_y + static_cast<double>(cursor_index) * 20.0);
-    float cursor_x = static_cast<float>(
-        objects[1]->position_x + static_cast<double>(cursor_index) * 16.0);
+    float cursor_index = next_binding_row;
+    float cursor_y = objects[1]->position_y + cursor_index * 20.0;
+    float cursor_x = objects[1]->position_x + cursor_index * 16.0;
     render_cursor(cursor_x, cursor_y, 512.0f);
 
     design.render();
 
-    float x = static_cast<float>(objects[1]->position_x + 176.0);
+    float x = objects[1]->position_x + 176.0;
     float y = objects[1]->position_y;
     if (draft.source_id == -1) {
         for (int i = 0; i < CAPTURE_ROWS; ++i) {
@@ -95,22 +93,22 @@ void CProfileKeyConfig::render()
                 keyboard_label_tile.render(
                     x, y, draft.codes[i] % 8, draft.codes[i] / 8);
             }
-            x = static_cast<float>(x + 16.0);
-            y = static_cast<float>(y + 20.0);
+            x = x + 16.0;
+            y = y + 20.0;
         }
     } else if (draft.source_id >= 0) {
         for (int i = 0; i < DIRECTION_ROWS; ++i) {
             gamepad_label_tile.render(x, y, i, 0);
-            x = static_cast<float>(x + 16.0);
-            y = static_cast<float>(y + 20.0);
+            x = x + 16.0;
+            y = y + 20.0;
         }
         for (int i = DIRECTION_ROWS; i < CAPTURE_ROWS; ++i) {
             if (draft.codes[i] >= 0) {
                 gamepad_label_tile.render(
                     x, y, draft.codes[i] % 4, draft.codes[i] / 4 + 1);
             }
-            x = static_cast<float>(x + 16.0);
-            y = static_cast<float>(y + 20.0);
+            x = x + 16.0;
+            y = y + 20.0;
         }
     }
 

@@ -205,7 +205,7 @@ void Remilia::finalize_action()
     case RemiliaSkillVampireClaw + SkillStrong: {
         attack_state.skill_index = 4;
         zero_velocity_acceleration();
-        short sequence = static_cast<unsigned short>(sequence_0);
+        short sequence = sequence_0;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;

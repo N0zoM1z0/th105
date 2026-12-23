@@ -14,9 +14,8 @@ void BG04::render_front()
     detail_sprites[0].reset_transform();
 
     detail_sprites[0].set_uv_size(
-        static_cast<float>(
-            static_cast<double>(animation_tick) * 0.25 -
-            static_cast<double>(g_battle_camera.offset_x) / 2.5),
+        animation_tick * 0.25 -
+            g_battle_camera.offset_x / 2.5,
         0.0f);
 
     {

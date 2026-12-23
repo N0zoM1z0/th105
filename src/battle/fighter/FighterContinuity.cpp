@@ -64,8 +64,7 @@ void __fastcall process_fighter_transient_status(Character *fighter)
         int remaining = sizeof(fighter->skill_levels);
         do {
             unsigned int const value = entry[learned_delta];
-            *entry++ = static_cast<unsigned char>(
-                static_cast<signed char>(value) < 0 ? 0 : value);
+            *entry++ = static_cast<signed char>(value) < 0 ? 0 : value;
         } while (--remaining != 0);
     }
 }

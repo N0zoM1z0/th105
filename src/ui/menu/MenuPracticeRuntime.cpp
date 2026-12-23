@@ -29,7 +29,7 @@ void CMenuPractice::configure_subcursor(int row)
             bind_practice_horizontal_cursor(
                 &cursor,
                 g_active_menu_input,
-                static_cast<int>(option_items[row].size()));
+                option_items[row].size());
             cursor.selection = settings->menu_options[row - WeatherRow];
         } else {
             bind_practice_horizontal_cursor(&cursor, g_active_menu_input, 1);

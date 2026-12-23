@@ -29,15 +29,14 @@ void Character::dispatch_indexed_sequence_window(
 
     FighterSequenceDeque::iterator iterator = hand.begin() + relative_index;
 
-    int required_cards = static_cast<unsigned short>((*iterator).card_cost);
+    int required_cards = (*iterator).card_cost;
     required_cards -= weather == WEATHER_CLOUDY ? 1 : 0;
 
     signed char erase_count;
     if (required_cards < 1) {
         erase_count = 1;
     } else {
-        erase_count = static_cast<signed char>(
-            (*iterator).card_cost - (weather == WEATHER_CLOUDY ? 1 : 0));
+        erase_count = (*iterator).card_cost - (weather == WEATHER_CLOUDY ? 1 : 0);
     }
 
     if ((*iterator).record_id >= FighterSpellCardFirst) {
@@ -53,7 +52,7 @@ void Character::dispatch_indexed_sequence_window(
         iterator = hand.erase(iterator);
     }
 
-    hand_count = static_cast<signed char>(hand.size());
+    hand_count = hand.size();
 }
 
 } // namespace th105

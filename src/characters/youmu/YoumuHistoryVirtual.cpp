@@ -16,7 +16,7 @@ void Youmu::update_shared_state()
     pending_pose.rotation_x = rotation_x;
     pending_pose.rotation_y = rotation_y;
     pending_pose.rotation_z = rotation_z;
-    pending_pose.facing = static_cast<unsigned char>(facing);
+    pending_pose.facing = facing;
     pose_history.push_front(pending_pose);
     if (pose_history.size() > 60)
         pose_history.pop_back();

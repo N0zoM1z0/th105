@@ -113,8 +113,8 @@ unsigned char Marisa::handle_character_event(int event_code)
         Character *const other = attack_state.opponent;
         position_y = 960.0f;
         position_x = other->position_x +
-            250 * static_cast<signed char>(other->facing);
-        facing = static_cast<signed char>(-other->facing);
+            250 * other->facing;
+        facing = -other->facing;
         set_action(FighterStoryEntranceLeap);
         return false;
     }

@@ -35,10 +35,10 @@ void Iku::update_control_mode()
         }
         if (control_phase==2 && READY) {
             if (position_x<=640.0f) {
-                policy_x=static_cast<float>(RANDOM_BELOW(8))*static_cast<float>(facing);
+                policy_x=RANDOM_BELOW(8)*static_cast<float>(facing);
                 policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
             } else {
-                policy_x=-static_cast<float>(RANDOM_BELOW(8))*static_cast<float>(facing);
+                policy_x=-static_cast<float>(RANDOM_BELOW(8))*facing;
                 policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
             }
             policy_scale=0.25f; set_action(FighterStoryJump); control_phase=1; return;
@@ -51,7 +51,7 @@ void Iku::update_control_mode()
         }
         if (control_phase==1 && READY) {
             face_opponent_and_flip_horizontal_velocity();
-            control_step=static_cast<short>(selector_random_roll(3));
+            control_step=selector_random_roll(3);
             if (g_battle_difficulty==DifficultyEasy || g_battle_difficulty==DifficultyNormal) control_step=0;
             if (control_step==0) {
                 policy_x=2.0-static_cast<float>(RANDOM_BELOW(8));
@@ -59,23 +59,23 @@ void Iku::update_control_mode()
                 policy_scale=0.25f; set_action(FighterStoryJump); control_phase=2; return;
             }
             if (control_step==1) {
-                float const vy=static_cast<float>(static_cast<float>(RANDOM_BELOW(4))+8.0);
+                float const vy=static_cast<float>(RANDOM_BELOW(4))+8.0;
                 policy_y=vy;
                 policy_scale=0.25f;
                 float const delta=attack_state.opponent->position_x-position_x;
-                float const distance=static_cast<float>(fabs(static_cast<double>(delta)));
+                float const distance=fabs(static_cast<double>(delta));
                 policy_x=distance/((vy*2)*4.0);
-                policy_x=static_cast<float>(static_cast<unsigned>(selector_random_roll(6)-3))+policy_x;
+                policy_x=(static_cast<unsigned>(selector_random_roll(6)-3))+policy_x;
                 if (policy_x>=10.0f) policy_x=10.0f;
                 if (policy_x<=-10.0f) policy_x=-10.0f;
                 set_action(FighterStoryJump); control_phase=2; return;
             }
             if (control_step==2) {
                 if (position_x<=640.0f) {
-                    policy_x=static_cast<float>(RANDOM_BELOW(8))*static_cast<float>(facing);
+                    policy_x=RANDOM_BELOW(8)*static_cast<float>(facing);
                     policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
                 } else {
-                    policy_x=-static_cast<float>(RANDOM_BELOW(8))*static_cast<float>(facing);
+                    policy_x=-static_cast<float>(RANDOM_BELOW(8))*facing;
                     policy_y=static_cast<float>(RANDOM_BELOW(4))+8.0;
                 }
                 policy_scale=0.25f; set_action(FighterStoryJump); control_phase=2; return;
@@ -116,20 +116,20 @@ void Iku::update_control_mode()
         float params[3];
         if (story_storm_tick%period==0 && g_battle_difficulty!=DifficultyEasy) {
             dispatch_character_wave_handle(0);
-            float const phase=static_cast<float>(RANDOM_BELOW(30));
+            float const phase=RANDOM_BELOW(30);
             for (float n=0.0f;n<count;n+=1.0) {
-                params[0]=static_cast<float>(n*(360.0/count)+phase);
+                params[0]=n*(360.0/count)+phase;
                 params[1]=4.0f; params[2]=0.0f;
                 spawn_owned_object_via_manager(IkuStoryObjectThunderGarden,position_x,
-                    static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,params,3);
+                    position_y+100.0,facing,1,params,3);
             }
             if (g_battle_difficulty==DifficultyLunatic) {
                 for (float n=0.0f;n<count;n+=1.0) {
-                    params[0]=static_cast<float>(n*(360.0/count)+phase+180.0/count);
+                    params[0]=n*(360.0/count)+phase+180.0/count;
                     params[1]=6.0f; params[2]=0.0f;
                     spawn_owned_object_via_manager(IkuStoryObjectThunderGarden, position_x,
-                                                   static_cast<float>(position_y + 100.0),
-                                                   static_cast<unsigned char>(facing), 1,
+                                                   position_y + 100.0,
+                                                   facing, 1,
                                                    params, 3);
                 }
             }
@@ -141,7 +141,7 @@ void Iku::update_control_mode()
             storm_burst_next_shot = 1;
             storm_burst_tick = 0;
             spawn_owned_object_via_manager(IkuStoryObjectThunderGarden,position_x,
-                static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1,params,3);
+                position_y+100.0,facing,1,params,3);
         }
         if (storm_burst_next_shot>0) {
             float limit;
@@ -152,16 +152,16 @@ void Iku::update_control_mode()
             case DifficultyEasy: limit=4.0f; break;
             }
             if (storm_burst_tick % 4 == 0) {
-                params[0]=static_cast<float>(RANDOM_BELOW(360));
+                params[0]=RANDOM_BELOW(360);
                 params[1]=static_cast<float>(RANDOM_BELOW(480))+20.0;
                 params[2]=2.0f;
                 spawn_owned_object_via_manager(IkuStoryObjectThunderGarden,
-                    static_cast<float>(lookup_orientation_cosine_quantized_abs(-params[0])*params[1]*static_cast<float>(facing)+position_x),
-                    static_cast<float>(lookup_orientation_cosine_quantized_abs(-params[0])*params[1]+position_y+100.0),
-                    static_cast<unsigned char>(facing),1,params,3);
+                    lookup_orientation_cosine_quantized_abs(-params[0])*params[1]*facing+position_x,
+                    lookup_orientation_cosine_quantized_abs(-params[0])*params[1]+position_y+100.0,
+                    facing,1,params,3);
                 ++storm_burst_next_shot;
             }
-            if (static_cast<float>(storm_burst_next_shot - 1) > limit)
+            if ((storm_burst_next_shot - 1) > limit)
                 storm_burst_next_shot = 0;
             ++storm_burst_tick;
         }

@@ -26,9 +26,8 @@ private:
 unsigned char ReplayStorage::playback_finished()
 {
     BattleInputReadyLock guard(&control_queue_lock);
-    return static_cast<unsigned char>(
-        static_cast<unsigned char>(last_recorded_slot_index == playback_slot_index) &
-        selected_slot->is_drained());
+    return (last_recorded_slot_index == playback_slot_index) &
+        selected_slot->is_drained();
 }
 
 

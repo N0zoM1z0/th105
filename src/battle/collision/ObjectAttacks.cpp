@@ -22,7 +22,7 @@ void CBattleManagerBase::resolve_attacks_on_objects()
 
     do {
         const int source_slot =
-            static_cast<int>((*fighter)->player_index);
+            (*fighter)->player_index;
         for (ObjectList::iterator source = object_hit_candidates[source_slot].begin(),
                  source_end = object_hit_candidates[source_slot].end();
              source != source_end; ++source) {
@@ -31,7 +31,7 @@ void CBattleManagerBase::resolve_attacks_on_objects()
                 (*source)->attack_state.remaining_hits != 0) {
                 Character *other_fighter = (*fighter)->attack_state.opponent;
                 const int other_slot =
-                    static_cast<int>(other_fighter->player_index);
+                    other_fighter->player_index;
                 for (ObjectList::iterator other = objects_with_hurt_boxes[other_slot].begin(),
                          other_end = objects_with_hurt_boxes[other_slot].end();
                      other != other_end; ++other) {

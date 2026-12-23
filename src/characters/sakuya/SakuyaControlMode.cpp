@@ -39,26 +39,26 @@ void Sakuya::update_control_mode()
             if (facing==1) {
                 if (position_x<180.0f) {
                     set_action(FighterStoryWalkForward); motion_x=6.0f;
-                    control_delay=static_cast<short>(selector_random_roll(60)+60); return;
+                    control_delay=selector_random_roll(60)+60; return;
                 }
                 if (RANDOM_BELOW(100)>50) {
                     set_action(FighterStoryWalkForward); motion_x=6.0f;
-                    control_delay=static_cast<short>(selector_random_roll(60)+90); return;
+                    control_delay=selector_random_roll(60)+90; return;
                 } else {
                     set_action(FighterStoryWalkBackward); motion_y=-6.0f;
-                    control_delay=static_cast<short>(selector_random_roll(60)+90); return;
+                    control_delay=selector_random_roll(60)+90; return;
                 }
             } else {
                 if (position_x>1100.0f) {
                     set_action(FighterStoryWalkForward); motion_x=6.0f;
-                    control_delay=static_cast<short>(selector_random_roll(60)+60); return;
+                    control_delay=selector_random_roll(60)+60; return;
                 }
                 if (RANDOM_BELOW(100)>50) {
                     set_action(FighterStoryWalkForward); motion_x=6.0f;
-                    control_delay=static_cast<short>(selector_random_roll(60)+90); return;
+                    control_delay=selector_random_roll(60)+90; return;
                 } else {
                     set_action(FighterStoryWalkBackward); motion_y=-6.0f;
-                    control_delay=static_cast<short>(selector_random_roll(60)+90); return;
+                    control_delay=selector_random_roll(60)+90; return;
                 }
             }
         }

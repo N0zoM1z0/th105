@@ -7,15 +7,14 @@ int __cdecl selector_random_roll(int limit);
 
 __forceinline static float unsigned_random_as_float(int limit)
 {
-    return static_cast<float>(
-        static_cast<unsigned int>(th105::selector_random_roll(limit)));
+    return static_cast<unsigned int>(th105::selector_random_roll(limit));
 }
 
 template <typename FighterType, typename ObjectType>
 void CharacterObjectEx<FighterType, ObjectType>::start_common_particle()
 {
     if (spawn_params[SpawnParamVariant] > 0.0f)
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
 
     if (sequence_index == 0) {
         angle_0 = unsigned_random_as_float(360);
@@ -23,10 +22,8 @@ void CharacterObjectEx<FighterType, ObjectType>::start_common_particle()
         speed_1 = scaled_random + 2.0f;
 
         th105::Character *const owner = owner_character;
-        relative_x_0 = static_cast<short>(
-            static_cast<int>(position_x - owner->position_x));
-        relative_y_1 = static_cast<short>(
-            static_cast<int>(position_y - owner->position_y));
+        relative_x_0 = position_x - owner->position_x;
+        relative_y_1 = position_y - owner->position_y;
     }
 
     if (sequence_index == 1) {

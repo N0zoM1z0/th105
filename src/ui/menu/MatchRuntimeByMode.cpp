@@ -25,8 +25,7 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
     if (deck_index == g_match_setup.sides[1].character_key &&
         g_match_setup.sides[0].palette == g_match_setup.sides[1].palette) {
         g_match_setup.sides[1].palette =
-            static_cast<unsigned char>(
-                one - g_match_setup.sides[0].palette);
+            one - g_match_setup.sides[0].palette;
     }
 
     switch (mode) {
@@ -91,7 +90,7 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
             g_player_slot_records[1].select_input_source(InputSourceKeyboard);
         } else {
             g_player_slot_records[1].select_input_source(
-                static_cast<signed char>(*reinterpret_cast<const unsigned short *>(g_selected_input_sources) >> 8));
+                *reinterpret_cast<const unsigned short *>(g_selected_input_sources) >> 8);
         }
         g_match_setup.sides[1].transition_link =
             &g_player_slot_records[1].input_link;

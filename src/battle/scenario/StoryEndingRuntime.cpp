@@ -13,7 +13,7 @@ void BattlePhaseBlock::load_story_ending_page()
 {
     get_score_data()->record_story_clear(
         resolve_scenario_event_name(
-            std::string(character_name, 0, static_cast<unsigned int>(-1))),
+            std::string(character_name, 0, -1)),
         difficulty);
 
     char path[260];

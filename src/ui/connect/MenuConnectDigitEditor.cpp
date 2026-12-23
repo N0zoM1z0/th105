@@ -11,8 +11,7 @@ namespace th105 {
 int CMenuConnect::edit_address()
 {
     MenuCursorState *cursor = editor_cursors;
-    unsigned char changed = static_cast<unsigned char>(
-        cursor[0].update() | (cursor[1].update() * 2));
+    unsigned char changed = cursor[0].update() | (cursor[1].update() * 2);
     bool editing_address = editor_cursors[0].selection < 12;
     int part, digit;
     if (editing_address) {
@@ -41,9 +40,9 @@ int CMenuConnect::edit_address()
             unsigned power = 1;
             for (int i=0; i<3; ++i) {
                 if (i == digit)
-                    address[part] += static_cast<unsigned short>((9-editor_cursors[1].selection)*power);
+                    address[part] += (9-editor_cursors[1].selection)*power;
                 else
-                    address[part] += static_cast<unsigned short>((value%10)*power);
+                    address[part] += (value%10)*power;
                 value /= 10;
                 power *= 10;
             }
@@ -74,8 +73,7 @@ int CMenuConnect::edit_address()
 int CMenuConnect::edit_port()
 {
     MenuCursorState *cursor = editor_cursors;
-    unsigned char changed = static_cast<unsigned char>(
-        cursor[0].update() | (cursor[1].update() * 2));
+    unsigned char changed = cursor[0].update() | (cursor[1].update() * 2);
     if (changed & 1) {
         dispatch_indexed_event(SystemSoundCursor);
         int power = 1;

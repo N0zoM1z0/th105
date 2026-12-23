@@ -397,7 +397,7 @@ void Patchouli::finalize_action()
         return;
 
     case FIGHTER_USE_SKILL_CARD: {
-        emit_effect(CommonEffectCardUse, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
+        emit_effect(CommonEffectCardUse, position_x, position_y + 100.0, facing, 1);
         work_short_0 = 0;
         work_short_1 = 0;
         card_4 = hand[0].record_id;

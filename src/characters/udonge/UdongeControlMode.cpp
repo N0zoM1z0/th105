@@ -69,10 +69,8 @@ void Udonge::update_control_mode()
                     if (control_phase == 2 && attack_state.opponent->attack_state.health > 0 &&
                         (current_action == FighterStoryIdle || current_action == FighterStand)) {
                         face_opponent_and_flip_horizontal_velocity();
-                        policy_x = static_cast<float>(
-                            static_cast<unsigned int>(selector_random_roll(15)));
-                        policy_y = static_cast<float>(
-                            static_cast<float>(static_cast<unsigned int>(selector_random_roll(4))) + 8.0);
+                        policy_x = static_cast<unsigned int>(selector_random_roll(15));
+                        policy_y = static_cast<float>(static_cast<unsigned int>(selector_random_roll(4))) + 8.0;
                         policy_scale = 0.30000001192092896f;
                         set_action(FighterStoryJump);
                         control_phase = 1;
@@ -94,25 +92,19 @@ void Udonge::update_control_mode()
                     if (control_phase >= 1 && current_action != FighterStorySpellDeclare) {
                         ++control_step;
                         if ((control_step % 3) == 0) {
-                            const float phase = static_cast<float>(
-                                static_cast<unsigned int>(selector_random_roll(360)));
-                            const float radius = static_cast<float>(
-                                static_cast<float>(static_cast<unsigned int>(selector_random_roll(200))) + 100.0);
+                            const float phase = static_cast<unsigned int>(selector_random_roll(360));
+                            const float radius = static_cast<float>(static_cast<unsigned int>(selector_random_roll(200))) + 100.0;
                             float params[3];
-                            params[0] = static_cast<float>(
-                                static_cast<unsigned int>(selector_random_roll(360)));
-                            params[1] = static_cast<float>(
-                                static_cast<float>(static_cast<unsigned int>(selector_random_roll(8))) + 5.0);
+                            params[0] = static_cast<unsigned int>(selector_random_roll(360));
+                            params[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(8))) + 5.0;
                             params[2] = 4.0f;
                             spawn_owned_object_via_manager(
                                 UdongeStoryObjectBluffBarrage,
-                                static_cast<float>(
-                                    lookup_orientation_cosine_quantized_abs(phase) * radius +
-                                    attack_state.opponent->position_x),
-                                static_cast<float>(
-                                    lookup_orientation_sine_quantized_abs(phase) * radius +
-                                    attack_state.opponent->position_y + 100.0f),
-                                static_cast<unsigned char>(facing), 1,
+                                lookup_orientation_cosine_quantized_abs(phase) * radius +
+                                    attack_state.opponent->position_x,
+                                lookup_orientation_sine_quantized_abs(phase) * radius +
+                                    attack_state.opponent->position_y + 100.0f,
+                                facing, 1,
                                 params, 3);
                             dispatch_character_wave_handle(2);
                         }
@@ -120,12 +112,10 @@ void Udonge::update_control_mode()
 
                     if (control_phase == 1) {
                         if (current_action == FighterStoryIdle || current_action == FighterStand) {
-                            if (static_cast<unsigned int>(selector_random_roll(100)) < 50u) {
+                            if (selector_random_roll(100) < 50u) {
                                 face_opponent_and_flip_horizontal_velocity();
-                                policy_x = static_cast<float>(
-                                    static_cast<float>(static_cast<unsigned int>(selector_random_roll(5))) + 5.0);
-                                policy_y = static_cast<float>(
-                                    static_cast<float>(static_cast<unsigned int>(selector_random_roll(4))) + 12.0);
+                                policy_x = static_cast<float>(static_cast<unsigned int>(selector_random_roll(5))) + 5.0;
+                                policy_y = static_cast<float>(static_cast<unsigned int>(selector_random_roll(4))) + 12.0;
                                 policy_scale = 0.30000001192092896f;
                                 set_action(FighterStoryJump);
                                 control_phase = 3;
@@ -135,34 +125,34 @@ void Udonge::update_control_mode()
                                 if (position_x < 180.0f) {
                                     set_action(FighterStoryWalkForward);
                                     motion_x = 6.0f;
-                                    control_delay = static_cast<short>(selector_random_roll(30) + 60);
+                                    control_delay = selector_random_roll(30) + 60;
                                     return;
                                 }
-                                if (static_cast<unsigned int>(selector_random_roll(100)) > 50u) {
+                                if (selector_random_roll(100) > 50u) {
                                     set_action(FighterStoryWalkForward);
                                     motion_x = 5.0f;
-                                    control_delay = static_cast<short>(selector_random_roll(30) + 60);
+                                    control_delay = selector_random_roll(30) + 60;
                                     return;
                                 }
                                 set_action(FighterStoryWalkBackward);
                                 motion_y = -5.0f;
-                                control_delay = static_cast<short>(selector_random_roll(30) + 60);
+                                control_delay = selector_random_roll(30) + 60;
                                 return;
                             }
                             if (position_x > 1100.0f) {
                                 set_action(FighterStoryWalkForward);
                                 motion_x = 5.0f;
-                                control_delay = static_cast<short>(selector_random_roll(30) + 60);
+                                control_delay = selector_random_roll(30) + 60;
                                 return;
                             }
-                            if (static_cast<unsigned int>(selector_random_roll(100)) <= 50u) {
+                            if (selector_random_roll(100) <= 50u) {
                                 set_action(FighterStoryWalkBackward);
                                 motion_y = -6.0f;
                             } else {
                                 set_action(FighterStoryWalkForward);
                                 motion_x = 6.0f;
                             }
-                            control_delay = static_cast<short>(selector_random_roll(30) + 60);
+                            control_delay = selector_random_roll(30) + 60;
                             return;
                         }
                         if ((current_action == FighterStoryWalkForward || current_action == FighterStoryWalkBackward) &&
@@ -180,7 +170,7 @@ void Udonge::update_control_mode()
                         }
                         if (current_action == FighterStoryIdle || current_action == FighterStand) {
                             face_opponent_and_flip_horizontal_velocity();
-                            if (static_cast<unsigned int>(selector_random_roll(100)) <= 60u)
+                            if (selector_random_roll(100) <= 60u)
                                 set_action(UdongeBluffBarragePatternA);
                             else
                                 set_action(UdongeBluffBarragePatternB);
@@ -216,10 +206,8 @@ void Udonge::update_control_mode()
                         control_delay <= 0 &&
                         (current_action == FighterStoryIdle || current_action == FighterStand)) {
                         face_opponent_and_flip_horizontal_velocity();
-                        policy_x = static_cast<float>(
-                            static_cast<float>(static_cast<unsigned int>(selector_random_roll(5))) + 10.0);
-                        policy_y = static_cast<float>(
-                            static_cast<float>(static_cast<unsigned int>(selector_random_roll(4))) + 8.0);
+                        policy_x = static_cast<float>(static_cast<unsigned int>(selector_random_roll(5))) + 10.0;
+                        policy_y = static_cast<float>(static_cast<unsigned int>(selector_random_roll(4))) + 8.0;
                         policy_scale = 0.5f;
                         set_action(FighterStoryJump + 1);
                         control_phase = 1;
@@ -228,7 +216,7 @@ void Udonge::update_control_mode()
             }
         } else {
                 record_id -= 248;
-                if (static_cast<unsigned int>(record_id) <= 7u) {
+                if (record_id <= 7u) {
                     if (current_action == FighterStoryIdle)
                         set_action(FighterStand);
                     update_cpu_action_policy();

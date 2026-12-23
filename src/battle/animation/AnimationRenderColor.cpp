@@ -15,24 +15,24 @@ void AnimationObject::render_color_mode()
         return;
     case ColorModeTintWithAlpha:
         sprite.render_alpha_rgb(
-            static_cast<float>(static_cast<double>(tint_alpha) / 255.0),
-            static_cast<float>(static_cast<double>(tint_red) / 255.0),
-            static_cast<float>(static_cast<double>(tint_green) / 255.0),
-            static_cast<float>(static_cast<double>(tint_blue) / 255.0));
+            tint_alpha / 255.0,
+            tint_red / 255.0,
+            tint_green / 255.0,
+            tint_blue / 255.0);
         return;
     case ColorModeTint:
         sprite.render_rgb(
-            static_cast<float>(static_cast<double>(tint_red) / 255.0),
-            static_cast<float>(static_cast<double>(tint_green) / 255.0),
-            static_cast<float>(static_cast<double>(tint_blue) / 255.0));
+            tint_red / 255.0,
+            tint_green / 255.0,
+            tint_blue / 255.0);
         return;
     case ColorModeGrayscaleTintWithAlpha:
         sprite.render_luma_alpha(
             0.299f, 0.587f, 0.114f,
-            static_cast<float>(static_cast<double>(tint_alpha) / 255.0),
-            static_cast<float>(static_cast<double>(tint_red) / 255.0),
-            static_cast<float>(static_cast<double>(tint_green) / 255.0),
-            static_cast<float>(static_cast<double>(tint_blue) / 255.0));
+            tint_alpha / 255.0,
+            tint_red / 255.0,
+            tint_green / 255.0,
+            tint_blue / 255.0);
         return;
     default:
         return;

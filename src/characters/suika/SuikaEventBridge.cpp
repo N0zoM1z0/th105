@@ -21,14 +21,14 @@ unsigned char Suika::handle_character_event(int event_code)
         camera_y_0 = 640;
         count_1 = 0;
         g_battle_camera.force_center_x(1, 640.0f);
-        force_camera_center_y(1, static_cast<float>(camera_y_0));
+        force_camera_center_y(1, camera_y_0);
         g_battle_camera.force_scale(1, 1.0f);
         g_battle_camera.snap_to_target();
         return false;
 
     case StoryCommandOpeningCameraDescend:
         g_battle_camera.force_center_x(1, 640.0f);
-        force_camera_center_y(1, static_cast<float>(camera_y_0));
+        force_camera_center_y(1, camera_y_0);
         g_battle_camera.force_scale(1, 1.0f);
         camera_y_0 -= 5;
         if (camera_y_0 <= 0) {
@@ -127,8 +127,8 @@ unsigned char Suika::handle_character_event(int event_code)
         Character *const other = attack_state.opponent;
         position_y = 960.0f;
         anchor_x_1 = other->position_x +
-            250 * static_cast<signed char>(other->facing);
-        facing = static_cast<signed char>(-other->facing);
+            250 * other->facing;
+        facing = -other->facing;
         set_action(FighterStoryEntranceLeap);
         flag_2 = 0;
         return false;

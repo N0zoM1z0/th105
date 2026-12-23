@@ -26,21 +26,21 @@ void InputStateTableStorage::update_input_state_table()
         modifier_down = 0;
     else
         modifier_down = 1;
-    shift_down = static_cast<unsigned char>(modifier_down);
+    shift_down = modifier_down;
 
     if (!(raw_keyboard_state[ScanLeftAlt] & KeyboardDownBit) &&
         !(raw_keyboard_state[ScanRightAlt] & KeyboardDownBit))
         modifier_down = 0;
     else
         modifier_down = 1;
-    alt_down = static_cast<unsigned char>(modifier_down);
+    alt_down = modifier_down;
 
     if (!(raw_keyboard_state[ScanLeftControl] & KeyboardDownBit) &&
         !(raw_keyboard_state[ScanRightControl] & KeyboardDownBit))
         modifier_down = 0;
     else
         modifier_down = 1;
-    control_down = static_cast<unsigned char>(modifier_down);
+    control_down = modifier_down;
 }
 
 void InputStateTableStorage::add_tracked_key(unsigned char key)

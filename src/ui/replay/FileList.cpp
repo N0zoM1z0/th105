@@ -66,8 +66,8 @@ void CFileList::trim_item_text(std::string *value)
         unsigned int position = 0;
         while (position < value->size()) {
             position += g_module_path_text.extra_bytes(
-                static_cast<unsigned char>((*value)[position])) + 1;
-            if (position >= static_cast<unsigned int>(label_byte_limit))
+                (*value)[position]) + 1;
+            if (position >= label_byte_limit)
                 value->erase(position, value->size() - position);
         }
     }
@@ -80,7 +80,7 @@ unsigned int CFileList::format_item(
 {
     std::string value = *current;
     trim_item_text(&value);
-    output->append(value, 0, static_cast<unsigned int>(-1));
+    output->append(value, 0, -1);
     return value.size();
 }
 

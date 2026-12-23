@@ -13,7 +13,7 @@ bool ScenarioResultResource::update()
     switch (phase) {
     case FadeIn:
         if (phase_frame <= 30) {
-            presentation_alpha = static_cast<unsigned char>(phase_frame * 255 / 30);
+            presentation_alpha = phase_frame * 255 / 30;
             if (phase_frame == 30)
                 phase = RevealRanks;
         }
@@ -33,7 +33,7 @@ bool ScenarioResultResource::update()
         break;
     case FadeOut:
         if (phase_frame <= 60)
-            presentation_alpha = static_cast<unsigned char>((60 - phase_frame) * 255 / 60);
+            presentation_alpha = (60 - phase_frame) * 255 / 60;
         for (int i = 0; i < RankCount; ++i) {
             int wave_input = (phase_frame - 10 * i - 10) * 3;
             if (wave_input >= 1 && wave_input <= 89) {

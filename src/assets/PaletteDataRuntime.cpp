@@ -57,9 +57,9 @@ bool PaletteData::load_bmp_palette(
     if (output_format == BitmapArgb1555) {
         owned_entries = new unsigned short[PaletteEntryCount];
         for (int index = 0; index < PaletteEntryCount; ++index) {
-            static_cast<unsigned short *>(owned_entries)[index] = static_cast<unsigned short>((source[index].red & ~7) << 7);
-            static_cast<unsigned short *>(owned_entries)[index] |= static_cast<unsigned short>((source[index].green & ~7) << 2);
-            static_cast<unsigned short *>(owned_entries)[index] |= static_cast<unsigned short>(source[index].blue >> 3);
+            static_cast<unsigned short *>(owned_entries)[index] = (source[index].red & ~7) << 7;
+            static_cast<unsigned short *>(owned_entries)[index] |= ((source[index].green & ~7) << 2);
+            static_cast<unsigned short *>(owned_entries)[index] |= (source[index].blue >> 3);
             static_cast<unsigned short *>(owned_entries)[index] |= 0x8000;
         }
         static_cast<unsigned short *>(owned_entries)[0] &= 0x7FFF;
@@ -68,8 +68,8 @@ bool PaletteData::load_bmp_palette(
         owned_entries = new unsigned int[PaletteEntryCount];
         for (int index = 0; index < PaletteEntryCount; ++index) {
             static_cast<unsigned int *>(owned_entries)[index] = source[index].red;
-            static_cast<unsigned int *>(owned_entries)[index] |= static_cast<unsigned int>(source[index].green) << 8;
-            static_cast<unsigned int *>(owned_entries)[index] |= static_cast<unsigned int>(source[index].blue) << 16;
+            static_cast<unsigned int *>(owned_entries)[index] |= source[index].green << 8;
+            static_cast<unsigned int *>(owned_entries)[index] |= source[index].blue << 16;
             static_cast<unsigned int *>(owned_entries)[index] |= 0xFF000000u;
         }
         static_cast<unsigned char *>(owned_entries)[3] = 0;

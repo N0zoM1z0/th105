@@ -17,11 +17,11 @@ int __cdecl selector_random_roll(int limit);
 
 #define RANDOM_BELOW(n) static_cast<unsigned>(selector_random_roll(n))
 #define PREPARE()                                                                                  \
-    if (static_cast<int>(attack_state.collision_result) == 0)                                      \
+    if (attack_state.collision_result == 0)                                      \
         cpu_combo_roll = 0;                                                                        \
-    else if (static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact && \
+    else if (attack_state.collision_result != th105::CollisionReversalContact && \
              cpu_combo_roll == 0)                                                                  \
-    cpu_combo_roll = static_cast<short>(selector_random_roll(100))
+    cpu_combo_roll = selector_random_roll(100)
 #define RANGE(a,b) (cpu_combo_roll>=(a) && cpu_combo_roll<=(b))
 #define PRESS_AND_BREAK(button,x,y) { (button)=2; input_horizontal=(x); input_vertical=(y); break; }
 #define AIM(limit)                                       \
@@ -39,10 +39,10 @@ using namespace th105;
 void Komachi::update_cpu_action_policy()
 {
     primary_command_flags=0; secondary_command_flags=0;
-    float const distance_x=static_cast<float>(abs(static_cast<int>(attack_state.opponent->position_x-position_x)));
-    int const dy=static_cast<int>(attack_state.opponent->position_y-position_y);
+    float const distance_x=abs(attack_state.opponent->position_x-position_x);
+    int const dy=attack_state.opponent->position_y-position_y;
     --control_delay;
-    float const distance_y=static_cast<float>(abs(dy));
+    float const distance_y=abs(dy);
     input_a=0; input_b=0; input_c=0;
     input_d=0; input_ab=0; input_bc=0;
     if (current_action > FighterLastBeforeHitReaction && current_action < FighterStandingGuardFirst) {
@@ -50,12 +50,12 @@ void Komachi::update_cpu_action_policy()
         if (mt19937_next_u32()%100<=10) { input_a=1; input_horizontal=selector_random_roll(3)-1; }
     }
     if (current_action<=FighterGuardOrRecoveryEnd - 1) { control_step=0; cpu_combo_roll=0; }
-    control_count=static_cast<short>(selector_random_roll(1000));
+    control_count=selector_random_roll(1000);
     if (attack_state.opponent->attack_state.health<=0) return;
 
     switch (current_action) {
     case FighterGroundDashForward:
-        if (cpu_combo_roll==0) { cpu_combo_roll=100; if (distance_x>=700.0f) cpu_combo_roll=static_cast<short>(selector_random_roll(100)+1); }
+        if (cpu_combo_roll==0) { cpu_combo_roll=100; if (distance_x>=700.0f) cpu_combo_roll=selector_random_roll(100)+1; }
         if (((position_x > attack_state.opponent->position_x && facing == -1) ||
              (position_x < attack_state.opponent->position_x && facing == 1)) &&
             cpu_combo_roll >= 50) {
@@ -83,7 +83,7 @@ void Komachi::update_cpu_action_policy()
         if (RANGE(60,65) && spirit>=200 && attack_state.opponent->position_y==0.0f) PRESS_AND_BREAK(input_b,0,1)
         if (RANGE(65,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(75, 85) && spirit >= 400 &&
-            static_cast<int>(attack_state.collision_result) != th105::CollisionHitConfirm) {
+            attack_state.collision_result != th105::CollisionHitConfirm) {
             secondary_command_flags = COMMAND_214_B;
             break;
         }
@@ -92,7 +92,7 @@ void Komachi::update_cpu_action_policy()
             case KomachiCardRiverFlow:
                 if (((position_x > 960.0 && facing == 1) ||
                      (position_x < 300.0f && facing == -1)) &&
-                    static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm) {
+                    attack_state.collision_result == th105::CollisionHitConfirm) {
                     input_bc = 2;
                     break;
                 }
@@ -102,13 +102,13 @@ void Komachi::update_cpu_action_policy()
                 input_bc=2; break;
             case KomachiCardGrudgeJibakurei:
                 if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
-                    static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm) {
+                    attack_state.collision_result == th105::CollisionHitConfirm) {
                     input_bc = 2;
                     break;
                 }
             case FighterSpellCardFirst + 12:
                 if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
-                    static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm)
+                    attack_state.collision_result == th105::CollisionHitConfirm)
                     input_bc = 2;
                 break;
             }
@@ -128,7 +128,7 @@ void Komachi::update_cpu_action_policy()
         if (RANGE(60,65) && spirit>=200 && attack_state.opponent->position_y==0.0f) PRESS_AND_BREAK(input_b,0,1)
         if (RANGE(65,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(75, 85) && spirit >= 400 &&
-            static_cast<int>(attack_state.collision_result) != th105::CollisionHitConfirm) {
+            attack_state.collision_result != th105::CollisionHitConfirm) {
             secondary_command_flags = COMMAND_214_B;
             break;
         }
@@ -137,7 +137,7 @@ void Komachi::update_cpu_action_policy()
             case KomachiCardRiverFlow: case KomachiCardShortLife: case KomachiCardWanderingFuyuurei: input_bc=2; break;
             case KomachiCardGrudgeJibakurei:
             case FighterSpellCardFirst + 12:
-                if (static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm)
+                if (attack_state.collision_result == th105::CollisionHitConfirm)
                     input_bc = 2;
                 break;
             }
@@ -165,19 +165,19 @@ void Komachi::update_cpu_action_policy()
         if (RANGE(30,40) && spirit>=300) PRESS_AND_BREAK(input_c,0,AIM(30))
         if (RANGE(40,45) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(45, 55) && spirit >= 400 &&
-            static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm) {
+            attack_state.collision_result == th105::CollisionHitConfirm) {
             secondary_command_flags = COMMAND_214_B;
             break;
         }
         if (RANGE(95,100) && hand_count>0) {
             switch (hand[0].record_id) {
             case KomachiCardMugenNoHazama:
-                if (static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm) {
+                if (attack_state.collision_result == th105::CollisionHitConfirm) {
                     input_bc = 2;
                     break;
                 }
             case FighterSpellCardFirst + 12:
-                if (static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm)
+                if (attack_state.collision_result == th105::CollisionHitConfirm)
                     input_bc = 2;
                 break;
             }
@@ -188,7 +188,7 @@ void Komachi::update_cpu_action_policy()
         if (RANGE(0,25) && spirit>=300) PRESS_AND_BREAK(input_b,0,AIM(20))
         if (RANGE(25,35) && spirit>=300) PRESS_AND_BREAK(input_c,0,1)
         if (RANGE(95, 100) && hand_count > 0 && hand[0].record_id == KomachiCardMugenNoHazama &&
-            static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm)
+            attack_state.collision_result == th105::CollisionHitConfirm)
             input_bc = 2;
         break;
     case FighterAttackAA:
@@ -207,7 +207,7 @@ void Komachi::update_cpu_action_policy()
         PREPARE();
         if (RANGE(50,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(75, 85) && spirit >= 400 &&
-            static_cast<int>(attack_state.collision_result) != th105::CollisionHitConfirm) {
+            attack_state.collision_result != th105::CollisionHitConfirm) {
             secondary_command_flags = COMMAND_214_B;
             break;
         }
@@ -216,7 +216,7 @@ void Komachi::update_cpu_action_policy()
             case KomachiCardRiverFlow:
                 if (((position_x > 960.0 && facing == 1) ||
                      (position_x < 300.0f && facing == -1)) &&
-                    static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm) {
+                    attack_state.collision_result == th105::CollisionHitConfirm) {
                     input_bc = 2;
                     break;
                 }
@@ -226,13 +226,13 @@ void Komachi::update_cpu_action_policy()
                 input_bc=2; break;
             case KomachiCardGrudgeJibakurei:
                 if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
-                    static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm) {
+                    attack_state.collision_result == th105::CollisionHitConfirm) {
                     input_bc = 2;
                     break;
                 }
             case FighterSpellCardFirst + 12:
                 if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
-                    static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm)
+                    attack_state.collision_result == th105::CollisionHitConfirm)
                     input_bc = 2;
                 break;
             }
@@ -273,7 +273,7 @@ void Komachi::update_cpu_action_policy()
         PREPARE();
         if (RANGE(50,75) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(75, 80) && spirit >= 400 &&
-            static_cast<int>(attack_state.collision_result) != th105::CollisionHitConfirm) {
+            attack_state.collision_result != th105::CollisionHitConfirm) {
             secondary_command_flags = COMMAND_214_B;
             break;
         }
@@ -289,7 +289,7 @@ void Komachi::update_cpu_action_policy()
                 input_bc=2; break;
             case FighterSpellCardFirst + 12:
                 if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
-                    static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm)
+                    attack_state.collision_result == th105::CollisionHitConfirm)
                     input_bc = 2;
                 break;
             }
@@ -299,7 +299,7 @@ void Komachi::update_cpu_action_policy()
         PREPARE();
         if (RANGE(40,45) && spirit>=400) { secondary_command_flags=COMMAND_236_B; break; }
         if (RANGE(45, 55) && spirit >= 400 &&
-            static_cast<int>(attack_state.collision_result) == th105::CollisionHitConfirm) {
+            attack_state.collision_result == th105::CollisionHitConfirm) {
             secondary_command_flags = COMMAND_214_B;
             break;
         }
@@ -315,7 +315,7 @@ void Komachi::update_cpu_action_policy()
 
     switch (cpu_input_plan) {
     case CPU_PLAN_UNSELECTED:
-        if (control_step==0) control_step=static_cast<short>(selector_random_roll(100));
+        if (control_step==0) control_step=selector_random_roll(100);
         if (((position_x > attack_state.opponent->position_x && facing == -1) ||
              (position_x < attack_state.opponent->position_x && facing == 1)) &&
             (attack_state.opponent->current_action <= FighterLastBeforeDownReaction ||
@@ -330,7 +330,7 @@ void Komachi::update_cpu_action_policy()
                     }
                     if (RANDOM_BELOW(1000) < 75 && distance_x < 350.0f && distance_x > 120.0) {
                         cpu_input_plan = CPU_PLAN_DASH_ATTACK_A;
-                        control_delay = static_cast<short>(selector_random_roll(20) + 10);
+                        control_delay = selector_random_roll(20) + 10;
                         break;
                     }
                     if (hand_count>0) {
@@ -372,7 +372,7 @@ void Komachi::update_cpu_action_policy()
                     }
                     if (RANDOM_BELOW(1000) < 75 && distance_x < 200.0 && distance_x > 120.0 && distance_y < 75.0f) {
                         cpu_input_plan = CPU_PLAN_DASH_ATTACK_A;
-                        control_delay = static_cast<short>(selector_random_roll(20) + 10);
+                        control_delay = selector_random_roll(20) + 10;
                         break;
                     }
                     if (control_count<=spirit) {
@@ -396,19 +396,18 @@ void Komachi::update_cpu_action_policy()
                     secondary_command_flags = COMMAND_236_B;
                     break;
                 }
-                if (distance_x<=static_cast<float>(((velocity_x>0.0f)+1)*120)) {
+                if (distance_x<=(((velocity_x>0.0f)+1)*120)) {
                     int const rising=(position_y<attack_state.opponent->position_y && velocity_y>0.0f);
-                    if (distance_y<static_cast<float>(rising*150+100) && RANDOM_BELOW(1000)<50) PRESS_AND_BREAK(input_a,0,0)
+                    if (distance_y<(rising*150+100) && RANDOM_BELOW(1000)<50) PRESS_AND_BREAK(input_a,0,0)
                 }
                 if (distance_x<=180.0f && position_y>attack_state.opponent->position_y && RANDOM_BELOW(1000)<75) PRESS_AND_BREAK(input_a,0,1)
                 if (control_count<=spirit) {
-                    if (distance_x>static_cast<float>((distance_y<200.0)*180+120) && RANDOM_BELOW(1000)<50) {
+                    if (distance_x>((distance_y<200.0)*180+120) && RANDOM_BELOW(1000)<50) {
                         input_b=2;
-                        int const aim = static_cast<int>(
-                            atan2_degrees(attack_state.opponent->position_y - position_y,
-                                          static_cast<float>(facing) *
-                                              (attack_state.opponent->position_x - position_x)));
-                        input_horizontal=0; input_vertical=-static_cast<int>(static_cast<short>(aim))>=30;
+                        int const aim = atan2_degrees(attack_state.opponent->position_y - position_y,
+                                          facing *
+                                              (attack_state.opponent->position_x - position_x));
+                        input_horizontal=0; input_vertical=-(static_cast<short>(aim))>=30;
                     }
                     if (distance_x>250.0 && distance_y<200.0 && RANDOM_BELOW(1000)<20) { input_c=2; input_vertical=0; input_horizontal=0; }
                     if (distance_x < 300.0f && distance_y > 200.0 && position_y > attack_state.opponent->position_y &&
@@ -423,9 +422,9 @@ void Komachi::update_cpu_action_policy()
                     TRY(distance_x<150.0f,2,211)
                     TRY(distance_x>150.0f && distance_y<200.0,5,212)
                 }
-                if (distance_x<=static_cast<float>(((velocity_x>0.0f)+1)*120)) {
+                if (distance_x<=(((velocity_x>0.0f)+1)*120)) {
                     int const rising=(position_y<attack_state.opponent->position_y && velocity_y>0.0f);
-                    if (distance_y<static_cast<float>(rising*150+100) && RANDOM_BELOW(1000)<50) PRESS_AND_BREAK(input_a,0,0)
+                    if (distance_y<(rising*150+100) && RANDOM_BELOW(1000)<50) PRESS_AND_BREAK(input_a,0,0)
                 }
                 if (distance_x<=180.0f && position_y>attack_state.opponent->position_y && distance_y>60.0 && RANDOM_BELOW(1000)<75) PRESS_AND_BREAK(input_a,0,1)
                 if (distance_x <= 280.0f && distance_x >= 90.0f && distance_y < 100.0 &&
@@ -435,13 +434,12 @@ void Komachi::update_cpu_action_policy()
                     input_vertical = 0;
                     break;
                 }
-                if (distance_x>static_cast<float>((distance_y<200.0)*180+120) && RANDOM_BELOW(1000)<50) {
+                if (distance_x>((distance_y<200.0)*180+120) && RANDOM_BELOW(1000)<50) {
                     input_b=2;
-                    int const aim = static_cast<int>(
-                        atan2_degrees(attack_state.opponent->position_y - position_y,
-                                      static_cast<float>(facing) *
-                                          (attack_state.opponent->position_x - position_x)));
-                    input_horizontal=0; input_vertical=-static_cast<int>(static_cast<short>(aim))>=30;
+                    int const aim = atan2_degrees(attack_state.opponent->position_y - position_y,
+                                      facing *
+                                          (attack_state.opponent->position_x - position_x));
+                    input_horizontal=0; input_vertical=-(static_cast<short>(aim))>=30;
                 }
                 if (distance_x>250.0 && distance_y<200.0 && RANDOM_BELOW(1000)<20) { input_c=2; input_vertical=0; input_horizontal=0; }
                 if (distance_x>150.0f && distance_x<500.0 && distance_y<100.0 && RANDOM_BELOW(1000)<20) { input_c=2; input_vertical=0; input_horizontal=facing; }
@@ -458,21 +456,21 @@ void Komachi::update_cpu_action_policy()
         break;
     }
 
-#define CHOOSE(id) { cpu_input_plan=static_cast<short>(id); return; }
+#define CHOOSE(id) { cpu_input_plan=id; return; }
 #define DURATION(id, bound, add)                                                 \
     {                                                                            \
-        cpu_input_plan = static_cast<short>(id);                                 \
-        control_delay = static_cast<short>(selector_random_roll(bound) + (add)); \
+        cpu_input_plan = id;                                 \
+        control_delay = selector_random_roll(bound) + (add); \
         return;                                                                  \
     }
-#define WAIT(bound) { control_delay=static_cast<short>(selector_random_roll(bound)); return; }
+#define WAIT(bound) { control_delay=selector_random_roll(bound); return; }
 #define WALL ((facing==1 && position_x<240.0) || (facing==-1 && position_x>1040.0f))
 #define INTERIOR ((facing==1 && position_x>=240.0) || (facing==-1 && position_x<=1040.0f))
     switch (cpu_input_plan) {
     case CPU_PLAN_UNSELECTED: {
         if (control_delay>0) return;
         int const roll=selector_random_roll(100);
-        control_phase=static_cast<short>(roll);
+        control_phase=roll;
 #define PHASE_IN(a,b) (control_phase>=(a) && control_phase<=(b))
         if (position_y==0.0f) {
             if (attack_state.opponent->position_y==0.0f) {
@@ -581,7 +579,7 @@ void Komachi::update_cpu_action_policy()
             if (PHASE_IN(60,64)) DURATION((facing==-1)+CPU_PLAN_WALK_RIGHT,30,10)
             if (PHASE_IN(65,79)) DURATION((facing==-1)+CPU_PLAN_DASH_FORWARD,30,20)
             if (PHASE_IN(80,89)) DURATION((facing==1)+CPU_PLAN_WALK_RIGHT,40,10)
-            if (PHASE_IN(90,99)) cpu_input_plan=static_cast<short>((facing==1)+CPU_PLAN_DASH_FORWARD);
+            if (PHASE_IN(90,99)) cpu_input_plan=(facing==1)+CPU_PLAN_DASH_FORWARD;
             WAIT(10)
         }
         if (attack_state.opponent->position_y==0.0f) {
@@ -662,13 +660,13 @@ void Komachi::update_cpu_action_policy()
         input_horizontal=1;
         if (control_delay>0) break;
         cpu_input_plan=CPU_PLAN_UNSELECTED;
-        if (RANDOM_BELOW(100)<=10) control_delay=static_cast<short>(selector_random_roll(60));
+        if (RANDOM_BELOW(100)<=10) control_delay=selector_random_roll(60);
         break;
     case CPU_PLAN_WALK_LEFT:
         input_horizontal=-1;
         if (control_delay>0) break;
         cpu_input_plan=CPU_PLAN_UNSELECTED;
-        if (RANDOM_BELOW(100)<=10) control_delay=static_cast<short>(selector_random_roll(60));
+        if (RANDOM_BELOW(100)<=10) control_delay=selector_random_roll(60);
         break;
     case CPU_PLAN_JUMP_FORWARD:
         input_horizontal = facing;
@@ -676,7 +674,7 @@ void Komachi::update_cpu_action_policy()
         if (position_y > 0.0f) {
             cpu_input_plan = CPU_PLAN_UNSELECTED;
             if (RANDOM_BELOW(100) <= 100)
-                control_delay = static_cast<short>(selector_random_roll(60));
+                control_delay = selector_random_roll(60);
         }
         break;
     case CPU_PLAN_JUMP_NEUTRAL:
@@ -685,7 +683,7 @@ void Komachi::update_cpu_action_policy()
         if (position_y > 0.0f) {
             cpu_input_plan = CPU_PLAN_UNSELECTED;
             if (RANDOM_BELOW(100) <= 100)
-                control_delay = static_cast<short>(selector_random_roll(60));
+                control_delay = selector_random_roll(60);
         }
         break;
     case CPU_PLAN_JUMP_RIGHT:
@@ -694,7 +692,7 @@ void Komachi::update_cpu_action_policy()
         if (position_y > 0.0f) {
             cpu_input_plan = CPU_PLAN_UNSELECTED;
             if (RANDOM_BELOW(100) <= 100)
-                control_delay = static_cast<short>(selector_random_roll(60));
+                control_delay = selector_random_roll(60);
         }
         break;
     case CPU_PLAN_HIGH_JUMP_FORWARD:
@@ -702,7 +700,7 @@ void Komachi::update_cpu_action_policy()
         if (position_y > 0.0f) {
             cpu_input_plan = CPU_PLAN_UNSELECTED;
             if (RANDOM_BELOW(100) <= 100)
-                control_delay = static_cast<short>(selector_random_roll(60));
+                control_delay = selector_random_roll(60);
         }
         break;
     case CPU_PLAN_HIGH_JUMP_NEUTRAL:
@@ -710,7 +708,7 @@ void Komachi::update_cpu_action_policy()
         if (position_y > 0.0f) {
             cpu_input_plan = CPU_PLAN_UNSELECTED;
             if (RANDOM_BELOW(100) <= 100)
-                control_delay = static_cast<short>(selector_random_roll(60));
+                control_delay = selector_random_roll(60);
         }
         break;
     case CPU_PLAN_HIGH_JUMP_BACK:
@@ -718,7 +716,7 @@ void Komachi::update_cpu_action_policy()
         if (position_y > 0.0f) {
             cpu_input_plan = CPU_PLAN_UNSELECTED;
             if (RANDOM_BELOW(100) <= 100)
-                control_delay = static_cast<short>(selector_random_roll(60));
+                control_delay = selector_random_roll(60);
         }
         break;
     case CPU_PLAN_DASH_FORWARD:
@@ -727,7 +725,7 @@ void Komachi::update_cpu_action_policy()
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RANDOM_BELOW(100) <= 100)
-                    control_delay = static_cast<short>(selector_random_roll(60));
+                    control_delay = selector_random_roll(60);
             }
         }
         else cpu_input_plan=CPU_PLAN_UNSELECTED;
@@ -740,7 +738,7 @@ void Komachi::update_cpu_action_policy()
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RANDOM_BELOW(100) <= 100)
-                    control_delay = static_cast<short>(selector_random_roll(60));
+                    control_delay = selector_random_roll(60);
             }
         }
         else cpu_input_plan=CPU_PLAN_UNSELECTED;
@@ -753,7 +751,7 @@ void Komachi::update_cpu_action_policy()
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RANDOM_BELOW(100) <= 100)
-                    control_delay = static_cast<short>(selector_random_roll(60));
+                    control_delay = selector_random_roll(60);
             }
         } else
             cpu_input_plan = CPU_PLAN_UNSELECTED;
@@ -766,7 +764,7 @@ void Komachi::update_cpu_action_policy()
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RANDOM_BELOW(100) <= 100)
-                    control_delay = static_cast<short>(selector_random_roll(60));
+                    control_delay = selector_random_roll(60);
             }
         } else
             cpu_input_plan = CPU_PLAN_UNSELECTED;
@@ -779,7 +777,7 @@ void Komachi::update_cpu_action_policy()
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RANDOM_BELOW(100) <= 100)
-                    control_delay = static_cast<short>(selector_random_roll(60));
+                    control_delay = selector_random_roll(60);
             }
         } else
             cpu_input_plan = CPU_PLAN_UNSELECTED;
@@ -792,7 +790,7 @@ void Komachi::update_cpu_action_policy()
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RANDOM_BELOW(100) <= 100)
-                    control_delay = static_cast<short>(selector_random_roll(60));
+                    control_delay = selector_random_roll(60);
             }
         } else
             cpu_input_plan = CPU_PLAN_UNSELECTED;
@@ -805,7 +803,7 @@ void Komachi::update_cpu_action_policy()
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RANDOM_BELOW(100) <= 100)
-                    control_delay = static_cast<short>(selector_random_roll(60));
+                    control_delay = selector_random_roll(60);
             }
         } else
             cpu_input_plan = CPU_PLAN_UNSELECTED;
@@ -818,7 +816,7 @@ void Komachi::update_cpu_action_policy()
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RANDOM_BELOW(100) <= 100)
-                    control_delay = static_cast<short>(selector_random_roll(60));
+                    control_delay = selector_random_roll(60);
             }
         } else
             cpu_input_plan = CPU_PLAN_UNSELECTED;
@@ -831,7 +829,7 @@ void Komachi::update_cpu_action_policy()
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RANDOM_BELOW(100) <= 100)
-                    control_delay = static_cast<short>(selector_random_roll(60));
+                    control_delay = selector_random_roll(60);
             }
         } else
             cpu_input_plan = CPU_PLAN_UNSELECTED;
@@ -844,7 +842,7 @@ void Komachi::update_cpu_action_policy()
             if (control_delay <= 0) {
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 if (RANDOM_BELOW(100) <= 100)
-                    control_delay = static_cast<short>(selector_random_roll(60));
+                    control_delay = selector_random_roll(60);
             }
         } else
             cpu_input_plan = CPU_PLAN_UNSELECTED;
@@ -858,7 +856,7 @@ void Komachi::update_cpu_action_policy()
         if (control_delay <= 0) {
             cpu_input_plan = CPU_PLAN_UNSELECTED;
             if (RANDOM_BELOW(100) <= 100)
-                control_delay = static_cast<short>(selector_random_roll(60));
+                control_delay = selector_random_roll(60);
             break;
         }
         if (current_action==FighterGroundDashForward && distance_x<220.0) input_a=2;

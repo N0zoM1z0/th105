@@ -25,7 +25,7 @@ void CBattleManager::prepare_battle_setup(MatchSetup *setup)
         get_player2_input()->load_setup_slot(0, setup);
     } else if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
         get_player2_input()->reset_slots(
-            1, static_cast<int>(get_game_mode()));
+            1, get_game_mode());
         get_player2_input()->save_setup_slot(0, setup);
     }
 
@@ -40,7 +40,7 @@ void CBattleManager::prepare_battle_setup(MatchSetup *setup)
     g_fighter_phase_context->initialize_slot(1, &setup->sides[1], false);
     initialize_fighter_pair();
     round_intro_index = 0;
-    g_card_reward_rolls = static_cast<unsigned char>(selector_random_roll(4) + 3);
+    g_card_reward_rolls = selector_random_roll(4) + 3;
 }
 
 } // namespace th105

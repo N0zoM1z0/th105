@@ -30,7 +30,7 @@ int CLoadingWatch::update()
 
         if (session->export_setup(get_match_setup())) {
             get_player2_input()->reset_slots(
-                1, static_cast<signed char>(get_game_mode()));
+                1, get_game_mode());
             get_player2_input()->configure_watch_player(0, get_match_setup());
             start_async_engine_scene_load(SceneLoadMatch);
             load_started = 1;

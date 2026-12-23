@@ -84,7 +84,7 @@ void Reimu::update_control_mode()
         if (control_phase==1 && READY) { control_phase=2; set_action(ReimuShinreiHoujuPattern); return; }
         if (control_phase==2 && attack_state.opponent->attack_state.health>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
-            policy_x=((attack_state.opponent->position_x-position_x)/56.0)*static_cast<float>(facing);
+            policy_x=((attack_state.opponent->position_x-position_x)/56.0)*facing;
             policy_y=14.0f; policy_scale=0.5f; set_action(FighterStoryJump); control_phase=1;
         }
         return;

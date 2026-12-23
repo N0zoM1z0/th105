@@ -93,12 +93,11 @@ void ScenarioResultResource::update_rank_icon(int index, int reveal_frame)
 
     if (rank_levels[index] != 0) {
         rank_icon_argb[index] = 0xffffffffu;
-        rank_icon_scale[index] = static_cast<float>(
-            static_cast<double>(15 - reveal_frame) / 7.5 + 1.0);
+        rank_icon_scale[index] = (15 - reveal_frame) / 7.5 + 1.0;
     } else {
         rank_icon_scale[index] = 1.0f;
         rank_icon_argb[index] =
-            (static_cast<unsigned>(255 * reveal_frame / 15) << 24) | 0x00ffffffu;
+            ((255 * reveal_frame / 15) << 24) | 0x00ffffffu;
     }
 }
 
@@ -109,7 +108,7 @@ void ScenarioResultResource::render()
     if (presentation_alpha != 0)
         draw_profile_overlay(presentation_alpha);
     panels[0]->set_color(
-        (static_cast<unsigned>(presentation_alpha) << 24) | 0x00ffffffu);
+        (presentation_alpha << 24) | 0x00ffffffu);
     result_design.render();
 
     CTile *tile = &rank_icon;

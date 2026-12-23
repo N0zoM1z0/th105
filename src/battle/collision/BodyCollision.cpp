@@ -89,13 +89,13 @@ void CBattleManagerBase::resolve_fighter_body_collision()
     if (first_scratch.boundary == -1 && g_right_wall_fighter_slot == 0) {
         fighters[1]->position_x -= second_box.right - first_box.left - 1.0;
         if (!(first_coupled_motion *
-                    static_cast<signed char>(fighters[0]->facing) +
+                    fighters[0]->facing +
                 second_coupled_motion *
-                    static_cast<signed char>(fighters[1]->facing) >=
+                    fighters[1]->facing >=
             0.0f)) {
             return;
         }
-        if (!(static_cast<signed char>(fighters[1]->facing) *
+        if (!(fighters[1]->facing *
                 second_coupled_motion >= 0.0f)) {
             return;
         }
@@ -107,13 +107,13 @@ void CBattleManagerBase::resolve_fighter_body_collision()
     if (second_boundary == -1 && g_right_wall_fighter_slot == 1) {
         fighters[0]->position_x -= first_box.right - second_box.left - 1.0;
         if (!(second_coupled_motion *
-                    static_cast<signed char>(fighters[1]->facing) +
+                    fighters[1]->facing +
                 first_coupled_motion *
-                    static_cast<signed char>(fighters[0]->facing) >=
+                    fighters[0]->facing >=
             0.0f)) {
             return;
         }
-        if (!(static_cast<signed char>(fighters[0]->facing) *
+        if (!(fighters[0]->facing *
                 first_coupled_motion >= 0.0f)) {
             return;
         }
@@ -125,13 +125,13 @@ void CBattleManagerBase::resolve_fighter_body_collision()
     if (second_boundary == 1 && g_left_wall_fighter_slot == 1) {
         fighters[0]->position_x += second_box.right - first_box.left - 1.0;
         if (!(second_coupled_motion *
-                    static_cast<signed char>(fighters[1]->facing) +
+                    fighters[1]->facing +
                 first_coupled_motion *
-                    static_cast<signed char>(fighters[0]->facing) <=
+                    fighters[0]->facing <=
             0.0f)) {
             return;
         }
-        if (!(static_cast<signed char>(fighters[0]->facing) *
+        if (!(fighters[0]->facing *
                 first_coupled_motion <= 0.0f)) {
             return;
         }
@@ -143,13 +143,13 @@ void CBattleManagerBase::resolve_fighter_body_collision()
     if (first_scratch.boundary == 1 && g_left_wall_fighter_slot == 0) {
         fighters[1]->position_x += first_box.right - second_box.left - 1.0;
         if (!(first_coupled_motion *
-                    static_cast<signed char>(fighters[0]->facing) +
+                    fighters[0]->facing +
                 second_coupled_motion *
-                    static_cast<signed char>(fighters[1]->facing) <=
+                    fighters[1]->facing <=
             0.0f)) {
             return;
         }
-        if (!(static_cast<signed char>(fighters[1]->facing) *
+        if (!(fighters[1]->facing *
                 second_coupled_motion <= 0.0f)) {
             return;
         }
@@ -182,21 +182,21 @@ void CBattleManagerBase::resolve_fighter_body_collision()
         }
 
         if (!(second_motion *
-                  static_cast<signed char>(fighters[1]->facing) <=
+                  fighters[1]->facing <=
               first_motion *
-                  static_cast<signed char>(fighters[0]->facing))) {
+                  fighters[0]->facing)) {
             return;
         }
         average_motion =
             (second_coupled_motion *
-                 static_cast<signed char>(fighters[1]->facing) +
+                 fighters[1]->facing +
              first_coupled_motion *
-                 static_cast<signed char>(fighters[0]->facing)) * 0.5;
+                 fighters[0]->facing) * 0.5;
         // Round each directional velocity before subtracting its old motion.
         second_coupled_motion =
-            average_motion * static_cast<signed char>(fighters[1]->facing);
+            average_motion * fighters[1]->facing;
         first_coupled_motion =
-            static_cast<signed char>(fighters[0]->facing) * average_motion;
+            fighters[0]->facing * average_motion;
         first_motion = first_coupled_motion - first_motion;
         second_motion = second_coupled_motion - second_motion;
         fighters[0]->body_overlap_x = first_motion;
@@ -219,19 +219,19 @@ void CBattleManagerBase::resolve_fighter_body_collision()
         fighters[1]->position_x -= half_separation;
     }
 
-    if (!(static_cast<signed char>(fighters[0]->facing) * first_motion <=
-          static_cast<signed char>(fighters[1]->facing) * second_motion)) {
+    if (!(fighters[0]->facing * first_motion <=
+          fighters[1]->facing * second_motion)) {
         return;
     }
     average_motion =
         (second_coupled_motion *
-             static_cast<signed char>(fighters[1]->facing) +
+             fighters[1]->facing +
          first_coupled_motion *
-             static_cast<signed char>(fighters[0]->facing)) * 0.5;
+             fighters[0]->facing) * 0.5;
     second_coupled_motion =
-        average_motion * static_cast<signed char>(fighters[1]->facing);
+        average_motion * fighters[1]->facing;
     first_coupled_motion =
-        static_cast<signed char>(fighters[0]->facing) * average_motion;
+        fighters[0]->facing * average_motion;
     fighters[0]->body_overlap_x = first_coupled_motion - fighters[0]->velocity_x;
     fighters[1]->body_overlap_x = second_coupled_motion - fighters[1]->velocity_x;
 }

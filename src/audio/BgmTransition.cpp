@@ -18,7 +18,7 @@ void fade_bgm(int duration_ms, int delay_ms)
 
 void set_bgm_volume(int duration_ms, int gain_percent)
 {
-    float gain = static_cast<float>(gain_percent / 100.0);
+    float gain = gain_percent / 100.0;
     g_bgm_service.set_level(g_bgm_handle, duration_ms, 0, gain);
 }
 

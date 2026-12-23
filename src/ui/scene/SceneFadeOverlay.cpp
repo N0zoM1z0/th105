@@ -10,9 +10,8 @@ unsigned char __cdecl render_scene_fade_overlay()
         if (!g_renderer.begin_frame())
             return false;
 
-        const unsigned alpha = static_cast<unsigned>(
-            static_cast<unsigned char>(g_scene_fade_color >> 24) *
-            g_scene_fade_value);
+        const unsigned alpha = (g_scene_fade_color >> 24) *
+            g_scene_fade_value;
         g_renderer.draw_rect(
             0.0f,
             0.0f,

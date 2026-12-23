@@ -120,7 +120,7 @@ bool SceneRenderCluster::advance_timeline()
 
     for (std::list<RenderTimelineEntry>::iterator it = pictures_in_draw_order.begin();
          it != pictures_in_draw_order.end(); ++it)
-        it->frame_number = smoothed_elapsed_ms / static_cast<unsigned int>(it->frame_interval_ms);
+        it->frame_number = smoothed_elapsed_ms / it->frame_interval_ms;
 
     return true;
 }

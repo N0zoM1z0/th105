@@ -20,7 +20,7 @@ void ReplayStorage::save_setup_slot(signed char slot, MatchSetup *setup)
     selected_slot = &slots[slot];
     for (int side = 0; side < 2; ++side) {
         selected_slot->character_keys[side] =
-            static_cast<signed char>(setup->sides[side].character_key);
+            setup->sides[side].character_key;
         selected_slot->palettes[side] = setup->sides[side].palette;
         selected_slot->decks[side] = setup->sides[side].deck;
         selected_slot->player_indices[side] = setup->sides[side].player_index;
@@ -34,7 +34,7 @@ void ReplayStorage::save_setup_slot(signed char slot, MatchSetup *setup)
         }
     }
 
-    selected_slot->difficulty = static_cast<signed char>(setup->difficulty);
+    selected_slot->difficulty = setup->difficulty;
     selected_slot->stage = setup->stage;
     selected_slot->bgm_id = setup->bgm_id;
     selected_slot->seed = setup->seed;
@@ -95,9 +95,8 @@ static inline void rebind_link(
 // replay's injected inputs.
 void ReplayStorage::configure_watch_player(signed char slot, MatchSetup *setup)
 {
-    header.link_mask = static_cast<signed char>(
-        2 * (setup->sides[1].transition_link != 0) +
-        (setup->sides[0].transition_link != 0));
+    header.link_mask = 2 * (setup->sides[1].transition_link != 0) +
+        (setup->sides[0].transition_link != 0);
     save_setup_slot(slot, setup);
     injected[0].use_injected_input = 1;
     injected[0].injected_mask = 0;

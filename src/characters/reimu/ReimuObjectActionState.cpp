@@ -73,18 +73,17 @@ void ReimuObject::update_action()
         if (sequence_index == 0) {
             ++count_0;
             rotation_z = spawn_params[SpawnParamHeading];
-            set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(
-                    spawn_params[SpawnParamSpeed] + count_0 * static_cast<double>(0.1f)));
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed] + count_0 * 0.1f);
         }
         if (sequence_index < 2) {
-            position_x += static_cast<float>(facing) * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
         }
         if (sequence_index == 1) {
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
-            scale_y = static_cast<float>(scale_y * static_cast<double>(0.65f));
+            scale_x = scale_x + 0.1f;
+            scale_y = scale_y * 0.65f;
             if (color_alpha >= 5) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 5);
+                color_alpha = color_alpha - 5;
             } else {
                 color_alpha = 0;
                 --active;
@@ -92,10 +91,10 @@ void ReimuObject::update_action()
             }
         }
         if (sequence_index == 2) {
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.4f));
-            scale_y = static_cast<float>(scale_y + static_cast<double>(0.4f));
+            scale_x = scale_x + 0.4f;
+            scale_y = scale_y + 0.4f;
             if (color_alpha >= 25) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 25);
+                color_alpha = color_alpha - 25;
             } else {
                 color_alpha = 0;
                 --active;
@@ -131,13 +130,13 @@ void ReimuObject::update_action()
             --active;
             return;
         }
-        rotation_z = static_cast<float>(rotation_z + 18.0);
+        rotation_z = rotation_z + 18.0;
         switch (sequence_index) {
         case 0:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (scale_x < 1.0) {
-                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
-                scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
+                scale_x = scale_x + 0.1f;
+                scale_y = scale_y + 0.1f;
             } else {
                 scale_x = 1.0f;
                 scale_y = scale_x;
@@ -145,7 +144,7 @@ void ReimuObject::update_action()
             }
             break;
         case 1:
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] + static_cast<double>(0.35f));
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] + 0.35f;
             if (spawn_params[SpawnParamSelector3] == 0.0f)
                 flag_4 = 1;
             if (flag_4 == 0) {
@@ -153,7 +152,7 @@ void ReimuObject::update_action()
                 if (sequence_time % 5 == 0) {
                     float copied[3] = {rotation_z, 0.0f, 3.0f};
                     spawn_unparented_related_object(ReimuObjectShotC, position_x, position_y,
-                            static_cast<unsigned char>(facing), 1,
+                            facing, 1,
                             copied, 3);
                 }
             } else {
@@ -185,9 +184,9 @@ void ReimuObject::update_action()
             velocity_x = 0.0f;
             velocity_y = velocity_x;
             if (color_alpha >= 10) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 10);
-                scale_x = static_cast<float>(scale_x + static_cast<double>(0.15f));
-                scale_y = static_cast<float>(scale_y + static_cast<double>(0.15f));
+                color_alpha = color_alpha - 10;
+                scale_x = scale_x + 0.15f;
+                scale_y = scale_y + 0.15f;
             } else {
                 color_alpha = 0;
                 --active;
@@ -197,16 +196,16 @@ void ReimuObject::update_action()
             velocity_x = 0.0f;
             velocity_y = velocity_x;
             if (color_alpha >= 15) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 15);
-                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
-                scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
+                color_alpha = color_alpha - 15;
+                scale_x = scale_x + 0.1f;
+                scale_y = scale_y + 0.1f;
             } else {
                 color_alpha = 0;
                 --active;
             }
             break;
         }
-        position_x += static_cast<float>(facing) * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
         if (advance_frame_and_dispatch())
             --active;
@@ -245,10 +244,9 @@ void ReimuObject::update_action()
                 select_sequence(2);
                 attack_state.remaining_hits = 0;
                 release_secondary_animation_renderer();
-                velocity_x = static_cast<float>(8.0 -
-                    static_cast<float>(mt19937_next_u32() % 20u) * static_cast<double>(0.1f));
-                velocity_y = static_cast<float>(
-                    static_cast<float>(mt19937_next_u32() % 25u) * static_cast<double>(0.1f) + 5.0);
+                velocity_x = 8.0 -
+                    (mt19937_next_u32() % 20u) * 0.1f;
+                velocity_y = (mt19937_next_u32() % 25u) * 0.1f + 5.0;
             }
         }
         if (sequence_index == 1) {
@@ -271,23 +269,22 @@ void ReimuObject::update_action()
             }
             if ((attack_state.collision_result == th105::CollisionGuardContact ||
                  attack_state.collision_result == th105::CollisionClashInterrupted) &&
-                static_cast<signed char>(attack_state.remaining_hits) <= 0) {
+                attack_state.remaining_hits <= 0) {
                 select_sequence(2);
                 attack_state.remaining_hits = 0;
                 release_secondary_animation_renderer();
-                velocity_x = static_cast<float>(8.0 -
-                    static_cast<float>(mt19937_next_u32() % 20u) * static_cast<double>(0.1f));
-                velocity_y = static_cast<float>(
-                    static_cast<float>(mt19937_next_u32() % 25u) * static_cast<double>(0.1f) + 5.0);
+                velocity_x = 8.0 -
+                    (mt19937_next_u32() % 20u) * 0.1f;
+                velocity_y = (mt19937_next_u32() % 25u) * 0.1f + 5.0;
             }
         }
         if (sequence_index == 2) {
-            velocity_y = static_cast<float>(velocity_y - 0.25);
+            velocity_y = velocity_y - 0.25;
             if (position_y + velocity_y < 0.0)
                 velocity_y = -velocity_y;
-            rotation_z = static_cast<float>(rotation_z + 40.0);
+            rotation_z = rotation_z + 40.0;
             if (color_alpha >= 5) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 5);
+                color_alpha = color_alpha - 5;
             } else {
                 color_alpha = 0;
                 --active;
@@ -295,7 +292,7 @@ void ReimuObject::update_action()
             }
         }
         if (sequence_index < 2) {
-            position_x += static_cast<float>(facing) * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
         }
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -120.0)
@@ -317,13 +314,13 @@ void ReimuObject::update_action()
             return;
         }
         if (sequence_index == 0 || sequence_index == 1) {
-            rotation_z = static_cast<float>(rotation_z + 10.0);
+            rotation_z = rotation_z + 10.0;
             if (count_projectile_graze(20))
                 attack_state.remaining_hits = 0;
-            if (sequence_time < 10 || static_cast<signed char>(attack_state.remaining_hits) > 0) {
+            if (sequence_time < 10 || attack_state.remaining_hits > 0) {
                 velocity_x = 20.0f;
             } else {
-                velocity_x = static_cast<float>(velocity_x - 1.5);
+                velocity_x = velocity_x - 1.5;
                 if (velocity_x < 1.5f) {
                     velocity_x = 1.5f;
                     if (color_alpha <= 15)
@@ -331,12 +328,12 @@ void ReimuObject::update_action()
             --active;
             return;
         }
-                    color_alpha = static_cast<unsigned char>(color_alpha - 15);
+                    color_alpha = color_alpha - 15;
                     attack_state.remaining_hits = 0;
                 }
             }
         }
-        position_x += static_cast<float>(facing) * velocity_x;
+        position_x += facing * velocity_x;
 
 advance_and_retire_on_completion:
         if (!advance_frame_and_dispatch())
@@ -354,21 +351,21 @@ advance_and_retire_on_completion:
             return;
         }
             velocity_y = 5.0f;
-            rotation_z = static_cast<float>(rotation_z + 5.0);
+            rotation_z = rotation_z + 5.0;
             count_projectile_graze(0);
             if (sequence_time == 5 && position_y < 960.0) {
                 float copied[3] = {0.0f, 0.0f, 0.0f};
-                spawn_unparented_related_object(ReimuObjectShot2C, position_x, static_cast<float>(position_y + 80.0),
-                        static_cast<unsigned char>(facing), 1,
+                spawn_unparented_related_object(ReimuObjectShot2C, position_x, position_y + 80.0,
+                        facing, 1,
                         copied, 3);
                 copied[2] = 1.0f;
-                spawn_unparented_related_object(ReimuObjectShot2C, position_x, static_cast<float>(position_y + 80.0),
-                        static_cast<unsigned char>(facing), 1,
+                spawn_unparented_related_object(ReimuObjectShot2C, position_x, position_y + 80.0,
+                        facing, 1,
                         copied, 3);
             }
             if (sequence_time > 10) {
                 if (color_alpha > 15) {
-                    color_alpha = static_cast<unsigned char>(color_alpha - 15);
+                    color_alpha = color_alpha - 15;
                     attack_state.remaining_hits = 0;
                 } else {
                     --active;
@@ -378,10 +375,10 @@ advance_and_retire_on_completion:
         }
         if (sequence_index == 1) {
             velocity_y = 3.0f;
-            rotation_z = static_cast<float>(rotation_z + 5.0);
+            rotation_z = rotation_z + 5.0;
             if (sequence_time > 10) {
                 if (color_alpha > 15) {
-                    color_alpha = static_cast<unsigned char>(color_alpha - 15);
+                    color_alpha = color_alpha - 15;
                     attack_state.remaining_hits = 0;
                 } else {
                     --active;
@@ -404,12 +401,12 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-        rotation_z = static_cast<float>(rotation_z + 18.0);
+        rotation_z = rotation_z + 18.0;
         if (sequence_index == 0) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (scale_x < 1.0) {
-                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
-                scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
+                scale_x = scale_x + 0.1f;
+                scale_y = scale_y + 0.1f;
             } else {
                 scale_x = 1.0f;
                 scale_y = scale_x;
@@ -417,7 +414,7 @@ advance_and_retire_on_completion:
             }
         }
         if (sequence_index == 1) {
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] - 1.5);
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 1.5;
             if (spawn_params[SpawnParamSpeed] <= 0.0) {
                 spawn_params[SpawnParamSpeed] = 0.0f;
                 ++count_0;
@@ -444,12 +441,12 @@ advance_and_retire_on_completion:
             }
         }
         if (sequence_index == 2) {
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] + 0.75);
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] + 0.75;
             turn_heading_toward_related(0.0f, 2.0f, 100.0f);
             if (sequence_time % 5 == 0) {
                 float copied[3] = {rotation_z, 0.0f, 4.0f};
                 spawn_unparented_related_object(ReimuObjectHakureiAmulet, position_x, position_y,
-                        static_cast<unsigned char>(facing), 1,
+                        facing, 1,
                         copied, 3);
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -468,16 +465,16 @@ advance_and_retire_on_completion:
                     attack_state.collision_result = 0;
                 }
             }
-            if (sequence_time > 60 || static_cast<signed char>(attack_state.remaining_hits) <= 0)
+            if (sequence_time > 60 || attack_state.remaining_hits <= 0)
                 next_sequence_block();
         }
         if (sequence_index == 3) {
             velocity_x = 0.0f;
             velocity_y = velocity_x;
             if (color_alpha >= 10) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 10);
-                scale_x = static_cast<float>(scale_x + static_cast<double>(0.15f));
-                scale_y = static_cast<float>(scale_y + static_cast<double>(0.15f));
+                color_alpha = color_alpha - 10;
+                scale_x = scale_x + 0.15f;
+                scale_y = scale_y + 0.15f;
             } else {
                 color_alpha = 0;
                 --active;
@@ -487,15 +484,15 @@ advance_and_retire_on_completion:
             velocity_x = 0.0f;
             velocity_y = velocity_x;
             if (color_alpha >= 15) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 15);
-                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
-                scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
+                color_alpha = color_alpha - 15;
+                scale_x = scale_x + 0.1f;
+                scale_y = scale_y + 0.1f;
             } else {
                 color_alpha = 0;
                 --active;
             }
         }
-        position_x += static_cast<float>(facing) * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
         if (advance_frame_and_dispatch())
             --active;
@@ -528,9 +525,9 @@ advance_and_retire_on_completion:
                 float copied[3] = {rotation_z, 5.0f, 5.0f};
                 // Prepare facing and outgoing fields before the coordinate RNG calls.
                 spawn_unparented_related_object(ReimuObjectYoukaiBuster,
-                        static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(32))) + position_x - 16.0),
-                        static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(32))) + position_y - 16.0),
-                        static_cast<unsigned char>(facing), 1,
+                        (static_cast<unsigned int>(selector_random_roll(32))) + position_x - 16.0,
+                        (static_cast<unsigned int>(selector_random_roll(32))) + position_y - 16.0,
+                        facing, 1,
                         copied, 3);
             }
             if (attack_state.remaining_hits == 0) {
@@ -539,21 +536,21 @@ advance_and_retire_on_completion:
                 scale_y = 2.0f;
                 float copied[3] = {0.0f, 0.0f, 3.0f};
                 spawn_unparented_related_object(ReimuObjectYoukaiBuster, position_x, position_y,
-                        static_cast<unsigned char>(facing), 1,
+                        facing, 1,
                         copied, 3);
-                copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                copied[0] = static_cast<unsigned int>(selector_random_roll(360));
                 copied[2] = 4.0f;
                 spawn_unparented_related_object(ReimuObjectYoukaiBuster, position_x, position_y,
-                        static_cast<unsigned char>(facing), 1,
+                        facing, 1,
                         copied, 3);
-                copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                copied[0] = static_cast<unsigned int>(selector_random_roll(360));
                 copied[2] = 4.0f;
                 spawn_unparented_related_object(ReimuObjectYoukaiBuster, position_x, position_y,
-                        static_cast<unsigned char>(facing), 1,
+                        facing, 1,
                         copied, 3);
                 return;
             }
-            position_x += static_cast<float>(facing) * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
         }
         if (sequence_index == 1) {
@@ -571,14 +568,14 @@ advance_and_retire_on_completion:
             }
         }
         if (sequence_index == 2) {
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] - 1.5);
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 1.5;
             if (spawn_params[SpawnParamSpeed] < 2.0f)
                 spawn_params[SpawnParamSpeed] = 2.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            position_x += static_cast<float>(facing) * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.01f));
-            scale_y = static_cast<float>(scale_y * static_cast<double>(0.85f));
+            scale_x = scale_x + 0.01f;
+            scale_y = scale_y * 0.85f;
             if (scale_y < 0.02f)
                 {
             --active;
@@ -586,14 +583,14 @@ advance_and_retire_on_completion:
         }
         }
         if (sequence_index == 3) {
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.02f));
+            scale_x = scale_x + 0.02f;
             scale_y = scale_x;
             if (color_green >= 40) {
-                color_green = static_cast<unsigned char>(color_green - 40);
+                color_green = color_green - 40;
             } else {
                 color_green = 0;
                 if (color_alpha >= 40) {
-                    color_alpha = static_cast<unsigned char>(color_alpha - 40);
+                    color_alpha = color_alpha - 40;
                 } else {
                     --active;
                     return;
@@ -602,11 +599,11 @@ advance_and_retire_on_completion:
         }
         if (sequence_index == 4) {
             if (color_green >= 40) {
-                color_green = static_cast<unsigned char>(color_green - 40);
+                color_green = color_green - 40;
             } else {
                 color_green = 0;
                 if (color_alpha >= 40) {
-                    color_alpha = static_cast<unsigned char>(color_alpha - 40);
+                    color_alpha = color_alpha - 40;
                 } else {
                     --active;
                     return;
@@ -615,12 +612,12 @@ advance_and_retire_on_completion:
         }
         if (sequence_index == 5) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            position_x += static_cast<float>(facing) * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.02f));
-            scale_y = static_cast<float>(scale_y * static_cast<double>(0.95f));
+            scale_x = scale_x + 0.02f;
+            scale_y = scale_y * 0.95f;
             if (color_alpha > 10) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                color_alpha = color_alpha - 10;
             } else {
                 --active;
                 return;
@@ -646,30 +643,30 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-        rotation_z = static_cast<float>(rotation_z + 18.0);
+        rotation_z = rotation_z + 18.0;
         switch (sequence_index) {
         case 0:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (scale_x < 1.0) {
-                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
-                scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
+                scale_x = scale_x + 0.1f;
+                scale_y = scale_y + 0.1f;
             } else {
                 scale_x = 1.0f;
                 scale_y = scale_x;
                 next_sequence_block();
             }
-            position_x += static_cast<float>(facing) * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
             break;
         case 1:
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] - 1.5);
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 1.5;
             if (spawn_params[SpawnParamSpeed] <= 0.0) {
                 spawn_params[SpawnParamSpeed] = 0.0f;
-                count_0 = static_cast<short>(count_0 + 1);
+                count_0 = count_0 + 1;
                 if (sequence_time % 3 == 0) {
                     float copied[3] = {rotation_z, 0.0f, 3.0f};
                     spawn_unparented_related_object(ReimuObjectSpreadAmulet, position_x, position_y,
-                            static_cast<unsigned char>(facing), 1,
+                            facing, 1,
                             copied, 3);
                 }
                 if (count_0 > 3) {
@@ -678,15 +675,15 @@ advance_and_retire_on_completion:
                     copied[1] = 0.0f;
                     copied[2] = 3.0f;
                     spawn_unparented_related_object(ReimuObjectSpreadAmulet, position_x, position_y,
-                            static_cast<unsigned char>(facing), 1,
+                            facing, 1,
                             copied, 3);
-                    for (float sector = 0.0f; sector < 8.0f; sector = static_cast<float>(sector + 1.0)) {
+                    for (float sector = 0.0f; sector < 8.0f; sector = sector + 1.0) {
                         copied[0] = spawn_params[SpawnParamHeading];
                         copied[1] = 0.0f;
                         copied[2] = 2.0f;
-                        copied[3] = static_cast<float>(sector * 45.0 + copied[0]);
+                        copied[3] = sector * 45.0 + copied[0];
                         spawn_unparented_related_object(ReimuObjectSpreadAmulet, position_x, position_y,
-                                static_cast<unsigned char>(facing), 1,
+                                facing, 1,
                                 copied, 4);
                     }
                     --active;
@@ -700,23 +697,23 @@ advance_and_retire_on_completion:
             select_sequence(3);
             return;
         }
-            position_x += static_cast<float>(facing) * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
             break;
         case 2:
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] + 0.5);
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] + 0.5;
             if (sequence_time % 5 == 0) {
                 float copied[3] = {rotation_z, 0.0f, 4.0f};
                 spawn_unparented_related_object(ReimuObjectSpreadAmulet, position_x, position_y,
-                        static_cast<unsigned char>(facing), 1,
+                        facing, 1,
                         copied, 3);
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading3]) *
-                this->speed_0 + velocity_x);
-            velocity_y = static_cast<float>(lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading3]) *
-                this->speed_0 + velocity_y);
-            this->speed_0 = static_cast<float>(this->speed_0 - 0.25);
+            velocity_x = lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading3]) *
+                this->speed_0 + velocity_x;
+            velocity_y = lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading3]) *
+                this->speed_0 + velocity_y;
+            this->speed_0 = this->speed_0 - 0.25;
             if (this->speed_0 < 0.0f)
                 this->speed_0 = 0.0f;
             count_projectile_graze(3);
@@ -724,14 +721,14 @@ advance_and_retire_on_completion:
                 select_sequence(3);
                 return;
             }
-            position_x += static_cast<float>(facing) * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
             break;
         case 3: case 4:
             if (color_alpha >= 15) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 15);
-                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
-                scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
+                color_alpha = color_alpha - 15;
+                scale_x = scale_x + 0.1f;
+                scale_y = scale_y + 0.1f;
             } else {
                 color_alpha = 0;
                 --active;
@@ -763,17 +760,17 @@ advance_and_retire_on_completion:
         }
         }
         if (sequence_index == 1) {
-            scale_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(
-                static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.1f) + scale_x);
-            scale_y = static_cast<float>(lookup_orientation_cosine_quantized_abs(
-                static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.1f) + scale_y);
+            scale_x = lookup_orientation_cosine_quantized_abs(
+                sequence_time * 3.0) * 0.1f + scale_x;
+            scale_y = lookup_orientation_cosine_quantized_abs(
+                sequence_time * 3.0) * 0.1f + scale_y;
             if (color_alpha < 15)
                 {
             color_alpha = 0;
             --active;
             return;
         }
-            color_alpha = static_cast<unsigned char>(color_alpha - 15);
+            color_alpha = color_alpha - 15;
         }
         if (sequence_index == 2 && sequence_time == 15) {
             select_sequence(1);
@@ -781,20 +778,20 @@ advance_and_retire_on_completion:
         }
         if (sequence_index == 0 || sequence_index == 2) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            position_x += static_cast<float>(facing) * velocity_x;
+            position_x += facing * velocity_x;
             position_y -= velocity_y;
         }
         if ((sequence_index == 3 && (sequence_time > 120 || attack_state.remaining_hits == 0)) || sequence_index == 4) {
             attack_state.remaining_hits = 0;
             if (color_alpha >= 10) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                color_alpha = color_alpha - 10;
             } else {
                 color_alpha = 0;
                 --active;
                 return;
             }
-            color_green = static_cast<unsigned char>(color_green - 10);
-            color_red = static_cast<unsigned char>(color_red - 10);
+            color_green = color_green - 10;
+            color_red = color_red - 10;
         }
         if (sequence_index == 3) {
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 5, 10))
@@ -803,7 +800,7 @@ advance_and_retire_on_completion:
             return;
         }
             count_projectile_graze(0);
-            if (static_cast<signed char>(attack_state.remaining_hits) > 0) {
+            if (attack_state.remaining_hits > 0) {
                 if (attack_state.collision_result == th105::CollisionClashInterrupted ||
                     attack_state.collision_result == th105::CollisionClashResisted)
                     attack_state.collision_result = 0;
@@ -847,23 +844,23 @@ advance_and_retire_on_completion:
             return;
         }
             if (count_0 == 0) {
-                velocity_x = static_cast<float>(velocity_x + 2.5);
+                velocity_x = velocity_x + 2.5;
                 if (sequence_time % 3 == 0) {
                     float copied[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
-                        ReimuObjectKeibakujin, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuObjectKeibakujin, position_x, position_y, facing, 1,
                         copied, 3);
                 }
                 if (velocity_x > -1.0f)
                     velocity_x = -1.0f;
-                if (color_alpha <= 235) color_alpha = static_cast<unsigned char>(color_alpha + 20); else color_alpha = 255;
+                if (color_alpha <= 235) color_alpha = color_alpha + 20; else color_alpha = 255;
                 if (color_alpha == 255) {
                     attack_state.remaining_hits = 1;
                     count_0 = 1;
                 }
             }
             if (count_0 == 1) {
-                velocity_x = static_cast<float>(velocity_x + 2.5);
+                velocity_x = velocity_x + 2.5;
                 if (velocity_x > -0.5f)
                     velocity_x = -0.5f;
                 count_projectile_graze(0);
@@ -882,7 +879,7 @@ advance_and_retire_on_completion:
                     ++count_0;
                     float copied[3] = {0.0f, 0.0f, 2.0f};
                     spawn_unparented_related_object(
-                        ReimuObjectKeibakujin, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuObjectKeibakujin, position_x, position_y, facing, 1,
                         copied, 3);
                 }
                 if (color_alpha < 40)
@@ -890,9 +887,9 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-                color_alpha = static_cast<unsigned char>(color_alpha - 40);
+                color_alpha = color_alpha - 40;
             }
-            position_x += static_cast<float>(facing) * velocity_x;
+            position_x += facing * velocity_x;
             break;
         case 4:
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 5))
@@ -902,22 +899,22 @@ advance_and_retire_on_completion:
         }
             if (count_0 == 0) {
                 if (velocity_y < 0.0f) {
-                    velocity_y = static_cast<float>(velocity_y + 2.5);
+                    velocity_y = velocity_y + 2.5;
                     if (velocity_y > -0.5f)
                         velocity_y = -0.5f;
                 }
                 if (velocity_y > 0.0f) {
-                    velocity_y = static_cast<float>(velocity_y - 2.5);
+                    velocity_y = velocity_y - 2.5;
                     if (velocity_y < 0.5f)
                         velocity_y = 0.5f;
                 }
                 if (sequence_time % 3 == 0) {
                     float copied[3] = {-rotation_z, 0.0f, 7.0f};
                     spawn_unparented_related_object(
-                        ReimuObjectKeibakujin, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuObjectKeibakujin, position_x, position_y, facing, 1,
                         copied, 3);
                 }
-                if (color_alpha <= 235) color_alpha = static_cast<unsigned char>(color_alpha + 20); else color_alpha = 255;
+                if (color_alpha <= 235) color_alpha = color_alpha + 20; else color_alpha = 255;
                 if (color_alpha == 255) {
                     attack_state.remaining_hits = 1;
                     count_0 = 1;
@@ -925,12 +922,12 @@ advance_and_retire_on_completion:
             }
             if (count_0 == 1) {
                 if (velocity_y < 0.0f) {
-                    velocity_y = static_cast<float>(velocity_y + 2.5);
+                    velocity_y = velocity_y + 2.5;
                     if (velocity_y > -1.0f)
                         velocity_y = -1.0f;
                 }
                 if (velocity_y > 0.0f) {
-                    velocity_y = static_cast<float>(velocity_y - 2.5);
+                    velocity_y = velocity_y - 2.5;
                     if (velocity_y < 1.0f)
                         velocity_y = 1.0f;
                 }
@@ -950,7 +947,7 @@ advance_and_retire_on_completion:
                     ++count_0;
                     float copied[3] = {-rotation_z, 0.0f, 6.0f};
                     spawn_unparented_related_object(
-                        ReimuObjectKeibakujin, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuObjectKeibakujin, position_x, position_y, facing, 1,
                         copied, 3);
                 }
                 if (color_alpha < 40)
@@ -958,15 +955,15 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-                color_alpha = static_cast<unsigned char>(color_alpha - 40);
+                color_alpha = color_alpha - 40;
             }
             position_y += velocity_y;
             break;
         case 2: case 6:
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.02f));
-            scale_y = static_cast<float>(scale_y + static_cast<double>(0.02f));
+            scale_x = scale_x + 0.02f;
+            scale_y = scale_y + 0.02f;
             if (color_alpha >= 10) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                color_alpha = color_alpha - 10;
             } else {
                 color_alpha = 0;
                 --active;
@@ -974,17 +971,17 @@ advance_and_retire_on_completion:
             }
             break;
         case 3: case 7:
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.01f));
-            scale_y = static_cast<float>(scale_y + static_cast<double>(0.01f));
+            scale_x = scale_x + 0.01f;
+            scale_y = scale_y + 0.01f;
             if (color_alpha >= 10) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                color_alpha = color_alpha - 10;
             } else {
                 color_alpha = 0;
                 --active;
                 return;
             }
-            color_green = static_cast<unsigned char>(color_green - 10);
-            color_red = static_cast<unsigned char>(color_red - 10);
+            color_green = color_green - 10;
+            color_red = color_red - 10;
             break;
         }
         {
@@ -1007,19 +1004,19 @@ advance_and_retire_on_completion:
             if (sequence_time >= 30) {
                 const Character *target = attack_state.opponent;
                 const float dx = target->position_x - position_x;
-                if (fabs(dx) <= 120.0 && fabs(static_cast<float>(target->position_y - position_y)) <= 10.0) {
+                if (fabs(dx) <= 120.0 && fabs(target->position_y - position_y) <= 10.0) {
                     select_sequence(6);
                     float copied[3] = {0.0f, 0.0f, 4.0f};
                     spawn_parented_related_object(
-                        ReimuObjectJoochijin, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuObjectJoochijin, position_x, position_y, facing, 1,
                         copied, 3);
                     int remaining = 14;
                     do {
-                        copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                        copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(25))) + 15.0);
+                        copied[0] = static_cast<unsigned int>(selector_random_roll(360));
+                        copied[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(25))) + 15.0;
                         copied[2] = 8.0f;
                         spawn_parented_related_object(
-                            ReimuObjectJoochijin, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuObjectJoochijin, position_x, position_y, facing, 1,
                             copied, 3);
                     } while (--remaining != 0);
                     return;
@@ -1027,20 +1024,20 @@ advance_and_retire_on_completion:
                 const int remainder = sequence_time % 30;
                 if (remainder == 0 || remainder == 2 || remainder == 4) {
                     float copied[3];
-                    copied[0] = static_cast<float>(45.0 - static_cast<float>(static_cast<unsigned int>(selector_random_roll(270))));
-                    copied[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(40)));
+                    copied[0] = 45.0 - static_cast<float>(static_cast<unsigned int>(selector_random_roll(270)));
+                    copied[1] = static_cast<unsigned int>(selector_random_roll(40));
                     copied[2] = 3.0f;
                     const double origin_y = position_y + 50.0;
                     const double origin_x = position_x + 100.0;
                     reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)->spawn_owned_object_via_manager(
                         ReimuObjectJoochijin,
-                        static_cast<float>(origin_x - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)))),
-                        static_cast<float>(origin_y - static_cast<float>(static_cast<unsigned int>(selector_random_roll(100)))),
+                        origin_x - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200))),
+                        origin_y - static_cast<float>(static_cast<unsigned int>(selector_random_roll(100))),
                         static_cast<unsigned char>(facing), 1, reinterpret_cast<int>(copied), 3);
                 }
             }
 
-            if (sequence_time >= (static_cast<int>(owner_character->skill_levels[ReimuLevelJoochijin]) + 3) * 60)
+            if (sequence_time >= (owner_character->skill_levels[ReimuLevelJoochijin] + 3) * 60)
                 goto reimu_joochijin_case0_retire; // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): shared retire block gives case 0 the target tail-merge host
             {
                 const short owner_action =
@@ -1056,24 +1053,23 @@ advance_and_retire_on_completion:
             break;
         }
         case 1:
-            scale_x = static_cast<float>(scale_x + 0.5);
-            scale_y = static_cast<float>(scale_y + 0.5);
+            scale_x = scale_x + 0.5;
+            scale_y = scale_y + 0.5;
             if (color_red < 20) {
                 if (color_alpha < 20) {
                     --active;
                     return;
                 }
-                color_alpha = static_cast<unsigned char>(color_alpha - 20);
-                color_green = color_red = static_cast<unsigned char>(0);
+                color_alpha = color_alpha - 20;
+                color_green = color_red = 0;
                 break;
             } else {
                 color_fade = true;
             }
             break;
         case 2: {
-            const float jitter = static_cast<float>(
-                static_cast<float>(static_cast<unsigned int>(selector_random_roll(100))) * static_cast<double>(0.01f));
-            scale_x = static_cast<float>(jitter + 1.0);
+            const float jitter = static_cast<float>(static_cast<unsigned int>(selector_random_roll(100))) * 0.01f;
+            scale_x = jitter + 1.0;
             scale_y = scale_x;
             if (!parent_object)
                 {
@@ -1092,18 +1088,17 @@ advance_and_retire_on_completion:
         case 3: {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
                 replace_secondary_animation(992, 4.0f, 60, 1, 2);
-            spawn_params[SpawnParamHeading] += static_cast<float>(
-                static_cast<unsigned int>(selector_random_roll(360)) - 180u);
-            spawn_params[SpawnParamSpeed] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(60)) + 40u);
+            spawn_params[SpawnParamHeading] += selector_random_roll(360) - 180u;
+            spawn_params[SpawnParamSpeed] = selector_random_roll(60) + 40u;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            set_secondary_animation_alpha(static_cast<unsigned char>(this->alpha_0));
+            set_secondary_animation_alpha(this->alpha_0);
             if (!(this->alpha_0 >= 5.0f))
                 {
             --active;
             return;
         }
-            this->alpha_0 = static_cast<float>(this->alpha_0 - 5.0);
-            position_x += static_cast<float>(facing) * velocity_x;
+            this->alpha_0 = this->alpha_0 - 5.0;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
             break;
         }
@@ -1117,29 +1112,27 @@ advance_and_retire_on_completion:
             if (attack_state.collision_result != 0) {
                 ++phase_0;
                 if (phase_0 >= 6) {
-                    phase_0 = static_cast<short>(0);
+                    phase_0 = 0;
                     attack_state.collision_result = 0;
                 }
             }
-            if (static_cast<signed char>(attack_state.remaining_hits) > 0 && parent_object->phase_0 != 1) {
-                const float jitter = static_cast<float>(
-                    static_cast<float>(static_cast<unsigned int>(selector_random_roll(10))) * static_cast<double>(0.01f));
-                scale_x = static_cast<float>(jitter + 1.0);
+            if (attack_state.remaining_hits > 0 && parent_object->phase_0 != 1) {
+                const float jitter = static_cast<float>(static_cast<unsigned int>(selector_random_roll(10))) * 0.01f;
+                scale_x = jitter + 1.0;
                 scale_y = scale_x;
             } else {
-                attack_state.remaining_hits = static_cast<unsigned char>(0);
-                scale_x = static_cast<float>(scale_x * static_cast<double>(0.9f));
+                attack_state.remaining_hits = 0;
+                scale_x = scale_x * 0.9f;
                 scale_y += this->growth_0;
-                this->growth_0 = static_cast<float>(this->growth_0 - static_cast<double>(0.1f));
+                this->growth_0 = this->growth_0 - 0.1f;
                 if (this->growth_0 < 0.0f)
                     this->growth_0 = 0.0f;
-                if (color_alpha >= 10) color_alpha = static_cast<unsigned char>(color_alpha - 10); else color_alpha = 0;
+                if (color_alpha >= 10) color_alpha = color_alpha - 10; else color_alpha = 0;
             }
             break;
         case 6: case 7: {
-            const float jitter = static_cast<float>(
-                static_cast<float>(static_cast<unsigned int>(selector_random_roll(10))) * static_cast<double>(0.01f));
-            scale_x = static_cast<float>(jitter + 1.0);
+            const float jitter = static_cast<float>(static_cast<unsigned int>(selector_random_roll(10))) * 0.01f;
+            scale_x = jitter + 1.0;
             scale_y = scale_x;
             if (sequence_time >= 40) {
                 phase_0 = 1;
@@ -1148,7 +1141,7 @@ advance_and_retire_on_completion:
                         --active;
                         return;
                     }
-                    color_alpha = static_cast<unsigned char>(color_alpha - 20);
+                    color_alpha = color_alpha - 20;
                     color_fade = true;
                 }
             } else {
@@ -1165,48 +1158,48 @@ advance_and_retire_on_completion:
             break;
         }
         case 8: {
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] * static_cast<double>(0.9f));
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.9f;
             rotation_z = this->spin_1 + rotation_z;
-            this->spin_1 = static_cast<float>(this->spin_1 * static_cast<double>(0.98f));
+            this->spin_1 = this->spin_1 * 0.98f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            const signed char decrement = static_cast<signed char>(this->fade_0);
+            const signed char decrement = this->fade_0;
             if (color_red >= decrement) {
-                color_green = static_cast<unsigned char>(color_green - decrement);
-                color_red = static_cast<unsigned char>(color_red - static_cast<unsigned char>(this->fade_0));
+                color_green = color_green - decrement;
+                color_red = color_red - static_cast<unsigned char>(this->fade_0);
             } else {
                 if (color_alpha < decrement)
                     {
             --active;
             return;
         }
-                color_alpha = static_cast<unsigned char>(color_alpha - decrement);
-                color_green = color_red = static_cast<unsigned char>(0);
+                color_alpha = color_alpha - decrement;
+                color_green = color_red = 0;
             }
-            position_x += static_cast<float>(facing) * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
             break;
         }
         case 9: {
             if (velocity_x > 0.0f) {
-                velocity_x = static_cast<float>(velocity_x - 0.5);
+                velocity_x = velocity_x - 0.5;
                 if (velocity_x < 0.0f)
                     velocity_x = 0.0f;
             } else {
                 const Character *target = attack_state.opponent;
                 const float dx = target->position_x - position_x;
-                if (fabs(dx) <= 120.0 && fabs(static_cast<float>(target->position_y - position_y)) <= 10.0) {
+                if (fabs(dx) <= 120.0 && fabs(target->position_y - position_y) <= 10.0) {
                     select_sequence(6);
                     float copied[3] = {0.0f, 0.0f, 4.0f};
                     spawn_parented_related_object(
-                        ReimuObjectJoochijin, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuObjectJoochijin, position_x, position_y, facing, 1,
                         copied, 3);
                     int remaining = 14;
                     do {
-                        copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                        copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(25))) + 15.0);
+                        copied[0] = static_cast<unsigned int>(selector_random_roll(360));
+                        copied[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(25))) + 15.0;
                         copied[2] = 8.0f;
                         spawn_parented_related_object(
-                            ReimuObjectJoochijin, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuObjectJoochijin, position_x, position_y, facing, 1,
                             copied, 3);
                     } while (--remaining != 0);
                     return;
@@ -1214,20 +1207,20 @@ advance_and_retire_on_completion:
                 const int remainder = sequence_time % 30;
                 if (remainder == 0 || remainder == 2 || remainder == 4) {
                     float copied[3];
-                    copied[0] = static_cast<float>(45.0 - static_cast<float>(static_cast<unsigned int>(selector_random_roll(270))));
-                    copied[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(40)));
+                    copied[0] = 45.0 - static_cast<float>(static_cast<unsigned int>(selector_random_roll(270)));
+                    copied[1] = static_cast<unsigned int>(selector_random_roll(40));
                     copied[2] = 3.0f;
                     const double origin_y = position_y + 50.0;
                     const double origin_x = position_x + 100.0;
                     reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)->spawn_owned_object_via_manager(
                         ReimuObjectJoochijin,
-                        static_cast<float>(origin_x - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)))),
-                        static_cast<float>(origin_y - static_cast<float>(static_cast<unsigned int>(selector_random_roll(100)))),
+                        origin_x - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200))),
+                        origin_y - static_cast<float>(static_cast<unsigned int>(selector_random_roll(100))),
                         static_cast<unsigned char>(facing), 1, reinterpret_cast<int>(copied), 3);
                 }
             }
 
-            if (sequence_time >= (static_cast<int>(owner_character->skill_levels[ReimuLevelJoochijin]) + 3) * 60)
+            if (sequence_time >= (owner_character->skill_levels[ReimuLevelJoochijin] + 3) * 60)
                 {
             --active;
             return;
@@ -1239,7 +1232,7 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-            position_x += static_cast<float>(facing) * velocity_x;
+            position_x += facing * velocity_x;
             break;
         }
         default:
@@ -1247,8 +1240,8 @@ advance_and_retire_on_completion:
             break;
         }
         if (color_fade) {
-            color_green = static_cast<unsigned char>(color_green - 20);
-            color_red = static_cast<unsigned char>(color_red - 20);
+            color_green = color_green - 20;
+            color_red = color_red - 20;
         }
         if (advance_frame_and_dispatch())
             --active;
@@ -1280,44 +1273,42 @@ advance_and_retire_on_completion:
             rotation_z = spawn_params[SpawnParamHeading];
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             count_projectile_graze(3);
-            if (static_cast<signed char>(attack_state.remaining_hits) <= 0 && attack_state.collision_result != th105::CollisionHitConfirm) {
+            if (attack_state.remaining_hits <= 0 && attack_state.collision_result != th105::CollisionHitConfirm) {
                 float copied[3] = {-rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
-                    ReimuObjectFuumaAkuuketsu, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuObjectFuumaAkuuketsu, position_x, position_y, facing, 1,
                     copied, 3);
                 release_secondary_animation_renderer();
                 next_sequence_block();
-                velocity_x = static_cast<float>(-velocity_x * 0.5);
-                const float launch = static_cast<float>(
-                    static_cast<float>(static_cast<unsigned int>(selector_random_roll(60))) *
-                    static_cast<double>(0.1f));
-                velocity_y = static_cast<float>(launch + 7.0);
+                velocity_x = -velocity_x * 0.5;
+                const float launch = static_cast<float>(static_cast<unsigned int>(selector_random_roll(60))) *
+                    0.1f;
+                velocity_y = launch + 7.0;
                 return;
             }
             if (position_y <= 0.0f) {
                 float copied[3] = {-rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
-                    ReimuObjectFuumaAkuuketsu, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuObjectFuumaAkuuketsu, position_x, position_y, facing, 1,
                     copied, 3);
                 release_secondary_animation_renderer();
                 next_sequence_block();
-                velocity_x = static_cast<float>(velocity_x * 0.25);
-                const float launch = static_cast<float>(
-                    static_cast<float>(static_cast<unsigned int>(selector_random_roll(60))) *
-                    static_cast<double>(0.1f));
-                velocity_y = static_cast<float>(launch + 7.0);
+                velocity_x = velocity_x * 0.25;
+                const float launch = static_cast<float>(static_cast<unsigned int>(selector_random_roll(60))) *
+                    0.1f;
+                velocity_y = launch + 7.0;
                 return;
             }
         }
         if (sequence_index <= 1) {
-            position_x += static_cast<float>(facing) * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
         }
         if (sequence_index == 1) {
-            velocity_y = static_cast<float>(velocity_y - 0.25);
-            rotation_z = static_cast<float>(rotation_z + 35.0);
+            velocity_y = velocity_y - 0.25;
+            rotation_z = rotation_z + 35.0;
             if (color_alpha >= 5) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 5);
+                color_alpha = color_alpha - 5;
             } else {
                 color_alpha = 0;
                 --active;
@@ -1325,10 +1316,10 @@ advance_and_retire_on_completion:
             }
         }
         if (sequence_index == 2) {
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.02f));
-            scale_y = static_cast<float>(scale_y + static_cast<double>(0.02f));
+            scale_x = scale_x + 0.02f;
+            scale_y = scale_y + 0.02f;
             if (color_alpha >= 10) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                color_alpha = color_alpha - 10;
             } else {
                 color_alpha = 0;
                 --active;
@@ -1336,9 +1327,9 @@ advance_and_retire_on_completion:
             }
         }
         if (sequence_index == 3) {
-            rotation_z = static_cast<float>(rotation_z - 35.0);
+            rotation_z = rotation_z - 35.0;
             position_x = owner_character->position_x;
-            position_y = static_cast<float>(owner_character->position_y + 100.0);
+            position_y = owner_character->position_y + 100.0;
             // Target821 keeps these owner exits separate. The first two
             // retire through the shared812/821/822 tail; the last is private.
             if (owner_character->current_action != ReimuSkillJoochijin &&
@@ -1358,8 +1349,8 @@ advance_and_retire_on_completion:
         }
         if (sequence_index == 4) {
             position_x = owner_character->position_x;
-            position_y = static_cast<float>(owner_character->position_y + 100.0);
-            rotation_z = static_cast<float>(rotation_z + 10.0);
+            position_y = owner_character->position_y + 100.0;
+            rotation_z = rotation_z + 10.0;
         }
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -120.0)
             {
@@ -1388,18 +1379,18 @@ advance_and_retire_on_completion:
                 packet_setsuna_akuuketsu_health[2] = 2.0f;
                 packet_setsuna_akuuketsu_health[3] = 0.0f;
                 spawn_unparented_related_object(
-                    ReimuObjectSetsunaAkuuketsu, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuObjectSetsunaAkuuketsu, position_x, position_y, facing, 1,
                     packet_setsuna_akuuketsu_health, 4);
                 packet_setsuna_akuuketsu_health[2] = 3.0f;
                 spawn_unparented_related_object(
                     ReimuObjectSetsunaAkuuketsu, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1,
+                    facing, 1,
                     packet_setsuna_akuuketsu_health, 4);
                 --active;
                 return;
             }
             if (frame_index == 0) {
-                spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] * static_cast<double>(0.85f));
+                spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.85f;
                 if (spawn_params[SpawnParamSpeed] < 0.5f)
                     spawn_params[SpawnParamSpeed] = 0.5f;
                 if (sequence_time >= 15)
@@ -1411,14 +1402,13 @@ advance_and_retire_on_completion:
                     attack_state.collision_result = 0;
                     spawn_params[SpawnParamSpeed] = 5.0f;
                     turn_heading_toward_related(0.0f, 360.0f, 100.0f);
-                    const float heading = static_cast<float>(
-                        static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) -
-                        15.0 + spawn_params[SpawnParamHeading]);
+                    const float heading = static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) -
+                        15.0 + spawn_params[SpawnParamHeading];
                     spawn_params[SpawnParamHeading] = heading;
                     rotation_z = heading;
                     float copied[4] = {heading, 0.0f, 1.0f, 0.0f};
                     spawn_parented_related_object(
-                        ReimuObjectSetsunaAkuuketsu, position_x, position_y, static_cast<unsigned char>(facing), -1,
+                        ReimuObjectSetsunaAkuuketsu, position_x, position_y, facing, -1,
                         copied, 4);
                     return;
                 }
@@ -1433,19 +1423,19 @@ advance_and_retire_on_completion:
                     packet_setsuna_akuuketsu_phase[2] = 2.0f;
                     packet_setsuna_akuuketsu_phase[3] = 0.0f;
                     spawn_unparented_related_object(
-                        ReimuObjectSetsunaAkuuketsu, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuObjectSetsunaAkuuketsu, position_x, position_y, facing, 1,
                         packet_setsuna_akuuketsu_phase, 4);
                     packet_setsuna_akuuketsu_phase[2] = 3.0f;
                     spawn_unparented_related_object(
                         ReimuObjectSetsunaAkuuketsu, position_x, position_y,
-                        static_cast<unsigned char>(facing), 1,
+                        facing, 1,
                         packet_setsuna_akuuketsu_phase, 4);
                     --active;
                     return;
                 }
                 turn_heading_toward_related(0.0f, 0.1f, 100.0f);
                 rotation_z = spawn_params[SpawnParamHeading];
-                spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] + 1.5);
+                spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] + 1.5;
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 if (position_x > 1380.0 || position_x < -100.0 || position_y < -400.0 || position_y > 1080.0)
                     {
@@ -1463,40 +1453,40 @@ advance_and_retire_on_completion:
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             rotation_z = parent_object->rotation_z;
-            scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(
-                static_cast<float>(sequence_time * 10.0)) * static_cast<double>(0.1f) + 1.0);
+            scale_x = lookup_orientation_sine_quantized_abs(
+                sequence_time * 10.0) * 0.1f + 1.0;
             scale_y = scale_x;
             if (color_alpha <= 205)
-                color_alpha = static_cast<unsigned char>(color_alpha + 50);
+                color_alpha = color_alpha + 50;
             else
                 color_alpha = 255;
             break;
         case 2:
-            scale_x = static_cast<float>(scale_x - static_cast<double>(0.05f));
+            scale_x = scale_x - 0.05f;
             scale_y = scale_x;
             if (color_alpha >= 20) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 20);
-                color_red = static_cast<unsigned char>(color_red - 20);
-                color_green = static_cast<unsigned char>(color_green - 20);
+                color_alpha = color_alpha - 20;
+                color_red = color_red - 20;
+                color_green = color_green - 20;
             } else {
                 --active;
                 return;
             }
             break;
         case 3:
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.2f));
+            scale_x = scale_x + 0.2f;
             scale_y = scale_x;
             if (color_alpha >= 20) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 20);
-                color_red = static_cast<unsigned char>(color_red - 20);
-                color_green = static_cast<unsigned char>(color_green - 20);
+                color_alpha = color_alpha - 20;
+                color_red = color_red - 20;
+                color_green = color_green - 20;
             } else {
                 --active;
                 return;
             }
             break;
         case 4:
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+            scale_x = scale_x + 0.1f;
             scale_y = scale_x;
             rotation_z += this->spin_0;
             if (frame_timer == 0) {
@@ -1504,54 +1494,54 @@ advance_and_retire_on_completion:
                 float copied[4];
                 copied[0] = 0.0f;
                 copied[1] = 0.0f;
-                copied[2] = static_cast<unsigned int>(selector_random_roll(100)) < 50u ? 5.0f : 6.0f;
+                copied[2] = selector_random_roll(100) < 50u ? 5.0f : 6.0f;
                 copied[3] = 0.0f;
                 const double origin_y = position_y + 100.0;
                 const double origin_x = position_x + 100.0;
                 // Actual arguments retain VC8's metadata/direction/Y/X preparation order.
                 spawn_unparented_related_object(
                     ReimuObjectSetsunaAkuuketsu,
-                    static_cast<float>(origin_x - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)))),
-                    static_cast<float>(origin_y - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)))),
-                    static_cast<char>(1 - 2 * (static_cast<unsigned int>(selector_random_roll(100)) > 50u)),
+                    origin_x - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200))),
+                    origin_y - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200))),
+                    1 - 2 * (selector_random_roll(100) > 50u),
                     1, copied, 4);
             }
             if (this->spin_0 > 0.0f) {
-                this->spin_0 = static_cast<float>(this->spin_0 - static_cast<double>(0.1f));
-                if (this->spin_0 < static_cast<double>(0.1f))
+                this->spin_0 = this->spin_0 - 0.1f;
+                if (this->spin_0 < 0.1f)
                     this->spin_0 = 0.1f;
             }
             if (this->spin_0 < 0.0f) {
-                this->spin_0 = static_cast<float>(this->spin_0 + static_cast<double>(0.1f));
-                if (this->spin_0 > static_cast<double>(-0.1f))
+                this->spin_0 = this->spin_0 + 0.1f;
+                if (this->spin_0 > (-0.1f))
                     this->spin_0 = -0.1f;
             }
             if (color_red < 15) {
                 --active;
                 return;
             }
-            color_red = static_cast<unsigned char>(color_red - 15);
-            color_green = static_cast<unsigned char>(color_green - 15);
-            color_alpha = static_cast<unsigned char>(color_alpha - 15);
-            velocity_y = static_cast<float>(velocity_y + static_cast<double>(0.1f));
+            color_red = color_red - 15;
+            color_green = color_green - 15;
+            color_alpha = color_alpha - 15;
+            velocity_y = velocity_y + 0.1f;
             break;
         case 5: case 6:
-            scale_x = static_cast<float>(scale_x * static_cast<double>(0.99f));
-            scale_y = static_cast<float>(scale_y + static_cast<double>(0.005f));
+            scale_x = scale_x * 0.99f;
+            scale_y = scale_y + 0.005f;
             if (color_alpha < 4)
                 {
             --active;
             return;
         }
-            color_red = static_cast<unsigned char>(color_red - 4);
-            color_green = static_cast<unsigned char>(color_green - 4);
-            color_alpha = static_cast<unsigned char>(color_alpha - 4);
-            velocity_y = static_cast<float>(velocity_y - static_cast<double>(0.1f));
+            color_red = color_red - 4;
+            color_green = color_green - 4;
+            color_alpha = color_alpha - 4;
+            velocity_y = velocity_y - 0.1f;
             if (velocity_x < 1.0f)
                 velocity_y = 1.0f;
             break;
         }
-        position_x += static_cast<float>(facing) * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
         if (advance_frame_and_dispatch())
             --active;
@@ -1591,8 +1581,8 @@ advance_and_retire_on_completion:
         if (sequence_index == 1) {
             rotation_z = spawn_params[SpawnParamHeading];
             set_velocity_polar(spawn_params[SpawnParamHeading], 35.0f);
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
-            scale_y = static_cast<float>(scale_y * static_cast<double>(0.85f));
+            scale_x = scale_x + 0.1f;
+            scale_y = scale_y * 0.85f;
         }
         {
             if (advance_frame_and_dispatch())
@@ -1606,7 +1596,7 @@ advance_and_retire_on_completion:
     case ReimuObjectMelee:
         switch (sequence_index) {
         case 1:
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.025f));
+            scale_x = scale_x + 0.025f;
             scale_y = scale_x;
             if (owner_character->current_action !=
                 FighterAttack6A) // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): separate test gives 848 the target tail-merge host
@@ -1621,13 +1611,13 @@ advance_and_retire_on_completion:
         }
             break;
         case 3:
-            rotation_z = static_cast<float>(rotation_z + 6.0);
+            rotation_z = rotation_z + 6.0;
             if (flag_0 == 0) {
                 position_relative_to_owner_offsets(150, 65);
                 if (sequence_time % 3 == 0) {
                     float copied[3] = {rotation_z, 0.0f, 4.0f};
                     spawn_unparented_related_object(
-                        ReimuObjectMelee, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuObjectMelee, position_x, position_y, facing, 1,
                         copied, 3);
                 }
                 if (owner_character->current_action != FighterAirAttackA) {
@@ -1645,7 +1635,7 @@ advance_and_retire_on_completion:
                 }
             } else {
                 if (color_alpha >= 20) {
-                    color_alpha = static_cast<unsigned char>(color_alpha - 20);
+                    color_alpha = color_alpha - 20;
                 } else {
                     --active;
                     return;
@@ -1653,11 +1643,11 @@ advance_and_retire_on_completion:
             }
             break;
         case 4:
-            rotation_z = static_cast<float>(rotation_z - 5.0);
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.05f));
+            rotation_z = rotation_z - 5.0;
+            scale_x = scale_x + 0.05f;
             scale_y = scale_x;
             if (color_alpha >= 20) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 20);
+                color_alpha = color_alpha - 20;
             } else {
                 --active;
                 return;
@@ -1708,56 +1698,56 @@ advance_and_retire_on_completion:
             rotation_z = 0.0f;
             scale_x = 4.0f;
             scale_y = 4.0f;
-            float copied[3] = {0.0f, 0.0f, static_cast<float>(sequence_index)};
+            float copied[3] = {0.0f, 0.0f, sequence_index};
             spawn_unparented_related_object(
-                ReimuObjectMusouFuuinB, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                ReimuObjectMusouFuuinB, position_x, position_y, facing, 1,
                 copied, 3);
             for (int remaining = 4; remaining != 0; --remaining) {
-                copied[0] = static_cast<float>(mt19937_next_u32() % 360u);
+                copied[0] = mt19937_next_u32() % 360u;
                 spawn_unparented_related_object(
-                    ReimuObjectMusouMyoujuChild, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuObjectMusouMyoujuChild, position_x, position_y, facing, 1,
                     copied, 3);
             }
             return;
         }
         if (frame_index == 0) {
             turn_heading_toward_related(
-                0.0f, static_cast<float>(this->turn_0 + 1.0), 100.0f);
-            this->turn_0 = static_cast<float>(this->turn_0 + static_cast<double>(0.05f));
+                0.0f, this->turn_0 + 1.0, 100.0f);
+            this->turn_0 = this->turn_0 + 0.05f;
             if (this->turn_0 >= 2.5f)
                 this->turn_0 = 2.5f;
-            pace_1 = static_cast<short>(pace_1 + 15);
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
-            scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
+            pace_1 = pace_1 + 15;
+            scale_x = scale_x + 0.1f;
+            scale_y = scale_y + 0.1f;
             if (scale_x > 1.0f) {
                 scale_x = 1.0f;
                 scale_y = 1.0f;
                 replace_secondary_animation(
                     993 - sequence_index, 40.0f, 15, 1, 2);
             }
-            set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(pace_1 * static_cast<double>(0.01f)));
+            set_velocity_polar(spawn_params[SpawnParamHeading], pace_1 * 0.01f);
         }
         if (frame_index == 1) {
-            pace_1 = static_cast<short>(pace_1 + 75);
+            pace_1 = pace_1 + 75;
             turn_heading_toward_related(0.0f, 2.0f, 100.0f);
-            set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(pace_1 * static_cast<double>(0.01f)));
+            set_velocity_polar(spawn_params[SpawnParamHeading], pace_1 * 0.01f);
         }
         if (frame_index == 2) {
             velocity_x = 0.0f;
             velocity_y = 0.0f;
             pace_1 = 0;
-            scale_x = static_cast<float>(scale_x - static_cast<double>(0.2f));
-            scale_y = static_cast<float>(scale_y - static_cast<double>(0.2f));
-            color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            scale_x = scale_x - 0.2f;
+            scale_y = scale_y - 0.2f;
+            color_alpha = color_alpha - 10;
             if (scale_x < 0.0f) {
                 --active;
                 return;
             }
         }
-        set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(pace_1 * static_cast<double>(0.01f)));
-        position_x += static_cast<float>(facing) * velocity_x;
+        set_velocity_polar(spawn_params[SpawnParamHeading], pace_1 * 0.01f);
+        position_x += facing * velocity_x;
         position_y += velocity_y;
-        rotation_z = static_cast<float>(rotation_z + 10.0);
+        rotation_z = rotation_z + 10.0;
         if (position_x > 1480.0 || position_x < -200.0 || position_y > 1580.0 || position_y < -640.0)
             {
             --active;
@@ -1775,7 +1765,7 @@ advance_and_retire_on_completion:
             position_y = owner_character->position_y;
         }
         if (attack_state.collision_result != 0) {
-            count_0 = static_cast<short>(count_0 + 1);
+            count_0 = count_0 + 1;
             if (count_0 > 2) {
                 count_0 = 0;
                 attack_state.collision_result = 0;
@@ -1790,22 +1780,22 @@ advance_and_retire_on_completion:
             }
             if (sequence_time > 60) {
                 attack_state.remaining_hits = 0;
-                degrees_2 = static_cast<short>(degrees_2 + 4);
+                degrees_2 = degrees_2 + 4;
                 if (degrees_2 > 90)
                     {
             --active;
             return;
         }
-                scale_x = static_cast<float>(scale_x * 0.75);
+                scale_x = scale_x * 0.75;
             }
         }
         if (sequence_index == 2) {
-            scale_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(
-                static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.05f) + scale_x);
-            scale_y = static_cast<float>(lookup_orientation_cosine_quantized_abs(
-                static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.05f) + scale_y);
+            scale_x = lookup_orientation_cosine_quantized_abs(
+                sequence_time * 3.0) * 0.05f + scale_x;
+            scale_y = lookup_orientation_cosine_quantized_abs(
+                sequence_time * 3.0) * 0.05f + scale_y;
             if (color_alpha > 10) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                color_alpha = color_alpha - 10;
             } else {
                 --active;
                 return;
@@ -1819,8 +1809,8 @@ advance_and_retire_on_completion:
 
     case ReimuObjectOnmyouHougyoku:
         if (owner_character->current_action == ReimuSpellOnmyouHougyoku) {
-            position_x = static_cast<float>(facing * 228 + owner_character->position_x);
-            position_y = static_cast<float>(owner_character->position_y + 93.0);
+            position_x = facing * 228 + owner_character->position_x;
+            position_y = owner_character->position_y + 93.0;
         }
         if (sequence_index < 2) {
             if ((owner_character->current_action == ReimuSpellOnmyouHougyoku &&
@@ -1836,37 +1826,37 @@ advance_and_retire_on_completion:
             if (sequence_time % 10 == 0) {
                 float copied[3] = {0.0f, 0.0f, 3.0f};
                 spawn_unparented_related_object(
-                    ReimuObjectOnmyouHougyoku, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuObjectOnmyouHougyoku, position_x, position_y, facing, 1,
                     copied, 3);
             }
         }
-        rotation_z = static_cast<float>(rotation_z - 2.0);
+        rotation_z = rotation_z - 2.0;
         if (attack_state.collision_result == th105::CollisionGrazed) {
-            attack_state.remaining_hits = static_cast<unsigned char>(attack_state.remaining_hits + 1);
+            attack_state.remaining_hits = attack_state.remaining_hits + 1;
             attack_state.collision_result = 0;
         }
         if (attack_state.collision_result != 0) {
-            count_0 = static_cast<short>(count_0 + 1);
+            count_0 = count_0 + 1;
             if (count_0 > 5) {
                 count_0 = 0;
                 attack_state.collision_result = 0;
             }
         }
         if (sequence_index == 2) {
-            scale_x = static_cast<float>(scale_x * static_cast<double>(0.8f));
-            scale_y = static_cast<float>(scale_y * static_cast<double>(0.8f));
+            scale_x = scale_x * 0.8f;
+            scale_y = scale_y * 0.8f;
             if (color_alpha < 15)
                 {
             --active;
             return;
         }
-            color_alpha = static_cast<unsigned char>(color_alpha - 15);
+            color_alpha = color_alpha - 15;
         }
         if (sequence_index == 3) {
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
-            scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
+            scale_x = scale_x + 0.1f;
+            scale_y = scale_y + 0.1f;
             if (color_alpha >= 20) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 20);
+                color_alpha = color_alpha - 20;
             } else {
                 --active;
                 return;
@@ -1902,21 +1892,21 @@ advance_and_retire_on_completion:
             rotation_z = 0.0f;
             scale_x = 4.0f;
             scale_y = 4.0f;
-            float copied[3] = {0.0f, 0.0f, static_cast<float>(sequence_index)};
+            float copied[3] = {0.0f, 0.0f, sequence_index};
             spawn_unparented_related_object(
-                ReimuObjectMusouFuuinB, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                ReimuObjectMusouFuuinB, position_x, position_y, facing, 1,
                 copied, 3);
             for (int remaining = 4; remaining != 0; --remaining) {
-                copied[0] = static_cast<float>(mt19937_next_u32() % 360u);
+                copied[0] = mt19937_next_u32() % 360u;
                 spawn_unparented_related_object(
-                    ReimuObjectMusouMyoujuChild, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuObjectMusouMyoujuChild, position_x, position_y, facing, 1,
                     copied, 3);
             }
             return;
         }
         if (frame_index == 0) {
             turn_heading_toward_related(0.0f, 2.0f, 100.0f);
-            pace_1 = static_cast<short>(pace_1 - 50);
+            pace_1 = pace_1 - 50;
             if (pace_1 < 0) {
                 pace_1 = 0;
                 frame_index = 1;
@@ -1925,35 +1915,35 @@ advance_and_retire_on_completion:
                 scale_y = 1.5f;
                 return;
             }
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
-            scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
+            scale_x = scale_x + 0.1f;
+            scale_y = scale_y + 0.1f;
             if (scale_x > 1.5f) {
                 scale_x = 1.5f;
                 scale_y = 1.5f;
             }
-            set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(pace_1 * static_cast<double>(0.01f)));
+            set_velocity_polar(spawn_params[SpawnParamHeading], pace_1 * 0.01f);
         }
         if (frame_index == 1) {
             turn_heading_toward_related(0.0f, 4.5f, 100.0f);
-            pace_1 = static_cast<short>(pace_1 + 75);
-            set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(pace_1 * static_cast<double>(0.01f)));
+            pace_1 = pace_1 + 75;
+            set_velocity_polar(spawn_params[SpawnParamHeading], pace_1 * 0.01f);
         }
         if (frame_index == 2) {
             velocity_x = 0.0f;
             velocity_y = 0.0f;
             pace_1 = 0;
-            scale_x = static_cast<float>(scale_x - static_cast<double>(0.2f));
-            scale_y = static_cast<float>(scale_y - static_cast<double>(0.2f));
-            color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            scale_x = scale_x - 0.2f;
+            scale_y = scale_y - 0.2f;
+            color_alpha = color_alpha - 10;
             if (scale_x < 0.0f) {
                 --active;
                 return;
             }
         }
-        set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(pace_1 * static_cast<double>(0.01f)));
-        position_x += static_cast<float>(facing) * velocity_x;
+        set_velocity_polar(spawn_params[SpawnParamHeading], pace_1 * 0.01f);
+        position_x += facing * velocity_x;
         position_y += velocity_y;
-        rotation_z = static_cast<float>(rotation_z + 10.0);
+        rotation_z = rotation_z + 10.0;
         if (position_x > 1680.0 || position_x < -400.0 || position_y > 1480.0 || position_y < -520.0)
             {
             --active;
@@ -1987,8 +1977,8 @@ advance_and_retire_on_completion:
             return;
         }
         if (frame_index == 0) {
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
-            scale_y = static_cast<float>(scale_y + static_cast<double>(0.1f));
+            scale_x = scale_x + 0.1f;
+            scale_y = scale_y + 0.1f;
             if (scale_x > 1.0f) {
                 scale_x = 1.0f;
                 scale_y = 1.0f;
@@ -2000,25 +1990,25 @@ advance_and_retire_on_completion:
         }
         if (frame_index < 2) {
             turn_heading_toward_related(0.0f, 0.25f, 50.0f);
-            pace_1 = static_cast<short>(pace_1 + 50);
-            set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(pace_1 * static_cast<double>(0.01f) + 10.0));
+            pace_1 = pace_1 + 50;
+            set_velocity_polar(spawn_params[SpawnParamHeading], pace_1 * 0.01f + 10.0);
         }
         if (frame_index == 2) {
             velocity_x = 0.0f;
             velocity_y = 0.0f;
             pace_1 = 0;
-            scale_x = static_cast<float>(scale_x - static_cast<double>(0.2f));
-            scale_y = static_cast<float>(scale_y - static_cast<double>(0.2f));
-            color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            scale_x = scale_x - 0.2f;
+            scale_y = scale_y - 0.2f;
+            color_alpha = color_alpha - 10;
             if (scale_x < 0.0f) {
                 --active;
                 return;
             }
         }
-        set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(pace_1 * static_cast<double>(0.01f)));
-        position_x += static_cast<float>(facing) * velocity_x;
+        set_velocity_polar(spawn_params[SpawnParamHeading], pace_1 * 0.01f);
+        position_x += facing * velocity_x;
         position_y += velocity_y;
-        rotation_z = static_cast<float>(rotation_z + 10.0);
+        rotation_z = rotation_z + 10.0;
         if (position_x > 1480.0 || position_x < -200.0 || position_y > 1280.0 || position_y < -320.0)
             {
             --active;
@@ -2038,11 +2028,11 @@ advance_and_retire_on_completion:
         }
         if (attack_state.collision_result == th105::CollisionGrazed)
             attack_state.collision_result = 0;
-        degrees_3 = static_cast<short>(degrees_3 + 5);
+        degrees_3 = degrees_3 + 5;
         if (degrees_3 > 90)
             degrees_3 = 90;
-        scale_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(degrees_3)));
-        scale_x = static_cast<float>(4.0 - lookup_orientation_sine_quantized_abs(static_cast<float>(degrees_3)) * 3.0);
+        scale_y = lookup_orientation_sine_quantized_abs(degrees_3);
+        scale_x = 4.0 - lookup_orientation_sine_quantized_abs(degrees_3) * 3.0;
         if (state_0 == 0) {
             velocity_x = 1.5f;
             velocity_y = 0.0f;
@@ -2059,13 +2049,13 @@ advance_and_retire_on_completion:
             if (attack_state.collision_result == th105::CollisionGrazed)
                 attack_state.collision_result = 0;
             if (attack_state.collision_result != 0) {
-                count_2 = static_cast<short>(count_2 + 1);
+                count_2 = count_2 + 1;
                 if (count_2 > 10) {
                     count_2 = 0;
                     attack_state.collision_result = 0;
                 }
             }
-            count_1 = static_cast<short>(count_1 + 1);
+            count_1 = count_1 + 1;
             if (count_1 > 300)
                 state_0 = 2;
         }
@@ -2076,11 +2066,11 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-            color_alpha = static_cast<unsigned char>(color_alpha - 8);
-            color_red = static_cast<unsigned char>(color_red - 8);
-            color_green = static_cast<unsigned char>(color_green - 8);
+            color_alpha = color_alpha - 8;
+            color_red = color_red - 8;
+            color_green = color_green - 8;
         }
-        position_x += static_cast<float>(facing) * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
         if (position_x > 1480.0 || position_x < -200.0 || position_y > 1280.0 || position_y < -320.0) {
             --active;
@@ -2098,7 +2088,7 @@ advance_and_retire_on_completion:
             position_y = owner_character->position_y;
         }
         if (attack_state.collision_result != 0) {
-            count_0 = static_cast<short>(count_0 + 1);
+            count_0 = count_0 + 1;
             if (count_0 > 2) {
                 count_0 = 0;
                 attack_state.collision_result = 0;
@@ -2114,22 +2104,22 @@ advance_and_retire_on_completion:
             }
             if (sequence_time > 120) {
                 attack_state.remaining_hits = 0;
-                degrees_2 = static_cast<short>(degrees_2 + 4);
+                degrees_2 = degrees_2 + 4;
                 if (degrees_2 > 90)
                     {
             --active;
             return;
         }
-                scale_x = static_cast<float>(scale_x * 0.75);
+                scale_x = scale_x * 0.75;
             }
         }
         if (sequence_index == 2) {
-            scale_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(
-                static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.05f) + scale_x);
-            scale_y = static_cast<float>(lookup_orientation_cosine_quantized_abs(
-                static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.05f) + scale_y);
+            scale_x = lookup_orientation_cosine_quantized_abs(
+                sequence_time * 3.0) * 0.05f + scale_x;
+            scale_y = lookup_orientation_cosine_quantized_abs(
+                sequence_time * 3.0) * 0.05f + scale_y;
             if (color_alpha > 10) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                color_alpha = color_alpha - 10;
             } else {
                 --active;
                 return;
@@ -2149,16 +2139,16 @@ advance_and_retire_on_completion:
         }
         if (attack_state.collision_result == th105::CollisionGrazed) {
             attack_state.collision_result = 0;
-            attack_state.remaining_hits = static_cast<unsigned char>(attack_state.remaining_hits + 1);
+            attack_state.remaining_hits = attack_state.remaining_hits + 1;
         }
-        if (attack_state.collision_result == th105::CollisionClashInterrupted && static_cast<signed char>(attack_state.remaining_hits) > 0)
+        if (attack_state.collision_result == th105::CollisionClashInterrupted && attack_state.remaining_hits > 0)
             attack_state.collision_result = 0;
         if (sequence_index == 0) {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0)
                 set_velocity_polar(spawn_params[SpawnParamHeading], 15.0f);
-            velocity_y = static_cast<float>(velocity_y - 0.5);
+            velocity_y = velocity_y - 0.5;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                count_0 = static_cast<short>(count_0 + 1);
+                count_0 = count_0 + 1;
                 release_secondary_animation_renderer();
                 velocity_y = -velocity_y;
                 if (velocity_y > 17.5f)
@@ -2173,7 +2163,7 @@ advance_and_retire_on_completion:
                 replace_secondary_animation(992, 60.0f, 20, 1, 2);
             }
             if ((position_x > 1260.0f && facing == 1) || (position_x < 20.0f && facing == -1)) {
-                facing = static_cast<signed char>(-facing);
+                facing = -facing;
                 attack_state.collision_result = 0;
             }
             if (frame_index == 0 && attack_state.remaining_hits == 0) {
@@ -2182,18 +2172,18 @@ advance_and_retire_on_completion:
                 release_secondary_animation_renderer();
             }
             if (frame_index == 1 && sequence_time >= 30) {
-                scale_x = static_cast<float>(scale_x - static_cast<double>(0.1f));
-                scale_y = static_cast<float>(scale_y - static_cast<double>(0.1f));
-                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                scale_x = scale_x - 0.1f;
+                scale_y = scale_y - 0.1f;
+                color_alpha = color_alpha - 10;
                 if (scale_x < 0.0f)
                     {
             --active;
             return;
         }
             }
-            position_x += static_cast<float>(facing) * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
-            rotation_z = static_cast<float>(rotation_z + 10.0);
+            rotation_z = rotation_z + 10.0;
         }
         if (sequence_index == 1) {
             if (color_alpha < 12)
@@ -2201,21 +2191,21 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-            color_alpha = static_cast<unsigned char>(color_alpha - 12);
-            color_red = static_cast<unsigned char>(color_red - 12);
-            color_green = static_cast<unsigned char>(color_green - 12);
+            color_alpha = color_alpha - 12;
+            color_red = color_red - 12;
+            color_green = color_green - 12;
         }
         if (sequence_index == 2) {
-            scale_x = static_cast<float>(scale_x + 0.25);
-            scale_y = static_cast<float>(scale_y + 0.25);
+            scale_x = scale_x + 0.25;
+            scale_y = scale_y + 0.25;
             if (color_alpha >= 20) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 20);
+                color_alpha = color_alpha - 20;
             } else {
                 --active;
                 return;
             }
-            color_red = static_cast<unsigned char>(color_red - 20);
-            color_green = static_cast<unsigned char>(color_green - 20);
+            color_red = color_red - 20;
+            color_green = color_green - 20;
         }
         if (position_x > 1480.0 || position_x < -200.0 || position_y > 1280.0 || position_y < -320.0)
             {
@@ -2239,7 +2229,7 @@ advance_and_retire_on_completion:
             velocity_y = 0.0f;
         }
         if (sequence_index == 1)
-            velocity_x = static_cast<float>(velocity_x + static_cast<double>(0.05f));
+            velocity_x = velocity_x + 0.05f;
         if (attack_state.collision_result == th105::CollisionGrazed) {
             ++attack_state.remaining_hits;
             attack_state.collision_result = 0;
@@ -2251,8 +2241,8 @@ advance_and_retire_on_completion:
                 attack_state.collision_result = 0;
             }
         }
-        rotation_z = static_cast<float>(rotation_z - 1.0);
-        position_x = static_cast<float>(static_cast<float>(facing) * velocity_x + position_x);
+        rotation_z = rotation_z - 1.0;
+        position_x = facing * velocity_x + position_x;
         position_y += velocity_y;
         if (position_x > 1680.0 || position_x < -400.0)
             {
@@ -2267,15 +2257,15 @@ advance_and_retire_on_completion:
 
     case ReimuObjectMusouFuuinB: {
         const double pulse = lookup_orientation_sine_quantized_abs(
-            static_cast<float>(sequence_time * 6));
-        scale_x = static_cast<float>(pulse * 2.0 + 1.0);
+            sequence_time * 6);
+        scale_x = pulse * 2.0 + 1.0;
         scale_y = scale_x;
         if (color_alpha < 25)
             {
             --active;
             return;
         }
-        color_alpha = static_cast<unsigned char>(color_alpha - 25);
+        color_alpha = color_alpha - 25;
         {
             if (advance_frame_and_dispatch())
                 --active;
@@ -2290,15 +2280,15 @@ advance_and_retire_on_completion:
         const float *const parameters = spawn_params;
         rotation_z = parameters[0];
         set_velocity_polar(parameters[0], parameters[1]);
-        scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
-        scale_y = static_cast<float>(scale_y * static_cast<double>(0.8f));
+        scale_x = scale_x + 0.1f;
+        scale_y = scale_y * 0.8f;
         if (color_alpha < 10)
             {
             --active;
             return;
         }
-        color_alpha = static_cast<unsigned char>(color_alpha - 10);
-        position_x = static_cast<float>(static_cast<float>(facing) * velocity_x + position_x);
+        color_alpha = color_alpha - 10;
+        position_x = facing * velocity_x + position_x;
         position_y += velocity_y;
         {
             if (advance_frame_and_dispatch())
@@ -2312,7 +2302,7 @@ advance_and_retire_on_completion:
     }
     case ReimuObjectUnlistedSpell216:
         if (attack_state.collision_result != 0) {
-            count_1 = static_cast<short>(count_1 + 1);
+            count_1 = count_1 + 1;
             if (count_1 > 15) {
                 count_1 = 0;
                 attack_state.collision_result = 0;
@@ -2332,28 +2322,28 @@ advance_and_retire_on_completion:
                             scale_y = 0.95f;
                         }
                         if (scale_x > 1.0f)
-                            scale_x = static_cast<float>(scale_x - static_cast<double>(0.005f));
+                            scale_x = scale_x - 0.005f;
                         if (scale_y < 1.0f)
-                            scale_y = static_cast<float>(scale_y + static_cast<double>(0.005f));
+                            scale_y = scale_y + 0.005f;
                         if (owner->sequence_index == 5) {
                             if (count_2 % 30 == 0) {
                                 float copied[3];
                                 copied[2] = 2.0f;
                                 for (float beam = 0.0f; beam < 8.0f; beam += 1.0f) {
-                                    copied[0] = static_cast<float>(beam * 45.0);
+                                    copied[0] = beam * 45.0;
                                     copied[1] = 30.0f;
                                     spawn_unparented_related_object(
                                         ReimuObjectUnlistedSpell216, position_x, stage_surface_height_at_x(this),
-                                        static_cast<unsigned char>(facing), 1,
+                                        facing, 1,
                                         copied, 3);
                                 }
                             }
                             attack_state.remaining_hits = 99;
-                            rotation_z = static_cast<float>(rotation_z + 2.0);
+                            rotation_z = rotation_z + 2.0;
                         }
                         position_x = owner_character->position_x;
-                        position_y = static_cast<float>(owner_character->position_y - 150.0);
-                        count_2 = static_cast<short>(count_2 + 1);
+                        position_y = owner_character->position_y - 150.0;
+                        count_2 = count_2 + 1;
                     } else {
                         flag_0 = 1;
                         attack_state.remaining_hits = 0;
@@ -2370,27 +2360,27 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-                color_alpha = static_cast<unsigned char>(color_alpha - 10);
-                color_red = static_cast<unsigned char>(color_red - 10);
-                color_green = static_cast<unsigned char>(color_green - 10);
+                color_alpha = color_alpha - 10;
+                color_red = color_red - 10;
+                color_green = color_green - 10;
                 break;
             }
         }
         if (sequence_index == 2) {
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.01f));
+            scale_x = scale_x + 0.01f;
             scale_y = scale_x;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] - 1.5);
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 1.5;
             if (spawn_params[SpawnParamSpeed] < 0.5f)
                 spawn_params[SpawnParamSpeed] = 0.5f;
-            position_x += static_cast<float>(facing) * velocity_x;
-            position_y = static_cast<float>(velocity_y * static_cast<double>(0.2f) + position_y);
+            position_x += facing * velocity_x;
+            position_y = velocity_y * 0.2f + position_y;
             if (color_alpha < 5)
                 {
             --active;
             return;
         }
-            color_alpha = static_cast<unsigned char>(color_alpha - 5);
+            color_alpha = color_alpha - 5;
         }
         {
             if (advance_frame_and_dispatch())
@@ -2409,51 +2399,51 @@ advance_and_retire_on_completion:
         switch (sequence_index) {
         case 0:
             if (owner_character->current_action == Reimu::RELEASE_SEVEN_ORB_SPELL) {
-                this->spin_3 = static_cast<float>(this->spin_3 - 0.5);
+                this->spin_3 = this->spin_3 - 0.5;
                 if (this->spin_3 <= -15.0)
                     this->spin_3 = -15.0f;
                 spawn_params[SpawnParamHeading] =
                     spawn_params[SpawnParamHeading] + this->spin_3;
-                this->aspect_0 = static_cast<float>(this->aspect_0 + static_cast<double>(0.05f));
+                this->aspect_0 = this->aspect_0 + 0.05f;
                 if (this->aspect_0 >= 1.0f)
                     this->aspect_0 = 1.0f;
-                rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(
-                    static_cast<float>(sequence_time * 4.0)) * this->amplitude_1);
-                position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamRadius1] +
-                    owner_character->position_x);
+                rotation_z = lookup_orientation_sine_quantized_abs(
+                    sequence_time * 4.0) * this->amplitude_1;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamRadius1] +
+                    owner_character->position_x;
                 position_y =
-                    static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                    lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
                                            spawn_params[SpawnParamRadius1] * this->aspect_0 +
-                                       (owner_character->position_y + 100.0));
+                                       (owner_character->position_y + 100.0);
                 if (owner_character->sequence_index >= 2) {
                     seven_orb_sequence_packet[0] = 0.0f;
                     seven_orb_sequence_packet[1] = 0.0f;
                     seven_orb_sequence_packet[2] = 2.0f;
                     spawn_unparented_related_object(
                         Reimu::SEVEN_ORB_OBJECT, position_x, position_y,
-                        static_cast<unsigned char>(facing), 1,
+                        facing, 1,
                         seven_orb_sequence_packet, 3);
                     --active;
                     return;
                 }
             } else {
-                this->spin_3 = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time)) * 10.0);
+                this->spin_3 = lookup_orientation_sine_quantized_abs(sequence_time) * 10.0;
                 spawn_params[SpawnParamHeading] =
                     spawn_params[SpawnParamHeading] + this->spin_3;
-                rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(
-                    static_cast<float>(sequence_time * 4.0)) * this->amplitude_1);
-                position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamRadius1] +
-                    owner_character->position_x);
+                rotation_z = lookup_orientation_sine_quantized_abs(
+                    sequence_time * 4.0) * this->amplitude_1;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamRadius1] +
+                    owner_character->position_x;
                 position_y =
-                    static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                    lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
                                            spawn_params[SpawnParamRadius1] * this->aspect_0 +
-                                       (owner_character->position_y + 100.0));
+                                       (owner_character->position_y + 100.0);
                 if (lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) < 0.0)
                     draw_layer = -1;
                 else
                     draw_layer = 1;
                 spawn_params[SpawnParamRadius1] += this->speed_2;
-                this->speed_2 = static_cast<float>(this->speed_2 - static_cast<double>(0.4f));
+                this->speed_2 = this->speed_2 - 0.4f;
                 if (this->speed_2 < 0.0f)
                     this->speed_2 = 0.0f;
             }
@@ -2461,11 +2451,11 @@ advance_and_retire_on_completion:
                 flag_0 = 1;
                 float copied[3] = {0.0f, 0.0f, 1.0f};
                 spawn_parented_related_object(
-                    Reimu::SEVEN_ORB_OBJECT, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    Reimu::SEVEN_ORB_OBJECT, position_x, position_y, facing, 1,
                     copied, 3);
                 copied[2] = 2.0f;
                 spawn_unparented_related_object(
-                    Reimu::SEVEN_ORB_OBJECT, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    Reimu::SEVEN_ORB_OBJECT, position_x, position_y, facing, 1,
                     copied, 3);
                 owner_character->dispatch_character_wave_handle(23);
             }
@@ -2476,7 +2466,7 @@ advance_and_retire_on_completion:
                 seven_orb_owner_packet[2] = 2.0f;
                 spawn_unparented_related_object(
                     Reimu::SEVEN_ORB_OBJECT, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1,
+                    facing, 1,
                     seven_orb_owner_packet, 3);
                 --active;
                 return;
@@ -2490,28 +2480,28 @@ advance_and_retire_on_completion:
         }
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
-            color_alpha = static_cast<unsigned char>(lookup_orientation_sine_quantized_abs(
-                static_cast<float>(parent_object->sequence_time * 3.0)) * 127.0 + 127.0);
-            color_red = static_cast<unsigned char>(lookup_orientation_sine_quantized_abs(
-                static_cast<float>(parent_object->sequence_time * 3.0)) * 127.0 + 127.0);
-            color_green = static_cast<unsigned char>(lookup_orientation_sine_quantized_abs(
-                static_cast<float>(parent_object->sequence_time * 3.0)) * 127.0 + 127.0);
+            color_alpha = lookup_orientation_sine_quantized_abs(
+                parent_object->sequence_time * 3.0) * 127.0 + 127.0;
+            color_red = lookup_orientation_sine_quantized_abs(
+                parent_object->sequence_time * 3.0) * 127.0 + 127.0;
+            color_green = lookup_orientation_sine_quantized_abs(
+                parent_object->sequence_time * 3.0) * 127.0 + 127.0;
             break;
         case 2:
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.15f));
+            scale_x = scale_x + 0.15f;
             scale_y = scale_x;
             if (color_alpha < 15)
                 {
             --active;
             return;
         }
-            color_alpha = static_cast<unsigned char>(color_alpha - 15);
-            color_green = static_cast<unsigned char>(color_green - 15);
-            color_red = static_cast<unsigned char>(color_red - 15);
+            color_alpha = color_alpha - 15;
+            color_green = color_green - 15;
+            color_red = color_red - 15;
             break;
         case 3:
             count_projectile_graze(0);
-            position_x += static_cast<float>(facing) * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
             if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -200.0) {
                 --active;
@@ -2519,10 +2509,10 @@ advance_and_retire_on_completion:
             }
             break;
         case 4:
-            scale_x = static_cast<float>(scale_x + 0.5);
+            scale_x = scale_x + 0.5;
             scale_y = scale_x;
             if (color_alpha >= 10) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                color_alpha = color_alpha - 10;
             } else {
                 --active;
                 return;
@@ -2530,15 +2520,15 @@ advance_and_retire_on_completion:
             break;
         case 5:
             rotation_z += this->spin_0;
-            this->spin_0 = static_cast<float>(this->spin_0 * static_cast<double>(0.95f));
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.15f));
-            scale_y = static_cast<float>(scale_y * static_cast<double>(0.97f));
+            this->spin_0 = this->spin_0 * 0.95f;
+            scale_x = scale_x + 0.15f;
+            scale_y = scale_y * 0.97f;
             if (sequence_time < 15 || color_alpha < 15)
                 {
             --active;
             return;
         }
-            color_alpha = static_cast<unsigned char>(color_alpha - 15);
+            color_alpha = color_alpha - 15;
             break;
         }
         {
@@ -2561,7 +2551,7 @@ advance_and_retire_on_completion:
                 dead_sequence_zero[2] = 2.0f;
                 spawn_unparented_related_object(
                     ReimuStoryObjectYakuyokeKigan, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1,
+                    facing, 1,
                     dead_sequence_zero, 3);
                 --active;
                 return;
@@ -2584,7 +2574,7 @@ advance_and_retire_on_completion:
                     completed_sequence_zero[3] = 8.0f;
                 spawn_unparented_related_object(
                     ReimuStoryObjectYakuyokeKigan, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1,
+                    facing, 1,
                     completed_sequence_zero, 4);
                 --active;
                 return;
@@ -2597,12 +2587,12 @@ advance_and_retire_on_completion:
                 dead_sequence_one[2] = 2.0f;
                 spawn_unparented_related_object(
                     ReimuStoryObjectYakuyokeKigan, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1,
+                    facing, 1,
                     dead_sequence_one, 3);
                 --active;
                 return;
             }
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] + static_cast<double>(0.4f));
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] + 0.4f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (position_x > 1380.0 || position_x < -100.0 || position_y < -200.0 || position_y > 900.0)
                 {
@@ -2611,7 +2601,7 @@ advance_and_retire_on_completion:
         }
             break;
         case 2:
-            scale_x = static_cast<float>(scale_x * static_cast<double>(0.9f));
+            scale_x = scale_x * 0.9f;
             scale_y = scale_x;
             if (sequence_time >= 5) {
                 if (color_alpha < 10)
@@ -2619,9 +2609,9 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-                color_alpha = static_cast<unsigned char>(color_alpha - 10);
-                color_green = static_cast<unsigned char>(color_green - 10);
-                color_blue = static_cast<unsigned char>(color_blue - 10);
+                color_alpha = color_alpha - 10;
+                color_green = color_green - 10;
+                color_blue = color_blue - 10;
             }
             break;
         case 3:
@@ -2632,28 +2622,28 @@ advance_and_retire_on_completion:
         }
             if (sequence_time % 6 == 0) {
                 float copied[3] = {spawn_params[SpawnParamHeading], 0.0f, 1.0f};
-                const float radius = static_cast<float>(this->counter_0 * 40.0);
+                const float radius = this->counter_0 * 40.0;
                 if (this->counter_0 == 0.0f) {
                     spawn_unparented_related_object(
-                        ReimuStoryObjectYakuyokeKigan, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuStoryObjectYakuyokeKigan, position_x, position_y, facing, 1,
                         copied, 3);
                 } else {
                     spawn_unparented_related_object(
-                        ReimuStoryObjectYakuyokeKigan, static_cast<float>(lookup_orientation_cosine_quantized_abs(
-                            static_cast<float>(90.0 - copied[0])) * radius * static_cast<float>(facing) + position_x),
-                        static_cast<float>(lookup_orientation_sine_quantized_abs(
-                            static_cast<float>(90.0 - copied[0])) * radius + position_y),
-                        static_cast<unsigned char>(facing), 1,
+                        ReimuStoryObjectYakuyokeKigan, lookup_orientation_cosine_quantized_abs(
+                            90.0 - copied[0]) * radius * facing + position_x,
+                        lookup_orientation_sine_quantized_abs(
+                            90.0 - copied[0]) * radius + position_y,
+                        facing, 1,
                         copied, 3);
                     spawn_unparented_related_object(
-                        ReimuStoryObjectYakuyokeKigan, static_cast<float>(lookup_orientation_cosine_quantized_abs(
-                            static_cast<float>(-copied[0] - 90.0)) * radius * static_cast<float>(facing) + position_x),
-                        static_cast<float>(lookup_orientation_sine_quantized_abs(
-                            static_cast<float>(-copied[0] - 90.0)) * radius + position_y),
-                        static_cast<unsigned char>(facing), 1,
+                        ReimuStoryObjectYakuyokeKigan, lookup_orientation_cosine_quantized_abs(
+                            -copied[0] - 90.0) * radius * facing + position_x,
+                        lookup_orientation_sine_quantized_abs(
+                            -copied[0] - 90.0) * radius + position_y,
+                        facing, 1,
                         copied, 3);
                 }
-                this->counter_0 = static_cast<float>(this->counter_0 + 1.0);
+                this->counter_0 = this->counter_0 + 1.0;
                 owner_character->dispatch_character_wave_handle(0);
             }
             if (this->counter_0 >= spawn_params[SpawnParamLimit3])
@@ -2663,7 +2653,7 @@ advance_and_retire_on_completion:
         }
             break;
         }
-        position_x += static_cast<float>(facing) * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
         {
             if (advance_frame_and_dispatch())
@@ -2677,9 +2667,9 @@ advance_and_retire_on_completion:
         switch (sequence_index) {
         case 0: {
             float *params = spawn_params;
-            params[0] = static_cast<float>(params[0] + 3.0);
+            params[0] = params[0] + 3.0;
             params[1] += this->speed_0;
-            this->speed_0 = static_cast<float>(this->speed_0 * static_cast<double>(0.9f));
+            this->speed_0 = this->speed_0 * 0.9f;
             if (lookup_orientation_sine_quantized_abs(-params[0]) > 0.0)
                 draw_layer = -1;
             else
@@ -2687,29 +2677,29 @@ advance_and_retire_on_completion:
             if (owner_character->attack_state.health <= 0 || attack_state.health <= -1500) {
                 float copied[3] = {0.0f, 0.0f, 4.0f};
                 spawn_unparented_related_object(
-                    ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, facing, 1,
                     copied, 3);
                 copied[1] = 0.75f;
                 copied[2] = 3.0f;
                 spawn_unparented_related_object(
-                    ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, facing, 1,
                     copied, 3);
                 for (int particle = 0; particle < 8; ++particle) {
-                    copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                    copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(20))) + 5.0);
+                    copied[0] = static_cast<unsigned int>(selector_random_roll(360));
+                    copied[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(20))) + 5.0;
                     copied[2] = 5.0f;
                     spawn_unparented_related_object(
-                        ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, facing, 1,
                         copied, 3);
                 }
                 --active;
                 return;
             }
-            rotation_z = static_cast<float>(rotation_z + 2.0);
-            position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                spawn_params[SpawnParamSpeed] * static_cast<float>(facing) + owner_character->position_x);
-            position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                spawn_params[SpawnParamSpeed] * static_cast<double>(0.2f) + (owner_character->position_y + 100.0));
+            rotation_z = rotation_z + 2.0;
+            position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                spawn_params[SpawnParamSpeed] * facing + owner_character->position_x;
+            position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                spawn_params[SpawnParamSpeed] * 0.2f + (owner_character->position_y + 100.0);
             if (owner_character->flag_0 == 1) {
                 float copied[4];
                 copied[0] = 0.0f;
@@ -2717,14 +2707,14 @@ advance_and_retire_on_completion:
                 copied[2] = 3.0f;
                 copied[3] = 0.0f;
                 spawn_unparented_related_object(
-                    ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, facing, 1,
                     copied, 3);
                 copied[0] = spawn_params[SpawnParamHeading];
-                copied[1] = static_cast<float>(attack_state.health * 0.25);
+                copied[1] = attack_state.health * 0.25;
                 copied[2] = 1.0f;
                 copied[3] = spawn_params[SpawnParamLimit3];
                 spawn_unparented_related_object(
-                    ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, facing, 1,
                     copied, 4);
                 --active;
                 return;
@@ -2733,17 +2723,17 @@ advance_and_retire_on_completion:
         }
         case 1: {
             if (attack_state.collision_result == th105::CollisionGrazed) {
-                attack_state.remaining_hits = static_cast<unsigned char>(attack_state.remaining_hits + 1);
+                attack_state.remaining_hits = attack_state.remaining_hits + 1;
                 attack_state.collision_result = 0;
-                attack_state.health = static_cast<short>(attack_state.health - 20);
+                attack_state.health = attack_state.health - 20;
             }
-            const float intensity = static_cast<float>((attack_state.health + 1000) / 1000.0);
-            const unsigned char color = static_cast<unsigned char>(static_cast<int>(intensity * 255.0));
+            const float intensity = (attack_state.health + 1000) / 1000.0;
+            const unsigned char color = intensity * 255.0;
             color_green = color;
             color_blue = color;
             if (attack_state.collision_result != 0 && flag_1 == 0) {
                 flag_1 = 1;
-                attack_state.health = static_cast<short>(attack_state.health - 500);
+                attack_state.health = attack_state.health - 500;
             }
             if (owner_character->attack_state.health <= 0 || attack_state.health <= -1000) {
                 float health_packet[3];
@@ -2751,42 +2741,42 @@ advance_and_retire_on_completion:
                 health_packet[1] = 0.0f;
                 health_packet[2] = 4.0f;
                 spawn_unparented_related_object(
-                    ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, facing, 1,
                     health_packet, 3);
                 for (int particle = 0; particle < 8; ++particle) {
-                    health_packet[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                    health_packet[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(20))) + 5.0);
+                    health_packet[0] = static_cast<unsigned int>(selector_random_roll(360));
+                    health_packet[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(20))) + 5.0;
                     health_packet[2] = 5.0f;
                     spawn_unparented_related_object(
-                        ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, facing, 1,
                         health_packet, 3);
                 }
                 health_packet[1] = 0.75f;
                 health_packet[2] = 3.0f;
                 spawn_unparented_related_object(
                     ReimuStoryObjectOdoruOnmyouDama, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1,
+                    facing, 1,
                     health_packet, 3);
                 --active;
                 return;
             }
             rotation_z += this->spin_0;
-            if ((static_cast<float>(facing) * velocity_x > 0.0 && position_x > 1240.0f) ||
-                    (static_cast<float>(facing) * velocity_x < 0.0 && position_x < 40.0f))
-                facing = static_cast<signed char>(-facing);
-            velocity_y = static_cast<float>(velocity_y - 0.5);
+            if ((facing * velocity_x > 0.0 && position_x > 1240.0f) ||
+                    (facing * velocity_x < 0.0 && position_x < 40.0f))
+                facing = -facing;
+            velocity_y = velocity_y - 0.5;
             if (position_y <= 80.0f && velocity_y < 0.0f) {
                 if (count_0 < spawn_params[SpawnParamLimit3]) {
-                    count_0 = static_cast<short>(count_0 + 1);
+                    count_0 = count_0 + 1;
                     flag_1 = 0;
-                    attack_state.health = static_cast<short>(attack_state.health - 250);
+                    attack_state.health = attack_state.health - 250;
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
-                    velocity_y = static_cast<float>(-velocity_y * static_cast<double>(0.95f));
+                    velocity_y = -velocity_y * 0.95f;
                     float copied[3] = {0.0f, 0.0f, 6.0f};
                     spawn_unparented_related_object(
                         ReimuStoryObjectOdoruOnmyouDama, position_x, stage_surface_height_at_x(this),
-                        static_cast<unsigned char>(facing), 1,
+                        facing, 1,
                         copied, 3);
                 } else {
                     float exhausted_packet[3];
@@ -2794,24 +2784,24 @@ advance_and_retire_on_completion:
                     exhausted_packet[1] = 0.0f;
                     exhausted_packet[2] = 4.0f;
                     spawn_unparented_related_object(
-                        ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, facing, 1,
                         exhausted_packet, 3);
                     for (int particle = 0; particle < 8; ++particle) {
-                        exhausted_packet[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                        exhausted_packet[0] = static_cast<unsigned int>(selector_random_roll(360));
                         exhausted_packet[1] =
-                            static_cast<float>(static_cast<float>(static_cast<unsigned int>(
+                            static_cast<float>(static_cast<unsigned int>(
                                                    selector_random_roll(20))) +
-                                               5.0);
+                                               5.0;
                         exhausted_packet[2] = 5.0f;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, facing, 1,
                             exhausted_packet, 3);
                     }
                     exhausted_packet[2] = 3.0f;
                     exhausted_packet[1] = 0.75f;
                     spawn_unparented_related_object(
                         ReimuStoryObjectOdoruOnmyouDama, position_x, position_y,
-                        static_cast<unsigned char>(facing), 1,
+                        facing, 1,
                         exhausted_packet, 3);
                     --active;
                     return;
@@ -2822,12 +2812,12 @@ advance_and_retire_on_completion:
         case 3:
             scale_x += spawn_params[SpawnParamSpeed];
             scale_y = scale_x;
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] * static_cast<double>(0.95f));
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.95f;
             if (sequence_time >= 5) {
                 if (color_alpha >= 10) {
-                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
-                    color_green = static_cast<unsigned char>(color_green - 10);
-                    color_red = static_cast<unsigned char>(color_red - 10);
+                    color_alpha = color_alpha - 10;
+                    color_green = color_green - 10;
+                    color_red = color_red - 10;
                 } else {
                     --active;
                     return;
@@ -2835,13 +2825,13 @@ advance_and_retire_on_completion:
             }
             break;
         case 4:
-            scale_x = static_cast<float>(scale_x * static_cast<double>(0.9f));
+            scale_x = scale_x * 0.9f;
             scale_y = scale_x;
             if (sequence_time >= 5) {
                 if (color_alpha >= 10) {
-                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
-                    color_green = static_cast<unsigned char>(color_green - 10);
-                    color_red = static_cast<unsigned char>(color_red - 10);
+                    color_alpha = color_alpha - 10;
+                    color_green = color_green - 10;
+                    color_red = color_red - 10;
                 } else {
                     --active;
                     return;
@@ -2849,15 +2839,15 @@ advance_and_retire_on_completion:
             }
             break;
         case 5:
-            scale_x = static_cast<float>(scale_x * static_cast<double>(0.99f));
+            scale_x = scale_x * 0.99f;
             scale_y = scale_x;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] * static_cast<double>(0.95f));
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.95f;
             if (sequence_time >= 5) {
                 if (color_alpha >= 10) {
-                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
-                    color_green = static_cast<unsigned char>(color_green - 10);
-                    color_red = static_cast<unsigned char>(color_red - 10);
+                    color_alpha = color_alpha - 10;
+                    color_green = color_green - 10;
+                    color_red = color_red - 10;
                 } else {
                     --active;
                     return;
@@ -2865,14 +2855,14 @@ advance_and_retire_on_completion:
             }
             break;
         case 6:
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.05f));
+            scale_x = scale_x + 0.05f;
             scale_y = scale_x;
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] * static_cast<double>(0.95f));
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.95f;
             if (sequence_time >= 0) {
                 if (color_alpha >= 10) {
-                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
-                    color_green = static_cast<unsigned char>(color_green - 10);
-                    color_red = static_cast<unsigned char>(color_red - 10);
+                    color_alpha = color_alpha - 10;
+                    color_green = color_green - 10;
+                    color_red = color_red - 10;
                 } else {
                     --active;
                     return;
@@ -2880,7 +2870,7 @@ advance_and_retire_on_completion:
             }
             break;
         }
-        position_x += static_cast<float>(facing) * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
         if (advance_frame_and_dispatch())
             --active;
@@ -2894,23 +2884,23 @@ advance_and_retire_on_completion:
             if (owner_character->attack_state.health <= 0)
                 state_0 = 2;
             if (state_0 == 0) {
-                this->pulse_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
-                    static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.2f) + 5.0);
-                scale_x = static_cast<float>((1.0 - this->ease_0) * this->pulse_1);
+                this->pulse_1 = lookup_orientation_sine_quantized_abs(
+                    sequence_time * 3.0) * 0.2f + 5.0;
+                scale_x = (1.0 - this->ease_0) * this->pulse_1;
                 scale_y = scale_x;
-                this->ease_0 = static_cast<float>(this->ease_0 * static_cast<double>(0.95f));
-                owner_character->inner_boundary_min_x = static_cast<float>(position_x - scale_x * 45.0);
-                owner_character->inner_boundary_max_x = static_cast<float>(scale_x * 45.0 + position_x);
-                owner_character->inner_boundary_max_y = static_cast<float>(scale_x * 45.0 + position_y);
-                owner_character->inner_boundary_min_y = static_cast<float>(position_y - scale_x * 45.0);
+                this->ease_0 = this->ease_0 * 0.95f;
+                owner_character->inner_boundary_min_x = position_x - scale_x * 45.0;
+                owner_character->inner_boundary_max_x = scale_x * 45.0 + position_x;
+                owner_character->inner_boundary_max_y = scale_x * 45.0 + position_y;
+                owner_character->inner_boundary_min_y = position_y - scale_x * 45.0;
             }
             if (state_0 == 2) {
-                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+                scale_x = scale_x + 0.1f;
                 scale_y = scale_x;
                 if (color_alpha >= 10) {
-                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
-                    color_green = static_cast<unsigned char>(color_green - 10);
-                    color_blue = static_cast<unsigned char>(color_blue - 10);
+                    color_alpha = color_alpha - 10;
+                    color_green = color_green - 10;
+                    color_blue = color_blue - 10;
                 } else {
                     --active;
                     return;
@@ -2921,23 +2911,23 @@ advance_and_retire_on_completion:
             if (owner_character->attack_state.health <= 0)
                 state_0 = 2;
             if (state_0 == 0) {
-                this->pulse_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
-                    static_cast<float>(sequence_time * 2.0)) * 0.5 + 10.0);
-                scale_x = static_cast<float>((1.0 - this->ease_0) * this->pulse_1);
+                this->pulse_1 = lookup_orientation_sine_quantized_abs(
+                    sequence_time * 2.0) * 0.5 + 10.0;
+                scale_x = (1.0 - this->ease_0) * this->pulse_1;
                 scale_y = scale_x;
-                this->ease_0 = static_cast<float>(this->ease_0 * static_cast<double>(0.95f));
-                owner_character->outer_boundary_min_x = static_cast<float>(position_x - scale_x * 45.0);
-                owner_character->outer_boundary_max_x = static_cast<float>(scale_x * 45.0 + position_x);
-                owner_character->outer_boundary_max_y = static_cast<float>(scale_x * 45.0 + position_y);
-                owner_character->outer_boundary_min_y = static_cast<float>(position_y - scale_x * 45.0);
+                this->ease_0 = this->ease_0 * 0.95f;
+                owner_character->outer_boundary_min_x = position_x - scale_x * 45.0;
+                owner_character->outer_boundary_max_x = scale_x * 45.0 + position_x;
+                owner_character->outer_boundary_max_y = scale_x * 45.0 + position_y;
+                owner_character->outer_boundary_min_y = position_y - scale_x * 45.0;
             }
             if (state_0 == 2) {
-                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+                scale_x = scale_x + 0.1f;
                 scale_y = scale_x;
                 if (color_alpha >= 10) {
-                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
-                    color_green = static_cast<unsigned char>(color_green - 10);
-                    color_blue = static_cast<unsigned char>(color_blue - 10);
+                    color_alpha = color_alpha - 10;
+                    color_green = color_green - 10;
+                    color_blue = color_blue - 10;
                 } else {
                     --active;
                     return;
@@ -2951,38 +2941,38 @@ advance_and_retire_on_completion:
                 retirement_flash[2] = 3.0f;
                 spawn_unparented_related_object(
                     Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1,
+                    facing, 1,
                     retirement_flash, 3);
                 --active;
                 return;
             }
             double directed_x_heading = facing;
             directed_x_heading *= velocity_x;
-            rotation_z = atan2_degrees(velocity_y, static_cast<float>(directed_x_heading));
+            rotation_z = atan2_degrees(velocity_y, directed_x_heading);
             // A crossing flips the velocity and wraps the shot to the opposite edge.
             if (state_0 == 0) {
                 if (velocity_y > 0.0 && position_y > owner_character->inner_boundary_max_y) {
                     velocity_y = -velocity_y;
                     float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
-                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, facing, 1,
                         flash, 3);
                     position_y = owner_character->inner_boundary_min_y;
                     state_0 = 1;
                     spawn_unparented_related_object(
-                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, facing, 1,
                         flash, 3);
                 }
                 if (velocity_y < 0.0 && position_y < owner_character->inner_boundary_min_y) {
                     velocity_y = -velocity_y;
                     float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
-                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, facing, 1,
                         flash, 3);
                     position_y = owner_character->inner_boundary_max_y;
                     state_0 = 1;
                     spawn_unparented_related_object(
-                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, facing, 1,
                         flash, 3);
                 }
                 double directed_x_inner_right = facing;
@@ -2991,12 +2981,12 @@ advance_and_retire_on_completion:
                     velocity_x = -velocity_x;
                     float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
-                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, facing, 1,
                         flash, 3);
                     position_x = owner_character->inner_boundary_min_x;
                     state_0 = 1;
                     spawn_unparented_related_object(
-                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, facing, 1,
                         flash, 3);
                 }
                 double directed_x_inner_left = facing;
@@ -3005,12 +2995,12 @@ advance_and_retire_on_completion:
                     velocity_x = -velocity_x;
                     float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
-                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, facing, 1,
                         flash, 3);
                     position_x = owner_character->inner_boundary_max_x;
                     state_0 = 1;
                     spawn_unparented_related_object(
-                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, facing, 1,
                         flash, 3);
                 }
             }
@@ -3019,24 +3009,24 @@ advance_and_retire_on_completion:
                     velocity_y = -velocity_y;
                     float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
-                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, facing, 1,
                         flash, 3);
                     position_y = owner_character->outer_boundary_min_y;
                     state_0 = 2;
                     spawn_unparented_related_object(
-                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, facing, 1,
                         flash, 3);
                 }
                 if (velocity_y < 0.0 && position_y < owner_character->outer_boundary_min_y) {
                     velocity_y = -velocity_y;
                     float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
-                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, facing, 1,
                         flash, 3);
                     position_y = owner_character->outer_boundary_max_y;
                     state_0 = 2;
                     spawn_unparented_related_object(
-                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, facing, 1,
                         flash, 3);
                 }
                 double directed_x_outer_right = facing;
@@ -3045,12 +3035,12 @@ advance_and_retire_on_completion:
                     velocity_x = -velocity_x;
                     float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
-                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, facing, 1,
                         flash, 3);
                     position_x = owner_character->outer_boundary_min_x;
                     state_0 = 2;
                     spawn_unparented_related_object(
-                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, facing, 1,
                         flash, 3);
                 }
                 double directed_x_outer_left = facing;
@@ -3059,12 +3049,12 @@ advance_and_retire_on_completion:
                     velocity_x = -velocity_x;
                     float flash[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
-                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, facing, 1,
                         flash, 3);
                     position_x = owner_character->outer_boundary_max_x;
                     state_0 = 2;
                     spawn_unparented_related_object(
-                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y, facing, 1,
                         flash, 3);
                 }
             }
@@ -3076,7 +3066,7 @@ advance_and_retire_on_completion:
             break;
         }
         case Reimu::EDGE_FLASH:
-            scale_x = static_cast<float>(scale_x * static_cast<double>(0.9f));
+            scale_x = scale_x * 0.9f;
             scale_y = scale_x;
             if (sequence_time >= 5) {
                 if (color_alpha < 10)
@@ -3084,11 +3074,11 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                color_alpha = color_alpha - 10;
             }
             break;
         }
-        position_x += static_cast<float>(facing) * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
         {
             if (advance_frame_and_dispatch())
@@ -3108,20 +3098,20 @@ advance_and_retire_on_completion:
         switch (sequence_index) {
         case 0: case 1: case 2:
             count_projectile_graze(0);
-            rotation_z = static_cast<float>(rotation_z + 10.0);
+            rotation_z = rotation_z + 10.0;
             if (owner_character->attack_state.health <= 0) {
                 packet_story_shinrei_houju_health[0] = 0.0f;
                 packet_story_shinrei_houju_health[1] = 0.0f;
-                packet_story_shinrei_houju_health[2] = static_cast<float>(sequence_index + 6.0);
+                packet_story_shinrei_houju_health[2] = sequence_index + 6.0;
                 spawn_unparented_related_object(
                     ReimuStoryObjectShinreiHouju, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1,
+                    facing, 1,
                     packet_story_shinrei_houju_health, 3);
                 --active;
                 return;
             }
             if (flag_0 == 0) {
-                spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] * static_cast<double>(0.95f));
+                spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.95f;
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 if (sequence_time >= 40) {
                     attack_state.remaining_hits = 1;
@@ -3133,64 +3123,62 @@ advance_and_retire_on_completion:
                 }
                 if (sequence_time % 10 == 0) {
                     float copied[3];
-                    copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                    copied[1] = static_cast<float>(
-                        static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) *
-                            static_cast<double>(0.1f) +
-                        2.0);
-                    copied[2] = static_cast<float>(sequence_index + 3.0);
+                    copied[0] = static_cast<unsigned int>(selector_random_roll(360));
+                    copied[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) *
+                            0.1f +
+                        2.0;
+                    copied[2] = sequence_index + 3.0;
                     spawn_unparented_related_object(
-                        ReimuStoryObjectShinreiHouju, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuStoryObjectShinreiHouju, position_x, position_y, facing, 1,
                         copied, 3);
                 }
             }
             if (flag_0 == 1 && owner_character->current_action == ReimuShinreiHoujuPattern &&
                     owner_character->sequence_index == 6) {
                 const int axis = selector_random_roll(2);
-                const float width = static_cast<float>(
-                    static_cast<float>(static_cast<unsigned int>(selector_random_roll(120))) *
-                    static_cast<double>(0.1f));
+                const float width = static_cast<float>(static_cast<unsigned int>(selector_random_roll(120))) *
+                    0.1f;
                 switch (g_battle_difficulty) {
                 case DifficultyNormal:
                     for (float sector = 0.0f; sector < 2.0f; sector += 1.0f) {
                         if (axis == 0)
-                            packet_story_shinrei_houju_burst[0] = static_cast<float>(sector * 180.0 + 90.0);
+                            packet_story_shinrei_houju_burst[0] = sector * 180.0 + 90.0;
                         else
-                            packet_story_shinrei_houju_burst[0] = static_cast<float>(sector * 180.0);
+                            packet_story_shinrei_houju_burst[0] = sector * 180.0;
                         packet_story_shinrei_houju_burst[1] = width;
-                        packet_story_shinrei_houju_burst[2] = static_cast<float>(sequence_index);
+                        packet_story_shinrei_houju_burst[2] = sequence_index;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectShinreiHoujuChild, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectShinreiHoujuChild, position_x, position_y, facing, 1,
                             packet_story_shinrei_houju_burst, 3);
                     }
                     break;
                 case DifficultyHard:
                     for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
-                        packet_story_shinrei_houju_burst[0] = static_cast<float>(sector * 90.0);
+                        packet_story_shinrei_houju_burst[0] = sector * 90.0;
                         packet_story_shinrei_houju_burst[1] = width;
-                        packet_story_shinrei_houju_burst[2] = static_cast<float>(sequence_index);
+                        packet_story_shinrei_houju_burst[2] = sequence_index;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectShinreiHoujuChild, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectShinreiHoujuChild, position_x, position_y, facing, 1,
                             packet_story_shinrei_houju_burst, 3);
                     }
                     break;
                 case DifficultyLunatic:
                     for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
-                        packet_story_shinrei_houju_burst[0] = static_cast<float>(sector * 90.0);
+                        packet_story_shinrei_houju_burst[0] = sector * 90.0;
                         packet_story_shinrei_houju_burst[1] = width;
-                        packet_story_shinrei_houju_burst[2] = static_cast<float>(sequence_index);
+                        packet_story_shinrei_houju_burst[2] = sequence_index;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectShinreiHoujuChild, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectShinreiHoujuChild, position_x, position_y, facing, 1,
                             packet_story_shinrei_houju_burst, 3);
                     }
                     break;
                 }
                 packet_story_shinrei_houju_burst[0] = 0.0f;
                 packet_story_shinrei_houju_burst[1] = 0.5f;
-                packet_story_shinrei_houju_burst[2] = static_cast<float>(sequence_index + 6.0);
+                packet_story_shinrei_houju_burst[2] = sequence_index + 6.0;
                 spawn_unparented_related_object(
                     ReimuStoryObjectShinreiHouju, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1,
+                    facing, 1,
                     packet_story_shinrei_houju_burst, 3);
                 --active;
                 return;
@@ -3198,29 +3186,29 @@ advance_and_retire_on_completion:
             break;
         case 3: case 4: case 5:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] * static_cast<double>(0.99f));
-            scale_x = static_cast<float>(scale_x * static_cast<double>(0.9f));
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.99f;
+            scale_x = scale_x * 0.9f;
             scale_y = scale_x;
             if (color_alpha < 10)
                 {
             --active;
             return;
         }
-            color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            color_alpha = color_alpha - 10;
             break;
         case 6: case 7: case 8:
             scale_x += spawn_params[SpawnParamSpeed];
             scale_y = scale_x;
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] * static_cast<double>(0.92f));
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.92f;
             if (color_alpha < 10)
                 {
             --active;
             return;
         }
-            color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            color_alpha = color_alpha - 10;
             break;
         }
-        position_x += static_cast<float>(facing) * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
         if (position_x > 1680.0 || position_x < -400.0 || position_y > 1480.0 || position_y < -520.0) {
             --active;
@@ -3243,19 +3231,18 @@ advance_and_retire_on_completion:
         switch (sequence_index) {
         case 0: case 1: case 2:
             count_projectile_graze(0);
-            rotation_z = static_cast<float>(rotation_z + 10.0);
+            rotation_z = rotation_z + 10.0;
             if (owner_character->attack_state.health <= 0 ||
-                    static_cast<signed char>(attack_state.remaining_hits) <= 0) {
+                    attack_state.remaining_hits <= 0) {
                 float copied[3];
                 for (int particle = 0; particle < 4; ++particle) {
-                    copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                    copied[1] = static_cast<float>(
-                        static_cast<float>(static_cast<unsigned int>(selector_random_roll(100))) *
-                            static_cast<double>(0.1f) +
-                        5.0);
-                    copied[2] = static_cast<float>(sequence_index + 3.0);
+                    copied[0] = static_cast<unsigned int>(selector_random_roll(360));
+                    copied[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(100))) *
+                            0.1f +
+                        5.0;
+                    copied[2] = sequence_index + 3.0;
                     spawn_unparented_related_object(
-                        ReimuStoryObjectShinreiHoujuChild, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                        ReimuStoryObjectShinreiHoujuChild, position_x, position_y, facing, 1,
                         copied, 3);
                 }
                 {
@@ -3264,34 +3251,33 @@ advance_and_retire_on_completion:
         }
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] + static_cast<double>(0.15f));
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] + 0.15f;
             if (sequence_time % 10 == 0) {
                 float copied[3];
-                copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                copied[1] = static_cast<float>(
-                    static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) *
-                        static_cast<double>(0.1f) +
-                    2.0);
-                copied[2] = static_cast<float>(sequence_index + 3.0);
+                copied[0] = static_cast<unsigned int>(selector_random_roll(360));
+                copied[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) *
+                        0.1f +
+                    2.0;
+                copied[2] = sequence_index + 3.0;
                 spawn_unparented_related_object(
-                    ReimuStoryObjectShinreiHouju, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectShinreiHouju, position_x, position_y, facing, 1,
                     copied, 3);
             }
             break;
         case 3: case 4: case 5:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] * static_cast<double>(0.98f));
-            scale_x = static_cast<float>(scale_x * static_cast<double>(0.9f));
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.98f;
+            scale_x = scale_x * 0.9f;
             scale_y = scale_x;
             if (color_alpha < 10)
                 {
             --active;
             return;
         }
-            color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            color_alpha = color_alpha - 10;
             break;
         }
-        position_x += static_cast<float>(facing) * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
         if (position_x > 1680.0 || position_x < -400.0 || position_y > 1480.0 || position_y < -520.0) {
             --active;
@@ -3311,20 +3297,20 @@ advance_and_retire_on_completion:
                 state_0 = 2;
                 float copied[3] = {rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
-                    ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectKyoukaiMikoA, position_x, position_y, facing, 1,
                     copied, 3);
                 copied[2] = 3.0f;
                 spawn_unparented_related_object(
-                    ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectKyoukaiMikoA, position_x, position_y, facing, 1,
                     copied, 3);
                 owner_character->dispatch_indexed_event_member(th105::SystemSoundBorderCrash);
             }
             if (state_0 == 0) {
-                this->pulse_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
-                    static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.2f) + 1.0);
-                scale_x = static_cast<float>((1.0 - this->ease_0) * this->pulse_1);
+                this->pulse_1 = lookup_orientation_sine_quantized_abs(
+                    sequence_time * 3.0) * 0.2f + 1.0;
+                scale_x = (1.0 - this->ease_0) * this->pulse_1;
                 scale_y = scale_x;
-                this->ease_0 = static_cast<float>(this->ease_0 * static_cast<double>(0.95f));
+                this->ease_0 = this->ease_0 * 0.95f;
                 if (owner_character->delay_3 == 0) {
                     sequence_time = 0;
                     state_0 = 1;
@@ -3341,11 +3327,11 @@ advance_and_retire_on_completion:
                         mode3_packet[1] = 2.0f;
                         mode3_packet[2] = 4.0f;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, facing, 1,
                             mode3_packet, 3);
                         mode3_packet[2] = 5.0f;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, facing, 1,
                             mode3_packet, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -3356,11 +3342,11 @@ advance_and_retire_on_completion:
                         mode2_packet[1] = 2.0f;
                         mode2_packet[2] = 4.0f;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, facing, 1,
                             mode2_packet, 3);
                         mode2_packet[2] = 5.0f;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, facing, 1,
                             mode2_packet, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -3371,11 +3357,11 @@ advance_and_retire_on_completion:
                         mode1_packet[1] = 2.0f;
                         mode1_packet[2] = 4.0f;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, facing, 1,
                             mode1_packet, 3);
                         mode1_packet[2] = 5.0f;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, facing, 1,
                             mode1_packet, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -3386,11 +3372,11 @@ advance_and_retire_on_completion:
                         mode0_packet[1] = 2.0f;
                         mode0_packet[2] = 4.0f;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, facing, 1,
                             mode0_packet, 3);
                         mode0_packet[2] = 5.0f;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoA, position_x, position_y, facing, 1,
                             mode0_packet, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -3398,44 +3384,44 @@ advance_and_retire_on_completion:
                 }
             }
             if (state_0 == 2) {
-                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+                scale_x = scale_x + 0.1f;
                 scale_y = scale_x;
                 if (color_alpha < 10)
                     {
             --active;
             return;
         }
-                color_alpha = static_cast<unsigned char>(color_alpha - 10);
-                color_green = static_cast<unsigned char>(color_green - 10);
-                color_blue = static_cast<unsigned char>(color_blue - 10);
+                color_alpha = color_alpha - 10;
+                color_green = color_green - 10;
+                color_blue = color_blue - 10;
             }
             break;
         case 2:
             if (color_green >= 5) {
-                color_green = static_cast<unsigned char>(color_green - 5);
-                color_red = static_cast<unsigned char>(color_red - 5);
+                color_green = color_green - 5;
+                color_red = color_red - 5;
             } else {
                 color_green = 0;
                 color_red = 0;
             }
             break;
         case 3:
-            rotation_z = static_cast<float>(rotation_z + 8.0);
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.2f));
+            rotation_z = rotation_z + 8.0;
+            scale_x = scale_x + 0.2f;
             scale_y = scale_x;
             if (color_alpha < 10)
                 {
             --active;
             return;
         }
-            color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            color_alpha = color_alpha - 10;
             break;
         case 4:
             if (owner_character->attack_state.health <= 7500)
                 state_0 = 1;
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] + static_cast<double>(0.1f));
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] + 0.1f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            rotation_z = static_cast<float>(rotation_z + 2.0);
+            rotation_z = rotation_z + 2.0;
             count_projectile_graze(0);
             count_recoverable_clash(0);
             if (attack_state.collision_result != 0) {
@@ -3444,18 +3430,18 @@ advance_and_retire_on_completion:
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 1;
                 }
-                count_1 = static_cast<short>(count_1 + 1);
+                count_1 = count_1 + 1;
             }
             if (state_0 == 1) {
                 attack_state.remaining_hits = 0;
-                scale_x = static_cast<float>(scale_x + static_cast<double>(0.05f));
+                scale_x = scale_x + 0.05f;
                 scale_y = scale_x;
                 if (color_alpha < 10)
                     {
             --active;
             return;
         }
-                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                color_alpha = color_alpha - 10;
             }
             if (position_x >= 1800.0 || position_x < -520.0f || position_y > 1400.0f || position_y < -800.0)
                 {
@@ -3464,17 +3450,17 @@ advance_and_retire_on_completion:
         }
             break;
         case 5:
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+            scale_x = scale_x + 0.1f;
             scale_y = scale_x;
             if (color_alpha < 10)
                 {
             --active;
             return;
         }
-            color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            color_alpha = color_alpha - 10;
             break;
         }
-        position_x += static_cast<float>(facing) * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
         {
             if (advance_frame_and_dispatch())
@@ -3492,20 +3478,20 @@ advance_and_retire_on_completion:
                 state_0 = 2;
                 float copied[3] = {rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
-                    ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectKyoukaiMikoB, position_x, position_y, facing, 1,
                     copied, 3);
                 copied[2] = 3.0f;
                 spawn_unparented_related_object(
-                    ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectKyoukaiMikoB, position_x, position_y, facing, 1,
                     copied, 3);
                 owner_character->dispatch_indexed_event_member(th105::SystemSoundBorderCrash);
             }
             if (state_0 == 0) {
-                this->pulse_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
-                    static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.2f) + 1.0);
-                scale_x = static_cast<float>((1.0 - this->ease_0) * this->pulse_1);
+                this->pulse_1 = lookup_orientation_sine_quantized_abs(
+                    sequence_time * 3.0) * 0.2f + 1.0;
+                scale_x = (1.0 - this->ease_0) * this->pulse_1;
                 scale_y = scale_x;
-                this->ease_0 = static_cast<float>(this->ease_0 * static_cast<double>(0.95f));
+                this->ease_0 = this->ease_0 * 0.95f;
                 if (owner_character->delay_3 == 0) {
                     sequence_time = 0;
                     state_0 = 1;
@@ -3517,17 +3503,17 @@ advance_and_retire_on_completion:
                     if (sequence_time % 135 == 0) {
                         float copied[3];
                         for (float sector = 0.0f; sector < 8.0f; sector += 1.0f) {
-                            copied[0] = static_cast<float>(sector * 45.0 + rotation_z);
+                            copied[0] = sector * 45.0 + rotation_z;
                             copied[1] = 10.0f;
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
-                                ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                ReimuStoryObjectKyoukaiMikoB, position_x, position_y, facing, 1,
                                 copied, 3);
                         }
                         copied[0] = rotation_z;
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoB, position_x, position_y, facing, 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -3536,17 +3522,17 @@ advance_and_retire_on_completion:
                     if (sequence_time % 165 == 0) {
                         float copied[3];
                         for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
-                            copied[0] = static_cast<float>(sector * 90.0 + rotation_z);
+                            copied[0] = sector * 90.0 + rotation_z;
                             copied[1] = 10.0f;
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
-                                ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                ReimuStoryObjectKyoukaiMikoB, position_x, position_y, facing, 1,
                                 copied, 3);
                         }
                         copied[0] = rotation_z;
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoB, position_x, position_y, facing, 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -3555,17 +3541,17 @@ advance_and_retire_on_completion:
                     if (sequence_time % 195 == 0) {
                         float copied[3];
                         for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
-                            copied[0] = static_cast<float>(sector * 90.0 + rotation_z);
+                            copied[0] = sector * 90.0 + rotation_z;
                             copied[1] = 10.0f;
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
-                                ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                ReimuStoryObjectKyoukaiMikoB, position_x, position_y, facing, 1,
                                 copied, 3);
                         }
                         copied[0] = rotation_z;
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoB, position_x, position_y, facing, 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -3574,17 +3560,17 @@ advance_and_retire_on_completion:
                     if (sequence_time % 225 == 0) {
                         float copied[3];
                         for (float sector = 0.0f; sector < 2.0f; sector += 1.0f) {
-                            copied[0] = static_cast<float>(sector * 180.0 + rotation_z);
+                            copied[0] = sector * 180.0 + rotation_z;
                             copied[1] = 10.0f;
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
-                                ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                ReimuStoryObjectKyoukaiMikoB, position_x, position_y, facing, 1,
                                 copied, 3);
                         }
                         copied[0] = rotation_z;
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoB, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoB, position_x, position_y, facing, 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -3592,54 +3578,54 @@ advance_and_retire_on_completion:
                 }
             }
             if (state_0 == 2) {
-                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+                scale_x = scale_x + 0.1f;
                 scale_y = scale_x;
                 if (color_alpha < 10)
                     {
             --active;
             return;
         }
-                color_alpha = static_cast<unsigned char>(color_alpha - 10);
-                color_green = static_cast<unsigned char>(color_green - 10);
-                color_blue = static_cast<unsigned char>(color_blue - 10);
+                color_alpha = color_alpha - 10;
+                color_green = color_green - 10;
+                color_blue = color_blue - 10;
             }
             break;
         case 2:
             if (color_green >= 5) {
-                color_green = static_cast<unsigned char>(color_green - 5);
-                color_red = static_cast<unsigned char>(color_red - 5);
+                color_green = color_green - 5;
+                color_red = color_red - 5;
             } else {
                 color_green = 0;
                 color_red = 0;
             }
             break;
         case 3:
-            rotation_z = static_cast<float>(rotation_z + 8.0);
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.2f));
+            rotation_z = rotation_z + 8.0;
+            scale_x = scale_x + 0.2f;
             scale_y = scale_x;
             if (color_alpha < 10)
                 {
             --active;
             return;
         }
-            color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            color_alpha = color_alpha - 10;
             break;
         case 4:
             if (owner_character->attack_state.health <= 5000)
                 state_0 = 2;
             if (state_0 == 0) {
                 if (color_alpha < 250)
-                    color_alpha = static_cast<unsigned char>(color_alpha + 5);
+                    color_alpha = color_alpha + 5;
                 else {
                     color_alpha = 255;
                     attack_state.remaining_hits = 1;
                     state_0 = 1;
                 }
             }
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.05f));
+            scale_x = scale_x + 0.05f;
             if (scale_x > 1.0f)
                 scale_x = 1.0f;
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] * static_cast<double>(0.95f));
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.95f;
             if (spawn_params[SpawnParamSpeed] <= 4.0f)
                 spawn_params[SpawnParamSpeed] = 4.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -3651,7 +3637,7 @@ advance_and_retire_on_completion:
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 1;
                 }
-                count_1 = static_cast<short>(count_1 + 1);
+                count_1 = count_1 + 1;
             }
             if (state_0 == 2) {
                 attack_state.remaining_hits = 0;
@@ -3660,25 +3646,25 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-                color_alpha = static_cast<unsigned char>(color_alpha - 10);
-                color_green = static_cast<unsigned char>(color_green - 10);
-                color_red = static_cast<unsigned char>(color_red - 10);
+                color_alpha = color_alpha - 10;
+                color_green = color_green - 10;
+                color_red = color_red - 10;
             }
             if (position_x >= 1800.0 || position_x < -520.0f || position_y > 1400.0f || position_y < -800.0)
                 state_0 = 2;
             break;
         case 5:
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+            scale_x = scale_x + 0.1f;
             scale_y = scale_x;
             if (color_alpha < 10)
                 {
             --active;
             return;
         }
-            color_alpha = static_cast<unsigned char>(color_alpha - 10);
+            color_alpha = color_alpha - 10;
             break;
         }
-        position_x += static_cast<float>(facing) * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
         if (advance_frame_and_dispatch())
             --active;
@@ -3697,20 +3683,20 @@ advance_and_retire_on_completion:
                 state_0 = 2;
                 float copied[3] = {rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
-                    ReimuStoryObjectKyoukaiMikoC, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectKyoukaiMikoC, position_x, position_y, facing, 1,
                     copied, 3);
                 copied[2] = 3.0f;
                 spawn_unparented_related_object(
-                    ReimuStoryObjectKyoukaiMikoC, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectKyoukaiMikoC, position_x, position_y, facing, 1,
                     copied, 3);
                 owner_character->dispatch_indexed_event_member(th105::SystemSoundBorderCrash);
             }
             if (state_0 == 0) {
-                this->pulse_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
-                    static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.2f) + 1.0);
-                scale_x = static_cast<float>((1.0 - this->ease_0) * this->pulse_1);
+                this->pulse_1 = lookup_orientation_sine_quantized_abs(
+                    sequence_time * 3.0) * 0.2f + 1.0;
+                scale_x = (1.0 - this->ease_0) * this->pulse_1;
                 scale_y = scale_x;
-                this->ease_0 = static_cast<float>(this->ease_0 * static_cast<double>(0.95f));
+                this->ease_0 = this->ease_0 * 0.95f;
                 if (owner_character->delay_3 == 0) {
                     sequence_time = 0;
                     state_0 = 1;
@@ -3722,15 +3708,15 @@ advance_and_retire_on_completion:
                     if (sequence_time % 170 == 0) {
                         const Character *const followed = attack_state.opponent;
                         const float base_angle = -atan2_degrees(
-                            static_cast<float>(followed->position_y + 100.0 - position_y),
-                            static_cast<float>((followed->position_x - static_cast<double>(position_x)) * facing));
+                            followed->position_y + 100.0 - position_y,
+                            (followed->position_x - position_x) * facing);
                         float copied[3];
                         for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
-                            copied[0] = static_cast<float>(sector * 90.0 + base_angle);
+                            copied[0] = sector * 90.0 + base_angle;
                             copied[1] = 6.0f;
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
-                                ReimuStoryObjectKyoukaiMikoC, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                ReimuStoryObjectKyoukaiMikoC, position_x, position_y, facing, 1,
                                 copied, 3);
                         }
                         owner_character->dispatch_character_wave_handle(19);
@@ -3740,15 +3726,15 @@ advance_and_retire_on_completion:
                     if (sequence_time % 200 == 0) {
                         const Character *const followed = attack_state.opponent;
                         const float base_angle = -atan2_degrees(
-                            static_cast<float>(followed->position_y + 100.0 - position_y),
-                            static_cast<float>((followed->position_x - static_cast<double>(position_x)) * facing));
+                            followed->position_y + 100.0 - position_y,
+                            (followed->position_x - position_x) * facing);
                         float copied[3];
                         for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
-                            copied[0] = static_cast<float>(sector * 90.0 + base_angle - 90.0);
+                            copied[0] = sector * 90.0 + base_angle - 90.0;
                             copied[1] = 6.0f;
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
-                                ReimuStoryObjectKyoukaiMikoC, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                ReimuStoryObjectKyoukaiMikoC, position_x, position_y, facing, 1,
                                 copied, 3);
                         }
                         owner_character->dispatch_character_wave_handle(19);
@@ -3758,15 +3744,15 @@ advance_and_retire_on_completion:
                     if (sequence_time % 210 == 0) {
                         const Character *const followed = attack_state.opponent;
                         atan2_degrees(
-                            static_cast<float>(followed->position_y + 100.0 - position_y),
-                            static_cast<float>((followed->position_x - static_cast<double>(position_x)) * facing));
+                            followed->position_y + 100.0 - position_y,
+                            (followed->position_x - position_x) * facing);
                         float copied[3];
                         for (float sector = 0.0f; sector < 2.0f; sector += 1.0f) {
-                            copied[0] = static_cast<float>(sector * 180.0 + rotation_z);
+                            copied[0] = sector * 180.0 + rotation_z;
                             copied[1] = 6.0f;
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
-                                ReimuStoryObjectKyoukaiMikoC, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                ReimuStoryObjectKyoukaiMikoC, position_x, position_y, facing, 1,
                                 copied, 3);
                         }
                         owner_character->dispatch_character_wave_handle(19);
@@ -3776,15 +3762,15 @@ advance_and_retire_on_completion:
                     if (sequence_time % 225 == 0) {
                         const Character *const followed = attack_state.opponent;
                         const float base_angle = -atan2_degrees(
-                            static_cast<float>(followed->position_y + 100.0 - position_y),
-                            static_cast<float>((followed->position_x - static_cast<double>(position_x)) * facing));
+                            followed->position_y + 100.0 - position_y,
+                            (followed->position_x - position_x) * facing);
                         float copied[3];
                         for (float sector = 0.0f; sector < 1.0f; sector += 1.0f) {
                             copied[0] = base_angle;
                             copied[1] = 6.0f;
                             copied[2] = 4.0f;
                             spawn_unparented_related_object(
-                                ReimuStoryObjectKyoukaiMikoC, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                                ReimuStoryObjectKyoukaiMikoC, position_x, position_y, facing, 1,
                                 copied, 3);
                         }
                         owner_character->dispatch_character_wave_handle(19);
@@ -3793,47 +3779,47 @@ advance_and_retire_on_completion:
                 }
             }
             if (state_0 == 2) {
-                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+                scale_x = scale_x + 0.1f;
                 scale_y = scale_x;
                 if (color_alpha >= 10) {
-                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                    color_alpha = color_alpha - 10;
                 } else {
                     --active;
                     return;
                 }
-                color_green = static_cast<unsigned char>(color_green - 10);
-                color_blue = static_cast<unsigned char>(color_blue - 10);
+                color_green = color_green - 10;
+                color_blue = color_blue - 10;
             }
             break;
         case 2:
             if (color_green >= 5) {
-                color_green = static_cast<unsigned char>(color_green - 5);
-                color_red = static_cast<unsigned char>(color_red - 5);
+                color_green = color_green - 5;
+                color_red = color_red - 5;
             } else {
                 color_green = 0;
                 color_red = 0;
             }
             break;
         case 3:
-            rotation_z = static_cast<float>(rotation_z + 8.0);
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.2f));
+            rotation_z = rotation_z + 8.0;
+            scale_x = scale_x + 0.2f;
             scale_y = scale_x;
             if (color_alpha >= 10) {
-                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                    color_alpha = color_alpha - 10;
                 } else {
                     --active;
                     return;
                 }
             break;
         case 4:
-            rotation_z = static_cast<float>(rotation_z + 8.0);
+            rotation_z = rotation_z + 8.0;
             if (state_0 <= 1 && owner_character->attack_state.health <= 2500) {
                 state_0 = 2;
                 attack_state.remaining_hits = 0;
             }
             if (state_0 == 0) {
                 if (color_alpha <= 245)
-                    color_alpha = static_cast<unsigned char>(color_alpha + 10);
+                    color_alpha = color_alpha + 10;
                 else {
                     color_alpha = 255;
                     attack_state.remaining_hits = 1;
@@ -3842,14 +3828,14 @@ advance_and_retire_on_completion:
             }
             if (state_0 == 1) {
                 count_projectile_graze(0);
-                if (static_cast<float>(facing) * velocity_x < 0.0 && position_x < 0.0) {
+                if (facing * velocity_x < 0.0 && position_x < 0.0) {
                     velocity_x = -velocity_x;
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                     next_sequence_block();
                     return;
                 }
-                if (static_cast<float>(facing) * velocity_x > 0.0 && position_x > 1280.0f) {
+                if (facing * velocity_x > 0.0 && position_x > 1280.0f) {
                     velocity_x = -velocity_x;
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
@@ -3873,7 +3859,7 @@ advance_and_retire_on_completion:
             }
             if (state_0 == 2) {
                 if (color_alpha >= 10) {
-                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                    color_alpha = color_alpha - 10;
                 } else {
                     --active;
                     return;
@@ -3881,14 +3867,14 @@ advance_and_retire_on_completion:
             }
             break;
         case 5:
-            rotation_z = static_cast<float>(rotation_z - 8.0);
+            rotation_z = rotation_z - 8.0;
             if (state_0 <= 1 && owner_character->attack_state.health <= 2500) {
                 state_0 = 2;
                 attack_state.remaining_hits = 0;
             }
             if (state_0 == 0) {
                 if (color_alpha <= 245)
-                    color_alpha = static_cast<unsigned char>(color_alpha + 10);
+                    color_alpha = color_alpha + 10;
                 else {
                     color_alpha = 255;
                     attack_state.remaining_hits = 1;
@@ -3899,7 +3885,7 @@ advance_and_retire_on_completion:
                 count_projectile_graze(0);
             if (state_0 == 2) {
                 if (color_alpha >= 10) {
-                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                    color_alpha = color_alpha - 10;
                 } else {
                     --active;
                     return;
@@ -3912,7 +3898,7 @@ advance_and_retire_on_completion:
         }
             break;
         }
-        position_x += static_cast<float>(facing) * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
         {
             if (advance_frame_and_dispatch())
@@ -3932,20 +3918,20 @@ advance_and_retire_on_completion:
                 state_0 = 2;
                 float copied[3] = {rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(
-                    ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectKyoukaiMikoD, position_x, position_y, facing, 1,
                     copied, 3);
                 copied[2] = 3.0f;
                 spawn_unparented_related_object(
-                    ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                    ReimuStoryObjectKyoukaiMikoD, position_x, position_y, facing, 1,
                     copied, 3);
                 owner_character->dispatch_indexed_event_member(th105::SystemSoundBorderCrash);
             }
             if (state_0 == 0) {
-                this->pulse_1 = static_cast<float>(lookup_orientation_sine_quantized_abs(
-                    static_cast<float>(sequence_time * 3.0)) * static_cast<double>(0.2f) + 1.0);
-                scale_x = static_cast<float>((1.0 - this->ease_0) * this->pulse_1);
+                this->pulse_1 = lookup_orientation_sine_quantized_abs(
+                    sequence_time * 3.0) * 0.2f + 1.0;
+                scale_x = (1.0 - this->ease_0) * this->pulse_1;
                 scale_y = scale_x;
-                this->ease_0 = static_cast<float>(this->ease_0 * static_cast<double>(0.95f));
+                this->ease_0 = this->ease_0 * 0.95f;
                 if (owner_character->delay_3 == 0) {
                     sequence_time = 0;
                     state_0 = 1;
@@ -3956,124 +3942,124 @@ advance_and_retire_on_completion:
                     if (shake_1 % 2 == 0) {
                         float copied[3] = {this->aim_1, 4.0f, 6.0f};
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, facing, 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(1);
                         this->aim_1 += shake_1;
                     }
-                    shake_1 = static_cast<short>(shake_1 - 1);
+                    shake_1 = shake_1 - 1;
                 }
                 if (shake_2 > 0) {
                     if (shake_2 % 2 == 1) {
                         float copied[3] = {this->aim_2, 4.0f, 7.0f};
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, facing, 1,
                             copied, 3);
                         this->aim_2 -= shake_2;
                     }
-                    shake_2 = static_cast<short>(shake_2 - 1);
+                    shake_2 = shake_2 - 1;
                 }
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:
                     if (sequence_time % 240 == 60 || sequence_time % 240 == 80 ||
                         sequence_time % 240 == 100 || sequence_time % 240 == 120) {
                         float copied[3];
-                        copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                        copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0);
+                        copied[0] = static_cast<unsigned int>(selector_random_roll(360));
+                        copied[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0;
                         copied[2] = 4.0f;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, facing, 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     if (sequence_time % 240 == 70 || sequence_time % 240 == 90 ||
                         sequence_time % 240 == 110 || sequence_time % 240 == 130) {
                         float copied[3];
-                        copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                        copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0);
+                        copied[0] = static_cast<unsigned int>(selector_random_roll(360));
+                        copied[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0;
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, facing, 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     if (sequence_time % 150 == 0) {
                         shake_1 = 60;
                         shake_2 = 60;
-                        this->aim_1 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                        this->aim_2 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                        this->aim_1 = static_cast<unsigned int>(selector_random_roll(360));
+                        this->aim_2 = static_cast<unsigned int>(selector_random_roll(360));
                     }
                     break;
                 case DifficultyHard:
                     if (sequence_time % 240 == 60 || sequence_time % 240 == 80 || sequence_time % 240 == 100) {
                         float copied[3];
-                        copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                        copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0);
+                        copied[0] = static_cast<unsigned int>(selector_random_roll(360));
+                        copied[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0;
                         copied[2] = 4.0f;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, facing, 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     if (sequence_time % 240 == 70 || sequence_time % 240 == 90 || sequence_time % 240 == 110) {
                         float copied[3];
-                        copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                        copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0);
+                        copied[0] = static_cast<unsigned int>(selector_random_roll(360));
+                        copied[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0;
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, facing, 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     if (sequence_time % 150 == 0) {
                         shake_1 = 60;
-                        this->aim_1 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                        this->aim_1 = static_cast<unsigned int>(selector_random_roll(360));
                     }
                     break;
                 case DifficultyNormal:
                     if (sequence_time % 240 == 60 || sequence_time % 240 == 80 || sequence_time % 240 == 100) {
                         float copied[3];
-                        copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                        copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0);
+                        copied[0] = static_cast<unsigned int>(selector_random_roll(360));
+                        copied[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0;
                         copied[2] = 4.0f;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, facing, 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     if (sequence_time % 240 == 70 || sequence_time % 240 == 90) {
                         float copied[3];
-                        copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                        copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0);
+                        copied[0] = static_cast<unsigned int>(selector_random_roll(360));
+                        copied[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0;
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, facing, 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     if (sequence_time % 240 == 0) {
                         shake_1 = 60;
-                        this->aim_1 = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
+                        this->aim_1 = static_cast<unsigned int>(selector_random_roll(360));
                     }
                     break;
                 case DifficultyEasy:
                     if (sequence_time % 240 == 60 || sequence_time % 240 == 80) {
                         float copied[3];
-                        copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                        copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0);
+                        copied[0] = static_cast<unsigned int>(selector_random_roll(360));
+                        copied[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0;
                         copied[2] = 4.0f;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, facing, 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
                     if (sequence_time % 240 == 70 || sequence_time % 240 == 90) {
                         float copied[3];
-                        copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                        copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0);
+                        copied[0] = static_cast<unsigned int>(selector_random_roll(360));
+                        copied[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0;
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(
-                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
+                            ReimuStoryObjectKyoukaiMikoD, position_x, position_y, facing, 1,
                             copied, 3);
                         owner_character->dispatch_character_wave_handle(19);
                     }
@@ -4081,33 +4067,33 @@ advance_and_retire_on_completion:
                 }
             }
             if (state_0 == 2) {
-                scale_x = static_cast<float>(scale_x + static_cast<double>(0.1f));
+                scale_x = scale_x + 0.1f;
                 scale_y = scale_x;
                 if (color_alpha >= 10) {
-                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                    color_alpha = color_alpha - 10;
                 } else {
                     --active;
                     return;
                 }
-                color_green = static_cast<unsigned char>(color_green - 10);
-                color_blue = static_cast<unsigned char>(color_blue - 10);
+                color_green = color_green - 10;
+                color_blue = color_blue - 10;
             }
             break;
         case 2:
             if (color_green >= 5) {
-                color_green = static_cast<unsigned char>(color_green - 5);
-                color_red = static_cast<unsigned char>(color_red - 5);
+                color_green = color_green - 5;
+                color_red = color_red - 5;
             } else {
                 color_green = 0;
                 color_red = 0;
             }
             break;
         case 3:
-            rotation_z = static_cast<float>(rotation_z + 8.0);
-            scale_x = static_cast<float>(scale_x + static_cast<double>(0.2f));
+            rotation_z = rotation_z + 8.0;
+            scale_x = scale_x + 0.2f;
             scale_y = scale_x;
             if (color_alpha >= 10) {
-                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                    color_alpha = color_alpha - 10;
                 } else {
                     --active;
                     return;
@@ -4117,16 +4103,16 @@ advance_and_retire_on_completion:
             if (owner_character->attack_state.health <= 0 || attack_state.health <= -800)
                 state_0 = 1;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            rotation_z = static_cast<float>(rotation_z + 2.0);
+            rotation_z = rotation_z + 2.0;
             count_projectile_graze(10);
-            if (static_cast<signed char>(attack_state.remaining_hits) <= 0)
+            if (attack_state.remaining_hits <= 0)
                 state_0 = 1;
             if (state_0 == 1) {
                 attack_state.remaining_hits = 0;
-                scale_x = static_cast<float>(scale_x + static_cast<double>(0.05f));
+                scale_x = scale_x + 0.05f;
                 scale_y = scale_x;
                 if (color_alpha >= 10) {
-                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                    color_alpha = color_alpha - 10;
                 } else {
                     --active;
                     return;
@@ -4141,16 +4127,16 @@ advance_and_retire_on_completion:
             if (owner_character->attack_state.health <= 0 || attack_state.health <= -1200)
                 state_0 = 1;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            rotation_z = static_cast<float>(rotation_z - 2.0);
+            rotation_z = rotation_z - 2.0;
             count_projectile_graze(10);
-            if (static_cast<signed char>(attack_state.remaining_hits) <= 0)
+            if (attack_state.remaining_hits <= 0)
                 state_0 = 1;
             if (state_0 == 1) {
                 attack_state.remaining_hits = 0;
-                scale_x = static_cast<float>(scale_x + static_cast<double>(0.05f));
+                scale_x = scale_x + 0.05f;
                 scale_y = scale_x;
                 if (color_alpha >= 10) {
-                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                    color_alpha = color_alpha - 10;
                 } else {
                     --active;
                     return;
@@ -4164,11 +4150,11 @@ advance_and_retire_on_completion:
         case 6:
             if (owner_character->attack_state.health <= 0)
                 state_0 = 1;
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] + 0.25);
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] + 0.25;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            rotation_z = static_cast<float>(rotation_z + 2.0);
+            rotation_z = rotation_z + 2.0;
             count_projectile_graze(3);
-            if (static_cast<signed char>(attack_state.remaining_hits) <= 0)
+            if (attack_state.remaining_hits <= 0)
                 state_0 = 1;
             if (state_0 == 1) {
                 packet_story_kyoukai_miko_d_sequence_6[0] = rotation_z;
@@ -4176,7 +4162,7 @@ advance_and_retire_on_completion:
                 packet_story_kyoukai_miko_d_sequence_6[2] = 8.0f;
                 spawn_unparented_related_object(
                     ReimuStoryObjectKyoukaiMikoD, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1,
+                    facing, 1,
                     packet_story_kyoukai_miko_d_sequence_6, 3);
                 --active;
                 return;
@@ -4189,11 +4175,11 @@ advance_and_retire_on_completion:
         case 7:
             if (owner_character->attack_state.health <= 0)
                 state_0 = 1;
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] + 0.25);
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] + 0.25;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            rotation_z = static_cast<float>(rotation_z - 2.0);
+            rotation_z = rotation_z - 2.0;
             count_projectile_graze(3);
-            if (static_cast<signed char>(attack_state.remaining_hits) <= 0)
+            if (attack_state.remaining_hits <= 0)
                 state_0 = 1;
             if (state_0 == 1) {
                 packet_story_kyoukai_miko_d_sequence_7[0] = rotation_z;
@@ -4201,7 +4187,7 @@ advance_and_retire_on_completion:
                 packet_story_kyoukai_miko_d_sequence_7[2] = 9.0f;
                 spawn_unparented_related_object(
                     ReimuStoryObjectKyoukaiMikoD, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1,
+                    facing, 1,
                     packet_story_kyoukai_miko_d_sequence_7, 3);
                 --active;
                 return;
@@ -4212,31 +4198,31 @@ advance_and_retire_on_completion:
             }
             break;
         case 8:
-            rotation_z = static_cast<float>(rotation_z + 10.0);
+            rotation_z = rotation_z + 10.0;
             scale_x += spawn_params[SpawnParamSpeed];
             scale_y = scale_x;
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] * static_cast<double>(0.9f));
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.9f;
             if (color_alpha >= 10) {
-                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                    color_alpha = color_alpha - 10;
                 } else {
                     --active;
                     return;
                 }
             break;
         case 9:
-            rotation_z = static_cast<float>(rotation_z - 10.0);
+            rotation_z = rotation_z - 10.0;
             scale_x += spawn_params[SpawnParamSpeed];
             scale_y = scale_x;
-            spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] * static_cast<double>(0.9f));
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.9f;
             if (color_alpha >= 10) {
-                    color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                    color_alpha = color_alpha - 10;
                 } else {
                     --active;
                     return;
                 }
             break;
         }
-        position_x += static_cast<float>(facing) * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
         if (advance_frame_and_dispatch())
             --active;
@@ -4295,7 +4281,7 @@ advance_and_retire_on_completion:
             return;
         }
         if (sequence_index == Reimu::EFFECT_FOLLOW_TUMBLE || sequence_index == Reimu::EFFECT_FOLLOW_GETUP)
-            rotation_z = static_cast<float>(rotation_z - 35.0);
+            rotation_z = rotation_z - 35.0;
         if (sequence_index == Reimu::EFFECT_WAIT_ON_STAGE && frame_index == 4)
             return;
         {
@@ -4313,26 +4299,26 @@ advance_and_retire_on_completion:
         }
 
     case FighterObjectGuardBarrier:
-        rotation_z = static_cast<float>(rotation_z + 5.0);
+        rotation_z = rotation_z + 5.0;
         if (sequence_index == 0) {
             // The owner is reread after the virtual sequence operation below.
             const Reimu *const owner = owner_character;
             if (owner->current_action > FighterCrouchingGuardFirst - 1 &&
                     owner->current_action < FighterAirGuard) {
-                position_x = static_cast<float>(facing * 57 +
-                    owner->position_x);
-                position_y = static_cast<float>(owner->position_y + 60.0);
+                position_x = facing * 57 +
+                    owner->position_x;
+                position_y = owner->position_y + 60.0;
             }
             if (owner->current_action > FighterHitReactionLast &&
                     owner->current_action < FighterCrouchingGuardFirst) {
-                position_x = static_cast<float>(facing * 57 +
-                    owner->position_x);
-                position_y = static_cast<float>(owner->position_y + 94.0);
+                position_x = facing * 57 +
+                    owner->position_x;
+                position_y = owner->position_y + 94.0;
             }
             if (owner->current_action == FighterAirGuard) {
-                position_x = static_cast<float>(facing * 57 +
-                    owner->position_x);
-                position_y = static_cast<float>(owner->position_y + 100.0);
+                position_x = facing * 57 +
+                    owner->position_x;
+                position_y = owner->position_y + 100.0;
             }
             if (owner->current_action < FighterStandingGuardFirst ||
                     owner->current_action > FighterAirGuard) {
@@ -4342,7 +4328,7 @@ advance_and_retire_on_completion:
         }
         if (sequence_index == 1) {
             if (color_alpha >= 10) {
-                color_alpha = static_cast<unsigned char>(color_alpha - 10);
+                color_alpha = color_alpha - 10;
             } else {
                 --active;
                 return;
@@ -4367,8 +4353,8 @@ advance_and_retire_on_completion:
                 velocity_y -= acceleration_y;
             break;
         case 4: {
-            velocity_y = static_cast<float>(velocity_y - static_cast<double>(0.35f));
-            const double projected_y = static_cast<double>(velocity_y) + position_y;
+            velocity_y = velocity_y - 0.35f;
+            const double projected_y = velocity_y + position_y;
             if (stage_surface_height_at_x(this) >= projected_y) {
                 owner_character->story_effect_phase_done = 1;
                 position_y = stage_surface_height_at_x(this);
@@ -4392,7 +4378,7 @@ advance_and_retire_on_completion:
                 velocity_y -= acceleration_y;
             break;
         }
-        position_x += static_cast<float>(facing) * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
         if (advance_frame_and_dispatch())
             --active;

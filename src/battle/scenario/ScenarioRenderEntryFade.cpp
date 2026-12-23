@@ -34,7 +34,7 @@ void CScenarioData::rebuild_text(std::string *text)
         dialogue_text_layers.back().resource_handle, 0, 0, 640, 80, -32, 0);
     dialogue_text_layers.back().sprite.set_color(0x00ffffffu);
     dialogue_text_layers.back().delta =
-        static_cast<signed char>(dialogue_text_fade_in_step);
+        dialogue_text_fade_in_step;
 }
 
 } // namespace th105

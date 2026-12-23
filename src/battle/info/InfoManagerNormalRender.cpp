@@ -35,9 +35,8 @@ void CInfoManager::render_info()
     g_renderer.set_cull_mode(D3DCullNone);
     g_renderer.set_blend_mode(RenderBlendAlpha);
 
-    const float shift = static_cast<float>(
-        (1.0f - lookup_orientation_cosine(
-            slide_progress * 3)) * 200.0);
+    const float shift = (1.0f - lookup_orientation_cosine(
+            slide_progress * 3)) * 200.0;
     const float negative_shift = -shift;
 
     fighter_portraits[0]->render(0.0f, negative_shift);
@@ -47,14 +46,12 @@ void CInfoManager::render_info()
         if (get_network_session() != 0) {
             unsigned name_length = strlen(network_profile_name(get_network_session()));
             get_network_session()->sprites[0].render(
-                    static_cast<float>(
-                        212.0 - static_cast<float>(static_cast<float>(name_length) * 7.0)),
+                    212.0 - static_cast<float>(static_cast<float>(name_length) * 7.0),
                     8.0f - shift);
         } else if (get_session_setup_option() != SESSION_REPLAY_PLAYBACK) {
             unsigned name_length = player_slot(0)->display_name.size();
             player_slot(0)->name_sprite.render(
-                static_cast<float>(
-                    212.0 - static_cast<float>(static_cast<float>(name_length) * 7.0)),
+                212.0 - static_cast<float>(static_cast<float>(name_length) * 7.0),
                 8.0f - shift);
         }
     }

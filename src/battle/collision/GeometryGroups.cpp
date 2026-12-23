@@ -26,10 +26,10 @@ int CBattleManagerBase::test_attack_against_primary_box(
             LocalAabb *const primary = second->attack_state.collision_box_ptr;
             LocalAabb *aabb = &first->attack_state.attack_boxes[index];
             int hit;
-            unsigned overlap = static_cast<unsigned>(primary->top) - aabb->bottom;
-            overlap &= static_cast<unsigned>(aabb->top) - primary->bottom;
-            overlap &= static_cast<unsigned>(aabb->left) - primary->right;
-            overlap &= static_cast<unsigned>(primary->left) - aabb->right;
+            unsigned overlap = primary->top - aabb->bottom;
+            overlap &= aabb->top - primary->bottom;
+            overlap &= aabb->left - primary->right;
+            overlap &= primary->left - aabb->right;
             if ((overlap & 0x80000000u) != 0) {
                 accumulate_collision_extents(aabb, primary);
                 hit = 1;

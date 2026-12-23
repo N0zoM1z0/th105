@@ -37,10 +37,10 @@ int CRenderer::draw_rect_int(
     unsigned char filled)
 {
     return draw_rect(
-        static_cast<float>(rect[0]),
-        static_cast<float>(rect[1]),
-        static_cast<float>(rect[2]),
-        static_cast<float>(rect[3]),
+        rect[0],
+        rect[1],
+        rect[2],
+        rect[3],
         color,
         filled);
 }

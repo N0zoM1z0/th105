@@ -58,13 +58,13 @@ void __stdcall render_floating(CNumber *number, float value,
     } else {
         sign_code = show_positive_sign != 0;
     }
-    int integer_part = static_cast<int>(value);
+    int integer_part = value;
     float current_x = x - number->horizontal_scale * number->glyph_width;
     if (fractional_digits > 0) {
         int multiplier = 1;
         for (int i = 0; i < fractional_digits; ++i)
             multiplier *= 10;
-        int fraction = static_cast<int>(fmod(static_cast<double>(value), 1.0) * multiplier);
+        int fraction = fmod(static_cast<double>(value), 1.0) * multiplier;
         do {
             int glyph = fraction % 10;
             number->tile.render(current_x, y,

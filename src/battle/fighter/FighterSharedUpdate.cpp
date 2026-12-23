@@ -54,13 +54,13 @@ void CharacterEx::update_shared_state()
 
         if (healing_card_frames % 15 == 0) {
             emit_effect(
-                CommonEffectPowerAuraGreen, position_x, position_y, static_cast<unsigned char>(facing), 1);
+                CommonEffectPowerAuraGreen, position_x, position_y, facing, 1);
         }
         if (healing_card_frames % 10 == 0) {
             const double y = position_y;
             if (stage_surface_height_at_x(this) >= y) {
                 emit_effect(
-                    CommonEffectFlashAuraGreen, position_x, position_y, static_cast<unsigned char>(facing), -1);
+                    CommonEffectFlashAuraGreen, position_x, position_y, facing, -1);
             }
         }
         --healing_card_frames;
@@ -80,12 +80,12 @@ void CharacterEx::update_shared_state()
     }
 
     if (limit >= 100 && limit_effect_shown == 0) {
-        const float burst_y = static_cast<float>(position_y + 100.0);
+        const float burst_y = position_y + 100.0;
         emit_effect(
-            CommonEffectComboLimit, position_x, burst_y, static_cast<unsigned char>(facing), -1);
-        const float ring_y = static_cast<float>(position_y + 100.0);
+            CommonEffectComboLimit, position_x, burst_y, facing, -1);
+        const float ring_y = position_y + 100.0;
         emit_effect(
-            CommonEffectComboLimitB, position_x, ring_y, static_cast<unsigned char>(facing), -1);
+            CommonEffectComboLimitB, position_x, ring_y, facing, -1);
         limit_effect_shown = 1;
     }
 
@@ -103,27 +103,21 @@ void CharacterEx::update_shared_state()
             seal_aura_period = selector_random_roll(60) + 60;
 
             float parameters[3];
-            parameters[0] = static_cast<float>(
-                static_cast<unsigned int>(selector_random_roll(360)));
-            parameters[1] = static_cast<float>(
-                static_cast<double>(static_cast<float>(
+            parameters[0] = static_cast<unsigned int>(selector_random_roll(360));
+            parameters[1] = (static_cast<float>(
                     static_cast<unsigned int>(selector_random_roll(60)))) +
-                90.0);
+                90.0;
             parameters[2] = 0.0f;
 
-            const float vertical_offset = static_cast<float>(
-                25.0 - static_cast<double>(static_cast<float>(
-                    static_cast<unsigned int>(selector_random_roll(50)))));
+            const float vertical_offset = 25.0 - (static_cast<float>(
+                    static_cast<unsigned int>(selector_random_roll(50))));
             spawn_owned_object_via_manager(
                 FighterObjectParticle,
-                static_cast<float>(
-                    static_cast<double>(static_cast<float>(
-                        static_cast<unsigned int>(selector_random_roll(100))) + position_x) -
-                    50.0),
+                ((static_cast<unsigned int>(selector_random_roll(100))) + position_x) -
+                    50.0,
                 vertical_offset + position_y,
-                static_cast<unsigned char>(facing),
-                static_cast<unsigned char>(
-                    1 - 2 * (vertical_offset >= 0.0f)),
+                facing,
+                1 - 2 * (vertical_offset >= 0.0f),
                 parameters,
                 3);
             zero = 0.0f;
@@ -212,9 +206,8 @@ void CharacterEx::update_shared_state()
             (current_action <= FighterHeldDazed - 1 || current_action >= FighterHeldRangeEnd)) {
             th105::Character *const peer = attack_state.opponent;
             const float delta_x = peer->position_x - position_x;
-            const float absolute_delta_x = static_cast<float>(fabs(delta_x));
-            float adjustment = static_cast<float>(
-                (absolute_delta_x - 480.0) * 0.009999999776482582);
+            const float absolute_delta_x = fabs(delta_x);
+            float adjustment = (absolute_delta_x - 480.0) * 0.009999999776482582;
             if (adjustment > 3.0f)
                 adjustment = 3.0f;
             else if (adjustment < -3.0f)

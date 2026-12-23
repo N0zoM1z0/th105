@@ -10,25 +10,25 @@ using namespace th105;
 
 namespace th105 {
 
-#define SELECT() select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]))
+#define SELECT() select_sequence(spawn_params[SpawnParamVariant])
 #define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed])
 #define SPAWN(a, l, c)                                                                           \
-    spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+    spawn_parented_related_object(a, position_x, position_y, facing, \
                                   l, payload, c)
 #define UNSPAWN(a, l, c)                                                                           \
-    spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+    spawn_unparented_related_object(a, position_x, position_y, facing, \
                                     l, payload, c)
 #define SCALE(n, factor, base)                                                             \
-    scale_y = scale_x = static_cast<float>(random_float(n) * static_cast<double>(factor) + \
-                                           static_cast<double>(base))
+    scale_y = scale_x = (random_float(n) * factor + \
+                                           base)
 #define ROUND_SCALE(n, factor, base)                                                 \
     {                                                                                \
-        float const product = random_float(n) * static_cast<double>(factor);         \
-        scale_y = scale_x = static_cast<float>(product + static_cast<double>(base)); \
+        float const product = random_float(n) * factor;         \
+        scale_y = scale_x = product + base; \
     }
 
 __forceinline static float random_float(int n) {
-    return static_cast<float>(static_cast<unsigned>(selector_random_roll(n)));
+    return static_cast<unsigned>(selector_random_roll(n));
 }
 
 } // namespace th105
@@ -126,7 +126,7 @@ void PatchouliObject::finalize_action() {
             replace_auxiliary_sprite(990);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = stage_surface_height_at_x(this);
-            aux_sprite->facing = static_cast<unsigned char>(facing);
+            aux_sprite->facing = facing;
             velocity_y = 60;
             attack_state.remaining_hits = 3;
             attack_state.collision_result = 0;
@@ -259,7 +259,7 @@ void PatchouliObject::finalize_action() {
             aux_sprite->scale_y = 2;
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = stage_surface_height_at_x(this);
-            aux_sprite->facing = static_cast<unsigned char>(facing);
+            aux_sprite->facing = facing;
         }
         return;
     }
@@ -271,7 +271,7 @@ void PatchouliObject::finalize_action() {
             replace_auxiliary_sprite(990);
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = stage_surface_height_at_x(this);
-            aux_sprite->facing = static_cast<unsigned char>(facing);
+            aux_sprite->facing = facing;
             velocity_y = 60;
             attack_state.remaining_hits = 1;
             payload[1] = 15;
@@ -313,18 +313,18 @@ void PatchouliObject::finalize_action() {
             attack_state.remaining_hits = 1;
             replace_auxiliary_sprite(990);
             aux_sprite->position_x = position_x;
-            aux_sprite->position_y = static_cast<float>(position_y + 320.0);
+            aux_sprite->position_y = position_y + 320.0;
             aux_sprite->scale_x = 2;
             aux_sprite->scale_y = 2;
-            aux_sprite->facing = static_cast<unsigned char>(facing);
+            aux_sprite->facing = facing;
             velocity_y = 80;
             payload[1] = 15;
             payload[2] = 1;
             for (float n = 0; n < 6; n += 1.0) {
                 payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(40) - 20)) + n * 60.0;
                 spawn_unparented_related_object(PatchouliObjectEmeraldCity, position_x,
-                                                static_cast<float>(position_y + 320.0),
-                                                static_cast<unsigned char>(facing), 1,
+                                                position_y + 320.0,
+                                                facing, 1,
                                                 payload, 3);
             }
         }
@@ -342,18 +342,18 @@ void PatchouliObject::finalize_action() {
             attack_state.remaining_hits = 1;
             replace_auxiliary_sprite(990);
             aux_sprite->position_x = position_x;
-            aux_sprite->position_y = static_cast<float>(position_y + 480.0);
+            aux_sprite->position_y = position_y + 480.0;
             aux_sprite->scale_x = 3;
             aux_sprite->scale_y = 3;
-            aux_sprite->facing = static_cast<unsigned char>(facing);
+            aux_sprite->facing = facing;
             velocity_y = 80;
             payload[1] = 15;
             payload[2] = 1;
             for (float n = 0; n < 6; n += 1.0) {
                 payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(40) - 20)) + n * 60.0;
                 spawn_unparented_related_object(PatchouliObjectEmeraldCity, position_x,
-                                                static_cast<float>(position_y + 480.0),
-                                                static_cast<unsigned char>(facing), 1,
+                                                position_y + 480.0,
+                                                facing, 1,
                                                 payload, 3);
             }
         }
@@ -364,7 +364,7 @@ void PatchouliObject::finalize_action() {
         replace_auxiliary_sprite(990);
         aux_sprite->position_x = position_x;
         aux_sprite->position_y = 0;
-        aux_sprite->facing = static_cast<unsigned char>(facing);
+        aux_sprite->facing = facing;
         return;
     case 823:
         attack_state.remaining_hits = 1;
@@ -472,14 +472,14 @@ void PatchouliObject::finalize_action() {
             scale_y = 0;
             if (spawn_params[SpawnParamSelector1] == 0) {
                 spin_2 = 2;
-                float product = random_float(5) * static_cast<double>(0.1f);
+                float product = random_float(5) * 0.1f;
                 ease_0 = product + 0.5;
                 ease_1 = 1;
             }
             if (spawn_params[SpawnParamSelector1] == 1) {
                 spin_2 = -4;
-                float product = random_float(2) * static_cast<double>(0.1f);
-                ease_0 = product + static_cast<double>(0.2f);
+                float product = random_float(2) * 0.1f;
+                ease_0 = product + 0.2f;
                 ease_1 = 1;
             }
         }
@@ -533,7 +533,7 @@ void PatchouliObject::finalize_action() {
                                  spawn_params[SpawnParamRadius1] * facing +
                              parent_object->position_x;
                 position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                 spawn_params[SpawnParamRadius1] * static_cast<double>(0.2f) +
+                                 spawn_params[SpawnParamRadius1] * 0.2f +
                              parent_object->position_y;
             }
             scale_y = 0.01f;
@@ -555,10 +555,10 @@ void PatchouliObject::finalize_action() {
             attack_state.remaining_hits = 1;
         }
         if (sequence_index == 9) {
-            color_alpha = static_cast<unsigned char>(spawn_params[SpawnParamRadius1]);
-            color_red = static_cast<unsigned char>(spawn_params[SpawnParamRadius1]);
-            color_green = static_cast<unsigned char>(spawn_params[SpawnParamRadius1]);
-            color_blue = static_cast<unsigned char>(spawn_params[SpawnParamRadius1]);
+            color_alpha = spawn_params[SpawnParamRadius1];
+            color_red = spawn_params[SpawnParamRadius1];
+            color_green = spawn_params[SpawnParamRadius1];
+            color_blue = spawn_params[SpawnParamRadius1];
             scale_y = scale_x = spawn_params[SpawnParamScale3];
             rotation_x = 75;
         }
@@ -602,7 +602,7 @@ void PatchouliObject::finalize_action() {
             saved_x_0 = position_x;
             saved_y_1 = position_y;
             speed_2 = 8;
-            replace_secondary_animation(static_cast<unsigned short>(992 + (sequence_index == 1)), 20, 20, 1, 2);
+            replace_secondary_animation(992 + (sequence_index == 1), 20, 20, 1, 2);
         }
         if (sequence_index == 2 || sequence_index == 3)
             ease_0 = 1;

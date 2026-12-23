@@ -38,7 +38,7 @@ void Character::discard_front_hand_entry()
         std::deque<FighterSequenceSlot> &controller = hand;
         controller.front();
         controller.pop_front();
-        hand_count = static_cast<signed char>(hand.size());
+        hand_count = hand.size();
         if (hand_count == 0) {
             return;
         }
@@ -66,8 +66,7 @@ unsigned char Character::consume_spell_sequence_entry()
     }
 
     g_info_manager->spell_banners[player_index].show_spell_card(
-            static_cast<short>(
-                hand[0].record_id),
+            hand[0].record_id,
             0);
 
     if (story_spell_result_eligible != 0 &&
@@ -75,8 +74,7 @@ unsigned char Character::consume_spell_sequence_entry()
         get_score_data()->record_story_card_clear(
             attack_state.opponent->character_key,
             character_key,
-            static_cast<short>(
-                hand[0].record_id),
+            hand[0].record_id,
             story_time_remaining_frames);
     }
 
@@ -84,7 +82,7 @@ unsigned char Character::consume_spell_sequence_entry()
     if (hand_count > 0) {
         SpellCardRecord *record =
             spell_deck.find_local_then_common_spell_record(
-                static_cast<short>(hand[0].record_id));
+                hand[0].record_id);
         // The bound health temporary delays the store past the next call's setup
         // and keeps the 16-bit load.
         const SpellRecordCopyShort &record_health = SpellRecordCopyShort(record->kind_payload.value);
@@ -127,7 +125,7 @@ void Character::draw_card_into_hand()
             record->card_texture_handle, 0, 0,
             g_spell_card_image_width, g_spell_card_image_height);
     hand.push_back(sequence_record);
-    hand_count = static_cast<signed char>(hand.size());
+    hand_count = hand.size();
 }
 
 } // namespace th105

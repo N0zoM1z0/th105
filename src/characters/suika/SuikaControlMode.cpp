@@ -155,7 +155,7 @@ void Suika::update_control_mode()
             current_action == SuikaMissingPurplePowerPattern && sequence_index == 1 && control_delay <= 0) {
             face_opponent_and_flip_horizontal_velocity();
             if (RANDOM_BELOW(100)<50) {
-                select_sequence(2); control_phase=3; control_delay=static_cast<short>(selector_random_roll(60)+60); return;
+                select_sequence(2); control_phase=3; control_delay=selector_random_roll(60)+60; return;
             } else {
                 select_sequence(3); attack_state.collision_result=0; attack_state.remaining_hits=1; control_phase=4; return;
             }
@@ -170,13 +170,13 @@ void Suika::update_control_mode()
         if (control_phase==4 && current_action==SuikaMissingPurplePowerPattern && sequence_index==1) {
             control_phase=5;
             if (RANDOM_BELOW(100)<20) {
-                select_sequence(2); control_phase=3; control_delay=static_cast<short>(selector_random_roll(60)+60); return;
+                select_sequence(2); control_phase=3; control_delay=selector_random_roll(60)+60; return;
             }
         }
         if (control_phase==5) {
             face_opponent_and_flip_horizontal_velocity();
             if (attack_state.opponent->position_y >= 200.0 &&
-                abs(static_cast<int>(position_x - attack_state.opponent->position_x <= 350.0)) &&
+                abs(position_x - attack_state.opponent->position_x <= 350.0) &&
                 RANDOM_BELOW(100) <= 80) {
                 control_phase=2;
                 select_sequence(9);

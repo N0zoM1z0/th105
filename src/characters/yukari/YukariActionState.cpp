@@ -21,13 +21,13 @@ __forceinline void Yukari::dash_dust(bool reverse)
 {
         double base = position_x + 50.0;
         if (reverse) {
-            emit_effect(CommonEffectDashLineAlternate, static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 100u)),
-                   static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y),
-                   static_cast<unsigned char>(-facing), 1);
+            emit_effect(CommonEffectDashLineAlternate, base - static_cast<float>(mt19937_next_u32() % 100u),
+                   (mt19937_next_u32() % 200u) + position_y,
+                   -facing, 1);
         } else {
-            emit_effect(CommonEffectDashLineAlternate, static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 100u)),
-                   static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y),
-                   static_cast<unsigned char>(facing), 1);
+            emit_effect(CommonEffectDashLineAlternate, base - static_cast<float>(mt19937_next_u32() % 100u),
+                   (mt19937_next_u32() % 200u) + position_y,
+                   facing, 1);
         }
     }
 
@@ -36,15 +36,15 @@ __forceinline void Yukari::dash_effects(bool reverse, double height, bool ahead)
         if (reverse) {
             emit_effect(CommonEffectDashRing,
                         ahead ? static_cast<float>(80 * static_cast<signed char>(-facing) +
-                                                   static_cast<double>(position_x))
+                                                   position_x)
                               : position_x,
-                        static_cast<float>(position_y + height),
-                        static_cast<unsigned char>(-facing), 1);
-            emit_effect(CommonEffectDashBurst, position_x, static_cast<float>(position_y + height), static_cast<unsigned char>(-facing), 1);
+                        position_y + height,
+                        -facing, 1);
+            emit_effect(CommonEffectDashBurst, position_x, position_y + height, -facing, 1);
         } else {
-            emit_effect(CommonEffectDashRing, ahead ? static_cast<float>(80 * facing + static_cast<double>(position_x)) : position_x,
-                   static_cast<float>(position_y + height), static_cast<unsigned char>(facing), 1);
-            emit_effect(CommonEffectDashBurst, position_x, static_cast<float>(position_y + height), static_cast<unsigned char>(facing), 1);
+            emit_effect(CommonEffectDashRing, ahead ? static_cast<float>(80 * facing + position_x) : position_x,
+                   position_y + height, facing, 1);
+            emit_effect(CommonEffectDashBurst, position_x, position_y + height, facing, 1);
         }
         dispatch_indexed_event_member(SystemSoundDash);
     }
@@ -53,11 +53,11 @@ __forceinline void Yukari::idle_motion()
 {
         if (!carry_dash_momentum) { zero_velocity_acceleration(); return; }
         if (velocity_x > 0.0f) {
-            velocity_x = static_cast<float>(velocity_x - 0.5);
+            velocity_x = velocity_x - 0.5;
             if (velocity_x < 0.0f) { zero_velocity_acceleration(); carry_dash_momentum = 0; }
         }
         if (velocity_x < 0.0f) {
-            velocity_x = static_cast<float>(velocity_x + 0.5);
+            velocity_x = velocity_x + 0.5;
             if (velocity_x > 0.0f) { zero_velocity_acceleration(); carry_dash_momentum = 0; }
         }
     }
@@ -88,7 +88,7 @@ __forceinline void Yukari::spawn_offset(int object, int xoff, double height, flo
 {
         spawn_owned_object_via_manager(object,
             xoff == 0 ? position_x : static_cast<float>(xoff * facing + static_cast<double>(position_x)),
-            static_cast<float>(position_y + height), facing, 1, packet, count);
+            position_y + height, facing, 1, packet, count);
     }
 
 __forceinline void Yukari::ensure_recovery_object()
@@ -101,15 +101,15 @@ __forceinline void Yukari::ensure_recovery_object()
 
 __forceinline void Yukari::recovery_land(short action)
 {
-        momentum_x_0 = static_cast<short>(100 * static_cast<int>(velocity_x));
-        momentum_y_1 = static_cast<short>(100 * static_cast<int>(velocity_y));
+        momentum_x_0 = 100 * static_cast<int>(velocity_x);
+        momentum_y_1 = 100 * static_cast<int>(velocity_y);
         zero_velocity_acceleration(); position_y = stage_surface_height_at_x(this); set_action(action);
     }
 
 __forceinline void Yukari::recovery_slide(double step, bool counter_velocity)
 {
         if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
-            velocity_x = static_cast<float>(velocity_x + step);
+            velocity_x = velocity_x + step;
             if (velocity_x > 0.0f) velocity_x = 0.0f;
             if (contact_was_nonprojectile) outgoing_push_x = counter_velocity ? static_cast<float>(recoil_0 * -2.0) : velocity_x;
         }
@@ -161,7 +161,7 @@ __forceinline bool Yukari::recover_action()
 
 __forceinline void Yukari::decelerate(double amount, bool clear)
 {
-        velocity_x = static_cast<float>(velocity_x - amount);
+        velocity_x = velocity_x - amount;
         if (velocity_x < 0.0f) { velocity_x = 0.0f; if (clear) carry_dash_momentum = 0; }
     }
 
@@ -176,8 +176,8 @@ __forceinline void Yukari::aim_shot_b(float cap)
 {
     angle_2 =
         -atan2_degrees(attack_state.opponent->position_y - position_y,
-                       static_cast<float>((attack_state.opponent->position_x - position_x) *
-                                          static_cast<double>(facing)));
+                       (attack_state.opponent->position_x - position_x) *
+                                          facing);
     if (angle_2 < -cap)
         angle_2 = -cap;
     if (angle_2 > cap)
@@ -187,8 +187,8 @@ __forceinline void Yukari::aim_shot_b(float cap)
 __forceinline void Yukari::charge_shot_b()
 {
         next_sequence_block();
-        emit_effect(CommonEffectShockwave, static_cast<float>(30 * facing + static_cast<double>(position_x)),
-                    static_cast<float>(position_y + 190.0), static_cast<unsigned char>(facing), 1);
+        emit_effect(CommonEffectShockwave, 30 * facing + position_x,
+                    position_y + 190.0, facing, 1);
     }
 
 __forceinline void Yukari::fan_shot_b(double height, bool air)
@@ -199,7 +199,7 @@ __forceinline void Yukari::fan_shot_b(double height, bool air)
                 attack_state.collision_result = th105::CollisionHitConfirm; if (air && !count_2) consume_spirit(200, 45);
                 float packet[3];
                 for (int n = 0; n < 45; n += 15) {
-                    packet[0] = static_cast<float>((angle_2 - 20.0) + 10 * count_2 + n - 15.0);
+                    packet[0] = (angle_2 - 20.0) + 10 * count_2 + n - 15.0;
                     packet[1] = 10.0f;
                     packet[2] = 0.0f;
                     spawn_offset(YukariObjectShotB, 82, height, packet, 3);
@@ -211,7 +211,7 @@ __forceinline void Yukari::fan_shot_b(double height, bool air)
                 attack_state.collision_result = th105::CollisionHitConfirm; if (air && !count_2) consume_spirit(200, 45);
                 float packet[3];
                 for (int n = 0; n < 75; n += 15) {
-                    packet[0] = static_cast<float>((angle_2 - 20.0) + 10 * count_2 + n - 30.0);
+                    packet[0] = (angle_2 - 20.0) + 10 * count_2 + n - 30.0;
                     packet[1] = 10.0f;
                     packet[2] = 0.0f;
                     spawn_offset(YukariObjectShotB, 82, height, packet, 3);
@@ -232,8 +232,8 @@ __forceinline void Yukari::ground_shot_b()
                 flag_0 = 1;
                 angle_2 = -atan2_degrees(
                     attack_state.opponent->position_y - position_y,
-                    static_cast<float>((attack_state.opponent->position_x - position_x) *
-                                       static_cast<double>(facing)));
+                    (attack_state.opponent->position_x - position_x) *
+                                       facing);
                 consume_spirit(200, 45);
                 if (angle_2 < -30.0f) angle_2 = -30.0f; if (angle_2 > 30.0f) angle_2 = 30.0f;
             }
@@ -244,18 +244,18 @@ __forceinline void Yukari::ground_shot_b()
 __forceinline void Yukari::fan_shot_c(int x, double y, float angle)
 {
         float packet[4];
-        for (float n = 0.0f; n < 2.0f; n = static_cast<float>(n + 1.0)) {
+        for (float n = 0.0f; n < 2.0f; n = n + 1.0) {
             packet[0] = angle;
             packet[1] = 10.0f;
             packet[2] = 0.0f;
-            packet[3] = static_cast<float>(5.0 + n * 5.0);
+            packet[3] = 5.0 + n * 5.0;
             spawn_offset(YukariObjectShotC, x, y, packet, 4);
         }
-        for (float n = 0.0f; n < 2.0f; n = static_cast<float>(n + 1.0)) {
+        for (float n = 0.0f; n < 2.0f; n = n + 1.0) {
             packet[0] = angle;
             packet[1] = -10.0f;
             packet[2] = 0.0f;
-            packet[3] = static_cast<float>(n * 5.0 + 5.0);
+            packet[3] = n * 5.0 + 5.0;
             spawn_offset(YukariObjectShotC, x, y, packet, 4);
         }
         packet[0] = angle; packet[1] = 0.0f; packet[2] = 0.0f; packet[3] = 0.0f; spawn_offset(YukariObjectShotC, x, y, packet, 4);
@@ -264,18 +264,18 @@ __forceinline void Yukari::fan_shot_c(int x, double y, float angle)
 __forceinline void Yukari::split_shot_c(int x, double y)
 {
         float packet[4];
-        for (float n = 0.0f; n < 3.0f; n = static_cast<float>(n + 1.0)) {
+        for (float n = 0.0f; n < 3.0f; n = n + 1.0) {
             packet[0] = -90.0f;
             packet[1] = 10.0f;
             packet[2] = 5.0f;
-            packet[3] = static_cast<float>(n * 5.0 + 10.0);
+            packet[3] = n * 5.0 + 10.0;
             spawn_offset(YukariObjectShotC, x, y, packet, 4);
         }
-        for (float n = 0.0f; n < 3.0f; n = static_cast<float>(n + 1.0)) {
+        for (float n = 0.0f; n < 3.0f; n = n + 1.0) {
             packet[0] = 90.0f;
             packet[1] = 10.0f;
             packet[2] = 6.0f;
-            packet[3] = static_cast<float>(n * 5.0 + 10.0);
+            packet[3] = n * 5.0 + 10.0;
             spawn_offset(YukariObjectShotC, x, y, packet, 4);
         }
     }
@@ -290,7 +290,7 @@ __forceinline void Yukari::ground_tamatebako(unsigned &control, int frame, int x
             charge_card_gauge(50);
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(
-                YukariObjectTamatebako, static_cast<float>(x * facing + static_cast<double>(position_x)), 0.0f, facing,
+                YukariObjectTamatebako, x * facing + position_x, 0.0f, facing,
                 1, packet, 3);
             dispatch_character_wave_handle(10);
         }
@@ -307,7 +307,7 @@ __forceinline void Yukari::air_tamatebako(unsigned &control, int x)
                 charge_card_gauge(50);
                 float packet[3] = {0.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(
-                    YukariObjectTamatebako, static_cast<float>(x * facing + static_cast<double>(position_x)), 640.0f,
+                    YukariObjectTamatebako, x * facing + position_x, 640.0f,
                     facing, 1, packet, 3);
                 dispatch_character_wave_handle(10);
             }
@@ -336,9 +336,9 @@ __forceinline void Yukari::ground_miwaku_no_esa(unsigned &control, int x, double
         if (!sequence_index) {
             if (!frame_timer && frame_index == 4 && button_held) {
                 next_sequence_block();
-                emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 40 * facing),
-                            static_cast<float>(position_y + 158.0),
-                            static_cast<unsigned char>(facing), 1);
+                emit_effect(CommonEffectShockwave, position_x - 40 * facing,
+                            position_y + 158.0,
+                            facing, 1);
                 return;
             }
             if (!frame_timer && frame_index == 5) {
@@ -362,8 +362,8 @@ __forceinline void Yukari::air_zenji_youchou_a(float speed, float first_x, float
 {
         if (sequence_index == 5) resolve_stage_surface_landing_transition(); attack_state.skill_index = 1;
         if (sequence_index < 5) {
-            if (sequence_index == 4) { acceleration_y = 0.6f; velocity_y = static_cast<float>(velocity_y - static_cast<double>(0.6f)); }
-            double y = position_y + static_cast<double>(velocity_y);
+            if (sequence_index == 4) { acceleration_y = 0.6f; velocity_y = velocity_y - 0.6f; }
+            double y = position_y + velocity_y;
             if (stage_surface_height_at_x(this) >= y && velocity_y < 0.0f) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -378,13 +378,13 @@ __forceinline void Yukari::air_zenji_youchou_a(float speed, float first_x, float
             float packet[3] = {0.0f, speed, 0.0f};
             spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, packet, 3);
             packet[0] = atan2_degrees(135.0f, first_x);
-            float first_speed = static_cast<float>(sqrt_float_value(first_square) / 15.0);
+            float first_speed = sqrt_float_value(first_square) / 15.0;
             packet[1] = first_speed;
             packet[2] = 2.0f;
             spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, packet, 3);
             packet[0] = atan2_degrees(-135.0f, first_x); packet[1] = first_speed; spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, packet, 3);
             packet[0] = atan2_degrees(-115.0f, second_x);
-            float second_speed = static_cast<float>(sqrt_float_value(second_square) / 15.0);
+            float second_speed = sqrt_float_value(second_square) / 15.0;
             packet[1] = second_speed;
             spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, packet, 3);
             packet[0] = atan2_degrees(115.0f, second_x); packet[1] = second_speed; spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, packet, 3);
@@ -403,7 +403,7 @@ __forceinline void Yukari::hold_gensou_manji_gasa(unsigned &control, float angle
 {
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 5; if (!control) button_held = 0;
         if (sequence_index == 1) {
-            rotation_z = static_cast<float>(rotation_z - 40.0);
+            rotation_z = rotation_z - 40.0;
             if ((count_0 >= 15 && !button_held) || count_0 >= 120) {
                 next_sequence_block();
                 rotation_z = 0.0f;
@@ -454,7 +454,7 @@ __forceinline void Yukari::open_shot_stockpile_gap(bool air, StockpileGapSequenc
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(25);
-            float payload[3] = {0.0f, 0.0f, static_cast<float>(sequence)};
+            float payload[3] = {0.0f, 0.0f, sequence};
             spawn_offset(SHOT_STOCKPILE_GAP, 65, 100.0, payload, 3);
             dispatch_character_wave_handle(wave);
         }
@@ -489,7 +489,7 @@ __forceinline void Yukari::cast_paired_orb(bool air)
             consume_spirit(200, 120);
             charge_card_gauge(50);
             ++paired_orb_count;
-            float payload[3] = {0.0f, static_cast<float>(paired_orb_count), 0.0f};
+            float payload[3] = {0.0f, paired_orb_count, 0.0f};
             spawn_offset(PAIRED_ORB, 65, 100.0, payload, 3);
             dispatch_character_wave_handle(19);
         }
@@ -500,30 +500,30 @@ __forceinline void Yukari::cast_paired_orb(bool air)
 
 __forceinline void Yukari::vanish_gensou_kyousou_ana()
 {
-        center_x = 0.0f; center_y = 100.0f; scale_x = static_cast<float>(scale_x * static_cast<double>(0.8f));
+        center_x = 0.0f; center_y = 100.0f; scale_x = scale_x * 0.8f;
     }
 
 __forceinline void Yukari::opening_gensou_kyousou_ana()
 {
     dispatch_character_wave_handle(15);
     float packet[3] = {0.0f, 0.0f, 0.0f};
-    spawn_owned_object_via_manager(YukariObjectGensouKyousouAna, position_x, static_cast<float>(position_y + 100.0), facing,
+    spawn_owned_object_via_manager(YukariObjectGensouKyousouAna, position_x, position_y + 100.0, facing,
                                    -1, packet, 3);
     }
 
 __forceinline void Yukari::ground_gensou_kyousou_ana()
 {
         if (sequence_index > 0) resolve_stage_surface_landing_transition(); attack_state.skill_index = 3;
-        if (!sequence_index) { if (frame_index >= 5) vanish_gensou_kyousou_ana(); } else decelerate(static_cast<double>(0.3f), false);
+        if (!sequence_index) { if (frame_index >= 5) vanish_gensou_kyousou_ana(); } else decelerate(0.3f, false);
         if (sequence_index == 1 && sequence_time >= 36) next_sequence_block(); if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 2) opening_gensou_kyousou_ana();
             {
                 if (!frame_timer && frame_index == 5) { consume_spirit(200, 120); charge_card_gauge(50); }
                 if (!frame_timer && frame_index == 7) {
-                    if (facing * input_horizontal > 0) position_x = static_cast<float>(450 * facing + static_cast<double>(position_x));
-                    if (facing * input_horizontal < 0) position_x = static_cast<float>(position_x - 300 * facing);
-                    if (!input_horizontal) position_x = static_cast<float>(250 * facing + static_cast<double>(position_x));
+                    if (facing * input_horizontal > 0) position_x = 450 * facing + position_x;
+                    if (facing * input_horizontal < 0) position_x = position_x - 300 * facing;
+                    if (!input_horizontal) position_x = 250 * facing + position_x;
                     if (position_x > 980.0f && facing == 1) position_x = 980.0f;
                     if (position_x < 200.0f && facing == -1) position_x = 200.0f;
                     position_y = stage_surface_height_at_x(this);
@@ -539,8 +539,8 @@ __forceinline void Yukari::ground_gensou_kyousou_ana()
                 dispatch_character_wave_handle(16);
                 float packet[3] = {0.0f, 0.0f, 1.0f};
                 spawn_owned_object_via_manager(
-                    YukariObjectGensouKyousouAna, static_cast<float>(70 * facing + static_cast<double>(position_x)),
-                    static_cast<float>(position_y + 100.0), facing, -1,
+                    YukariObjectGensouKyousouAna, 70 * facing + position_x,
+                    position_y + 100.0, facing, -1,
                     packet, 3);
                 sequence_time = 0;
                 scale_x = 1.0f;
@@ -562,7 +562,7 @@ __forceinline void Yukari::diving_gensou_kyousou_ana()
     if (sequence_index == 1) {
         center_x = 0.0f;
         center_y = 100.0f;
-        rotation_z = static_cast<float>(rotation_z - 35.0);
+        rotation_z = rotation_z - 35.0;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             rotation_z = 0.0f;
             position_y = stage_surface_height_at_x(this);
@@ -571,7 +571,7 @@ __forceinline void Yukari::diving_gensou_kyousou_ana()
         }
     }
     if (sequence_index == 2 && velocity_x != 0.0f) {
-        velocity_x = static_cast<float>(velocity_x * static_cast<double>(0.8f));
+        velocity_x = velocity_x * 0.8f;
         if (absolute_scalar_float(velocity_x) < 0.01f)
             velocity_x = 0.0f;
     }
@@ -586,7 +586,7 @@ __forceinline void Yukari::diving_gensou_kyousou_ana()
                         velocity_1 = 1.0f;
                     else if (input < 0)
                         velocity_1 = -1.0f;
-                    position_y = static_cast<float>(stage_surface_height_at_x(this) + 600.0);
+                    position_y = stage_surface_height_at_x(this) + 600.0;
                 }
             }
         }
@@ -601,7 +601,7 @@ __forceinline void Yukari::diving_gensou_kyousou_ana()
                 scale_x = 1.0f;
                 velocity_x = 0.0f;
                 velocity_y = -25.0f;
-                velocity_x = static_cast<float>(velocity_1 * 25.0);
+                velocity_x = velocity_1 * 25.0;
                 melee_invulnerable_time = 6;
                 bullet_invulnerable_time = 6;
             }
@@ -647,7 +647,7 @@ __forceinline void Yukari::launch_nikutai_bunkai_ki(float mode)
     spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y, facing, -1,
                                    packet, 3);
     packet[2] = mode;
-    spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, static_cast<float>(position_y - 250.0), facing,
+    spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y - 250.0, facing,
                                    1, packet, 3);
     dispatch_character_wave_handle(1);
     }
@@ -662,7 +662,7 @@ __forceinline void Yukari::falling_nikutai_bunkai_ki()
     velocity_y -= acceleration_y;
     if (sequence_time % 12 == 0)
         dispatch_indexed_event_member(SystemSoundSwingHeavy);
-    rotation_z = static_cast<float>(rotation_z - 40.0);
+    rotation_z = rotation_z - 40.0;
     interval_clear();
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         reset_transform();
@@ -679,8 +679,8 @@ __forceinline void Yukari::spell_flash(int xoff, double height, int outcome)
                     xoff == 0 ? position_x
                     : xoff < 0
                         ? static_cast<float>(position_x - (-xoff * facing))
-                        : static_cast<float>(xoff * facing + static_cast<double>(position_x)),
-                    static_cast<float>(position_y + height), static_cast<unsigned char>(facing), 1);
+                        : static_cast<float>(xoff * facing + position_x),
+                    position_y + height, facing, 1);
         dispatch_indexed_sequence_window(0, outcome, 60); advance_secondary_event_effect_cycle();
     }
 
@@ -707,15 +707,14 @@ __forceinline void Yukari::shower_hikouchuu_nest()
             double base_y = position_y + 350.0;
             spawn_owned_object_via_manager(
                 YukariObjectHikouchuuNest,
-                static_cast<float>(
-                    (100.0 - static_cast<double>(static_cast<float>(
+                (100.0 - (static_cast<float>(
                                  static_cast<unsigned>(selector_random_roll(300))))) *
                         facing +
-                    position_x),
-                static_cast<float>(base_y - static_cast<double>(static_cast<float>(
-                                                static_cast<unsigned>(selector_random_roll(400))))),
+                    position_x,
+                base_y - (static_cast<float>(
+                                                static_cast<unsigned>(selector_random_roll(400)))),
                 facing, -1, packet, 3);
-            speed_0 = static_cast<float>(speed_0 + 1.0);
+            speed_0 = speed_0 + 1.0;
         }
         ++count_0;
     }
@@ -723,29 +722,29 @@ __forceinline void Yukari::shower_hikouchuu_nest()
 __forceinline void Yukari::difficulty_story_doppler_effect(int period, int extra_modulus)
 {
         if (count_1 % period) return; dispatch_character_wave_handle(2); float packet[3]; packet[1] = 0.0f; packet[2] = 0.0f;
-        for (float n = 0.0f; n < 12.0f; n = static_cast<float>(n + 1.0)) {
-            packet[0] = static_cast<float>(n * 30.0);
+        for (float n = 0.0f; n < 12.0f; n = n + 1.0) {
+            packet[0] = n * 30.0;
             if (count_2 % 2 == 0)
                 spawn_owned_object_via_manager(YukariStoryObjectDopplerEffect, position_x,
-                                               static_cast<float>(100.0 + position_y), facing, 1,
+                                               100.0 + position_y, facing, 1,
                                                packet, 3);
             else
                 spawn_owned_object_via_manager(
-                    YukariStoryObjectDopplerEffect, position_x, static_cast<float>(100.0 + position_y),
-                    static_cast<signed char>(-facing), 1, packet, 3);
+                    YukariStoryObjectDopplerEffect, position_x, 100.0 + position_y,
+                    -facing, 1, packet, 3);
         }
         if (extra_modulus && count_2 % extra_modulus == 0) {
             packet[2] = 1.0f;
-            for (float n = 0.0f; n < 12.0f; n = static_cast<float>(n + 1.0)) {
-                packet[0] = static_cast<float>(n * 30.0);
+            for (float n = 0.0f; n < 12.0f; n = n + 1.0) {
+                packet[0] = n * 30.0;
                 if (count_2 % 4 == 0)
                     spawn_owned_object_via_manager(YukariStoryObjectDopplerEffect, position_x,
-                                                   static_cast<float>(position_y + 100.0), facing,
+                                                   position_y + 100.0, facing,
                                                    1, packet, 3);
                 else
                     spawn_owned_object_via_manager(YukariStoryObjectDopplerEffect, position_x,
-                                                   static_cast<float>(position_y + 100.0),
-                                                   static_cast<signed char>(-facing), 1,
+                                                   position_y + 100.0,
+                                                   -facing, 1,
                                                    packet, 3);
             }
         }
@@ -788,7 +787,7 @@ __forceinline void Yukari::launch_story_split_everything(float mode, float vx)
     spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y, facing, -1,
                                    packet, 3);
     packet[2] = mode;
-    spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, static_cast<float>(position_y - 250.0), facing,
+    spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y - 250.0, facing,
                                    1, packet, 3);
     dispatch_character_wave_handle(1);
     }
@@ -797,17 +796,15 @@ __forceinline void Yukari::burst_story_split_everything(float *packet, int count
 {
         flag_4 = 1;
         for (int i = 0; i < count; ++i) {
-            packet[0] = static_cast<float>(angle - static_cast<float>(static_cast<unsigned>(selector_random_roll(range))));
-            packet[1] = static_cast<float>(
-                static_cast<float>(static_cast<unsigned>(selector_random_roll(speed_range))) *
-                    static_cast<double>(0.1f) +
-                speed);
+            packet[0] = angle - static_cast<float>(static_cast<unsigned>(selector_random_roll(range)));
+            packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(speed_range))) *
+                    0.1f +
+                speed;
             packet[2] = 12.0f;
             double base = position_x + 100.0;
             spawn_owned_object_via_manager(
                 YukariStoryObjectSplitEverything,
-                static_cast<float>(
-                    base - static_cast<float>(static_cast<unsigned>(selector_random_roll(200)))),
+                base - static_cast<float>(static_cast<unsigned>(selector_random_roll(200))),
                 attack_state.owner_fighter->position_y, facing, 1,
                 packet, 3);
         }
@@ -940,7 +937,7 @@ case FighterAirHitBlownBackWallBounce:
     if(classify_fighter_x_boundary() && velocity_x<=-15.0f){set_action(FighterWallBounce);return;}
     advance_frame_and_dispatch();recovery_entry_sequence();return;
 case FighterWallSlam:
-    if(sequence_index>0)rotation_z=static_cast<float>(rotation_z-30.0);
+    if(sequence_index>0)rotation_z=rotation_z-30.0;
     velocity_y-=acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         dispatch_indexed_event_member(SystemSoundImpact);
@@ -952,7 +949,7 @@ case FighterWallSlam:
     }
     advance_frame_and_dispatch();
     if (entry(1)) {
-        facing = static_cast<signed char>(-facing);
+        facing = -facing;
         velocity_x = -3.0f;
         velocity_y = 10.0f;
         acceleration_y = 0.5f;
@@ -960,7 +957,7 @@ case FighterWallSlam:
     }
     return;
 case FighterAirHitSpinning:
-    rotation_z=static_cast<float>(rotation_z-30.0);velocity_y-=acceleration_y;
+    rotation_z=rotation_z-30.0;velocity_y-=acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         dispatch_indexed_event_member(SystemSoundImpact);
         recovery_land(FighterGroundImpact);
@@ -980,7 +977,7 @@ case FighterWallBounce:
     }
     advance_frame_and_dispatch();
     if (entry(1)) {
-        facing = static_cast<signed char>(-facing);
+        facing = -facing;
         velocity_x = -5.0f;
         velocity_y = 3.0f;
         acceleration_y = 0.5f;
@@ -998,7 +995,7 @@ case FighterAirHitBlownBackGroundBounce:
     if(--recoil_0<0)recoil_0=0;recovery_slide(2.5,true);return;
 case FighterGroundBounce:
     if (sequence_index > 0) {
-        rotation_z = static_cast<float>(rotation_z - 40.0);
+        rotation_z = rotation_z - 40.0;
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             recovery_land(FighterGroundImpact);
@@ -1011,13 +1008,13 @@ case FighterGroundBounce:
     }
     advance_frame_and_dispatch();
     if (entry(1)) {
-        velocity_x = static_cast<float>(momentum_x_0 * 0.0025f);
-        velocity_y = static_cast<float>(-momentum_y_1 * 0.0025f);
+        velocity_x = momentum_x_0 * 0.0025f;
+        velocity_y = -momentum_y_1 * 0.0025f;
         acceleration_y = 0.25f;
         default_center_x = 0;
         default_center_y = 85;
-        center_x = static_cast<float>(default_center_x);
-        center_y = static_cast<float>(default_center_y);
+        center_x = default_center_x;
+        center_y = default_center_y;
     }
     return;
 case FighterAirGuardCrush:
@@ -1066,7 +1063,7 @@ case FighterGroundDashForward:
     resolve_stage_surface_landing_transition();
     carry_dash_momentum = 1;
     if (velocity_x > 8.0f) {
-        velocity_x = static_cast<float>(velocity_x - 0.5);
+        velocity_x = velocity_x - 0.5;
         if (velocity_x < 8.0f)
             velocity_x = 8.0f;
     }
@@ -1085,7 +1082,7 @@ case FighterGroundDashForward:
     }return;
 case FighterGroundDashBack:
     if(!sequence_index || sequence_index==3)resolve_stage_surface_landing_transition();
-    if(sequence_index==3){velocity_x=static_cast<float>(velocity_x+2.0);if(velocity_x>0.0f)velocity_x=0.0f;}
+    if(sequence_index==3){velocity_x=velocity_x+2.0;if(velocity_x>0.0f)velocity_x=0.0f;}
     if(!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) && sequence_time%5==0)dash_dust(true);
     if (sequence_index < 3) {
         velocity_y -= acceleration_y;
@@ -1108,8 +1105,8 @@ case FighterGroundDashBack:
         if (sequence_time == 70) {
             float packet[3] = {0.0f, 0.0f, 1.0f};
             spawn_owned_object_via_manager(
-                YukariObjectFightergrounddashback, static_cast<float>(200 * facing + static_cast<double>(position_x)),
-                static_cast<float>(position_y + 70.0), static_cast<signed char>(-facing), -1,
+                YukariObjectFightergrounddashback, 200 * facing + position_x,
+                position_y + 70.0, -facing, -1,
                 packet, 3);
         }
     }
@@ -1165,7 +1162,7 @@ case FighterAirDashBack:
     return;
 case FighterGroundDashForwardBrake:
     resolve_stage_surface_landing_transition();
-    velocity_x = static_cast<float>(velocity_x - 0.5);
+    velocity_x = velocity_x - 0.5;
     if (velocity_x < 0.0f) {
         velocity_x = 0.0f;
         carry_dash_momentum = 0;
@@ -1191,7 +1188,7 @@ case FighterHighJumpNeutral:
     velocity_y = 20.0f;
     acceleration_y = 0.65f;
     carry_dash_momentum = 0;
-    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
     return;
 case FighterHighJumpForward:
     if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -1209,7 +1206,7 @@ case FighterHighJumpForward:
     velocity_y = 15.0f;
     acceleration_y = 0.65f;
     carry_dash_momentum = 0;
-    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
     return;
 case FighterHighJumpBack:
     if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -1227,7 +1224,7 @@ case FighterHighJumpBack:
     velocity_y = 15.0f;
     acceleration_y = 0.65f;
     carry_dash_momentum = 0;
-    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
     return;
 case FighterDashHighJump:
     if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -1245,7 +1242,7 @@ case FighterDashHighJump:
     velocity_y = 18.5f;
     acceleration_y = 0.65f;
     carry_dash_momentum = 0;
-    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
     return;
 case FighterDashHighJumpForward:
     if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -1263,7 +1260,7 @@ case FighterDashHighJumpForward:
     velocity_y = 15.0f;
     acceleration_y = 0.65f;
     carry_dash_momentum = 0;
-    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
     return;
 case FighterFlight: {
     if(advance_frame_and_dispatch()){set_action(FighterFall);return;}
@@ -1290,35 +1287,35 @@ case FighterFlight: {
     }
     if(sequence_index==5 || sequence_index==6)velocity_y-=acceleration_y;
     if(sequence_index>0 && sequence_index<5) {
-        ++count_3;turn_2=static_cast<short>(heading_1-static_cast<int>(angle_1));
+        ++count_3;turn_2=heading_1-static_cast<int>(angle_1);
         if(turn_2>180)turn_2-=360;if(turn_2<-180)turn_2+=360;
         if (turn_2 > 0) {
             if (weather == WEATHER_SUNNY)
-                angle_1 = static_cast<float>(angle_1 + 3.0);
+                angle_1 = angle_1 + 3.0;
             else
-                angle_1 = static_cast<float>(angle_1 + 1.0);
+                angle_1 = angle_1 + 1.0;
         }
         if (turn_2 < 0) {
             if (weather == WEATHER_SUNNY)
-                angle_1 = static_cast<float>(angle_1 - 3.0);
+                angle_1 = angle_1 - 3.0;
             else
-                angle_1 = static_cast<float>(angle_1 - 1.0);
+                angle_1 = angle_1 - 1.0;
         }
-        velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1)*speed_0);
-        velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1)*speed_0);
+        velocity_x=lookup_orientation_cosine_quantized_abs(angle_1)*speed_0;
+        velocity_y=lookup_orientation_sine_quantized_abs(angle_1)*speed_0;
         if(position_y>680.0f && velocity_y>0.0f)velocity_y=0.0f;
-        speed_0=static_cast<float>(speed_0+static_cast<double>(0.3f));if(speed_0>10.0f)speed_0=10.0f;
+        speed_0=speed_0+0.3f;if(speed_0>10.0f)speed_0=10.0f;
         if(weather == WEATHER_SUNNY)consume_spirit(5,1);else consume_spirit(10,1);
-        rotation_z=-angle_1;if(velocity_x<0.0f)rotation_z=static_cast<float>(180.0-angle_1);
+        rotation_z=-angle_1;if(velocity_x<0.0f)rotation_z=180.0-angle_1;
         if(velocity_x<0.0f && sequence_index==1)select_sequence(3);
         if(velocity_x>=0.0f && sequence_index==3)select_sequence(1);
         if(velocity_x<0.0f && sequence_index==2)select_sequence(4);
         if(velocity_x>=0.0f && sequence_index==4)select_sequence(2);
         if(sequence_time%5==1) {
             emit_effect(CommonEffectDashRing,
-                static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1)*100.0*facing+position_x),
-                static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1)*100.0+position_y+100.0),
-                static_cast<unsigned char>(facing),1);
+                lookup_orientation_cosine_quantized_abs(angle_1)*100.0*facing+position_x,
+                lookup_orientation_sine_quantized_abs(angle_1)*100.0+position_y+100.0,
+                facing,1);
         }
         // Native duplicates this gate without an intervening write/call.
         if((!input_d && count_3>10) || spirit<=0) {
@@ -1330,7 +1327,7 @@ case FighterFlight: {
                         else select_sequence(5);
                     }else{
                         if (position_x < attack_state.opponent->position_x) {
-                            facing = static_cast<signed char>(-facing);
+                            facing = -facing;
                             velocity_x = -velocity_x;
                             select_sequence(6);
                         } else
@@ -1343,7 +1340,7 @@ case FighterFlight: {
                         select_sequence(6);return;
                     }
                     if (position_x < attack_state.opponent->position_x) {
-                        facing = static_cast<signed char>(-facing);
+                        facing = -facing;
                         velocity_x = -velocity_x;
                         select_sequence(5);
                         return;
@@ -1364,11 +1361,11 @@ case FighterFlight: {
 case FighterFlightLanding:
     resolve_stage_surface_landing_transition();
     if (velocity_x > 0.0f) {
-        velocity_x = static_cast<float>(velocity_x - 0.75);
+        velocity_x = velocity_x - 0.75;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
     }
-    if(velocity_x<0.0f){velocity_x=static_cast<float>(velocity_x+0.75);if(velocity_x>0.0f)velocity_x=0.0f;}
+    if(velocity_x<0.0f){velocity_x=velocity_x+0.75;if(velocity_x>0.0f)velocity_x=0.0f;}
     if(advance_frame_and_dispatch())set_action(FighterStand);return;
 case FighterBorderEscapeJump:
     if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -1386,7 +1383,7 @@ case FighterBorderEscapeJump:
     velocity_y = 20.0f;
     acceleration_y = 0.65f;
     carry_dash_momentum = 0;
-    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
     return;
 case FighterBorderEscapeJumpForward:
     if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -1404,7 +1401,7 @@ case FighterBorderEscapeJumpForward:
     velocity_y = 15.0f;
     acceleration_y = 0.65f;
     carry_dash_momentum = 0;
-    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
     return;
 case FighterBorderEscapeJumpBack:
     if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -1422,7 +1419,7 @@ case FighterBorderEscapeJumpBack:
     velocity_y = 15.0f;
     acceleration_y = 0.65f;
     carry_dash_momentum = 0;
-    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
     return;
 case FighterGroundBorderEscapeForward:
     resolve_stage_surface_landing_transition();carry_dash_momentum=1;advance_frame_and_dispatch();
@@ -1437,7 +1434,7 @@ case FighterGroundBorderEscapeForward:
     return;
 case FighterGroundBorderEscapeBack:
     if(!sequence_index || sequence_index==3)resolve_stage_surface_landing_transition();
-    if(sequence_index==3){velocity_x=static_cast<float>(velocity_x+2.0);if(velocity_x>0.0f)velocity_x=0.0f;}
+    if(sequence_index==3){velocity_x=velocity_x+2.0;if(velocity_x>0.0f)velocity_x=0.0f;}
     if(!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) && sequence_time%5==0)dash_dust(true);
     if (sequence_index < 3) {
         velocity_y -= acceleration_y;
@@ -1503,7 +1500,7 @@ case FighterAttackFarA:
     if (carry_dash_momentum)
         decelerate(0.5, true);
     if (frame_index >= 5)
-        decelerate(static_cast<double>(0.2f), false);
+        decelerate(0.2f, false);
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if (!frame_timer && frame_index == 3) {
         velocity_x = 2.0f;
@@ -1528,9 +1525,9 @@ case FighterAttack6A:
         if (!frame_timer && frame_index == 2) {
             if (button_held) {
                 next_sequence_block();
-                emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 92 * facing),
-                            static_cast<float>(position_y + 224.0),
-                            static_cast<unsigned char>(facing), 1);
+                emit_effect(CommonEffectShockwave, position_x - 92 * facing,
+                            position_y + 224.0,
+                            facing, 1);
                 return;
             }
             velocity_x = 10.0f;
@@ -1553,8 +1550,8 @@ case FighterAttack2A:
     resolve_stage_surface_landing_transition();
     if (try_directional_high_jump(0))
         return;
-    if (static_cast<signed char>(carry_dash_momentum) > 0)
-        decelerate(static_cast<double>(0.6f), true);
+    if (carry_dash_momentum > 0)
+        decelerate(0.6f, true);
     if (advance_frame_and_dispatch())
         set_action(FighterCrouch);
     if(!frame_timer && frame_index==3)dispatch_indexed_event_member(SystemSoundSwingLight);return;
@@ -1591,7 +1588,7 @@ case FighterDashAttackA:
     if (try_directional_high_jump(1))
         return;
     if (frame_index > 4 && velocity_x > 0.0f)
-        velocity_x = static_cast<float>(velocity_x - 1.0);
+        velocity_x = velocity_x - 1.0;
     if (velocity_x < 0.0f)
         velocity_x = 0.0f;
     if(advance_frame_and_dispatch())set_action(FighterStand);
@@ -1614,7 +1611,7 @@ case FighterAirAttack6A:
         zero_velocity_acceleration();
         return;
     }
-    if(flag_0==1){velocity_x=static_cast<float>(velocity_x*static_cast<double>(0.9f));if(velocity_x<2.0f)velocity_x=2.0f;}
+    if(flag_0==1){velocity_x=velocity_x*0.9f;if(velocity_x<2.0f)velocity_x=2.0f;}
     if(advance_frame_and_dispatch())set_action(FighterFall);if(entry(1)){set_action(FighterFall);return;}
     if (!sequence_index) {
         if (!frame_timer && frame_index == 2)
@@ -1634,7 +1631,7 @@ case FighterAirAttack2A:
     if (sequence_index == 1) {
         center_x = 0.0f;
         center_y = 135.0f;
-        rotation_z = static_cast<float>(rotation_z + 35.0);
+        rotation_z = rotation_z + 35.0;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             rotation_z = 0.0f;
             zero_velocity_acceleration();
@@ -1667,12 +1664,12 @@ case FighterAirAttack8A:
 case FighterAirDiveAttack:
     if(attack_state.collision_result){if(++count_0>5){attack_state.collision_result=0;count_0=0;}}
     if (sequence_index == 1) {
-        velocity_y = static_cast<float>(velocity_y - acceleration_y * 0.5);
-        rotation_z = static_cast<float>(rotation_z + 40.0);
+        velocity_y = velocity_y - acceleration_y * 0.5;
+        rotation_z = rotation_z + 40.0;
         velocity_y -= acceleration_y;
         if (sequence_time % 15 == 0)
             dispatch_indexed_event_member(SystemSoundSwingLight);
-        double next_y = position_y + static_cast<double>(velocity_y);
+        double next_y = position_y + velocity_y;
         if (stage_surface_height_at_x(this) >= next_y && velocity_y < 0.0f) {
             velocity_y = 0.0f;
             position_y = stage_surface_height_at_x(this);
@@ -1715,7 +1712,7 @@ case FighterAttackAAAA:
     if (try_directional_high_jump(1))
         return;
     if (velocity_x > 0.0f)
-        velocity_x = static_cast<float>(velocity_x - 0.75);
+        velocity_x = velocity_x - 0.75;
     if (velocity_x < 0.0f)
         velocity_x = 0.0f;
     if (advance_frame_and_dispatch())
@@ -1743,19 +1740,19 @@ case FighterShot2B:
         if (!sequence_index && count_1 % 3 == 0 && counter_1 < 5.0f) {
             attack_state.collision_result = th105::CollisionHitConfirm;
             float packet[3];
-            for (float n = 0.0f; n < 3.0f; n = static_cast<float>(n + 1.0)) {
+            for (float n = 0.0f; n < 3.0f; n = n + 1.0) {
                 double sweep_angle = counter_1 * 5.0;
-                packet[0] = static_cast<float>(sweep_angle + (angle_2 - 20.0) + n * 10.0 - 10.0);
+                packet[0] = sweep_angle + (angle_2 - 20.0) + n * 10.0 - 10.0;
                 packet[1] = 10.0f;
                 packet[2] = 1.0f;
                 spawn_owned_object_via_manager(
-                    YukariObjectShotB, static_cast<float>((20.0 + counter_1 * 15.0) * facing + position_x),
-                    static_cast<float>(position_y - 20.0), facing, 1,
+                    YukariObjectShotB, (20.0 + counter_1 * 15.0) * facing + position_x,
+                    position_y - 20.0, facing, 1,
                     packet, 3);
             }
             charge_card_gauge(10);
             dispatch_character_wave_handle(2);
-            counter_1 = static_cast<float>(counter_1 + 1.0);
+            counter_1 = counter_1 + 1.0;
         }
         ++count_1;
     }
@@ -1819,7 +1816,7 @@ case FighterAirShot2B:
     }
     if (entry(0)) {
         float packet[3] = {0.0f, 0.0f, 3.0f};
-        spawn_owned_object_via_manager(YukariObjectShotB, position_x, static_cast<float>(position_y + 30.0),
+        spawn_owned_object_via_manager(YukariObjectShotB, position_x, position_y + 30.0,
                                        facing, -1, packet, 3);
     }
     if(!input_b)button_held=0;
@@ -1829,18 +1826,18 @@ case FighterAirShot2B:
                 consume_spirit(200, 45);
             attack_state.collision_result = th105::CollisionHitConfirm;
             float packet[3];
-            for (float n = 0.0f; n < 3.0f; n = static_cast<float>(n + 1.0)) {
-                packet[0] = static_cast<float>(angle_2 - counter_1 * 10.0 + n * 10.0 - 10.0);
+            for (float n = 0.0f; n < 3.0f; n = n + 1.0) {
+                packet[0] = angle_2 - counter_1 * 10.0 + n * 10.0 - 10.0;
                 packet[1] = 10.0f;
                 packet[2] = 2.0f;
                 spawn_owned_object_via_manager(
-                    YukariObjectShotB, static_cast<float>((counter_1 * 15.0 + 20.0) * facing + position_x),
-                    static_cast<float>(position_y + 40.0), facing, 1,
+                    YukariObjectShotB, (counter_1 * 15.0 + 20.0) * facing + position_x,
+                    position_y + 40.0, facing, 1,
                     packet, 3);
             }
             charge_card_gauge(10);
             dispatch_character_wave_handle(2);
-            counter_1 = static_cast<float>(counter_1 + 1.0);
+            counter_1 = counter_1 + 1.0;
         }
         ++count_1;
     }
@@ -1856,10 +1853,10 @@ case FighterAirShot2B:
     return;
 case FighterDashShotB:
     if (frame_index >= 10) {
-        velocity_x = static_cast<float>(velocity_x - 1.0);
+        velocity_x = velocity_x - 1.0;
         resolve_stage_surface_landing_transition();
     } else
-        velocity_x = static_cast<float>(velocity_x - static_cast<double>(0.1f));
+        velocity_x = velocity_x - 0.1f;
     if(velocity_x<0.0f)velocity_x=0.0f;if(advance_frame_and_dispatch())set_action(FighterStand);
     if (!frame_timer && frame_index == 2)
         packet_melee(1.0f, 1);
@@ -1918,11 +1915,11 @@ case FighterShot2C:
         charge_card_gauge(50);
         dispatch_character_wave_handle(3);
         float packet[4];
-        for (float n = 0.0f; n < 5.0f; n = static_cast<float>(n + 1.0)) {
+        for (float n = 0.0f; n < 5.0f; n = n + 1.0) {
             packet[0] = 0.0f;
             packet[1] = 10.0f;
             packet[2] = packet[0];
-            packet[3] = static_cast<float>(n * 5.0 + 10.0);
+            packet[3] = n * 5.0 + 10.0;
             spawn_offset(YukariObjectShotC, 75, 50.0, packet, 4);
         }
     }
@@ -2045,7 +2042,7 @@ case YukariSkillZenjiYouchou:
         if (sequence_index == 1) {
             if (sequence_time % 12 == 0)
                 dispatch_indexed_event_member(SystemSoundSwingHeavy);
-            rotation_z = static_cast<float>(rotation_z - 40.0);
+            rotation_z = rotation_z - 40.0;
             if (velocity_y < 10.0f)
                 velocity_y = 10.0f;
             if (attack_state.collision_result) {
@@ -2082,7 +2079,7 @@ case YukariSkillZenjiYouchou + SkillStrong:
     if (sequence_index == 1 || sequence_index == 2) {
         if (sequence_time % 12 == 0)
             dispatch_indexed_event_member(SystemSoundSwingHeavy);
-        rotation_z = static_cast<float>(rotation_z - 40.0);
+        rotation_z = rotation_z - 40.0;
         if (attack_state.collision_result && sequence_index == 1 && ++count_0 >= 6) {
             attack_state.collision_result = 0;
             count_0 = 0;
@@ -2182,7 +2179,7 @@ case YukariSkillNikutaiBunkaiKi + SkillStrong:
             if (frame_timer == 75)
                 launch_nikutai_bunkai_ki(10.0f);
         }
-        if(frame_index==1){velocity_x=static_cast<float>(velocity_x+0.5);if(velocity_x>15.0f)velocity_x=15.0f;interval_clear();}}
+        if(frame_index==1){velocity_x=velocity_x+0.5;if(velocity_x>15.0f)velocity_x=15.0f;interval_clear();}}
     if(sequence_index==2)falling_nikutai_bunkai_ki();return;
 
 case YukariSpellShijuuKekkai:simple_spell(YukariObjectShijuuKekkai,2,-55,122.0,3,5,150,145.0,50);return;
@@ -2207,7 +2204,7 @@ case YukariSpellDimensionBoundary:
     }
     if (sequence_index == 1 && !frame_timer && frame_index == 2) {
         float packet[3] = {0.0f, 14.0f, 0.0f};
-        spawn_owned_object_via_manager(YukariObjectDimensionBoundary, position_x, 0.0f, static_cast<signed char>(-facing), 1,
+        spawn_owned_object_via_manager(YukariObjectDimensionBoundary, position_x, 0.0f, -facing, 1,
                                        packet, 3);
         dispatch_character_wave_handle(56);
     }
@@ -2227,23 +2224,23 @@ case YukariSpellKyakkanKekkai:
         if (!frame_timer && frame_index == 6) {
             float packet[3] = {0.0f, 20.0f, 0.0f};
             spawn_owned_object_via_manager(
-                YukariObjectKyakkanKekkai, static_cast<float>(100 * facing + static_cast<double>(position_x)),
-                static_cast<float>(position_y + 115.0), 1, 1, packet,
+                YukariObjectKyakkanKekkai, 100 * facing + position_x,
+                position_y + 115.0, 1, 1, packet,
                 3);
             packet[0] = 90.0f;
             spawn_owned_object_via_manager(
-                YukariObjectKyakkanKekkai, static_cast<float>(100 * facing + static_cast<double>(position_x)),
-                static_cast<float>(position_y + 115.0), 1, 1, packet,
+                YukariObjectKyakkanKekkai, 100 * facing + position_x,
+                position_y + 115.0, 1, 1, packet,
                 3);
             packet[0] = -90.0f;
             spawn_owned_object_via_manager(
-                YukariObjectKyakkanKekkai, static_cast<float>(100 * facing + static_cast<double>(position_x)),
-                static_cast<float>(position_y + 115.0), 1, 1, packet,
+                YukariObjectKyakkanKekkai, 100 * facing + position_x,
+                position_y + 115.0, 1, 1, packet,
                 3);
             packet[0] = 180.0f;
             spawn_owned_object_via_manager(
-                YukariObjectKyakkanKekkai, static_cast<float>(100 * facing + static_cast<double>(position_x)),
-                static_cast<float>(position_y + 115.0), 1, 1, packet,
+                YukariObjectKyakkanKekkai, 100 * facing + position_x,
+                position_y + 115.0, 1, 1, packet,
                 3);
             dispatch_character_wave_handle(56);
         }
@@ -2290,19 +2287,17 @@ case YukariSpellAddictiveBait:
                 if (!count_2)
                     spawn_owned_object_via_manager(
                         YukariObjectAddictiveBait, attack_state.opponent->position_x,
-                        static_cast<float>(attack_state.opponent->position_y + 100.0), facing, 1,
+                        attack_state.opponent->position_y + 100.0, facing, 1,
                         packet, 3);
                 else {
-                    float x = static_cast<float>(
-                        static_cast<float>(static_cast<unsigned>(selector_random_roll(640))) +
-                        attack_state.opponent->position_x);
+                    float x = (static_cast<unsigned>(selector_random_roll(640))) +
+                        attack_state.opponent->position_x;
                     if (x > 1200.0f)
                         x = 1200.0f;
                     else if (x < 80.0f)
                         x = 80.0f;
-                    float y = static_cast<float>(
-                        static_cast<float>(static_cast<unsigned>(selector_random_roll(480))) -
-                        140.0);
+                    float y = static_cast<float>(static_cast<unsigned>(selector_random_roll(480))) -
+                        140.0;
                     if (y < -50.0f)
                         y = -50.0f;
                     else if (y > 680.0f)
@@ -2323,7 +2318,7 @@ case YukariSpellAbandonedStation:
             spell_flash(-43, 150.0, 5);
         if (!frame_timer && frame_index == 6) {
             float packet[3] = {0.0f, 0.0f, 0.0f};
-            spawn_owned_object_via_manager(YukariObjectAbandonedStation, static_cast<float>(position_x - 150 * facing),
+            spawn_owned_object_via_manager(YukariObjectAbandonedStation, position_x - 150 * facing,
                                            200.0f, facing, -2,
                                            packet, 3);
             dispatch_character_wave_handle(53);
@@ -2335,15 +2330,15 @@ case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
     resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(FighterStand);
     if (!sequence_index && !frame_timer && frame_index == 4) {
         dispatch_indexed_event_member(SystemSoundSpiritualStrike);
-        emit_effect(CommonEffectSpiritualStrikeRing, position_x, static_cast<float>(position_y + 100.0),
-                    static_cast<unsigned char>(facing), 1);
-        emit_effect(CommonEffectSpiritualStrikeRing, position_x, static_cast<float>(position_y + 100.0),
-                    static_cast<unsigned char>(facing), 1);
-        emit_effect(CommonEffectSpiritualStrikeRing, position_x, static_cast<float>(position_y + 100.0),
-                    static_cast<unsigned char>(facing), 1);
-        emit_effect(CommonEffectSpiritualStrikeAura, position_x, static_cast<float>(position_y + 100.0),
-                    static_cast<unsigned char>(facing), -1);
-        emit_effect(CommonEffectSpiritualStrikeBanner, position_x, position_y, static_cast<unsigned char>(facing), -1);
+        emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0,
+                    facing, 1);
+        emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0,
+                    facing, 1);
+        emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0,
+                    facing, 1);
+        emit_effect(CommonEffectSpiritualStrikeAura, position_x, position_y + 100.0,
+                    facing, -1);
+        emit_effect(CommonEffectSpiritualStrikeBanner, position_x, position_y, facing, -1);
     }
     return;
 case FIGHTER_USE_GUARD_REVERSAL_CARD:
@@ -2363,7 +2358,7 @@ case FIGHTER_USE_GUARD_REVERSAL_CARD:
     return;
 case YukariDopplerEffectPattern:
     if (sequence_index >= 1 && sequence_index <= 3) {
-        velocity_x = static_cast<float>(velocity_x * static_cast<double>(0.98f));
+        velocity_x = velocity_x * 0.98f;
         velocity_y -= acceleration_y;
         if (velocity_y < 0.0f && !flag_0) {
             velocity_y = 0.0f;
@@ -2406,8 +2401,7 @@ case YukariDopplerEffectPattern:
     if (advance_frame_and_dispatch())
         set_action(FighterStoryIdle);
     if (entry(1)) {
-        velocity_x = static_cast<float>(
-            static_cast<float>(static_cast<unsigned>(selector_random_roll(10))) - 5.0);
+        velocity_x = static_cast<float>(static_cast<unsigned>(selector_random_roll(10))) - 5.0;
         velocity_y = 10.0f;
         acceleration_y = 0.25f;
     }
@@ -2430,8 +2424,8 @@ case YukariSplitEverythingPatternA:
     if (sequence_index == 1) {
         if (!frame_index) {
             if (!frame_timer) {
-                velocity_x = static_cast<float>((attack_state.opponent->position_x - position_x) *
-                                                static_cast<double>(facing) / 60.0);
+                velocity_x = (attack_state.opponent->position_x - position_x) *
+                                                facing / 60.0;
                 velocity_y = 0.0f;
             }
             if (frame_timer == 60)
@@ -2496,7 +2490,7 @@ case YukariSplitEverythingPatternB:
     if (sequence_index == 1) {
         if (!frame_timer && !frame_index) {
             velocity_y = 0.0f;
-            float choice = static_cast<float>(static_cast<unsigned>(selector_random_roll(3)));
+            float choice = static_cast<unsigned>(selector_random_roll(3));
             if (choice == 0.0f)
                 position_y = 0.0f;
             if (choice == 1.0f)
@@ -2509,13 +2503,13 @@ case YukariSplitEverythingPatternB:
     }
     if(sequence_index==2)falling_nikutai_bunkai_ki();return;
 case CAST_STORY_AMBUSH:
-    velocity_x = static_cast<float>(velocity_x * static_cast<double>(0.98f));
-    velocity_y = static_cast<float>(static_cast<double>(0.98f) * velocity_y);
+    velocity_x = velocity_x * 0.98f;
+    velocity_y = 0.98f * velocity_y;
     if(sequence_index==1 && sequence_time>=120){next_sequence_block();return;}
     if (advance_frame_and_dispatch()) {
         set_action(FighterStoryFall);
         story_ambush_recast_ticks =
-            static_cast<short>(static_cast<unsigned>(selector_random_roll(60)) + 120);
+            selector_random_roll(60) + 120;
         return;
     }
     if (entry(1)) {
@@ -2540,7 +2534,7 @@ case CAST_STORY_AMBUSH:
             zero_velocity_acceleration();
             set_action(FighterStoryIdle);
             story_ambush_recast_ticks =
-                static_cast<short>(static_cast<unsigned>(selector_random_roll(60)) + 120);
+                selector_random_roll(60) + 120;
         }
     }
     return;
@@ -2574,19 +2568,17 @@ case YukariFrenziedFlyerPattern:
                 if (!count_2)
                     spawn_owned_object_via_manager(
                         STORY_CROSSFIRE, attack_state.opponent->position_x,
-                        static_cast<float>(attack_state.opponent->position_y + 100.0), facing, 1,
+                        attack_state.opponent->position_y + 100.0, facing, 1,
                         packet, 3);
                 else {
-                    float x = static_cast<float>(
-                        static_cast<float>(static_cast<unsigned>(selector_random_roll(640))) +
-                        attack_state.opponent->position_x);
+                    float x = (static_cast<unsigned>(selector_random_roll(640))) +
+                        attack_state.opponent->position_x;
                     if (x > 1200.0f)
                         x = 1200.0f;
                     else if (x < 80.0f)
                         x = 80.0f;
-                    float y = static_cast<float>(
-                        static_cast<float>(static_cast<unsigned>(selector_random_roll(480))) -
-                        140.0);
+                    float y = static_cast<float>(static_cast<unsigned>(selector_random_roll(480))) -
+                        140.0;
                     if (y < -50.0f)
                         y = -50.0f;
                     else if (y > 680.0f)
@@ -2636,7 +2628,7 @@ case STORY_FINALE:
         if (count_1 >= 60) {
             unsigned char alpha = color_alpha;
             if (alpha <= 250)
-                color_alpha = static_cast<unsigned char>(alpha + 5);
+                color_alpha = alpha + 5;
             else {
                 color_alpha = 255;
                 flag_0 = 1;
@@ -2654,7 +2646,7 @@ case FighterStorySpellDeclare:
     return;
 case YukariYakumoNestPattern:
     if (color_alpha >= 5) {
-        color_alpha = static_cast<unsigned char>(color_alpha - 5);
+        color_alpha = color_alpha - 5;
         if (advance_frame_and_dispatch())
             set_action(FighterStoryIdle);
     } else {
@@ -2692,7 +2684,7 @@ case YukariStoryEventVolley:
     return;
 case FighterStoryEntranceLeap:
     if (!sequence_index) {
-        velocity_y = static_cast<float>(velocity_y - static_cast<double>(0.3f));
+        velocity_y = velocity_y - 0.3f;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             select_sequence(1);
             position_y = stage_surface_height_at_x(this);

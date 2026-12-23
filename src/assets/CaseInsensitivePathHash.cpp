@@ -13,7 +13,7 @@ unsigned __cdecl case_insensitive_crc32(
 
     if (length >= 8) {
         unsigned blocks = static_cast<unsigned>(length) >> 3;
-        length -= static_cast<int>(blocks * 8);
+        length -= blocks * 8;
         do {
             crc = table[(crc ^ (*bytes++ & 0xdf)) & 0xff] ^ (crc >> 8);
             crc = table[(crc ^ (*bytes++ & 0xdf)) & 0xff] ^ (crc >> 8);

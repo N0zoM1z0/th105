@@ -39,9 +39,9 @@ void toggle_application_window_mode()
         return;
     }
     if (g_d3d_backend.presentation.windowed) {
-        int width = static_cast<int>(g_d3d_backend.presentation.back_buffer_width)
+        int width = g_d3d_backend.presentation.back_buffer_width
             + GetSystemMetrics(Win32BorderWidth) + GetSystemMetrics(Win32DialogFrameWidth) + GetSystemMetrics(Win32EdgeWidth);
-        int height = static_cast<int>(g_d3d_backend.presentation.back_buffer_height)
+        int height = g_d3d_backend.presentation.back_buffer_height
             + GetSystemMetrics(Win32CaptionHeight) + GetSystemMetrics(Win32BorderHeight) + GetSystemMetrics(Win32DialogFrameHeight) + GetSystemMetrics(Win32EdgeHeight);
         int x = (GetSystemMetrics(Win32ScreenWidth) - width) / 2;
         int y = (GetSystemMetrics(Win32ScreenHeight) - height) / 2;

@@ -46,7 +46,7 @@ void FighterPhaseRenderState::render_afterimages()
     CSpriteEx sprite;
     int index = 0;
     for (; it != end; ++it, ++index) {
-        if (index % period != static_cast<unsigned>(period - 1))
+        if (index % period != (period - 1))
             continue;
 
         switch (it->blend_mode) {
@@ -65,7 +65,7 @@ void FighterPhaseRenderState::render_afterimages()
         sprite = it->sprite;
 
         const unsigned alpha =
-            (static_cast<unsigned>(source_color >> 24) * index) /
+            ((source_color >> 24) * index) /
             alpha_divisor;
         const unsigned color = (source_color & color_mask) | (alpha << 24);
         sprite.vertices[3].color = color;

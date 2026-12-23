@@ -39,7 +39,7 @@ bool ReplayStorage::load(const char *path)
         return false;
     }
     reader.read(&header, sizeof(header));
-    last_recorded_slot_index = static_cast<signed char>(header.recorded_slot_count - 1);
+    last_recorded_slot_index = header.recorded_slot_count - 1;
     slots.clear();
     slots.assign(header.recorded_slot_count, ReplayStorageSlot());
     for (int slot = 0; slot < header.recorded_slot_count; ++slot) {

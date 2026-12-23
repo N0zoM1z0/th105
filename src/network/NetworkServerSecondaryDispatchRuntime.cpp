@@ -66,7 +66,7 @@ void CNetworkServer::on_peer_data(unsigned slot, const void *payload, int)
         unsigned char value = packet[1];
         CCriticalSection *critical = &packet_lock;
         critical->enter();
-        delay = static_cast<signed char>(value);
+        delay = value;
         critical->leave();
         break;
     }

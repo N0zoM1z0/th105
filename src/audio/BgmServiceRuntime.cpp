@@ -15,8 +15,8 @@ namespace th105 {
 extern const float logarithmic_volume_scale, direct_sound_volume_units;
 int __stdcall linear_gain_to_ds_volume(float gain)
 {
-    gain = static_cast<float>(log10(static_cast<double>(gain)));
-    int volume = static_cast<int>(direct_sound_volume_units * logarithmic_volume_scale * gain);
+    gain = log10(static_cast<double>(gain));
+    int volume = direct_sound_volume_units * logarithmic_volume_scale * gain;
     if (volume < -10000) return -10000;
     if (volume > 0) return 0;
     return volume;
@@ -61,7 +61,7 @@ void BgmStreamRuntime::transition(int delay_ms, float target_gain, int retire_af
         fade_initial_gain = stream_gain;
         fade_duration_ms = duration_ms;
         fade_target_gain = target_gain;
-        retire_requested = static_cast<unsigned char>(retire_after_fade);
+        retire_requested = retire_after_fade;
     }
 }
 

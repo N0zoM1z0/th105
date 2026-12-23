@@ -16,33 +16,33 @@ extern int g_battle_difficulty;
 #define JITTER_ANGLE(packet, opposite)                                                               \
     do {                                                                                        \
         if (opposite)                                                                           \
-            (packet)[0] = static_cast<float>(RANDOM_FLOAT(40) * static_cast<double>(0.1f) +                 \
-                                        (angle_1 + 180.0) - 2.0);                             \
+            (packet)[0] = RANDOM_FLOAT(40) * 0.1f +                 \
+                                        (angle_1 + 180.0) - 2.0;                             \
         else                                                                                    \
             (packet)[0] =                                                                            \
-                static_cast<float>(RANDOM_FLOAT(40) * static_cast<double>(0.1f) + angle_1 - 2.0);    \
+                RANDOM_FLOAT(40) * 0.1f + angle_1 - 2.0;    \
     } while (0)
 #define WIDE_ANGLE(packet, opposite)                                                     \
     do {                                                                            \
         if (opposite)                                                               \
-            (packet)[0] = static_cast<float>(RANDOM_FLOAT(30) + (angle_1 + 180.0) - 15.0);    \
+            (packet)[0] = RANDOM_FLOAT(30) + (angle_1 + 180.0) - 15.0;    \
         else                                                                        \
-            (packet)[0] = static_cast<float>(RANDOM_FLOAT(30) + angle_1 - 15.0);              \
+            (packet)[0] = RANDOM_FLOAT(30) + angle_1 - 15.0;              \
     } while (0)
 #define ORBIT_SPAWN(packet, radius, range, offset)                                             \
     do {                                                                                  \
         spawn_owned_object_via_manager(                                                   \
             903,                                                                          \
-            static_cast<float>((RANDOM_FLOAT(range) + (lookup_orientation_cosine_quantized_abs(  \
-                                                    static_cast<float>(180.0 - (packet)[0])) * \
+            (RANDOM_FLOAT(range) + (lookup_orientation_cosine_quantized_abs(  \
+                                                    180.0 - (packet)[0]) * \
                                                     (radius) * facing +                   \
                                                 position_x)) -                            \
-                               (offset)),                                                 \
-            static_cast<float>((RANDOM_FLOAT(range) + (lookup_orientation_sine_quantized_abs(    \
-                                                    static_cast<float>(180.0 - (packet)[0])) * \
+                               (offset),                                                 \
+            (RANDOM_FLOAT(range) + (lookup_orientation_sine_quantized_abs(    \
+                                                    180.0 - (packet)[0]) * \
                                                     (radius) +                            \
                                                 (position_y + 100.0))) -                  \
-                               (offset)),                                                 \
+                               (offset),                                                 \
             facing, 1, packet, 3);                         \
     } while (0)
 #define ENTRY(n) (sequence_time==0&&frame_timer==0&&frame_index==0&&sequence_index==(n))
@@ -78,16 +78,16 @@ extern int g_battle_difficulty;
     } while (0)
 #define AIM_SHORT() do { \
     const Character *const target = attack_state.opponent; \
-    float dx = static_cast<float>((static_cast<double>(target->position_x) - position_x) * facing); \
-    tilt_2 = static_cast<short>(-static_cast<int>(atan2_degrees(target->position_y - position_y, dx)));       \
+    float dx = (target->position_x - position_x) * facing; \
+    tilt_2 = -static_cast<int>(atan2_degrees(target->position_y - position_y, dx));       \
 } while (0)
 #define SMOKE(dir)                                                                                 \
     do {                                                                                           \
         emit_effect(                                                                               \
             CommonEffectDashLineAlternate,                                                         \
-            static_cast<float>((position_x + 50.0) -                                               \
-                               static_cast<float>(mt19937_next_u32() % 100u)),                     \
-            static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y), (dir), \
+            (position_x + 50.0) -                                               \
+                               static_cast<float>(mt19937_next_u32() % 100u),                     \
+            (mt19937_next_u32() % 200u) + position_y, (dir), \
             1);                                                                                    \
     } while (0)
 
@@ -120,14 +120,14 @@ case FighterStand: {
         break;
     }
     if (velocity_x > 0.0f) {
-        velocity_x = static_cast<float>(velocity_x - 0.5);
+        velocity_x = velocity_x - 0.5;
         if (velocity_x < 0.0f) {
             zero_velocity_acceleration();
             carry_dash_momentum = 0;
         }
     }
     if (velocity_x < 0.0f) {
-        velocity_x = static_cast<float>(velocity_x + 0.5);
+        velocity_x = velocity_x + 0.5;
         if (velocity_x > 0.0f) {
             zero_velocity_acceleration();
             carry_dash_momentum = 0;
@@ -154,14 +154,14 @@ case FighterCrouch: {
         break;
     }
     if (velocity_x > 0.0f) {
-        velocity_x = static_cast<float>(velocity_x - 0.5);
+        velocity_x = velocity_x - 0.5;
         if (velocity_x < 0.0f) {
             zero_velocity_acceleration();
             carry_dash_momentum = 0;
         }
     }
     if (velocity_x < 0.0f) {
-        velocity_x = static_cast<float>(velocity_x + 0.5);
+        velocity_x = velocity_x + 0.5;
         if (velocity_x > 0.0f) {
             zero_velocity_acceleration();
             carry_dash_momentum = 0;
@@ -379,7 +379,7 @@ case FighterGroundDashForward:{
 case FighterGroundDashBack:{
  if(!sequence_index||sequence_index==3)resolve_stage_surface_landing_transition();
  if(sequence_index==3){velocity_x+=2.0;if(velocity_x>0.0)velocity_x=0.0;}
- if(!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))&&!(sequence_time%5)){SMOKE(static_cast<unsigned char>(-facing));}
+ if(!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))&&!(sequence_time%5)){SMOKE(-facing);}
  if (sequence_index < 3) {
      velocity_y -= acceleration_y;
      if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -395,8 +395,8 @@ case FighterGroundDashBack:{
      velocity_x = -17.0;
      velocity_y = 3.5;
      acceleration_y = 0.75f;
-     emit_effect(CommonEffectDashRing, position_x, position_y + 80.0, static_cast<unsigned char>(-facing), 1);
-     emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, static_cast<unsigned char>(-facing), 1);
+     emit_effect(CommonEffectDashRing, position_x, position_y + 80.0, -facing, 1);
+     emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, -facing, 1);
      dispatch_indexed_event_member(SystemSoundDash);
  }
  return;
@@ -431,13 +431,13 @@ case FighterAirDashBack:{
         set_action(FighterLand);
         return;
     }
- if(sequence_index==1&&!(sequence_time%5)){SMOKE(static_cast<unsigned char>(-facing));}advance_frame_and_dispatch();
+ if(sequence_index==1&&!(sequence_time%5)){SMOKE(-facing);}advance_frame_and_dispatch();
  if (!sequence_index && frame_index == 3 && !frame_timer) {
      velocity_x = -12.0;
      velocity_y = 4.0;
      acceleration_y = 0.45f;
-     emit_effect(CommonEffectDashRing, position_x, position_y + 120.0, static_cast<unsigned char>(-facing), 1);
-     emit_effect(CommonEffectDashBurst, position_x, position_y + 120.0, static_cast<unsigned char>(-facing), 1);
+     emit_effect(CommonEffectDashRing, position_x, position_y + 120.0, -facing, 1);
+     emit_effect(CommonEffectDashBurst, position_x, position_y + 120.0, -facing, 1);
      dispatch_indexed_event_member(SystemSoundDash);
  }
  if (ENTRY(2))
@@ -592,7 +592,7 @@ case FighterFlight:{
  }
  if(sequence_index==5||sequence_index==6)velocity_y-=acceleration_y;
  if(sequence_index>0&&sequence_index<5){
-  ++count_3;turn_2=static_cast<short>(heading_1-static_cast<int>(angle_1));
+  ++count_3;turn_2=heading_1-static_cast<int>(angle_1);
   if(turn_2>180)turn_2-=360;
   if(turn_2<-180)turn_2+=360;
   if(turn_2>0){if(weather == WEATHER_SUNNY)angle_1+=2.0;else angle_1+=1.0;}
@@ -600,7 +600,7 @@ case FighterFlight:{
   velocity_x=lookup_orientation_cosine_quantized_abs(angle_1)*speed_0;
   velocity_y=lookup_orientation_sine_quantized_abs(angle_1)*speed_0;
   if(position_y>680.0&&velocity_y>0.0)velocity_y=0.0;
-  speed_0+=static_cast<double>(0.3f);if(speed_0>12.0)speed_0=12.0;
+  speed_0+=0.3f;if(speed_0>12.0)speed_0=12.0;
   if(weather == WEATHER_SUNNY)consume_spirit(5,1);else consume_spirit(10,1);
   rotation_z=-angle_1;if(velocity_x<0.0f)rotation_z=180.0-angle_1;
   if(velocity_x<0.0f&&sequence_index==1)select_sequence(3);
@@ -610,10 +610,9 @@ case FighterFlight:{
   if (sequence_time % 5 == 1) {
       emit_effect(
           CommonEffectDashRing,
-          static_cast<float>(
-              lookup_orientation_cosine_quantized_abs(angle_1) * 100.0 * facing + position_x),
-          static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1) * 100.0 +
-                             position_y + 100.0),
+          lookup_orientation_cosine_quantized_abs(angle_1) * 100.0 * facing + position_x,
+          lookup_orientation_sine_quantized_abs(angle_1) * 100.0 +
+                             position_y + 100.0,
           facing, 1);
   }
   if((!input_d&&count_3>10)||spirit<=0){
@@ -768,7 +767,7 @@ case FighterGroundBorderEscapeForward:{
 case FighterGroundBorderEscapeBack:{
  if(!sequence_index||sequence_index==3)resolve_stage_surface_landing_transition();
  if(sequence_index==3){velocity_x+=2.0;if(velocity_x>0.0)velocity_x=0.0;}
- if(!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))&&!(sequence_time%5)){SMOKE(static_cast<unsigned char>(-facing));}
+ if(!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))&&!(sequence_time%5)){SMOKE(-facing);}
  if (sequence_index < 3) {
      velocity_y -= acceleration_y;
      if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -784,8 +783,8 @@ case FighterGroundBorderEscapeBack:{
      velocity_x = -17.0;
      velocity_y = 4.0;
      acceleration_y = 0.75f;
-     emit_effect(CommonEffectDashRing, position_x, position_y + 80.0, static_cast<unsigned char>(-facing), 1);
-     emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, static_cast<unsigned char>(-facing), 1);
+     emit_effect(CommonEffectDashRing, position_x, position_y + 80.0, -facing, 1);
+     emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, -facing, 1);
      dispatch_indexed_event_member(SystemSoundDash);
  }
  return;
@@ -799,13 +798,13 @@ case FighterAirBorderEscapeBack:{
         set_action(FighterLand);
         return;
     }
- if(sequence_index==2&&!(sequence_time%5)){SMOKE(static_cast<unsigned char>(-facing));}ADVANCE_TO(FighterFall);
+ if(sequence_index==2&&!(sequence_time%5)){SMOKE(-facing);}ADVANCE_TO(FighterFall);
  if (ENTRY(1)) {
      velocity_x = -12.0;
      velocity_y = 4.0;
      acceleration_y = 0.45f;
-     emit_effect(CommonEffectDashRing, position_x, position_y + 120.0, static_cast<unsigned char>(-facing), 1);
-     emit_effect(CommonEffectDashBurst, position_x, position_y + 120.0, static_cast<unsigned char>(-facing), 1);
+     emit_effect(CommonEffectDashRing, position_x, position_y + 120.0, -facing, 1);
+     emit_effect(CommonEffectDashBurst, position_x, position_y + 120.0, -facing, 1);
      dispatch_indexed_event_member(SystemSoundDash);
  }
  return;
@@ -836,7 +835,7 @@ case FighterAttackA: {
     resolve_stage_surface_landing_transition();
     if (try_directional_high_jump(0))
         return;
-    if (static_cast<unsigned char>(carry_dash_momentum)) {
+    if (carry_dash_momentum) {
         velocity_x -= 0.5;
         if (velocity_x < 0.0) {
             velocity_x = 0.0;
@@ -855,7 +854,7 @@ case FighterAttackFarA: {
     resolve_stage_surface_landing_transition();
     if (try_directional_high_jump(0))
         return;
-    if (static_cast<unsigned char>(carry_dash_momentum)) {
+    if (carry_dash_momentum) {
         velocity_x -= 0.5;
         if (velocity_x < 0.0) {
             velocity_x = 0.0;
@@ -914,8 +913,8 @@ case FighterAttack2A: {
     resolve_stage_surface_landing_transition();
     if (try_directional_high_jump(0))
         return;
-    if (static_cast<signed char>(carry_dash_momentum) > 0) {
-        velocity_x -= static_cast<double>(0.6f);
+    if (carry_dash_momentum > 0) {
+        velocity_x -= 0.6f;
         if (velocity_x < 0.0) {
             velocity_x = 0.0;
             carry_dash_momentum = 0;
@@ -1089,7 +1088,7 @@ case FighterAttackAA: {
     resolve_stage_surface_landing_transition();
     if (try_directional_high_jump(0))
         return;
-    if (static_cast<unsigned char>(carry_dash_momentum)) {
+    if (carry_dash_momentum) {
         velocity_x -= 0.5;
         if (velocity_x < 0.0) {
             velocity_x = 0.0;
@@ -1108,7 +1107,7 @@ case FighterAttackAAA: {
     resolve_stage_surface_landing_transition();
     if (try_directional_high_jump(0))
         return;
-    if (static_cast<unsigned char>(carry_dash_momentum)) {
+    if (carry_dash_momentum) {
         velocity_x -= 0.5;
         if (velocity_x < 0.0) {
             velocity_x = 0.0;
@@ -1174,7 +1173,7 @@ case FighterShotB:{
           tilt_2 = 10;
       consume_spirit(200, 45);
       attack_state.collision_result = th105::CollisionHitConfirm;
-      float packet[3] = {static_cast<float>(tilt_2), 20.0f, 0.0f};
+      float packet[3] = {tilt_2, 20.0f, 0.0f};
       spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x, position_y + 126.0, facing, 1,
                                      packet, 3);
       dispatch_character_wave_handle(0);
@@ -1189,7 +1188,7 @@ case FighterShotB:{
          tilt_2 = 10;
      consume_spirit(200, 45);
      attack_state.collision_result = th105::CollisionHitConfirm;
-     float packet[3] = {static_cast<float>(tilt_2), 20.0f, 0.0f};
+     float packet[3] = {tilt_2, 20.0f, 0.0f};
      spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x, position_y + 126.0, facing, 1,
                                     packet, 3);
      packet[0] = tilt_2 + 15.0;
@@ -1232,7 +1231,7 @@ case FighterShot6B:{
       consume_spirit(200, 45);
       attack_state.collision_result = th105::CollisionHitConfirm;
       charge_card_gauge(10);
-      float packet[3] = {static_cast<float>(tilt_2), 20.0f, 0.0f};
+      float packet[3] = {tilt_2, 20.0f, 0.0f};
       spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x, position_y + 126.0, facing, 1,
                                      packet, 3);
       dispatch_character_wave_handle(0);
@@ -1247,7 +1246,7 @@ case FighterShot6B:{
      consume_spirit(200, 45);
      attack_state.collision_result = th105::CollisionHitConfirm;
      charge_card_gauge(30);
-     float packet[3] = {static_cast<float>(tilt_2), 20.0f, 0.0f};
+     float packet[3] = {tilt_2, 20.0f, 0.0f};
      spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x, position_y + 126.0, facing, 1,
                                     packet, 3);
      packet[0] = tilt_2 + 15.0;
@@ -1307,7 +1306,7 @@ case FighterAirShotB:{
          consume_spirit(200, 45);
          attack_state.collision_result = th105::CollisionHitConfirm;
          charge_card_gauge(10);
-         float packet[3] = {static_cast<float>(tilt_2), 20.0f, 0.0f};
+         float packet[3] = {tilt_2, 20.0f, 0.0f};
          spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x, position_y + 126.0, facing,
                                         1, packet, 3);
          dispatch_character_wave_handle(0);
@@ -1322,7 +1321,7 @@ case FighterAirShotB:{
      consume_spirit(200, 45);
      attack_state.collision_result = th105::CollisionHitConfirm;
      charge_card_gauge(30);
-     float packet[3] = {static_cast<float>(tilt_2), 20.0f, 0.0f};
+     float packet[3] = {tilt_2, 20.0f, 0.0f};
      spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x, position_y + 126.0, facing, 1,
                                     packet, 3);
      packet[0] = tilt_2 + 15.0;
@@ -1367,7 +1366,7 @@ case FighterAirShot2B:{
          consume_spirit(200, 45);
          attack_state.collision_result = th105::CollisionHitConfirm;
          charge_card_gauge(10);
-         float packet[3] = {static_cast<float>(tilt_2), 20.0f, 0.0f};
+         float packet[3] = {tilt_2, 20.0f, 0.0f};
          spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x, position_y + 126.0, facing,
                                         1, packet, 3);
          dispatch_character_wave_handle(0);
@@ -1382,7 +1381,7 @@ case FighterAirShot2B:{
      consume_spirit(200, 45);
      attack_state.collision_result = th105::CollisionHitConfirm;
      charge_card_gauge(30);
-     float packet[3] = {static_cast<float>(tilt_2), 20.0f, 0.0f};
+     float packet[3] = {tilt_2, 20.0f, 0.0f};
      spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x, position_y + 126.0, facing, 1,
                                     packet, 3);
      packet[0] = tilt_2 + 15.0;
@@ -1969,7 +1968,7 @@ case AyaSkillShissoufuubi:{
      return;
  }
  if (sequence_index == 2 || sequence_index == 3) {
-     velocity_x += static_cast<double>(0.15f);
+     velocity_x += 0.15f;
      if (velocity_x > 0.0)
          velocity_x = 0.0;
      velocity_y -= 0.5;
@@ -2007,7 +2006,7 @@ case AyaSkillShissoufuubi + SkillStrong:{
  }
  if (sequence_index == 2 || sequence_index == 3 || sequence_index == 4 || sequence_index == 5) {
      if (sequence_index == 2 || sequence_index == 3) {
-         velocity_x += static_cast<double>(0.15f);
+         velocity_x += 0.15f;
          if (velocity_x > 0.0)
              velocity_x = 0.0;
      }
@@ -2052,7 +2051,7 @@ case AyaSkillShissoufuubi + SkillAirborne:{
  }
  if (sequence_index == 2 || sequence_index == 3 || sequence_index == 4 || sequence_index == 5) {
      if (sequence_index == 2 || sequence_index == 3) {
-         velocity_x += static_cast<double>(0.15f);
+         velocity_x += 0.15f;
          if (velocity_x > 0.0)
              velocity_x = 0.0;
      }
@@ -2095,7 +2094,7 @@ case AyaSkillShissoufuubi + SkillAirborneStrong:{
  if (sequence_index == 1 || sequence_index == 2 || sequence_index == 3 || sequence_index == 4 ||
      sequence_index == 5) {
      if (sequence_index == 2 || sequence_index == 3) {
-         velocity_x += static_cast<double>(0.15f);
+         velocity_x += 0.15f;
          if (velocity_x > 0.0)
              velocity_x = 0.0;
      }
@@ -2154,7 +2153,7 @@ case AyaSkillShissouYuubi:{
          return;
      }
  }
- if(sequence_index==3||sequence_index==4){velocity_x-=static_cast<double>(0.35f);if(velocity_x<0.0)velocity_x=0.0;}
+ if(sequence_index==3||sequence_index==4){velocity_x-=0.35f;if(velocity_x<0.0)velocity_x=0.0;}
  ADVANCE_TO(FighterStand);
  if (ENTRY(1)) {
      float packet[3] = {0.0f, 0.0f, 0.0f};
@@ -2446,8 +2445,8 @@ case AyaSkillTenguNameshi:{
  if (FRAME(2, 5)) {
      float packet[2] = {15.0f, 30.0f};
      spawn_owned_object_via_manager(
-         AyaObjectTenguNameshi, position_x - static_cast<float>(130 * facing), static_cast<float>(position_y + 50.0),
-         static_cast<signed char>(-facing), 1, packet, 3);
+         AyaObjectTenguNameshi, position_x - (130 * facing), position_y + 50.0,
+         -facing, 1, packet, 3);
      set_velocity_polar(0.0f, 25.0f);
      consume_spirit(200, 120);
      charge_card_gauge(50);
@@ -2484,8 +2483,8 @@ case AyaSkillTenguNameshi + SkillAirborne:{
  if (FRAME(2, 5)) {
      float packet[2] = {15.0f, 30.0f};
      spawn_owned_object_via_manager(
-         AyaObjectTenguNameshi, position_x - static_cast<float>(130 * facing), static_cast<float>(position_y + 50.0),
-         static_cast<signed char>(-facing), 1, packet, 3);
+         AyaObjectTenguNameshi, position_x - (130 * facing), position_y + 50.0,
+         -facing, 1, packet, 3);
      set_velocity_polar(0.0f, 25.0f);
      consume_spirit(200, 120);
      charge_card_gauge(50);
@@ -2639,13 +2638,13 @@ case AyaSkillTenguDownburst + SkillStrong:{
      packet[2] = 3.0f;
      spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, 0.0f, facing, 1,
                                     packet, 3);
-     spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, 0.0f, static_cast<unsigned char>(-facing), 1,
+     spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, 0.0f, -facing, 1,
                                     packet, 3);
      if (skill_levels[AyaLevelTenguDownburst] >= 4) {
          packet[1] = 30.0f;
          spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, 0.0f, facing, 1,
                                         packet, 3);
-         spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, 0.0f, static_cast<unsigned char>(-facing),
+         spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, 0.0f, -facing,
                                         1, packet, 3);
      }
      select_sequence(2);
@@ -2680,9 +2679,9 @@ case AyaSkillTenguDrum:{
  }
  if(sequence_index==1||sequence_index==2){
   if(absolute_scalar_float(position_x-attack_state.opponent->position_x)<=100.0)flag_0=1;
-  if(flag_0==1)velocity_x*=static_cast<double>(0.92f);
-  if(facing*input_horizontal>0)velocity_x+=(static_cast<double>(skill_levels[AyaLevelTenguDrum])*static_cast<double>(0.1f)+0.25);
-  if(facing*input_horizontal<0)velocity_x-=(static_cast<double>(skill_levels[AyaLevelTenguDrum])*static_cast<double>(0.1f)+0.25);
+  if(flag_0==1)velocity_x*=0.92f;
+  if(facing*input_horizontal>0)velocity_x+=(skill_levels[AyaLevelTenguDrum]*0.1f+0.25);
+  if(facing*input_horizontal<0)velocity_x-=(skill_levels[AyaLevelTenguDrum]*0.1f+0.25);
   if(velocity_x>10.0)velocity_x=10.0;if(velocity_x<-12.0)velocity_x=-12.0;
  }
  if(sequence_index==5||sequence_index==6){
@@ -2733,9 +2732,9 @@ case AyaSkillTenguDrum + SkillStrong:{
  }
  if(sequence_index==1||sequence_index==2){
   if(absolute_scalar_float(position_x-attack_state.opponent->position_x)<=300.0)flag_0=1;
-  if(flag_0==1)velocity_x*=static_cast<double>(0.92f);
-  if(facing*input_horizontal>0)velocity_x+=(static_cast<double>(skill_levels[AyaLevelTenguDrum])*static_cast<double>(0.1f)+0.25);
-  if(facing*input_horizontal<0)velocity_x-=(static_cast<double>(skill_levels[AyaLevelTenguDrum])*static_cast<double>(0.1f)+0.25);
+  if(flag_0==1)velocity_x*=0.92f;
+  if(facing*input_horizontal>0)velocity_x+=(skill_levels[AyaLevelTenguDrum]*0.1f+0.25);
+  if(facing*input_horizontal<0)velocity_x-=(skill_levels[AyaLevelTenguDrum]*0.1f+0.25);
   if(velocity_x>25.0)velocity_x=25.0;if(velocity_x<-12.0)velocity_x=-12.0;
  }
  if(sequence_index==5||sequence_index==6){
@@ -2786,7 +2785,7 @@ case AyaSkillTenguDrum + SkillAirborne:{
  }
  if(sequence_index==1||sequence_index==2){
   if(absolute_scalar_float(position_x-attack_state.opponent->position_x)<=100.0)flag_0=1;
-  if(flag_0==1)velocity_x*=static_cast<double>(0.92f);
+  if(flag_0==1)velocity_x*=0.92f;
   if(facing*input_horizontal>0)velocity_x+=0.25;
   if(facing*input_horizontal<0)velocity_x-=0.25;
   if(velocity_x>25.0)velocity_x=25.0;if(velocity_x<-12.0)velocity_x=-12.0;
@@ -2836,7 +2835,7 @@ case AyaSkillTenguDrum + SkillAirborneStrong:{
  }
  if(sequence_index==1||sequence_index==2){
   if(absolute_scalar_float(position_x-attack_state.opponent->position_x)<=300.0)flag_0=1;
-  if(flag_0==1)velocity_x*=static_cast<double>(0.92f);
+  if(flag_0==1)velocity_x*=0.92f;
   if(facing*input_horizontal>0)velocity_x+=0.25;
   if(facing*input_horizontal<0)velocity_x-=0.25;
   if(velocity_x>25.0)velocity_x=25.0;if(velocity_x<-12.0)velocity_x=-12.0;
@@ -2919,8 +2918,8 @@ case AyaSkillTenguDrum + 4:{
  if(FRAME(6,3)){
      angle_2 = -atan2_degrees(
          attack_state.opponent->position_y - position_y,
-         static_cast<float>((static_cast<double>(attack_state.opponent->position_x) - position_x) *
-                            facing));
+         (attack_state.opponent->position_x - position_x) *
+                            facing);
      if (angle_2 > 75.0)
          angle_2 = 75.0;
      if (angle_2 < -30.0)
@@ -2944,14 +2943,14 @@ case AyaSkillAnyaNoTsubute:{
  if(flag_0==1){if(!(count_1%4)&&count_1*0.25<=skill_levels[AyaLevelAnyaNoTsubute]+5){
          float packet[3];
          packet[0] =
-             (static_cast<float>(static_cast<unsigned>(selector_random_roll(400))) + position_x) -
+             ((static_cast<unsigned>(selector_random_roll(400))) + position_x) -
              200.0;
          packet[1] = (position_y + 175.0) + 175.0;
          packet[2] = 0.0f;
-         spawn_owned_object_via_manager(AyaObjectAnyaNoTsubute, static_cast<float>(1380.0 - 1480 * (facing == 1)),
-                                        static_cast<float>(static_cast<float>(static_cast<unsigned>(
+         spawn_owned_object_via_manager(AyaObjectAnyaNoTsubute, 1380.0 - 1480 * (facing == 1),
+                                        static_cast<float>(static_cast<unsigned>(
                                                                selector_random_roll(300))) +
-                                                           (position_y + 300.0)),
+                                                           (position_y + 300.0),
                                         facing, 1, packet, 3);
  }++count_1;}
  ADVANCE_TO(FighterStand);
@@ -2969,15 +2968,15 @@ case AyaSkillAnyaNoTsubute + SkillStrong:{
  resolve_stage_surface_landing_transition();attack_state.skill_index=3;
  if(flag_0==1){if(!(count_1%4)&&count_1*0.25<=skill_levels[AyaLevelAnyaNoTsubute]+5){
          float packet[3];
-         packet[0] = (static_cast<float>(static_cast<unsigned>(selector_random_roll(400))) +
+         packet[0] = ((static_cast<unsigned>(selector_random_roll(400))) +
                       attack_state.opponent->position_x) -
                      200.0;
          packet[1] = (attack_state.opponent->position_y + 175.0) + 175.0;
          packet[2] = 0.0f;
-         spawn_owned_object_via_manager(AyaObjectAnyaNoTsubute, static_cast<float>(1380.0 - 1480 * (facing == 1)),
-                                        static_cast<float>(static_cast<float>(static_cast<unsigned>(
+         spawn_owned_object_via_manager(AyaObjectAnyaNoTsubute, 1380.0 - 1480 * (facing == 1),
+                                        static_cast<float>(static_cast<unsigned>(
                                                                selector_random_roll(300))) +
-                                                           (position_y + 300.0)),
+                                                           (position_y + 300.0),
                                         facing, 1, packet, 3);
  }++count_1;}
  ADVANCE_TO(FighterStand);
@@ -3295,10 +3294,10 @@ case AyaSpellGensouFuubi:{
      }
  }
  if(sequence_index==6){
-  if(steer_0==0.0&&input_horizontal){steer_0=static_cast<float>(input_horizontal);velocity_y+=1.0;}
-  if(steer_0>0.0&&input_horizontal<0){steer_0=static_cast<float>(input_horizontal);velocity_y+=1.0;}
-  if(steer_0<0.0&&input_horizontal>0){steer_0=static_cast<float>(input_horizontal);velocity_y+=1.0;}
-  if(velocity_y>15.0)velocity_y=15.0;velocity_y-=static_cast<double>(0.1f);if(velocity_x<-6.0)velocity_x=-6.0;
+  if(steer_0==0.0&&input_horizontal){steer_0=input_horizontal;velocity_y+=1.0;}
+  if(steer_0>0.0&&input_horizontal<0){steer_0=input_horizontal;velocity_y+=1.0;}
+  if(steer_0<0.0&&input_horizontal>0){steer_0=input_horizontal;velocity_y+=1.0;}
+  if(velocity_y>15.0)velocity_y=15.0;velocity_y-=0.1f;if(velocity_x<-6.0)velocity_x=-6.0;
   if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending()))velocity_y=0.0;
   force_camera_center_x(1, attack_state.opponent->position_x);
   force_camera_center_y(1, position_y);
@@ -3314,11 +3313,11 @@ case AyaSpellGensouFuubi:{
         packet[2] = 1.0f;
         spawn_owned_object_via_manager(
             AyaObjectGensouFuubi, 1380.0f,
-            static_cast<float>((position_y + 300.0) - static_cast<float>(static_cast<unsigned>(
-                                                          selector_random_roll(400)))),
+            (position_y + 300.0) - static_cast<float>(static_cast<unsigned>(
+                                                          selector_random_roll(400))),
             -1, 1, packet, 3);
         ++count_1;
-        delay_0 = static_cast<short>(30 - count_1);
+        delay_0 = 30 - count_1;
         if (delay_0 < 15)
             delay_0 = 15;
     } else {
@@ -3327,11 +3326,11 @@ case AyaSpellGensouFuubi:{
         packet[2] = 1.0f;
         spawn_owned_object_via_manager(
             AyaObjectGensouFuubi, -100.0f,
-            static_cast<float>((position_y + 300.0) - static_cast<float>(static_cast<unsigned>(
-                                                          selector_random_roll(400)))),
+            (position_y + 300.0) - static_cast<float>(static_cast<unsigned>(
+                                                          selector_random_roll(400))),
             1, 1, packet, 3);
         ++count_1;
-        delay_0 = static_cast<short>(30 - count_1);
+        delay_0 = 30 - count_1;
         if (delay_0 < 10)
             delay_0 = 10;
     }
@@ -3344,7 +3343,7 @@ case AyaSpellGensouFuubi:{
           packet[2] = 3.0f;
           spawn_owned_object_via_manager(
               AyaObjectGensouFuubi, 1380.0f,
-              static_cast<float>(static_cast<unsigned>(selector_random_roll(200))) + position_y, -1,
+              (static_cast<unsigned>(selector_random_roll(200))) + position_y, -1,
               1, packet, 3);
       } else {
           packet[0] = 4.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(8)));
@@ -3352,10 +3351,10 @@ case AyaSpellGensouFuubi:{
           packet[2] = 3.0f;
           spawn_owned_object_via_manager(
               AyaObjectGensouFuubi, -100.0f,
-              static_cast<float>(static_cast<unsigned>(selector_random_roll(200))) + position_y, 1,
+              (static_cast<unsigned>(selector_random_roll(200))) + position_y, 1,
               1, packet, 3);
       }
-   ++count_3;delay_2=static_cast<short>(25-count_3);if(delay_2<10)delay_2=10;
+   ++count_3;delay_2=25-count_3;if(delay_2<10)delay_2=10;
   }
   if(sequence_time>=100&&!(sequence_time%14)&&position_y<960.0){
       if (!(count_4 % 2)) {
@@ -3364,7 +3363,7 @@ case AyaSpellGensouFuubi:{
           packet[2] = 2.0f;
           spawn_owned_object_via_manager(
               AyaObjectGensouFuubi, 1380.0f,
-              static_cast<float>(static_cast<unsigned>(selector_random_roll(200))) + position_y, -1,
+              (static_cast<unsigned>(selector_random_roll(200))) + position_y, -1,
               1, packet, 3);
       } else {
           packet[0] = 4.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(8)));
@@ -3372,7 +3371,7 @@ case AyaSpellGensouFuubi:{
           packet[2] = 2.0f;
           spawn_owned_object_via_manager(
               AyaObjectGensouFuubi, -100.0f,
-              static_cast<float>(static_cast<unsigned>(selector_random_roll(200))) + position_y, 1,
+              (static_cast<unsigned>(selector_random_roll(200))) + position_y, 1,
               1, packet, 3);
       }
       ++count_4;
@@ -3490,7 +3489,7 @@ case AyaSpellSarutahikoGuidance:{
         }
     }
     if (sequence_index == 2 || sequence_index == 3) {
-        velocity_x += static_cast<double>(0.15f);
+        velocity_x += 0.15f;
         if (velocity_x > 0.0)
             velocity_x = 0.0;
         velocity_y -= 0.5;
@@ -3566,7 +3565,7 @@ case AyaSpellSarutahikoGuidance + SpellAirborne:{
  }
  if (sequence_index == 2 || sequence_index == 3 || sequence_index == 4 || sequence_index == 5) {
      if (sequence_index == 2 || sequence_index == 3) {
-         velocity_x += static_cast<double>(0.15f);
+         velocity_x += 0.15f;
          if (velocity_x > 0.0)
              velocity_x = 0.0;
      }
@@ -3630,7 +3629,7 @@ case AyaSarutahikoGuidancePattern:{
              position_y = attack_state.opponent->position_y;
              facing = -facing;
              float packet[3] = {0.0f, 35.0f, 0.0f};
-             spawn_owned_object_via_manager(AyaStoryObjectSarutahikoGuidance, static_cast<float>(-960 * facing + 640),
+             spawn_owned_object_via_manager(AyaStoryObjectSarutahikoGuidance, -960 * facing + 640,
                                             position_y, facing, 1,
                                             packet, 3);
              dispatch_character_wave_handle(5);
@@ -3700,7 +3699,7 @@ case AyaHyouyouSenPatternA: {
         float base;
         switch (g_battle_difficulty) {
         case DifficultyLunatic: {
-            base = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
+            base = static_cast<unsigned>(selector_random_roll(360));
             for (float shot = 0.0f; shot < 6.0; shot += 1.0) {
                 packet[0] = shot * 60.0 + base;
                 packet[1] = 10.0f;
@@ -3720,13 +3719,13 @@ case AyaHyouyouSenPatternA: {
                 packet[1] = 6.0f;
                 packet[2] = 0.0f;
                 spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x, position_y + 100.0,
-                                               static_cast<unsigned char>(-facing), 1,
+                                               -facing, 1,
                                                packet, 3);
             }
             break;
         }
         case DifficultyHard: {
-            base = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
+            base = static_cast<unsigned>(selector_random_roll(360));
             for (float shot = 0.0f; shot < 5.0; shot += 1.0) {
                 packet[0] = shot * 72.0 + base;
                 packet[1] = 10.0f;
@@ -3739,13 +3738,13 @@ case AyaHyouyouSenPatternA: {
                 packet[1] = 6.0f;
                 packet[2] = 0.0f;
                 spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x, position_y + 100.0,
-                                               static_cast<unsigned char>(-facing), 1,
+                                               -facing, 1,
                                                packet, 3);
             }
             break;
         }
         case DifficultyNormal: {
-            base = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
+            base = static_cast<unsigned>(selector_random_roll(360));
             for (float shot = 0.0f; shot < 4.0; shot += 1.0) {
                 packet[0] = shot * 90.0 + base;
                 packet[1] = 10.0f;
@@ -3758,13 +3757,13 @@ case AyaHyouyouSenPatternA: {
                 packet[1] = 6.0f;
                 packet[2] = 0.0f;
                 spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x, position_y + 100.0,
-                                               static_cast<unsigned char>(-facing), 1,
+                                               -facing, 1,
                                                packet, 3);
             }
             break;
         }
         case DifficultyEasy: {
-            base = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
+            base = static_cast<unsigned>(selector_random_roll(360));
             for (float shot = 0.0f; shot < 3.0; shot += 1.0) {
                 packet[0] = shot * 120.0 + base;
                 packet[1] = 10.0f;
@@ -3777,7 +3776,7 @@ case AyaHyouyouSenPatternA: {
                 packet[1] = 6.0f;
                 packet[2] = 0.0f;
                 spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x, position_y + 100.0,
-                                               static_cast<unsigned char>(-facing), 1,
+                                               -facing, 1,
                                                packet, 3);
             }
             break;
@@ -3793,7 +3792,7 @@ case AyaHyouyouSenPatternB: {
         resolve_stage_surface_landing_transition();
     if (sequence_index == 1 || sequence_index == 2) {
         velocity_y -= acceleration_y;
-        velocity_x *= static_cast<double>(0.98f);
+        velocity_x *= 0.98f;
         if (velocity_y < 0.0)
             velocity_y = 0.0;
     }
@@ -3823,7 +3822,7 @@ case AyaHyouyouSenPatternB: {
             float base;
             switch (g_battle_difficulty) {
             case DifficultyLunatic: {
-                base = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
+                base = static_cast<unsigned>(selector_random_roll(360));
                 for (float shot = 0.0f; shot < 6.0; shot += 1.0) {
                     packet[0] = shot * 60.0 + base;
                     packet[1] = 10.0f;
@@ -3843,13 +3842,13 @@ case AyaHyouyouSenPatternB: {
                     packet[1] = 6.0f;
                     packet[2] = 0.0f;
                     spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x, position_y + 100.0,
-                                                   static_cast<unsigned char>(-facing), 1,
+                                                   -facing, 1,
                                                    packet, 3);
                 }
                 break;
             }
             case DifficultyHard: {
-                base = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
+                base = static_cast<unsigned>(selector_random_roll(360));
                 for (float shot = 0.0f; shot < 5.0; shot += 1.0) {
                     packet[0] = shot * 72.0 + base;
                     packet[1] = 10.0f;
@@ -3862,13 +3861,13 @@ case AyaHyouyouSenPatternB: {
                     packet[1] = 6.0f;
                     packet[2] = 0.0f;
                     spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x, position_y + 100.0,
-                                                   static_cast<unsigned char>(-facing), 1,
+                                                   -facing, 1,
                                                    packet, 3);
                 }
                 break;
             }
             case DifficultyNormal: {
-                base = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
+                base = static_cast<unsigned>(selector_random_roll(360));
                 for (float shot = 0.0f; shot < 4.0; shot += 1.0) {
                     packet[0] = shot * 90.0 + base;
                     packet[1] = 10.0f;
@@ -3881,13 +3880,13 @@ case AyaHyouyouSenPatternB: {
                     packet[1] = 6.0f;
                     packet[2] = 0.0f;
                     spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x, position_y + 100.0,
-                                                   static_cast<unsigned char>(-facing), 1,
+                                                   -facing, 1,
                                                    packet, 3);
                 }
                 break;
             }
             case DifficultyEasy: {
-                base = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
+                base = static_cast<unsigned>(selector_random_roll(360));
                 for (float shot = 0.0f; shot < 3.0; shot += 1.0) {
                     packet[0] = shot * 120.0 + base;
                     packet[1] = 10.0f;
@@ -3900,7 +3899,7 @@ case AyaHyouyouSenPatternB: {
                     packet[1] = 6.0f;
                     packet[2] = 0.0f;
                     spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x, position_y + 100.0,
-                                                   static_cast<unsigned char>(-facing), 1,
+                                                   -facing, 1,
                                                    packet, 3);
                 }
                 break;
@@ -3955,12 +3954,12 @@ case AyaGensouFuubiPattern:{
    if(!(count_3%2)){JITTER_ANGLE(packet,0);ORBIT_SPAWN(packet,1680.0,100,50.0);}
    else{JITTER_ANGLE(packet,1);ORBIT_SPAWN(packet,1680.0,100,50.0);}
    if(!(count_3%3)){
-    packet[1]=static_cast<double>(interval_4)+static_cast<double>(interval_4)+100.0;if(packet[1]>=100.0)packet[1]=100.0f;packet[2]=2.0f;
+    packet[1]=interval_4+static_cast<double>(interval_4)+100.0;if(packet[1]>=100.0)packet[1]=100.0f;packet[2]=2.0f;
     if(static_cast<unsigned>(selector_random_roll(100))<50){JITTER_ANGLE(packet,0);ORBIT_SPAWN(packet,1680.0,300,150.0);}
     else{JITTER_ANGLE(packet,1);ORBIT_SPAWN(packet,1680.0,300,150.0);}
    }
   }
-  if(!flag_0){velocity_x=(640.0-position_x)*static_cast<double>(0.2f)*facing;velocity_y=(250.0-position_y)*static_cast<double>(0.2f);}
+  if(!flag_0){velocity_x=(640.0-position_x)*0.2f*facing;velocity_y=(250.0-position_y)*0.2f;}
   if(interval_4==10){next_sequence_block();count_3=0;interval_4=60;return;}
  }
  if(sequence_index==2){
@@ -3968,8 +3967,8 @@ case AyaGensouFuubiPattern:{
   ++count_1;--delay_2;--delay_3;
   angle_0 = -atan2_degrees(
       attack_state.opponent->position_y - position_y,
-      static_cast<float>((static_cast<double>(attack_state.opponent->position_x) - position_x) *
-                         facing));
+      (attack_state.opponent->position_x - position_x) *
+                         facing);
   angle_1 += 1.0;
   switch (g_battle_difficulty) {
   case DifficultyLunatic:
@@ -4038,7 +4037,7 @@ case AyaGensouFuubiPattern:{
           interval_4 = 5;
       delay_3 = interval_4;
       float packet[3];
-      packet[1] = static_cast<double>(interval_4) + static_cast<double>(interval_4) + 100.0;
+      packet[1] = interval_4 + static_cast<double>(interval_4) + 100.0;
       if (packet[1] >= 180.0)
           packet[1] = 180.0f;
       packet[2] = 2.0f;
@@ -4117,7 +4116,7 @@ case AyaStoryDownburst: {
 
 case FighterStoryEntranceLeap: {
     if (!sequence_index) {
-        velocity_y -= static_cast<double>(0.3f);
+        velocity_y -= 0.3f;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             dispatch_indexed_event_member(SystemSoundLand);
             select_sequence(1);

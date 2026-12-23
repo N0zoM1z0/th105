@@ -11,7 +11,7 @@ void BG16::render_middle()
     detail_sprites[0].reset_transform();
     detail_sprites[0].rotate_xyz(
         0.0f, 0.0f,
-        static_cast<float>(static_cast<double>(animation_tick) / 5.0),
+        animation_tick / 5.0,
         0.0f, 0.0f, 0.0f);
     {
         CSpriteEx &sprite = detail_sprites[0];
@@ -26,7 +26,7 @@ void BG16::render_middle()
     detail_sprites[1].reset_transform();
     detail_sprites[1].rotate_xyz(
         0.0f, 0.0f,
-        static_cast<float>(-static_cast<float>(animation_tick) / 5.0f),
+        -static_cast<float>(animation_tick) / 5.0f,
         0.0f, 0.0f, 0.0f);
     {
         CSpriteEx &sprite = detail_sprites[1];
@@ -49,10 +49,9 @@ void BG16::render_middle()
 
     for (int i = 0; i < 4; ++i) {
         detail_sprites[3].reset_transform();
-        float scale = static_cast<float>(
-            static_cast<double>(lookup_orientation_sine(i * 90 + animation_tick * (i + 4))) *
-                static_cast<double>(0.1f) +
-            static_cast<double>(base_scales[i]));
+        float scale = lookup_orientation_sine(i * 90 + animation_tick * (i + 4)) *
+                0.1f +
+            base_scales[i];
         {
             CSpriteEx &sprite = detail_sprites[3];
             sprite.scale_x(scale);

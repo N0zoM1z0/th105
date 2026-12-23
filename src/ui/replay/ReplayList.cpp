@@ -33,7 +33,7 @@ unsigned int CReplayList::format_item(
     unsigned int index = current - rows.begin();
     if (directory_flags[index]) {
         output->append("<color 40FF40>", 14);
-        output->append(value, 0, static_cast<unsigned int>(-1));
+        output->append(value, 0, -1);
         output->append("</color>", 8);
     } else {
         char path[260];
@@ -42,11 +42,11 @@ unsigned int CReplayList::format_item(
             get_current_replay_header_code()) {
             output->append("<color 404040>", 14);
             trim_item_text(&value);
-            output->append(value, 0, static_cast<unsigned int>(-1));
+            output->append(value, 0, -1);
             output->append("</color>", 8);
         } else {
             trim_item_text(&value);
-            output->append(value, 0, static_cast<unsigned int>(-1));
+            output->append(value, 0, -1);
         }
     }
     return value.size();

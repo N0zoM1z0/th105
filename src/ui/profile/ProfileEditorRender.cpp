@@ -13,17 +13,17 @@ void ProfileEditor::render(float x, float y)
         return;
 
     const int cursor = controller.cursor_byte;
-    const int composition_bytes = static_cast<int>(std::strlen(controller.composition_text));
-    const int edit_bytes = static_cast<int>(std::strlen(controller.edit_text));
+    const int composition_bytes = std::strlen(controller.composition_text);
+    const int edit_bytes = std::strlen(controller.edit_text);
     const int composition_end = composition_bytes + cursor;
     const int display_bytes = edit_bytes > composition_end
-        ? static_cast<int>(std::strlen(controller.edit_text))
+        ? std::strlen(controller.edit_text)
         : composition_end;
 
     for (int index = 0; index < display_bytes; ++index) {
         const int left = static_cast<int>(x) + index * cell_size / 2;
         if (index >= cursor && index < composition_end) {
-            const int top = static_cast<int>(y);
+            const int top = y;
             RECT rect;
             SetRect(&rect, left, top, left + cell_size / 2, top + cell_size + 1);
             const int composition_index = index - cursor;
@@ -47,9 +47,9 @@ void ProfileEditor::render(float x, float y)
             if (color)
                 g_renderer.draw_rect_int(reinterpret_cast<const int *>(&rect), color, 1);
             if (composition_texture)
-                composition_tile.render(static_cast<float>(left), y, composition_index, 0);
+                composition_tile.render(left, y, composition_index, 0);
         } else if (edit_texture) {
-            edit_tile.render(static_cast<float>(left), y, index, 0);
+            edit_tile.render(left, y, index, 0);
         }
     }
 
@@ -57,7 +57,7 @@ void ProfileEditor::render(float x, float y)
         RECT rect;
         SetRect(&rect,
             static_cast<int>(x) + cursor * cell_size / 2,
-            static_cast<int>(y),
+            y,
             static_cast<int>(x) + cursor * cell_size / 2 + 1,
             static_cast<int>(y) + cell_size + 1);
         g_renderer.draw_rect_int(reinterpret_cast<const int *>(&rect), 0xffffffffu, 1);

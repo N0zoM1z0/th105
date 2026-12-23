@@ -100,7 +100,7 @@ unsigned int CDPP_INPUT::serialize(void *buffer)
     memcpy(output, &frame_count, sizeof(frame_count));
     output += 4;
     *output++ = scene;
-    *output++ = static_cast<unsigned char>(inputs.size());
+    *output++ = inputs.size();
     if (inputs.size() < 100) {
         unsigned int index = 0;
         if (inputs.size() > 0) {
@@ -112,8 +112,7 @@ unsigned int CDPP_INPUT::serialize(void *buffer)
             } while (index < inputs.size());
         }
     }
-    return static_cast<unsigned int>(
-        output - static_cast<unsigned char *>(buffer));
+    return output - buffer;
 }
 
 unsigned int CDPP_REPLAY::serialize(void *buffer)
@@ -126,7 +125,7 @@ unsigned int CDPP_REPLAY::serialize(void *buffer)
     decoded.replay_end = replay_end;
     decoded.match_serial = match_serial;
     const std::deque<unsigned short> &values = inputs;
-    decoded.count = static_cast<unsigned char>(values.size());
+    decoded.count = values.size();
     unsigned short *value = decoded.values;
     unsigned int index = 0;
     if (values.size() > 0) {
@@ -136,12 +135,12 @@ unsigned int CDPP_REPLAY::serialize(void *buffer)
         } while (index < values.size());
     }
 
-    unsigned char compressed_size = static_cast<unsigned char>(encode_score_payload(
+    unsigned char compressed_size = encode_score_payload(
         reinterpret_cast<const unsigned char *>(&decoded),
         reinterpret_cast<unsigned char *>(value) -
             reinterpret_cast<unsigned char *>(&decoded),
         output + 2,
-        254));
+        254);
     output[1] = compressed_size;
     return compressed_size + 2;
 }
@@ -219,7 +218,7 @@ void CNetworkBase::save_replay_if_enabled()
              it != replay_values.end();
              ++it) {
             replay_storage->queue_control_word(
-                static_cast<unsigned short>(*it));
+                *it);
         }
         replay_storage->build_filename(
             path, profile.names[0], profile.names[1]);

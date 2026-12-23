@@ -100,14 +100,14 @@ void CBattleManagerBase::transform_local_aabb_to_world(
     WorldAabb *world)
 {
     if (actor->facing == 1) {
-        world->left = static_cast<float>(local->left) + actor->position_x;
-        world->right = static_cast<float>(local->right) + actor->position_x;
+        world->left = local->left + actor->position_x;
+        world->right = local->right + actor->position_x;
     } else {
-        world->left = actor->position_x - static_cast<float>(local->right);
-        world->right = actor->position_x - static_cast<float>(local->left);
+        world->left = actor->position_x - local->right;
+        world->right = actor->position_x - local->left;
     }
-    world->top = static_cast<float>(local->top) - actor->position_y;
-    world->bottom = static_cast<float>(local->bottom) - actor->position_y;
+    world->top = local->top - actor->position_y;
+    world->bottom = local->bottom - actor->position_y;
 }
 
 } // namespace th105

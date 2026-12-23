@@ -108,9 +108,8 @@ int CSelectScenario::update_selection()
 
     if (list_scroll_ticks != 0) {
         --list_scroll_ticks;
-        list_row_offset = static_cast<float>(
-            (1.0 - lookup_orientation_cosine(list_scroll_ticks * 18)) *
-            0.5 * list_scroll_start_offset);
+        list_row_offset = (1.0 - lookup_orientation_cosine(list_scroll_ticks * 18)) *
+            0.5 * list_scroll_start_offset;
     }
 
     if (difficulty_cursor.update()) {
@@ -130,11 +129,11 @@ int CSelectScenario::update_selection()
         apply_scenario(match_setup->sides[0].character_key);
         if (scenario_input->hold.vertical > 0) {
             list_scroll_ticks = 10;
-            list_row_offset = static_cast<float>(list_row_offset + 1.0);
+            list_row_offset = list_row_offset + 1.0;
             list_scroll_start_offset = list_row_offset;
         } else {
             list_scroll_ticks = 10;
-            list_row_offset = static_cast<float>(list_row_offset - 1.0);
+            list_row_offset = list_row_offset - 1.0;
             list_scroll_start_offset = list_row_offset;
         }
     } else if (scenario_input->hold.buttons[InputButtonA] == one) {

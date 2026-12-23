@@ -36,8 +36,7 @@ void CNetworkServer::update_delay(int)
         int result = delay_sample_sum;
         if (delay_samples > 0) {
             if (delay_samples < 20000) {
-                signed char candidate = static_cast<signed char>(
-                    delay + result / delay_samples);
+                signed char candidate = delay + result / delay_samples;
                 signed char lower = candidate > delay ? candidate : delay;
                 int chosen;
                 if (lower > 10) {
@@ -45,7 +44,7 @@ void CNetworkServer::update_delay(int)
                 } else {
                     chosen = candidate > delay ? candidate : delay;
                 }
-                adaptive_delay = static_cast<signed char>(chosen);
+                adaptive_delay = chosen;
                 return;
             }
         }
@@ -65,7 +64,7 @@ void CNetworkServer::publish_input()
     lock->enter();
     struct InputWindow { unsigned frame_count, limit; };
     const InputWindow window = {input_packet.frame_count,
-        static_cast<unsigned int>(adaptive_delay + 3)};
+        adaptive_delay + 3};
     if (window.frame_count - acked_frame_count > window.limit) {
         unsigned char *buffer = packet_buffer;
         IPacket *packet = &input_packet;

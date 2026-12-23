@@ -37,10 +37,8 @@ static __forceinline void submit_sprite(CSprite &sprite, float x, float y, unsig
     sprite.vertices[3].x = right;
 
     if (sprite.angle != 0.0f) {
-        float cosine = static_cast<float>(
-            lookup_orientation_cosine_quantized_abs(sprite.angle));
-        float sine = static_cast<float>(
-            lookup_orientation_sine_quantized_abs(sprite.angle));
+        float cosine = lookup_orientation_cosine_quantized_abs(sprite.angle);
+        float sine = lookup_orientation_sine_quantized_abs(sprite.angle);
         float old_x = sprite.vertices[0].x;
         float old_y = sprite.vertices[0].y;
         sprite.vertices[0].x = x + (old_x - x) * cosine - (old_y - y) * sine;

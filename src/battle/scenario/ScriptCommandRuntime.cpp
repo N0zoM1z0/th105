@@ -20,7 +20,7 @@ inline void assign_command_argument(int &value, char *token)
 
 inline void assign_command_argument(float &value, char *token)
 {
-    value = static_cast<float>(atof(token));
+    value = atof(token);
 }
 
 inline void assign_command_argument(bool &value, char *token)
@@ -30,7 +30,7 @@ inline void assign_command_argument(bool &value, char *token)
 
 inline void assign_command_argument(unsigned char &value, char *token)
 {
-    value = static_cast<unsigned char>(atol(token));
+    value = atol(token);
 }
 
 inline void assign_command_argument(std::string &value, char *token)

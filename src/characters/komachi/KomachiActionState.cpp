@@ -23,7 +23,7 @@ __forceinline int Komachi::signed_facing()
 { return facing; }
 
 __forceinline unsigned char Komachi::ufacing()
-{ return static_cast<unsigned char>(facing); }
+{ return facing; }
 
 __forceinline bool Komachi::entry(short seq)
 {
@@ -33,8 +33,8 @@ __forceinline bool Komachi::entry(short seq)
 __forceinline void Komachi::dash_dust(bool reverse)
 {
         emit_effect(CommonEffectDashLineAlternate,
-               static_cast<float>(position_x + 50.0 - static_cast<float>(mt19937_next_u32()%100u)),
-               static_cast<float>(static_cast<float>(mt19937_next_u32()%200u)+position_y),
+               position_x + 50.0 - static_cast<float>(mt19937_next_u32()%100u),
+               (mt19937_next_u32()%200u)+position_y,
                reverse?static_cast<unsigned char>(-facing):ufacing(),1);
     }
 
@@ -44,12 +44,12 @@ __forceinline void Komachi::dash_effects(bool reverse,double height,bool ahead)
                 ahead ? static_cast<float>(80 * static_cast<signed char>(
                                                     reverse ? static_cast<unsigned char>(-facing)
                                                             : static_cast<unsigned char>(facing)) +
-                                           static_cast<double>(position_x))
+                                           position_x)
                       : position_x,
-                static_cast<float>(position_y + height),
+                position_y + height,
                 reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
                 1);
-    emit_effect(CommonEffectDashBurst, position_x, static_cast<float>(position_y + height),
+    emit_effect(CommonEffectDashBurst, position_x, position_y + height,
                 reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
                 1);
     dispatch_indexed_event_member(SystemSoundDash);
@@ -60,14 +60,14 @@ __forceinline void Komachi::idle_motion()
         if(!carry_dash_momentum){zero_velocity_acceleration();}
         else{
             if (velocity_x > 0.0f) {
-                velocity_x = static_cast<float>(velocity_x - 0.5);
+                velocity_x = velocity_x - 0.5;
                 if (velocity_x < 0.0f) {
                     zero_velocity_acceleration();
                     carry_dash_momentum = 0;
                 }
             }
             if (velocity_x < 0.0f) {
-                velocity_x = static_cast<float>(velocity_x + 0.5);
+                velocity_x = velocity_x + 0.5;
                 if (velocity_x > 0.0f) {
                     zero_velocity_acceleration();
                     carry_dash_momentum = 0;
@@ -97,8 +97,8 @@ __forceinline void Komachi::normal_jump(float vx)
 
 __forceinline void Komachi::face_peer()
 {
-        if(position_x>static_cast<double>(peer()->position_x))facing=-1;
-        if(position_x<static_cast<double>(peer()->position_x))facing=1;
+        if(position_x>peer()->position_x)facing=-1;
+        if(position_x<peer()->position_x)facing=1;
     }
 
 __forceinline void Komachi::check_story_card_damage_expiry()
@@ -107,11 +107,11 @@ __forceinline void Komachi::check_story_card_damage_expiry()
     if (story_card_damage_remaining <= 0 && current_action >= FighterStoryIdle && story_card_crush_pending == 1) {
         if ((facing == 1 && position_x > peer()->position_x) ||
             (facing == -1 && position_x < peer()->position_x))
-            facing = static_cast<signed char>(-facing);
+            facing = -facing;
         set_action(FighterStoryCardCrush);
         story_card_crush_pending = 0;
         unread_story_flag = 0;
-        emit_effect(CommonEffectStoryCardCrushBanner, position_x, static_cast<float>(position_y + 100.0), ufacing(), 1);
+        emit_effect(CommonEffectStoryCardCrushBanner, position_x, position_y + 100.0, ufacing(), 1);
     }
 }
 
@@ -180,7 +180,7 @@ __forceinline void Komachi::high_jump(
 
 __forceinline void Komachi::decelerate(double amount,bool clear)
 {
-        velocity_x=static_cast<float>(velocity_x-amount);
+        velocity_x=velocity_x-amount;
         if(velocity_x<0.0f){velocity_x=0.0f;if(clear)carry_dash_momentum=0;}
     }
 
@@ -194,29 +194,29 @@ __forceinline void Komachi::attack_far_a()
                 if (frame_index == 3)
                     velocity_x = 10.0f;
                 if (!frame_timer && frame_index == 7)
-                    velocity_x = static_cast<float>(velocity_x * 0.25);
+                    velocity_x = velocity_x * 0.25;
             }
         }
     }
 
 __forceinline void Komachi::charge(int xoff,double height)
 {
-        next_sequence_block();int direction=ufacing();float y=static_cast<float>(position_y+height);
+        next_sequence_block();int direction=ufacing();float y=position_y+height;
         float x =
             xoff < 0
                 ? static_cast<float>(position_x - (-xoff) * static_cast<signed char>(direction))
                 : static_cast<float>(xoff * static_cast<signed char>(direction) +
-                                     static_cast<double>(position_x));
-        emit_effect(CommonEffectShockwave,x,y,static_cast<unsigned char>(direction),1);
+                                     position_x);
+        emit_effect(CommonEffectShockwave,x,y,direction,1);
     }
 
 __forceinline void Komachi::ring_dakkon_no_gi_a()
 {
         dispatch_indexed_event_member(SystemSoundSwingHeavy);
         for(int angle=0;angle<360;angle+=45){
-            float packet[3] = {static_cast<float>(static_cast<double>(static_cast<float>(
+            float packet[3] = {(static_cast<float>(
                                                  static_cast<unsigned>(selector_random_roll(40)))) +
-                                             (static_cast<double>(angle) + 30.0)),
+                                             (angle + 30.0),
                           10.0f, 2.0f};
             spawn_ring_dakkon_no_gi_a(packet,228);
         }
@@ -224,19 +224,19 @@ __forceinline void Komachi::ring_dakkon_no_gi_a()
 
 __forceinline void Komachi::spawn_offset(int object,int xoff,double height,float *packet,int count)
 {
-        int direction=ufacing();float y=static_cast<float>(position_y+height);
+        int direction=ufacing();float y=position_y+height;
         float x = xoff == 0
                       ? position_x
                       : (xoff < 0 ? static_cast<float>(
                                         position_x - (-xoff) * static_cast<signed char>(direction))
                                   : static_cast<float>(xoff * static_cast<signed char>(direction) +
-                                                       static_cast<double>(position_x)));
-        spawn_owned_object_via_manager(object,x,y,static_cast<signed char>(direction),1,packet,count);
+                                                       position_x));
+        spawn_owned_object_via_manager(object,x,y,direction,1,packet,count);
     }
 
 __forceinline void Komachi::aim(float low,float high)
 {
-        float dx=static_cast<float>((peer()->position_x-position_x)*static_cast<double>(facing));
+        float dx=(peer()->position_x-position_x)*facing;
         angle_2=-atan2_degrees(peer()->position_y-position_y,dx);
         if(angle_2<low)angle_2=low;if(angle_2>high)angle_2=high;
     }
@@ -251,17 +251,17 @@ __forceinline void Komachi::stream_shot_b(int limit,double bias,int x,double y,b
         if(count_1%2==0 && count_2<limit){
             dispatch_character_wave_handle(0);float packet[3];
             if (narrow) {
-                packet[0] = static_cast<float>(angle_2 - static_cast<double>(count_2) + 6.0);
-                packet[1] = static_cast<float>(count_2 * 1.5 + 9.0);
+                packet[0] = angle_2 - count_2 + 6.0;
+                packet[1] = count_2 * 1.5 + 9.0;
             } else if (reverse) {
-                packet[0] = static_cast<float>(angle_2 - count_2 * 5.0 + bias);
-                packet[1] = static_cast<float>(static_cast<double>(count_2) + 10.0);
+                packet[0] = angle_2 - count_2 * 5.0 + bias;
+                packet[1] = count_2 + 10.0;
             } else {
                 double step = count_2 * 5.0;
-                packet[0] = static_cast<float>(step + angle_2 - bias);
-                packet[1] = static_cast<float>(static_cast<double>(count_2) + 10.0);
+                packet[0] = step + angle_2 - bias;
+                packet[1] = count_2 + 10.0;
             }
-            packet[2]=static_cast<float>(count_2%3);spawn_offset(KomachiObjectShotB,x,y,packet,3);++count_2;
+            packet[2]=count_2%3;spawn_offset(KomachiObjectShotB,x,y,packet,3);++count_2;
         }
         ++count_1;
     }
@@ -287,14 +287,14 @@ __forceinline void Komachi::emit_shot_c(float *packet,double xoff,double yoff)
 {
         if(xoff==0.0) {
             spawn_owned_object_via_manager(KomachiObjectShotC,
-                  static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*150.0*facing+position_x),
-                  static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*150.0+position_y+yoff),
-                  static_cast<unsigned char>(facing),1,packet,3);
+                  lookup_orientation_cosine_quantized_abs(-packet[0])*150.0*facing+position_x,
+                  lookup_orientation_sine_quantized_abs(-packet[0])*150.0+position_y+yoff,
+                  facing,1,packet,3);
         } else {
             spawn_owned_object_via_manager(KomachiObjectShotC,
-                  static_cast<float>((lookup_orientation_cosine_quantized_abs(-packet[0])*150.0+xoff)*facing+position_x),
-                  static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*150.0+position_y+yoff),
-                  static_cast<unsigned char>(facing),1,packet,3);
+                  (lookup_orientation_cosine_quantized_abs(-packet[0])*150.0+xoff)*facing+position_x,
+                  lookup_orientation_sine_quantized_abs(-packet[0])*150.0+position_y+yoff,
+                  facing,1,packet,3);
         }
     }
 
@@ -305,16 +305,16 @@ __forceinline void Komachi::fan_shot_c(double spread,double second,float second_
     attack_state.collision_result = th105::CollisionHitConfirm;
     consume_spirit(200, 60);
     aim(low, high);
-    float packet[3] = {static_cast<float>(angle_2 + spread), 20.0f, 2.0f};
+    float packet[3] = {angle_2 + spread, 20.0f, 2.0f};
     emit_shot_c(packet, xoff, yoff);
-    packet[0] = static_cast<float>(angle_2 - spread);
+    packet[0] = angle_2 - spread;
     emit_shot_c(packet, xoff, yoff);
     if (charged) {
-        packet[0] = static_cast<float>(angle_2 + second);
+        packet[0] = angle_2 + second;
         packet[1] = second_speed;
         packet[2] = 2.0f;
         emit_shot_c(packet, xoff, yoff);
-        packet[0] = static_cast<float>(angle_2 - second);
+        packet[0] = angle_2 - second;
         emit_shot_c(packet, xoff, yoff);
     }
     }
@@ -356,18 +356,17 @@ __forceinline void Komachi::stream_jibakurei(double speed)
             if(count_1<limit){
                 if (!(count_2 % 3)) {
                     float packet[3];
-                    packet[0] = static_cast<float>(
-                        -80.0 - static_cast<double>(static_cast<float>(
-                                    static_cast<unsigned>(selector_random_roll(20)))));
+                    packet[0] = -80.0 - (static_cast<float>(
+                                    static_cast<unsigned>(selector_random_roll(20))));
                     packet[1] =
-                        static_cast<float>(static_cast<double>(static_cast<float>(
+                        (static_cast<float>(
                                                static_cast<unsigned>(selector_random_roll(50)))) *
-                                               static_cast<double>(0.1f) +
-                                           speed);
+                                               0.1f +
+                                           speed;
                     packet[2] = 0.0f;
                     spawn_owned_object_via_manager(
                         KomachiObjectJibakurei,
-                        static_cast<float>(113 * signed_facing() + static_cast<double>(position_x)),
+                        113 * signed_facing() + position_x,
                         position_y, ufacing(), 1, packet, 3);
                     ++count_1;
                 }
@@ -392,18 +391,18 @@ __forceinline bool Komachi::sweep_dakkon_no_gi_a(float mode,double speed,int tim
     if (!(sequence_time % 5)) {
         dispatch_character_wave_handle(29);
         float packet[3] = {mode,
-                      static_cast<float>(static_cast<double>(static_cast<float>(
+                      (static_cast<float>(
                                              static_cast<unsigned>(selector_random_roll(5)))) +
-                                         speed),
+                                         speed,
                       0.0f};
         spawn_offset(KomachiObjectDakkonNoGiA, 120, 140.0, packet, 3);
     }
         if(!(sequence_time%15)){
             for (int angle = 0; angle < 360; angle += 60) {
                 float packet[3] = {
-                    static_cast<float>(static_cast<double>(static_cast<float>(
+                    (static_cast<float>(
                                            static_cast<unsigned>(selector_random_roll(30)))) +
-                                       (static_cast<double>(angle) + 30.0)),
+                                       (angle + 30.0),
                     10.0f, 2.0f};
                 spawn_ring_dakkon_no_gi_a(packet,120);
             }
@@ -423,11 +422,11 @@ __forceinline void Komachi::pair_mugen_no_michi(float mode)
 {
     float packet[3] = {mode, 10.0f, 0.0f};
     spawn_owned_object_via_manager(
-        KomachiObjectMugenNoMichi, static_cast<float>(200 * signed_facing() + static_cast<double>(position_x)),
+        KomachiObjectMugenNoMichi, 200 * signed_facing() + position_x,
         position_y, ufacing(), 1, packet, 3);
     packet[2] = 4.0f;
     spawn_owned_object_via_manager(
-        KomachiObjectMugenNoMichi, static_cast<float>(200 * signed_facing() + static_cast<double>(position_x)),
+        KomachiObjectMugenNoMichi, 200 * signed_facing() + position_x,
         position_y, ufacing(), -1, packet, 3);
     skill_cost(19);
     }
@@ -455,8 +454,8 @@ __forceinline void Komachi::ground_mugen_no_michi(unsigned &control)
 
 __forceinline void Komachi::accelerate_trial_welcome()
 {
-        push_0=static_cast<float>(push_0+static_cast<double>(0.2f));double limit=skill_levels[KomachiLevelTrialWelcome]*1.5+4.0;
-        if(limit<push_0)push_0=static_cast<float>(limit);
+        push_0=push_0+0.2f;double limit=skill_levels[KomachiLevelTrialWelcome]*1.5+4.0;
+        if(limit<push_0)push_0=limit;
     }
 
 __forceinline void Komachi::publish_trial_welcome()
@@ -474,10 +473,10 @@ __forceinline void Komachi::movement_trial_welcome(unsigned &control,unsigned &a
             accelerate_trial_welcome();
             if (!(sequence_time % 3)) {
                 float packet[3] = {
-                    static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),
-                    static_cast<float>(static_cast<double>(static_cast<float>(
+                    static_cast<unsigned>(selector_random_roll(360)),
+                    (static_cast<float>(
                                            static_cast<unsigned>(selector_random_roll(150)))) +
-                                       250.0),
+                                       250.0,
                     0.0f};
                 spawn_owned_object_via_manager(KomachiObjectTrialWelcome, position_x, position_y, facing, 1,
                                                packet, 3);
@@ -494,11 +493,11 @@ __forceinline void Komachi::movement_trial_welcome(unsigned &control,unsigned &a
                     }
                     return;
                 }
-                if(static_cast<unsigned int>(alternate)>0){select_sequence(3);attack_state.collision_result=0;return;}
+                if(alternate>0){select_sequence(3);attack_state.collision_result=0;return;}
             }
         }
         if (sequence_index == 2) {
-            push_0 = static_cast<float>(push_0 - static_cast<double>(0.4f));
+            push_0 = push_0 - 0.4f;
             if (push_0 < 0.0f)
                 push_0 = 0.0f;
             outgoing_push_x = push_0;
@@ -516,9 +515,9 @@ __forceinline void Komachi::movement_trial_welcome(unsigned &control,unsigned &a
         if(sequence_index==2 && !frame_timer && frame_index==3){dispatch_character_wave_handle(16);
             for (int angle = 0; angle < 360; angle += 60) {
                 float packet[3] = {
-                    static_cast<float>(static_cast<double>(static_cast<float>(
+                    (static_cast<float>(
                                            static_cast<unsigned>(selector_random_roll(30)))) +
-                                       (static_cast<double>(angle) + 30.0)),
+                                       (angle + 30.0),
                     10.0f, 2.0f};
                 spawn_ring_dakkon_no_gi_a(packet, 120);
             }
@@ -528,7 +527,7 @@ __forceinline void Komachi::movement_trial_welcome(unsigned &control,unsigned &a
 __forceinline void Komachi::primary_lazy_fuyuurei_b()
 {
     dispatch_character_wave_handle(14);
-    float packet[3] = {static_cast<float>(angle_2 - count_2 * 25.0 + 25.0), 7.0f, 0.0f};
+    float packet[3] = {angle_2 - count_2 * 25.0 + 25.0, 7.0f, 0.0f};
     spawn_offset(KomachiObjectLazyFuyuureiB, 90, 180.0, packet, 3);
     ++count_2;
 }
@@ -548,7 +547,7 @@ __forceinline void Komachi::ground_lazy_fuyuurei_b(unsigned &control)
                 if(shots_2<high+3)primary_lazy_fuyuurei_b();
                 else if (count_3 < high + 2) {
                     dispatch_character_wave_handle(14);
-                    float packet[3] = {static_cast<float>(angle_2 - count_3 * 25.0 + 12.5),
+                    float packet[3] = {angle_2 - count_3 * 25.0 + 12.5,
                                   7.0f, 0.0f};
                     spawn_offset(KomachiObjectLazyFuyuureiB, 90, 180.0, packet, 3);
                     ++count_3;
@@ -571,18 +570,18 @@ __forceinline void Komachi::ground_lazy_fuyuurei_b(unsigned &control)
 
 __forceinline void Komachi::aim_short()
 {
-        float dx=static_cast<float>((peer()->position_x-position_x)*static_cast<double>(facing));
-        tilt_2=static_cast<short>(-static_cast<short>(static_cast<int>(atan2_degrees(peer()->position_y-position_y,dx))));
+        float dx=(peer()->position_x-position_x)*facing;
+        tilt_2=-(static_cast<int>(atan2_degrees(peer()->position_y-position_y,dx)));
         if(tilt_2<-10)tilt_2=-10;if(tilt_2>10)tilt_2=10;
     }
 
 __forceinline void Komachi::burst_lazy_fuyuurei_a()
 {
     float packet[3];
-    packet[0] = static_cast<float>(static_cast<double>(tilt_2) + 30.0 -
-                              static_cast<double>(static_cast<float>(mt19937_next_u32() % 60u)));
+    packet[0] = tilt_2 + 30.0 -
+                              (static_cast<float>(mt19937_next_u32() % 60u));
     packet[1] = 15.0f;
-    packet[2] = static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
+    packet[2] = static_cast<unsigned>(selector_random_roll(4));
     spawn_offset(KomachiObjectLazyFuyuureiA, 44, 85.0, packet, 3);
     }
 
@@ -593,7 +592,7 @@ __forceinline void Komachi::ground_lonely_jibakurei_b(unsigned &control)
             if (!sequence_index) {
                 if (!(count_1 % 5) && count_2 < 1) {
                     dispatch_character_wave_handle(14);
-                    float packet[3] = {static_cast<float>(count_2 * -60.0), 7.0f, 0.0f};
+                    float packet[3] = {count_2 * -60.0, 7.0f, 0.0f};
                     spawn_offset(KomachiObjectLonelyJibakureiB, 90, 180.0, packet, 3);
                     ++count_2;
                 }
@@ -602,7 +601,7 @@ __forceinline void Komachi::ground_lonely_jibakurei_b(unsigned &control)
             if (sequence_index == 1) {
                 if (!(count_1 % 5) && count_2 < 2) {
                     dispatch_character_wave_handle(14);
-                    float packet[3] = {static_cast<float>(45.0 - count_2 * 90.0), 7.0f, 0.0f};
+                    float packet[3] = {45.0 - count_2 * 90.0, 7.0f, 0.0f};
                     spawn_offset(KomachiObjectLonelyJibakureiB, 90, 180.0, packet, 3);
                     ++count_2;
                 }
@@ -622,15 +621,15 @@ __forceinline void Komachi::spell_flash(int xoff,double height,int outcome)
     pending_time_stop = 40;
     dispatch_indexed_event_member(SystemSoundSpellDeclare);
     int direction = ufacing();
-    float y = static_cast<float>(position_y + height);
+    float y = position_y + height;
     float x =
         xoff == 0
             ? position_x
             : (xoff < 0
                    ? static_cast<float>(position_x - (-xoff) * static_cast<signed char>(direction))
                    : static_cast<float>(xoff * static_cast<signed char>(direction) +
-                                        static_cast<double>(position_x)));
-    emit_effect(CommonEffectSpellCall, x, y, static_cast<unsigned char>(direction), 1);
+                                        position_x));
+    emit_effect(CommonEffectSpellCall, x, y, direction, 1);
     dispatch_indexed_sequence_window(0, outcome, 60);
     advance_secondary_event_effect_cycle();
     }
@@ -638,9 +637,9 @@ __forceinline void Komachi::spell_flash(int xoff,double height,int outcome)
 __forceinline void Komachi::ring_dakkon_no_gi_a_at(float *packet,int xoff)
 {
     for (int angle = 0; angle < 360; angle += 45) {
-        packet[0] = static_cast<float>(static_cast<double>(static_cast<float>(
+        packet[0] = (static_cast<float>(
                                       static_cast<unsigned>(selector_random_roll(40)))) +
-                                  (static_cast<double>(angle) + 30.0));
+                                  (angle + 30.0);
         packet[1] = 13.0f;
         packet[2] = 2.0f;
         spawn_ring_dakkon_no_gi_a(packet, xoff);
@@ -650,14 +649,13 @@ __forceinline void Komachi::ring_dakkon_no_gi_a_at(float *packet,int xoff)
 __forceinline void Komachi::spell_ground_particles(int object,int random_range,double bias,double speed,float mode)
 {
     float packet[3];
-    packet[0] = static_cast<float>(bias - static_cast<double>(static_cast<float>(static_cast<unsigned>(
-                                         selector_random_roll(random_range)))));
-    packet[1] = static_cast<float>(
-        static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(5)))) +
-        speed);
+    packet[0] = bias - (static_cast<float>(static_cast<unsigned>(
+                                         selector_random_roll(random_range))));
+    packet[1] = (static_cast<float>(static_cast<unsigned>(selector_random_roll(5)))) +
+        speed;
     packet[2] = mode;
     spawn_owned_object_via_manager(
-        object, static_cast<float>(80 * signed_facing() + static_cast<double>(position_x)),
+        object, 80 * signed_facing() + position_x,
         position_y, ufacing(), 1, packet, 3);
     }
 
@@ -671,15 +669,15 @@ __forceinline void Komachi::spawn_ring_dakkon_no_gi_a(float *packet,int xoff)
             float y = position_y;
             float x = xoff == 0 ? position_x
                                 : static_cast<float>(xoff * static_cast<signed char>(direction) +
-                                                     static_cast<double>(position_x));
-            spawn_owned_object_via_manager(KomachiObjectDakkonNoGiA,x,y,static_cast<signed char>(direction),1,packet,3);
+                                                     position_x);
+            spawn_owned_object_via_manager(KomachiObjectDakkonNoGiA,x,y,direction,1,packet,3);
         }else{
             int direction = ufacing();
             float y = position_y;
             float x = xoff == 0 ? position_x
                                 : static_cast<float>(xoff * static_cast<signed char>(direction) +
-                                                     static_cast<double>(position_x));
-            spawn_owned_object_via_manager(KomachiObjectDakkonNoGiA,x,y,static_cast<signed char>(direction),-1,packet,3);
+                                                     position_x);
+            spawn_owned_object_via_manager(KomachiObjectDakkonNoGiA,x,y,direction,-1,packet,3);
         }
     }
 
@@ -807,7 +805,7 @@ case FighterGroundDashForward:
     resolve_stage_surface_landing_transition();
     carry_dash_momentum = 1;
     if (velocity_x > 10.0f) {
-        velocity_x = static_cast<float>(velocity_x - 0.5);
+        velocity_x = velocity_x - 0.5;
         if (velocity_x < 10.0f)
             velocity_x = 10.0f;
     }
@@ -830,7 +828,7 @@ case FighterGroundDashForward:
     if(entry(1)){velocity_x=10.0f;dash_effects(false,80.0,true);}return;
 case FighterGroundDashBack:
     if(!sequence_index || sequence_index==3)resolve_stage_surface_landing_transition();
-    if(sequence_index==3){velocity_x=static_cast<float>(velocity_x+2.0);if(velocity_x>0.0f)velocity_x=0.0f;}
+    if(sequence_index==3){velocity_x=velocity_x+2.0;if(velocity_x>0.0f)velocity_x=0.0f;}
     if(!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) && !(sequence_time%5))dash_dust(true);
     if (sequence_index < 3) {
         velocity_y -= acceleration_y;
@@ -875,7 +873,7 @@ case FighterAirDashBack:
     if(sequence_index==2 && !frame_timer && frame_index==3)face_opponent_and_flip_horizontal_velocity();return;
 case FighterGroundDashForwardBrake:
     resolve_stage_surface_landing_transition();
-    velocity_x = static_cast<float>(velocity_x - 0.5);
+    velocity_x = velocity_x - 0.5;
     if (velocity_x < 0.0f) {
         velocity_x = 0.0f;
         carry_dash_momentum = 0;
@@ -1012,35 +1010,35 @@ case FighterFlight:
     }
     if(sequence_index==5 || sequence_index==6)velocity_y-=acceleration_y;
     if(sequence_index>0 && sequence_index<5){
-        ++count_3;turn_2=static_cast<short>(heading_1-static_cast<int>(angle_1));
+        ++count_3;turn_2=heading_1-static_cast<int>(angle_1);
         if(turn_2>180)turn_2-=360;if(turn_2<-180)turn_2+=360;
         if (turn_2 > 0) {
             if (weather == WEATHER_SUNNY)
-                angle_1 = static_cast<float>(angle_1 + 1.5);
+                angle_1 = angle_1 + 1.5;
             else
-                angle_1 = static_cast<float>(angle_1 + 0.5);
+                angle_1 = angle_1 + 0.5;
         }
         if (turn_2 < 0) {
             if (weather == WEATHER_SUNNY)
-                angle_1 = static_cast<float>(angle_1 - 1.5);
+                angle_1 = angle_1 - 1.5;
             else
-                angle_1 = static_cast<float>(angle_1 - 0.5);
+                angle_1 = angle_1 - 0.5;
         }
-        velocity_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1)*speed_0);
-        velocity_y=static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1)*speed_0);
+        velocity_x=lookup_orientation_cosine_quantized_abs(angle_1)*speed_0;
+        velocity_y=lookup_orientation_sine_quantized_abs(angle_1)*speed_0;
         if(position_y>680.0f && velocity_y>0.0f)velocity_y=0.0f;
-        speed_0=static_cast<float>(speed_0+static_cast<double>(0.3f));if(speed_0>12.0f)speed_0=12.0f;
+        speed_0=speed_0+0.3f;if(speed_0>12.0f)speed_0=12.0f;
         if(weather == WEATHER_SUNNY)consume_spirit(5,1);else consume_spirit(10,1);
-        rotation_z=-angle_1;if(velocity_x<0.0f)rotation_z=static_cast<float>(180.0-angle_1);
+        rotation_z=-angle_1;if(velocity_x<0.0f)rotation_z=180.0-angle_1;
         if(velocity_x<0.0f && sequence_index==1)select_sequence(3);
         if(velocity_x>=0.0f && sequence_index==3)select_sequence(1);
         if(velocity_x<0.0f && sequence_index==2)select_sequence(4);
         if(velocity_x>=0.0f && sequence_index==4)select_sequence(2);
         if(sequence_time%5==1){
             emit_effect(CommonEffectDashRing,
-                   static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1)*100.0*facing+position_x),
-                   static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1)*100.0+position_y+100.0),
-                   static_cast<unsigned char>(facing),1);
+                   lookup_orientation_cosine_quantized_abs(angle_1)*100.0*facing+position_x,
+                   lookup_orientation_sine_quantized_abs(angle_1)*100.0+position_y+100.0,
+                   facing,1);
         }
         if((!input_d && count_3>10) || spirit<=0){
             if((!input_d && count_3>10) || spirit<=0){
@@ -1048,13 +1046,13 @@ case FighterFlight:
                 if(sequence_index==1 || sequence_index==2){
                     unsigned char direction=ufacing();double x=position_x;
                     if(direction==1){if(peer()->position_x<x){facing=-1;velocity_x=-velocity_x;select_sequence(6);}else select_sequence(5);}
-                    else if(peer()->position_x>x){facing=static_cast<signed char>(-direction);velocity_x=-velocity_x;select_sequence(6);}
+                    else if(peer()->position_x>x){facing=-direction;velocity_x=-velocity_x;select_sequence(6);}
                     else select_sequence(5);
                 }
                 if(sequence_index==3 || sequence_index==4){
                     unsigned char direction=ufacing();double x=position_x;
                     if(direction==1){if(peer()->position_x<x){facing=-1;velocity_x=-velocity_x;select_sequence(5);}else select_sequence(6);}
-                    else if(peer()->position_x>x){facing=static_cast<signed char>(-direction);velocity_x=-velocity_x;select_sequence(5);}
+                    else if(peer()->position_x>x){facing=-direction;velocity_x=-velocity_x;select_sequence(5);}
                     else select_sequence(6);
                 }
                 return;
@@ -1073,11 +1071,11 @@ case FighterFlight:
 case FighterFlightLanding:
     resolve_stage_surface_landing_transition();
     if (velocity_x > 0.0f) {
-        velocity_x = static_cast<float>(velocity_x - 0.75);
+        velocity_x = velocity_x - 0.75;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
     }
-    if(velocity_x<0.0f){velocity_x=static_cast<float>(velocity_x+0.75);if(velocity_x>0.0f)velocity_x=0.0f;}
+    if(velocity_x<0.0f){velocity_x=velocity_x+0.75;if(velocity_x>0.0f)velocity_x=0.0f;}
     if(advance_frame_and_dispatch())set_action(FighterStand);return;
 case FighterBorderEscapeJump:high_jump(0.0f,20.0f,0.65f,true,true);return;
 case FighterBorderEscapeJumpForward:high_jump(8.0f,16.0f,0.6f,true,true);return;
@@ -1096,7 +1094,7 @@ case FighterGroundBorderEscapeForward:
     if(entry(1)){velocity_x=5.0f;dash_effects(false,80.0,true);}return;
 case FighterGroundBorderEscapeBack:
     if(!sequence_index || sequence_index==3)resolve_stage_surface_landing_transition();
-    if(sequence_index==3){velocity_x=static_cast<float>(velocity_x+2.0);if(velocity_x>0.0f)velocity_x=0.0f;}
+    if(sequence_index==3){velocity_x=velocity_x+2.0;if(velocity_x>0.0f)velocity_x=0.0f;}
     if(!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) && !(sequence_time%5))dash_dust(true);
     if (sequence_index < 3) {
         velocity_y -= acceleration_y;
@@ -1192,7 +1190,7 @@ case FighterAttack2A:
     if (try_directional_high_jump(0))
         return;
     if (carry_dash_momentum > 0)
-        decelerate(static_cast<double>(0.6f), true);
+        decelerate(0.6f, true);
     if (advance_frame_and_dispatch())
         set_action(FighterCrouch);
     if(!frame_timer && frame_index==2)dispatch_indexed_event_member(SystemSoundSwingLight);return;
@@ -1312,7 +1310,7 @@ case FighterAttackAA:
     if (try_directional_high_jump(0))
         return;
     if (frame_index >= 7)
-        velocity_x = static_cast<float>(velocity_x - 0.5);
+        velocity_x = velocity_x - 0.5;
     if (velocity_x < 0.0f)
         velocity_x = 0.0f;
     if(advance_frame_and_dispatch())set_action(FighterStand);
@@ -1325,7 +1323,7 @@ case FighterAttackAA:
                 carry_dash_momentum = 0;
             }
             if (!frame_timer && frame_index == 7)
-                velocity_x = static_cast<float>(velocity_x * 0.25);
+                velocity_x = velocity_x * 0.25;
         }
     }
     return;
@@ -1548,25 +1546,25 @@ case REQUEST_ORB_BURSTS:
         charge_card_gauge(50);orb_burst_ticks=10;consume_spirit(200,60);dispatch_character_wave_handle(15);
         float params[3] = {0.0f, 85.0f, 4.0f};
         spawn_owned_object_via_manager(
-            KomachiObjectShotC, static_cast<float>(84 * signed_facing() + static_cast<double>(position_x)),
+            KomachiObjectShotC, 84 * signed_facing() + position_x,
             position_y, ufacing(), 1, params, 3);
-        params[0] = static_cast<float>(static_cast<double>(static_cast<float>(
+        params[0] = (static_cast<float>(
                                       static_cast<unsigned>(selector_random_roll(80)))) -
-                                  40.0);
-        params[1] = static_cast<float>(static_cast<double>(static_cast<float>(
+                                  40.0;
+        params[1] = (static_cast<float>(
                                       static_cast<unsigned>(selector_random_roll(80)))) -
-                                  40.0);
+                                  40.0;
         spawn_owned_object_via_manager(
-            KomachiObjectShotC, static_cast<float>(84 * signed_facing() + static_cast<double>(position_x)),
+            KomachiObjectShotC, 84 * signed_facing() + position_x,
             position_y, ufacing(), 1, params, 3);
-        params[0] = static_cast<float>(static_cast<double>(static_cast<float>(
+        params[0] = (static_cast<float>(
                                       static_cast<unsigned>(selector_random_roll(80)))) -
-                                  40.0);
-        params[1] = static_cast<float>(static_cast<double>(static_cast<float>(
+                                  40.0;
+        params[1] = (static_cast<float>(
                                       static_cast<unsigned>(selector_random_roll(80)))) -
-                                  40.0);
+                                  40.0;
         spawn_owned_object_via_manager(
-            KomachiObjectShotC, static_cast<float>(84 * signed_facing() + static_cast<double>(position_x)),
+            KomachiObjectShotC, 84 * signed_facing() + position_x,
             position_y, ufacing(), 1, params, 3);
     }return;
 case FighterAirShotC:
@@ -1695,7 +1693,7 @@ case KomachiSkillMayowazuIkitaHitodama:
     if (!sequence_index && !frame_timer && frame_index == 10) {
         float params[3] = {0.0f, 10.0f, 0.0f};
         spawn_owned_object_via_manager(
-            KomachiObjectMayowazuIkitaHitodama, static_cast<float>(200 * signed_facing() + static_cast<double>(position_x)),
+            KomachiObjectMayowazuIkitaHitodama, 200 * signed_facing() + position_x,
             position_y, ufacing(), 1, params, 3);
         skill_cost(10);
     }
@@ -1710,7 +1708,7 @@ case KomachiSkillMayowazuIkitaHitodama + SkillStrong:
     if (!sequence_index && !frame_timer && frame_index == 10) {
         float params[3] = {0.0f, 20.0f, 0.0f};
         spawn_owned_object_via_manager(
-            KomachiObjectMayowazuIkitaHitodama, static_cast<float>(200 * signed_facing() + static_cast<double>(position_x)),
+            KomachiObjectMayowazuIkitaHitodama, 200 * signed_facing() + position_x,
             position_y, ufacing(), 1, params, 3);
         skill_cost(10);
     }
@@ -1778,12 +1776,12 @@ case KomachiSkillPassingHitodama:
         float params[3]={0.0f,10.0f,0.0f};if(skill_levels[KomachiLevelPassingHitodama]>=4)params[2]=2.0f;
         if (facing == 1)
             spawn_owned_object_via_manager(
-                KomachiObjectPassingHitodama, static_cast<float>(g_battle_camera.viewport_right + 100.0), position_y, -1, 1,
+                KomachiObjectPassingHitodama, g_battle_camera.viewport_right + 100.0, position_y, -1, 1,
                 params, 3);
         else
             spawn_owned_object_via_manager(
-                KomachiObjectPassingHitodama, static_cast<float>(g_battle_camera.viewport_left - 100.0), position_y,
-                static_cast<signed char>(-facing), 1, params, 3);
+                KomachiObjectPassingHitodama, g_battle_camera.viewport_left - 100.0, position_y,
+                -facing, 1, params, 3);
         skill_cost(10);
     }return;
 case KomachiSkillPassingHitodama + SkillStrong:
@@ -1797,11 +1795,11 @@ case KomachiSkillPassingHitodama + SkillStrong:
         float params[3]={0.0f,10.0f,0.0f};if(skill_levels[KomachiLevelPassingHitodama]>=4)params[2]=2.0f;
         if (facing == -1)
             spawn_owned_object_via_manager(
-                KomachiObjectPassingHitodama, static_cast<float>(g_battle_camera.viewport_right + 100.0), position_y, -1, 1,
+                KomachiObjectPassingHitodama, g_battle_camera.viewport_right + 100.0, position_y, -1, 1,
                 params, 3);
         else
             spawn_owned_object_via_manager(
-                KomachiObjectPassingHitodama, static_cast<float>(g_battle_camera.viewport_left - 100.0), position_y, facing,
+                KomachiObjectPassingHitodama, g_battle_camera.viewport_left - 100.0, position_y, facing,
                 1, params, 3);
         skill_cost(10);
     }return;
@@ -1831,20 +1829,20 @@ case KomachiSkillDakkonNoGi:{
             float params[3]={0.0f,0.0f,1.0f};spawn_offset(KomachiObjectDakkonNoGiB,0,100.0,params,3);
             params[1] = 1.0f;
             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, peer()->position_x,
-                                           static_cast<float>(peer()->position_y + 100.0),
+                                           peer()->position_y + 100.0,
                                            ufacing(), 1, params, 3);
             params[1]=0.0f;params[2]=2.0f;spawn_offset(KomachiObjectDakkonNoGiB,0,100.0,params,3);
             params[1] = 1.0f;
             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, peer()->position_x,
-                                           static_cast<float>(peer()->position_y + 100.0),
+                                           peer()->position_y + 100.0,
                                            ufacing(), 1, params, 3);
             if(skill_levels[KomachiLevelDakkonNoGi]!=4){peer()->melee_invulnerable_time=15;peer()->bullet_invulnerable_time=15;}
             if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))){
                 for (int angle = 0; angle < 360; angle += 45) {
                     params[0] =
-                        static_cast<float>(static_cast<double>(static_cast<float>(
+                        (static_cast<float>(
                                                static_cast<unsigned>(selector_random_roll(40)))) +
-                                           (static_cast<double>(angle) + 30.0));
+                                           (angle + 30.0);
                     params[1] = 13.0f;
                     params[2] = 2.0f;
                     if (params[0] >= 0.0f && params[0] <= 180.0f)
@@ -1856,9 +1854,9 @@ case KomachiSkillDakkonNoGi:{
             if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(peer()))){
                 for (int angle = 0; angle < 360; angle += 45) {
                     params[0] =
-                        static_cast<float>(static_cast<double>(static_cast<float>(
+                        (static_cast<float>(
                                                static_cast<unsigned>(selector_random_roll(40)))) +
-                                           (static_cast<double>(angle) + 30.0));
+                                           (angle + 30.0);
                     params[1] = 13.0f;
                     params[2] = 2.0f;
                     if (!(params[0] >= 0.0f && params[0] <= 180.0f))
@@ -1884,10 +1882,10 @@ case KomachiSkillDakkonNoGi:{
     if(entry(4)){set_action(FighterStand);return;}
     if (!sequence_index && !frame_timer && frame_index == 2) {
         float params[3] = {0.0f, 0.0f, 0.0f};
-        spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, static_cast<float>(position_y + 100.0),
+        spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, position_y + 100.0,
                                        ufacing(), -1, params, 3);
         params[1] = 1.0f;
-        spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, static_cast<float>(position_y + 100.0),
+        spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, position_y + 100.0,
                                        ufacing(), -1, params, 3);
     }
     if(sequence_index==4 && !frame_timer && frame_index==1)acceleration_y=0.5f;return;}
@@ -1902,19 +1900,19 @@ case KomachiSkillDakkonNoGi + SkillStrong:{
             float params[3]={0.0f,0.0f,1.0f};spawn_offset(KomachiObjectDakkonNoGiB,0,100.0,params,3);
             params[1] = 1.0f;
             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, peer()->position_x,
-                                           static_cast<float>(peer()->position_y + 100.0),
+                                           peer()->position_y + 100.0,
                                            ufacing(), 1, params, 3);
             params[1]=0.0f;params[2]=2.0f;spawn_offset(KomachiObjectDakkonNoGiB,0,100.0,params,3);
             params[1] = 1.0f;
             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, peer()->position_x,
-                                           static_cast<float>(peer()->position_y + 100.0),
+                                           peer()->position_y + 100.0,
                                            ufacing(), 1, params, 3);
             if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))){
                 for (int angle = 0; angle < 360; angle += 45) {
                     params[0] =
-                        static_cast<float>(static_cast<double>(static_cast<float>(
+                        (static_cast<float>(
                                                static_cast<unsigned>(selector_random_roll(40)))) +
-                                           (static_cast<double>(angle) + 30.0));
+                                           (angle + 30.0);
                     params[1] = 13.0f;
                     params[2] = 2.0f;
                     if (params[0] >= 0.0f && params[0] <= 180.0f)
@@ -1926,9 +1924,9 @@ case KomachiSkillDakkonNoGi + SkillStrong:{
             if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(peer()))){
                 for (int angle = 0; angle < 360; angle += 45) {
                     params[0] =
-                        static_cast<float>(static_cast<double>(static_cast<float>(
+                        (static_cast<float>(
                                                static_cast<unsigned>(selector_random_roll(40)))) +
-                                           (static_cast<double>(angle) + 30.0));
+                                           (angle + 30.0);
                     params[1] = 13.0f;
                     params[2] = 2.0f;
                     if (!(params[0] >= 0.0f && params[0] <= 180.0f))
@@ -1943,12 +1941,12 @@ case KomachiSkillDakkonNoGi + SkillStrong:{
             }
             if(skill_levels[KomachiLevelDakkonNoGi]==4){
                 float ring[3]={0.0f,0.0f,4.0f};
-                for(float n=0.0f;n<6.0f;n=static_cast<float>(n+1.0)){
-                    float angle=static_cast<float>(-n*60.0);
+                for(float n=0.0f;n<6.0f;n=n+1.0){
+                    float angle=-n*60.0;
                     spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB,
-                          static_cast<float>(lookup_orientation_cosine_quantized_abs(angle)*200.0*facing+position_x),
-                          static_cast<float>(lookup_orientation_sine_quantized_abs(angle)*200.0+(static_cast<double>(position_y)+100.0)),
-                          static_cast<unsigned char>(facing),1,ring,3);
+                          lookup_orientation_cosine_quantized_abs(angle)*200.0*facing+position_x,
+                          lookup_orientation_sine_quantized_abs(angle)*200.0+(position_y+100.0),
+                          facing,1,ring,3);
                 }
             }else{peer()->melee_invulnerable_time=15;peer()->bullet_invulnerable_time=15;}
             saved_x_0 = position_x;
@@ -1964,10 +1962,10 @@ case KomachiSkillDakkonNoGi + SkillStrong:{
     if(entry(4)){set_action(FighterStand);return;}
     if (!sequence_index && !frame_timer && frame_index == 2) {
         float params[3] = {0.0f, 0.0f, 0.0f};
-        spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, static_cast<float>(position_y + 100.0),
+        spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, position_y + 100.0,
                                        ufacing(), -1, params, 3);
         params[1] = 1.0f;
-        spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, static_cast<float>(position_y + 100.0),
+        spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, position_y + 100.0,
                                        ufacing(), -1, params, 3);
     }
     if(sequence_index==4 && !frame_timer && frame_index==1)acceleration_y=0.5f;return;}
@@ -1982,19 +1980,19 @@ case KomachiSkillDakkonNoGi + SkillAirborne:{
             float params[3]={0.0f,0.0f,1.0f};spawn_offset(KomachiObjectDakkonNoGiB,0,100.0,params,3);
             params[1] = 1.0f;
             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, peer()->position_x,
-                                           static_cast<float>(peer()->position_y + 100.0),
+                                           peer()->position_y + 100.0,
                                            ufacing(), 1, params, 3);
             params[1]=0.0f;params[2]=2.0f;spawn_offset(KomachiObjectDakkonNoGiB,0,100.0,params,3);
             params[1] = 1.0f;
             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, peer()->position_x,
-                                           static_cast<float>(peer()->position_y + 100.0),
+                                           peer()->position_y + 100.0,
                                            ufacing(), 1, params, 3);
             if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))){
                 for (int angle = 0; angle < 360; angle += 45) {
                     params[0] =
-                        static_cast<float>(static_cast<double>(static_cast<float>(
+                        (static_cast<float>(
                                                static_cast<unsigned>(selector_random_roll(40)))) +
-                                           (static_cast<double>(angle) + 30.0));
+                                           (angle + 30.0);
                     params[1] = 13.0f;
                     params[2] = 2.0f;
                     if (params[0] >= 0.0f && params[0] <= 180.0f)
@@ -2006,9 +2004,9 @@ case KomachiSkillDakkonNoGi + SkillAirborne:{
             if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(peer()))){
                 for (int angle = 0; angle < 360; angle += 45) {
                     params[0] =
-                        static_cast<float>(static_cast<double>(static_cast<float>(
+                        (static_cast<float>(
                                                static_cast<unsigned>(selector_random_roll(40)))) +
-                                           (static_cast<double>(angle) + 30.0));
+                                           (angle + 30.0);
                     params[1] = 13.0f;
                     params[2] = 2.0f;
                     if (!(params[0] >= 0.0f && params[0] <= 180.0f))
@@ -2035,10 +2033,10 @@ case KomachiSkillDakkonNoGi + SkillAirborne:{
     if(entry(4)){set_action(FighterStand);return;}
     if (!sequence_index && !frame_timer && frame_index == 2) {
         float params[3] = {0.0f, 0.0f, 0.0f};
-        spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, static_cast<float>(position_y + 100.0),
+        spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, position_y + 100.0,
                                        ufacing(), -1, params, 3);
         params[1] = 1.0f;
-        spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, static_cast<float>(position_y + 100.0),
+        spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, position_y + 100.0,
                                        ufacing(), -1, params, 3);
     }
     if(sequence_index==4 && !frame_timer && frame_index==1)acceleration_y=0.5f;return;}
@@ -2053,19 +2051,19 @@ case KomachiSkillDakkonNoGi + SkillAirborneStrong:{
             float params[3]={0.0f,0.0f,1.0f};spawn_offset(KomachiObjectDakkonNoGiB,0,100.0,params,3);
             params[1] = 1.0f;
             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, peer()->position_x,
-                                           static_cast<float>(peer()->position_y + 100.0),
+                                           peer()->position_y + 100.0,
                                            ufacing(), 1, params, 3);
             params[1]=0.0f;params[2]=2.0f;spawn_offset(KomachiObjectDakkonNoGiB,0,100.0,params,3);
             params[1] = 1.0f;
             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, peer()->position_x,
-                                           static_cast<float>(peer()->position_y + 100.0),
+                                           peer()->position_y + 100.0,
                                            ufacing(), 1, params, 3);
             if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))){
                 for (int angle = 0; angle < 360; angle += 45) {
                     params[0] =
-                        static_cast<float>(static_cast<double>(static_cast<float>(
+                        (static_cast<float>(
                                                static_cast<unsigned>(selector_random_roll(40)))) +
-                                           (static_cast<double>(angle) + 30.0));
+                                           (angle + 30.0);
                     params[1] = 13.0f;
                     params[2] = 2.0f;
                     if (params[0] >= 0.0f && params[0] <= 180.0f)
@@ -2077,9 +2075,9 @@ case KomachiSkillDakkonNoGi + SkillAirborneStrong:{
             if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(peer()))){
                 for (int angle = 0; angle < 360; angle += 45) {
                     params[0] =
-                        static_cast<float>(static_cast<double>(static_cast<float>(
+                        (static_cast<float>(
                                                static_cast<unsigned>(selector_random_roll(40)))) +
-                                           (static_cast<double>(angle) + 30.0));
+                                           (angle + 30.0);
                     params[1] = 13.0f;
                     params[2] = 2.0f;
                     if (!(params[0] >= 0.0f && params[0] <= 180.0f))
@@ -2094,12 +2092,12 @@ case KomachiSkillDakkonNoGi + SkillAirborneStrong:{
             }
             if(skill_levels[KomachiLevelDakkonNoGi]==4){
                 float ring[3]={0.0f,0.0f,4.0f};
-                for(float n=0.0f;n<6.0f;n=static_cast<float>(n+1.0)){
-                    float angle=static_cast<float>(-n*60.0);
+                for(float n=0.0f;n<6.0f;n=n+1.0){
+                    float angle=-n*60.0;
                     spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB,
-                          static_cast<float>(lookup_orientation_cosine_quantized_abs(angle)*200.0*facing+position_x),
-                          static_cast<float>(lookup_orientation_sine_quantized_abs(angle)*200.0+(static_cast<double>(position_y)+100.0)),
-                          static_cast<unsigned char>(facing),1,ring,3);
+                          lookup_orientation_cosine_quantized_abs(angle)*200.0*facing+position_x,
+                          lookup_orientation_sine_quantized_abs(angle)*200.0+(position_y+100.0),
+                          facing,1,ring,3);
                 }
             }else{peer()->melee_invulnerable_time=15;peer()->bullet_invulnerable_time=15;}
             saved_x_0 = position_x;
@@ -2115,10 +2113,10 @@ case KomachiSkillDakkonNoGi + SkillAirborneStrong:{
     if(entry(4)){set_action(FighterStand);return;}
     if (!sequence_index && !frame_timer && frame_index == 2) {
         float params[3] = {0.0f, 0.0f, 0.0f};
-        spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, static_cast<float>(position_y + 100.0),
+        spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, position_y + 100.0,
                                        ufacing(), -1, params, 3);
         params[1] = 1.0f;
-        spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, static_cast<float>(position_y + 100.0),
+        spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, position_y + 100.0,
                                        ufacing(), -1, params, 3);
     }
     if(sequence_index==4 && !frame_timer && frame_index==1)acceleration_y=0.5f;return;}
@@ -2134,7 +2132,7 @@ case KomachiSkillLazyFuyuurei + SkillAirborne:{
         resolve_stage_surface_landing_transition();
     attack_state.skill_index = 3;
     velocity_y -= acceleration_y;
-    double y = velocity_y + static_cast<double>(position_y);
+    double y = velocity_y + position_y;
     if (stage_surface_height_at_x(this) >= y && velocity_y < 0.0f && sequence_index < 5) {
         select_sequence(5);
         acceleration_y = 0.0f;
@@ -2163,8 +2161,8 @@ case KomachiSkillLazyFuyuurei + SkillAirborne:{
         if (button_held == 1) {
             int direction = ufacing();
             emit_effect(
-                CommonEffectShockwave, static_cast<float>(position_x - 23 * static_cast<signed char>(direction)),
-                static_cast<float>(position_y + 107.0), static_cast<unsigned char>(direction), 1);
+                CommonEffectShockwave, position_x - 23 * static_cast<signed char>(direction),
+                position_y + 107.0, direction, 1);
         }
         float params[3]={0.0f,0.0f,4.0f};spawn_offset(KomachiObjectLazyFuyuureiA,-23,107.0,params,3);
     }
@@ -2178,7 +2176,7 @@ case KomachiSkillLonelyJibakurei + SkillAirborne:{
         resolve_stage_surface_landing_transition();
     attack_state.skill_index = 7;
     velocity_y -= acceleration_y;
-    double y = velocity_y + static_cast<double>(position_y);
+    double y = velocity_y + position_y;
     if (stage_surface_height_at_x(this) >= y && velocity_y < 0.0f && sequence_index < 5) {
         select_sequence(5);
         acceleration_y = 0.0f;
@@ -2213,18 +2211,18 @@ case KomachiSkillLonelyJibakurei + SkillAirborne:{
 
 case FighterSkillActionLast:
     if(count_0>0 && frame_index<7 && count_0<12){
-        random_2=static_cast<short>(mt19937_next_u32()%35u);
-        float params[3]={static_cast<float>(-20-random_2),static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10)),0.0f};
+        random_2=mt19937_next_u32()%35u;
+        float params[3]={-20-random_2,static_cast<short>(mt19937_next_u32()%5u+10),0.0f};
         spawn_owned_object_via_manager(
             KomachiObjectUnlistedSkill,
-            static_cast<float>(20 * signed_facing() * (count_0 + 1) +
-                               static_cast<double>(position_x)),
+            20 * signed_facing() * (count_0 + 1) +
+                               position_x,
             position_y, ufacing(), 1, params, 3);
-        params[0]=static_cast<float>(mt19937_next_u32()%360u);params[1]=0.0f;params[2]=1.0f;
+        params[0]=mt19937_next_u32()%360u;params[1]=0.0f;params[2]=1.0f;
         spawn_owned_object_via_manager(
             KomachiObjectShotC,
-            static_cast<float>(20 * signed_facing() * (count_0 + 1) +
-                               static_cast<double>(position_x)),
+            20 * signed_facing() * (count_0 + 1) +
+                               position_x,
             position_y, ufacing(), 1, params, 3);
         if(count_0==1){dispatch_character_wave_handle(0);consume_spirit(200,120);}++count_0;
     }
@@ -2284,10 +2282,10 @@ case KomachiSpellShortLife:
     if(sequence_index==1 && !frame_timer){
         if(frame_index==3)dispatch_character_wave_handle(51);
         if (!frame_timer && frame_index == 14) {
-            damage_0 = static_cast<float>(peer()->attack_state.health * 0.5);
+            damage_0 = peer()->attack_state.health * 0.5;
             if (damage_0 <= 1.0f)
                 damage_0 = 0.0f;
-            forward_hit_quantity(static_cast<int>(damage_0), 850, 1, 0);
+            forward_hit_quantity(damage_0, 850, 1, 0);
             peer()->attack_state.hit_velocity_x = 24.0f;
             peer()->attack_state.hit_velocity_y = 15.0f;
             peer()->set_action(FighterAirHitLaunchedWallBounce);
@@ -2302,8 +2300,8 @@ case KomachiSpellWanderingFuyuurei:
             aim(-10.0f, 10.0f);
             dispatch_character_wave_handle(14);
             if (count_2 < 5) {
-                float params[3] = {static_cast<float>(angle_2 -
-                                                 static_cast<double>(count_2) * 18.0 + 25.0),
+                float params[3] = {angle_2 -
+                                                 count_2 * 18.0 + 25.0,
                               7.0f, 0.0f};
                 spawn_offset(KomachiObjectWanderingFuyuurei, 90, 180.0, params, 3);
                 ++count_2;
@@ -2318,35 +2316,35 @@ case KomachiSpellYaegiriFerry:
         resolve_stage_surface_landing_transition();
     publish_texture_state(4, 2);
     if(sequence_index==1){
-        velocity_x=static_cast<float>(velocity_x+static_cast<double>(0.1f));if(velocity_x>4.0f)velocity_x=3.0f;
+        velocity_x=velocity_x+0.1f;if(velocity_x>4.0f)velocity_x=3.0f;
         if(!(sequence_time%2))spell_ground_particles(KomachiObjectYaegiriFerry,90,-45.0,5.0,3.0f);
         if (!(sequence_time % 4) && sequence_time <= 120) {
-            float params[3] = {static_cast<float>(static_cast<double>(static_cast<float>(
+            float params[3] = {(static_cast<float>(
                                                  static_cast<unsigned>(selector_random_roll(12)))) +
-                                             6.0),
-                          static_cast<float>(static_cast<double>(static_cast<float>(
+                                             6.0,
+                          (static_cast<float>(
                                                  static_cast<unsigned>(selector_random_roll(8)))) +
-                                             2.0),
+                                             2.0,
                           0.0f};
             if (facing == 1)
                 spawn_owned_object_via_manager(
-                    KomachiObjectYaegiriFerry, static_cast<float>(g_battle_camera.viewport_left - 50.0),
-                    static_cast<float>(static_cast<double>(static_cast<float>(
+                    KomachiObjectYaegiriFerry, g_battle_camera.viewport_left - 50.0,
+                    (static_cast<float>(
                                            static_cast<unsigned>(selector_random_roll(300)))) +
-                                       (static_cast<double>(position_y) + 20.0)),
+                                       (position_y + 20.0),
                     1, 1, params, 3);
             else
                 spawn_owned_object_via_manager(
-                    KomachiObjectYaegiriFerry, static_cast<float>(g_battle_camera.viewport_right + 50.0),
-                    static_cast<float>(static_cast<double>(static_cast<float>(
+                    KomachiObjectYaegiriFerry, g_battle_camera.viewport_right + 50.0,
+                    (static_cast<float>(
                                            static_cast<unsigned>(selector_random_roll(300)))) +
-                                       (static_cast<double>(position_y) + 20.0)),
+                                       (position_y + 20.0),
                     facing, 1, params, 3);
         }
         if(sequence_time>=150){next_sequence_block();return;}
     }
     if (sequence_index == 2 && frame_index <= 1) {
-        decelerate(static_cast<double>(0.1f), false);
+        decelerate(0.1f, false);
         spell_ground_particles(KomachiObjectYaegiriFerry, 60, -10.0, 10.0, 3.0f);
     }
     if (sequence_index == 3) {
@@ -2381,53 +2379,53 @@ case KomachiSpellFushakuShinmyou:
     if(sequence_index==2){
         if(!sequence_time && !frame_timer && !frame_index){
             float params[3];
-            for (float n = 0.0f; n < 8.0f; n = static_cast<float>(n + 1.0)) {
-                params[0] = static_cast<float>(n * 45.0);
+            for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
+                params[0] = n * 45.0;
                 params[1] = 0.0f;
                 params[2] = 0.0f;
                 spawn_offset(KomachiObjectFushakuShinmyou, 0, 100.0, params, 3);
             }
-            for (float n = 0.0f; n < 8.0f; n = static_cast<float>(n + 1.0)) {
-                params[0] = static_cast<float>(n * 45.0);
+            for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
+                params[0] = n * 45.0;
                 params[1] = 0.0f;
                 params[2] = 1.0f;
                 spawn_owned_object_via_manager(
-                    KomachiObjectFushakuShinmyou, peer()->position_x, static_cast<float>(peer()->position_y + 100.0),
+                    KomachiObjectFushakuShinmyou, peer()->position_x, peer()->position_y + 100.0,
                     ufacing(), 1, params, 3);
             }
             dispatch_character_wave_handle(55);
         }
         if(state_0==1){
             Character *other = peer();
-            saved_health_0 = static_cast<float>(other->attack_state.health);
-            saved_health_1 = static_cast<float>(attack_state.health);
-            other->attack_state.health = static_cast<short>(static_cast<int>(saved_health_1));
-            attack_state.health = static_cast<short>(static_cast<int>(saved_health_0));
+            saved_health_0 = other->attack_state.health;
+            saved_health_1 = attack_state.health;
+            other->attack_state.health = saved_health_1;
+            attack_state.health = saved_health_0;
             publish_battle_layout_scalar(3.0f);float params[3];ring_dakkon_no_gi_a_at(params,120);
             params[0] = 0.0f;
             params[1] = 0.0f;
             params[2] = 5.0f;
             spawn_owned_object_via_manager(KomachiObjectFushakuShinmyou, peer()->position_x,
-                                           static_cast<float>(peer()->position_y + 100.0),
+                                           peer()->position_y + 100.0,
                                            ufacing(), 1, params, 3);
             for (int n = 6; n; --n) {
-                params[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
-                params[1] = static_cast<float>(static_cast<double>(static_cast<float>(
+                params[0] = static_cast<unsigned>(selector_random_roll(360));
+                params[1] = (static_cast<float>(
                                               static_cast<unsigned>(selector_random_roll(75)))) *
-                                              static_cast<double>(0.1f) +
-                                          10.0);
+                                              0.1f +
+                                          10.0;
                 params[2] = 4.0f;
                 spawn_owned_object_via_manager(
-                    KomachiObjectFushakuShinmyou, peer()->position_x, static_cast<float>(peer()->position_y + 100.0),
+                    KomachiObjectFushakuShinmyou, peer()->position_x, peer()->position_y + 100.0,
                     ufacing(), 1, params, 3);
             }
             params[0]=0.0f;params[1]=0.0f;params[2]=5.0f;spawn_offset(KomachiObjectFushakuShinmyou,0,100.0,params,3);
             for (int n = 6; n; --n) {
-                params[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
-                params[1] = static_cast<float>(static_cast<double>(static_cast<float>(
+                params[0] = static_cast<unsigned>(selector_random_roll(360));
+                params[1] = (static_cast<float>(
                                               static_cast<unsigned>(selector_random_roll(75)))) *
-                                              static_cast<double>(0.1f) +
-                                          10.0);
+                                              0.1f +
+                                          10.0;
                 params[2] = 4.0f;
                 spawn_owned_object_via_manager(KomachiObjectFushakuShinmyou, position_x, position_y, ufacing(), 1,
                                                params, 3);
@@ -2447,7 +2445,7 @@ case KomachiSpellGrudgeJibakurei:
         if (!(count_1 % 5)) {
             dispatch_character_wave_handle(14);
             if (count_2 < 6) {
-                float params[3] = {static_cast<float>(15.0 - static_cast<double>(count_2) * 60.0),
+                float params[3] = {15.0 - count_2 * 60.0,
                               7.0f, 0.0f};
                 spawn_offset(KomachiObjectGrudgeJibakurei, 90, 180.0, params, 3);
                 ++count_2;
@@ -2483,11 +2481,11 @@ case KomachiSpellMugenNoHazama:
         if (!frame_timer && frame_index == 10) {
             float params[3] = {0.0f, 10.0f, 0.0f};
             spawn_owned_object_via_manager(
-                KomachiObjectMugenNoHazama, static_cast<float>(200 * signed_facing() + static_cast<double>(position_x)),
+                KomachiObjectMugenNoHazama, 200 * signed_facing() + position_x,
                 position_y, ufacing(), 1, params, 3);
             params[2] = 4.0f;
             spawn_owned_object_via_manager(
-                KomachiObjectMugenNoHazama, static_cast<float>(200 * signed_facing() + static_cast<double>(position_x)),
+                KomachiObjectMugenNoHazama, 200 * signed_facing() + position_x,
                 position_y, ufacing(), -1, params, 3);
             dispatch_character_wave_handle(10);
         }
@@ -2497,10 +2495,10 @@ case KomachiSpellMugenNoHazama:
 case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
     resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!sequence_index && !frame_timer && frame_index==5){dispatch_indexed_event_member(SystemSoundSpiritualStrike);
-        emit_effect(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),ufacing(),1);
-        emit_effect(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),ufacing(),1);
-        emit_effect(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),ufacing(),1);
-        emit_effect(CommonEffectSpiritualStrikeAura, position_x, static_cast<float>(position_y + 100.0), ufacing(), -1);
+        emit_effect(CommonEffectSpiritualStrikeRing,position_x,position_y+100.0,ufacing(),1);
+        emit_effect(CommonEffectSpiritualStrikeRing,position_x,position_y+100.0,ufacing(),1);
+        emit_effect(CommonEffectSpiritualStrikeRing,position_x,position_y+100.0,ufacing(),1);
+        emit_effect(CommonEffectSpiritualStrikeAura, position_x, position_y + 100.0, ufacing(), -1);
         emit_effect(CommonEffectSpiritualStrikeBanner, position_x, position_y, ufacing(), -1);
     }
     return;
@@ -2509,18 +2507,16 @@ case KomachiAwakenedJibakureiPatternA:
     if(sequence_index==1){
         if(sequence_time>=120)next_sequence_block();
         if(!(sequence_time%interval_3)){
-            dispatch_character_wave_handle(1);float params[3]={0.0f,static_cast<float>(static_cast<double>(count_0)+count_0),0.0f};
-            radius_2=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(150))))+50.0);
-            double x_offset = lookup_orientation_cosine_quantized_abs(static_cast<float>(
-                                  static_cast<unsigned>(selector_random_roll(360)))) *
+            dispatch_character_wave_handle(1);float params[3]={0.0f,static_cast<double>(count_0)+count_0,0.0f};
+            radius_2=(static_cast<float>(static_cast<unsigned>(selector_random_roll(150))))+50.0;
+            double x_offset = lookup_orientation_cosine_quantized_abs(static_cast<unsigned>(selector_random_roll(360))) *
                               radius_2;
-            target_x_0=static_cast<float>(x_offset+peer()->position_x);
+            target_x_0=x_offset+peer()->position_x;
             if(target_x_0<-50.0f)target_x_0=-50.0f;
             if(target_y_1<-150.0f)target_y_1=-150.0f;
-            double y_offset = lookup_orientation_sine_quantized_abs(static_cast<float>(
-                                  static_cast<unsigned>(selector_random_roll(360)))) *
+            double y_offset = lookup_orientation_sine_quantized_abs(static_cast<unsigned>(selector_random_roll(360))) *
                               radius_2;
-            target_y_1=static_cast<float>(y_offset+peer()->position_y);
+            target_y_1=y_offset+peer()->position_y;
             spawn_owned_object_via_manager(KomachiStoryObjectAwakenedJibakurei, target_x_0, target_y_1, ufacing(), 1,
                                            params, 3);
             ++count_0;
@@ -2547,7 +2543,7 @@ case KomachiAwakenedJibakureiPatternB:
     if(!frame_timer && frame_index==10){dispatch_character_wave_handle(18);flag_0=1;float params[3];ring_dakkon_no_gi_a_at(params,112);
         params[2] = 6.0f;
         spawn_owned_object_via_manager(
-            KomachiStoryObjectAwakenedJibakurei, static_cast<float>(112 * signed_facing() + static_cast<double>(position_x)),
+            KomachiStoryObjectAwakenedJibakurei, 112 * signed_facing() + position_x,
             position_y, ufacing(), 1, params, 3);
     }
     return;
@@ -2556,9 +2552,9 @@ case KomachiSenbetsuScythePattern:
     if(entry(1)){
         dispatch_character_wave_handle(19);float params[3];
         for (int angle = 0; angle < 360; angle += 45) {
-            params[0] = static_cast<float>(static_cast<double>(static_cast<float>(
+            params[0] = (static_cast<float>(
                                           static_cast<unsigned>(selector_random_roll(40)))) +
-                                      (static_cast<double>(angle) + 30.0));
+                                      (angle + 30.0);
             params[1] = 13.0f;
             params[2] = 2.0f;
             if (!(params[0] >= 0.0f && params[0] <= 180.0f))
@@ -2616,72 +2612,71 @@ case KomachiSoulGamePatternA:
         set_action(FighterStoryIdle);
     if (entry(1)) {
         dispatch_character_wave_handle(12);
-        float base_angle = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
-        float jitter = static_cast<float>(
-            static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(20)))) - 10.0);
+        float base_angle = static_cast<unsigned>(selector_random_roll(360));
+        float jitter = (static_cast<float>(static_cast<unsigned>(selector_random_roll(20)))) - 10.0;
         float coord;
         float packet[3];
         switch (g_battle_difficulty) {
         case DifficultyLunatic:
-            for (float n = 0.0f; n < 8.0f; n = static_cast<float>(n + 1.0)) {
-                coord = static_cast<float>(n * 45.0 + base_angle);
-                packet[0] = static_cast<float>(n * 45.0 + base_angle + jitter + 180.0);
+            for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
+                coord = n * 45.0 + base_angle;
+                packet[0] = n * 45.0 + base_angle + jitter + 180.0;
                 packet[1] = 6.0f;
                 packet[2] = 0.0f;
                 spawn_owned_object_via_manager(KomachiStoryObjectSoulGameA,
                       lookup_orientation_cosine_quantized_abs(-coord) * 500.0 * facing + attack_state.opponent->position_x,
                       lookup_orientation_sine_quantized_abs(-coord) * 500.0 + attack_state.opponent->position_y + 100.0,
-                      static_cast<unsigned char>(facing), 1, packet, 3);
+                      facing, 1, packet, 3);
             }
-            for (float n = 0.0f; n < 8.0f; n = static_cast<float>(n + 1.0)) {
+            for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
                 double angle = n * 45.0 + base_angle + 22.5;
-                coord = static_cast<float>(angle + 180.0);
-                packet[0] = static_cast<float>(angle + jitter);
+                coord = angle + 180.0;
+                packet[0] = angle + jitter;
                 packet[1] = 4.0f;
                 packet[2] = 0.0f;
                 spawn_owned_object_via_manager(KomachiStoryObjectSoulGameA,
                       lookup_orientation_cosine_quantized_abs(-coord) * 500.0 * facing + attack_state.opponent->position_x,
                       lookup_orientation_sine_quantized_abs(-coord) * 500.0 + attack_state.opponent->position_y + 100.0,
-                      static_cast<unsigned char>(facing), 1, packet, 3);
+                      facing, 1, packet, 3);
             }
             break;
         case DifficultyHard:
-            for (float n = 0.0f; n < 12.0f; n = static_cast<float>(n + 1.0)) {
+            for (float n = 0.0f; n < 12.0f; n = n + 1.0) {
                 double angle = n * 30.0 + base_angle;
-                coord = static_cast<float>(angle + 180.0);
-                packet[0] = static_cast<float>(angle + jitter);
+                coord = angle + 180.0;
+                packet[0] = angle + jitter;
                 packet[1] = 5.0f;
                 packet[2] = 0.0f;
                 spawn_owned_object_via_manager(KomachiStoryObjectSoulGameA,
                       lookup_orientation_cosine_quantized_abs(-coord) * 500.0 * facing + attack_state.opponent->position_x,
                       lookup_orientation_sine_quantized_abs(-coord) * 500.0 + attack_state.opponent->position_y + 100.0,
-                      static_cast<unsigned char>(facing), 1, packet, 3);
+                      facing, 1, packet, 3);
             }
             break;
         case DifficultyNormal:
-            for (float n = 0.0f; n < 8.0f; n = static_cast<float>(n + 1.0)) {
+            for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
                 double angle = n * 45.0 + base_angle;
-                coord = static_cast<float>(angle + 180.0);
-                packet[0] = static_cast<float>(angle + jitter);
+                coord = angle + 180.0;
+                packet[0] = angle + jitter;
                 packet[1] = 5.0f;
                 packet[2] = 0.0f;
                 spawn_owned_object_via_manager(KomachiStoryObjectSoulGameA,
                       lookup_orientation_cosine_quantized_abs(-coord) * 500.0 * facing + attack_state.opponent->position_x,
                       lookup_orientation_sine_quantized_abs(-coord) * 500.0 + attack_state.opponent->position_y + 100.0,
-                      static_cast<unsigned char>(facing), 1, packet, 3);
+                      facing, 1, packet, 3);
             }
             break;
         case DifficultyEasy:
-            for (float n = 0.0f; n < 6.0f; n = static_cast<float>(n + 1.0)) {
+            for (float n = 0.0f; n < 6.0f; n = n + 1.0) {
                 double angle = n * 60.0 + base_angle;
-                coord = static_cast<float>(angle + 180.0);
-                packet[0] = static_cast<float>(angle + jitter);
+                coord = angle + 180.0;
+                packet[0] = angle + jitter;
                 packet[1] = 5.0f;
                 packet[2] = 0.0f;
                 spawn_owned_object_via_manager(KomachiStoryObjectSoulGameA,
                       lookup_orientation_cosine_quantized_abs(-coord) * 500.0 * facing + attack_state.opponent->position_x,
                       lookup_orientation_sine_quantized_abs(-coord) * 500.0 + attack_state.opponent->position_y + 100.0,
-                      static_cast<unsigned char>(facing), 1, packet, 3);
+                      facing, 1, packet, 3);
             }
             break;
         }
@@ -2691,10 +2686,10 @@ case KomachiSoulGamePatternB:
     if(sequence_index==3)resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(FighterStoryFall);
     if (!sequence_index && !frame_timer && frame_index == 2) {
         float params[3] = {0.0f, 0.0f, 0.0f};
-        spawn_owned_object_via_manager(KomachiStoryObjectSoulGameB, position_x, static_cast<float>(position_y + 100.0),
+        spawn_owned_object_via_manager(KomachiStoryObjectSoulGameB, position_x, position_y + 100.0,
                                        ufacing(), -1, params, 3);
         params[1] = 1.0f;
-        spawn_owned_object_via_manager(KomachiStoryObjectSoulGameB, position_x, static_cast<float>(position_y + 100.0),
+        spawn_owned_object_via_manager(KomachiStoryObjectSoulGameB, position_x, position_y + 100.0,
                                        ufacing(), -1, params, 3);
     }
     if(entry(2)){
@@ -2702,19 +2697,19 @@ case KomachiSoulGamePatternB:
             float params[3]={0.0f,0.0f,1.0f};spawn_offset(KomachiStoryObjectSoulGameB,0,100.0,params,3);
             params[1] = 1.0f;
             spawn_owned_object_via_manager(KomachiStoryObjectSoulGameB, peer()->position_x,
-                                           static_cast<float>(peer()->position_y + 100.0),
+                                           peer()->position_y + 100.0,
                                            ufacing(), 1, params, 3);
             params[1]=0.0f;params[2]=2.0f;spawn_offset(KomachiStoryObjectSoulGameB,0,100.0,params,3);
             params[1] = 1.0f;
             spawn_owned_object_via_manager(KomachiStoryObjectSoulGameB, peer()->position_x,
-                                           static_cast<float>(peer()->position_y + 100.0),
+                                           peer()->position_y + 100.0,
                                            ufacing(), 1, params, 3);
             if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))){
                 for (int angle = 0; angle < 360; angle += 45) {
                     params[0] =
-                        static_cast<float>(static_cast<double>(static_cast<float>(
+                        (static_cast<float>(
                                                static_cast<unsigned>(selector_random_roll(40)))) +
-                                           (static_cast<double>(angle) + 30.0));
+                                           (angle + 30.0);
                     params[1] = 13.0f;
                     params[2] = 2.0f;
                     if (params[0] >= 0.0f && params[0] <= 180.0f)
@@ -2726,9 +2721,9 @@ case KomachiSoulGamePatternB:
             if(static_cast<unsigned char>(is_y_at_or_below_stage_surface(peer()))){
                 for (int angle = 0; angle < 360; angle += 45) {
                     params[0] =
-                        static_cast<float>(static_cast<double>(static_cast<float>(
+                        (static_cast<float>(
                                                static_cast<unsigned>(selector_random_roll(40)))) +
-                                           (static_cast<double>(angle) + 30.0));
+                                           (angle + 30.0);
                     params[1] = 13.0f;
                     params[2] = 2.0f;
                     if (!(params[0] >= 0.0f && params[0] <= 180.0f))
@@ -2775,7 +2770,7 @@ case FighterStorySpellDeclare:
     return;
 case FighterStoryEntranceLeap:
     if (!sequence_index) {
-        velocity_y = static_cast<float>(velocity_y - static_cast<double>(0.3f));
+        velocity_y = velocity_y - 0.3f;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             select_sequence(1);
             dispatch_indexed_event_member(SystemSoundLand);
@@ -2797,7 +2792,7 @@ case FighterStoryEntrance:
         }
     }
     if (sequence_index == 3) {
-        velocity_x = static_cast<float>(velocity_x - 0.75);
+        velocity_x = velocity_x - 0.75;
         if (velocity_x < 0.0f) {
             velocity_x = 0.0f;
             position_x = 480.0f;
@@ -2818,7 +2813,7 @@ case FighterStoryAltEntrance:
         }
     }
     if (sequence_index == 3) {
-        velocity_x = static_cast<float>(velocity_x - 0.75);
+        velocity_x = velocity_x - 0.75;
         if (velocity_x < 0.0f) {
             velocity_x = 0.0f;
             position_x = 800.0f;

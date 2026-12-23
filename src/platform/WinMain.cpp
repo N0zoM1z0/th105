@@ -75,14 +75,14 @@ extern "C" int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous,
     options.encoded_assets = true;
     if (!th105::load_package_archive(th105::startup_package_b)) {
         CloseHandle(mutex);
-        delete static_cast<th105::CSceneManager *>(options.application_callbacks);
-        delete static_cast<th105::CFade *>(options.secondary_callbacks);
+        delete options.application_callbacks;
+        delete options.secondary_callbacks;
         return 0;
     }
     if (!th105::load_package_archive(th105::startup_package_a)) {
         CloseHandle(mutex);
-        delete static_cast<th105::CSceneManager *>(options.application_callbacks);
-        delete static_cast<th105::CFade *>(options.secondary_callbacks);
+        delete options.application_callbacks;
+        delete options.secondary_callbacks;
         return 0;
     }
     th105::load_package_archive(th105::startup_package_c);

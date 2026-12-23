@@ -10,7 +10,7 @@ using namespace th105;
 
 void Alice::finalize_action()
 {
-    int action = static_cast<short>(current_action);
+    int action = current_action;
 
     if (action <= FighterSkillActionFirst) {
         if (action != FighterSkillActionFirst) {
@@ -89,8 +89,8 @@ void Alice::finalize_action()
 
             case FighterAirAttack6A:
             attack_state.collision_result = 0;
-            velocity_x = static_cast<float>(velocity_x * 0.25f);
-            velocity_y = static_cast<float>(0.25f * velocity_y);
+            velocity_x = velocity_x * 0.25f;
+            velocity_y = 0.25f * velocity_y;
             return;
 
             case FighterAirAttack2A:
@@ -105,8 +105,8 @@ void Alice::finalize_action()
             work_short_0 = 0;
             count_1 = 0;
             attack_state.remaining_hits = 4;
-            velocity_x = static_cast<float>(velocity_x * 0.2f);
-            velocity_y = static_cast<float>(0.2f * velocity_y);
+            velocity_x = velocity_x * 0.2f;
+            velocity_y = 0.2f * velocity_y;
             acceleration_y = 0.0f;
             return;
 
@@ -156,10 +156,10 @@ void Alice::finalize_action()
             work_short_0 = 0;
             work_short_1 = 0;
             work_short_3 = 0;
-            velocity_x = static_cast<float>(velocity_x * 0.2f);
+            velocity_x = velocity_x * 0.2f;
             work_short_4 = 0;
             button_held = 1;
-            velocity_y = static_cast<float>(0.2f * velocity_y);
+            velocity_y = 0.2f * velocity_y;
             acceleration_y = 0.6000000238418579f;
             return;
 
@@ -182,8 +182,8 @@ void Alice::finalize_action()
             case FighterAirShot6C:
             case FighterAirShot2C:
             attack_state.collision_result = 0;
-            velocity_x = static_cast<float>(velocity_x * 0.2f);
-            velocity_y = static_cast<float>(0.2f * velocity_y);
+            velocity_x = velocity_x * 0.2f;
+            velocity_y = 0.2f * velocity_y;
             acceleration_y = 0.5f;
             work_short_0 = 0;
             work_short_1 = 0;
@@ -231,8 +231,8 @@ void Alice::finalize_action()
                 case AliceSkillNingyouKisou + SkillAirborneStrong:
                 acceleration_y = 0.0f;
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                velocity_x = static_cast<float>(velocity_x * 0.25f);
-                velocity_y = static_cast<float>(0.25f * velocity_y);
+                velocity_x = velocity_x * 0.25f;
+                velocity_y = 0.25f * velocity_y;
                 work_short_0 = 0;
                 work_short_1 = 0;
                 work_short_3 = 0;
@@ -265,8 +265,8 @@ void Alice::finalize_action()
                 case AliceSkillNingyouOkisou + SkillAirborneStrong:
                 acceleration_y = 0.0f;
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                velocity_x = static_cast<float>(velocity_x * 0.2f);
-                velocity_y = static_cast<float>(0.2f * velocity_y);
+                velocity_x = velocity_x * 0.2f;
+                velocity_y = 0.2f * velocity_y;
                 work_short_0 = 0;
                 work_short_1 = 0;
                 work_short_3 = 0;
@@ -287,8 +287,8 @@ void Alice::finalize_action()
                 case AliceSkillNingyouSensou + SkillAirborne:
                 case AliceSkillNingyouSensou + SkillAirborneStrong:
                 attack_state.collision_result = 0;
-                velocity_x = static_cast<float>(velocity_x * 0.25f);
-                velocity_y = static_cast<float>(0.25f * velocity_y);
+                velocity_x = velocity_x * 0.25f;
+                velocity_y = 0.25f * velocity_y;
                 acceleration_y = 0.5f;
                 work_short_0 = 0;
                 work_short_1 = 0;

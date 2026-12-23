@@ -46,7 +46,7 @@ void Aya::update_control_mode()
             if (RANDOM_BELOW(100)<=50 && control_phase==1) {
                 set_action(AyaHyouyouSenPatternB); control_phase=3; return;
             } else {
-                policy_x=((attack_state.opponent->position_x-position_x)/80.0)*static_cast<float>(facing);
+                policy_x=((attack_state.opponent->position_x-position_x)/80.0)*facing;
                 policy_y=16.0f; policy_scale=0.4f;
                 set_action(FighterStoryJump); control_phase=2; return;
             }
@@ -60,7 +60,7 @@ void Aya::update_control_mode()
         }
         if (control_phase==2 && READY) {
             face_opponent_and_flip_horizontal_velocity();
-            control_step=static_cast<short>(selector_random_roll(3));
+            control_step=selector_random_roll(3);
             if (control_step==0) {
                 if ((position_x>=640.0f && facing==1) || (position_x<=640.0f && facing==-1)) {
                     policy_x=-static_cast<float>(RANDOM_BELOW(8))-10.0;

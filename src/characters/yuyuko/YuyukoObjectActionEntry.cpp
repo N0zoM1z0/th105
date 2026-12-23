@@ -10,26 +10,26 @@ using namespace th105;
 
 namespace th105 {
 
-#define SELECT() select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]))
+#define SELECT() select_sequence(spawn_params[SpawnParamVariant])
 #define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed])
 #define SPAWN(a, l, c)                                                                           \
-    spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+    spawn_parented_related_object(a, position_x, position_y, facing, \
                                   l, payload, c)
 #define UNSPAWN(a, l, c)                                                                           \
-    spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+    spawn_unparented_related_object(a, position_x, position_y, facing, \
                                     l, payload, c)
 #define SCALE(n, factor, base)                                                             \
-    scale_y = scale_x = static_cast<float>(random_float(n) * static_cast<double>(factor) + \
-                                           static_cast<double>(base))
+    scale_y = scale_x = (random_float(n) * factor + \
+                                           base)
 #define ROUND_SCALE(n, factor, base)                                                 \
     {                                                                                \
-        float const product = random_float(n) * static_cast<double>(factor);         \
-        scale_y = scale_x = static_cast<float>(product + static_cast<double>(base)); \
+        float const product = random_float(n) * factor;         \
+        scale_y = scale_x = product + base; \
     }
-#define JITTER() { float const product = random_float(100) * static_cast<double>(0.1f); spin_0 = product - 5.0; }
+#define JITTER() { float const product = random_float(100) * 0.1f; spin_0 = product - 5.0; }
 
 __forceinline static float random_float(int n) {
-    return static_cast<float>(static_cast<unsigned>(selector_random_roll(n)));
+    return static_cast<unsigned>(selector_random_roll(n));
 }
 
 } // namespace th105
@@ -286,7 +286,7 @@ void YuyukoObject::finalize_action() {
         if (sequence_index == 0) {
             for (int n = 0; n < 8; ++n) {
                 payload[0] = random_float(360);
-                payload[1] = random_float(50) * static_cast<double>(0.1f) + 5.0;
+                payload[1] = random_float(50) * 0.1f + 5.0;
                 payload[2] = 1;
                 UNSPAWN(YuyukoObjectSakasaByoubu, 1, 3);
             }
@@ -375,7 +375,7 @@ void YuyukoObject::finalize_action() {
             ROUND_SCALE(100, 0.01f, 1.0);
             duration_0 = selector_random_roll(180) + 60;
             angle_0 = random_float(360);
-            float const product = random_float(20) * static_cast<double>(0.1f);
+            float const product = random_float(20) * 0.1f;
             spin_1 = product + 1.0;
             if (static_cast<unsigned>(selector_random_roll(100)) < 50)
                 spin_1 = spin_1 * -1.0;
@@ -459,7 +459,7 @@ void YuyukoObject::finalize_action() {
         }
         if (sequence_index == 3) {
             unread_float_0 = random_float(360);
-            float const product = random_float(20) * static_cast<double>(0.1f);
+            float const product = random_float(20) * 0.1f;
             distance_1 = product + 1.0;
             ease_2 = 200;
             if (static_cast<unsigned>(selector_random_roll(100)) < 50)
@@ -528,7 +528,7 @@ void YuyukoObject::finalize_action() {
             MOVE();
             for (float n = 0; n < 6; n += 1.0) {
                 payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(20))) +
-                             static_cast<double>(spawn_params[SpawnParamHeading]) - 10.0;
+                             spawn_params[SpawnParamHeading] - 10.0;
                 payload[1] = random_float(20) + 10.0;
                 payload[2] = 0;
                 UNSPAWN(YuyukoObjectAgehaShisou, -1, 3);

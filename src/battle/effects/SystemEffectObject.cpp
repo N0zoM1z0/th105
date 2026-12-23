@@ -36,7 +36,7 @@ void SystemEffectObject::update_state()
     case DISPLAY_STILL_EXTENDED:
         if (post_fade_in_tick == 0) {
             if (alpha <= 0xfc) {
-                alpha = static_cast<unsigned char>(alpha + 3);
+                alpha = alpha + 3;
                 return;
             }
             alpha = 0xff;
@@ -47,7 +47,7 @@ void SystemEffectObject::update_state()
         if (post_fade_in_tick < 180)
             return;
         if (alpha >= 3) {
-            alpha = static_cast<unsigned char>(alpha - 3);
+            alpha = alpha - 3;
             return;
         }
         --active;
@@ -57,7 +57,7 @@ void SystemEffectObject::update_state()
         position_x += 0.2f;
         if (post_fade_in_tick == 0) {
             if (alpha <= 0xf5) {
-                alpha = static_cast<unsigned char>(alpha + 10);
+                alpha = alpha + 10;
                 return;
             }
             alpha = 0xff;
@@ -68,7 +68,7 @@ void SystemEffectObject::update_state()
         if (post_fade_in_tick < 120)
             return;
         if (alpha >= 5) {
-            alpha = static_cast<unsigned char>(alpha - 5);
+            alpha = alpha - 5;
             return;
         }
         --active;
@@ -77,7 +77,7 @@ void SystemEffectObject::update_state()
     case DISPLAY_STILL:
         if (post_fade_in_tick == 0) {
             if (alpha <= 0xfc) {
-                alpha = static_cast<unsigned char>(alpha + 3);
+                alpha = alpha + 3;
                 return;
             }
             alpha = 0xff;
@@ -88,7 +88,7 @@ void SystemEffectObject::update_state()
         if (post_fade_in_tick < 120)
             return;
         if (alpha >= 3) {
-            alpha = static_cast<unsigned char>(alpha - 3);
+            alpha = alpha - 3;
             return;
         }
         --active;

@@ -89,7 +89,7 @@ void CEffectManager<ObjectType>::load_effect_resource(const char *path)
             FrameData &frame = current->frames[frame_index];
             int texture_index;
             read_file_buffer(file.reader, &texture_index, 4);
-            frame.texture_index_bits = static_cast<short>(texture_index);
+            frame.texture_index_bits = texture_index;
             read_file_buffer(file.reader, &frame.texture_x_bits, 2);
             read_file_buffer(file.reader, &frame.texture_y_bits, 2);
             read_file_buffer(file.reader, &frame.texture_width_bits, 2);
@@ -113,16 +113,16 @@ void CEffectManager<ObjectType>::load_effect_resource(const char *path)
                 read_file_buffer(file.reader, &frame.render_options->tint_blue, 1);
                 short value;
                 read_file_buffer(file.reader, &value, 2);
-                const float shared_scale = static_cast<float>(static_cast<double>(value) / 100.0);
+                const float shared_scale = value / 100.0;
                 frame.render_options->scale_x = shared_scale;
                 frame.render_options->scale_y = frame.render_options->scale_x;
                 frame.render_options->scale_z = frame.render_options->scale_y;
                 read_file_buffer(file.reader, &value, 2);
-                frame.render_options->rotation_x = static_cast<float>(value);
+                frame.render_options->rotation_x = value;
                 read_file_buffer(file.reader, &value, 2);
-                frame.render_options->rotation_y = static_cast<float>(value);
+                frame.render_options->rotation_y = value;
                 read_file_buffer(file.reader, &value, 2);
-                frame.render_options->rotation_z = static_cast<float>(value);
+                frame.render_options->rotation_z = value;
             }
         }
     }

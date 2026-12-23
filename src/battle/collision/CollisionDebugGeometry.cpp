@@ -9,8 +9,8 @@ namespace th105 {
 
 using namespace th105;
 
-#define DX(value) static_cast<float>(((value) + g_battle_camera.offset_x) * g_battle_camera.scale)
-#define DY(value) static_cast<float>(((value) + g_battle_camera.offset_y) * g_battle_camera.scale)
+#define DX(value) (((value) + g_battle_camera.offset_x) * g_battle_camera.scale)
+#define DY(value) (((value) + g_battle_camera.offset_y) * g_battle_camera.scale)
 #define LINE(x1,y1,x2,y2,color) g_renderer.draw_line(DX(x1), DY(y1), DX(x2), DY(y2), color)
 
 // 0x0045E950: outline the object's boxes (debug builds of the data).
@@ -47,7 +47,7 @@ void AttackObject::render_debug_geometry()
         }
     }
     if (attack_state.collision_frame->local_attack_boxes.size() +
-            static_cast<unsigned>(attack_state.bounds != 0) != 0 &&
+            (attack_state.bounds != 0) != 0 &&
         attack_state.collision_result == 0 &&
         attack_state.remaining_hits > 0) {
         for (int index = 0; index < attack_state.attack_box_count; ++index) {
@@ -79,10 +79,10 @@ void AttackObject::render_debug_geometry()
         if (width >= 300)
             width = 300;
         g_renderer.draw_rect(
-            static_cast<float>((position_x + g_battle_camera.offset_x) * g_battle_camera.scale),
-            static_cast<float>((g_battle_camera.offset_y - position_y) * g_battle_camera.scale),
-            static_cast<float>((width + position_x + g_battle_camera.offset_x) * g_battle_camera.scale),
-            static_cast<float>((4.0 - position_y + g_battle_camera.offset_y) * g_battle_camera.scale),
+            (position_x + g_battle_camera.offset_x) * g_battle_camera.scale,
+            (g_battle_camera.offset_y - position_y) * g_battle_camera.scale,
+            (width + position_x + g_battle_camera.offset_x) * g_battle_camera.scale,
+            (4.0 - position_y + g_battle_camera.offset_y) * g_battle_camera.scale,
             0xFFFF0000u, 1);
     }
 }

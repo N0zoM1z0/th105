@@ -24,13 +24,13 @@ bool CSelectScenario::render()
         unsigned int scenario_index =
             (scenario_count + item - 3 + scenario_cursor.selection) %
             scenario_count;
-        float offset = static_cast<float>(item - 3) + list_row_offset;
-        offset = static_cast<float>(offset * 80.0);
-        double alpha = 255.0 - static_cast<float>(fabs(offset));
+        float offset = (item - 3) + list_row_offset;
+        offset = offset * 80.0;
+        double alpha = 255.0 - fabs(offset);
         if (alpha < 0.0)
             alpha = 0.0;
         unsigned int color =
-            (static_cast<unsigned int>(static_cast<unsigned char>(alpha)) << 24) | 0xFFFFFF;
+            ((static_cast<unsigned char>(alpha)) << 24) | 0xFFFFFF;
         scenario_name_tiles.set_color(color);
 
         std::vector<int> &ids = scenario_ids;
@@ -47,11 +47,11 @@ bool CSelectScenario::render()
         }
     }
 
-    double alpha = (1.0 - static_cast<float>(fabs(list_row_offset))) * 255.0;
+    double alpha = (1.0 - fabs(list_row_offset)) * 255.0;
     if (alpha < 0.0)
         alpha = 0.0;
     unsigned int color =
-        (static_cast<unsigned int>(static_cast<unsigned char>(alpha)) << 24) | 0xFFFFFF;
+        ((static_cast<unsigned char>(alpha)) << 24) | 0xFFFFFF;
     scenario_widgets[1]->set_color(color);
     scenario_widgets[2]->set_color(color);
     scenario_design.render();

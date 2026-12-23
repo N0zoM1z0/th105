@@ -49,7 +49,7 @@ void CMenuEnd::initialize_runtime()
                 break;
             if (get_score_data()->grant_card_reward(
                     character_keys[selector_random_roll(2)], &name)) {
-                text.append(name + "<br>", 0, static_cast<unsigned int>(-1));
+                text.append(name + "<br>", 0, -1);
             }
             ++index;
         } while (index < static_cast<signed char>(g_card_reward_rolls));

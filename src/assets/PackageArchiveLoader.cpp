@@ -39,7 +39,7 @@ static bool load_package_archive_impl(const char *path)
 
     mt19937_seed_u32(index_size + 6);
     for (unsigned int i = 0; i < index_size; ++i)
-        index[i] ^= static_cast<unsigned char>(mt19937_next_u32());
+        index[i] ^= mt19937_next_u32();
 
     unsigned char key = 0xc5;
     unsigned char step = 0x83;

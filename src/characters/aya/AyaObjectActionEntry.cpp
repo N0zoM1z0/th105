@@ -14,13 +14,12 @@ unsigned int __cdecl mt19937_next_u32();
 
 __forceinline static float unsigned_random_as_float(int limit)
 {
-    return static_cast<float>(
-        static_cast<unsigned int>(selector_random_roll(limit)));
+    return static_cast<unsigned int>(selector_random_roll(limit));
 }
 
 __forceinline static float unsigned_mt_mod_as_float(unsigned int limit)
 {
-    return static_cast<float>(mt19937_next_u32() % limit);
+    return mt19937_next_u32() % limit;
 }
 
 } // namespace th105
@@ -52,19 +51,19 @@ void AyaObject::finalize_action()
         scale_y = 2.0f;
         rotation_z = spawn_params[SpawnParamHeading];
         unread_short_0 = 3;
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         return;
 
     case AyaObjectShotC:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         return;
 
     case 803: {
         float *const heading = spawn_params;
         attack_state.remaining_hits = 1;
-        select_sequence(static_cast<int>(heading[2]));
+        select_sequence(heading[2]);
         if (sequence_index == 0)
             attack_state.remaining_hits = 3;
         return;
@@ -83,7 +82,7 @@ void AyaObject::finalize_action()
         float *const heading = spawn_params;
         rotation_x = 65.0f;
         set_velocity_polar(heading[0], heading[1]);
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         return;
     }
 
@@ -93,28 +92,28 @@ void AyaObject::finalize_action()
         attack_state.remaining_hits = 1;
         scale_y = 1.5f;
         rotation_z = spawn_params[SpawnParamHeading];
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         return;
 
     case AyaObjectReppuusen:
         attack_state.skill_index = 4;
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         return;
 
     case AyaObjectUnlistedSkill: {
         ::Aya *const owner = owner_character;
         attack_state.skill_index = 8;
         attack_state.remaining_hits = 1;
-        anchor_x_0 = static_cast<float>(175 * facing) + owner->position_x;
+        anchor_x_0 = (175 * facing) + owner->position_x;
         anchor_y_1 = owner->position_y + 130.0f;
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         int const sequence = sequence_index;
         switch (sequence) {
         case 0:
             rotation_z =
-                -spawn_params[SpawnParamHeading] - static_cast<float>(90 * facing);
+                -spawn_params[SpawnParamHeading] - (90 * facing);
             return;
         case 2:
             rotation_z = unsigned_random_as_float(360);
@@ -136,7 +135,7 @@ void AyaObject::finalize_action()
         {
             float *const heading = spawn_params;
             attack_state.skill_index = 9;
-            select_sequence(static_cast<int>(heading[2]));
+            select_sequence(heading[2]);
         }
         int const sequence = sequence_index;
         switch (sequence) {
@@ -148,7 +147,7 @@ void AyaObject::finalize_action()
             spin_0 = unsigned_random_as_float(20) + 10.0f;
             rotation_y = unsigned_random_as_float(25) + 50.0f;
             rotation_x =
-                static_cast<float>(facing) * spawn_params[SpawnParamTilt0];
+                facing * spawn_params[SpawnParamTilt0];
             return;
         }
         case 0: {
@@ -160,7 +159,7 @@ void AyaObject::finalize_action()
                 AyaObjectTenguNameshi,
                 position_x,
                 position_y,
-                static_cast<unsigned char>(facing),
+                facing,
                 1,
                 payload,
                 3);
@@ -174,7 +173,7 @@ void AyaObject::finalize_action()
         growth_0 = 0.5f;
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 2 || sequence_index == 3) {
             float const scale = unsigned_mt_mod_as_float(50) * 0.01f;
             scale_x = scale;
@@ -198,10 +197,10 @@ void AyaObject::finalize_action()
             attack_state.skill_index = 6;
             attack_state.remaining_hits = 1;
             rotation_z = heading[0];
-            select_sequence(static_cast<int>(heading[2]));
+            select_sequence(heading[2]);
         }
         if (sequence_index == 1) {
-            if (static_cast<unsigned int>(selector_random_roll(100)) <= 49u)
+            if (selector_random_roll(100) <= 49u)
                 rate_1 = 1.0f;
             else
                 rate_1 = -1.0f;
@@ -224,7 +223,7 @@ void AyaObject::finalize_action()
         {
             float *const heading = spawn_params;
             attack_state.skill_index = 10;
-            select_sequence(static_cast<int>(heading[2]));
+            select_sequence(heading[2]);
         }
         int const sequence = sequence_index;
         switch (sequence) {
@@ -236,7 +235,7 @@ void AyaObject::finalize_action()
             spin_0 = unsigned_random_as_float(20) + 10.0f;
             rotation_y = unsigned_random_as_float(25) + 50.0f;
             rotation_x =
-                static_cast<float>(facing) * spawn_params[SpawnParamTilt0];
+                facing * spawn_params[SpawnParamTilt0];
             return;
         }
         case 0: {
@@ -248,7 +247,7 @@ void AyaObject::finalize_action()
                 AyaObjectTenguDrum,
                 position_x,
                 position_y,
-                static_cast<unsigned char>(facing),
+                facing,
                 1,
                 payload,
                 3);
@@ -261,7 +260,7 @@ void AyaObject::finalize_action()
     case AyaObjectAnyaNoTsubute:
         attack_state.skill_index = 3;
         attack_state.remaining_hits = 1;
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         return;
 
     case AyaObjectKamaitachiVeiling: {
@@ -293,7 +292,7 @@ void AyaObject::finalize_action()
         scale_x = scale;
         scale_y = scale;
         rotation_z = unsigned_random_as_float(360);
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             scale = unsigned_random_as_float(100) * 0.01f + 1.0f;
             scale_x = scale;
@@ -310,7 +309,7 @@ void AyaObject::finalize_action()
 
     case AyaObjectTenguMacroburst: {
         rate_0 = 0.5f;
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             ignores_time_stop = 1;
         if (sequence_index == 2 || sequence_index == 3) {
@@ -335,7 +334,7 @@ void AyaObject::finalize_action()
     case AyaObjectUnlistedSpell204:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         return;
 
     case AyaObjectTenguDouKaifuu:
@@ -346,12 +345,12 @@ void AyaObject::finalize_action()
         return;
 
     case AyaObjectGensouFuubi: {
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1 || sequence_index == 2 || sequence_index == 3) {
             if (sequence_index == 1) {
                 Character *const target = attack_state.opponent;
                 float const dx = (target->position_x - position_x) *
-                    static_cast<float>(facing);
+                    facing;
                 spawn_params[SpawnParamHeading] = -atan2_degrees(
                     (target->position_y + 100.0f) - position_y, dx);
                 if (spawn_params[SpawnParamHeading] > 10.0f)
@@ -382,7 +381,7 @@ void AyaObject::finalize_action()
         rate_0 = 0.3f;
         scale_x = 0.25f;
         scale_y = 0.25f;
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             float *const heading = spawn_params;
             rotation_x = heading[0];
@@ -396,19 +395,19 @@ void AyaObject::finalize_action()
         scale_x = 3.0f;
         scale_y = 2.0f;
         rotation_z = heading[0];
-        select_sequence(static_cast<int>(heading[1]));
+        select_sequence(heading[1]);
         return;
     }
 
     case AyaStoryObjectSarutahikoGuidance: {
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             float payload[3] = {0.0f, 0.0f, 1.0f};
             reinterpret_cast< ::AyaObject *>(this)->spawn_parented_related_object(
                 AyaStoryObjectSarutahikoGuidance,
                 position_x,
                 position_y + 100.0f,
-                static_cast<unsigned char>(facing),
+                facing,
                 1,
                 payload,
                 3);
@@ -432,7 +431,7 @@ void AyaObject::finalize_action()
     }
 
     case AyaStoryObjectHyouyouSen: {
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             rotation_z = spawn_params[SpawnParamHeading];
             heading_0 = spawn_params[SpawnParamHeading];
@@ -458,7 +457,7 @@ void AyaObject::finalize_action()
         return;
 
     case AyaStoryObjectGensouFuubi: {
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         short const sequence = sequence_index;
         if (sequence == 1 || sequence == 2 || sequence == 3) {
             attack_state.remaining_hits = 1;
@@ -492,7 +491,7 @@ void AyaObject::finalize_action()
         return;
 
     case AyaStoryObjectDownburst:
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             velocity_x = 30.0f;
             velocity_y = 15.0f;

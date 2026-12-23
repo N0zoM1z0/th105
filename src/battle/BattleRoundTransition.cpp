@@ -45,7 +45,7 @@ void CBattleManagerStory::enter_battle_phase(int phase)
         round_transition_code = StoryRoundTransitionFullRate;
         if (fighters[1]->defeat_state != FighterDefeatNone) {
             round_transition_code = g_battle_phase_block->consume_transition_code();
-            switch (static_cast<signed char>(round_transition_code)) {
+            switch (round_transition_code) {
             case StoryRoundTransitionFullRate:
                 info_manager->publish_transition_effect(InfoEffectObject::KnockoutBurst);
                 break;

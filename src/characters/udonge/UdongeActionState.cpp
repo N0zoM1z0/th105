@@ -40,14 +40,14 @@ __forceinline void Udonge::idle_motion()
             zero_velocity_acceleration();
         } else {
             if (velocity_x > 0.0f) {
-                velocity_x = static_cast<float>(velocity_x - 0.5);
+                velocity_x = velocity_x - 0.5;
                 if (velocity_x < 0.0f) {
                     zero_velocity_acceleration();
                     carry_dash_momentum = 0;
                 }
             }
             if (velocity_x < 0.0f) {
-                velocity_x = static_cast<float>(velocity_x + 0.5);
+                velocity_x = velocity_x + 0.5;
                 if (velocity_x > 0.0f) {
                     zero_velocity_acceleration();
                     carry_dash_momentum = 0;
@@ -66,8 +66,8 @@ __forceinline void Udonge::dash_dust(bool reverse)
 {
         emit_effect(
             CommonEffectDashLineAlternate,
-            static_cast<float>(position_x + 50.0 - static_cast<float>(mt19937_next_u32() % 100u)),
-            static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y),
+            position_x + 50.0 - static_cast<float>(mt19937_next_u32() % 100u),
+            (mt19937_next_u32() % 200u) + position_y,
             reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
             1);
     }
@@ -77,13 +77,13 @@ __forceinline void Udonge::dash_effects(bool reverse, double height, bool ahead)
         emit_effect(
             CommonEffectDashRing,
             ahead ? static_cast<float>(80 * facing + position_x) : position_x,
-            static_cast<float>(position_y + height),
+            position_y + height,
             reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
             1);
         emit_effect(
             CommonEffectDashBurst,
             position_x,
-            static_cast<float>(position_y + height),
+            position_y + height,
             reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
             1);
         dispatch_indexed_event_member(SystemSoundDash);
@@ -91,7 +91,7 @@ __forceinline void Udonge::dash_effects(bool reverse, double height, bool ahead)
 
 __forceinline void Udonge::aim_to_peer()
 {
-        float dx = static_cast<float>((attack_state.opponent->position_x - position_x) * static_cast<signed char>(facing));
+        float dx = (attack_state.opponent->position_x - position_x) * facing;
         angle_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx);
     }
 
@@ -99,36 +99,34 @@ __forceinline void Udonge::fan_shot_b(int xoff, double height, bool aimed)
 {
         float packet[3];
         if (aimed)
-            angle_2 = static_cast<float>(
-                (static_cast<float>(static_cast<unsigned>(selector_random_roll(9))) - 4.0) +
-                angle_2);
-        else angle_2 = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(9))) - 4.0);
+            angle_2 = (static_cast<float>(static_cast<unsigned>(selector_random_roll(9))) - 4.0) +
+                angle_2;
+        else angle_2 = static_cast<float>(static_cast<unsigned>(selector_random_roll(9))) - 4.0;
         packet[0] = angle_2; packet[1] = 25.0f; packet[2] = 0.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
         packet[2] = 1.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
-        packet[0] = static_cast<float>(angle_2 + 5.0); packet[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
-        packet[0] = static_cast<float>(angle_2 - 5.0); packet[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
-        packet[0] = static_cast<float>(angle_2 + 10.0); packet[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
-        packet[0] = static_cast<float>(angle_2 - 10.0); packet[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
+        packet[0] = angle_2 + 5.0; packet[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
+        packet[0] = angle_2 - 5.0; packet[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
+        packet[0] = angle_2 + 10.0; packet[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
+        packet[0] = angle_2 - 10.0; packet[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
         charge_card_gauge(10);
     }
 
 __forceinline void Udonge::aim_short(short lo, short hi)
 {
-        float dx = static_cast<float>((attack_state.opponent->position_x - position_x) * static_cast<signed char>(facing));
-        tilt_2 = static_cast<short>(-static_cast<short>(
-            static_cast<int>(atan2_degrees(attack_state.opponent->position_y - position_y, dx))));
+        float dx = (attack_state.opponent->position_x - position_x) * facing;
+        tilt_2 = -(static_cast<int>(atan2_degrees(attack_state.opponent->position_y - position_y, dx)));
         if (tilt_2 < lo) tilt_2 = lo;
         if (tilt_2 > hi) tilt_2 = hi;
     }
 
 __forceinline void Udonge::fan_shot_c(int xoff, double height, bool charged, bool air)
 {
-        float packet[3]; packet[0] = static_cast<float>(tilt_2); packet[1] = 5.0f; packet[2] = charged ? 7.0f : 0.0f;
+        float packet[3]; packet[0] = tilt_2; packet[1] = 5.0f; packet[2] = charged ? 7.0f : 0.0f;
         spawn_offset(UdongeObjectShotC, xoff, height, packet, 3); packet[2] = 4.0f; spawn_offset(UdongeObjectShotC, xoff, height, packet, 3);
-        packet[0] = static_cast<float>(tilt_2 + (charged ? 45.0 : 15.0));
+        packet[0] = tilt_2 + (charged ? 45.0 : 15.0);
         packet[2] = charged ? 9.0f : 8.0f;
         spawn_offset(UdongeObjectShotC, xoff, height, packet, 3);
-        packet[0] = static_cast<float>(tilt_2 - (charged ? 45.0 : 15.0));
+        packet[0] = tilt_2 - (charged ? 45.0 : 15.0);
         packet[2] = charged ? 9.0f : 8.0f;
         spawn_offset(UdongeObjectShotC, xoff, height, packet, 3);
         if (air) { dispatch_character_wave_handle(3); velocity_x = -6.0f; velocity_y = 5.0f; acceleration_y = 0.6f; charge_card_gauge(50); }
@@ -139,7 +137,7 @@ __forceinline void Udonge::expand_cone()
 {
         if (growth_0 > 0.0f) {
             cone_half_angle += growth_0;
-            growth_0 = static_cast<float>(growth_0 - static_cast<double>(0.2f));
+            growth_0 = growth_0 - 0.2f;
             if (growth_0 < 0.25f) growth_0 = 0.25f;
         }
     }
@@ -147,7 +145,7 @@ __forceinline void Udonge::expand_cone()
 __forceinline void Udonge::spawn_at_peer(int object, float *packet)
 {
     spawn_owned_object_via_manager(object, attack_state.opponent->position_x,
-                                   static_cast<float>(attack_state.opponent->position_y + 100.0),
+                                   attack_state.opponent->position_y + 100.0,
                                    facing, 1, packet, 3);
     }
 
@@ -181,7 +179,7 @@ __forceinline void Udonge::beam_pair_disorder_eye(float *packet)
         spawn_owned_object_via_manager(UdongeObjectDisorderEye, position_x, position_y, facing, 1, packet, 3);
         spawn_owned_object_via_manager(
             UdongeObjectDisorderEye, position_x, position_y,
-            static_cast<unsigned char>(-static_cast<signed char>(facing)), 1,
+            -facing, 1,
             packet, 3);
     }
 
@@ -201,7 +199,7 @@ __forceinline void Udonge::begin_beams_disorder_eye(bool diagonal)
                 packet[0] = 90.0f;
                 spawn_owned_object_via_manager(
                     UdongeObjectDisorderEye, position_x, position_y,
-                    static_cast<unsigned char>(-static_cast<signed char>(facing)), 1,
+                    -facing, 1,
                     packet, 3);
             }
         } else {
@@ -219,9 +217,9 @@ __forceinline void Udonge::spell_flash(int xoff, double height, int window)
         pending_time_stop = 40; dispatch_indexed_event_member(SystemSoundSpellDeclare);
         emit_effect(
             CommonEffectSpellCall,
-            xoff < 0 ? static_cast<float>(position_x - (-xoff * static_cast<signed char>(facing)))
-                : xoff ? static_cast<float>(xoff * static_cast<signed char>(facing) + position_x) : position_x,
-            static_cast<float>(position_y + height),
+            xoff < 0 ? static_cast<float>(position_x - (-xoff * facing))
+                : xoff ? static_cast<float>(xoff * facing + position_x) : position_x,
+            position_y + height,
             facing,
             1);
         dispatch_indexed_sequence_window(0, window, 60); advance_secondary_event_effect_cycle();
@@ -231,8 +229,8 @@ __forceinline void Udonge::orbit_story_obsessioner(float *packet)
 {
         spawn_owned_object_via_manager(
             UdongeStoryObjectObsessioner,
-            static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) * 100.0 * static_cast<signed char>(facing) + position_x),
-            static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0]) * 100.0 + position_y + 85.0),
+            lookup_orientation_cosine_quantized_abs(-packet[0]) * 100.0 * facing + position_x,
+            lookup_orientation_sine_quantized_abs(-packet[0]) * 100.0 + position_y + 85.0,
             facing,
             1,
             packet,
@@ -243,8 +241,8 @@ __forceinline void Udonge::orbit_mind_starmine(float *packet)
 {
         spawn_owned_object_via_manager(
             UdongeObjectMindStarmine,
-            static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) * 100.0 * static_cast<signed char>(facing) + position_x),
-            static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0]) * 100.0 + (position_y + 130.0)),
+            lookup_orientation_cosine_quantized_abs(-packet[0]) * 100.0 * facing + position_x,
+            lookup_orientation_sine_quantized_abs(-packet[0]) * 100.0 + (position_y + 130.0),
             facing,
             1,
             packet,
@@ -259,12 +257,12 @@ void Udonge::update_action() {
         ++bullet_invulnerable_time;
         if (!time_stop) --bullet_shroud_ticks;
         if (opacity_scale >= 0.5f) {
-            opacity_scale = static_cast<float>(opacity_scale - static_cast<double>(0.05f));
+            opacity_scale = opacity_scale - 0.05f;
             if (opacity_scale <= 0.5f) opacity_scale = 0.5f;
         }
     } else {
         if (opacity_scale < 1.0f) {
-            opacity_scale = static_cast<float>(opacity_scale + static_cast<double>(0.05f));
+            opacity_scale = opacity_scale + 0.05f;
             if (opacity_scale > 1.0f) opacity_scale = 1.0f;
         }
     }
@@ -288,12 +286,10 @@ void Udonge::update_action() {
     }
     if (self_buff_level != 0.0f) {
         if (self_buff_level > 4.0f) self_buff_level = 4.0f;
-        attack_multiplier = static_cast<float>(
-            (self_buff_level * static_cast<double>(0.05f) + static_cast<double>(1.05f)) *
-            attack_multiplier);
-        damage_taken_multiplier = static_cast<float>(
-            (static_cast<double>(0.975f) - self_buff_level * static_cast<double>(0.025f)) *
-            damage_taken_multiplier);
+        attack_multiplier = (self_buff_level * 0.05f + 1.05f) *
+            attack_multiplier;
+        damage_taken_multiplier = (0.975f - self_buff_level * 0.025f) *
+            damage_taken_multiplier;
         if (self_buff_ticks % 30 == 0) {
             float packet[3] = {0.0f, 0.0f, 4.0f};
             spawn_offset(UdongeObjectKokushiMusouPill, 0, 100.0, packet, 3);
@@ -301,15 +297,15 @@ void Udonge::update_action() {
         if (self_buff_level > 1.0f && self_buff_ticks % 45 == 0) {
             float packet[3] = {0.0f, 0.0f, 5.0f};
             spawn_owned_object_via_manager(UdongeObjectKokushiMusouPill,
-                  static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(200))) + position_x - 100.0),
-                  static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(100))) + position_y - 50.0),
+                  (static_cast<unsigned>(selector_random_roll(200))) + position_x - 100.0,
+                  (static_cast<unsigned>(selector_random_roll(100))) + position_y - 50.0,
                   facing, 1, packet, 3);
         }
         if (self_buff_level > 2.0f && self_buff_ticks % 40 == 0) {
             float packet[3] = {0.0f, 0.0f, 5.0f};
             spawn_owned_object_via_manager(UdongeObjectKokushiMusouPill,
-                  static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(200))) + position_x - 100.0),
-                  static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(100))) + position_y - 50.0),
+                  (static_cast<unsigned>(selector_random_roll(200))) + position_x - 100.0,
+                  (static_cast<unsigned>(selector_random_roll(100))) + position_y - 50.0,
                   facing, 1, packet, 3);
         }
         ++self_buff_ticks;
@@ -319,8 +315,8 @@ void Udonge::update_action() {
     if (attack_state.health > 0) {
         float current_opacity_scale = opacity_scale;
         float alpha = current_opacity_scale * opacity;
-        color_alpha = static_cast<unsigned char>(alpha);
-        if (opacity <= 235) opacity = static_cast<short>(opacity + 20);
+        color_alpha = alpha;
+        if (opacity <= 235) opacity = opacity + 20;
         else opacity = 255;
     }
     if (attack_state.hit_stop || attack_state.opponent->time_stop) return;
@@ -497,7 +493,7 @@ void Udonge::update_action() {
     case FighterGroundDashBack:
         if ((!sequence_index && frame_index <= 1) || sequence_index == 3) resolve_stage_surface_landing_transition();
         if (sequence_index == 2) {
-            velocity_x = static_cast<float>(velocity_x + 2.0);
+            velocity_x = velocity_x + 2.0;
             if (velocity_x > 0.0f) velocity_x = 0.0f;
         }
         if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) && sequence_time % 5 == 0) dash_dust(true);
@@ -542,7 +538,7 @@ void Udonge::update_action() {
         return;
     case FighterGroundDashForwardBrake:
         resolve_stage_surface_landing_transition();
-        velocity_x = static_cast<float>(velocity_x - 0.5);
+        velocity_x = velocity_x - 0.5;
         if (velocity_x < 0.0f) { velocity_x = 0.0f; carry_dash_momentum = 0; }
         if (advance_frame_and_dispatch()) { set_action(FighterStand); carry_dash_momentum = 0; }
         return;
@@ -633,26 +629,26 @@ void Udonge::update_action() {
         if (sequence_index == 5 || sequence_index == 6) velocity_y -= acceleration_y;
         if (sequence_index > 0 && sequence_index < 5) {
             ++count_3;
-            turn_2 = static_cast<short>(heading_1 - static_cast<short>(static_cast<int>(angle_1)));
-            if (turn_2 > 180) turn_2 = static_cast<short>(turn_2 - 360);
-            if (turn_2 < -180) turn_2 = static_cast<short>(turn_2 + 360);
+            turn_2 = heading_1 - (static_cast<int>(angle_1));
+            if (turn_2 > 180) turn_2 = turn_2 - 360;
+            if (turn_2 < -180) turn_2 = turn_2 + 360;
             if (turn_2 > 0) {
-                if (weather == WEATHER_SUNNY) angle_1 = static_cast<float>(angle_1 + 1.5);
-                else angle_1 = static_cast<float>(angle_1 + 0.5);
+                if (weather == WEATHER_SUNNY) angle_1 = angle_1 + 1.5;
+                else angle_1 = angle_1 + 0.5;
             }
             if (turn_2 < 0) {
-                if (weather == WEATHER_SUNNY) angle_1 = static_cast<float>(angle_1 - 1.5);
-                else angle_1 = static_cast<float>(angle_1 - 0.5);
+                if (weather == WEATHER_SUNNY) angle_1 = angle_1 - 1.5;
+                else angle_1 = angle_1 - 0.5;
             }
-            velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1) * speed_0);
-            velocity_y = static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1) * speed_0);
+            velocity_x = lookup_orientation_cosine_quantized_abs(angle_1) * speed_0;
+            velocity_y = lookup_orientation_sine_quantized_abs(angle_1) * speed_0;
             if (position_y > 680.0f && velocity_y > 0.0f) velocity_y = 0.0f;
-            speed_0 = static_cast<float>(speed_0 + static_cast<double>(0.3f));
+            speed_0 = speed_0 + 0.3f;
             if (speed_0 > 12.0f) speed_0 = 12.0f;
             if (weather == WEATHER_SUNNY) consume_spirit(5, 1);
             else consume_spirit(10, 1);
             rotation_z = -angle_1;
-            if (velocity_x < 0.0f) rotation_z = static_cast<float>(180.0 - angle_1);
+            if (velocity_x < 0.0f) rotation_z = 180.0 - angle_1;
             if (velocity_x < 0.0f && sequence_index == 1) select_sequence(3);
             if (velocity_x >= 0.0f && sequence_index == 3) select_sequence(1);
             if (velocity_x < 0.0f && sequence_index == 2) select_sequence(4);
@@ -660,11 +656,11 @@ void Udonge::update_action() {
             if (sequence_time % 5 == 1) {
                 emit_effect(
                     CommonEffectDashRing,
-                    static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1) *
-                                           100.0 * static_cast<signed char>(facing) +
-                                       position_x),
-                    static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1) * 100.0 +
-                                       position_y + 100.0),
+                    lookup_orientation_cosine_quantized_abs(angle_1) *
+                                           100.0 * facing +
+                                       position_x,
+                    lookup_orientation_sine_quantized_abs(angle_1) * 100.0 +
+                                       position_y + 100.0,
                     facing, 1);
             }
             if ((!input_d && count_3 > 10) || spirit <= 0) {
@@ -675,7 +671,7 @@ void Udonge::update_action() {
                         else select_sequence(5);
                     } else {
                         if (position_x < attack_state.opponent->position_x) {
-                            facing = static_cast<signed char>(-facing);
+                            facing = -facing;
                             velocity_x = -velocity_x;
                             select_sequence(6);
                         } else
@@ -693,7 +689,7 @@ void Udonge::update_action() {
                         select_sequence(6); return;
                     }
                     if (position_x < attack_state.opponent->position_x) {
-                        facing = static_cast<signed char>(-facing);
+                        facing = -facing;
                         velocity_x = -velocity_x;
                         select_sequence(5);
                         return;
@@ -712,8 +708,8 @@ void Udonge::update_action() {
     }
     case FighterFlightLanding:
         resolve_stage_surface_landing_transition();
-        if (velocity_x > 0.0f) { velocity_x = static_cast<float>(velocity_x - 0.75); if (velocity_x < 0.0f) velocity_x = 0.0f; }
-        if (velocity_x < 0.0f) { velocity_x = static_cast<float>(velocity_x + 0.75); if (velocity_x > 0.0f) velocity_x = 0.0f; }
+        if (velocity_x > 0.0f) { velocity_x = velocity_x - 0.75; if (velocity_x < 0.0f) velocity_x = 0.0f; }
+        if (velocity_x < 0.0f) { velocity_x = velocity_x + 0.75; if (velocity_x > 0.0f) velocity_x = 0.0f; }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         return;
     case FighterBorderEscapeJump:
@@ -792,7 +788,7 @@ void Udonge::update_action() {
     case FighterGroundBorderEscapeBack:
         if ((!sequence_index && frame_index <= 1) || sequence_index == 3) resolve_stage_surface_landing_transition();
         if (sequence_index == 2) {
-            velocity_x = static_cast<float>(velocity_x + 2.0);
+            velocity_x = velocity_x + 2.0;
             if (velocity_x > 0.0f) velocity_x = 0.0f;
         }
         if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) && sequence_time % 5 == 0) dash_dust(true);
@@ -838,7 +834,7 @@ void Udonge::update_action() {
     case FighterAttackA:
         resolve_stage_surface_landing_transition(); if (try_directional_high_jump(0)) return;
         if (carry_dash_momentum) {
-            velocity_x = static_cast<float>(velocity_x - 0.5);
+            velocity_x = velocity_x - 0.5;
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
                 carry_dash_momentum = 0;
@@ -850,7 +846,7 @@ void Udonge::update_action() {
     case FighterAttackFarA:
         resolve_stage_surface_landing_transition(); if (try_directional_high_jump(0)) return;
         if (carry_dash_momentum || frame_index >= 4) {
-            velocity_x = static_cast<float>(velocity_x - 0.5);
+            velocity_x = velocity_x - 0.5;
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
                 carry_dash_momentum = 0;
@@ -867,7 +863,7 @@ void Udonge::update_action() {
         if (entry(1)) velocity_x = 17.5f;
         if (!sequence_index) {
             if (velocity_x > 0.0f)
-                velocity_x = static_cast<float>(velocity_x - 0.75);
+                velocity_x = velocity_x - 0.75;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -875,8 +871,8 @@ void Udonge::update_action() {
         if (entry(1)) {
             if (button_held == 1) {
                 select_sequence(3);
-                emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 86 * facing),
-                            static_cast<float>(position_y + 108.0), facing, 1);
+                emit_effect(CommonEffectShockwave, position_x - 86 * facing,
+                            position_y + 108.0, facing, 1);
                 attack_state.remaining_hits = 1;
                 return;
             }
@@ -890,19 +886,19 @@ void Udonge::update_action() {
         if (entry(3)) set_action(FighterStand);
         if (entry(4)) { velocity_x = 17.5f; dispatch_indexed_event_member(SystemSoundSwingHeavy); }
         if (sequence_index == 1) {
-            velocity_x = static_cast<float>(velocity_x - static_cast<double>(0.05f));
-            if (opacity <= 250) opacity = static_cast<short>(opacity + 5); else opacity = 255;
+            velocity_x = velocity_x - 0.05f;
+            if (opacity <= 250) opacity = opacity + 5; else opacity = 255;
             if (sequence_time >= 18 || attack_state.collision_result) { opacity = 255; next_sequence_block(); return; }
         }
-        if (sequence_index == 2) { velocity_x = static_cast<float>(velocity_x - 1.0); if (velocity_x < 0.0f) velocity_x = 0.0f; }
+        if (sequence_index == 2) { velocity_x = velocity_x - 1.0; if (velocity_x < 0.0f) velocity_x = 0.0f; }
         if (sequence_index == 4) {
-            velocity_x = static_cast<float>(velocity_x - static_cast<double>(0.1f));
+            velocity_x = velocity_x - 0.1f;
             if (sequence_time >= 24 || attack_state.collision_result) {
                 next_sequence_block();
                 return;
             }
         }
-        if (sequence_index == 5) { velocity_x = static_cast<float>(velocity_x - 1.0); if (velocity_x < 0.0f) velocity_x = 0.0f; }
+        if (sequence_index == 5) { velocity_x = velocity_x - 1.0; if (velocity_x < 0.0f) velocity_x = 0.0f; }
         return;
     case FighterAttack2A:
         resolve_stage_surface_landing_transition(); if (try_directional_high_jump(0)) return;
@@ -913,7 +909,7 @@ void Udonge::update_action() {
             attack_state.collision_result = 0;
         }
         if (carry_dash_momentum > 0) {
-            velocity_x = static_cast<float>(velocity_x - static_cast<double>(0.6f));
+            velocity_x = velocity_x - 0.6f;
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
                 carry_dash_momentum = 0;
@@ -934,7 +930,7 @@ void Udonge::update_action() {
         if (entry(3)) { velocity_x = velocity_0; attack_state.remaining_hits = 1; }
         if (!input_a) button_held = 0;
         if ((!sequence_index || sequence_index == 2 || sequence_index == 4) && velocity_x > 0.0f) {
-            velocity_x = static_cast<float>(velocity_x - 1.0); if (velocity_x < 0.0f) velocity_x = 0.0f;
+            velocity_x = velocity_x - 1.0; if (velocity_x < 0.0f) velocity_x = 0.0f;
         }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (entry(3)) { set_action(FighterStand); return; }
@@ -952,15 +948,15 @@ void Udonge::update_action() {
             velocity_0 = velocity_x;
             velocity_x = -280.0f;
             select_sequence(3);
-            emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 15 * facing),
-                        static_cast<float>(position_y + 60.0), facing, 1);
+            emit_effect(CommonEffectShockwave, position_x - 15 * facing,
+                        position_y + 60.0, facing, 1);
             return;
         }
         if (sequence_index == 3 && sequence_time > 32) { next_sequence_block(); return; }
         return;
     case FighterDashAttackA:
         resolve_stage_surface_landing_transition(); if (try_directional_high_jump(1)) return;
-        if (frame_index > 5) { velocity_x = static_cast<float>(velocity_x - 0.5); if (velocity_x < 0.0f) velocity_x = 0.0f; }
+        if (frame_index > 5) { velocity_x = velocity_x - 0.5; if (velocity_x < 0.0f) velocity_x = 0.0f; }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (!frame_timer && frame_index == 3) { float packet[3] = {0.0f, 0.0f, 5.0f}; spawn_offset(UdongeObjectMeleeB, 0, 0.0, packet, 3); }
         if (!frame_timer && frame_index == 5) dispatch_character_wave_handle(1);
@@ -1029,7 +1025,7 @@ void Udonge::update_action() {
             return;
         }
         if (advance_frame_and_dispatch()) set_action(FighterFall);
-        if (entry(2)) velocity_y = static_cast<float>(velocity_y * 0.25);
+        if (entry(2)) velocity_y = velocity_y * 0.25;
         if (!sequence_index && !frame_timer && frame_index == 5) {
             dispatch_character_wave_handle(1); velocity_x = 4.0f; velocity_y = 15.0f; acceleration_y = 0.5f;
             float packet[3] = {0.0f, 0.0f, 7.0f}; spawn_offset(UdongeObjectMeleeB, 0, 0.0, packet, 3);
@@ -1061,7 +1057,7 @@ void Udonge::update_action() {
                     count_0 = 0;
                 }
             }
-            if (sequence_time > 30) { next_sequence_block(); velocity_y = 6.0f; velocity_x = static_cast<float>(velocity_x * 0.5); }
+            if (sequence_time > 30) { next_sequence_block(); velocity_y = 6.0f; velocity_x = velocity_x * 0.5; }
         }
         if (sequence_index == 2) {
             velocity_y -= acceleration_y;
@@ -1089,7 +1085,7 @@ void Udonge::update_action() {
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
         }
-        if (frame_index > 4) { velocity_x = static_cast<float>(velocity_x - 0.75); if (velocity_x < 0.0f) velocity_x = 0.0f; }
+        if (frame_index > 4) { velocity_x = velocity_x - 0.75; if (velocity_x < 0.0f) velocity_x = 0.0f; }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (!frame_timer && frame_index == 3) { float packet[3] = {0.0f, 0.0f, 1.0f}; spawn_offset(UdongeObjectMeleeB, 0, 0.0, packet, 3); }
         if (!frame_timer && frame_index == 4) { dispatch_character_wave_handle(0); velocity_x = 10.0f; carry_dash_momentum = 0; }
@@ -1103,7 +1099,7 @@ void Udonge::update_action() {
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
         }
-        if (frame_index >= 5) { velocity_x = static_cast<float>(velocity_x - 0.5); if (velocity_x < 0.0f) velocity_x = 0.0f; }
+        if (frame_index >= 5) { velocity_x = velocity_x - 0.5; if (velocity_x < 0.0f) velocity_x = 0.0f; }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (!frame_timer && frame_index == 3) {
             velocity_x = 15.0f;
@@ -1124,8 +1120,8 @@ void Udonge::update_action() {
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3 && button_held) {
                 next_sequence_block();
-                emit_effect(CommonEffectShockwave, static_cast<float>(80 * facing + position_x),
-                            static_cast<float>(position_y + 108.0), facing, 1);
+                emit_effect(CommonEffectShockwave, 80 * facing + position_x,
+                            position_y + 108.0, facing, 1);
                 return;
             }
             if (!frame_timer && (frame_index == 3 || frame_index == 6 || frame_index == 9)) {
@@ -1154,8 +1150,8 @@ void Udonge::update_action() {
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3 && button_held) {
                 next_sequence_block();
-                emit_effect(CommonEffectShockwave, static_cast<float>(72 * facing + position_x),
-                            static_cast<float>(position_y + 136.0), facing, 1);
+                emit_effect(CommonEffectShockwave, 72 * facing + position_x,
+                            position_y + 136.0, facing, 1);
                 return;
             }
             if (!frame_timer && (frame_index == 3 || frame_index == 6 || frame_index == 9)) {
@@ -1182,8 +1178,8 @@ void Udonge::update_action() {
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3 && button_held) {
                 next_sequence_block();
-                emit_effect(CommonEffectShockwave, static_cast<float>(70 * facing + position_x),
-                            static_cast<float>(position_y + 64.0), facing, 1);
+                emit_effect(CommonEffectShockwave, 70 * facing + position_x,
+                            position_y + 64.0, facing, 1);
                 return;
             }
             if (!frame_timer && (frame_index == 3 || frame_index == 6 || frame_index == 9)) {
@@ -1216,8 +1212,8 @@ void Udonge::update_action() {
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3 && button_held) {
                 next_sequence_block();
-                emit_effect(CommonEffectShockwave, static_cast<float>(66 * facing + position_x),
-                            static_cast<float>(position_y + 129.0), facing, 1);
+                emit_effect(CommonEffectShockwave, 66 * facing + position_x,
+                            position_y + 129.0, facing, 1);
                 return;
             }
             if (!frame_timer && (frame_index == 3 || frame_index == 6 || frame_index == 9)) {
@@ -1262,8 +1258,8 @@ void Udonge::update_action() {
         if (!sequence_index) {
             if (!frame_timer && frame_index == 4 && button_held) {
                 next_sequence_block();
-                emit_effect(CommonEffectShockwave, static_cast<float>(56 * facing + position_x),
-                            static_cast<float>(position_y + 100.0), facing, 1);
+                emit_effect(CommonEffectShockwave, 56 * facing + position_x,
+                            position_y + 100.0, facing, 1);
                 return;
             }
             if (!frame_timer && (frame_index == 4 || frame_index == 7 || frame_index == 10)) {
@@ -1302,7 +1298,7 @@ void Udonge::update_action() {
         }
         if (!input_a) button_held = 0;
         if (sequence_index == 2 && velocity_x > 0.0f) {
-            velocity_x = static_cast<float>(velocity_x - 1.0);
+            velocity_x = velocity_x - 1.0;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1353,8 +1349,8 @@ void Udonge::update_action() {
         if (advance_frame_and_dispatch() || entry(1)) { set_action(FighterStand); return; }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3 && button_held == 1) {
-                emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 46 * facing),
-                            static_cast<float>(position_y + 128.0), facing, 1);
+                emit_effect(CommonEffectShockwave, position_x - 46 * facing,
+                            position_y + 128.0, facing, 1);
                 next_sequence_block();
                 return;
             }
@@ -1379,8 +1375,8 @@ void Udonge::update_action() {
         if (advance_frame_and_dispatch() || entry(1)) { set_action(FighterStand); return; }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3 && button_held == 1) {
-                emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 46 * facing),
-                            static_cast<float>(position_y + 128.0), facing, 1);
+                emit_effect(CommonEffectShockwave, position_x - 46 * facing,
+                            position_y + 128.0, facing, 1);
                 next_sequence_block();
                 return;
             }
@@ -1418,8 +1414,8 @@ void Udonge::update_action() {
         if (entry(2)) { set_action(FighterFall); return; }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3 && button_held == 1) {
-                emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 47 * facing),
-                            static_cast<float>(position_y + 142.0), facing, 1);
+                emit_effect(CommonEffectShockwave, position_x - 47 * facing,
+                            position_y + 142.0, facing, 1);
                 next_sequence_block();
                 return;
             }
@@ -1447,8 +1443,8 @@ void Udonge::update_action() {
         if (entry(2)) { set_action(FighterFall); return; }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3 && button_held == 1) {
-                emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 47 * facing),
-                            static_cast<float>(position_y + 142.0), facing, 1);
+                emit_effect(CommonEffectShockwave, position_x - 47 * facing,
+                            position_y + 142.0, facing, 1);
                 next_sequence_block();
                 return;
             }
@@ -1477,8 +1473,8 @@ void Udonge::update_action() {
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3 && button_held == 1) {
                 next_sequence_block();
-                emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 47 * facing),
-                            static_cast<float>(position_y + 142.0), facing, 1);
+                emit_effect(CommonEffectShockwave, position_x - 47 * facing,
+                            position_y + 142.0, facing, 1);
                 return;
             }
             if (!frame_timer && frame_index == 4) { consume_spirit(200, 60); aim_short(20, 50); fan_shot_c(64, 105.0, false, true); }
@@ -1501,13 +1497,13 @@ void Udonge::update_action() {
             if (attack_state.collision_result && sequence_index == 1) { zero_velocity_acceleration(); select_sequence(4); return; }
         }
         if (!sequence_index && !frame_index) {
-            velocity_x = static_cast<float>(velocity_x - 0.5);
+            velocity_x = velocity_x - 0.5;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
         if (sequence_index == 1 && sequence_time >= 24) { next_sequence_block(); return; }
         if (sequence_index == 4) {
-            velocity_x = static_cast<float>(velocity_x + static_cast<double>(0.2f));
+            velocity_x = velocity_x + 0.2f;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1697,7 +1693,7 @@ void Udonge::update_action() {
         }
         if (flag_0 == 1) { if (count_1 % 60 == 0) dispatch_character_wave_handle(13); ++count_1; }
         if (entry(2)) {
-            float packet[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),
+            float packet[3] = {static_cast<unsigned>(selector_random_roll(360)),
                           0.0f, 3.0f};
             spawn_at_peer(UdongeObjectEyesightCleaning, packet);
             dispatch_character_wave_handle(14);
@@ -1728,7 +1724,7 @@ void Udonge::update_action() {
         }
         if (flag_0 == 1) { if (count_1 % 60 == 0) dispatch_character_wave_handle(13); ++count_1; }
         if (entry(2)) {
-            float packet[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),
+            float packet[3] = {static_cast<unsigned>(selector_random_roll(360)),
                           0.0f, 3.0f};
             spawn_at_peer(UdongeObjectEyesightCleaning, packet);
             dispatch_character_wave_handle(14);
@@ -1766,7 +1762,7 @@ void Udonge::update_action() {
         }
         if (flag_0 == 1) { if (count_1 % 60 == 0) dispatch_character_wave_handle(13); ++count_1; }
         if (entry(2)) {
-            float packet[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),
+            float packet[3] = {static_cast<unsigned>(selector_random_roll(360)),
                           0.0f, 3.0f};
             spawn_at_peer(UdongeObjectEyesightCleaning, packet);
             dispatch_character_wave_handle(14);
@@ -1805,7 +1801,7 @@ void Udonge::update_action() {
         }
         if (flag_0 == 1) { if (count_1 % 60 == 0) dispatch_character_wave_handle(13); ++count_1; }
         if (entry(2)) {
-            float packet[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),
+            float packet[3] = {static_cast<unsigned>(selector_random_roll(360)),
                           0.0f, 3.0f};
             spawn_at_peer(UdongeObjectEyesightCleaning, packet);
             dispatch_character_wave_handle(14);
@@ -1839,8 +1835,8 @@ void Udonge::update_action() {
         if (!sequence_index && !frame_timer) {
             if (frame_index == 4 && button_held == 1) {
                 next_sequence_block();
-                emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 45 * facing),
-                            static_cast<float>(position_y + 132.0), facing, 1);
+                emit_effect(CommonEffectShockwave, position_x - 45 * facing,
+                            position_y + 132.0, facing, 1);
             }
             if (!frame_timer && frame_index == 6) {
                 float packet[3] = {0.0f, 10.0f, 0.0f};
@@ -1873,8 +1869,8 @@ void Udonge::update_action() {
         if (!sequence_index && !frame_timer) {
             if (frame_index == 3 && button_held == 1) {
                 next_sequence_block();
-                emit_effect(CommonEffectShockwave, static_cast<float>(32 * facing + position_x),
-                            static_cast<float>(position_y + 57.0), facing, 1);
+                emit_effect(CommonEffectShockwave, 32 * facing + position_x,
+                            position_y + 57.0, facing, 1);
             }
             if (!frame_timer && frame_index == 5) {
                 float packet[3] = {-30.0f, 10.0f, 0.0f};
@@ -1907,7 +1903,7 @@ void Udonge::update_action() {
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float packet[3] = {2.5f, static_cast<float>(skill_levels[UdongeLevelFieldUltraRed] * 45.0 + 120.0), 0.0f};
+            float packet[3] = {2.5f, skill_levels[UdongeLevelFieldUltraRed] * 45.0 + 120.0, 0.0f};
             spawn_offset(UdongeObjectFieldUltraRed, -8, 120.0, packet, 3);
         }
         if (sequence_index == 2 && sequence_time >= 12) next_sequence_block();
@@ -1927,10 +1923,10 @@ void Udonge::update_action() {
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float packet[3] = {1.5f, static_cast<float>(skill_levels[UdongeLevelFieldUltraRed] * 20.0 + 60.0), 0.0f};
+            float packet[3] = {1.5f, skill_levels[UdongeLevelFieldUltraRed] * 20.0 + 60.0, 0.0f};
             spawn_owned_object_via_manager(
                 UdongeObjectFieldUltraRed, attack_state.opponent->position_x,
-                static_cast<float>(attack_state.opponent->position_y + 120.0), facing, 1,
+                attack_state.opponent->position_y + 120.0, facing, 1,
                 packet, 3);
         }
         if (sequence_index == 2 && sequence_time >= 12) next_sequence_block();
@@ -1950,8 +1946,8 @@ void Udonge::update_action() {
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float packet[3] = {static_cast<float>(skill_levels[UdongeLevelFieldUltraViolet] * static_cast<double>(0.3f) +
-                                             static_cast<double>(2.2f)),
+            float packet[3] = {skill_levels[UdongeLevelFieldUltraViolet] * 0.3f +
+                                             2.2f,
                           180.0f, 0.0f};
             spawn_offset(UdongeObjectFieldUltraViolet, -8, 120.0, packet, 3);
         }
@@ -1972,10 +1968,10 @@ void Udonge::update_action() {
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float packet[3] = {static_cast<float>(skill_levels[UdongeLevelFieldUltraViolet] * 0.25 + 1.5), 90.0f, 0.0f};
+            float packet[3] = {skill_levels[UdongeLevelFieldUltraViolet] * 0.25 + 1.5, 90.0f, 0.0f};
             spawn_owned_object_via_manager(
                 UdongeObjectFieldUltraViolet, attack_state.opponent->position_x,
-                static_cast<float>(attack_state.opponent->position_y + 120.0), facing, 1,
+                attack_state.opponent->position_y + 120.0, facing, 1,
                 packet, 3);
         }
         if (sequence_index == 2 && sequence_time >= 12) next_sequence_block();
@@ -2061,14 +2057,14 @@ void Udonge::update_action() {
             }
             if (count_0 >= 1 && count_0 < 20) {
                 distance_0 += speed_1;
-                speed_1 = static_cast<float>(speed_1 - 8.0);
+                speed_1 = speed_1 - 8.0;
                 if (speed_1 < 1.0) {
                     speed_1 = 1.0f;
                     ++count_0;
                 }
             }
             if (count_0 >= 20) {
-                distance_0 = static_cast<float>(distance_0 - 40.0);
+                distance_0 = distance_0 - 40.0;
                 if (distance_0 < 0.0f) {
                     distance_0 = 0.0f;
                     next_sequence_block();
@@ -2092,14 +2088,14 @@ void Udonge::update_action() {
             }
             if (count_0 >= 1 && count_0 < 20) {
                 distance_0 += speed_1;
-                speed_1 = static_cast<float>(speed_1 - 8.0);
+                speed_1 = speed_1 - 8.0;
                 if (speed_1 < 1.0) {
                     speed_1 = 1.0f;
                     ++count_0;
                 }
             }
             if (count_0 >= 20) {
-                distance_0 = static_cast<float>(distance_0 - 40.0);
+                distance_0 = distance_0 - 40.0;
                 if (distance_0 < 0.0f) {
                     distance_0 = 0.0f;
                     next_sequence_block();
@@ -2131,14 +2127,14 @@ void Udonge::update_action() {
             }
             if (count_0 >= 1 && count_0 < 20) {
                 distance_0 += speed_1;
-                speed_1 = static_cast<float>(speed_1 - 8.0);
+                speed_1 = speed_1 - 8.0;
                 if (speed_1 < 1.0) {
                     speed_1 = 1.0f;
                     ++count_0;
                 }
             }
             if (count_0 >= 20) {
-                distance_0 = static_cast<float>(distance_0 - 40.0);
+                distance_0 = distance_0 - 40.0;
                 if (distance_0 < 0.0f) {
                     distance_0 = 0.0f;
                     next_sequence_block();
@@ -2172,14 +2168,14 @@ void Udonge::update_action() {
             }
             if (count_0 >= 1 && count_0 < 20) {
                 distance_0 += speed_1;
-                speed_1 = static_cast<float>(speed_1 - 8.0);
+                speed_1 = speed_1 - 8.0;
                 if (speed_1 < 1.0) {
                     speed_1 = 1.0f;
                     ++count_0;
                 }
             }
             if (count_0 >= 20) {
-                distance_0 = static_cast<float>(distance_0 - 40.0);
+                distance_0 = distance_0 - 40.0;
                 if (distance_0 < 0.0f) {
                     distance_0 = 0.0f;
                     next_sequence_block();
@@ -2211,36 +2207,36 @@ void Udonge::update_action() {
                 float n = 0.0f;
                 float packet[4];
                 do {
-                    packet[0] = static_cast<float>(n * 60.0);
+                    packet[0] = n * 60.0;
                     packet[1] = 25.0f;
                     packet[2] = 0.0f;
                     packet[3] = 5.0f;
                     orbit_mind_starmine(packet);
-                    n = static_cast<float>(n + 1.0);
+                    n = n + 1.0;
                 } while (n < 6.0f);
             }
             {
                 float n = 0.0f;
                 float packet[4];
                 do {
-                    packet[0] = static_cast<float>(n * 60.0 + 30.0);
+                    packet[0] = n * 60.0 + 30.0;
                     packet[1] = 25.0f;
                     packet[2] = 0.0f;
                     packet[3] = 20.0f;
                     orbit_mind_starmine(packet);
-                    n = static_cast<float>(n + 1.0);
+                    n = n + 1.0;
                 } while (n < 6.0f);
             }
             {
                 float n = 0.0f;
                 float packet[4];
                 do {
-                    packet[0] = static_cast<float>(60.0 + n * 60.0);
+                    packet[0] = 60.0 + n * 60.0;
                     packet[1] = 25.0f;
                     packet[2] = 0.0f;
                     packet[3] = 35.0f;
                     orbit_mind_starmine(packet);
-                    n = static_cast<float>(n + 1.0);
+                    n = n + 1.0;
                 } while (n < 6.0f);
             }
         }
@@ -2285,9 +2281,8 @@ void Udonge::update_action() {
                 float packet[3] = {0.0f, 10.0f, 0.0f}; spawn_offset(UdongeObjectDemotivation, 150, 110.0, packet, 3);
                 int angle = 0;
                 do {
-                    packet[0] = static_cast<float>(
-                        static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) +
-                        (static_cast<float>(angle) + 30.0));
+                    packet[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) +
+                        (angle + 30.0);
                     packet[1] = 10.0f; packet[2] = 8.0f;
                     if (packet[0] >= 0.0f && packet[0] <= 180.0f) spawn_offset(UdongeObjectDemotivation, 150, 0.0, packet, 3, 1);
                     else spawn_offset(UdongeObjectDemotivation, 150, 0.0, packet, 3, -1);
@@ -2306,9 +2301,8 @@ void Udonge::update_action() {
                 packet[2] = 1.0f; spawn_offset(UdongeObjectDiscarder, 70, 96.0, packet, 3);
                 int angle = 0;
                 do {
-                    packet[0] = static_cast<float>(
-                        static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) +
-                        (static_cast<float>(angle) + 30.0));
+                    packet[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) +
+                        (angle + 30.0);
                     packet[1] = 10.0f; packet[2] = 8.0f;
                     if (packet[0] >= 0.0f && packet[0] <= 180.0f) spawn_offset(UdongeObjectDemotivation, 96, 0.0, packet, 3, 1);
                     else spawn_offset(UdongeObjectDemotivation, 96, 0.0, packet, 3, -1);
@@ -2336,8 +2330,8 @@ void Udonge::update_action() {
         else {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                momentum_x_0 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_x)) * 100);
-                momentum_y_1 = static_cast<short>(static_cast<short>(static_cast<int>(velocity_y)) * 100);
+                momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
+                momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
                 zero_velocity_acceleration();
                 position_y = 0.0f;
                 set_action(FighterGroundImpact);
@@ -2366,7 +2360,7 @@ void Udonge::update_action() {
         if (!sequence_index && !frame_timer && frame_index == 3) spell_flash(35, 160.0, 3);
         if (!sequence_time) {
             if (!frame_timer && !frame_index && sequence_index == 1) {
-                if (self_buff_level <= 2.0f) self_buff_level = static_cast<float>(self_buff_level + 1.0);
+                if (self_buff_level <= 2.0f) self_buff_level = self_buff_level + 1.0;
                 else flag_0 = 1;
                 dispatch_character_wave_handle(54);
                 float packet[3] = {0.0f, 0.0f, 0.0f};
@@ -2419,36 +2413,36 @@ void Udonge::update_action() {
                 float n = 0.0f;
                 float packet[4];
                 do {
-                    packet[0] = static_cast<float>(n * 60.0);
+                    packet[0] = n * 60.0;
                     packet[1] = 25.0f;
                     packet[2] = 0.0f;
                     packet[3] = 5.0f;
                     orbit_mind_starmine(packet);
-                    n = static_cast<float>(n + 1.0);
+                    n = n + 1.0;
                 } while (n < 6.0f);
             }
             {
                 float n = 0.0f;
                 float packet[4];
                 do {
-                    packet[0] = static_cast<float>(n * 60.0 + 30.0);
+                    packet[0] = n * 60.0 + 30.0;
                     packet[1] = 25.0f;
                     packet[2] = 0.0f;
                     packet[3] = 20.0f;
                     orbit_mind_starmine(packet);
-                    n = static_cast<float>(n + 1.0);
+                    n = n + 1.0;
                 } while (n < 6.0f);
             }
             {
                 float n = 0.0f;
                 float packet[4];
                 do {
-                    packet[0] = static_cast<float>(60.0 + n * 60.0);
+                    packet[0] = 60.0 + n * 60.0;
                     packet[1] = 25.0f;
                     packet[2] = 0.0f;
                     packet[3] = 35.0f;
                     orbit_mind_starmine(packet);
-                    n = static_cast<float>(n + 1.0);
+                    n = n + 1.0;
                 } while (n < 6.0f);
             }
         }
@@ -2483,10 +2477,10 @@ void Udonge::update_action() {
         resolve_stage_surface_landing_transition(); if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 5) {
             dispatch_indexed_event_member(SystemSoundSpiritualStrike);
-            emit_effect(CommonEffectSpiritualStrikeRing, position_x, static_cast<float>(position_y + 100.0), facing, 1);
-            emit_effect(CommonEffectSpiritualStrikeRing, position_x, static_cast<float>(position_y + 100.0), facing, 1);
-            emit_effect(CommonEffectSpiritualStrikeRing, position_x, static_cast<float>(position_y + 100.0), facing, 1);
-            emit_effect(CommonEffectSpiritualStrikeAura, position_x, static_cast<float>(position_y + 100.0), facing, -1);
+            emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
+            emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
+            emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
+            emit_effect(CommonEffectSpiritualStrikeAura, position_x, position_y + 100.0, facing, -1);
             emit_effect(CommonEffectSpiritualStrikeBanner, position_x, position_y, facing, -1);
         }
         return;
@@ -2498,7 +2492,7 @@ void Udonge::update_action() {
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
         }
-        if (frame_index >= 5) { velocity_x = static_cast<float>(velocity_x - 0.5); if (velocity_x < 0.0f) velocity_x = 0.0f; }
+        if (frame_index >= 5) { velocity_x = velocity_x - 0.5; if (velocity_x < 0.0f) velocity_x = 0.0f; }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 3) velocity_x = 15.0f;
@@ -2521,7 +2515,7 @@ void Udonge::update_action() {
         if (sequence_time % 12 == 0 && count_0 > 0) {
             float packet[3] = {spread_0, 20.0f, 0.0f}; orbit_story_obsessioner(packet);
             packet[0] = -spread_0; packet[1] = 20.0f; packet[2] = 0.0f; orbit_story_obsessioner(packet);
-            dispatch_character_wave_handle(5); --count_0; spread_0 = static_cast<float>(spread_0 + 10.0);
+            dispatch_character_wave_handle(5); --count_0; spread_0 = spread_0 + 10.0;
         }
         if (!count_0) { ++count_1; if (count_1 >= 90) next_sequence_block(); }
         return;
@@ -2571,7 +2565,7 @@ void Udonge::update_action() {
         }
         if (flag_0 == 1) { if (count_1 % 60 == 0) dispatch_character_wave_handle(13); ++count_1; }
         if (entry(2)) {
-            float packet[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),
+            float packet[3] = {static_cast<unsigned>(selector_random_roll(360)),
                           0.0f, 3.0f};
             spawn_at_peer(UdongeStoryObjectBluffBarrageB, packet);
             dispatch_character_wave_handle(14);
@@ -2596,19 +2590,18 @@ void Udonge::update_action() {
             case DifficultyNormal: limit_3 = 4; break;
             case DifficultyEasy: limit_3 = 2; break;
             }
-            if (entry(1)) random_1 = static_cast<short>(static_cast<unsigned>(selector_random_roll(limit_3)));
+            if (entry(1)) random_1 = selector_random_roll(limit_3);
             if (count_0 >= limit_3) {
                 if (opacity < 30) {
                     next_sequence_block();
                     return;
                 }
-                opacity = static_cast<short>(opacity - 30);
+                opacity = opacity - 30;
             }
             if (sequence_time % 15 == 0 && count_0 < limit_3) {
                 dispatch_character_wave_handle(19);
-                float packet[4]; packet[0] = static_cast<float>(-45.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
-                packet[1] = static_cast<float>(
-                    static_cast<float>(static_cast<unsigned>(selector_random_roll(5))) + 20.0);
+                float packet[4]; packet[0] = -45.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(40)));
+                packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(5))) + 20.0;
                 packet[2] = 1.0f;
                 packet[3] = 0.0f;
                 if (random_1 == count_0) packet[3] = 1.0f;
@@ -2617,7 +2610,7 @@ void Udonge::update_action() {
                                                    packet, 4);
                 else
                     spawn_owned_object_via_manager(UdongeStoryObjectParallelCross, position_x, position_y,
-                                                   static_cast<unsigned char>(-facing), 1,
+                                                   -facing, 1,
                                                    packet, 4);
                 ++count_0;
             }
@@ -2638,7 +2631,7 @@ void Udonge::update_action() {
         return;
     case FighterStoryEntranceLeap:
         if (!sequence_index) {
-            velocity_y = static_cast<float>(velocity_y - static_cast<double>(0.3f));
+            velocity_y = velocity_y - 0.3f;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
@@ -2651,14 +2644,14 @@ void Udonge::update_action() {
         return;
     case FighterStoryEntrance:
         velocity_x = 3.0f;
-        if (opacity_0 < 252) opacity_0 = static_cast<short>(opacity_0 + 3); else opacity_0 = 255;
+        if (opacity_0 < 252) opacity_0 = opacity_0 + 3; else opacity_0 = 255;
         opacity = opacity_0;
         if (position_x >= 480.0) { position_x = 480.0f; opacity = 255; zero_velocity_acceleration(); set_action(FighterStand); return; }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         return;
     case FighterStoryAltEntrance:
         velocity_x = 3.0f;
-        if (opacity_0 < 252) opacity_0 = static_cast<short>(opacity_0 + 3); else opacity_0 = 255;
+        if (opacity_0 < 252) opacity_0 = opacity_0 + 3; else opacity_0 = 255;
         opacity = opacity_0;
         if (position_x <= 800.0) { position_x = 800.0f; opacity = 255; zero_velocity_acceleration(); set_action(FighterStoryIdle); return; }
         if (advance_frame_and_dispatch()) set_action(FighterStoryIdle);

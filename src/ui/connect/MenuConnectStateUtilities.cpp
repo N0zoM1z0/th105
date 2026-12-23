@@ -29,7 +29,7 @@ unsigned int CMenuConnect::begin_port_edit()
     digit.page_size = 0;
     digit.item_count = 10;
     digit.selection = 9 - port / 10000u % 10u;
-    return static_cast<unsigned int>(digit.selection);
+    return digit.selection;
 }
 
 bool CMenuConnect::start_hosting()

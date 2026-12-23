@@ -11,28 +11,28 @@
 using namespace th105;
 
 namespace th105 {
-#define SELECT() select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]))
+#define SELECT() select_sequence(spawn_params[SpawnParamVariant])
 #define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed])
 #define SPAWN(a, l, c)                                                                           \
-    spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+    spawn_parented_related_object(a, position_x, position_y, facing, \
                                   l, payload, c)
 #define UNSPAWN(a, l, c)                                                                           \
-    spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+    spawn_unparented_related_object(a, position_x, position_y, facing, \
                                     l, payload, c)
 #define AIM()                                                                                    \
     {                                                                                            \
         rotation_z = -atan2_degrees(                                                             \
-            static_cast<float>(attack_state.opponent->position_y + 100.0 - position_y),          \
-            static_cast<float>(attack_state.opponent->position_x - position_x));                 \
+            attack_state.opponent->position_y + 100.0 - position_y,          \
+            attack_state.opponent->position_x - position_x);                 \
         dx_squared_0 =                                                                           \
             (parent_object->position_x - position_x) * (parent_object->position_x - position_x); \
         dy_squared_1 =                                                                           \
             (parent_object->position_y - position_y) * (parent_object->position_y - position_y); \
-        float const distance = static_cast<float>(sqrt(dy_squared_1 + dx_squared_0));            \
+        float const distance = sqrt(dy_squared_1 + dx_squared_0);            \
         distance_2 = distance;                                                                   \
         scale_x = distance_2 * 0.00390625;                                                       \
     }
-__forceinline static float random_float(int n) { return static_cast<float>(static_cast<unsigned>(selector_random_roll(n))); }
+__forceinline static float random_float(int n) { return static_cast<unsigned>(selector_random_roll(n)); }
 } // namespace th105
 
 void AliceObject::finalize_action()
@@ -124,8 +124,8 @@ void AliceObject::finalize_action()
         SELECT();
         if (sequence_index >= 7) {
             random_0 = selector_random_roll(15) + 5;
-            float product = random_float(15)*static_cast<double>(0.1f);
-            scale_y = scale_x = static_cast<float>(product + 0.5);
+            float product = random_float(15)*0.1f;
+            scale_y = scale_x = product + 0.5;
         }
         return;
 
@@ -307,8 +307,8 @@ void AliceObject::finalize_action()
             payload[1] = 0;
             payload[2] = 5;
             spawn_unparented_related_object(
-                AliceObjectNingyouSensou, static_cast<float>(position_x - static_cast<signed char>(facing) * 140),
-                position_y, static_cast<unsigned char>(facing), 1,
+                AliceObjectNingyouSensou, position_x - facing * 140,
+                position_y, facing, 1,
                 payload, 3);
         }
         return;
@@ -470,7 +470,7 @@ void AliceObject::finalize_action()
         SELECT();
         if (sequence_index == 0) {
             float const dx = attack_state.opponent->position_x-position_x;
-            float const magnitude = static_cast<float>(fabs(static_cast<double>(dx)));
+            float const magnitude = fabs(static_cast<double>(dx));
             velocity_x = magnitude / 42.0;
             if (velocity_x < 2)
                 velocity_x = 2;
@@ -545,7 +545,7 @@ void AliceObject::finalize_action()
         SELECT();
         if (sequence_index == 0) {
             float const dx = attack_state.opponent->position_x-position_x;
-            float const magnitude = static_cast<float>(fabs(static_cast<double>(dx)));
+            float const magnitude = fabs(static_cast<double>(dx));
             velocity_x = magnitude / 22.0;
             if (velocity_x < 2)
                 velocity_x = 2;
@@ -708,7 +708,7 @@ void AliceObject::finalize_action()
     case Alice::SPELL_COMMANDED_DOLL:
         SELECT();
         if (sequence_index == 6)
-            scale_y = scale_x = static_cast<float>(random_float(10)*static_cast<double>(0.1f) + 0.5);
+            scale_y = scale_x = random_float(10)*0.1f + 0.5;
         return;
 
     case AliceStoryObjectSuicideSquad: {

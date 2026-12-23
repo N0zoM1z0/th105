@@ -18,8 +18,8 @@ void CMenuConfig::refresh_setting_value(int row)
         value_cursor.selection = TH105_CLAMP(config->volume_bgm / 5, 0, 20);
         volume_meters[0].set_texture(
             meter_texture, 0, 0,
-            static_cast<int>(meter_texture_width *
-                static_cast<unsigned>(config->volume_bgm) / 100),
+            meter_texture_width *
+                config->volume_bgm / 100,
             meter_texture_height);
         return;
     }
@@ -28,8 +28,8 @@ void CMenuConfig::refresh_setting_value(int row)
         value_cursor.selection = TH105_CLAMP(config->volume_se / 5, 0, 20);
         volume_meters[1].set_texture(
             meter_texture, 0, 0,
-            static_cast<int>(meter_texture_width *
-                static_cast<unsigned>(config->volume_se) / 100),
+            meter_texture_width *
+                config->volume_se / 100,
             meter_texture_height);
         return;
     }

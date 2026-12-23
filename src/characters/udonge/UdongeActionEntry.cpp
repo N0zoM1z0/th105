@@ -124,18 +124,18 @@ void Udonge::finalize_action()
             int n=5;
             do {
                 emit_effect(CommonEffectSmallOrb, position_x,
-                            static_cast<float>(position_y + 100.0),
-                            static_cast<unsigned char>(facing), 1);
+                            position_y + 100.0,
+                            facing, 1);
             } while (--n);
             ++recoil_0;
-            center_x = static_cast<float>(default_center_x);
-            center_y = static_cast<float>(default_center_y);
+            center_x = default_center_x;
+            center_y = default_center_y;
             attack_state.hit_stop = 5;
             emit_effect(CommonEffectWallImpact, position_x - facing * 50,
-                        static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing),
+                        position_y + 100.0, facing,
                         1);
             emit_effect(CommonEffectWallBound, position_x - facing * 50,
-                        static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing),
+                        position_y + 100.0, facing,
                         1);
             velocity_x=0.0f; velocity_y=0.0f; acceleration_y=0.0f;
             publish_battle_layout_scalar(2.0f);
@@ -146,43 +146,43 @@ void Udonge::finalize_action()
         }
         case FighterAirHitSpinning:
             velocity_x=-attack_state.hit_velocity_x; velocity_y=attack_state.hit_velocity_y; acceleration_y=0.8f;
-            center_x = static_cast<float>(default_center_x);
-            center_y = static_cast<float>(default_center_y);
+            center_x = default_center_x;
+            center_y = default_center_y;
             rotation_z = 0.0f;
             reset_action_visual_state();
             return;
         case FighterWallBounce: {
             advance_secondary_event_effect_cycle();
             int n=5;
-            do { emit_effect(CommonEffectSmallOrb,position_x,position_y,static_cast<unsigned char>(facing),1); } while (--n);
+            do { emit_effect(CommonEffectSmallOrb,position_x,position_y,facing,1); } while (--n);
             ++recoil_0; velocity_x=0.0f; velocity_y=0.0f; acceleration_y=0.0f;
             publish_battle_layout_scalar(4.0f); dispatch_indexed_event_member(SystemSoundImpact);
             emit_effect(CommonEffectWallImpact, position_x - facing * 50,
-                        static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing),
+                        position_y + 100.0, facing,
                         1);
             emit_effect(CommonEffectWallBound, position_x - facing * 50,
-                        static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing),
+                        position_y + 100.0, facing,
                         1);
             rotation_z=0.0f; reset_action_visual_state(); return;
         }
         case FighterGroundBounce: {
             advance_secondary_event_effect_cycle();
             emit_effect(CommonEffectGroundBound, position_x, 0.0f,
-                        static_cast<unsigned char>(facing), -1);
+                        facing, -1);
             int n=5;
             do {
                 emit_effect(CommonEffectSmallOrb, position_x,
-                            static_cast<float>(position_y + 100.0),
-                            static_cast<unsigned char>(facing), 1);
+                            position_y + 100.0,
+                            facing, 1);
             } while (--n);
             rotation_z=0.0f; reset_action_visual_state(); return;
         }
         case FighterGroundImpact: {
             advance_secondary_event_effect_cycle();
             emit_effect(CommonEffectGroundBound, position_x, 0.0f,
-                        static_cast<unsigned char>(facing), -1);
+                        facing, -1);
             int n=5;
-            do { emit_effect(CommonEffectSmallOrb,position_x,position_y,static_cast<unsigned char>(facing),1); } while (--n);
+            do { emit_effect(CommonEffectSmallOrb,position_x,position_y,facing,1); } while (--n);
             rotation_z=0.0f; reset_action_visual_state(); return;
         }
         case FighterKnockedDown:
@@ -203,13 +203,13 @@ void Udonge::finalize_action()
             velocity_x=0.0f; count_3=0; velocity_y=0.0f; acceleration_y=0.6f;
             center_x=0.0f; center_y=95.0f; speed_0=9.0f; work_float_4=0.0f; return;
         case FighterAttackA: case FighterAttackFarA:
-            if (!static_cast<unsigned char>(carry_dash_momentum))
+            if (!carry_dash_momentum)
                 zero_velocity_acceleration();
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
             return;
         case FighterAttack6A:
-            if (!static_cast<unsigned char>(carry_dash_momentum))
+            if (!carry_dash_momentum)
                 zero_velocity_acceleration();
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
@@ -217,7 +217,7 @@ void Udonge::finalize_action()
             button_held = 1;
             return;
         case FighterAttack2A: case FighterAttackAAA: case FighterAttackAAAA:
-            if (!static_cast<unsigned char>(carry_dash_momentum))
+            if (!carry_dash_momentum)
                 zero_velocity_acceleration();
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
@@ -245,7 +245,7 @@ void Udonge::finalize_action()
             payload[0]=velocity_x; payload[1]=velocity_y; payload[2]=5.0f;
             button_held=1; attack_state.remaining_hits=1; attack_state.collision_result=0; opacity=0;
             spawn_owned_object_via_manager(UdongeObjectMeleeA, position_x, position_y,
-                                           static_cast<unsigned char>(facing), 1,
+                                           facing, 1,
                                            payload, 3);
             count_0=0; velocity_y=5.5f; return;
         }
@@ -432,7 +432,7 @@ void Udonge::finalize_action()
             return;
         case FighterStoryIdle: return;
         case FighterStoryJump: case FighterStoryJump + 1: case FighterStoryJump + 2:
-            if (static_cast<unsigned char>(carry_dash_momentum)) return; zero_velocity_acceleration(); return;
+            if (carry_dash_momentum) return; zero_velocity_acceleration(); return;
         case FighterStoryFall: case FighterStoryDashForward: zero_velocity_acceleration(); return;
         case FighterStoryWalkForward: velocity_x=6.0f; return;
         case FighterStoryWalkBackward: velocity_x=-6.0f; return;

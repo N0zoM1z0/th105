@@ -24,7 +24,7 @@ FileHandle __stdcall open_package_file_entry(
 {
     unsigned int hash = case_insensitive_crc32(
         reinterpret_cast<const unsigned char *>(path),
-        static_cast<int>(std::strlen(path)));
+        std::strlen(path));
     PackageEntryMap::iterator entry = g_package_archive_store.entries.find(hash);
     if (entry == g_package_archive_store.entries.end())
         return 0;

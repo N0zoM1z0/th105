@@ -19,12 +19,12 @@ unsigned char Character::try_directional_high_jump(
         return 0;
 
     if (input_vertical < 0 &&
-        static_cast<int>(facing) * input_horizontal > 0) {
+        facing * input_horizontal > 0) {
         set_action(FighterHighJumpForward);
         return 1;
     }
     if (input_vertical < 0 &&
-        static_cast<int>(facing) * input_horizontal < 0) {
+        facing * input_horizontal < 0) {
         set_action(FighterHighJumpBack);
         return 1;
     }

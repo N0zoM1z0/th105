@@ -76,7 +76,7 @@ inline CPackageFileReader::CPackageFileReader(const char *path)
     file = th105::open_package_file_entry(path, &entry_size, &entry_offset);
     position = entry_offset.value;
     if (file != 0)
-        xor_key = static_cast<unsigned char>((entry_offset.value >> 1) | 0x23);
+        xor_key = (entry_offset.value >> 1) | 0x23;
 }
 
 namespace th105 {

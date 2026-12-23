@@ -13,8 +13,8 @@ CDSBuffer **CHandleManager<CDSBuffer *>::acquire(ResourceHandleToken &token)
         slot = resources.size();
         if (++last_generation > 0xffff)
             last_generation = 1;
-        token.slot = static_cast<unsigned short>(slot);
-        token.generation = static_cast<unsigned short>(last_generation);
+        token.slot = slot;
+        token.generation = last_generation;
         CDSBuffer *buffer = 0;
         resources.push_back(buffer);
         slots.push_back(&resources.back());
@@ -23,8 +23,8 @@ CDSBuffer **CHandleManager<CDSBuffer *>::acquire(ResourceHandleToken &token)
         slot = free_slots.back();
         if (++last_generation > 0xffff)
             last_generation = 1;
-        token.slot = static_cast<unsigned short>(slot);
-        token.generation = static_cast<unsigned short>(last_generation);
+        token.slot = slot;
+        token.generation = last_generation;
         free_slots.pop_back();
         const unsigned generation = token.generation;
         generations[slot] = generation;

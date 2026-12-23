@@ -58,18 +58,17 @@ bool CMenuMusic::update_primary()
     HoldCounters *input = &g_active_menu_input->hold;
     MenuCursorState *cursor = cursors;
     unsigned char row_change =
-        static_cast<unsigned char>(cursor[1].update());
+        cursor[1].update();
     row_change += row_change;
     const int zero = 0;
-    if (static_cast<unsigned char>(cursor[0].update()) | row_change) {
+    if (cursor[0].update() | row_change) {
         if (cursors[1].selection == 15)
             cursors[0].selection = zero;
         dispatch_indexed_event(SystemSoundCursor);
     }
 
     if (input->buttons[InputButtonA] == 1) {
-        unsigned index = static_cast<unsigned>(
-            cursors[1].selection + 16 * cursors[0].selection);
+        unsigned index = cursors[1].selection + 16 * cursors[0].selection;
         const std::string &path = music_list.paths[index];
         if (get_score_data()->contains_bgm_path(path.c_str()))
             play_bgm(music_list.paths[index].c_str());
@@ -98,23 +97,18 @@ void CMenuMusic::render()
     if (music_list.item_count() == 0)
         return;
 
-    const float left_x = static_cast<float>(
-        static_cast<double>(row_anchor->position_x) + 4.0);
+    const float left_x = row_anchor->position_x + 4.0;
     const float top_y = row_anchor->position_y;
-    const float cursor_x = static_cast<float>(
-        static_cast<double>(cursors[0].selection) * 256.0 +
-        static_cast<double>(row_anchor->position_x));
-    const float cursor_y = static_cast<float>(
-        static_cast<double>(cursors[1].selection) * 16.0 +
-        static_cast<double>(row_anchor->position_y));
+    const float cursor_x = cursors[0].selection * 256.0 +
+        row_anchor->position_x;
+    const float cursor_y = cursors[1].selection * 16.0 +
+        row_anchor->position_y;
     render_cursor(cursor_x, cursor_y, 256.0f);
 
-    const float right_x = static_cast<float>(
-        static_cast<double>(left_x) + 256.0);
+    const float right_x = left_x + 256.0;
     for (unsigned int row = 0; row < 16; ++row) {
-        const float y = static_cast<float>(
-            static_cast<float>(row) * 16.0 +
-            static_cast<double>(top_y));
+        const float y = static_cast<float>(row) * 16.0 +
+            top_y;
         music_list.render_item(left_x, y, row);
         music_list.render_item(right_x, y, row + 16);
     }

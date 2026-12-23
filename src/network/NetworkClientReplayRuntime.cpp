@@ -17,13 +17,11 @@ void CNetworkClient::consume_input(const CDPP_INPUT *packet)
                 do {
                     input_lock.enter();
                     --remaining;
-                    int value = static_cast<unsigned short>(
-                        packet->inputs[remaining]);
-                    endpoints[1].delayed_inputs.push_back(static_cast<short>(value));
+                    int value = packet->inputs[remaining];
+                    endpoints[1].delayed_inputs.push_back(value);
                     --remaining;
-                    value = static_cast<unsigned short>(
-                        packet->inputs[remaining]);
-                    endpoints[0].delayed_inputs.push_back(static_cast<short>(value));
+                    value = packet->inputs[remaining];
+                    endpoints[0].delayed_inputs.push_back(value);
                     input_lock.leave();
                 } while (remaining != 0);
             }

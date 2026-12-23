@@ -75,7 +75,7 @@ int CSelectCL::update()
     if(g_direct_input_backend.is_raw_key_down(ScanLeftShift) ||
        g_direct_input_backend.is_raw_key_down(ScanRightShift)) {
         for(int i=0;i<9;++i) {
-            if(g_direct_input_backend.is_raw_key_down(static_cast<unsigned char>(i)+2))
+            if(g_direct_input_backend.is_raw_key_down(i+2))
                 session->update_delay(i);
         }
     }

@@ -17,7 +17,7 @@ bool CLoadingWatch::render()
             0xff000000u,
             1);
 
-        sprite.set_color((static_cast<unsigned>(static_cast<signed char>(
+        sprite.set_color(((static_cast<signed char>(
             lookup_orientation_cosine_quantized_abs(frame * 5.0f) * 127.0) + 127) << 24) | 0x00ffffffu);
         sprite.render(512.0f, 448.0f);
 

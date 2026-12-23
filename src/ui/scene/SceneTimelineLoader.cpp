@@ -21,7 +21,7 @@ bool SceneRenderCluster::load_script(const char *path)
         // arg0 beat, arg1 beats per minute
         case TimelineTempo: {
             TCommand2<int,int> *args=static_cast<TCommand2<int,int> *>(command);
-            tempo_anchor_ms+=(static_cast<unsigned>(args->arg0)-tempo_anchor_beat)*60000u/static_cast<unsigned>(bpm);
+            tempo_anchor_ms+=(args->arg0-tempo_anchor_beat)*60000u/bpm;
             tempo_anchor_beat=args->arg0;
             bpm=args->arg1;
             break;
@@ -98,12 +98,10 @@ bool SceneRenderCluster::load_script(const char *path)
             if(pictures_by_id.find(args->arg0)==pictures_by_id.end()) break;
             event.command_id=command->command_id;
             event.object_id=args->arg0;
-            event.start_ms=static_cast<unsigned>(
-                (args->arg1-static_cast<float>(tempo_anchor_beat))*60000.0/
-                static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms));
-            event.end_ms=static_cast<unsigned>(
-                (args->arg1+args->arg2-static_cast<float>(tempo_anchor_beat))*60000.0/
-                static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms));
+            event.start_ms=(args->arg1-tempo_anchor_beat)*60000.0/
+                static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms);
+            event.end_ms=(args->arg1+args->arg2-tempo_anchor_beat)*60000.0/
+                static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms);
             event.target.scalar=args->arg3;
             event.easing=args->arg4;
             pending_timeline_events.insert(event);
@@ -117,12 +115,10 @@ bool SceneRenderCluster::load_script(const char *path)
             if(pictures_by_id.find(args->arg0)==pictures_by_id.end()) break;
             event.command_id=command->command_id;
             event.object_id=args->arg0;
-            event.start_ms=static_cast<unsigned>(
-                (args->arg1-static_cast<float>(tempo_anchor_beat))*60000.0/
-                static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms));
-            event.end_ms=static_cast<unsigned>(
-                (args->arg1+args->arg2-static_cast<float>(tempo_anchor_beat))*60000.0/
-                static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms));
+            event.start_ms=(args->arg1-tempo_anchor_beat)*60000.0/
+                static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms);
+            event.end_ms=(args->arg1+args->arg2-tempo_anchor_beat)*60000.0/
+                static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms);
             event.target.channel_word=args->arg3;
             event.easing=args->arg4;
             pending_timeline_events.insert(event);
@@ -137,9 +133,9 @@ bool SceneRenderCluster::load_script(const char *path)
         }
         // arg0 beat
         case TimelineNotify: {
-            unsigned time = (static_cast<unsigned>(static_cast<TCommand1<int> *>(command)->arg0) -
+            unsigned time = ((static_cast<TCommand1<int> *>(command)->arg0) -
                              tempo_anchor_beat) *
-                                60000u / static_cast<unsigned>(bpm) +
+                                60000u / bpm +
                             tempo_anchor_ms;
             event.command_id=TimelineNotify;
             event.start_ms=time;
@@ -149,9 +145,9 @@ bool SceneRenderCluster::load_script(const char *path)
         }
         // arg0 beat
         case TimelineEnd:
-            timeline_end_ms = (static_cast<unsigned>(static_cast<TCommand1<int> *>(command)->arg0) -
+            timeline_end_ms = ((static_cast<TCommand1<int> *>(command)->arg0) -
                                tempo_anchor_beat) *
-                                  60000u / static_cast<unsigned>(bpm) +
+                                  60000u / bpm +
                               tempo_anchor_ms;
             break;
         }

@@ -489,18 +489,18 @@ finish_common_action:
         if ( sequence_index == 3 )
           resolve_stage_surface_landing_transition();
         if ( (input_horizontal * facing) > 0
-          && (static_cast<unsigned>(input_a) > 0
-            || static_cast<unsigned>(input_b) > 0
-            || static_cast<unsigned>(input_c) > 0
-            || static_cast<unsigned>(input_d) > 0) )
+          && (input_a > 0
+            || input_b > 0
+            || input_c > 0
+            || input_d > 0) )
         {
           recovery_0 = 1;
         }
         if ( (input_horizontal * facing) < 0
-          && (static_cast<unsigned>(input_a) > 0
-            || static_cast<unsigned>(input_b) > 0
-            || static_cast<unsigned>(input_c) > 0
-            || static_cast<unsigned>(input_d) > 0) )
+          && (input_a > 0
+            || input_b > 0
+            || input_c > 0
+            || input_d > 0) )
         {
           recovery_0 = 2;
         }
@@ -530,18 +530,18 @@ finish_common_action:
       case FighterKnockedDown:
         resolve_stage_surface_landing_transition();
         if ( (input_horizontal * facing) > 0
-          && (static_cast<unsigned>(input_a) > 0
-            || static_cast<unsigned>(input_b) > 0
-            || static_cast<unsigned>(input_c) > 0
-            || static_cast<unsigned>(input_d) > 0) )
+          && (input_a > 0
+            || input_b > 0
+            || input_c > 0
+            || input_d > 0) )
         {
           recovery_0 = 1;
         }
         if ( (input_horizontal * facing) < 0
-          && (static_cast<unsigned>(input_a) > 0
-            || static_cast<unsigned>(input_b) > 0
-            || static_cast<unsigned>(input_c) > 0
-            || static_cast<unsigned>(input_d) > 0) )
+          && (input_a > 0
+            || input_b > 0
+            || input_c > 0
+            || input_d > 0) )
         {
           recovery_0 = 2;
         }

@@ -26,7 +26,7 @@ void Character::update_movement_action_state()
             return;
         }
 
-        int const direction = static_cast<signed char>(facing) * input_horizontal;
+        int const direction = facing * input_horizontal;
         if (direction > 0) {
             if (current_action != FighterForwardJump)
                 set_action(FighterForwardJump);
@@ -52,7 +52,7 @@ void Character::update_movement_action_state()
         }
     } else if (input_horizontal != 0) {
         update_fighter_facing_from_other_x(fighter);
-        int const direction = static_cast<signed char>(facing) * input_horizontal;
+        int const direction = facing * input_horizontal;
         if (direction > 0) {
             if (current_action != FighterWalkForward) {
                 set_action(FighterWalkForward);

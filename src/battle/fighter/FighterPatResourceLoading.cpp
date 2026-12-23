@@ -78,7 +78,7 @@ void Character::load_pat_data_and_palette_resources()
     read_file_buffer(file.reader, &texture_count, 2);
     texture_handles->assign(texture_count, DesignTextureHandle());
     wsprintfA(filename, "data/character/%s/palette%03d.bmp", character,
-              static_cast<int>(static_cast<signed char>(palette)));
+              static_cast<signed char>(palette));
     g_bootstrap_mode.load_palette(filename, &g_texture_palette, BitmapArgb1555);
     for (int index = 0; index < texture_count; ++index) {
         char resource_path[260];
@@ -140,7 +140,7 @@ void Character::load_pat_data_and_palette_resources()
             CharacterFrameData &frame = current->records[frame_index];
             int texture_index;
             read_file_buffer(file.reader, &texture_index, 4);
-            frame.texture_index_bits = static_cast<short>(texture_index);
+            frame.texture_index_bits = texture_index;
             read_file_buffer(file.reader, &frame.texture_x_bits, 2);
             read_file_buffer(file.reader, &frame.texture_y_bits, 2);
             read_file_buffer(file.reader, &frame.texture_width_bits, 2);
@@ -164,16 +164,16 @@ void Character::load_pat_data_and_palette_resources()
                 read_file_buffer(file.reader, &frame.render_options->tint_green, 1);
                 read_file_buffer(file.reader, &frame.render_options->tint_blue, 1);
                 read_file_buffer(file.reader, &value, 2);
-                const float shared_scale = static_cast<float>(static_cast<double>(value) / 100.0);
+                const float shared_scale = value / 100.0;
                 frame.render_options->scale_x = shared_scale;
                 frame.render_options->scale_y = frame.render_options->scale_x;
                 frame.render_options->scale_z = frame.render_options->scale_y;
                 read_file_buffer(file.reader, &value, 2);
-                frame.render_options->rotation_x = static_cast<float>(value);
+                frame.render_options->rotation_x = value;
                 read_file_buffer(file.reader, &value, 2);
-                frame.render_options->rotation_y = static_cast<float>(value);
+                frame.render_options->rotation_y = value;
                 read_file_buffer(file.reader, &value, 2);
-                frame.render_options->rotation_z = static_cast<float>(value);
+                frame.render_options->rotation_z = value;
             }
             read_file_buffer(file.reader, &frame.base_hit_damage, 2);
             read_file_buffer(file.reader, &frame.combo_rate_per_thousand, 2);
@@ -191,9 +191,9 @@ void Character::load_pat_data_and_palette_resources()
             read_file_buffer(file.reader, &frame.airborne_hit_action, 2);
             read_file_buffer(file.reader, &frame.ground_hit_action_override, 2);
             read_file_buffer(file.reader, &value, 2);
-            frame.target_hit_velocity_x = static_cast<float>(static_cast<double>(value) / 100.0);
+            frame.target_hit_velocity_x = value / 100.0;
             read_file_buffer(file.reader, &value, 2);
-            frame.target_hit_velocity_y = static_cast<float>(static_cast<double>(value) / 100.0);
+            frame.target_hit_velocity_y = value / 100.0;
             read_file_buffer(file.reader, &frame.indexed_event, 2);
             read_file_buffer(file.reader, &frame.effect, 2);
             // The file stores a word here, then a separate combo-modifier byte.
@@ -217,7 +217,7 @@ void Character::load_pat_data_and_palette_resources()
             }
             read_file_buffer(file.reader, &count, 1);
             frame.local_attack_boxes.assign(count, LocalAabb());
-            frame.attack_box_descriptors.assign(count, static_cast<ShapeWords *>(0));
+            frame.attack_box_descriptors.assign(count, 0);
             for (int index = 0; index < count; ++index) {
                 read_file_buffer(file.reader, &frame.local_attack_boxes[index], 16);
                 signed char has_pointer;

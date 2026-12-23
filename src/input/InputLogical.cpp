@@ -90,6 +90,6 @@ void CInputManagerEx::update_player_input_counters_from_raw()
         resolved_mask |= PLAYER_INPUT_DOWN;
     for (unsigned i = 0; i < InputButtonCount; i++) {
         if (hold.buttons[i] != 0)
-            resolved_mask |= static_cast<unsigned short>(PLAYER_INPUT_A << i);
+            resolved_mask |= (PLAYER_INPUT_A << i);
     }
 }

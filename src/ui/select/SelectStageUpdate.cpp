@@ -27,10 +27,10 @@ int CSelect::update_stage()
         bgm_cursor.selection = 0;
         stage_scroll_ticks = 10;
         if (stage_input.hold.vertical > 0) {
-            stage_row_offset = static_cast<float>(stage_row_offset + 1.0);
+            stage_row_offset = stage_row_offset + 1.0;
             stage_scroll_start_offset = stage_row_offset;
         } else {
-            stage_row_offset = static_cast<float>(stage_row_offset - 1.0);
+            stage_row_offset = stage_row_offset - 1.0;
             stage_scroll_start_offset = stage_row_offset;
         }
         return SceneSelect;
@@ -52,17 +52,17 @@ int CSelect::update_stage()
             }
         }
         if (stage_cursor.selection != RANDOM_STAGE_ROW) {
-            setup->stage = static_cast<signed char>(stage_ids[stage_cursor.selection]);
+            setup->stage = stage_ids[stage_cursor.selection];
             if (bgm_cursor.selection)
-                setup->bgm_id = static_cast<signed char>(alternate_bgm_ids[stage_cursor.selection]);
+                setup->bgm_id = alternate_bgm_ids[stage_cursor.selection];
             else
-                setup->bgm_id = static_cast<signed char>(default_bgm_ids[stage_cursor.selection]);
+                setup->bgm_id = default_bgm_ids[stage_cursor.selection];
         } else {
             unsigned index = selector_random_roll(stage_choice_count - 1) + 1;
-            setup->stage = static_cast<signed char>(stage_ids[index]);
-            setup->bgm_id = static_cast<signed char>(default_bgm_ids[index]);
+            setup->stage = stage_ids[index];
+            setup->bgm_id = default_bgm_ids[index];
             if (alternate_bgm_ids[index] >= 0 && selector_random_roll(2))
-                setup->bgm_id = static_cast<signed char>(alternate_bgm_ids[index]);
+                setup->bgm_id = alternate_bgm_ids[index];
         }
         if (setup->sides[0].character_key == CharacterRemilia ||
             setup->sides[1].character_key == CharacterRemilia) {

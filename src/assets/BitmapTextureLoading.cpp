@@ -15,7 +15,7 @@ template<class Field>
 static __forceinline Field bitmap_buffer_field(const unsigned char *source, int index)
 {
     Field field;
-    memcpy(&field, source + index * static_cast<int>(sizeof(Field)), sizeof(Field));
+    memcpy(&field, source + index * sizeof(Field), sizeof(Field));
     return field;
 }
 
@@ -151,7 +151,7 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
                 for (int x = 0; x < width; ++x)
                     row[x] = bitmap_buffer_field<unsigned>(source, x);
                 row += dword_stride;
-                source += source_stride * static_cast<int>(sizeof(unsigned));
+                source += source_stride * sizeof(unsigned);
             }
             break;
         }
@@ -163,7 +163,7 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
                 for (int x = 0; x < bitmap->width_pixels; ++x)
                     row[x] = bitmap_buffer_field<unsigned>(source, x);
                 row += dword_stride;
-                source += bitmap->row_stride_pixels * static_cast<int>(sizeof(unsigned));
+                source += bitmap->row_stride_pixels * sizeof(unsigned);
             }
             break;
         }
@@ -174,7 +174,7 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
 long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,unsigned *width_out,unsigned *height_out)
 {
     long status=load_dds_texture(output,path,width_out,height_out);
-    const long invalid_call = static_cast<long>(0x8876086c);
+    const long invalid_call = 0x8876086c;
     if (status == invalid_call) {
         CBitmapData bitmaps[3];
         char source[261];

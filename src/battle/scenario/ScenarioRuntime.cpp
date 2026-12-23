@@ -8,7 +8,7 @@ void CScenarioData::configure(CInputManager *input)
 {
     this->input = input;
     TextFontConfig *config = &dialogue_font_config;
-    dialogue_window_argb = static_cast<int>(0x80000000u);
+    dialogue_window_argb = 0x80000000u;
 
     config->gradient.top_red = 0xff;
     config->gradient.top_green = 0xff;
@@ -99,11 +99,10 @@ void ScenarioTextEntryDC::render_dynamic()
         sprite.set_color(0x80ffffffu);
 
     sprite.render(
-        static_cast<float>(
-            static_cast<double>(base_x) -
+        base_x -
             ((1.0 - lookup_orientation_cosine(3 * slide_out_frames)) *
-                 slide_distance + unfocused_offset) * facing),
-        static_cast<float>(vertical_offset + base_y + unfocused_offset));
+                 slide_distance + unfocused_offset) * facing,
+        vertical_offset + base_y + unfocused_offset);
 }
 
 } // namespace th105

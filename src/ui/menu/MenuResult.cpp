@@ -28,7 +28,7 @@ CMenuResult::CMenuResult()
     int character = 0;
     do {
         if (get_score_data()->story_route_available[character] != 0)
-            available_characters.push_back(static_cast<long>(character));
+            available_characters.push_back(character);
         ++character;
     } while (character < CharacterCount);
 
@@ -82,8 +82,7 @@ void CMenuResult::render()
     const float y = selection->position_y;
     render_cursor(
         x,
-        y + static_cast<float>(
-                result_cursor.selection - result_cursor.window_start) *
+        y + (result_cursor.selection - result_cursor.window_start) *
                 16.0f,
         512.0f);
 
@@ -92,7 +91,7 @@ void CMenuResult::render()
         unsigned int index = result_cursor.window_start + row;
         results[selected_character].render_item(
             x,
-            y + static_cast<float>(row) * 16.0f,
+            y + row * 16.0f,
             index);
         ++row;
     } while (row < 16);

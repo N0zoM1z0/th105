@@ -9,7 +9,7 @@ CNetworkServer::~CNetworkServer()
 
 CNetworkClient::~CNetworkClient()
 {
-    transport.publish_callback(static_cast<INetworkUDPEventProc *>(this));
+    transport.publish_callback(this);
 }
 
 } // namespace th105

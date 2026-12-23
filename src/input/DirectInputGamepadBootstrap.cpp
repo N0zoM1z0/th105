@@ -43,7 +43,7 @@ int __stdcall enumerate_gamepad_device(const EnumDeviceInstance *instance,void *
  GamepadCaps caps;caps.size=sizeof(caps);
  device=static_cast<EnumGamepadDevice *>(g_direct_input_backend.gamepad_devices.back());
  device->vtable->get_caps(device,&caps);
- g_direct_input_backend.gamepad_button_counts.push_back(static_cast<int>(caps.buttons));
+ g_direct_input_backend.gamepad_button_counts.push_back(caps.buttons);
  device=static_cast<EnumGamepadDevice *>(g_direct_input_backend.gamepad_devices.back());
  device->vtable->enum_objects(device,configure_gamepad_axis,0,3);
  return 1;

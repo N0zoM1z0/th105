@@ -74,7 +74,7 @@ int CBattleManagerStory::run_120_frame_pipeline()
 
     unsigned frame = frame_counter;
     // Slow only the battle pipeline; the frame clock still advances.
-    if (frame >= full_rate_from_frame || (static_cast<unsigned char>(frame) & 3) == 0) {
+    if (frame >= full_rate_from_frame || (frame & 3) == 0) {
         update_battle_input();
         if (round_transition_code == StoryRoundTransitionQuarterRate180 &&
             frame_counter > full_rate_from_frame)
@@ -100,7 +100,7 @@ int CBattleManagerStory::run_120_frame_pipeline()
 int CBattleManagerStory::run_180_frame_pipeline()
 {
     unsigned frame = frame_counter;
-    if (frame > 180 || (static_cast<unsigned char>(frame) & 3) == 0) {
+    if (frame > 180 || (frame & 3) == 0) {
         update_battle_input();
         if (frame_counter >= 180)
             clear_fighter_input(this);
@@ -124,7 +124,7 @@ int CBattleManagerStory::run_180_frame_pipeline()
                 return BattleFrameQuit;
             }
         }
-        if (static_cast<int>(get_game_mode()) == GAME_MODE_SPELL_PRACTICE)
+        if (get_game_mode() == GAME_MODE_SPELL_PRACTICE)
             return BattleFrameQuit;
         enter_battle_phase(BattlePhaseResult);
     }

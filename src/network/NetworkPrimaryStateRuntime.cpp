@@ -43,10 +43,10 @@ void CNetworkClient::publish_input()
     lock->enter();
     if (input_packet.inputs.size() != 0) {
         unsigned short value = input->resolved_mask;
-        input_packet.inputs[0] = static_cast<unsigned short>(value & BATTLE_PLAYER_INPUT_MASK);
+        input_packet.inputs[0] = value & BATTLE_PLAYER_INPUT_MASK;
     } else {
         unsigned short value = input->resolved_mask;
-        input_packet.inputs.push_back(static_cast<unsigned short>(value & BATTLE_PLAYER_INPUT_MASK));
+        input_packet.inputs.push_back(value & BATTLE_PLAYER_INPUT_MASK);
     }
 
     IPacket *packet = &input_packet;
@@ -87,7 +87,7 @@ unsigned char CNetworkServer::enter_scene(signed char scene)
     input_lock.enter();
     unsigned int available = endpoints[0].delayed_inputs.size();
     input_lock.leave();
-    if (available < static_cast<unsigned int>(adaptive_delay)) {
+    if (available < adaptive_delay) {
         publish_input();
         return 0;
     }

@@ -51,8 +51,7 @@ void CBattleManagerBase::resolve_attack_candidate_against_fighter(
         return;
     }
 
-    fighter->contact_was_nonprojectile = static_cast<unsigned char>(
-        ~(candidate->attack_state.prepared_frame->attack_flags >> PatProjectileBit) & 1);
+    fighter->contact_was_nonprojectile = ~(candidate->attack_state.prepared_frame->attack_flags >> PatProjectileBit) & 1;
     if (try_reversal_contact(candidate, fighter)) {
         return;
     }

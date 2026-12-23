@@ -34,9 +34,9 @@ enum DesignObjectKind {
 static void __stdcall initialize_design_gage(CGage *gage,
     int mode, DesignTextureHandle handle, int width, int height)
 {
-    gage->texture_width = static_cast<float>(width);
+    gage->texture_width = width;
     gage->fill_mode = mode;
-    gage->texture_height = static_cast<float>(height);
+    gage->texture_height = height;
     gage->pivot_x = 0;
     gage->pivot_y = 0;
     gage->texture_handle = handle;
@@ -77,9 +77,9 @@ static inline void read_design_position(CFileReader &reader,
     CDesignObjectBase &object, int &coordinate)
 {
     reader.read(&coordinate, 4);
-    object.position_x = static_cast<float>(coordinate);
+    object.position_x = coordinate;
     reader.read(&coordinate, 4);
-    object.position_y = static_cast<float>(coordinate);
+    object.position_y = coordinate;
 }
 
 #if !_HAS_ITERATOR_DEBUGGING
@@ -226,7 +226,7 @@ void CDesignBase::load(const char *path)
             reader->read(&input_texture, 4);
             // The original validates this index even though number dimensions
             // are supplied separately, rather than using the rectangle value.
-            static_cast<void>(rectangles[input_texture]);
+            rectangles[input_texture];
             read_design_position(*reader, *object, coordinate);
             reader->read(&input_width, 4);
             reader->read(&input_height, 4);
@@ -235,7 +235,7 @@ void CDesignBase::load(const char *path)
             reader->read(&input_integer_digits, 4);
             reader->read(&input_fractional_digits, 4);
             object->number.initialize(texture_handles[input_texture], 0, 0,
-                input_width, input_height, input_columns, static_cast<float>(input_spacing),
+                input_width, input_height, input_columns, input_spacing,
                 input_integer_digits, input_fractional_digits, 0);
             CDesignObjectBase *const entry = object;
             publish_design_entry(objects_by_id, object_id, entry);

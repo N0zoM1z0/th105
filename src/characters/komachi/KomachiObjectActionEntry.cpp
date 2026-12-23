@@ -10,14 +10,14 @@ using namespace th105;
 // Evidence: docs/KOMACHI_OBJECT_ENTRY_2026_10_24.md.
 namespace th105 {
 
-#define SELECT() select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]))
+#define SELECT() select_sequence(spawn_params[SpawnParamVariant])
 #define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed])
 #define SPAWN(a)                                                                                   \
-    spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+    spawn_unparented_related_object(a, position_x, position_y, facing, \
                                     1, payload, 3)
 
 __forceinline static float random_float(int n) {
-    return static_cast<float>(static_cast<unsigned>(selector_random_roll(n)));
+    return static_cast<unsigned>(selector_random_roll(n));
 }
 
 } // namespace th105
@@ -75,14 +75,14 @@ void KomachiObject::finalize_action() {
             factor_0 = 2;
         }
         if (sequence_index == 2) {
-            float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
-            scale_y = scale_x = static_cast<float>(scale + 1.0);
+            float scale = random_float(15) * 0.1f;
+            scale_y = scale_x = scale + 1.0;
             rotation_z = random_float(360);
         }
         if (sequence_index == 3) {
-            float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
-            scale_y = scale_x = static_cast<float>(scale + 1.0);
-            delay_0 = static_cast<short>(selector_random_roll(20) + 10);
+            float scale = random_float(15) * 0.1f;
+            scale_y = scale_x = scale + 1.0;
+            delay_0 = selector_random_roll(20) + 10;
             rotation_z = random_float(360);
         }
         return;
@@ -99,9 +99,9 @@ void KomachiObject::finalize_action() {
             position_y = stage_surface_height_at_x(this);
         }
         if (sequence_index == 1) {
-            float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
-            scale_y = scale_x = static_cast<float>(scale + 1.0);
-            delay_0 = static_cast<short>(selector_random_roll(20) + 10);
+            float scale = random_float(15) * 0.1f;
+            scale_y = scale_x = scale + 1.0;
+            delay_0 = selector_random_roll(20) + 10;
             rotation_z = random_float(360);
         }
         if (sequence_index == 2) {
@@ -109,17 +109,17 @@ void KomachiObject::finalize_action() {
             position_y = stage_surface_height_at_x(this);
         }
         if (sequence_index == 3) {
-            float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
-            scale_y = scale_x = static_cast<float>(scale + 1.0);
+            float scale = random_float(15) * 0.1f;
+            scale_y = scale_x = scale + 1.0;
             rotation_z = random_float(360);
-            accel_0 = static_cast<float>(random_float(25) * static_cast<double>(0.01f) + 0.25);
+            accel_0 = random_float(25) * 0.01f + 0.25;
         }
         return;
     case KomachiObjectJibakurei:
         attack_state.skill_index = 1;
         attack_state.remaining_hits = 1;
-        scale_y = scale_x = static_cast<float>(random_float(40) * static_cast<double>(0.01f) + static_cast<double>(0.8f));
-        rotation_z = static_cast<float>(mt19937_next_u32() % 360);
+        scale_y = scale_x = random_float(40) * 0.01f + 0.8f;
+        rotation_z = mt19937_next_u32() % 360;
         SELECT();
         work_short_0 = 0;
         if (sequence_index == 0)
@@ -135,11 +135,11 @@ void KomachiObject::finalize_action() {
         attack_state.skill_index = 5;
         SELECT();
         if (sequence_index == 0) {
-            double scale = static_cast<float>(random_float(50) * static_cast<double>(0.01f));
-            scale_y = scale_x = static_cast<float>(scale + spawn_params[SpawnParamHeading]);
+            double scale = static_cast<float>(random_float(50) * 0.01f);
+            scale_y = scale_x = scale + spawn_params[SpawnParamHeading];
             rotation_z = random_float(360);
-            rotation_x = static_cast<float>(random_float(30) - 15.0);
-            rotation_y = static_cast<float>(random_float(20) + 50.0);
+            rotation_x = random_float(30) - 15.0;
+            rotation_y = random_float(20) + 50.0;
         }
         if (sequence_index == 2) {
             rotation_z = spawn_params[SpawnParamHeading];
@@ -158,13 +158,13 @@ void KomachiObject::finalize_action() {
         if (sequence_index == 1) {
             for (int n = 12; n != 0; --n) {
                 payload[0] = random_float(360);
-                payload[1] = static_cast<float>(random_float(30) + 10.0);
+                payload[1] = random_float(30) + 10.0;
                 payload[2] = 3;
                 SPAWN(KomachiObjectDakkonNoGiB);
             }
         }
         if (sequence_index == 3)
-            scale_y = scale_x = static_cast<float>(random_float(15) * static_cast<double>(0.1f) + 0.5);
+            scale_y = scale_x = random_float(15) * 0.1f + 0.5;
         if (sequence_index == 4)
             attack_state.remaining_hits = 1;
         if (sequence_index == 5)
@@ -187,9 +187,9 @@ void KomachiObject::finalize_action() {
         attack_state.skill_index = 10;
         SELECT();
         if (sequence_index == 0) {
-            roll_0 = static_cast<float>(10.0 - random_float(20));
+            roll_0 = 10.0 - random_float(20);
             rotation_z = random_float(360);
-            scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);
+            scale_y = scale_x = random_float(10) * 0.1f + 0.5;
             color_alpha = 0;
         }
         return;
@@ -242,8 +242,8 @@ void KomachiObject::finalize_action() {
             rotation_z = random_float(360);
             growth_0 = 0.5f;
             MOVE();
-            float scale = static_cast<float>(random_float(10) * static_cast<double>(0.1f));
-            scale_y = scale_x = static_cast<float>(scale + 1.0);
+            float scale = random_float(10) * 0.1f;
+            scale_y = scale_x = scale + 1.0;
         }
         return;
     case KomachiObjectWanderingFuyuurei:
@@ -268,15 +268,15 @@ void KomachiObject::finalize_action() {
             velocity_x = spawn_params[SpawnParamHeading];
             attack_state.remaining_hits = 1;
             sequence_time = static_cast<short>(selector_random_roll(360));
-            float scale = static_cast<float>(random_float(50) * static_cast<double>(0.01f));
-            scale_y = scale_x = static_cast<float>(scale + 1.0);
+            float scale = random_float(50) * 0.01f;
+            scale_y = scale_x = scale + 1.0;
         }
         if (sequence_index == 3) {
             rotation_z = random_float(360);
             growth_0 = 0.5f;
             MOVE();
-            float scale = static_cast<float>(random_float(10) * static_cast<double>(0.1f));
-            scale_y = scale_x = static_cast<float>(scale + 1.0);
+            float scale = random_float(10) * 0.1f;
+            scale_y = scale_x = scale + 1.0;
         }
         return;
     case KomachiObjectFushakuShinmyou:
@@ -289,12 +289,12 @@ void KomachiObject::finalize_action() {
             rotation_z = random_float(360);
             offset_0 = 0.5f;
             MOVE();
-            float scale = static_cast<float>(random_float(10) * static_cast<double>(0.1f));
-            scale_y = scale_x = static_cast<float>(scale + 1.0);
+            float scale = random_float(10) * 0.1f;
+            scale_y = scale_x = scale + 1.0;
         }
         if (sequence_index == 4) {
-            float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
-            scale_y = scale_x = static_cast<float>(scale + 0.5);
+            float scale = random_float(15) * 0.1f;
+            scale_y = scale_x = scale + 0.5;
         }
         return;
     case KomachiObjectGrudgeJibakurei:
@@ -317,19 +317,19 @@ void KomachiObject::finalize_action() {
             velocity_y = spawn_params[SpawnParamVelocityY1];
         }
         if (sequence_index == 1) {
-            float scale = static_cast<float>(random_float(25) * static_cast<double>(0.1f));
-            scale_y = scale_x = static_cast<float>(scale + 1.0);
-            delay_0 = static_cast<short>(selector_random_roll(20) + 10);
+            float scale = random_float(25) * 0.1f;
+            scale_y = scale_x = scale + 1.0;
+            delay_0 = selector_random_roll(20) + 10;
             rotation_z = random_float(360);
         }
         if (sequence_index == 2)
             growth_0 = 1;
         if (sequence_index == 3) {
-            float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
-            scale_y = scale_x = static_cast<float>(scale + 1.0);
-            delay_0 = static_cast<short>(selector_random_roll(20) + 10);
+            float scale = random_float(15) * 0.1f;
+            scale_y = scale_x = scale + 1.0;
+            delay_0 = selector_random_roll(20) + 10;
             rotation_z = random_float(360);
-            spin_1 = static_cast<float>(random_float(8) - 4.0);
+            spin_1 = random_float(8) - 4.0;
         }
         if (sequence_index == 4)
             growth_0 = 0.6f;
@@ -347,12 +347,12 @@ void KomachiObject::finalize_action() {
         SELECT();
         if (sequence_index == 0) {
             color_alpha = 0;
-            amplitude_0 = static_cast<float>(random_float(20) * static_cast<double>(0.1f) + 2.0);
+            amplitude_0 = random_float(20) * 0.1f + 2.0;
             if (static_cast<unsigned>(selector_random_roll(100)) < 50)
                 amplitude_0 = -amplitude_0;
         }
         if (sequence_index == 1)
-            scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);
+            scale_y = scale_x = random_float(10) * 0.1f + 0.5;
         if (sequence_index == 2)
             attack_state.remaining_hits = 1;
         if (sequence_index == 3)
@@ -362,7 +362,7 @@ void KomachiObject::finalize_action() {
             factor_0 = 1;
         }
         if (sequence_index == 5)
-            scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);
+            scale_y = scale_x = random_float(10) * 0.1f + 0.5;
         return;
     case KomachiStoryObjectSenbetsuScythe:
         SELECT();
@@ -373,16 +373,16 @@ void KomachiObject::finalize_action() {
         if (sequence_index == 4)
             growth_0 = 0.6f;
         if (sequence_index == 6) {
-            float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
-            scale_y = scale_x = static_cast<float>(scale + 1.0);
-            random_0 = static_cast<short>(selector_random_roll(20) + 10);
+            float scale = random_float(15) * 0.1f;
+            scale_y = scale_x = scale + 1.0;
+            random_0 = selector_random_roll(20) + 10;
             rotation_z = random_float(360);
-            spin_1 = static_cast<float>(random_float(8) - 4.0);
+            spin_1 = random_float(8) - 4.0;
         }
         if (sequence_index == 7) {
-            float scale = static_cast<float>(random_float(25) * static_cast<double>(0.1f));
-            scale_y = scale_x = static_cast<float>(scale + 1.0);
-            random_0 = static_cast<short>(selector_random_roll(20) + 10);
+            float scale = random_float(25) * 0.1f;
+            scale_y = scale_x = scale + 1.0;
+            random_0 = selector_random_roll(20) + 10;
             rotation_z = random_float(360);
         }
         if (sequence_index >= 10 && sequence_index <= 13) {
@@ -409,9 +409,9 @@ void KomachiObject::finalize_action() {
             }
         }
         if (sequence_index == 1) {
-            float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
-            scale_y = scale_x = static_cast<float>(scale + 1.0);
-            delay_0 = static_cast<short>(selector_random_roll(20) + 10);
+            float scale = random_float(15) * 0.1f;
+            scale_y = scale_x = scale + 1.0;
+            delay_0 = selector_random_roll(20) + 10;
             rotation_z = random_float(360);
         }
         return;
@@ -425,13 +425,13 @@ void KomachiObject::finalize_action() {
         if (sequence_index == 1) {
             for (int n = 12; n != 0; --n) {
                 payload[0] = random_float(360);
-                payload[1] = static_cast<float>(random_float(30) + 10.0);
+                payload[1] = random_float(30) + 10.0;
                 payload[2] = 3;
                 SPAWN(KomachiStoryObjectSoulGameB);
             }
         }
         if (sequence_index == 3)
-            scale_y = scale_x = static_cast<float>(random_float(15) * static_cast<double>(0.1f) + 0.5);
+            scale_y = scale_x = random_float(15) * 0.1f + 0.5;
         return;
     }
     case FighterObjectParticle:

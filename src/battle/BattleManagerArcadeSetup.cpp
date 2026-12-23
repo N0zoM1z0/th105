@@ -113,14 +113,11 @@ void CBattleManagerArcade::prepare_battle_setup(MatchSetup *setup)
 
     if ((get_score_data()->story_progress_flags & ScoreData::FINAL_STORY_ROUTE_CLEARED) != 0) {
         if (setup->sides[0].character_key == CharacterRemilia) {
-            setup->stage = static_cast<signed char>(
-                selector_random_roll(2) ? 14 : 16);
+            setup->stage = selector_random_roll(2) ? 14 : 16;
         } else {
-            setup->stage = static_cast<signed char>(
-                get_stage_for_character(setup->sides[1].character_key));
+            setup->stage = get_stage_for_character(setup->sides[1].character_key);
         }
-        setup->bgm_id = static_cast<signed char>(
-            get_bgm_for_character(setup->sides[1].character_key));
+        setup->bgm_id = get_bgm_for_character(setup->sides[1].character_key);
     } else {
         setup->stage = 0;
         setup->bgm_id = 0;

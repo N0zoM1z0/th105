@@ -20,7 +20,7 @@ unsigned int CDPP_ACK_INFO::serialize(void *buffer)
     for (int side = 0; side < 2; ++side) {
         *output++ = character_keys[side];
         *output++ = palettes[side];
-        *output++ = static_cast<unsigned char>(decks[side].size());
+        *output++ = decks[side].size();
         unsigned index = 0;
         if (decks[side].size() > 0) {
             do {
@@ -37,7 +37,7 @@ unsigned int CDPP_ACK_INFO::serialize(void *buffer)
     memcpy(output, &seed, sizeof(seed));
     output += 4;
     *output++ = match_serial;
-    return static_cast<unsigned int>(output - static_cast<unsigned char *>(buffer));
+    return output - buffer;
 }
 
 void CDPP_ACK_INFO::parse(const unsigned char *input)

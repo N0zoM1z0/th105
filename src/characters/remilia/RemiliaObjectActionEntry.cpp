@@ -9,7 +9,7 @@ using namespace th105;
 namespace th105 {
 
 __forceinline static float random_float(int limit) {
-    return static_cast<float>(static_cast<unsigned>(selector_random_roll(limit)));
+    return static_cast<unsigned>(selector_random_roll(limit));
 }
 
 } // namespace th105
@@ -32,7 +32,7 @@ void RemiliaObject::finalize_action() {
     work_short_4 = 0;
     switch (current_action) {
     case RemiliaObjectShotB:
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -53,7 +53,7 @@ void RemiliaObject::finalize_action() {
         }
         return;
     case RemiliaObjectShotC:
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 10;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -62,24 +62,24 @@ void RemiliaObject::finalize_action() {
         return;
     case 803:
         attack_state.remaining_hits = 1;
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         return;
     case RemiliaObjectDemonLordWalkA:
         attack_state.skill_index = 0;
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             rotation_z = random_float(360);
             scale_y = scale_x = random_float(10) * 0.05f + 1.0f;
         }
         return;
     case RemiliaObjectVampireClaw:
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         return;
     case RemiliaObjectServantFlier:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         attack_state.skill_index = 1;
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             rotation_y = 70.0f;
             ease_0 = 1.0f;
@@ -107,23 +107,23 @@ void RemiliaObject::finalize_action() {
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         attack_state.skill_index = 5;
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         return;
     case RemiliaObjectDemonsDinnerFork:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         attack_state.skill_index = 9;
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         return;
     case RemiliaObjectDemonLordCradle:
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         return;
     case RemiliaObjectDemonLordWalkB:
         attack_state.skill_index = 6;
         rotation_z = spawn_params[SpawnParamHeading];
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             attack_state.remaining_hits = 4;
         if (sequence_index == 3)
@@ -133,7 +133,7 @@ void RemiliaObject::finalize_action() {
         return;
     case RemiliaObjectDemonLordArrow:
         attack_state.skill_index = 3;
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             center_x = 0.0f;
             center_y = 80.0f;
@@ -142,7 +142,7 @@ void RemiliaObject::finalize_action() {
         return;
     case RemiliaObjectSealingFear:
         attack_state.skill_index = 7;
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         switch (sequence_index) {
         case 0:
             rotation_z = random_float(360);
@@ -175,23 +175,23 @@ void RemiliaObject::finalize_action() {
         return;
     case RemiliaObjectMelee:
         rotation_z = spawn_params[SpawnParamHeading];
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         return;
     case RemiliaObjectRedNightlessCastle:
         ignores_time_stop = 1;
         attack_state.remaining_hits = 1;
         if (spawn_params[SpawnParamVariant] != 0.0f)
-            select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+            select_sequence(spawn_params[SpawnParamVariant]);
         return;
     case RemiliaObjectHeartBreak:
         if (spawn_params[SpawnParamVariant] != 0.0f)
-            select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+            select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 1)
             ignores_time_stop = 1;
         if (sequence_index == 2 || sequence_index == 3) {
             double const angle = spawn_params[SpawnParamHeading];
             attack_state.remaining_hits = 1;
-            rotation_z = static_cast<float>(angle);
+            rotation_z = angle;
         }
         if (sequence_index == 4)
             growth_0 = 0.25f;
@@ -199,7 +199,7 @@ void RemiliaObject::finalize_action() {
     case RemiliaObjectDemonKingCradle:
         ignores_time_stop = 1;
         if (spawn_params[SpawnParamVariant] != 0.0f)
-            select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+            select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 1) {
             rotation_z = random_float(360);
             rotation_y = 45.0f;
@@ -212,7 +212,7 @@ void RemiliaObject::finalize_action() {
         ignores_time_stop = 1;
         attack_state.remaining_hits = 1;
         if (spawn_params[SpawnParamVariant] != 0.0f)
-            select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+            select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 4)
             ease_0 = 1.0f;
         if (sequence_index == 6) {
@@ -228,7 +228,7 @@ void RemiliaObject::finalize_action() {
         return;
     case RemiliaObjectSpearTheGungnir:
         if (spawn_params[SpawnParamVariant] != 0.0f)
-            select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+            select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 1)
             ignores_time_stop = 1;
         if (sequence_index == 2) {
@@ -257,7 +257,7 @@ void RemiliaObject::finalize_action() {
         return;
     case RemiliaObjectDraculaCradle:
         if (spawn_params[SpawnParamVariant] != 0.0f)
-            select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+            select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 1) {
             rotation_z = random_float(360);
             rotation_y = 60.0f;
@@ -272,7 +272,7 @@ void RemiliaObject::finalize_action() {
         return;
     case RemiliaObjectBadLadyScramble:
         if (spawn_params[SpawnParamVariant] != 0.0f)
-            select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+            select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 1) {
             rotation_z = random_float(360);
             rotation_y = 60.0f;
@@ -288,15 +288,15 @@ void RemiliaObject::finalize_action() {
     case RemiliaObjectMiserableFate:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         return;
     case RemiliaStoryObjectMiserableFate:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         return;
     case RemiliaStoryObjectBombardNight:
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         switch (sequence_index) {
         case 0:
             rotation_z = random_float(360);
@@ -340,7 +340,7 @@ void RemiliaObject::finalize_action() {
             return;
         case 10:
             rotation_z = random_float(360);
-            rotation_y = static_cast<float>(static_cast<unsigned>(selector_random_roll(20) + 50));
+            rotation_y = static_cast<unsigned>(selector_random_roll(20) + 50);
             if (static_cast<unsigned>(selector_random_roll(100)) < 50)
                 rotation_x = 180.0f;
             scale_y = scale_x = random_float(40) * 0.01f + 0.8f;
@@ -348,7 +348,7 @@ void RemiliaObject::finalize_action() {
         }
         return;
     case RemiliaStoryObjectVampireSwoop:
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 5) {
             attack_state.remaining_hits = 1;
             rotation_z = spawn_params[SpawnParamHeading];
@@ -370,7 +370,7 @@ void RemiliaObject::finalize_action() {
             scale_y = scale_x = random_float(10) * 0.1f + 0.5f;
         return;
     case RemiliaStoryObjectRemiliaStalker:
-        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             rotation_z = spawn_params[SpawnParamHeading];
         if (sequence_index == 1)

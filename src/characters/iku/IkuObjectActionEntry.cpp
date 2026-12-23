@@ -9,15 +9,15 @@ using namespace th105;
 // JP1.06a 0x0063B310, exact.
 namespace th105 {
 #define SKILL (owner_character->skill_levels[IkuLevelDragonEye])
-#define SELECT() select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]))
+#define SELECT() select_sequence(spawn_params[SpawnParamVariant])
 #define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed])
 #define SPAWN(a, x, y, layer)                                                         \
-    spawn_parented_related_object(a, x, y, static_cast<unsigned char>(facing), layer, \
+    spawn_parented_related_object(a, x, y, facing, layer, \
                                   payload, 3)
 #define UNSPAWN(a)                                                                                 \
-    spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+    spawn_unparented_related_object(a, position_x, position_y, facing, \
                                     1, payload, 3)
-__forceinline static float random_float(int n) { return static_cast<float>(static_cast<unsigned>(selector_random_roll(n))); }
+__forceinline static float random_float(int n) { return static_cast<unsigned>(selector_random_roll(n)); }
 } // namespace th105
 
 void IkuObject::finalize_action()
@@ -89,13 +89,13 @@ void IkuObject::finalize_action()
                 spin_1 = -1;
         }
         if (sequence_index == 3) {
-            rotation_x = static_cast<signed char>(facing)*spawn_params[SpawnParamHeading];
+            rotation_x = facing*spawn_params[SpawnParamHeading];
             rotation_y = 70;
         }
         if (sequence_index == 4) {
             rotation_y = 70;
             rotation_z = spawn_params[SpawnParamHeading];
-            rotation_x = static_cast<signed char>(facing)*-20.0;
+            rotation_x = facing*-20.0;
         }
         if (sequence_index == 5) {
             rotation_z = spawn_params[SpawnParamHeading];
@@ -242,8 +242,8 @@ void IkuObject::finalize_action()
             replace_secondary_animation(990, 15, 30, 1, 2);
         }
         if (sequence_index == 2) {
-            float scale = random_float(5)*static_cast<double>(0.1f);
-            scale_y = scale_x = static_cast<float>(scale + 0.75);
+            float scale = random_float(5)*0.1f;
+            scale_y = scale_x = scale + 0.75;
         }
         if (sequence_index == 3) {
             payload[0] = 0;
@@ -252,7 +252,7 @@ void IkuObject::finalize_action()
             UNSPAWN(IkuObjectRyuujinLightning);
         }
         if (sequence_index == 4) {
-            float scale = random_float(10)*static_cast<double>(0.01f);
+            float scale = random_float(10)*0.01f;
             growth_0 = scale + 0.25;
             rotation_x = random_float(120) - 60.0;
             rotation_y = random_float(120) - 60.0;
@@ -282,8 +282,8 @@ void IkuObject::finalize_action()
             SPAWN(IkuObjectDragonEye, position_x, position_y, 1);
         }
         if (sequence_index == 3) {
-            float scale = random_float(5)*static_cast<double>(0.1f);
-            scale_y = scale_x = static_cast<float>(scale + 0.75);
+            float scale = random_float(5)*0.1f;
+            scale_y = scale_x = scale + 0.75;
         }
         return;
     }
@@ -300,14 +300,14 @@ void IkuObject::finalize_action()
             ease_2 = 1;
         }
         if (sequence_index == 3) {
-            float scale = random_float(10)*static_cast<double>(0.1f);
-            scale_y = scale_x = static_cast<float>(scale + 0.5);
+            float scale = random_float(10)*0.1f;
+            scale_y = scale_x = scale + 0.5;
         }
         if (sequence_index == 4)
             growth_0 = 1;
         if (sequence_index == 5) {
             rotation_z = random_float(360);
-            scale_y = scale_x = static_cast<float>(random_float(60)*static_cast<double>(0.01f) + 1.0);
+            scale_y = scale_x = random_float(60)*0.01f + 1.0;
         }
         return;
 
@@ -365,7 +365,7 @@ void IkuObject::finalize_action()
         ignores_time_stop = 1;
         SELECT();
         if (sequence_index == 1) {
-            scale_y = scale_x = static_cast<float>(random_float(5)*static_cast<double>(0.1f) + 0.5);
+            scale_y = scale_x = random_float(5)*0.1f + 0.5;
             rotation_z = random_float(360);
             rotation_y = random_float(90) - 45.0;
             rotation_x = random_float(90) - 45.0;
@@ -396,12 +396,12 @@ void IkuObject::finalize_action()
         if (sequence_index == 3)
             color_alpha = 0;
         if (sequence_index == 4) {
-            float scale = random_float(50)*static_cast<double>(0.01f);
-            scale_y = scale_x = static_cast<float>(scale + 0.5);
+            float scale = random_float(50)*0.01f;
+            scale_y = scale_x = scale + 0.5;
         }
         if (sequence_index == 7) {
-            float scale = random_float(50)*static_cast<double>(0.01f);
-            scale_y = scale_x = static_cast<float>(scale + 0.5);
+            float scale = random_float(50)*0.01f;
+            scale_y = scale_x = scale + 0.5;
             rotation_z = random_float(360);
             attack_state.remaining_hits = 1;
         }
@@ -421,8 +421,8 @@ void IkuObject::finalize_action()
         if (sequence_index == 2)
             attack_state.remaining_hits = 1;
         if (sequence_index == 3) {
-            float scale = random_float(10)*static_cast<double>(0.1f);
-            scale_y = scale_x = static_cast<float>(scale + 0.5);
+            float scale = random_float(10)*0.1f;
+            scale_y = scale_x = scale + 0.5;
         }
         if (sequence_index == 4) {
             scale_x = 0;
@@ -463,8 +463,8 @@ void IkuObject::finalize_action()
             SPAWN(IkuStoryObjectDragonEyes, position_x, position_y, 1);
         }
         if (sequence_index == 3) {
-            float scale = random_float(5)*static_cast<double>(0.1f);
-            scale_y = scale_x = static_cast<float>(scale + 0.75);
+            float scale = random_float(5)*0.1f;
+            scale_y = scale_x = scale + 0.75;
         }
         if (sequence_index == 4) {
             scale_y = 4;
@@ -501,8 +501,8 @@ void IkuObject::finalize_action()
         if (sequence_index == 6)
             color_alpha = 0;
         if (sequence_index == 7) {
-            float scale = random_float(50)*static_cast<double>(0.01f);
-            scale_y = scale_x = static_cast<float>(scale + 0.5);
+            float scale = random_float(50)*0.01f;
+            scale_y = scale_x = scale + 0.5;
             rotation_z = random_float(360);
             attack_state.remaining_hits = 1;
         }
@@ -532,12 +532,12 @@ void IkuObject::finalize_action()
         if (sequence_index == 3)
             color_alpha = 0;
         if (sequence_index == 4) {
-            float scale = random_float(50)*static_cast<double>(0.01f);
-            scale_y = scale_x = static_cast<float>(scale + 0.5);
+            float scale = random_float(50)*0.01f;
+            scale_y = scale_x = scale + 0.5;
         }
         if (sequence_index == 7) {
-            float scale = random_float(50)*static_cast<double>(0.01f);
-            scale_y = scale_x = static_cast<float>(scale + 0.5);
+            float scale = random_float(50)*0.01f;
+            scale_y = scale_x = scale + 0.5;
             rotation_z = random_float(360);
             attack_state.remaining_hits = 1;
         }
@@ -566,8 +566,8 @@ void IkuObject::finalize_action()
         if (spawn_params[SpawnParamVariant]>0.0f)
             SELECT();
         if (sequence_index == 1) {
-            float scale = random_float(10)*static_cast<double>(0.1f);
-            scale_y = scale_x = static_cast<float>(scale + 1.0);
+            float scale = random_float(10)*0.1f;
+            scale_y = scale_x = scale + 1.0;
         }
         return;
 

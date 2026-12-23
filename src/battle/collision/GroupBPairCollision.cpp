@@ -34,10 +34,10 @@ int CBattleManagerBase::test_hurt_boxes_overlap(
                 } else {
                     LocalAabb *second_box = (&second->attack_state.hurt_boxes[second_index]);
                     LocalAabb *first_box = (&first->attack_state.hurt_boxes[first_index]);
-                    unsigned overlap = static_cast<unsigned>(second_box->top) - first_box->bottom;
-                    overlap &= static_cast<unsigned>(first_box->top) - second_box->bottom;
-                    overlap &= static_cast<unsigned>(first_box->left) - second_box->right;
-                    overlap &= static_cast<unsigned>(second_box->left) - first_box->right;
+                    unsigned overlap = second_box->top - first_box->bottom;
+                    overlap &= first_box->top - second_box->bottom;
+                    overlap &= first_box->left - second_box->right;
+                    overlap &= second_box->left - first_box->right;
                     if ((overlap & 0x80000000u) != 0) {
                         accumulate_collision_extents(first_box, second_box);
                         hit = 1;

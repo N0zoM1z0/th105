@@ -49,10 +49,10 @@ void SpellCardBanner::render()
     g_renderer.set_blend_mode(RenderBlendAlpha);
     CSprite *primary = &frame_sprite;
     primary->set_color(
-        (static_cast<unsigned>(alpha_primary) << 24) | 0x00ffffff);
+        (alpha_primary << 24) | 0x00ffffff);
     CSprite *secondary = &name_sprite;
     secondary->set_color(
-        (static_cast<unsigned>(alpha_secondary) << 24) | 0x00ffffff);
+        (alpha_secondary << 24) | 0x00ffffff);
 
     float scale = name_scale;
     secondary->scale_x = scale;
@@ -61,14 +61,14 @@ void SpellCardBanner::render()
     if (!mirrored) {
         primary->render(x, y);
         secondary->render(
-            static_cast<float>(x + 20.0),
-            static_cast<float>(y + 20.0));
+            x + 20.0,
+            y + 20.0);
     } else {
         primary->render(
-            static_cast<float>(440.0 - x), y);
+            440.0 - x, y);
         secondary->render(
-            static_cast<float>(620.0 - x),
-            static_cast<float>(y + 20.0));
+            620.0 - x,
+            y + 20.0);
     }
 }
 

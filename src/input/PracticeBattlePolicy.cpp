@@ -43,7 +43,7 @@ void PracticeSettings::apply_to_fighters()
             fighters[1]->attack_state.health=fighters[1]->attack_state.max_health;
             int spirit = g_practice_settings->dummy_spirit_fifths * FullSpiritCapacity / 5;
             if(fighters[1]->spirit<spirit)spirit=fighters[1]->spirit;
-            fighters[1]->spirit=static_cast<short>(spirit);
+            fighters[1]->spirit=spirit;
             fighters[1]->max_spirit=FullSpiritCapacity;
             fighters[1]->orb_repair_progress=0;
         }
@@ -62,7 +62,7 @@ void PracticeSettings::apply_to_fighters()
                 rebind_selected_input(1,1);
                 if(get_selected_input(1)) {
                     get_player_slot_record(1)->select_input_source(
-                        static_cast<signed char>(get_selected_input_source(1)));
+                        get_selected_input_source(1));
                     fighters[1]->input_binding=&get_player_slot_record(1)->input_link;
                 }
             }

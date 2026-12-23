@@ -82,10 +82,8 @@ void CGage::render(float x, float y)
     }
     }
     if (angle != 0.0f) {
-        float cosine = static_cast<float>(
-            lookup_orientation_cosine_quantized_abs(angle));
-        float sine = static_cast<float>(
-            lookup_orientation_sine_quantized_abs(angle));
+        float cosine = lookup_orientation_cosine_quantized_abs(angle);
+        float sine = lookup_orientation_sine_quantized_abs(angle);
         float old_x = vertices[0].x;
         float old_y = vertices[0].y;
         vertices[0].x = x + (old_x - x) * cosine - (old_y - y) * sine;

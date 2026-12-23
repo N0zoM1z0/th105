@@ -18,11 +18,11 @@ void ComboCounter::render()
 
     unsigned char alpha = 0xff;
     if (visible_frames < 30)
-        alpha = static_cast<unsigned char>(visible_frames * 255 / 30);
+        alpha = visible_frames * 255 / 30;
 
     g_renderer.set_blend_mode(RenderBlendAlpha);
     display->design.set_color(
-        (static_cast<unsigned>(alpha) << 24) | 0x00ffffff);
+        (alpha << 24) | 0x00ffffff);
     display->render_combo(render_x, y, fighter, &labels);
 }
 
@@ -40,7 +40,7 @@ void ComboCounter::update()
                     ComboLabel entry;
                     entry.offset_x = 0.0f;
                     entry.slide_timer = 10;
-                    entry.modifier_slot = static_cast<unsigned char>(i);
+                    entry.modifier_slot = i;
                     labels.push_back(entry);
                 }
             }

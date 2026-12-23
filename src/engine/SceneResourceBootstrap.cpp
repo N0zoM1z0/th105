@@ -141,7 +141,7 @@ void __cdecl initialize_scene_resources()
     bindings.buttons[InputButtonStart] = 6;
     g_frame_result_inputs.assign(g_direct_input_backend.gamepad_count, CInputManagerEx());
     for (unsigned index = 0; index < g_frame_result_inputs.size(); ++index) {
-        bindings.source_id = static_cast<signed char>(index);
+        bindings.source_id = index;
         g_frame_result_inputs[index].assign_bindings(&bindings);
         g_combined_menu_input.sources.push_back(&g_frame_result_inputs[index]);
     }
@@ -157,8 +157,7 @@ void __cdecl initialize_scene_resources()
     g_score_data.load();
     if (g_game_config.fullscreen)
         SendMessageA(g_main_window, WM_SYSKEYDOWN, VK_RETURN, 0);
-    const float volume = static_cast<float>(
-        static_cast<double>(g_game_config.volume_bgm) * 0.01f * 0.75);
+    const float volume = g_game_config.volume_bgm * 0.01f * 0.75;
     g_bgm_service.set_master_gain(volume);
     apply_se_percent(g_game_config.volume_se);
 }

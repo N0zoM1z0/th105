@@ -12,7 +12,7 @@ struct AngleLookupStartup {
     AngleLookupStartup()
     {
         for (int i = 0; i < 3600; ++i)
-            g_orientation_cosine_table[i] = static_cast<float>(cos((i / 10.0) * 3.1415926535 / 180.0));
+            g_orientation_cosine_table[i] = cos((i / 10.0) * 3.1415926535 / 180.0);
 
         g_orientation_cosine_table[0] = 1.0f;
         g_orientation_cosine_table[900] = 0.0f;

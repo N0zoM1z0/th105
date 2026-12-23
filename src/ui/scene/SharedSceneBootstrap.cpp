@@ -29,7 +29,7 @@ void __cdecl initialize_shared_battle_runtime()
         wsprintfA(path, "data/bgm/st%02d.ogg", track);
         const unsigned path_key = case_insensitive_crc32(
             reinterpret_cast<const unsigned char *>(path),
-            static_cast<int>(strlen(path)));
+            strlen(path));
         g_bgm_banner_actions.insert(
             std::make_pair(path_key, static_cast<unsigned short>(track + FirstBgmBannerAction)));
     }

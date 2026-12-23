@@ -44,7 +44,7 @@ void ScoreData::save()
     ScoreBuffer encoded(0x80000);
     unsigned count = encode_score_payload(serialized.data, serialized.position, encoded.data, 0x80000);
     for (unsigned index = 0; index < count; ++index)
-        serialized.data[count - index - 1] = encoded.data[index] ^ static_cast<unsigned char>(index * 7);
+        serialized.data[count - index - 1] = encoded.data[index] ^ (index * 7);
     file.write(serialized.data, count);
 }
 }

@@ -38,8 +38,8 @@ void Menu::render_profile_menu_footer()
     if (g_profile_message_main->enabled) {
         g_profile_footer_background.CDesignBase::render();
         g_profile_message_sprite.render(
-            static_cast<float>(g_profile_message_main->position_x + 4.0),
-            static_cast<float>(g_profile_message_main->position_y + 10.0));
+            g_profile_message_main->position_x + 4.0,
+            g_profile_message_main->position_y + 10.0);
     }
 }
 
@@ -49,20 +49,17 @@ extern "C" void __stdcall render_menu_list(bool alternate)
     if (alternate) {
         g_menu_cursor_sprite.scale_x = 0.5f;
         g_menu_cursor_sprite.scale_y = 1.0f;
-        float y = static_cast<float>(
-            static_cast<double>(
-                g_profile_global_cursor.selection -
+        float y = (g_profile_global_cursor.selection -
                 g_profile_global_cursor.window_start) *
                 16.0 +
-            128.0);
+            128.0;
         g_menu_cursor_sprite.render(388.0f, y);
     }
 
     unsigned int i = 0;
     do {
-        float row = static_cast<float>(i);
-        float y = static_cast<float>(
-            static_cast<double>(row) * 16.0 + 128.0);
+        float row = i;
+        float y = row * 16.0 + 128.0;
         g_profile_ui_files.render_item(
             392.0f,
             y,
@@ -77,27 +74,25 @@ void Menu::render_profile_player_slot(
     g_profile_player_list.CDesignBase::render_offset(x, y);
     ::CDesignObjectBase *anchor = g_profile_player_anchor;
     player->name_sprite.render(
-            static_cast<float>(anchor->position_x + 88.0 + x),
-            static_cast<float>(anchor->position_y + 10.0 + y));
+            anchor->position_x + 88.0 + x,
+            anchor->position_y + 10.0 + y);
 }
 
 
 void Menu::render_profile_tiles()
 {
     int i = 0;
-    signed char count = static_cast<signed char>(g_card_reward_rolls);
+    signed char count = g_card_reward_rolls;
     if (count <= 0)
         return;
     do {
         if (i >= 32)
             break;
-        float y = static_cast<float>(
-            static_cast<double>(i % 16) * 16.0 + 125.0);
-        float x = static_cast<float>(
-            static_cast<double>(i / 16) * 260.0 + 60.0);
+        float y = (i % 16) * 16.0 + 125.0;
+        float x = (i / 16) * 260.0 + 60.0;
         g_profile_tile.render(x, y, 0, i);
         ++i;
-        count = static_cast<signed char>(g_card_reward_rolls);
+        count = g_card_reward_rolls;
     } while (i < count);
 }
 

@@ -4,16 +4,14 @@ using namespace th105;
 
 int AttackObject::calculate_scaled_hit_damage()
 {
-    return static_cast<int>(
-        calculate_prepared_damage_scale() *
-        static_cast<float>(attack_state.prepared_frame->base_hit_damage));
+    return calculate_prepared_damage_scale() *
+        attack_state.prepared_frame->base_hit_damage;
 }
 
 int AttackObject::calculate_scaled_chip_damage()
 {
-    return static_cast<int>(
-        calculate_prepared_damage_scale() *
-        static_cast<float>(attack_state.prepared_frame->base_chip_damage));
+    return calculate_prepared_damage_scale() *
+        attack_state.prepared_frame->base_chip_damage;
 }
 
 

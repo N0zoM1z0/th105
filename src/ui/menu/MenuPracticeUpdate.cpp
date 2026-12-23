@@ -37,7 +37,7 @@ bool CMenuPractice::update()
     }
     for (int row = SpiritRow; row < ExitToSelectRow; ++row) {
         for (unsigned int i = 0; i < option_items[row].size(); ++i) {
-            if (i == static_cast<unsigned int>(settings->menu_options[row - WeatherRow]))
+            if (i == settings->menu_options[row - WeatherRow])
                 option_items[row][i]->set_color(0xffffffffu);
             else
                 option_items[row][i]->set_color(0xff808080u);

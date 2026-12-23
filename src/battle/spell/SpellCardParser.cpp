@@ -26,11 +26,11 @@ void SpellCardCsvLoader::parse_spell_csv_and_build_card_resources(
         SpellCardRecord parsed;
         const int key = reader.next_int();
         reader.next_string(parsed.name);
-        parsed.kind = static_cast<signed char>(reader.next_int());
-        parsed.kind_payload = static_cast<short>(reader.next_int());
+        parsed.kind = reader.next_int();
+        parsed.kind_payload = reader.next_int();
         reader.next_string(parsed.description);
-        parsed.story_time_limit_frames = static_cast<short>(reader.next_int());
-        parsed.reward_tier = static_cast<short>(reader.next_int());
+        parsed.story_time_limit_frames = reader.next_int();
+        parsed.reward_tier = reader.next_int();
 
         SpellTextureHandles *handles = image_owner;
         if (handles != 0) {

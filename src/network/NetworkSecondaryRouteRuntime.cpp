@@ -9,7 +9,7 @@ int CNetworkClient::route_payload(unsigned, int *code, const unsigned char *pack
     int, void **data, unsigned short *length)
 {
     if (packet[0] != 0) {
-        *code = static_cast<unsigned char>(option_flag);
+        *code = option_flag;
         return RoutePayloadRejected;
     }
     if (option_flag == 0) {
@@ -50,7 +50,7 @@ int CNetworkServer::route_payload(unsigned slot, int *code, const unsigned char 
             *code = option_flag != 0;
             return RoutePayloadRejected;
         }
-        signed char count = static_cast<signed char>(packet[1]);
+        signed char count = packet[1];
         if (static_cast<unsigned char>(count) < 0x20 && count > 0) {
             strncpy_s(
                 profile.names[1],

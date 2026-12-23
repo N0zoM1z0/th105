@@ -10,14 +10,14 @@ using namespace th105;
 // See docs/SUIKA_OBJECT_ENTRY_2026_10_24.md.
 namespace th105 {
 
-#define SELECT() select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]))
+#define SELECT() select_sequence(spawn_params[SpawnParamVariant])
 #define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed])
 #define SPAWN(a, l)                                                                                \
-    spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+    spawn_unparented_related_object(a, position_x, position_y, facing, \
                                     l, payload, 3)
 
 __forceinline static float random_float(int n) {
-    return static_cast<float>(static_cast<unsigned>(selector_random_roll(n)));
+    return static_cast<unsigned>(selector_random_roll(n));
 }
 
 } // namespace th105
@@ -49,9 +49,9 @@ void SuikaObject::finalize_action() {
         if (sequence_index == 3)
             MOVE();
         if (sequence_index == 5) {
-            scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 1.0);
+            scale_y = scale_x = random_float(10) * 0.1f + 1.0;
             rotation_z = random_float(360);
-            spin_0 = random_float(40) * static_cast<double>(0.1f) - 2.0;
+            spin_0 = random_float(40) * 0.1f - 2.0;
         }
         return;
     case SuikaObjectShotC:
@@ -86,10 +86,10 @@ void SuikaObject::finalize_action() {
             rotation_y = random_float(360);
         }
         if (sequence_index == 3) {
-            float product = random_float(100) * static_cast<double>(0.1f);
+            float product = random_float(100) * 0.1f;
             spin_0 = product - 5.0;
             rotation_z = random_float(360);
-            scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 1.0);
+            scale_y = scale_x = random_float(10) * 0.1f + 1.0;
         }
         return;
     }
@@ -106,7 +106,7 @@ void SuikaObject::finalize_action() {
         }
         if (sequence_index == 1) {
             rotation_z = random_float(360);
-            scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.05f) + 1.0);
+            scale_y = scale_x = random_float(10) * 0.05f + 1.0;
         }
         if (sequence_index == 2)
             rotation_x = 80;
@@ -160,18 +160,18 @@ void SuikaObject::finalize_action() {
         if (sequence_index == 3)
             scale_y = scale_x = spawn_params[SpawnParamScale3];
         if (sequence_index == 4) {
-            float product = random_float(100) * static_cast<double>(0.1f);
+            float product = random_float(100) * 0.1f;
             spin_0 = product - 5.0;
             rotation_z = random_float(360);
-            double const delta = random_float(10) * static_cast<double>(0.1f);
-            scale_y = scale_x = static_cast<float>(delta + spawn_params[SpawnParamScale3]);
+            double const delta = random_float(10) * 0.1f;
+            scale_y = scale_x = delta + spawn_params[SpawnParamScale3];
         }
         if (sequence_index == 5) {
-            float product = random_float(100) * static_cast<double>(0.1f);
+            float product = random_float(100) * 0.1f;
             spin_0 = product - 5.0;
             rotation_z = random_float(360);
-            double const delta = random_float(10) * static_cast<double>(0.1f);
-            scale_y = scale_x = static_cast<float>(delta + spawn_params[SpawnParamScale3]);
+            double const delta = random_float(10) * 0.1f;
+            scale_y = scale_x = delta + spawn_params[SpawnParamScale3];
         }
         if (sequence_index == 10) {
             velocity_x = 0;
@@ -198,7 +198,7 @@ void SuikaObject::finalize_action() {
             velocity_y = 5;
         if (sequence_index == 2) {
             rotation_z = random_float(360);
-            scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.05f) + 1.0);
+            scale_y = scale_x = random_float(10) * 0.05f + 1.0;
         }
         if (sequence_index == 3)
             rotation_x = 80;
@@ -210,8 +210,8 @@ void SuikaObject::finalize_action() {
         if (sequence_index == 1 || sequence_index == 2 || sequence_index == 4 || sequence_index == 5) {
             if (sequence_index == 5)
                 color_alpha = 0;
-            float product = random_float(50) * static_cast<double>(0.01f);
-            scale_y = scale_x = static_cast<float>(product + 1.0);
+            float product = random_float(50) * 0.01f;
+            scale_y = scale_x = product + 1.0;
             spin_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 3)
@@ -229,7 +229,7 @@ void SuikaObject::finalize_action() {
         if (sequence_index == 7) {
             attack_state.remaining_hits = 1;
             MOVE();
-            scale_y = scale_x = static_cast<float>(random_float(40) * static_cast<double>(0.01f) + static_cast<double>(0.9f));
+            scale_y = scale_x = random_float(40) * 0.01f + 0.9f;
         }
         return;
     case SuikaObjectHiOni: {
@@ -246,14 +246,14 @@ void SuikaObject::finalize_action() {
         }
         if (sequence_index == 2 || sequence_index == 3 || sequence_index == 8) {
             rotation_z = spawn_params[SpawnParamHeading];
-            float product = random_float(25) * static_cast<double>(0.01f);
-            scale_y = scale_x = static_cast<float>(product + 1.0);
+            float product = random_float(25) * 0.01f;
+            scale_y = scale_x = product + 1.0;
             rate_0 = 0.2f;
         }
         if (sequence_index == 4) {
             rotation_z = spawn_params[SpawnParamHeading];
-            float product = random_float(25) * static_cast<double>(0.01f);
-            scale_y = scale_x = static_cast<float>(product + 1.0);
+            float product = random_float(25) * 0.01f;
+            scale_y = scale_x = product + 1.0;
             rate_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 5 || sequence_index == 8) {
@@ -278,8 +278,8 @@ void SuikaObject::finalize_action() {
             attack_state.remaining_hits = 1;
         if (sequence_index == 1) {
             MOVE();
-            float product = random_float(10) * static_cast<double>(0.1f);
-            scale_y = scale_x = static_cast<float>(product + 1.0);
+            float product = random_float(10) * 0.1f;
+            scale_y = scale_x = product + 1.0;
             rotation_z = random_float(360);
         }
         return;
@@ -298,8 +298,8 @@ void SuikaObject::finalize_action() {
         SELECT();
         if (sequence_index == 1) {
             MOVE();
-            float product = random_float(10) * static_cast<double>(0.1f);
-            scale_y = scale_x = static_cast<float>(product + 1.0);
+            float product = random_float(10) * 0.1f;
+            scale_y = scale_x = product + 1.0;
             rotation_z = random_float(360);
         }
         return;
@@ -309,7 +309,7 @@ void SuikaObject::finalize_action() {
             color_alpha = 0;
         if (sequence_index == 1) {
             rotation_z = random_float(360);
-            scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);
+            scale_y = scale_x = random_float(10) * 0.1f + 0.5;
         }
         return;
     case SuikaStoryObjectMissingPurplePowerA: {
@@ -317,7 +317,7 @@ void SuikaObject::finalize_action() {
         SELECT();
         if (sequence_index == 1) {
             rotation_z = random_float(360);
-            scale_y = scale_x = static_cast<float>(random_float(15) * static_cast<double>(0.1f) + 1.0);
+            scale_y = scale_x = random_float(15) * 0.1f + 1.0;
             rate_0 = random_float(10);
             if (static_cast<unsigned>(selector_random_roll(100)) <= 50)
                 rate_0 = rate_0 * -1.0;
@@ -348,10 +348,10 @@ void SuikaObject::finalize_action() {
             rotation_y = random_float(360);
         }
         if (sequence_index == 8) {
-            float product = random_float(100) * static_cast<double>(0.1f);
+            float product = random_float(100) * 0.1f;
             rate_0 = product - 5.0;
             rotation_z = random_float(360);
-            scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 1.0);
+            scale_y = scale_x = random_float(10) * 0.1f + 1.0;
         }
         return;
     }
@@ -362,14 +362,14 @@ void SuikaObject::finalize_action() {
         if (sequence_index == 1)
             attack_state.remaining_hits = 1;
         if (sequence_index == 2) {
-            float product = random_float(15) * static_cast<double>(0.1f);
-            scale_y = scale_x = static_cast<float>(product + 0.5);
+            float product = random_float(15) * 0.1f;
+            scale_y = scale_x = product + 0.5;
             rotation_z = random_float(360);
             color_alpha = 0;
         }
         if (sequence_index == 3) {
-            float product = random_float(20) * static_cast<double>(0.01f);
-            scale_y = scale_x = static_cast<float>(product + static_cast<double>(0.8f));
+            float product = random_float(20) * 0.01f;
+            scale_y = scale_x = product + 0.8f;
             rotation_z = random_float(360);
             MOVE();
         }
@@ -387,14 +387,14 @@ void SuikaObject::finalize_action() {
         }
         if (sequence_index == 2 || sequence_index == 3 || sequence_index == 8) {
             rotation_z = spawn_params[SpawnParamHeading];
-            float product = random_float(25) * static_cast<double>(0.01f);
-            scale_y = scale_x = static_cast<float>(product + 1.0);
+            float product = random_float(25) * 0.01f;
+            scale_y = scale_x = product + 1.0;
             rate_0 = 0.2f;
         }
         if (sequence_index == 4) {
             rotation_z = spawn_params[SpawnParamHeading];
-            float product = random_float(25) * static_cast<double>(0.01f);
-            scale_y = scale_x = static_cast<float>(product + 1.0);
+            float product = random_float(25) * 0.01f;
+            scale_y = scale_x = product + 1.0;
             rate_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 5 || sequence_index == 8 || sequence_index == 10) {
@@ -411,8 +411,8 @@ void SuikaObject::finalize_action() {
         SELECT();
         if (sequence_index == 0) {
             rotation_z = random_float(360);
-            scale_y = scale_x = static_cast<float>(random_float(75) * static_cast<double>(0.01f) + 0.75);
-            spin_0 = random_float(50) * static_cast<double>(0.1f) - 2.5;
+            scale_y = scale_x = random_float(75) * 0.01f + 0.75;
+            spin_0 = random_float(50) * 0.1f - 2.5;
         }
         if (sequence_index == 4)
             rotation_z = spawn_params[SpawnParamHeading];
@@ -458,14 +458,14 @@ void SuikaObject::finalize_action() {
         }
         if (sequence_index == 2 || sequence_index == 3 || sequence_index == 8) {
             rotation_z = spawn_params[SpawnParamHeading];
-            float product = random_float(25) * static_cast<double>(0.01f);
-            scale_y = scale_x = static_cast<float>(product + 1.0);
+            float product = random_float(25) * 0.01f;
+            scale_y = scale_x = product + 1.0;
             rate_0 = 0.2f;
         }
         if (sequence_index == 4) {
             rotation_z = spawn_params[SpawnParamHeading];
-            float product = random_float(25) * static_cast<double>(0.01f);
-            scale_y = scale_x = static_cast<float>(product + 1.0);
+            float product = random_float(25) * 0.01f;
+            scale_y = scale_x = product + 1.0;
             rate_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 5 || sequence_index == 8) {
@@ -504,13 +504,13 @@ void SuikaObject::finalize_action() {
             rotation_y = random_float(360);
         }
         if (sequence_index == 3) {
-            float product = random_float(100) * static_cast<double>(0.1f);
+            float product = random_float(100) * 0.1f;
             spin_0 = product - 5.0;
             rotation_z = random_float(360);
-            scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 1.0);
+            scale_y = scale_x = random_float(10) * 0.1f + 1.0;
         }
         if (sequence_index == 4) {
-            scale_y = scale_x = static_cast<float>(random_float(30) * static_cast<double>(0.01f) + static_cast<double>(0.85f));
+            scale_y = scale_x = random_float(30) * 0.01f + 0.85f;
             attack_state.remaining_hits = 1;
         }
         return;
@@ -518,14 +518,14 @@ void SuikaObject::finalize_action() {
     case SuikaStoryObjectMouMouMeiMu:
         SELECT();
         if (sequence_index == 1) {
-            spin_0 = random_float(60) * static_cast<double>(0.1f) - 3.0;
-            scale_y = scale_x = static_cast<float>(random_float(75) * static_cast<double>(0.01f) + 1.0);
+            spin_0 = random_float(60) * 0.1f - 3.0;
+            scale_y = scale_x = random_float(75) * 0.01f + 1.0;
             rotation_z = random_float(360);
         }
         if (sequence_index == 2) {
             rotation_z = random_float(360);
-            float product = random_float(50) * static_cast<double>(0.01f);
-            scale_y = scale_x = static_cast<float>(product + 1.0);
+            float product = random_float(50) * 0.01f;
+            scale_y = scale_x = product + 1.0;
             spin_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 4) {
@@ -540,23 +540,23 @@ void SuikaObject::finalize_action() {
         if (sequence_index <= 2)
             attack_state.remaining_hits = 1;
         if (sequence_index == 4) {
-            float product = random_float(100) * static_cast<double>(0.1f);
+            float product = random_float(100) * 0.1f;
             spin_0 = product - 5.0;
             rotation_z = random_float(360);
-            double const delta = random_float(10) * static_cast<double>(0.1f);
-            scale_y = scale_x = static_cast<float>(delta + spawn_params[SpawnParamScale3]);
+            double const delta = random_float(10) * 0.1f;
+            scale_y = scale_x = delta + spawn_params[SpawnParamScale3];
         }
         if (sequence_index == 5) {
-            float product = random_float(100) * static_cast<double>(0.1f);
+            float product = random_float(100) * 0.1f;
             spin_0 = product - 5.0;
             rotation_z = random_float(360);
-            double const delta = random_float(10) * static_cast<double>(0.1f);
-            scale_y = scale_x = static_cast<float>(delta + spawn_params[SpawnParamScale3]);
+            double const delta = random_float(10) * 0.1f;
+            scale_y = scale_x = delta + spawn_params[SpawnParamScale3];
         }
         if (sequence_index == 10) {
             velocity_x = 0;
             velocity_y = 0;
-            scale_y = scale_x = static_cast<float>(random_float(15) * static_cast<double>(0.1f) + 0.5);
+            scale_y = scale_x = random_float(15) * 0.1f + 0.5;
             if (parent_object) {
                 position_x = lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] + parent_object->position_x;
                 position_y = lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] + parent_object->position_y;
@@ -594,14 +594,14 @@ void SuikaObject::finalize_action() {
         SELECT();
         if (sequence_index == 0) {
             rotation_z = random_float(360);
-            float product = random_float(50) * static_cast<double>(0.01f);
-            scale_y = scale_x = static_cast<float>(product + 1.0);
+            float product = random_float(50) * 0.01f;
+            scale_y = scale_x = product + 1.0;
             spin_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 1) {
             rotation_z = random_float(360);
-            float product = random_float(50) * static_cast<double>(0.01f);
-            scale_y = scale_x = static_cast<float>(product + 1.0);
+            float product = random_float(50) * 0.01f;
+            scale_y = scale_x = product + 1.0;
             spin_0 = random_float(10) - 5.0;
         }
         return;

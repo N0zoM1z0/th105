@@ -73,36 +73,36 @@ void Komachi::update_control_mode()
                     if (position_x < 180.0f) {
                         set_action(FighterStoryWalkForward);
                         motion_x = 5.0f;
-                        control_delay = static_cast<short>(selector_random_roll(30) + 60);
+                        control_delay = selector_random_roll(30) + 60;
                         return;
                     }
                     if (static_cast<unsigned int>(selector_random_roll(100)) > 50) {
                         set_action(FighterStoryWalkForward);
                         motion_x = 4.0f;
-                        control_delay = static_cast<short>(selector_random_roll(60) + 30);
+                        control_delay = selector_random_roll(60) + 30;
                         return;
                     } else {
                         set_action(FighterStoryWalkBackward);
                         motion_y = -4.0f;
-                        control_delay = static_cast<short>(selector_random_roll(60) + 30);
+                        control_delay = selector_random_roll(60) + 30;
                         return;
                     }
                 } else {
                     if (position_x > 1100.0f) {
                         set_action(FighterStoryWalkForward);
                         motion_x = 5.0f;
-                        control_delay = static_cast<short>(selector_random_roll(30) + 60);
+                        control_delay = selector_random_roll(30) + 60;
                         return;
                     }
                     if (static_cast<unsigned int>(selector_random_roll(100)) > 50) {
                         set_action(FighterStoryWalkForward);
                         motion_x = 4.0f;
-                        control_delay = static_cast<short>(selector_random_roll(60) + 30);
+                        control_delay = selector_random_roll(60) + 30;
                         return;
                     } else {
                         set_action(FighterStoryWalkBackward);
                         motion_y = -4.0f;
-                        control_delay = static_cast<short>(selector_random_roll(60) + 30);
+                        control_delay = selector_random_roll(60) + 30;
                         return;
                     }
                 }
@@ -126,11 +126,9 @@ void Komachi::update_control_mode()
             if (control_phase == 1 && attack_state.opponent->attack_state.health > 0) {
                 if (current_action == FighterStoryIdle || current_action == FighterStand) {
                     face_opponent_and_flip_horizontal_velocity();
-                    policy_x = static_cast<float>(
-                        10.0 - static_cast<float>(
-                            static_cast<unsigned int>(selector_random_roll(20))));
-                    policy_y = static_cast<float>(
-                        static_cast<unsigned int>(selector_random_roll(4))) + 10.0f;
+                    policy_x = 10.0 - static_cast<float>(
+                            static_cast<unsigned int>(selector_random_roll(20)));
+                    policy_y = (static_cast<unsigned int>(selector_random_roll(4))) + 10.0f;
                     policy_scale = 0.5f;
                     set_action(FighterStoryJump);
                     control_phase = 2;
@@ -173,35 +171,35 @@ void Komachi::update_control_mode()
                     if (position_x < 180.0f) {
                         set_action(FighterStoryWalkForward);
                         motion_x = 5.0f;
-                        control_delay = static_cast<short>(selector_random_roll(30) + 60);
+                        control_delay = selector_random_roll(30) + 60;
                         return;
                     }
                     if (static_cast<unsigned int>(selector_random_roll(100)) > 50) {
                         set_action(FighterStoryWalkForward);
                         motion_x = 4.0f;
-                        control_delay = static_cast<short>(selector_random_roll(60) + 30);
+                        control_delay = selector_random_roll(60) + 30;
                         return;
                     } else {
                         set_action(FighterStoryWalkBackward);
                         motion_y = -4.0f;
-                        control_delay = static_cast<short>(selector_random_roll(60) + 30);
+                        control_delay = selector_random_roll(60) + 30;
                         return;
                     }
                 } else if (position_x > 1100.0f) {
                     set_action(FighterStoryWalkForward);
                     motion_x = 5.0f;
-                    control_delay = static_cast<short>(selector_random_roll(30) + 60);
+                    control_delay = selector_random_roll(30) + 60;
                     return;
                 } else {
                     if (static_cast<unsigned int>(selector_random_roll(100)) > 50) {
                         set_action(FighterStoryWalkForward);
                         motion_x = 4.0f;
-                        control_delay = static_cast<short>(selector_random_roll(60) + 30);
+                        control_delay = selector_random_roll(60) + 30;
                         return;
                     } else {
                         set_action(FighterStoryWalkBackward);
                         motion_y = -4.0f;
-                        control_delay = static_cast<short>(selector_random_roll(60) + 30);
+                        control_delay = selector_random_roll(60) + 30;
                         return;
                     }
                 }

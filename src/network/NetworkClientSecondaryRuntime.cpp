@@ -24,7 +24,7 @@ void CNetworkClient::on_accepted(unsigned code, const void *payload, unsigned)
     } else {
         watching = 0;
     }
-    option_flag = static_cast<unsigned char>((code & 0x10u) > 0);
+    option_flag = (code & 0x10u) > 0;
     memcpy(&profile, payload, sizeof(profile));
     score_flags = profile.score_flags;
 }

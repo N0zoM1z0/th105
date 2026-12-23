@@ -99,19 +99,19 @@ void CollisionGeometryObject::transform_box_from_local_frame(
 {
     if (facing == 1) {
         out_box->left =
-            static_cast<int>(static_cast<float>(ceil(position_x))) + record->left;
+            static_cast<int>(ceil(position_x)) + record->left;
         out_box->right =
-            static_cast<int>(static_cast<float>(ceil(position_x))) + record->right;
+            static_cast<int>(ceil(position_x)) + record->right;
     } else {
         out_box->left =
-            static_cast<int>(static_cast<float>(ceil(position_x))) - record->right;
+            static_cast<int>(ceil(position_x)) - record->right;
         out_box->right =
-            static_cast<int>(static_cast<float>(ceil(position_x))) - record->left;
+            static_cast<int>(ceil(position_x)) - record->left;
     }
     out_box->top =
-        record->top - static_cast<int>(static_cast<float>(ceil(position_y)));
+        record->top - static_cast<int>(ceil(position_y));
     out_box->bottom =
-        record->bottom - static_cast<int>(static_cast<float>(ceil(position_y)));
+        record->bottom - static_cast<int>(ceil(position_y));
 }
 
 // For a reversed facing, this variant also swaps the Y endpoints; it does
@@ -122,24 +122,24 @@ void CollisionGeometryObject::transform_box_from_local_frame_flipped_y(
 {
     if (facing == 1) {
         out_box->left =
-            static_cast<int>(static_cast<float>(ceil(position_x))) + record->left;
+            static_cast<int>(ceil(position_x)) + record->left;
         out_box->right =
-            static_cast<int>(static_cast<float>(ceil(position_x))) + record->right;
+            static_cast<int>(ceil(position_x)) + record->right;
         out_box->top =
-            record->top - static_cast<int>(static_cast<float>(ceil(position_y)));
+            record->top - static_cast<int>(ceil(position_y));
         out_box->bottom =
-            record->bottom - static_cast<int>(static_cast<float>(ceil(position_y)));
+            record->bottom - static_cast<int>(ceil(position_y));
         return;
     }
 
     out_box->left =
-        static_cast<int>(static_cast<float>(ceil(position_x))) - record->right;
+        static_cast<int>(ceil(position_x)) - record->right;
     out_box->right =
-        static_cast<int>(static_cast<float>(ceil(position_x))) - record->left;
+        static_cast<int>(ceil(position_x)) - record->left;
     out_box->top =
-        record->bottom - static_cast<int>(static_cast<float>(ceil(position_y)));
+        record->bottom - static_cast<int>(ceil(position_y));
     out_box->bottom =
-        record->top - static_cast<int>(static_cast<float>(ceil(position_y)));
+        record->top - static_cast<int>(ceil(position_y));
 }
 
 void CollisionGeometryObject::build_oriented_box_and_descriptor(
@@ -168,13 +168,13 @@ void CollisionGeometryObject::build_oriented_box_and_descriptor(
                 static_cast<int>((record->right - pivot_x) * sine) +
                 static_cast<int>((record->top - pivot_y) * cosine) + pivot_y;
             out_descriptor->x0 =
-                static_cast<int>((record->bottom - record->top) * sine);
+                (record->bottom - record->top) * sine;
             out_descriptor->y0 =
                 -static_cast<int>((record->bottom - record->top) * cosine);
             out_descriptor->x1 =
-                static_cast<int>((record->right - record->left) * cosine);
+                (record->right - record->left) * cosine;
             out_descriptor->y1 =
-                static_cast<int>((record->right - record->left) * sine);
+                (record->right - record->left) * sine;
         } else {
             out_box->left =
                 static_cast<int>((record->right - pivot_x) * cosine) -
@@ -193,7 +193,7 @@ void CollisionGeometryObject::build_oriented_box_and_descriptor(
             out_descriptor->y0 =
                 -static_cast<int>((record->right - record->left) * sine);
             out_descriptor->x1 =
-                static_cast<int>((record->bottom - record->top) * sine);
+                (record->bottom - record->top) * sine;
             out_descriptor->y1 =
                 -static_cast<int>((record->bottom - record->top) * cosine);
         }
@@ -212,13 +212,13 @@ void CollisionGeometryObject::build_oriented_box_and_descriptor(
                 static_cast<int>((record->right - pivot_x) * sine) +
                 static_cast<int>((record->bottom - pivot_y) * cosine) + pivot_y;
             out_descriptor->x0 =
-                static_cast<int>((record->right - record->left) * cosine);
+                (record->right - record->left) * cosine;
             out_descriptor->y0 =
-                static_cast<int>((record->right - record->left) * sine);
+                (record->right - record->left) * sine;
             out_descriptor->x1 =
                 -static_cast<int>((record->bottom - record->top) * sine);
             out_descriptor->y1 =
-                static_cast<int>((record->bottom - record->top) * cosine);
+                (record->bottom - record->top) * cosine;
         } else {
             out_box->left =
                 static_cast<int>((record->right - pivot_x) * cosine) -
@@ -235,7 +235,7 @@ void CollisionGeometryObject::build_oriented_box_and_descriptor(
             out_descriptor->x0 =
                 -static_cast<int>((record->bottom - record->top) * sine);
             out_descriptor->y0 =
-                static_cast<int>((record->bottom - record->top) * cosine);
+                (record->bottom - record->top) * cosine;
             out_descriptor->x1 =
                 -static_cast<int>((record->right - record->left) * cosine);
             out_descriptor->y1 =
@@ -263,9 +263,9 @@ void __fastcall prepare_collision_geometry_from_frame(::AttackObject *object)
     if (self->prepared_frame != self->collision_frame) {
         self->prepared_frame = self->collision_frame;
         self->attack_box_count =
-            static_cast<signed char>(self->collision_frame->local_attack_boxes.size());
+            self->collision_frame->local_attack_boxes.size();
         self->hurt_box_count =
-            static_cast<signed char>(self->collision_frame->local_hurt_boxes.size());
+            self->collision_frame->local_hurt_boxes.size();
 
         for (int i = 0; i < self->attack_box_count; ++i) {
             if (self->collision_frame->attack_box_descriptors[i] == 0 &&
@@ -312,8 +312,8 @@ void __fastcall prepare_collision_geometry_from_frame(::AttackObject *object)
         } else if ((self->collision_frame->state_flags & PatRotateLocalAttackBoxes) != 0) {
             self->build_oriented_box_and_descriptor(
                 &self->collision_frame->local_attack_boxes.at(index),
-                static_cast<short>(self->rotation_z),
-                static_cast<short>(self->center_x),
+                self->rotation_z,
+                self->center_x,
                 -static_cast<short>(self->center_y),
                 &local_box,
                 &local_shape);
@@ -341,8 +341,8 @@ void __fastcall prepare_collision_geometry_from_frame(::AttackObject *object)
              ++index) {
             self->build_oriented_box_and_descriptor(
                 &self->collision_frame->local_hurt_boxes.at(index),
-                static_cast<short>(self->rotation_z),
-                static_cast<short>(self->center_x),
+                self->rotation_z,
+                self->center_x,
                 -static_cast<short>(self->center_y),
                 &local_box,
                 &local_shape);
@@ -373,9 +373,8 @@ void __fastcall prepare_collision_geometry_from_frame(::AttackObject *object)
     }
 
     if (self->bounds != 0) {
-        signed char a_count = static_cast<signed char>(
-            self->collision_frame->local_attack_boxes.size());
-        self->attack_box_count = static_cast<signed char>(a_count + 1);
+        signed char a_count = self->collision_frame->local_attack_boxes.size();
+        self->attack_box_count = a_count + 1;
         if (self->bounds->angle != 0) {
             self->attack_box_shape_ptrs[a_count] =
                 &self->attack_box_shapes[a_count];
@@ -404,8 +403,8 @@ void __fastcall prepare_collision_geometry_from_frame(::AttackObject *object)
                 &self->attack_boxes[a_count]);
         }
         if ((self->collision_frame->state_flags & PatCopyAttackBoxesToHurtBoxes) != 0) {
-            int b_count = static_cast<int>(self->collision_frame->local_hurt_boxes.size());
-            self->hurt_box_count = static_cast<signed char>(a_count + 1);
+            int b_count = self->collision_frame->local_hurt_boxes.size();
+            self->hurt_box_count = a_count + 1;
             self->hurt_boxes[b_count] = self->attack_boxes[a_count];
             self->hurt_box_shape_ptrs[b_count] =
                 self->attack_box_shape_ptrs[a_count];

@@ -20,13 +20,13 @@ unsigned char Tenshi::handle_character_event(int event_code)
         camera_y_0 = 640;
         count_1 = 0;
         g_battle_camera.force_center_x(1, 640.0f);
-        force_camera_center_y(1, static_cast<float>(camera_y_0));
+        force_camera_center_y(1, camera_y_0);
         g_battle_camera.force_scale(1, 1.0f);
         g_battle_camera.snap_to_target();
         return false;
     case StoryCommandOpeningCameraDescend:
         g_battle_camera.force_center_x(1, 640.0f);
-        force_camera_center_y(1, static_cast<float>(camera_y_0));
+        force_camera_center_y(1, camera_y_0);
         g_battle_camera.force_scale(1, 1.0f);
         camera_y_0 -= 5;
         if (camera_y_0 <= 0) {
@@ -111,8 +111,8 @@ unsigned char Tenshi::handle_character_event(int event_code)
     case StoryCommandAppearBehindOpponent: {
         Character *const other = attack_state.opponent;
         position_y = 960.0f;
-        position_x = other->position_x + 250 * static_cast<signed char>(other->facing);
-        facing = static_cast<signed char>(-other->facing);
+        position_x = other->position_x + 250 * other->facing;
+        facing = -other->facing;
         set_action(FighterStoryEntranceLeap);
         return false;
     }
@@ -126,13 +126,13 @@ unsigned char Tenshi::handle_character_event(int event_code)
         camera_y_0 = 180;
         count_1 = 0;
         g_battle_camera.force_center_x(1, 640.0f);
-        force_camera_center_y(1, static_cast<float>(camera_y_0));
+        force_camera_center_y(1, camera_y_0);
         g_battle_camera.force_scale(1, 1.0f);
         g_battle_camera.snap_to_target();
         return false;
     case TenshiStoryCommandWaitLowCamera:
         g_battle_camera.force_center_x(1, 640.0f);
-        force_camera_center_y(1, static_cast<float>(camera_y_0));
+        force_camera_center_y(1, camera_y_0);
         g_battle_camera.snap_to_target();
         return --camera_y_0 > 0;
     case TenshiStoryCommandCameraRise:

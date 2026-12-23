@@ -7,7 +7,7 @@ void CScenarioData::install_character(
     int slot, int x, int y, unsigned char red, unsigned char green, unsigned char blue)
 {
     CScenarioData &scenario = *this;
-    const signed char fighter_slot = static_cast<signed char>(slot);
+    const signed char fighter_slot = slot;
     ScenarioTextEntryDC entry;
     entry.character_directory = character_directory;
     entry.fighter_slot = fighter_slot;

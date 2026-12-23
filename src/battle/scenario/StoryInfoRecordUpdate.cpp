@@ -29,19 +29,19 @@ void StoryOpponentPanel::update_story()
     }
 
     if (fighter->story_time_remaining_frames >= 0) {
-        countdown_seconds = static_cast<float>(fighter->story_time_remaining_frames / 60.0);
+        countdown_seconds = fighter->story_time_remaining_frames / 60.0;
         if (fighter->story_time_limit_frames - fighter->story_time_remaining_frames > 60 && countdown_alpha < 255)
             countdown_alpha += 15;
-        countdown_number->set_color((static_cast<unsigned>(countdown_alpha) << 24) | 0x00ffffff);
-        countdown_companion->set_color((static_cast<unsigned>(countdown_alpha) << 24) | 0x00ffffff);
+        countdown_number->set_color((countdown_alpha << 24) | 0x00ffffff);
+        countdown_companion->set_color((countdown_alpha << 24) | 0x00ffffff);
         countdown_number->enabled = true;
         countdown_companion->enabled = true;
         return;
     }
     if (countdown_alpha) {
         countdown_alpha -= 15;
-        countdown_number->set_color((static_cast<unsigned>(countdown_alpha) << 24) | 0x00ffffff);
-        countdown_companion->set_color((static_cast<unsigned>(countdown_alpha) << 24) | 0x00ffffff);
+        countdown_number->set_color((countdown_alpha << 24) | 0x00ffffff);
+        countdown_companion->set_color((countdown_alpha << 24) | 0x00ffffff);
         if (!countdown_alpha) {
             countdown_number->enabled = false;
             countdown_companion->enabled = false;

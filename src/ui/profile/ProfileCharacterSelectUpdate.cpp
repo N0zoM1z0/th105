@@ -41,8 +41,8 @@ bool CProfileCharacterSelect::update()
     }
 
     MenuCursorState *cursor = roster_cursors;
-    unsigned char changed = static_cast<unsigned char>(2 * cursor[ROW_CURSOR].update());
-    changed = static_cast<unsigned char>(changed | cursor[COLUMN_CURSOR].update());
+    unsigned char changed = 2 * cursor[ROW_CURSOR].update();
+    changed = changed | cursor[COLUMN_CURSOR].update();
     if (changed != 0) {
         dispatch_indexed_event(SystemSoundCursor);
         int const last_row = back_row;

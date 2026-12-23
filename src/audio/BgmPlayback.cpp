@@ -19,7 +19,7 @@ unsigned int __cdecl current_bgm_path_key()
 {
     return case_insensitive_crc32(
         reinterpret_cast<const unsigned char *>(g_bgm_source_path.c_str()),
-        static_cast<int>(g_bgm_source_path.size()));
+        g_bgm_source_path.size());
 }
 
 extern "C" void __cdecl load_bgm_source(const char *path)

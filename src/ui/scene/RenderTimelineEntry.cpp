@@ -10,10 +10,10 @@ void RenderTimelineEntry::render()
 
     CSpriteEx &sprite = sprites[frame_number % sprites.size()];
     sprite.reset_transform();
-    unsigned color = static_cast<unsigned>(blue)
-        | (static_cast<unsigned>(green) << 8)
-        | (static_cast<unsigned>(red) << 16)
-        | (static_cast<unsigned>(alpha) << 24);
+    unsigned color = blue
+        | (green << 8)
+        | (red << 16)
+        | (alpha << 24);
     sprite.set_color(color);
     sprite.set_uv_size(uv_width, uv_height);
     float y_scale = scale_y;

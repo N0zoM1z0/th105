@@ -54,11 +54,11 @@ unsigned char Character::match_command(
     if (facing > 0) {
         for (int i = 0; i < static_cast<signed char>(length); ++i)
             translated[i] = g_command_pattern_map_right[
-                static_cast<signed char>(pattern[i]) - '0'];
+                pattern[i] - '0'];
     } else {
         for (int i = 0; i < static_cast<signed char>(length); ++i)
             translated[i] = g_command_pattern_map_left[
-                static_cast<signed char>(pattern[i]) - '0'];
+                pattern[i] - '0'];
     }
 
     int pattern_index = 0;
@@ -66,7 +66,7 @@ unsigned char Character::match_command(
         unsigned char token = translated[pattern_index];
 
         if (token == COMMAND_TOKEN_ANY_DOWN) {
-            if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_DOWN) != 0) {
+            if (((*cursor) & INPUT_SAMPLE_DOWN) != 0) {
                 ++pattern_index;
                 if (pattern_index == static_cast<signed char>(length))
                     return 1;
@@ -86,18 +86,18 @@ unsigned char Character::match_command(
                             if (pattern_index == static_cast<signed char>(length))
                                 return 1;
                         }
-                    } else if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_ABCD_MASK) != 0) {
-                        if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_A) != 0)
+                    } else if (((*cursor) & INPUT_SAMPLE_ABCD_MASK) != 0) {
+                        if (((*cursor) & INPUT_SAMPLE_A) != 0)
                             return 1;
-                        if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_B) != 0)
+                        if (((*cursor) & INPUT_SAMPLE_B) != 0)
                             return 2;
-                        if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_C) != 0)
+                        if (((*cursor) & INPUT_SAMPLE_C) != 0)
                             return 3;
                         if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_D) != 0)
                             return 4;
                     }
                 }
-            } else if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_ABCD_MASK) != 0) {
+            } else if (((*cursor) & INPUT_SAMPLE_ABCD_MASK) != 0) {
                 pattern_index = 0;
             }
         } else if (token != COMMAND_TOKEN_ANY_BUTTON) {
@@ -106,14 +106,14 @@ unsigned char Character::match_command(
                 if (pattern_index == static_cast<signed char>(length))
                     return 1;
             }
-        } else if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_ABCD_MASK) != 0) {
+        } else if (((*cursor) & INPUT_SAMPLE_ABCD_MASK) != 0) {
             ++pattern_index;
             if (pattern_index == static_cast<signed char>(length)) {
-                if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_A) != 0)
+                if (((*cursor) & INPUT_SAMPLE_A) != 0)
                     return 1;
-                if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_B) != 0)
+                if (((*cursor) & INPUT_SAMPLE_B) != 0)
                     return 2;
-                if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_C) != 0)
+                if (((*cursor) & INPUT_SAMPLE_C) != 0)
                     return 3;
                 if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_D) != 0)
                     return 4;
@@ -136,21 +136,21 @@ unsigned char CharacterEx::build_command_flags()
 
     // X returns the matched button as 1..4 (A, B, C, D).
     unsigned char button = match_command("421X", 4, 20);
-    if (button) secondary_command_flags |= static_cast<unsigned>(COMMAND_421_A) << (button - 1);
+    if (button) secondary_command_flags |= COMMAND_421_A << (button - 1);
     button = match_command("214X", 4, 20);
-    if (button) secondary_command_flags |= static_cast<unsigned>(COMMAND_214_A) << (button - 1);
+    if (button) secondary_command_flags |= COMMAND_214_A << (button - 1);
     button = match_command("412X", 4, 20);
-    if (button) secondary_command_flags |= static_cast<unsigned>(COMMAND_412_A) << (button - 1);
+    if (button) secondary_command_flags |= COMMAND_412_A << (button - 1);
     button = match_command("623X", 4, 20);
-    if (button) secondary_command_flags |= static_cast<unsigned>(COMMAND_623_A) << (button - 1);
+    if (button) secondary_command_flags |= COMMAND_623_A << (button - 1);
     button = match_command("236X", 4, 20);
-    if (button) secondary_command_flags |= static_cast<unsigned>(COMMAND_236_A) << (button - 1);
+    if (button) secondary_command_flags |= COMMAND_236_A << (button - 1);
     button = match_command("4136X", 5, 25);
-    if (button) secondary_command_flags |= static_cast<unsigned>(COMMAND_4136_A) << (button - 1);
+    if (button) secondary_command_flags |= COMMAND_4136_A << (button - 1);
     button = match_command("6314X", 5, 25);
-    if (button) secondary_command_flags |= static_cast<unsigned>(COMMAND_6314_A) << (button - 1);
+    if (button) secondary_command_flags |= COMMAND_6314_A << (button - 1);
     button = match_command("2N2X", 4, 15);
-    if (button) secondary_command_flags |= static_cast<unsigned>(COMMAND_2N2_A) << (button - 1);
+    if (button) secondary_command_flags |= COMMAND_2N2_A << (button - 1);
     return button;
 }
 }

@@ -97,8 +97,8 @@ CSelect::CSelect()
  for(int i=0;i<3;++i) stage_design.bind_object_alt(&stage_controls[i],i+500);
  stage_controls[0]->enabled=true;stage_controls[1]->enabled=true;
  stage_scroll_start_offset=0;stage_row_offset=0;stage_scroll_ticks=0;stage_panel_alpha=0;backdrop_scroll_phase=0;
- if (static_cast<int>(get_game_mode()) == GAME_MODE_NETWORK_SERVER ||
-     static_cast<int>(get_game_mode()) == GAME_MODE_NETWORK_CLIENT) {
+ if (get_game_mode() == GAME_MODE_NETWORK_SERVER ||
+     get_game_mode() == GAME_MODE_NETWORK_CLIENT) {
      guides[0].load(3);
      guides[1].load(4);
  } else {
@@ -111,10 +111,10 @@ CSelect::CSelect()
   wsprintfA(name,select_ctor_stand_format,character_key_to_name(i));
   SelectEffectManager &manager = effects[i][0];
   manager.load_effect_resource_and_preallocate(name, 0);
-  manager.spawn_effect(0, static_cast<float>(player_info_anchors[0]->position_x + 32.0),
-      static_cast<float>(player_info_anchors[0]->position_y + 8.0), 1, 0, 0);
-  manager.spawn_effect(0, static_cast<float>(player_info_anchors[1]->position_x + 32.0),
-      static_cast<float>(player_info_anchors[1]->position_y + 8.0), 1, 1, 0);
+  manager.spawn_effect(0, player_info_anchors[0]->position_x + 32.0,
+      player_info_anchors[0]->position_y + 8.0, 1, 0, 0);
+  manager.spawn_effect(0, player_info_anchors[1]->position_x + 32.0,
+      player_info_anchors[1]->position_y + 8.0, 1, 1, 0);
  }
 }
 }

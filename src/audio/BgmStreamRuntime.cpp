@@ -50,8 +50,7 @@ int __stdcall linear_gain_to_ds_volume(float gain)
 {
     __declspec(align(64)) const float input = gain;
     const float logarithmic_gain = log10(input);
-    int volume = static_cast<int>(
-        direct_sound_volume_units * logarithmic_volume_scale * logarithmic_gain);
+    int volume = direct_sound_volume_units * logarithmic_volume_scale * logarithmic_gain;
     if (volume < -10000) {
         return -10000;
     }
@@ -114,16 +113,16 @@ int __cdecl seek_ogg_data_source(
     case th105::StreamSeekSet:
         position = source->position_adjustment;
         reader_origin = th105::StreamSeekSet;
-        position += static_cast<long>(offset);
+        position += offset;
         break;
     case th105::StreamSeekCurrent:
-        position = static_cast<long>(offset);
+        position = offset;
         reader_origin = th105::StreamSeekCurrent;
         break;
     case th105::StreamSeekEnd:
         position = source->position_adjustment + source->stream_size;
         reader_origin = th105::StreamSeekSet;
-        position += static_cast<long>(offset);
+        position += offset;
         break;
     default:
         return -1;
@@ -176,12 +175,11 @@ bool OggStreamSource::open(const char *path)
 
     vorbis_info = ov_info(&vorbis_file, -1);
     pcm_format.format.format_tag = WaveFormatPcm;
-    pcm_format.format.channels = static_cast<unsigned short>(vorbis_info->channels);
+    pcm_format.format.channels = vorbis_info->channels;
     pcm_format.format.samples_per_second = vorbis_info->sample_rate;
     loop_end = 0.0;
     loop_start = 0.0;
-    pcm_format.format.block_align = static_cast<unsigned short>(
-        pcm_format.format.channels * 16 / 8);
+    pcm_format.format.block_align = pcm_format.format.channels * 16 / 8;
     pcm_format.format.bits_per_sample = 16;
     pcm_format.format.average_bytes_per_second =
         pcm_format.format.block_align * pcm_format.format.samples_per_second;
@@ -242,8 +240,8 @@ void OggStreamSource::load_sfl_metadata(const char *audio_path)
     if (cue_position > 0 && adtl_length > 0) {
         unsigned long sample_rate = pcm_format.format.samples_per_second;
         loop_start =
-            static_cast<double>(cue_position) / static_cast<double>(sample_rate);
-        loop_end = static_cast<double>(cue_position + adtl_length) /
+            cue_position / static_cast<double>(sample_rate);
+        loop_end = (cue_position + adtl_length) /
                            static_cast<double>(sample_rate);
     }
 
@@ -456,7 +454,7 @@ bool BgmStreamRuntime::update()
     if (eof_offset_bytes != BgmNoEof) {
         if (play_offset > eof_offset_bytes &&
             play_offset < write_offset_bytes +
-                (static_cast<unsigned>(write_offset_bytes < previous_write_offset_bytes) << BgmRingSizeShift)) {
+                ((write_offset_bytes < previous_write_offset_bytes) << BgmRingSizeShift)) {
             playback_buffer.stop_if_playing();
             if (handoff_destination != 0)
                 return false;
@@ -465,7 +463,7 @@ bool BgmStreamRuntime::update()
     } else {
         if (device_write_offset >= previous_write_offset_bytes &&
             device_write_offset < write_offset_bytes +
-                (static_cast<unsigned>(previous_write_offset_bytes >= write_offset_bytes) << BgmRingSizeShift)) {
+                ((previous_write_offset_bytes >= write_offset_bytes) << BgmRingSizeShift)) {
             unsigned bytes = fill_ogg_pcm_block(&decoder, samples);
             if (bytes < BgmRefillBytes)
                 eof_offset_bytes = (bytes + previous_write_offset_bytes) & BgmRingOffsetMask;
@@ -549,7 +547,7 @@ void BgmStreamRuntime::handoff(BgmStreamRuntime *source)
         previous_write_offset_bytes -= BgmRefillBytes;
         write_offset_bytes -= BgmRefillBytes;
         ++blocks;
-        time -= static_cast<double>(BgmRefillBytes) /
+        time -= BgmRefillBytes /
             static_cast<double>(decoder.pcm_format.format.average_bytes_per_second);
         if (time <= 0.0) break;
     }

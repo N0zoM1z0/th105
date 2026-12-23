@@ -23,7 +23,7 @@ void CBattleManagerBase::reset_hit_exchange_scratch(
 
 void Character::crush_spirit_orbs(char count)
 {
-    int requested_steps = static_cast<int>(count);
+    int requested_steps = count;
     int completed_steps = 0;
 
     if (requested_steps > 0) {

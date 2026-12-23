@@ -89,10 +89,8 @@ void Character::initialize_battle_state()
     reset_input_snapshot();
     reset_input_history(this);
 
-    position_x = static_cast<float>(
-        (player_index == 1) * 320.0 + 480.0);
-    facing = static_cast<unsigned char>(
-        1 - (player_index == 1) * 2);
+    position_x = (player_index == 1) * 320.0 + 480.0;
+    facing = 1 - (player_index == 1) * 2;
     position_y = 0.0f;
     velocity_x = 0.0f;
     velocity_y = 0.0f;
@@ -181,8 +179,7 @@ void Character::initialize_battle_state()
     if (fighter_category == FighterCategoryStoryOpponent) {
         SpellDeck *lookup = &spell_deck;
         lookup->reset_draw_queue(0);
-        hand_capacity = static_cast<signed char>(
-            spell_deck.draw_queue.size());
+        hand_capacity = spell_deck.draw_queue.size();
         hand_count = 0;
         hand.clear();
         for (int i = 0; i < hand_capacity; ++i) {

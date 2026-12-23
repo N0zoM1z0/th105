@@ -162,8 +162,8 @@ NET_PACKET_UDP_BUFFER *NetworkUdpPacketHandleManager::acquire(ResourceHandleToke
         slot = packets.size();
         if (++last_generation > 0xffff)
             last_generation = 1;
-        token.slot = static_cast<unsigned short>(slot);
-        token.generation = static_cast<unsigned short>(last_generation);
+        token.slot = slot;
+        token.generation = last_generation;
         packets.push_back(NET_PACKET_UDP_BUFFER());
         slots.push_back(&packets.back());
         generations.push_back(token.generation);
@@ -172,8 +172,8 @@ NET_PACKET_UDP_BUFFER *NetworkUdpPacketHandleManager::acquire(ResourceHandleToke
         slot = free_slots.back();
         if (++last_generation > 0xffff)
             last_generation = 1;
-        token.slot = static_cast<unsigned short>(slot);
-        token.generation = static_cast<unsigned short>(last_generation);
+        token.slot = slot;
+        token.generation = last_generation;
         free_slots.pop_back();
         const unsigned generation = token.generation;
         generations[slot] = generation;

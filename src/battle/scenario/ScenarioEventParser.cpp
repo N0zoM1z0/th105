@@ -15,7 +15,7 @@ void BattlePhaseBlock::read_opponent_row(MatchSetup::Side *destination)
     std::string event_name;
     reader.next_string(event_name);
     output.character_key = resolve_scenario_event_name(
-        std::string(event_name, 0, static_cast<unsigned int>(-1)));
+        std::string(event_name, 0, -1));
     int row_count = reader.next_int();
     reader.advance_row();
 
@@ -34,7 +34,7 @@ void BattlePhaseBlock::read_opponent_row(MatchSetup::Side *destination)
                     else
                         reader.next_int();
                 }
-                const short value = static_cast<short>(selected);
+                const short value = selected;
                 output.deck.push_back(value);
             }
             int transition_code = reader.next_int();

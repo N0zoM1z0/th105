@@ -6,10 +6,10 @@ void CSprite::set_texture_options(th105::DesignTextureHandle handle, int x, int 
     int width, int height, int pivot_x, int pivot_y)
 {
     texture_handle = handle;
-    texture_width = static_cast<float>(width);
-    texture_height = static_cast<float>(height);
-    this->pivot_x = static_cast<float>(pivot_x);
-    this->pivot_y = static_cast<float>(pivot_y);
+    texture_width = width;
+    texture_height = height;
+    this->pivot_x = pivot_x;
+    this->pivot_y = pivot_y;
 
     unsigned atlas_width;
     unsigned atlas_height;

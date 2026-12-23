@@ -29,7 +29,7 @@ int Character::stage_surface_blocks_x_move(float world_delta_x)
     if (destination_x <= 0.0) {
         surface_y = stage_surface_heights[0];
     } else {
-        const int index = static_cast<int>(destination_x + 0.5);
+        const int index = destination_x + 0.5;
         if (index >= StageSurfaceSampleCount) {
             surface_y = stage_surface_heights[StageSurfaceSampleCount - 1];
         } else {
@@ -52,7 +52,7 @@ float __fastcall stage_surface_height_at_x(::AnimationObject *object)
     if (x <= 0.0f) {
         result = stage_surface_heights[0];
     } else {
-        const int index = static_cast<int>(x + 0.5);
+        const int index = x + 0.5;
         if (index >= StageSurfaceSampleCount) {
             result = stage_surface_heights[StageSurfaceSampleCount - 1];
         } else {
@@ -68,11 +68,11 @@ void Environment::fill_stage_surface_range(
     float begin_x, float end_x, float height)
 {
     // Writes truncate both endpoints and include the last column.
-    int begin = static_cast<int>(begin_x);
+    int begin = begin_x;
     if (begin < 0)
         begin = 0;
 
-    int end = static_cast<int>(end_x);
+    int end = end_x;
     if (end >= StageSurfaceSampleCount)
         end = StageSurfaceSampleCount - 1;
 

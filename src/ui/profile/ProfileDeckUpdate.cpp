@@ -48,7 +48,7 @@ bool CProfileDeckEdit::update()
         }
     }
     ProfileDeckCountMap::iterator count = draft_counts.find(
-        static_cast<short>(static_cast<unsigned short>(filtered_cards[card_list_cursor.selection]->first)));
+        filtered_cards[card_list_cursor.selection]->first);
     if (g_active_menu_input->hold.buttons[InputButtonA] == 1) {
         if (available_count_for_index(card_list_cursor.selection)) {
             dispatch_indexed_event(SystemSoundConfirm);
@@ -76,8 +76,7 @@ bool CProfileDeckEdit::update()
             if (count == draft_counts.end()) {
                 draft_counts.insert(std::make_pair(
                     static_cast<short>(filtered_cards[card_list_cursor.selection]->first), static_cast<signed char>(0)));
-                count = draft_counts.find(static_cast<short>(static_cast<unsigned short>(
-                    filtered_cards[card_list_cursor.selection]->first)));
+                count = draft_counts.find(filtered_cards[card_list_cursor.selection]->first);
             }
             if (count->second < available_count_for_index(card_list_cursor.selection) && count->second < MAX_COPIES_PER_CARD) {
                 ++count->second;
@@ -114,7 +113,7 @@ bool CProfileDeckEdit::update()
             dispatch_indexed_event(SystemSoundCursor);
         }
         if (filter_cursor.update()) {
-            select_filter(static_cast<signed char>(filter_cursor.selection));
+            select_filter(filter_cursor.selection);
             filter_cursor.selection = filter_page;
             dispatch_indexed_event(SystemSoundCursor);
         }

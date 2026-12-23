@@ -26,7 +26,7 @@ float __cdecl lookup_orientation_sine_quantized_abs(float phase)
 {
     float magnitude = phase * 10.0f - 900.0f;
     magnitude = abs(magnitude);
-    __declspec(align(64)) int index = static_cast<int>(magnitude + 0.5f);
+    __declspec(align(64)) int index = magnitude + 0.5f;
     int divisor = 3600;
     return g_orientation_cosine_table[index % divisor];
 }
@@ -35,7 +35,7 @@ float __cdecl lookup_orientation_cosine_quantized_abs(float phase)
 {
     float magnitude = phase * 10.0f;
     magnitude = abs(magnitude);
-    __declspec(align(64)) int index = static_cast<int>(magnitude + 0.5f);
+    __declspec(align(64)) int index = magnitude + 0.5f;
     int divisor = 3600;
     return g_orientation_cosine_table[index % divisor];
 }

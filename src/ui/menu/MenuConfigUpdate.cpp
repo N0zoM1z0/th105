@@ -34,8 +34,7 @@ bool CMenuConfig::update()
             apply_bgm_percent(config->volume_bgm);
             volume_meters[0].set_texture(
                 meter_texture, 0, 0,
-                static_cast<int>(
-                    meter_texture_width * config->volume_bgm / 100),
+                meter_texture_width * config->volume_bgm / 100,
                 meter_texture_height);
             break;
         case SE_VOLUME_ROW:
@@ -43,8 +42,7 @@ bool CMenuConfig::update()
             apply_se_percent(config->volume_se);
             volume_meters[1].set_texture(
                 meter_texture, 0, 0,
-                static_cast<int>(
-                    meter_texture_width * config->volume_se / 100),
+                meter_texture_width * config->volume_se / 100,
                 meter_texture_height);
             break;
         case DISPLAY_MODE_ROW:

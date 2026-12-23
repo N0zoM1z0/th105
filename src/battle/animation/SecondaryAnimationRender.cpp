@@ -30,7 +30,7 @@ void SecondaryAnimation::set_vertex_color(unsigned int color)
 void SecondaryAnimation::update_secondary()
 {
     int expired_spans;
-    if (motion_samples.size() > static_cast<unsigned int>(sample_span_limit)) {
+    if (motion_samples.size() > sample_span_limit) {
         if (span_expiry_step < 1)
             expired_spans = 1;
         else
@@ -296,7 +296,7 @@ void SecondaryAnimation::render_secondary()
     }
 
     for (unsigned int i = 0; i < point_count; i += 2) {
-        float v = static_cast<float>(i) /
+        float v = i /
             static_cast<float>(point_count) * texture_v_extent;
         vertices[i + 1].v = v;
         vertices[i].v = vertices[i + 1].v;

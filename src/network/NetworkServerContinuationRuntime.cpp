@@ -18,7 +18,7 @@ void CNetworkServer::reset_runtime()
 bool CNetworkServer::advance_frame()
 {
     input_lock.enter();
-    if (endpoints[0].delayed_inputs.size() > static_cast<unsigned int>(adaptive_delay)) {
+    if (endpoints[0].delayed_inputs.size() > adaptive_delay) {
         endpoints[0].advance_delay_queue();
         endpoints[1].advance_delay_queue();
         input_lock.leave();

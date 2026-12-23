@@ -21,13 +21,13 @@ __forceinline void Remilia::dash_dust(bool reverse)
 {
         double base = position_x + 50.0;
         if (reverse) {
-            emit_effect(CommonEffectDashLineAlternate, static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 100u)),
-                   static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y),
-                   static_cast<unsigned char>(-facing), 1);
+            emit_effect(CommonEffectDashLineAlternate, base - static_cast<float>(mt19937_next_u32() % 100u),
+                   (mt19937_next_u32() % 200u) + position_y,
+                   -facing, 1);
         } else {
-            emit_effect(CommonEffectDashLineAlternate, static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 100u)),
-                   static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y),
-                   static_cast<unsigned char>(facing), 1);
+            emit_effect(CommonEffectDashLineAlternate, base - static_cast<float>(mt19937_next_u32() % 100u),
+                   (mt19937_next_u32() % 200u) + position_y,
+                   facing, 1);
         }
     }
 
@@ -36,15 +36,15 @@ __forceinline void Remilia::dash_effects(bool reverse, double height, bool ahead
         if (reverse) {
             emit_effect(CommonEffectDashRing,
                         ahead ? static_cast<float>(80 * static_cast<signed char>(-facing) +
-                                                   static_cast<double>(position_x))
+                                                   position_x)
                               : position_x,
-                        static_cast<float>(position_y + height),
-                        static_cast<unsigned char>(-facing), 1);
-            emit_effect(CommonEffectDashBurst, position_x, static_cast<float>(position_y + height), static_cast<unsigned char>(-facing), 1);
+                        position_y + height,
+                        -facing, 1);
+            emit_effect(CommonEffectDashBurst, position_x, position_y + height, -facing, 1);
         } else {
-            emit_effect(CommonEffectDashRing, ahead ? static_cast<float>(80 * facing + static_cast<double>(position_x)) : position_x,
-                   static_cast<float>(position_y + height), static_cast<unsigned char>(facing), 1);
-            emit_effect(CommonEffectDashBurst, position_x, static_cast<float>(position_y + height), static_cast<unsigned char>(facing), 1);
+            emit_effect(CommonEffectDashRing, ahead ? static_cast<float>(80 * facing + position_x) : position_x,
+                   position_y + height, facing, 1);
+            emit_effect(CommonEffectDashBurst, position_x, position_y + height, facing, 1);
         }
         dispatch_indexed_event_member(SystemSoundDash);
     }
@@ -53,11 +53,11 @@ __forceinline void Remilia::idle_motion()
 {
         if (!carry_dash_momentum) { zero_velocity_acceleration(); return; }
         if (velocity_x > 0.0f) {
-            velocity_x = static_cast<float>(velocity_x - 0.5);
+            velocity_x = velocity_x - 0.5;
             if (velocity_x < 0.0f) { zero_velocity_acceleration(); carry_dash_momentum = 0; }
         }
         if (velocity_x < 0.0f) {
-            velocity_x = static_cast<float>(velocity_x + 0.5);
+            velocity_x = velocity_x + 0.5;
             if (velocity_x > 0.0f) { zero_velocity_acceleration(); carry_dash_momentum = 0; }
         }
     }
@@ -87,8 +87,8 @@ __forceinline void Remilia::normal_jump(float vx, float vy)
 __forceinline void Remilia::spawn_offset(int object, int xoff, double height, float *packet, int count)
 {
         spawn_owned_object_via_manager(object,
-            xoff == 0 ? position_x : static_cast<float>(xoff * facing + static_cast<double>(position_x)),
-            static_cast<float>(position_y + height),
+            xoff == 0 ? position_x : static_cast<float>(xoff * facing + position_x),
+            position_y + height,
             facing, 1, packet, count);
     }
 
@@ -121,7 +121,7 @@ __forceinline void Remilia::recovery_jump(float vx, float vy)
 
 __forceinline void Remilia::decelerate(double amount, bool clear)
 {
-        velocity_x = static_cast<float>(velocity_x - amount);
+        velocity_x = velocity_x - amount;
         if (velocity_x < 0.0f) { velocity_x = 0.0f; if (clear) carry_dash_momentum = 0; }
     }
 
@@ -141,9 +141,9 @@ __forceinline void Remilia::aim_shot_b(float low, float high)
 {
     angle_2 =
         -atan2_degrees(attack_state.opponent->position_y - position_y,
-                       static_cast<float>((attack_state.opponent->position_x - position_x) *
-                                          static_cast<double>(facing)));
-    if (angle_2 < static_cast<double>(low))
+                       (attack_state.opponent->position_x - position_x) *
+                                          facing);
+    if (angle_2 < low)
         angle_2 = low;
     if (angle_2 > high)
         angle_2 = high;
@@ -154,8 +154,8 @@ __forceinline void Remilia::charge(int xoff, double y)
     emit_effect(CommonEffectShockwave,
                 xoff == 0  ? position_x
                 : xoff < 0 ? static_cast<float>(position_x - (-xoff) * facing)
-                           : static_cast<float>(xoff * facing + static_cast<double>(position_x)),
-                static_cast<float>(position_y + y), static_cast<unsigned char>(facing), 1);
+                           : static_cast<float>(xoff * facing + position_x),
+                position_y + y, facing, 1);
     next_sequence_block();
     }
 
@@ -163,10 +163,10 @@ __forceinline void Remilia::fan_shot_b(int count, int random_range, double bias,
 {
         float packet[3];
         for (int n = 0; n < count; ++n) {
-            packet[0] = static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(
+            packet[0] = (static_cast<float>(static_cast<unsigned>(
                                           selector_random_roll(random_range)))) +
-                                      (angle_2 - bias));
-            packet[1] = static_cast<float>(n + speed);
+                                      (angle_2 - bias);
+            packet[1] = n + speed;
             packet[2] = 0.0f;
             spawn_offset(RemiliaObjectShotB, x, y, packet, 3);
         }
@@ -217,12 +217,11 @@ __forceinline void Remilia::start_shot_c(int x, double y, float angle)
 __forceinline void Remilia::ring_demon_lord_walk_a()
 {
         float packet[3]; packet[2] = 0.0f; packet[1] = 30.0f;
-        for (float n = 0.0f; n < 8.0f; n = static_cast<float>(n + 1.0)) {
-            packet[0] = static_cast<float>(static_cast<double>(static_cast<float>(
+        for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
+            packet[0] = (static_cast<float>(
                                           static_cast<unsigned>(selector_random_roll(25)))) +
-                                      n * 45.0);
-            signed char layer = static_cast<signed char>(
-                2 * (lookup_orientation_sine_quantized_abs(packet[0]) >= 0.0) - 1);
+                                      n * 45.0;
+            signed char layer = 2 * (lookup_orientation_sine_quantized_abs(packet[0]) >= 0.0) - 1;
             spawn_owned_object_via_manager(RemiliaObjectDemonLordWalkA, position_x, position_y, facing, layer,
                                            packet, 3);
         }
@@ -255,11 +254,11 @@ __forceinline void Remilia::ring_servant_flier(float speed, bool charged)
         break;
     }
     float packet[4];
-    for (float n = 0.0f; static_cast<double>(n) < shot_count_1; n = static_cast<float>(n + 1.0)) {
-        packet[0] = static_cast<float>(360.0 * n / shot_count_1);
+    for (float n = 0.0f; n < shot_count_1; n = n + 1.0) {
+        packet[0] = 360.0 * n / shot_count_1;
         packet[1] = speed;
         packet[2] = 0.0f;
-        packet[3] = static_cast<float>(n * 5.0 + 60.0);
+        packet[3] = n * 5.0 + 60.0;
         spawn_offset(RemiliaObjectServantFlier, 40, 102.0, packet, 4);
     }
     packet[2] = 2.0f;
@@ -313,29 +312,28 @@ __forceinline void Remilia::fan_demons_dinner_fork(double offset, bool charged)
     aim_shot_b(-15.0f, 0.0f);
     float packet[3];
     if (charged) {
-        for (float n = 0.0f; n < 6.0f; n = static_cast<float>(n + 1.0)) {
-            packet[0] = offset == 0.0 ? static_cast<float>(angle_2 - n * 6.0)
-                                 : static_cast<float>(angle_2 - n * 6.0 - offset);
+        for (float n = 0.0f; n < 6.0f; n = n + 1.0) {
+            packet[0] = offset == 0.0 ? (angle_2 - n * 6.0)
+                                 : (angle_2 - n * 6.0 - offset);
             packet[1] = 35.0f;
             packet[2] = 0.0f;
             spawn_owned_object_via_manager(
                 RemiliaObjectDemonsDinnerFork,
-                static_cast<float>(
-                    (lookup_orientation_cosine_quantized_abs(-packet[0]) * 200.0 - 120.0) * facing +
-                    position_x),
-                static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0]) * 200.0 +
-                                   position_y + 100.0),
+                (lookup_orientation_cosine_quantized_abs(-packet[0]) * 200.0 - 120.0) * facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(-packet[0]) * 200.0 +
+                                   position_y + 100.0,
                 facing, 1, packet, 4);
         }
         } else {
-            for (float n = 0.0f; n < skill_levels[RemiliaLevelDemonsDinnerFork] + 1; n = static_cast<float>(n + 1.0)) {
-                packet[0] = offset == 0.0 ? static_cast<float>(angle_2 - n * 6.0)
-                                     : static_cast<float>(angle_2 - n * 6.0 - offset);
+            for (float n = 0.0f; n < skill_levels[RemiliaLevelDemonsDinnerFork] + 1; n = n + 1.0) {
+                packet[0] = offset == 0.0 ? (angle_2 - n * 6.0)
+                                     : (angle_2 - n * 6.0 - offset);
                 packet[1] = 35.0f;
                 packet[2] = 0.0f;
                 spawn_owned_object_via_manager(RemiliaObjectDemonsDinnerFork,
-                    static_cast<float>((lookup_orientation_cosine_quantized_abs(-packet[0]) * 200.0 - 120.0) * facing + position_x),
-                    static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0]) * 200.0 + position_y + 100.0),
+                    (lookup_orientation_cosine_quantized_abs(-packet[0]) * 200.0 - 120.0) * facing + position_x,
+                    lookup_orientation_sine_quantized_abs(-packet[0]) * 200.0 + position_y + 100.0,
                     facing, 1, packet, 4);
             }
         }
@@ -380,7 +378,7 @@ __forceinline void Remilia::ground_demon_lord_walk_b(float angle)
         packet[1] = 0.5f;
         packet[2] = 2.0f;
         spawn_owned_object_via_manager(
-            RemiliaObjectDemonLordWalkB, static_cast<float>(80 * facing + static_cast<double>(position_x)), position_y,
+            RemiliaObjectDemonLordWalkB, 80 * facing + position_x, position_y,
             facing, -1, packet, 3);
         dispatch_character_wave_handle(23);
     }
@@ -393,7 +391,7 @@ __forceinline void Remilia::diving_sealing_fear(float vx)
             if (!(sequence_time % 2)) {
                 float packet[3] = {0.0f, 0.0f, 3.0f};
                 spawn_owned_object_via_manager(RemiliaObjectSealingFear, position_x,
-                                               static_cast<float>(position_y + 100.0), facing, -1,
+                                               position_y + 100.0, facing, -1,
                                                packet, 3);
             }
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -406,11 +404,11 @@ __forceinline void Remilia::diving_sealing_fear(float vx)
                 spawn_owned_object_via_manager(RemiliaObjectSealingFear, position_x, position_y, facing, -1,
                                                packet, 3);
                 packet[1] = 15.0f; packet[2] = 1.0f;
-                for (float n = 0.0f; n < 6.0f; n = static_cast<float>(n + 1.0)) {
+                for (float n = 0.0f; n < 6.0f; n = n + 1.0) {
                     packet[0] =
-                        static_cast<float>(static_cast<double>(static_cast<float>(
+                        (static_cast<float>(
                                                static_cast<unsigned>(selector_random_roll(30)))) +
-                                           (n * 60.0 + 30.0));
+                                           (n * 60.0 + 30.0);
                     if (packet[0] >= 0.0f && packet[0] <= 180.0f)
                         spawn_owned_object_via_manager(RemiliaObjectSealingFear, position_x, position_y, facing, 1,
                                                        packet, 3);
@@ -420,16 +418,16 @@ __forceinline void Remilia::diving_sealing_fear(float vx)
                 if (skill_levels[RemiliaLevelSealingFear] <= 3) { packet[1] = 42.5f; packet[2] = 4.0f; }
                 if (skill_levels[RemiliaLevelSealingFear] <= 1) { packet[1] = 35.0f; packet[2] = 4.0f; }
                 spawn_owned_object_via_manager(
-                    RemiliaObjectSealingFear, static_cast<float>(50 * facing + static_cast<double>(position_x)),
+                    RemiliaObjectSealingFear, 50 * facing + position_x,
                     position_y, facing, 1, packet, 3);
                 spawn_owned_object_via_manager(
-                    RemiliaObjectSealingFear, static_cast<float>(50 * facing + static_cast<double>(position_x)),
-                    position_y, static_cast<signed char>(-facing), 1,
+                    RemiliaObjectSealingFear, 50 * facing + position_x,
+                    position_y, -facing, 1,
                     packet, 3);
             }
         }
         if (sequence_index == 4 || sequence_index == 5) {
-            velocity_x = static_cast<float>(velocity_x + 0.5); if (velocity_x > 0.0f) velocity_x = 0.0f;
+            velocity_x = velocity_x + 0.5; if (velocity_x > 0.0f) velocity_x = 0.0f;
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 zero_velocity_acceleration();
@@ -443,7 +441,7 @@ __forceinline void Remilia::diving_sealing_fear(float vx)
             consume_spirit(200, 120);
             dispatch_character_wave_handle(13);
             velocity_x = vx;
-            velocity_y = static_cast<float>((700.0 - position_y) * static_cast<double>(0.05f));
+            velocity_y = (700.0 - position_y) * 0.05f;
         }
         if (entry(2)) zero_velocity_acceleration();
         if (entry(3)) {
@@ -460,15 +458,15 @@ __forceinline void Remilia::spell_flash(int xoff, double height, int outcome)
         pending_time_stop = 40; dispatch_indexed_event_member(SystemSoundSpellDeclare);
         emit_effect(CommonEffectSpellCall,
             xoff < 0 ? static_cast<float>(position_x - (-xoff * facing))
-                : xoff ? static_cast<float>(xoff * facing + static_cast<double>(position_x)) : position_x,
-            static_cast<float>(position_y + height), static_cast<unsigned char>(facing), 1);
+                : xoff ? static_cast<float>(xoff * facing + position_x) : position_x,
+            position_y + height, facing, 1);
         dispatch_indexed_sequence_window(0, outcome, 60); advance_secondary_event_effect_cycle();
     }
 
 __forceinline void Remilia::hover(double height)
 {
-        position_y = static_cast<float>(stage_surface_height_at_x(this) + height - offset_0);
-        if (offset_0 != 0.0f) offset_0 = static_cast<float>(offset_0 * static_cast<double>(0.95f));
+        position_y = stage_surface_height_at_x(this) + height - offset_0;
+        if (offset_0 != 0.0f) offset_0 = offset_0 * 0.95f;
         if (offset_0 <= 1.0f) offset_0 = 0.0f;
     }
 
@@ -484,52 +482,50 @@ __forceinline void Remilia::aim_unbounded()
 {
     angle_2 =
         -atan2_degrees(attack_state.opponent->position_y - position_y,
-                       static_cast<float>((attack_state.opponent->position_x - position_x) *
-                                          static_cast<double>(facing)));
+                       (attack_state.opponent->position_x - position_x) *
+                                          facing);
     }
 
 __forceinline void Remilia::random_story_vampire_swoop(int range)
 {
         dispatch_character_wave_handle(58);
         float packet[3];
-        packet[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
-        packet[1] = static_cast<float>(static_cast<double>(static_cast<float>(
+        packet[0] = static_cast<unsigned>(selector_random_roll(360));
+        packet[1] = (static_cast<float>(
                                       static_cast<unsigned>(selector_random_roll(range)))) *
-                                      static_cast<double>(0.1f) +
-                                  4.0);
+                                      0.1f +
+                                  4.0;
         packet[2] = 0.0f;
         spawn_offset(RemiliaStoryObjectVampireSwoop, 30, 90.0, packet, 3);
     }
 
 __forceinline void Remilia::ring_story_vampire_swoop(float *packet, int count)
 {
-        for (float n = 0.0f; n < count; n = static_cast<float>(n + 1.0)) {
-            packet[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
-            packet[1] = static_cast<float>(static_cast<double>(static_cast<float>(
+        for (float n = 0.0f; n < count; n = n + 1.0) {
+            packet[0] = static_cast<unsigned>(selector_random_roll(360));
+            packet[1] = (static_cast<float>(
                                           static_cast<unsigned>(selector_random_roll(12)))) +
-                                      18.0);
+                                      18.0;
             packet[2] = 1.0f;
             spawn_owned_object_via_manager(
                 RemiliaStoryObjectVampireSwoop,
-                static_cast<float>(
-                    lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0 - packet[0])) *
+                lookup_orientation_cosine_quantized_abs(180.0 - packet[0]) *
                         (packet[1] * 60.0) * facing +
-                    position_x),
-                static_cast<float>(
-                    lookup_orientation_sine_quantized_abs(static_cast<float>(180.0 - packet[0])) *
+                    position_x,
+                lookup_orientation_sine_quantized_abs(180.0 - packet[0]) *
                         (packet[1] * 60.0) +
-                    (static_cast<double>(position_y) + 100.0)),
+                    (position_y + 100.0),
                 facing, 1, packet, 3);
         }
     }
 
 __forceinline void Remilia::burst_story_vampire_swoop(float *packet, int count, double bias)
 {
-    for (float n = 0.0f; n < count; n = static_cast<float>(n + 1.0)) {
-        packet[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
-        packet[1] = static_cast<float>(static_cast<double>(static_cast<float>(
+    for (float n = 0.0f; n < count; n = n + 1.0) {
+        packet[0] = static_cast<unsigned>(selector_random_roll(360));
+        packet[1] = (static_cast<float>(
                                       static_cast<unsigned>(selector_random_roll(10)))) +
-                                  bias);
+                                  bias;
         packet[2] = 5.0f;
         spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, packet, 3);
     }
@@ -596,12 +592,12 @@ __forceinline void Remilia::teleport_story_vampire_swoop(float vx, float vy)
                 spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, packet, 3);
                 spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, packet, 3);
                 packet[2] = 4.0f; spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, packet, 3); packet[2] = 3.0f;
-                for (float n = 0.0f; n < 8.0f; n = static_cast<float>(n + 1.0)) {
-                    packet[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
+                for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
+                    packet[0] = static_cast<unsigned>(selector_random_roll(360));
                     packet[1] =
-                        static_cast<float>(static_cast<double>(static_cast<float>(
+                        (static_cast<float>(
                                                static_cast<unsigned>(selector_random_roll(22)))) +
-                                           8.0);
+                                           8.0;
                     spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, packet, 3);
                 }
                 select_sequence(4); return;
@@ -632,9 +628,9 @@ __forceinline void Remilia::spell_finish()
 
 __forceinline void Remilia::ring_story_remilia_stalker(float *packet, int count, double step)
 {
-        float angle = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
-        for (float n = 0.0f; n < count; n = static_cast<float>(n + 1.0)) {
-            packet[0] = static_cast<float>(n * step + angle);
+        float angle = static_cast<unsigned>(selector_random_roll(360));
+        for (float n = 0.0f; n < count; n = n + 1.0) {
+            packet[0] = n * step + angle;
             packet[1] = 0.0f;
             packet[2] = 0.0f;
             spawn_offset(RemiliaStoryObjectRemiliaStalker, 0, 230.0, packet, 3);
@@ -643,12 +639,12 @@ __forceinline void Remilia::ring_story_remilia_stalker(float *packet, int count,
 
 __forceinline void Remilia::burst_story_remilia_stalker(float *packet, int count, double bias)
 {
-    for (float n = 0.0f; n < count; n = static_cast<float>(n + 1.0)) {
-        packet[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
-        packet[1] = static_cast<float>(static_cast<double>(static_cast<float>(
+    for (float n = 0.0f; n < count; n = n + 1.0) {
+        packet[0] = static_cast<unsigned>(selector_random_roll(360));
+        packet[1] = (static_cast<float>(
                                       static_cast<unsigned>(selector_random_roll(40)))) *
-                                      static_cast<double>(0.1f) +
-                                  bias);
+                                      0.1f +
+                                  bias;
         packet[2] = 3.0f;
         spawn_offset(RemiliaStoryObjectRemiliaStalker, 0, 230.0, packet, 3);
     }
@@ -723,7 +719,7 @@ case FighterGroundDashForward:
             return;
         }
     }
-    if(sequence_index==3){velocity_x=static_cast<float>(velocity_x-2.0);if(velocity_x<0.0f)velocity_x=0.0f;}
+    if(sequence_index==3){velocity_x=velocity_x-2.0;if(velocity_x<0.0f)velocity_x=0.0f;}
     if(advance_frame_and_dispatch()){velocity_x=0.0f;set_action(FighterStand);if(input_vertical>0)set_action(FighterCrouchDown);}
     if(entry(1)){carry_dash_momentum=0;velocity_x=15.0f;velocity_y=25.0f;acceleration_y=2.5f;dash_effects(false,80.0,true);}return;
 case FighterGroundDashBack:
@@ -737,7 +733,7 @@ case FighterGroundDashBack:
             return;
         }
     }
-    if(sequence_index==3){velocity_x=static_cast<float>(velocity_x+4.0);if(velocity_x>0.0f)velocity_x=0.0f;}
+    if(sequence_index==3){velocity_x=velocity_x+4.0;if(velocity_x>0.0f)velocity_x=0.0f;}
     if(advance_frame_and_dispatch()){velocity_x=0.0f;set_action(FighterStand);if(input_vertical>0)set_action(FighterCrouchDown);}
     if(entry(1)){velocity_x=-22.0f;velocity_y=40.0f;acceleration_y=6.0f;dash_effects(false,80.0,true);}return;
 case FighterAirDashForward:
@@ -774,7 +770,7 @@ case FighterAirDashBack:
     return;
 case FighterGroundDashForwardBrake:
     resolve_stage_surface_landing_transition();
-    velocity_x = static_cast<float>(velocity_x - 0.5);
+    velocity_x = velocity_x - 0.5;
     if (velocity_x < 0.0f) {
         velocity_x = 0.0f;
         carry_dash_momentum = 0;
@@ -801,7 +797,7 @@ case FighterHighJumpNeutral:
     velocity_y = 23.0f;
     acceleration_y = 1.0f;
     carry_dash_momentum = 0;
-    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
     return;
 case FighterHighJumpForward:
     if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -820,7 +816,7 @@ case FighterHighJumpForward:
     velocity_y = 17.5f;
     acceleration_y = 0.9f;
     carry_dash_momentum = 0;
-    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
     return;
 case FighterHighJumpBack:
     if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -839,7 +835,7 @@ case FighterHighJumpBack:
     velocity_y = 17.5f;
     acceleration_y = 0.9f;
     carry_dash_momentum = 0;
-    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
     return;
 case FighterDashHighJump:
     if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -858,7 +854,7 @@ case FighterDashHighJump:
     velocity_y = 23.0f;
     acceleration_y = 1.0f;
     carry_dash_momentum = 0;
-    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
     return;
 case FighterDashHighJumpForward:
     if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -877,7 +873,7 @@ case FighterDashHighJumpForward:
     velocity_y = 17.5f;
     acceleration_y = 0.9f;
     carry_dash_momentum = 0;
-    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
     return;
 case FighterFlight:
     if (sequence_index == 1 || sequence_index == 2) {
@@ -906,14 +902,14 @@ case FighterFlight:
         else
             consume_spirit(200, 45);
         dispatch_indexed_event_member(SystemSoundDash);
-        turn_2 = static_cast<short>(heading_1 - static_cast<int>(angle_1));
-        velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1) *
-                                        speed_0);
+        turn_2 = heading_1 - static_cast<int>(angle_1);
+        velocity_x = lookup_orientation_cosine_quantized_abs(angle_1) *
+                                        speed_0;
         velocity_y =
-            static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1) * speed_0);
+            lookup_orientation_sine_quantized_abs(angle_1) * speed_0;
         rotation_z = -angle_1;
         if (velocity_x < 0.0f)
-            rotation_z = static_cast<float>(180.0 - angle_1);
+            rotation_z = 180.0 - angle_1;
         if (velocity_x < 0.0f && sequence_index == 1)
             select_sequence(2);
         return;
@@ -921,8 +917,8 @@ case FighterFlight:
     if ((sequence_index == 1 || sequence_index == 2) && !frame_timer && frame_index == 7) {
         reset_transform();
         velocity_x =
-            static_cast<float>(lookup_orientation_cosine_quantized_abs(angle_1) * 4.0);
-        velocity_y = static_cast<float>(lookup_orientation_sine_quantized_abs(angle_1) * 4.0);
+            lookup_orientation_cosine_quantized_abs(angle_1) * 4.0;
+        velocity_y = lookup_orientation_sine_quantized_abs(angle_1) * 4.0;
         face_opponent_and_flip_horizontal_velocity();
     }
     if(entry(2)){reset_transform();select_sequence(3);}else if(entry(3))reset_transform();return;
@@ -930,11 +926,11 @@ case FighterFlight:
 case FighterFlightLanding:
     resolve_stage_surface_landing_transition();
     if (velocity_x > 0.0f) {
-        velocity_x = static_cast<float>(velocity_x - 1.25);
+        velocity_x = velocity_x - 1.25;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
     }
-    if(velocity_x<0.0f){velocity_x=static_cast<float>(velocity_x+1.25);if(velocity_x>0.0f)velocity_x=0.0f;}
+    if(velocity_x<0.0f){velocity_x=velocity_x+1.25;if(velocity_x>0.0f)velocity_x=0.0f;}
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1))set_action(FighterStand);return;
 case FighterBorderEscapeJump:
     if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -953,7 +949,7 @@ case FighterBorderEscapeJump:
     velocity_y = 22.5f;
     acceleration_y = 0.85f;
     carry_dash_momentum = 0;
-    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
     return;
 case FighterBorderEscapeJumpForward:
     if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -972,7 +968,7 @@ case FighterBorderEscapeJumpForward:
     velocity_y = 17.5f;
     acceleration_y = 0.9f;
     carry_dash_momentum = 0;
-    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
     return;
 case FighterBorderEscapeJumpBack:
     if(!sequence_index)resolve_stage_surface_landing_transition();
@@ -991,7 +987,7 @@ case FighterBorderEscapeJumpBack:
     velocity_y = 17.5f;
     acceleration_y = 0.9f;
     carry_dash_momentum = 0;
-    emit_effect(CommonEffectSuperJump, position_x, position_y, static_cast<unsigned char>(facing), 1);
+    emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
     return;
 case FighterGroundBorderEscapeForward:
     resolve_stage_surface_landing_transition();carry_dash_momentum=1;if(advance_frame_and_dispatch())set_action(FighterStand);
@@ -1005,10 +1001,10 @@ case FighterGroundBorderEscapeForward:
             return;
         }
     }
-    if(sequence_index==2){velocity_x=static_cast<float>(velocity_x-0.5);if(velocity_x<0.0f)velocity_x=0.0f;}return;
+    if(sequence_index==2){velocity_x=velocity_x-0.5;if(velocity_x<0.0f)velocity_x=0.0f;}return;
 case FighterGroundBorderEscapeBack:
     if(!sequence_index || sequence_index==3)resolve_stage_surface_landing_transition();
-    if(sequence_index==3){velocity_x=static_cast<float>(velocity_x+2.0);if(velocity_x>0.0f)velocity_x=0.0f;}
+    if(sequence_index==3){velocity_x=velocity_x+2.0;if(velocity_x>0.0f)velocity_x=0.0f;}
     if(!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) && sequence_time%5==0)dash_dust(true);
     if (sequence_index < 3) {
         velocity_y -= acceleration_y;
@@ -1123,9 +1119,9 @@ case FighterAttack6A:
         if (!frame_timer && frame_index == 5) {
             if (button_held == 1) {
                 next_sequence_block();
-                emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 28 * facing),
-                            static_cast<float>(position_y + 160.0),
-                            static_cast<unsigned char>(facing), 1);
+                emit_effect(CommonEffectShockwave, position_x - 28 * facing,
+                            position_y + 160.0,
+                            facing, 1);
                 return;
             }
             velocity_x = 15.0f;
@@ -1159,8 +1155,8 @@ case FighterAttack2A:
     resolve_stage_surface_landing_transition();
     if (try_directional_high_jump(0))
         return;
-    if (static_cast<signed char>(carry_dash_momentum) > 0)
-        decelerate(static_cast<double>(0.6f), true);
+    if (carry_dash_momentum > 0)
+        decelerate(0.6f, true);
     if (advance_frame_and_dispatch())
         set_action(FighterCrouch);
     if (!frame_timer && frame_index == 2) {
@@ -1173,7 +1169,7 @@ case FighterAttack3A:
     if (try_directional_high_jump(1))
         return;
     if (velocity_x > 0.0f)
-        velocity_x = static_cast<float>(velocity_x - static_cast<double>(0.9f));
+        velocity_x = velocity_x - 0.9f;
     if (velocity_x < 0.0f)
         velocity_x = 0.0f;
     if (advance_frame_and_dispatch())
@@ -1290,7 +1286,7 @@ case FighterAirDiveAttack:
         if (sequence_time > 30) {
             next_sequence_block();
             velocity_y = 6.0f;
-            velocity_x = static_cast<float>(velocity_x * 0.5);
+            velocity_x = velocity_x * 0.5;
         }
     }
     if (sequence_index == 2) {
@@ -1400,11 +1396,11 @@ case FighterShotB:
             charge_card_gauge(30);
             dispatch_character_wave_handle(0);
             float packet[3];
-            for (float n = 0.0f; n < 6.0f; n = static_cast<float>(n + 1.0)) {
-                packet[0] = static_cast<float>(static_cast<double>(static_cast<float>(
+            for (float n = 0.0f; n < 6.0f; n = n + 1.0) {
+                packet[0] = (static_cast<float>(
                                               static_cast<unsigned>(selector_random_roll(20)))) +
-                                          (angle_2 - 10.0));
-                packet[1] = static_cast<float>(n + 15.0);
+                                          (angle_2 - 10.0);
+                packet[1] = n + 15.0;
                 packet[2] = 0.0f;
                 spawn_offset(RemiliaObjectShotB, 70, 108.0, packet, 3);
             }
@@ -1568,8 +1564,8 @@ case FighterAirShot2C:
     if (!sequence_index) {
         if (!frame_timer && frame_index == 2 && button_held) {
             next_sequence_block();
-            emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 50 * facing),
-                        static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing),
+            emit_effect(CommonEffectShockwave, position_x - 50 * facing,
+                        position_y + 100.0, facing,
                         1);
             return;
         }
@@ -1607,7 +1603,7 @@ case FighterDashShotC:
         if (frame_index == 4) {
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(RemiliaObjectDashShotC, position_x, position_y,
-                                           static_cast<unsigned char>(facing), 1,
+                                           facing, 1,
                                            packet, 3);
         }
         if (!frame_timer && frame_index == 5) {
@@ -1688,8 +1684,8 @@ case RemiliaSkillDemonLordWalk + SkillStrong:
 case RemiliaSkillVampireClaw:
 case RemiliaSkillVampireClaw + SkillStrong:
     resolve_stage_surface_landing_transition();attack_state.skill_index=4;
-    if((!sequence_index || sequence_index==1 || sequence_index==2) && velocity_x>0.0f)decelerate(static_cast<double>(0.4f),false);
-    if(sequence_index==3 && velocity_x>0.0f && frame_index>=9)decelerate(static_cast<double>(0.7f),false);
+    if((!sequence_index || sequence_index==1 || sequence_index==2) && velocity_x>0.0f)decelerate(0.4f,false);
+    if(sequence_index==3 && velocity_x>0.0f && frame_index>=9)decelerate(0.7f,false);
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(entry(1)){set_action(FighterStand);return;}
     if(entry(2)){set_action(FighterStand);return;}
@@ -1705,7 +1701,7 @@ case RemiliaSkillVampireClaw + SkillStrong:
         if (!frame_timer) {
             if (frame_index == 4) {
                 velocity_x = 30.0f;
-                emit_effect(CommonEffectSmokeB, position_x, position_y, static_cast<unsigned char>(facing), -1);
+                emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             }
             if (!frame_timer && frame_index == 5) {
                 dispatch_character_wave_handle(21);
@@ -1734,7 +1730,7 @@ case RemiliaSkillVampireClaw + SkillStrong:
         if (!frame_timer) {
             if (frame_index == 5) {
                 velocity_x = 30.0f;
-                emit_effect(CommonEffectSmokeB, position_x, position_y, static_cast<unsigned char>(facing), -1);
+                emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
                 packet_vampire_claw(1.0f);
             }
             if (!frame_timer && frame_index == 6) {
@@ -1747,7 +1743,7 @@ case RemiliaSkillVampireClaw + SkillStrong:
     if (sequence_index == 2 && !frame_timer) {
         if (frame_index == 6) {
             velocity_x = 20.0f;
-            emit_effect(CommonEffectSmokeB, position_x, position_y, static_cast<unsigned char>(facing), -1);
+            emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             packet_vampire_claw(2.0f);
         }
         if (!frame_timer && frame_index == 8) {
@@ -1801,7 +1797,7 @@ case RemiliaSkillDemonLordCradle:
         spawn_owned_object_via_manager(RemiliaObjectDemonLordCradle, position_x, position_y, facing, 1,
                                        packet, 3);
     }
-    if(entry(4))velocity_x=static_cast<float>(velocity_x*0.5);return;
+    if(entry(4))velocity_x=velocity_x*0.5;return;
 case RemiliaSkillDemonLordCradle + SkillStrong:
     if(!sequence_index || sequence_index==6)resolve_stage_surface_landing_transition();attack_state.skill_index=2;if(!input_c)button_held=0;
     if (sequence_index < 6) {
@@ -1832,7 +1828,7 @@ case RemiliaSkillDemonLordCradle + SkillStrong:
         spawn_owned_object_via_manager(RemiliaObjectDemonLordCradle, position_x, position_y, facing, 1,
                                        packet, 3);
     }
-    if(entry(4))velocity_x=static_cast<float>(velocity_x*0.5);return;
+    if(entry(4))velocity_x=velocity_x*0.5;return;
 case RemiliaSkillRocketKickUp:ground_demon_lord_walk_b(-70.0f);return;
 case RemiliaSkillRocketKickUp + SkillStrong:ground_demon_lord_walk_b(-50.0f);return;
 case RemiliaSkillRocketKickUp + SkillAirborne:
@@ -1841,7 +1837,7 @@ case RemiliaSkillRocketKickUp + SkillAirborne:
     attack_state.skill_index = 2;
     if (sequence_index < 2) {
         velocity_y -= acceleration_y;
-        double y = velocity_y + static_cast<double>(position_y);
+        double y = velocity_y + position_y;
         if (stage_surface_height_at_x(this) >= y && velocity_y < 0.0f) {
             zero_velocity_acceleration();
             select_sequence(2);
@@ -1869,8 +1865,8 @@ case RemiliaSkillRocketKickUp + SkillAirborne:
             velocity_y = 8.0f;
             acceleration_y = 0.5f;
             spawn_owned_object_via_manager(
-                RemiliaObjectChainGang, static_cast<float>(30 * facing + static_cast<double>(position_x)),
-                static_cast<float>(position_y + 62.0), facing, 1, 0, 0);
+                RemiliaObjectChainGang, 30 * facing + position_x,
+                position_y + 62.0, facing, 1, 0, 0);
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -1904,7 +1900,7 @@ case RemiliaSkillDemonLordArrow + SkillStrong:
         dispatch_character_wave_handle(14);
         float packet[3] = {rotation_z, 0.0f, 0.0f};
         spawn_owned_object_via_manager(RemiliaObjectDemonLordArrow, position_x, position_y,
-                                       static_cast<unsigned char>(facing), -1,
+                                       facing, -1,
                                        packet, 3);
     }else{
         if(sequence_index==1 || sequence_index==2)velocity_y-=acceleration_y;
@@ -1934,7 +1930,7 @@ case RemiliaSkillDemonLordArrow + SkillStrong:
                 acceleration_y = 0.5f;
                 return;
             }
-            if(static_cast<int>(sequence_time)>=45){reset_transform();set_action(RemiliaSkillDemonLordArrow + 4);select_sequence(2);return;}
+            if(sequence_time>=45){reset_transform();set_action(RemiliaSkillDemonLordArrow + 4);select_sequence(2);return;}
         }
         if(sequence_index==5)decelerate(5.0,false);
     }return;
@@ -1943,11 +1939,11 @@ case RemiliaSkillDemonLordArrow + 4:{
         resolve_stage_surface_landing_transition();
     if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
         velocity_y -= acceleration_y;
-        velocity_x = static_cast<float>(velocity_x + 0.5);
+        velocity_x = velocity_x + 0.5;
         if (velocity_x > -2.0f)
             velocity_x = -2.0f;
     }
-    double y = position_y + static_cast<double>(velocity_y);
+    double y = position_y + velocity_y;
     if (stage_surface_height_at_x(this) >= y && velocity_y < 0.0f) {
         select_sequence(3);
         air_action_count = 0;
@@ -1961,18 +1957,18 @@ case RemiliaSkillSealingFear + SkillStrong:diving_sealing_fear(40.0f);return;
 
 case FighterSkillActionLast:
     if(count_0>0 && frame_index<7 && count_0<12){
-        random_2=static_cast<short>(mt19937_next_u32()%35u);
-        float packet[3]={static_cast<float>(-20-random_2),static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10)),0.0f};
+        random_2=mt19937_next_u32()%35u;
+        float packet[3]={-20-random_2,static_cast<short>(mt19937_next_u32()%5u+10),0.0f};
         spawn_owned_object_via_manager(
             RemiliaObjectUnlistedSkill,
-            static_cast<float>(20 * facing * (count_0 + 1) + static_cast<double>(position_x)),
-            position_y, static_cast<unsigned char>(facing), 1,
+            20 * facing * (count_0 + 1) + position_x,
+            position_y, facing, 1,
             packet, 3);
-        packet[0]=static_cast<float>(mt19937_next_u32()%360u);packet[1]=0.0f;packet[2]=1.0f;
+        packet[0]=mt19937_next_u32()%360u;packet[1]=0.0f;packet[2]=1.0f;
         spawn_owned_object_via_manager(
             RemiliaObjectShotC,
-            static_cast<float>(20 * facing * (count_0 + 1) + static_cast<double>(position_x)),
-            position_y, static_cast<unsigned char>(facing), 1,
+            20 * facing * (count_0 + 1) + position_x,
+            position_y, facing, 1,
             packet, 3);
         if(count_0==1){dispatch_character_wave_handle(0);consume_spirit(200,120);}++count_0;
     }
@@ -2005,7 +2001,7 @@ case RemiliaSpellHeartBreak:
         dispatch_character_wave_handle(52);
         float packet[3] = {0.0f, 0.0f, 0.0f};
         spawn_owned_object_via_manager(RemiliaObjectHeartBreak, position_x, position_y,
-                                       static_cast<unsigned char>(facing), 1,
+                                       facing, 1,
                                        packet, 3);
     }
     resolve_stage_surface_landing_transition();publish_texture_state(6,2);if(advance_frame_and_dispatch())set_action(FighterStand);
@@ -2024,18 +2020,18 @@ case RemiliaSpellDemonKingCradle:
         if (sequence_index == 3 && ++count_0 >= 30) {
             acceleration_y = 0.5f;
             next_sequence_block();
-            velocity_y = static_cast<float>(velocity_y * 0.5);
-            velocity_x = static_cast<float>(0.5 * velocity_x);
+            velocity_y = velocity_y * 0.5;
+            velocity_x = 0.5 * velocity_x;
             return;
         }
     }
     if (sequence_index == 2 || sequence_index == 3) {
         float packet[3] = {0.0f, 0.0f,
-                      static_cast<float>(static_cast<unsigned>(selector_random_roll(2)))};
+                      static_cast<unsigned>(selector_random_roll(2))};
         spawn_offset(RemiliaObjectDemonKingCradle, 75, 145.0, packet, 3);
     }
     if (sequence_index == 4 || sequence_index == 5) {
-        velocity_x = static_cast<float>(velocity_x - static_cast<double>(0.2f));
+        velocity_x = velocity_x - 0.2f;
         if (velocity_x < 2.0f)
             velocity_x = 2.0f;
         velocity_y -= acceleration_y;
@@ -2055,12 +2051,12 @@ case RemiliaSpellScarletDevil:
         if(!(sequence_time%7)){float packet[3]={0.0f,0.0f,6.0f};
             spawn_owned_object_via_manager(
                 RemiliaObjectScarletDevil,
-                static_cast<float>((position_x + 400.0) -
-                                   static_cast<double>(static_cast<float>(
-                                       static_cast<unsigned>(selector_random_roll(800))))),
-                static_cast<float>((stage_surface_height_at_x(this) + 50.0) -
-                                   static_cast<double>(static_cast<float>(
-                                       static_cast<unsigned>(selector_random_roll(100))))),
+                (position_x + 400.0) -
+                                   (static_cast<float>(
+                                       static_cast<unsigned>(selector_random_roll(800)))),
+                (stage_surface_height_at_x(this) + 50.0) -
+                                   (static_cast<float>(
+                                       static_cast<unsigned>(selector_random_roll(100)))),
                 facing, 1, packet, 3);
         }
         if(sequence_time>=120){next_sequence_block();return;}
@@ -2094,7 +2090,7 @@ case RemiliaSpellSpearTheGungnir:
         dispatch_character_wave_handle(52);
         float packet[3] = {0.0f, 0.0f, 0.0f};
         spawn_owned_object_via_manager(RemiliaObjectSpearTheGungnir, position_x, position_y,
-                                       static_cast<unsigned char>(facing), 1,
+                                       facing, 1,
                                        packet, 3);
     }
     resolve_stage_surface_landing_transition();publish_texture_state(6,2);if(advance_frame_and_dispatch())set_action(FighterStand);
@@ -2115,18 +2111,18 @@ case RemiliaSpellDraculaCradle:
         if (sequence_index == 1 && ++count_0 >= 45) {
             acceleration_y = 0.5f;
             next_sequence_block();
-            velocity_y = static_cast<float>(velocity_y * 0.5);
-            velocity_x = static_cast<float>(0.5 * velocity_x);
+            velocity_y = velocity_y * 0.5;
+            velocity_x = 0.5 * velocity_x;
             return;
         }
     }
     if (sequence_index == 1) {
         float packet[3] = {0.0f, 0.0f,
-                      static_cast<float>(static_cast<unsigned>(selector_random_roll(2)))};
+                      static_cast<unsigned>(selector_random_roll(2))};
         spawn_offset(RemiliaObjectDraculaCradle, 90, 125.0, packet, 3);
     }
     if (sequence_index == 2 || sequence_index == 3) {
-        velocity_x = static_cast<float>(velocity_x - static_cast<double>(0.2f));
+        velocity_x = velocity_x - 0.2f;
         if (velocity_x < 2.0f)
             velocity_x = 2.0f;
         velocity_y -= acceleration_y;
@@ -2153,7 +2149,7 @@ case RemiliaSpellBadLadyScramble:
     if(entry(1)){flag_0=1;velocity_x=-25.0f;velocity_y=25.0f;acceleration_y=0.3f;dispatch_character_wave_handle(13);}
     if (entry(4)) {
         velocity_x = 50.0f;
-        velocity_y = static_cast<float>(velocity_y - 25.0);
+        velocity_y = velocity_y - 25.0;
         dispatch_character_wave_handle(55);
         float packet[3] = {0.0f, 0.0f, 2.0f};
         spawn_offset(RemiliaObjectBadLadyScramble, 90, 25.0, packet, 3);
@@ -2178,7 +2174,7 @@ case RemiliaSpellBadLadyScramble:
     if(sequence_index==3 && !frame_timer && frame_index==3)spell_flash(-53,76.0,3);
     if (sequence_index == 4) {
         float packet[3] = {0.0f, 0.0f,
-                      static_cast<float>(static_cast<unsigned>(selector_random_roll(2)))};
+                      static_cast<unsigned>(selector_random_roll(2))};
         spawn_offset(RemiliaObjectBadLadyScramble, 90, 125.0, packet, 3);
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             reset_transform();
@@ -2191,14 +2187,14 @@ case RemiliaSpellBadLadyScramble:
 case RemiliaSpellMiserableFate:
     if(sequence_index==1){if(sequence_time>=120){next_sequence_block();return;}
         if (!(sequence_time % 15) && counter_0 < 4.0f) {
-            float packet[4] = {static_cast<float>(counter_0 * 90.0 + angle_2), 0.0f, 1.0f, 0.0f};
+            float packet[4] = {counter_0 * 90.0 + angle_2, 0.0f, 1.0f, 0.0f};
             spawn_offset(RemiliaObjectMiserableFate, 20, 100.0, packet, 4);
             if (counter_0 == 0.0f) {
                 packet[2] = 0.0f;
                 spawn_offset(RemiliaObjectMiserableFate, 20, 100.0, packet, 4);
             }
             attack_state.owner_fighter->dispatch_character_wave_handle(16);
-            counter_0 = static_cast<float>(counter_0 + 1.0);
+            counter_0 = counter_0 + 1.0;
         }
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1))aim_unbounded();
@@ -2207,12 +2203,12 @@ case RemiliaSpellMiserableFate:
 case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
     resolve_stage_surface_landing_transition();if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!sequence_index && !frame_timer && frame_index==7){dispatch_indexed_event_member(SystemSoundSpiritualStrike);
-        emit_effect(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-        emit_effect(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-        emit_effect(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-        emit_effect(CommonEffectSpiritualStrikeAura, position_x, static_cast<float>(position_y + 100.0),
-                    static_cast<unsigned char>(facing), -1);
-        emit_effect(CommonEffectSpiritualStrikeBanner, position_x, position_y, static_cast<unsigned char>(facing), -1);
+        emit_effect(CommonEffectSpiritualStrikeRing,position_x,position_y+100.0,facing,1);
+        emit_effect(CommonEffectSpiritualStrikeRing,position_x,position_y+100.0,facing,1);
+        emit_effect(CommonEffectSpiritualStrikeRing,position_x,position_y+100.0,facing,1);
+        emit_effect(CommonEffectSpiritualStrikeAura, position_x, position_y + 100.0,
+                    facing, -1);
+        emit_effect(CommonEffectSpiritualStrikeBanner, position_x, position_y, facing, -1);
     }
     return;
 case FIGHTER_USE_GUARD_REVERSAL_CARD:
@@ -2229,18 +2225,18 @@ case FIGHTER_USE_GUARD_REVERSAL_CARD:
     }
     return;
 case FighterStoryDashForward:
-    if(velocity_x>12.0f){velocity_x=static_cast<float>(velocity_x-0.5);if(velocity_x<12.0f)velocity_x=12.0f;}
+    if(velocity_x>12.0f){velocity_x=velocity_x-0.5;if(velocity_x<12.0f)velocity_x=12.0f;}
     if(advance_frame_and_dispatch()){set_action(FighterStoryIdle);return;}
     if(!sequence_index && !frame_timer && frame_index==3){velocity_x=15.0f;dash_effects(false,80.0,true);}
     if(sequence_index==1){if(!(sequence_time%5))dash_dust(false);if(sequence_time>30){next_sequence_block();return;}}
     if(sequence_index==2)decelerate(0.5,false);return;
 case FighterStoryDashBack:
-    if(sequence_index==2){velocity_x=static_cast<float>(velocity_x+2.0);if(velocity_x>0.0f)velocity_x=0.0f;}
+    if(sequence_index==2){velocity_x=velocity_x+2.0;if(velocity_x>0.0f)velocity_x=0.0f;}
     if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
         if (!(sequence_time % 5))
             dash_dust(true);
-        velocity_y = static_cast<float>(velocity_y - 0.5);
-        double y = velocity_y + static_cast<double>(position_y);
+        velocity_y = velocity_y - 0.5;
+        double y = velocity_y + position_y;
         if (stage_surface_height_at_x(this) >= y && velocity_y < 0.0f) {
             velocity_y = 0.0f;
             position_y = stage_surface_height_at_x(this);
@@ -2253,7 +2249,7 @@ case FighterStoryDashBack:
 case FighterStoryLand:
     if (!sequence_index) {
         velocity_y -= acceleration_y;
-        double y = velocity_y + static_cast<double>(position_y);
+        double y = velocity_y + position_y;
         if (stage_surface_height_at_x(this) >= y && velocity_y < 0.0f) {
             next_sequence_block();
             position_y = stage_surface_height_at_x(this);
@@ -2262,7 +2258,7 @@ case FighterStoryLand:
         }
     }
     if (sequence_index == 1) {
-        velocity_x = static_cast<float>(velocity_x - 0.75);
+        velocity_x = velocity_x - 0.75;
         if (velocity_x <= 0.0f) {
             velocity_x = 0.0f;
             if (++count_0 >= 2) {
@@ -2273,8 +2269,8 @@ case FighterStoryLand:
         }
     }
     if (sequence_index == 2 || sequence_index == 3) {
-        velocity_y = static_cast<float>(velocity_y - 0.25);
-        double y = velocity_y + static_cast<double>(position_y);
+        velocity_y = velocity_y - 0.25;
+        double y = velocity_y + position_y;
         if (stage_surface_height_at_x(this) >= y && velocity_y < 0.0f) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
@@ -2289,7 +2285,7 @@ case RemiliaMiserableFatePattern:{
         switch(g_battle_difficulty){
         case DifficultyLunatic:
             if (counter_0 < 4.0f) {
-                packet[0] = static_cast<float>(counter_0 * 90.0 + angle_2);
+                packet[0] = counter_0 * 90.0 + angle_2;
                 packet[1] = 0.0f;
                 packet[2] = 1.0f;
                 packet[3] = 0.0f;
@@ -2299,12 +2295,12 @@ case RemiliaMiserableFatePattern:{
                     spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, packet, 4);
                 }
                 attack_state.owner_fighter->dispatch_character_wave_handle(16);
-                counter_0 = static_cast<float>(counter_0 + 1.0);
+                counter_0 = counter_0 + 1.0;
             }
             break;
         case DifficultyHard:
             if (counter_0 < 3.0f) {
-                packet[0] = static_cast<float>(counter_0 * 120.0 + angle_2);
+                packet[0] = counter_0 * 120.0 + angle_2;
                 packet[1] = 0.0f;
                 packet[2] = 1.0f;
                 packet[3] = 0.0f;
@@ -2315,25 +2311,25 @@ case RemiliaMiserableFatePattern:{
                     spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, packet, 4);
                 }
                 attack_state.owner_fighter->dispatch_character_wave_handle(16);
-                counter_0 = static_cast<float>(counter_0 + 1.0);
+                counter_0 = counter_0 + 1.0;
             }
             break;
         case DifficultyNormal:
             if(angle_2>=90.0f)angle_2=90.0f;if(angle_2<=-90.0f)angle_2=-90.0f;
             if (counter_0 < 2.0f) {
                 double step = counter_0 * 90.0;
-                packet[0] = static_cast<float>(step + (angle_2 - 45.0));
+                packet[0] = step + (angle_2 - 45.0);
                 packet[1] = 0.0f;
                 packet[2] = 1.0f;
                 packet[3] = 0.0f;
                 spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, packet, 4);
-                packet[0] = static_cast<float>(counter_0 * 90.0 + angle_2);
+                packet[0] = counter_0 * 90.0 + angle_2;
                 if (counter_0 == 0.0f) {
                     packet[2] = 0.0f;
                     spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, packet, 4);
                 }
                 attack_state.owner_fighter->dispatch_character_wave_handle(16);
-                counter_0 = static_cast<float>(counter_0 + 1.0);
+                counter_0 = counter_0 + 1.0;
             }
             break;
         case DifficultyEasy:
@@ -2347,7 +2343,7 @@ case RemiliaMiserableFatePattern:{
                 packet[2] = 0.0f;
                 spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, packet, 4);
                 attack_state.owner_fighter->dispatch_character_wave_handle(16);
-                counter_0 = static_cast<float>(counter_0 + 1.0);
+                counter_0 = counter_0 + 1.0;
             }
             break;
         }
@@ -2393,7 +2389,7 @@ case RemiliaBombardNightPatternA:
                 saved_x_0 = position_x;
                 float packet[3] = {0.0f, 0.0f, 6.0f};
                 spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, 0.0f,
-                                               static_cast<unsigned char>(facing), -1,
+                                               facing, -1,
                                                packet, 3);
             }
             if (sequence_time >= 120)
@@ -2405,7 +2401,7 @@ case RemiliaBombardNightPatternA:
                 saved_x_0 = position_x;
                 float packet[3] = {0.0f, 0.0f, 6.0f};
                 spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, 0.0f,
-                                               static_cast<unsigned char>(facing), -1,
+                                               facing, -1,
                                                packet, 3);
             }
             if (sequence_time >= 100)
@@ -2417,7 +2413,7 @@ case RemiliaBombardNightPatternA:
                 saved_x_0 = position_x;
                 float packet[3] = {0.0f, 0.0f, 6.0f};
                 spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, 0.0f,
-                                               static_cast<unsigned char>(facing), -1,
+                                               facing, -1,
                                                packet, 3);
             }
             if (sequence_time >= 80)
@@ -2429,7 +2425,7 @@ case RemiliaBombardNightPatternA:
                 saved_x_0 = position_x;
                 float packet[3] = {0.0f, 0.0f, 6.0f};
                 spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, 0.0f,
-                                               static_cast<unsigned char>(facing), -1,
+                                               facing, -1,
                                                packet, 3);
             }
             if (sequence_time >= 60)
@@ -2440,7 +2436,7 @@ case RemiliaBombardNightPatternA:
             next_sequence_block();
             float packet[3] = {0.0f, 0.0f, 2.0f};
             spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
-                                           static_cast<unsigned char>(facing), 1,
+                                           facing, 1,
                                            packet, 3);
             velocity_y = -70.0f;
         }
@@ -2448,8 +2444,8 @@ case RemiliaBombardNightPatternA:
     if(sequence_index==3){
         position_x = saved_x_0;
         float trail[3] = {0.0f, 0.0f, 3.0f};
-        spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, static_cast<float>(position_y + 100.0),
-                                       static_cast<unsigned char>(facing), -1,
+        spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y + 100.0,
+                                       facing, -1,
                                        trail, 3);
         if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending())){
             next_sequence_block();
@@ -2461,58 +2457,58 @@ case RemiliaBombardNightPatternA:
             acceleration_y = 0.4f;
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
-                                           static_cast<unsigned char>(facing), -1,
+                                           facing, -1,
                                            packet, 3);
             packet[1] = 25.0f;
             packet[2] = 1.0f;
-            for (float n = 0.0f; n < 8.0f; n = static_cast<float>(n + 1.0)) {
-                packet[0] = static_cast<float>(static_cast<double>(static_cast<float>(
+            for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
+                packet[0] = (static_cast<float>(
                                               static_cast<unsigned>(selector_random_roll(30)))) +
-                                          (n * 45.0 + 30.0));
+                                          (n * 45.0 + 30.0);
                 if (packet[0] >= 0.0f && packet[0] <= 180.0f)
                     spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
-                                                   static_cast<unsigned char>(facing), 1,
+                                                   facing, 1,
                                                    packet, 3);
                 else
                     spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
-                                                   static_cast<unsigned char>(facing), -1,
+                                                   facing, -1,
                                                    packet, 3);
             }
             packet[0]=0.0f;packet[1]=35.0f;packet[2]=4.0f;
             spawn_owned_object_via_manager(
-                RemiliaStoryObjectBombardNight, static_cast<float>(50 * facing + static_cast<double>(position_x)), position_y,
-                static_cast<unsigned char>(facing), 1, packet, 3);
+                RemiliaStoryObjectBombardNight, 50 * facing + position_x, position_y,
+                facing, 1, packet, 3);
             spawn_owned_object_via_manager(
-                RemiliaStoryObjectBombardNight, static_cast<float>(50 * facing + static_cast<double>(position_x)), position_y,
-                static_cast<signed char>(-facing), 1, packet, 3);
+                RemiliaStoryObjectBombardNight, 50 * facing + position_x, position_y,
+                -facing, 1, packet, 3);
             switch(g_battle_difficulty){
             case DifficultyNormal:
-                for (float n = 0.0f; n < 3.0f; n = static_cast<float>(n + 1.0)) {
-                    packet[0] = static_cast<float>(-45.0 - n * 45.0);
+                for (float n = 0.0f; n < 3.0f; n = n + 1.0) {
+                    packet[0] = -45.0 - n * 45.0;
                     packet[1] = 10.0f;
                     packet[2] = 7.0f;
                     spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
-                                                   static_cast<unsigned char>(facing), 1,
+                                                   facing, 1,
                                                    packet, 3);
                 }
                 break;
             case DifficultyHard:
-                for (float n = 0.0f; n < 5.0f; n = static_cast<float>(n + 1.0)) {
-                    packet[0] = static_cast<float>(-30.0 - n * 30.0);
+                for (float n = 0.0f; n < 5.0f; n = n + 1.0) {
+                    packet[0] = -30.0 - n * 30.0;
                     packet[1] = 10.0f;
                     packet[2] = 7.0f;
                     spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
-                                                   static_cast<unsigned char>(facing), 1,
+                                                   facing, 1,
                                                    packet, 3);
                 }
                 break;
             case DifficultyLunatic:
-                for (float n = 0.0f; n < 7.0f; n = static_cast<float>(n + 1.0)) {
-                    packet[0] = static_cast<float>(-30.0 - n * 20.0);
+                for (float n = 0.0f; n < 7.0f; n = n + 1.0) {
+                    packet[0] = -30.0 - n * 20.0;
                     packet[1] = 10.0f;
                     packet[2] = 7.0f;
                     spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
-                                                   static_cast<unsigned char>(facing), 1,
+                                                   facing, 1,
                                                    packet, 3);
                 }
                 break;
@@ -2521,7 +2517,7 @@ case RemiliaBombardNightPatternA:
     }
     if(sequence_index==4 || sequence_index==5){
         if (g_battle_difficulty == DifficultyLunatic &&
-            ((classify_fighter_x_boundary() == 1 && static_cast<unsigned char>(facing) == 1) ||
+            ((classify_fighter_x_boundary() == 1 && facing == 1) ||
              (classify_fighter_x_boundary() == -1 && facing == -1))) {
             velocity_x = 0.0f;
             velocity_y = 0.0f;
@@ -2531,7 +2527,7 @@ case RemiliaBombardNightPatternA:
             attack_state.remaining_hits = 1;
             return;
         }
-        velocity_x=static_cast<float>(velocity_x+static_cast<double>(0.1f));if(velocity_x>0.0f)velocity_x=0.0f;velocity_y-=acceleration_y;
+        velocity_x=velocity_x+0.1f;if(velocity_x>0.0f)velocity_x=0.0f;velocity_y-=acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
@@ -2552,9 +2548,9 @@ case RemiliaBombardNightPatternB:
     if (entry(1)) {
         flag_0 = 1;
         velocity_x = -30.0f;
-        velocity_y = static_cast<float>(static_cast<double>(static_cast<float>(
+        velocity_y = (static_cast<float>(
                                             static_cast<unsigned>(selector_random_roll(12)))) +
-                                        10.0);
+                                        10.0;
         acceleration_y = 0.3f;
         dispatch_character_wave_handle(13);
     }
@@ -2568,13 +2564,13 @@ case RemiliaBombardNightPatternB:
         dispatch_character_wave_handle(14);
         float packet[3] = {rotation_z, 0.0f, 9.0f};
         spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
-                                       static_cast<unsigned char>(facing), 1,
+                                       facing, 1,
                                        packet, 3);
         return;
     }
     if(sequence_index==1 || sequence_index==2)velocity_y-=acceleration_y;
     if(sequence_index==2){
-        if ((classify_fighter_x_boundary() == 1 && static_cast<unsigned char>(facing) == 1) ||
+        if ((classify_fighter_x_boundary() == 1 && facing == 1) ||
             (classify_fighter_x_boundary() == -1 && facing == -1)) {
             velocity_x = 0.0f;
             velocity_y = 0.0f;
@@ -2592,8 +2588,8 @@ case RemiliaBombardNightPatternB:
     if(sequence_index==4){
         float packet[3] = {0.0f, 0.0f, 10.0f};
         spawn_owned_object_via_manager(
-            RemiliaStoryObjectBombardNight, static_cast<float>(50 * facing + static_cast<double>(position_x)),
-            static_cast<float>(position_y + 80.0), static_cast<unsigned char>(facing), -1,
+            RemiliaStoryObjectBombardNight, 50 * facing + position_x,
+            position_y + 80.0, facing, -1,
             packet, 3);
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             reset_transform();
@@ -2601,7 +2597,7 @@ case RemiliaBombardNightPatternB:
             velocity_y = 0.0f;
             select_sequence(7);
         }
-        if((classify_fighter_x_boundary()==1 && facing==-1)||(classify_fighter_x_boundary()==-1 && static_cast<unsigned char>(facing)==1)){
+        if((classify_fighter_x_boundary()==1 && facing==-1)||(classify_fighter_x_boundary()==-1 && facing==1)){
             reset_transform();
             select_sequence(5);
             velocity_x = -15.0f;
@@ -2612,32 +2608,32 @@ case RemiliaBombardNightPatternB:
             float impact[3];
             switch(g_battle_difficulty){
             case DifficultyNormal:
-                for (float n = 0.0f; n < 3.0f; n = static_cast<float>(n + 1.0)) {
-                    impact[0] = static_cast<float>(-135.0 - n * 45.0);
+                for (float n = 0.0f; n < 3.0f; n = n + 1.0) {
+                    impact[0] = -135.0 - n * 45.0;
                     impact[1] = 10.0f;
                     impact[2] = 7.0f;
                     spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
-                                                   static_cast<unsigned char>(facing), 1,
+                                                   facing, 1,
                                                    impact, 3);
                 }
                 break;
             case DifficultyHard:
-                for (float n = 0.0f; n < 5.0f; n = static_cast<float>(n + 1.0)) {
-                    impact[0] = static_cast<float>(-120.0 - n * 30.0);
+                for (float n = 0.0f; n < 5.0f; n = n + 1.0) {
+                    impact[0] = -120.0 - n * 30.0;
                     impact[1] = 10.0f;
                     impact[2] = 7.0f;
                     spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
-                                                   static_cast<unsigned char>(facing), 1,
+                                                   facing, 1,
                                                    impact, 3);
                 }
                 break;
             case DifficultyLunatic:
-                for (float n = 0.0f; n < 7.0f; n = static_cast<float>(n + 1.0)) {
-                    impact[0] = static_cast<float>(-120.0 - n * 20.0);
+                for (float n = 0.0f; n < 7.0f; n = n + 1.0) {
+                    impact[0] = -120.0 - n * 20.0;
                     impact[1] = 10.0f;
                     impact[2] = 7.0f;
                     spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
-                                                   static_cast<unsigned char>(facing), 1,
+                                                   facing, 1,
                                                    impact, 3);
                 }
                 break;
@@ -2651,7 +2647,7 @@ case RemiliaBombardNightPatternB:
             position_y = stage_surface_height_at_x(this);
             select_sequence(7);
         } else {
-            velocity_x = static_cast<float>(velocity_x + static_cast<double>(0.1f));
+            velocity_x = velocity_x + 0.1f;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -2673,7 +2669,7 @@ case RemiliaRemiliaStalkerPattern:
     if(sequence_index==1 && velocity_y<4.0f)next_sequence_block();
     if(advance_frame_and_dispatch()){set_action(RemiliaRemiliaStalkerFollowUp);facing=-1;}
     if (entry(1)) {
-        velocity_x = static_cast<float>((640.0 - position_x) / 30.0 * facing);
+        velocity_x = (640.0 - position_x) / 30.0 * facing;
         velocity_y = 15.0f;
         acceleration_y = 1.0f;
         set_story_card_banner(-1);
@@ -2695,7 +2691,7 @@ case RemiliaRemiliaStalkerFollowUp:
         velocity_y -= acceleration_y;
         if (velocity_y < 0.0f)
             velocity_y = 0.0f;
-        velocity_x = static_cast<float>((640.0 - position_x) / 20.0 * facing);
+        velocity_x = (640.0 - position_x) / 20.0 * facing;
     }
     if(sequence_index==2){
         if(!state_0){switch(g_battle_difficulty){
@@ -2714,18 +2710,18 @@ case RemiliaRemiliaStalkerFollowUp:
                 spawn_offset(RemiliaStoryObjectRemiliaStalker, 0, 230.0, packet, 3);
             }
             if(!(sequence_time%6)){
-                packet[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
-                packet[1] = static_cast<float>(static_cast<double>(static_cast<float>(
+                packet[0] = static_cast<unsigned>(selector_random_roll(360));
+                packet[1] = (static_cast<float>(
                                               static_cast<unsigned>(selector_random_roll(600)))) +
-                                          100.0);
+                                          100.0;
                 packet[2] = 5.0f;
                 spawn_owned_object_via_manager(
                     RemiliaStoryObjectRemiliaStalker,
-                    static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) * packet[1] *
+                    lookup_orientation_cosine_quantized_abs(-packet[0]) * packet[1] *
                                            facing +
-                                       position_x),
-                    static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0]) * packet[1] +
-                                       (static_cast<double>(position_y) + 230.0)),
+                                       position_x,
+                    lookup_orientation_sine_quantized_abs(-packet[0]) * packet[1] +
+                                       (position_y + 230.0),
                     facing, 1, packet, 3);
             }
             switch(g_battle_difficulty){
@@ -2809,7 +2805,7 @@ case FighterStorySpellDeclare:
     if(!sequence_index && !frame_timer && frame_index==7){story_spell_result_eligible=1;set_story_card_banner(-1);spell_finish();}return;
 case FighterStoryEntranceLeap:
     if (!sequence_index) {
-        velocity_y = static_cast<float>(velocity_y - static_cast<double>(0.3f));
+        velocity_y = velocity_y - 0.3f;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             dispatch_indexed_event_member(SystemSoundLand);
             select_sequence(1);
@@ -2831,7 +2827,7 @@ case FighterStoryEntrance:
         }
     }
     if (sequence_index == 3) {
-        velocity_x = static_cast<float>(velocity_x - 0.75);
+        velocity_x = velocity_x - 0.75;
         if (velocity_x < 0.0f) {
             velocity_x = 0.0f;
             position_x = 480.0f;
@@ -2852,7 +2848,7 @@ case FighterStoryAltEntrance:
         }
     }
     if (sequence_index == 3) {
-        velocity_x = static_cast<float>(velocity_x - 0.75);
+        velocity_x = velocity_x - 0.75;
         if (velocity_x < 0.0f) {
             velocity_x = 0.0f;
             position_x = 800.0f;

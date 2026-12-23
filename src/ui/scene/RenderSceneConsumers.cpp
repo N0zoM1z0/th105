@@ -109,7 +109,7 @@ bool Ending::render()
             0.0f,
             640.0f,
             480.0f,
-            static_cast<unsigned>(cluster.ending_alpha) << 24,
+            cluster.ending_alpha << 24,
             1);
     }
 

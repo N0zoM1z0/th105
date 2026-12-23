@@ -37,15 +37,15 @@ void SpellDeck::parse_spell_csv(
         SpellCardRecord parsed;
         const int key = reader.next_int();
         reader.next_string(parsed.name);
-        parsed.kind = static_cast<signed char>(reader.next_int());
-        parsed.kind_payload = static_cast<short>(reader.next_int());
+        parsed.kind = reader.next_int();
+        parsed.kind_payload = reader.next_int();
         reader.next_string(parsed.description);
-        parsed.story_time_limit_frames = static_cast<short>(reader.next_int());
-        parsed.reward_tier = static_cast<short>(reader.next_int());
+        parsed.story_time_limit_frames = reader.next_int();
+        parsed.reward_tier = reader.next_int();
 
         SpellTextureHandles *const handles = image_owner;
         if (handles != 0) {
-            const short selected_key = static_cast<short>(key);
+            const short selected_key = key;
             if (selected_ids.find(selected_key) != selected_ids.end()) {
                 char card_path[260];
                 wsprintfA(

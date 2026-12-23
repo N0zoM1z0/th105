@@ -25,7 +25,7 @@ static inline void bind_replay_vertical_cursor(
 void CMenuReplay::refresh_file_list()
 {
     unsigned int previous =
-        static_cast<unsigned int>(file_cursor.selection);
+        file_cursor.selection;
     CFileList *const list = &replay_list;
     list->populate();
 
@@ -45,9 +45,9 @@ void CMenuReplay::refresh_file_list()
         bind_replay_vertical_cursor(&file_cursor, g_active_menu_input, 1);
     }
 
-    if (previous < static_cast<unsigned int>(list->item_count())) {
-        file_cursor.selection = static_cast<int>(previous);
-        file_cursor.window_start = static_cast<int>(previous);
+    if (previous < list->item_count()) {
+        file_cursor.selection = previous;
+        file_cursor.window_start = previous;
     }
 }
 

@@ -16,11 +16,11 @@ void SceneRenderCluster::interpolate_scene_byte(
     } else {
         // Interpolate against the full signed target. Only the endpoint store
         // takes its low byte directly. Keep the base read first for VC8.
-        *output = static_cast<unsigned char>(*base +
+        *output = *base +
             (static_cast<int>(entry->target.channel_word) - *base) *
             apply_easing(entry->easing,
-                static_cast<float>(elapsed_ms - entry->start_ms) /
-                static_cast<float>(entry->end_ms - entry->start_ms)));
+                (elapsed_ms - entry->start_ms) /
+                static_cast<float>(entry->end_ms - entry->start_ms));
     }
 }
 
@@ -35,7 +35,7 @@ void SceneRenderCluster::interpolate_scene_float(
     } else if (elapsed_ms <= entry->start_ms) {
         *output = *base;
     } else {
-        float progress = static_cast<float>(elapsed_ms - entry->start_ms) /
+        float progress = (elapsed_ms - entry->start_ms) /
                          static_cast<float>(entry->end_ms - entry->start_ms);
         *output = (entry->target.scalar - *base) * apply_easing(entry->easing, progress) + *base;
     }

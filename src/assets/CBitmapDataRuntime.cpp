@@ -85,7 +85,7 @@ bool CBitmapData::load_bitmap(const char *path)
     BmpInfoHeader *info = reinterpret_cast<BmpInfoHeader *>(
         file_data + sizeof(BmpFileHeader));
     unsigned char *source = file_data + file_header->bits_offset;
-    unsigned char source_bpp = static_cast<unsigned char>(info->bit_count);
+    unsigned char source_bpp = info->bit_count;
 
     if (pixel_format == BitmapFormatAuto) {
         pixel_format = source_bpp;
@@ -118,10 +118,9 @@ bool CBitmapData::load_bitmap(const char *path)
         if (pixel_format == BitmapArgb1555) {
             palette16 = new unsigned short[256];
             for (int index = 0; index < 256; ++index) {
-                palette16[index] = static_cast<unsigned short>(
-                    ((palette[index].red >> 3) << 10) |
+                palette16[index] = ((palette[index].red >> 3) << 10) |
                     ((palette[index].green >> 3) << 5) |
-                    (palette[index].blue >> 3) | 0x8000);
+                    (palette[index].blue >> 3) | 0x8000;
             }
             palette16[0] &= 0x7FFF;
         } else if (pixel_format == BitmapRgb24) {
@@ -184,14 +183,11 @@ bool CBitmapData::load_bitmap(const char *path)
             for (int y = 0; y < height_pixels; ++y) {
                 for (int x = 0; x < width_pixels; ++x) {
                     destination[x + row_stride_pixels * (height_pixels - y - 1)] =
-                        static_cast<unsigned short>(
-                            source[x * 3 + y * source_stride] >> 3);
+                        source[x * 3 + y * source_stride] >> 3;
                     destination[x + row_stride_pixels * (height_pixels - y - 1)] |=
-                        static_cast<unsigned short>(
-                            (source[x * 3 + y * source_stride + 1] & ~7) << 2);
+                        ((source[x * 3 + y * source_stride + 1] & ~7) << 2);
                     destination[x + row_stride_pixels * (height_pixels - y - 1)] |=
-                        static_cast<unsigned short>(
-                            (source[x * 3 + y * source_stride + 2] & ~7) << 7);
+                        ((source[x * 3 + y * source_stride + 2] & ~7) << 7);
                     if ((source[x * 3 + y * source_stride] |
                          source[x * 3 + y * source_stride + 1] |
                          source[x * 3 + y * source_stride + 2]) == 0)
@@ -218,11 +214,11 @@ bool CBitmapData::load_bitmap(const char *path)
             for (int y = 0; y < height_pixels; ++y) {
                 for (int x = 0; x < width_pixels; ++x) {
                     destination[x + row_stride_pixels * (height_pixels - y - 1)] =
-                        static_cast<unsigned int>(source[x * 3 + y * source_stride]);
+                        source[x * 3 + y * source_stride];
                     destination[x + row_stride_pixels * (height_pixels - y - 1)] |=
-                        static_cast<unsigned int>(source[x * 3 + y * source_stride + 1]) << 8;
+                        source[x * 3 + y * source_stride + 1] << 8;
                     destination[x + row_stride_pixels * (height_pixels - y - 1)] |=
-                        static_cast<unsigned int>(source[x * 3 + y * source_stride + 2]) << 16;
+                        source[x * 3 + y * source_stride + 2] << 16;
                     if (source[x * 3 + y * source_stride] == 0 &&
                         source[x * 3 + y * source_stride + 1] == 0xFF &&
                         source[x * 3 + y * source_stride + 2] == 0)

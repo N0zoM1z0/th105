@@ -74,18 +74,17 @@ void CBattleManagerBase::run_attack_projectile_collision_phase()
     // Card drain is still applied on that side.
     for (slot = 0; slot < 2; ++slot) {
         if (collision_healing_by_side[slot] != 0 && fighters[slot]->attack_state.health > 0)
-            fighters[slot]->apply_collision_healing(static_cast<short>(collision_healing_by_side[slot]));
+            fighters[slot]->apply_collision_healing(collision_healing_by_side[slot]);
         if (collision_card_drain_by_side[slot] != 0)
-            fighters[slot]->reduce_card_gauge(static_cast<short>(collision_card_drain_by_side[slot]));
+            fighters[slot]->reduce_card_gauge(collision_card_drain_by_side[slot]);
     }
 }
 
 // The caller decides whether the fighter can receive healing.
 void Character::apply_collision_healing(short amount)
 {
-    attack_state.health = static_cast<short>(
-        attack_state.health + amount >= attack_state.max_health
-            ? attack_state.max_health : attack_state.health + amount);
+    attack_state.health = attack_state.health + amount >= attack_state.max_health
+            ? attack_state.max_health : attack_state.health + amount;
 }
 
 } // namespace th105

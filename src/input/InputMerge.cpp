@@ -20,7 +20,7 @@ void CInputManagerCluster::update_player_input_counters_from_raw()
             contributing_source_id = sources.begin()[i]->bindings.source_id;
         }
         for (int button = 0; button < 8; button++) {
-            if (static_cast<unsigned>(hold.buttons[button]) <
+            if (hold.buttons[button] <
                 static_cast<unsigned>(
                     sources.begin()[i]->hold.buttons[button])) {
                 contributing_source_id = sources.begin()[i]->bindings.source_id;

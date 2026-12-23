@@ -55,7 +55,7 @@ bool CMenuBattle::update()
                             battle->scene_result = BattleFrameQuit;
                         return true;
                     } else {
-                        pause_state = static_cast<signed char>(menu_entries[entry_cursor.selection]) *
+                        pause_state = menu_entries[entry_cursor.selection] *
                             SAVE_PROMPT_STRIDE;
                         if (menu_entries[entry_cursor.selection] == EXIT_TO_SELECT)
                             show_profile_message(battle_save_select_prompt, false);

@@ -58,7 +58,7 @@ void __fastcall update_air_recovery(Character *fighter)
          fighter->input_b | fighter->input_a) != 0) {
         fighter->limit = 0;
         update_fighter_facing_from_other_x(fighter);
-        if (static_cast<signed char>(fighter->facing) *
+        if (fighter->facing *
                 fighter->input_horizontal > 0) {
             fighter->set_action(FighterAirRecoverForward);
             return;

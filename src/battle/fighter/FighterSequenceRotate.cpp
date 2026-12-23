@@ -12,12 +12,11 @@ unsigned char Character::rotate_front_spell_sequence_entry_to_back()
         FighterSequenceSlot card = hand.front();
         hand.pop_front();
         hand.push_back(card);
-        unsigned char updated_count = static_cast<unsigned char>(
-            hand.size());
-        hand_count = static_cast<signed char>(updated_count);
+        unsigned char updated_count = hand.size();
+        hand_count = updated_count;
         return updated_count;
     }
-    return static_cast<unsigned char>(count);
+    return count;
 }
 
 } // namespace th105

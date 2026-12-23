@@ -116,7 +116,7 @@ void Character::initialize_fighter_spell_resources()
         spell_background_handles.push_back(loaded_handle.value);
     }
 
-    cut_in.load(character_key, static_cast<signed char>(player_index));
+    cut_in.load(character_key, player_index);
 }
 
 } // namespace th105

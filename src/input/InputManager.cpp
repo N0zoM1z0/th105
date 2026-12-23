@@ -29,8 +29,8 @@ RawGamepadState *DirectInputBackend::get_gamepad_state(int index)
     RawGamepadState *begin = states->begin;
     unsigned int size = 0;
     if (begin != 0)
-        size = static_cast<unsigned int>(states->end - begin);
-    if (begin == 0 || static_cast<unsigned int>(index) >= size)
+        size = states->end - begin;
+    if (begin == 0 || index >= size)
         _invalid_parameter_noinfo();
     return states->begin + index;
 }

@@ -16,7 +16,7 @@ void SpellDeck::shuffle_draw_queue()
         int remaining = 100;
         do {
             CardQueue::iterator it = draws.begin();
-            it += static_cast<unsigned>(selector_random_roll(static_cast<int>(count)));
+            it += selector_random_roll(count);
             const short card_id = *it;
             draws.erase(it);
             draws.push_front(card_id);

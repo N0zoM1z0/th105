@@ -19,7 +19,7 @@ unsigned char CharacterEx::handle_system_command(int command)
         return 0;
     case ScenarioReturnFromRight: {
         g_battle_camera.force_center_x(1, 640.0f);
-        float value = static_cast<float>(camera_y_0);
+        float value = camera_y_0;
         force_camera_center_y(1, value);
         g_battle_camera.force_scale(1, 1.0f);
         set_action(FighterStoryReturnLeft);

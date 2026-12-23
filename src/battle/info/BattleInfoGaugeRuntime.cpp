@@ -25,7 +25,7 @@ public:
 template <typename T>
 float TGageValue<T>::value()
 {
-    return (static_cast<float>(*sample) - range_start) / range_span;
+    return ((*sample) - range_start) / range_span;
 }
 
 template class TGageValue<int *>;
@@ -55,35 +55,35 @@ void PlayerInfoPanel::bind_fighter(Character *fighter)
     record->shown_trail = fighter->health_bar_target;
 
     CGage *primary = gauge_of(record->health_bar);
-    float primary_span = static_cast<float>(fighter->attack_state.max_health);
+    float primary_span = fighter->attack_state.max_health;
     release_value_source(primary);
     primary->value_source = new TGageValue<int *>(&record->shown_health, 0.0f, primary_span);
 
     CGage *secondary = gauge_of(record->trail_bar);
-    float secondary_span = static_cast<float>(record->fighter->attack_state.max_health);
+    float secondary_span = record->fighter->attack_state.max_health;
     release_value_source(secondary);
     secondary->value_source = new TGageValue<int *>(&record->shown_trail, 0.0f, secondary_span);
 
     for (int i = 0; i < 5; ++i) {
         double start = static_cast<double>(i) * SpiritPerOrb;
-        float start_value = static_cast<float>(start);
+        float start_value = start;
         CGage *spirit = gauge_of(record->spirit_fill[i]);
         short *spirit_points = &record->fighter->spirit;
         release_value_source(spirit);
         spirit->value_source = new TGageValue<short *>(
-            spirit_points, start_value, static_cast<float>(start + SpiritPerOrb));
+            spirit_points, start_value, start + SpiritPerOrb);
 
         CGage *repair = gauge_of(record->spirit_repair_gauges[i]);
         short *repair_progress = &record->fighter->orb_repair_progress;
         release_value_source(repair);
-        repair->value_source = new TGageValue<short *>(repair_progress, 0.0f, static_cast<float>(OrbRepairThreshold));
+        repair->value_source = new TGageValue<short *>(repair_progress, 0.0f, OrbRepairThreshold);
     }
 
     for (int i = 0; i < 5; ++i) {
         CGage *card = gauge_of(record->card_charge_gauges[i]);
         short *card_charge = &record->fighter->card_gauge;
         release_value_source(card);
-        card->value_source = new TGageValue<short *>(card_charge, 0.0f, static_cast<float>(CardChargePerDraw));
+        card->value_source = new TGageValue<short *>(card_charge, 0.0f, CardChargePerDraw);
         if (record->card_ready_glows[i] != 0) {
             record->card_ready_glows[i]->retire();
             record->card_ready_glows[i] = 0;
@@ -105,12 +105,12 @@ void StoryOpponentPanel::bind_gauge_values()
     panel->shown_health = fighter->attack_state.health;
     panel->shown_trail = fighter->health_bar_target;
     CGage *health = gauge_of(panel->health_bar);
-    float health_span = static_cast<float>(fighter->attack_state.max_health);
+    float health_span = fighter->attack_state.max_health;
     release_value_source(health);
     health->value_source = new TGageValue<int *>(&panel->shown_health, 0.0f, health_span);
 
     CGage *trail = gauge_of(panel->trail_bar);
-    float trail_span = static_cast<float>(panel->opponent->attack_state.max_health);
+    float trail_span = panel->opponent->attack_state.max_health;
     release_value_source(trail);
     trail->value_source = new TGageValue<int *>(&panel->shown_trail, 0.0f, trail_span);
 

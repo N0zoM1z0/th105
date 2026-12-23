@@ -38,10 +38,10 @@ void Tenshi::update_control_mode()
         if (control_phase==2 && READY) {
             face_opponent_and_flip_horizontal_velocity();
             if (position_x<=640.0f) {
-                policy_x=static_cast<float>(RANDOM_BELOW(12))*static_cast<float>(facing);
+                policy_x=RANDOM_BELOW(12)*static_cast<float>(facing);
                 policy_y=static_cast<float>(RANDOM_BELOW(4))+12.0;
             } else {
-                policy_x=-static_cast<float>(RANDOM_BELOW(12))*static_cast<float>(facing);
+                policy_x=-static_cast<float>(RANDOM_BELOW(12))*facing;
                 policy_y=static_cast<float>(RANDOM_BELOW(4))+12.0;
             }
             policy_scale=0.35f; set_action(FighterStoryJump); control_phase=1; return;
@@ -76,8 +76,8 @@ void Tenshi::update_control_mode()
             params[0]=static_cast<float>(RANDOM_BELOW(40))+70.0;
             params[1]=6.0f; params[2]=9.0f;
             spawn_owned_object_via_manager(TenshiStoryObjectEarthCalmingStone,
-                static_cast<float>(static_cast<float>(RANDOM_BELOW(1000))+120.0),900.0f,
-                static_cast<unsigned char>(facing),1,params,3);
+                static_cast<float>(RANDOM_BELOW(1000))+120.0,900.0f,
+                facing,1,params,3);
         }
         if (current_action == FighterStand || current_action == FighterStoryIdle) {
             set_action(TenshiEarthCalmingStonePattern);
@@ -118,8 +118,8 @@ void Tenshi::update_control_mode()
                 control_phase=1; state_3=2;
                 melee_invulnerable_time=180; bullet_invulnerable_time=180; control_delay=180;
                 spawn_owned_object_via_manager(TenshiStoryObjectScarletWeatherRhapsody,
-                    position_x+static_cast<float>(facing*30),
-                    static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,params,3);
+                    position_x+(facing*30),
+                    position_y+120.0,facing,1,params,3);
             }
             if (state_3==2 && attack_state.health<=5000) {
                 remaining_4=2.0f;
@@ -127,8 +127,8 @@ void Tenshi::update_control_mode()
                 control_phase=1; state_3=3;
                 melee_invulnerable_time=180; bullet_invulnerable_time=180; control_delay=180;
                 spawn_owned_object_via_manager(TenshiStoryObjectScarletWeatherRhapsody,
-                    position_x+static_cast<float>(facing*30),
-                    static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,params,3);
+                    position_x+(facing*30),
+                    position_y+120.0,facing,1,params,3);
             }
             if (state_3==3 && attack_state.health<=2500) {
                 remaining_4=2.0f;
@@ -136,8 +136,8 @@ void Tenshi::update_control_mode()
                 control_phase=1; state_3=4;
                 melee_invulnerable_time=180; bullet_invulnerable_time=180; control_delay=180;
                 spawn_owned_object_via_manager(TenshiStoryObjectScarletWeatherRhapsody,
-                    position_x+static_cast<float>(facing*30),
-                    static_cast<float>(position_y+120.0),static_cast<unsigned char>(facing),1,params,3);
+                    position_x+(facing*30),
+                    position_y+120.0,facing,1,params,3);
             }
         }
         if (control_phase==0) { state_4=0; control_delay=240; }

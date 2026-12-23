@@ -13,8 +13,8 @@ using namespace th105;
 namespace th105 {
 #define SURFACE (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) != 0)
 #define PERMITTED                                                                            \
-    ((current_action > FighterHitCancelOnlyFirst - 1 && static_cast<int>(attack_state.collision_result) != 0 &&        \
-      static_cast<int>(attack_state.collision_result) != th105::CollisionReversalContact) || \
+    ((current_action > FighterHitCancelOnlyFirst - 1 && attack_state.collision_result != 0 &&        \
+      attack_state.collision_result != th105::CollisionReversalContact) || \
      current_action < FighterHitCancelOnlyFirst)
 #define SKILL_CANCEL_AVAILABLE(cancel_blocked)                                                \
     (current_action >= FighterSkillActionFirst && current_action <= FighterSkillActionLast && \
@@ -43,14 +43,14 @@ void Yukari::dispatch_input()
     unsigned const flags = attack_state.collision_frame->state_flags;
     unsigned const allow_attack_input = flags & PatAllowFighterAttackInput;
     unsigned const movement_override = flags & PatFighterMovementInputOverride;
-    if (static_cast<int>(input_ab) == 1 && current_action <= FighterSkillActionLast) {
+    if (input_ab == 1 && current_action <= FighterSkillActionLast) {
         input_ab = 4;
         rotate_front_spell_sequence_entry_to_back();
         return;
     }
     if (allow_attack_input || movement_override) {
         if (secondary_command_flags >= FIGHTER_ACTION_REQUEST_FIRST && secondary_command_flags < FIGHTER_ACTION_REQUEST_END) {
-            set_action(static_cast<unsigned short>(secondary_command_flags));
+            set_action(secondary_command_flags);
             reset_input_history(this);
             return;
         }
@@ -72,7 +72,7 @@ void Yukari::dispatch_input()
     if (!allow_attack_input) return;
     if (skill_and_card_lock_frames == 0) {
         if (SURFACE) {
-            if (((input_bc > 0 && input_bc < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[th105::InputButtonBC]) > 0) && can_afford_hand_entry(0)) {
+            if (((input_bc > 0 && input_bc < 3) || INPUT_SNAPSHOT.buttons[th105::InputButtonBC] > 0) && can_afford_hand_entry(0)) {
                 if (try_use_skill_or_system_card(window)) return;
                 if (window <= 100 && hand[0].record_id >= FighterSpellCardFirst && hand[0].record_id <= FighterSpellCardLast && PERMITTED) {
                     switch (hand[0].record_id) {
@@ -144,7 +144,7 @@ void Yukari::dispatch_input()
             }
         } else {
             if (((input_bc > 0 && input_bc < 3) ||
-                 static_cast<unsigned>(INPUT_SNAPSHOT.buttons[th105::InputButtonBC]) > 0) &&
+                 INPUT_SNAPSHOT.buttons[th105::InputButtonBC] > 0) &&
                 can_afford_hand_entry(0) && window <= 100 && hand[0].record_id >= FighterSpellCardFirst &&
                 hand[0].record_id <= FighterSpellCardLast && PERMITTED &&
                 hand[0].record_id == YukariCardHikouchuuNest) {
@@ -174,8 +174,8 @@ void Yukari::dispatch_input()
         }
     }
     if (weather != WEATHER_SPRING_HAZE &&
-        ((released_a > 0 && released_a < 3) || static_cast<int>(input_a) == 2 ||
-         static_cast<unsigned>(INPUT_SNAPSHOT.buttons[th105::InputButtonA]) > 0)) {
+        ((released_a > 0 && released_a < 3) || input_a == 2 ||
+         INPUT_SNAPSHOT.buttons[th105::InputButtonA] > 0)) {
         if (SURFACE) {
             if (current_action == FighterGroundDashForward && input_vertical == 0 && FORWARD &&
                 window <= lookup_command_gate_value(FighterDashAttackA))
@@ -187,15 +187,15 @@ void Yukari::dispatch_input()
                     ACTION(FighterAttack2A);
                 if (input_vertical == 0 && FORWARD && window <= lookup_command_gate_value(FighterAttack6A)) ACTION(FighterAttack6A);
             }
-            if (current_action > FighterHitCancelOnlyFirst - 1 && static_cast<int>(attack_state.collision_result) != 0 &&
-                static_cast<int>(attack_state.collision_result) !=
+            if (current_action > FighterHitCancelOnlyFirst - 1 && attack_state.collision_result != 0 &&
+                attack_state.collision_result !=
                     th105::CollisionReversalContact) {
                 if (current_action == FighterAttackAAA) ACTION(FighterAttackAAAA);
                 if (current_action == FighterAttackAA) ACTION(FighterAttackAAA);
                 if (current_action == FighterAttackA) ACTION(FighterAttackAA);
             }
             float const delta = position_x - attack_state.opponent->position_x;
-            float const distance = static_cast<float>(std::fabs(delta));
+            float const distance = std::fabs(delta);
             if (distance > 120.0 && window <= lookup_command_gate_value(FighterAttackFarA) && PERMITTED) ACTION(FighterAttackFarA);
             if (window <= lookup_command_gate_value(FighterAttackA) && PERMITTED) ACTION(FighterAttackA);
         } else {
@@ -208,7 +208,7 @@ void Yukari::dispatch_input()
             }
         }
     }
-    if ((released_b > 0 && released_b < 3) || static_cast<int>(input_b) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[th105::InputButtonB]) > 0) {
+    if ((released_b > 0 && released_b < 3) || input_b == 2 || INPUT_SNAPSHOT.buttons[th105::InputButtonB] > 0) {
         if (SURFACE) {
             if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE && input_vertical == 0 &&
                 FORWARD && window <= lookup_command_gate_value(FighterDashShotB))
@@ -228,7 +228,7 @@ void Yukari::dispatch_input()
             }
         }
     }
-    if ((released_c > 0 && released_c < 3) || static_cast<int>(input_c) == 2 || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[th105::InputButtonC]) > 0) {
+    if ((released_c > 0 && released_c < 3) || input_c == 2 || INPUT_SNAPSHOT.buttons[th105::InputButtonC] > 0) {
         if (SURFACE) {
             if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE && input_vertical == 0 &&
                 FORWARD && window <= lookup_command_gate_value(FighterDashShotC))

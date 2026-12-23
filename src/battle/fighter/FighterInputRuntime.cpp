@@ -32,14 +32,14 @@ void Character::update_input()
     if (!input_binding->direct_combo_buttons) {
         unsigned first = input_a;
         unsigned second = input_b;
-        if (abs(static_cast<int>(first - second)) < 2) {
+        if (abs(first - second) < 2) {
             if (first >= second)
                 first = second;
             input_ab = first;
         }
 
         unsigned third = input_c;
-        if (abs(static_cast<int>(second - third)) < 2) {
+        if (abs(second - third) < 2) {
             if (second >= third)
                 second = third;
             input_bc = second;

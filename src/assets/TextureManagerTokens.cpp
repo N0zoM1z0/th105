@@ -15,8 +15,8 @@ IDirect3DTexture9 **CHandleManager<IDirect3DTexture9 *>::acquire(ResourceHandleT
         slot = resources.size();
         if (++last_generation > 0xffff)
             last_generation = 1;
-        token.slot = static_cast<unsigned short>(slot);
-        token.generation = static_cast<unsigned short>(last_generation);
+        token.slot = slot;
+        token.generation = last_generation;
         IDirect3DTexture9 *texture = 0;
         resources.push_back(texture);
         slots.push_back(&resources.back());
@@ -25,8 +25,8 @@ IDirect3DTexture9 **CHandleManager<IDirect3DTexture9 *>::acquire(ResourceHandleT
         slot = free_slots.back();
         if (++last_generation > 0xffff)
             last_generation = 1;
-        token.slot = static_cast<unsigned short>(slot);
-        token.generation = static_cast<unsigned short>(last_generation);
+        token.slot = slot;
+        token.generation = last_generation;
         free_slots.pop_back();
         const unsigned generation = token.generation;
         generations[slot] = generation;

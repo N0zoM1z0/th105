@@ -27,7 +27,7 @@ void PlayerInfoPanel::initialize(
     CDesignBase *lower_design,
     InfoEffectManager *effect_manager)
 {
-    side = static_cast<signed char>(index);
+    side = index;
     effects = effect_manager;
 
     upper_design->bind_object_alt(&health_bar, side + 10);
@@ -61,10 +61,8 @@ void PlayerInfoPanel::initialize(
         }
     }
 
-    first_card_width = static_cast<float>(
-        static_cast<int>(hand_slot_texture_width(card_charge_gauges[0])));
-    card_scale = static_cast<float>(
-        static_cast<int>(hand_slot_texture_width(card_charge_gauges[1]))) / first_card_width;
+    first_card_width = static_cast<int>(hand_slot_texture_width(card_charge_gauges[0]));
+    card_scale = (static_cast<int>(hand_slot_texture_width(card_charge_gauges[1]))) / first_card_width;
 }
 
 // Object IDs in data/battle/battleUpperStory.dat.

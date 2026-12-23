@@ -16,7 +16,7 @@ bool ScoreData::load()
     unsigned count = file.size();
     file.read(decoded.data, count);
     for (unsigned index = 0; index < count; ++index)
-        encoded.data[index] = decoded.data[count - index - 1] ^ static_cast<unsigned char>(index * 7);
+        encoded.data[index] = decoded.data[count - index - 1] ^ (index * 7);
     if (!decode_score_payload(encoded.data, count, decoded.data, 0x80000)) {
         initialize_defaults();
         return false;
@@ -43,8 +43,8 @@ bool ScoreData::load()
     common_counts.clear();
     decoded.read(&count, sizeof(count));
     for (unsigned index = 0; index < count; ++index) {
-        int key = static_cast<int>(decoded.read_u32());
-        int value = static_cast<int>(decoded.read_u32());
+        int key = decoded.read_u32();
+        int value = decoded.read_u32();
         common_counts.insert(std::map<int, int>::value_type(key, value));
     }
     unsigned characters = decoded.read_u32();
@@ -53,8 +53,8 @@ bool ScoreData::load()
         decoded.read(&count, sizeof(count));
         unsigned index;
         for (index = 0; index < count; ++index) {
-            int key = static_cast<int>(decoded.read_u32());
-            int value = static_cast<int>(decoded.read_u32());
+            int key = decoded.read_u32();
+            int value = decoded.read_u32();
             character_counts[character].insert(std::map<int, int>::value_type(key, value));
         }
         story_card_results[character].clear();

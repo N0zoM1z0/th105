@@ -48,7 +48,7 @@ void PlayerInfoPanel::render_hand(float shift)
                 1.0f);
         }
 
-        fighter->hand[static_cast<unsigned>(index)].card_sprite.render(
+        fighter->hand[index].card_sprite.render(
             x, card_charge_gauges[index]->position_y + shift);
 
         --index;

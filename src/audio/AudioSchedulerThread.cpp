@@ -22,7 +22,7 @@ unsigned long __stdcall AudioScheduler_thread_main(void *)
     unsigned long window_start_ms = timeGetTime();
 
     while (g_audio_scheduler_state.running) {
-        int past_window_ms = static_cast<int>(timeGetTime() - window_start_ms - 1000);
+        int past_window_ms = timeGetTime() - window_start_ms - 1000;
         if (past_window_ms >= 0) {
             if (used_wait_adjustment) {
                 used_wait_adjustment = false;
@@ -35,7 +35,7 @@ unsigned long __stdcall AudioScheduler_thread_main(void *)
                 else
                     selected_drift_ms = scheduled_wait_ms - g_audio_scheduler_state.tick_wait_ms * 60.0f - past_window_ms;
                 if (correction_limit_ms < selected_drift_ms)
-                    window_correction_ms = static_cast<float>(correction_limit_ms);
+                    window_correction_ms = correction_limit_ms;
                 else if (!(window_correction_ms > static_cast<float>(
                         scheduled_wait_ms - g_audio_scheduler_state.tick_wait_ms * 60.0f - past_window_ms)))
                     window_correction_ms = scheduled_wait_ms - g_audio_scheduler_state.tick_wait_ms * 60.0f - past_window_ms;

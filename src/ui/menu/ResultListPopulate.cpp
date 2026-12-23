@@ -46,7 +46,7 @@ void ResultList::populate()
                     record.story_card_clears, record.story_card_attempts,
                     record.best_remaining_frames / 60,
                     record.best_remaining_frames * 100 / 60 % 100);
-                practice_card_ids.push_back(static_cast<unsigned short>(record.record_id));
+                practice_card_ids.push_back(record.record_id);
             } else {
                 sprintf_s(row, sizeof(row), result_empty_row_format);
                 practice_card_ids.push_back(unseen_card);

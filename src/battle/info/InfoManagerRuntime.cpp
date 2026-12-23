@@ -23,7 +23,7 @@ void CInfoManager::update_info()
         ++long_record;
     }
 
-    weather_seconds = static_cast<float>(g_weather_timer) / 10.0f;
+    weather_seconds = g_weather_timer / 10.0f;
     weather_numbers[0]->enabled = g_weather == WEATHER_NONE;
     weather_numbers[1]->enabled = g_weather != WEATHER_NONE;
     hud_effects.update_effects();
@@ -58,9 +58,8 @@ void CInfoManagerStory::render_info()
     g_renderer.set_cull_mode(D3DCullNone);
     g_renderer.set_blend_mode(RenderBlendAlpha);
 
-    const float shift = static_cast<float>(
-        (1.0f - lookup_orientation_cosine(
-            slide_progress * 3)) * 200.0);
+    const float shift = (1.0f - lookup_orientation_cosine(
+            slide_progress * 3)) * 200.0;
     const float negative_shift = -shift;
 
     fighter_portraits[0]->render(0.0f, negative_shift);

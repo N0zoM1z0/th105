@@ -9,7 +9,7 @@ bool CProfileKeyConfig::capture_binding()
         return false;
     bool input_down = false;
     for (int key = 1; key < 255; ++key) {
-        if (key != SCAN_KANJI && g_direct_input_backend.is_raw_key_down(static_cast<unsigned char>(key))) {
+        if (key != SCAN_KANJI && g_direct_input_backend.is_raw_key_down(key)) {
             input_down = true;
             if (held_input_ticks == 0 && next_binding_row < CAPTURE_ROWS) {
                 if (draft.source_id != -1) {
@@ -37,7 +37,7 @@ bool CProfileKeyConfig::capture_binding()
                     if (held_input_ticks == 0 && next_binding_row < CAPTURE_ROWS) {
                         if (draft.source_id < 0 || next_binding_row < DIRECTION_ROWS) {
                             for (int i = 0; i < CAPTURE_ROWS; ++i) draft.codes[i] = -1;
-                            draft.source_id = static_cast<signed char>(pad);
+                            draft.source_id = pad;
                             next_binding_row = DIRECTION_ROWS;
                             dispatch_indexed_event(SystemSoundConfirm);
                             break;
@@ -58,7 +58,7 @@ bool CProfileKeyConfig::capture_binding()
         } else {
             input_down = true;
             if (held_input_ticks == 0 && (draft.source_id < 0 || next_binding_row < DIRECTION_ROWS)) {
-                draft.source_id = static_cast<signed char>(pad);
+                draft.source_id = pad;
                 next_binding_row = DIRECTION_ROWS;
                 dispatch_indexed_event(SystemSoundConfirm);
                 for (int i = DIRECTION_ROWS; i < CAPTURE_ROWS; ++i) draft.codes[i] = -1;

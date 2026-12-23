@@ -4,12 +4,12 @@ namespace th105 {
 
 CNetworkServer::CNetworkServer()
 {
-    transport.publish_callback(static_cast<INetworkUDPEventProc *>(this));
+    transport.publish_callback(this);
 }
 
 CNetworkClient::CNetworkClient()
 {
-    transport.publish_callback(static_cast<INetworkUDPEventProc *>(this));
+    transport.publish_callback(this);
 }
 
 CNetworkBase *__cdecl create_connect_session()

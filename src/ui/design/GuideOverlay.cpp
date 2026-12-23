@@ -28,7 +28,7 @@ void GuideOverlay::load(int guide_id)
     unsigned int height;
     unsigned int loaded = g_title_resource_manager.load_texture(path, &width, &height);
     sprite.set_texture(texture = loaded, 0, 0, width, height);
-    wrap_width = static_cast<float>(width);
+    wrap_width = width;
     scroll = 0.0f;
     alpha = 0;
     visible = false;

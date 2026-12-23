@@ -10,16 +10,16 @@
 using namespace th105;
 
 namespace th105 {
-#define AS_DOUBLE(v) static_cast<double>(v)
+#define AS_DOUBLE(v) v
 #define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed])
 #define STEP() do { position_x+=facing*velocity_x; position_y+=velocity_y; } while(0)
 #define FRAME_EXIT() do { if(advance_frame_and_dispatch()) retire(); return; } while(0)
 #define RETIRE() do { retire(); return; } while(0)
 #define SPAWN(a, l, c)                                                                             \
-    spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
+    spawn_unparented_related_object(a, position_x, position_y, facing, \
                                     l, payload, c)
 #define SPAWN_AT(a, x, y, l, c)                                                     \
-    spawn_unparented_related_object(a, x, y, static_cast<unsigned char>(facing), l, \
+    spawn_unparented_related_object(a, x, y, facing, l, \
                                     payload, c)
 #define OUTSIDE(xhi,xlo,yhi,ylo) (position_x>xhi || position_x<xlo || position_y>yhi || position_y<ylo)
 #define random_float(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
@@ -52,11 +52,11 @@ extern int g_battle_difficulty;
             payload[2] = 2;                                                                        \
             SPAWN_AT(                                                                              \
                 901,                                                                               \
-                static_cast<float>(lookup_orientation_cosine_quantized_abs(-heading_0) *           \
+                lookup_orientation_cosine_quantized_abs(-heading_0) *           \
                                        100.0 * facing +                                            \
-                                   position_x),                                                    \
-                static_cast<float>(lookup_orientation_sine_quantized_abs(-heading_0) * 100.0 +     \
-                                   position_y),                                                    \
+                                   position_x,                                                    \
+                lookup_orientation_sine_quantized_abs(-heading_0) * 100.0 +     \
+                                   position_y,                                                    \
                 1, 3);                                                                             \
             ++count_0;                                                                             \
         }                                                                                          \
@@ -71,7 +71,7 @@ extern int g_battle_difficulty;
                 fragments[1] = static_cast<float>(random_float(50) * AS_DOUBLE(0.1f)) + 10.0;              \
                 fragments[2] = 1;                                                                  \
                 spawn_unparented_related_object(YoumuObjectHanshaGekaiZanB, position_x, position_y,                       \
-                                                static_cast<unsigned char>(facing), 1,             \
+                                                facing, 1,             \
                                                 fragments, 3); \
             }                                                                                      \
             payload[1] = 0.5f;                                                                     \
@@ -85,7 +85,7 @@ extern int g_battle_difficulty;
                     fragments[1] = static_cast<float>(random_float(50) * AS_DOUBLE(0.1f)) + 5.0;           \
                     fragments[2] = 7;                                                              \
                     spawn_unparented_related_object(                                               \
-                        901, position_x, position_y, static_cast<unsigned char>(facing), 1,        \
+                        901, position_x, position_y, facing, 1,        \
                         fragments, 3);                         \
                 }                                                                                  \
             }                                                                                      \

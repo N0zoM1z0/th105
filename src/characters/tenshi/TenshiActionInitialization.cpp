@@ -146,7 +146,7 @@ void Tenshi::finalize_action()
         hisou_no_ken_payload[1] = 0;
         hisou_no_ken_payload[2] = 2;
         spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y,
-                                       static_cast<unsigned char>(facing), -1,
+                                       facing, -1,
                                        hisou_no_ken_payload, 3);
         return;
     }
@@ -165,7 +165,7 @@ void Tenshi::finalize_action()
         payload[1] = 0;
         payload[2] = 2;
         spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y,
-                                       static_cast<unsigned char>(facing), -1,
+                                       facing, -1,
                                        payload, 3);
         return;
     }
@@ -210,7 +210,7 @@ void Tenshi::finalize_action()
         payload[1] = 0;
         payload[2] = 2;
         spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y,
-                                       static_cast<unsigned char>(facing), -1,
+                                       facing, -1,
                                        payload, 3);
         return;
     }
@@ -226,7 +226,7 @@ void Tenshi::finalize_action()
         payload[1] = 0;
         payload[2] = 2;
         spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y,
-                                       static_cast<unsigned char>(facing), -1,
+                                       facing, -1,
                                        payload, 3);
         return;
     }
@@ -321,7 +321,7 @@ void Tenshi::finalize_action()
             payload[1] = 0;
             payload[2] = 2;
             spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y,
-                                           static_cast<unsigned char>(facing), -1,
+                                           facing, -1,
                                            payload, 3);
         }
         return;
@@ -402,8 +402,8 @@ void Tenshi::finalize_action()
         segment_2 = 0;
         count_3 = 0;
         Character *peer = attack_state.opponent;
-        float distance = static_cast<float>((position_x-peer->position_x) / 45.0);
-        distance = static_cast<float>(std::fabs(distance));
+        float distance = (position_x-peer->position_x) / 45.0;
+        distance = std::fabs(distance);
         policy_x = distance;
         policy_scale = 0.5555555820465088f;
         return;
@@ -445,9 +445,9 @@ void Tenshi::finalize_action()
         work_short_2 = 0;
         flag_3 = 0;
         state_4 = 0;
-        spawn_owned_object_via_manager(TenshiStoryObjectScarletWeatherRhapsody, static_cast<float>(position_x + facing * 30),
-                                       static_cast<float>(position_y + 120.0),
-                                       static_cast<unsigned char>(facing), 1,
+        spawn_owned_object_via_manager(TenshiStoryObjectScarletWeatherRhapsody, position_x + facing * 30,
+                                       position_y + 120.0,
+                                       facing, 1,
                                        payload, 3);
         return;
     }
