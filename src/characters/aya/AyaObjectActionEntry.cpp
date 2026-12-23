@@ -51,7 +51,7 @@ void AyaObject::finalize_action()
         scale_x = 2.0f;
         scale_y = 2.0f;
         rotation_z = spawn_params[SpawnParamHeading];
-        work_short_0 = 3;
+        unread_short_0 = 3;
         select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
         return;
 

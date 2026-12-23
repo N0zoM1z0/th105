@@ -997,7 +997,7 @@ void SuikaObject::update_action()
                         next_sequence_block();
                         return;
                     }
-                    if (owner_character->work_short_1 != 1) break;
+                    if (owner_character->reset_only_short_1 != 1) break;
                     float packet[3];
                     packet[1] = 30.0f;
                     packet[2] = 0.0f;
@@ -1063,7 +1063,7 @@ void SuikaObject::update_action()
                         next_sequence_block();
                         return;
                     }
-                    if (owner_character->work_short_1 != 1) break;
+                    if (owner_character->reset_only_short_1 != 1) break;
                     float packet[3];
                     packet[1] = 30.0f;
                     packet[2] = 1.0f;
@@ -1118,7 +1118,7 @@ void SuikaObject::update_action()
                             SuikaObjectGanKiDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
-                    if (owner_character->work_short_1 != 1) break;
+                    if (owner_character->reset_only_short_1 != 1) break;
                     float packet[3];
                     packet[1] = 30.0f;
                     packet[2] = 2.0f;

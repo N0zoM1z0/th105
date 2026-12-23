@@ -8496,7 +8496,9 @@ corrected:
 - `AyaGensouFuubiPattern` counts volleys in sequence 1 and counts down a delay
   in sequence 2 in the same short.
 
-Unresolved slots keep `work_*`. Besides entry clearing, these are all of them:
+The slots below have no role to read. They are named for their lifecycle:
+`unread_*` is written and never read, `reset_only_*` is read and only ever
+reset. `work_*` now appears only where a whole set of slots is cleared.
 
 | Owner | Slot | What the target shows |
 |---|---|---|

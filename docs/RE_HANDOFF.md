@@ -9,8 +9,8 @@ justifications. That report does not judge names, so it is not the completion
 test for readability: action, object, effect, sound, skill and platform values
 are named ([ACTION_IDS.md](ACTION_IDS.md), "What stays numeric" in
 [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md)). Work slots carry per-statement role
-aliases; the ones still spelled `work_*` clear the slot or are listed as
-unresolved ([details](SEMANTIC_HISTORY.md#work-slots-and-spawn-parameters)).
+aliases; `work_*` only clears slots, and slots with no role are `unread_*` or
+`reset_only_*` ([details](SEMANTIC_HISTORY.md#work-slots-and-spawn-parameters)).
 The latest [completion audit](SEMANTIC_HISTORY.md#readability-completion-audit--2026-12-23)
 cold-replayed every unit and compared five battles with no differing frame.
 

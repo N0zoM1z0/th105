@@ -1800,7 +1800,7 @@ case PatchouliSkillDoyouSpear:
         if(skill_levels[PatchouliLevelDoyouSpear]<=3)limit=6.0f;
         if(skill_levels[PatchouliLevelDoyouSpear]<=2)limit=5.0f;
         if(skill_levels[PatchouliLevelDoyouSpear]<=0)limit=4.0f;
-        if(work_short_1%5==0 && angle_2<=limit) {
+        if(reset_only_short_1%5==0 && angle_2<=limit) {
             float packet[4]={0.0f,0.0f,0.0f,static_cast<float>(angle_2*4.0)};
             spawn_owned_object_via_manager(PatchouliObjectDoyouSpear,
                   (lookup_orientation_cosine_quantized_abs(static_cast<float>(-angle_2*140.0))*100.0+200.0)*facing+position_x,
@@ -1828,7 +1828,7 @@ case PatchouliSkillDoyouSpear + SkillStrong:
         if(skill_levels[PatchouliLevelDoyouSpear]<=3)limit=6.0f;
         if(skill_levels[PatchouliLevelDoyouSpear]<=2)limit=5.0f;
         if(skill_levels[PatchouliLevelDoyouSpear]<=0)limit=4.0f;
-        if(work_short_1%5==0 && angle_2<=limit) {
+        if(reset_only_short_1%5==0 && angle_2<=limit) {
             float packet[4]={0.0f,0.0f,0.0f,static_cast<float>(angle_2*4.0)};
             spawn_owned_object_via_manager(PatchouliObjectDoyouSpear,
                   (lookup_orientation_cosine_quantized_abs(static_cast<float>(-angle_2*140.0))*100.0+450.0)*facing+position_x,

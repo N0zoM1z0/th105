@@ -2126,7 +2126,7 @@ void TenshiObject::update_action()
                         static_cast<unsigned char>(facing), 1,
                         story_earth_calming_stone_params_2,
                         3);
-                    work_float_2 += 4.0;
+                    unread_float_2 += 4.0;
                 }
             }
             if (frame_index == 2) {

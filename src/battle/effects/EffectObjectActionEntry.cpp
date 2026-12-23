@@ -71,7 +71,7 @@ void EffectObject::initialize_effect_action()
         rotation_x = static_cast<float>(RANDOM_FLOAT(140) - 70.0);
         rotation_y = static_cast<float>(RANDOM_FLOAT(140) - 70.0);
         break;
-    case CommonEffectSpiritualStrikeBanner: work_float_0 = 1.0f; break;
+    case CommonEffectSpiritualStrikeBanner: unread_float_0 = 1.0f; break;
     case CommonEffectFlashAuraGreen: case CommonEffectGaugeCardFlash: case CommonEffectRepairCardFlash: work_float_0 = 0.0f; break;
     case CommonEffectPowerAuraGreen:
     case CommonEffectGaugeCardAura:

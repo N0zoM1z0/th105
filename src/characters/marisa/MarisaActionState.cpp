@@ -1970,7 +1970,7 @@ namespace th105 {
                     rotation_z=0.0f;
                 }
                 if(sequence_index==1){
-                    work_float_0=static_cast<float>(work_float_0+2.0);
+                    unread_float_0=static_cast<float>(unread_float_0+2.0);
                     rotation_z=static_cast<float>(rotation_z-25.0);
                     if(rotation_z<-720.0f){
                         next_sequence_block();
@@ -3893,7 +3893,7 @@ namespace th105 {
                 }
                 work_float_0=0.0f;
                 work_float_1=0.0f;
-                work_float_2=3.0f;
+                unread_float_2=3.0f;
                 work_short_0=0;
                 work_short_1=0;
             }

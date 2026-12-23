@@ -551,7 +551,7 @@ void YuyukoObject::finalize_action() {
     case YuyukoObjectYuugaYuugatou:
         SELECT();
         if (sequence_index == 1) {
-            work_float_2 = 1;
+            unread_float_2 = 1;
             saved_x_0 = position_x;
             saved_y_1 = position_y;
             attack_state.remaining_hits = 1;
@@ -570,7 +570,7 @@ void YuyukoObject::finalize_action() {
     case YuyukoStoryObjectMeikaiMysterySpot:
         anchor_x_0 = owner_character->position_x + facing * 50;
         anchor_y_1 = owner_character->position_y + 170.0;
-        work_float_2 = 1;
+        unread_float_2 = 1;
         SELECT();
         if (sequence_index == 0)
             color_alpha = 0;

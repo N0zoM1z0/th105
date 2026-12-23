@@ -70,7 +70,7 @@ void Yukari::finalize_action()
         for (int i = 0; i < 5; ++i) {
             emit_effect(CommonEffectSmallOrb, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         }
-        ++count_0;
+        ++unread_short_0;
         attack_state.hit_stop = 5;
         default_center_x = 0;
         default_center_y = 85;
@@ -104,7 +104,7 @@ void Yukari::finalize_action()
         for (int i = 0; i < 5; ++i) {
             emit_effect(CommonEffectSmallOrb, position_x, static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         }
-        ++count_0;
+        ++unread_short_0;
         velocity_x = 0;
         velocity_y = 0;
         acceleration_y = 0;

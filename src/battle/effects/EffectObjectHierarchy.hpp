@@ -117,7 +117,7 @@ public:
     virtual void update_action();
     virtual void initialize_effect_action();
     // Per-action scratch: a growth rate, a fade phase, an alpha decay or a spin.
-    union { float work_float_0; float fade_0; float growth_0; float phase_0; };
+    union { float work_float_0; float fade_0; float growth_0; float phase_0; float unread_float_0; };
     union { float work_float_1; float spin_1; };
 };
 

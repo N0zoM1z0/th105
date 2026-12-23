@@ -33,7 +33,7 @@ void Reimu::finalize_action()
   for (int i = 0; i < 5; ++i)
       emit_effect(CommonEffectSmallOrb, position_x, static_cast<float>(position_y + 100.0),
                   static_cast<unsigned char>(facing), 1);
-  ++count_0;attack_state.hit_stop=5;default_center_x=0;default_center_y=85;
+  ++unread_short_0;attack_state.hit_stop=5;default_center_x=0;default_center_y=85;
   emit_effect(CommonEffectWallImpact, static_cast<float>(position_x - facing * 50),
               static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
   emit_effect(CommonEffectWallBound, static_cast<float>(position_x - facing * 50),
@@ -49,7 +49,7 @@ void Reimu::finalize_action()
   for (int i = 0; i < 5; ++i)
       emit_effect(CommonEffectSmallOrb, position_x, static_cast<float>(position_y + 100.0),
                   static_cast<unsigned char>(facing), 1);
-  ++count_0;acceleration_y=velocity_y=velocity_x=0;
+  ++unread_short_0;acceleration_y=velocity_y=velocity_x=0;
   publish_battle_layout_scalar(4.0f);dispatch_indexed_event_member(SystemSoundImpact);
   emit_effect(CommonEffectWallImpact, static_cast<float>(position_x - facing * 50),
               static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);

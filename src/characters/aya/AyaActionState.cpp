@@ -1001,7 +1001,7 @@ case FighterAirAttack6A: {
         set_velocity_polar(-20.0f, speed_0);
         speed_0 -= 1.5;
         if (speed_0 < 6.0)
-            work_float_4 = 6.0;
+            unread_float_4 = 6.0;
     }
     if (!frame_timer) {
         if (frame_index == 3)
@@ -1686,7 +1686,7 @@ case FighterDashShotC:{
  if(sequence_index<2){
   if(!sequence_index){
    if(frame_index<3){velocity_x-=1.0;if(velocity_x<0.0)velocity_x=0.0;}
-   if(frame_index>2&&frame_index<9){set_velocity_polar(-20.0f,speed_0);speed_0-=1.5;if(speed_0<6.0)work_float_4=6.0;}
+   if(frame_index>2&&frame_index<9){set_velocity_polar(-20.0f,speed_0);speed_0-=1.5;if(speed_0<6.0)unread_float_4=6.0;}
    if (!frame_timer) {
        if (frame_index == 4)
            dispatch_indexed_event_member(SystemSoundSwingMedium);

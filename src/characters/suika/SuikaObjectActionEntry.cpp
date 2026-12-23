@@ -100,9 +100,9 @@ void SuikaObject::finalize_action() {
         if (sequence_index == 0) {
             MOVE();
             if (velocity_x > 0)
-                work_float_0 = -0.15f;
+                unread_float_0 = -0.15f;
             else
-                work_float_0 = 0.15f;
+                unread_float_0 = 0.15f;
         }
         if (sequence_index == 1) {
             rotation_z = random_float(360);
@@ -113,16 +113,16 @@ void SuikaObject::finalize_action() {
         if (sequence_index == 3) {
             MOVE();
             if (velocity_x > 0)
-                work_float_0 = -0.15f;
+                unread_float_0 = -0.15f;
             else
-                work_float_0 = 0.15f;
+                unread_float_0 = 0.15f;
         }
         if (sequence_index == 4) {
             MOVE();
             if (velocity_x > 0)
-                work_float_0 = -0.15f;
+                unread_float_0 = -0.15f;
             else
-                work_float_0 = 0.15f;
+                unread_float_0 = 0.15f;
         }
         return;
     case SuikaObjectYoukiSo:
@@ -190,9 +190,9 @@ void SuikaObject::finalize_action() {
             attack_state.remaining_hits = 1;
             MOVE();
             if (velocity_x > 0)
-                work_float_0 = -0.15f;
+                unread_float_0 = -0.15f;
             else
-                work_float_0 = 0.15f;
+                unread_float_0 = 0.15f;
         }
         if (sequence_index == 1)
             velocity_y = 5;
