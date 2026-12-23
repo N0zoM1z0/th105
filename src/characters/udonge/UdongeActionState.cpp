@@ -99,16 +99,16 @@ __forceinline void Udonge::fan_shot_b(int xoff, double height, bool aimed)
 {
         float packet[3];
         if (aimed)
-            aim_2 = static_cast<float>(
+            angle_2 = static_cast<float>(
                 (static_cast<float>(static_cast<unsigned>(selector_random_roll(9))) - 4.0) +
-                aim_2);
-        else aim_2 = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(9))) - 4.0);
-        packet[0] = aim_2; packet[1] = 25.0f; packet[2] = 0.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
+                angle_2);
+        else angle_2 = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(9))) - 4.0);
+        packet[0] = angle_2; packet[1] = 25.0f; packet[2] = 0.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
         packet[2] = 1.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
-        packet[0] = static_cast<float>(aim_2 + 5.0); packet[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
-        packet[0] = static_cast<float>(aim_2 - 5.0); packet[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
-        packet[0] = static_cast<float>(aim_2 + 10.0); packet[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
-        packet[0] = static_cast<float>(aim_2 - 10.0); packet[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
+        packet[0] = static_cast<float>(angle_2 + 5.0); packet[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
+        packet[0] = static_cast<float>(angle_2 - 5.0); packet[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
+        packet[0] = static_cast<float>(angle_2 + 10.0); packet[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
+        packet[0] = static_cast<float>(angle_2 - 10.0); packet[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
         charge_card_gauge(10);
     }
 
@@ -1130,7 +1130,7 @@ void Udonge::update_action() {
             }
             if (!frame_timer && (frame_index == 3 || frame_index == 6 || frame_index == 9)) {
                 if (frame_index == 3) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
-                aim_to_peer(); if (aim_2 < -20.0f) aim_2 = -20.0f; if (aim_2 > 20.0f) aim_2 = 20.0f;
+                aim_to_peer(); if (angle_2 < -20.0f) angle_2 = -20.0f; if (angle_2 > 20.0f) angle_2 = 20.0f;
                 fan_shot_b(76, 106.0, true);
             }
         }
@@ -1138,7 +1138,7 @@ void Udonge::update_action() {
             (frame_index == 1 || frame_index == 4 || frame_index == 7 || frame_index == 10 ||
              frame_index == 13)) {
             if (frame_index == 1) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
-            aim_to_peer(); if (aim_2 < -20.0f) aim_2 = -20.0f; if (aim_2 > 20.0f) aim_2 = 20.0f;
+            aim_to_peer(); if (angle_2 < -20.0f) angle_2 = -20.0f; if (angle_2 > 20.0f) angle_2 = 20.0f;
             fan_shot_b(76, 106.0, true);
         }
         return;
@@ -1160,7 +1160,7 @@ void Udonge::update_action() {
             }
             if (!frame_timer && (frame_index == 3 || frame_index == 6 || frame_index == 9)) {
                 if (frame_index == 3) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
-                aim_to_peer(); if (aim_2 < -60.0) aim_2 = -60.0f; if (aim_2 > -20.0f) aim_2 = -20.0f;
+                aim_to_peer(); if (angle_2 < -60.0) angle_2 = -60.0f; if (angle_2 > -20.0f) angle_2 = -20.0f;
                 fan_shot_b(73, 138.0, true);
             }
         }
@@ -1168,7 +1168,7 @@ void Udonge::update_action() {
             (frame_index == 1 || frame_index == 4 || frame_index == 7 || frame_index == 10 ||
              frame_index == 13)) {
             if (frame_index == 1) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
-            aim_to_peer(); if (aim_2 < -60.0) aim_2 = -60.0f; if (aim_2 > -20.0f) aim_2 = -20.0f;
+            aim_to_peer(); if (angle_2 < -60.0) angle_2 = -60.0f; if (angle_2 > -20.0f) angle_2 = -20.0f;
             fan_shot_b(73, 138.0, true);
         }
         return;
@@ -1223,10 +1223,10 @@ void Udonge::update_action() {
             if (!frame_timer && (frame_index == 3 || frame_index == 6 || frame_index == 9)) {
                 if (frame_index == 3) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
                 aim_to_peer();
-                if (aim_2 < -20.0f)
-                    aim_2 = -20.0f;
-                if (aim_2 > 20.0f)
-                    aim_2 = 20.0f;
+                if (angle_2 < -20.0f)
+                    angle_2 = -20.0f;
+                if (angle_2 > 20.0f)
+                    angle_2 = 20.0f;
                 fan_shot_b(67, 130.0, true);
             }
             if (!frame_timer && frame_index == 12) acceleration_y = 0.6f;
@@ -1235,10 +1235,10 @@ void Udonge::update_action() {
             if (!frame_timer && (frame_index == 1 || frame_index == 4 || frame_index == 7 || frame_index == 10 || frame_index == 13)) {
                 if (frame_index == 1) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
                 aim_to_peer();
-                if (aim_2 < -20.0f)
-                    aim_2 = -20.0f;
-                if (aim_2 > 20.0f)
-                    aim_2 = 20.0f;
+                if (angle_2 < -20.0f)
+                    angle_2 = -20.0f;
+                if (angle_2 > 20.0f)
+                    angle_2 = 20.0f;
                 fan_shot_b(67, 130.0, true);
             }
             if (!frame_timer && frame_index == 15) acceleration_y = 0.6f;
@@ -1269,10 +1269,10 @@ void Udonge::update_action() {
             if (!frame_timer && (frame_index == 4 || frame_index == 7 || frame_index == 10)) {
                 if (frame_index == 4) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
                 aim_to_peer();
-                if (aim_2 < 20.0f)
-                    aim_2 = 20.0f;
-                if (aim_2 > 60.0)
-                    aim_2 = 60.0f;
+                if (angle_2 < 20.0f)
+                    angle_2 = 20.0f;
+                if (angle_2 > 60.0)
+                    angle_2 = 60.0f;
                 fan_shot_b(56, 100.0, true);
             }
             if (!frame_timer && frame_index == 12) acceleration_y = 0.6f;
@@ -1281,10 +1281,10 @@ void Udonge::update_action() {
             if (!frame_timer && (frame_index == 1 || frame_index == 4 || frame_index == 7 || frame_index == 10 || frame_index == 13)) {
                 if (frame_index == 1) { consume_spirit(200, 45); attack_state.collision_result = th105::CollisionHitConfirm; }
                 aim_to_peer();
-                if (aim_2 < 20.0f)
-                    aim_2 = 20.0f;
-                if (aim_2 > 60.0)
-                    aim_2 = 60.0f;
+                if (angle_2 < 20.0f)
+                    angle_2 = 20.0f;
+                if (angle_2 > 60.0)
+                    angle_2 = 60.0f;
                 fan_shot_b(56, 100.0, true);
             }
             if (!frame_timer && frame_index == 15) acceleration_y = 0.6f;
@@ -1536,11 +1536,11 @@ void Udonge::update_action() {
             consume_spirit(200, 120);
             charge_card_gauge(50);
             aim_to_peer();
-            if (aim_2 < -10.0f)
-                aim_2 = -10.0f;
-            if (aim_2 > 10.0f)
-                aim_2 = 10.0f;
-            float packet[3] = {aim_2, 1.0f, 0.0f}; spawn_offset(UdongeObjectMindExplosion, 72, 95.0, packet, 3);
+            if (angle_2 < -10.0f)
+                angle_2 = -10.0f;
+            if (angle_2 > 10.0f)
+                angle_2 = 10.0f;
+            float packet[3] = {angle_2, 1.0f, 0.0f}; spawn_offset(UdongeObjectMindExplosion, 72, 95.0, packet, 3);
             packet[2] = 5.0f; spawn_offset(UdongeObjectMindExplosion, 72, 95.0, packet, 3);
             dispatch_character_wave_handle(5);
         }
@@ -1557,11 +1557,11 @@ void Udonge::update_action() {
             consume_spirit(200, 120);
             charge_card_gauge(50);
             aim_to_peer();
-            if (aim_2 < -50.0)
-                aim_2 = -50.0f;
-            if (aim_2 > -30.0)
-                aim_2 = -30.0f;
-            float packet[3] = {aim_2, 1.0f, 0.0f}; spawn_offset(UdongeObjectMindExplosion, 68, 127.0, packet, 3);
+            if (angle_2 < -50.0)
+                angle_2 = -50.0f;
+            if (angle_2 > -30.0)
+                angle_2 = -30.0f;
+            float packet[3] = {angle_2, 1.0f, 0.0f}; spawn_offset(UdongeObjectMindExplosion, 68, 127.0, packet, 3);
             packet[2] = 5.0f; spawn_offset(UdongeObjectMindExplosion, 68, 127.0, packet, 3);
             dispatch_character_wave_handle(5);
         }
@@ -1578,11 +1578,11 @@ void Udonge::update_action() {
             consume_spirit(200, 120);
             charge_card_gauge(50);
             aim_to_peer();
-            if (aim_2 < -10.0f)
-                aim_2 = -10.0f;
-            if (aim_2 > 10.0f)
-                aim_2 = 10.0f;
-            float packet[3] = {aim_2, 20.0f, 0.0f}; spawn_offset(UdongeObjectMindBending, 72, 95.0, packet, 3);
+            if (angle_2 < -10.0f)
+                angle_2 = -10.0f;
+            if (angle_2 > 10.0f)
+                angle_2 = 10.0f;
+            float packet[3] = {angle_2, 20.0f, 0.0f}; spawn_offset(UdongeObjectMindBending, 72, 95.0, packet, 3);
             packet[2] = 4.0f; spawn_offset(UdongeObjectMindBending, 72, 95.0, packet, 3);
             dispatch_character_wave_handle(15);
         }
@@ -1599,11 +1599,11 @@ void Udonge::update_action() {
             consume_spirit(200, 120);
             charge_card_gauge(50);
             aim_to_peer();
-            if (aim_2 < -50.0)
-                aim_2 = -50.0f;
-            if (aim_2 > -30.0)
-                aim_2 = -30.0f;
-            float packet[3] = {aim_2, 20.0f, 0.0f}; spawn_offset(UdongeObjectMindBending, 68, 127.0, packet, 3);
+            if (angle_2 < -50.0)
+                angle_2 = -50.0f;
+            if (angle_2 > -30.0)
+                angle_2 = -30.0f;
+            float packet[3] = {angle_2, 20.0f, 0.0f}; spawn_offset(UdongeObjectMindBending, 68, 127.0, packet, 3);
             packet[2] = 4.0f;
             dispatch_character_wave_handle(15);
         }

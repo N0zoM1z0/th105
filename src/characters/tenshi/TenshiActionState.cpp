@@ -1067,7 +1067,7 @@ case FighterShotB:
     if(ENTRY(1)){set_action(FighterStand);return;}
     if(!sequence_index && !frame_timer && frame_index==6) {
         aim(-20.0f,20.0f);flag_0=1;
-        float packet[3]={aim_2,17.5f,4.0f};
+        float packet[3]={angle_2,17.5f,4.0f};
         int direction=static_cast<unsigned char>(facing);
         float y=static_cast<float>(position_y+110.0);
         float x=static_cast<float>(50*static_cast<signed char>(direction)+static_cast<double>(position_x));
@@ -1085,7 +1085,7 @@ case FighterShot6B:
     if(ENTRY(1)){set_action(FighterStand);return;}
     if(!sequence_index && !frame_timer && frame_index==6) {
         aim(-20.0f,20.0f);flag_0=1;
-        float packet[3]={aim_2,17.5f,4.0f};
+        float packet[3]={angle_2,17.5f,4.0f};
         int direction=static_cast<unsigned char>(facing);
         float y=static_cast<float>(position_y+110.0);
         float x=static_cast<float>(50*static_cast<signed char>(direction)+static_cast<double>(position_x));
@@ -1102,7 +1102,7 @@ case FighterShot2B:
     if(advance_frame_and_dispatch())set_action(FighterCrouch);
     if(!frame_timer && frame_index==3) {
         attack_state.collision_result=th105::CollisionHitConfirm;aim(-70.0f,-45.0f);flag_0=1;
-        float packet[3]={aim_2,17.5f,4.0f};
+        float packet[3]={angle_2,17.5f,4.0f};
         int direction=static_cast<unsigned char>(facing);
         float y=static_cast<float>(position_y+50.0);
         float x=static_cast<float>(70*static_cast<signed char>(direction)+static_cast<double>(position_x));
@@ -1128,7 +1128,7 @@ case FighterAirShotB: {
         if(sequence_index==0 && !frame_timer) {
             if(frame_index==6) {
                 attack_state.collision_result=th105::CollisionHitConfirm;aim(-10.0f,10.0f);
-                float packet[3]={aim_2,17.5f,4.0f};
+                float packet[3]={angle_2,17.5f,4.0f};
                 int direction=static_cast<unsigned char>(facing);
                 float y=static_cast<float>(position_y+115.0);
                 float x=static_cast<float>(70*static_cast<signed char>(direction)+static_cast<double>(position_x));
@@ -1154,7 +1154,7 @@ case FighterAirShot6B: {
         if(sequence_index==0 && !frame_timer) {
             if(frame_index==6) {
                 attack_state.collision_result=th105::CollisionHitConfirm;aim(-20.0f,20.0f);
-                float packet[3]={aim_2,17.5f,4.0f};
+                float packet[3]={angle_2,17.5f,4.0f};
                 int direction=static_cast<unsigned char>(facing);
                 float y=static_cast<float>(position_y+115.0);
                 float x=static_cast<float>(70*static_cast<signed char>(direction)+static_cast<double>(position_x));
@@ -1180,7 +1180,7 @@ case FighterAirShot2B: {
         if(sequence_index==0 && !frame_timer) {
             if(frame_index==6) {
                 attack_state.collision_result=th105::CollisionHitConfirm;aim(25.0f,45.0f);
-                float packet[3]={aim_2,17.5f,4.0f};
+                float packet[3]={angle_2,17.5f,4.0f};
                 int direction=static_cast<unsigned char>(facing);
                 float y=static_cast<float>(position_y+115.0);
                 float x=static_cast<float>(70*static_cast<signed char>(direction)+static_cast<double>(position_x));

@@ -478,7 +478,7 @@ void Suika::finalize_action()
     case SuikaMouMouMeiMuPattern:
         velocity_0 = 0;
         count_0 = 0;
-        ramp_1 = 0;
+        speed_1 = 0;
         work_short_1 = 0;
         count_2 = 0;
         velocity_3 = 0;

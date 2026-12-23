@@ -1355,7 +1355,7 @@ namespace th105 {
             }
             if(sequence_index==2 && !frame_timer && frame_index==2){
                 aim_short(-10,10);
-                flag_0=1;
+                count_0=1;
                 consume_spirit(200,45);
             }
             return;
@@ -1376,7 +1376,7 @@ namespace th105 {
             }
             if(sequence_index==2 && !frame_timer && frame_index==2){
                 aim_short(-40,-20);
-                flag_0=1;
+                count_0=1;
                 consume_spirit(200,45);
             }
             return;
@@ -1439,7 +1439,7 @@ namespace th105 {
                 velocity_y=6.0f;
                 acceleration_y=0.5f;
                 aim_short(-10,10);
-                flag_0=1;
+                count_0=1;
                 consume_spirit(200,45);
             }
             if(entry(3))set_action(FighterFall);
@@ -1472,7 +1472,7 @@ namespace th105 {
                 velocity_y=6.0f;
                 acceleration_y=0.5f;
                 aim_short(20,40);
-                flag_0=1;
+                count_0=1;
                 consume_spirit(200,45);
             }
             if(entry(3))set_action(FighterFall);
@@ -2360,7 +2360,7 @@ namespace th105 {
                     spawn_offset(MarisaObjectMeteonicDebris,-24,95.0,packet,3);
                 }
                 if(sequence_index==2 && frame_index==2 && !frame_timer){
-                    flag_0=1;
+                    count_0=1;
                     consume_spirit(200,120);
                     charge_card_gauge(50);
                 }
@@ -2402,7 +2402,7 @@ namespace th105 {
                     spawn_offset(MarisaObjectMeteonicDebris,-24,95.0,packet,3);
                 }
                 if(sequence_index==2 && frame_index==2 && !frame_timer){
-                    flag_0=1;
+                    count_0=1;
                     consume_spirit(200,120);
                 }
                 if(sequence_index==3 && ((sequence_time>10 && !button_held) || sequence_time>25)){
@@ -2457,7 +2457,7 @@ namespace th105 {
                     spawn_offset(MarisaObjectMeteonicDebris,-23,107.0,packet,3);
                 }
                 if(sequence_index==2 && frame_index==2 && !frame_timer){
-                    flag_0=1;
+                    count_0=1;
                     consume_spirit(200,120);
                 }
                 if(sequence_index==3 && ((sequence_time>10 && !button_held) || sequence_time>25)){
@@ -2512,7 +2512,7 @@ namespace th105 {
                     spawn_offset(MarisaObjectMeteonicDebris,-23,107.0,packet,3);
                 }
                 if(sequence_index==2 && frame_index==2 && !frame_timer){
-                    flag_0=1;
+                    count_0=1;
                     consume_spirit(200,120);
                 }
                 if(sequence_index==3 && ((sequence_time>10 && !button_held) || sequence_time>25)){

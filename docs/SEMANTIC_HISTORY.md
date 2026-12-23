@@ -8569,6 +8569,12 @@ the neutral name. The remaining cases where one slot has two names are reuse
 across sequences or branches. The check cannot find a name that is wrong in
 every handler.
 
+The same comparison through the helpers a case calls found one more family: a
+volley counter that helpers count and compare was started with a write spelled
+`flag_0 = 1` in the case. It is `count_0`. The aim angle, the Patchouli shot
+count, a Suika speed ramp and a Yuyuko speed bonus were also named one way in
+the helper and another in the case.
+
 ### Skill levels
 
 `skill_levels[i]` is indexed by command slot plus the slot count times the form
@@ -8576,7 +8582,10 @@ every handler.
 actions, 144 read the action's own level under this formula; Komachi's Dakkon no
 Gi also reads Muken no Michi. `<Name>SkillLevel` names the indices.
 Indices for a third form with no established card name are
-`<Name>LevelSlot<N>Form2`; the input policies still test them. The skill-card
+`<Name>LevelSlot<N>Form2`; the input policies still test them. No archive has a
+card-table row for them: the patch overlay lists the same card ids as
+`th105a.dat`. Only Alice and Marisa have card art for one, a placeholder and an
+unlabelled picture. The skill-card
 learning code computes `learned_skill_levels` indices arithmetically and stays
 numeric.
 
@@ -8625,9 +8634,8 @@ Checked against TH08's closures and the
 [milestone audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit):
 
 - **Exact:** a cold replay of every unit matched (810 units, 1729 functions),
-  after shared headers had changed under most of them. The later renames of
-  this audit were replayed by affected unit (up to 236 units, 528 functions),
-  not by another cold replay of everything.
+  run again after the last rename of this audit, since the shared class headers
+  had changed again.
 - **Ledger join:** all 1730 implemented names join to `functions.csv` and to a
   compiled symbol. Demangled symbols agree with the recorded calling
   convention, and `_ctor`/`_dtor` names with constructor and destructor

@@ -119,7 +119,7 @@ __forceinline void Yuyuko::aim_fan()
         tilt_2=static_cast<short>(-static_cast<short>(static_cast<int>(atan2_degrees(peer()->position_y-position_y,dx))));
         if(tilt_2<-20)tilt_2=-20;
         if(tilt_2>20)tilt_2=20;
-        flag_0=1;consume_spirit(200,45);
+        count_0=1;consume_spirit(200,45);
     }
 
 __forceinline void Yuyuko::fan_charge()
@@ -2319,9 +2319,9 @@ case YuyukoSpellKashoNoEimin:
         return;
     }
     if (flag_0 == 1) {
-        if (count_1 % 30 == 0 && counter_1 < 6.0f) {
+        if (count_1 % 30 == 0 && speed_1 < 6.0f) {
             ring_spell(YuyukoObjectKashoNoEimin, true);
-            counter_1 = static_cast<float>(counter_1 + 5.0);
+            speed_1 = static_cast<float>(speed_1 + 5.0);
         }
         ++count_1;
     }

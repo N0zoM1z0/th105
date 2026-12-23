@@ -178,7 +178,7 @@ void Patchouli::finalize_action()
     case FighterShot6C:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        flag_0 = 0;
+        count_0 = 0;
         work_short_1 = 0;
         button_held = 1;
         return;

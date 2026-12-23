@@ -1159,7 +1159,7 @@ case FighterShot6B:
         consume_spirit(200, 45);
         charge_card_gauge(30);
         aim_float(-20.0f, 20.0f);
-        float packet[3] = {aim_2, 30.0f, 3.0f};
+        float packet[3] = {angle_2, 30.0f, 3.0f};
         spawn_offset(SuikaObjectShotB, 85, 100.0, packet, 3);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(3);
@@ -1168,11 +1168,11 @@ case FighterShot6B:
         consume_spirit(200, 45);
         charge_card_gauge(30);
         aim_float(-20.0f, 20.0f);
-        float packet[3] = {aim_2, 30.0f, 3.0f};
+        float packet[3] = {angle_2, 30.0f, 3.0f};
         spawn_offset(SuikaObjectShotB, 85, 100.0, packet, 3);
-        packet[0] = static_cast<float>(aim_2 + 10.0);
+        packet[0] = static_cast<float>(angle_2 + 10.0);
         spawn_offset(SuikaObjectShotB, 85, 100.0, packet, 3);
-        packet[0] = static_cast<float>(aim_2 - 10.0);
+        packet[0] = static_cast<float>(angle_2 - 10.0);
         spawn_offset(SuikaObjectShotB, 85, 100.0, packet, 3);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(3);
@@ -1297,7 +1297,7 @@ case FighterAirShot6B:
             consume_spirit(200, 45);
             charge_card_gauge(30);
             aim_float(-20.0f, 20.0f);
-            float packet[3] = {aim_2, 30.0f, 3.0f};
+            float packet[3] = {angle_2, 30.0f, 3.0f};
             spawn_offset(SuikaObjectShotB, 50, 100.0, packet, 3);
             attack_state.collision_result = th105::CollisionHitConfirm;
             dispatch_character_wave_handle(3);
@@ -1309,11 +1309,11 @@ case FighterAirShot6B:
             consume_spirit(200, 45);
             charge_card_gauge(30);
             aim_float(-20.0f, 20.0f);
-            float packet[3] = {aim_2, 30.0f, 3.0f};
+            float packet[3] = {angle_2, 30.0f, 3.0f};
             spawn_offset(SuikaObjectShotB, 50, 100.0, packet, 3);
-            packet[0] = static_cast<float>(aim_2 + 10.0);
+            packet[0] = static_cast<float>(angle_2 + 10.0);
             spawn_offset(SuikaObjectShotB, 50, 100.0, packet, 3);
-            packet[0] = static_cast<float>(aim_2 - 10.0);
+            packet[0] = static_cast<float>(angle_2 - 10.0);
             spawn_offset(SuikaObjectShotB, 50, 100.0, packet, 3);
             attack_state.collision_result = th105::CollisionHitConfirm;
             dispatch_character_wave_handle(3);
@@ -2260,7 +2260,7 @@ case SuikaSkillSuiki + SkillAirborne:
         float packet[3] = {0.0f, 0.0f, 4.0f};
         spawn_offset(SuikaObjectSuikiA, -23, 107.0, packet, 3);
     }
-    if(sequence_index==2 && frame_index==2 && !frame_timer){flag_0=1;consume_spirit(200,120);}
+    if(sequence_index==2 && frame_index==2 && !frame_timer){count_0=1;consume_spirit(200,120);}
     if(sequence_index==3 && ((sequence_time>10 && !button_held) || sequence_time>25))next_sequence_block();
     if(sequence_index==4 && !frame_timer && frame_index==5)acceleration_y=0.6f;return;
 case SuikaSkillSoki:
@@ -3707,18 +3707,18 @@ case SuikaMouMouMeiMuPattern:
                 float desired = -atan2_degrees(attack_state.opponent->position_y - position_y, dx);
                 float delta = desired - angle_2;
                 if (lookup_orientation_cosine_quantized_abs(delta) <= 0.0) {
-                    ramp_1 = static_cast<float>(ramp_1 - static_cast<double>(0.05f));
-                    if (ramp_1 < 0.0f)
-                        ramp_1 = 0.0f;
+                    speed_1 = static_cast<float>(speed_1 - static_cast<double>(0.05f));
+                    if (speed_1 < 0.0f)
+                        speed_1 = 0.0f;
                 } else
-                    ramp_1 = static_cast<float>(ramp_1 + 0.25);
+                    speed_1 = static_cast<float>(speed_1 + 0.25);
                 // No native initialized fallback is established outside difficulty0..3.
                 float turn;int period;
                 switch(g_battle_difficulty){
-                case DifficultyLunatic:turn=1.5f;period=4;if(ramp_1>=10.0f)ramp_1=10.0f;break;
-                case DifficultyHard:turn=1.25f;period=5;if(ramp_1>=8.0f)ramp_1=8.0f;break;
-                case DifficultyNormal:turn=1.0f;period=7;if(ramp_1>=7.0)ramp_1=7.0f;break;
-                case DifficultyEasy:turn=0.8f;period=10;if(ramp_1>=6.0f)ramp_1=6.0f;break;
+                case DifficultyLunatic:turn=1.5f;period=4;if(speed_1>=10.0f)speed_1=10.0f;break;
+                case DifficultyHard:turn=1.25f;period=5;if(speed_1>=8.0f)speed_1=8.0f;break;
+                case DifficultyNormal:turn=1.0f;period=7;if(speed_1>=7.0)speed_1=7.0f;break;
+                case DifficultyEasy:turn=0.8f;period=10;if(speed_1>=6.0f)speed_1=6.0f;break;
                 }
                 float wrapped = static_cast<float>(static_cast<int>(delta) % 360);
                 if (wrapped > 180.0f)
@@ -3730,10 +3730,10 @@ case SuikaMouMouMeiMuPattern:
                 if(sequence_time%period==0){dispatch_character_wave_handle(60);shot_particle_story_mou_mou_mei_mu();}
             } else {
                 attack_state.remaining_hits = 0;
-                ramp_1 = static_cast<float>(ramp_1 - static_cast<double>(0.2f));
+                speed_1 = static_cast<float>(speed_1 - static_cast<double>(0.2f));
                 velocity_3 = static_cast<float>(velocity_3 + static_cast<double>(0.05f));
-                if (ramp_1 < 0.0f)
-                    ramp_1 = 0.0f;
+                if (speed_1 < 0.0f)
+                    speed_1 = 0.0f;
                 if(count_0>=690){burst_story_carrier();color_alpha=255;velocity_y=15.0f;acceleration_y=0.2f;next_sequence_block();return;}
             }
             update_oriented_velocity();velocity_y+=velocity_3;

@@ -251,14 +251,14 @@ __forceinline void Komachi::stream_shot_b(int limit,double bias,int x,double y,b
         if(count_1%2==0 && count_2<limit){
             dispatch_character_wave_handle(0);float packet[3];
             if (narrow) {
-                packet[0] = static_cast<float>(aim_2 - static_cast<double>(count_2) + 6.0);
+                packet[0] = static_cast<float>(angle_2 - static_cast<double>(count_2) + 6.0);
                 packet[1] = static_cast<float>(count_2 * 1.5 + 9.0);
             } else if (reverse) {
-                packet[0] = static_cast<float>(aim_2 - count_2 * 5.0 + bias);
+                packet[0] = static_cast<float>(angle_2 - count_2 * 5.0 + bias);
                 packet[1] = static_cast<float>(static_cast<double>(count_2) + 10.0);
             } else {
                 double step = count_2 * 5.0;
-                packet[0] = static_cast<float>(step + aim_2 - bias);
+                packet[0] = static_cast<float>(step + angle_2 - bias);
                 packet[1] = static_cast<float>(static_cast<double>(count_2) + 10.0);
             }
             packet[2]=static_cast<float>(count_2%3);spawn_offset(KomachiObjectShotB,x,y,packet,3);++count_2;
@@ -305,16 +305,16 @@ __forceinline void Komachi::fan_shot_c(double spread,double second,float second_
     attack_state.collision_result = th105::CollisionHitConfirm;
     consume_spirit(200, 60);
     aim(low, high);
-    float packet[3] = {static_cast<float>(aim_2 + spread), 20.0f, 2.0f};
+    float packet[3] = {static_cast<float>(angle_2 + spread), 20.0f, 2.0f};
     emit_shot_c(packet, xoff, yoff);
-    packet[0] = static_cast<float>(aim_2 - spread);
+    packet[0] = static_cast<float>(angle_2 - spread);
     emit_shot_c(packet, xoff, yoff);
     if (charged) {
-        packet[0] = static_cast<float>(aim_2 + second);
+        packet[0] = static_cast<float>(angle_2 + second);
         packet[1] = second_speed;
         packet[2] = 2.0f;
         emit_shot_c(packet, xoff, yoff);
-        packet[0] = static_cast<float>(aim_2 - second);
+        packet[0] = static_cast<float>(angle_2 - second);
         emit_shot_c(packet, xoff, yoff);
     }
     }
@@ -528,7 +528,7 @@ __forceinline void Komachi::movement_trial_welcome(unsigned &control,unsigned &a
 __forceinline void Komachi::primary_lazy_fuyuurei_b()
 {
     dispatch_character_wave_handle(14);
-    float packet[3] = {static_cast<float>(aim_2 - count_2 * 25.0 + 25.0), 7.0f, 0.0f};
+    float packet[3] = {static_cast<float>(angle_2 - count_2 * 25.0 + 25.0), 7.0f, 0.0f};
     spawn_offset(KomachiObjectLazyFuyuureiB, 90, 180.0, packet, 3);
     ++count_2;
 }
@@ -548,7 +548,7 @@ __forceinline void Komachi::ground_lazy_fuyuurei_b(unsigned &control)
                 if(shots_2<high+3)primary_lazy_fuyuurei_b();
                 else if (count_3 < high + 2) {
                     dispatch_character_wave_handle(14);
-                    float packet[3] = {static_cast<float>(aim_2 - count_3 * 25.0 + 12.5),
+                    float packet[3] = {static_cast<float>(angle_2 - count_3 * 25.0 + 12.5),
                                   7.0f, 0.0f};
                     spawn_offset(KomachiObjectLazyFuyuureiB, 90, 180.0, packet, 3);
                     ++count_3;
@@ -1514,7 +1514,7 @@ case FighterShotC:
         consume_spirit(200, 60);
         dispatch_character_wave_handle(1);
         aim(-40.0f, 40.0f);
-        float params[3] = {aim_2, 3.0f, 0.0f};
+        float params[3] = {angle_2, 3.0f, 0.0f};
         spawn_offset(KomachiObjectShotC, 87, 184.0, params, 3);
     }
     return;
@@ -1597,7 +1597,7 @@ case FighterAirShotC:
             consume_spirit(200, 60);
             dispatch_character_wave_handle(1);
             aim(-40.0f, 40.0f);
-            float params[3] = {aim_2, 3.0f, 0.0f};
+            float params[3] = {angle_2, 3.0f, 0.0f};
             spawn_offset(KomachiObjectShotC, 65, 175.0, params, 3);
         }
         if(!frame_timer && frame_index==10)acceleration_y=0.5f;
@@ -2302,7 +2302,7 @@ case KomachiSpellWanderingFuyuurei:
             aim(-10.0f, 10.0f);
             dispatch_character_wave_handle(14);
             if (count_2 < 5) {
-                float params[3] = {static_cast<float>(aim_2 -
+                float params[3] = {static_cast<float>(angle_2 -
                                                  static_cast<double>(count_2) * 18.0 + 25.0),
                               7.0f, 0.0f};
                 spawn_offset(KomachiObjectWanderingFuyuurei, 90, 180.0, params, 3);

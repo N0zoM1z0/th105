@@ -199,7 +199,7 @@ __forceinline void Yukari::fan_shot_b(double height, bool air)
                 attack_state.collision_result = th105::CollisionHitConfirm; if (air && !count_2) consume_spirit(200, 45);
                 float packet[3];
                 for (int n = 0; n < 45; n += 15) {
-                    packet[0] = static_cast<float>((aim_2 - 20.0) + 10 * count_2 + n - 15.0);
+                    packet[0] = static_cast<float>((angle_2 - 20.0) + 10 * count_2 + n - 15.0);
                     packet[1] = 10.0f;
                     packet[2] = 0.0f;
                     spawn_offset(YukariObjectShotB, 82, height, packet, 3);
@@ -211,7 +211,7 @@ __forceinline void Yukari::fan_shot_b(double height, bool air)
                 attack_state.collision_result = th105::CollisionHitConfirm; if (air && !count_2) consume_spirit(200, 45);
                 float packet[3];
                 for (int n = 0; n < 75; n += 15) {
-                    packet[0] = static_cast<float>((aim_2 - 20.0) + 10 * count_2 + n - 30.0);
+                    packet[0] = static_cast<float>((angle_2 - 20.0) + 10 * count_2 + n - 30.0);
                     packet[1] = 10.0f;
                     packet[2] = 0.0f;
                     spawn_offset(YukariObjectShotB, 82, height, packet, 3);
@@ -1745,7 +1745,7 @@ case FighterShot2B:
             float packet[3];
             for (float n = 0.0f; n < 3.0f; n = static_cast<float>(n + 1.0)) {
                 double sweep_angle = counter_1 * 5.0;
-                packet[0] = static_cast<float>(sweep_angle + (aim_2 - 20.0) + n * 10.0 - 10.0);
+                packet[0] = static_cast<float>(sweep_angle + (angle_2 - 20.0) + n * 10.0 - 10.0);
                 packet[1] = 10.0f;
                 packet[2] = 1.0f;
                 spawn_owned_object_via_manager(
@@ -1760,7 +1760,7 @@ case FighterShot2B:
         ++count_1;
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1)){set_action(FighterStand);return;}
-    if(!sequence_index && !frame_timer && frame_index==5){flag_0=1;consume_spirit(200,45);aim_2=-60.0f;}
+    if(!sequence_index && !frame_timer && frame_index==5){flag_0=1;consume_spirit(200,45);angle_2=-60.0f;}
     if(sequence_index==1 && !frame_timer && frame_index==2){flag_0=1;consume_spirit(200,45);aim_shot_b(10.0f);}return;
 case FighterAirShotB:
     if(sequence_index==2)resolve_stage_surface_landing_transition();velocity_y-=acceleration_y;
@@ -1830,7 +1830,7 @@ case FighterAirShot2B:
             attack_state.collision_result = th105::CollisionHitConfirm;
             float packet[3];
             for (float n = 0.0f; n < 3.0f; n = static_cast<float>(n + 1.0)) {
-                packet[0] = static_cast<float>(aim_2 - counter_1 * 10.0 + n * 10.0 - 10.0);
+                packet[0] = static_cast<float>(angle_2 - counter_1 * 10.0 + n * 10.0 - 10.0);
                 packet[1] = 10.0f;
                 packet[2] = 2.0f;
                 spawn_owned_object_via_manager(
@@ -1848,7 +1848,7 @@ case FighterAirShot2B:
     if (!sequence_index) {
         if (!frame_timer && frame_index == 5) {
             flag_0 = 1;
-            aim_2 = 80.0f;
+            angle_2 = 80.0f;
         }
         if (!frame_timer && frame_index == 12)
             acceleration_y = 0.6f;
@@ -2253,7 +2253,7 @@ case YukariSpellHikouchuuNest:
     publish_texture_state(2,2);if(sequence_index==1 && sequence_time>=40){next_sequence_block();return;}
     shower_hikouchuu_nest();if(sequence_index==2 && sequence_time>=80){next_sequence_block();return;}
     if(advance_frame_and_dispatch()){set_action(FighterStand);return;}
-    if(!sequence_index && !frame_timer && frame_index==3){spell_flash(-114,172.0,3);flag_0=1;}return;
+    if(!sequence_index && !frame_timer && frame_index==3){spell_flash(-114,172.0,3);count_0=1;}return;
 case YukariSpellHikouchuuNest + SpellAirborne:
     if(sequence_index<=3)publish_texture_state(2,2);if(sequence_index==5)resolve_stage_surface_landing_transition();
     if (sequence_index == 3 || sequence_index == 4) {
@@ -2275,7 +2275,7 @@ case YukariSpellHikouchuuNest + SpellAirborne:
         return;
     }
     if(advance_frame_and_dispatch()){set_action(FighterStand);return;}
-    if(!sequence_index && !frame_timer && frame_index==3){spell_flash(-114,172.0,3);flag_0=1;}
+    if(!sequence_index && !frame_timer && frame_index==3){spell_flash(-114,172.0,3);count_0=1;}
     if(sequence_index==3 && !frame_timer && frame_index==4)acceleration_y=0.25f;return;
 case YukariSpellAddictiveBait:
     resolve_stage_surface_landing_transition();

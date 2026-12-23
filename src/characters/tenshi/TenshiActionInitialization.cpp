@@ -119,7 +119,7 @@ void Tenshi::finalize_action()
         work_float_0 = 0;
         flag_0 = 0;
         work_short_1 = 0;
-        aim_2 = 0;
+        angle_2 = 0;
         button_held = 1;
         return;
 

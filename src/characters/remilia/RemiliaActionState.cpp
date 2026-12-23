@@ -165,7 +165,7 @@ __forceinline void Remilia::fan_shot_b(int count, int random_range, double bias,
         for (int n = 0; n < count; ++n) {
             packet[0] = static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(
                                           selector_random_roll(random_range)))) +
-                                      (aim_2 - bias));
+                                      (angle_2 - bias));
             packet[1] = static_cast<float>(n + speed);
             packet[2] = 0.0f;
             spawn_offset(RemiliaObjectShotB, x, y, packet, 3);
@@ -314,8 +314,8 @@ __forceinline void Remilia::fan_demons_dinner_fork(double offset, bool charged)
     float packet[3];
     if (charged) {
         for (float n = 0.0f; n < 6.0f; n = static_cast<float>(n + 1.0)) {
-            packet[0] = offset == 0.0 ? static_cast<float>(aim_2 - n * 6.0)
-                                 : static_cast<float>(aim_2 - n * 6.0 - offset);
+            packet[0] = offset == 0.0 ? static_cast<float>(angle_2 - n * 6.0)
+                                 : static_cast<float>(angle_2 - n * 6.0 - offset);
             packet[1] = 35.0f;
             packet[2] = 0.0f;
             spawn_owned_object_via_manager(
@@ -329,8 +329,8 @@ __forceinline void Remilia::fan_demons_dinner_fork(double offset, bool charged)
         }
         } else {
             for (float n = 0.0f; n < skill_levels[RemiliaLevelDemonsDinnerFork] + 1; n = static_cast<float>(n + 1.0)) {
-                packet[0] = offset == 0.0 ? static_cast<float>(aim_2 - n * 6.0)
-                                     : static_cast<float>(aim_2 - n * 6.0 - offset);
+                packet[0] = offset == 0.0 ? static_cast<float>(angle_2 - n * 6.0)
+                                     : static_cast<float>(angle_2 - n * 6.0 - offset);
                 packet[1] = 35.0f;
                 packet[2] = 0.0f;
                 spawn_owned_object_via_manager(RemiliaObjectDemonsDinnerFork,
@@ -1403,7 +1403,7 @@ case FighterShotB:
             for (float n = 0.0f; n < 6.0f; n = static_cast<float>(n + 1.0)) {
                 packet[0] = static_cast<float>(static_cast<double>(static_cast<float>(
                                               static_cast<unsigned>(selector_random_roll(20)))) +
-                                          (aim_2 - 10.0));
+                                          (angle_2 - 10.0));
                 packet[1] = static_cast<float>(n + 15.0);
                 packet[2] = 0.0f;
                 spawn_offset(RemiliaObjectShotB, 70, 108.0, packet, 3);
@@ -2191,7 +2191,7 @@ case RemiliaSpellBadLadyScramble:
 case RemiliaSpellMiserableFate:
     if(sequence_index==1){if(sequence_time>=120){next_sequence_block();return;}
         if (!(sequence_time % 15) && counter_0 < 4.0f) {
-            float packet[4] = {static_cast<float>(counter_0 * 90.0 + aim_2), 0.0f, 1.0f, 0.0f};
+            float packet[4] = {static_cast<float>(counter_0 * 90.0 + angle_2), 0.0f, 1.0f, 0.0f};
             spawn_offset(RemiliaObjectMiserableFate, 20, 100.0, packet, 4);
             if (counter_0 == 0.0f) {
                 packet[2] = 0.0f;
@@ -2289,7 +2289,7 @@ case RemiliaMiserableFatePattern:{
         switch(g_battle_difficulty){
         case DifficultyLunatic:
             if (counter_0 < 4.0f) {
-                packet[0] = static_cast<float>(counter_0 * 90.0 + aim_2);
+                packet[0] = static_cast<float>(counter_0 * 90.0 + angle_2);
                 packet[1] = 0.0f;
                 packet[2] = 1.0f;
                 packet[3] = 0.0f;
@@ -2304,7 +2304,7 @@ case RemiliaMiserableFatePattern:{
             break;
         case DifficultyHard:
             if (counter_0 < 3.0f) {
-                packet[0] = static_cast<float>(counter_0 * 120.0 + aim_2);
+                packet[0] = static_cast<float>(counter_0 * 120.0 + angle_2);
                 packet[1] = 0.0f;
                 packet[2] = 1.0f;
                 packet[3] = 0.0f;
@@ -2319,15 +2319,15 @@ case RemiliaMiserableFatePattern:{
             }
             break;
         case DifficultyNormal:
-            if(aim_2>=90.0f)aim_2=90.0f;if(aim_2<=-90.0f)aim_2=-90.0f;
+            if(angle_2>=90.0f)angle_2=90.0f;if(angle_2<=-90.0f)angle_2=-90.0f;
             if (counter_0 < 2.0f) {
                 double step = counter_0 * 90.0;
-                packet[0] = static_cast<float>(step + (aim_2 - 45.0));
+                packet[0] = static_cast<float>(step + (angle_2 - 45.0));
                 packet[1] = 0.0f;
                 packet[2] = 1.0f;
                 packet[3] = 0.0f;
                 spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, packet, 4);
-                packet[0] = static_cast<float>(counter_0 * 90.0 + aim_2);
+                packet[0] = static_cast<float>(counter_0 * 90.0 + angle_2);
                 if (counter_0 == 0.0f) {
                     packet[2] = 0.0f;
                     spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, packet, 4);
@@ -2337,9 +2337,9 @@ case RemiliaMiserableFatePattern:{
             }
             break;
         case DifficultyEasy:
-            if(aim_2>=90.0f)aim_2=90.0f;if(aim_2<=-90.0f)aim_2=-90.0f;
+            if(angle_2>=90.0f)angle_2=90.0f;if(angle_2<=-90.0f)angle_2=-90.0f;
             if (counter_0 == 0.0f) {
-                packet[0] = aim_2;
+                packet[0] = angle_2;
                 packet[1] = 0.0f;
                 packet[2] = 1.0f;
                 packet[3] = 0.0f;

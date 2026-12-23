@@ -119,8 +119,8 @@ __forceinline void Patchouli::charge_effect(int xoff,double height)
 __forceinline void Patchouli::fan_shot_4b_emit(int xoff,double height,double spread)
 {
         attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);
-        float packet[3]={static_cast<float>(-15*count_1+static_cast<double>(aim_2)+spread),12.0f,0.0f};
-        spawn_offset(PatchouliObjectShot4B,xoff,height,packet,3);dispatch_character_wave_handle(0);++count_1;
+        float packet[3]={static_cast<float>(-15*shots_1+static_cast<double>(angle_2)+spread),12.0f,0.0f};
+        spawn_offset(PatchouliObjectShot4B,xoff,height,packet,3);dispatch_character_wave_handle(0);++shots_1;
     }
 
 __forceinline void Patchouli::ground_fan_tick(int xoff,double height)
@@ -179,7 +179,7 @@ __forceinline void Patchouli::pair_shot_c_emit(int bound,double center,int xoff,
         attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(5);
         float packet[3]={static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(bound)))-center),25.0f,6.0f};
         spawn_offset(PatchouliObjectShotC,xoff,height,packet,3);packet[2]=7.0f;spawn_offset(PatchouliObjectShotC,xoff,height,packet,3);
-        dispatch_character_wave_handle(2);++count_1;
+        dispatch_character_wave_handle(2);++shots_1;
     }
 
 __forceinline void Patchouli::pair_shot_c_tick(int xoff,double height)
@@ -1084,9 +1084,9 @@ case FighterShotB:
     if(entry(1)){set_action(FighterStand);return;}
     if(!sequence_index && !frame_timer && frame_index==4) {
         if(button_held==1){charge_effect(-12,100.0);return;}
-        aim(-10.0f,10.0f);flag_0=1;consume_spirit(200,40);
+        aim(-10.0f,10.0f);count_0=1;consume_spirit(200,40);
     }
-    if(sequence_index==1 && !frame_timer && frame_index==1){aim(-10.0f,10.0f);flag_0=1;consume_spirit(200,40);}
+    if(sequence_index==1 && !frame_timer && frame_index==1){aim(-10.0f,10.0f);count_0=1;consume_spirit(200,40);}
     return;
 case FighterShot6B:
     resolve_stage_surface_landing_transition();if(!input_b)button_held=0;
@@ -1095,9 +1095,9 @@ case FighterShot6B:
     if(entry(1)){set_action(FighterStand);return;}
     if(!sequence_index) {
         if(!frame_timer && frame_index==4 && button_held==1){charge_effect(-24,102.0);return;}
-        if(!frame_timer && frame_index==5){aim(-50.0f,-30.0f);flag_0=1;consume_spirit(200,40);}
+        if(!frame_timer && frame_index==5){aim(-50.0f,-30.0f);count_0=1;consume_spirit(200,40);}
     }
-    if(sequence_index==1 && !frame_timer && frame_index==2){aim(-50.0f,-30.0f);flag_0=1;consume_spirit(200,40);}
+    if(sequence_index==1 && !frame_timer && frame_index==2){aim(-50.0f,-30.0f);count_0=1;consume_spirit(200,40);}
     return;
 case FighterShot2B:
     resolve_stage_surface_landing_transition();if(!input_b)button_held=0;
@@ -1106,9 +1106,9 @@ case FighterShot2B:
     if(entry(1)){set_action(FighterCrouch);return;}
     if(!sequence_index && !frame_timer && frame_index==4) {
         if(button_held==1){charge_effect(55,132.0);return;}
-        aim(-10.0f,10.0f);flag_0=1;consume_spirit(200,40);
+        aim(-10.0f,10.0f);count_0=1;consume_spirit(200,40);
     }
-    if(sequence_index==1 && !frame_timer && frame_index==1){aim(-10.0f,10.0f);flag_0=1;consume_spirit(200,40);}
+    if(sequence_index==1 && !frame_timer && frame_index==1){aim(-10.0f,10.0f);count_0=1;consume_spirit(200,40);}
     return;
 case FighterAirShotB:
     air_fan_motion();air_fan_tick(70,115.0);
@@ -1118,12 +1118,12 @@ case FighterAirShotB:
     if(!sequence_index && !frame_timer) {
         if(frame_index==4) {
             if(button_held==1){charge_effect(40,190.0);return;}
-            aim(-10.0f,10.0f);flag_0=1;consume_spirit(200,40);
+            aim(-10.0f,10.0f);count_0=1;consume_spirit(200,40);
         }
         if(!frame_timer && frame_index==13)acceleration_y=0.6f;
     }
     if(sequence_index==1 && !frame_timer) {
-        if(frame_index==1){aim(-10.0f,10.0f);flag_0=1;consume_spirit(200,40);}
+        if(frame_index==1){aim(-10.0f,10.0f);count_0=1;consume_spirit(200,40);}
         if(!frame_timer && frame_index==10)acceleration_y=0.6f;
     }
     return;
@@ -1134,11 +1134,11 @@ case FighterAirShot2B:
     if(entry(2)){set_action(FighterFall);return;}
     if(!sequence_index) {
         if(!frame_timer && frame_index==4 && button_held==1){charge_effect(40,190.0);return;}
-        if(!frame_timer && frame_index==5){aim(40.0f,60.0f);flag_0=1;consume_spirit(200,40);}
+        if(!frame_timer && frame_index==5){aim(40.0f,60.0f);count_0=1;consume_spirit(200,40);}
         if(!frame_timer && frame_index==11)acceleration_y=0.6f;
     }
     if(sequence_index==1 && !frame_timer) {
-        if(frame_index==2){aim(40.0f,60.0f);flag_0=1;consume_spirit(200,40);}
+        if(frame_index==2){aim(40.0f,60.0f);count_0=1;consume_spirit(200,40);}
         if(!frame_timer && frame_index==8)acceleration_y=0.6f;
     }
     return;
@@ -1220,9 +1220,9 @@ case FighterShot6C:
     if(entry(1)){set_action(FighterStand);return;}
     if(!sequence_index && !frame_timer && frame_index==4) {
         if(button_held==1){charge_effect(-12,100.0);return;}
-        flag_0=1;consume_spirit(200,48);
+        count_0=1;consume_spirit(200,48);
     }
-    if(sequence_index==1 && !frame_timer && frame_index==1){flag_0=1;consume_spirit(200,48);}
+    if(sequence_index==1 && !frame_timer && frame_index==1){count_0=1;consume_spirit(200,48);}
     return;
 case FighterShot2C:
     resolve_stage_surface_landing_transition();if(!input_c)button_held=0;
@@ -1268,12 +1268,12 @@ case FighterAirShot6C:
     if(!sequence_index && !frame_timer) {
         if(frame_index==4) {
             if(button_held==1){charge_effect(-12,100.0);return;}
-            flag_0=1;consume_spirit(200,48);
+            count_0=1;consume_spirit(200,48);
         }
         if(!frame_timer && frame_index==13)acceleration_y=0.6f;
     }
     if(sequence_index==1 && !frame_timer) {
-        if(frame_index==1){flag_0=1;consume_spirit(200,48);}
+        if(frame_index==1){count_0=1;consume_spirit(200,48);}
         if(!frame_timer && frame_index==10)acceleration_y=0.6f;
     }
     return;
@@ -1678,7 +1678,7 @@ case PatchouliSkillAutumnBlade:
     if(entry(1)){set_action(FighterStand);return;}
     if(!sequence_index && !frame_timer && frame_index==5) {
         dispatch_character_wave_handle(16);aim(-45.0f,45.0f);
-        float packet[3]={aim_2,15.0f,0.0f};spawn_offset(PatchouliObjectAutumnBlade,70,110.0,packet,3);
+        float packet[3]={angle_2,15.0f,0.0f};spawn_offset(PatchouliObjectAutumnBlade,70,110.0,packet,3);
         consume_spirit(200,60);charge_card_gauge(50);attack_state.collision_result=th105::CollisionHitConfirm;
     }
     return;
@@ -1688,8 +1688,8 @@ case PatchouliSkillAutumnBlade + SkillStrong:
     if(entry(1)){set_action(FighterStand);return;}
     if(!sequence_index && !frame_timer && frame_index==5) {
         dispatch_character_wave_handle(16);aim(-45.0f,45.0f);
-        float packet[3]={static_cast<float>(aim_2+45.0),15.0f,0.0f};spawn_offset(PatchouliObjectAutumnBlade,70,110.0,packet,3);
-        packet[0]=static_cast<float>(aim_2-45.0);packet[1]=15.0f;packet[2]=0.0f;spawn_offset(PatchouliObjectAutumnBlade,70,110.0,packet,3);
+        float packet[3]={static_cast<float>(angle_2+45.0),15.0f,0.0f};spawn_offset(PatchouliObjectAutumnBlade,70,110.0,packet,3);
+        packet[0]=static_cast<float>(angle_2-45.0);packet[1]=15.0f;packet[2]=0.0f;spawn_offset(PatchouliObjectAutumnBlade,70,110.0,packet,3);
         consume_spirit(200,60);charge_card_gauge(50);attack_state.collision_result=th105::CollisionHitConfirm;
     }
     return;
@@ -1705,7 +1705,7 @@ case PatchouliSkillAutumnBlade + SkillAirborne:
     if(!sequence_index && !frame_timer) {
         if(frame_index==5) {
             dispatch_character_wave_handle(16);aim(-45.0f,45.0f);
-            float packet[3]={aim_2,15.0f,0.0f};spawn_offset(PatchouliObjectAutumnBlade,60,110.0,packet,3);
+            float packet[3]={angle_2,15.0f,0.0f};spawn_offset(PatchouliObjectAutumnBlade,60,110.0,packet,3);
             consume_spirit(200,60);charge_card_gauge(50);attack_state.collision_result=th105::CollisionHitConfirm;
         }
         if(!frame_timer && frame_index==9)acceleration_y=0.5f;
@@ -1723,8 +1723,8 @@ case PatchouliSkillAutumnBlade + SkillAirborneStrong:
     if(!sequence_index && !frame_timer) {
         if(frame_index==5) {
             dispatch_character_wave_handle(16);aim(-45.0f,45.0f);
-            float packet[3]={static_cast<float>(aim_2+45.0),15.0f,0.0f};spawn_offset(PatchouliObjectAutumnBlade,60,110.0,packet,3);
-            packet[0]=static_cast<float>(aim_2-45.0);packet[1]=15.0f;packet[2]=0.0f;spawn_offset(PatchouliObjectAutumnBlade,60,110.0,packet,3);
+            float packet[3]={static_cast<float>(angle_2+45.0),15.0f,0.0f};spawn_offset(PatchouliObjectAutumnBlade,60,110.0,packet,3);
+            packet[0]=static_cast<float>(angle_2-45.0);packet[1]=15.0f;packet[2]=0.0f;spawn_offset(PatchouliObjectAutumnBlade,60,110.0,packet,3);
             consume_spirit(200,60);charge_card_gauge(50);attack_state.collision_result=th105::CollisionHitConfirm;
         }
         if(!frame_timer && frame_index==9)acceleration_y=0.5f;
@@ -2126,7 +2126,7 @@ case PatchouliAkibaSummerPattern:
         dispatch_character_wave_handle(11);angle_0=-90.0f;
         float dx=static_cast<float>((attack_state.opponent->position_x-position_x)*static_cast<double>(facing));
         angle_0=static_cast<float>(-atan2_degrees(attack_state.opponent->position_y-position_y,dx)-90.0);
-        aim_2=static_cast<float>(angle_0+180.0);
+        angle_2=static_cast<float>(angle_0+180.0);
         velocity_x=static_cast<float>(3.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(6))));
         velocity_y=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(10)))*static_cast<double>(0.1f)+5.5);
         acceleration_y=0.05f;
