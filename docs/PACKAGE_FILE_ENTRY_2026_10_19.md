@@ -194,6 +194,20 @@ force-inlined first comparison gives the correct head and publication registers
 (14 or 15 bytes), but then the retry takes EAX or EDX, and in the 14-byte form
 `path` moves from EBX to EDI.
 
+A register-pick trace of that walk (`head-exclusion/probe.gdb`, 2026-12-23)
+gives the whole order before the first filename: the map key address takes EAX,
+the iterator load for the range check takes ECX, the node reload takes ESI by
+preference, and the filename then takes EDX. The tuples between the range check
+and the filename are only the node address and a memory compare of the
+successor, so nothing there asks the local allocator for a register. A full-game
+link of the same walk allocates EDX and EAX as well, so the surrounding program
+does not move the rotation.
+
+To rerun the trace under the current shared Wine, start gdb on
+`/usr/lib/wine/wine` and set software breakpoints once `c2.dll` is mapped at
+`0x10B00000` (catch `mprotect`); hardware breakpoints set at `starti` no longer
+fire.
+
 `build/gpt-6.2-sol-package-opener/probe.py` regenerates scratch variants by
 name from the selected source and the configured link's metadata. Build
 that unit first if its inputs are missing. `caller-context-audit.py` checks
