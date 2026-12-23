@@ -94,7 +94,6 @@ void CSelectScenario::on_scene_enter(int previous_scene)
 
 int CSelectScenario::update_selection()
 {
-    int one = 1;
     guide.update();
 
     if (list_scroll_ticks != 0) {
@@ -107,7 +106,7 @@ int CSelectScenario::update_selection()
         dispatch_indexed_event(SystemSoundCursor);
         match_setup->difficulty = difficulty_cursor.selection;
         difficulty_indicators[0]->enabled = match_setup->difficulty == DifficultyEasy;
-        difficulty_indicators[1]->enabled = match_setup->difficulty == one;
+        difficulty_indicators[1]->enabled = match_setup->difficulty == 1;
         difficulty_indicators[2]->enabled = match_setup->difficulty == DifficultyHard;
         difficulty_indicators[3]->enabled = match_setup->difficulty == DifficultyLunatic;
     }
@@ -126,12 +125,12 @@ int CSelectScenario::update_selection()
             list_row_offset -= 1.0;
             list_scroll_start_offset = list_row_offset;
         }
-    } else if (scenario_input->hold.buttons[InputButtonA] == one) {
+    } else if (scenario_input->hold.buttons[InputButtonA] == 1) {
         dispatch_indexed_event(SystemSoundConfirm);
         prepare_scenario_match(0);
         fade_bgm(1000, 0);
         return SceneLoading;
-    } else if (scenario_input->hold.buttons[InputButtonB] == one) {
+    } else if (scenario_input->hold.buttons[InputButtonB] == 1) {
         dispatch_indexed_event(SystemSoundCancel);
         return SceneTitle;
     }

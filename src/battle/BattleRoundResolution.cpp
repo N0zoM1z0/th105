@@ -11,16 +11,14 @@ namespace th105 {
 
 void CBattleManagerStory::on_fighter_defeated(Character *fighter)
 {
-    const signed char one = 1;
-
     fighter->defeat_state = FighterDefeatStory;
     if (fighter->fighter_category == FighterCategoryStoryOpponent) {
-        if (fighter->hand_count > one) {
+        if (fighter->hand_count > 1) {
             emit_effect_at_collision_center(CommonEffectStoryCardDefeatBanner, fighter->facing);
             return;
         }
 
-        g_card_reward_rolls += one;
+        ++g_card_reward_rolls;
         emit_effect_at_collision_center(CommonEffectStoryDefeatBanner, fighter->facing);
         return;
     }

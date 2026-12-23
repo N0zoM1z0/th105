@@ -24,10 +24,8 @@ __forceinline void Reimu::emit_fighter_effect_byte_direction(int code, float x, 
 // 0x00478FA0: per-frame behaviour of Reimu's current action.
 void Reimu::update_action()
 {
-    register short reimu_center_height;
     default_center_x = 0;
-    reimu_center_height = 85;
-    default_center_y = reimu_center_height;
+    default_center_y = 85;
     if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 &&
         !guard_barrier_spawned) {
         guard_barrier_spawned = 1;
@@ -73,9 +71,8 @@ void Reimu::update_action()
     if (attack_state.hit_stop != 0 || attack_state.opponent->time_stop != 0)
         return;
 
-    register int frame_threshold;
-    register short frame_one;
-    register int landing_sequence;
+    int frame_threshold;
+    int landing_sequence;
     unsigned char reimu_directional_result;
     const int selected_action = current_action;
     switch (selected_action) {
@@ -598,7 +595,7 @@ void Reimu::update_action()
             velocity_y = static_cast<float>(-momentum_y_1) * 0.0025f;
             acceleration_y = 0.25f;
             default_center_x = 0;
-            default_center_y = reimu_center_height;
+            default_center_y = 85;
             center_x = default_center_x;
             center_y = default_center_y;
         }
@@ -2255,7 +2252,7 @@ void Reimu::update_action()
         }
         if (sequence_index != 0)
             goto reimu_shot_c_after_frame_gates;
-        register unsigned short frame_timer_value = frame_timer;
+        unsigned short frame_timer_value = frame_timer;
         switch (frame_timer_value) {
         case 0:
             break;
@@ -2265,7 +2262,7 @@ void Reimu::update_action()
         if (frame_index != 6)
             goto reimu_shot_c_frame3_done;
         if (button_held != static_cast<unsigned char>(frame_timer_value)) {
-            register int frame3_direction = static_cast<unsigned char>(facing);
+            int frame3_direction = static_cast<unsigned char>(facing);
             emit_effect(CommonEffectShockwave,
                         (static_cast<signed char>(frame3_direction) * 67) + position_x,
                         position_y + 57.0, frame3_direction, 1);
@@ -2368,7 +2365,7 @@ void Reimu::update_action()
         }
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == frame_threshold && button_held != 0) {
-                register int frame3_direction = static_cast<unsigned char>(facing);
+                int frame3_direction = static_cast<unsigned char>(facing);
                 emit_effect(CommonEffectShockwave,
                             (static_cast<signed char>(frame3_direction) * 62) + position_x,
                             position_y + 108.0, frame3_direction, 1);
@@ -2438,7 +2435,7 @@ void Reimu::update_action()
             goto reimu_shot_fall_exit;
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 3 && button_held != 0) {
-                register int frame3_direction = static_cast<unsigned char>(facing);
+                int frame3_direction = static_cast<unsigned char>(facing);
                 emit_effect(CommonEffectShockwave,
                             (static_cast<signed char>(frame3_direction) * 14) + position_x,
                             position_y + 197.0, frame3_direction, 1);
@@ -3074,8 +3071,7 @@ void Reimu::update_action()
         if (sequence_index == frame_threshold)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 4;
-        frame_one = 1;
-        if (sequence_index <= frame_one && input_b == 0)
+        if (sequence_index <= 1 && input_b == 0)
             button_held = 0;
         if (sequence_index < frame_threshold) {
             if (sequence_index == 4) {
@@ -3089,7 +3085,7 @@ void Reimu::update_action()
                 return;
             }
         }
-        if (sequence_index == 2 && frame_timer == 0 && frame_index == frame_one) {
+        if (sequence_index == 2 && frame_timer == 0 && frame_index == 1) {
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -3200,8 +3196,7 @@ void Reimu::update_action()
         if (sequence_index == frame_threshold)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 4;
-        frame_one = 1;
-        if (sequence_index <= frame_one && input_c == 0)
+        if (sequence_index <= 1 && input_c == 0)
             button_held = 0;
         if (sequence_index < frame_threshold) {
             if (sequence_index == 4) {
@@ -3215,7 +3210,7 @@ void Reimu::update_action()
                 return;
             }
         }
-        if (sequence_index == 2 && frame_timer == 0 && frame_index == frame_one) {
+        if (sequence_index == 2 && frame_timer == 0 && frame_index == 1) {
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -3540,8 +3535,7 @@ void Reimu::update_action()
         if (sequence_index == frame_threshold)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 8;
-        frame_one = 1;
-        if (sequence_index <= frame_one && input_b == 0)
+        if (sequence_index <= 1 && input_b == 0)
             button_held = 0;
         if (sequence_index < frame_threshold) {
             if (sequence_index == 4) {
@@ -3555,7 +3549,7 @@ void Reimu::update_action()
                 return;
             }
         }
-        if (sequence_index == 2 && frame_timer == 0 && frame_index == frame_one) {
+        if (sequence_index == 2 && frame_timer == 0 && frame_index == 1) {
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -3666,8 +3660,7 @@ void Reimu::update_action()
         if (sequence_index == frame_threshold)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 8;
-        frame_one = 1;
-        if (sequence_index <= frame_one && input_c == 0)
+        if (sequence_index <= 1 && input_c == 0)
             button_held = 0;
         if (sequence_index < frame_threshold) {
             if (sequence_index == 4) {
@@ -3681,7 +3674,7 @@ void Reimu::update_action()
                 return;
             }
         }
-        if (sequence_index == 2 && frame_timer == 0 && frame_index == frame_one) {
+        if (sequence_index == 2 && frame_timer == 0 && frame_index == 1) {
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);

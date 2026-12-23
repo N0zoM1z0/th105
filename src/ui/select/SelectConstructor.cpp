@@ -68,15 +68,13 @@ CSelect::CSelect()
         for (int i = 0; i < 7; ++i) {
             stage_ids.push_back(select_stage_ids[i]);
             default_bgm_ids.push_back(select_default_bgm_ids[i]);
-            int extra = -1;
-            alternate_bgm_ids.push_back(extra);
+            alternate_bgm_ids.push_back(-1);
         }
     } else {
         for (int i = 0; i < 5; ++i) {
             stage_ids.push_back(select_stage_ids[i]);
             default_bgm_ids.push_back(select_default_bgm_ids[i]);
-            int extra = -1;
-            alternate_bgm_ids.push_back(extra);
+            alternate_bgm_ids.push_back(-1);
         }
     }
     stage_choice_count = stage_ids.size();

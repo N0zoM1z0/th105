@@ -13,10 +13,9 @@ namespace th105 {
 unsigned __cdecl prepare_match_by_mode(int)
 {
     const GameMode mode = g_game_mode;
-    const unsigned char one = 1;
 
     g_match_setup.sides[0].player_index = 0;
-    g_match_setup.sides[1].player_index = one;
+    g_match_setup.sides[1].player_index = 1;
     g_match_setup.sides[0].fighter_category = FighterCategoryStandard;
     g_match_setup.sides[1].fighter_category =
         mode == GAME_MODE_PRACTICE ? FighterCategoryPracticeDummy : FighterCategoryStandard;
@@ -24,7 +23,7 @@ unsigned __cdecl prepare_match_by_mode(int)
     const int deck_index = g_match_setup.sides[0].character_key;
     if (deck_index == g_match_setup.sides[1].character_key &&
         g_match_setup.sides[0].palette == g_match_setup.sides[1].palette) {
-        g_match_setup.sides[1].palette = one - g_match_setup.sides[0].palette;
+        g_match_setup.sides[1].palette = 1 - g_match_setup.sides[0].palette;
     }
 
     switch (mode) {

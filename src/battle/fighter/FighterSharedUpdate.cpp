@@ -88,7 +88,6 @@ void CharacterEx::update_shared_state()
         hit_exchange_hold_frames <= 0)
         limit_effect_shown = 0;
 
-    float zero = 0.0f;
     if (seal_aura_active) {
         if (seal_aura_duration > 0)
             --seal_aura_duration;
@@ -111,7 +110,6 @@ void CharacterEx::update_shared_state()
                 ((static_cast<unsigned int>(selector_random_roll(100))) + position_x) - 50.0,
                 vertical_offset + position_y, facing, 1 - 2 * (vertical_offset >= 0.0f), parameters,
                 3);
-            zero = 0.0f;
         } else {
             --seal_aura_period;
         }
@@ -139,8 +137,8 @@ void CharacterEx::update_shared_state()
     drizzle_damage_multiplier = 1.0f;
     guard_disabled_time = 0;
     hit_reaction_gain_scale = 1.0f;
-    damage_heal_fraction = zero;
-    card_gauge_drain_fraction = zero;
+    damage_heal_fraction = 0.0f;
+    card_gauge_drain_fraction = 0.0f;
 
     if (weather_seal_time != 0)
         return;
@@ -214,7 +212,7 @@ void CharacterEx::update_shared_state()
         return;
 
     case WEATHER_TYPHOON:
-        hit_reaction_gain_scale = zero;
+        hit_reaction_gain_scale = 0.0f;
         guard_disabled_time = 1;
         return;
 

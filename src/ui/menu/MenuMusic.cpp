@@ -58,10 +58,9 @@ bool CMenuMusic::update_primary()
     MenuCursorState *cursor = cursors;
     unsigned char row_change = cursor[1].update();
     row_change += row_change;
-    const int zero = 0;
     if (cursor[0].update() | row_change) {
         if (cursors[1].selection == 15)
-            cursors[0].selection = zero;
+            cursors[0].selection = 0;
         dispatch_indexed_event(SystemSoundCursor);
     }
 

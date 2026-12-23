@@ -11,23 +11,20 @@ void CNetworkBase::bind_result_input(CInputManager *input_manager, PlayerSlotRec
     input = static_cast<CInputManagerEx *>(input_manager);
     local_link = &player->input_link;
 
-    unsigned char one = 1;
     links[0].manager = &endpoints[0].input;
     links[1].manager = &endpoints[1].input;
-    adaptive_delay = one;
-    delay = one;
+    adaptive_delay = 1;
+    delay = 1;
 
-    signed char minus_one = -1;
-    scene_packets[1].scene = minus_one;
-    scene_packets[0].scene = minus_one;
-    input_packet.scene = minus_one;
+    scene_packets[1].scene = -1;
+    scene_packets[0].scene = -1;
+    input_packet.scene = -1;
     match_serial = 0;
     reset_runtime();
 
-    int zero = 0;
     replay_frames_received = -1;
-    recovery_frames = zero;
-    replay_end = zero;
+    recovery_frames = 0;
+    replay_end = 0;
     create_name_texture();
 }
 
