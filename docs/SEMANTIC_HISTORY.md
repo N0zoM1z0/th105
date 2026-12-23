@@ -8749,6 +8749,9 @@ The debt report was already zero, so this pass worked from what a reader sees.
 - The tree is formatted with the checked-in `.clang-format`. It changes layout
   only: the token stream, comments and directives of every file are unchanged.
   Tables grouped by hand are fenced with `clang-format off`.
+- Locals that only held a literal (`zero`, `one`, `extra`) and the `register`
+  specifiers are gone. One-case `switch` statements remain where an `if`
+  changes the code.
 
 What the SDK switch needed:
 

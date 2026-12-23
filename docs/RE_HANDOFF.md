@@ -17,9 +17,11 @@ remote, and push only when asked.
 - **Native game:** builds from the same sources and plays under Wine.
 - **Readability:** held to TH08's standard. `report-semantic-debt.py` is zero in
   every category apart from its listed justifications (19 link bindings and
-  three narrow views). The [completion audit](SEMANTIC_HISTORY.md#readability-completion-audit--2026-12-23)
-  and the [alias meaning pass](SEMANTIC_HISTORY.md#alias-meaning-verification)
-  describe what was checked, and
+  three narrow views). The [source cleanup](SEMANTIC_HISTORY.md#source-cleanup-to-the-th08-standard--2026-12-23)
+  covers comments, headers, names, SDK imports and formatting; the
+  [completion audit](SEMANTIC_HISTORY.md#readability-completion-audit--2026-12-23)
+  and [alias meaning pass](SEMANTIC_HISTORY.md#alias-meaning-verification)
+  cover names, and
   [neutral items](SEMANTIC_HISTORY.md#neutral-items-and-why-they-stay) what
   stays `work_*`, `unread_*` or numeric on purpose.
 
