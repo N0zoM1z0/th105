@@ -55,11 +55,11 @@ void PlayerInfoPanel::update_runtime()
         round_mark_3->enabled = false;
 
 #define UPDATE_SPIRIT_ORB_ROW(I)                                           \
-    spirit_fill[I]->enabled = fighter->spirit < ((I) + 1) * SpiritPerOrb;  \
+    spirit_fill[I]->enabled = fighter->spirit < (I + 1) * SpiritPerOrb;  \
     spirit_full[I]->enabled = !spirit_fill[I]->enabled;                    \
     spirit_slot[I]->enabled = fighter->max_spirit > (I) * SpiritPerOrb;    \
     spirit_broken[I]->enabled = !spirit_slot[I]->enabled;                  \
-    spirit_repair_gauges[I]->enabled = fighter->max_spirit == (I) * SpiritPerOrb
+    spirit_repair_gauges[I]->enabled = fighter->max_spirit == I * SpiritPerOrb
 
     UPDATE_SPIRIT_ORB_ROW(0);
     UPDATE_SPIRIT_ORB_ROW(1);
@@ -89,7 +89,7 @@ void PlayerInfoPanel::update_runtime()
     }
 
 #define UPDATE_CARD_CHARGE_SLOT(I)                                        \
-    card_charge_gauges[I]->enabled = fighter->hand_count == (I) && total_cards_left > (I)
+    card_charge_gauges[I]->enabled = fighter->hand_count == I && total_cards_left > (I)
     card_charge_gauges[0]->enabled = held_cards == 0 && total_cards_left > 0;
     UPDATE_CARD_CHARGE_SLOT(1);
     UPDATE_CARD_CHARGE_SLOT(2);
@@ -112,8 +112,8 @@ void PlayerInfoPanel::update_runtime()
 #define UPDATE_CARD_COST_MARKERS(I)                                                    \
     hidden_hand_slots[I]->enabled = false;                                             \
     card_cost_markers[I]->enabled = cost_cutoff > (I) && total_cards_left > (I);       \
-    card_remainder_markers[I]->enabled = cost_cutoff <= (I) && total_cards_left > (I); \
-    if (cost_cutoff <= (I))                                                            \
+    card_remainder_markers[I]->enabled = cost_cutoff <= I && total_cards_left > (I); \
+    if (cost_cutoff <= I)                                                            \
         release_effect(card_ready_glows[I])
     UPDATE_CARD_COST_MARKERS(0);
     UPDATE_CARD_COST_MARKERS(1);

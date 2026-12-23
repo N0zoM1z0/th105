@@ -175,7 +175,7 @@ void UdongeObject::finalize_action()
         if (sequence_index == 1) {
             attack_state.remaining_hits = 1;
             set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
-            velocity_y = velocity_y * 0.25;
+            velocity_y *= 0.25;
         }
         if (sequence_index == 3)
             attack_state.remaining_hits = 1;
@@ -523,7 +523,7 @@ void UdongeObject::finalize_action()
             rotation_y = random_float(60) - 30.0;
             rotation_x = random_float(60) - 30.0;
             if (static_cast<unsigned>(selector_random_roll(100)) >= 50)
-                rotation_y = rotation_y + 180.0;
+                rotation_y += 180.0;
             return;
 
         case 3:
@@ -564,7 +564,7 @@ void UdongeObject::finalize_action()
             rotation_y = random_float(60) - 30.0;
             rotation_x = random_float(60) - 30.0;
             if (static_cast<unsigned>(selector_random_roll(100)) >= 50)
-                rotation_y = rotation_y + 180.0;
+                rotation_y += 180.0;
             return;
 
         case 10:

@@ -76,11 +76,11 @@ void BattleCamera::compute_target()
 void BattleCamera::follow_target()
 {
     if (scale > target_scale) {
-        scale = scale - ((scale - target_scale) / 5.0 + 0.002f);
+        scale -= (scale - target_scale) / 5.0 + 0.002f;
         if (target_scale > scale)
             scale = target_scale;
     } else if (scale < target_scale) {
-        scale = scale - ((scale - target_scale) / 80.0 - 0.002f);
+        scale -= (scale - target_scale) / 80.0 - 0.002f;
         if (target_scale < scale)
             scale = target_scale;
     }
@@ -90,11 +90,11 @@ void BattleCamera::follow_target()
         scale = 0.5f;
 
     if (center_x < target_center_x) {
-        center_x = center_x - ((center_x - target_center_x) / 30.0 - 5.0);
+        center_x -= (center_x - target_center_x) / 30.0 - 5.0;
         if (target_center_x < center_x)
             center_x = target_center_x;
     } else {
-        center_x = center_x - ((center_x - target_center_x) / 30.0 + 5.0);
+        center_x -= (center_x - target_center_x) / 30.0 + 5.0;
         if (target_center_x > center_x)
             center_x = target_center_x;
     }
@@ -108,27 +108,27 @@ void BattleCamera::follow_target()
     float scaled_height = (scale - 0.5f) * 2.0;
     if (center_y_forced) {
         if (center_y < target_center_y) {
-            center_y = center_y - ((center_y - target_center_y) / 10.0 - 1.0);
+            center_y -= (center_y - target_center_y) / 10.0 - 1.0;
             if (target_center_y < center_y)
                 center_y = target_center_y;
         } else {
-            center_y = center_y - ((center_y - target_center_y) / 10.0 + 1.0);
+            center_y -= (center_y - target_center_y) / 10.0 + 1.0;
             if (target_center_y > center_y)
                 center_y = target_center_y;
         }
     } else if (center_y < target_center_y) {
-        center_y = center_y - ((center_y - target_center_y) / 20.0 - 1.0);
+        center_y -= (center_y - target_center_y) / 20.0 - 1.0;
         if (target_center_y < center_y)
             center_y = target_center_y;
     } else {
         float upper_fighter = *tracked_first_y < *tracked_second_y
             ? *tracked_first_y : *tracked_second_y;
         if (upper_fighter > 270.0f) {
-            center_y = center_y - ((center_y - target_center_y) / 10.0 + 1.0);
+            center_y -= (center_y - target_center_y) / 10.0 + 1.0;
             if (target_center_y > center_y)
                 center_y = target_center_y;
         } else {
-            center_y = center_y - ((center_y - target_center_y) / 30.0 + 1.0);
+            center_y -= (center_y - target_center_y) / 30.0 + 1.0;
             if (target_center_y > center_y)
                 center_y = target_center_y;
         }
@@ -143,13 +143,13 @@ void BattleCamera::follow_target()
     if (shake_amplitude >= 1.0f) {
         shake_x = lookup_orientation_cosine_quantized_abs(shake_phase_x) * shake_amplitude;
         shake_y = lookup_orientation_sine_quantized_abs(shake_phase_y) * shake_amplitude;
-        shake_phase_x = shake_phase_x + 83.0;
+        shake_phase_x += 83.0;
         if (shake_phase_x >= 360.0f)
-            shake_phase_x = shake_phase_x - 360.0;
-        shake_phase_y = shake_phase_y + 107.0;
+            shake_phase_x -= 360.0;
+        shake_phase_y += 107.0;
         if (shake_phase_y >= 360.0f)
-            shake_phase_y = shake_phase_y - 360.0;
-        shake_amplitude = shake_amplitude * 0.949999988079071;
+            shake_phase_y -= 360.0;
+        shake_amplitude *= 0.949999988079071;
         if (shake_amplitude < 1.0f) {
             shake_amplitude = 0.0f;
             shake_x = 0.0f;

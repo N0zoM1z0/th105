@@ -36,25 +36,25 @@ void CBattleManagerBase::resolve_attacks_on_objects()
                          other_end = objects_with_hurt_boxes[other_slot].end();
                      other != other_end; ++other) {
                     if (!try_reflect_object(
-                            (*source),
-                            (*other)))
+                            *source,
+                            *other))
                         try_damage_object(
-                            (*source),
-                            (*other));
+                            *source,
+                            *other);
                 }
 
-                if ((prepared_attack_flags((*source)) &
+                if ((prepared_attack_flags(*source) &
                      PatCanHitOwnSide) != 0) {
                     for (ObjectList::iterator same = objects_with_hurt_boxes[source_slot].begin(),
                              same_end = objects_with_hurt_boxes[source_slot].end();
                          same != same_end; ++same) {
                         if (*source != *same) {
                             if (!try_reflect_object(
-                                    (*source),
-                                    (*same)))
+                                    *source,
+                                    *same))
                                 try_damage_object(
-                                    (*source),
-                                    (*same));
+                                    *source,
+                                    *same);
                         }
                     }
                 }

@@ -18,7 +18,7 @@ void AttackObject::forward_hit_quantity(
 {
     th105::g_scene_renderer->
         apply_forwarded_damage(
-            reinterpret_cast<::AttackObject *>(this),
+            static_cast<::AttackObject *>(this),
             attack_state.opponent,
             base_damage,
             combo_rate_per_thousand,

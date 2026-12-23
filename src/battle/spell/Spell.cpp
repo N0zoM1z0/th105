@@ -14,8 +14,6 @@ extern template th105::FighterSequenceSlot &
 
 namespace th105 {
 
-extern "C" void __cdecl _invalid_parameter_noinfo(void);
-
 bool Character::can_afford_hand_entry(signed char index)
 {
     if (hand_count <= index) {

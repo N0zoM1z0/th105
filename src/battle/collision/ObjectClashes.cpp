@@ -23,7 +23,7 @@ void CBattleManagerBase::resolve_object_clashes()
                         (*inner)->attack_state.prepared_remaining_hits!=0 &&
                         ((*inner)->attack_state.prepared_frame->state_flags&PatObjectReflector)==0 &&
                         *inner!=*outer) {
-                        resolve_object_clash((*outer),(*inner));
+                        resolve_object_clash(*outer,*inner);
                     }
                 }
             }
@@ -44,7 +44,7 @@ void CBattleManagerBase::resolve_object_clashes()
                 if (((*inner)->attack_state.prepared_frame->state_flags&PatObjectDamageTarget)==0 &&
                     (*inner)->attack_state.prepared_remaining_hits!=0 &&
                     ((*inner)->attack_state.prepared_frame->state_flags&PatObjectReflector)==0) {
-                    resolve_object_clash((*outer),(*inner));
+                    resolve_object_clash(*outer,*inner);
                 }
             }
         }

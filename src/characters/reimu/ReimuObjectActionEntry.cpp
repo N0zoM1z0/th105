@@ -100,7 +100,7 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             float payload[3] = {rotation_z, 0.0f, 1.0f};
-            reinterpret_cast< ::ReimuObject *>(this)->spawn_parented_related_object(
+            spawn_parented_related_object(
                 ReimuObjectYoukaiBuster, position_x, position_y,
                 facing,
                 1, payload, 3);
@@ -157,7 +157,7 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             float payload[3] = {0.0f, 0.0f, 2.0f};
-            reinterpret_cast< ::ReimuObject *>(this)->spawn_parented_related_object(
+            spawn_parented_related_object(
                 ReimuObjectJoochijin, position_x, position_y,
                 facing,
                 1, payload, 3);
@@ -182,7 +182,7 @@ zero_scales_angle_and_positive_sequence:
         if (sequence_index == 9) {
             velocity_x = spawn_params[SpawnParamVelocityX1];
             float payload[3] = {0.0f, 0.0f, 2.0f};
-            reinterpret_cast< ::ReimuObject *>(this)->spawn_parented_related_object(
+            spawn_parented_related_object(
                 ReimuObjectJoochijin, position_x, position_y,
                 facing,
                 1, payload, 3);
@@ -350,7 +350,7 @@ zero_scales_angle_and_positive_sequence:
             rotation_z = spawn_params[SpawnParamHeading];
             float payload[3] = {0.0f, 0.0f, 2.0f};
             attack_state.remaining_hits = 1;
-            reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
+            spawn_unparented_related_object(
                 ReimuStoryObjectYakuyokeKigan, position_x, position_y,
                 facing,
                 1, payload, 3);
@@ -394,7 +394,7 @@ zero_scales_angle_and_positive_sequence:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             float payload[3] = {0.0f, 0.0f, Reimu::EDGE_FLASH};
             attack_state.remaining_hits = 1;
-            reinterpret_cast< ::ReimuObject *>(this)->spawn_unparented_related_object(
+            spawn_unparented_related_object(
                 Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y,
                 facing,
                 1, payload, 3);

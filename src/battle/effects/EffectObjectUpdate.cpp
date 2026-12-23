@@ -387,7 +387,7 @@ void EffectObject::update_action()
     case CommonEffectParticleA:
         velocity_y -= 1.0;
         position_x = velocity_x + position_x;
-        position_y = position_y + velocity_y;
+        position_y += velocity_y;
         if (velocity_y < 0.0 && position_y < 0.0 && MT_BELOW(100) < 15)
             velocity_y = -velocity_y * 0.5;
         if (color_alpha <= 20)

@@ -69,7 +69,7 @@ void YoumuObject::finalize_action()
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             float payload[3] = {0.0f, 0.0f, 2.0f};
-            reinterpret_cast< ::YoumuObject *>(this)->spawn_unparented_related_object(
+            spawn_unparented_related_object(
                 YoumuObjectPhantomChildA, position_x, position_y,
                 facing,
                 1, payload, 3);
@@ -186,7 +186,7 @@ void YoumuObject::finalize_action()
                 spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             float payload[3] = {0.0f, 0.0f, 1.0f};
             attack_state.remaining_hits = 1;
-            reinterpret_cast< ::YoumuObject *>(this)->spawn_unparented_related_object(
+            spawn_unparented_related_object(
                 YoumuObjectPhantomChildD, position_x, position_y,
                 facing,
                 1, payload, 3);

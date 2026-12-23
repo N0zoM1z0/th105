@@ -159,7 +159,7 @@ void Yukari::finalize_action()
             attack_state.collision_result = 0;
         }
         if (carry_dash_momentum != 0) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0) {
                 velocity_x = 0;
                 carry_dash_momentum = 0;

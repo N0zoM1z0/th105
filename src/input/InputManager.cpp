@@ -5,6 +5,8 @@ namespace th105 {
 
 namespace {
 
+// The vector's members, read directly: size() and operator[] compile
+// differently here.
 struct RawGamepadStateVectorLayout {
     unsigned int allocator_state;
     RawGamepadState *begin;

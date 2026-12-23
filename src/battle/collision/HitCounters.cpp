@@ -10,7 +10,7 @@ void Character::add_card_gauge(short award)
         if (hand_count == hand_capacity - 2) {
             award = (award * 2) / 3;
         } else if (hand_count == hand_capacity - 1) {
-            award = award / 2;
+            award /= 2;
         }
 
         card_gauge = __min(card_gauge + award, CardChargePerDraw);

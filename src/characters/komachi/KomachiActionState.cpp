@@ -73,14 +73,14 @@ __forceinline void Komachi::idle_motion()
         zero_velocity_acceleration();
     } else {
         if (velocity_x > 0.0f) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f) {
                 zero_velocity_acceleration();
                 carry_dash_momentum = 0;
             }
         }
         if (velocity_x < 0.0f) {
-            velocity_x = velocity_x + 0.5;
+            velocity_x += 0.5;
             if (velocity_x > 0.0f) {
                 zero_velocity_acceleration();
                 carry_dash_momentum = 0;
@@ -210,7 +210,7 @@ __forceinline void Komachi::high_jump(float vx, float vy, float gravity, bool cl
 
 __forceinline void Komachi::decelerate(double amount, bool clear)
 {
-    velocity_x = velocity_x - amount;
+    velocity_x -= amount;
     if (velocity_x < 0.0f) {
         velocity_x = 0.0f;
         if (clear)
@@ -235,7 +235,7 @@ __forceinline void Komachi::attack_far_a()
             if (frame_index == 3)
                 velocity_x = 10.0f;
             if (!frame_timer && frame_index == 7)
-                velocity_x = velocity_x * 0.25;
+                velocity_x *= 0.25;
         }
     }
 }
@@ -533,7 +533,7 @@ __forceinline void Komachi::ground_mugen_no_michi(unsigned &control)
 
 __forceinline void Komachi::accelerate_trial_welcome()
 {
-    push_0 = push_0 + 0.2f;
+    push_0 += 0.2f;
     double limit = skill_levels[KomachiLevelTrialWelcome] * 1.5 + 4.0;
     if (limit < push_0)
         push_0 = limit;
@@ -589,7 +589,7 @@ __forceinline void Komachi::movement_trial_welcome(unsigned &control, unsigned &
         }
     }
     if (sequence_index == 2) {
-        push_0 = push_0 - 0.4f;
+        push_0 -= 0.4f;
         if (push_0 < 0.0f)
             push_0 = 0.0f;
         outgoing_push_x = push_0;
@@ -942,7 +942,7 @@ void Komachi::update_action()
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
         if (velocity_x > 10.0f) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 10.0f)
                 velocity_x = 10.0f;
         }
@@ -972,7 +972,7 @@ void Komachi::update_action()
         if (!sequence_index || sequence_index == 3)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 3) {
-            velocity_x = velocity_x + 2.0;
+            velocity_x += 2.0;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1043,7 +1043,7 @@ void Komachi::update_action()
         return;
     case FighterGroundDashForwardBrake:
         resolve_stage_surface_landing_transition();
-        velocity_x = velocity_x - 0.5;
+        velocity_x -= 0.5;
         if (velocity_x < 0.0f) {
             velocity_x = 0.0f;
             carry_dash_momentum = 0;
@@ -1225,13 +1225,13 @@ void Komachi::update_action()
                 turn_2 += 360;
             if (turn_2 > 0) {
                 if (weather == WEATHER_SUNNY)
-                    angle_1 = angle_1 + 1.5;
+                    angle_1 += 1.5;
                 else
                     angle_1 = angle_1 + 0.5;
             }
             if (turn_2 < 0) {
                 if (weather == WEATHER_SUNNY)
-                    angle_1 = angle_1 - 1.5;
+                    angle_1 -= 1.5;
                 else
                     angle_1 = angle_1 - 0.5;
             }
@@ -1239,7 +1239,7 @@ void Komachi::update_action()
             velocity_y = lookup_orientation_sine_quantized_abs(angle_1) * speed_0;
             if (position_y > 680.0f && velocity_y > 0.0f)
                 velocity_y = 0.0f;
-            speed_0 = speed_0 + 0.3f;
+            speed_0 += 0.3f;
             if (speed_0 > 12.0f)
                 speed_0 = 12.0f;
             if (weather == WEATHER_SUNNY)
@@ -1322,12 +1322,12 @@ void Komachi::update_action()
     case FighterFlightLanding:
         resolve_stage_surface_landing_transition();
         if (velocity_x > 0.0f) {
-            velocity_x = velocity_x - 0.75;
+            velocity_x -= 0.75;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
         if (velocity_x < 0.0f) {
-            velocity_x = velocity_x + 0.75;
+            velocity_x += 0.75;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1365,7 +1365,7 @@ void Komachi::update_action()
         if (!sequence_index || sequence_index == 3)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 3) {
-            velocity_x = velocity_x + 2.0;
+            velocity_x += 2.0;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1628,7 +1628,7 @@ void Komachi::update_action()
         if (try_directional_high_jump(0))
             return;
         if (frame_index >= 7)
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
         if (advance_frame_and_dispatch())
@@ -1642,7 +1642,7 @@ void Komachi::update_action()
                     carry_dash_momentum = 0;
                 }
                 if (!frame_timer && frame_index == 7)
-                    velocity_x = velocity_x * 0.25;
+                    velocity_x *= 0.25;
             }
         }
         return;
@@ -2875,7 +2875,7 @@ void Komachi::update_action()
             resolve_stage_surface_landing_transition();
         publish_texture_state(4, 2);
         if (sequence_index == 1) {
-            velocity_x = velocity_x + 0.1f;
+            velocity_x += 0.1f;
             if (velocity_x > 4.0f)
                 velocity_x = 3.0f;
             if (!(sequence_time % 2))
@@ -3418,7 +3418,7 @@ void Komachi::update_action()
         return;
     case FighterStoryEntranceLeap:
         if (!sequence_index) {
-            velocity_y = velocity_y - 0.3f;
+            velocity_y -= 0.3f;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 select_sequence(1);
                 dispatch_indexed_event_member(SystemSoundLand);
@@ -3442,7 +3442,7 @@ void Komachi::update_action()
             }
         }
         if (sequence_index == 3) {
-            velocity_x = velocity_x - 0.75;
+            velocity_x -= 0.75;
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
                 position_x = 480.0f;
@@ -3465,7 +3465,7 @@ void Komachi::update_action()
             }
         }
         if (sequence_index == 3) {
-            velocity_x = velocity_x - 0.75;
+            velocity_x -= 0.75;
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
                 position_x = 800.0f;

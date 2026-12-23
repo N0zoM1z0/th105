@@ -5,8 +5,8 @@
 
 using namespace th105;
 
-#define DX(value) (((value) + g_battle_camera.offset_x) * g_battle_camera.scale)
-#define DY(value) (((value) + g_battle_camera.offset_y) * g_battle_camera.scale)
+#define DX(value) ((value + g_battle_camera.offset_x) * g_battle_camera.scale)
+#define DY(value) ((value + g_battle_camera.offset_y) * g_battle_camera.scale)
 #define LINE(x1,y1,x2,y2,color) g_renderer.draw_line(DX(x1), DY(y1), DX(x2), DY(y2), color)
 
 // 0x0045E950: outline the object's boxes (debug builds of the data).

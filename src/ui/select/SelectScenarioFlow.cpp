@@ -18,8 +18,6 @@
 #include "ui/menu/ScenarioMatchPreparation.hpp"
 #include "ui/scene/Title.hpp"
 
-extern "C" void __cdecl _invalid_parameter_noinfo();
-
 namespace th105 {
 
 namespace {
@@ -126,11 +124,11 @@ int CSelectScenario::update_selection()
         apply_scenario(match_setup->sides[0].character_key);
         if (scenario_input->hold.vertical > 0) {
             list_scroll_ticks = 10;
-            list_row_offset = list_row_offset + 1.0;
+            list_row_offset += 1.0;
             list_scroll_start_offset = list_row_offset;
         } else {
             list_scroll_ticks = 10;
-            list_row_offset = list_row_offset - 1.0;
+            list_row_offset -= 1.0;
             list_scroll_start_offset = list_row_offset;
         }
     } else if (scenario_input->hold.buttons[InputButtonA] == one) {

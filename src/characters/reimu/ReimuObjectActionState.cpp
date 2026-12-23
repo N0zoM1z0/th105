@@ -70,10 +70,10 @@ void ReimuObject::update_action()
             position_y += velocity_y;
         }
         if (sequence_index == 1) {
-            scale_x = scale_x + 0.1f;
-            scale_y = scale_y * 0.65f;
+            scale_x += 0.1f;
+            scale_y *= 0.65f;
             if (color_alpha >= 5) {
-                color_alpha = color_alpha - 5;
+                color_alpha -= 5;
             } else {
                 color_alpha = 0;
                 --active;
@@ -81,10 +81,10 @@ void ReimuObject::update_action()
             }
         }
         if (sequence_index == 2) {
-            scale_x = scale_x + 0.4f;
-            scale_y = scale_y + 0.4f;
+            scale_x += 0.4f;
+            scale_y += 0.4f;
             if (color_alpha >= 25) {
-                color_alpha = color_alpha - 25;
+                color_alpha -= 25;
             } else {
                 color_alpha = 0;
                 --active;
@@ -119,13 +119,13 @@ void ReimuObject::update_action()
             --active;
             return;
         }
-        rotation_z = rotation_z + 18.0;
+        rotation_z += 18.0;
         switch (sequence_index) {
         case 0:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (scale_x < 1.0) {
-                scale_x = scale_x + 0.1f;
-                scale_y = scale_y + 0.1f;
+                scale_x += 0.1f;
+                scale_y += 0.1f;
             } else {
                 scale_x = 1.0f;
                 scale_y = scale_x;
@@ -133,7 +133,7 @@ void ReimuObject::update_action()
             }
             break;
         case 1:
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] + 0.35f;
+            spawn_params[SpawnParamSpeed] += 0.35f;
             if (spawn_params[SpawnParamSelector3] == 0.0f)
                 flag_4 = 1;
             if (flag_4 == 0) {
@@ -173,9 +173,9 @@ void ReimuObject::update_action()
             velocity_x = 0.0f;
             velocity_y = velocity_x;
             if (color_alpha >= 10) {
-                color_alpha = color_alpha - 10;
-                scale_x = scale_x + 0.15f;
-                scale_y = scale_y + 0.15f;
+                color_alpha -= 10;
+                scale_x += 0.15f;
+                scale_y += 0.15f;
             } else {
                 color_alpha = 0;
                 --active;
@@ -185,9 +185,9 @@ void ReimuObject::update_action()
             velocity_x = 0.0f;
             velocity_y = velocity_x;
             if (color_alpha >= 15) {
-                color_alpha = color_alpha - 15;
-                scale_x = scale_x + 0.1f;
-                scale_y = scale_y + 0.1f;
+                color_alpha -= 15;
+                scale_x += 0.1f;
+                scale_y += 0.1f;
             } else {
                 color_alpha = 0;
                 --active;
@@ -267,12 +267,12 @@ void ReimuObject::update_action()
             }
         }
         if (sequence_index == 2) {
-            velocity_y = velocity_y - 0.25;
+            velocity_y -= 0.25;
             if (position_y + velocity_y < 0.0)
                 velocity_y = -velocity_y;
-            rotation_z = rotation_z + 40.0;
+            rotation_z += 40.0;
             if (color_alpha >= 5) {
-                color_alpha = color_alpha - 5;
+                color_alpha -= 5;
             } else {
                 color_alpha = 0;
                 --active;
@@ -302,13 +302,13 @@ void ReimuObject::update_action()
             return;
         }
         if (sequence_index == 0 || sequence_index == 1) {
-            rotation_z = rotation_z + 10.0;
+            rotation_z += 10.0;
             if (count_projectile_graze(20))
                 attack_state.remaining_hits = 0;
             if (sequence_time < 10 || attack_state.remaining_hits > 0) {
                 velocity_x = 20.0f;
             } else {
-                velocity_x = velocity_x - 1.5;
+                velocity_x -= 1.5;
                 if (velocity_x < 1.5f) {
                     velocity_x = 1.5f;
                     if (color_alpha <= 15)
@@ -316,7 +316,7 @@ void ReimuObject::update_action()
             --active;
             return;
         }
-                    color_alpha = color_alpha - 15;
+                    color_alpha -= 15;
                     attack_state.remaining_hits = 0;
                 }
             }
@@ -339,7 +339,7 @@ advance_and_retire_on_completion:
             return;
         }
             velocity_y = 5.0f;
-            rotation_z = rotation_z + 5.0;
+            rotation_z += 5.0;
             count_projectile_graze(0);
             if (sequence_time == 5 && position_y < 960.0) {
                 float copied[3] = {0.0f, 0.0f, 0.0f};
@@ -353,7 +353,7 @@ advance_and_retire_on_completion:
             }
             if (sequence_time > 10) {
                 if (color_alpha > 15) {
-                    color_alpha = color_alpha - 15;
+                    color_alpha -= 15;
                     attack_state.remaining_hits = 0;
                 } else {
                     --active;
@@ -363,10 +363,10 @@ advance_and_retire_on_completion:
         }
         if (sequence_index == 1) {
             velocity_y = 3.0f;
-            rotation_z = rotation_z + 5.0;
+            rotation_z += 5.0;
             if (sequence_time > 10) {
                 if (color_alpha > 15) {
-                    color_alpha = color_alpha - 15;
+                    color_alpha -= 15;
                     attack_state.remaining_hits = 0;
                 } else {
                     --active;
@@ -389,12 +389,12 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-        rotation_z = rotation_z + 18.0;
+        rotation_z += 18.0;
         if (sequence_index == 0) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (scale_x < 1.0) {
-                scale_x = scale_x + 0.1f;
-                scale_y = scale_y + 0.1f;
+                scale_x += 0.1f;
+                scale_y += 0.1f;
             } else {
                 scale_x = 1.0f;
                 scale_y = scale_x;
@@ -402,7 +402,7 @@ advance_and_retire_on_completion:
             }
         }
         if (sequence_index == 1) {
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 1.5;
+            spawn_params[SpawnParamSpeed] -= 1.5;
             if (spawn_params[SpawnParamSpeed] <= 0.0) {
                 spawn_params[SpawnParamSpeed] = 0.0f;
                 ++count_0;
@@ -429,7 +429,7 @@ advance_and_retire_on_completion:
             }
         }
         if (sequence_index == 2) {
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] + 0.75;
+            spawn_params[SpawnParamSpeed] += 0.75;
             turn_heading_toward_related(0.0f, 2.0f, 100.0f);
             if (sequence_time % 5 == 0) {
                 float copied[3] = {rotation_z, 0.0f, 4.0f};
@@ -460,9 +460,9 @@ advance_and_retire_on_completion:
             velocity_x = 0.0f;
             velocity_y = velocity_x;
             if (color_alpha >= 10) {
-                color_alpha = color_alpha - 10;
-                scale_x = scale_x + 0.15f;
-                scale_y = scale_y + 0.15f;
+                color_alpha -= 10;
+                scale_x += 0.15f;
+                scale_y += 0.15f;
             } else {
                 color_alpha = 0;
                 --active;
@@ -472,9 +472,9 @@ advance_and_retire_on_completion:
             velocity_x = 0.0f;
             velocity_y = velocity_x;
             if (color_alpha >= 15) {
-                color_alpha = color_alpha - 15;
-                scale_x = scale_x + 0.1f;
-                scale_y = scale_y + 0.1f;
+                color_alpha -= 15;
+                scale_x += 0.1f;
+                scale_y += 0.1f;
             } else {
                 color_alpha = 0;
                 --active;
@@ -556,14 +556,14 @@ advance_and_retire_on_completion:
             }
         }
         if (sequence_index == 2) {
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 1.5;
+            spawn_params[SpawnParamSpeed] -= 1.5;
             if (spawn_params[SpawnParamSpeed] < 2.0f)
                 spawn_params[SpawnParamSpeed] = 2.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             position_x += facing * velocity_x;
             position_y += velocity_y;
-            scale_x = scale_x + 0.01f;
-            scale_y = scale_y * 0.85f;
+            scale_x += 0.01f;
+            scale_y *= 0.85f;
             if (scale_y < 0.02f)
                 {
             --active;
@@ -571,14 +571,14 @@ advance_and_retire_on_completion:
         }
         }
         if (sequence_index == 3) {
-            scale_x = scale_x + 0.02f;
+            scale_x += 0.02f;
             scale_y = scale_x;
             if (color_green >= 40) {
-                color_green = color_green - 40;
+                color_green -= 40;
             } else {
                 color_green = 0;
                 if (color_alpha >= 40) {
-                    color_alpha = color_alpha - 40;
+                    color_alpha -= 40;
                 } else {
                     --active;
                     return;
@@ -587,11 +587,11 @@ advance_and_retire_on_completion:
         }
         if (sequence_index == 4) {
             if (color_green >= 40) {
-                color_green = color_green - 40;
+                color_green -= 40;
             } else {
                 color_green = 0;
                 if (color_alpha >= 40) {
-                    color_alpha = color_alpha - 40;
+                    color_alpha -= 40;
                 } else {
                     --active;
                     return;
@@ -602,10 +602,10 @@ advance_and_retire_on_completion:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             position_x += facing * velocity_x;
             position_y += velocity_y;
-            scale_x = scale_x + 0.02f;
-            scale_y = scale_y * 0.95f;
+            scale_x += 0.02f;
+            scale_y *= 0.95f;
             if (color_alpha > 10) {
-                color_alpha = color_alpha - 10;
+                color_alpha -= 10;
             } else {
                 --active;
                 return;
@@ -631,13 +631,13 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-        rotation_z = rotation_z + 18.0;
+        rotation_z += 18.0;
         switch (sequence_index) {
         case 0:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (scale_x < 1.0) {
-                scale_x = scale_x + 0.1f;
-                scale_y = scale_y + 0.1f;
+                scale_x += 0.1f;
+                scale_y += 0.1f;
             } else {
                 scale_x = 1.0f;
                 scale_y = scale_x;
@@ -647,10 +647,10 @@ advance_and_retire_on_completion:
             position_y += velocity_y;
             break;
         case 1:
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 1.5;
+            spawn_params[SpawnParamSpeed] -= 1.5;
             if (spawn_params[SpawnParamSpeed] <= 0.0) {
                 spawn_params[SpawnParamSpeed] = 0.0f;
-                count_0 = count_0 + 1;
+                ++count_0;
                 if (sequence_time % 3 == 0) {
                     float copied[3] = {rotation_z, 0.0f, 3.0f};
                     spawn_unparented_related_object(ReimuObjectSpreadAmulet, position_x, position_y,
@@ -689,7 +689,7 @@ advance_and_retire_on_completion:
             position_y += velocity_y;
             break;
         case 2:
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] + 0.5;
+            spawn_params[SpawnParamSpeed] += 0.5;
             if (sequence_time % 5 == 0) {
                 float copied[3] = {rotation_z, 0.0f, 4.0f};
                 spawn_unparented_related_object(ReimuObjectSpreadAmulet, position_x, position_y,
@@ -701,7 +701,7 @@ advance_and_retire_on_completion:
                 this->speed_0 + velocity_x;
             velocity_y = lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading3]) *
                 this->speed_0 + velocity_y;
-            this->speed_0 = this->speed_0 - 0.25;
+            this->speed_0 -= 0.25;
             if (this->speed_0 < 0.0f)
                 this->speed_0 = 0.0f;
             count_projectile_graze(3);
@@ -714,9 +714,9 @@ advance_and_retire_on_completion:
             break;
         case 3: case 4:
             if (color_alpha >= 15) {
-                color_alpha = color_alpha - 15;
-                scale_x = scale_x + 0.1f;
-                scale_y = scale_y + 0.1f;
+                color_alpha -= 15;
+                scale_x += 0.1f;
+                scale_y += 0.1f;
             } else {
                 color_alpha = 0;
                 --active;
@@ -758,7 +758,7 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-            color_alpha = color_alpha - 15;
+            color_alpha -= 15;
         }
         if (sequence_index == 2 && sequence_time == 15) {
             select_sequence(1);
@@ -772,14 +772,14 @@ advance_and_retire_on_completion:
         if ((sequence_index == 3 && (sequence_time > 120 || attack_state.remaining_hits == 0)) || sequence_index == 4) {
             attack_state.remaining_hits = 0;
             if (color_alpha >= 10) {
-                color_alpha = color_alpha - 10;
+                color_alpha -= 10;
             } else {
                 color_alpha = 0;
                 --active;
                 return;
             }
-            color_green = color_green - 10;
-            color_red = color_red - 10;
+            color_green -= 10;
+            color_red -= 10;
         }
         if (sequence_index == 3) {
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 5, 10))
@@ -832,7 +832,7 @@ advance_and_retire_on_completion:
             return;
         }
             if (count_0 == 0) {
-                velocity_x = velocity_x + 2.5;
+                velocity_x += 2.5;
                 if (sequence_time % 3 == 0) {
                     float copied[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(
@@ -842,7 +842,7 @@ advance_and_retire_on_completion:
                 if (velocity_x > -1.0f)
                     velocity_x = -1.0f;
                 if (color_alpha <= 235)
-                    color_alpha = color_alpha + 20;
+                    color_alpha += 20;
                 else
                     color_alpha = 255;
                 if (color_alpha == 255) {
@@ -851,7 +851,7 @@ advance_and_retire_on_completion:
                 }
             }
             if (count_0 == 1) {
-                velocity_x = velocity_x + 2.5;
+                velocity_x += 2.5;
                 if (velocity_x > -0.5f)
                     velocity_x = -0.5f;
                 count_projectile_graze(0);
@@ -878,7 +878,7 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-                color_alpha = color_alpha - 40;
+                color_alpha -= 40;
             }
             position_x += facing * velocity_x;
             break;
@@ -890,12 +890,12 @@ advance_and_retire_on_completion:
         }
             if (count_0 == 0) {
                 if (velocity_y < 0.0f) {
-                    velocity_y = velocity_y + 2.5;
+                    velocity_y += 2.5;
                     if (velocity_y > -0.5f)
                         velocity_y = -0.5f;
                 }
                 if (velocity_y > 0.0f) {
-                    velocity_y = velocity_y - 2.5;
+                    velocity_y -= 2.5;
                     if (velocity_y < 0.5f)
                         velocity_y = 0.5f;
                 }
@@ -906,7 +906,7 @@ advance_and_retire_on_completion:
                         copied, 3);
                 }
                 if (color_alpha <= 235)
-                    color_alpha = color_alpha + 20;
+                    color_alpha += 20;
                 else
                     color_alpha = 255;
                 if (color_alpha == 255) {
@@ -916,12 +916,12 @@ advance_and_retire_on_completion:
             }
             if (count_0 == 1) {
                 if (velocity_y < 0.0f) {
-                    velocity_y = velocity_y + 2.5;
+                    velocity_y += 2.5;
                     if (velocity_y > -1.0f)
                         velocity_y = -1.0f;
                 }
                 if (velocity_y > 0.0f) {
-                    velocity_y = velocity_y - 2.5;
+                    velocity_y -= 2.5;
                     if (velocity_y < 1.0f)
                         velocity_y = 1.0f;
                 }
@@ -949,15 +949,15 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-                color_alpha = color_alpha - 40;
+                color_alpha -= 40;
             }
             position_y += velocity_y;
             break;
         case 2: case 6:
-            scale_x = scale_x + 0.02f;
-            scale_y = scale_y + 0.02f;
+            scale_x += 0.02f;
+            scale_y += 0.02f;
             if (color_alpha >= 10) {
-                color_alpha = color_alpha - 10;
+                color_alpha -= 10;
             } else {
                 color_alpha = 0;
                 --active;
@@ -965,17 +965,17 @@ advance_and_retire_on_completion:
             }
             break;
         case 3: case 7:
-            scale_x = scale_x + 0.01f;
-            scale_y = scale_y + 0.01f;
+            scale_x += 0.01f;
+            scale_y += 0.01f;
             if (color_alpha >= 10) {
-                color_alpha = color_alpha - 10;
+                color_alpha -= 10;
             } else {
                 color_alpha = 0;
                 --active;
                 return;
             }
-            color_green = color_green - 10;
-            color_red = color_red - 10;
+            color_green -= 10;
+            color_red -= 10;
             break;
         }
         {
@@ -1047,14 +1047,14 @@ advance_and_retire_on_completion:
             break;
         }
         case 1:
-            scale_x = scale_x + 0.5;
-            scale_y = scale_y + 0.5;
+            scale_x += 0.5;
+            scale_y += 0.5;
             if (color_red < 20) {
                 if (color_alpha < 20) {
                     --active;
                     return;
                 }
-                color_alpha = color_alpha - 20;
+                color_alpha -= 20;
                 color_green = color_red = 0;
                 break;
             } else {
@@ -1091,7 +1091,7 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-            this->alpha_0 = this->alpha_0 - 5.0;
+            this->alpha_0 -= 5.0;
             position_x += facing * velocity_x;
             position_y += velocity_y;
             break;
@@ -1116,13 +1116,13 @@ advance_and_retire_on_completion:
                 scale_y = scale_x;
             } else {
                 attack_state.remaining_hits = 0;
-                scale_x = scale_x * 0.9f;
+                scale_x *= 0.9f;
                 scale_y += this->growth_0;
-                this->growth_0 = this->growth_0 - 0.1f;
+                this->growth_0 -= 0.1f;
                 if (this->growth_0 < 0.0f)
                     this->growth_0 = 0.0f;
                 if (color_alpha >= 10)
-                    color_alpha = color_alpha - 10;
+                    color_alpha -= 10;
                 else
                     color_alpha = 0;
             }
@@ -1138,7 +1138,7 @@ advance_and_retire_on_completion:
                         --active;
                         return;
                     }
-                    color_alpha = color_alpha - 20;
+                    color_alpha -= 20;
                     color_fade = true;
                 }
             } else {
@@ -1155,13 +1155,13 @@ advance_and_retire_on_completion:
             break;
         }
         case 8: {
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.9f;
+            spawn_params[SpawnParamSpeed] *= 0.9f;
             rotation_z = this->spin_1 + rotation_z;
-            this->spin_1 = this->spin_1 * 0.98f;
+            this->spin_1 *= 0.98f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             const signed char decrement = this->fade_0;
             if (color_red >= decrement) {
-                color_green = color_green - decrement;
+                color_green -= decrement;
                 color_red = color_red - static_cast<unsigned char>(this->fade_0);
             } else {
                 if (color_alpha < decrement)
@@ -1169,7 +1169,7 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-                color_alpha = color_alpha - decrement;
+                color_alpha -= decrement;
                 color_green = color_red = 0;
             }
             position_x += facing * velocity_x;
@@ -1178,7 +1178,7 @@ advance_and_retire_on_completion:
         }
         case 9: {
             if (velocity_x > 0.0f) {
-                velocity_x = velocity_x - 0.5;
+                velocity_x -= 0.5;
                 if (velocity_x < 0.0f)
                     velocity_x = 0.0f;
             } else {
@@ -1237,8 +1237,8 @@ advance_and_retire_on_completion:
             break;
         }
         if (color_fade) {
-            color_green = color_green - 20;
-            color_red = color_red - 20;
+            color_green -= 20;
+            color_red -= 20;
         }
         if (advance_frame_and_dispatch())
             --active;
@@ -1290,7 +1290,7 @@ advance_and_retire_on_completion:
                     copied, 3);
                 release_secondary_animation_renderer();
                 next_sequence_block();
-                velocity_x = velocity_x * 0.25;
+                velocity_x *= 0.25;
                 const float launch = static_cast<float>(static_cast<unsigned int>(selector_random_roll(60))) *
                     0.1f;
                 velocity_y = launch + 7.0;
@@ -1302,10 +1302,10 @@ advance_and_retire_on_completion:
             position_y += velocity_y;
         }
         if (sequence_index == 1) {
-            velocity_y = velocity_y - 0.25;
-            rotation_z = rotation_z + 35.0;
+            velocity_y -= 0.25;
+            rotation_z += 35.0;
             if (color_alpha >= 5) {
-                color_alpha = color_alpha - 5;
+                color_alpha -= 5;
             } else {
                 color_alpha = 0;
                 --active;
@@ -1313,10 +1313,10 @@ advance_and_retire_on_completion:
             }
         }
         if (sequence_index == 2) {
-            scale_x = scale_x + 0.02f;
-            scale_y = scale_y + 0.02f;
+            scale_x += 0.02f;
+            scale_y += 0.02f;
             if (color_alpha >= 10) {
-                color_alpha = color_alpha - 10;
+                color_alpha -= 10;
             } else {
                 color_alpha = 0;
                 --active;
@@ -1324,7 +1324,7 @@ advance_and_retire_on_completion:
             }
         }
         if (sequence_index == 3) {
-            rotation_z = rotation_z - 35.0;
+            rotation_z -= 35.0;
             position_x = owner_character->position_x;
             position_y = owner_character->position_y + 100.0;
             // 821 has separate exits: two retire through the tail shared with 812 and
@@ -1347,7 +1347,7 @@ advance_and_retire_on_completion:
         if (sequence_index == 4) {
             position_x = owner_character->position_x;
             position_y = owner_character->position_y + 100.0;
-            rotation_z = rotation_z + 10.0;
+            rotation_z += 10.0;
         }
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -120.0)
             {
@@ -1387,7 +1387,7 @@ advance_and_retire_on_completion:
                 return;
             }
             if (frame_index == 0) {
-                spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.85f;
+                spawn_params[SpawnParamSpeed] *= 0.85f;
                 if (spawn_params[SpawnParamSpeed] < 0.5f)
                     spawn_params[SpawnParamSpeed] = 0.5f;
                 if (sequence_time >= 15)
@@ -1432,7 +1432,7 @@ advance_and_retire_on_completion:
                 }
                 turn_heading_toward_related(0.0f, 0.1f, 100.0f);
                 rotation_z = spawn_params[SpawnParamHeading];
-                spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] + 1.5;
+                spawn_params[SpawnParamSpeed] += 1.5;
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 if (position_x > 1380.0 || position_x < -100.0 || position_y < -400.0 || position_y > 1080.0)
                     {
@@ -1454,36 +1454,36 @@ advance_and_retire_on_completion:
                 sequence_time * 10.0) * 0.1f + 1.0;
             scale_y = scale_x;
             if (color_alpha <= 205)
-                color_alpha = color_alpha + 50;
+                color_alpha += 50;
             else
                 color_alpha = 255;
             break;
         case 2:
-            scale_x = scale_x - 0.05f;
+            scale_x -= 0.05f;
             scale_y = scale_x;
             if (color_alpha >= 20) {
-                color_alpha = color_alpha - 20;
-                color_red = color_red - 20;
-                color_green = color_green - 20;
+                color_alpha -= 20;
+                color_red -= 20;
+                color_green -= 20;
             } else {
                 --active;
                 return;
             }
             break;
         case 3:
-            scale_x = scale_x + 0.2f;
+            scale_x += 0.2f;
             scale_y = scale_x;
             if (color_alpha >= 20) {
-                color_alpha = color_alpha - 20;
-                color_red = color_red - 20;
-                color_green = color_green - 20;
+                color_alpha -= 20;
+                color_red -= 20;
+                color_green -= 20;
             } else {
                 --active;
                 return;
             }
             break;
         case 4:
-            scale_x = scale_x + 0.1f;
+            scale_x += 0.1f;
             scale_y = scale_x;
             rotation_z += this->spin_0;
             if (frame_timer == 0) {
@@ -1504,12 +1504,12 @@ advance_and_retire_on_completion:
                     1, copied, 4);
             }
             if (this->spin_0 > 0.0f) {
-                this->spin_0 = this->spin_0 - 0.1f;
+                this->spin_0 -= 0.1f;
                 if (this->spin_0 < 0.1f)
                     this->spin_0 = 0.1f;
             }
             if (this->spin_0 < 0.0f) {
-                this->spin_0 = this->spin_0 + 0.1f;
+                this->spin_0 += 0.1f;
                 if (this->spin_0 > (-0.1f))
                     this->spin_0 = -0.1f;
             }
@@ -1517,23 +1517,23 @@ advance_and_retire_on_completion:
                 --active;
                 return;
             }
-            color_red = color_red - 15;
-            color_green = color_green - 15;
-            color_alpha = color_alpha - 15;
-            velocity_y = velocity_y + 0.1f;
+            color_red -= 15;
+            color_green -= 15;
+            color_alpha -= 15;
+            velocity_y += 0.1f;
             break;
         case 5: case 6:
-            scale_x = scale_x * 0.99f;
-            scale_y = scale_y + 0.005f;
+            scale_x *= 0.99f;
+            scale_y += 0.005f;
             if (color_alpha < 4)
                 {
             --active;
             return;
         }
-            color_red = color_red - 4;
-            color_green = color_green - 4;
-            color_alpha = color_alpha - 4;
-            velocity_y = velocity_y - 0.1f;
+            color_red -= 4;
+            color_green -= 4;
+            color_alpha -= 4;
+            velocity_y -= 0.1f;
             if (velocity_x < 1.0f)
                 velocity_y = 1.0f;
             break;
@@ -1578,8 +1578,8 @@ advance_and_retire_on_completion:
         if (sequence_index == 1) {
             rotation_z = spawn_params[SpawnParamHeading];
             set_velocity_polar(spawn_params[SpawnParamHeading], 35.0f);
-            scale_x = scale_x + 0.1f;
-            scale_y = scale_y * 0.85f;
+            scale_x += 0.1f;
+            scale_y *= 0.85f;
         }
         {
             if (advance_frame_and_dispatch())
@@ -1593,7 +1593,7 @@ advance_and_retire_on_completion:
     case ReimuObjectMelee:
         switch (sequence_index) {
         case 1:
-            scale_x = scale_x + 0.025f;
+            scale_x += 0.025f;
             scale_y = scale_x;
             if (owner_character->current_action !=
                 FighterAttack6A) // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): separate test gives 848 the target tail-merge host
@@ -1608,7 +1608,7 @@ advance_and_retire_on_completion:
         }
             break;
         case 3:
-            rotation_z = rotation_z + 6.0;
+            rotation_z += 6.0;
             if (flag_0 == 0) {
                 position_relative_to_owner_offsets(150, 65);
                 if (sequence_time % 3 == 0) {
@@ -1632,7 +1632,7 @@ advance_and_retire_on_completion:
                 }
             } else {
                 if (color_alpha >= 20) {
-                    color_alpha = color_alpha - 20;
+                    color_alpha -= 20;
                 } else {
                     --active;
                     return;
@@ -1640,11 +1640,11 @@ advance_and_retire_on_completion:
             }
             break;
         case 4:
-            rotation_z = rotation_z - 5.0;
-            scale_x = scale_x + 0.05f;
+            rotation_z -= 5.0;
+            scale_x += 0.05f;
             scale_y = scale_x;
             if (color_alpha >= 20) {
-                color_alpha = color_alpha - 20;
+                color_alpha -= 20;
             } else {
                 --active;
                 return;
@@ -1710,12 +1710,12 @@ advance_and_retire_on_completion:
         if (frame_index == 0) {
             turn_heading_toward_related(
                 0.0f, this->turn_0 + 1.0, 100.0f);
-            this->turn_0 = this->turn_0 + 0.05f;
+            this->turn_0 += 0.05f;
             if (this->turn_0 >= 2.5f)
                 this->turn_0 = 2.5f;
-            pace_1 = pace_1 + 15;
-            scale_x = scale_x + 0.1f;
-            scale_y = scale_y + 0.1f;
+            pace_1 += 15;
+            scale_x += 0.1f;
+            scale_y += 0.1f;
             if (scale_x > 1.0f) {
                 scale_x = 1.0f;
                 scale_y = 1.0f;
@@ -1725,7 +1725,7 @@ advance_and_retire_on_completion:
             set_velocity_polar(spawn_params[SpawnParamHeading], pace_1 * 0.01f);
         }
         if (frame_index == 1) {
-            pace_1 = pace_1 + 75;
+            pace_1 += 75;
             turn_heading_toward_related(0.0f, 2.0f, 100.0f);
             set_velocity_polar(spawn_params[SpawnParamHeading], pace_1 * 0.01f);
         }
@@ -1733,9 +1733,9 @@ advance_and_retire_on_completion:
             velocity_x = 0.0f;
             velocity_y = 0.0f;
             pace_1 = 0;
-            scale_x = scale_x - 0.2f;
-            scale_y = scale_y - 0.2f;
-            color_alpha = color_alpha - 10;
+            scale_x -= 0.2f;
+            scale_y -= 0.2f;
+            color_alpha -= 10;
             if (scale_x < 0.0f) {
                 --active;
                 return;
@@ -1744,7 +1744,7 @@ advance_and_retire_on_completion:
         set_velocity_polar(spawn_params[SpawnParamHeading], pace_1 * 0.01f);
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        rotation_z = rotation_z + 10.0;
+        rotation_z += 10.0;
         if (position_x > 1480.0 || position_x < -200.0 || position_y > 1580.0 || position_y < -640.0)
             {
             --active;
@@ -1762,7 +1762,7 @@ advance_and_retire_on_completion:
             position_y = owner_character->position_y;
         }
         if (attack_state.collision_result != 0) {
-            count_0 = count_0 + 1;
+            ++count_0;
             if (count_0 > 2) {
                 count_0 = 0;
                 attack_state.collision_result = 0;
@@ -1777,13 +1777,13 @@ advance_and_retire_on_completion:
             }
             if (sequence_time > 60) {
                 attack_state.remaining_hits = 0;
-                degrees_2 = degrees_2 + 4;
+                degrees_2 += 4;
                 if (degrees_2 > 90)
                     {
             --active;
             return;
         }
-                scale_x = scale_x * 0.75;
+                scale_x *= 0.75;
             }
         }
         if (sequence_index == 2) {
@@ -1792,7 +1792,7 @@ advance_and_retire_on_completion:
             scale_y = lookup_orientation_cosine_quantized_abs(
                 sequence_time * 3.0) * 0.05f + scale_y;
             if (color_alpha > 10) {
-                color_alpha = color_alpha - 10;
+                color_alpha -= 10;
             } else {
                 --active;
                 return;
@@ -1827,33 +1827,33 @@ advance_and_retire_on_completion:
                     copied, 3);
             }
         }
-        rotation_z = rotation_z - 2.0;
+        rotation_z -= 2.0;
         if (attack_state.collision_result == th105::CollisionGrazed) {
-            attack_state.remaining_hits = attack_state.remaining_hits + 1;
+            ++attack_state.remaining_hits;
             attack_state.collision_result = 0;
         }
         if (attack_state.collision_result != 0) {
-            count_0 = count_0 + 1;
+            ++count_0;
             if (count_0 > 5) {
                 count_0 = 0;
                 attack_state.collision_result = 0;
             }
         }
         if (sequence_index == 2) {
-            scale_x = scale_x * 0.8f;
-            scale_y = scale_y * 0.8f;
+            scale_x *= 0.8f;
+            scale_y *= 0.8f;
             if (color_alpha < 15)
                 {
             --active;
             return;
         }
-            color_alpha = color_alpha - 15;
+            color_alpha -= 15;
         }
         if (sequence_index == 3) {
-            scale_x = scale_x + 0.1f;
-            scale_y = scale_y + 0.1f;
+            scale_x += 0.1f;
+            scale_y += 0.1f;
             if (color_alpha >= 20) {
-                color_alpha = color_alpha - 20;
+                color_alpha -= 20;
             } else {
                 --active;
                 return;
@@ -1903,7 +1903,7 @@ advance_and_retire_on_completion:
         }
         if (frame_index == 0) {
             turn_heading_toward_related(0.0f, 2.0f, 100.0f);
-            pace_1 = pace_1 - 50;
+            pace_1 -= 50;
             if (pace_1 < 0) {
                 pace_1 = 0;
                 frame_index = 1;
@@ -1912,8 +1912,8 @@ advance_and_retire_on_completion:
                 scale_y = 1.5f;
                 return;
             }
-            scale_x = scale_x + 0.1f;
-            scale_y = scale_y + 0.1f;
+            scale_x += 0.1f;
+            scale_y += 0.1f;
             if (scale_x > 1.5f) {
                 scale_x = 1.5f;
                 scale_y = 1.5f;
@@ -1922,16 +1922,16 @@ advance_and_retire_on_completion:
         }
         if (frame_index == 1) {
             turn_heading_toward_related(0.0f, 4.5f, 100.0f);
-            pace_1 = pace_1 + 75;
+            pace_1 += 75;
             set_velocity_polar(spawn_params[SpawnParamHeading], pace_1 * 0.01f);
         }
         if (frame_index == 2) {
             velocity_x = 0.0f;
             velocity_y = 0.0f;
             pace_1 = 0;
-            scale_x = scale_x - 0.2f;
-            scale_y = scale_y - 0.2f;
-            color_alpha = color_alpha - 10;
+            scale_x -= 0.2f;
+            scale_y -= 0.2f;
+            color_alpha -= 10;
             if (scale_x < 0.0f) {
                 --active;
                 return;
@@ -1940,7 +1940,7 @@ advance_and_retire_on_completion:
         set_velocity_polar(spawn_params[SpawnParamHeading], pace_1 * 0.01f);
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        rotation_z = rotation_z + 10.0;
+        rotation_z += 10.0;
         if (position_x > 1680.0 || position_x < -400.0 || position_y > 1480.0 || position_y < -520.0)
             {
             --active;
@@ -1974,8 +1974,8 @@ advance_and_retire_on_completion:
             return;
         }
         if (frame_index == 0) {
-            scale_x = scale_x + 0.1f;
-            scale_y = scale_y + 0.1f;
+            scale_x += 0.1f;
+            scale_y += 0.1f;
             if (scale_x > 1.0f) {
                 scale_x = 1.0f;
                 scale_y = 1.0f;
@@ -1987,16 +1987,16 @@ advance_and_retire_on_completion:
         }
         if (frame_index < 2) {
             turn_heading_toward_related(0.0f, 0.25f, 50.0f);
-            pace_1 = pace_1 + 50;
+            pace_1 += 50;
             set_velocity_polar(spawn_params[SpawnParamHeading], pace_1 * 0.01f + 10.0);
         }
         if (frame_index == 2) {
             velocity_x = 0.0f;
             velocity_y = 0.0f;
             pace_1 = 0;
-            scale_x = scale_x - 0.2f;
-            scale_y = scale_y - 0.2f;
-            color_alpha = color_alpha - 10;
+            scale_x -= 0.2f;
+            scale_y -= 0.2f;
+            color_alpha -= 10;
             if (scale_x < 0.0f) {
                 --active;
                 return;
@@ -2005,7 +2005,7 @@ advance_and_retire_on_completion:
         set_velocity_polar(spawn_params[SpawnParamHeading], pace_1 * 0.01f);
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        rotation_z = rotation_z + 10.0;
+        rotation_z += 10.0;
         if (position_x > 1480.0 || position_x < -200.0 || position_y > 1280.0 || position_y < -320.0)
             {
             --active;
@@ -2025,7 +2025,7 @@ advance_and_retire_on_completion:
         }
         if (attack_state.collision_result == th105::CollisionGrazed)
             attack_state.collision_result = 0;
-        degrees_3 = degrees_3 + 5;
+        degrees_3 += 5;
         if (degrees_3 > 90)
             degrees_3 = 90;
         scale_y = lookup_orientation_sine_quantized_abs(degrees_3);
@@ -2046,13 +2046,13 @@ advance_and_retire_on_completion:
             if (attack_state.collision_result == th105::CollisionGrazed)
                 attack_state.collision_result = 0;
             if (attack_state.collision_result != 0) {
-                count_2 = count_2 + 1;
+                ++count_2;
                 if (count_2 > 10) {
                     count_2 = 0;
                     attack_state.collision_result = 0;
                 }
             }
-            count_1 = count_1 + 1;
+            ++count_1;
             if (count_1 > 300)
                 state_0 = 2;
         }
@@ -2063,9 +2063,9 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-            color_alpha = color_alpha - 8;
-            color_red = color_red - 8;
-            color_green = color_green - 8;
+            color_alpha -= 8;
+            color_red -= 8;
+            color_green -= 8;
         }
         position_x += facing * velocity_x;
         position_y += velocity_y;
@@ -2085,7 +2085,7 @@ advance_and_retire_on_completion:
             position_y = owner_character->position_y;
         }
         if (attack_state.collision_result != 0) {
-            count_0 = count_0 + 1;
+            ++count_0;
             if (count_0 > 2) {
                 count_0 = 0;
                 attack_state.collision_result = 0;
@@ -2101,13 +2101,13 @@ advance_and_retire_on_completion:
             }
             if (sequence_time > 120) {
                 attack_state.remaining_hits = 0;
-                degrees_2 = degrees_2 + 4;
+                degrees_2 += 4;
                 if (degrees_2 > 90)
                     {
             --active;
             return;
         }
-                scale_x = scale_x * 0.75;
+                scale_x *= 0.75;
             }
         }
         if (sequence_index == 2) {
@@ -2116,7 +2116,7 @@ advance_and_retire_on_completion:
             scale_y = lookup_orientation_cosine_quantized_abs(
                 sequence_time * 3.0) * 0.05f + scale_y;
             if (color_alpha > 10) {
-                color_alpha = color_alpha - 10;
+                color_alpha -= 10;
             } else {
                 --active;
                 return;
@@ -2136,16 +2136,16 @@ advance_and_retire_on_completion:
         }
         if (attack_state.collision_result == th105::CollisionGrazed) {
             attack_state.collision_result = 0;
-            attack_state.remaining_hits = attack_state.remaining_hits + 1;
+            ++attack_state.remaining_hits;
         }
         if (attack_state.collision_result == th105::CollisionClashInterrupted && attack_state.remaining_hits > 0)
             attack_state.collision_result = 0;
         if (sequence_index == 0) {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0)
                 set_velocity_polar(spawn_params[SpawnParamHeading], 15.0f);
-            velocity_y = velocity_y - 0.5;
+            velocity_y -= 0.5;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                count_0 = count_0 + 1;
+                ++count_0;
                 release_secondary_animation_renderer();
                 velocity_y = -velocity_y;
                 if (velocity_y > 17.5f)
@@ -2169,9 +2169,9 @@ advance_and_retire_on_completion:
                 release_secondary_animation_renderer();
             }
             if (frame_index == 1 && sequence_time >= 30) {
-                scale_x = scale_x - 0.1f;
-                scale_y = scale_y - 0.1f;
-                color_alpha = color_alpha - 10;
+                scale_x -= 0.1f;
+                scale_y -= 0.1f;
+                color_alpha -= 10;
                 if (scale_x < 0.0f)
                     {
             --active;
@@ -2180,7 +2180,7 @@ advance_and_retire_on_completion:
             }
             position_x += facing * velocity_x;
             position_y += velocity_y;
-            rotation_z = rotation_z + 10.0;
+            rotation_z += 10.0;
         }
         if (sequence_index == 1) {
             if (color_alpha < 12)
@@ -2188,21 +2188,21 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-            color_alpha = color_alpha - 12;
-            color_red = color_red - 12;
-            color_green = color_green - 12;
+            color_alpha -= 12;
+            color_red -= 12;
+            color_green -= 12;
         }
         if (sequence_index == 2) {
-            scale_x = scale_x + 0.25;
-            scale_y = scale_y + 0.25;
+            scale_x += 0.25;
+            scale_y += 0.25;
             if (color_alpha >= 20) {
-                color_alpha = color_alpha - 20;
+                color_alpha -= 20;
             } else {
                 --active;
                 return;
             }
-            color_red = color_red - 20;
-            color_green = color_green - 20;
+            color_red -= 20;
+            color_green -= 20;
         }
         if (position_x > 1480.0 || position_x < -200.0 || position_y > 1280.0 || position_y < -320.0)
             {
@@ -2226,7 +2226,7 @@ advance_and_retire_on_completion:
             velocity_y = 0.0f;
         }
         if (sequence_index == 1)
-            velocity_x = velocity_x + 0.05f;
+            velocity_x += 0.05f;
         if (attack_state.collision_result == th105::CollisionGrazed) {
             ++attack_state.remaining_hits;
             attack_state.collision_result = 0;
@@ -2238,7 +2238,7 @@ advance_and_retire_on_completion:
                 attack_state.collision_result = 0;
             }
         }
-        rotation_z = rotation_z - 1.0;
+        rotation_z -= 1.0;
         position_x = facing * velocity_x + position_x;
         position_y += velocity_y;
         if (position_x > 1680.0 || position_x < -400.0)
@@ -2262,7 +2262,7 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-        color_alpha = color_alpha - 25;
+        color_alpha -= 25;
         {
             if (advance_frame_and_dispatch())
                 --active;
@@ -2277,14 +2277,14 @@ advance_and_retire_on_completion:
         const float *const parameters = spawn_params;
         rotation_z = parameters[0];
         set_velocity_polar(parameters[0], parameters[1]);
-        scale_x = scale_x + 0.1f;
-        scale_y = scale_y * 0.8f;
+        scale_x += 0.1f;
+        scale_y *= 0.8f;
         if (color_alpha < 10)
             {
             --active;
             return;
         }
-        color_alpha = color_alpha - 10;
+        color_alpha -= 10;
         position_x = facing * velocity_x + position_x;
         position_y += velocity_y;
         {
@@ -2299,7 +2299,7 @@ advance_and_retire_on_completion:
     }
     case ReimuObjectUnlistedSpell216:
         if (attack_state.collision_result != 0) {
-            count_1 = count_1 + 1;
+            ++count_1;
             if (count_1 > 15) {
                 count_1 = 0;
                 attack_state.collision_result = 0;
@@ -2319,9 +2319,9 @@ advance_and_retire_on_completion:
                             scale_y = 0.95f;
                         }
                         if (scale_x > 1.0f)
-                            scale_x = scale_x - 0.005f;
+                            scale_x -= 0.005f;
                         if (scale_y < 1.0f)
-                            scale_y = scale_y + 0.005f;
+                            scale_y += 0.005f;
                         if (owner->sequence_index == 5) {
                             if (count_2 % 30 == 0) {
                                 float copied[3];
@@ -2336,11 +2336,11 @@ advance_and_retire_on_completion:
                                 }
                             }
                             attack_state.remaining_hits = 99;
-                            rotation_z = rotation_z + 2.0;
+                            rotation_z += 2.0;
                         }
                         position_x = owner_character->position_x;
                         position_y = owner_character->position_y - 150.0;
-                        count_2 = count_2 + 1;
+                        ++count_2;
                     } else {
                         flag_0 = 1;
                         attack_state.remaining_hits = 0;
@@ -2357,17 +2357,17 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-                color_alpha = color_alpha - 10;
-                color_red = color_red - 10;
-                color_green = color_green - 10;
+                color_alpha -= 10;
+                color_red -= 10;
+                color_green -= 10;
                 break;
             }
         }
         if (sequence_index == 2) {
-            scale_x = scale_x + 0.01f;
+            scale_x += 0.01f;
             scale_y = scale_x;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 1.5;
+            spawn_params[SpawnParamSpeed] -= 1.5;
             if (spawn_params[SpawnParamSpeed] < 0.5f)
                 spawn_params[SpawnParamSpeed] = 0.5f;
             position_x += facing * velocity_x;
@@ -2377,7 +2377,7 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-            color_alpha = color_alpha - 5;
+            color_alpha -= 5;
         }
         {
             if (advance_frame_and_dispatch())
@@ -2396,12 +2396,11 @@ advance_and_retire_on_completion:
         switch (sequence_index) {
         case 0:
             if (owner_character->current_action == Reimu::RELEASE_SEVEN_ORB_SPELL) {
-                this->spin_3 = this->spin_3 - 0.5;
+                this->spin_3 -= 0.5;
                 if (this->spin_3 <= -15.0)
                     this->spin_3 = -15.0f;
-                spawn_params[SpawnParamHeading] =
-                    spawn_params[SpawnParamHeading] + this->spin_3;
-                this->aspect_0 = this->aspect_0 + 0.05f;
+                spawn_params[SpawnParamHeading] += this->spin_3;
+                this->aspect_0 += 0.05f;
                 if (this->aspect_0 >= 1.0f)
                     this->aspect_0 = 1.0f;
                 rotation_z = lookup_orientation_sine_quantized_abs(
@@ -2425,8 +2424,7 @@ advance_and_retire_on_completion:
                 }
             } else {
                 this->spin_3 = lookup_orientation_sine_quantized_abs(sequence_time) * 10.0;
-                spawn_params[SpawnParamHeading] =
-                    spawn_params[SpawnParamHeading] + this->spin_3;
+                spawn_params[SpawnParamHeading] += this->spin_3;
                 rotation_z = lookup_orientation_sine_quantized_abs(
                     sequence_time * 4.0) * this->amplitude_1;
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamRadius1] +
@@ -2440,7 +2438,7 @@ advance_and_retire_on_completion:
                 else
                     draw_layer = 1;
                 spawn_params[SpawnParamRadius1] += this->speed_2;
-                this->speed_2 = this->speed_2 - 0.4f;
+                this->speed_2 -= 0.4f;
                 if (this->speed_2 < 0.0f)
                     this->speed_2 = 0.0f;
             }
@@ -2485,16 +2483,16 @@ advance_and_retire_on_completion:
                 parent_object->sequence_time * 3.0) * 127.0 + 127.0;
             break;
         case 2:
-            scale_x = scale_x + 0.15f;
+            scale_x += 0.15f;
             scale_y = scale_x;
             if (color_alpha < 15)
                 {
             --active;
             return;
         }
-            color_alpha = color_alpha - 15;
-            color_green = color_green - 15;
-            color_red = color_red - 15;
+            color_alpha -= 15;
+            color_green -= 15;
+            color_red -= 15;
             break;
         case 3:
             count_projectile_graze(0);
@@ -2506,10 +2504,10 @@ advance_and_retire_on_completion:
             }
             break;
         case 4:
-            scale_x = scale_x + 0.5;
+            scale_x += 0.5;
             scale_y = scale_x;
             if (color_alpha >= 10) {
-                color_alpha = color_alpha - 10;
+                color_alpha -= 10;
             } else {
                 --active;
                 return;
@@ -2517,15 +2515,15 @@ advance_and_retire_on_completion:
             break;
         case 5:
             rotation_z += this->spin_0;
-            this->spin_0 = this->spin_0 * 0.95f;
-            scale_x = scale_x + 0.15f;
-            scale_y = scale_y * 0.97f;
+            this->spin_0 *= 0.95f;
+            scale_x += 0.15f;
+            scale_y *= 0.97f;
             if (sequence_time < 15 || color_alpha < 15)
                 {
             --active;
             return;
         }
-            color_alpha = color_alpha - 15;
+            color_alpha -= 15;
             break;
         }
         {
@@ -2589,7 +2587,7 @@ advance_and_retire_on_completion:
                 --active;
                 return;
             }
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] + 0.4f;
+            spawn_params[SpawnParamSpeed] += 0.4f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (position_x > 1380.0 || position_x < -100.0 || position_y < -200.0 || position_y > 900.0)
                 {
@@ -2598,7 +2596,7 @@ advance_and_retire_on_completion:
         }
             break;
         case 2:
-            scale_x = scale_x * 0.9f;
+            scale_x *= 0.9f;
             scale_y = scale_x;
             if (sequence_time >= 5) {
                 if (color_alpha < 10)
@@ -2606,9 +2604,9 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-                color_alpha = color_alpha - 10;
-                color_green = color_green - 10;
-                color_blue = color_blue - 10;
+                color_alpha -= 10;
+                color_green -= 10;
+                color_blue -= 10;
             }
             break;
         case 3:
@@ -2640,7 +2638,7 @@ advance_and_retire_on_completion:
                         facing, 1,
                         copied, 3);
                 }
-                this->counter_0 = this->counter_0 + 1.0;
+                this->counter_0 += 1.0;
                 owner_character->dispatch_character_wave_handle(0);
             }
             if (this->counter_0 >= spawn_params[SpawnParamLimit3])
@@ -2664,9 +2662,9 @@ advance_and_retire_on_completion:
         switch (sequence_index) {
         case 0: {
             float *params = spawn_params;
-            params[0] = params[0] + 3.0;
+            params[0] += 3.0;
             params[1] += this->speed_0;
-            this->speed_0 = this->speed_0 * 0.9f;
+            this->speed_0 *= 0.9f;
             if (lookup_orientation_sine_quantized_abs(-params[0]) > 0.0)
                 draw_layer = -1;
             else
@@ -2692,7 +2690,7 @@ advance_and_retire_on_completion:
                 --active;
                 return;
             }
-            rotation_z = rotation_z + 2.0;
+            rotation_z += 2.0;
             position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
                 spawn_params[SpawnParamSpeed] * facing + owner_character->position_x;
             position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
@@ -2720,9 +2718,9 @@ advance_and_retire_on_completion:
         }
         case 1: {
             if (attack_state.collision_result == th105::CollisionGrazed) {
-                attack_state.remaining_hits = attack_state.remaining_hits + 1;
+                ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
-                attack_state.health = attack_state.health - 20;
+                attack_state.health -= 20;
             }
             const float intensity = (attack_state.health + 1000) / 1000.0;
             const unsigned char color = intensity * 255.0;
@@ -2730,7 +2728,7 @@ advance_and_retire_on_completion:
             color_blue = color;
             if (attack_state.collision_result != 0 && flag_1 == 0) {
                 flag_1 = 1;
-                attack_state.health = attack_state.health - 500;
+                attack_state.health -= 500;
             }
             if (owner_character->attack_state.health <= 0 || attack_state.health <= -1000) {
                 float health_packet[3];
@@ -2761,12 +2759,12 @@ advance_and_retire_on_completion:
             if ((facing * velocity_x > 0.0 && position_x > 1240.0f) ||
                     (facing * velocity_x < 0.0 && position_x < 40.0f))
                 facing = -facing;
-            velocity_y = velocity_y - 0.5;
+            velocity_y -= 0.5;
             if (position_y <= 80.0f && velocity_y < 0.0f) {
                 if (count_0 < spawn_params[SpawnParamLimit3]) {
-                    count_0 = count_0 + 1;
+                    ++count_0;
                     flag_1 = 0;
-                    attack_state.health = attack_state.health - 250;
+                    attack_state.health -= 250;
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                     velocity_y = -velocity_y * 0.95f;
@@ -2809,12 +2807,12 @@ advance_and_retire_on_completion:
         case 3:
             scale_x += spawn_params[SpawnParamSpeed];
             scale_y = scale_x;
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.95f;
+            spawn_params[SpawnParamSpeed] *= 0.95f;
             if (sequence_time >= 5) {
                 if (color_alpha >= 10) {
-                    color_alpha = color_alpha - 10;
-                    color_green = color_green - 10;
-                    color_red = color_red - 10;
+                    color_alpha -= 10;
+                    color_green -= 10;
+                    color_red -= 10;
                 } else {
                     --active;
                     return;
@@ -2822,13 +2820,13 @@ advance_and_retire_on_completion:
             }
             break;
         case 4:
-            scale_x = scale_x * 0.9f;
+            scale_x *= 0.9f;
             scale_y = scale_x;
             if (sequence_time >= 5) {
                 if (color_alpha >= 10) {
-                    color_alpha = color_alpha - 10;
-                    color_green = color_green - 10;
-                    color_red = color_red - 10;
+                    color_alpha -= 10;
+                    color_green -= 10;
+                    color_red -= 10;
                 } else {
                     --active;
                     return;
@@ -2836,15 +2834,15 @@ advance_and_retire_on_completion:
             }
             break;
         case 5:
-            scale_x = scale_x * 0.99f;
+            scale_x *= 0.99f;
             scale_y = scale_x;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.95f;
+            spawn_params[SpawnParamSpeed] *= 0.95f;
             if (sequence_time >= 5) {
                 if (color_alpha >= 10) {
-                    color_alpha = color_alpha - 10;
-                    color_green = color_green - 10;
-                    color_red = color_red - 10;
+                    color_alpha -= 10;
+                    color_green -= 10;
+                    color_red -= 10;
                 } else {
                     --active;
                     return;
@@ -2852,14 +2850,14 @@ advance_and_retire_on_completion:
             }
             break;
         case 6:
-            scale_x = scale_x + 0.05f;
+            scale_x += 0.05f;
             scale_y = scale_x;
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.95f;
+            spawn_params[SpawnParamSpeed] *= 0.95f;
             if (sequence_time >= 0) {
                 if (color_alpha >= 10) {
-                    color_alpha = color_alpha - 10;
-                    color_green = color_green - 10;
-                    color_red = color_red - 10;
+                    color_alpha -= 10;
+                    color_green -= 10;
+                    color_red -= 10;
                 } else {
                     --active;
                     return;
@@ -2885,19 +2883,19 @@ advance_and_retire_on_completion:
                     sequence_time * 3.0) * 0.2f + 5.0;
                 scale_x = (1.0 - this->ease_0) * this->pulse_1;
                 scale_y = scale_x;
-                this->ease_0 = this->ease_0 * 0.95f;
+                this->ease_0 *= 0.95f;
                 owner_character->inner_boundary_min_x = position_x - scale_x * 45.0;
                 owner_character->inner_boundary_max_x = scale_x * 45.0 + position_x;
                 owner_character->inner_boundary_max_y = scale_x * 45.0 + position_y;
                 owner_character->inner_boundary_min_y = position_y - scale_x * 45.0;
             }
             if (state_0 == 2) {
-                scale_x = scale_x + 0.1f;
+                scale_x += 0.1f;
                 scale_y = scale_x;
                 if (color_alpha >= 10) {
-                    color_alpha = color_alpha - 10;
-                    color_green = color_green - 10;
-                    color_blue = color_blue - 10;
+                    color_alpha -= 10;
+                    color_green -= 10;
+                    color_blue -= 10;
                 } else {
                     --active;
                     return;
@@ -2912,19 +2910,19 @@ advance_and_retire_on_completion:
                     sequence_time * 2.0) * 0.5 + 10.0;
                 scale_x = (1.0 - this->ease_0) * this->pulse_1;
                 scale_y = scale_x;
-                this->ease_0 = this->ease_0 * 0.95f;
+                this->ease_0 *= 0.95f;
                 owner_character->outer_boundary_min_x = position_x - scale_x * 45.0;
                 owner_character->outer_boundary_max_x = scale_x * 45.0 + position_x;
                 owner_character->outer_boundary_max_y = scale_x * 45.0 + position_y;
                 owner_character->outer_boundary_min_y = position_y - scale_x * 45.0;
             }
             if (state_0 == 2) {
-                scale_x = scale_x + 0.1f;
+                scale_x += 0.1f;
                 scale_y = scale_x;
                 if (color_alpha >= 10) {
-                    color_alpha = color_alpha - 10;
-                    color_green = color_green - 10;
-                    color_blue = color_blue - 10;
+                    color_alpha -= 10;
+                    color_green -= 10;
+                    color_blue -= 10;
                 } else {
                     --active;
                     return;
@@ -3063,7 +3061,7 @@ advance_and_retire_on_completion:
             break;
         }
         case Reimu::EDGE_FLASH:
-            scale_x = scale_x * 0.9f;
+            scale_x *= 0.9f;
             scale_y = scale_x;
             if (sequence_time >= 5) {
                 if (color_alpha < 10)
@@ -3071,7 +3069,7 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-                color_alpha = color_alpha - 10;
+                color_alpha -= 10;
             }
             break;
         }
@@ -3095,7 +3093,7 @@ advance_and_retire_on_completion:
         switch (sequence_index) {
         case 0: case 1: case 2:
             count_projectile_graze(0);
-            rotation_z = rotation_z + 10.0;
+            rotation_z += 10.0;
             if (owner_character->attack_state.health <= 0) {
                 packet_story_shinrei_houju_health[0] = 0.0f;
                 packet_story_shinrei_houju_health[1] = 0.0f;
@@ -3108,7 +3106,7 @@ advance_and_retire_on_completion:
                 return;
             }
             if (flag_0 == 0) {
-                spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.95f;
+                spawn_params[SpawnParamSpeed] *= 0.95f;
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 if (sequence_time >= 40) {
                     attack_state.remaining_hits = 1;
@@ -3183,26 +3181,26 @@ advance_and_retire_on_completion:
             break;
         case 3: case 4: case 5:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.99f;
-            scale_x = scale_x * 0.9f;
+            spawn_params[SpawnParamSpeed] *= 0.99f;
+            scale_x *= 0.9f;
             scale_y = scale_x;
             if (color_alpha < 10)
                 {
             --active;
             return;
         }
-            color_alpha = color_alpha - 10;
+            color_alpha -= 10;
             break;
         case 6: case 7: case 8:
             scale_x += spawn_params[SpawnParamSpeed];
             scale_y = scale_x;
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.92f;
+            spawn_params[SpawnParamSpeed] *= 0.92f;
             if (color_alpha < 10)
                 {
             --active;
             return;
         }
-            color_alpha = color_alpha - 10;
+            color_alpha -= 10;
             break;
         }
         position_x += facing * velocity_x;
@@ -3228,7 +3226,7 @@ advance_and_retire_on_completion:
         switch (sequence_index) {
         case 0: case 1: case 2:
             count_projectile_graze(0);
-            rotation_z = rotation_z + 10.0;
+            rotation_z += 10.0;
             if (owner_character->attack_state.health <= 0 ||
                     attack_state.remaining_hits <= 0) {
                 float copied[3];
@@ -3248,7 +3246,7 @@ advance_and_retire_on_completion:
         }
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] + 0.15f;
+            spawn_params[SpawnParamSpeed] += 0.15f;
             if (sequence_time % 10 == 0) {
                 float copied[3];
                 copied[0] = static_cast<unsigned int>(selector_random_roll(360));
@@ -3263,15 +3261,15 @@ advance_and_retire_on_completion:
             break;
         case 3: case 4: case 5:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.98f;
-            scale_x = scale_x * 0.9f;
+            spawn_params[SpawnParamSpeed] *= 0.98f;
+            scale_x *= 0.9f;
             scale_y = scale_x;
             if (color_alpha < 10)
                 {
             --active;
             return;
         }
-            color_alpha = color_alpha - 10;
+            color_alpha -= 10;
             break;
         }
         position_x += facing * velocity_x;
@@ -3307,7 +3305,7 @@ advance_and_retire_on_completion:
                     sequence_time * 3.0) * 0.2f + 1.0;
                 scale_x = (1.0 - this->ease_0) * this->pulse_1;
                 scale_y = scale_x;
-                this->ease_0 = this->ease_0 * 0.95f;
+                this->ease_0 *= 0.95f;
                 if (owner_character->delay_3 == 0) {
                     sequence_time = 0;
                     state_0 = 1;
@@ -3381,44 +3379,44 @@ advance_and_retire_on_completion:
                 }
             }
             if (state_0 == 2) {
-                scale_x = scale_x + 0.1f;
+                scale_x += 0.1f;
                 scale_y = scale_x;
                 if (color_alpha < 10)
                     {
             --active;
             return;
         }
-                color_alpha = color_alpha - 10;
-                color_green = color_green - 10;
-                color_blue = color_blue - 10;
+                color_alpha -= 10;
+                color_green -= 10;
+                color_blue -= 10;
             }
             break;
         case 2:
             if (color_green >= 5) {
-                color_green = color_green - 5;
-                color_red = color_red - 5;
+                color_green -= 5;
+                color_red -= 5;
             } else {
                 color_green = 0;
                 color_red = 0;
             }
             break;
         case 3:
-            rotation_z = rotation_z + 8.0;
-            scale_x = scale_x + 0.2f;
+            rotation_z += 8.0;
+            scale_x += 0.2f;
             scale_y = scale_x;
             if (color_alpha < 10)
                 {
             --active;
             return;
         }
-            color_alpha = color_alpha - 10;
+            color_alpha -= 10;
             break;
         case 4:
             if (owner_character->attack_state.health <= 7500)
                 state_0 = 1;
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] + 0.1f;
+            spawn_params[SpawnParamSpeed] += 0.1f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            rotation_z = rotation_z + 2.0;
+            rotation_z += 2.0;
             count_projectile_graze(0);
             count_recoverable_clash(0);
             if (attack_state.collision_result != 0) {
@@ -3427,18 +3425,18 @@ advance_and_retire_on_completion:
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 1;
                 }
-                count_1 = count_1 + 1;
+                ++count_1;
             }
             if (state_0 == 1) {
                 attack_state.remaining_hits = 0;
-                scale_x = scale_x + 0.05f;
+                scale_x += 0.05f;
                 scale_y = scale_x;
                 if (color_alpha < 10)
                     {
             --active;
             return;
         }
-                color_alpha = color_alpha - 10;
+                color_alpha -= 10;
             }
             if (position_x >= 1800.0 || position_x < -520.0f || position_y > 1400.0f || position_y < -800.0)
                 {
@@ -3447,14 +3445,14 @@ advance_and_retire_on_completion:
         }
             break;
         case 5:
-            scale_x = scale_x + 0.1f;
+            scale_x += 0.1f;
             scale_y = scale_x;
             if (color_alpha < 10)
                 {
             --active;
             return;
         }
-            color_alpha = color_alpha - 10;
+            color_alpha -= 10;
             break;
         }
         position_x += facing * velocity_x;
@@ -3488,7 +3486,7 @@ advance_and_retire_on_completion:
                     sequence_time * 3.0) * 0.2f + 1.0;
                 scale_x = (1.0 - this->ease_0) * this->pulse_1;
                 scale_y = scale_x;
-                this->ease_0 = this->ease_0 * 0.95f;
+                this->ease_0 *= 0.95f;
                 if (owner_character->delay_3 == 0) {
                     sequence_time = 0;
                     state_0 = 1;
@@ -3575,54 +3573,54 @@ advance_and_retire_on_completion:
                 }
             }
             if (state_0 == 2) {
-                scale_x = scale_x + 0.1f;
+                scale_x += 0.1f;
                 scale_y = scale_x;
                 if (color_alpha < 10)
                     {
             --active;
             return;
         }
-                color_alpha = color_alpha - 10;
-                color_green = color_green - 10;
-                color_blue = color_blue - 10;
+                color_alpha -= 10;
+                color_green -= 10;
+                color_blue -= 10;
             }
             break;
         case 2:
             if (color_green >= 5) {
-                color_green = color_green - 5;
-                color_red = color_red - 5;
+                color_green -= 5;
+                color_red -= 5;
             } else {
                 color_green = 0;
                 color_red = 0;
             }
             break;
         case 3:
-            rotation_z = rotation_z + 8.0;
-            scale_x = scale_x + 0.2f;
+            rotation_z += 8.0;
+            scale_x += 0.2f;
             scale_y = scale_x;
             if (color_alpha < 10)
                 {
             --active;
             return;
         }
-            color_alpha = color_alpha - 10;
+            color_alpha -= 10;
             break;
         case 4:
             if (owner_character->attack_state.health <= 5000)
                 state_0 = 2;
             if (state_0 == 0) {
                 if (color_alpha < 250)
-                    color_alpha = color_alpha + 5;
+                    color_alpha += 5;
                 else {
                     color_alpha = 255;
                     attack_state.remaining_hits = 1;
                     state_0 = 1;
                 }
             }
-            scale_x = scale_x + 0.05f;
+            scale_x += 0.05f;
             if (scale_x > 1.0f)
                 scale_x = 1.0f;
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.95f;
+            spawn_params[SpawnParamSpeed] *= 0.95f;
             if (spawn_params[SpawnParamSpeed] <= 4.0f)
                 spawn_params[SpawnParamSpeed] = 4.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -3634,7 +3632,7 @@ advance_and_retire_on_completion:
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 1;
                 }
-                count_1 = count_1 + 1;
+                ++count_1;
             }
             if (state_0 == 2) {
                 attack_state.remaining_hits = 0;
@@ -3643,22 +3641,22 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-                color_alpha = color_alpha - 10;
-                color_green = color_green - 10;
-                color_red = color_red - 10;
+                color_alpha -= 10;
+                color_green -= 10;
+                color_red -= 10;
             }
             if (position_x >= 1800.0 || position_x < -520.0f || position_y > 1400.0f || position_y < -800.0)
                 state_0 = 2;
             break;
         case 5:
-            scale_x = scale_x + 0.1f;
+            scale_x += 0.1f;
             scale_y = scale_x;
             if (color_alpha < 10)
                 {
             --active;
             return;
         }
-            color_alpha = color_alpha - 10;
+            color_alpha -= 10;
             break;
         }
         position_x += facing * velocity_x;
@@ -3693,7 +3691,7 @@ advance_and_retire_on_completion:
                     sequence_time * 3.0) * 0.2f + 1.0;
                 scale_x = (1.0 - this->ease_0) * this->pulse_1;
                 scale_y = scale_x;
-                this->ease_0 = this->ease_0 * 0.95f;
+                this->ease_0 *= 0.95f;
                 if (owner_character->delay_3 == 0) {
                     sequence_time = 0;
                     state_0 = 1;
@@ -3776,47 +3774,47 @@ advance_and_retire_on_completion:
                 }
             }
             if (state_0 == 2) {
-                scale_x = scale_x + 0.1f;
+                scale_x += 0.1f;
                 scale_y = scale_x;
                 if (color_alpha >= 10) {
-                    color_alpha = color_alpha - 10;
+                    color_alpha -= 10;
                 } else {
                     --active;
                     return;
                 }
-                color_green = color_green - 10;
-                color_blue = color_blue - 10;
+                color_green -= 10;
+                color_blue -= 10;
             }
             break;
         case 2:
             if (color_green >= 5) {
-                color_green = color_green - 5;
-                color_red = color_red - 5;
+                color_green -= 5;
+                color_red -= 5;
             } else {
                 color_green = 0;
                 color_red = 0;
             }
             break;
         case 3:
-            rotation_z = rotation_z + 8.0;
-            scale_x = scale_x + 0.2f;
+            rotation_z += 8.0;
+            scale_x += 0.2f;
             scale_y = scale_x;
             if (color_alpha >= 10) {
-                    color_alpha = color_alpha - 10;
+                    color_alpha -= 10;
                 } else {
                     --active;
                     return;
                 }
             break;
         case 4:
-            rotation_z = rotation_z + 8.0;
+            rotation_z += 8.0;
             if (state_0 <= 1 && owner_character->attack_state.health <= 2500) {
                 state_0 = 2;
                 attack_state.remaining_hits = 0;
             }
             if (state_0 == 0) {
                 if (color_alpha <= 245)
-                    color_alpha = color_alpha + 10;
+                    color_alpha += 10;
                 else {
                     color_alpha = 255;
                     attack_state.remaining_hits = 1;
@@ -3856,7 +3854,7 @@ advance_and_retire_on_completion:
             }
             if (state_0 == 2) {
                 if (color_alpha >= 10) {
-                    color_alpha = color_alpha - 10;
+                    color_alpha -= 10;
                 } else {
                     --active;
                     return;
@@ -3864,14 +3862,14 @@ advance_and_retire_on_completion:
             }
             break;
         case 5:
-            rotation_z = rotation_z - 8.0;
+            rotation_z -= 8.0;
             if (state_0 <= 1 && owner_character->attack_state.health <= 2500) {
                 state_0 = 2;
                 attack_state.remaining_hits = 0;
             }
             if (state_0 == 0) {
                 if (color_alpha <= 245)
-                    color_alpha = color_alpha + 10;
+                    color_alpha += 10;
                 else {
                     color_alpha = 255;
                     attack_state.remaining_hits = 1;
@@ -3882,7 +3880,7 @@ advance_and_retire_on_completion:
                 count_projectile_graze(0);
             if (state_0 == 2) {
                 if (color_alpha >= 10) {
-                    color_alpha = color_alpha - 10;
+                    color_alpha -= 10;
                 } else {
                     --active;
                     return;
@@ -3928,7 +3926,7 @@ advance_and_retire_on_completion:
                     sequence_time * 3.0) * 0.2f + 1.0;
                 scale_x = (1.0 - this->ease_0) * this->pulse_1;
                 scale_y = scale_x;
-                this->ease_0 = this->ease_0 * 0.95f;
+                this->ease_0 *= 0.95f;
                 if (owner_character->delay_3 == 0) {
                     sequence_time = 0;
                     state_0 = 1;
@@ -3944,7 +3942,7 @@ advance_and_retire_on_completion:
                         owner_character->dispatch_character_wave_handle(1);
                         this->aim_1 += shake_1;
                     }
-                    shake_1 = shake_1 - 1;
+                    --shake_1;
                 }
                 if (shake_2 > 0) {
                     if (shake_2 % 2 == 1) {
@@ -3954,7 +3952,7 @@ advance_and_retire_on_completion:
                             copied, 3);
                         this->aim_2 -= shake_2;
                     }
-                    shake_2 = shake_2 - 1;
+                    --shake_2;
                 }
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:
@@ -4064,33 +4062,33 @@ advance_and_retire_on_completion:
                 }
             }
             if (state_0 == 2) {
-                scale_x = scale_x + 0.1f;
+                scale_x += 0.1f;
                 scale_y = scale_x;
                 if (color_alpha >= 10) {
-                    color_alpha = color_alpha - 10;
+                    color_alpha -= 10;
                 } else {
                     --active;
                     return;
                 }
-                color_green = color_green - 10;
-                color_blue = color_blue - 10;
+                color_green -= 10;
+                color_blue -= 10;
             }
             break;
         case 2:
             if (color_green >= 5) {
-                color_green = color_green - 5;
-                color_red = color_red - 5;
+                color_green -= 5;
+                color_red -= 5;
             } else {
                 color_green = 0;
                 color_red = 0;
             }
             break;
         case 3:
-            rotation_z = rotation_z + 8.0;
-            scale_x = scale_x + 0.2f;
+            rotation_z += 8.0;
+            scale_x += 0.2f;
             scale_y = scale_x;
             if (color_alpha >= 10) {
-                    color_alpha = color_alpha - 10;
+                    color_alpha -= 10;
                 } else {
                     --active;
                     return;
@@ -4100,16 +4098,16 @@ advance_and_retire_on_completion:
             if (owner_character->attack_state.health <= 0 || attack_state.health <= -800)
                 state_0 = 1;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            rotation_z = rotation_z + 2.0;
+            rotation_z += 2.0;
             count_projectile_graze(10);
             if (attack_state.remaining_hits <= 0)
                 state_0 = 1;
             if (state_0 == 1) {
                 attack_state.remaining_hits = 0;
-                scale_x = scale_x + 0.05f;
+                scale_x += 0.05f;
                 scale_y = scale_x;
                 if (color_alpha >= 10) {
-                    color_alpha = color_alpha - 10;
+                    color_alpha -= 10;
                 } else {
                     --active;
                     return;
@@ -4124,16 +4122,16 @@ advance_and_retire_on_completion:
             if (owner_character->attack_state.health <= 0 || attack_state.health <= -1200)
                 state_0 = 1;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            rotation_z = rotation_z - 2.0;
+            rotation_z -= 2.0;
             count_projectile_graze(10);
             if (attack_state.remaining_hits <= 0)
                 state_0 = 1;
             if (state_0 == 1) {
                 attack_state.remaining_hits = 0;
-                scale_x = scale_x + 0.05f;
+                scale_x += 0.05f;
                 scale_y = scale_x;
                 if (color_alpha >= 10) {
-                    color_alpha = color_alpha - 10;
+                    color_alpha -= 10;
                 } else {
                     --active;
                     return;
@@ -4147,9 +4145,9 @@ advance_and_retire_on_completion:
         case 6:
             if (owner_character->attack_state.health <= 0)
                 state_0 = 1;
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] + 0.25;
+            spawn_params[SpawnParamSpeed] += 0.25;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            rotation_z = rotation_z + 2.0;
+            rotation_z += 2.0;
             count_projectile_graze(3);
             if (attack_state.remaining_hits <= 0)
                 state_0 = 1;
@@ -4172,9 +4170,9 @@ advance_and_retire_on_completion:
         case 7:
             if (owner_character->attack_state.health <= 0)
                 state_0 = 1;
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] + 0.25;
+            spawn_params[SpawnParamSpeed] += 0.25;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            rotation_z = rotation_z - 2.0;
+            rotation_z -= 2.0;
             count_projectile_graze(3);
             if (attack_state.remaining_hits <= 0)
                 state_0 = 1;
@@ -4195,24 +4193,24 @@ advance_and_retire_on_completion:
             }
             break;
         case 8:
-            rotation_z = rotation_z + 10.0;
+            rotation_z += 10.0;
             scale_x += spawn_params[SpawnParamSpeed];
             scale_y = scale_x;
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.9f;
+            spawn_params[SpawnParamSpeed] *= 0.9f;
             if (color_alpha >= 10) {
-                    color_alpha = color_alpha - 10;
+                    color_alpha -= 10;
                 } else {
                     --active;
                     return;
                 }
             break;
         case 9:
-            rotation_z = rotation_z - 10.0;
+            rotation_z -= 10.0;
             scale_x += spawn_params[SpawnParamSpeed];
             scale_y = scale_x;
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.9f;
+            spawn_params[SpawnParamSpeed] *= 0.9f;
             if (color_alpha >= 10) {
-                    color_alpha = color_alpha - 10;
+                    color_alpha -= 10;
                 } else {
                     --active;
                     return;
@@ -4278,7 +4276,7 @@ advance_and_retire_on_completion:
             return;
         }
         if (sequence_index == Reimu::EFFECT_FOLLOW_TUMBLE || sequence_index == Reimu::EFFECT_FOLLOW_GETUP)
-            rotation_z = rotation_z - 35.0;
+            rotation_z -= 35.0;
         if (sequence_index == Reimu::EFFECT_WAIT_ON_STAGE && frame_index == 4)
             return;
         {
@@ -4296,7 +4294,7 @@ advance_and_retire_on_completion:
         }
 
     case FighterObjectGuardBarrier:
-        rotation_z = rotation_z + 5.0;
+        rotation_z += 5.0;
         if (sequence_index == 0) {
             // The owner is reread after the virtual sequence operation below.
             const Reimu *const owner = owner_character;
@@ -4325,7 +4323,7 @@ advance_and_retire_on_completion:
         }
         if (sequence_index == 1) {
             if (color_alpha >= 10) {
-                color_alpha = color_alpha - 10;
+                color_alpha -= 10;
             } else {
                 --active;
                 return;
@@ -4350,7 +4348,7 @@ advance_and_retire_on_completion:
                 velocity_y -= acceleration_y;
             break;
         case 4: {
-            velocity_y = velocity_y - 0.35f;
+            velocity_y -= 0.35f;
             const double projected_y = velocity_y + position_y;
             if (stage_surface_height_at_x(this) >= projected_y) {
                 owner_character->story_effect_phase_done = 1;

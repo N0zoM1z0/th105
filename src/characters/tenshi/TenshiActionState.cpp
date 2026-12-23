@@ -28,14 +28,14 @@ __forceinline void Tenshi::idle_motion()
         zero_velocity_acceleration();
     else {
         if (velocity_x > 0.0f) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f) {
                 zero_velocity_acceleration();
                 carry_dash_momentum = 0;
             }
         }
         if (velocity_x < 0.0f) {
-            velocity_x = velocity_x + 0.5;
+            velocity_x += 0.5;
             if (velocity_x > 0.0f) {
                 zero_velocity_acceleration();
                 carry_dash_momentum = 0;
@@ -220,7 +220,7 @@ void Tenshi::update_action()
     if (armor_buff_frames > 0) {
         --armor_buff_frames;
         hit_reaction_gain_scale = 0.0f;
-        damage_taken_multiplier = damage_taken_multiplier * 0.75;
+        damage_taken_multiplier *= 0.75;
         guard_disabled_time = 1;
     }
     if ((current_action >= FighterHitReactionFirst && current_action <= FighterHitReactionLast) ||
@@ -568,7 +568,7 @@ void Tenshi::update_action()
         if (sequence_index == 0 || sequence_index == 3)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 3) {
-            velocity_x = velocity_x + 1.0;
+            velocity_x += 1.0;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -641,7 +641,7 @@ void Tenshi::update_action()
         return;
     case FighterGroundDashForwardBrake:
         resolve_stage_surface_landing_transition();
-        velocity_x = velocity_x - 0.5;
+        velocity_x -= 0.5;
         if (velocity_x < 0.0f) {
             velocity_x = 0.0f;
             carry_dash_momentum = 0;
@@ -850,13 +850,13 @@ void Tenshi::update_action()
                 turn_2 += 360;
             if (turn_2 > 0) {
                 if (weather == WEATHER_SUNNY)
-                    angle_1 = angle_1 + 1.5;
+                    angle_1 += 1.5;
                 else
                     angle_1 = angle_1 + 0.5;
             }
             if (turn_2 < 0) {
                 if (weather == WEATHER_SUNNY)
-                    angle_1 = angle_1 - 1.5;
+                    angle_1 -= 1.5;
                 else
                     angle_1 = angle_1 - 0.5;
             }
@@ -864,7 +864,7 @@ void Tenshi::update_action()
             velocity_y = lookup_orientation_sine_quantized_abs(angle_1) * speed_0;
             if (position_y > 680.0 && velocity_y > 0.0)
                 velocity_y = 0.0f;
-            speed_0 = speed_0 + 0.3f;
+            speed_0 += 0.3f;
             if (speed_0 > 12.0f)
                 speed_0 = 12.0f;
             if (weather == WEATHER_SUNNY)
@@ -946,12 +946,12 @@ void Tenshi::update_action()
     case FighterFlightLanding:
         resolve_stage_surface_landing_transition();
         if (velocity_x > 0.0f) {
-            velocity_x = velocity_x - 0.75;
+            velocity_x -= 0.75;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
         if (velocity_x < 0.0f) {
-            velocity_x = velocity_x + 0.75;
+            velocity_x += 0.75;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1067,7 +1067,7 @@ void Tenshi::update_action()
         if (sequence_index == 0 || sequence_index == 3)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 3) {
-            velocity_x = velocity_x + 1.0;
+            velocity_x += 1.0;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1146,7 +1146,7 @@ void Tenshi::update_action()
         resolve_stage_surface_landing_transition();
         if (!try_directional_high_jump(0)) {
             if (carry_dash_momentum) {
-                velocity_x = velocity_x - 0.5;
+                velocity_x -= 0.5;
                 if (velocity_x < 0.0f) {
                     velocity_x = 0.0f;
                     carry_dash_momentum = 0;
@@ -1165,7 +1165,7 @@ void Tenshi::update_action()
         if (try_directional_high_jump(0))
             return;
         if (carry_dash_momentum) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
                 carry_dash_momentum = 0;
@@ -1188,7 +1188,7 @@ void Tenshi::update_action()
                 dispatch_indexed_event_member(SystemSoundSwingHeavy);
         }
         if (frame_index > 3) {
-            velocity_x = velocity_x - 1.0;
+            velocity_x -= 1.0;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1199,7 +1199,7 @@ void Tenshi::update_action()
         if (try_directional_high_jump(1))
             return;
         if (carry_dash_momentum) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
                 carry_dash_momentum = 0;
@@ -1223,7 +1223,7 @@ void Tenshi::update_action()
                 return;
             }
             if (frame_index >= 7) {
-                velocity_x = velocity_x - 1.0;
+                velocity_x -= 1.0;
                 if (velocity_x < 0.0f)
                     velocity_x = 0.0f;
             }
@@ -1238,7 +1238,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 1) {
             if (frame_index >= 3) {
-                velocity_x = velocity_x - 1.0;
+                velocity_x -= 1.0;
                 if (velocity_x < 0.0f)
                     velocity_x = 0.0f;
             }
@@ -1253,7 +1253,7 @@ void Tenshi::update_action()
         resolve_stage_surface_landing_transition();
         if (!try_directional_high_jump(0)) {
             if (carry_dash_momentum > 0) {
-                velocity_x = velocity_x - 0.6f;
+                velocity_x -= 0.6f;
                 if (velocity_x < 0.0f) {
                     velocity_x = 0.0f;
                     carry_dash_momentum = 0;
@@ -1270,7 +1270,7 @@ void Tenshi::update_action()
         if (try_directional_high_jump(1))
             return;
         if (velocity_x > 0.0f) {
-            velocity_x = velocity_x - 2.0;
+            velocity_x -= 2.0;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1289,7 +1289,7 @@ void Tenshi::update_action()
         if (!frame_timer && frame_index == 4)
             velocity_x = 5.0f;
         if (frame_index >= 4) {
-            velocity_x = velocity_x - 0.2f;
+            velocity_x -= 0.2f;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1298,7 +1298,7 @@ void Tenshi::update_action()
         resolve_stage_surface_landing_transition();
         if (!try_directional_high_jump(1)) {
             if (frame_index > 4) {
-                velocity_x = velocity_x - 1.0;
+                velocity_x -= 1.0;
                 if (velocity_x < 0.0f)
                     velocity_x = 0.0f;
             }
@@ -1332,7 +1332,7 @@ void Tenshi::update_action()
             return;
         }
         if (sequence_index == 0 && frame_index >= 3) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 2.0f)
                 velocity_x = 2.0f;
             if (frame_index <= 6 && count_0 > 0) {
@@ -1423,7 +1423,7 @@ void Tenshi::update_action()
             }
         }
         if (sequence_index == 2) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1440,7 +1440,7 @@ void Tenshi::update_action()
         resolve_stage_surface_landing_transition();
         if (!try_directional_high_jump(0)) {
             if (frame_index >= 2) {
-                velocity_x = velocity_x - 3.0;
+                velocity_x -= 3.0;
                 if (velocity_x < 0.0f)
                     velocity_x = 0.0f;
             }
@@ -1460,7 +1460,7 @@ void Tenshi::update_action()
         resolve_stage_surface_landing_transition();
         if (!try_directional_high_jump(1)) {
             if (frame_index >= 3) {
-                velocity_x = velocity_x - 1.0;
+                velocity_x -= 1.0;
                 if (velocity_x < 0.0f)
                     velocity_x = 0.0f;
             }
@@ -1681,7 +1681,7 @@ void Tenshi::update_action()
     case FighterDashShotB:
         resolve_stage_surface_landing_transition();
         if (sequence_index == 3)
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
         if (sequence_index == 1 || sequence_index == 2) {
@@ -1867,7 +1867,7 @@ void Tenshi::update_action()
     case FighterDashShotC:
         resolve_stage_surface_landing_transition();
         if (frame_index >= 5)
-            velocity_x = velocity_x - 0.4f;
+            velocity_x -= 0.4f;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
         if (advance_frame_and_dispatch())
@@ -2272,12 +2272,12 @@ void Tenshi::update_action()
         if (!input_c)
             button_held = 0;
         if (sequence_index == 2) {
-            velocity_x = velocity_x - 0.75;
+            velocity_x -= 0.75;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
         if (sequence_index == 3) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -2350,12 +2350,12 @@ void Tenshi::update_action()
         if (!input_c)
             button_held = 0;
         if (sequence_index == 2) {
-            velocity_x = velocity_x - 0.75;
+            velocity_x -= 0.75;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
         if (sequence_index == 3) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -2447,7 +2447,7 @@ void Tenshi::update_action()
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 7;
         if (!sequence_index && frame_index >= 8 && frame_index <= 11) {
-            velocity_x = velocity_x - 4.0;
+            velocity_x -= 4.0;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -2649,12 +2649,12 @@ void Tenshi::update_action()
             }
             if (sequence_time >= 20) {
                 next_sequence_block();
-                velocity_y = velocity_y * 0.25;
+                velocity_y *= 0.25;
             }
         }
         if (sequence_index == 2 || sequence_index == 3) {
             velocity_y -= acceleration_y;
-            velocity_x = velocity_x - 0.25;
+            velocity_x -= 0.25;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -2988,7 +2988,7 @@ void Tenshi::update_action()
     case FIGHTER_USE_GUARD_REVERSAL_CARD:
         resolve_stage_surface_landing_transition();
         if (frame_index > 5) {
-            velocity_x = velocity_x - 3.0;
+            velocity_x -= 3.0;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -3144,7 +3144,7 @@ void Tenshi::update_action()
                                   200.0 + 200.0 * counter_0) *
                                      facing,
                     -100.0f, facing, 1, packet, 3);
-                counter_0 = counter_0 + 1.0;
+                counter_0 += 1.0;
             }
             if (count_0 >= 120) {
                 next_sequence_block();
@@ -3242,7 +3242,7 @@ void Tenshi::update_action()
         }
         if (g_battle_stage == 5 && hand_count == 2) {
             terrain_backdrop_shift += speed_1;
-            speed_1 = speed_1 - 1.0;
+            speed_1 -= 1.0;
             if (speed_1 < 0.0f)
                 speed_1 = 0.0f;
             if (terrain_backdrop_shift >= 800.0f)
@@ -3279,7 +3279,7 @@ void Tenshi::update_action()
             }
             if (sequence_time % interval == 0) {
                 dispatch_character_wave_handle(1);
-                angle_0 = angle_0 + 20.0;
+                angle_0 += 20.0;
                 float packet[3];
                 packet[0] = angle_0;
                 packet[1] = (static_cast<unsigned>(selector_random_roll(4))) + speed;
@@ -3333,14 +3333,14 @@ void Tenshi::update_action()
             position_y = stage_surface_height_at_x(this) + 200.0;
             position_x = 800.0f;
             if (++count_0 >= 120) {
-                terrain_segment_heights[0] = terrain_segment_heights[0] - 1.0;
-                terrain_segment_heights[1] = terrain_segment_heights[1] - 1.0;
-                terrain_segment_heights[2] = terrain_segment_heights[2] - 1.0;
-                terrain_segment_heights[3] = terrain_segment_heights[3] - 1.0;
-                terrain_segment_heights[4] = terrain_segment_heights[4] - 1.0;
-                terrain_segment_heights[5] = terrain_segment_heights[5] - 1.0;
-                terrain_segment_heights[6] = terrain_segment_heights[6] - 1.0;
-                terrain_segment_heights[7] = terrain_segment_heights[7] - 1.0;
+                terrain_segment_heights[0] -= 1.0;
+                terrain_segment_heights[1] -= 1.0;
+                terrain_segment_heights[2] -= 1.0;
+                terrain_segment_heights[3] -= 1.0;
+                terrain_segment_heights[4] -= 1.0;
+                terrain_segment_heights[5] -= 1.0;
+                terrain_segment_heights[6] -= 1.0;
+                terrain_segment_heights[7] -= 1.0;
                 terrain_backdrop_shift = terrain_segment_heights[0];
                 if (terrain_backdrop_shift < 0.0f)
                     terrain_backdrop_shift = 0.0f;
@@ -3369,7 +3369,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 1) {
             if (remaining_4 > 0.0f)
-                remaining_4 = remaining_4 - 1.0;
+                remaining_4 -= 1.0;
             if (!sequence_time) {
                 set_story_card_banner(-1);
                 story_spell_result_eligible = 1;

@@ -56,8 +56,8 @@ bool FileBufferContext::load_encoded(const char *path)
   unsigned char *cursor=data;
   for(unsigned i=0;i<size;++i,++cursor){
       *cursor ^= key;
-      key = key + delta;
-      delta = delta - 107;
+      key += delta;
+      delta -= 107;
   }
  }
  return true;

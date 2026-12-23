@@ -514,7 +514,7 @@ void PatchouliObject::finalize_action() {
             SCALE_RANDOMLY(20, 0.1f, 1.0);
             spin_0 = random_float(4) + 2.0;
             if (static_cast<unsigned>(selector_random_roll(100)) <= 50)
-                spin_0 = spin_0 * -1.0;
+                spin_0 *= -1.0;
             rotation_x = 75;
         }
         if (sequence_index == 4) {

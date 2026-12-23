@@ -65,9 +65,9 @@ void CBattleManagerBase::run_attack_projectile_collision_phase()
         std::list< ::AttackObject *>::iterator it=fighter_hit_candidates[slot].begin();
         std::list< ::AttackObject *>::iterator end=fighter_hit_candidates[slot].end();
         for (;it!=end;++it) {
-            resolve_attack_candidate_against_fighter((*it),other);
+            resolve_attack_candidate_against_fighter(*it,other);
             if (((*it)->attack_state.prepared_frame->attack_flags & PatCanHitOwnSide)!=0)
-                resolve_attack_candidate_against_fighter((*it),fighters[slot]);
+                resolve_attack_candidate_against_fighter(*it,fighters[slot]);
         }
     }
     // Healing cannot revive a fighter defeated during this pass.

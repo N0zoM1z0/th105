@@ -32,16 +32,16 @@ namespace th105 {
         spawn_owned_object_via_manager(                                                          \
             903,                                                                                 \
             (RANDOM_FLOAT(range) +                                                               \
-             (lookup_orientation_cosine_quantized_abs(180.0 - (packet)[0]) * (radius) * facing + \
+             (lookup_orientation_cosine_quantized_abs(180.0 - packet[0]) * radius * facing + \
               position_x)) -                                                                     \
-                (offset),                                                                        \
+                offset,                                                                        \
             (RANDOM_FLOAT(range) +                                                               \
-             (lookup_orientation_sine_quantized_abs(180.0 - (packet)[0]) * (radius) +            \
+             (lookup_orientation_sine_quantized_abs(180.0 - packet[0]) * radius +            \
               (position_y + 100.0))) -                                                           \
-                (offset),                                                                        \
+                offset,                                                                        \
             facing, 1, packet, 3);                                                               \
     } while (0)
-#define AT_SEQUENCE_FRAME(n, f) (sequence_index == (n) && frame_timer == 0 && frame_index == (f))
+#define AT_SEQUENCE_FRAME(n, f) (sequence_index == n && frame_timer == 0 && frame_index == f)
 #define ADVANCE_TO(n)                     \
     do {                                  \
         if (advance_frame_and_dispatch()) \
@@ -53,7 +53,7 @@ namespace th105 {
             if (input_vertical < 0)          \
                 state_0 = 1;                 \
             if (input_vertical > 0)          \
-                state_0 = (up) ? -1 : 0;     \
+                state_0 = up ? -1 : 0;     \
             if (!input_vertical)             \
                 state_0 = 0;                 \
         }                                    \
@@ -61,7 +61,7 @@ namespace th105 {
             if (input_vertical < 0)          \
                 state_0 = 2;                 \
             if (input_vertical > 0)          \
-                state_0 = (up) ? -2 : 0;     \
+                state_0 = up ? -2 : 0;     \
             if (!input_vertical)             \
                 state_0 = 0;                 \
         }                                    \
@@ -70,7 +70,7 @@ namespace th105 {
             if (input_vertical < 0)          \
                 state_0 = 1;                 \
             if (input_vertical > 0)          \
-                state_0 = (up) ? -1 : 0;     \
+                state_0 = up ? -1 : 0;     \
             if (!input_vertical)             \
                 state_0 = 0;                 \
         }                                    \
@@ -85,7 +85,7 @@ namespace th105 {
     do {                                                                                 \
         emit_effect(CommonEffectDashLineAlternate,                                       \
                     (position_x + 50.0) - static_cast<float>(mt19937_next_u32() % 100u), \
-                    (mt19937_next_u32() % 200u) + position_y, (dir), 1);                 \
+                    (mt19937_next_u32() % 200u) + position_y, dir, 1);                 \
     } while (0)
 
 } // namespace th105
@@ -120,14 +120,14 @@ void Aya::update_action()
             break;
         }
         if (velocity_x > 0.0f) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f) {
                 zero_velocity_acceleration();
                 carry_dash_momentum = 0;
             }
         }
         if (velocity_x < 0.0f) {
-            velocity_x = velocity_x + 0.5;
+            velocity_x += 0.5;
             if (velocity_x > 0.0f) {
                 zero_velocity_acceleration();
                 carry_dash_momentum = 0;
@@ -169,14 +169,14 @@ void Aya::update_action()
             break;
         }
         if (velocity_x > 0.0f) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f) {
                 zero_velocity_acceleration();
                 carry_dash_momentum = 0;
             }
         }
         if (velocity_x < 0.0f) {
-            velocity_x = velocity_x + 0.5;
+            velocity_x += 0.5;
             if (velocity_x > 0.0f) {
                 zero_velocity_acceleration();
                 carry_dash_momentum = 0;
@@ -2514,7 +2514,7 @@ void Aya::update_action()
                 next_sequence_block();
                 return;
             }
-            if ((input_a > 0 || input_b > 0 || input_c > 0)) {
+            if (input_a > 0 || input_b > 0 || input_c > 0) {
                 CHOOSE_FOLLOWUP(0);
                 set_action(AyaSkillShissouYuubi + 4);
                 return;
@@ -2567,7 +2567,7 @@ void Aya::update_action()
                 velocity_y *= 0.5;
                 return;
             }
-            if ((input_b > 0 || input_c > 0)) {
+            if (input_b > 0 || input_c > 0) {
                 CHOOSE_FOLLOWUP(1);
                 set_action(AyaSkillShissouYuubi + 4);
                 return;
@@ -2624,7 +2624,7 @@ void Aya::update_action()
                 velocity_y *= 0.5;
                 return;
             }
-            if ((input_b > 0 || input_c > 0)) {
+            if (input_b > 0 || input_c > 0) {
                 CHOOSE_FOLLOWUP(1);
                 set_action(AyaSkillShissouYuubi + 4);
                 return;
@@ -2693,7 +2693,7 @@ void Aya::update_action()
                 velocity_y *= 0.5;
                 return;
             }
-            if ((input_b > 0 || input_c > 0)) {
+            if (input_b > 0 || input_c > 0) {
                 CHOOSE_FOLLOWUP(1);
                 set_action(AyaSkillShissouYuubi + 4);
                 return;
@@ -3150,9 +3150,9 @@ void Aya::update_action()
             if (flag_0 == 1)
                 velocity_x *= 0.92f;
             if (facing * input_horizontal > 0)
-                velocity_x += (skill_levels[AyaLevelTenguDrum] * 0.1f + 0.25);
+                velocity_x += skill_levels[AyaLevelTenguDrum] * 0.1f + 0.25;
             if (facing * input_horizontal < 0)
-                velocity_x -= (skill_levels[AyaLevelTenguDrum] * 0.1f + 0.25);
+                velocity_x -= skill_levels[AyaLevelTenguDrum] * 0.1f + 0.25;
             if (velocity_x > 10.0)
                 velocity_x = 10.0;
             if (velocity_x < -12.0)
@@ -3228,9 +3228,9 @@ void Aya::update_action()
             if (flag_0 == 1)
                 velocity_x *= 0.92f;
             if (facing * input_horizontal > 0)
-                velocity_x += (skill_levels[AyaLevelTenguDrum] * 0.1f + 0.25);
+                velocity_x += skill_levels[AyaLevelTenguDrum] * 0.1f + 0.25;
             if (facing * input_horizontal < 0)
-                velocity_x -= (skill_levels[AyaLevelTenguDrum] * 0.1f + 0.25);
+                velocity_x -= skill_levels[AyaLevelTenguDrum] * 0.1f + 0.25;
             if (velocity_x > 25.0)
                 velocity_x = 25.0;
             if (velocity_x < -12.0)

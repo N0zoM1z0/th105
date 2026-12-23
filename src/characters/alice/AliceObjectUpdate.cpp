@@ -780,8 +780,8 @@ case AliceObjectDeployableDollChild: {
                                                 packet, 3);
                 return;
             }
-            if ((position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
-                 position_y < -160.0f))
+            if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
+                 position_y < -160.0f)
                 RETIRE();
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             STEP_POSITION();
@@ -1052,8 +1052,8 @@ case AliceObjectNingyouMusou: {
             velocity_x *= 0.2f;
             return;
         }
-        if ((position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
-             position_y < -160.0f))
+        if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
+             position_y < -160.0f)
             RETIRE();
         velocity_y -= 0.5;
         position_x = static_cast<double>(facing) * velocity_x + position_x;
@@ -4915,7 +4915,7 @@ case AliceStoryObjectSuicideSquad: {
             velocity_x *= 0.2f;
             return;
         }
-        if((position_x>1580.0f || position_x<-300.0f || position_y>1000.0f)) RETIRE();
+        if(position_x>1580.0f || position_x<-300.0f || position_y>1000.0f) RETIRE();
         switch(g_battle_difficulty) {
         case DifficultyLunatic: {
             turn_heading_toward_related(0.0f, 1.5f, 100.0f);

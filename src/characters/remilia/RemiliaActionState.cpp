@@ -55,14 +55,14 @@ __forceinline void Remilia::idle_motion()
         return;
     }
     if (velocity_x > 0.0f) {
-        velocity_x = velocity_x - 0.5;
+        velocity_x -= 0.5;
         if (velocity_x < 0.0f) {
             zero_velocity_acceleration();
             carry_dash_momentum = 0;
         }
     }
     if (velocity_x < 0.0f) {
-        velocity_x = velocity_x + 0.5;
+        velocity_x += 0.5;
         if (velocity_x > 0.0f) {
             zero_velocity_acceleration();
             carry_dash_momentum = 0;
@@ -146,7 +146,7 @@ __forceinline void Remilia::recovery_jump(float vx, float vy)
 
 __forceinline void Remilia::decelerate(double amount, bool clear)
 {
-    velocity_x = velocity_x - amount;
+    velocity_x -= amount;
     if (velocity_x < 0.0f) {
         velocity_x = 0.0f;
         if (clear)
@@ -504,7 +504,7 @@ __forceinline void Remilia::diving_sealing_fear(float vx)
         }
     }
     if (sequence_index == 4 || sequence_index == 5) {
-        velocity_x = velocity_x + 0.5;
+        velocity_x += 0.5;
         if (velocity_x > 0.0f)
             velocity_x = 0.0f;
         velocity_y -= acceleration_y;
@@ -552,7 +552,7 @@ __forceinline void Remilia::hover(double height)
 {
     position_y = stage_surface_height_at_x(this) + height - offset_0;
     if (offset_0 != 0.0f)
-        offset_0 = offset_0 * 0.95f;
+        offset_0 *= 0.95f;
     if (offset_0 <= 1.0f)
         offset_0 = 0.0f;
 }
@@ -845,7 +845,7 @@ void Remilia::update_action()
             }
         }
         if (sequence_index == 3) {
-            velocity_x = velocity_x - 2.0;
+            velocity_x -= 2.0;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -876,7 +876,7 @@ void Remilia::update_action()
             }
         }
         if (sequence_index == 3) {
-            velocity_x = velocity_x + 4.0;
+            velocity_x += 4.0;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -942,7 +942,7 @@ void Remilia::update_action()
         return;
     case FighterGroundDashForwardBrake:
         resolve_stage_surface_landing_transition();
-        velocity_x = velocity_x - 0.5;
+        velocity_x -= 0.5;
         if (velocity_x < 0.0f) {
             velocity_x = 0.0f;
             carry_dash_momentum = 0;
@@ -1148,12 +1148,12 @@ void Remilia::update_action()
     case FighterFlightLanding:
         resolve_stage_surface_landing_transition();
         if (velocity_x > 0.0f) {
-            velocity_x = velocity_x - 1.25;
+            velocity_x -= 1.25;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
         if (velocity_x < 0.0f) {
-            velocity_x = velocity_x + 1.25;
+            velocity_x += 1.25;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1262,7 +1262,7 @@ void Remilia::update_action()
             }
         }
         if (sequence_index == 2) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1271,7 +1271,7 @@ void Remilia::update_action()
         if (!sequence_index || sequence_index == 3)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 3) {
-            velocity_x = velocity_x + 2.0;
+            velocity_x += 2.0;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1449,7 +1449,7 @@ void Remilia::update_action()
         if (try_directional_high_jump(1))
             return;
         if (velocity_x > 0.0f)
-            velocity_x = velocity_x - 0.9f;
+            velocity_x -= 0.9f;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
         if (advance_frame_and_dispatch())
@@ -1575,7 +1575,7 @@ void Remilia::update_action()
             if (sequence_time > 30) {
                 next_sequence_block();
                 velocity_y = 6.0f;
-                velocity_x = velocity_x * 0.5;
+                velocity_x *= 0.5;
             }
         }
         if (sequence_index == 2) {
@@ -2186,7 +2186,7 @@ void Remilia::update_action()
                                            facing, 1, packet, 3);
         }
         if (entry(4))
-            velocity_x = velocity_x * 0.5;
+            velocity_x *= 0.5;
         return;
     case RemiliaSkillDemonLordCradle + SkillStrong:
         if (!sequence_index || sequence_index == 6)
@@ -2224,7 +2224,7 @@ void Remilia::update_action()
                                            facing, 1, packet, 3);
         }
         if (entry(4))
-            velocity_x = velocity_x * 0.5;
+            velocity_x *= 0.5;
         return;
     case RemiliaSkillRocketKickUp:
         ground_demon_lord_walk_b(-70.0f);
@@ -2352,7 +2352,7 @@ void Remilia::update_action()
             resolve_stage_surface_landing_transition();
         if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
             velocity_y -= acceleration_y;
-            velocity_x = velocity_x + 0.5;
+            velocity_x += 0.5;
             if (velocity_x > -2.0f)
                 velocity_x = -2.0f;
         }
@@ -2461,7 +2461,7 @@ void Remilia::update_action()
             if (sequence_index == 3 && ++count_0 >= 30) {
                 acceleration_y = 0.5f;
                 next_sequence_block();
-                velocity_y = velocity_y * 0.5;
+                velocity_y *= 0.5;
                 velocity_x = 0.5 * velocity_x;
                 return;
             }
@@ -2471,7 +2471,7 @@ void Remilia::update_action()
             spawn_offset(RemiliaObjectDemonKingCradle, 75, 145.0, packet, 3);
         }
         if (sequence_index == 4 || sequence_index == 5) {
-            velocity_x = velocity_x - 0.2f;
+            velocity_x -= 0.2f;
             if (velocity_x < 2.0f)
                 velocity_x = 2.0f;
             velocity_y -= acceleration_y;
@@ -2577,7 +2577,7 @@ void Remilia::update_action()
             if (sequence_index == 1 && ++count_0 >= 45) {
                 acceleration_y = 0.5f;
                 next_sequence_block();
-                velocity_y = velocity_y * 0.5;
+                velocity_y *= 0.5;
                 velocity_x = 0.5 * velocity_x;
                 return;
             }
@@ -2587,7 +2587,7 @@ void Remilia::update_action()
             spawn_offset(RemiliaObjectDraculaCradle, 90, 125.0, packet, 3);
         }
         if (sequence_index == 2 || sequence_index == 3) {
-            velocity_x = velocity_x - 0.2f;
+            velocity_x -= 0.2f;
             if (velocity_x < 2.0f)
                 velocity_x = 2.0f;
             velocity_y -= acceleration_y;
@@ -2627,7 +2627,7 @@ void Remilia::update_action()
         }
         if (entry(4)) {
             velocity_x = 50.0f;
-            velocity_y = velocity_y - 25.0;
+            velocity_y -= 25.0;
             dispatch_character_wave_handle(55);
             float packet[3] = {0.0f, 0.0f, 2.0f};
             spawn_offset(RemiliaObjectBadLadyScramble, 90, 25.0, packet, 3);
@@ -2679,7 +2679,7 @@ void Remilia::update_action()
                     spawn_offset(RemiliaObjectMiserableFate, 20, 100.0, packet, 4);
                 }
                 attack_state.owner_fighter->dispatch_character_wave_handle(16);
-                counter_0 = counter_0 + 1.0;
+                counter_0 += 1.0;
             }
         }
         if (advance_frame_and_dispatch())
@@ -2722,7 +2722,7 @@ void Remilia::update_action()
         return;
     case FighterStoryDashForward:
         if (velocity_x > 12.0f) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 12.0f)
                 velocity_x = 12.0f;
         }
@@ -2747,14 +2747,14 @@ void Remilia::update_action()
         return;
     case FighterStoryDashBack:
         if (sequence_index == 2) {
-            velocity_x = velocity_x + 2.0;
+            velocity_x += 2.0;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
         if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
             if (!(sequence_time % 5))
                 dash_dust(true);
-            velocity_y = velocity_y - 0.5;
+            velocity_y -= 0.5;
             double y = velocity_y + position_y;
             if (stage_surface_height_at_x(this) >= y && velocity_y < 0.0f) {
                 velocity_y = 0.0f;
@@ -2785,7 +2785,7 @@ void Remilia::update_action()
             }
         }
         if (sequence_index == 1) {
-            velocity_x = velocity_x - 0.75;
+            velocity_x -= 0.75;
             if (velocity_x <= 0.0f) {
                 velocity_x = 0.0f;
                 if (++count_0 >= 2) {
@@ -2796,7 +2796,7 @@ void Remilia::update_action()
             }
         }
         if (sequence_index == 2 || sequence_index == 3) {
-            velocity_y = velocity_y - 0.25;
+            velocity_y -= 0.25;
             double y = velocity_y + position_y;
             if (stage_surface_height_at_x(this) >= y && velocity_y < 0.0f) {
                 zero_velocity_acceleration();
@@ -2829,7 +2829,7 @@ void Remilia::update_action()
                             spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, packet, 4);
                         }
                         attack_state.owner_fighter->dispatch_character_wave_handle(16);
-                        counter_0 = counter_0 + 1.0;
+                        counter_0 += 1.0;
                     }
                     break;
                 case DifficultyHard:
@@ -2845,7 +2845,7 @@ void Remilia::update_action()
                             spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, packet, 4);
                         }
                         attack_state.owner_fighter->dispatch_character_wave_handle(16);
-                        counter_0 = counter_0 + 1.0;
+                        counter_0 += 1.0;
                     }
                     break;
                 case DifficultyNormal:
@@ -2866,7 +2866,7 @@ void Remilia::update_action()
                             spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, packet, 4);
                         }
                         attack_state.owner_fighter->dispatch_character_wave_handle(16);
-                        counter_0 = counter_0 + 1.0;
+                        counter_0 += 1.0;
                     }
                     break;
                 case DifficultyEasy:
@@ -2883,7 +2883,7 @@ void Remilia::update_action()
                         packet[2] = 0.0f;
                         spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, packet, 4);
                         attack_state.owner_fighter->dispatch_character_wave_handle(16);
-                        counter_0 = counter_0 + 1.0;
+                        counter_0 += 1.0;
                     }
                     break;
                 }
@@ -3072,7 +3072,7 @@ void Remilia::update_action()
                 attack_state.remaining_hits = 1;
                 return;
             }
-            velocity_x = velocity_x + 0.1f;
+            velocity_x += 0.1f;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
             velocity_y -= acceleration_y;
@@ -3194,7 +3194,7 @@ void Remilia::update_action()
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(7);
             } else {
-                velocity_x = velocity_x + 0.1f;
+                velocity_x += 0.1f;
                 if (velocity_x > 0.0f)
                     velocity_x = 0.0f;
             }
@@ -3395,7 +3395,7 @@ void Remilia::update_action()
         return;
     case FighterStoryEntranceLeap:
         if (!sequence_index) {
-            velocity_y = velocity_y - 0.3f;
+            velocity_y -= 0.3f;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 dispatch_indexed_event_member(SystemSoundLand);
                 select_sequence(1);
@@ -3419,7 +3419,7 @@ void Remilia::update_action()
             }
         }
         if (sequence_index == 3) {
-            velocity_x = velocity_x - 0.75;
+            velocity_x -= 0.75;
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
                 position_x = 480.0f;
@@ -3442,7 +3442,7 @@ void Remilia::update_action()
             }
         }
         if (sequence_index == 3) {
-            velocity_x = velocity_x - 0.75;
+            velocity_x -= 0.75;
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
                 position_x = 800.0f;

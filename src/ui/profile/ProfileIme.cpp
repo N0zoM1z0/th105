@@ -24,7 +24,7 @@ void __cdecl commit_profile_ime_composition()
     strcpy_s(suffix, sizeof(suffix),
              &g_profile_menu_controller.edit_text[g_profile_menu_controller.cursor_byte]);
     unsigned count;
-    if ((int)(1024 - g_profile_menu_controller.cursor_byte) <
+    if (int(1024 - g_profile_menu_controller.cursor_byte) <
         (int)strlen(g_profile_menu_controller.composition_text))
         count = 1024 - g_profile_menu_controller.cursor_byte;
     else
@@ -33,7 +33,7 @@ void __cdecl commit_profile_ime_composition()
               1024 - g_profile_menu_controller.cursor_byte,
               g_profile_menu_controller.composition_text, count);
     g_profile_menu_controller.cursor_byte += length;
-    if ((int)(1024 - g_profile_menu_controller.cursor_byte) < (int)strlen(suffix))
+    if (int(1024 - g_profile_menu_controller.cursor_byte) < (int)strlen(suffix))
         count = 1024 - g_profile_menu_controller.cursor_byte;
     else
         count = strlen(suffix);

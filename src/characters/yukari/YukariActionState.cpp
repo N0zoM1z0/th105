@@ -59,14 +59,14 @@ __forceinline void Yukari::idle_motion()
         return;
     }
     if (velocity_x > 0.0f) {
-        velocity_x = velocity_x - 0.5;
+        velocity_x -= 0.5;
         if (velocity_x < 0.0f) {
             zero_velocity_acceleration();
             carry_dash_momentum = 0;
         }
     }
     if (velocity_x < 0.0f) {
-        velocity_x = velocity_x + 0.5;
+        velocity_x += 0.5;
         if (velocity_x > 0.0f) {
             zero_velocity_acceleration();
             carry_dash_momentum = 0;
@@ -137,7 +137,7 @@ __forceinline void Yukari::recovery_land(short action)
 __forceinline void Yukari::recovery_slide(double step, bool counter_velocity)
 {
     if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
-        velocity_x = velocity_x + step;
+        velocity_x += step;
         if (velocity_x > 0.0f)
             velocity_x = 0.0f;
         if (contact_was_nonprojectile)
@@ -195,7 +195,7 @@ __forceinline bool Yukari::recover_action()
 
 __forceinline void Yukari::decelerate(double amount, bool clear)
 {
-    velocity_x = velocity_x - amount;
+    velocity_x -= amount;
     if (velocity_x < 0.0f) {
         velocity_x = 0.0f;
         if (clear)
@@ -461,7 +461,7 @@ __forceinline void Yukari::air_zenji_youchou_a(float speed, float first_x, float
     if (sequence_index < 5) {
         if (sequence_index == 4) {
             acceleration_y = 0.6f;
-            velocity_y = velocity_y - 0.6f;
+            velocity_y -= 0.6f;
         }
         double y = position_y + velocity_y;
         if (stage_surface_height_at_x(this) >= y && velocity_y < 0.0f) {
@@ -510,7 +510,7 @@ __forceinline void Yukari::hold_gensou_manji_gasa(unsigned &control, float angle
     if (!control)
         button_held = 0;
     if (sequence_index == 1) {
-        rotation_z = rotation_z - 40.0;
+        rotation_z -= 40.0;
         if ((count_0 >= 15 && !button_held) || count_0 >= 120) {
             next_sequence_block();
             rotation_z = 0.0f;
@@ -611,7 +611,7 @@ __forceinline void Yukari::vanish_gensou_kyousou_ana()
 {
     center_x = 0.0f;
     center_y = 100.0f;
-    scale_x = scale_x * 0.8f;
+    scale_x *= 0.8f;
 }
 
 __forceinline void Yukari::opening_gensou_kyousou_ana()
@@ -648,7 +648,7 @@ __forceinline void Yukari::ground_gensou_kyousou_ana()
                 if (facing * input_horizontal > 0)
                     position_x = 450 * facing + position_x;
                 if (facing * input_horizontal < 0)
-                    position_x = position_x - 300 * facing;
+                    position_x -= 300 * facing;
                 if (!input_horizontal)
                     position_x = 250 * facing + position_x;
                 if (position_x > 980.0f && facing == 1)
@@ -689,7 +689,7 @@ __forceinline void Yukari::diving_gensou_kyousou_ana()
     if (sequence_index == 1) {
         center_x = 0.0f;
         center_y = 100.0f;
-        rotation_z = rotation_z - 35.0;
+        rotation_z -= 35.0;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             rotation_z = 0.0f;
             position_y = stage_surface_height_at_x(this);
@@ -698,7 +698,7 @@ __forceinline void Yukari::diving_gensou_kyousou_ana()
         }
     }
     if (sequence_index == 2 && velocity_x != 0.0f) {
-        velocity_x = velocity_x * 0.8f;
+        velocity_x *= 0.8f;
         if (absolute_scalar_float(velocity_x) < 0.01f)
             velocity_x = 0.0f;
     }
@@ -800,7 +800,7 @@ __forceinline void Yukari::falling_nikutai_bunkai_ki()
     velocity_y -= acceleration_y;
     if (sequence_time % 12 == 0)
         dispatch_indexed_event_member(SystemSoundSwingHeavy);
-    rotation_z = rotation_z - 40.0;
+    rotation_z -= 40.0;
     interval_clear();
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         reset_transform();
@@ -858,7 +858,7 @@ __forceinline void Yukari::shower_hikouchuu_nest()
                 position_x,
             base_y - (static_cast<float>(static_cast<unsigned>(selector_random_roll(400)))), facing,
             -1, packet, 3);
-        speed_0 = speed_0 + 1.0;
+        speed_0 += 1.0;
     }
     ++count_0;
 }
@@ -1157,7 +1157,7 @@ void Yukari::update_action()
         return;
     case FighterWallSlam:
         if (sequence_index > 0)
-            rotation_z = rotation_z - 30.0;
+            rotation_z -= 30.0;
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             dispatch_indexed_event_member(SystemSoundImpact);
@@ -1177,7 +1177,7 @@ void Yukari::update_action()
         }
         return;
     case FighterAirHitSpinning:
-        rotation_z = rotation_z - 30.0;
+        rotation_z -= 30.0;
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             dispatch_indexed_event_member(SystemSoundImpact);
@@ -1224,7 +1224,7 @@ void Yukari::update_action()
         return;
     case FighterGroundBounce:
         if (sequence_index > 0) {
-            rotation_z = rotation_z - 40.0;
+            rotation_z -= 40.0;
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 recovery_land(FighterGroundImpact);
@@ -1326,7 +1326,7 @@ void Yukari::update_action()
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
         if (velocity_x > 8.0f) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 8.0f)
                 velocity_x = 8.0f;
         }
@@ -1354,7 +1354,7 @@ void Yukari::update_action()
         if (!sequence_index || sequence_index == 3)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 3) {
-            velocity_x = velocity_x + 2.0;
+            velocity_x += 2.0;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1456,7 +1456,7 @@ void Yukari::update_action()
         return;
     case FighterGroundDashForwardBrake:
         resolve_stage_surface_landing_transition();
-        velocity_x = velocity_x - 0.5;
+        velocity_x -= 0.5;
         if (velocity_x < 0.0f) {
             velocity_x = 0.0f;
             carry_dash_momentum = 0;
@@ -1643,13 +1643,13 @@ void Yukari::update_action()
                 turn_2 += 360;
             if (turn_2 > 0) {
                 if (weather == WEATHER_SUNNY)
-                    angle_1 = angle_1 + 3.0;
+                    angle_1 += 3.0;
                 else
                     angle_1 = angle_1 + 1.0;
             }
             if (turn_2 < 0) {
                 if (weather == WEATHER_SUNNY)
-                    angle_1 = angle_1 - 3.0;
+                    angle_1 -= 3.0;
                 else
                     angle_1 = angle_1 - 1.0;
             }
@@ -1657,7 +1657,7 @@ void Yukari::update_action()
             velocity_y = lookup_orientation_sine_quantized_abs(angle_1) * speed_0;
             if (position_y > 680.0f && velocity_y > 0.0f)
                 velocity_y = 0.0f;
-            speed_0 = speed_0 + 0.3f;
+            speed_0 += 0.3f;
             if (speed_0 > 10.0f)
                 speed_0 = 10.0f;
             if (weather == WEATHER_SUNNY)
@@ -1744,12 +1744,12 @@ void Yukari::update_action()
     case FighterFlightLanding:
         resolve_stage_surface_landing_transition();
         if (velocity_x > 0.0f) {
-            velocity_x = velocity_x - 0.75;
+            velocity_x -= 0.75;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
         if (velocity_x < 0.0f) {
-            velocity_x = velocity_x + 0.75;
+            velocity_x += 0.75;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1857,7 +1857,7 @@ void Yukari::update_action()
         if (!sequence_index || sequence_index == 3)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 3) {
-            velocity_x = velocity_x + 2.0;
+            velocity_x += 2.0;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -2050,7 +2050,7 @@ void Yukari::update_action()
         if (try_directional_high_jump(1))
             return;
         if (frame_index > 4 && velocity_x > 0.0f)
-            velocity_x = velocity_x - 1.0;
+            velocity_x -= 1.0;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
         if (advance_frame_and_dispatch())
@@ -2084,7 +2084,7 @@ void Yukari::update_action()
             return;
         }
         if (flag_0 == 1) {
-            velocity_x = velocity_x * 0.9f;
+            velocity_x *= 0.9f;
             if (velocity_x < 2.0f)
                 velocity_x = 2.0f;
         }
@@ -2112,7 +2112,7 @@ void Yukari::update_action()
         if (sequence_index == 1) {
             center_x = 0.0f;
             center_y = 135.0f;
-            rotation_z = rotation_z + 35.0;
+            rotation_z += 35.0;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 rotation_z = 0.0f;
                 zero_velocity_acceleration();
@@ -2155,8 +2155,8 @@ void Yukari::update_action()
             }
         }
         if (sequence_index == 1) {
-            velocity_y = velocity_y - acceleration_y * 0.5;
-            rotation_z = rotation_z + 40.0;
+            velocity_y -= acceleration_y * 0.5;
+            rotation_z += 40.0;
             velocity_y -= acceleration_y;
             if (sequence_time % 15 == 0)
                 dispatch_indexed_event_member(SystemSoundSwingLight);
@@ -2211,7 +2211,7 @@ void Yukari::update_action()
         if (try_directional_high_jump(1))
             return;
         if (velocity_x > 0.0f)
-            velocity_x = velocity_x - 0.75;
+            velocity_x -= 0.75;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
         if (advance_frame_and_dispatch())
@@ -2256,7 +2256,7 @@ void Yukari::update_action()
                 }
                 charge_card_gauge(10);
                 dispatch_character_wave_handle(2);
-                counter_1 = counter_1 + 1.0;
+                counter_1 += 1.0;
             }
             ++count_1;
         }
@@ -2361,7 +2361,7 @@ void Yukari::update_action()
                 }
                 charge_card_gauge(10);
                 dispatch_character_wave_handle(2);
-                counter_1 = counter_1 + 1.0;
+                counter_1 += 1.0;
             }
             ++count_1;
         }
@@ -2382,7 +2382,7 @@ void Yukari::update_action()
         return;
     case FighterDashShotB:
         if (frame_index >= 10) {
-            velocity_x = velocity_x - 1.0;
+            velocity_x -= 1.0;
             resolve_stage_surface_landing_transition();
         } else
             velocity_x = velocity_x - 0.1f;
@@ -2616,7 +2616,7 @@ void Yukari::update_action()
             if (sequence_index == 1) {
                 if (sequence_time % 12 == 0)
                     dispatch_indexed_event_member(SystemSoundSwingHeavy);
-                rotation_z = rotation_z - 40.0;
+                rotation_z -= 40.0;
                 if (velocity_y < 10.0f)
                     velocity_y = 10.0f;
                 if (attack_state.collision_result) {
@@ -2657,7 +2657,7 @@ void Yukari::update_action()
         if (sequence_index == 1 || sequence_index == 2) {
             if (sequence_time % 12 == 0)
                 dispatch_indexed_event_member(SystemSoundSwingHeavy);
-            rotation_z = rotation_z - 40.0;
+            rotation_z -= 40.0;
             if (attack_state.collision_result && sequence_index == 1 && ++count_0 >= 6) {
                 attack_state.collision_result = 0;
                 count_0 = 0;
@@ -2798,7 +2798,7 @@ void Yukari::update_action()
                     launch_nikutai_bunkai_ki(10.0f);
             }
             if (frame_index == 1) {
-                velocity_x = velocity_x + 0.5;
+                velocity_x += 0.5;
                 if (velocity_x > 15.0f)
                     velocity_x = 15.0f;
                 interval_clear();
@@ -3029,7 +3029,7 @@ void Yukari::update_action()
         return;
     case YukariDopplerEffectPattern:
         if (sequence_index >= 1 && sequence_index <= 3) {
-            velocity_x = velocity_x * 0.98f;
+            velocity_x *= 0.98f;
             velocity_y -= acceleration_y;
             if (velocity_y < 0.0f && !flag_0) {
                 velocity_y = 0.0f;
@@ -3188,7 +3188,7 @@ void Yukari::update_action()
             falling_nikutai_bunkai_ki();
         return;
     case CAST_STORY_AMBUSH:
-        velocity_x = velocity_x * 0.98f;
+        velocity_x *= 0.98f;
         velocity_y = 0.98f * velocity_y;
         if (sequence_index == 1 && sequence_time >= 120) {
             next_sequence_block();
@@ -3339,7 +3339,7 @@ void Yukari::update_action()
         return;
     case YukariYakumoNestPattern:
         if (color_alpha >= 5) {
-            color_alpha = color_alpha - 5;
+            color_alpha -= 5;
             if (advance_frame_and_dispatch())
                 set_action(FighterStoryIdle);
         } else {
@@ -3378,7 +3378,7 @@ void Yukari::update_action()
         return;
     case FighterStoryEntranceLeap:
         if (!sequence_index) {
-            velocity_y = velocity_y - 0.3f;
+            velocity_y -= 0.3f;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);

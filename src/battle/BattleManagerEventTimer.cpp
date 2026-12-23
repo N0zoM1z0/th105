@@ -10,7 +10,7 @@ void CBattleManager::update_presentation()
 {
     if (battle_phase == BattlePhaseFight) {
         if (g_weather != WEATHER_NONE) {
-            g_weather_timer -= (g_pair_state & 1);
+            g_weather_timer -= g_pair_state & 1;
             if (g_weather_timer <= 0) {
                 g_weather_timer = 0;
                 set_weather(WEATHER_NONE, 1);

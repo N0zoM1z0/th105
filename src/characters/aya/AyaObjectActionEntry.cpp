@@ -154,7 +154,7 @@ void AyaObject::finalize_action()
             attack_state.remaining_hits = 1;
             rotation_z = heading[0];
             float payload[3] = {0.0f, 0.0f, 1.0f};
-            reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(
+            spawn_unparented_related_object(
                 AyaObjectTenguNameshi,
                 position_x,
                 position_y,
@@ -242,7 +242,7 @@ void AyaObject::finalize_action()
             attack_state.remaining_hits = 1;
             rotation_z = heading[0];
             float payload[3] = {0.0f, 0.0f, 1.0f};
-            reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(
+            spawn_unparented_related_object(
                 AyaObjectTenguDrum,
                 position_x,
                 position_y,
@@ -402,7 +402,7 @@ void AyaObject::finalize_action()
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             float payload[3] = {0.0f, 0.0f, 1.0f};
-            reinterpret_cast< ::AyaObject *>(this)->spawn_parented_related_object(
+            spawn_parented_related_object(
                 AyaStoryObjectSarutahikoGuidance,
                 position_x,
                 position_y + 100.0f,

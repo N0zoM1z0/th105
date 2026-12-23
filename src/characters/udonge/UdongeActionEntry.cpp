@@ -7,8 +7,7 @@
 
 using namespace th105;
 
-// 0x005D0E60: initial state of each Udonge action. Not exact: the epilogue
-// scheduling of 404 and 650 differs.
+// 0x005D0E60: initial state of each Udonge action.
 void Udonge::finalize_action()
 {
     float payload[3];

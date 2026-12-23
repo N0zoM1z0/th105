@@ -13,7 +13,6 @@
 #pragma float_control(except, off)
 // The SDK float overload must see the non-intrinsic double call and the
 // floating-point environment before defining its inline conversions.
-extern "C" double __cdecl log10(double);
 #pragma function(log10)
 #include <math.h>
 #include "audio/BgmData.hpp"
@@ -177,7 +176,7 @@ bool OggStreamSource::open(const char *path)
 
 }
 
-// SFL loop metadata candidate.
+// The SFL loop metadata reader needs precise floating point with exceptions.
 #pragma float_control(precise,on,push)
 #pragma fenv_access(on)
 #pragma float_control(except,on)
@@ -240,7 +239,7 @@ void OggStreamSource::load_sfl_metadata(const char *audio_path)
 #pragma fenv_access(off)
 #pragma float_control(pop)
 
-// PCM value-lifetime candidate.
+// The PCM fill also runs with precise floating point.
 #pragma float_control(precise,on,push)
 #pragma fenv_access(on)
 #include <string.h>

@@ -77,7 +77,7 @@ void CNetworkServer::publish_input()
             80,
             &packet->result.value);
     } else {
-        const unsigned short current = (server_input = input->resolved_mask & BATTLE_PLAYER_INPUT_MASK);
+        const unsigned short current = server_input = input->resolved_mask & BATTLE_PLAYER_INPUT_MASK;
         input_packet.frame_count = window.frame_count + 1u;
         const unsigned short previous_value = client_input;
         input_packet.inputs.push_front(previous_value);

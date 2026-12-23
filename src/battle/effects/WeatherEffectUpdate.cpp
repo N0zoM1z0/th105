@@ -68,7 +68,7 @@ void WeatherEffectObject::update_action()
             color_alpha = lookup_orientation_sine(sequence_time) * 255.0;
         if (advance_frame_and_dispatch())
             --active;
-        position_x = position_x - 1.0;
+        position_x -= 1.0;
         if (sequence_time >= 180)
             --active;
         return;
@@ -86,7 +86,7 @@ void WeatherEffectObject::update_action()
             color_alpha = lookup_orientation_sine(sequence_time) * 255.0;
         if (advance_frame_and_dispatch())
             --active;
-        position_x = position_x + 1.0;
+        position_x += 1.0;
         if (sequence_time >= 180)
             --active;
         return;
@@ -104,7 +104,7 @@ void WeatherEffectObject::update_action()
             color_alpha = lookup_orientation_sine(sequence_time) * 255.0;
         if (advance_frame_and_dispatch())
             --active;
-        position_x = position_x - 1.0;
+        position_x -= 1.0;
         if (sequence_time >= 180)
             --active;
         return;
@@ -121,7 +121,7 @@ void WeatherEffectObject::update_action()
             }
         } else
             color_alpha = lookup_orientation_sine(sequence_time) * 255.0;
-        position_x = position_x + 1.0;
+        position_x += 1.0;
         if (advance_frame_and_dispatch())
             --active;
         if (sequence_time >= 180)
@@ -188,20 +188,20 @@ void WeatherEffectObject::update_action()
             if (velocity_y + position_y <= -100.0) {
                 frame_index = 1;
                 frame_timer = 0;
-                velocity_x = velocity_x * 0.5;
+                velocity_x *= 0.5;
                 velocity_y = -velocity_y * 0.15f;
                 return;
             }
             if (position_y <= 0.0 && static_cast<unsigned>(selector_random_roll(100)) <= 30) {
                 frame_index = 1;
                 frame_timer = 0;
-                velocity_x = velocity_x * 0.5;
+                velocity_x *= 0.5;
                 velocity_y = -velocity_y * 0.25;
                 return;
             }
         }
         if (frame_index == 1) {
-            velocity_y = velocity_y - 0.75;
+            velocity_y -= 0.75;
             if (color_alpha < 10) {
                 --active;
                 return;
@@ -228,20 +228,20 @@ void WeatherEffectObject::update_action()
             if (velocity_y + position_y <= 0.0) {
                 frame_index = 1;
                 frame_timer = 0;
-                velocity_x = velocity_x * 0.5;
+                velocity_x *= 0.5;
                 velocity_y = -velocity_y * 0.15f;
                 return;
             }
             if (position_y < 50.0 && static_cast<unsigned>(selector_random_roll(100)) <= 30) {
                 frame_index = 1;
                 frame_timer = 0;
-                velocity_x = velocity_x * 0.5;
+                velocity_x *= 0.5;
                 velocity_y = -velocity_y * 0.15f;
                 return;
             }
         }
         if (frame_index == 1) {
-            velocity_y = velocity_y - 0.5;
+            velocity_y -= 0.5;
             if (color_alpha < 10) {
                 --active;
                 return;
@@ -267,7 +267,7 @@ void WeatherEffectObject::update_action()
             color_alpha += 3;
         else
             color_alpha = 128;
-        drift = drift + 0.25;
+        drift += 0.25;
         set_sprite_uv_size(drift, 0.0f);
         if (advance_frame_and_dispatch())
             --active;
@@ -288,7 +288,7 @@ void WeatherEffectObject::update_action()
             color_alpha += 3;
         else
             color_alpha = 128;
-        position_x = position_x - 0.6f;
+        position_x -= 0.6f;
         if (advance_frame_and_dispatch())
             --active;
         return;
@@ -319,7 +319,7 @@ void WeatherEffectObject::update_action()
         return;
     }
     case WeatherEffectSnow + 1: {
-        rotation_z = rotation_z + 1.0;
+        rotation_z += 1.0;
         if (g_event_runtime_state != WEATHER_SNOW || stage_weather)
             retiring = 1;
         if (retiring == 1 || sequence_time > 240) {
@@ -374,7 +374,7 @@ void WeatherEffectObject::update_action()
             color_alpha = lookup_orientation_sine(sequence_time) * 255.0;
         if (advance_frame_and_dispatch())
             --active;
-        position_x = position_x - 1.0;
+        position_x -= 1.0;
         if (sequence_time >= 180)
             --active;
         return;
@@ -392,7 +392,7 @@ void WeatherEffectObject::update_action()
             color_alpha = lookup_orientation_sine(sequence_time) * 255.0;
         if (advance_frame_and_dispatch())
             --active;
-        position_x = position_x + 1.0;
+        position_x += 1.0;
         if (sequence_time >= 180)
             --active;
         return;
@@ -410,7 +410,7 @@ void WeatherEffectObject::update_action()
             color_alpha = lookup_orientation_sine(sequence_time) * 255.0;
         if (advance_frame_and_dispatch())
             --active;
-        position_x = position_x - 1.0;
+        position_x -= 1.0;
         if (sequence_time >= 180)
             --active;
         return;
@@ -427,7 +427,7 @@ void WeatherEffectObject::update_action()
             }
         } else
             color_alpha = lookup_orientation_sine(sequence_time) * 255.0;
-        position_x = position_x + 1.0;
+        position_x += 1.0;
         if (advance_frame_and_dispatch())
             --active;
         if (sequence_time >= 180)
@@ -491,7 +491,7 @@ void WeatherEffectObject::update_action()
             color_alpha += 3;
         else
             color_alpha = 128;
-        drift = drift + 0.25;
+        drift += 0.25;
         set_sprite_uv_size(drift, 0.0f);
         return;
     }
@@ -547,7 +547,7 @@ void WeatherEffectObject::update_action()
             color_alpha += 3;
         else
             color_alpha = 128;
-        drift = drift - 0.5;
+        drift -= 0.5;
         set_sprite_uv_size(drift, 0.0f);
         return;
     }
@@ -565,7 +565,7 @@ void WeatherEffectObject::update_action()
             color_alpha += 3;
         else
             color_alpha = 255;
-        position_x = position_x - 0.8f;
+        position_x -= 0.8f;
         if (advance_frame_and_dispatch())
             --active;
         return;
@@ -635,7 +635,7 @@ void WeatherEffectObject::update_action()
         if (advance_frame_and_dispatch())
             --active;
         rotation_z = drift + rotation_z;
-        scale_y = scale_y + 0.01f;
+        scale_y += 0.01f;
         if (sequence_time >= 180)
             --active;
         return;
@@ -656,7 +656,7 @@ void WeatherEffectObject::update_action()
         if (advance_frame_and_dispatch())
             --active;
         rotation_z = drift + rotation_z;
-        scale_y = scale_y + 0.01f;
+        scale_y += 0.01f;
         if (sequence_time >= 180)
             --active;
         return;
@@ -677,7 +677,7 @@ void WeatherEffectObject::update_action()
         if (advance_frame_and_dispatch())
             --active;
         rotation_z = drift + rotation_z;
-        scale_y = scale_y + 0.01f;
+        scale_y += 0.01f;
         if (sequence_time >= 180)
             --active;
         return;
@@ -697,7 +697,7 @@ void WeatherEffectObject::update_action()
         } else
             color_alpha = lookup_orientation_sine(sequence_time) * 255.0;
         rotation_z = drift + rotation_z;
-        scale_y = scale_y + 0.01f;
+        scale_y += 0.01f;
         if (advance_frame_and_dispatch())
             --active;
         if (sequence_time >= 180)

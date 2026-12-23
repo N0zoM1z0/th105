@@ -19,14 +19,14 @@ __forceinline void Patchouli::idle_motion()
         zero_velocity_acceleration();
     else {
         if (velocity_x > 0.0f) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f) {
                 zero_velocity_acceleration();
                 carry_dash_momentum = 0;
             }
         }
         if (velocity_x < 0.0f) {
-            velocity_x = velocity_x + 0.5;
+            velocity_x += 0.5;
             if (velocity_x > 0.0f) {
                 zero_velocity_acceleration();
                 carry_dash_momentum = 0;
@@ -342,8 +342,7 @@ void Patchouli::update_action()
             element_orb_ticks = 0;
     }
     if (skill_pushback_speed > 0.0f) {
-        skill_pushback_speed =
-            skill_pushback_speed - (0.4f - skill_levels[PatchouliLevelSpringWind] * 0.05f);
+        skill_pushback_speed -= 0.4f - skill_levels[PatchouliLevelSpringWind] * 0.05f;
         if (skill_pushback_speed < 0.0f)
             skill_pushback_speed = 0.0f;
         outgoing_push_x = -skill_pushback_speed;
@@ -373,28 +372,28 @@ void Patchouli::update_action()
         ++count_2;
         switch (g_battle_difficulty) {
         case DifficultyLunatic:
-            speed_1 = speed_1 + 0.05f;
+            speed_1 += 0.05f;
             if (speed_1 >= 5.0f)
                 speed_1 = 5.0f;
             angle_0 = speed_1 + angle_0;
             angle_2 -= speed_1;
             break;
         case DifficultyHard:
-            speed_1 = speed_1 + 0.04f;
+            speed_1 += 0.04f;
             if (speed_1 >= 4.0f)
                 speed_1 = 4.0f;
             angle_0 = speed_1 + angle_0;
             angle_2 -= speed_1;
             break;
         case DifficultyNormal:
-            speed_1 = speed_1 + 0.03f;
+            speed_1 += 0.03f;
             if (speed_1 >= 4.0f)
                 speed_1 = 4.0f;
             angle_0 = speed_1 + angle_0;
             angle_2 -= speed_1;
             break;
         case DifficultyEasy:
-            speed_1 = speed_1 + 0.02f;
+            speed_1 += 0.02f;
             if (speed_1 >= 2.0f)
                 speed_1 = 2.0f;
             angle_0 = speed_1 + angle_0;
@@ -639,7 +638,7 @@ void Patchouli::update_action()
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 2) {
-            velocity_x = velocity_x + 2.0;
+            velocity_x += 2.0;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -708,7 +707,7 @@ void Patchouli::update_action()
         return;
     case FighterGroundDashForwardBrake:
         resolve_stage_surface_landing_transition();
-        velocity_x = velocity_x - 0.5;
+        velocity_x -= 0.5;
         if (velocity_x < 0.0f) {
             velocity_x = 0.0f;
             carry_dash_momentum = 0;
@@ -914,18 +913,18 @@ void Patchouli::update_action()
             if (turn_2 < -180)
                 turn_2 += 360;
             if (angle_1 > 180.0f)
-                angle_1 = angle_1 - 360.0;
+                angle_1 -= 360.0;
             if (angle_1 < -180.0f)
-                angle_1 = angle_1 + 360.0;
+                angle_1 += 360.0;
             if (turn_2 > 0) {
                 if (weather == WEATHER_SUNNY)
-                    angle_1 = angle_1 + 5.0;
+                    angle_1 += 5.0;
                 else
                     angle_1 = angle_1 + 4.0;
             }
             if (turn_2 < 0) {
                 if (weather == WEATHER_SUNNY)
-                    angle_1 = angle_1 - 5.0;
+                    angle_1 -= 5.0;
                 else
                     angle_1 = angle_1 - 4.0;
             }
@@ -1036,12 +1035,12 @@ void Patchouli::update_action()
     case FighterFlightLanding:
         resolve_stage_surface_landing_transition();
         if (velocity_x > 0.0f) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
         if (velocity_x < 0.0f) {
-            velocity_x = velocity_x + 0.5;
+            velocity_x += 0.5;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1154,7 +1153,7 @@ void Patchouli::update_action()
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 2) {
-            velocity_x = velocity_x + 2.0;
+            velocity_x += 2.0;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1231,7 +1230,7 @@ void Patchouli::update_action()
         if (try_directional_high_jump(0))
             return;
         if (carry_dash_momentum) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
                 carry_dash_momentum = 0;
@@ -1249,7 +1248,7 @@ void Patchouli::update_action()
         if (try_directional_high_jump(0))
             return;
         if (carry_dash_momentum) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
                 carry_dash_momentum = 0;
@@ -1298,7 +1297,7 @@ void Patchouli::update_action()
             return;
         if (!input_a)
             button_held = 0;
-        velocity_x = velocity_x - 0.5;
+        velocity_x -= 0.5;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
         if (advance_frame_and_dispatch())
@@ -1339,7 +1338,7 @@ void Patchouli::update_action()
         if (try_directional_high_jump(0))
             return;
         if (carry_dash_momentum > 0) {
-            velocity_x = velocity_x - 0.6f;
+            velocity_x -= 0.6f;
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
                 carry_dash_momentum = 0;
@@ -1364,7 +1363,7 @@ void Patchouli::update_action()
         }
         if (!sequence_index) {
             if (velocity_x > 0.0f) {
-                velocity_x = velocity_x - 1.0;
+                velocity_x -= 1.0;
                 if (velocity_x < 0.0f)
                     velocity_x = 0.0f;
             }
@@ -1388,7 +1387,7 @@ void Patchouli::update_action()
                     velocity_x = 0.0f;
             }
             if (frame_index >= 2 && frame_index <= 7) {
-                velocity_x = velocity_x - 0.5;
+                velocity_x -= 0.5;
                 if (velocity_x < 10.0f)
                     velocity_x = 10.0f;
                 if (sequence_time % 10 == 0) {
@@ -1399,7 +1398,7 @@ void Patchouli::update_action()
                 }
             }
             if (frame_index >= 8) {
-                velocity_x = velocity_x - 0.3f;
+                velocity_x -= 0.3f;
                 if (velocity_x < 0.0f)
                     velocity_x = 0.0f;
             }
@@ -1410,7 +1409,7 @@ void Patchouli::update_action()
         if (try_directional_high_jump(1))
             return;
         if (frame_index >= 5) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1530,7 +1529,7 @@ void Patchouli::update_action()
             set_action(FighterFall);
         if (!sequence_index && !frame_timer && frame_index == 4) {
             dispatch_character_wave_handle(18);
-            velocity_x = velocity_x * 0.5;
+            velocity_x *= 0.5;
             velocity_y = 3.0f;
             acceleration_y = 0.0f;
             float packet[3] = {-85.0f, 20.0f, 12.0f};
@@ -1562,7 +1561,7 @@ void Patchouli::update_action()
             if (sequence_time > 30) {
                 next_sequence_block();
                 velocity_y = 6.0f;
-                velocity_x = velocity_x * 0.5;
+                velocity_x *= 0.5;
             }
         }
         if (sequence_index == 2) {
@@ -1581,7 +1580,7 @@ void Patchouli::update_action()
         resolve_stage_surface_landing_transition();
         if (try_directional_high_jump(0))
             return;
-        velocity_x = velocity_x - 0.5;
+        velocity_x -= 0.5;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
         if (attack_state.collision_result) {
@@ -1609,11 +1608,11 @@ void Patchouli::update_action()
         if (try_directional_high_jump(1))
             return;
         if (frame_index <= 6) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         } else {
-            velocity_x = velocity_x + 0.5;
+            velocity_x += 0.5;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1629,7 +1628,7 @@ void Patchouli::update_action()
                 ring_spring_wind_ground(packet, 101);
             }
             if (!frame_timer && frame_index == 7) {
-                velocity_x = velocity_x - 10.0;
+                velocity_x -= 10.0;
                 carry_dash_momentum = 0;
             }
         }
@@ -1639,7 +1638,7 @@ void Patchouli::update_action()
         if (try_directional_high_jump(1))
             return;
         if (frame_index > 5) {
-            velocity_x = velocity_x - 3.0;
+            velocity_x -= 3.0;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1867,7 +1866,7 @@ void Patchouli::update_action()
             return;
         resolve_stage_surface_landing_transition();
         if (frame_index >= 7) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -2104,7 +2103,7 @@ void Patchouli::update_action()
         if (try_directional_high_jump(1))
             return;
         resolve_stage_surface_landing_transition();
-        velocity_x = velocity_x - 0.5;
+        velocity_x -= 0.5;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
         if (advance_frame_and_dispatch())
@@ -2126,7 +2125,7 @@ void Patchouli::update_action()
         if (!input_b)
             button_held = 0;
         if (velocity_x < 0.0f) {
-            velocity_x = velocity_x + 0.75;
+            velocity_x += 0.75;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -2164,7 +2163,7 @@ void Patchouli::update_action()
         if (!input_c)
             button_held = 0;
         if (velocity_x < 0.0f) {
-            velocity_x = velocity_x + 0.75;
+            velocity_x += 0.75;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -2635,7 +2634,7 @@ void Patchouli::update_action()
                         packet[0] = counter_2 * -7.0;
                         orbit_autumn_edge(packet);
                     }
-                    counter_2 = counter_2 + 1.0;
+                    counter_2 += 1.0;
                 }
             }
             ++count_1;
@@ -2685,7 +2684,7 @@ void Patchouli::update_action()
                         packet[0] = counter_2 * -7.0;
                         orbit_autumn_edge(packet);
                     }
-                    counter_2 = counter_2 + 1.0;
+                    counter_2 += 1.0;
                 }
             }
             ++count_1;
@@ -2917,7 +2916,7 @@ void Patchouli::update_action()
                         position_x,
                     lookup_orientation_sine_quantized_abs(-counter_2 * 140.0) * 25.0, facing, 1,
                     packet, 4);
-                counter_2 = counter_2 + 1.0;
+                counter_2 += 1.0;
             }
         }
         if (advance_frame_and_dispatch())
@@ -2957,7 +2956,7 @@ void Patchouli::update_action()
                         position_x,
                     lookup_orientation_sine_quantized_abs(-counter_2 * 140.0) * 25.0, facing, 1,
                     packet, 4);
-                counter_2 = counter_2 + 1.0;
+                counter_2 += 1.0;
             }
         }
         if (advance_frame_and_dispatch())
@@ -3068,7 +3067,7 @@ void Patchouli::update_action()
         resolve_stage_surface_landing_transition();
         if (count_0 > 0) {
             ++count_0;
-            spread_0 = spread_0 + 0.5;
+            spread_0 += 0.5;
             if (count_0 % 2 == 1 && count_1 < 20) {
                 float packet[3] = {lookup_orientation_sine_quantized_abs(10 * count_0) * spread_0,
                                    25.0f, 1.0f};
@@ -3303,7 +3302,7 @@ void Patchouli::update_action()
         }
         if (count_0 > 0) {
             ++count_0;
-            spread_0 = spread_0 + 0.5;
+            spread_0 += 0.5;
             if (count_0 % 2 == 1 && count_1 < 20) {
                 float packet[3] = {lookup_orientation_sine_quantized_abs(10 * count_0) * spread_0,
                                    25.0f, 1.0f};
@@ -3358,7 +3357,7 @@ void Patchouli::update_action()
     case FIGHTER_USE_GUARD_REVERSAL_CARD:
         resolve_stage_surface_landing_transition();
         if (carry_dash_momentum) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
                 carry_dash_momentum = 0;
@@ -3412,7 +3411,7 @@ void Patchouli::update_action()
             velocity_y -= acceleration_y;
         }
         if (sequence_index == 3) {
-            velocity_x = velocity_x * 0.98f;
+            velocity_x *= 0.98f;
             velocity_y = 0.98f * velocity_y;
         }
         if (advance_frame_and_dispatch())
@@ -3456,7 +3455,7 @@ void Patchouli::update_action()
             }
         }
         if (sequence_index == 2) {
-            velocity_x = velocity_x * 0.98f;
+            velocity_x *= 0.98f;
             velocity_y = 0.98f * velocity_y;
         }
         if (advance_frame_and_dispatch()) {
@@ -3505,7 +3504,7 @@ void Patchouli::update_action()
         return;
     case FighterStoryEntranceLeap:
         if (!sequence_index) {
-            velocity_y = velocity_y - 0.3f;
+            velocity_y -= 0.3f;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);

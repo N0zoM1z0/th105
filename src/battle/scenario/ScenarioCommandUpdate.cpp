@@ -56,7 +56,7 @@ typedef std::deque<unsigned short> ScenarioControlDeque;
 // The storage's peek and pop are inlined here, reading the deque's length
 // field; size() compiles differently.
 #define SCENARIO_CONTROL_COUNT(slot) \
-    (reinterpret_cast<const ShortDequeLayout &>((slot).controls).live_count)
+    (reinterpret_cast<const ShortDequeLayout &>(slot.controls).live_count)
 
 static __forceinline unsigned short scenario_peek_inline()
 {

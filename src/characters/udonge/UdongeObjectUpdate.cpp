@@ -1113,7 +1113,7 @@ void UdongeObject::update_action()
                     set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                     if (sequence_time < 45 && attack_state.collision_result == 0) {
                         position_x = facing*velocity_x+position_x;
-                        position_y = position_y+velocity_y;
+                        position_y += velocity_y;
                         if (attack_state.collision_result == th105::CollisionGrazed) {
                             attack_state.collision_result = 0;
                             ++attack_state.remaining_hits;
@@ -1158,7 +1158,7 @@ void UdongeObject::update_action()
                                         double next_y = position_y+velocity_y;
                     if (!(stage_surface_height_at_x(this) >= next_y) && attack_state.collision_result == 0) {
                         position_x = facing*velocity_x+position_x;
-                        position_y = position_y+velocity_y;
+                        position_y += velocity_y;
                     } else {
                         owner_character->dispatch_character_wave_handle(2);
                         float packet[3] = {
@@ -1944,7 +1944,7 @@ void UdongeObject::update_action()
                         }
                         velocity_y -= acceleration_y;
                         position_x = facing*velocity_x+position_x;
-                        position_y = position_y+velocity_y;
+                        position_y += velocity_y;
                     } else {
                         if (color_alpha >= 10) {
                             color_alpha -= 10;
@@ -2001,7 +2001,7 @@ void UdongeObject::update_action()
                         }
                         velocity_y -= acceleration_y;
                         position_x = facing*velocity_x+position_x;
-                        position_y = position_y+velocity_y;
+                        position_y += velocity_y;
                     } else {
                         if (color_alpha >= 10) {
                             color_alpha -= 10;
@@ -2326,7 +2326,7 @@ void UdongeObject::update_action()
                 if (color_alpha > 15) color_alpha -= 15;
                 else retire();
                 position_x = facing*velocity_x+position_x;
-                position_y = position_y+velocity_y;
+                position_y += velocity_y;
             }
             if (sequence_index == 4) {
                 velocity_x = 0.0f;
@@ -2345,7 +2345,7 @@ void UdongeObject::update_action()
                     return;
                 }
                 position_x = facing*velocity_x+position_x;
-                position_y = position_y+velocity_y;
+                position_y += velocity_y;
             }
             if (sequence_index >= 5 && sequence_index <= 7) {
                 if (color_alpha > 10) color_alpha -= 10;
@@ -2889,7 +2889,7 @@ void UdongeObject::update_action()
                 velocity_x += 0.25;
                 velocity_y *= 0.98f;
                 position_x = facing*velocity_x+position_x;
-                position_y = position_y+velocity_y;
+                position_y += velocity_y;
                 break;
             case 7:
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -3012,7 +3012,7 @@ void UdongeObject::update_action()
                 velocity_x += 0.35f;
                 velocity_y *= 0.98f;
                 position_x = facing*velocity_x+position_x;
-                position_y = position_y+velocity_y;
+                position_y += velocity_y;
                 break;
             case 7:
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -3182,7 +3182,7 @@ void UdongeObject::update_action()
                         }
                     }
                     position_x = facing*velocity_x+position_x;
-                    position_y = position_y+velocity_y;
+                    position_y += velocity_y;
                     break;
                 }
             case 1:
@@ -4011,7 +4011,7 @@ void UdongeObject::update_action()
                     if (position_x > 1220.0f && facing*velocity_x > 0.0) velocity_x = 0.0f;
                     if (position_x < 60.0 && facing*velocity_x < 0.0) velocity_x = 0.0f;
                     position_x = facing*velocity_x+position_x;
-                    position_y = position_y+velocity_y;
+                    position_y += velocity_y;
                                         double next_y = position_y+velocity_y;
                     if (stage_surface_height_at_x(this) >= next_y) {
                         velocity_x = 0.0f;

@@ -325,7 +325,7 @@ void SuikaObject::finalize_action() {
             scale_y = scale_x = random_float(15) * 0.1f + 1.0;
             rate_0 = random_float(10);
             if (static_cast<unsigned>(selector_random_roll(100)) <= 50)
-                rate_0 = rate_0 * -1.0;
+                rate_0 *= -1.0;
             delay_0 = selector_random_roll(35) + 45;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }

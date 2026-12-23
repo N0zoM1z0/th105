@@ -27,10 +27,10 @@ int CSelect::update_stage()
         bgm_cursor.selection = 0;
         stage_scroll_ticks = 10;
         if (stage_input.hold.vertical > 0) {
-            stage_row_offset = stage_row_offset + 1.0;
+            stage_row_offset += 1.0;
             stage_scroll_start_offset = stage_row_offset;
         } else {
-            stage_row_offset = stage_row_offset - 1.0;
+            stage_row_offset -= 1.0;
             stage_scroll_start_offset = stage_row_offset;
         }
         return SceneSelect;

@@ -12,24 +12,6 @@
 
 namespace th105 {
 
-extern "C" void __cdecl _invalid_parameter_noinfo(void);
-
-namespace {
-
-typedef void *(__thiscall *SpawnOwnedObject)(
-    void *manager,
-    void *parent,
-    void *related,
-    int action_id,
-    float x,
-    float y,
-    signed char facing_value,
-    signed char draw_layer,
-    const float *copied_words,
-    int copied_word_count);
-
-} // namespace
-
 } // namespace th105
 
 // Replace an eligible projectile with a burst and its flash during the order window.
@@ -119,21 +101,9 @@ void *CharacterObjectEx<FighterType, ObjectType>::spawn_unparented_related_objec
     const float *copied_words,
     int copied_word_count)
 {
-    void *manager = owner_character->object_manager;
-    SpawnOwnedObject const spawn =
-        reinterpret_cast<SpawnOwnedObject>(
-            (*reinterpret_cast<void ***>(manager))[1]);
-    return spawn(
-        manager,
-        0,
-        attack_state.credited_fighter,
-        action_id,
-        x,
-        y,
-        facing_value,
-        draw_layer,
-        copied_words,
-        copied_word_count);
+    return owner_character->object_manager->spawn_object(
+        0, attack_state.credited_fighter, action_id, x, y, facing_value, draw_layer,
+        copied_words, copied_word_count);
 }
 
 template <typename FighterType, typename ObjectType>
@@ -146,19 +116,9 @@ void *CharacterObjectEx<FighterType, ObjectType>::spawn_parented_related_object(
     const float *copied_words,
     int copied_word_count)
 {
-    void *manager = owner_character->object_manager;
-    return reinterpret_cast<SpawnOwnedObject>(
-        (*reinterpret_cast<void ***>(manager))[1])(
-            manager,
-            this,
-            attack_state.credited_fighter,
-            action_id,
-            x,
-            y,
-            facing_value,
-            draw_layer,
-            copied_words,
-            copied_word_count);
+    return owner_character->object_manager->spawn_object(
+        this, attack_state.credited_fighter, action_id, x, y, facing_value, draw_layer,
+        copied_words, copied_word_count);
 }
 
 template <typename FighterType, typename ObjectType>

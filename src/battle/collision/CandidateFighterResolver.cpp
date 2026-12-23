@@ -40,12 +40,12 @@ void CBattleManagerBase::resolve_attack_candidate_against_fighter(
             return;
         }
         overlap = test_attack_against_primary_box(
-            reinterpret_cast<::AttackObject *>(candidate),
-            reinterpret_cast<::AttackObject *>(fighter));
+            static_cast<::AttackObject *>(candidate),
+            static_cast<::AttackObject *>(fighter));
     } else {
         overlap = test_attack_against_hurt_boxes(
-            reinterpret_cast<::AttackObject *>(candidate),
-            reinterpret_cast<::AttackObject *>(fighter));
+            static_cast<::AttackObject *>(candidate),
+            static_cast<::AttackObject *>(fighter));
     }
     if (overlap == 0) {
         return;

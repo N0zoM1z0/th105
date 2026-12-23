@@ -35,14 +35,14 @@ void CSpriteEx::commit_transform()
 void CSpriteEx::translate(float x, float y, float z)
 {
     working_quad[0].x = x + working_quad[0].x;
-    working_quad[0].y = working_quad[0].y + y;
-    working_quad[0].z = working_quad[0].z + z;
-    working_quad[1].x = working_quad[1].x + x;
-    working_quad[1].y = working_quad[1].y + y;
-    working_quad[1].z = working_quad[1].z + z;
-    working_quad[2].x = working_quad[2].x + x;
-    working_quad[2].y = working_quad[2].y + y;
-    working_quad[2].z = working_quad[2].z + z;
+    working_quad[0].y += y;
+    working_quad[0].z += z;
+    working_quad[1].x += x;
+    working_quad[1].y += y;
+    working_quad[1].z += z;
+    working_quad[2].x += x;
+    working_quad[2].y += y;
+    working_quad[2].z += z;
     working_quad[3].x = x + working_quad[3].x;
     working_quad[3].y = y + working_quad[3].y;
     working_quad[3].z = z + working_quad[3].z;
@@ -51,8 +51,8 @@ void CSpriteEx::translate(float x, float y, float z)
 void CSpriteEx::scale_x(float scale)
 {
     working_quad[0].x = scale * working_quad[0].x;
-    working_quad[1].x = working_quad[1].x * scale;
-    working_quad[2].x = working_quad[2].x * scale;
+    working_quad[1].x *= scale;
+    working_quad[2].x *= scale;
     working_quad[3].x = scale * working_quad[3].x;
 }
 
@@ -66,8 +66,8 @@ void CSpriteEx::scale_x(float scale, float pivot)
 void CSpriteEx::scale_y(float scale)
 {
     working_quad[0].y = scale * working_quad[0].y;
-    working_quad[1].y = working_quad[1].y * scale;
-    working_quad[2].y = working_quad[2].y * scale;
+    working_quad[1].y *= scale;
+    working_quad[2].y *= scale;
     working_quad[3].y = scale * working_quad[3].y;
 }
 
@@ -81,8 +81,8 @@ void CSpriteEx::scale_y(float scale, float pivot)
 void CSpriteEx::scale_z(float scale)
 {
     working_quad[0].z = scale * working_quad[0].z;
-    working_quad[1].z = working_quad[1].z * scale;
-    working_quad[2].z = working_quad[2].z * scale;
+    working_quad[1].z *= scale;
+    working_quad[2].z *= scale;
     working_quad[3].z = scale * working_quad[3].z;
 }
 

@@ -6,10 +6,10 @@ float AttackObject::calculate_live_damage_scale()
 {
     float result = attack_state.owner_fighter->attack_multiplier *
         attack_state.opponent->damage_taken_multiplier;
-    result = result * attack_state.credited_fighter->combo_rate;
+    result *= attack_state.credited_fighter->combo_rate;
 
     if (attack_state.opponent->attack_state.health < 0) {
-        result = result * 0.7f;
+        result *= 0.7f;
     } else if (attack_state.opponent->attack_state.max_health > attack_state.opponent->attack_state.health) {
         result =
             ((attack_state.opponent->attack_state.health /
@@ -33,19 +33,19 @@ float AttackObject::calculate_live_damage_scale()
 
     const unsigned char modifiers = attack_state.credited_fighter->combo_modifiers;
     if ((modifiers & 1) != 0) {
-        result = result * 0.8f;
+        result *= 0.8f;
     }
     if ((modifiers & 2) != 0) {
-        result = result * 0.8f;
+        result *= 0.8f;
     }
     if ((modifiers & ComboGuardCrush) != 0) {
-        result = result * 0.8f;
+        result *= 0.8f;
     }
     if ((modifiers & ComboSkillCancel) != 0) {
-        result = result * 0.85f;
+        result *= 0.85f;
     }
     if ((modifiers & ComboSpellCardCancel) != 0) {
-        result = result * 0.85f;
+        result *= 0.85f;
     }
     return result;
 }
@@ -54,10 +54,10 @@ float AttackObject::calculate_prepared_damage_scale()
 {
     float result = attack_state.owner_fighter->attack_multiplier *
         attack_state.opponent->damage_taken_multiplier;
-    result = result * attack_state.credited_fighter->combo_rate;
+    result *= attack_state.credited_fighter->combo_rate;
 
     if (attack_state.opponent->attack_state.prepared_health < 0) {
-        result = result * 0.7f;
+        result *= 0.7f;
     } else if (attack_state.opponent->attack_state.max_health > attack_state.opponent->attack_state.prepared_health) {
         result =
             ((attack_state.opponent->attack_state.prepared_health /
@@ -81,19 +81,19 @@ float AttackObject::calculate_prepared_damage_scale()
 
     const unsigned char modifiers = attack_state.credited_fighter->combo_modifiers;
     if ((modifiers & 1) != 0) {
-        result = result * 0.8f;
+        result *= 0.8f;
     }
     if ((modifiers & 2) != 0) {
-        result = result * 0.8f;
+        result *= 0.8f;
     }
     if ((modifiers & ComboGuardCrush) != 0) {
-        result = result * 0.8f;
+        result *= 0.8f;
     }
     if ((modifiers & ComboSkillCancel) != 0) {
-        result = result * 0.85f;
+        result *= 0.85f;
     }
     if ((modifiers & ComboSpellCardCancel) != 0) {
-        result = result * 0.85f;
+        result *= 0.85f;
     }
     return result;
 }

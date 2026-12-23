@@ -573,7 +573,7 @@ void Aya::update_cpu_action_policy()
                 }
                 if (distance_x <= (((velocity_x > 0.0f) + 1) * 120)) {
                     int const rising =
-                        (position_y < attack_state.opponent->position_y && velocity_y > 0.0f);
+                        position_y < attack_state.opponent->position_y && velocity_y > 0.0f;
                     if (distance_y < (rising * 150 + 100) && RANDOM_BELOW(1000) < 50)
                         PRESS_AND_BREAK(input_a, 0, 0)
                 }
@@ -609,7 +609,7 @@ void Aya::update_cpu_action_policy()
                 }
                 if (distance_x <= (((velocity_x > 0.0f) + 1) * 120)) {
                     int const rising =
-                        (position_y < attack_state.opponent->position_y && velocity_y > 0.0f);
+                        position_y < attack_state.opponent->position_y && velocity_y > 0.0f;
                     if (distance_y < (rising * 150 + 100) && RANDOM_BELOW(1000) < 50)
                         PRESS_AND_BREAK(input_a, 0, 0)
                 }

@@ -43,8 +43,8 @@ void AyaObject::update_action()
                 next_sequence_block();
                 return;
             }
-            if ((position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
-                 position_y < -160.0f)) {
+            if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
+                 position_y < -160.0f) {
                 retire();
                 return;
             }
@@ -53,7 +53,7 @@ void AyaObject::update_action()
             scale = scale_x + 0.05f;
             scale_x = scale;
             scale_y = scale;
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 1.0;
+            spawn_params[SpawnParamSpeed] -= 1.0;
             if (spawn_params[SpawnParamSpeed] < 1.0f)
                 spawn_params[SpawnParamSpeed] = 1.0f;
         }
@@ -89,16 +89,15 @@ void AyaObject::update_action()
                 next_sequence_block();
                 return;
             }
-            spawn_params[SpawnParamHeading] =
-                spawn_params[SpawnParamHeading] + spawn_params[SpawnParamTurn1];
+            spawn_params[SpawnParamHeading] += spawn_params[SpawnParamTurn1];
             set_velocity_polar(spawn_params[SpawnParamHeading], 40.0f);
             rotation_z = spawn_params[SpawnParamHeading];
             position_x += facing * velocity_x;
             position_y += velocity_y;
         }
         if (sequence_index == 1) {
-            scale_x = scale_x + 0.1f;
-            scale_y = scale_y + 0.1f;
+            scale_x += 0.1f;
+            scale_y += 0.1f;
             if (color_alpha < 5) {
                 retire();
                 return;
@@ -140,8 +139,8 @@ void AyaObject::update_action()
                 next_sequence_block();
                 return;
             }
-            if ((position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
-                 position_y < -160.0f)) {
+            if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
+                 position_y < -160.0f) {
                 retire();
                 return;
             }
@@ -151,7 +150,7 @@ void AyaObject::update_action()
             }
         }
         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-        spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 1.0;
+        spawn_params[SpawnParamSpeed] -= 1.0;
         if (spawn_params[SpawnParamSpeed] < 1.0f)
             spawn_params[SpawnParamSpeed] = 1.0f;
         position_x += facing * velocity_x;
@@ -192,15 +191,15 @@ void AyaObject::update_action()
             double const next_angle = rotation_z + 10.0;
             color_alpha -= 15;
             rotation_z = next_angle;
-            scale_x = scale_x + 0.05000000074505806;
-            scale_y = scale_y + 0.05000000074505806;
+            scale_x += 0.05000000074505806;
+            scale_y += 0.05000000074505806;
         }
         if (sequence_index == 0) {
-            velocity_x = velocity_x - 0.6000000238418579;
-            rotation_z = rotation_z + 40.0;
+            velocity_x -= 0.6000000238418579;
+            rotation_z += 40.0;
         }
         if (sequence_index == 2) {
-            velocity_x = velocity_x * 0.8999999761581421;
+            velocity_x *= 0.8999999761581421;
         }
         position_x += facing * velocity_x;
         position_y += velocity_y;
@@ -231,8 +230,8 @@ void AyaObject::update_action()
                 select_sequence(3);
                 return;
             }
-            if ((position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
-                 position_y < -160.0f)) {
+            if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
+                 position_y < -160.0f) {
                 retire();
                 return;
             }
@@ -277,7 +276,7 @@ void AyaObject::update_action()
             scale = scale_x + 0.05000000074505806;
             scale_x = scale;
             scale_y = scale;
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 1.0;
+            spawn_params[SpawnParamSpeed] -= 1.0;
             if (spawn_params[SpawnParamSpeed] < 1.0f)
                 spawn_params[SpawnParamSpeed] = 1.0f;
         }
@@ -314,8 +313,8 @@ void AyaObject::update_action()
             }
             if (attack_state.collision_result)
                 next_sequence_block();
-            spawn_params[SpawnParamHeading] = spawn_params[SpawnParamHeading] - 1.0;
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 0.5;
+            spawn_params[SpawnParamHeading] -= 1.0;
+            spawn_params[SpawnParamSpeed] -= 0.5;
             if (spawn_params[SpawnParamSpeed] < 15.0f)
                 spawn_params[SpawnParamSpeed] = 15.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -324,8 +323,8 @@ void AyaObject::update_action()
             position_y += velocity_y;
         }
         if (sequence_index == 1) {
-            scale_x = scale_x + 0.1f;
-            scale_y = scale_y + 0.1f;
+            scale_x += 0.1f;
+            scale_y += 0.1f;
             if (color_alpha < 5) {
                 retire();
                 return;
@@ -360,20 +359,20 @@ void AyaObject::update_action()
             }
             color_alpha -= 20;
             position_x = static_cast<double>(position_x) + 8 * facing;
-            rotation_z = rotation_z + 10.0;
+            rotation_z += 10.0;
             scale = scale_x + 0.1f;
             scale_x = scale;
             scale_y = scale;
         } break;
         case 2: {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 0.5;
+            spawn_params[SpawnParamSpeed] -= 0.5;
             if (spawn_params[SpawnParamSpeed] < 0.5f)
                 spawn_params[SpawnParamSpeed] = 0.5f;
             bool const negative_counter = sequence_time < 0;
             position_x += facing * velocity_x;
-            position_y = position_y + velocity_y * 0.25;
-            rotation_z = rotation_z + spin_1;
+            position_y += velocity_y * 0.25;
+            rotation_z += spin_1;
             scale = scale_x + 0.02f;
             scale_x = scale;
             scale_y = scale;
@@ -397,7 +396,7 @@ void AyaObject::update_action()
             degrees_0 += 10;
             if (degrees_0 > 90)
                 degrees_0 = 90;
-            spawn_params[SpawnParamHeading] = spawn_params[SpawnParamHeading] + 5.0;
+            spawn_params[SpawnParamHeading] += 5.0;
             radius_2 =
                 lookup_orientation_sine_quantized_abs(degrees_0) * spawn_params[SpawnParamSpeed];
             position_x =
@@ -409,7 +408,7 @@ void AyaObject::update_action()
                     radius_2 +
                 anchor_y_1;
             rotation_z = -spawn_params[SpawnParamHeading] - 90 * facing;
-            anchor_x_0 = anchor_x_0 + 8 * facing;
+            anchor_x_0 += 8 * facing;
         } break;
         }
         if (position_x > 1580.0f || position_x < -300.0f || position_y > 1200.0f ||
@@ -527,7 +526,7 @@ void AyaObject::update_action()
             if (sequence_time >= 10)
                 attack_state.remaining_hits = 0;
             if (!attack_state.remaining_hits) {
-                spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.8500000238418579;
+                spawn_params[SpawnParamSpeed] *= 0.8500000238418579;
                 if (color_alpha < 10) {
                     retire();
                     return;
@@ -543,7 +542,7 @@ void AyaObject::update_action()
             scale = scale_x + 0.1f;
             scale_x = scale;
             scale_y = scale;
-            rotation_z = rotation_z + 10.0;
+            rotation_z += 10.0;
             if (current_alpha < 15) {
                 retire();
                 return;
@@ -553,7 +552,7 @@ void AyaObject::update_action()
         case 2: {
             unsigned char const current_alpha = color_alpha;
             rotation_z += spin_0;
-            spin_0 = spin_0 * 0.949999988079071;
+            spin_0 *= 0.949999988079071;
             scale = scale_x + 0.1f;
             scale_x = scale;
             scale_y = scale;
@@ -585,7 +584,7 @@ void AyaObject::update_action()
         }
         if (sequence_index == 0) {
             ::Aya *const owner = owner_character;
-            rotation_z = rotation_z + 10.0;
+            rotation_z += 10.0;
             position_x = owner->position_x;
             position_y = owner->position_y;
             if (!(sequence_time % 5)) {
@@ -603,7 +602,7 @@ void AyaObject::update_action()
 
         if (sequence_index == 1) {
             unsigned char const current_alpha = color_alpha;
-            rotation_z = rotation_z + 10.0;
+            rotation_z += 10.0;
             scale = scale_x + 0.2f;
             scale_x = scale;
             scale_y = scale;
@@ -614,10 +613,10 @@ void AyaObject::update_action()
             color_alpha = current_alpha - 15;
         }
         if (sequence_index == 2 || sequence_index == 3) {
-            rotation_z = rotation_z + 30.0;
+            rotation_z += 30.0;
             scale = scale_x + growth_0;
             scale_x = scale;
-            growth_0 = growth_0 - 0.05000000074505806;
+            growth_0 -= 0.05000000074505806;
             if (growth_0 < 0.0099999998f)
                 growth_0 = 0.0099999998f;
             unsigned char const current_alpha = color_alpha;
@@ -651,7 +650,7 @@ void AyaObject::update_action()
             scale = scale_x + 0.05000000074505806;
             scale_x = scale;
             scale_y = scale;
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 3.0;
+            spawn_params[SpawnParamSpeed] -= 3.0;
             if (spawn_params[SpawnParamSpeed] < 1.0f)
                 spawn_params[SpawnParamSpeed] = 1.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -675,20 +674,20 @@ void AyaObject::update_action()
             degrees_0 += 6;
             if (degrees_0 >= 90)
                 degrees_0 = 90;
-            growth_0 = growth_0 + 0.05000000074505806;
+            growth_0 += 0.05000000074505806;
             scale = lookup_orientation_sine(degrees_0) + 1.0 + growth_0;
             scale_x = scale;
             scale_y = scale;
         }
         if (sequence_index == 1) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 0.5;
+            spawn_params[SpawnParamSpeed] -= 0.5;
             if (spawn_params[SpawnParamSpeed] < 0.5f)
                 spawn_params[SpawnParamSpeed] = 0.5f;
             bool const negative_counter = sequence_time < 0;
             position_x += facing * velocity_x;
-            position_y = position_y + velocity_y * 0.25;
-            rotation_z = rotation_z + rate_1;
+            position_y += velocity_y * 0.25;
+            rotation_z += rate_1;
             scale = scale_x + 0.02f;
             scale_x = scale;
             scale_y = scale;
@@ -712,7 +711,7 @@ void AyaObject::update_action()
             position_y = owner->position_y;
         }
         if (sequence_index == 3) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 10.0f)
                 velocity_x = 10.0f;
             if (attack_state.collision_result == th105::CollisionClashOverpowered ||
@@ -746,7 +745,7 @@ void AyaObject::update_action()
             scale = scale_x + 0.2f;
             scale_x = scale;
             scale_y = scale;
-            rotation_z = rotation_z + 15.0;
+            rotation_z += 15.0;
             if (current_alpha <= 20) {
                 retire();
                 return;
@@ -758,7 +757,7 @@ void AyaObject::update_action()
             scale = scale_x + 0.15f;
             scale_x = scale;
             scale_y = scale;
-            rotation_z = rotation_z + 25.0;
+            rotation_z += 25.0;
             if (current_alpha <= 10) {
                 retire();
                 return;
@@ -798,7 +797,7 @@ void AyaObject::update_action()
                 attack_state.collision_result = 0;
             }
             if (!attack_state.remaining_hits) {
-                spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.8500000238418579;
+                spawn_params[SpawnParamSpeed] *= 0.8500000238418579;
                 if (color_alpha < 10) {
                     retire();
                     return;
@@ -819,7 +818,7 @@ void AyaObject::update_action()
             scale = scale_x + 0.1f;
             scale_x = scale;
             scale_y = scale;
-            rotation_z = rotation_z + 10.0;
+            rotation_z += 10.0;
             if (current_alpha < 15) {
                 retire();
                 return;
@@ -829,7 +828,7 @@ void AyaObject::update_action()
         case 2: {
             unsigned char const current_alpha = color_alpha;
             rotation_z += spin_0;
-            spin_0 = spin_0 * 0.949999988079071;
+            spin_0 *= 0.949999988079071;
             scale = scale_x + 0.1f;
             scale_x = scale;
             scale_y = scale;
@@ -874,14 +873,14 @@ void AyaObject::update_action()
             if (attack_state.health < 0 || sequence_time >= 15 ||
                 attack_state.remaining_hits <= 0) {
                 select_sequence(2);
-                velocity_x = velocity_x * 0.1f;
-                velocity_y = velocity_y * 0.1f;
+                velocity_x *= 0.1f;
+                velocity_y *= 0.1f;
                 return;
             }
             break;
         case 2:
-            velocity_y = velocity_y + 0.5;
-            velocity_x = velocity_x + 0.25;
+            velocity_y += 0.5;
+            velocity_x += 0.25;
             if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
                 position_y < -200.0f) {
                 retire();
@@ -968,10 +967,10 @@ void AyaObject::update_action()
             double const owner_y = owner->position_y;
             color_alpha -= 10;
             position_y = owner_y + 100.0;
-            scale_x = scale_x + rate_0;
+            scale_x += rate_0;
             scale_y = scale_x;
-            rotation_z = rotation_z + 20.0;
-            rate_0 = rate_0 - 0.03f;
+            rotation_z += 20.0;
+            rate_0 -= 0.03f;
             if (rate_0 < 0.0099999998f)
                 rate_0 = 0.0099999998f;
         }
@@ -982,7 +981,7 @@ void AyaObject::update_action()
 
     case AyaObjectMomijiSenpuu: {
         if (sequence_index < 2) {
-            velocity_x = velocity_x - 0.4000000059604645;
+            velocity_x -= 0.4000000059604645;
             if (velocity_x < 1.0f)
                 velocity_x = 1.0f;
             if (!(sequence_time % 10)) {
@@ -992,7 +991,7 @@ void AyaObject::update_action()
                 emit_effect(CommonEffectSmokeD, position_x, position_y, -facing, 1);
             }
         } else {
-            velocity_x = velocity_x - 0.2f;
+            velocity_x -= 0.2f;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1103,11 +1102,11 @@ void AyaObject::update_action()
                 }
             }
             if (sequence_time < 240) {
-                ramp_1 = ramp_1 + 0.5;
+                ramp_1 += 0.5;
                 if (ramp_1 > 7.0f)
                     ramp_1 = 7.0f;
             } else {
-                ramp_1 = ramp_1 - 0.5;
+                ramp_1 -= 0.5;
                 if (ramp_1 < 0.0f)
                     ramp_1 = 0.0f;
             }
@@ -1139,14 +1138,14 @@ void AyaObject::update_action()
             }
         }
         if (sequence_index == 2) {
-            rotation_z = rotation_z + rate_0;
+            rotation_z += rate_0;
             if (sequence_time == 120) {
                 retire();
                 return;
             }
         }
         if (sequence_index == 3) {
-            rotation_z = rotation_z + rate_0;
+            rotation_z += rate_0;
             if (sequence_time == 120) {
                 retire();
                 return;
@@ -1166,7 +1165,7 @@ void AyaObject::update_action()
         }
         if (sequence_index == 0) {
             ::Aya *const owner = owner_character;
-            rotation_z = rotation_z + 10.0;
+            rotation_z += 10.0;
             position_x = owner->position_x;
             position_y = owner->position_y;
             if (!(sequence_time % 5)) {
@@ -1183,7 +1182,7 @@ void AyaObject::update_action()
         }
         if (sequence_index == 1) {
             unsigned char const current_alpha = color_alpha;
-            rotation_z = rotation_z + 10.0;
+            rotation_z += 10.0;
             scale = scale_x + 0.3f;
             scale_x = scale;
             scale_y = scale;
@@ -1194,9 +1193,9 @@ void AyaObject::update_action()
             color_alpha = current_alpha - 15;
         }
         if (sequence_index == 2 || sequence_index == 3) {
-            rotation_z = rotation_z + 30.0;
-            scale_x = scale_x + rate_0;
-            rate_0 = rate_0 - 0.05000000074505806;
+            rotation_z += 30.0;
+            scale_x += rate_0;
+            rate_0 -= 0.05000000074505806;
             if (rate_0 < 0.0099999998f)
                 rate_0 = 0.0099999998f;
             unsigned char const current_alpha = color_alpha;
@@ -1230,7 +1229,7 @@ void AyaObject::update_action()
             scale = scale_x + 0.05000000074505806;
             scale_x = scale;
             scale_y = scale;
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 3.0;
+            spawn_params[SpawnParamSpeed] -= 3.0;
             if (spawn_params[SpawnParamSpeed] < 1.0f)
                 spawn_params[SpawnParamSpeed] = 1.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -1261,7 +1260,7 @@ void AyaObject::update_action()
             scale = scale_x + 0.05000000074505806;
             scale_x = scale;
             scale_y = scale;
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 3.0;
+            spawn_params[SpawnParamSpeed] -= 3.0;
             if (spawn_params[SpawnParamSpeed] < 1.0f)
                 spawn_params[SpawnParamSpeed] = 1.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -1269,8 +1268,8 @@ void AyaObject::update_action()
             position_y += velocity_y;
         }
         if (sequence_index == 8) {
-            scale_x = scale_x + 0.2f;
-            scale_y = scale_y + 0.1f;
+            scale_x += 0.2f;
+            scale_y += 0.1f;
         }
         if (advance_frame_and_dispatch())
             retire();
@@ -1302,8 +1301,7 @@ void AyaObject::update_action()
             }
             if (attack_state.collision_result)
                 next_sequence_block();
-            spawn_params[SpawnParamHeading] =
-                spawn_params[SpawnParamHeading] + spawn_params[SpawnParamTurn1];
+            spawn_params[SpawnParamHeading] += spawn_params[SpawnParamTurn1];
             set_velocity_polar(spawn_params[SpawnParamHeading], 40.0f);
             rotation_z = spawn_params[SpawnParamHeading];
             position_x += facing * velocity_x;
@@ -1311,8 +1309,8 @@ void AyaObject::update_action()
         }
         if (sequence_index == 1) {
             unsigned char const prior_alpha = color_alpha;
-            scale_x = scale_x + 0.1f;
-            scale_y = scale_y + 0.1f;
+            scale_x += 0.1f;
+            scale_y += 0.1f;
             if (prior_alpha < 5) {
                 retire();
                 return;
@@ -1360,8 +1358,8 @@ void AyaObject::update_action()
         }
         if (sequence_index == 2) {
             attack_state.remaining_hits = 0;
-            scale_y = scale_y * 0.8999999761581421;
-            scale_x = scale_x + 0.2f;
+            scale_y *= 0.8999999761581421;
+            scale_x += 0.2f;
         }
         if (position_x < -300.0f || position_x >= 1680.0f) {
             retire();
@@ -1378,7 +1376,7 @@ void AyaObject::update_action()
             velocity_x = 60.0f;
             velocity_y = 16.0f;
             position_x = facing * 60.0 + position_x;
-            position_y = position_y + 16.0;
+            position_y += 16.0;
             if (position_x > 1380.0f || position_x < -100.0f) {
                 retire();
                 return;
@@ -1388,7 +1386,7 @@ void AyaObject::update_action()
         case 1:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             position_x = facing * velocity_x + position_x;
-            position_y = position_y + velocity_y;
+            position_y += velocity_y;
             if (position_x > 1480.0f || position_x < -200.0f) {
                 retire();
                 return;
@@ -1399,7 +1397,7 @@ void AyaObject::update_action()
         case 3:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             position_x = facing * velocity_x + position_x;
-            position_y = position_y + velocity_y;
+            position_y += velocity_y;
             if (position_x > 2080.0f || position_x < -800.0f) {
                 retire();
                 return;
@@ -1415,16 +1413,16 @@ void AyaObject::update_action()
 
         case 5: {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.8999999761581421;
+            spawn_params[SpawnParamSpeed] *= 0.8999999761581421;
             unsigned char const alpha = color_alpha;
-            scale_x = scale_x - 0.004999999888241291;
+            scale_x -= 0.004999999888241291;
             if (alpha < 5) {
                 retire();
                 return;
             }
-            color_alpha = color_alpha - 5;
+            color_alpha -= 5;
             position_x = facing * velocity_x + position_x;
-            position_y = position_y + velocity_y;
+            position_y += velocity_y;
             break;
         }
 
@@ -1483,10 +1481,10 @@ void AyaObject::update_action()
             double const owner_y = owner->position_y;
             color_alpha -= 10;
             position_y = owner_y + 100.0;
-            scale_x = scale_x + rate_0;
+            scale_x += rate_0;
             scale_y = scale_x;
-            rotation_z = rotation_z + 20.0;
-            rate_0 = rate_0 - 0.03f;
+            rotation_z += 20.0;
+            rate_0 -= 0.03f;
             if (rate_0 < 0.0099999998f)
                 rate_0 = 0.0099999998f;
         }
@@ -1545,7 +1543,7 @@ void AyaObject::update_action()
             owner->position_x = position_x;
             owner_character->position_y = position_y;
             if (position_x > 0.0f && position_x < 1280.0f && owner_character->sequence_index == 2)
-                reinterpret_cast<::AyaObject *>(owner_character)->select_sequence(1);
+                owner_character->select_sequence(1);
             if (((position_x >= 1280.0f && facing == 1) || (position_x <= 0.0f && facing == -1)) &&
                 !flag_0) {
                 switch (g_battle_difficulty) {
@@ -1605,7 +1603,7 @@ void AyaObject::update_action()
                     break;
                 }
                 if (owner_character->sequence_index == 1)
-                    reinterpret_cast<::AyaObject *>(owner_character)->next_sequence_block();
+                    owner_character->next_sequence_block();
                 flag_0 = 1;
             }
             if (!(position_x >= 2000.0f || position_x <= -720.0f))
@@ -1660,7 +1658,7 @@ void AyaObject::update_action()
             scale = scale_x + 0.05000000074505806;
             scale_x = scale;
             scale_y = scale;
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 1.0;
+            spawn_params[SpawnParamSpeed] -= 1.0;
             if (spawn_params[SpawnParamSpeed] < 1.0f)
                 spawn_params[SpawnParamSpeed] = 1.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -1672,8 +1670,8 @@ void AyaObject::update_action()
             owner_character->position_x = position_x;
             owner_character->position_y = position_y;
             position_x = facing * velocity_x + position_x;
-            position_y = position_y - velocity_y;
-            velocity_x = velocity_x - 0.75;
+            position_y -= velocity_y;
+            velocity_x -= 0.75;
             if (velocity_x < 10.0f)
                 velocity_x = 10.0f;
             if (sequence_time >= 20) {
@@ -1703,7 +1701,7 @@ void AyaObject::update_action()
                                                 facing, 1, payload, 3);
             }
             spawn_params[SpawnParamHeading] = heading_0 + bend_1 - 90.0;
-            bend_1 = bend_1 - 2.0;
+            bend_1 -= 2.0;
             if (bend_1 < 0.0f)
                 bend_1 = 0.0f;
             if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 5) {
@@ -1715,7 +1713,7 @@ void AyaObject::update_action()
                 next_sequence_block();
                 return;
             }
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 0.5;
+            spawn_params[SpawnParamSpeed] -= 0.5;
             if (spawn_params[SpawnParamSpeed] < 5.0f)
                 spawn_params[SpawnParamSpeed] = 5.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -1739,8 +1737,8 @@ void AyaObject::update_action()
             break;
         case 2: {
             unsigned char const previous_alpha = color_alpha;
-            scale_x = scale_x + 0.1f;
-            scale_y = scale_y + 0.1f;
+            scale_x += 0.1f;
+            scale_y += 0.1f;
             if (previous_alpha < 5) {
                 retire();
                 return;
@@ -1765,7 +1763,7 @@ void AyaObject::update_action()
                 next_sequence_block();
                 return;
             }
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 0.5;
+            spawn_params[SpawnParamSpeed] -= 0.5;
             if (spawn_params[SpawnParamSpeed] < 5.0f)
                 spawn_params[SpawnParamSpeed] = 5.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -1790,7 +1788,7 @@ void AyaObject::update_action()
 
     case AyaStoryObjectToriiTsumuji: {
         if (sequence_index < 2) {
-            velocity_x = velocity_x - 0.4000000059604645;
+            velocity_x -= 0.4000000059604645;
             if (velocity_x < 3.0f)
                 velocity_x = 3.0f;
             if (facing == 1 && position_x >= 1240.0f)
@@ -1798,9 +1796,9 @@ void AyaObject::update_action()
             if (facing == -1 && position_x <= 40.0f)
                 facing = 1;
             if (!(sequence_time % 3)) {
-                angle_0 = angle_0 - 16.0;
+                angle_0 -= 16.0;
                 if (angle_0 <= -180.0f)
-                    angle_0 = angle_0 + 360.0;
+                    angle_0 += 360.0;
                 payload[0] = angle_0;
                 payload[1] = 15.0f;
                 payload[2] = 1.0f;
@@ -1812,7 +1810,7 @@ void AyaObject::update_action()
                                                     facing, -1, payload, 3);
             }
         } else {
-            velocity_x = velocity_x - 0.2f;
+            velocity_x -= 0.2f;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1865,8 +1863,8 @@ void AyaObject::update_action()
     case AyaStoryObjectGensouFuubi: {
         switch (sequence_index) {
         case 0:
-            position_x = position_x + 40 * facing;
-            position_y = position_y + 8.0;
+            position_x += 40 * facing;
+            position_y += 8.0;
             if (position_x > 1380.0f || position_x < -100.0f) {
                 retire();
                 return;
@@ -1903,13 +1901,13 @@ void AyaObject::update_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             position_x += facing * velocity_x;
             position_y += velocity_y;
-            scale_x = scale_x + 0.02500000037252903;
-            scale_y = scale_y * 0.949999988079071;
+            scale_x += 0.02500000037252903;
+            scale_y *= 0.949999988079071;
             if (flag_0 == 0) {
                 if (sequence_time >= 180)
                     flag_0 = 1;
             } else {
-                scale_y = scale_y * 0.949999988079071;
+                scale_y *= 0.949999988079071;
                 if (color_alpha >= 20) {
                     color_alpha -= 20;
                     color_green -= 20;
@@ -1934,13 +1932,13 @@ void AyaObject::update_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             position_x += facing * velocity_x;
             position_y += velocity_y;
-            scale_x = scale_x + 0.05000000074505806;
-            scale_y = scale_y * 0.9800000190734863;
+            scale_x += 0.05000000074505806;
+            scale_y *= 0.9800000190734863;
             if (flag_0 == 0) {
                 if (sequence_time >= 180)
                     flag_0 = 1;
             } else {
-                scale_y = scale_y * 0.949999988079071;
+                scale_y *= 0.949999988079071;
                 if (color_alpha >= 20) {
                     color_alpha -= 20;
                     color_green -= 20;
@@ -1967,7 +1965,7 @@ void AyaObject::update_action()
             position_x = owner->position_x;
             position_y = owner->position_y + 100.0;
             unsigned char const prior_alpha = color_alpha;
-            rotation_z = rotation_z + 1.0;
+            rotation_z += 1.0;
             if (prior_alpha <= 245)
                 color_alpha = prior_alpha + 10;
             else
@@ -1989,7 +1987,7 @@ void AyaObject::update_action()
             position_x = owner->position_x;
             position_y = owner->position_y + 100.0;
             unsigned char const prior_alpha = color_alpha;
-            rotation_z = rotation_z + -1.0;
+            rotation_z += -1.0;
             if (prior_alpha <= 245)
                 color_alpha = prior_alpha + 10;
             else
@@ -2019,7 +2017,7 @@ void AyaObject::update_action()
                 next_sequence_block();
                 return;
             }
-            velocity_y = velocity_y - 0.2f;
+            velocity_y -= 0.2f;
             if (velocity_0 > velocity_y)
                 velocity_y = velocity_0;
             position_x += facing * velocity_x;
@@ -2031,7 +2029,7 @@ void AyaObject::update_action()
             }
             break;
         case 8: {
-            scale_x = scale_x * 0.9200000166893005;
+            scale_x *= 0.9200000166893005;
             scale_y = scale_x;
             if (color_alpha < 20 || sequence_time < 5) {
                 retire();
@@ -2081,7 +2079,7 @@ void AyaObject::update_action()
     }
 
     case FighterObjectGuardBarrier: {
-        rotation_z = rotation_z + 15.0;
+        rotation_z += 15.0;
         if (sequence_index == 0) {
             ::Aya *const owner = owner_character;
             if (owner->current_action > FighterCrouchingGuardFirst - 1 &&
@@ -2110,7 +2108,7 @@ void AyaObject::update_action()
                 retire();
                 return;
             }
-            color_alpha = color_alpha - 10;
+            color_alpha -= 10;
         }
         if (advance_frame_and_dispatch())
             retire();

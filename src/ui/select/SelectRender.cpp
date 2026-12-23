@@ -67,7 +67,7 @@ bool CSelect::render()
             int count = stage_choice_count;
             int selected = (stage_cursor.selection + count + row - 3) % count;
             float distance = row - 3 + stage_row_offset;
-            distance = distance * 80.0;
+            distance *= 80.0;
             float picture_x = stage_preview_anchor->position_x;
             float picture_y = stage_preview_anchor->position_y + distance;
             float name_x = stage_name_anchor->position_x;

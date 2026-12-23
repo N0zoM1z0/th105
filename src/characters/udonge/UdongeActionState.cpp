@@ -37,14 +37,14 @@ __forceinline void Udonge::idle_motion()
         zero_velocity_acceleration();
     } else {
         if (velocity_x > 0.0f) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f) {
                 zero_velocity_acceleration();
                 carry_dash_momentum = 0;
             }
         }
         if (velocity_x < 0.0f) {
-            velocity_x = velocity_x + 0.5;
+            velocity_x += 0.5;
             if (velocity_x > 0.0f) {
                 zero_velocity_acceleration();
                 carry_dash_momentum = 0;
@@ -158,7 +158,7 @@ __forceinline void Udonge::expand_cone()
 {
     if (growth_0 > 0.0f) {
         cone_half_angle += growth_0;
-        growth_0 = growth_0 - 0.2f;
+        growth_0 -= 0.2f;
         if (growth_0 < 0.25f)
             growth_0 = 0.25f;
     }
@@ -293,13 +293,13 @@ void Udonge::update_action()
         if (!time_stop)
             --bullet_shroud_ticks;
         if (opacity_scale >= 0.5f) {
-            opacity_scale = opacity_scale - 0.05f;
+            opacity_scale -= 0.05f;
             if (opacity_scale <= 0.5f)
                 opacity_scale = 0.5f;
         }
     } else {
         if (opacity_scale < 1.0f) {
-            opacity_scale = opacity_scale + 0.05f;
+            opacity_scale += 0.05f;
             if (opacity_scale > 1.0f)
                 opacity_scale = 1.0f;
         }
@@ -364,7 +364,7 @@ void Udonge::update_action()
         float alpha = current_opacity_scale * opacity;
         color_alpha = alpha;
         if (opacity <= 235)
-            opacity = opacity + 20;
+            opacity += 20;
         else
             opacity = 255;
     }
@@ -599,7 +599,7 @@ void Udonge::update_action()
         if ((!sequence_index && frame_index <= 1) || sequence_index == 3)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 2) {
-            velocity_x = velocity_x + 2.0;
+            velocity_x += 2.0;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -671,7 +671,7 @@ void Udonge::update_action()
         return;
     case FighterGroundDashForwardBrake:
         resolve_stage_surface_landing_transition();
-        velocity_x = velocity_x - 0.5;
+        velocity_x -= 0.5;
         if (velocity_x < 0.0f) {
             velocity_x = 0.0f;
             carry_dash_momentum = 0;
@@ -801,18 +801,18 @@ void Udonge::update_action()
             ++count_3;
             turn_2 = heading_1 - (static_cast<int>(angle_1));
             if (turn_2 > 180)
-                turn_2 = turn_2 - 360;
+                turn_2 -= 360;
             if (turn_2 < -180)
-                turn_2 = turn_2 + 360;
+                turn_2 += 360;
             if (turn_2 > 0) {
                 if (weather == WEATHER_SUNNY)
-                    angle_1 = angle_1 + 1.5;
+                    angle_1 += 1.5;
                 else
                     angle_1 = angle_1 + 0.5;
             }
             if (turn_2 < 0) {
                 if (weather == WEATHER_SUNNY)
-                    angle_1 = angle_1 - 1.5;
+                    angle_1 -= 1.5;
                 else
                     angle_1 = angle_1 - 0.5;
             }
@@ -820,7 +820,7 @@ void Udonge::update_action()
             velocity_y = lookup_orientation_sine_quantized_abs(angle_1) * speed_0;
             if (position_y > 680.0f && velocity_y > 0.0f)
                 velocity_y = 0.0f;
-            speed_0 = speed_0 + 0.3f;
+            speed_0 += 0.3f;
             if (speed_0 > 12.0f)
                 speed_0 = 12.0f;
             if (weather == WEATHER_SUNNY)
@@ -905,12 +905,12 @@ void Udonge::update_action()
     case FighterFlightLanding:
         resolve_stage_surface_landing_transition();
         if (velocity_x > 0.0f) {
-            velocity_x = velocity_x - 0.75;
+            velocity_x -= 0.75;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
         if (velocity_x < 0.0f) {
-            velocity_x = velocity_x + 0.75;
+            velocity_x += 0.75;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1022,7 +1022,7 @@ void Udonge::update_action()
         if ((!sequence_index && frame_index <= 1) || sequence_index == 3)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 2) {
-            velocity_x = velocity_x + 2.0;
+            velocity_x += 2.0;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1096,7 +1096,7 @@ void Udonge::update_action()
         if (try_directional_high_jump(0))
             return;
         if (carry_dash_momentum) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
                 carry_dash_momentum = 0;
@@ -1114,7 +1114,7 @@ void Udonge::update_action()
         if (try_directional_high_jump(0))
             return;
         if (carry_dash_momentum || frame_index >= 4) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
                 carry_dash_momentum = 0;
@@ -1143,7 +1143,7 @@ void Udonge::update_action()
             velocity_x = 17.5f;
         if (!sequence_index) {
             if (velocity_x > 0.0f)
-                velocity_x = velocity_x - 0.75;
+                velocity_x -= 0.75;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1171,9 +1171,9 @@ void Udonge::update_action()
             dispatch_indexed_event_member(SystemSoundSwingHeavy);
         }
         if (sequence_index == 1) {
-            velocity_x = velocity_x - 0.05f;
+            velocity_x -= 0.05f;
             if (opacity <= 250)
-                opacity = opacity + 5;
+                opacity += 5;
             else
                 opacity = 255;
             if (sequence_time >= 18 || attack_state.collision_result) {
@@ -1183,19 +1183,19 @@ void Udonge::update_action()
             }
         }
         if (sequence_index == 2) {
-            velocity_x = velocity_x - 1.0;
+            velocity_x -= 1.0;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
         if (sequence_index == 4) {
-            velocity_x = velocity_x - 0.1f;
+            velocity_x -= 0.1f;
             if (sequence_time >= 24 || attack_state.collision_result) {
                 next_sequence_block();
                 return;
             }
         }
         if (sequence_index == 5) {
-            velocity_x = velocity_x - 1.0;
+            velocity_x -= 1.0;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1211,7 +1211,7 @@ void Udonge::update_action()
             attack_state.collision_result = 0;
         }
         if (carry_dash_momentum > 0) {
-            velocity_x = velocity_x - 0.6f;
+            velocity_x -= 0.6f;
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
                 carry_dash_momentum = 0;
@@ -1240,7 +1240,7 @@ void Udonge::update_action()
         if (!input_a)
             button_held = 0;
         if ((!sequence_index || sequence_index == 2 || sequence_index == 4) && velocity_x > 0.0f) {
-            velocity_x = velocity_x - 1.0;
+            velocity_x -= 1.0;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1282,7 +1282,7 @@ void Udonge::update_action()
         if (try_directional_high_jump(1))
             return;
         if (frame_index > 5) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1381,7 +1381,7 @@ void Udonge::update_action()
         if (advance_frame_and_dispatch())
             set_action(FighterFall);
         if (entry(2))
-            velocity_y = velocity_y * 0.25;
+            velocity_y *= 0.25;
         if (!sequence_index && !frame_timer && frame_index == 5) {
             dispatch_character_wave_handle(1);
             velocity_x = 4.0f;
@@ -1422,7 +1422,7 @@ void Udonge::update_action()
             if (sequence_time > 30) {
                 next_sequence_block();
                 velocity_y = 6.0f;
-                velocity_x = velocity_x * 0.5;
+                velocity_x *= 0.5;
             }
         }
         if (sequence_index == 2) {
@@ -1465,7 +1465,7 @@ void Udonge::update_action()
             attack_state.collision_result = 0;
         }
         if (frame_index > 4) {
-            velocity_x = velocity_x - 0.75;
+            velocity_x -= 0.75;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1494,7 +1494,7 @@ void Udonge::update_action()
             attack_state.collision_result = 0;
         }
         if (frame_index >= 5) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1787,7 +1787,7 @@ void Udonge::update_action()
         if (!input_a)
             button_held = 0;
         if (sequence_index == 2 && velocity_x > 0.0f) {
-            velocity_x = velocity_x - 1.0;
+            velocity_x -= 1.0;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -2052,7 +2052,7 @@ void Udonge::update_action()
             }
         }
         if (!sequence_index && !frame_index) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -2061,7 +2061,7 @@ void Udonge::update_action()
             return;
         }
         if (sequence_index == 4) {
-            velocity_x = velocity_x + 0.2f;
+            velocity_x += 0.2f;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -2801,14 +2801,14 @@ void Udonge::update_action()
             }
             if (count_0 >= 1 && count_0 < 20) {
                 distance_0 += speed_1;
-                speed_1 = speed_1 - 8.0;
+                speed_1 -= 8.0;
                 if (speed_1 < 1.0) {
                     speed_1 = 1.0f;
                     ++count_0;
                 }
             }
             if (count_0 >= 20) {
-                distance_0 = distance_0 - 40.0;
+                distance_0 -= 40.0;
                 if (distance_0 < 0.0f) {
                     distance_0 = 0.0f;
                     next_sequence_block();
@@ -2836,14 +2836,14 @@ void Udonge::update_action()
             }
             if (count_0 >= 1 && count_0 < 20) {
                 distance_0 += speed_1;
-                speed_1 = speed_1 - 8.0;
+                speed_1 -= 8.0;
                 if (speed_1 < 1.0) {
                     speed_1 = 1.0f;
                     ++count_0;
                 }
             }
             if (count_0 >= 20) {
-                distance_0 = distance_0 - 40.0;
+                distance_0 -= 40.0;
                 if (distance_0 < 0.0f) {
                     distance_0 = 0.0f;
                     next_sequence_block();
@@ -2879,14 +2879,14 @@ void Udonge::update_action()
             }
             if (count_0 >= 1 && count_0 < 20) {
                 distance_0 += speed_1;
-                speed_1 = speed_1 - 8.0;
+                speed_1 -= 8.0;
                 if (speed_1 < 1.0) {
                     speed_1 = 1.0f;
                     ++count_0;
                 }
             }
             if (count_0 >= 20) {
-                distance_0 = distance_0 - 40.0;
+                distance_0 -= 40.0;
                 if (distance_0 < 0.0f) {
                     distance_0 = 0.0f;
                     next_sequence_block();
@@ -2928,14 +2928,14 @@ void Udonge::update_action()
             }
             if (count_0 >= 1 && count_0 < 20) {
                 distance_0 += speed_1;
-                speed_1 = speed_1 - 8.0;
+                speed_1 -= 8.0;
                 if (speed_1 < 1.0) {
                     speed_1 = 1.0f;
                     ++count_0;
                 }
             }
             if (count_0 >= 20) {
-                distance_0 = distance_0 - 40.0;
+                distance_0 -= 40.0;
                 if (distance_0 < 0.0f) {
                     distance_0 = 0.0f;
                     next_sequence_block();
@@ -2987,7 +2987,7 @@ void Udonge::update_action()
                     packet[2] = 0.0f;
                     packet[3] = 5.0f;
                     orbit_mind_starmine(packet);
-                    n = n + 1.0;
+                    n += 1.0;
                 } while (n < 6.0f);
             }
             {
@@ -2999,7 +2999,7 @@ void Udonge::update_action()
                     packet[2] = 0.0f;
                     packet[3] = 20.0f;
                     orbit_mind_starmine(packet);
-                    n = n + 1.0;
+                    n += 1.0;
                 } while (n < 6.0f);
             }
             {
@@ -3011,7 +3011,7 @@ void Udonge::update_action()
                     packet[2] = 0.0f;
                     packet[3] = 35.0f;
                     orbit_mind_starmine(packet);
-                    n = n + 1.0;
+                    n += 1.0;
                 } while (n < 6.0f);
             }
         }
@@ -3181,7 +3181,7 @@ void Udonge::update_action()
         if (!sequence_time) {
             if (!frame_timer && !frame_index && sequence_index == 1) {
                 if (self_buff_level <= 2.0f)
-                    self_buff_level = self_buff_level + 1.0;
+                    self_buff_level += 1.0;
                 else
                     flag_0 = 1;
                 dispatch_character_wave_handle(54);
@@ -3249,7 +3249,7 @@ void Udonge::update_action()
                     packet[2] = 0.0f;
                     packet[3] = 5.0f;
                     orbit_mind_starmine(packet);
-                    n = n + 1.0;
+                    n += 1.0;
                 } while (n < 6.0f);
             }
             {
@@ -3261,7 +3261,7 @@ void Udonge::update_action()
                     packet[2] = 0.0f;
                     packet[3] = 20.0f;
                     orbit_mind_starmine(packet);
-                    n = n + 1.0;
+                    n += 1.0;
                 } while (n < 6.0f);
             }
             {
@@ -3273,7 +3273,7 @@ void Udonge::update_action()
                     packet[2] = 0.0f;
                     packet[3] = 35.0f;
                     orbit_mind_starmine(packet);
-                    n = n + 1.0;
+                    n += 1.0;
                 } while (n < 6.0f);
             }
         }
@@ -3340,7 +3340,7 @@ void Udonge::update_action()
             attack_state.collision_result = 0;
         }
         if (frame_index >= 5) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
@@ -3390,7 +3390,7 @@ void Udonge::update_action()
             orbit_story_obsessioner(packet);
             dispatch_character_wave_handle(5);
             --count_0;
-            spread_0 = spread_0 + 10.0;
+            spread_0 += 10.0;
         }
         if (!count_0) {
             ++count_1;
@@ -3515,7 +3515,7 @@ void Udonge::update_action()
                     next_sequence_block();
                     return;
                 }
-                opacity = opacity - 30;
+                opacity -= 30;
             }
             if (sequence_time % 15 == 0 && count_0 < limit_3) {
                 dispatch_character_wave_handle(19);
@@ -3558,7 +3558,7 @@ void Udonge::update_action()
         return;
     case FighterStoryEntranceLeap:
         if (!sequence_index) {
-            velocity_y = velocity_y - 0.3f;
+            velocity_y -= 0.3f;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
@@ -3573,7 +3573,7 @@ void Udonge::update_action()
     case FighterStoryEntrance:
         velocity_x = 3.0f;
         if (opacity_0 < 252)
-            opacity_0 = opacity_0 + 3;
+            opacity_0 += 3;
         else
             opacity_0 = 255;
         opacity = opacity_0;
@@ -3590,7 +3590,7 @@ void Udonge::update_action()
     case FighterStoryAltEntrance:
         velocity_x = 3.0f;
         if (opacity_0 < 252)
-            opacity_0 = opacity_0 + 3;
+            opacity_0 += 3;
         else
             opacity_0 = 255;
         opacity = opacity_0;

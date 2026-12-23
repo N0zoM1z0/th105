@@ -3425,8 +3425,7 @@ void SuikaObject::update_action()
                         push_0 += 0.25;
                         if (push_0 > 5.0f) push_0 = 5.0f;
                         if (position_x > attack_state.opponent->position_x)
-                            owner_character->outgoing_push_x = owner_character->outgoing_push_x -
-                                attack_state.opponent->facing * push_0;
+                            owner_character->outgoing_push_x -= attack_state.opponent->facing * push_0;
                         else
                             owner_character->outgoing_push_x = attack_state.opponent->facing * push_0 +
                                 owner_character->outgoing_push_x;

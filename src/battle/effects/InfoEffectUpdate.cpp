@@ -23,8 +23,8 @@ void InfoEffectObject::update_action()
 {
     switch (current_action) {
     case SpiritOrbCrushed:
-        scale_x = scale_x + 0.2f;
-        scale_y = scale_y + 0.2f;
+        scale_x += 0.2f;
+        scale_y += 0.2f;
         if (advance_frame_and_dispatch())
             --active;
         return;
@@ -44,8 +44,8 @@ void InfoEffectObject::update_action()
             scale_x = lookup_orientation_cosine_quantized_abs(sequence_time * 6.0) + 1.0;
             scale_y = scale_x;
         } else {
-            scale_x = scale_x - 0.001f;
-            scale_y = scale_y - 0.001f;
+            scale_x -= 0.001f;
+            scale_y -= 0.001f;
             if (sequence_time == 90) {
                 emit_info_effect(RoundStartCue, position_x, position_y, 1, 1);
                 emit_info_effect(InfoEffectObject::FightBanner, position_x, position_y, 1, 1);
@@ -59,15 +59,15 @@ void InfoEffectObject::update_action()
         if (sequence_time == 30)
             set_round_start_request(1);
         if (scale_x <= 1.5) {
-            scale_x = scale_x + 0.2f;
-            scale_y = scale_y + 0.2f;
+            scale_x += 0.2f;
+            scale_y += 0.2f;
         } else {
-            scale_x = scale_x + 0.001f;
-            scale_y = scale_y + 0.001f;
+            scale_x += 0.001f;
+            scale_y += 0.001f;
         }
         if (sequence_time >= 30) {
-            scale_x = scale_x + 0.5;
-            scale_y = scale_y + 0.5;
+            scale_x += 0.5;
+            scale_y += 0.5;
             if (color_alpha < 15) {
                 --active;
                 return;
@@ -84,15 +84,15 @@ void InfoEffectObject::update_action()
             dispatch_indexed_event_member(SystemSoundKnockoutBurst);
         }
         if (scale_x <= 1.5) {
-            scale_x = scale_x + 0.2f;
-            scale_y = scale_y + 0.2f;
+            scale_x += 0.2f;
+            scale_y += 0.2f;
         } else {
-            scale_x = scale_x + 0.001f;
-            scale_y = scale_y + 0.001f;
+            scale_x += 0.001f;
+            scale_y += 0.001f;
         }
         if (sequence_time >= 60) {
-            scale_x = scale_x + 0.5;
-            scale_y = scale_y + 0.5;
+            scale_x += 0.5;
+            scale_y += 0.5;
             if (color_alpha < 15) {
                 --active;
                 return;
@@ -108,15 +108,15 @@ void InfoEffectObject::update_action()
             emit_info_effect(KnockoutBurst, position_x, position_y, 1, 1);
         }
         if (scale_x <= 2.0) {
-            scale_x = scale_x + 0.2f;
-            scale_y = scale_y + 0.2f;
+            scale_x += 0.2f;
+            scale_y += 0.2f;
         } else {
-            scale_x = scale_x + 0.001f;
-            scale_y = scale_y + 0.001f;
+            scale_x += 0.001f;
+            scale_y += 0.001f;
         }
         if (sequence_time >= 120) {
-            scale_x = scale_x + 0.5;
-            scale_y = scale_y + 0.5;
+            scale_x += 0.5;
+            scale_y += 0.5;
             if (color_alpha < 15) {
                 --active;
                 return;
@@ -132,15 +132,15 @@ void InfoEffectObject::update_action()
             emit_info_effect(KnockoutBurst, position_x, position_y, 1, 1);
         }
         if (scale_x <= 1.5) {
-            scale_x = scale_x + 0.2f;
-            scale_y = scale_y + 0.2f;
+            scale_x += 0.2f;
+            scale_y += 0.2f;
         } else {
-            scale_x = scale_x + 0.001f;
-            scale_y = scale_y + 0.001f;
+            scale_x += 0.001f;
+            scale_y += 0.001f;
         }
         if (sequence_time >= 60) {
-            scale_x = scale_x + 0.5;
-            scale_y = scale_y + 0.5;
+            scale_x += 0.5;
+            scale_y += 0.5;
             if (color_alpha < 15) {
                 --active;
                 return;
@@ -152,8 +152,8 @@ void InfoEffectObject::update_action()
         return;
     }
     case RoundNumberBanner:
-        scale_x = scale_x + 0.001f;
-        scale_y = scale_y + 0.001f;
+        scale_x += 0.001f;
+        scale_y += 0.001f;
         if (sequence_time == 90) {
             --active;
             return;
@@ -163,8 +163,8 @@ void InfoEffectObject::update_action()
         return;
     case FightBanner:
     case KnockoutBurst:
-        scale_x = scale_x + 0.3f;
-        scale_y = scale_y + 0.3f;
+        scale_x += 0.3f;
+        scale_y += 0.3f;
         if (color_alpha < 15) {
             --active;
             return;
@@ -237,7 +237,7 @@ void InfoEffectObject::update_action()
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_TENSHI_FINALE + 1:
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_NONE + 1:
         color_alpha = lookup_orientation_sine_quantized_abs(3 * sequence_time) * 255.0;
-        scale_x = scale_x + 0.01f;
+        scale_x += 0.01f;
         scale_y = scale_x;
         if (sequence_time >= 60) {
             --active;
@@ -276,7 +276,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SUNNY + 3:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -299,7 +299,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SUNNY + 4:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -323,7 +323,7 @@ void InfoEffectObject::update_action()
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SUNNY + 5:
         if (fade_timer == 0.0) {
-            scale_x = scale_x - 0.25;
+            scale_x -= 0.25;
             scale_y = scale_x;
             if (scale_x <= 1.0) {
                 if (color_alpha <= 240)
@@ -335,10 +335,10 @@ void InfoEffectObject::update_action()
                 fade_timer = 1.0f;
             }
         } else {
-            fade_timer = fade_timer + 1.0;
+            fade_timer += 1.0;
             if (fade_timer >= 90.0) {
-                scale_y = scale_y * 0.95f;
-                scale_x = scale_x + 0.1f;
+                scale_y *= 0.95f;
+                scale_x += 0.1f;
                 if (color_alpha <= 15) {
                     --active;
                     return;
@@ -391,7 +391,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_DRIZZLE + 3:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -414,7 +414,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_DRIZZLE + 4:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -438,7 +438,7 @@ void InfoEffectObject::update_action()
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_DRIZZLE + 5:
         if (fade_timer == 0.0) {
-            scale_x = scale_x - 0.25;
+            scale_x -= 0.25;
             scale_y = scale_x;
             if (scale_x <= 1.0) {
                 if (color_alpha <= 240)
@@ -450,10 +450,10 @@ void InfoEffectObject::update_action()
                 fade_timer = 1.0f;
             }
         } else {
-            fade_timer = fade_timer + 1.0;
+            fade_timer += 1.0;
             if (fade_timer >= 90.0) {
-                scale_y = scale_y * 0.95f;
-                scale_x = scale_x + 0.1f;
+                scale_y *= 0.95f;
+                scale_x += 0.1f;
                 if (color_alpha <= 15) {
                     --active;
                     return;
@@ -506,7 +506,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_CLOUDY + 3:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -529,7 +529,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_CLOUDY + 4:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -553,7 +553,7 @@ void InfoEffectObject::update_action()
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_CLOUDY + 5:
         if (fade_timer == 0.0) {
-            scale_x = scale_x - 0.25;
+            scale_x -= 0.25;
             scale_y = scale_x;
             if (scale_x <= 1.0) {
                 if (color_alpha <= 240)
@@ -565,10 +565,10 @@ void InfoEffectObject::update_action()
                 fade_timer = 1.0f;
             }
         } else {
-            fade_timer = fade_timer + 1.0;
+            fade_timer += 1.0;
             if (fade_timer >= 90.0) {
-                scale_y = scale_y * 0.95f;
-                scale_x = scale_x + 0.1f;
+                scale_y *= 0.95f;
+                scale_x += 0.1f;
                 if (color_alpha <= 15) {
                     --active;
                     return;
@@ -621,7 +621,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_BLUE_SKY + 3:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -644,7 +644,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_BLUE_SKY + 4:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -668,7 +668,7 @@ void InfoEffectObject::update_action()
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_BLUE_SKY + 5:
         if (fade_timer == 0.0) {
-            scale_x = scale_x - 0.25;
+            scale_x -= 0.25;
             scale_y = scale_x;
             if (scale_x <= 1.0) {
                 if (color_alpha <= 240)
@@ -680,10 +680,10 @@ void InfoEffectObject::update_action()
                 fade_timer = 1.0f;
             }
         } else {
-            fade_timer = fade_timer + 1.0;
+            fade_timer += 1.0;
             if (fade_timer >= 90.0) {
-                scale_y = scale_y * 0.95f;
-                scale_x = scale_x + 0.1f;
+                scale_y *= 0.95f;
+                scale_x += 0.1f;
                 if (color_alpha <= 15) {
                     --active;
                     return;
@@ -736,7 +736,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_HAIL + 3:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -759,7 +759,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_HAIL + 4:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -783,7 +783,7 @@ void InfoEffectObject::update_action()
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_HAIL + 5:
         if (fade_timer == 0.0) {
-            scale_x = scale_x - 0.25;
+            scale_x -= 0.25;
             scale_y = scale_x;
             if (scale_x <= 1.0) {
                 if (color_alpha <= 240)
@@ -795,10 +795,10 @@ void InfoEffectObject::update_action()
                 fade_timer = 1.0f;
             }
         } else {
-            fade_timer = fade_timer + 1.0;
+            fade_timer += 1.0;
             if (fade_timer >= 90.0) {
-                scale_y = scale_y * 0.95f;
-                scale_x = scale_x + 0.1f;
+                scale_y *= 0.95f;
+                scale_x += 0.1f;
                 if (color_alpha <= 15) {
                     --active;
                     return;
@@ -853,7 +853,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SPRING_HAZE + 3:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -876,7 +876,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SPRING_HAZE + 4:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -900,7 +900,7 @@ void InfoEffectObject::update_action()
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SPRING_HAZE + 5:
         if (fade_timer == 0.0) {
-            scale_x = scale_x - 0.25;
+            scale_x -= 0.25;
             scale_y = scale_x;
             if (scale_x <= 1.0) {
                 if (color_alpha <= 240)
@@ -912,10 +912,10 @@ void InfoEffectObject::update_action()
                 fade_timer = 1.0f;
             }
         } else {
-            fade_timer = fade_timer + 1.0;
+            fade_timer += 1.0;
             if (fade_timer >= 90.0) {
-                scale_y = scale_y * 0.95f;
-                scale_x = scale_x + 0.1f;
+                scale_y *= 0.95f;
+                scale_x += 0.1f;
                 if (color_alpha <= 15) {
                     --active;
                     return;
@@ -968,7 +968,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_HEAVY_FOG + 3:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -991,7 +991,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_HEAVY_FOG + 4:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -1015,7 +1015,7 @@ void InfoEffectObject::update_action()
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_HEAVY_FOG + 5:
         if (fade_timer == 0.0) {
-            scale_x = scale_x - 0.25;
+            scale_x -= 0.25;
             scale_y = scale_x;
             if (scale_x <= 1.0) {
                 if (color_alpha <= 240)
@@ -1027,10 +1027,10 @@ void InfoEffectObject::update_action()
                 fade_timer = 1.0f;
             }
         } else {
-            fade_timer = fade_timer + 1.0;
+            fade_timer += 1.0;
             if (fade_timer >= 90.0) {
-                scale_y = scale_y * 0.95f;
-                scale_x = scale_x + 0.1f;
+                scale_y *= 0.95f;
+                scale_x += 0.1f;
                 if (color_alpha <= 15) {
                     --active;
                     return;
@@ -1083,7 +1083,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SNOW + 3:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -1106,7 +1106,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SNOW + 4:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -1130,7 +1130,7 @@ void InfoEffectObject::update_action()
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SNOW + 5:
         if (fade_timer == 0.0) {
-            scale_x = scale_x - 0.25;
+            scale_x -= 0.25;
             scale_y = scale_x;
             if (scale_x <= 1.0) {
                 if (color_alpha <= 240)
@@ -1142,10 +1142,10 @@ void InfoEffectObject::update_action()
                 fade_timer = 1.0f;
             }
         } else {
-            fade_timer = fade_timer + 1.0;
+            fade_timer += 1.0;
             if (fade_timer >= 90.0) {
-                scale_y = scale_y * 0.95f;
-                scale_x = scale_x + 0.1f;
+                scale_y *= 0.95f;
+                scale_x += 0.1f;
                 if (color_alpha <= 15) {
                     --active;
                     return;
@@ -1198,7 +1198,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SUNSHOWER + 3:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -1221,7 +1221,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SUNSHOWER + 4:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -1245,7 +1245,7 @@ void InfoEffectObject::update_action()
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SUNSHOWER + 5:
         if (fade_timer == 0.0) {
-            scale_x = scale_x - 0.25;
+            scale_x -= 0.25;
             scale_y = scale_x;
             if (scale_x <= 1.0) {
                 if (color_alpha <= 240)
@@ -1257,10 +1257,10 @@ void InfoEffectObject::update_action()
                 fade_timer = 1.0f;
             }
         } else {
-            fade_timer = fade_timer + 1.0;
+            fade_timer += 1.0;
             if (fade_timer >= 90.0) {
-                scale_y = scale_y * 0.95f;
-                scale_x = scale_x + 0.1f;
+                scale_y *= 0.95f;
+                scale_x += 0.1f;
                 if (color_alpha <= 15) {
                     --active;
                     return;
@@ -1313,7 +1313,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SPRINKLE + 3:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -1336,7 +1336,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SPRINKLE + 4:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -1360,7 +1360,7 @@ void InfoEffectObject::update_action()
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SPRINKLE + 5:
         if (fade_timer == 0.0) {
-            scale_x = scale_x - 0.25;
+            scale_x -= 0.25;
             scale_y = scale_x;
             if (scale_x <= 1.0) {
                 if (color_alpha <= 240)
@@ -1372,10 +1372,10 @@ void InfoEffectObject::update_action()
                 fade_timer = 1.0f;
             }
         } else {
-            fade_timer = fade_timer + 1.0;
+            fade_timer += 1.0;
             if (fade_timer >= 90.0) {
-                scale_y = scale_y * 0.95f;
-                scale_x = scale_x + 0.1f;
+                scale_y *= 0.95f;
+                scale_x += 0.1f;
                 if (color_alpha <= 15) {
                     --active;
                     return;
@@ -1430,7 +1430,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_WIND_AND_RAIN + 3:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -1453,7 +1453,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_WIND_AND_RAIN + 4:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -1477,7 +1477,7 @@ void InfoEffectObject::update_action()
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_WIND_AND_RAIN + 5:
         if (fade_timer == 0.0) {
-            scale_x = scale_x - 0.25;
+            scale_x -= 0.25;
             scale_y = scale_x;
             if (scale_x <= 1.0) {
                 if (color_alpha <= 240)
@@ -1489,10 +1489,10 @@ void InfoEffectObject::update_action()
                 fade_timer = 1.0f;
             }
         } else {
-            fade_timer = fade_timer + 1.0;
+            fade_timer += 1.0;
             if (fade_timer >= 90.0) {
-                scale_y = scale_y * 0.95f;
-                scale_x = scale_x + 0.1f;
+                scale_y *= 0.95f;
+                scale_x += 0.1f;
                 if (color_alpha <= 15) {
                     --active;
                     return;
@@ -1549,7 +1549,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_MOUNTAIN_VAPOR + 3:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -1572,7 +1572,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_MOUNTAIN_VAPOR + 4:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -1596,7 +1596,7 @@ void InfoEffectObject::update_action()
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_MOUNTAIN_VAPOR + 5:
         if (fade_timer == 0.0) {
-            scale_x = scale_x - 0.25;
+            scale_x -= 0.25;
             scale_y = scale_x;
             if (scale_x <= 1.0) {
                 if (color_alpha <= 240)
@@ -1608,10 +1608,10 @@ void InfoEffectObject::update_action()
                 fade_timer = 1.0f;
             }
         } else {
-            fade_timer = fade_timer + 1.0;
+            fade_timer += 1.0;
             if (fade_timer >= 90.0) {
-                scale_y = scale_y * 0.95f;
-                scale_x = scale_x + 0.1f;
+                scale_y *= 0.95f;
+                scale_x += 0.1f;
                 if (color_alpha <= 15) {
                     --active;
                     return;
@@ -1666,7 +1666,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_RIVER_MIST + 3:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -1689,7 +1689,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_RIVER_MIST + 4:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -1713,7 +1713,7 @@ void InfoEffectObject::update_action()
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_RIVER_MIST + 5:
         if (fade_timer == 0.0) {
-            scale_x = scale_x - 0.25;
+            scale_x -= 0.25;
             scale_y = scale_x;
             if (scale_x <= 1.0) {
                 if (color_alpha <= 240)
@@ -1725,10 +1725,10 @@ void InfoEffectObject::update_action()
                 fade_timer = 1.0f;
             }
         } else {
-            fade_timer = fade_timer + 1.0;
+            fade_timer += 1.0;
             if (fade_timer >= 90.0) {
-                scale_y = scale_y * 0.95f;
-                scale_x = scale_x + 0.1f;
+                scale_y *= 0.95f;
+                scale_x += 0.1f;
                 if (color_alpha <= 15) {
                     --active;
                     return;
@@ -1781,7 +1781,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_TYPHOON + 3:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -1804,7 +1804,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_TYPHOON + 4:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -1828,7 +1828,7 @@ void InfoEffectObject::update_action()
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_TYPHOON + 5:
         if (fade_timer == 0.0) {
-            scale_x = scale_x - 0.25;
+            scale_x -= 0.25;
             scale_y = scale_x;
             if (scale_x <= 1.0) {
                 if (color_alpha <= 240)
@@ -1840,10 +1840,10 @@ void InfoEffectObject::update_action()
                 fade_timer = 1.0f;
             }
         } else {
-            fade_timer = fade_timer + 1.0;
+            fade_timer += 1.0;
             if (fade_timer >= 90.0) {
-                scale_y = scale_y * 0.95f;
-                scale_x = scale_x + 0.1f;
+                scale_y *= 0.95f;
+                scale_x += 0.1f;
                 if (color_alpha <= 15) {
                     --active;
                     return;
@@ -1896,7 +1896,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_RANDOM + 3:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -1919,7 +1919,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_RANDOM + 4:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -1943,7 +1943,7 @@ void InfoEffectObject::update_action()
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_RANDOM + 5:
         if (fade_timer == 0.0) {
-            scale_x = scale_x - 0.25;
+            scale_x -= 0.25;
             scale_y = scale_x;
             if (scale_x <= 1.0) {
                 if (color_alpha <= 240)
@@ -1955,10 +1955,10 @@ void InfoEffectObject::update_action()
                 fade_timer = 1.0f;
             }
         } else {
-            fade_timer = fade_timer + 1.0;
+            fade_timer += 1.0;
             if (fade_timer >= 90.0) {
-                scale_y = scale_y * 0.95f;
-                scale_x = scale_x + 0.1f;
+                scale_y *= 0.95f;
+                scale_x += 0.1f;
                 if (color_alpha <= 15) {
                     --active;
                     return;
@@ -2014,7 +2014,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_TENSHI_FINALE + 3:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -2037,7 +2037,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_TENSHI_FINALE + 4:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -2061,7 +2061,7 @@ void InfoEffectObject::update_action()
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_TENSHI_FINALE + 5:
         if (fade_timer == 0.0) {
-            scale_x = scale_x - 0.25;
+            scale_x -= 0.25;
             scale_y = scale_x;
             if (scale_x <= 1.0) {
                 if (color_alpha <= 240)
@@ -2073,10 +2073,10 @@ void InfoEffectObject::update_action()
                 fade_timer = 1.0f;
             }
         } else {
-            fade_timer = fade_timer + 1.0;
+            fade_timer += 1.0;
             if (fade_timer >= 90.0) {
-                scale_y = scale_y * 0.95f;
-                scale_x = scale_x + 0.1f;
+                scale_y *= 0.95f;
+                scale_x += 0.1f;
                 if (color_alpha <= 15) {
                     --active;
                     return;
@@ -2123,7 +2123,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_NONE + 3:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -2144,7 +2144,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_NONE + 4:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;
@@ -2193,7 +2193,7 @@ void InfoEffectObject::update_action()
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_FIRST_HIT_BOOST + 4:
-        scale_x = scale_x - 0.1f;
+        scale_x -= 0.1f;
         if (scale_x < 1.0)
             scale_x = 1.0f;
         scale_y = scale_x;

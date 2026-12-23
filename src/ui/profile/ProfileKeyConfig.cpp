@@ -90,22 +90,22 @@ void CProfileKeyConfig::render()
                 keyboard_label_tile.render(
                     x, y, draft.codes[i] % 8, draft.codes[i] / 8);
             }
-            x = x + 16.0;
-            y = y + 20.0;
+            x += 16.0;
+            y += 20.0;
         }
     } else if (draft.source_id >= 0) {
         for (int i = 0; i < DIRECTION_ROWS; ++i) {
             gamepad_label_tile.render(x, y, i, 0);
-            x = x + 16.0;
-            y = y + 20.0;
+            x += 16.0;
+            y += 20.0;
         }
         for (int i = DIRECTION_ROWS; i < CAPTURE_ROWS; ++i) {
             if (draft.codes[i] >= 0) {
                 gamepad_label_tile.render(
                     x, y, draft.codes[i] % 4, draft.codes[i] / 4 + 1);
             }
-            x = x + 16.0;
-            y = y + 20.0;
+            x += 16.0;
+            y += 20.0;
         }
     }
 

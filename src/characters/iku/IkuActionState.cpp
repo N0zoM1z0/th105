@@ -297,7 +297,7 @@ __forceinline bool Iku::middle_frame(short frame)
 
 __forceinline void Iku::middle_decelerate(double amount)
 {
-    velocity_x = velocity_x - amount;
+    velocity_x -= amount;
     if (velocity_x < 0.0f)
         velocity_x = 0.0f;
 }
@@ -371,7 +371,7 @@ __forceinline void Iku::middle_scatter_shot_c(bool second_sequence)
 __forceinline void Iku::opening_brake(double amount, bool clear_motion)
 {
     if (velocity_x > 0.0f) {
-        velocity_x = velocity_x - amount;
+        velocity_x -= amount;
         if (velocity_x < 0.0f) {
             if (clear_motion)
                 zero_velocity_acceleration();
@@ -383,7 +383,7 @@ __forceinline void Iku::opening_brake(double amount, bool clear_motion)
     }
     // Keep this second independent test after the first possible store/call.
     if (velocity_x < 0.0f) {
-        velocity_x = velocity_x + amount;
+        velocity_x += amount;
         if (velocity_x > 0.0f) {
             if (clear_motion)
                 zero_velocity_acceleration();
@@ -772,7 +772,7 @@ void Iku::update_action()
         if (sequence_index == 0 || sequence_index == 3)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 3) {
-            velocity_x = velocity_x + 1.0;
+            velocity_x += 1.0;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -780,7 +780,7 @@ void Iku::update_action()
             sequence_time % 5 == 0)
             opening_periodic_effect(true);
         if (sequence_index < 3) {
-            velocity_y = (velocity_y - acceleration_y);
+            velocity_y = velocity_y - acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 velocity_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
@@ -838,7 +838,7 @@ void Iku::update_action()
         }
         if (melee_ward_ticks > 0)
             melee_invulnerable_time = 2;
-        if (((sequence_index < 3)) && sequence_time % 5 == 0)
+        if (sequence_index < 3 && sequence_time % 5 == 0)
             opening_periodic_effect(true);
         advance_frame_and_dispatch();
         if (sequence_index == 0 && middle_frame(2)) {
@@ -854,7 +854,7 @@ void Iku::update_action()
 
     case FighterGroundDashForwardBrake: {
         resolve_stage_surface_landing_transition();
-        velocity_x = velocity_x - 0.35f;
+        velocity_x -= 0.35f;
         if (velocity_x < 0.0f) {
             velocity_x = 0.0f;
             carry_dash_momentum = 0;
@@ -950,7 +950,7 @@ void Iku::update_action()
             select_sequence(2);
         advance_frame_and_dispatch();
         if (sequence_entry(1)) {
-            velocity_x = ((-7.0f));
+            velocity_x = -7.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.5f;
             carry_dash_momentum = 0;
@@ -981,7 +981,7 @@ void Iku::update_action()
             select_sequence(2);
         advance_frame_and_dispatch();
         if (sequence_entry(1)) {
-            velocity_x = (((2.0f)));
+            velocity_x = 2.0f;
             velocity_y = 17.5f;
             acceleration_y = 0.5f;
             carry_dash_momentum = 0;
@@ -1012,7 +1012,7 @@ void Iku::update_action()
             select_sequence(2);
         advance_frame_and_dispatch();
         if (sequence_entry(1)) {
-            velocity_x = (((8.0f)));
+            velocity_x = 8.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.5f;
             carry_dash_momentum = 0;
@@ -1079,18 +1079,18 @@ void Iku::update_action()
             if (turn_2 < -180)
                 turn_2 += 360;
             if (angle_1 > 180.0f)
-                angle_1 = angle_1 - 360.0;
+                angle_1 -= 360.0;
             if (angle_1 < -180.0f)
-                angle_1 = angle_1 + 360.0;
+                angle_1 += 360.0;
             if (turn_2 > 0) {
                 if (weather == WEATHER_SUNNY)
-                    angle_1 = angle_1 + 3.0;
+                    angle_1 += 3.0;
                 else
                     angle_1 = angle_1 + 2.5;
             }
             if (turn_2 < 0) {
                 if (weather == WEATHER_SUNNY)
-                    angle_1 = angle_1 - 3.0;
+                    angle_1 -= 3.0;
                 else
                     angle_1 = angle_1 - 2.5;
             }
@@ -1277,7 +1277,7 @@ void Iku::update_action()
             select_sequence(2);
         advance_frame_and_dispatch();
         if (sequence_entry(1)) {
-            velocity_x = ((-7.0f));
+            velocity_x = -7.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.5f;
             carry_dash_momentum = 0;
@@ -1315,7 +1315,7 @@ void Iku::update_action()
         if (sequence_index == 0 || sequence_index == 3)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 3) {
-            velocity_x = velocity_x + 1.0;
+            velocity_x += 1.0;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1356,7 +1356,7 @@ void Iku::update_action()
         }
         if (melee_ward_ticks > 0)
             melee_invulnerable_time = 2;
-        if ((((frame_index <= 7))) && sequence_time % 5 == 0)
+        if (frame_index <= 7 && sequence_time % 5 == 0)
             opening_periodic_effect(true);
         if (advance_frame_and_dispatch()) {
             set_action(FighterFall);
@@ -1381,7 +1381,7 @@ void Iku::update_action()
         }
         if (melee_ward_ticks > 0)
             melee_invulnerable_time = 2;
-        if ((((sequence_index == 2))) && sequence_time % 5 == 0)
+        if (sequence_index == 2 && sequence_time % 5 == 0)
             opening_periodic_effect(false);
         if (advance_frame_and_dispatch()) {
             set_action(FighterFall);
@@ -1406,9 +1406,9 @@ void Iku::update_action()
             if (try_directional_high_jump(0))
                 return;
             {
-                bool braking = (carry_dash_momentum != 0);
+                bool braking = carry_dash_momentum != 0;
                 if (braking) {
-                    velocity_x = velocity_x - (0.5);
+                    velocity_x -= 0.5;
                     if (velocity_x < 0.0f) {
                         velocity_x = 0.0f;
                         carry_dash_momentum = 0;
@@ -1435,9 +1435,9 @@ void Iku::update_action()
             if (try_directional_high_jump(0))
                 return;
             {
-                bool braking = (carry_dash_momentum != 0);
+                bool braking = carry_dash_momentum != 0;
                 if (braking) {
-                    velocity_x = velocity_x - (0.5);
+                    velocity_x -= 0.5;
                     if (velocity_x < 0.0f) {
                         velocity_x = 0.0f;
                         carry_dash_momentum = 0;
@@ -1530,9 +1530,9 @@ void Iku::update_action()
             if (try_directional_high_jump(0))
                 return;
             {
-                bool braking = (carry_dash_momentum > 0);
+                bool braking = carry_dash_momentum > 0;
                 if (braking) {
-                    velocity_x = velocity_x - (0.6f);
+                    velocity_x -= 0.6f;
                     if (velocity_x < 0.0f) {
                         velocity_x = 0.0f;
                         carry_dash_momentum = 0;
@@ -1721,7 +1721,7 @@ void Iku::update_action()
             if (sequence_index == 1) {
                 velocity_x = velocity_0 * 0.3f;
                 velocity_y = velocity_0;
-                velocity_0 = velocity_0 - 1.0;
+                velocity_0 -= 1.0;
                 if (velocity_0 <= 4.0f)
                     velocity_0 = 4.0f;
                 if (attack_state.remaining_hits > 0 && attack_state.collision_result != 0) {
@@ -1765,7 +1765,7 @@ void Iku::update_action()
             if (sequence_time > 30) {
                 next_sequence_block();
                 velocity_y = 6.0f;
-                velocity_x = velocity_x * 0.5;
+                velocity_x *= 0.5;
             }
         }
         if (sequence_index == 2) {
@@ -2062,7 +2062,7 @@ void Iku::update_action()
     case FighterDashShotB: {
         resolve_stage_surface_landing_transition();
         if (frame_index >= 7)
-            velocity_x = velocity_x - 0.75;
+            velocity_x -= 0.75;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
         advance_or_action(FighterStand);
@@ -2106,9 +2106,9 @@ void Iku::update_action()
             }
             if (sequence_index == 0) {
                 if (frame_timer == 0) {
-                    if (frame_index == (5) && button_held) {
-                        float x = (position_x);
-                        emit_effect(CommonEffectShockwave, x, position_y + ((160.0)), facing, 1);
+                    if (frame_index == 5 && button_held) {
+                        float x = position_x;
+                        emit_effect(CommonEffectShockwave, x, position_y + 160.0, facing, 1);
                         next_sequence_block();
                     }
                     if (middle_frame(6)) {
@@ -2117,8 +2117,8 @@ void Iku::update_action()
 
                         dispatch_character_wave_handle(1);
                         {
-                            float payload[3] = {(0.0f), 15.0f, 0.0f};
-                            spawn_middle(IkuObjectShotC, (130), ((140.0)), payload);
+                            float payload[3] = {0.0f, 15.0f, 0.0f};
+                            spawn_middle(IkuObjectShotC, 130, 140.0, payload);
                         }
                     }
                 }
@@ -2129,8 +2129,8 @@ void Iku::update_action()
                     attack_state.collision_result = th105::CollisionHitConfirm;
                     dispatch_character_wave_handle(1);
                     {
-                        float payload[3] = {(0.0f), 22.5f, 0.0f};
-                        spawn_middle(IkuObjectShotC, (130), ((140.0)), payload);
+                        float payload[3] = {0.0f, 22.5f, 0.0f};
+                        spawn_middle(IkuObjectShotC, 130, 140.0, payload);
                     }
                 }
             }
@@ -2151,9 +2151,9 @@ void Iku::update_action()
             }
             if (sequence_index == 0) {
                 if (frame_timer == 0) {
-                    if (frame_index == (5) && button_held) {
-                        float x = (position_x);
-                        emit_effect(CommonEffectShockwave, x, position_y + ((160.0)), facing, 1);
+                    if (frame_index == 5 && button_held) {
+                        float x = position_x;
+                        emit_effect(CommonEffectShockwave, x, position_y + 160.0, facing, 1);
                         next_sequence_block();
                     }
                     if (middle_frame(6)) {
@@ -2180,7 +2180,7 @@ void Iku::update_action()
     case FighterShot2C: {
         if ((sequence_index == 0 && frame_index >= 2) || sequence_index == 1) {
             velocity_y -= acceleration_y;
-            velocity_x = velocity_x - 0.1f;
+            velocity_x -= 0.1f;
             if (velocity_x < 1.0f)
                 velocity_x = 1.0f;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -2260,8 +2260,8 @@ void Iku::update_action()
                     attack_state.collision_result = th105::CollisionHitConfirm;
                     dispatch_character_wave_handle(1);
                     {
-                        float payload[3] = {(0.0f), 22.5f, 0.0f};
-                        spawn_middle(IkuObjectShotC, (130), ((145.0)), payload);
+                        float payload[3] = {0.0f, 22.5f, 0.0f};
+                        spawn_middle(IkuObjectShotC, 130, 145.0, payload);
                     }
                 }
                 if (middle_frame(5))
@@ -2459,7 +2459,7 @@ void Iku::update_action()
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
         if (sequence_index < 2)
@@ -2489,7 +2489,7 @@ void Iku::update_action()
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
         if (sequence_index == 0 && frame_index >= 7) {
-            velocity_x = velocity_x - 0.75;
+            velocity_x -= 0.75;
             if (frame_index <= 11) {
                 if (velocity_x < 1.0f)
                     velocity_x = 1.0f;
@@ -2525,7 +2525,7 @@ void Iku::update_action()
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
         if (sequence_index == 0 && frame_index >= 7) {
-            velocity_x = velocity_x - 0.75;
+            velocity_x -= 0.75;
             if (frame_index <= 11) {
                 if (velocity_x < 1.0f)
                     velocity_x = 1.0f;
@@ -2927,7 +2927,7 @@ void Iku::update_action()
         }
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 7)
-                emit_static_homing_bullet_aimed(((1)));
+                emit_static_homing_bullet_aimed(1);
             if (frame_timer == 0 && frame_index == 8 && button_held) {
                 next_sequence_block();
                 return;
@@ -3002,7 +3002,7 @@ void Iku::update_action()
         }
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 7)
-                emit_static_homing_bullet_aimed(((2)));
+                emit_static_homing_bullet_aimed(2);
             if (frame_timer == 0 && frame_index == 8 && button_held) {
                 next_sequence_block();
                 return;
@@ -3107,7 +3107,7 @@ void Iku::update_action()
         if (sequence_index == 2) {
             resolve_stage_surface_landing_transition();
         } else {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -3165,7 +3165,7 @@ void Iku::update_action()
         if (sequence_index == 2) {
             resolve_stage_surface_landing_transition();
         } else {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -3890,7 +3890,7 @@ void Iku::update_action()
                     position_x = 800.0f;
                 }
             }
-            angle_0 = angle_0 + 2.0;
+            angle_0 += 2.0;
             position_x = lookup_orientation_cosine_quantized_abs(angle_0) * amplitude_1 + 800.0;
             if (sequence_index == 1) {
                 double sine = lookup_orientation_sine_quantized_abs(angle_0);
@@ -3969,7 +3969,7 @@ void Iku::update_action()
             if (flag_1 == 0) {
                 double step_y = speed_0;
                 height_1 = step_y + height_1;
-                speed_0 = speed_0 - 0.5;
+                speed_0 -= 0.5;
                 story_backdrop_y = height_1;
                 if (height_1 <= 0.0f) {
                     height_1 = 0.0f;
@@ -3989,7 +3989,7 @@ void Iku::update_action()
 
     case FighterStoryEntranceLeap: {
         if (sequence_index == 0) {
-            velocity_y = velocity_y - 0.3f;
+            velocity_y -= 0.3f;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 select_sequence(1);
                 {
@@ -4013,7 +4013,7 @@ void Iku::update_action()
                 velocity_y -= acceleration_y;
             }
             if (sequence_index == 2 || sequence_index == 3) {
-                velocity_x = velocity_x * 0.93f;
+                velocity_x *= 0.93f;
                 if (velocity_x < 2.0f) {
                     ++count_0;
                     if (count_0 >= 20) {
@@ -4021,12 +4021,12 @@ void Iku::update_action()
                         return;
                     }
                 }
-                acceleration_y = acceleration_y * 0.95f;
+                acceleration_y *= 0.95f;
                 velocity_y -= acceleration_y;
             }
             if (sequence_index == 4 || sequence_index == 5) {
-                velocity_y = velocity_y - 0.15f;
-                velocity_x = velocity_x - 0.1f;
+                velocity_y -= 0.15f;
+                velocity_x -= 0.1f;
                 if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                     set_action(FighterLand);
                     position_x = 480.0f;
@@ -4052,7 +4052,7 @@ void Iku::update_action()
                 velocity_y -= acceleration_y;
             }
             if (sequence_index == 2 || sequence_index == 3) {
-                velocity_x = velocity_x * 0.93f;
+                velocity_x *= 0.93f;
                 if (velocity_x < 2.0f) {
                     ++count_0;
                     if (count_0 >= 20) {
@@ -4060,12 +4060,12 @@ void Iku::update_action()
                         return;
                     }
                 }
-                acceleration_y = acceleration_y * 0.95f;
+                acceleration_y *= 0.95f;
                 velocity_y -= acceleration_y;
             }
             if (sequence_index == 4 || sequence_index == 5) {
-                velocity_y = velocity_y - 0.15f;
-                velocity_x = velocity_x - 0.1f;
+                velocity_y -= 0.15f;
+                velocity_x -= 0.1f;
                 if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                     set_action(FighterStoryLand);
                     position_x = 800.0f;

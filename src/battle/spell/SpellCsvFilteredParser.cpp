@@ -12,8 +12,6 @@ extern template __declspec(noinline) std::string &std::string::assign(const char
 namespace th105 {
 
 
-extern "C" void __cdecl _invalid_parameter_noinfo(void);
-
 
 void SpellDeck::parse_spell_csv(
     const char *character_name,

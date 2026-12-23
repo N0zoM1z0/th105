@@ -16,21 +16,21 @@ using namespace th105;
 
 namespace th105 {
 
-#define RND_OFFSET(n, k) (static_cast<unsigned>(selector_random_roll(n) - (k)))
+#define RND_OFFSET(n, k) (static_cast<unsigned>(selector_random_roll(n) - k))
 #define STEP_POSITION() { position_x += facing * velocity_x; position_y = velocity_y + position_y; }
 #define RETIRE() { --active; return; }
 #define FRAME_EXIT() { if (advance_frame_and_dispatch()) --active; return; }
-#define FADE_GE(step) { if (color_alpha >= (step)) color_alpha -= (step); else RETIRE(); }
-#define FADE_GT(step) { if (color_alpha > (step)) color_alpha -= (step); else RETIRE(); }
+#define FADE_GE(step) { if (color_alpha >= step) color_alpha -= step; else RETIRE(); }
+#define FADE_GT(step) { if (color_alpha > (step)) color_alpha -= step; else RETIRE(); }
 #define SET_SCALE(expr) { scale_y = scale_x = expr; }
 #define BURST(a, r, base, kind) \
     { \
         for (float n = 0; n < 8.0f; n += 1.0) { \
             float pkt[3]; \
             pkt[0] = n * 45.0 + RANDOM_FLOAT(40); \
-            pkt[1] = RANDOM_FLOAT(r) * 0.01f + (base); \
-            pkt[2] = (kind); \
-            SPAWN_UNPARENTED_WITH((a), 1, pkt); \
+            pkt[1] = RANDOM_FLOAT(r) * 0.01f + base; \
+            pkt[2] = kind; \
+            SPAWN_UNPARENTED_WITH(a, 1, pkt); \
         } \
     }
 #define BURST_AND_VEL(a, r, base, kind) \
@@ -38,9 +38,9 @@ namespace th105 {
         float pkt[3]; \
         for (float n = 0; n < 8.0f; n += 1.0) { \
             pkt[0] = n * 45.0 + RANDOM_FLOAT(40); \
-            pkt[1] = RANDOM_FLOAT(r) * 0.01f + (base); \
-            pkt[2] = (kind); \
-            SPAWN_UNPARENTED_WITH((a), 1, pkt); \
+            pkt[1] = RANDOM_FLOAT(r) * 0.01f + base; \
+            pkt[2] = kind; \
+            SPAWN_UNPARENTED_WITH(a, 1, pkt); \
         } \
         pkt[0] = velocity_x; pkt[1] = velocity_y; pkt[2] = Komachi::ORB_DRIFT; SPAWN_UNPARENTED_WITH(Komachi::BURSTABLE_ORB, 1, pkt); \
     }
@@ -49,8 +49,8 @@ namespace th105 {
         float pkt[3];                                                                              \
         pkt[0] = RANDOM_FLOAT(360);                                                                         \
         pkt[1] = RANDOM_FLOAT(20) * 0.1f;                                                                \
-        pkt[2] = (kind);                                                                           \
-        spawn_unparented_related_object((a), RND_OFFSET(100, 50) + position_x, position_y, facing, \
+        pkt[2] = kind;                                                                           \
+        spawn_unparented_related_object(a, RND_OFFSET(100, 50) + position_x, position_y, facing, \
                                         1, pkt, 3);            \
     }
 #define TRAIL_Y(a, kind)                                                                         \
@@ -58,12 +58,12 @@ namespace th105 {
         float pkt[3];                                                                            \
         pkt[0] = RANDOM_FLOAT(360);                                                                       \
         pkt[1] = RANDOM_FLOAT(20) * 0.1f;                                                              \
-        pkt[2] = (kind);                                                                         \
-        spawn_unparented_related_object((a), RND_OFFSET(100, 50) + position_x,                   \
+        pkt[2] = kind;                                                                         \
+        spawn_unparented_related_object(a, RND_OFFSET(100, 50) + position_x,                   \
                                         position_y + 25.0 - RANDOM_FLOAT(50), facing, \
                                         1, pkt, 3);          \
     }
-#define RETURN_ON_ENTRY_PHASE(packet) (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == (packet))
+#define RETURN_ON_ENTRY_PHASE(packet) (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == packet)
 #define CURVED_FADE_VALUES() \
     { \
         if (sequence_time >= delay_0) FADE_GE(10);      \
@@ -82,7 +82,7 @@ namespace th105 {
               1.0);                                                                          \
         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);                                                                              \
         double facing_value = facing;                                                        \
-        anchor_x_0 = anchor_x_0 + facing_value * velocity_x;             \
+        anchor_x_0 += facing_value * velocity_x;             \
         anchor_y_1 = velocity_y + anchor_y_1;                                                \
         double radius_wave =                                                                 \
             lookup_orientation_sine_quantized_abs(sequence_time * 4);    \
@@ -104,7 +104,7 @@ namespace th105 {
               1.0);                                                                          \
         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);                                                                              \
         double facing_value = facing;                                                        \
-        anchor_x_0 = anchor_x_0 + facing_value * velocity_x;             \
+        anchor_x_0 += facing_value * velocity_x;             \
         anchor_y_1 = velocity_y + anchor_y_1;                                                \
         double radius_wave =                                                                 \
             lookup_orientation_sine_quantized_abs(sequence_time * 4);    \
@@ -1228,7 +1228,7 @@ void KomachiObject::update_action() {
             SET_SCALE(lookup_orientation_sine_quantized_abs(sequence_time * 6.0) * 0.2f + 1.0);
             {
                 double facing_value = facing;
-                position_x = position_x + facing_value * velocity_x;
+                position_x += facing_value * velocity_x;
                 position_y = velocity_y + position_y;
             }
             if (owner_character->current_action == KomachiAwakenedJibakureiPatternB && owner_character->flag_0 == 1) flag_0 = 1;

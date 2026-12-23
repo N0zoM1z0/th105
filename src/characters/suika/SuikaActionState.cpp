@@ -42,7 +42,7 @@ __forceinline void Suika::dash_effects(bool reverse, double height, bool ahead)
 
 __forceinline void Suika::decelerate(double step, bool clear)
 {
-    velocity_x = velocity_x - step;
+    velocity_x -= step;
     if (velocity_x < 0.0f) {
         velocity_x = 0.0f;
         if (clear)
@@ -69,14 +69,14 @@ __forceinline void Suika::idle_motion()
         zero_velocity_acceleration();
     } else {
         if (velocity_x > 0.0f) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 0.0f) {
                 zero_velocity_acceleration();
                 carry_dash_momentum = 0;
             }
         }
         if (velocity_x < 0.0f) {
-            velocity_x = velocity_x + 0.5;
+            velocity_x += 0.5;
             if (velocity_x > 0.0f) {
                 zero_velocity_acceleration();
                 carry_dash_momentum = 0;
@@ -128,7 +128,7 @@ __forceinline void Suika::release_fragments_jirei_mitsu()
         else
             side_0 = 1;
         spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, packet, 3, side_0);
-        n = n + 1.0;
+        n += 1.0;
     } while (n < 6.0f);
 }
 
@@ -149,7 +149,7 @@ __forceinline void Suika::impact_fragments_jirei_mitsu()
         else
             side_0 = 1;
         spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, packet, 3, side_0);
-        n = n + 1.0;
+        n += 1.0;
     } while (n < 6.0f);
 }
 
@@ -167,8 +167,8 @@ __forceinline void Suika::mist_enmu()
 
 __forceinline void Suika::steer_cloud(double rate)
 {
-    velocity_x = velocity_x + facing * (input_horizontal * rate);
-    velocity_y = velocity_y - input_vertical * rate;
+    velocity_x += facing * (input_horizontal * rate);
+    velocity_y -= input_vertical * rate;
     if (velocity_x > 10.0f)
         velocity_x = 10.0f;
     if (velocity_x < -10.0f)
@@ -262,7 +262,7 @@ __forceinline void Suika::ending_fragments_jirei_mitsu()
         else
             side_0 = 1;
         spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, packet, 3, side_0);
-        n = n + 1.0;
+        n += 1.0;
     } while (n < 10.0f);
 }
 
@@ -276,7 +276,7 @@ __forceinline void Suika::burst_story_carrier()
         packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(13))) + 12.0;
         packet[2] = 0.0f;
         spawn_offset(FighterObjectStoryCarrier, 0, 100.0, packet, 3);
-        n = n + 1.0;
+        n += 1.0;
     } while (n < 8.0f);
 }
 
@@ -347,7 +347,7 @@ __forceinline void Suika::giant_ring_story_missing_purple_power_a(float *packet,
             side_0 = 1;
         spawn_offset(SuikaStoryObjectMissingPurplePowerA, xoff, 0.0, packet, 3,
                      static_cast<unsigned char>(side_0));
-        n = n + 1.0;
+        n += 1.0;
     } while (n < count);
 }
 
@@ -366,7 +366,7 @@ __forceinline void Suika::giant_ring_story_missing_purple_power_b(int object, fl
         else
             side_0 = 1;
         spawn_offset(object, xoff, 0.0, packet, 3, static_cast<unsigned char>(side_0));
-        n = n + 1.0;
+        n += 1.0;
     } while (n < count);
 }
 
@@ -389,7 +389,7 @@ void Suika::update_action()
         --giant_form_ticks;
         if (attack_state.opponent->attack_state.health <= 0 || attack_state.health <= 0)
             giant_form_ticks = 0;
-        damage_taken_multiplier = damage_taken_multiplier * 0.5;
+        damage_taken_multiplier *= 0.5;
     }
     if (attack_state.hit_stop || attack_state.opponent->time_stop)
         return;
@@ -677,7 +677,7 @@ void Suika::update_action()
         return;
     case SuikaDashSlide:
         resolve_stage_surface_landing_transition();
-        velocity_x = velocity_x + 0.5;
+        velocity_x += 0.5;
         if (velocity_x > 0.0f) {
             velocity_x = 0.0f;
             carry_dash_momentum = 0;
@@ -849,19 +849,19 @@ void Suika::update_action()
             ++count_3;
             turn_2 = heading_1 - (static_cast<int>(angle_1));
             if (turn_2 > 180)
-                turn_2 = turn_2 - 360;
+                turn_2 -= 360;
             if (turn_2 < -180)
-                turn_2 = turn_2 + 360;
+                turn_2 += 360;
             // The flight speeds are 1.5 and 0.5, with separate branches.
             if (turn_2 > 0) {
                 if (weather == WEATHER_SUNNY)
-                    angle_1 = angle_1 + 1.5;
+                    angle_1 += 1.5;
                 else
                     angle_1 = angle_1 + 0.5;
             }
             if (turn_2 < 0) {
                 if (weather == WEATHER_SUNNY)
-                    angle_1 = angle_1 - 1.5;
+                    angle_1 -= 1.5;
                 else
                     angle_1 = angle_1 - 0.5;
             }
@@ -869,7 +869,7 @@ void Suika::update_action()
             velocity_y = lookup_orientation_sine_quantized_abs(angle_1) * speed_0;
             if (position_y > 680.0f && velocity_y > 0.0f)
                 velocity_y = 0.0f;
-            speed_0 = speed_0 + 0.3f;
+            speed_0 += 0.3f;
             if (speed_0 > 12.0f)
                 speed_0 = 12.0f;
             if (weather == WEATHER_SUNNY)
@@ -956,12 +956,12 @@ void Suika::update_action()
     case FighterFlightLanding:
         resolve_stage_surface_landing_transition();
         if (velocity_x > 0.0f) {
-            velocity_x = velocity_x - 0.75;
+            velocity_x -= 0.75;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
         if (velocity_x < 0.0f) {
-            velocity_x = velocity_x + 0.75;
+            velocity_x += 0.75;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
@@ -1320,7 +1320,7 @@ void Suika::update_action()
             return;
         }
         if (frame_index >= 3) {
-            velocity_x = velocity_x + 0.2f;
+            velocity_x += 0.2f;
             if (velocity_x > -2.0f)
                 velocity_x = -2.0f;
         }
@@ -1422,7 +1422,7 @@ void Suika::update_action()
             if (sequence_time > 30) {
                 next_sequence_block();
                 velocity_y = 6.0f;
-                velocity_x = velocity_x * 0.5;
+                velocity_x *= 0.5;
             }
         }
         if (sequence_index == 2) {
@@ -1683,7 +1683,7 @@ void Suika::update_action()
                     else
                         side_0 = 1;
                     spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, packet, 3, side_0);
-                    n = n + 1.0;
+                    n += 1.0;
                 } while (n < 6.0f);
             }
             decelerate(0.7f, false);
@@ -1853,9 +1853,9 @@ void Suika::update_action()
     case FighterDashShotB:
         resolve_stage_surface_landing_transition();
         if (frame_index >= 9)
-            velocity_x = velocity_x - 0.7f;
+            velocity_x -= 0.7f;
         else {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 10.0f)
                 velocity_x = 10.0f;
         }
@@ -2120,12 +2120,12 @@ void Suika::update_action()
         }
         if (sequence_index == 5) {
             if (velocity_x > 0.0f) {
-                velocity_x = velocity_x - 1.0;
+                velocity_x -= 1.0;
                 if (velocity_x < 0.0f)
                     velocity_x = 0.0f;
             }
             if (velocity_x < 0.0f) {
-                velocity_x = velocity_x + 1.0;
+                velocity_x += 1.0;
                 if (velocity_x > 0.0f)
                     velocity_x = 0.0f;
             }
@@ -2398,7 +2398,7 @@ void Suika::update_action()
         attack_state.skill_index = 1;
         velocity_y -= acceleration_y;
         if (sequence_index == 4 || sequence_index == 5) {
-            velocity_x = velocity_x + 0.5;
+            velocity_x += 0.5;
             if (velocity_x > -5.0f)
                 velocity_x = -5.0f;
         }
@@ -2442,7 +2442,7 @@ void Suika::update_action()
         attack_state.skill_index = 1;
         velocity_y -= acceleration_y;
         if (sequence_index == 4 || sequence_index == 5) {
-            velocity_x = velocity_x + 0.5;
+            velocity_x += 0.5;
             if (velocity_x > -5.0f)
                 velocity_x = -5.0f;
         }
@@ -2486,7 +2486,7 @@ void Suika::update_action()
         attack_state.skill_index = 1;
         velocity_y -= acceleration_y;
         if (sequence_index == 3 || sequence_index == 4) {
-            velocity_x = velocity_x + 0.5;
+            velocity_x += 0.5;
             if (velocity_x > -5.0f)
                 velocity_x = -5.0f;
         }
@@ -2525,7 +2525,7 @@ void Suika::update_action()
         attack_state.skill_index = 1;
         velocity_y -= acceleration_y;
         if (sequence_index == 3 || sequence_index == 4) {
-            velocity_x = velocity_x + 0.5;
+            velocity_x += 0.5;
             if (velocity_x > -5.0f)
                 velocity_x = -5.0f;
         }
@@ -2578,7 +2578,7 @@ void Suika::update_action()
                 else
                     side_0 = 1;
                 spawn_offset(SuikaObjectJireiSo, 103, 0.0, packet, 3, side_0);
-                n = n + 1.0;
+                n += 1.0;
             } while (n < 6.0f);
             packet[2] = 3.0f;
             spawn_offset(SuikaObjectJireiSo, 103, 0.0, packet, 3, -1);
@@ -2597,7 +2597,7 @@ void Suika::update_action()
                     else
                         side_0 = 1;
                     spawn_offset(SuikaObjectJireiSo, 103, 0.0, packet, 3);
-                    fired = fired + 1.0;
+                    fired += 1.0;
                 } while (fired < count);
             }
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
@@ -2626,7 +2626,7 @@ void Suika::update_action()
                 else
                     side_0 = 1;
                 spawn_offset(SuikaObjectJireiSo, 103, 0.0, packet, 3, side_0);
-                n = n + 1.0;
+                n += 1.0;
             } while (n < 6.0f);
             packet[2] = 3.0f;
             spawn_offset(SuikaObjectJireiSo, 103, 0.0, packet, 3, -1);
@@ -2645,7 +2645,7 @@ void Suika::update_action()
                     else
                         side_0 = 1;
                     spawn_offset(SuikaObjectJireiSo, 103, 0.0, packet, 3);
-                    fired = fired + 1.0;
+                    fired += 1.0;
                 } while (fired < count);
             }
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
@@ -2795,21 +2795,21 @@ void Suika::update_action()
                 mist_enmu();
             if (!flag_0) {
                 distance_0 += speed_1;
-                speed_1 = speed_1 - 0.75;
+                speed_1 -= 0.75;
                 if (speed_1 <= 0.0f) {
                     speed_1 = 0.0f;
                     flag_0 = 1;
                 }
             }
             if (flag_0 == 1) {
-                speed_1 = speed_1 + 0.15f;
+                speed_1 += 0.15f;
                 distance_0 -= speed_1;
                 if (distance_0 <= 0.0f) {
                     color_alpha = 255;
                     dispatch_character_wave_handle(20);
                     distance_0 = 0.0f;
                     next_sequence_block();
-                    velocity_x = velocity_x * 0.3f;
+                    velocity_x *= 0.3f;
                     velocity_y = 12.0f;
                     acceleration_y = 0.5f;
                     if (skill_levels[SuikaLevelEnmu] >= 4) {
@@ -2820,7 +2820,7 @@ void Suika::update_action()
                             packet[1] = 15.0f;
                             packet[2] = 3.0f;
                             spawn_offset(SuikaObjectEnmu, 0, 100.0, packet, 3);
-                            n = n + 1.0;
+                            n += 1.0;
                         } while (n < 6.0f);
                         n = 0.0f;
                         do {
@@ -2828,7 +2828,7 @@ void Suika::update_action()
                             packet[1] = 17.5f;
                             packet[2] = 3.0f;
                             spawn_offset(SuikaObjectEnmu, 0, 100.0, packet, 3);
-                            n = n + 1.0;
+                            n += 1.0;
                         } while (n < 6.0f);
                         return;
                     }
@@ -2841,7 +2841,7 @@ void Suika::update_action()
                         packet[1] = 15.0f;
                         packet[2] = 3.0f;
                         spawn_offset(SuikaObjectEnmu, 0, 100.0, packet, 3);
-                        n = n + 1.0;
+                        n += 1.0;
                     } while (n < 6.0f);
                     return;
                 }
@@ -2876,20 +2876,20 @@ void Suika::update_action()
             do {
                 float packet[3] = {n * 45.0 + roll_2, 0.0f, 0.0f};
                 spawn_offset(SuikaObjectEnmu, 0, 100.0, packet, 3);
-                n = n + 1.0;
+                n += 1.0;
             } while (n < 8.0f);
         }
         if (sequence_index == 1) {
             if (!flag_0) {
                 distance_0 += speed_1;
-                speed_1 = speed_1 - 0.75;
+                speed_1 -= 0.75;
                 if (speed_1 <= 0.0f) {
                     speed_1 = 0.0f;
                     flag_0 = 1;
                 }
             }
             if (flag_0 == 1) {
-                speed_1 = speed_1 + 0.1f;
+                speed_1 += 0.1f;
                 distance_0 -= speed_1;
                 if (distance_0 <= 0.0f) {
                     dispatch_character_wave_handle(20);
@@ -2900,7 +2900,7 @@ void Suika::update_action()
                     do {
                         float packet[3] = {n * 45.0, 15.0f, 3.0f};
                         spawn_offset(SuikaObjectEnmu, 0, 100.0, packet, 3);
-                        n = n + 1.0;
+                        n += 1.0;
                     } while (n < 8.0f);
                     return;
                 }
@@ -3129,7 +3129,7 @@ void Suika::update_action()
             resolve_stage_surface_landing_transition();
         publish_texture_state(5, 2);
         if (sequence_index == 2) {
-            velocity_y = velocity_y - 0.4f;
+            velocity_y -= 0.4f;
             if (velocity_y < 1.0f)
                 velocity_y = 1.0f;
             ++count_0;
@@ -3230,10 +3230,10 @@ void Suika::update_action()
             center_y = 0.0f;
             scale_x = 2.0 - ease_0;
             scale_y = scale_x;
-            ease_0 = ease_0 * 0.75;
+            ease_0 *= 0.75;
         }
         if (frame_index == 18) {
-            scale_x = scale_x - 0.1f;
+            scale_x -= 0.1f;
             if (scale_x < 1.0f)
                 scale_x = 1.0f;
             scale_y = scale_x;
@@ -3254,7 +3254,7 @@ void Suika::update_action()
                 else
                     side_0 = 1;
                 spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, packet, 3, side_0);
-                n = n + 1.0;
+                n += 1.0;
             } while (n < 8.0f);
             dispatch_character_wave_handle(53);
         }
@@ -3478,7 +3478,7 @@ void Suika::update_action()
                 center_y = 0.0f;
                 scale_x = 3.0 - ease_0;
                 scale_y = scale_x;
-                ease_0 = ease_0 * 0.75;
+                ease_0 *= 0.75;
             }
             if (frame_index == 3 && !frame_timer) {
                 attack_state.remaining_hits = 1;
@@ -3715,7 +3715,7 @@ void Suika::update_action()
             break;
         case GIANT_FORM_SHRINK:
             if (!frame_index) {
-                scale_x = scale_x - 0.03f;
+                scale_x -= 0.03f;
                 if (scale_x < 0.333f) {
                     scale_x = 0.333f;
                     scale_y = 0.333f;
@@ -3873,7 +3873,7 @@ void Suika::update_action()
                 attack_state.collision_result = 0;
                 velocity_y = 12.0f;
                 acceleration_y = 0.3f;
-                velocity_x = velocity_x + 4.0;
+                velocity_x += 4.0;
                 if (velocity_x > 5.0f)
                     velocity_x = 5.0f;
                 dispatch_character_wave_handle(57);
@@ -3906,7 +3906,7 @@ void Suika::update_action()
                     else
                         side_0 = 1;
                     spawn_offset(SuikaObjectUnshuuMusan, 140, 70.0, packet, 3, side_0);
-                    n = n + 1.0;
+                    n += 1.0;
                 } while (n < 8.0f);
             }
         }
@@ -3937,7 +3937,7 @@ void Suika::update_action()
                     else
                         side_0 = 1;
                     spawn_offset(SuikaObjectJireiMitsu, 100, 0.0, packet, 3, side_0);
-                    n = n + 1.0;
+                    n += 1.0;
                 } while (n < 10.0f);
             }
         }
@@ -4154,7 +4154,7 @@ void Suika::update_action()
                         else
                             side_0 = 1;
                         spawn_offset(SuikaObjectJireiMitsu, 95, 0.0, packet, 3, side_0);
-                        n = n + 1.0;
+                        n += 1.0;
                     } while (n < 10.0f);
                 }
                 break;
@@ -4233,7 +4233,7 @@ void Suika::update_action()
                     else
                         side_0 = 1;
                     spawn_offset(SuikaObjectOoeyamaMinagoroshi, 37, 0.0, packet, 3, side_0);
-                    n = n + 1.0;
+                    n += 1.0;
                 } while (n < 10.0f);
                 packet[2] = 3.0f;
                 n = 0.0f;
@@ -4243,7 +4243,7 @@ void Suika::update_action()
                     packet[1] =
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(25))) + 60.0;
                     spawn_offset(SuikaObjectOoeyamaMinagoroshi, 37, 0.0, packet, 3);
-                    n = n + 1.0;
+                    n += 1.0;
                 } while (n < 5.0f);
                 packet[2] = 1.0f;
                 spawn_offset(SuikaObjectOoeyamaMinagoroshi, 37, 0.0, packet, 3);
@@ -4324,7 +4324,7 @@ void Suika::update_action()
         return;
     case FighterStoryDashForward:
         if (velocity_x > 12.0f) {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if (velocity_x < 12.0f)
                 velocity_x = 12.0f;
         }
@@ -4349,14 +4349,14 @@ void Suika::update_action()
         return;
     case FighterStoryDashBack:
         if (sequence_index == 2) {
-            velocity_x = velocity_x + 2.0;
+            velocity_x += 2.0;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
         if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
             if (sequence_time % 5 == 0)
                 dash_dust(true);
-            velocity_y = velocity_y - 0.5;
+            velocity_y -= 0.5;
             double predicted = velocity_y + position_y;
             if (stage_surface_height_at_x(this) >= predicted && velocity_y < 0.0f) {
                 velocity_y = 0.0f;
@@ -4505,7 +4505,7 @@ void Suika::update_action()
                 center_y = 0.0f;
                 scale_x = 3.0 - ease_0;
                 scale_y = scale_x;
-                ease_0 = ease_0 * 0.75;
+                ease_0 *= 0.75;
             }
             break;
         case 1:
@@ -4653,7 +4653,7 @@ void Suika::update_action()
             break;
         case 14:
             if (!frame_index) {
-                scale_x = scale_x - 0.03f;
+                scale_x -= 0.03f;
                 if (scale_x < 0.333f) {
                     scale_x = 0.333f;
                     scale_y = 0.333f;
@@ -4933,7 +4933,7 @@ void Suika::update_action()
                 orbit_particle_story_mou_mou_mei_mu();
             if (velocity_0 > 0.0f) {
                 velocity_y = velocity_0;
-                velocity_0 = velocity_0 * 0.95f;
+                velocity_0 *= 0.95f;
                 if (velocity_0 <= 0.1f) {
                     velocity_0 = 0.0f;
                     velocity_y = 0.0f;
@@ -4969,7 +4969,7 @@ void Suika::update_action()
                         -atan2_degrees(attack_state.opponent->position_y - position_y, dx);
                     float delta = desired - angle_2;
                     if (lookup_orientation_cosine_quantized_abs(delta) <= 0.0) {
-                        speed_1 = speed_1 - 0.05f;
+                        speed_1 -= 0.05f;
                         if (speed_1 < 0.0f)
                             speed_1 = 0.0f;
                     } else
@@ -5005,9 +5005,9 @@ void Suika::update_action()
                     }
                     float wrapped = static_cast<int>(delta) % 360;
                     if (wrapped > 180.0f)
-                        wrapped = wrapped - 360.0;
+                        wrapped -= 360.0;
                     if (wrapped < -180.0f)
-                        wrapped = wrapped + 360.0;
+                        wrapped += 360.0;
                     if (absolute_scalar_float(wrapped) <= turn)
                         angle_2 = desired;
                     else {
@@ -5022,8 +5022,8 @@ void Suika::update_action()
                     }
                 } else {
                     attack_state.remaining_hits = 0;
-                    speed_1 = speed_1 - 0.2f;
-                    accel_3 = accel_3 + 0.05f;
+                    speed_1 -= 0.2f;
+                    accel_3 += 0.05f;
                     if (speed_1 < 0.0f)
                         speed_1 = 0.0f;
                     if (count_0 >= 690) {
@@ -5138,7 +5138,7 @@ void Suika::update_action()
         }
         if (sequence_index == 1) {
             publish_battle_layout_scalar(2.0f);
-            ramp_0 = ramp_0 + 0.1f;
+            ramp_0 += 0.1f;
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
                 if (ramp_0 >= 6.0f)
@@ -5213,7 +5213,7 @@ void Suika::update_action()
                 velocity_y = -2.0f;
             velocity_y = -4.0f;
             position_x = lookup_orientation_sine(sequence_time * 3) * amplitude_0 + anchor_x_1;
-            amplitude_0 = amplitude_0 * 0.9f;
+            amplitude_0 *= 0.9f;
             double y = position_y;
             if (stage_surface_height_at_x(this) >= y) {
                 position_y = stage_surface_height_at_x(this);
@@ -5229,7 +5229,7 @@ void Suika::update_action()
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(13))) + 12.0;
                     packet[2] = 0.0f;
                     spawn_offset(FighterObjectStoryCarrier, 0, 100.0, packet, 3);
-                    n = n + 1.0;
+                    n += 1.0;
                 } while (n < 8.0f);
             }
         }

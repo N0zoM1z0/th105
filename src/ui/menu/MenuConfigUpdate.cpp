@@ -75,7 +75,7 @@ bool CMenuConfig::update()
             difficulty_labels[i]->set_color(0xff808080u);
     }
 
-    config->fullscreen = (g_d3d_backend.presentation.windowed == 0);
+    config->fullscreen = g_d3d_backend.presentation.windowed == 0;
     if (config->fullscreen) {
         meter_and_display_objects[FULLSCREEN_LABEL]->set_color(0xffffffffu);
         meter_and_display_objects[WINDOWED_LABEL]->set_color(0xff808080u);

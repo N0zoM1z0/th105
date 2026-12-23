@@ -487,14 +487,14 @@ void Reimu::update_cpu_action_policy()
              attack_state.opponent->current_action >= FighterFirstAfterDownReaction))
             do {
 #define TRY_SPELL_IF_HELD(condition, limit, sequence)                    \
-    if ((condition) && hand_count > 0 && RANDOM_BELOW(1000) < (limit) && \
-        hand[0].record_id == (sequence))                                 \
+    if (condition && hand_count > 0 && RANDOM_BELOW(1000) < limit && \
+        hand[0].record_id == sequence)                                 \
     INPUT_DONE
 #define PRESS_VERTICAL_FIRST_AND_BREAK(button, x, y) \
     {                                                \
-        (button) = 2;                                \
-        input_vertical = (y);                        \
-        input_horizontal = (x);                      \
+        button = 2;                                \
+        input_vertical = y;                        \
+        input_horizontal = x;                      \
         break;                                       \
     }
                 if (position_y == 0.0f) {
@@ -652,13 +652,13 @@ void Reimu::update_cpu_action_policy()
                     }
                     if (distance_x <= (((velocity_x > 0.0f) + 1) * 120)) {
                         int const rising =
-                            (position_y < attack_state.opponent->position_y && velocity_y > 0.0f);
+                            position_y < attack_state.opponent->position_y && velocity_y > 0.0f;
                         if (distance_y < (rising * 150 + 100) && RANDOM_BELOW(1000) < 50)
                             PRESS_VERTICAL_FIRST_AND_BREAK(input_a, 0, 0)
                     }
                     if (distance_x <= ((velocity_x > 0.0f) * 120 + 180)) {
                         int const falling =
-                            (velocity_y < 0.0f && position_y > attack_state.opponent->position_y);
+                            velocity_y < 0.0f && position_y > attack_state.opponent->position_y;
                         if (distance_y < ((falling + 3) * 50) && RANDOM_BELOW(1000) < 75)
                             PRESS_VERTICAL_FIRST_AND_BREAK(input_a, 0, 1)
                     }
@@ -701,13 +701,13 @@ void Reimu::update_cpu_action_policy()
                     }
                     if (distance_x <= (((velocity_x > 0.0f) + 1) * 120)) {
                         int const rising =
-                            (position_y < attack_state.opponent->position_y && velocity_y > 0.0f);
+                            position_y < attack_state.opponent->position_y && velocity_y > 0.0f;
                         if (distance_y < (rising * 150 + 100) && RANDOM_BELOW(1000) < 50)
                             PRESS_VERTICAL_FIRST_AND_BREAK(input_a, 0, 0)
                     }
                     if (distance_x <= ((velocity_x > 0.0f) * 120 + 180)) {
                         int const falling =
-                            (velocity_y < 0.0f && position_y > attack_state.opponent->position_y);
+                            velocity_y < 0.0f && position_y > attack_state.opponent->position_y;
                         if (distance_y < ((falling + 2) * 50) && RANDOM_BELOW(1000) < 75)
                             PRESS_VERTICAL_FIRST_AND_BREAK(input_a, 0, 1)
                     }

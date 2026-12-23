@@ -16,7 +16,7 @@ using namespace th105;
 __forceinline void Youmu::opening_brake(double amount, bool clear_motion)
 {
         if (velocity_x > 0.0f) {
-            velocity_x = (velocity_x - amount);
+            velocity_x = velocity_x - amount;
             if (velocity_x < 0.0f) {
                 if (clear_motion) zero_velocity_acceleration();
                 else velocity_x = 0.0f;
@@ -25,7 +25,7 @@ __forceinline void Youmu::opening_brake(double amount, bool clear_motion)
         }
         // Keep this second independent test after the first possible store/call.
         if (velocity_x < 0.0f) {
-            velocity_x = (velocity_x + amount);
+            velocity_x = velocity_x + amount;
             if (velocity_x > 0.0f) {
                 if (clear_motion) zero_velocity_acceleration();
                 else velocity_x = 0.0f;
@@ -158,7 +158,7 @@ void Youmu::update_action()
         }
         if ( sequence_index > 0 )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
                 set_action(FighterLand);
@@ -184,7 +184,7 @@ void Youmu::update_action()
         }
         if ( sequence_index > 0 )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
                 set_action(FighterLand);
@@ -210,7 +210,7 @@ void Youmu::update_action()
         }
         if ( sequence_index > 0 )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
                 set_action(FighterLand);
@@ -230,7 +230,7 @@ void Youmu::update_action()
     case FighterFall:
         if ( !acceleration_y )
             acceleration_y = 0.60000002;
-        velocity_y = velocity_y - acceleration_y;
+        velocity_y -= acceleration_y;
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
             set_action(FighterLand);
@@ -255,7 +255,7 @@ void Youmu::update_action()
             resolve_stage_surface_landing_transition();
         if ( sequence_index < 3 )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
                 position_y = stage_surface_height_at_x(this);
@@ -300,7 +300,7 @@ void Youmu::update_action()
             resolve_stage_surface_landing_transition();
         if ( sequence_index < 3 )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
                 position_y = stage_surface_height_at_x(this);
@@ -375,8 +375,8 @@ void Youmu::update_action()
         {
             emit_effect(
                 CommonEffectDashLineAlternate,
-                (position_x + 50.0) - (float)(mt19937_next_u32() % 100),
-                (float)(mt19937_next_u32() % 200) + position_y,
+                (position_x + 50.0) - float(mt19937_next_u32() % 100),
+                float(mt19937_next_u32() % 200) + position_y,
                 facing,
                 1);
         }
@@ -405,14 +405,14 @@ void Youmu::update_action()
         return;
     case FighterGroundDashBack:
         resolve_stage_surface_landing_transition();
-        velocity_x = velocity_x + 1.75;
+        velocity_x += 1.75;
         if ( velocity_x > 0.0 )
             velocity_x = 0.0;
         if ( !(sequence_time % 5) )
         {
             emit_effect(CommonEffectDashLineAlternate,
-                (position_x + 50.0) - (float)(mt19937_next_u32() % 100U),
-                (float)(mt19937_next_u32() % 200U) + position_y,
+                (position_x + 50.0) - float(mt19937_next_u32() % 100U),
+                float(mt19937_next_u32() % 200U) + position_y,
                 (unsigned char)-facing, 1);
         }
         if ( advance_frame_and_dispatch() )
@@ -424,13 +424,13 @@ void Youmu::update_action()
         if ( !frame_timer && frame_index == 1 )
         {
             velocity_x = -25.0;
-            emit_effect(CommonEffectDashRing, position_x, (position_y + 80.0), (unsigned char)-facing, 1);
-            emit_effect(CommonEffectDashBurst, position_x, (position_y + 80.0), (unsigned char)-facing, 1);
+            emit_effect(CommonEffectDashRing, position_x, position_y + 80.0, (unsigned char)-facing, 1);
+            emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, (unsigned char)-facing, 1);
             dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
     case FighterAirDashForward:
-        velocity_y = velocity_y - acceleration_y;
+        velocity_y -= acceleration_y;
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
             zero_velocity_acceleration();
@@ -442,8 +442,8 @@ void Youmu::update_action()
         {
             emit_effect(
                 CommonEffectDashLineAlternate,
-                (position_x + 50.0) - (float)(mt19937_next_u32() % 100),
-                (float)(mt19937_next_u32() % 200) + position_y,
+                (position_x + 50.0) - float(mt19937_next_u32() % 100),
+                float(mt19937_next_u32() % 200) + position_y,
                 facing,
                 1);
         }
@@ -463,7 +463,7 @@ void Youmu::update_action()
         }
         return;
     case FighterAirDashBack:
-        velocity_y = velocity_y - acceleration_y;
+        velocity_y -= acceleration_y;
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
             zero_velocity_acceleration();
@@ -475,8 +475,8 @@ void Youmu::update_action()
         {
             emit_effect(
                 CommonEffectDashLineAlternate,
-                (position_x + 50.0) - (float)(mt19937_next_u32() % 100),
-                (float)(mt19937_next_u32() % 200) + position_y,
+                (position_x + 50.0) - float(mt19937_next_u32() % 100),
+                float(mt19937_next_u32() % 200) + position_y,
                 (unsigned char)-facing,
                 1);
         }
@@ -488,8 +488,8 @@ void Youmu::update_action()
                 velocity_x = -10.0;
                 velocity_y = 5.0;
                 acceleration_y = 0.5;
-                emit_effect(CommonEffectDashRing, position_x, (position_y + 120.0), (unsigned char)-facing, 1);
-                emit_effect(CommonEffectDashBurst, position_x, (position_y + 120.0), (unsigned char)-facing, 1);
+                emit_effect(CommonEffectDashRing, position_x, position_y + 120.0, (unsigned char)-facing, 1);
+                emit_effect(CommonEffectDashBurst, position_x, position_y + 120.0, (unsigned char)-facing, 1);
                 dispatch_indexed_event_member(SystemSoundDash);
             }
             if ( sequence_entry(2) )
@@ -500,7 +500,7 @@ void Youmu::update_action()
         return;
     case FighterGroundDashForwardBrake:
         resolve_stage_surface_landing_transition();
-        velocity_x = velocity_x - 0.75;
+        velocity_x -= 0.75;
         if ( velocity_x < 0.0 )
         {
             velocity_x = 0.0;
@@ -526,7 +526,7 @@ void Youmu::update_action()
             graze_time = 2;
         if ( sequence_index > 0 )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( velocity_y < -20.0 )
                 velocity_y = -20.0;
         }
@@ -560,7 +560,7 @@ void Youmu::update_action()
             graze_time = 2;
         if ( sequence_index > 0 )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( velocity_y < -20.0 )
                 velocity_y = -20.0;
         }
@@ -594,7 +594,7 @@ void Youmu::update_action()
             graze_time = 2;
         if ( sequence_index > 0 )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( velocity_y < -20.0 )
                 velocity_y = -20.0;
         }
@@ -632,7 +632,7 @@ void Youmu::update_action()
             graze_time = 2;
         if ( sequence_index > 0 )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( velocity_y < -20.0 )
                 velocity_y = -20.0;
         }
@@ -671,7 +671,7 @@ void Youmu::update_action()
             graze_time = 2;
         if ( sequence_index > 0 )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( velocity_y < -20.0 )
                 velocity_y = -20.0;
         }
@@ -722,16 +722,16 @@ void Youmu::update_action()
                 velocity_y -= acceleration_y;
             if (sequence_index > 0 && sequence_index < 5) {
                 ++count_3;
-                turn_2 = (heading_1 - (static_cast<int>(angle_1)));
+                turn_2 = heading_1 - (static_cast<int>(angle_1));
                 if (turn_2 > 180) turn_2 -= 360;
                 if (turn_2 < -180) turn_2 += 360;
                 if (turn_2 > 0) {
-                    if (weather == WEATHER_SUNNY) angle_1 = (angle_1 + 1.0);
-                    else angle_1 = (angle_1 + 0.25);
+                    if (weather == WEATHER_SUNNY) angle_1 = angle_1 + 1.0;
+                    else angle_1 = angle_1 + 0.25;
                 }
                 if (turn_2 < 0) {
-                    if (weather == WEATHER_SUNNY) angle_1 = (angle_1 - 1.0);
-                    else angle_1 = (angle_1 - 0.25);
+                    if (weather == WEATHER_SUNNY) angle_1 = angle_1 - 1.0;
+                    else angle_1 = angle_1 - 0.25;
                 }
                 velocity_x = lookup_orientation_cosine_quantized_abs(angle_1) * speed_0;
                 velocity_y = lookup_orientation_sine_quantized_abs(angle_1) * speed_0;
@@ -805,13 +805,13 @@ void Youmu::update_action()
         resolve_stage_surface_landing_transition();
         if ( velocity_x > 0.0 )
         {
-            velocity_x = velocity_x - 0.75;
+            velocity_x -= 0.75;
             if ( velocity_x < 0.0 )
                 velocity_x = 0.0;
         }
         if ( velocity_x < 0.0 )
         {
-            velocity_x = velocity_x + 0.75;
+            velocity_x += 0.75;
             if ( velocity_x > 0.0 )
                 velocity_x = 0.0;
         }
@@ -834,7 +834,7 @@ void Youmu::update_action()
             graze_time = 2;
         if ( sequence_index > 0 )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( velocity_y < -20.0 )
                 velocity_y = -20.0;
         }
@@ -864,7 +864,7 @@ void Youmu::update_action()
             graze_time = 2;
         if ( sequence_index > 0 )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( velocity_y < -20.0 )
                 velocity_y = -20.0;
         }
@@ -898,8 +898,8 @@ void Youmu::update_action()
             {
                 emit_effect(
                     CommonEffectDashLineAlternate,
-                    (position_x + 50.0) - (float)(mt19937_next_u32() % 100),
-                    (float)(mt19937_next_u32() % 200) + position_y,
+                    (position_x + 50.0) - float(mt19937_next_u32() % 100),
+                    float(mt19937_next_u32() % 200) + position_y,
                     facing,
                     1);
             }
@@ -927,7 +927,7 @@ void Youmu::update_action()
         }
         if ( sequence_index == 3 )
         {
-            velocity_x = velocity_x + 2.0;
+            velocity_x += 2.0;
             if ( velocity_x > 0.0 )
                 velocity_x = 0.0;
         }
@@ -935,8 +935,8 @@ void Youmu::update_action()
         {
             emit_effect(
                 CommonEffectDashLineAlternate,
-                (position_x + 50.0) - (float)(mt19937_next_u32() % 100),
-                (float)(mt19937_next_u32() % 200) + position_y,
+                (position_x + 50.0) - float(mt19937_next_u32() % 100),
+                float(mt19937_next_u32() % 200) + position_y,
                 (unsigned char)-facing,
                 1);
         }
@@ -958,13 +958,13 @@ void Youmu::update_action()
             velocity_x = -15.0;
             velocity_y = 5.0;
             acceleration_y = 0.75;
-            emit_effect(CommonEffectDashRing, position_x, (position_y + 80.0), (unsigned char)-facing, 1);
-            emit_effect(CommonEffectDashBurst, position_x, (position_y + 80.0), (unsigned char)-facing, 1);
+            emit_effect(CommonEffectDashRing, position_x, position_y + 80.0, (unsigned char)-facing, 1);
+            emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, (unsigned char)-facing, 1);
             dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
     case FighterAirBorderEscapeForward:
-        velocity_y = velocity_y - acceleration_y;
+        velocity_y -= acceleration_y;
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
             zero_velocity_acceleration();
@@ -978,8 +978,8 @@ void Youmu::update_action()
             {
                 emit_effect(
                     CommonEffectDashLineAlternate,
-                    (position_x + 50.0) - (float)(mt19937_next_u32() % 100),
-                    (float)(mt19937_next_u32() % 200) + position_y,
+                    (position_x + 50.0) - float(mt19937_next_u32() % 100),
+                    float(mt19937_next_u32() % 200) + position_y,
                     facing,
                     1);
             }
@@ -1002,15 +1002,15 @@ void Youmu::update_action()
         }
         return;
     case FighterAirBorderEscapeBack:
-        velocity_y = velocity_y - acceleration_y;
+        velocity_y -= acceleration_y;
         if ( !(unsigned char)has_crossed_stage_surface_while_descending() )
         {
             if ( sequence_index < 3 && !(sequence_time % 5) )
             {
                 emit_effect(
                     CommonEffectDashLineAlternate,
-                    (position_x + 50.0) - (float)(mt19937_next_u32() % 100),
-                    (float)(mt19937_next_u32() % 200) + position_y,
+                    (position_x + 50.0) - float(mt19937_next_u32() % 100),
+                    float(mt19937_next_u32() % 200) + position_y,
                     (unsigned char)-facing,
                     1);
             }
@@ -1023,8 +1023,8 @@ void Youmu::update_action()
                     velocity_x = -10.0;
                     velocity_y = 5.0;
                     acceleration_y = 0.5;
-                    emit_effect(CommonEffectDashRing, position_x, (position_y + 120.0), (unsigned char)-facing, 1);
-                    emit_effect(CommonEffectDashBurst, position_x, (position_y + 120.0), (unsigned char)-facing, 1);
+                    emit_effect(CommonEffectDashRing, position_x, position_y + 120.0, (unsigned char)-facing, 1);
+                    emit_effect(CommonEffectDashBurst, position_x, position_y + 120.0, (unsigned char)-facing, 1);
                     dispatch_indexed_event_member(SystemSoundDash);
                 }
                 if ( sequence_entry(2) )
@@ -1047,7 +1047,7 @@ void Youmu::update_action()
         {
             if ( carry_dash_momentum )
             {
-                velocity_x = velocity_x - 0.5;
+                velocity_x -= 0.5;
                 if ( velocity_x < 0.0 )
                 {
                     velocity_x = 0.0;
@@ -1070,7 +1070,7 @@ void Youmu::update_action()
             return;
         if ( carry_dash_momentum )
         {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if ( velocity_x < 0.0 )
             {
                 velocity_x = 0.0;
@@ -1082,7 +1082,7 @@ void Youmu::update_action()
         }
         if ( frame_index >= 4 )
         {
-            velocity_x = velocity_x - 1.5;
+            velocity_x -= 1.5;
             if ( velocity_x < 0.0 )
                 velocity_x = 0.0;
         }
@@ -1098,7 +1098,7 @@ void Youmu::update_action()
         }
         if ( frame_index <= 3 )
             return;
-        velocity_x = velocity_x - 1.0;
+        velocity_x -= 1.0;
         if ( velocity_x < 0.0 )
             velocity_x = 0.0;
         return;
@@ -1110,7 +1110,7 @@ void Youmu::update_action()
             button_held = 0;
         if ( carry_dash_momentum )
         {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if ( velocity_x < 0.0 )
             {
                 velocity_x = 0.0;
@@ -1156,7 +1156,7 @@ void Youmu::update_action()
             }
             if ( frame_index >= 5 )
             {
-                velocity_x = velocity_x - 2.0;
+                velocity_x -= 2.0;
                 if ( velocity_x < 0.0 )
                     velocity_x = 0.0;
             }
@@ -1181,7 +1181,7 @@ void Youmu::update_action()
         }
         if ( frame_index >= 2 )
         {
-            velocity_x = velocity_x - 2.0;
+            velocity_x -= 2.0;
             if ( velocity_x < 0.0 )
                 velocity_x = 0.0;
         }
@@ -1192,7 +1192,7 @@ void Youmu::update_action()
         {
             if ( (signed char)carry_dash_momentum > 0 )
             {
-                velocity_x = velocity_x - 0.6000000238418579;
+                velocity_x -= 0.6000000238418579;
                 if ( velocity_x < 0.0 )
                 {
                     velocity_x = 0.0;
@@ -1213,7 +1213,7 @@ void Youmu::update_action()
             button_held = 0;
         if ( carry_dash_momentum )
         {
-            velocity_x = velocity_x - 0.5;
+            velocity_x -= 0.5;
             if ( velocity_x < 0.0 )
             {
                 velocity_x = 0.0;
@@ -1237,7 +1237,7 @@ void Youmu::update_action()
                 if ( button_held == 1 )
                 {
                     next_sequence_block();
-                    emit_effect(CommonEffectShockwave, (position_x - 95 * facing), position_y + 118.0, facing, 1);
+                    emit_effect(CommonEffectShockwave, position_x - 95 * facing, position_y + 118.0, facing, 1);
                 }
                 else
                 {
@@ -1261,7 +1261,7 @@ void Youmu::update_action()
             }
             if ( frame_index >= 5 )
             {
-                velocity_x = velocity_x - 2.0;
+                velocity_x -= 2.0;
                 if ( velocity_x < 0.0 )
                     velocity_x = 0.0;
             }
@@ -1289,7 +1289,7 @@ void Youmu::update_action()
         }
         if ( frame_index >= 2 )
         {
-            velocity_x = velocity_x - 2.0;
+            velocity_x -= 2.0;
             if ( velocity_x < 0.0 )
                 velocity_x = 0.0;
         }
@@ -1328,13 +1328,13 @@ void Youmu::update_action()
         }
         else
         {
-            velocity_x = velocity_x - 1.0;
+            velocity_x -= 1.0;
             if ( velocity_x < 0.0 )
                 velocity_x = 0.0;
         }
         if ( sequence_index == 1 )
         {
-            velocity_x = velocity_x - 1.0;
+            velocity_x -= 1.0;
             if ( velocity_x < 0.0 )
                 velocity_x = 0.0;
             if ( !frame_timer && frame_index == 4 )
@@ -1345,7 +1345,7 @@ void Youmu::update_action()
         }
         return;
     case FighterAirAttackA:
-        velocity_y = velocity_y - acceleration_y;
+        velocity_y -= acceleration_y;
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
             set_action(FighterLand);
@@ -1362,7 +1362,7 @@ void Youmu::update_action()
         if ( sequence_index == 1 )
         {
             resolve_stage_surface_landing_transition();
-            velocity_x = velocity_x - 0.699999988079071;
+            velocity_x -= 0.699999988079071;
             if ( velocity_x < 0.0 )
                 velocity_x = 0.0;
         }
@@ -1380,7 +1380,7 @@ void Youmu::update_action()
                 if ( frame_index >= 3 && frame_index <= 5 )
                 {
                     set_velocity_polar(15.0, speed_0);
-                    speed_0 = speed_0 - 2.5;
+                    speed_0 -= 2.5;
                     if ( speed_0 <= 2.0 )
                         speed_0 = 2.0;
                 }
@@ -1402,13 +1402,13 @@ void Youmu::update_action()
             position_y = stage_surface_height_at_x(this);
             velocity_y = 0.0;
             acceleration_y = 0.0;
-            velocity_x = velocity_x * 0.5;
+            velocity_x *= 0.5;
         }
         return;
     case FighterAirAttack2A:
         if ( !sequence_index )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
                 set_action(FighterLand);
@@ -1438,7 +1438,7 @@ void Youmu::update_action()
         }
         return;
     case FighterAirAttack8A:
-        velocity_y = velocity_y - acceleration_y;
+        velocity_y -= acceleration_y;
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
             set_action(FighterLand);
@@ -1500,12 +1500,12 @@ void Youmu::update_action()
             {
                 next_sequence_block();
                 velocity_y = 6.0;
-                velocity_x = velocity_x * 0.5;
+                velocity_x *= 0.5;
             }
         }
         if ( sequence_index == 2 )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             next_y = velocity_y + position_y;
             if ( stage_surface_height_at_x(this) >= next_y )
             {
@@ -1527,7 +1527,7 @@ void Youmu::update_action()
             return;
         if ( (signed char)carry_dash_momentum > 0 )
         {
-            velocity_x = velocity_x - 0.6000000238418579;
+            velocity_x -= 0.6000000238418579;
             if ( velocity_x < 0.0 )
             {
                 velocity_x = 0.0;
@@ -1543,7 +1543,7 @@ void Youmu::update_action()
         }
         if ( frame_index >= 3 )
         {
-            velocity_x = velocity_x - 2.0;
+            velocity_x -= 2.0;
             if ( velocity_x < 0.0 )
                 velocity_x = 0.0;
         }
@@ -1554,7 +1554,7 @@ void Youmu::update_action()
             return;
         if ( frame_index > 1 )
         {
-            velocity_x = velocity_x - 2.0;
+            velocity_x -= 2.0;
             if ( velocity_x < 0.0 )
                 velocity_x = 0.0;
         }
@@ -1572,7 +1572,7 @@ void Youmu::update_action()
         {
             if ( frame_index > 3 )
             {
-                velocity_x = velocity_x - 0.5;
+                velocity_x -= 0.5;
                 if ( velocity_x < 0.0 )
                     velocity_x = 0.0;
             }
@@ -1592,7 +1592,7 @@ void Youmu::update_action()
         {
             if ( frame_index > 5 )
             {
-                velocity_x = velocity_x - 3.0;
+                velocity_x -= 3.0;
                 if ( velocity_x < 0.0 )
                     velocity_x = 0.0;
             }
@@ -1616,7 +1616,7 @@ void Youmu::update_action()
             return;
         if ( frame_index > 3 )
         {
-            velocity_x = velocity_x - 3.0;
+            velocity_x -= 3.0;
             if ( velocity_x < 0.0 )
                 velocity_x = 0.0;
         }
@@ -1656,7 +1656,7 @@ void Youmu::update_action()
             fourth_shot_b_params[2] = 0.0;
             fourth_shot_b_params[3] = 5.0;
             fourth_shot_b_params[4] = 0.0;
-            spawn_owned_object_via_manager(YoumuObjectShotB, (position_x - 80 * facing),
+            spawn_owned_object_via_manager(YoumuObjectShotB, position_x - 80 * facing,
                                            position_y + 210.0, facing, 1, fourth_shot_b_params,
                                            5);
         }
@@ -1686,7 +1686,7 @@ void Youmu::update_action()
             shot_b_params[2] = 0.0;
             shot_b_params[3] = 5.0;
             shot_b_params[4] = 0.0;
-            spawn_owned_object_via_manager(YoumuObjectShotB, (position_x - 150 * facing),
+            spawn_owned_object_via_manager(YoumuObjectShotB, position_x - 150 * facing,
                                            position_y + 25.0, facing, 1, shot_b_params, 5);
         }
         return;
@@ -1725,7 +1725,7 @@ void Youmu::update_action()
             resolve_stage_surface_landing_transition();
         if ( !sequence_index )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
                 next_sequence_block();
@@ -1753,7 +1753,7 @@ void Youmu::update_action()
             third_shot_b_params[2] = 0.0;
             third_shot_b_params[3] = 5.0;
             third_shot_b_params[4] = 10.0;
-            spawn_owned_object_via_manager(YoumuObjectShotB, (position_x - 45 * facing),
+            spawn_owned_object_via_manager(YoumuObjectShotB, position_x - 45 * facing,
                                            position_y + 225.0, facing, 1, third_shot_b_params,
                                            5);
         }
@@ -1763,7 +1763,7 @@ void Youmu::update_action()
             resolve_stage_surface_landing_transition();
         if ( !sequence_index )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
                 next_sequence_block();
@@ -1793,14 +1793,14 @@ void Youmu::update_action()
             fifth_shot_b_params[2] = 0.0;
             fifth_shot_b_params[3] = 5.0;
             fifth_shot_b_params[4] = 60.0;
-            spawn_owned_object_via_manager(YoumuObjectShotB, (position_x - 45 * facing),
+            spawn_owned_object_via_manager(YoumuObjectShotB, position_x - 45 * facing,
                                            position_y + 225.0, facing, 1, fifth_shot_b_params,
                                            5);
         }
         return;
     case FighterDashShotB:
         resolve_stage_surface_landing_transition();
-        velocity_x = velocity_x - 0.75;
+        velocity_x -= 0.75;
         if ( velocity_x < 0.0 )
             velocity_x = 0.0;
         if ( advance_frame_and_dispatch() )
@@ -1814,7 +1814,7 @@ void Youmu::update_action()
         }
         return;
     case FighterAirShot4B:
-        velocity_y = velocity_y - acceleration_y;
+        velocity_y -= acceleration_y;
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
             set_action(FighterLand);
@@ -1875,7 +1875,7 @@ void Youmu::update_action()
             resolve_stage_surface_landing_transition();
         if ( sequence_index < 4 )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
                 select_sequence(4);
@@ -1923,7 +1923,7 @@ void Youmu::update_action()
         }
         if ( sequence_index < 3 )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
                 select_sequence(3);
@@ -1962,7 +1962,7 @@ void Youmu::update_action()
             resolve_stage_surface_landing_transition();
         if ( sequence_index < 4 )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
                 select_sequence(4);
@@ -1999,7 +1999,7 @@ void Youmu::update_action()
         resolve_stage_surface_landing_transition();
         if ( frame_index >= 8 )
         {
-            velocity_x = velocity_x - 1.0;
+            velocity_x -= 1.0;
             if ( velocity_x < 0.0 )
                 velocity_x = 0.0;
         }
@@ -2037,7 +2037,7 @@ void Youmu::update_action()
             return;
         second_single_param = 0.0;
         spawn_owned_object_via_manager(YoumuObjectHanshaGekaiZanA, position_x + 30 * facing,
-                                       (position_y + 150.0), facing, 1, &second_single_param, 1);
+                                       position_y + 150.0, facing, 1, &second_single_param, 1);
         attack_state.collision_result = th105::CollisionHitConfirm;
         dispatch_character_wave_handle(3);
         emit_effect(CommonEffectSmokeB,
@@ -2137,10 +2137,10 @@ void Youmu::update_action()
             button_held = 0;
         if ( sequence_index == 1 || sequence_index == 2 )
         {
-            velocity_x = velocity_x - 0.4000000059604645;
+            velocity_x -= 0.4000000059604645;
             if ( velocity_x < 0.0 )
                 velocity_x = 0.0;
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
                 zero_velocity_acceleration();
@@ -2198,17 +2198,17 @@ void Youmu::update_action()
         gengetsu_zan_strong_slow_down:
             if ( !sequence_index )
             {
-                velocity_x = velocity_x - 0.75;
+                velocity_x -= 0.75;
                 if ( velocity_x < 0.0 )
                     velocity_x = 0.0;
             }
         }
         if ( sequence_index != 1 && sequence_index != 2 )
             goto gengetsu_zan_strong_frame_events;
-        velocity_x = velocity_x - 0.4000000059604645;
+        velocity_x -= 0.4000000059604645;
         if ( velocity_x < 0.0 )
             velocity_x = 0.0;
-        velocity_y = velocity_y - acceleration_y;
+        velocity_y -= acceleration_y;
         if ( (unsigned char)has_crossed_stage_surface_while_descending() )
         {
             zero_velocity_acceleration();
@@ -2314,7 +2314,7 @@ void Youmu::update_action()
                 attack_state.opponent->set_action(FighterHeldDazed);
                 attack_state.opponent->zero_velocity_acceleration();
                 attack_state.opponent->facing = -facing;
-                attack_state.opponent->position_x = (position_x + 95 * facing);
+                attack_state.opponent->position_x = position_x + 95 * facing;
                 attack_state.opponent->position_y = position_y;
             }
         }
@@ -2323,26 +2323,26 @@ void Youmu::update_action()
             if ( frame_index == 1 )
             {
                 attack_state.opponent->set_action(FighterHeldDoubledOver);
-                attack_state.opponent->position_x = (position_x + 55 * facing);
+                attack_state.opponent->position_x = position_x + 55 * facing;
             }
             if ( !frame_timer )
             {
                 if ( frame_index == 2 )
                 {
-                    attack_state.opponent->position_x = (position_x + 25 * facing);
+                    attack_state.opponent->position_x = position_x + 25 * facing;
                 }
                 if ( !frame_timer )
                 {
                     if ( frame_index == 3 )
                     {
-                        attack_state.opponent->position_x = (position_x + 20 * facing);
+                        attack_state.opponent->position_x = position_x + 20 * facing;
                     }
                     if ( !frame_timer )
                     {
                         if ( frame_index == 4 )
                         {
                             attack_state.opponent->set_action(FighterHeldDazed);
-                            attack_state.opponent->position_x = (position_x + 25 * facing);
+                            attack_state.opponent->position_x = position_x + 25 * facing;
                         }
                         if ( !frame_timer )
                         {
@@ -2359,7 +2359,7 @@ void Youmu::update_action()
                                 else
                                 {
                                     attack_state.opponent->set_action(FighterStandingHitFirst + 3);
-                                    attack_state.opponent->position_x = (position_x + 45 * facing);
+                                    attack_state.opponent->position_x = position_x + 45 * facing;
                                 }
                             }
                             if ( !frame_timer && frame_index == 7 && button_held )
@@ -2418,7 +2418,7 @@ void Youmu::update_action()
                 attack_state.opponent->set_action(FighterHeldDazed);
                 attack_state.opponent->zero_velocity_acceleration();
                 attack_state.opponent->facing = -facing;
-                attack_state.opponent->position_x = (position_x + 95 * facing);
+                attack_state.opponent->position_x = position_x + 95 * facing;
                 attack_state.opponent->position_y = position_y;
             }
         }
@@ -2427,26 +2427,26 @@ void Youmu::update_action()
             if ( frame_index == 1 )
             {
                 attack_state.opponent->set_action(FighterHeldDoubledOver);
-                attack_state.opponent->position_x = (position_x + 55 * facing);
+                attack_state.opponent->position_x = position_x + 55 * facing;
             }
             if ( !frame_timer )
             {
                 if ( frame_index == 2 )
                 {
-                    attack_state.opponent->position_x = (position_x + 25 * facing);
+                    attack_state.opponent->position_x = position_x + 25 * facing;
                 }
                 if ( !frame_timer )
                 {
                     if ( frame_index == 3 )
                     {
-                        attack_state.opponent->position_x = (position_x + 20 * facing);
+                        attack_state.opponent->position_x = position_x + 20 * facing;
                     }
                     if ( !frame_timer )
                     {
                         if ( frame_index == 4 )
                         {
                             // The signed facing_value product stays an integer operand of FISUB.
-                            attack_state.opponent->position_x = (position_x - (5 * facing));
+                            attack_state.opponent->position_x = position_x - (5 * facing);
                             attack_state.opponent->facing = facing;
                         }
                         if ( !frame_timer )
@@ -2464,7 +2464,7 @@ void Youmu::update_action()
                                 else
                                 {
                                     attack_state.opponent->set_action(FighterStandingHitFirst + 3);
-                                    attack_state.opponent->position_x = (position_x - (25 * facing));
+                                    attack_state.opponent->position_x = position_x - (25 * facing);
                                 }
                             }
                             if ( !frame_timer && frame_index == 7 && button_held )
@@ -2485,17 +2485,17 @@ void Youmu::update_action()
         }
         if ( velocity_x > 0.0 )
         {
-            velocity_x = velocity_x - 1.0;
+            velocity_x -= 1.0;
             if ( velocity_x < 0.0 )
                 velocity_x = 0.0;
         }
         if ( sequence_index == 1 )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
                 position_y = stage_surface_height_at_x(this);
-                velocity_x = velocity_x * 0.5;
+                velocity_x *= 0.5;
                 velocity_y = 0.0;
                 {
                     next_sequence_block();
@@ -2711,7 +2711,7 @@ void Youmu::update_action()
                 facing,
                 -1);
             if ( frame_index > 6 )
-                velocity_x = velocity_x - 1.0;
+                velocity_x -= 1.0;
             if ( velocity_x < 0.0 )
                 velocity_x = 0.0;
             if ( !frame_timer )
@@ -2735,7 +2735,7 @@ void Youmu::update_action()
                         4);
                 }
                 if ( !frame_timer && frame_index == 7 )
-                    velocity_x = velocity_x * 0.5;
+                    velocity_x *= 0.5;
             }
         }
         return;
@@ -2769,7 +2769,7 @@ void Youmu::update_action()
                 facing,
                 -1);
             if ( frame_index > 6 )
-                velocity_x = velocity_x - 1.0;
+                velocity_x -= 1.0;
             if ( velocity_x < 0.0 )
                 velocity_x = 0.0;
             if ( !frame_timer )
@@ -2793,7 +2793,7 @@ void Youmu::update_action()
                         4);
                 }
                 if ( !frame_timer && frame_index == 7 )
-                    velocity_x = velocity_x * 0.5;
+                    velocity_x *= 0.5;
             }
         }
         return;
@@ -2869,7 +2869,7 @@ void Youmu::update_action()
             gensei_zan_params[2] = 0.0;
             spawn_owned_object_via_manager(YoumuObjectGenseiZan,
                 position_x,
-                (position_y + 100.0),
+                position_y + 100.0,
                 facing,
                 1,
                 gensei_zan_params,
@@ -2904,8 +2904,8 @@ void Youmu::update_action()
                 ;
                 if ( frame_index == 7 )
                 {
-                    scale_x = scale_x + 0.2f;
-                    scale_y = scale_y - 0.2f;
+                    scale_x += 0.2f;
+                    scale_y -= 0.2f;
                     if ( scale_y < 0.0 )
                         scale_y = 0.0;
                     if ( scale_x > 3.0 )
@@ -2916,7 +2916,7 @@ void Youmu::update_action()
                 }
                 if ( frame_index == 9 )
                 {
-                    scale_x = scale_x - 0.2f;
+                    scale_x -= 0.2f;
                     scale_y = 0.2f + scale_y;
                     if ( scale_y > 1.0 )
                         scale_y = 1.0;
@@ -2928,7 +2928,7 @@ void Youmu::update_action()
                 }
                 if ( frame_index >= 9 )
                 {
-                    velocity_x = velocity_x - 1.0;
+                    velocity_x -= 1.0;
                     if ( velocity_x < 0.0 )
                         velocity_x = 0.0;
                 }
@@ -3009,7 +3009,7 @@ void Youmu::update_action()
                                     position_y,
                                     facing, 1, keigan_ken_params, 3);
                             }
-                            ray = ray + 1.0;
+                            ray += 1.0;
                         }
                         while ( ray < 8.0 );
                     }
@@ -3052,7 +3052,7 @@ void Youmu::update_action()
                 params[2] = 0.0;
                 spawn_owned_object_via_manager(YoumuObjectYuumeiNoKurin,
                     position_x,
-                    (position_y + 100.0),
+                    position_y + 100.0,
                     facing,
                     1,
                     params,
@@ -3062,7 +3062,7 @@ void Youmu::update_action()
                 params[2] = 1.0;
                 spawn_owned_object_via_manager(YoumuObjectYuumeiNoKurin,
                     position_x,
-                    (position_y + 100.0),
+                    position_y + 100.0,
                     facing,
                     1,
                     params,
@@ -3070,7 +3070,7 @@ void Youmu::update_action()
                 params[0] = (float)(unsigned int)selector_random_roll(360);
                 spawn_owned_object_via_manager(YoumuObjectYuumeiNoKurin,
                     position_x,
-                    (position_y + 100.0),
+                    position_y + 100.0,
                     (unsigned char)-facing,
                     1,
                     params,
@@ -3099,7 +3099,7 @@ void Youmu::update_action()
                         1,
                         params,
                         3);
-                    sweep = sweep + 1.0;
+                    sweep += 1.0;
                 }
                 while ( sweep < 6.0 );
             }
@@ -3129,7 +3129,7 @@ void Youmu::update_action()
                     second_shouji_ruten_zan_params[2] = 0.0;
                     spawn_owned_object_via_manager(YoumuObjectMiraiEigouZan,
                         position_x,
-                        (position_y + 100.0),
+                        position_y + 100.0,
                         facing,
                         1,
                         second_shouji_ruten_zan_params,
@@ -3163,7 +3163,7 @@ void Youmu::update_action()
                         if ( frame_index == 7 )
                         {
                             velocity_x = 40.0;
-                            emit_effect(CommonEffectSmokeA, (position_x + 200 * facing), position_y, facing, -1);
+                            emit_effect(CommonEffectSmokeA, position_x + 200 * facing, position_y, facing, -1);
                             center_x = 35.0;
                             center_y = 70.0;
                         }
@@ -3173,8 +3173,8 @@ void Youmu::update_action()
                 }
                 if ( frame_index == 7 )
                 {
-                    scale_x = scale_x + 0.2f;
-                    scale_y = scale_y - 0.2f;
+                    scale_x += 0.2f;
+                    scale_y -= 0.2f;
                     if ( scale_y < 0.0 )
                         scale_y = 0.0;
                     if ( scale_x > 3.0 )
@@ -3185,8 +3185,8 @@ void Youmu::update_action()
                 }
                 if ( frame_index == 9 )
                 {
-                    scale_x = scale_x - 0.2f;
-                    scale_y = scale_y + 0.2f;
+                    scale_x -= 0.2f;
+                    scale_y += 0.2f;
                     if ( scale_y > 1.0 )
                         scale_y = 1.0;
                     if ( scale_x < 1.0 )
@@ -3197,7 +3197,7 @@ void Youmu::update_action()
                 }
                 if ( frame_index >= 9 )
                 {
-                    velocity_x = velocity_x - 1.0;
+                    velocity_x -= 1.0;
                     if ( velocity_x < 0.0 )
                         velocity_x = 0.0;
                 }
@@ -3214,7 +3214,7 @@ void Youmu::update_action()
                         params[2] = 2.0;
                         spawn_owned_object_via_manager(YoumuObjectMiraiEigouZan,
                             attack_state.opponent->position_x,
-                            (attack_state.opponent->position_y + 100.0),
+                            attack_state.opponent->position_y + 100.0,
                             facing,
                             1,
                             params,
@@ -3246,9 +3246,9 @@ void Youmu::update_action()
                             params[0] = 315.0;
                         // Adds peerY + 100 before the sine term.
                         double orbit_y =
-                            lookup_orientation_sine_quantized_abs((90.0 - params[0])) * 200.0 +
+                            lookup_orientation_sine_quantized_abs(90.0 - params[0]) * 200.0 +
                             (attack_state.opponent->position_y + 100.0);
-                        double orbit_x = lookup_orientation_cosine_quantized_abs((90.0 - params[0])) * 200.0;
+                        double orbit_x = lookup_orientation_cosine_quantized_abs(90.0 - params[0]) * 200.0;
                         // The trailing spawn arguments are prepared before the sine and cosine calls.
                         spawn_owned_object_via_manager(YoumuObjectMiraiEigouZan,
                             (orbit_x - lookup_orientation_cosine_quantized_abs(-params[0]) * 150.0) * facing
@@ -3258,9 +3258,9 @@ void Youmu::update_action()
                         params[2] = 3.0;
                         // The coordinates are computed among the spawn arguments.
                         spawn_owned_object_via_manager(YoumuObjectMiraiEigouZan,
-                            lookup_orientation_cosine_quantized_abs((float)(90.0 - params[0])) * 250.0 * facing
+                            lookup_orientation_cosine_quantized_abs(float(90.0 - params[0])) * 250.0 * facing
                             + attack_state.opponent->position_x,
-                            lookup_orientation_sine_quantized_abs((float)(90.0 - params[0])) * 250.0
+                            lookup_orientation_sine_quantized_abs(float(90.0 - params[0])) * 250.0
                             + (attack_state.opponent->position_y + 100.0),
                             facing, 1, params, 3);
                         ++count_0;
@@ -3284,7 +3284,7 @@ void Youmu::update_action()
                     shouji_ruten_zan_params[2] = 0.0;
                     spawn_owned_object_via_manager(YoumuObjectMiraiEigouZan,
                         position_x,
-                        (position_y + 100.0),
+                        position_y + 100.0,
                         facing,
                         1,
                         shouji_ruten_zan_params,
@@ -3293,10 +3293,10 @@ void Youmu::update_action()
                     attack_state.remaining_hits = 0;
                 }
                 if ( frame_index >= 3 )
-                    velocity_y = velocity_y - 1.0;
+                    velocity_y -= 1.0;
             }
             if ( sequence_index == 4 )
-                velocity_y = velocity_y - 1.0;
+                velocity_y -= 1.0;
             if ( (sequence_index == 3 || sequence_index == 4) && (unsigned char)has_crossed_stage_surface_while_descending() )
             {
                 zero_velocity_acceleration();
@@ -3378,7 +3378,7 @@ void Youmu::update_action()
                                     second_keigan_ken_params,
                                     3);
                             }
-                            second_ray = second_ray + 1.0;
+                            second_ray += 1.0;
                         }
                         while ( second_ray < 8.0 );
                     }
@@ -3418,7 +3418,7 @@ void Youmu::update_action()
                         yuumei_gumonji_params[2] = 0.0;
                         spawn_owned_object_via_manager(YoumuObjectYuumeiGumonji,
                             position_x,
-                            (position_y + 100.0),
+                            position_y + 100.0,
                             facing,
                             1,
                             yuumei_gumonji_params,
@@ -3427,7 +3427,7 @@ void Youmu::update_action()
                         yuumei_gumonji_params[2] = 1.0;
                         spawn_owned_object_via_manager(YoumuObjectYuumeiGumonji,
                             position_x,
-                            (position_y + 100.0),
+                            position_y + 100.0,
                             facing,
                             1,
                             yuumei_gumonji_params,
@@ -3435,7 +3435,7 @@ void Youmu::update_action()
                         yuumei_gumonji_params[0] = (float)(unsigned int)selector_random_roll(360);
                         spawn_owned_object_via_manager(YoumuObjectYuumeiGumonji,
                             position_x,
-                            (position_y + 100.0),
+                            position_y + 100.0,
                             (unsigned char)-facing,
                             1,
                             yuumei_gumonji_params,
@@ -3448,12 +3448,12 @@ void Youmu::update_action()
                             yuumei_gumonji_params[2] = 2.0;
                             spawn_owned_object_via_manager(YoumuObjectYuumeiGumonji,
                                 position_x,
-                                (position_y + 100.0),
+                                position_y + 100.0,
                                 facing,
                                 1,
                                 yuumei_gumonji_params,
                                 3);
-                            second_sweep = second_sweep + 1.0;
+                            second_sweep += 1.0;
                         }
                         while ( second_sweep < 6.0 );
                     }
@@ -3520,8 +3520,8 @@ void Youmu::update_action()
             ;
             if ( frame_index == 7 )
             {
-                scale_x = scale_x + 0.2f;
-                scale_y = scale_y - 0.2f;
+                scale_x += 0.2f;
+                scale_y -= 0.2f;
                 if ( scale_y < 0.0 )
                     scale_y = 0.0;
                 if ( scale_x > 3.0 )
@@ -3532,7 +3532,7 @@ void Youmu::update_action()
             }
             if ( frame_index == 9 )
             {
-                scale_x = scale_x - 0.2f;
+                scale_x -= 0.2f;
                 scale_y = 0.2f + scale_y;
                 if ( scale_y > 1.0 )
                     scale_y = 1.0;
@@ -3544,7 +3544,7 @@ void Youmu::update_action()
             }
             if ( frame_index >= 9 )
             {
-                velocity_x = velocity_x - 1.0;
+                velocity_x -= 1.0;
                 if ( velocity_x < 0.0 )
                     velocity_x = 0.0;
             }
@@ -3573,7 +3573,7 @@ void Youmu::update_action()
                 joubutsu_tokudatsu_zan_params[1] = 0.0;
                 joubutsu_tokudatsu_zan_params[2] = 0.0;
                 spawn_owned_object_via_manager(YoumuObjectJoubutsuTokudatsuZan,
-                                               position_x + 50 * facing, (position_y - 20.0),
+                                               position_x + 50 * facing, position_y - 20.0,
                                                facing, 1, joubutsu_tokudatsu_zan_params, 3);
                 dispatch_character_wave_handle(55);
                 publish_battle_layout_scalar(10.0);
@@ -3616,7 +3616,7 @@ void Youmu::update_action()
         if ( frame_index >= 5 )
         {
             // The decrement is rounded to a dword before the sign comparison.
-            velocity_x = velocity_x - 2.0;
+            velocity_x -= 2.0;
             if ( velocity_x < 0.0 )
                 velocity_x = 0.0;
         }
@@ -3644,8 +3644,8 @@ void Youmu::update_action()
                 dispatch_character_wave_handle(12);
                 for (float ray = 0.0f; ray < 8.0f; ray += 1.0f) {
                     story_tennyo_gaeshi_params[0] =
-                        (static_cast<float>(static_cast<unsigned>(selector_random_roll(18))) +
-                         (ray * 45.0 + 22.5));
+                        static_cast<float>(static_cast<unsigned>(selector_random_roll(18))) +
+                         (ray * 45.0 + 22.5);
                     story_tennyo_gaeshi_params[1] = 20.0f;
                     story_tennyo_gaeshi_params[2] = 5.0f;
                     if (story_tennyo_gaeshi_params[0] >= 0.0f && story_tennyo_gaeshi_params[0] <= 180.0f) {
@@ -3665,8 +3665,8 @@ void Youmu::update_action()
                 dispatch_character_wave_handle(15);
                 for (float ray = 0.0f; ray < 8.0f; ray += 1.0f) {
                     second_shouji_ruten_zan_params[0] =
-                        (static_cast<float>(static_cast<unsigned>(selector_random_roll(18))) +
-                         (ray * 45.0 + 22.5));
+                        static_cast<float>(static_cast<unsigned>(selector_random_roll(18))) +
+                         (ray * 45.0 + 22.5);
                     second_shouji_ruten_zan_params[1] = 20.0f;
                     second_shouji_ruten_zan_params[2] = 5.0f;
                     if (second_shouji_ruten_zan_params[0] >= 0.0f && second_shouji_ruten_zan_params[0] <= 180.0f)
@@ -3695,13 +3695,13 @@ void Youmu::update_action()
                 hansha_gekai_zan_b_params[2] = 6.0;
                 spawn_owned_object_via_manager(YoumuObjectHanshaGekaiZanB,
                     attack_state.opponent->position_x,
-                    (attack_state.opponent->position_y + 100.0),
+                    attack_state.opponent->position_y + 100.0,
                     facing,
                     1,
                     hansha_gekai_zan_b_params,
                     3);
             }
-            velocity_x = velocity_x - 1.0;
+            velocity_x -= 1.0;
             if ( velocity_x < 0.0 )
                 velocity_x = 0.0;
             if ( sequence_time >= 270 )
@@ -3732,7 +3732,7 @@ void Youmu::update_action()
                     3);
                 ++count_0;
             }
-            velocity_x = velocity_x - 1.0;
+            velocity_x -= 1.0;
             if ( velocity_x < 0.0 )
                 velocity_x = 0.0;
             if ( sequence_time >= 270 )
@@ -3794,7 +3794,7 @@ void Youmu::update_action()
         if ( frame_index != 7 )
             goto sen_sen_sanka_pattern_recovery;
         velocity_x = 30.0;
-        emit_effect(CommonEffectSmokeA, (position_x + 200 * facing), position_y, facing, -1);
+        emit_effect(CommonEffectSmokeA, position_x + 200 * facing, position_y, facing, -1);
         center_x = 35.0;
         center_y = 70.0;
         dispatch_character_wave_handle(50);
@@ -3802,8 +3802,8 @@ void Youmu::update_action()
     sen_sen_sanka_pattern_stretch:
         if ( frame_index == 7 )
         {
-            scale_x = scale_x + 0.2f;
-            scale_y = scale_y - 0.2f;
+            scale_x += 0.2f;
+            scale_y -= 0.2f;
             if ( scale_y < 0.0 )
                 scale_y = 0.0;
             if ( scale_x > 3.0 )
@@ -3821,7 +3821,7 @@ void Youmu::update_action()
             }
             else
             {
-                scale_x = scale_x - 0.2f;
+                scale_x -= 0.2f;
                 scale_y = 0.2f + scale_y;
                 if ( scale_y > 1.0 )
                     scale_y = 1.0;
@@ -3830,7 +3830,7 @@ void Youmu::update_action()
             }
             if ( frame_index >= 2 )
             {
-                velocity_x = velocity_x - 0.5;
+                velocity_x -= 0.5;
                 if ( velocity_x < 0.0 )
                     velocity_x = 0.0;
             }
@@ -3868,7 +3868,7 @@ void Youmu::update_action()
             second_story_soumoku_joubutsu_zan_params[1] = 120.0;
             second_story_soumoku_joubutsu_zan_params[2] = 6.0;
             spawn_owned_object_via_manager(YoumuStoryObjectSoumokuJoubutsuZan,
-                                           position_x + 100 * facing, (position_y - 20.0), facing,
+                                           position_x + 100 * facing, position_y - 20.0, facing,
                                            1, second_story_soumoku_joubutsu_zan_params, 3);
             dispatch_character_wave_handle(55);
         soumoku_joubutsu_zan_pattern_a_publish_layout:
@@ -3893,8 +3893,8 @@ void Youmu::update_action()
         roukan_minds_eye_pattern_stretch:
             if ( frame_index == 7 )
             {
-                scale_x = scale_x + 0.2f;
-                scale_y = scale_y - 0.2f;
+                scale_x += 0.2f;
+                scale_y -= 0.2f;
                 if ( scale_y < 0.0 )
                     scale_y = 0.0;
                 if ( scale_x > 3.0 )
@@ -3960,7 +3960,7 @@ void Youmu::update_action()
     case FighterStoryEntrance:
         if ( !sequence_index )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
                 dispatch_indexed_event_member(SystemSoundLand);
@@ -3972,7 +3972,7 @@ void Youmu::update_action()
         }
         if ( sequence_index == 1 )
         {
-            velocity_x = velocity_x - 0.2f;
+            velocity_x -= 0.2f;
             if ( velocity_x < 0.0 )
                 velocity_x = 0.0;
             if ( position_x > 480.0 )
@@ -3987,7 +3987,7 @@ void Youmu::update_action()
     case FighterStoryAltEntrance:
         if ( !sequence_index )
         {
-            velocity_y = velocity_y - acceleration_y;
+            velocity_y -= acceleration_y;
             if ( (unsigned char)has_crossed_stage_surface_while_descending() )
             {
                 dispatch_indexed_event_member(SystemSoundLand);
@@ -3999,7 +3999,7 @@ void Youmu::update_action()
         }
         if ( sequence_index == 1 )
         {
-            velocity_x = velocity_x - 0.2f;
+            velocity_x -= 0.2f;
             if ( velocity_x < 0.0 )
                 velocity_x = 0.0;
             if ( position_x < 800.0 )

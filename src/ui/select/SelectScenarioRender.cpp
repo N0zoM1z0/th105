@@ -25,7 +25,7 @@ bool CSelectScenario::render()
             (scenario_count + item - 3 + scenario_cursor.selection) %
             scenario_count;
         float offset = (item - 3) + list_row_offset;
-        offset = offset * 80.0;
+        offset *= 80.0;
         double alpha = 255.0 - fabs(offset);
         if (alpha < 0.0)
             alpha = 0.0;

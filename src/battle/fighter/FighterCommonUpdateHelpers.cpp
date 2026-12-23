@@ -5,10 +5,6 @@
 
 namespace th105 {
 
-// The random retreat reads the fighter's vtable before rolling, which a
-// plain virtual call (arguments first) does not do.
-typedef void (__thiscall *SetFighterAction)(Character *fighter, int action);
-
 bool __fastcall is_in_basic_movement_range(Character *fighter)
 {
     return fighter->current_action < FighterHitReactionFirst;
@@ -41,10 +37,7 @@ void __fastcall update_air_recovery(Character *fighter)
         case PracticeRecoveryRandom: {
             fighter->limit = 0;
             update_fighter_facing_from_other_x(fighter);
-            void **vtable = *reinterpret_cast<void ***>(fighter);
-            const int next_action = selector_random_roll(2) + FighterAirRecoverForward;
-            reinterpret_cast<SetFighterAction>(vtable[2])(
-                fighter, next_action);
+            fighter->set_action(selector_random_roll(2) + FighterAirRecoverForward);
             return;
         }
         default:

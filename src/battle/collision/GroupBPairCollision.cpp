@@ -15,12 +15,12 @@ int CBattleManagerBase::test_hurt_boxes_overlap(
                     second->attack_state.hurt_box_shape_ptrs[second_index];
                 if (second_descriptor != 0)
                     result |= test_descriptor_shapes_overlap(
-                        (&first->attack_state.hurt_boxes[first_index]), first->attack_state.hurt_box_shape_ptrs[first_index],
-                        (&second->attack_state.hurt_boxes[second_index]), second_descriptor);
+                        &first->attack_state.hurt_boxes[first_index], first->attack_state.hurt_box_shape_ptrs[first_index],
+                        &second->attack_state.hurt_boxes[second_index], second_descriptor);
                 else
                     result |= test_aabb_against_descriptor_shape(
-                        (&first->attack_state.hurt_boxes[first_index]), first->attack_state.hurt_box_shape_ptrs[first_index],
-                        (&second->attack_state.hurt_boxes[second_index]));
+                        &first->attack_state.hurt_boxes[first_index], first->attack_state.hurt_box_shape_ptrs[first_index],
+                        &second->attack_state.hurt_boxes[second_index]);
             }
         } else {
             for (signed char second_index = 0; second_index < second_count; ++second_index) {
@@ -29,11 +29,11 @@ int CBattleManagerBase::test_hurt_boxes_overlap(
                 int hit;
                 if (second_descriptor != 0) {
                     hit = test_aabb_against_descriptor_shape(
-                        (&second->attack_state.hurt_boxes[second_index]), second_descriptor,
-                        (&first->attack_state.hurt_boxes[first_index]));
+                        &second->attack_state.hurt_boxes[second_index], second_descriptor,
+                        &first->attack_state.hurt_boxes[first_index]);
                 } else {
-                    LocalAabb *second_box = (&second->attack_state.hurt_boxes[second_index]);
-                    LocalAabb *first_box = (&first->attack_state.hurt_boxes[first_index]);
+                    LocalAabb *second_box = &second->attack_state.hurt_boxes[second_index];
+                    LocalAabb *first_box = &first->attack_state.hurt_boxes[first_index];
                     unsigned overlap = second_box->top - first_box->bottom;
                     overlap &= first_box->top - second_box->bottom;
                     overlap &= first_box->left - second_box->right;

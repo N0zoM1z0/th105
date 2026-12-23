@@ -1006,7 +1006,7 @@ void RemiliaObject::update_action()
             position_x = owner_character->position_x;
         }
         if (sequence_index == 6) {
-            velocity_y = velocity_y + 0.25;
+            velocity_y += 0.25;
             position_y = velocity_y + position_y;
             if (position_y >= 1400.0f) {
                 retire();
@@ -1791,7 +1791,7 @@ void RemiliaObject::update_action()
         switch (sequence_index) {
         case 0:
             if (flag_0 == 0) {
-                scale_x = scale_x + 0.3f;
+                scale_x += 0.3f;
                 if (scale_x >= 10.0f)
                     scale_x = 10;
                 scale_y = (1.0f - ease_0) * 0.8f + 0.2f;

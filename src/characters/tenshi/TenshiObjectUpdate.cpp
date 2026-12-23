@@ -26,7 +26,7 @@ namespace th105 {
 
 #define STEP_POSITION() do { position_x += facing * velocity_x; position_y += velocity_y; } while (0)
 #define SET_SCALE(v) scale_y = scale_x = v
-#define FADEGT(t, d) do { if (color_alpha > (t)) color_alpha -= (d); else { retire(); return; } } while (0)
+#define FADEGT(t, d) do { if (color_alpha > (t)) color_alpha -= d; else { retire(); return; } } while (0)
 
 } // namespace th105
 

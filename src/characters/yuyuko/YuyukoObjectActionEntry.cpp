@@ -321,7 +321,7 @@ void YuyukoObject::finalize_action() {
             payload[1] = 0;
             payload[2] = sequence_index + 8;
             SPAWN_PARENTED(YuyukoObjectGhastlyDream, 1, 3);
-            spawn_params[SpawnParamHeading] = spawn_params[SpawnParamHeading] + 30.0;
+            spawn_params[SpawnParamHeading] += 30.0;
             spin_0 = 2;
         }
         if (sequence_index >= 4 && sequence_index <= 7) {
@@ -371,7 +371,7 @@ void YuyukoObject::finalize_action() {
             float const product = random_float(20) * 0.1f;
             spin_1 = product + 1.0;
             if (static_cast<unsigned>(selector_random_roll(100)) < 50)
-                spin_1 = spin_1 * -1.0;
+                spin_1 *= -1.0;
             color_alpha = 0;
         }
         if (sequence_index == 4)
@@ -386,7 +386,7 @@ void YuyukoObject::finalize_action() {
             payload[1] = 0;
             payload[2] = sequence_index + 8;
             SPAWN_PARENTED(YuyukoObjectKashoNoEimin, 1, 3);
-            spawn_params[SpawnParamHeading] = spawn_params[SpawnParamHeading] + 30.0;
+            spawn_params[SpawnParamHeading] += 30.0;
             spin_0 = 2;
         }
         if (sequence_index >= 4 && sequence_index <= 7) {
@@ -456,7 +456,7 @@ void YuyukoObject::finalize_action() {
             distance_1 = product + 1.0;
             ease_2 = 200;
             if (static_cast<unsigned>(selector_random_roll(100)) < 50)
-                distance_1 = distance_1 * -1.0;
+                distance_1 *= -1.0;
             color_alpha = 0;
         }
         if (sequence_index == 4)

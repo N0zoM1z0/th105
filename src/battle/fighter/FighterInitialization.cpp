@@ -20,8 +20,6 @@ extern template void std::deque<th105::FighterSequenceSlot>::_Tidy();
 
 namespace th105 {
 
-extern "C" void __cdecl _invalid_parameter_noinfo(void);
-
 namespace {
 
 typedef std::deque<FighterSequenceSlot> FighterSequenceDeque;

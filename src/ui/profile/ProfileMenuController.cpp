@@ -95,7 +95,7 @@ void __stdcall insert_profile_input_character(char value)
         g_profile_menu_controller.cursor_byte++] = value;
 
     unsigned suffix_length;
-    if ((int)(1024 - g_profile_menu_controller.cursor_byte) <
+    if (int(1024 - g_profile_menu_controller.cursor_byte) <
         (int)strlen(suffix))
         suffix_length = 1024 - g_profile_menu_controller.cursor_byte;
     else
@@ -165,8 +165,8 @@ void __cdecl delete_profile_input_character()
         g_profile_menu_controller.cursor_byte] = 0;
 
     unsigned copy_length;
-    if ((int)(1023 - g_profile_menu_controller.cursor_byte) >=
-        (int)(strlen(suffix) + 2))
+    if (int(1023 - g_profile_menu_controller.cursor_byte) >=
+        int(strlen(suffix) + 2))
         copy_length = strlen(suffix) + 2;
     else
         copy_length = 1023 - g_profile_menu_controller.cursor_byte;
