@@ -2252,25 +2252,15 @@ void Reimu::update_action()
         }
         if (sequence_index != 0)
             goto reimu_shot_c_after_frame_gates;
-        unsigned short frame_timer_value = frame_timer;
-        switch (frame_timer_value) {
-        case 0:
-            break;
-        default:
-            goto reimu_shot_c_frame3_done;
-        }
-        if (frame_index != 6)
-            goto reimu_shot_c_frame3_done;
-        if (button_held != static_cast<unsigned char>(frame_timer_value)) {
-            int frame3_direction = static_cast<unsigned char>(facing);
+        if (frame_timer == 0 && frame_index == 6 && button_held != 0) {
+            int direction = static_cast<unsigned char>(facing);
             emit_effect(CommonEffectShockwave,
-                        (static_cast<signed char>(frame3_direction) * 67) + position_x,
-                        position_y + 57.0, frame3_direction, 1);
+                        (static_cast<signed char>(direction) * 67) + position_x, position_y + 57.0,
+                        direction, 1);
             next_sequence_block();
             return;
         }
-    reimu_shot_c_frame3_done:
-        if (frame_timer_value == 0 && frame_index == 8) {
+        if (frame_timer == 0 && frame_index == 8) {
             const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
             const short angle =
                 atan2_degrees(attack_state.opponent->position_y - position_y, delta_x);
@@ -2365,10 +2355,10 @@ void Reimu::update_action()
         }
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == frame_threshold && button_held != 0) {
-                int frame3_direction = static_cast<unsigned char>(facing);
+                int direction = static_cast<unsigned char>(facing);
                 emit_effect(CommonEffectShockwave,
-                            (static_cast<signed char>(frame3_direction) * 62) + position_x,
-                            position_y + 108.0, frame3_direction, 1);
+                            (static_cast<signed char>(direction) * 62) + position_x,
+                            position_y + 108.0, direction, 1);
                 next_sequence_block();
                 return;
             }
@@ -2435,10 +2425,10 @@ void Reimu::update_action()
             goto reimu_shot_fall_exit;
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 3 && button_held != 0) {
-                int frame3_direction = static_cast<unsigned char>(facing);
+                int direction = static_cast<unsigned char>(facing);
                 emit_effect(CommonEffectShockwave,
-                            (static_cast<signed char>(frame3_direction) * 14) + position_x,
-                            position_y + 197.0, frame3_direction, 1);
+                            (static_cast<signed char>(direction) * 14) + position_x,
+                            position_y + 197.0, direction, 1);
                 next_sequence_block();
                 return;
             }
