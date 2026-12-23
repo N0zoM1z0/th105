@@ -307,7 +307,7 @@ void Alice::choose_input_action()
                     START_ACTION(FighterShot2B);
                 if (input_vertical == 0 && FORWARD_HELD) {
                     if (spirit < 200)
-                        goto group6fc;
+                        goto c_button_inputs;
                     if (window <= cancel_window_of(FighterShot6B))
                         START_ACTION(FighterShot6B);
                 }
@@ -319,7 +319,7 @@ void Alice::choose_input_action()
             if (CANCEL_BY_HIT_ALLOWED) {
                 if (DOWN_HELD) {
                     if (spirit < 200)
-                        goto group6fc;
+                        goto c_button_inputs;
                     if (window <= cancel_window_of(FighterAirShot2B))
                         START_ACTION(FighterAirShot2B);
                 }
@@ -329,7 +329,7 @@ void Alice::choose_input_action()
             }
         }
     }
-group6fc:
+c_button_inputs:
     if ((released_c > 0 && released_c < 3) || input_c == 2 ||
         previous_input.buttons[th105::InputButtonC] > 0) {
         if (ON_SURFACE) {

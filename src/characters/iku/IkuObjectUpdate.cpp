@@ -28,7 +28,7 @@ namespace th105 {
             return;             \
         }                       \
     } while (0)
-#define WARMCOLOR(d)              \
+#define DIM_GREEN_AND_RED(d)      \
     do {                          \
         if (color_green >= d) {   \
             color_green -= d;     \
@@ -247,7 +247,7 @@ void IkuObject::update_action()
         case 6:
             if (sequence_time >= 10) {
                 attack_state.remaining_hits = 0;
-                WARMCOLOR(10);
+                DIM_GREEN_AND_RED(10);
             }
             break;
         }
@@ -559,7 +559,7 @@ void IkuObject::update_action()
             break;
         case 2:
             if (sequence_time >= 20)
-                WARMCOLOR(10);
+                DIM_GREEN_AND_RED(10);
             break;
         case 3:
             if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5) || sequence_time >= 180) {
@@ -1762,7 +1762,7 @@ void IkuObject::update_action()
             break;
         case 2:
             if (sequence_time >= 20)
-                WARMCOLOR(10);
+                DIM_GREEN_AND_RED(10);
             break;
         case 3:
             if (sequence_time >= 180) {
@@ -2179,7 +2179,7 @@ void IkuObject::update_action()
             count_projectile_graze(0);
             count_recoverable_clash(3);
             if (sequence_time >= 0)
-                WARMCOLOR(10);
+                DIM_GREEN_AND_RED(10);
             break;
         case 3:
             spawn_params[SpawnParamSpeed] *= 0.9f;
@@ -3176,6 +3176,6 @@ void IkuObject::update_action()
 
 namespace th105 {
 #undef COLORFADE
-#undef WARMCOLOR
+#undef DIM_GREEN_AND_RED
 
 } // namespace th105

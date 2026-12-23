@@ -18,12 +18,12 @@
 using namespace th105;
 
 namespace th105 {
-#define CONTACT2468                                                       \
+#define BLOCKED_GRAZED_OR_CLASHED                                         \
     (attack_state.collision_result == th105::CollisionGuardContact ||     \
      attack_state.collision_result == th105::CollisionClashInterrupted || \
      attack_state.collision_result == th105::CollisionGrazed ||           \
      attack_state.collision_result == th105::CollisionClashResisted)
-#define CONTACT24768                                                               \
+#define BLOCKED_GRAZED_CLASHED_OR_WEAK_HIT                                         \
     (attack_state.collision_result == th105::CollisionGuardContact ||              \
      attack_state.collision_result == th105::CollisionClashInterrupted ||          \
      attack_state.collision_result == th105::CollisionHitBelowReactionThreshold || \
@@ -176,7 +176,7 @@ void SakuyaObject::update_action()
                 replace_secondary_animation(994, 4.0f, 10, 2, RenderBlendAdditive);
             if (frame_index < 2) {
                 count_projectile_graze(10);
-                if (CONTACT2468) {
+                if (BLOCKED_GRAZED_OR_CLASHED) {
                     attack_state.remaining_hits = 0;
                     set_sequence_frame(2);
                     owner_character->play_character_sound(3);
@@ -227,7 +227,7 @@ void SakuyaObject::update_action()
                 DEACTIVATE_AND_RETURN();
             if (frame_index < 3) {
                 count_projectile_graze(5);
-                if (CONTACT2468) {
+                if (BLOCKED_GRAZED_OR_CLASHED) {
                     attack_state.remaining_hits = 0;
                     set_sequence_frame(4);
                     owner_character->play_character_sound(3);
@@ -286,7 +286,7 @@ void SakuyaObject::update_action()
             if (frame_timer == 0 && frame_index == 0)
                 replace_secondary_animation(994, 4.0f, 10, 2, RenderBlendAdditive);
             if (frame_index == 0) {
-                if (CONTACT24768) {
+                if (BLOCKED_GRAZED_CLASHED_OR_WEAK_HIT) {
                     release_secondary_animation_renderer();
                     set_sequence_frame(1);
                     owner_character->play_character_sound(3);
@@ -343,7 +343,7 @@ void SakuyaObject::update_action()
             if (frame_timer == 0 && frame_index == 0)
                 replace_secondary_animation(994, 4.0f, 10, 2, RenderBlendAdditive);
             if (frame_index == 0) {
-                if (CONTACT24768) {
+                if (BLOCKED_GRAZED_CLASHED_OR_WEAK_HIT) {
                     release_secondary_animation_renderer();
                     next_sequence_frame();
                     owner_character->play_character_sound(3);
@@ -612,7 +612,7 @@ void SakuyaObject::update_action()
             DEACTIVATE_AND_RETURN();
         if (sequence_index == 0 || sequence_index == 1 || sequence_index == 2) {
             if (frame_index == 0) {
-                if (CONTACT24768) {
+                if (BLOCKED_GRAZED_CLASHED_OR_WEAK_HIT) {
                     next_sequence_frame();
                     owner_character->play_character_sound(3);
                     sequence_time = 0;
@@ -808,7 +808,7 @@ void SakuyaObject::update_action()
                         spawn_unparented_related_object(SakuyaObjectPropellingSilver, position_x,
                                                         position_y, facing, 1, child, 3);
                     }
-                    if (CONTACT24768) {
+                    if (BLOCKED_GRAZED_CLASHED_OR_WEAK_HIT) {
                         set_sequence_frame(3);
                         owner_character->play_character_sound(3);
                         sequence_time = 0;
@@ -911,7 +911,7 @@ void SakuyaObject::update_action()
                     attack_state.remaining_hits = 0;
                 }
 
-                if (CONTACT24768 && attack_state.remaining_hits <= 0) {
+                if (BLOCKED_GRAZED_CLASHED_OR_WEAK_HIT && attack_state.remaining_hits <= 0) {
                     next_sequence_frame();
                     owner_character->play_character_sound(3);
                     release_secondary_animation_renderer();
@@ -1011,7 +1011,7 @@ void SakuyaObject::update_action()
                 PARENTED(SakuyaObjectRikenNoKen, -1, 3);
             }
             if (frame_index < 3) {
-                if (CONTACT2468) {
+                if (BLOCKED_GRAZED_OR_CLASHED) {
                     attack_state.remaining_hits = 0;
                     owner_character->play_character_sound(3);
                     set_sequence_frame(4);
@@ -1091,7 +1091,7 @@ void SakuyaObject::update_action()
                 set_velocity_polar(spawn_params[SpawnParamHeading], 0);
             }
             if (frame_index == 2) {
-                if (CONTACT2468) {
+                if (BLOCKED_GRAZED_OR_CLASHED) {
                     attack_state.remaining_hits = 0;
                     set_sequence_frame(4);
                     owner_character->play_character_sound(3);
@@ -1418,7 +1418,7 @@ void SakuyaObject::update_action()
             DEACTIVATE_AND_RETURN();
         if (sequence_index <= 2) {
             if (frame_index == 0) {
-                if (CONTACT24768) {
+                if (BLOCKED_GRAZED_CLASHED_OR_WEAK_HIT) {
                     next_sequence_frame();
                     owner_character->play_character_sound(3);
                     sequence_time = 0;
@@ -1766,7 +1766,8 @@ void SakuyaObject::update_action()
         if (sequence_index <= 2) {
             if (frame_index == 0) {
                 count_projectile_graze(3);
-                if (owner_character->attack_state.health <= 0 || CONTACT24768) {
+                if (owner_character->attack_state.health <= 0 ||
+                    BLOCKED_GRAZED_CLASHED_OR_WEAK_HIT) {
                     next_sequence_frame();
                     owner_character->play_character_sound(3);
                     sequence_time = 0;
@@ -1972,7 +1973,7 @@ void SakuyaObject::update_action()
         case 7:
             if (frame_index < 2) {
                 count_projectile_graze(10);
-                if (owner_character->attack_state.health <= 0 || CONTACT2468) {
+                if (owner_character->attack_state.health <= 0 || BLOCKED_GRAZED_OR_CLASHED) {
                     attack_state.remaining_hits = 0;
                     set_sequence_frame(2);
                     owner_character->play_character_sound(3);
@@ -2025,7 +2026,7 @@ void SakuyaObject::update_action()
                     count_projectile_graze(1);
                     break;
                 }
-                if (owner_character->attack_state.health <= 0 || CONTACT2468) {
+                if (owner_character->attack_state.health <= 0 || BLOCKED_GRAZED_OR_CLASHED) {
                     attack_state.remaining_hits = 0;
                     owner_character->play_character_sound(3);
                     set_sequence_frame(2);
@@ -2119,7 +2120,7 @@ void SakuyaObject::update_action()
                     count_projectile_graze(1);
                     break;
                 }
-                if (owner_character->attack_state.health <= 0 || CONTACT2468) {
+                if (owner_character->attack_state.health <= 0 || BLOCKED_GRAZED_OR_CLASHED) {
                     attack_state.remaining_hits = 0;
                     owner_character->play_character_sound(3);
                     set_sequence_frame(2);
@@ -2277,7 +2278,7 @@ void SakuyaObject::update_action()
 }
 
 namespace th105 {
-#undef CONTACT2468
-#undef CONTACT24768
+#undef BLOCKED_GRAZED_OR_CLASHED
+#undef BLOCKED_GRAZED_CLASHED_OR_WEAK_HIT
 #undef PARENTED
 }

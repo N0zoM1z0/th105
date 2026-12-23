@@ -54,13 +54,13 @@ void Alice::update_cpu_action_policy()
     if (attack_state.opponent->attack_state.health <= 0)
         return;
 // The action-stage windows and sequence choices are Alice's own.
-#define PREPARE200()                                                             \
+#define ROLL_CPU_COMBO_200()                                                     \
     if (attack_state.collision_result == 0)                                      \
         cpu_combo_roll = 0;                                                      \
     else if (attack_state.collision_result != th105::CollisionReversalContact && \
              cpu_combo_roll == 0)                                                \
     cpu_combo_roll = selector_random_roll(200)
-#define PREPARE_TIMER()                                                          \
+#define ROLL_CPU_COMBO_WITH_DELAY()                                              \
     if (attack_state.collision_result == 0)                                      \
         cpu_combo_roll = 0;                                                      \
     else if (attack_state.collision_result != th105::CollisionReversalContact && \
@@ -130,7 +130,7 @@ void Alice::update_cpu_action_policy()
             PRESS_AND_BREAK(input_a, 0, 0)
         break;
     case FighterAttackFarA:
-        PREPARE200();
+        ROLL_CPU_COMBO_200();
         if (COMBO_ROLL_IN(30, 45))
             PRESS_AND_BREAK(input_a, facing, 0)
         if (COMBO_ROLL_IN(45, 55) && spirit >= 400)
@@ -222,7 +222,7 @@ void Alice::update_cpu_action_policy()
             PRESS_AND_BREAK(input_a, 0, 1)
         break;
     case FighterAttack3A:
-        PREPARE200();
+        ROLL_CPU_COMBO_200();
         if (COMBO_ROLL_IN(45, 65) && spirit >= 400)
             PRESS_AND_BREAK(input_b, 0, 0)
         if (COMBO_ROLL_IN(65, 70) && spirit >= 400 && attack_state.opponent->position_y == 0.0f)
@@ -370,7 +370,7 @@ void Alice::update_cpu_action_policy()
         }
         break;
     case FighterAirAttack2A:
-        PREPARE200();
+        ROLL_CPU_COMBO_200();
         if (COMBO_ROLL_IN(50, 70) && spirit >= 300)
             PRESS_AND_BREAK(input_b, 0, OPPONENT_ELEVATION_AT_LEAST(30))
         if (COMBO_ROLL_IN(70, 75) && spirit >= 800)
@@ -410,7 +410,7 @@ void Alice::update_cpu_action_policy()
         break;
     case FighterShotB:
     case FighterShot6B:
-        PREPARE_TIMER();
+        ROLL_CPU_COMBO_WITH_DELAY();
         if (COMBO_ROLL_IN(0, 10) && spirit >= 400)
             PRESS_AND_BREAK(input_c, 0, 1)
         if (COMBO_ROLL_IN(10, 20) && spirit >= 400) {
@@ -468,7 +468,7 @@ void Alice::update_cpu_action_policy()
     case FighterAirShotB:
     case FighterAirShot6B:
     case FighterAirShot2B:
-        PREPARE_TIMER();
+        ROLL_CPU_COMBO_WITH_DELAY();
         if (COMBO_ROLL_IN(0, 10) && spirit >= 600) {
             input_c = 2;
             input_horizontal = facing;
@@ -535,8 +535,8 @@ void Alice::update_cpu_action_policy()
         break;
     }
 #undef ALICE_SEQUENCE_SWITCH
-#undef PREPARE_TIMER
-#undef PREPARE200
+#undef ROLL_CPU_COMBO_WITH_DELAY
+#undef ROLL_CPU_COMBO_200
 
     // Common proposals, preserving independent RNG and sequence observations.
     if (cpu_input_plan == CPU_PLAN_UNSELECTED) {

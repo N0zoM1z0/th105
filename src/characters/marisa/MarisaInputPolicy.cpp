@@ -392,7 +392,7 @@ void Marisa::choose_input_action()
                     ACTION_MODE(FighterShot2B, MarisaOrbiterShot2B);
                 if (input_vertical == 0 && FORWARD_HELD) {
                     if (spirit < 200)
-                        goto group6fc;
+                        goto c_button_inputs;
                     if (window <= cancel_window_of(FighterShot6B))
                         ACTION_MODE(FighterShot6B, MarisaOrbiterShotB);
                 }
@@ -404,7 +404,7 @@ void Marisa::choose_input_action()
             if (CANCEL_BY_HIT_ALLOWED) {
                 if (DOWN_HELD) {
                     if (spirit < 200)
-                        goto group6fc;
+                        goto c_button_inputs;
                     if (window <= cancel_window_of(FighterAirShot2B))
                         ACTION_MODE(FighterAirShot2B, MarisaOrbiterAirShotB);
                 }
@@ -414,7 +414,7 @@ void Marisa::choose_input_action()
             }
         }
     }
-group6fc:
+c_button_inputs:
     if ((released_c > 0 && released_c < 3) || input_c == 2 ||
         previous_input.buttons[th105::InputButtonC] > 0) {
         if (ON_SURFACE) {

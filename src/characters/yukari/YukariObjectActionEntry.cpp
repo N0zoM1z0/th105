@@ -11,7 +11,7 @@ using namespace th105;
 // 0x005964C0: initial state of each YukariObject action.
 namespace th105 {
 
-#define MAYSELECT()                              \
+#define SELECT_VARIANT_SEQUENCE()                \
     if (spawn_params[SpawnParamVariant] != 0.0f) \
     select_sequence(spawn_params[SpawnParamVariant])
 #define SPAWN_CHILD(a, x, y, layer, count) \
@@ -284,7 +284,7 @@ void YukariObject::finalize_action()
         rotation_z = spawn_params[SpawnParamHeading];
         rotation_x = -30 * facing;
         rotation_y = 60;
-        MAYSELECT();
+        SELECT_VARIANT_SEQUENCE();
         if (sequence_index == 0) {
             scale_x = 0.2f;
             scale_y = 0.2f;
@@ -293,7 +293,7 @@ void YukariObject::finalize_action()
             scale_y = scale_x = spawn_params[SpawnParamScale1];
         return;
     case YukariObjectRanYakumo:
-        MAYSELECT();
+        SELECT_VARIANT_SEQUENCE();
         if (sequence_index == 0) {
             ease_0 = 1;
             ignores_time_stop = 1;
@@ -302,7 +302,7 @@ void YukariObject::finalize_action()
         }
         return;
     case YukariObjectDimensionBoundary:
-        MAYSELECT();
+        SELECT_VARIANT_SEQUENCE();
         if (sequence_index == 0)
             attack_state.remaining_hits = 1;
         return;
@@ -310,7 +310,7 @@ void YukariObject::finalize_action()
         rotation_z = spawn_params[SpawnParamHeading];
         rotation_x = -30 * facing;
         rotation_y = 60;
-        MAYSELECT();
+        SELECT_VARIANT_SEQUENCE();
         if (sequence_index == 0) {
             scale_x = 0.2f;
             scale_y = 0.2f;
@@ -327,7 +327,7 @@ void YukariObject::finalize_action()
         }
         return;
     case YukariObjectChen:
-        MAYSELECT();
+        SELECT_VARIANT_SEQUENCE();
         if (sequence_index == 0) {
             ease_0 = 1;
             attack_state.remaining_hits = 1;
@@ -337,7 +337,7 @@ void YukariObject::finalize_action()
         }
         return;
     case YukariObjectKyakkanKekkai:
-        MAYSELECT();
+        SELECT_VARIANT_SEQUENCE();
         if (sequence_index == 1)
             scale_y = scale_x = random_float(10) * 0.1f + 0.5;
         if (sequence_index == 3) {
@@ -629,6 +629,6 @@ namespace th105 {
 
 #undef SPAWN_FREE
 #undef SPAWN_CHILD
-#undef MAYSELECT
+#undef SELECT_VARIANT_SEQUENCE
 
 } // namespace th105
