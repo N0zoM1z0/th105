@@ -24,7 +24,7 @@ namespace th105 {
 class ReimuObjectOwnerSpawnView {
 public:
     int spawn_owned_object_via_manager(int action, float x, float y, int facing, int variant,
-                                       int copied_words, int copied_word_count);
+                                       const float *copied_words, int copied_word_count);
 };
 
 static __forceinline void retire_sequence_effect(ReimuObject &object)
@@ -96,8 +96,7 @@ void ReimuObject::update_action()
             float copied[3] = {-rotation_z, 0.0f, 2.0f};
             reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)
                 ->spawn_owned_object_via_manager(ReimuObjectShotB, position_x, position_y,
-                                                 static_cast<unsigned char>(facing), 1,
-                                                 reinterpret_cast<int>(copied), 3);
+                                                 static_cast<unsigned char>(facing), 1, copied, 3);
             return;
         }
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 ||
@@ -728,8 +727,7 @@ void ReimuObject::update_action()
             float copied[3] = {0.0f, 0.0f, 4.0f};
             reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)
                 ->spawn_owned_object_via_manager(ReimuObjectKeiseijin, position_x, position_y,
-                                                 static_cast<unsigned char>(facing), 1,
-                                                 reinterpret_cast<int>(copied), 3);
+                                                 static_cast<unsigned char>(facing), 1, copied, 3);
             owner_character->dispatch_character_wave_handle(5);
             {
                 --active;
@@ -791,8 +789,7 @@ void ReimuObject::update_action()
             float copied[3] = {0.0f, 0.0f, 3.0f};
             reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)
                 ->spawn_owned_object_via_manager(ReimuObjectKeiseijin, position_x, position_y,
-                                                 static_cast<unsigned char>(facing), 1,
-                                                 reinterpret_cast<int>(copied), 3);
+                                                 static_cast<unsigned char>(facing), 1, copied, 3);
         }
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 ||
             position_y < -120.0) {
@@ -1010,8 +1007,7 @@ void ReimuObject::update_action()
                                            static_cast<unsigned int>(selector_random_roll(200))),
                             origin_y - static_cast<float>(
                                            static_cast<unsigned int>(selector_random_roll(100))),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<int>(copied),
-                            3);
+                            static_cast<unsigned char>(facing), 1, copied, 3);
                 }
             }
 
@@ -1131,10 +1127,9 @@ void ReimuObject::update_action()
                     owner_character->dispatch_character_wave_handle(16);
                     float copied[3] = {0.0f, 0.0f, 1.0f};
                     reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)
-                        ->spawn_owned_object_via_manager(ReimuObjectJoochijin, position_x,
-                                                         position_y,
-                                                         static_cast<unsigned char>(facing), -1,
-                                                         reinterpret_cast<int>(copied), 3);
+                        ->spawn_owned_object_via_manager(
+                            ReimuObjectJoochijin, position_x, position_y,
+                            static_cast<unsigned char>(facing), -1, copied, 3);
                 }
             }
             break;
@@ -1201,8 +1196,7 @@ void ReimuObject::update_action()
                                            static_cast<unsigned int>(selector_random_roll(200))),
                             origin_y - static_cast<float>(
                                            static_cast<unsigned int>(selector_random_roll(100))),
-                            static_cast<unsigned char>(facing), 1, reinterpret_cast<int>(copied),
-                            3);
+                            static_cast<unsigned char>(facing), 1, copied, 3);
                 }
             }
 
@@ -1741,7 +1735,7 @@ void ReimuObject::update_action()
                 reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)
                     ->spawn_owned_object_via_manager(ReimuObjectUnlistedSpell204, position_x,
                                                      position_y, static_cast<unsigned char>(facing),
-                                                     1, reinterpret_cast<int>(&copied), 1);
+                                                     1, &copied, 1);
             }
             if (sequence_time > 60) {
                 attack_state.remaining_hits = 0;
@@ -2057,7 +2051,7 @@ void ReimuObject::update_action()
                 reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)
                     ->spawn_owned_object_via_manager(ReimuObjectHappouKibakujin, position_x,
                                                      position_y, static_cast<unsigned char>(facing),
-                                                     1, reinterpret_cast<int>(&copied), 1);
+                                                     1, &copied, 1);
             }
             if (sequence_time > 120) {
                 attack_state.remaining_hits = 0;
